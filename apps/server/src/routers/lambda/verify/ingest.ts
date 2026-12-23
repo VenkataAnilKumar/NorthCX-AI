@@ -1,5 +1,5 @@
-import { VERIFY_DISPUTE_KINDS } from '@lobechat/const/verify';
-import type { VerifyCheckItem, VerifyCheckResultMetadata } from '@lobechat/types';
+import { VERIFY_DISPUTE_KINDS } from '@northcx/const/verify';
+import type { VerifyCheckItem, VerifyCheckResultMetadata } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

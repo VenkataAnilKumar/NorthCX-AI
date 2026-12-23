@@ -14,7 +14,7 @@ import {
   type StreamWindowEntry,
   type ViewerInput,
   type ViewerToHostMessage,
-} from '@lobechat/electron-client-ipc/streaming';
+} from '@northcx/electron-client-ipc/streaming';
 
 import { AudioPlayer, type AudioSummary } from './audioPlayer';
 import type { ClipboardSyncPreference } from './clipboardSyncPreference';

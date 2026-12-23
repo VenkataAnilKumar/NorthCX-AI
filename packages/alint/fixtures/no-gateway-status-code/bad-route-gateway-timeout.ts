@@ -1,5 +1,5 @@
 // Fixture: a route handler answers 504 when the pricing upstream is slow.
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType } from '@northcx/types';
 
 import { createErrorResponse } from '@/utils/errorResponse';
 

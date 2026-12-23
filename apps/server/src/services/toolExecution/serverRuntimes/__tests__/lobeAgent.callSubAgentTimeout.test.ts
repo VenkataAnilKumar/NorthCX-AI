@@ -1,7 +1,7 @@
 import {
   DEFAULT_SUB_AGENT_TIMEOUT_MS,
   MIN_SUB_AGENT_TIMEOUT_MS,
-} from '@lobechat/builtin-tool-lobe-agent';
+} from '@northcx/builtin-tool-lobe-agent';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ToolExecutionContext } from '../../types';

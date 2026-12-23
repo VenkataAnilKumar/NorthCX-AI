@@ -1,5 +1,5 @@
-import type { CompressionGroupMetadata } from '@lobechat/types';
-import { MessageGroupType } from '@lobechat/types';
+import type { CompressionGroupMetadata } from '@northcx/types';
+import { MessageGroupType } from '@northcx/types';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import { messageGroups, messages } from '../../schemas';

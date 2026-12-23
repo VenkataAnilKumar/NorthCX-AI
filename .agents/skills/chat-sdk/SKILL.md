@@ -120,19 +120,19 @@ await thread.post(
 consumes (pinned via semver range in `package.json`), not something built or
 versioned here — there's no Changesets/release flow to document for them.
 
-| Package                           | Purpose                                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| `chat`                            | Core SDK                                                                                |
-| `@chat-adapter/discord`           | Discord                                                                                 |
-| `@chat-adapter/slack`             | Slack                                                                                   |
-| `@chat-adapter/telegram`          | Telegram                                                                                |
-| `@chat-adapter/state-ioredis`     | ioredis state                                                                           |
-| `@lobechat/chat-adapter-feishu`   | Lark/Feishu — built in-repo (`packages/chat-adapter-feishu`), not from `@chat-adapter/` |
-| `@lobechat/chat-adapter-imessage` | iMessage via BlueBubbles — built in-repo                                                |
-| `@lobechat/chat-adapter-line`     | LINE Messaging API — built in-repo                                                      |
-| `@lobechat/chat-adapter-qq`       | QQ Bot — built in-repo                                                                  |
-| `@lobechat/chat-adapter-wechat`   | WeChat (iLink) — built in-repo                                                          |
-| `@lobechat/chat-adapter-wecom`    | WeCom AI bot long connection — built in-repo                                            |
+| Package                          | Purpose                                                                                 |
+| -------------------------------- | --------------------------------------------------------------------------------------- |
+| `chat`                           | Core SDK                                                                                |
+| `@chat-adapter/discord`          | Discord                                                                                 |
+| `@chat-adapter/slack`            | Slack                                                                                   |
+| `@chat-adapter/telegram`         | Telegram                                                                                |
+| `@chat-adapter/state-ioredis`    | ioredis state                                                                           |
+| `@northcx/chat-adapter-feishu`   | Lark/Feishu — built in-repo (`packages/chat-adapter-feishu`), not from `@chat-adapter/` |
+| `@northcx/chat-adapter-imessage` | iMessage via BlueBubbles — built in-repo                                                |
+| `@northcx/chat-adapter-line`     | LINE Messaging API — built in-repo                                                      |
+| `@northcx/chat-adapter-qq`       | QQ Bot — built in-repo                                                                  |
+| `@northcx/chat-adapter-wechat`   | WeChat (iLink) — built in-repo                                                          |
+| `@northcx/chat-adapter-wecom`    | WeCom AI bot long connection — built in-repo                                            |
 
 ## Webhook setup
 

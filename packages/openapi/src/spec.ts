@@ -1,4 +1,4 @@
-import { API_KEY_PREFIX } from '@lobechat/utils/apiKey';
+import { API_KEY_PREFIX } from '@northcx/utils/apiKey';
 import { generateSpecs } from 'hono-openapi';
 import { z } from 'zod';
 

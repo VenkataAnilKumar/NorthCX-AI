@@ -1,5 +1,5 @@
-import type { ChatTopicStatus, TaskStatus } from '@lobechat/types';
 import { Flexbox, Icon, Tooltip } from '@lobehub/ui';
+import type { ChatTopicStatus, TaskStatus } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

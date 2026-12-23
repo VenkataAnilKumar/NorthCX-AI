@@ -2,7 +2,7 @@ import {
   DEVICE_STREAMING_METADATA_KEY,
   DEVICE_TERMINAL_METADATA_KEY,
   type DeviceListItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { DeviceState } from './initialState';

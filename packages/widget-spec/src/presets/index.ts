@@ -1,4 +1,4 @@
-import type { WidgetPreset } from '@lobechat/types';
+import type { WidgetPreset } from '@northcx/types';
 
 import { countdown } from './countdown';
 import { githubRepo } from './githubRepo';

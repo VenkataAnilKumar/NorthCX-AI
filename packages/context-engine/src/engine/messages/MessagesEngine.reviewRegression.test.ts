@@ -1,4 +1,4 @@
-import type { ContextReplaySnapshot, UIChatMessage } from '@lobechat/types';
+import type { ContextReplaySnapshot, UIChatMessage } from '@northcx/types';
 import { expect, it } from 'vitest';
 
 import { contextReplayMessageIds, withContextReplays } from '../../..';

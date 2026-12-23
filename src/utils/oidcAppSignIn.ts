@@ -1,4 +1,4 @@
-import { BUSINESS_OIDC_APP_SIGN_INS, type BusinessOidcAppSignIn } from '@lobechat/business-const';
+import { BUSINESS_OIDC_APP_SIGN_INS, type BusinessOidcAppSignIn } from '@northcx/business-const';
 
 /** The app whose OIDC client is `clientId`, when that app has sign-in pages of its own. */
 export const findAppSignIn = (clientId: unknown): BusinessOidcAppSignIn | undefined =>

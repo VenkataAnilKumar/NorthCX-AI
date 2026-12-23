@@ -1,4 +1,4 @@
-import type { LobeAgentConfig, MetaData } from '@lobechat/types';
+import type { LobeAgentConfig, MetaData } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { usePermission } from '@/hooks/usePermission';

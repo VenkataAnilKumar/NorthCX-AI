@@ -3,7 +3,7 @@ import {
   DERIVED_DOCUMENT_SOURCE_TYPE,
   MARKDOWN_MIME_TYPES,
   RESOURCE_CONTENT_PREVIEW_SOURCE_LENGTH,
-} from '@lobechat/const';
+} from '@northcx/const';
 import pMap from 'p-map';
 import { z } from 'zod';
 

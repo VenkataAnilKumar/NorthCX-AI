@@ -1,9 +1,9 @@
 import type {
   ExternalAgentListing,
   HeterogeneousAgentScanMap,
-} from '@lobechat/heterogeneous-agents';
-import type { DeviceListItem } from '@lobechat/types';
-import { isWakeableManagedDevice } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import type { DeviceListItem } from '@northcx/types';
+import { isWakeableManagedDevice } from '@northcx/types';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

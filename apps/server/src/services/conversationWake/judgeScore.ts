@@ -1,4 +1,4 @@
-import type { BotWakeJudgeKind, BotWakeJudgeScore, SignalDecisionVerdict } from '@lobechat/types';
+import type { BotWakeJudgeKind, BotWakeJudgeScore, SignalDecisionVerdict } from '@northcx/types';
 
 import { CLASSIFIER_POLICY_ID } from '@/server/services/conversationWake/policies/classifier';
 import { DUTY_POLICY_ID } from '@/server/services/conversationWake/policies/duty';

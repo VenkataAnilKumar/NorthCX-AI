@@ -2,7 +2,7 @@ import type {
   HeteroSessionDigest,
   HeteroSessionImportSource,
   HeteroSessionImportStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export type SessionStatus = 'imported' | 'linked' | 'new' | 'syncable';
 

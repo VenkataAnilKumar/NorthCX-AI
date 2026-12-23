@@ -1,4 +1,4 @@
-import { needsConnectorReauthorization, type WidgetEnvRequirement } from '@lobechat/types';
+import { needsConnectorReauthorization, type WidgetEnvRequirement } from '@northcx/types';
 
 import { ConnectorModel, type DecryptedConnector } from '@/database/models/connector';
 import type { DecryptedConnectorLink } from '@/database/models/connectorLink';

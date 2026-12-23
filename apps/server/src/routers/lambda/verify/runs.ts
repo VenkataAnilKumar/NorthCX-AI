@@ -1,5 +1,5 @@
-import { normalizeVerifySurface, verifyRunScenarios, verifySurfaces } from '@lobechat/const/verify';
-import type { VerifyRunContext, VerifyRunScenario } from '@lobechat/types';
+import { normalizeVerifySurface, verifyRunScenarios, verifySurfaces } from '@northcx/const/verify';
+import type { VerifyRunContext, VerifyRunScenario } from '@northcx/types';
 import pMap from 'p-map';
 import { z } from 'zod';
 
@@ -73,7 +73,7 @@ const codingRunContextSchema = z.object({
 
 /**
  * Non-coding scenarios store the scope as an open bag. The known shapes live in
- * `@lobechat/types` (`VerifyRunContext`); the server deliberately does not
+ * `@northcx/types` (`VerifyRunContext`); the server deliberately does not
  * enumerate their fields, so a new scenario — or a new scope field on an
  * existing one — never requires a server redeploy. Only `coding` gets strict
  * validation, because its scope needs canonicalization at the door (surfaces).

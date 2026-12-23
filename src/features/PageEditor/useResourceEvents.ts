@@ -1,6 +1,6 @@
 'use client';
 
-import { fetchEventSource } from '@lobechat/utils/client';
+import { fetchEventSource } from '@northcx/utils/client';
 import { useEffect, useRef } from 'react';
 
 import { revalidateReplica } from '@/libs/replica';

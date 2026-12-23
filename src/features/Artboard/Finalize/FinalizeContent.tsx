@@ -1,6 +1,6 @@
-import { type ArtboardFinalizeIssue, checkFinalizeReadiness } from '@lobechat/types';
 import { Button, Flexbox, Icon, ScrollArea, Tag, Text, toast, useModalContext } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type ArtboardFinalizeIssue, checkFinalizeReadiness } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type TFunction } from 'i18next';
 import { LockIcon } from 'lucide-react';

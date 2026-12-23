@@ -4,7 +4,7 @@ import type {
   UserMemoryContextWithoutVectors,
   UserMemoryIdentityWithoutVectors,
   UserMemoryPreferenceWithoutVectors,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { AnyColumn, SQL } from 'drizzle-orm';
 import { and, cosineDistance, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
 

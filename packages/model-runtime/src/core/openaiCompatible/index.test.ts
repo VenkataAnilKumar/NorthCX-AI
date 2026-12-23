@@ -138,7 +138,7 @@ const createOpenAIReasoningSignatureScope = async ({
 
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 // Mock getModelPricing to prevent async issues

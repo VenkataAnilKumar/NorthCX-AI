@@ -3,7 +3,7 @@ import type {
   AgentShareAuthorizationChange,
   AgentShareAuthorizationChangeSet,
   AgentShareAuthorizationObserver,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

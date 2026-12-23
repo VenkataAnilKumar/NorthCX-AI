@@ -1,4 +1,3 @@
-import type { AgentEvalRunListItem } from '@lobechat/types';
 import {
   confirmModal,
   createStaticStyles,
@@ -9,6 +8,7 @@ import {
   Icon,
   toast,
 } from '@lobehub/ui';
+import type { AgentEvalRunListItem } from '@northcx/types';
 import {
   AlertTriangle,
   ArrowRight,

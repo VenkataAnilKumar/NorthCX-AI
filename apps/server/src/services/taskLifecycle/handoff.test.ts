@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskLifecycleService } from './index';

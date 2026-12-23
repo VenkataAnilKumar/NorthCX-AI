@@ -1,6 +1,6 @@
-import { AuvIdentifier } from '@lobechat/builtin-tool-auv';
-import { BrowserIdentifier } from '@lobechat/builtin-tool-browser';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import { AuvIdentifier } from '@northcx/builtin-tool-auv';
+import { BrowserIdentifier } from '@northcx/builtin-tool-browser';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { describe, expect, it } from 'vitest';
 
 import { resolveDeviceClientKinds } from '../clientKinds';

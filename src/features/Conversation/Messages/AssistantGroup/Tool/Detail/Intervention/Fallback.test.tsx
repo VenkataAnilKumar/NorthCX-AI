@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { BuiltinInterventionProps } from '@lobechat/types';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -36,7 +36,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@lobechat/builtin-tools/interventions', () => ({
+vi.mock('@northcx/builtin-tools/interventions', () => ({
   getBuiltinIntervention: (identifier?: string, apiName?: string) => {
     if (identifier === 'gated' && apiName === 'review') {
       return ({ onApprovalBlockedChange }: BuiltinInterventionProps) => (

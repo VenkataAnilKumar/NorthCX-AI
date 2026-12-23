@@ -1,5 +1,5 @@
-import { QUOTA_LIMITED_RUN_STATUS, TRANSIENT_FAILED_RUN_STATUS } from '@lobechat/const/goal';
-import type { GoalGraphSnapshot } from '@lobechat/types';
+import { QUOTA_LIMITED_RUN_STATUS, TRANSIENT_FAILED_RUN_STATUS } from '@northcx/const/goal';
+import type { GoalGraphSnapshot } from '@northcx/types';
 
 import type { GoalEnvironmentProblem, GoalFailureClassification } from './failureClass';
 import { classifyGoalFailure } from './failureClass';

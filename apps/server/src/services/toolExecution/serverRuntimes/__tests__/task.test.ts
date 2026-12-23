@@ -1,4 +1,4 @@
-import { MISSING_TASK_NAME_ERROR } from '@lobechat/builtin-tool-task';
+import { MISSING_TASK_NAME_ERROR } from '@northcx/builtin-tool-task';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createTaskRuntime, taskRuntime } from '../task';
@@ -38,7 +38,7 @@ vi.mock('@/database/models/workspaceMember', () => ({
 }));
 
 // Keep the role gate deterministic: only 'viewer' is excluded here.
-vi.mock('@lobechat/const/rbac', () => ({
+vi.mock('@northcx/const/rbac', () => ({
   canWorkspaceRoleBeTaskAssignee: (role?: string | null) => !!role && role !== 'viewer',
 }));
 

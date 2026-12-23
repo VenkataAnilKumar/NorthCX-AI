@@ -1,4 +1,4 @@
-import type { AppMenuNode } from '@lobechat/electron-client-ipc';
+import type { AppMenuNode } from '@northcx/electron-client-ipc';
 import { describe, expect, it, vi } from 'vitest';
 
 import { formatMenuAccelerator, toAppMenuDropdownItems } from './appMenuItems';

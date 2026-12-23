@@ -6,9 +6,9 @@ import type {
   UIChatMessage,
   UISignalCallbacksBlock,
   WorkSummaryItem,
-} from '@lobechat/types';
-import { AgentRuntimeErrorType, ChatErrorType } from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 
 /**
  * Fields on {@link UIChatMessage} that are safe to forward to an agent-share

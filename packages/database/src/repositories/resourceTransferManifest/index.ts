@@ -1,4 +1,4 @@
-import type { TransferResourceType } from '@lobechat/types';
+import type { TransferResourceType } from '@northcx/types';
 import { and, count, eq, inArray, ne } from 'drizzle-orm';
 
 import {

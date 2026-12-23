@@ -9,7 +9,7 @@ vi.mock('model-bank', () => ({
   ModelProvider: { LobeHub: 'lobehub' },
 }));
 
-const { isLobeHubModelAvailable } = await import('@lobechat/business-model-bank/model-config');
+const { isLobeHubModelAvailable } = await import('@northcx/business-model-bank/model-config');
 
 describe('business model config', () => {
   beforeEach(() => {

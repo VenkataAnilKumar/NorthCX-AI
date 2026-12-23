@@ -1,5 +1,5 @@
-import { goalDecisionIslandKey, goalSignOffIslandKey } from '@lobechat/const/goal';
-import type { GoalDecisionOption } from '@lobechat/types';
+import { goalDecisionIslandKey, goalSignOffIslandKey } from '@northcx/const/goal';
+import type { GoalDecisionOption } from '@northcx/types';
 import { useMemo } from 'react';
 import { useLocation } from 'react-router';
 

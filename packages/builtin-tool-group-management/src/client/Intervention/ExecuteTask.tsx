@@ -1,9 +1,9 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Flexbox, InputNumber, TextArea, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { Clock } from 'lucide-react';

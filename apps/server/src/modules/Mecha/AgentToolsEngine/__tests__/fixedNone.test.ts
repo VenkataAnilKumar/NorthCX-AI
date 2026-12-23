@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { describe, expect, it } from 'vitest';
 
 import { createServerAgentToolsEngine } from '../index';

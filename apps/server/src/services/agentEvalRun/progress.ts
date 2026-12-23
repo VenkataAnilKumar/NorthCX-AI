@@ -1,4 +1,4 @@
-import type { EvalRunMetrics } from '@lobechat/types';
+import type { EvalRunMetrics } from '@northcx/types';
 
 import { JUDGE_ERROR_STATUS } from './judgeError';
 import { roundCost } from './utils';

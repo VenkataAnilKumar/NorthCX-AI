@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import type { ArtboardItem, ArtboardOp } from '@lobechat/types';
-import { checkFinalizeReadiness } from '@lobechat/types';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import type { ArtboardItem, ArtboardOp } from '@northcx/types';
+import { checkFinalizeReadiness } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AcceptanceModel } from '@/database/models/acceptance';

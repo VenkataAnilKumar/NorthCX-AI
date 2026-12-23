@@ -1,11 +1,11 @@
 'use client';
 
-import type { DocumentCommentSelectionAnchor } from '@lobechat/types';
 import { type IEditor } from '@lobehub/editor';
 import { HIDE_TOOLBAR_COMMAND } from '@lobehub/editor';
 import { type ChatInputActionsProps } from '@lobehub/editor/react';
 import { Block, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DocumentCommentSelectionAnchor } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { MessageSquarePlus } from 'lucide-react';
 import { useMemo, useRef } from 'react';

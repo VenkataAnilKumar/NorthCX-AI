@@ -1,4 +1,4 @@
-import type { BuiltinIntervention } from '@lobechat/types';
+import type { BuiltinIntervention } from '@northcx/types';
 
 import { TaskApiName } from '../../types';
 import CreateGoalIntervention from './CreateGoal';

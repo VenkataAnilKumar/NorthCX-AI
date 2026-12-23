@@ -1,4 +1,4 @@
-import { AskUserQuestionRender } from '@lobechat/builtin-tool-user-interaction/client';
+import { AskUserQuestionRender } from '@northcx/builtin-tool-user-interaction/client';
 
 import { LobeAgentApiName } from '../../types';
 import CallSubAgentRender from './CallSubAgent';

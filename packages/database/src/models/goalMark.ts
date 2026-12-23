@@ -1,4 +1,4 @@
-import { GOAL_MARK_KINDS } from '@lobechat/const/goal';
+import { GOAL_MARK_KINDS } from '@northcx/const/goal';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { goals } from '../schemas/goal';

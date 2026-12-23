@@ -1,4 +1,3 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
 import {
   Button,
   createModal,
@@ -8,6 +7,7 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { t as translate } from 'i18next';
 import { FolderIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';

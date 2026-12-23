@@ -1,10 +1,10 @@
-import type { ToolCallHookExecutionResult } from '@lobechat/types';
+import type { ToolCallHookExecutionResult } from '@northcx/types';
 import {
   AGENT_HOOK_RESPONSE_MAX_BYTES,
   agentHookWebhookSchema,
   parseToolCallHookResponse,
-} from '@lobechat/types';
-import { readBlobWithLimit } from '@lobechat/utils/readBlobWithLimit';
+} from '@northcx/types';
+import { readBlobWithLimit } from '@northcx/utils/readBlobWithLimit';
 import { QstashError } from '@upstash/qstash';
 
 import { OtelQstashClient } from '@/libs/qstash';

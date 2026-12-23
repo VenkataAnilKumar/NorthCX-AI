@@ -1,5 +1,5 @@
-import type * as LobechatConstModule from '@lobechat/const';
-import { getWorktreeModeKey } from '@lobechat/types';
+import type * as LobechatConstModule from '@northcx/const';
+import { getWorktreeModeKey } from '@northcx/types';
 import type { TFunction } from 'i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -24,7 +24,7 @@ import {
   snapshotDraftGit,
 } from './prepareSend';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConstModule>()),
   isDesktop: true,
 }));

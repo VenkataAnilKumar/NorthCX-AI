@@ -1,4 +1,4 @@
-import { type ChatToolPayload } from '@lobechat/types';
+import { type ChatToolPayload } from '@northcx/types';
 import superjson from 'superjson';
 import { beforeEach, expect, it, vi } from 'vitest';
 
@@ -28,8 +28,8 @@ vi.mock('@/store/serverConfig/store', () => ({
 
 // Mock dependencies. Spread the real module: the connector slice this service
 // pulls in lazily now reaches the user store chain, which reads `DEFAULT_AGENT`
-// from `@lobechat/const` — a partial factory would break on that missing export.
-vi.mock('@lobechat/const', async (importOriginal) => ({
+// from `@northcx/const` — a partial factory would break on that missing export.
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   CURRENT_VERSION: '1.0.0',
   get isDesktop() {
@@ -37,7 +37,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
   },
 }));
 
-vi.mock('@lobechat/utils', () => ({
+vi.mock('@northcx/utils', () => ({
   isLocalOrPrivateUrl: vi.fn((url: string) => {
     return url.includes('127.0.0.1') || url.includes('localhost') || url.includes('192.168.');
   }),

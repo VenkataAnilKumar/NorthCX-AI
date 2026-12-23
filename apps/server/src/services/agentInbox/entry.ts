@@ -1,4 +1,4 @@
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
 
 /** Where a queued run of a hosted External Agent keeps its prompt on the operation row. */
 export const EXTERNAL_INBOX_METADATA_KEY = 'externalInbox';

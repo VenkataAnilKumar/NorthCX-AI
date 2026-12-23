@@ -1,10 +1,6 @@
-import { GOAL_CLARIFICATION_OPTION, GOAL_CLARIFICATION_TITLE } from '@lobechat/const/goal';
-import type { GoalClarificationAnswer } from '@lobechat/prompts';
-import type {
-  GoalDecisionOption,
-  GoalGraphSnapshot,
-  GoalUnderstandingLevel,
-} from '@lobechat/types';
+import { GOAL_CLARIFICATION_OPTION, GOAL_CLARIFICATION_TITLE } from '@northcx/const/goal';
+import type { GoalClarificationAnswer } from '@northcx/prompts';
+import type { GoalDecisionOption, GoalGraphSnapshot, GoalUnderstandingLevel } from '@northcx/types';
 
 import type { GoalDecompositionDraft } from './criteriaGenerator';
 

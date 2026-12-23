@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainGenerateSkillMeta,
   chainSummaryTitle,
@@ -10,9 +10,9 @@ import {
   GENERATE_SKILL_META_SCHEMA_NAME,
   TOPIC_TITLE_JSON_SCHEMA,
   TOPIC_TITLE_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { UserSystemAgentConfig, UserSystemAgentConfigKey } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { UserSystemAgentConfig, UserSystemAgentConfigKey } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

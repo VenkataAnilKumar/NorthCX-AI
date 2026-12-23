@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { FileSource } from '@lobechat/types';
+import { type LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
+import { FileSource } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

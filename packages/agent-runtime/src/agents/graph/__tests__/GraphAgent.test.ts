@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ToolNameResolver } from '@lobechat/context-engine';
-import type { AgentGraph, RuntimeAdditionalContextFragment } from '@lobechat/types';
-import { AGENT_GRAPH_ROOT_NODE_ID, AgentGraphSchema } from '@lobechat/types/agent/graph';
+import { ToolNameResolver } from '@northcx/context-engine';
+import type { AgentGraph, RuntimeAdditionalContextFragment } from '@northcx/types';
+import { AGENT_GRAPH_ROOT_NODE_ID, AgentGraphSchema } from '@northcx/types/agent/graph';
 import { describe, expect, it } from 'vitest';
 
 import type { AgentInstruction, AgentRuntimeContext, AgentState } from '../../../types';

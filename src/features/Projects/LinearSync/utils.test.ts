@@ -1,5 +1,5 @@
-import type { LinearSyncResult } from '@lobechat/types';
-import { LINEAR_NO_PROJECT_ID } from '@lobechat/types';
+import type { LinearSyncResult } from '@northcx/types';
+import { LINEAR_NO_PROJECT_ID } from '@northcx/types';
 import type { TFunction } from 'i18next';
 import { describe, expect, it } from 'vitest';
 

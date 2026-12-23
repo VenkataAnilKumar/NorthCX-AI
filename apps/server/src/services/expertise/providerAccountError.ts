@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 const ACCOUNT_ERROR_TYPES = new Set<string>([
   AgentRuntimeErrorType.AccountDeactivated,

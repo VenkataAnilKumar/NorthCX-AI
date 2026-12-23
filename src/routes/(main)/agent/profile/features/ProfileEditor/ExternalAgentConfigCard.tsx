@@ -1,8 +1,5 @@
 'use client';
 
-import { type ExternalAgentType, HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import type { HeterogeneousProviderConfig } from '@lobechat/types';
-import { resolveExternalAgentId } from '@lobechat/types';
 import {
   ActionIcon,
   Button as BaseButton,
@@ -17,6 +14,9 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type ExternalAgentType, HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import type { HeterogeneousProviderConfig } from '@northcx/types';
+import { resolveExternalAgentId } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t as i18nT } from 'i18next';
 import { BotIcon, CheckCircle2, MonitorSmartphone, RefreshCw, XCircle } from 'lucide-react';

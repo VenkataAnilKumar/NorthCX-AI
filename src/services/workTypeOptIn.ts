@@ -1,4 +1,4 @@
-import { WORK_TYPES_HEADER } from '@lobechat/const';
+import { WORK_TYPES_HEADER } from '@northcx/const';
 
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { getServerConfigStoreState } from '@/store/serverConfig/store';

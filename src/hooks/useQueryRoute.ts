@@ -1,4 +1,4 @@
-import { isOnServerSide } from '@lobechat/utils';
+import { isOnServerSide } from '@northcx/utils';
 import qs from 'query-string';
 import { type ParsedQuery } from 'query-string';
 import { useMemo } from 'react';

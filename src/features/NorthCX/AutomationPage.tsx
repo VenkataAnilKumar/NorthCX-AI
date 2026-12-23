@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXAutomationAction, NorthCXAutomationDetail } from '@lobechat/types';
 import { Button, confirmModal, Flexbox, toast } from '@lobehub/ui';
+import type { NorthCXAutomationAction, NorthCXAutomationDetail } from '@northcx/types';
 import { CircleCheckIcon, CircleXIcon, ClockIcon, HandIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 

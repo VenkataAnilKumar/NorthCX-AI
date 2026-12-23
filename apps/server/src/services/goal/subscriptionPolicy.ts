@@ -1,8 +1,8 @@
 import type {
   GoalSubscriptionFreshnessPolicy,
   GoalSubscriptionWakeCondition,
-} from '@lobechat/types';
-import { toMetricScale } from '@lobechat/types';
+} from '@northcx/types';
+import { toMetricScale } from '@northcx/types';
 import { z } from 'zod';
 
 export const subscriptionPolicySchema = z.object({

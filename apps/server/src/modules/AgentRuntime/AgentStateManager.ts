@@ -7,8 +7,8 @@ import {
   getLlmCallCount,
   hasNonPersistedMessage,
   normalizeAgentState,
-} from '@lobechat/agent-runtime';
-import type { FollowUpBehavior } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import type { FollowUpBehavior } from '@northcx/types';
 import debug from 'debug';
 import { type Redis } from 'ioredis';
 

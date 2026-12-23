@@ -1,8 +1,8 @@
 'use client';
 
-import type { WorkSummaryItem } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { Center, createStaticStyles, cssVar, Flexbox, Tag, Text } from '@lobehub/ui';
+import type { WorkSummaryItem } from '@northcx/types';
 import { CheckCircle2Icon, GitPullRequestIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

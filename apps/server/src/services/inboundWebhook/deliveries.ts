@@ -1,4 +1,4 @@
-import type { InboundWebhookDeliveryItem, InboundWebhookDeliveryPage } from '@lobechat/types';
+import type { InboundWebhookDeliveryItem, InboundWebhookDeliveryPage } from '@northcx/types';
 import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 
 import type { InboundWebhookView } from '@/database/models/inboundWebhook';

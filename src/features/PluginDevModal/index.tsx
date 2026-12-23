@@ -1,6 +1,6 @@
-import { type LobeToolCustomPlugin } from '@lobechat/types';
 import { Button, confirmModal, Flexbox, Modal, toast } from '@lobehub/ui';
 import { useForm, useWatch } from '@lobehub/ui/form';
+import { type LobeToolCustomPlugin } from '@northcx/types';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

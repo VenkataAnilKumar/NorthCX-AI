@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -38,9 +38,13 @@ afterEach(async () => {
 });
 
 const rowsOfBoard = (id: string) =>
-  serverDB.select().from(files).where(eq(files.source, FileSource.Artboard)).then((rows) =>
-    rows.filter((row) => (row.metadata as { artboardId?: string } | null)?.artboardId === id),
-  );
+  serverDB
+    .select()
+    .from(files)
+    .where(eq(files.source, FileSource.Artboard))
+    .then((rows) =>
+      rows.filter((row) => (row.metadata as { artboardId?: string } | null)?.artboardId === id),
+    );
 
 describe('ArtboardFileModel', () => {
   it('stores the files an artboard write kept and removes the ones it dropped', async () => {
@@ -53,7 +57,12 @@ describe('ArtboardFileModel', () => {
           path: 'pages/index.html',
           size: 1024,
         },
-        { contentType: 'image/png', key: 's3://bucket/assets/hero.png', path: 'assets/hero.png', size: 2048 },
+        {
+          contentType: 'image/png',
+          key: 's3://bucket/assets/hero.png',
+          path: 'assets/hero.png',
+          size: 2048,
+        },
       ],
       ['pages/old.html'],
     );
@@ -147,12 +156,7 @@ describe('ArtboardFileModel', () => {
     const rows = await serverDB
       .select()
       .from(files)
-      .where(
-        and(
-          eq(files.source, FileSource.Artboard),
-          eq(files.workspaceId, workspaceId),
-        ),
-      );
+      .where(and(eq(files.source, FileSource.Artboard), eq(files.workspaceId, workspaceId)));
     expect(rows[0]).toMatchObject({ userId: otherUserId, workspaceId });
 
     // Another member of the same workspace may drop a file this one wrote.

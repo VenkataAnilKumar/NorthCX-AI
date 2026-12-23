@@ -1,5 +1,5 @@
-import { isBuiltinToolIdentifier } from '@lobechat/builtin-tools';
-import { isOptInCustomPlugin, isOptInMcpConnector } from '@lobechat/const';
+import { isBuiltinToolIdentifier } from '@northcx/builtin-tools';
+import { isOptInCustomPlugin, isOptInMcpConnector } from '@northcx/const';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { PluginModel } from '@/database/models/plugin';

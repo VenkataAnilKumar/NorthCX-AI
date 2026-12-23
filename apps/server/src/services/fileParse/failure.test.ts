@@ -1,4 +1,4 @@
-import { FileParseBudgetError } from '@lobechat/file-loaders';
+import { FileParseBudgetError } from '@northcx/file-loaders';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it } from 'vitest';
 

@@ -1,7 +1,7 @@
-import type { LocalSearchFilesParams } from '@lobechat/electron-client-ipc';
-import type { BuiltinPlaceholderProps } from '@lobechat/types';
 import { Center, Flexbox, Icon, Skeleton } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { LocalSearchFilesParams } from '@northcx/electron-client-ipc';
+import type { BuiltinPlaceholderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { SearchIcon } from 'lucide-react';
 import React, { memo } from 'react';

@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { TRASH_EMPTY_BATCH_SIZE } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { TRASH_EMPTY_BATCH_SIZE } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import type { DeviceScope, DeviceVisibility } from '@lobechat/types';
+import type { DeviceScope, DeviceVisibility } from '@northcx/types';
 import { memo } from 'react';
 
 export type ManagedDeviceCreateSurface = 'agent_env' | 'chat_switcher' | 'device_list';

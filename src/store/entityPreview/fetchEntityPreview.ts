@@ -1,4 +1,4 @@
-import type { VerifyCodingScope } from '@lobechat/types';
+import type { VerifyCodingScope } from '@northcx/types';
 
 import { agentService } from '@/services/agent';
 import { artboardService } from '@/services/artboard';

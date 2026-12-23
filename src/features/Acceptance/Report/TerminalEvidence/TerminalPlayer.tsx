@@ -2,10 +2,10 @@
 
 import '@xterm/xterm/css/xterm.css';
 
-import { formatSize } from '@lobechat/utils/format';
-import { ASCIICAST_LIMITS } from '@lobechat/utils/verify/asciicast';
-import { createTerminalSanitizer } from '@lobechat/utils/verify/terminalEvidence';
 import { ActionIcon, cx, DropdownMenu, Flexbox, Icon, Slider, Spin, useTheme } from '@lobehub/ui';
+import { formatSize } from '@northcx/utils/format';
+import { ASCIICAST_LIMITS } from '@northcx/utils/verify/asciicast';
+import { createTerminalSanitizer } from '@northcx/utils/verify/terminalEvidence';
 import { Terminal } from '@xterm/xterm';
 import { Check, Pause, Play, RotateCcw } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';

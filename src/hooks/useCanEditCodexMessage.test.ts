@@ -1,5 +1,5 @@
-import type * as LobechatConst from '@lobechat/const';
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
+import type * as LobechatConst from '@northcx/const';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useCanEditCodexMessage } from './useCanEditCodexMessage';
@@ -10,7 +10,7 @@ const state = vi.hoisted(() => ({
   workspaceScoped: false,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConst>()),
   isDesktop: true,
 }));

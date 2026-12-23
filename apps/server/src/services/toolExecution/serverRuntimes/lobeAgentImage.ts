@@ -1,6 +1,6 @@
-import type { MediaFileItem } from '@lobechat/builtin-tool-lobe-agent';
-import { imageUrlToBase64 } from '@lobechat/utils';
-import { parseDataUri } from '@lobechat/utils/uriParser';
+import type { MediaFileItem } from '@northcx/builtin-tool-lobe-agent';
+import { imageUrlToBase64 } from '@northcx/utils';
+import { parseDataUri } from '@northcx/utils/uriParser';
 import mime from 'mime';
 
 const SHARP_FORMAT_BY_MIME_TYPE = {

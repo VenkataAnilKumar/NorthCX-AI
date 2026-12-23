@@ -1,6 +1,6 @@
-import { KeyEnum } from '@lobechat/const/hotkeys';
-import { oppositeFollowUpBehavior } from '@lobechat/types';
 import { combineKeys, Flexbox, Hotkey } from '@lobehub/ui';
+import { KeyEnum } from '@northcx/const/hotkeys';
+import { oppositeFollowUpBehavior } from '@northcx/types';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 

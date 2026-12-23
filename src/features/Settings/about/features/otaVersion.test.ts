@@ -1,4 +1,4 @@
-import type { CoreUpdateStatus } from '@lobechat/electron-client-ipc';
+import type { CoreUpdateStatus } from '@northcx/electron-client-ipc';
 import { describe, expect, it } from 'vitest';
 
 import { formatOtaVersionLabel, getDisplayedOtaVersion } from './otaVersion';

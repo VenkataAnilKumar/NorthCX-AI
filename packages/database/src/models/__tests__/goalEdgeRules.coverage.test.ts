@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { GoalEdgeKind, GoalGraphSnapshot } from '@lobechat/types';
+import type { GoalEdgeKind, GoalGraphSnapshot } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { assertContainerEdge } from '../goalEdgeRules';

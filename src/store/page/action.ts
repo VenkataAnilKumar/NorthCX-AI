@@ -1,5 +1,5 @@
-import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
-import type { DocumentItem } from '@lobechat/database/schemas';
+import { CUSTOM_DOCUMENT_FILE_TYPE } from '@northcx/const';
+import type { DocumentItem } from '@northcx/database/schemas';
 
 import { docsPagePath, RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
 import { type ReplicaSyncResult } from '@/libs/replica';

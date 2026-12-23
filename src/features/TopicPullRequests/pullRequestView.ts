@@ -5,7 +5,7 @@ import type {
   TopicPullRequestAutoFix,
   TopicPullRequestItem,
   TopicPullRequestLinkSource,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { PullRequestState } from '@/features/AgentSidebar/Topic/List/Item/metaCardData';
 

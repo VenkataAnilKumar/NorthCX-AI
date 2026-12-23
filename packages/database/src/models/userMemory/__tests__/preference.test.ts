@@ -1,4 +1,4 @@
-import type { UserMemoryPreferenceInsert } from '@lobechat/types';
+import type { UserMemoryPreferenceInsert } from '@northcx/types';
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
 

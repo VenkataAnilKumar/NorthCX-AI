@@ -1,4 +1,4 @@
-import { EMPTY_SEARCH_RESULTS_PROMPT } from '@lobechat/prompts';
+import { EMPTY_SEARCH_RESULTS_PROMPT } from '@northcx/prompts';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

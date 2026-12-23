@@ -1,4 +1,4 @@
-import type { DeviceClient } from '@lobechat/types';
+import type { DeviceClient } from '@northcx/types';
 
 import { RedisKeys } from '@/server/modules/Redis';
 

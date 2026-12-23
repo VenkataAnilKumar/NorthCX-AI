@@ -5,13 +5,13 @@ import {
   ACCEPTANCE_REVIEW_TOKEN_TTL_SECONDS,
   acceptanceReviewFromResource,
   siteReviewFromResource,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   DEVICE_EXEC_JWT_PURPOSE,
   MANAGED_DEVICE_JWT_PURPOSE,
   TUNNEL_ACCESS_JWT_PURPOSE,
   WORKSPACE_DEVICE_CONNECT_JWT_PURPOSE,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import type { JSONWebKeySet, JWK, JWK_RSA_Public } from 'jose';
@@ -33,7 +33,7 @@ import {
 
 const log = debug('oidc-jwt');
 
-/** See `@lobechat/types` `deviceGatewayToken`: these tokens are not logins. */
+/** See `@northcx/types` `deviceGatewayToken`: these tokens are not logins. */
 const DEVICE_GATEWAY_ONLY_PURPOSES = new Set<unknown>([
   DEVICE_EXEC_JWT_PURPOSE,
   MANAGED_DEVICE_JWT_PURPOSE,

@@ -32,7 +32,7 @@ vi.mock('@/server/services/gateway', () => ({
 vi.mock('@/server/services/bot/BotMessageRouter', () => ({
   getBotMessageRouter: () => ({ invalidateBot: async () => {} }),
 }));
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   isSSRFBlockedError: () => false,
   ssrfSafeFetch: holder.fetch,
 }));
@@ -40,7 +40,7 @@ vi.mock('@lobechat/ssrf-safe-fetch', () => ({
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { agentBotProviders, agents, apiKeys, users, workspaceMembers, workspaces } =
   await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { verifyInboundSignature } =
   await import('@/server/services/bot/platforms/webhook/signature');
 const { errorInitFromException, renderApiError } = await import('../common/errors');

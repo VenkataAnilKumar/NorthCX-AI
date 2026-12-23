@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { MergeStrategyEnum } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { MergeStrategyEnum } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolExecutionContext } from '../../types';

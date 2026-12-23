@@ -2,7 +2,7 @@ import {
   chatTopicCreateMetadataSchema,
   type HeteroSessionImportPayload,
   heteroSessionImportPayloadSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 import { z } from 'zod';

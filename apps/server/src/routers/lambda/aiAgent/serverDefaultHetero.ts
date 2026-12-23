@@ -1,5 +1,5 @@
-import { getServerDefaultHeterogeneousAgentConfig } from '@lobechat/heterogeneous-agents';
-import { isServerDefaultHeterogeneousRelayInvocation, RequestTrigger } from '@lobechat/types';
+import { getServerDefaultHeterogeneousAgentConfig } from '@northcx/heterogeneous-agents';
+import { isServerDefaultHeterogeneousRelayInvocation, RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, eq, isNull } from 'drizzle-orm';

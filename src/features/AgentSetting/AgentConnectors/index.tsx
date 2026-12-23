@@ -1,6 +1,6 @@
-import { isOptInMcpConnector } from '@lobechat/const';
-import { getConnectorMode, upsertConnectorEnabled } from '@lobechat/types';
 import { Switch } from '@lobehub/ui';
+import { isOptInMcpConnector } from '@northcx/const';
+import { getConnectorMode, upsertConnectorEnabled } from '@northcx/types';
 import { LinkIcon } from 'lucide-react';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';

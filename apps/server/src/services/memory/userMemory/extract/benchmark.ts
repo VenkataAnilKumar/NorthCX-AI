@@ -3,15 +3,15 @@ import type {
   MemoryExtractionAgent,
   MemoryExtractionJob,
   MemoryExtractionResult,
-} from '@lobechat/memory-user-memory';
+} from '@northcx/memory-user-memory';
 import {
   BenchmarkLocomoContextProvider,
   MemoryExtractionService,
-} from '@lobechat/memory-user-memory';
-import type { GenerateObjectPayload } from '@lobechat/model-runtime';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { tracer } from '@lobechat/observability-otel/modules/memory-user-memory';
-import type { MemoryExtractionAgentCallTrace, UserServiceModelConfig } from '@lobechat/types';
+} from '@northcx/memory-user-memory';
+import type { GenerateObjectPayload } from '@northcx/model-runtime';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { tracer } from '@northcx/observability-otel/modules/memory-user-memory';
+import type { MemoryExtractionAgentCallTrace, UserServiceModelConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

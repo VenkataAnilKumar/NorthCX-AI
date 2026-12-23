@@ -1,4 +1,4 @@
-import type { AgentArtworkComposition, AgentArtworkPromptInput } from '@lobechat/prompts';
+import type { AgentArtworkComposition, AgentArtworkPromptInput } from '@northcx/prompts';
 
 interface GenerateCharacterArtworkInput extends AgentArtworkPromptInput {
   finalize?: (url: string) => Promise<string>;

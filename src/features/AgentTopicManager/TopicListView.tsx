@@ -1,7 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { GroupedTopic } from '@lobechat/types';
 import {
   ActionIcon,
   Checkbox,
@@ -13,6 +11,8 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
+import type { GroupedTopic } from '@northcx/types';
 import { FolderIcon, MoreHorizontal, Pin } from 'lucide-react';
 import { Fragment, memo, type MouseEvent, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

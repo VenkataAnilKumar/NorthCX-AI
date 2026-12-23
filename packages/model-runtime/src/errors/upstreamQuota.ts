@@ -1,5 +1,5 @@
-import { AgentRuntimeErrorType, type ChatMessageError } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import { AgentRuntimeErrorType, type ChatMessageError } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 const QUOTA_CODES = new Set(['insufficient_quota', 'insufficient_user_quota']);
 

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setImmediate } from 'node:timers/promises';
 
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TempFileManager } from '@/server/utils/tempFileManager';

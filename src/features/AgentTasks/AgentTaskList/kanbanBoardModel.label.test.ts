@@ -1,4 +1,4 @@
-import type { TaskLabelWithUsage } from '@lobechat/types';
+import type { TaskLabelWithUsage } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { useTaskStore } from '@/store/task';

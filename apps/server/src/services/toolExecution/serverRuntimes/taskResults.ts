@@ -1,4 +1,4 @@
-import { taskResultState } from '@lobechat/builtin-tool-task';
+import { taskResultState } from '@northcx/builtin-tool-task';
 
 export const taskResult = (
   task: { id: string; identifier: string },

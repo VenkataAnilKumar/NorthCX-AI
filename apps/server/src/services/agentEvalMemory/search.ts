@@ -1,11 +1,11 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   AgentEvalMemoryItem,
   EvalMemoryReference,
   SearchMemoryParams,
   SearchMemoryResult,
-} from '@lobechat/types';
-import { LayersEnum } from '@lobechat/types';
+} from '@northcx/types';
+import { LayersEnum } from '@northcx/types';
 import debug from 'debug';
 import type { SQL } from 'drizzle-orm';
 import { and, cosineDistance, desc, eq, gte, inArray, lte, sql } from 'drizzle-orm';

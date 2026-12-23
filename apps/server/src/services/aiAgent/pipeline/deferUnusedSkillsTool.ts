@@ -2,15 +2,15 @@ import {
   isSkillsIdentifier,
   LegacySkillsIdentifier,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
-import { PLUGIN_SCHEMA_SEPARATOR } from '@lobechat/const';
-import type { LobeToolManifest, OperationSkillSet } from '@lobechat/context-engine';
+} from '@northcx/builtin-tool-skills';
+import { PLUGIN_SCHEMA_SEPARATOR } from '@northcx/const';
+import type { LobeToolManifest, OperationSkillSet } from '@northcx/context-engine';
 import {
   applySkillsToolDeferral,
   canDeferSkillsTool,
   planSkillsToolDeferral,
-} from '@lobechat/mecha';
-import type { LobeAgentChatConfig, UIChatMessage } from '@lobechat/types';
+} from '@northcx/mecha';
+import type { LobeAgentChatConfig, UIChatMessage } from '@northcx/types';
 
 import { applyShareGateToActivator } from '../shareGate/toolSet';
 import { dropToolFromSet } from '../shareGate/toolSetMutation';

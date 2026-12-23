@@ -1,4 +1,4 @@
-import type { HeteroBackgroundTask } from '@lobechat/heterogeneous-agents';
+import type { HeteroBackgroundTask } from '@northcx/heterogeneous-agents';
 
 import type { MessageQueryContext } from '@/services/message';
 import type { ChatStore } from '@/store/chat/store';

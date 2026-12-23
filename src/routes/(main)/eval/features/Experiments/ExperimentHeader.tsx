@@ -1,6 +1,5 @@
 'use client';
 
-import type { AgentEvalExperimentDetail } from '@lobechat/types';
 import {
   Button,
   confirmModal,
@@ -12,6 +11,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { AgentEvalExperimentDetail } from '@northcx/types';
 import { Ellipsis, Pencil, Trash2 } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

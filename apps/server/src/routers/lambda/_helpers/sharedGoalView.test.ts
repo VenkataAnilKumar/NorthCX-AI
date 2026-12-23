@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 import { describe, expect, it } from 'vitest';
 
 import { buildSharedGoalView, type SharedGoalAcceptanceInput } from './sharedGoalView';

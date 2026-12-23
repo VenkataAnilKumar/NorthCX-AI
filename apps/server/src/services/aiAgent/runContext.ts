@@ -1,5 +1,5 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { RuntimeAdditionalContextFragment } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { RuntimeAdditionalContextFragment } from '@northcx/types';
 
 import { redisService } from '@/server/services/redis';
 

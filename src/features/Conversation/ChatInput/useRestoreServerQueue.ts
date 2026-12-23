@@ -1,4 +1,4 @@
-import type { ConversationContext } from '@lobechat/types';
+import type { ConversationContext } from '@northcx/types';
 import { useEffect, useRef } from 'react';
 
 import { useChatStore } from '@/store/chat';

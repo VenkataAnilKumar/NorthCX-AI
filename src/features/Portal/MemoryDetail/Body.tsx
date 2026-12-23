@@ -1,7 +1,7 @@
 'use client';
 
-import { LayersEnum } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { LayersEnum } from '@northcx/types';
 import { memo } from 'react';
 
 import ActivityDetail from '@/routes/(main)/memory/activities/features/ActivityDetail';

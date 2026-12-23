@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import type { AgentState } from '@lobechat/agent-runtime';
+import type { AgentState } from '@northcx/agent-runtime';
 
 import type { RunAgentFiles } from '@/server/services/toolExecution/types';
 

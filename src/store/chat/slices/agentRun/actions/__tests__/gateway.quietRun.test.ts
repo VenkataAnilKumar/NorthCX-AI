@@ -1,5 +1,5 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { AGENT_SHARE_VISITOR_TOPIC_LIST_LIMIT } from '@lobechat/const';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { AGENT_SHARE_VISITOR_TOPIC_LIST_LIMIT } from '@northcx/const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ConstVersion from '@/const/version';

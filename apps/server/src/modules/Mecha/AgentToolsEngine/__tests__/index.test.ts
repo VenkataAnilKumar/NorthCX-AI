@@ -1,19 +1,19 @@
 // @vitest-environment node
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { GroupAgentBuilderManifest } from '@lobechat/builtin-tool-group-agent-builder';
-import { GroupManagementManifest } from '@lobechat/builtin-tool-group-management';
-import { ImageGenerationManifest } from '@lobechat/builtin-tool-image-generation';
-import { KnowledgeBaseManifest } from '@lobechat/builtin-tool-knowledge-base';
-import { LobeAgentApiName, LobeAgentManifest } from '@lobechat/builtin-tool-lobe-agent';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { SkillsApiName, SkillsManifest } from '@lobechat/builtin-tool-skills';
-import { VideoGenerationManifest } from '@lobechat/builtin-tool-video-generation';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { builtinTools } from '@lobechat/builtin-tools';
-import { ToolsEngine } from '@lobechat/context-engine';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
+import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
+import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
+import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
+import { LobeAgentApiName, LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { SkillsApiName, SkillsManifest } from '@northcx/builtin-tool-skills';
+import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { builtinTools } from '@northcx/builtin-tools';
+import { ToolsEngine } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import { createServerAgentToolsEngine, createServerToolsEngine } from '../index';

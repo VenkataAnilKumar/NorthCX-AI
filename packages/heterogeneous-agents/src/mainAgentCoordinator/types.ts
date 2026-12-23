@@ -1,5 +1,5 @@
-import type { AgentInterventionRequestData } from '@lobechat/agent-gateway-client';
-import type { ToolIntervention } from '@lobechat/types';
+import type { AgentInterventionRequestData } from '@northcx/agent-gateway-client';
+import type { ToolIntervention } from '@northcx/types';
 
 import type { PersistToolBatchEntry, SubagentRunsState } from '../subagentCoordinator';
 import { createSubagentRunsState } from '../subagentCoordinator';

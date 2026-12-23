@@ -1,8 +1,8 @@
 import {
   UNDERSTANDING_ANALYSIS_JSON_SCHEMA,
   UNDERSTANDING_DETAILED_PERSONA_JSON_SCHEMA,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

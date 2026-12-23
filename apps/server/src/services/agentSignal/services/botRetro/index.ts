@@ -1,12 +1,12 @@
-import { PolicyLoad } from '@lobechat/agent-templates';
-import { DEFAULT_SYSTEM_AGENT_ITEM, TRACING_SCENARIOS } from '@lobechat/const';
+import { PolicyLoad } from '@northcx/agent-templates';
+import { DEFAULT_SYSTEM_AGENT_ITEM, TRACING_SCENARIOS } from '@northcx/const';
 import {
   BOT_RETRO_JSON_SCHEMA,
   BOT_RETRO_PROMPT_VERSION,
   type BotRetroVentInput,
   chainBotRetro,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 

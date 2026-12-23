@@ -1,6 +1,6 @@
-import { VerifyToolIdentifier } from '@lobechat/builtin-tool-verify';
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_INBOX_AVATAR, DEFAULT_MODEL } from '@lobechat/const';
+import { VerifyToolIdentifier } from '@northcx/builtin-tool-verify';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { DEFAULT_INBOX_AVATAR, DEFAULT_MODEL } from '@northcx/const';
 
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';

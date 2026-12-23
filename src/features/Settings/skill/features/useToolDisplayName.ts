@@ -1,5 +1,5 @@
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@lobechat/const';
-import type { ConnectorVisibility } from '@lobechat/types';
+import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import type { ConnectorVisibility } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { useToolStore } from '@/store/tool';

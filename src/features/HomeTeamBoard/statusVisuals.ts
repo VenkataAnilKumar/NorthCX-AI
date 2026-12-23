@@ -1,5 +1,5 @@
-import type { AgentRunBoardRunStatus } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { AgentRunBoardRunStatus } from '@northcx/types';
 
 import { type ExecutionStatusVisual, TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
 

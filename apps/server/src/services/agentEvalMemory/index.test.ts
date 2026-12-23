@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { EvalMemoryFixture } from '@lobechat/types';
+import type { EvalMemoryFixture } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

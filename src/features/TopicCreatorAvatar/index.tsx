@@ -1,7 +1,7 @@
 'use client';
 
-import type { BotSenderMetadata } from '@lobechat/types';
 import { cssVar, Tooltip } from '@lobehub/ui';
+import type { BotSenderMetadata } from '@northcx/types';
 import { memo, type ReactNode } from 'react';
 
 import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';

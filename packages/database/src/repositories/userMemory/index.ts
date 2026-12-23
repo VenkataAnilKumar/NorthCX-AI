@@ -3,7 +3,7 @@ import type {
   UserMemoryContextWithoutVectors,
   UserMemoryIdentityWithoutVectors,
   UserMemoryPreferenceWithoutVectors,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export { UserMemoryTopicRepository } from './UserMemoryTopicRepository';
 

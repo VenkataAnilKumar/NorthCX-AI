@@ -1,4 +1,4 @@
-import type { WorkingDirEntry, WorkspaceInitResult } from '@lobechat/types';
+import type { WorkingDirEntry, WorkspaceInitResult } from '@northcx/types';
 
 /** Reuse a cached workspace-init scan for this long before re-scanning the device. */
 export const WORKSPACE_INIT_TTL_MS = 60 * 60 * 1000;

@@ -5,9 +5,9 @@ import {
   DEFAULT_VERIFY_PLAN_MODEL,
   DEFAULT_VERIFY_PLAN_PROVIDER,
   DEFAULT_VERIFY_PROVIDER,
-} from '@lobechat/business-const';
-import type { SystemAgentItem, UserSystemAgentConfig } from '@lobechat/types';
-import { EXTERNAL_AGENT_TYPES, LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/types';
+} from '@northcx/business-const';
+import type { SystemAgentItem, UserSystemAgentConfig } from '@northcx/types';
+import { EXTERNAL_AGENT_TYPES, LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { UserModel } from '@/database/models/user';
@@ -49,7 +49,7 @@ export const isHeterogeneousVerifyProvider = (provider?: string | null): boolean
  * verifier each run happened to use.
  *
  * The pinned model MUST have `vision: true` in model-bank; a test guards this.
- * The values live in `@lobechat/business-const` so the cloud build can override
+ * The values live in `@northcx/business-const` so the cloud build can override
  * them without touching this service.
  */
 export const REVIEW_PREDICT_MODEL_CONFIG: VerifyModelConfig = {
@@ -65,7 +65,7 @@ export const REVIEW_PREDICT_MODEL_CONFIG: VerifyModelConfig = {
  * parsable structured output. A failed split is silent — the plan falls back
  * to one holistic "Task delivery acceptance" row — so the split runs on one
  * pinned model instead of whatever the user's verifier happens to use. The
- * values live in `@lobechat/business-const` so the cloud build can override them.
+ * values live in `@northcx/business-const` so the cloud build can override them.
  */
 export const VERIFY_PLAN_MODEL_CONFIG: VerifyModelConfig = {
   model: DEFAULT_VERIFY_PLAN_MODEL,
@@ -88,7 +88,7 @@ const isUsableVerifyModelConfig = (
  * where verdict submission breaks down — deepseek-v4-pro errored every r6
  * check in production this way). Pinned here so every build judges on the
  * same model regardless of which parent happened to spawn the run; the value
- * lives in `@lobechat/business-const` so the cloud build can override it
+ * lives in `@northcx/business-const` so the cloud build can override it
  * without touching this service. A model-bank test guards the vision ability.
  */
 export const VERIFY_FALLBACK_MODEL_CONFIG: VerifyModelConfig = {

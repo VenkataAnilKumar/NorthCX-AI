@@ -1,4 +1,4 @@
-import type { CanvasRuntimeBundle } from '@lobechat/canvas/runtime';
+import type { CanvasRuntimeBundle } from '@northcx/canvas/runtime';
 import { describe, expect, it } from 'vitest';
 
 import { CanvasRuntimeManager } from './CanvasRuntimeManager';

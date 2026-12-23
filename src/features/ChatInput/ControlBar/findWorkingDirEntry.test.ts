@@ -1,4 +1,4 @@
-import type { WorkingDirEntry } from '@lobechat/types';
+import type { WorkingDirEntry } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { findWorkingDirEntry } from './findWorkingDirEntry';

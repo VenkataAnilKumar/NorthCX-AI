@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { __resetOperationStatesForTesting } from '.';

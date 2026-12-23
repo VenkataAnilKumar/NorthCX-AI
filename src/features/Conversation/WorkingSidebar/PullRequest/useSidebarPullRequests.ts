@@ -1,4 +1,4 @@
-import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
+import type { DeviceGitLinkedPullRequest } from '@northcx/types';
 import { useCallback, useMemo, useState } from 'react';
 
 import { linkManualPullRequest } from '@/features/TopicPullRequests/linkManualPullRequest';

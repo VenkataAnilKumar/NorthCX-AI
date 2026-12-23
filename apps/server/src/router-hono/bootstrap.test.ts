@@ -19,11 +19,11 @@ vi.mock('@/server/services/gateway', () => ({
     ensureRunning = mocks.ensureRunning;
   },
 }));
-vi.mock('@lobechat/database', () => ({ getServerDB: async () => 'db' }));
+vi.mock('@northcx/database', () => ({ getServerDB: async () => 'db' }));
 vi.mock('@/business/server/agent-transfer/jobRunner', () => ({
   resumePendingAgentTransferJobs: mocks.resume,
 }));
-vi.mock('@lobechat/observability-otel/node', () => ({ register: mocks.register }));
+vi.mock('@northcx/observability-otel/node', () => ({ register: mocks.register }));
 vi.mock('../utils/fetchDataCache', () => ({ installFetchDataCache: mocks.installFetchDataCache }));
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));

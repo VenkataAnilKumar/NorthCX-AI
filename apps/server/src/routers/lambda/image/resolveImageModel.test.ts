@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   serverDB: { transaction: vi.fn() },
 }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   ENABLE_BUSINESS_FEATURES: true,
 }));
@@ -80,13 +80,13 @@ vi.mock('@/business/server/image-generation/resolveImageModel', () => ({
   resolveBusinessImageModel: (params: unknown) => mocks.resolveBusinessImageModel(params),
 }));
 
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   resolveBusinessModelMapping: (...args: [string, string]) =>
     mocks.resolveBusinessModelMapping(...args),
 }));
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   isLobeHubModelAvailable: (...args: unknown[]) => mocks.isLobeHubModelAvailable(...args),
   loadModels: (...args: unknown[]) => mocks.loadModels(...args),
 }));

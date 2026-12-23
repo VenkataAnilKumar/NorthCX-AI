@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { isClosedByRetirement } from '@lobechat/utils/verify/acceptanceStatus';
+import { isClosedByRetirement } from '@northcx/utils/verify/acceptanceStatus';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AcceptanceService } from '../acceptanceService';

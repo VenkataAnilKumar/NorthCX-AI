@@ -8,7 +8,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type * as LobechatConstModule from '@lobechat/const';
+import type * as LobechatConstModule from '@northcx/const';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';
@@ -43,7 +43,7 @@ vi.mock('@/libs/trpc/client', () => ({
   },
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<typeof LobechatConstModule>();
   return {
     ...actual,

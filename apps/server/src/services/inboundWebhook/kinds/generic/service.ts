@@ -7,14 +7,14 @@ import type {
   InboundWebhookChannelRouteInput,
   InboundWebhookDeliverySelection,
   InboundWebhookStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   genericWebhookIdentifierFromName,
   genericWebhookIdentifierOf,
   isInboundWebhookOfKind,
   MAX_INBOUND_WEBHOOK_ROUTES,
   uniqueGenericWebhookIdentifier,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import { assertChannelDelivery } from '@/business/server/channel/runDelivery';

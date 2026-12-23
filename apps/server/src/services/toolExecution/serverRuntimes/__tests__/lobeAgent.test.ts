@@ -2,9 +2,9 @@ import {
   DEFAULT_SUB_AGENT_TIMEOUT_MS,
   LobeAgentIdentifier,
   MAX_MEDIA_URLS,
-} from '@lobechat/builtin-tool-lobe-agent';
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/builtin-tool-lobe-agent';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
+import { RequestTrigger } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolExecutionContext } from '../../types';
@@ -76,11 +76,11 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: (...args: any[]) => mockInitModelRuntimeFromDB(...args),
 }));
 
-vi.mock('@lobechat/model-runtime', () => ({
+vi.mock('@northcx/model-runtime', () => ({
   consumeStreamUntilDone: (...args: any[]) => mockConsumeStreamUntilDone(...args),
 }));
 
-vi.mock('@lobechat/utils', async (importOriginal) => ({
+vi.mock('@northcx/utils', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   imageUrlToBase64: (...args: unknown[]) => mockImageUrlToBase64(...args),
 }));

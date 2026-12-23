@@ -2,7 +2,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import { describe, expect, it } from 'vitest';
 
 import { listDshAcpModels, spawnDshAcpSession } from './session';

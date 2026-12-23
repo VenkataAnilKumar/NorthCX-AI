@@ -1,4 +1,4 @@
-import { GatewayMuxClient } from '@lobechat/agent-gateway-client';
+import { GatewayMuxClient } from '@northcx/agent-gateway-client';
 
 import { getLlmRelayClientId } from '@/services/llmRelay/clientId';
 import { shareChatService } from '@/services/shareChat';
@@ -41,9 +41,7 @@ const buildGetToken =
       ? await shareChatService.issueGatewayUserToken(agentShareId)
       : await // Lazy: the agent service pulls the model-bank catalog and the relay
         // through this module, which every realtime-aware page imports.
-        (
-          await import('@/services/aiAgent')
-        ).aiAgentService.issueGatewayUserToken();
+        (await import('@/services/aiAgent')).aiAgentService.issueGatewayUserToken();
     return token;
   };
 

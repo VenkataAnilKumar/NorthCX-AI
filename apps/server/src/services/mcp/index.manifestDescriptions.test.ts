@@ -1,6 +1,6 @@
-import type * as LobeConst from '@lobechat/const';
-import { pluginPrompts } from '@lobechat/prompts';
-import type { ToolManifest } from '@lobechat/types';
+import type * as LobeConst from '@northcx/const';
+import { pluginPrompts } from '@northcx/prompts';
+import type { ToolManifest } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MCPClient } from '@/libs/mcp';
@@ -8,7 +8,7 @@ import { MCPClient } from '@/libs/mcp';
 import { MCPService } from './index';
 
 vi.mock('@/libs/mcp');
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobeConst>()),
   isDesktop: true,
 }));

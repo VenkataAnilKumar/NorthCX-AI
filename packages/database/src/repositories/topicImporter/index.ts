@@ -1,4 +1,4 @@
-import type { ExportedTopic, ImportedMessage } from '@lobechat/types';
+import type { ExportedTopic, ImportedMessage } from '@northcx/types';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';
 

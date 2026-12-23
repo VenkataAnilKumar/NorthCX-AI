@@ -1,5 +1,5 @@
-import { buildConnectorManifest } from '@lobechat/mecha';
-import { connectorToolIdentifier, type ToolManifest } from '@lobechat/types';
+import { buildConnectorManifest } from '@northcx/mecha';
+import { connectorToolIdentifier, type ToolManifest } from '@northcx/types';
 
 import { getServerConfigStoreState, serverConfigSelectors } from '@/store/serverConfig';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
@@ -9,7 +9,7 @@ import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
  * (client-orchestrated) chat path. The manifest carries no `mcpParams`/auth —
  * the client has no token; connector tool calls are executed server-side via
  * `connector.callTool`, which decrypts the stored credentials. The permission
- * mapping is the shared rule in `@lobechat/mecha`.
+ * mapping is the shared rule in `@northcx/mecha`.
  *
  * Each row is its own tool set under its tool prefix (the server's
  * `toolIdentifier`, else `connectorToolIdentifier`): a private row beside the

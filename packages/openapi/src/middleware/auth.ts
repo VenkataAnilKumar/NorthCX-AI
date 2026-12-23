@@ -1,4 +1,4 @@
-import { resolveAgentInboxAgentId } from '@lobechat/const/apiKeyScope';
+import { resolveAgentInboxAgentId } from '@northcx/const/apiKeyScope';
 import debug from 'debug';
 import type { Context, Next } from 'hono';
 import { HTTPException } from 'hono/http-exception';

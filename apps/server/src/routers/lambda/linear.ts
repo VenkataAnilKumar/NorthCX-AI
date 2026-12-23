@@ -1,5 +1,5 @@
-import type { LinearSyncJobMetadata } from '@lobechat/types';
-import { isLinearNoProject, LINEAR_ISSUE_STATE_TYPES } from '@lobechat/types';
+import type { LinearSyncJobMetadata } from '@northcx/types';
+import { isLinearNoProject, LINEAR_ISSUE_STATE_TYPES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

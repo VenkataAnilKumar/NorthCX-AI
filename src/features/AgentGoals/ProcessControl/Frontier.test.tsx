@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { GoalGraphNode, GoalGraphSnapshot, GoalItem } from '@lobechat/types';
+import type { GoalGraphNode, GoalGraphSnapshot, GoalItem } from '@northcx/types';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

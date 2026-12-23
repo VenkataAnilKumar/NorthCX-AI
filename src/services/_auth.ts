@@ -1,4 +1,4 @@
-import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@lobechat/const';
+import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@northcx/const';
 import {
   type AWSBedrockKeyVault,
   type AzureOpenAIKeyVault,
@@ -6,8 +6,8 @@ import {
   type ComfyUIKeyVault,
   type OpenAICompatibleKeyVault,
   type VertexAIKeyVault,
-} from '@lobechat/types';
-import { clientApiKeyManager } from '@lobechat/utils/client/apiKeyManager';
+} from '@northcx/types';
+import { clientApiKeyManager } from '@northcx/utils/client/apiKeyManager';
 import { ModelProvider } from 'model-bank/modelProvider';
 
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';

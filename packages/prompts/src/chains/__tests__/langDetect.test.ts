@@ -1,4 +1,4 @@
-import type { ChatStreamPayload } from '@lobechat/types';
+import type { ChatStreamPayload } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { chainLangDetect } from '../langDetect';

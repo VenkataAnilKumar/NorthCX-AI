@@ -1,5 +1,5 @@
-import type { BuiltinToolResult } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+import type { BuiltinToolResult } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { AuvApiName, AuvIdentifier, type AuvRunCommandParams } from '../../types';
 

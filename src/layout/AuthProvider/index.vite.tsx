@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { type PropsWithChildren } from 'react';
 
 import BetterAuth from './BetterAuth';

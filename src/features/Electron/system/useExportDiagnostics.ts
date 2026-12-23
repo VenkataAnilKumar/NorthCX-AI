@@ -1,5 +1,5 @@
-import type { DiagnosticsBundleResult } from '@lobechat/electron-client-ipc';
 import { toast } from '@lobehub/ui';
+import type { DiagnosticsBundleResult } from '@northcx/electron-client-ipc';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

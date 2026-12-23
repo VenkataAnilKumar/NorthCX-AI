@@ -1,7 +1,7 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Alert, createStaticStyles, Descriptions, Flexbox, Text } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { memo } from 'react';
 
 import FileIcon from '@/components/FileIcon';

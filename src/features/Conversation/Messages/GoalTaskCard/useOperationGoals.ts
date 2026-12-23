@@ -1,8 +1,8 @@
 import {
   deriveOperationGoals,
   type OperationGoal,
-} from '@lobechat/builtin-tools/operationArtifacts';
-import type { AssistantContentBlock } from '@lobechat/types';
+} from '@northcx/builtin-tools/operationArtifacts';
+import type { AssistantContentBlock } from '@northcx/types';
 import { useMemo } from 'react';
 
 /**

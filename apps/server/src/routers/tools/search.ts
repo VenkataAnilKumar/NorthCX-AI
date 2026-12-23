@@ -1,4 +1,4 @@
-import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
+import { hasApiKeyScope, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

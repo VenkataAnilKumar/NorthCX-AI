@@ -1,17 +1,17 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { type HeteroAttachedFileRef } from '@lobechat/heterogeneous-agents';
+import { toast } from '@lobehub/ui';
+import { LOADING_FLAT } from '@northcx/const';
+import { type HeteroAttachedFileRef } from '@northcx/heterogeneous-agents';
 import type {
   ChatImageItem,
   ChatTopic,
   ConversationContext,
   HeterogeneousProviderConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   applicableAgentDeviceOverride,
   applyTopicModelToHeterogeneousProvider,
   resolveAgentAgencyConfig,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import { t } from 'i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

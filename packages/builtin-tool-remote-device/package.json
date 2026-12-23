@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-remote-device",
+  "name": "@northcx/builtin-tool-remote-device",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,10 +9,10 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/prompts": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

@@ -1,4 +1,4 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { describe, expect, it } from 'vitest';
 
 import { createShareT } from '../../src/shell/createShareI18n';

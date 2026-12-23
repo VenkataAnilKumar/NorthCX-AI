@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-agent-management",
+  "name": "@northcx/builtin-tool-agent-management",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -12,15 +12,15 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@lobechat/agent-manager-runtime": "workspace:*",
-    "@lobechat/builtin-tool-agent-builder": "workspace:*",
-    "@lobechat/business-const": "workspace:*",
-    "@lobechat/const": "workspace:*",
-    "@lobechat/heterogeneous-agents": "workspace:*",
+    "@northcx/agent-manager-runtime": "workspace:*",
+    "@northcx/builtin-tool-agent-builder": "workspace:*",
+    "@northcx/business-const": "workspace:*",
+    "@northcx/const": "workspace:*",
+    "@northcx/heterogeneous-agents": "workspace:*",
     "lucide-react": "^1.22.0",
     "react-router": "^8.1.0"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

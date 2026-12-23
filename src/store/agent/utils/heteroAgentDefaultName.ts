@@ -1,4 +1,4 @@
-import { connectedAgentDefaultName } from '@lobechat/heterogeneous-agents/connectAgent';
+import { connectedAgentDefaultName } from '@northcx/heterogeneous-agents/connectAgent';
 
 import { getUserStoreState } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';

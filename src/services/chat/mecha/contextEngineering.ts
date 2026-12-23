@@ -1,7 +1,7 @@
-import { LobeHubIdentifier } from '@lobechat/builtin-skills/manifests';
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { AgentBuilderIdentifier } from '@lobechat/builtin-tool-agent-builder';
-import { isDesktop } from '@lobechat/const';
+import { LobeHubIdentifier } from '@northcx/builtin-skills/manifests';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
+import { isDesktop } from '@northcx/const';
 import type {
   AgentGroupConfig,
   LobeToolManifest,
@@ -10,10 +10,10 @@ import type {
   PipelineContextMetadata,
   ToolDiscoveryConfig,
   UserMemoryData,
-} from '@lobechat/context-engine';
-import { mentionsTopic } from '@lobechat/context-engine';
-import { type ContextSnapshot, gatherContextFacts, runContextEngineering } from '@lobechat/mecha';
-import { historySummaryPrompt } from '@lobechat/prompts';
+} from '@northcx/context-engine';
+import { mentionsTopic } from '@northcx/context-engine';
+import { type ContextSnapshot, gatherContextFacts, runContextEngineering } from '@northcx/mecha';
+import { historySummaryPrompt } from '@northcx/prompts';
 import {
   agentIdentityLabel,
   type ContextReplayInput,
@@ -23,7 +23,7 @@ import {
   type RuntimeInitialContext,
   type RuntimeStepContext,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
@@ -372,7 +372,7 @@ export const contextEngineeringDetailed = async ({
   const userTimezone = userGeneralSettingsSelectors.currentTimezone(useUserStore.getState());
 
   // Everything gathered above is host-specific; shaping it into engine
-  // parameters is shared with the server through `@lobechat/mecha`.
+  // parameters is shared with the server through `@northcx/mecha`.
   const snapshot: ContextSnapshot = {
     agent: {
       documents: facts.agentDocuments,

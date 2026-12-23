@@ -1,4 +1,4 @@
-import type { EvalRunMetrics } from '@lobechat/types';
+import type { EvalRunMetrics } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { attemptRates } from './attemptRates';

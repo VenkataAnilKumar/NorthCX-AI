@@ -1,5 +1,5 @@
-import { isOptInMcpConnector } from '@lobechat/const';
-import { type AgentPluginEntry, getConnectorMode } from '@lobechat/types';
+import { isOptInMcpConnector } from '@northcx/const';
+import { type AgentPluginEntry, getConnectorMode } from '@northcx/types';
 
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
 

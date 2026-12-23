@@ -1,6 +1,6 @@
-import type { GoalSpend } from '@lobechat/types';
 import { Flexbox, Icon, InputNumber, Text, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GoalSpend } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { memo, type ReactNode, useMemo, useState } from 'react';

@@ -1,5 +1,5 @@
-import { DEFAULT_MODEL } from '@lobechat/business-const';
-import { getConnectorCatalog } from '@lobechat/const';
+import { DEFAULT_MODEL } from '@northcx/business-const';
+import { getConnectorCatalog } from '@northcx/const';
 import { describe, expect, it, vi } from 'vitest';
 
 import { gatherContextFacts } from './gatherContextFacts';

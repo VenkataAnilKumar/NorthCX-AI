@@ -1,4 +1,4 @@
-import { serverDB } from '@lobechat/database';
+import { serverDB } from '@northcx/database';
 import debug from 'debug';
 
 import { auth } from '@/auth';

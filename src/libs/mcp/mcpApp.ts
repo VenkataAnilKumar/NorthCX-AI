@@ -10,7 +10,7 @@ import {
   getMcpToolVisibility,
   isMcpToolVisibleTo,
   resolveMcpUiToolMeta,
-} from '@lobechat/const/mcpApp';
+} from '@northcx/const/mcpApp';
 
 /** Capability key a client advertises to tell servers it can render MCP Apps. */
 export const MCP_APPS_EXTENSION_ID = 'io.modelcontextprotocol/ui';

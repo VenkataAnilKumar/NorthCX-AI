@@ -91,7 +91,7 @@ export interface QueryMessageParams {
   topicId?: string | null;
   /**
    * Select each tool row's `pluginState` already reduced, in SQL, by the keys
-   * the UI view-model projection (`@lobechat/tool-view-model`) drops: command
+   * the UI view-model projection (`@northcx/tool-view-model`) drops: command
    * output, document text, file bodies, grep matches, crawled page bodies.
    * Projecting the result gives exactly what projecting a full read gives, and
    * the model context never reads those keys. Only for readers whose UI

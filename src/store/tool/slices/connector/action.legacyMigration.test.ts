@@ -1,4 +1,4 @@
-import type { LobeToolCustomPlugin } from '@lobechat/types';
+import type { LobeToolCustomPlugin } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { lambdaClient } from '@/libs/trpc/client';

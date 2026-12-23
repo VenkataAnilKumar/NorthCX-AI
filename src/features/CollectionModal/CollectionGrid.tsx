@@ -1,6 +1,6 @@
-import type { CollectionWorkItem } from '@lobechat/types';
 import { Image, PreviewGroup, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { CollectionWorkItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 
 import { downloadPreviewImage } from '@/features/Conversation/Messages/components/downloadPreviewImage';

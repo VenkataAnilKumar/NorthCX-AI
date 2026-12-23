@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/openapi",
+  "name": "@northcx/openapi",
   "version": "1.0.0",
   "private": true,
   "main": "./src/index.ts",
@@ -12,10 +12,10 @@
   "dependencies": {
     "@hono/standard-validator": "^0.3.0",
     "@hono/zod-validator": "^0.7.6",
-    "@lobechat/heterogeneous-agents": "workspace:*",
-    "@lobechat/model-runtime": "workspace:*",
-    "@lobechat/types": "workspace:*",
     "@modelcontextprotocol/server": "~2.4.0",
+    "@northcx/heterogeneous-agents": "workspace:*",
+    "@northcx/model-runtime": "workspace:*",
+    "@northcx/types": "workspace:*",
     "@scalar/hono-api-reference": "^0.11.12",
     "debug": "^4.4.3",
     "drizzle-orm": "^0.45.2",

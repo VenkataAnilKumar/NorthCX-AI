@@ -1,10 +1,10 @@
 'use client';
 
+import { Button, Flexbox, Select, Spin, Text } from '@lobehub/ui';
 import type {
   AgentEvalDatasetPackageBindings,
   AgentEvalDatasetPackageConnectionRequirement,
-} from '@lobechat/types';
-import { Button, Flexbox, Select, Spin, Text } from '@lobehub/ui';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';

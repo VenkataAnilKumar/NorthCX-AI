@@ -1,5 +1,5 @@
-import { goalStatuses } from '@lobechat/const/goal';
-import { summarizeGoalSupervision } from '@lobechat/types';
+import { goalStatuses } from '@northcx/const/goal';
+import { summarizeGoalSupervision } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

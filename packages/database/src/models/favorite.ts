@@ -4,7 +4,7 @@ import {
   type FavoriteItem,
   type FavoriteType,
   type TaskStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
 
 import { tasks, userFavorites } from '../schemas';

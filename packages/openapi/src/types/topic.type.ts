@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata, CreateMessageRoleType } from '@lobechat/types';
+import type { ChatTopicMetadata, CreateMessageRoleType } from '@northcx/types';
 import { z } from 'zod';
 
 import { THREAD_STATUS, THREAD_TYPE, topics } from '@/database/schemas/topic';

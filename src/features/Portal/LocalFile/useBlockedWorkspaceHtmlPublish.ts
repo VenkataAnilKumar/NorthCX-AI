@@ -1,10 +1,10 @@
+import { confirmModal, toast } from '@lobehub/ui';
 import type {
   GatheredWorkspaceHtmlResource,
   WorkspaceHtmlArtifactPublisher,
   WorkspaceHtmlArtifactPublishResult,
-} from '@lobechat/html-artifact';
-import { isPathInsideWorkspace } from '@lobechat/html-artifact';
-import { confirmModal, toast } from '@lobehub/ui';
+} from '@northcx/html-artifact';
+import { isPathInsideWorkspace } from '@northcx/html-artifact';
 import debug from 'debug';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

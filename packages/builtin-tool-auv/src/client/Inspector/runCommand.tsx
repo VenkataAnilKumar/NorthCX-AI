@@ -1,7 +1,7 @@
 'use client';
 
-import { RunCommandInspector } from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspectorProps } from '@lobechat/types';
+import { RunCommandInspector } from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import {
   BookOpen,
   ClipboardCheck,

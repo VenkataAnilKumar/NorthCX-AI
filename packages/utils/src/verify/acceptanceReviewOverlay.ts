@@ -3,7 +3,7 @@ import type {
   AcceptanceCheckReviewAction,
   AcceptanceReviewAnnotation,
   VerifyCheckDecisionDetail,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AcceptanceCheckRow } from './acceptanceCheckUnion';
 

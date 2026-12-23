@@ -1,7 +1,7 @@
 'use client';
 
-import type { InboundWebhookItem } from '@lobechat/types';
 import { confirmModal, copyToClipboard, toast } from '@lobehub/ui';
+import type { InboundWebhookItem } from '@northcx/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

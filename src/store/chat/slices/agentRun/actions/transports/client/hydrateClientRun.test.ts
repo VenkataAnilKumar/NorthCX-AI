@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { ChatErrorType, type UIChatMessage } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import { ChatErrorType, type UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageService } from '@/services/message';

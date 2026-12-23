@@ -62,7 +62,7 @@ git submodules.
 │           └── ...           # featureFlags, globalConfig, modules, routers, services, utils, workflows
 ├── docs/                     # changelog, development, self-hosting, usage
 ├── locales/                  # en-US, zh-CN, ...
-├── packages/                 # ~80 @lobechat/* workspace packages — `ls` for the full set. Key ones:
+├── packages/                 # ~80 @northcx/* workspace packages — `ls` for the full set. Key ones:
 │   ├── agent-runtime/        # Agent runtime core
 │   ├── agent-signal/         # Agent Signal pipeline
 │   ├── agent-tracing/        # Tracing / snapshots

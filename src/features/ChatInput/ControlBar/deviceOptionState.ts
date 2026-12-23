@@ -1,4 +1,4 @@
-import { isManagedCloudDevice, isWakeableManagedDevice } from '@lobechat/types';
+import { isManagedCloudDevice, isWakeableManagedDevice } from '@northcx/types';
 
 export interface DeviceOptionState {
   /** Locale key (namespace `chat`) for an offline row's status. */

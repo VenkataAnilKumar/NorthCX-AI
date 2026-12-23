@@ -1,4 +1,4 @@
-import { idGenerator } from '@lobechat/database';
+import { idGenerator } from '@northcx/database';
 import type {
   EvalCaseEnvironment,
   EvalRunAgentSnapshot,
@@ -6,9 +6,9 @@ import type {
   EvalRunInputConfig,
   ImportedMessage,
   ToolIntervention,
-} from '@lobechat/types';
-import { evalCaseVersionOf, getOptedInPluginIds } from '@lobechat/types';
-import { clampToolIdentifier } from '@lobechat/utils/clampToolIdentifier';
+} from '@northcx/types';
+import { evalCaseVersionOf, getOptedInPluginIds } from '@northcx/types';
+import { clampToolIdentifier } from '@northcx/utils/clampToolIdentifier';
 import { eq, inArray, sql } from 'drizzle-orm';
 
 import { agentEvalRunTopics, messagePlugins, messages, topics } from '@/database/schemas';

@@ -1,5 +1,5 @@
-import type { CanvasStorageItem, WorkSummaryItem } from '@lobechat/types';
 import { copyToClipboard, type DropdownItem, toast } from '@lobehub/ui';
+import type { CanvasStorageItem, WorkSummaryItem } from '@northcx/types';
 import { LinkIcon, Trash2Icon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

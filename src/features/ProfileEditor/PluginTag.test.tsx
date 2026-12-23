@@ -78,7 +78,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
   }
   return merged;
 });
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   getCliConnectorById: () => undefined,
   resolveConnectorCatalogItem: () => undefined,
 }));

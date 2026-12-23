@@ -1,4 +1,4 @@
-import type { EvalCaseEnvironment } from '@lobechat/types';
+import type { EvalCaseEnvironment } from '@northcx/types';
 import { and, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 
 import {

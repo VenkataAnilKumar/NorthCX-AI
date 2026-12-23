@@ -1,8 +1,8 @@
 /**
  * Completion Agent Signal source events.
  */
-import { getLlmCallCount } from '@lobechat/agent-runtime';
-import { isRecord } from '@lobechat/utils/object';
+import { getLlmCallCount } from '@northcx/agent-runtime';
+import { isRecord } from '@northcx/utils/object';
 import debug from 'debug';
 
 import { emitAgentSignalSourceEvent } from '@/server/services/agentSignal';

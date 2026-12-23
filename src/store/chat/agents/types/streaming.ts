@@ -6,7 +6,7 @@ import {
   type ModelPerformance,
   type ModelReasoning,
   type ModelUsage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Streaming context - immutable configuration

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { AGENT_EMAIL_OUTBOUND_AUDIT } from '@lobechat/builtin-tool-agent-email';
-import { RequestTrigger } from '@lobechat/types';
+import { AGENT_EMAIL_OUTBOUND_AUDIT } from '@northcx/builtin-tool-agent-email';
+import { RequestTrigger } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { RuntimeFactoryDeps } from '../runtimeFactory';

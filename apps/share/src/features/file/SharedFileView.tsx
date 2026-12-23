@@ -1,7 +1,7 @@
 'use client';
 
-import type { SharedFileData } from '@lobechat/types';
 import { Button, Flexbox } from '@lobehub/ui';
+import type { SharedFileData } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { DownloadIcon } from 'lucide-react';
 import { memo } from 'react';

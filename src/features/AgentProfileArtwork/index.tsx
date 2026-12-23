@@ -1,6 +1,5 @@
 'use client';
 
-import type { AgentArtworkStyle } from '@lobechat/prompts';
 import {
   ActionIcon,
   Button,
@@ -16,6 +15,7 @@ import {
   toast,
   Tooltip,
 } from '@lobehub/ui';
+import type { AgentArtworkStyle } from '@northcx/prompts';
 import { Check, ImageIcon, MoreHorizontal, Trash2, UploadIcon, WandSparkles } from 'lucide-react';
 import { memo, useCallback, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

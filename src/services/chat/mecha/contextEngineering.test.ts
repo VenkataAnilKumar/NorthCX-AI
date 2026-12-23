@@ -1,5 +1,5 @@
-import { AgentBuilderIdentifier } from '@lobechat/builtin-tool-agent-builder';
-import { type UIChatMessage } from '@lobechat/types';
+import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
+import { type UIChatMessage } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as isCanUseFCModule from '@/helpers/isCanUseFC';
@@ -62,7 +62,7 @@ const runtimeFlags = vi.hoisted(() => ({
   isServerMode: false,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...(actual as any),

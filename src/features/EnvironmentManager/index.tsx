@@ -1,6 +1,5 @@
 'use client';
 
-import type { EnvironmentVisibility } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -12,6 +11,7 @@ import {
   Icon,
   Text,
 } from '@lobehub/ui';
+import type { EnvironmentVisibility } from '@northcx/types';
 import { ContainerIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

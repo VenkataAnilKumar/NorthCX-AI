@@ -1,4 +1,4 @@
-import type { AgentEvalRunListItem } from '@lobechat/types';
+import type { AgentEvalRunListItem } from '@northcx/types';
 
 import { contenderKeyOf, contenderName } from '@/features/LobeBench/benchmarkRanking';
 

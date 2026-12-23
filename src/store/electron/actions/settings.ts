@@ -1,8 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import {
-  type NetworkProxySettings,
-  type ShortcutUpdateResult,
-} from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import { type NetworkProxySettings, type ShortcutUpdateResult } from '@northcx/electron-client-ipc';
 import isEqual from 'fast-deep-equal';
 import useSWR from 'swr';
 import { type SWRResponse } from 'swr';

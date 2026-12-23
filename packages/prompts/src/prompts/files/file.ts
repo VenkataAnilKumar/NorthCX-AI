@@ -1,4 +1,4 @@
-import type { ChatFileItem } from '@lobechat/types';
+import type { ChatFileItem } from '@northcx/types';
 
 import {
   formatTextWindowAttributes,
@@ -35,7 +35,7 @@ export interface PreviewLongFileContentOptions {
   fileId: string;
   /**
    * Send a preview even when the text is under `FILE_INLINE_MAX_CHARS`: the request's attachment
-   * budget had no room left for it (see `planAttachmentPreviews` in `@lobechat/context-engine`).
+   * budget had no room left for it (see `planAttachmentPreviews` in `@northcx/context-engine`).
    */
   forcePreview?: boolean;
   /** Original character count when the stored text was cut at parse time. */

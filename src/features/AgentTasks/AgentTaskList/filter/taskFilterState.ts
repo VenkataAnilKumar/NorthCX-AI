@@ -8,7 +8,7 @@ import {
   type TaskListFilterField,
   type TaskListFilterSet,
   type TaskListFilterSetField,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Value type of one set field (priority holds numbers, the rest strings). */
 export type TaskFilterValue = number | string;

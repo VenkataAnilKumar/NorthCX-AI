@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
-import { agents, messagePlugins, messages, topics, userSettings } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { AskUserBridge } from '@lobechat/heterogeneous-agents/askUser';
+import { type LobeChatDatabase } from '@northcx/database';
+import { agents, messagePlugins, messages, topics, userSettings } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { AskUserBridge } from '@northcx/heterogeneous-agents/askUser';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

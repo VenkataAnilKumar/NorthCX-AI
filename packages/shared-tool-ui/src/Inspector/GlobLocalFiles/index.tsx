@@ -1,9 +1,9 @@
 'use client';
 
-import type { GlobFilesState } from '@lobechat/tool-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GlobFilesState } from '@northcx/tool-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Check, X } from 'lucide-react';
 import { memo } from 'react';

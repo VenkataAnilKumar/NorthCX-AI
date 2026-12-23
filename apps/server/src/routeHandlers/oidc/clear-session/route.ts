@@ -1,5 +1,5 @@
-import { serverDB } from '@lobechat/database';
-import { getUserAuth } from '@lobechat/utils/server';
+import { serverDB } from '@northcx/database';
+import { getUserAuth } from '@northcx/utils/server';
 import debug from 'debug';
 
 import type { OIDCSessionCookieContext } from '@/libs/oidc-provider/session-cleanup';

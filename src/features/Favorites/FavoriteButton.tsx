@@ -1,7 +1,7 @@
 'use client';
 
-import { HotkeyEnum } from '@lobechat/const/hotkeys';
 import { ActionIcon, type ActionIconSize, cssVar } from '@lobehub/ui';
+import { HotkeyEnum } from '@northcx/const/hotkeys';
 import { StarIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

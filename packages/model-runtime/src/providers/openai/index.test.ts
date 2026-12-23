@@ -12,7 +12,7 @@ import { LobeOpenAI, params } from './index';
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 vi.spyOn(getModelPricingModule, 'getModelPricing').mockResolvedValue(undefined);
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

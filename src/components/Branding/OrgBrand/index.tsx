@@ -1,6 +1,6 @@
-import { ORG_NAME } from '@lobechat/business-const';
 import { type LobeHubProps } from '@lobehub/ui/brand';
 import { LobeHub } from '@lobehub/ui/brand';
+import { ORG_NAME } from '@northcx/business-const';
 import { memo } from 'react';
 
 import { isCustomORG } from '@/const/version';

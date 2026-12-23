@@ -12,7 +12,7 @@ import type {
   ScmRepositorySelection,
   ScmReviewDecision,
   ScmWebhookDeliveryStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { isNotNull } from 'drizzle-orm';
 import {
   boolean,

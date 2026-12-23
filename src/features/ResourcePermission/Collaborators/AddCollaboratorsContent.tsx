@@ -1,6 +1,5 @@
 'use client';
 
-import { MAX_RESOURCE_COLLABORATORS_PER_ADD } from '@lobechat/const';
 import {
   Button,
   createStaticStyles,
@@ -16,6 +15,7 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import { MAX_RESOURCE_COLLABORATORS_PER_ADD } from '@northcx/const';
 import { useHover } from 'ahooks';
 import { CheckIcon, SearchXIcon, UsersIcon } from 'lucide-react';
 import { memo, useMemo, useRef, useState } from 'react';

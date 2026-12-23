@@ -1,5 +1,5 @@
-import type { ConversationContext, UIChatMessage } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { ConversationContext, UIChatMessage } from '@northcx/types';
 import { t } from 'i18next';
 
 import type { AgentInterventionSourceAction } from '@/services/aiAgent';

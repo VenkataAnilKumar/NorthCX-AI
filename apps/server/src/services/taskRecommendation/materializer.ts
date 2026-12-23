@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
-import { OnboardingTaskRecommendationSessionSchema } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
+import { OnboardingTaskRecommendationSessionSchema } from '@northcx/types';
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { topics } from '@/database/schemas';

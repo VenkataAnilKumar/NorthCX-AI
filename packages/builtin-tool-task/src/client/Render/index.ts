@@ -1,4 +1,4 @@
-import type { BuiltinRender } from '@lobechat/types';
+import type { BuiltinRender } from '@northcx/types';
 
 import { TaskApiName } from '../../types';
 import CreateGoalRender from './CreateGoal';

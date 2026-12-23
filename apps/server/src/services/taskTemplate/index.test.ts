@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { TaskTemplate } from '@lobechat/const';
-import { TASK_TEMPLATE_RECOMMEND_MAX_COUNT } from '@lobechat/const';
+import type { TaskTemplate } from '@northcx/const';
+import { TASK_TEMPLATE_RECOMMEND_MAX_COUNT } from '@northcx/const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createTaskTemplateRecommendationSeedKey, TaskTemplateService } from './index';

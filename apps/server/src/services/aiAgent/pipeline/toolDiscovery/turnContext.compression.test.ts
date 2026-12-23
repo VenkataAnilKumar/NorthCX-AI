@@ -2,8 +2,8 @@
 import {
   extractActivatedSkillsFromMessages,
   extractActivatedToolIdsFromMessages,
-} from '@lobechat/agent-runtime';
-import { MessageGroupType } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { MessageGroupType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, expect, it } from 'vitest';
 

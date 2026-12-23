@@ -1,4 +1,4 @@
-import type { WidgetOutput } from '@lobechat/types';
+import type { WidgetOutput } from '@northcx/types';
 
 import type { WidgetRow, WidgetRunRow, WidgetVersionRow } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/type';

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   agentOperations,
   devices,
@@ -10,9 +10,9 @@ import {
   userSettings,
   workspaceMembers,
   workspaces,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { channelRunMetadata, MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { channelRunMetadata, MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

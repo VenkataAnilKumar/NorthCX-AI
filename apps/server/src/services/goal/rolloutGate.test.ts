@@ -3,7 +3,7 @@ import type {
   GoalGraphSnapshot,
   GoalRolloutPolicy,
   GoalRolloutState,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { evaluateRolloutGate, GATE_LOG_PER_ROUND, withGateVerdict } from './rolloutGate';

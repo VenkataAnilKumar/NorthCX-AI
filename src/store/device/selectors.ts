@@ -4,7 +4,7 @@ import {
   type DeviceListItem,
   type DeviceMetricSeries,
   isManagedCloudDevice,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getChannelKind } from '@/features/DeviceManager/channelKind';
 import { resolveSoleOwnDeviceId } from '@/helpers/executionTarget';

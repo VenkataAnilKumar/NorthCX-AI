@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/prompts",
+  "name": "@northcx/prompts",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -16,11 +16,11 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@lobechat/business-const": "workspace:*",
-    "@lobechat/const": "workspace:*"
+    "@northcx/business-const": "workspace:*",
+    "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*",
+    "@northcx/types": "workspace:*",
     "tsx": "^4.22.4"
   }
 }

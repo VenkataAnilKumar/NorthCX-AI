@@ -1,4 +1,4 @@
-import { uuid } from '@lobechat/utils';
+import { uuid } from '@northcx/utils';
 import { useEffect, useMemo, useRef } from 'react';
 
 import { trackProductUsageEvent } from '@/libs/analytics/productUsageEvent';

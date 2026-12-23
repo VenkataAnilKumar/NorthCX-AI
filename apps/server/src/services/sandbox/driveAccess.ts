@@ -3,7 +3,7 @@ import {
   type SandboxDrive,
   sandboxDriveOfKey,
   type SandboxStorageClaim,
-} from '@lobechat/builtin-tool-cloud-sandbox';
+} from '@northcx/builtin-tool-cloud-sandbox';
 
 import { MarketService } from '@/server/services/market';
 

@@ -1,4 +1,4 @@
-import { acceptanceReviewResource, siteReviewResource } from '@lobechat/const';
+import { acceptanceReviewResource, siteReviewResource } from '@northcx/const';
 import { and, desc, eq, inArray, isNull, ne, notInArray, or, type SQL, sql } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
 import type { Context, MiddlewareHandler } from 'hono';

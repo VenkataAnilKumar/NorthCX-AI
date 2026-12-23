@@ -1,4 +1,4 @@
-import type { ListWorkspaceMembersParams, ToolLabelResolution } from '@lobechat/builtin-tool-task';
+import type { ListWorkspaceMembersParams, ToolLabelResolution } from '@northcx/builtin-tool-task';
 import {
   describeTaskModelChange,
   MISSING_TASK_NAME_ERROR,
@@ -11,9 +11,9 @@ import {
   toCreateTaskModelConfig,
   toTaskModelConfigPatch,
   validateListTasksParams,
-} from '@lobechat/builtin-tool-task';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { TaskAssignableMember, TaskCreatedItem } from '@lobechat/prompts';
+} from '@northcx/builtin-tool-task';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { TaskAssignableMember, TaskCreatedItem } from '@northcx/prompts';
 import {
   formatDependencyAdded,
   formatDependencyRemoved,
@@ -25,9 +25,9 @@ import {
   formatTasksCreated,
   formatWorkspaceMembers,
   priorityLabel,
-} from '@lobechat/prompts';
-import type { TaskStatus } from '@lobechat/types';
-import { invertTaskLabelChange } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { TaskStatus } from '@northcx/types';
+import { invertTaskLabelChange } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AgentModel } from '@/database/models/agent';

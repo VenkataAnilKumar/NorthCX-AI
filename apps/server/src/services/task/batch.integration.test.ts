@@ -1,12 +1,12 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { type LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
 import {
   applyTaskReposSelection,
   readTaskExecutionConfig,
   type TaskActivityLogType,
   toTaskExecutionConfigPatch,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

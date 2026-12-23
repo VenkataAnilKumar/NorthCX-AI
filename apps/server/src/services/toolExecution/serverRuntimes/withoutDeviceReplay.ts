@@ -1,4 +1,4 @@
-import { toRecord } from '@lobechat/utils/object';
+import { toRecord } from '@northcx/utils/object';
 
 /**
  * Marks a failed device tool call as never-replayable.

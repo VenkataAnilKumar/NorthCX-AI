@@ -1,5 +1,5 @@
-import { isSafeSandboxCwd } from '@lobechat/builtin-tool-cloud-sandbox';
-import { environmentDirectorySlug } from '@lobechat/utils/environmentInstance';
+import { isSafeSandboxCwd } from '@northcx/builtin-tool-cloud-sandbox';
+import { environmentDirectorySlug } from '@northcx/utils/environmentInstance';
 import { describe, expect, it } from 'vitest';
 
 describe('environmentDirectorySlug', () => {

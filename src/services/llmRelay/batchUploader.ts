@@ -1,5 +1,5 @@
-import type { LlmRelayBatch, LlmRelayBatchAck } from '@lobechat/agent-gateway-client';
-import { LLM_RELAY_LEASE_HEADER } from '@lobechat/agent-gateway-client';
+import type { LlmRelayBatch, LlmRelayBatchAck } from '@northcx/agent-gateway-client';
+import { LLM_RELAY_LEASE_HEADER } from '@northcx/agent-gateway-client';
 
 import type { RelayProtocolChunk } from './protocolChunks';
 

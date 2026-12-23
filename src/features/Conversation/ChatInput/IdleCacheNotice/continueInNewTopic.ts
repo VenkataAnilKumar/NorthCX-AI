@@ -1,4 +1,4 @@
-import type { ConversationContext } from '@lobechat/types';
+import type { ConversationContext } from '@northcx/types';
 
 import { getDraft, saveDraft } from '@/features/ChatInput/draftStorage';
 import type { ChatInputEditor } from '@/features/ChatInput/hooks/useChatInputEditor';

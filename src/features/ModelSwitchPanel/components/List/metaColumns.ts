@@ -1,5 +1,5 @@
-import { isOfficialProvider } from '@lobechat/business-const';
 import { cssVar } from '@lobehub/ui';
+import { isOfficialProvider } from '@northcx/business-const';
 import { type AiModelForSelect, type ModelRating, type Pricing } from 'model-bank';
 import { createContext, useContext } from 'react';
 

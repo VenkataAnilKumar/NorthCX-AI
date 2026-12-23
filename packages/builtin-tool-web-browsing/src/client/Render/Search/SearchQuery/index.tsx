@@ -1,5 +1,5 @@
-import type { SearchQuery, UniformSearchResponse } from '@lobechat/types';
 import { ActionIcon } from '@lobehub/ui';
+import type { SearchQuery, UniformSearchResponse } from '@northcx/types';
 import { uniq } from 'es-toolkit/compat';
 import { XIcon } from 'lucide-react';
 import { memo } from 'react';

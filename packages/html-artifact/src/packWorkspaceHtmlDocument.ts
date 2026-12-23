@@ -1,4 +1,4 @@
-import { decodeFromBase64, encodeToBase64 } from '@lobechat/utils';
+import { decodeFromBase64, encodeToBase64 } from '@northcx/utils';
 import { escapeRegExp } from 'es-toolkit';
 
 import {

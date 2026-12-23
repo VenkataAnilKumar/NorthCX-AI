@@ -2,10 +2,10 @@ import {
   DEFAULT_BOT_WAKE_ENGINE,
   DEFAULT_BOT_WAKE_MODEL,
   DEFAULT_BOT_WAKE_PROVIDER,
-} from '@lobechat/business-const';
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
-import type { GenerateObjectPayload, ModelRuntime } from '@lobechat/model-runtime';
+} from '@northcx/business-const';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
+import type { GenerateObjectPayload, ModelRuntime } from '@northcx/model-runtime';
 import {
   BOT_WAKE_CLASSIFIER_JSON_SCHEMA,
   BOT_WAKE_CLASSIFIER_PROMPT_VERSION,
@@ -14,8 +14,8 @@ import {
   type BotWakeClassifierInput,
   chainBotWakeClassifier,
   chainBotWakeDecision,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 

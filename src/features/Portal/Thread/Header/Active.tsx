@@ -1,6 +1,6 @@
-import { resolveCCSubagentType } from '@lobechat/builtin-tool-claude-code/client';
-import { agentDisplayName } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import { resolveCCSubagentType } from '@northcx/builtin-tool-claude-code/client';
+import { agentDisplayName } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 

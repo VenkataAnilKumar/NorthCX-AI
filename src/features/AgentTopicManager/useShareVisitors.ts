@@ -1,4 +1,4 @@
-import { CHANNEL_IDLE_REFRESH_MS } from '@lobechat/const';
+import { CHANNEL_IDLE_REFRESH_MS } from '@northcx/const';
 
 import { fetchShareVisitors } from '@/business/client/channel/shareVisitors';
 import { useClientDataSWR } from '@/libs/swr';

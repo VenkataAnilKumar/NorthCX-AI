@@ -1,5 +1,5 @@
-import { type UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { type UIChatMessage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 

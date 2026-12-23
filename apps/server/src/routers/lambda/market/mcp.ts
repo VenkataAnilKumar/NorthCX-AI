@@ -1,12 +1,12 @@
+import { MarketAPIError } from '@lobehub/market-sdk';
 import {
   getGithubPublishScopes,
   GITHUB_PRIVATE_REPO_SCOPE,
   GITHUB_PUBLISHER_PROVIDER_ID,
   publishPluginInputSchema,
   publishPluginVersionInputSchema,
-} from '@lobechat/types/discover/mcpPublish';
-import { pickTrimmedString, toRecord } from '@lobechat/utils/object';
-import { MarketAPIError } from '@lobehub/market-sdk';
+} from '@northcx/types/discover/mcpPublish';
+import { pickTrimmedString, toRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

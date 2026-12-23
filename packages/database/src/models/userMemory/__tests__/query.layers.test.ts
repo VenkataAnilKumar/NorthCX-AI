@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LayersEnum } from '@lobechat/types';
+import { LayersEnum } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { drizzle as drizzleProxy } from 'drizzle-orm/pg-proxy';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

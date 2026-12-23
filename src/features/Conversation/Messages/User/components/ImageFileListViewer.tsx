@@ -1,5 +1,5 @@
-import { type ChatImageItem } from '@lobechat/types';
 import { PreviewGroup } from '@lobehub/ui';
+import { type ChatImageItem } from '@northcx/types';
 import { memo, useMemo } from 'react';
 
 import GalleyGrid from '@/components/GalleyGrid';

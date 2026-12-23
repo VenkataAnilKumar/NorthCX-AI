@@ -1,4 +1,4 @@
-import { nanoid } from '@lobechat/utils';
+import { nanoid } from '@northcx/utils';
 import { z } from 'zod';
 
 import { holdAgentRunFee, settleAgentRunFee } from '@/business/server/agent-run/runFee';

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { GitHubSkillCheck, SkillItem } from '@lobechat/types';
+import type { GitHubSkillCheck, SkillItem } from '@northcx/types';
 import pMap from 'p-map';
 
 import { GitHubRateLimitError, type GitHubRepoInfo } from '@/server/modules/GitHub';

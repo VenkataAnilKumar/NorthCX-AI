@@ -1,7 +1,5 @@
 'use client';
 
-import type { QuotaLimitReading } from '@lobechat/heterogeneous-agents/quota';
-import { projectWindows } from '@lobechat/heterogeneous-agents/quota';
 import {
   ActionIcon,
   createModal,
@@ -15,6 +13,8 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { QuotaLimitReading } from '@northcx/heterogeneous-agents/quota';
+import { projectWindows } from '@northcx/heterogeneous-agents/quota';
 import dayjs from 'dayjs';
 import type { TFunction } from 'i18next';
 import { t as i18nT } from 'i18next';

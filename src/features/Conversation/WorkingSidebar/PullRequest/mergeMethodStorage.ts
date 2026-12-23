@@ -1,4 +1,4 @@
-import type { DeviceGitPullRequestMergeMethod } from '@lobechat/types';
+import type { DeviceGitPullRequestMergeMethod } from '@northcx/types';
 
 export const MERGE_METHOD_STORAGE_KEY = 'lobechat-pr-merge-method';
 export const MERGE_METHODS: DeviceGitPullRequestMergeMethod[] = ['squash', 'merge', 'rebase'];

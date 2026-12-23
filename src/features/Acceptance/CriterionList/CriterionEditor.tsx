@@ -1,7 +1,7 @@
 'use client';
 
-import { type VerifierType, verifierTypes } from '@lobechat/const/verify';
 import { Button, Flexbox, Input, Select, Switch, Text, TextArea, toast } from '@lobehub/ui';
+import { type VerifierType, verifierTypes } from '@northcx/const/verify';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,7 +1,7 @@
 import {
   AGENT_SIGNAL_CLIENT_SOURCE_TYPES,
   type AgentSignalSourceEventInput,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 import debug from 'debug';
 import { z } from 'zod';
 
@@ -66,7 +66,7 @@ export const agentSignalRouter = router({
       });
     }),
   // Same RBAC gate as `emitSourceEvent` and the REST `/signals/trigger` route; API-key scopes
-  // (`agent:write` + `model:invoke`) are enforced by the namespace guard in `@lobechat/const`.
+  // (`agent:write` + `model:invoke`) are enforced by the namespace guard in `@northcx/const`.
   triggerSourceEvent: agentSignalWriteProcedure
     .input(
       z.object({

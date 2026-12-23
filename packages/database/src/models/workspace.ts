@@ -1,7 +1,4 @@
-import type {
-  WorkspaceApiKeyMemberCreation,
-  WorkspaceConnectorMemberManage,
-} from '@lobechat/types';
+import type { WorkspaceApiKeyMemberCreation, WorkspaceConnectorMemberManage } from '@northcx/types';
 import { and, count, desc, eq, getTableColumns, isNull, sql } from 'drizzle-orm';
 
 import {

@@ -1,6 +1,5 @@
 'use client';
 
-import { OFFICIAL_URL } from '@lobechat/const';
 import {
   Accordion,
   Button,
@@ -18,6 +17,7 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { Form, useForm, useWatch } from '@lobehub/ui/form';
+import { OFFICIAL_URL } from '@northcx/const';
 import { CircleHelp, Globe, ImagePlus, Trash2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

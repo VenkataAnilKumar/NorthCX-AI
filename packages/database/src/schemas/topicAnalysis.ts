@@ -1,4 +1,4 @@
-import type { TopicAnalysisReviews } from '@lobechat/types';
+import type { TopicAnalysisReviews } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   bigint,

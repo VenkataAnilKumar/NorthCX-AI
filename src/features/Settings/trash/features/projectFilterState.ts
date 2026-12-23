@@ -1,4 +1,4 @@
-import type { TrashProjectFilter } from '@lobechat/types';
+import type { TrashProjectFilter } from '@northcx/types';
 
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 

@@ -1,4 +1,4 @@
-import type { ToolManifest } from '@lobechat/types';
+import type { ToolManifest } from '@northcx/types';
 import debug from 'debug';
 
 const log = debug('lobe-mcp:cloudManifest');

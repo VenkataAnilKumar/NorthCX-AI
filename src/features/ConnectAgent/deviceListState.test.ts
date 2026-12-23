@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
-import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
+import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

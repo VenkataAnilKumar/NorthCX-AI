@@ -1,4 +1,4 @@
-import type { WidgetSeriesOutput } from '@lobechat/types';
+import type { WidgetSeriesOutput } from '@northcx/types';
 import dayjs from 'dayjs';
 
 import type { DashboardTrendSeries } from '@/services/dashboard';

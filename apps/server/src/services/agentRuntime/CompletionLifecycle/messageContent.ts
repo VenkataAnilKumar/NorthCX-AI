@@ -1,8 +1,8 @@
 /**
  * Text and outbound-attachment extraction from completion messages.
  */
-import { deserializeParts } from '@lobechat/utils';
-import { isRecord } from '@lobechat/utils/object';
+import { deserializeParts } from '@northcx/utils';
+import { isRecord } from '@northcx/utils/object';
 
 import { extractFinalReplyImageUrls } from '../finalReplyImages';
 

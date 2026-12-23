@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/locales",
+  "name": "@northcx/locales",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -10,10 +10,10 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/env": "workspace:*",
-    "@lobechat/utils": "workspace:*",
     "@lobehub/edge-contract": "^0.2.0",
+    "@northcx/const": "workspace:*",
+    "@northcx/env": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "i18next": "^25.10.10",
     "i18next-browser-languagedetector": "^8.2.1",
     "i18next-resources-to-backend": "^1.2.1",
@@ -22,7 +22,7 @@
     "rtl-detect": "^1.1.2"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*",
+    "@northcx/types": "workspace:*",
     "vite-tsconfig-paths": "^6.1.1"
   }
 }

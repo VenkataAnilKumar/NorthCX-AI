@@ -1,8 +1,8 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Button, toast } from '@lobehub/ui';
 import { useFormInstance } from '@lobehub/ui/form';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { KeyRound } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

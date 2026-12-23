@@ -1,4 +1,4 @@
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { finalizeHeteroDispatchError } from './finalizeHeteroDispatchError';

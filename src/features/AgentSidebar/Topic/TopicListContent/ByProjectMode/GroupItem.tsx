@@ -1,4 +1,3 @@
-import { AGENT_CHAT_URL } from '@lobechat/const';
 import {
   AccordionHeader,
   AccordionItem,
@@ -16,6 +15,7 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 import {
   Archive,

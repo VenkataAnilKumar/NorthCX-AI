@@ -1,4 +1,4 @@
-import type { AgentAccountContext } from '@lobechat/types';
+import type { AgentAccountContext } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { PipelineContext } from '../../types';

@@ -2,8 +2,8 @@ import {
   type ConnectorVisibility,
   type LobeToolCustomPlugin,
   type McpConnectVia,
-} from '@lobechat/types';
-import { connectorConnectVia, connectorDeviceBinding } from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/types';
+import { connectorConnectVia, connectorDeviceBinding } from '@northcx/utils/mcpEndpoint';
 import isEqual from 'fast-deep-equal';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { GroupedTopic } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, responsive, Text } from '@lobehub/ui';
+import type { GroupedTopic } from '@northcx/types';
 import { Fragment, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

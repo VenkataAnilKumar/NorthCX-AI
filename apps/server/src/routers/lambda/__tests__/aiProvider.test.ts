@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type * as BusinessConst from '@lobechat/business-const';
-import { OFFICIAL_PROVIDER_DISABLE_ERROR } from '@lobechat/business-const';
-import { RequestTrigger } from '@lobechat/types';
+import type * as BusinessConst from '@northcx/business-const';
+import { OFFICIAL_PROVIDER_DISABLE_ERROR } from '@northcx/business-const';
+import { RequestTrigger } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AiModelModel } from '@/database/models/aiModel';
@@ -41,8 +41,8 @@ vi.mock('@/server/modules/AgentRuntime/factory', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   createStreamEventManager: () => ({ openLlmRelayChannel: vi.fn(), sendLlmExecute: vi.fn() }),
 }));
-vi.mock('@lobechat/business-const', async () => {
-  const actual = await vi.importActual<typeof BusinessConst>('@lobechat/business-const');
+vi.mock('@northcx/business-const', async () => {
+  const actual = await vi.importActual<typeof BusinessConst>('@northcx/business-const');
 
   return {
     ...actual,

@@ -1,9 +1,9 @@
-import { toRecord } from '@lobechat/utils/object';
 import {
   InsufficientScopeError,
   SdkHttpError,
   UnauthorizedError,
 } from '@modelcontextprotocol/client';
+import { toRecord } from '@northcx/utils/object';
 
 /** Bounds the `cause` walk so a self-referencing error cannot loop forever. */
 const MAX_CAUSE_DEPTH = 5;

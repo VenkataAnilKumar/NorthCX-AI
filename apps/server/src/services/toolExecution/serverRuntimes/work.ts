@@ -1,10 +1,10 @@
-import { WorkIdentifier, type WorkSummary } from '@lobechat/builtin-tool-work';
+import { WorkIdentifier, type WorkSummary } from '@northcx/builtin-tool-work';
 import {
   WorkExecutionRuntime,
   WorkToolError,
   type WorkToolService,
-} from '@lobechat/builtin-tool-work/executionRuntime';
-import type { AgentWorkRunContext, WorkItem } from '@lobechat/types';
+} from '@northcx/builtin-tool-work/executionRuntime';
+import type { AgentWorkRunContext, WorkItem } from '@northcx/types';
 
 import { AgentWorkError, WorkModel } from '@/database/models/work';
 import {

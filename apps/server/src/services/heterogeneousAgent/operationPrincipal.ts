@@ -1,5 +1,5 @@
-import type { ServerDefaultHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import { isServerDefaultHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
+import type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import { isServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import { eq } from 'drizzle-orm';
 
 import { RbacModel } from '@/database/models/rbac';

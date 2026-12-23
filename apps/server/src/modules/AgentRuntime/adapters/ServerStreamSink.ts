@@ -3,7 +3,7 @@ import type {
   StreamChunkInput,
   StreamErrorInput,
   StreamSink,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 
 import { formatErrorEventData } from '../formatErrorEventData';
 import { type IStreamEventManager } from '../types';

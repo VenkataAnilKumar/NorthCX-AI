@@ -1,4 +1,4 @@
-import { evalCaseVersionOf } from '@lobechat/types';
+import { evalCaseVersionOf } from '@northcx/types';
 
 import { isRetiredEvalTestCase } from '@/database/models/agentEval/testCase';
 

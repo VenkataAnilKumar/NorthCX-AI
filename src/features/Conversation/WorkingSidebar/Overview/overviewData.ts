@@ -1,10 +1,10 @@
-import type { GitWorkingTreePatches } from '@lobechat/electron-client-ipc';
+import type { GitWorkingTreePatches } from '@northcx/electron-client-ipc';
 import type {
   DeviceExecutionTarget,
   DeviceGitPullRequestCiStatus,
   DeviceGitWorktreeListItem,
   OwnedWorktree,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { normalizeDisplayPath } from '@/features/ChatInput/ControlBar/worktreeHelpers';
 

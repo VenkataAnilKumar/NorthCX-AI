@@ -1,4 +1,4 @@
-import type { TaskDetailData, TaskDetailWorkspaceNode, TaskStatus } from '@lobechat/types';
+import type { TaskDetailData, TaskDetailWorkspaceNode, TaskStatus } from '@northcx/types';
 
 import { buildGoalMarksSection, type TaskRunPromptGoalMarks } from './goalMarks';
 import { buildGoalObjectiveSection, type TaskRunPromptGoalObjective } from './goalObjective';
@@ -136,13 +136,13 @@ export const taskRef = (
 export const taskIdentity = (task: { id?: string | null; identifier: string }) =>
   `${task.identifier}${task.id ? ` (id: ${task.id})` : ''}`;
 
-// Re-export shared types from @lobechat/types for backward compatibility
+// Re-export shared types from @northcx/types for backward compatibility
 export type {
   TaskDetailActivity,
   TaskDetailData,
   TaskDetailSubtask,
   TaskDetailWorkspaceNode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Format a single task as a one-line summary

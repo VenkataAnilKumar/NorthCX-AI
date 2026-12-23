@@ -1,5 +1,5 @@
-import { getErrorCodeSpec } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType, ChatErrorType } from '@lobechat/types';
+import { getErrorCodeSpec } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
 
 /**
  * How the background summary should treat a failed model call.

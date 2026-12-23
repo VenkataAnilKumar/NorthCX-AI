@@ -1,10 +1,10 @@
 'use client';
 
+import { Block, Button, Flexbox, Modal, Spin, Text, toast } from '@lobehub/ui';
 import type {
   AgentEvalDatasetConnectorRequirement,
   AgentEvalDatasetPackageBindings,
-} from '@lobechat/types';
-import { Block, Button, Flexbox, Modal, Spin, Text, toast } from '@lobehub/ui';
+} from '@northcx/types';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

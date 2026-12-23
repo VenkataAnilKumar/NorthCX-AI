@@ -1,13 +1,13 @@
 import { inspect } from 'node:util';
 
-import type * as LobeConst from '@lobechat/const';
-import { getMcpServerFingerprint } from '@lobechat/const/mcpApp';
 import {
   ProtocolError,
   ProtocolErrorCode,
   SdkError,
   SdkErrorCode,
 } from '@modelcontextprotocol/client';
+import type * as LobeConst from '@northcx/const';
+import { getMcpServerFingerprint } from '@northcx/const/mcpApp';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -21,7 +21,7 @@ const owner = { userId: 'user-1' };
 const environment = vi.hoisted(() => ({ isDesktop: false }));
 const debugLog = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobeConst>()),
   get isDesktop() {
     return environment.isDesktop;

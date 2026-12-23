@@ -1,8 +1,8 @@
 'use client';
 
-import { type UIChatMessage } from '@lobechat/types';
-import { ThreadStatus } from '@lobechat/types';
 import { Accordion, Block } from '@lobehub/ui';
+import { type UIChatMessage } from '@northcx/types';
+import { ThreadStatus } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo, useState } from 'react';
 

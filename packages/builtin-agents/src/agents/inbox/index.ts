@@ -1,5 +1,5 @@
-import { UserInteractionIdentifier } from '@lobechat/builtin-tool-user-interaction';
-import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
+import { UserInteractionIdentifier } from '@northcx/builtin-tool-user-interaction';
+import { DEFAULT_INBOX_AVATAR } from '@northcx/const';
 
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';

@@ -3,7 +3,7 @@ import { chmod, mkdir, mkdtemp, readdir, readFile, rm, utimes, writeFile } from 
 import os from 'node:os';
 import path from 'node:path';
 
-import { INHERITED_RUN_IDENTITY_ENV_KEYS } from '@lobechat/heterogeneous-agents/protocol';
+import { INHERITED_RUN_IDENTITY_ENV_KEYS } from '@northcx/heterogeneous-agents/protocol';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

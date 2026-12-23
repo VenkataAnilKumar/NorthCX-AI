@@ -1,4 +1,4 @@
-import { type ChatTopicBotContext, RequestTrigger } from '@lobechat/types';
+import { type ChatTopicBotContext, RequestTrigger } from '@northcx/types';
 
 /** Entry points where the prompt is what a signed-in person typed: the composer and the CLI. */
 const DIRECT_USER_TRIGGERS = new Set<string>([RequestTrigger.Chat, RequestTrigger.Cli]);

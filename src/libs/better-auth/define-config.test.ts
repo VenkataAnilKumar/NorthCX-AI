@@ -27,7 +27,7 @@ const mocks = vi.hoisted(() => {
 });
 
 /** An app with sign-in pages of its own; the open-source default lists none. */
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   BUSINESS_OIDC_APP_SIGN_INS: [
     {
@@ -52,13 +52,13 @@ vi.mock('@/libs/better-auth/plugins/passkey', () => ({
   createPasskeyPlugin: mocks.createPasskeyPlugin,
 }));
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   createNanoId: vi.fn(() => vi.fn(() => 'generated-id')),
   idGenerator: vi.fn(() => 'generated-user-id'),
   serverDB: mocks.serverDB,
 }));
 
-vi.mock('@lobechat/database/schemas', () => ({}));
+vi.mock('@northcx/database/schemas', () => ({}));
 
 vi.mock('bcryptjs', () => ({
   default: {

@@ -1,5 +1,5 @@
-import type { AgentInstruction, InstructionExecutor } from '@lobechat/agent-runtime';
-import { isGraphAgentNodeWork } from '@lobechat/agent-runtime';
+import type { AgentInstruction, InstructionExecutor } from '@northcx/agent-runtime';
+import { isGraphAgentNodeWork } from '@northcx/agent-runtime';
 import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';

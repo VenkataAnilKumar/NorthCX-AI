@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { getLlmCallCount, isParkedStatus } from '@lobechat/agent-runtime';
-import type { FollowUpBehavior } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { getLlmCallCount, isParkedStatus } from '@northcx/agent-runtime';
+import type { FollowUpBehavior } from '@northcx/types';
 import debug from 'debug';
 
 import {
@@ -682,7 +682,7 @@ export async function startExecution(
     let executionContext = context;
     if (!executionContext) {
       // If no context provided, build default context from metadata
-      // Note: AgentRuntimeContext requires sessionId for compatibility with @lobechat/agent-runtime
+      // Note: AgentRuntimeContext requires sessionId for compatibility with @northcx/agent-runtime
       executionContext = {
         payload: {
           isFirstMessage: true,

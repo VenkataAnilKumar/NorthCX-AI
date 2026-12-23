@@ -1,4 +1,4 @@
-import { ThreadType } from '@lobechat/types';
+import { ThreadType } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

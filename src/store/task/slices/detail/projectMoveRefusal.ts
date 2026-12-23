@@ -1,4 +1,4 @@
-import type { TaskProjectMoveRefusal } from '@lobechat/types';
+import type { TaskProjectMoveRefusal } from '@northcx/types';
 import { t } from 'i18next';
 
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';

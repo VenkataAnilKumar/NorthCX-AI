@@ -1,5 +1,5 @@
-import { UserInteractionIdentifier } from '@lobechat/builtin-tool-user-interaction';
-import { UserInteractionExecutionRuntime } from '@lobechat/builtin-tool-user-interaction/executionRuntime';
+import { UserInteractionIdentifier } from '@northcx/builtin-tool-user-interaction';
+import { UserInteractionExecutionRuntime } from '@northcx/builtin-tool-user-interaction/executionRuntime';
 
 import { type ServerRuntimeRegistration } from './types';
 

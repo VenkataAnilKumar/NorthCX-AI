@@ -1,4 +1,4 @@
-import type { TaskContext, TaskProjectMoveRefusal } from '@lobechat/types';
+import type { TaskContext, TaskProjectMoveRefusal } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { AgentModel } from '@/database/models/agent';

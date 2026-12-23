@@ -1,22 +1,22 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   expertiseHits,
   expertiseLessonRevisions,
   expertiseLessons,
   verifyCheckResults,
   verifyRuns,
-} from '@lobechat/database/schemas';
+} from '@northcx/database/schemas';
 import {
   chainExpertiseConsolidation,
   EXPERTISE_CONSOLIDATION_JSON_SCHEMA,
   EXPERTISE_CONSOLIDATION_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   ExpertiseLessonSection,
   ExpertiseRevisionEvidence,
   VerifyCheckDecisionDetail,
-} from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { and, desc, eq, gt, inArray, isNull, notInArray, or, sql } from 'drizzle-orm';
 import pMap from 'p-map';

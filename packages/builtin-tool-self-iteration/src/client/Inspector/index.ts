@@ -1,4 +1,4 @@
-import type { BuiltinInspector } from '@lobechat/types';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { SelfFeedbackIntentApiName } from '../../types';
 import { DeclareSelfFeedbackIntentInspector } from './DeclareSelfFeedbackIntent';

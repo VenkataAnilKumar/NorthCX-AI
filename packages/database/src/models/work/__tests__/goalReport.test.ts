@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { GoalReportMetadata } from '@lobechat/types';
+import type { GoalReportMetadata } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

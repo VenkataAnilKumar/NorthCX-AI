@@ -1,7 +1,7 @@
 'use client';
 
-import { type MemoryContextStoryList } from '@lobechat/types';
 import { Center, Empty } from '@lobehub/ui';
+import { type MemoryContextStoryList } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { LayersIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';

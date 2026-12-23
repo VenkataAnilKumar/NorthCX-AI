@@ -1,4 +1,4 @@
-import type { DocumentWriteSource } from '@lobechat/types';
+import type { DocumentWriteSource } from '@northcx/types';
 
 export interface CheckDocumentCharLimitParams {
   /** Length the document would have after the write, in UTF-16 code units. */

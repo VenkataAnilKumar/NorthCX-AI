@@ -1,5 +1,5 @@
-import { ArtifactType } from '@lobechat/types';
 import { cx, Flexbox, Icon, Tabs, Text } from '@lobehub/ui';
+import { ArtifactType } from '@northcx/types';
 import { CodeIcon, EyeIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

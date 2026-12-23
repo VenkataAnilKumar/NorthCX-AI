@@ -1,9 +1,9 @@
-import type { TaskContext, TaskDetailData, TaskItem } from '@lobechat/types';
+import type { TaskContext, TaskDetailData, TaskItem } from '@northcx/types';
 import {
   readScheduleNotifyOnSuccess,
   readTaskChannelDelivery,
   TASK_AUTOMATION_FAILURE_FUSE,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 const toIso = (value: Date | string | null | undefined) =>
   value ? new Date(value).toISOString() : null;

@@ -11,9 +11,9 @@
  * Rather than a side channel, this travels on the operation row itself.
  */
 
-import type { AgentSignalOperationKind, AgentSignalOperationMarker } from '@lobechat/types';
+import type { AgentSignalOperationKind, AgentSignalOperationMarker } from '@northcx/types';
 
-// The marker shape is defined in `@lobechat/types` (so `ExecAgentAppContext` can
+// The marker shape is defined in `@northcx/types` (so `ExecAgentAppContext` can
 // carry it through `execAgent`); the runtime parser/validator helpers live here.
 export type { AgentSignalOperationKind, AgentSignalOperationMarker };
 

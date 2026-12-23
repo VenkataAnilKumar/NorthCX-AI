@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { CLOUD_SANDBOX_DELETE_AUDIT } from './interventionAudit';
 import { systemPrompt } from './systemRole';

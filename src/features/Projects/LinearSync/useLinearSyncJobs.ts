@@ -1,5 +1,5 @@
-import type { LinearSyncJobView } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { LinearSyncJobView } from '@northcx/types';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

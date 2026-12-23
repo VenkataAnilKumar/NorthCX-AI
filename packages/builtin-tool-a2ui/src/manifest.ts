@@ -1,4 +1,3 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
 import {
   A2UI_DOCS_TOOL_DESCRIPTION,
   A2UI_DOCS_TOOL_PARAMETERS,
@@ -6,6 +5,7 @@ import {
   A2UI_TOOL_META,
   A2UI_TOOL_PARAMETERS,
 } from '@lobehub/a2ui/tool';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { systemPrompt } from './systemRole';
 import { A2uiApiName, A2uiIdentifier } from './types';
@@ -77,7 +77,8 @@ export const A2uiManifest: BuiltinToolManifest = {
             type: 'array',
           },
           outputSchema: {
-            description: 'Immutable JSON Schema describing the top-level JSON object written to data.json.',
+            description:
+              'Immutable JSON Schema describing the top-level JSON object written to data.json.',
             type: 'object',
           },
           presentation: {

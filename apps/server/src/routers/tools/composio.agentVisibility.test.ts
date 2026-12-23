@@ -1,13 +1,13 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   agents,
   userConnectors,
   userConnectorTools,
   users,
   workspaces,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

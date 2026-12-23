@@ -1,8 +1,8 @@
 'use client';
 
-import type { EvalRunMetrics } from '@lobechat/types';
-import { formatCost, formatShortenNumber } from '@lobechat/utils';
 import { createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { EvalRunMetrics } from '@northcx/types';
+import { formatCost, formatShortenNumber } from '@northcx/utils';
 import { CheckCircle2, Clock, DollarSign, Hash } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

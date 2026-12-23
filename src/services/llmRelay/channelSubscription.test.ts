@@ -13,7 +13,7 @@ vi.mock('@/services/aiAgent', () => ({
 }));
 
 const v1Clients = vi.hoisted(() => [] as any[]);
-vi.mock('@lobechat/agent-gateway-client', async (importOriginal) => ({
+vi.mock('@northcx/agent-gateway-client', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   AgentStreamClient: vi.fn(function (this: any, options: unknown) {
     const listeners: Record<string, ((...args: any[]) => void)[]> = {};

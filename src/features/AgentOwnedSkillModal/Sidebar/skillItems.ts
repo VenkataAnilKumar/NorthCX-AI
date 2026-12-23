@@ -1,4 +1,4 @@
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 
 import type { AgentOwnedSkillWithAgent } from '@/services/skill';
 

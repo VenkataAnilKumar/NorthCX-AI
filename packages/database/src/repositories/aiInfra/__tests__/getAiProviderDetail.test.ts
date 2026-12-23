@@ -1,4 +1,4 @@
-import type { AiProviderDetailItem } from '@lobechat/types';
+import type { AiProviderDetailItem } from '@northcx/types';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

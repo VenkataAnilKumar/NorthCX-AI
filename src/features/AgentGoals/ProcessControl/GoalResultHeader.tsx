@@ -1,7 +1,7 @@
 'use client';
 
-import type { GoalGraphDecision } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Spin, Text, toast } from '@lobehub/ui';
+import type { GoalGraphDecision } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';

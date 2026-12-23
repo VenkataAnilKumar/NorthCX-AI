@@ -1,10 +1,10 @@
-import { omitToolWorkRegistration } from '@lobechat/agent-runtime';
+import { omitToolWorkRegistration } from '@northcx/agent-runtime';
 import {
   type AssistantContentBlock,
   ChatErrorType,
   type ChatMessageError,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 const projectError = (
   error: ChatMessageError | null | undefined,

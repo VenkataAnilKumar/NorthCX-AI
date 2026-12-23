@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { TaskTemplateConnectorReference } from '@lobechat/const';
+import type { TaskTemplateConnectorReference } from '@northcx/const';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

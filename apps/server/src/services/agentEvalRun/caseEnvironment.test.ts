@@ -1,4 +1,4 @@
-import { evalToolManifestSchema, redactEnvironmentConnections } from '@lobechat/types';
+import { evalToolManifestSchema, redactEnvironmentConnections } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { mergeCaseEnvironment } from './caseEnvironment';

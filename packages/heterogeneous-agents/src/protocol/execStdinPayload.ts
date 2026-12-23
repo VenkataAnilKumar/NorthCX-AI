@@ -3,7 +3,7 @@ import type {
   HeteroBuiltinTools,
   HeteroCallerTool,
   HeteroPermissionMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { buildHeterogeneousPrompt } from './promptEngine';
 

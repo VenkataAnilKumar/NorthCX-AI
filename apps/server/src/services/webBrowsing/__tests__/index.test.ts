@@ -1,5 +1,5 @@
-import { CRAWL_SAVE_MAX_CHARS } from '@lobechat/builtin-tool-web-browsing/executionRuntime';
-import { agentShareDocumentAccessScope } from '@lobechat/types';
+import { CRAWL_SAVE_MAX_CHARS } from '@northcx/builtin-tool-web-browsing/executionRuntime';
+import { agentShareDocumentAccessScope } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WebBrowsingDocumentService } from '../index';

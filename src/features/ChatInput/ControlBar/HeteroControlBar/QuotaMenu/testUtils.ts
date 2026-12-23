@@ -1,5 +1,5 @@
-import type * as ElectronClientIpcModule from '@lobechat/electron-client-ipc';
-import type { KimiCodeQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type * as ElectronClientIpcModule from '@northcx/electron-client-ipc';
+import type { KimiCodeQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 import { act, screen, waitFor } from '@testing-library/react';
 import { expect, vi } from 'vitest';
 

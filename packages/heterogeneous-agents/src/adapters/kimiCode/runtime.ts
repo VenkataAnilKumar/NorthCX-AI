@@ -1,4 +1,4 @@
-import { formatServerDefaultHeterogeneousModel } from '@lobechat/types';
+import { formatServerDefaultHeterogeneousModel } from '@northcx/types';
 
 import type {
   HarnessLaunchArgsParams,

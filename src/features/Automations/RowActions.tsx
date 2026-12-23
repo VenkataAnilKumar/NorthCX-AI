@@ -1,6 +1,5 @@
 'use client';
 
-import type { InboundWebhookItem } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -10,6 +9,7 @@ import {
   Icon,
   Tooltip,
 } from '@lobehub/ui';
+import type { InboundWebhookItem } from '@northcx/types';
 import { MoreHorizontalIcon, PencilIcon, RefreshCwIcon, Trash2Icon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

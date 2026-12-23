@@ -13,7 +13,7 @@ import {
  *
  * A rejected resolution is a statement about the request, not a server fault,
  * so none of these may surface as a 500. The first group is thrown by
- * `AgentInterventionModel` in `@lobechat/database`; the rest are thrown by the
+ * `AgentInterventionModel` in `@northcx/database`; the rest are thrown by the
  * Cloud resolution service ahead of the model and are matched by name because
  * OSS cannot import them.
  */

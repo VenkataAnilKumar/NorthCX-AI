@@ -1,5 +1,5 @@
-import { canWorkspaceRoleBeTaskAssignee } from '@lobechat/const/rbac';
 import { createStaticStyles, cssVar, Flexbox, Icon, Popover, Text, Tooltip } from '@lobehub/ui';
+import { canWorkspaceRoleBeTaskAssignee } from '@northcx/const/rbac';
 import { UserRoundX } from 'lucide-react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';

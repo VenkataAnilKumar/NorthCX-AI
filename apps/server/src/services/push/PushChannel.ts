@@ -1,4 +1,4 @@
-import { sleep } from '@lobechat/utils';
+import { sleep } from '@northcx/utils';
 import debug from 'debug';
 import { Expo, type ExpoPushMessage } from 'expo-server-sdk';
 import pMap from 'p-map';

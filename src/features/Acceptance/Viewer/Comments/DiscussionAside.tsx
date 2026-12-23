@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceCommentItem } from '@lobechat/types';
 import { Button, Flexbox, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { promptAssistantName } from '@lobechat/const';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { promptAssistantName } from '@northcx/const';
 
 /**
  * System role template for Group Supervisor agent

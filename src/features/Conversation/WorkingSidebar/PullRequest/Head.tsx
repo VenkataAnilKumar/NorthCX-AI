@@ -1,6 +1,6 @@
-import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceGitLinkedPullRequest } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { memo } from 'react';

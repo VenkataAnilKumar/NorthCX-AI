@@ -1,4 +1,4 @@
-import type { MessageMetadata } from '@lobechat/types';
+import type { MessageMetadata } from '@northcx/types';
 import { getTableColumns, type SQL, sql } from 'drizzle-orm';
 import type { PgColumn, PgTable } from 'drizzle-orm/pg-core';
 

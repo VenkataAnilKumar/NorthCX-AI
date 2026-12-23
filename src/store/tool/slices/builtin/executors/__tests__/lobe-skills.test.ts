@@ -4,7 +4,7 @@ import { cloudSandboxService } from '@/services/cloudSandbox';
 
 import { skillsExecutor } from '../lobe-skills';
 
-vi.mock('@lobechat/builtin-skills', () => ({ builtinSkills: [] }));
+vi.mock('@northcx/builtin-skills', () => ({ builtinSkills: [] }));
 vi.mock('@/helpers/skillFilters', () => ({ filterBuiltinSkills: () => [] }));
 vi.mock('@/services/cloudSandbox', () => ({ cloudSandboxService: { callTool: vi.fn() } }));
 vi.mock('@/services/skill', () => ({

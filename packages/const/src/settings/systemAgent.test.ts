@@ -1,9 +1,9 @@
-import type * as BusinessDefaults from '@lobechat/business-const';
+import type * as BusinessDefaults from '@northcx/business-const';
 import { describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_SYSTEM_AGENT_CONFIG } from './systemAgent';
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<typeof BusinessDefaults>()),
   DEFAULT_CHANNEL_ROUTING_MODEL: undefined,
   DEFAULT_CHANNEL_ROUTING_PROVIDER: undefined,

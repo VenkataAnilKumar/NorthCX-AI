@@ -1,6 +1,6 @@
 'use client';
 
-import type { DashboardItemLayout, WidgetLevelFilter } from '@lobechat/types';
+import type { DashboardItemLayout, WidgetLevelFilter } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

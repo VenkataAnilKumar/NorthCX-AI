@@ -4,7 +4,7 @@ import {
   isValidTimezone,
   validateCronPattern,
   validateScheduleUpdate,
-} from '@lobechat/utils/cronEval';
+} from '@northcx/utils/cronEval';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

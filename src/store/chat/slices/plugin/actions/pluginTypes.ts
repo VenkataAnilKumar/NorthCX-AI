@@ -2,8 +2,8 @@ import {
   type ChatToolPayload,
   type RuntimeStepContext,
   type SubAgentCallbacks,
-} from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 import debug from 'debug';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

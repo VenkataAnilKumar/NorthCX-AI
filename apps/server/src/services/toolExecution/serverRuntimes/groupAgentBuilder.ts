@@ -24,7 +24,7 @@ import type {
   GetAvailableModelsParams,
   InstallPluginParams,
   SearchMarketToolsParams,
-} from '@lobechat/builtin-tool-agent-builder';
+} from '@northcx/builtin-tool-agent-builder';
 import type {
   BatchCreateAgentsParams,
   BatchCreateAgentsState,
@@ -46,12 +46,12 @@ import type {
   UpdateGroupPromptParams,
   UpdateGroupPromptState,
   UpdateGroupState,
-} from '@lobechat/builtin-tool-group-agent-builder';
+} from '@northcx/builtin-tool-group-agent-builder';
 import {
   AWAITING_CREATE_GROUP_RESULT,
   GroupAgentBuilderIdentifier,
-} from '@lobechat/builtin-tool-group-agent-builder';
-import { formatAgentProfile } from '@lobechat/prompts';
+} from '@northcx/builtin-tool-group-agent-builder';
+import { formatAgentProfile } from '@northcx/prompts';
 
 import { AgentModel } from '@/database/models/agent';
 import { ChatGroupModel } from '@/database/models/chatGroup';

@@ -1,5 +1,5 @@
-import { AGENT_SHARE_VISITOR_TOPIC_LIST_LIMIT } from '@lobechat/const';
-import type { ChatTopicMetadata } from '@lobechat/types';
+import { AGENT_SHARE_VISITOR_TOPIC_LIST_LIMIT } from '@northcx/const';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { and, count, countDistinct, desc, eq, isNotNull } from 'drizzle-orm';
 
 import { messages, topics } from '../../schemas';

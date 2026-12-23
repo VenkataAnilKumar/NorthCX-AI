@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 
 import type { DeviceWakeStatus } from '@/features/WorkingDirectory/sources/useManagedDeviceWake';
 import { canHostTerminal } from '@/store/device';
@@ -43,7 +43,7 @@ export const getTerminalAvailability = (
 /** Why opening the shell failed, as the panel words it. */
 export type TerminalOpenErrorKind = 'failed' | 'offline' | 'unsupported';
 
-// Mirrors TERMINAL_UNSUPPORTED_MESSAGE in @lobechat/device-control: a client
+// Mirrors TERMINAL_UNSUPPORTED_MESSAGE in @northcx/device-control: a client
 // without PTY support refuses every terminal call with it.
 const TERMINAL_UNSUPPORTED = 'does not support a terminal';
 // A client that predates the terminal RPCs altogether.

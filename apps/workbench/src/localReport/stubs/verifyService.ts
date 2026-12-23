@@ -1,6 +1,6 @@
-import type { AcceptanceCheckReviewAction, AcceptanceReviewAnnotation } from '@lobechat/types';
-import type { LocalDeliveryDecision } from '@lobechat/utils/verify/localAcceptance';
-import { localDecisionEvent, localReviewTargets } from '@lobechat/utils/verify/localAcceptance';
+import type { AcceptanceCheckReviewAction, AcceptanceReviewAnnotation } from '@northcx/types';
+import type { LocalDeliveryDecision } from '@northcx/utils/verify/localAcceptance';
+import { localDecisionEvent, localReviewTargets } from '@northcx/utils/verify/localAcceptance';
 
 import { localEventId } from '../localEventId';
 import { getLocalReport } from '../localReportData';

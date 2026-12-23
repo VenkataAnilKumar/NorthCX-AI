@@ -1,5 +1,5 @@
-import { systemPrompt } from '@lobechat/builtin-tool-dashboard';
-import { widgetLayoutSchema } from '@lobechat/widget-spec';
+import { systemPrompt } from '@northcx/builtin-tool-dashboard';
+import { widgetLayoutSchema } from '@northcx/widget-spec';
 import { describe, expect, it } from 'vitest';
 
 import { widgetViewSchema } from '../versionSchema';

@@ -1,5 +1,5 @@
-import { AttachmentsIdentifier } from '@lobechat/builtin-tool-attachments';
-import { AttachmentsExecutionRuntime } from '@lobechat/builtin-tool-attachments/executionRuntime';
+import { AttachmentsIdentifier } from '@northcx/builtin-tool-attachments';
+import { AttachmentsExecutionRuntime } from '@northcx/builtin-tool-attachments/executionRuntime';
 
 import { KnowledgeBaseSearchService } from '@/server/services/knowledgeBase';
 

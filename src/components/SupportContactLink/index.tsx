@@ -1,4 +1,4 @@
-import { BRANDING_EMAIL, BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_EMAIL, BRANDING_NAME } from '@northcx/business-const';
 
 import { GITHUB_ISSUES, mailTo } from '@/const/url';
 

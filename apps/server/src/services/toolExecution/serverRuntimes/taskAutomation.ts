@@ -2,10 +2,10 @@ import {
   buildScheduleConfigPatch,
   formatTaskRunSkipped,
   SKIP_TASK_RUN_NO_RUN,
-} from '@lobechat/builtin-tool-task';
-import { formatTaskEdited } from '@lobechat/prompts';
-import type { TaskAutomationMode, TaskChannelDeliveryInput } from '@lobechat/types';
-import { formatInvalidScheduleMessage, validateScheduleUpdate } from '@lobechat/utils/cronEval';
+} from '@northcx/builtin-tool-task';
+import { formatTaskEdited } from '@northcx/prompts';
+import type { TaskAutomationMode, TaskChannelDeliveryInput } from '@northcx/types';
+import { formatInvalidScheduleMessage, validateScheduleUpdate } from '@northcx/utils/cronEval';
 
 import { queueTaskDelivery } from '@/server/services/task/channelDelivery';
 

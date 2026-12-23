@@ -1,6 +1,6 @@
-import type { AgentRunBoardData } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentRunBoardData } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';

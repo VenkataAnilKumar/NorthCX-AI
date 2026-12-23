@@ -1,19 +1,19 @@
 import { randomBytes } from 'node:crypto';
 
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { isLobeHubModelAvailable } from '@lobechat/business-model-bank/model-config';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
 import {
   buildMappedBusinessModelFields,
   resolveBusinessModelMapping,
-} from '@lobechat/business-model-runtime';
+} from '@northcx/business-model-runtime';
 import {
   ChatErrorType,
   RequestTrigger,
   type VideoGenerationAsset,
   type VideoGenerationRoute,
   type VideoGenerationTaskMetadata,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, eq, inArray } from 'drizzle-orm';

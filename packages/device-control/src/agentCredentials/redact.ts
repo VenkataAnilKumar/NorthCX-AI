@@ -1,4 +1,4 @@
-import { AGENT_CREDENTIAL_ERROR_PREFIX } from '@lobechat/types';
+import { AGENT_CREDENTIAL_ERROR_PREFIX } from '@northcx/types';
 
 const REDACTED = '[redacted]';
 

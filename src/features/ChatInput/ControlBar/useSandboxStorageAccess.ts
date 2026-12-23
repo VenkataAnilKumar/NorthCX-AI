@@ -1,5 +1,5 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { isDesktop } from '@lobechat/const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { isDesktop } from '@northcx/const';
 
 import { resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';

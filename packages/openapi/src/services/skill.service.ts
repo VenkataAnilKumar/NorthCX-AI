@@ -1,4 +1,4 @@
-import type { SkillItem, SkillListItem, SkillManifest } from '@lobechat/types';
+import type { SkillItem, SkillListItem, SkillManifest } from '@northcx/types';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { agentSkillsRouter } from '@/server/routers/lambda/agentSkills';

@@ -1,4 +1,4 @@
-import type { ContextReplaySnapshot } from '@lobechat/types';
+import type { ContextReplaySnapshot } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RedisKeys } from '@/server/modules/Redis';

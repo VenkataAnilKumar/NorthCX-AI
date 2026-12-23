@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
-import { resolveAgentAgencyConfig } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
+import { resolveAgentAgencyConfig } from '@northcx/types';
 
 import { getRuntimeCanManageAgent } from '@/helpers/agentManagementAccess';
 import { isLocalSandboxEnabled, resolveExecutionTarget } from '@/helpers/executionTarget';

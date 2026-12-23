@@ -1,5 +1,5 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { type LobeChatDatabase } from '@lobechat/database';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { type LobeChatDatabase } from '@northcx/database';
 
 import { initNewUserForBusiness } from '@/business/server/user';
 import { UserModel } from '@/database/models/user';

@@ -1,4 +1,4 @@
-import type { EvalRunTopicResult } from '@lobechat/types';
+import type { EvalRunTopicResult } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import {

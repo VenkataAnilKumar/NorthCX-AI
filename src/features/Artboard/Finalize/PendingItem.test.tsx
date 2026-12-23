@@ -1,4 +1,4 @@
-import type { ArtboardItem, ArtboardRoundView } from '@lobechat/types';
+import type { ArtboardItem, ArtboardRoundView } from '@northcx/types';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

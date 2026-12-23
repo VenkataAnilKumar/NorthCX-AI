@@ -1,6 +1,6 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { useEffect } from 'react';
 
 import { useResolvedTabs } from '@/features/Electron/titlebar/TabBar/hooks/useResolvedTabs';

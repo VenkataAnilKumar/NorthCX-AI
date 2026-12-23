@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 
-import { installDomMatrixPolyfill } from '@lobechat/file-loaders';
+import { installDomMatrixPolyfill } from '@northcx/file-loaders';
 
 // In the bundled runtime these polyfills must land before any other module evaluates:
 // tsyringe (via @peculiar/x509) checks Reflect.getMetadata in its module body, and pdfjs-dist

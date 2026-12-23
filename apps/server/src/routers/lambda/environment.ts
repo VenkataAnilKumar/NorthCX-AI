@@ -1,4 +1,4 @@
-import { MAX_REPOSITORY_BRANCHES } from '@lobechat/connector-data/github';
+import { MAX_REPOSITORY_BRANCHES } from '@northcx/connector-data/github';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

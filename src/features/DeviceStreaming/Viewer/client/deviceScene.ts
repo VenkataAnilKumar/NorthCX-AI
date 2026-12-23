@@ -1,4 +1,4 @@
-import type { DeviceBody } from '@lobechat/electron-client-ipc/streaming';
+import type { DeviceBody } from '@northcx/electron-client-ipc/streaming';
 import {
   CanvasTexture,
   LinearFilter,

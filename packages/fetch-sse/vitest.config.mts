@@ -7,7 +7,7 @@ export default defineConfig({
     alias: [
       {
         // Keep the root import unit-testable without shadowing package subpath exports.
-        find: /^@lobechat\/model-runtime$/,
+        find: /^@northcx\/model-runtime$/,
         replacement: path.resolve(__dirname, '../model-runtime/src/helpers/index.ts'),
       },
     ],

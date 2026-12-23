@@ -1,4 +1,4 @@
-import type { AcceptanceStatus, VerifyCheckTally } from '@lobechat/types';
+import type { AcceptanceStatus, VerifyCheckTally } from '@northcx/types';
 
 import { isGoalAcceptanceTask } from './coordinatorCopy';
 import type { GoalGraphView, GoalNodeView } from './goalGraphViewModel';

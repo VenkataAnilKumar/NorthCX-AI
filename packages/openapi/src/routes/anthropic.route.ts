@@ -1,9 +1,9 @@
-import { parseOpenAIModelId } from '@lobechat/model-runtime/providers/openai/modelId';
+import { parseOpenAIModelId } from '@northcx/model-runtime/providers/openai/modelId';
 import {
   formatServerDefaultHeterogeneousModel,
   isServerDefaultHeterogeneousModel,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';

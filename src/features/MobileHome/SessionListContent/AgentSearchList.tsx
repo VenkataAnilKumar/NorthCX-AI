@@ -1,7 +1,7 @@
-import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import type { SidebarAgentItem } from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
 import { createStaticStyles } from '@lobehub/ui';
+import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@northcx/const';
+import type { SidebarAgentItem } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import LazyLoad from 'react-lazy-load';

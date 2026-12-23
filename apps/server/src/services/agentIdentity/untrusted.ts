@@ -1,4 +1,4 @@
-import type { AgentMailAttachment } from '@lobechat/types';
+import type { AgentMailAttachment } from '@northcx/types';
 
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 

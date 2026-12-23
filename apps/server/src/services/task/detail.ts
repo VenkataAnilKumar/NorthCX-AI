@@ -11,7 +11,7 @@ import {
   type TaskStatus,
   type TaskTopicHandoff,
   type WorkspaceData,
-} from '@lobechat/types';
+} from '@northcx/types';
 import pMap from 'p-map';
 
 import { AgentModel } from '@/database/models/agent';

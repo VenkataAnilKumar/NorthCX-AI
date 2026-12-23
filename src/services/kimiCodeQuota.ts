@@ -1,4 +1,4 @@
-import type { KimiCodeQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type { KimiCodeQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 
 import { getAgentQuotaStoreState } from '@/store/agentQuota';
 

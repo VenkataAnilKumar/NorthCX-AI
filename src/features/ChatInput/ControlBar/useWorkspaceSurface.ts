@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
 
 import { resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';

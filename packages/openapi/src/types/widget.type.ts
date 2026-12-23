@@ -6,8 +6,8 @@ import {
   WIDGET_VERSION_SOURCES,
   WIDGET_VERSION_STATUSES,
   WIDGET_VISIBILITIES,
-} from '@lobechat/types';
-import { widgetManifestSchema, widgetOutputSchema, widgetViewSchema } from '@lobechat/widget-spec';
+} from '@northcx/types';
+import { widgetManifestSchema, widgetOutputSchema, widgetViewSchema } from '@northcx/widget-spec';
 import { z } from 'zod';
 
 import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';

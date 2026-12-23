@@ -1,8 +1,8 @@
-import { readRequiredEvidence as readSpecs } from '@lobechat/const/verify';
-import type { RequiredEvidenceSpec, VerifyEvidenceType } from '@lobechat/types';
-import { type CoverageEvidence, coverageGaps } from '@lobechat/utils/verify/evidenceCoverage';
+import { readRequiredEvidence as readSpecs } from '@northcx/const/verify';
+import type { RequiredEvidenceSpec, VerifyEvidenceType } from '@northcx/types';
+import { type CoverageEvidence, coverageGaps } from '@northcx/utils/verify/evidenceCoverage';
 
-export { coverageGaps, executionGapTypes } from '@lobechat/utils/verify/evidenceCoverage';
+export { coverageGaps, executionGapTypes } from '@northcx/utils/verify/evidenceCoverage';
 
 /**
  * Read the (optional) evidence requirement a criterion declares on its config.

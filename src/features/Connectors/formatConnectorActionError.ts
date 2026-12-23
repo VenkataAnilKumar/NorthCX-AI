@@ -1,4 +1,4 @@
-import { ConnectorErrorCode } from '@lobechat/types';
+import { ConnectorErrorCode } from '@northcx/types';
 import { type TFunction } from 'i18next';
 
 import {

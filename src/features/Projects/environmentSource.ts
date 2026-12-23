@@ -1,4 +1,4 @@
-import type { EnvironmentConfiguration } from '@lobechat/types';
+import type { EnvironmentConfiguration } from '@northcx/types';
 
 interface EnvironmentLike {
   configuration?: Pick<EnvironmentConfiguration, 'sources'> | null;

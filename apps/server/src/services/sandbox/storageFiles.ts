@@ -1,4 +1,4 @@
-import type { EnvironmentConfiguration } from '@lobechat/types';
+import type { EnvironmentConfiguration } from '@northcx/types';
 import debug from 'debug';
 
 const log = debug('lobe-server:sandbox:workspace-files');

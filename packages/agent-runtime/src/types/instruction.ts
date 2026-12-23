@@ -4,7 +4,7 @@ import type {
   RuntimeAdditionalContextFragment,
   RuntimeInitialContext,
   RuntimeStepContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { FinishReason } from './event';
 import type { AgentState, ToolRegistry } from './state';

@@ -1,5 +1,5 @@
-import type { HeterogeneousAgentMode, HeterogeneousReasoningEffort } from '@lobechat/types';
-import { HETEROGENEOUS_AGENT_DEFAULT_SELECTION, parseModelTuple } from '@lobechat/types';
+import type { HeterogeneousAgentMode, HeterogeneousReasoningEffort } from '@northcx/types';
+import { HETEROGENEOUS_AGENT_DEFAULT_SELECTION, parseModelTuple } from '@northcx/types';
 
 import { MODEL_LABELS } from './modelOptions';
 

@@ -1,4 +1,4 @@
-import type { AgentAvailability } from '@lobechat/types';
+import type { AgentAvailability } from '@northcx/types';
 
 /**
  * Which Agents an unaddressed Channel message may be routed to. An explicit

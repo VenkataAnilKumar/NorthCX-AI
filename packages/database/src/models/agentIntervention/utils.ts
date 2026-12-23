@@ -5,7 +5,7 @@ import type {
   AgentInterventionCustomExecutionResult,
   AgentInterventionResolutionAction,
   AgentInterventionSanitizedRequest,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export const asRecord = (value: unknown): Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)

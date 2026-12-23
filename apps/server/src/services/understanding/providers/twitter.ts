@@ -1,5 +1,5 @@
-import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@lobechat/connector-data';
-import type { TwitterPost } from '@lobechat/connector-data/twitter';
+import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@northcx/connector-data';
+import type { TwitterPost } from '@northcx/connector-data/twitter';
 
 import type { UnderstandingProvider } from '../types';
 

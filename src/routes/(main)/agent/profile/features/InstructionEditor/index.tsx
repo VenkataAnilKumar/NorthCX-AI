@@ -1,8 +1,8 @@
 'use client';
 
-import { AGENT_PROFILE_URL } from '@lobechat/const';
-import { isPlatformAgentSlug } from '@lobechat/types';
 import { Alert, Button, Flexbox, Markdown, Text } from '@lobehub/ui';
+import { AGENT_PROFILE_URL } from '@northcx/const';
+import { isPlatformAgentSlug } from '@northcx/types';
 import { CopyIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

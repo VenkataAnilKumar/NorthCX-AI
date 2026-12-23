@@ -1,4 +1,4 @@
-import type { CredType } from '@lobechat/types';
+import type { CredType } from '@northcx/types';
 
 export const CredsApiName = {
   authorizeDeviceCredential: 'authorizeDeviceCredential',

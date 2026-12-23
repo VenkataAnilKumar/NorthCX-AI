@@ -1,6 +1,5 @@
 'use client';
 
-import type { DashboardVisibility, WidgetLevelFilter } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -15,6 +14,7 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import type { DashboardVisibility, WidgetLevelFilter } from '@northcx/types';
 import { t as translate } from 'i18next';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

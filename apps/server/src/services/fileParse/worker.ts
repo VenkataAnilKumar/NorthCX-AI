@@ -3,9 +3,9 @@
 // that can hold the CPU for tens of seconds, which is why it is not on the request thread.
 // Keep the imports to parsing libraries: no document service, database or auth code.
 
-import { detectFormat, parseDataset } from '@lobechat/eval-dataset-parser';
-import { isFileParseBudgetError, loadFile, UnsupportedFileTypeError } from '@lobechat/file-loaders';
-import { preflightXlsxZip } from '@lobechat/file-loaders/src/xlsxBudget';
+import { detectFormat, parseDataset } from '@northcx/eval-dataset-parser';
+import { isFileParseBudgetError, loadFile, UnsupportedFileTypeError } from '@northcx/file-loaders';
+import { preflightXlsxZip } from '@northcx/file-loaders/src/xlsxBudget';
 
 import { ChunkingLoader } from '@/libs/document-loaders';
 

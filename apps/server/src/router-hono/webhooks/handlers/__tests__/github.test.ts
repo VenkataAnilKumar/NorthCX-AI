@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
+import { getTestDB } from '@northcx/database/test-utils';
 import { Hono } from 'hono';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

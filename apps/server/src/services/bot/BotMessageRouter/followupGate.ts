@@ -1,4 +1,4 @@
-import { botWakeSchedulerCounter } from '@lobechat/observability-otel/modules/bot-wake';
+import { botWakeSchedulerCounter } from '@northcx/observability-otel/modules/bot-wake';
 import type { Message } from 'chat';
 import debug from 'debug';
 

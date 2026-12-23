@@ -1,4 +1,4 @@
-import { AgentChatConfigSchema } from '@lobechat/types';
+import { AgentChatConfigSchema } from '@northcx/types';
 import { z } from 'zod';
 
 /**

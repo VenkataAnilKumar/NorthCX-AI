@@ -1,19 +1,19 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { McpInputRequiredError } from '@lobechat/mcp-elicitation';
-import { getToolCredentialKeys, ToolDispatchRefusedError } from '@lobechat/mecha';
-import { DEFAULT_TOOL_RESULT_MAX_LENGTH, truncateToolResult } from '@lobechat/prompts/toolResult';
+import type { ElicitRequestParams } from '@modelcontextprotocol/client';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { McpInputRequiredError } from '@northcx/mcp-elicitation';
+import { getToolCredentialKeys, ToolDispatchRefusedError } from '@northcx/mecha';
+import { DEFAULT_TOOL_RESULT_MAX_LENGTH, truncateToolResult } from '@northcx/prompts/toolResult';
 import {
   type ChatToolPayload,
   connectorIdentifierCandidates,
   type DeviceClient,
-} from '@lobechat/types';
-import { checkToolArguments } from '@lobechat/utils';
+} from '@northcx/types';
+import { checkToolArguments } from '@northcx/utils';
 import {
   connectorDeviceBinding,
   isDeviceOnlyMcpEndpoint,
   shouldConnectViaDevice,
-} from '@lobechat/utils/mcpEndpoint';
-import type { ElicitRequestParams } from '@modelcontextprotocol/client';
+} from '@northcx/utils/mcpEndpoint';
 import debug from 'debug';
 
 import { ConnectorModel } from '@/database/models/connector';

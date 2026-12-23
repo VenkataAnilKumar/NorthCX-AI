@@ -6,8 +6,8 @@ import type {
   EvalCaseEnvironment,
   EvalConnectorBindings,
   EvalEnvironmentConnection,
-} from '@lobechat/types';
-import { environmentConnectionId } from '@lobechat/types';
+} from '@northcx/types';
+import { environmentConnectionId } from '@northcx/types';
 
 import { AgentEvalDatasetPackageImportError } from './errors';
 

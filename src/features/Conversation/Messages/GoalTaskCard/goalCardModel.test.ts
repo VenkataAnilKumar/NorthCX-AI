@@ -1,5 +1,5 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
-import type { GoalGraphNode, GoalGraphSnapshot, GoalItem } from '@lobechat/types';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
+import type { GoalGraphNode, GoalGraphSnapshot, GoalItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildGoalCardModel, windowPlanSteps } from './goalCardModel';

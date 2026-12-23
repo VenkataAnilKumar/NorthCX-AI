@@ -1,5 +1,5 @@
-import type { EvalCaseEnvironment, EvalRunConfig, EvalTestCaseMetadata } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { EvalCaseEnvironment, EvalRunConfig, EvalTestCaseMetadata } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { AiAgentService } from '@/server/services/aiAgent';
 import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';

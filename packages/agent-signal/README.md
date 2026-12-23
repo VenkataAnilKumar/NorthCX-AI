@@ -1,6 +1,6 @@
-# @lobechat/agent-signal
+# @northcx/agent-signal
 
-`@lobechat/agent-signal` is the shared Agent Signal domain package. It defines the language of Agent Signal nodes and source events, but it does not run policies, call model runtimes, read databases, trigger workflows, or import app server modules.
+`@northcx/agent-signal` is the shared Agent Signal domain package. It defines the language of Agent Signal nodes and source events, but it does not run policies, call model runtimes, read databases, trigger workflows, or import app server modules.
 
 Use this package when code needs browser-safe or server-safe source event types, source event constants, scope-key helpers, and the core Agent Signal node shapes.
 
@@ -13,15 +13,15 @@ Do not add app integration here. Side effects belong in `apps/server/src/service
 Import from the package root when building or inspecting source, signal, action, and executor nodes:
 
 ```ts
-import type { AgentSignalSource, BaseAction, BaseSignal } from '@lobechat/agent-signal';
-import { createAction, createSignal, createSource } from '@lobechat/agent-signal';
+import type { AgentSignalSource, BaseAction, BaseSignal } from '@northcx/agent-signal';
+import { createAction, createSignal, createSource } from '@northcx/agent-signal';
 ```
 
 Use these APIs inside runtime, scheduler, policy, and observability code that needs normalized semantic nodes.
 
 ### Source event APIs
 
-Import from `@lobechat/agent-signal/source` when producing, typing, validating, or routing source events:
+Import from `@northcx/agent-signal/source` when producing, typing, validating, or routing source events:
 
 ```ts
 import {
@@ -29,7 +29,7 @@ import {
   createSourceEvent,
   type AgentSignalSourceEvent,
   type AgentSignalSourceEventInput,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 
 const event = createSourceEvent({
   payload: {
@@ -54,7 +54,7 @@ Use `AgentSignalSourceEventInput<TSourceType>` for producer inputs and `AgentSig
 Use `getSourceEventScopeKey` for source-event payloads and `AgentSignalScopeKey` when code already has structured scope metadata:
 
 ```ts
-import { AgentSignalScopeKey, getSourceEventScopeKey } from '@lobechat/agent-signal/source';
+import { AgentSignalScopeKey, getSourceEventScopeKey } from '@northcx/agent-signal/source';
 
 const topicScopeKey = getSourceEventScopeKey({ topicId: 'topic_1' });
 const botScopeKey = AgentSignalScopeKey.forBotThread({

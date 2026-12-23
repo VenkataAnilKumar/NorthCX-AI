@@ -1,8 +1,8 @@
 'use client';
 
-import { type UserCredSummary } from '@lobechat/types';
 import { Button, Flexbox, Input, Spin } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
+import { type UserCredSummary } from '@northcx/types';
 import { useMutation } from '@tanstack/react-query';
 import { type FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

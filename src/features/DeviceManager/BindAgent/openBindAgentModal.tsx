@@ -1,8 +1,8 @@
 'use client';
 
-import type { DeviceScope, DeviceVisibility } from '@lobechat/types';
 import { Button, createModal, Flexbox, Text, useModalContext } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceScope, DeviceVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';

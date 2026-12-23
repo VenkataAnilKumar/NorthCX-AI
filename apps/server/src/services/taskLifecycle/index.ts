@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainGenerateBrief,
   chainJudgeBriefEmit,
@@ -15,7 +15,7 @@ import {
   TASK_TOPIC_HANDOFF_PROMPT_VERSION,
   TASK_TOPIC_HANDOFF_SCHEMA,
   TASK_TOPIC_HANDOFF_SCHEMA_NAME,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   BriefArtifacts,
   BriefDecision,
@@ -25,7 +25,7 @@ import type {
   TaskRunTrigger,
   TaskSchedulerContext,
   TaskTopicHandoff,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   DEFAULT_BRIEF_ACTIONS,
   readScheduleNotifyOnSuccess,
@@ -33,7 +33,7 @@ import {
   RequestTrigger,
   TASK_AUTOMATION_FAILURE_FUSE,
   TASK_RUN_SKIPPED_STATUS,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import {

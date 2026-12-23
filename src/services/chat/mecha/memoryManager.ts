@@ -1,5 +1,5 @@
-import { type UserMemoryData } from '@lobechat/context-engine';
-import { type RetrieveMemoryResult } from '@lobechat/types';
+import { type UserMemoryData } from '@northcx/context-engine';
+import { type RetrieveMemoryResult } from '@northcx/types';
 
 import { getChatStoreState } from '@/store/chat';
 import { getUserMemoryStoreState } from '@/store/userMemory';

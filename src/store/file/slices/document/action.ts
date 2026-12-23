@@ -2,9 +2,9 @@ import {
   CUSTOM_DOCUMENT_FILE_TYPE,
   CUSTOM_FOLDER_FILE_TYPE,
   DERIVED_DOCUMENT_SOURCE_TYPE,
-} from '@lobechat/const';
-import { type DocumentItem } from '@lobechat/database/schemas';
-import { createNanoId } from '@lobechat/utils';
+} from '@northcx/const';
+import { type DocumentItem } from '@northcx/database/schemas';
+import { createNanoId } from '@northcx/utils';
 import isEqual from 'fast-deep-equal';
 
 import { createReplicaSlice, recordLens } from '@/libs/replica';

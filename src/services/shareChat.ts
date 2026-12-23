@@ -4,7 +4,7 @@ import type {
   FollowUpBehavior,
   UIChatMessage,
   UserInterventionConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { TopicModel } from '@/database/models/topic';
 import type {

@@ -7,7 +7,7 @@ import {
   RelationshipEnum,
   TypesEnum,
   UserMemoryContextObjectType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

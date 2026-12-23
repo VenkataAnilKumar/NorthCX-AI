@@ -1,4 +1,4 @@
-import type { AgentAccountKind, AgentAccountPersistedKind } from '@lobechat/types';
+import type { AgentAccountKind, AgentAccountPersistedKind } from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 import { KeyRound, Mail, Phone, Wallet } from 'lucide-react';
 

@@ -1,4 +1,4 @@
-import type { DeviceCliUpdateOperation, DeviceCliUpdateStateResult } from '@lobechat/types';
+import type { DeviceCliUpdateOperation, DeviceCliUpdateStateResult } from '@northcx/types';
 
 type CliUpdateView =
   | 'failed'

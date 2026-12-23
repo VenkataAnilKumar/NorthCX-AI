@@ -1,4 +1,3 @@
-import type { HeteroSessionDirGroup, HeteroSessionDirPref } from '@lobechat/types';
 import { ClaudeCode, Codex } from '@lobehub/icons';
 import {
   ActionIcon,
@@ -12,6 +11,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { HeteroSessionDirGroup, HeteroSessionDirPref } from '@northcx/types';
 import { ChevronRight, Eye, EyeOff, Folder, FolderGit2, Timer, X } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

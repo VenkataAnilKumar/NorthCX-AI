@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { RegisterExternalWorkParams } from '@lobechat/types';
+import type { RegisterExternalWorkParams } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -55,7 +55,7 @@ export {
  * every known heterogeneous agent type on the current machine in one pass.
  * Runs in Node contexts only (the `lh connect` CLI and Electron main) — like
  * `resolveCliCommand`, it must be imported via its dedicated subpath
- * (`@lobechat/heterogeneous-agents/scanHost`), never from a browser bundle.
+ * (`@northcx/heterogeneous-agents/scanHost`), never from a browser bundle.
  */
 
 const getExternalAgentCommandCandidates = (config: ExternalAgentDescriptor): string[] => {

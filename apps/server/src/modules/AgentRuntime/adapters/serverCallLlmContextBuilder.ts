@@ -4,8 +4,8 @@ import {
   type ContextBuildInput,
   selectEnableExpertise,
   selectExpertise,
-} from '@lobechat/agent-runtime';
-import { GroupAgentBuilderIdentifier } from '@lobechat/builtin-tool-group-agent-builder';
+} from '@northcx/agent-runtime';
+import { GroupAgentBuilderIdentifier } from '@northcx/builtin-tool-group-agent-builder';
 import {
   cacheEconomicsForProvider,
   contextReplayMessageIds,
@@ -13,15 +13,15 @@ import {
   skillChangesByMessage,
   skillsFromSnapshot,
   withContextReplays,
-} from '@lobechat/context-engine';
-import { gatherContextFacts } from '@lobechat/mecha';
-import type { ChatStreamPayload } from '@lobechat/model-runtime';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+} from '@northcx/context-engine';
+import { gatherContextFacts } from '@northcx/mecha';
+import type { ChatStreamPayload } from '@northcx/model-runtime';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   buildContextEngineeringAttributes,
   CONTEXT_ENGINEERING_SPAN_NAME,
   tracer as agentRuntimeTracer,
-} from '@lobechat/observability-otel/modules/agent-runtime';
+} from '@northcx/observability-otel/modules/agent-runtime';
 import {
   type ContextReplayHistoryReset,
   type ContextReplaySnapshot,
@@ -29,7 +29,7 @@ import {
   type ResolveToolActivationContext,
   type RuntimeAdditionalContextFragment,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { serverMessagesEngine } from '@/server/modules/Mecha/ContextEngineering';
 import {

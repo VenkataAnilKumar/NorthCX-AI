@@ -1,4 +1,4 @@
-import { isAgentOperationInFlight } from '@lobechat/types';
+import { isAgentOperationInFlight } from '@northcx/types';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TaskModel } from '@/database/models/task';

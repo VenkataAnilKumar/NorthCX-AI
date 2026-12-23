@@ -1,8 +1,8 @@
-import { MESSAGE_CANCEL_FLAT } from '@lobechat/const';
-import type { ChatMessageError } from '@lobechat/types';
-import type { FetchEventSourceInit } from '@lobechat/utils/client/fetchEventSource/index';
-import { fetchEventSource } from '@lobechat/utils/client/fetchEventSource/index';
-import { sleep } from '@lobechat/utils/sleep';
+import { MESSAGE_CANCEL_FLAT } from '@northcx/const';
+import type { ChatMessageError } from '@northcx/types';
+import type { FetchEventSourceInit } from '@northcx/utils/client/fetchEventSource/index';
+import { fetchEventSource } from '@northcx/utils/client/fetchEventSource/index';
+import { sleep } from '@northcx/utils/sleep';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchSSE } from '../fetchSSE';
@@ -12,7 +12,7 @@ vi.mock('i18next', () => ({
   t: vi.fn((key) => `translated_${key}`),
 }));
 
-vi.mock('@lobechat/utils/client/fetchEventSource/index', () => ({
+vi.mock('@northcx/utils/client/fetchEventSource/index', () => ({
   fetchEventSource: vi.fn(),
 }));
 

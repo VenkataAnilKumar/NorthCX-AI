@@ -1,6 +1,6 @@
-import { WebBrowsingApiName, WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { WebBrowsingExecutionRuntime } from '@lobechat/builtin-tool-web-browsing/executionRuntime';
-import { agentShareDocumentAccessScope, ordinaryDocumentAccessScope } from '@lobechat/types';
+import { WebBrowsingApiName, WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { WebBrowsingExecutionRuntime } from '@northcx/builtin-tool-web-browsing/executionRuntime';
+import { agentShareDocumentAccessScope, ordinaryDocumentAccessScope } from '@northcx/types';
 
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { isShareBlockedBuiltinDispatch } from '@/server/services/aiAgent/shareGate';

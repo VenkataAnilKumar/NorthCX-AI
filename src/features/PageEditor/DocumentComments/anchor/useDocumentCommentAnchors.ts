@@ -1,7 +1,7 @@
 'use client';
 
-import type { DocumentCommentAnchorItem } from '@lobechat/types';
 import type { IEditor } from '@lobehub/editor';
+import type { DocumentCommentAnchorItem } from '@northcx/types';
 import { debounce } from 'es-toolkit/compat';
 import type { Dispatch, SetStateAction } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';

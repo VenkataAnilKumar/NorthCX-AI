@@ -1,4 +1,4 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   GOAL_ACCEPTANCE_TASK_TITLE,
   GOAL_TITLE_MAX_LENGTH,
@@ -6,18 +6,18 @@ import {
   goalDecisionIslandKey,
   goalSignOffIslandKey,
   type GoalStatus,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import {
   chainSummaryTitle,
   TOPIC_TITLE_JSON_SCHEMA,
   TOPIC_TITLE_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import {
   type GoalGraphSnapshot,
   type GoalMetricCriterion,
   type GoalTickResult,
   RequestTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   createReplicaSlice,

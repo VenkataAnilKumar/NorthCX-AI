@@ -14,7 +14,7 @@ const localSystemMocks = vi.hoisted(() => ({
   invoke: vi.fn(),
 }));
 
-vi.mock('@lobechat/builtin-tool-local-system/client/executor', () => ({
+vi.mock('@northcx/builtin-tool-local-system/client/executor', () => ({
   localSystemExecutor: {
     getApiNames: () => [
       'editFile',

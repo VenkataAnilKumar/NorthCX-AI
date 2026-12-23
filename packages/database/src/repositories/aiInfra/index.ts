@@ -1,12 +1,12 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { loadModels } from '@lobechat/business-model-bank/model-config';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { loadModels } from '@northcx/business-model-bank/model-config';
 import type {
   AiProviderDetailItem,
   AiProviderListItem,
   AiProviderRuntimeState,
   EnabledProvider,
   ProviderConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { isEmpty } from 'es-toolkit/compat';
 import type { AIChatModelCard, AiProviderModelListItem, EnabledAiModel } from 'model-bank';
 import {

@@ -1,11 +1,7 @@
 'use client';
 
-import {
-  type DeviceListItem,
-  isManagedCloudDevice,
-  isWakeableManagedDevice,
-} from '@lobechat/types';
 import { Block, cssVar, cx, Flexbox, Icon, Popover, Switch, Text, Tooltip } from '@lobehub/ui';
+import { type DeviceListItem, isManagedCloudDevice, isWakeableManagedDevice } from '@northcx/types';
 import { CheckIcon, ChevronDownIcon, FolderIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

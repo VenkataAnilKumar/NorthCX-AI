@@ -1,4 +1,4 @@
-import type { ImageGenerationTopic } from '@lobechat/types';
+import type { ImageGenerationTopic } from '@northcx/types';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import { FileService } from '@/server/services/file';

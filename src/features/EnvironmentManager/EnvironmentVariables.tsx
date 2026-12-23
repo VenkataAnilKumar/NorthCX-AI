@@ -1,6 +1,5 @@
 'use client';
 
-import { isRecord } from '@lobechat/utils/object';
 import {
   ActionIcon,
   Button,
@@ -12,6 +11,7 @@ import {
   Text,
   TextArea,
 } from '@lobehub/ui';
+import { isRecord } from '@northcx/utils/object';
 import { BracesIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon, XIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

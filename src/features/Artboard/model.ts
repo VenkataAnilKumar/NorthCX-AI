@@ -8,7 +8,7 @@ import {
   type ArtboardPageView,
   type ArtboardRect,
   type ArtboardRoundView,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   EDGE_LABEL_HEIGHT,

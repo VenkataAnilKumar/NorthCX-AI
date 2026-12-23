@@ -1,4 +1,4 @@
-import type { BuiltinInspector } from '@lobechat/types';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { MessageApiName } from '../../types';
 import createSendInspector from './SendMessage';

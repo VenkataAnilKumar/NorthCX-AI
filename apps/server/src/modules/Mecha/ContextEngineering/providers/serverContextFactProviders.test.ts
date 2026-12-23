@@ -1,4 +1,4 @@
-import { defaultUninstalledBuiltinTools, onDemandBuiltinToolIds } from '@lobechat/builtin-tools';
+import { defaultUninstalledBuiltinTools, onDemandBuiltinToolIds } from '@northcx/builtin-tools';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createServerContextFactProviders } from './index';

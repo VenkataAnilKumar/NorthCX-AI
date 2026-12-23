@@ -1,4 +1,4 @@
-import { AGENT_DOCUMENT_DRAG_MIME } from '@lobechat/const';
+import { AGENT_DOCUMENT_DRAG_MIME } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { readDocumentDragData, writeDocumentDragData } from './documentDragData';

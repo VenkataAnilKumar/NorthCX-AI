@@ -1,6 +1,6 @@
-import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { agentDisplayName } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

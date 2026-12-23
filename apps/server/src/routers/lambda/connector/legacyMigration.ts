@@ -1,5 +1,5 @@
-import { MARKETPLACE_INSTALL_COMPLETED_KEY, MARKETPLACE_TOOL_POLICIES_KEY } from '@lobechat/const';
-import type { LobeTool, UserConnectorMigrationPayload } from '@lobechat/types';
+import { MARKETPLACE_INSTALL_COMPLETED_KEY, MARKETPLACE_TOOL_POLICIES_KEY } from '@northcx/const';
+import type { LobeTool, UserConnectorMigrationPayload } from '@northcx/types';
 
 import {
   ConnectorMcpConnectionType,

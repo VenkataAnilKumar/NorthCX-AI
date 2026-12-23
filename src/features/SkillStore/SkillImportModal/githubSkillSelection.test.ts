@@ -1,4 +1,4 @@
-import type { GitHubSkillCandidate } from '@lobechat/types';
+import type { GitHubSkillCandidate } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { getGithubSkillChoices, toggleGithubSkillPaths } from './githubSkillSelection';

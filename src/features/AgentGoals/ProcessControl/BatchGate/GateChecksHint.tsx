@@ -1,5 +1,5 @@
-import type { GoalRolloutGateCheckKey } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Icon } from '@lobehub/ui';
+import type { GoalRolloutGateCheckKey } from '@northcx/types';
 import { CircleCheck, CircleDashed, CircleX } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import { SkillMaintainerExecutionRuntime } from '@lobechat/builtin-tool-skill-maintainer/executionRuntime';
+import { SkillMaintainerExecutionRuntime } from '@northcx/builtin-tool-skill-maintainer/executionRuntime';
 import { describe, expect, it, vi } from 'vitest';
 
 import { SkillManagementService } from '@/server/services/skillManagement';

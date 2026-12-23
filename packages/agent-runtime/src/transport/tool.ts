@@ -3,7 +3,7 @@ import type {
   RuntimeStepContext,
   StepContextTodoItem,
   WorkRegistrationIntent,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentState } from '../types';
 import type { RuntimeRetryKind } from '../utils';

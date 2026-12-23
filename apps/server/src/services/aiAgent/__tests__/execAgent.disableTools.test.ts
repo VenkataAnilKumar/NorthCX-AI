@@ -1,5 +1,5 @@
-import { WebhookDeliveryIdentifier } from '@lobechat/builtin-tool-webhook';
-import { RequestTrigger } from '@lobechat/types';
+import { WebhookDeliveryIdentifier } from '@northcx/builtin-tool-webhook';
+import { RequestTrigger } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

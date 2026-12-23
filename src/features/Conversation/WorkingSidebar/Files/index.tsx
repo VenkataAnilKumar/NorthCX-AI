@@ -1,6 +1,5 @@
 'use client';
 
-import type { ProjectFileIndexEntry } from '@lobechat/electron-client-ipc';
 import {
   ActionIcon,
   Button,
@@ -13,6 +12,7 @@ import {
   stopPropagation,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ProjectFileIndexEntry } from '@northcx/electron-client-ipc';
 import type { GitStatusEntry } from '@pierre/trees';
 import * as stylex from '@stylexjs/stylex';
 import {

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { parseTopicScheduledRun } from '@lobechat/types';
+import { parseTopicScheduledRun } from '@northcx/types';
 import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';

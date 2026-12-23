@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 import type { AskUserBridge, InterventionAnswer } from '../../askUser/AskUserBridge';
 import type { AcpAgentSessionOptions } from '../../core/acp/agentSession';

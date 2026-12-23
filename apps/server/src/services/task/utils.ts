@@ -1,5 +1,5 @@
-import type { CheckpointConfig, TaskItem } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { CheckpointConfig, TaskItem } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import isEqual from 'fast-deep-equal';
 

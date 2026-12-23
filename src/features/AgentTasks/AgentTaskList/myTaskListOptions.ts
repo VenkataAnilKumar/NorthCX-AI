@@ -1,4 +1,4 @@
-import type { TaskListFilter } from '@lobechat/types';
+import type { TaskListFilter } from '@northcx/types';
 
 import { type MyTaskListOptions, TASK_COLLECTION_PAGE_SIZE } from '@/store/task/slices/list/action';
 

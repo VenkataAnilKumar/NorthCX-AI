@@ -1,4 +1,4 @@
-import { type TaskListFilter } from '@lobechat/types';
+import { type TaskListFilter } from '@northcx/types';
 import { type NavigateFunction } from 'react-router';
 
 import {

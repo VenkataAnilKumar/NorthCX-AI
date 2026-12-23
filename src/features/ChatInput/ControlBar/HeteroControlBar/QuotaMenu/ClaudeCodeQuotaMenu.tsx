@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { ClaudeCodeQuotaSnapshot } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { ClaudeCodeQuotaSnapshot } from '@northcx/electron-client-ipc';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

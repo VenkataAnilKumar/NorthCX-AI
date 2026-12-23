@@ -9,7 +9,7 @@ import {
   SIGNAL_DECISION_LABEL_CLEARED,
   SIGNAL_DECISION_OUTCOMES,
   type SignalDecisionLabel,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

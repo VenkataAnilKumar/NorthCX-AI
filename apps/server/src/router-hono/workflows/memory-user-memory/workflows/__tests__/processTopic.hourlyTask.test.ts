@@ -1,4 +1,4 @@
-import { LayersEnum, MemorySourceType } from '@lobechat/types';
+import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { WorkflowAbort } from '@upstash/workflow';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   isHourlyMemoryExtractionCancellationRequested: vi.fn(),
 }));
 
-vi.mock('@lobechat/observability-otel/modules/upstash-workflow', () => ({
+vi.mock('@northcx/observability-otel/modules/upstash-workflow', () => ({
   buildUpstashWorkflowMetricAttributes: vi.fn(function () {
     return {};
   }),

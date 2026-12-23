@@ -1,4 +1,4 @@
-import { AGENT_RUN_BOARD_SCOPES, AGENT_RUN_BOARD_WINDOW_HOURS } from '@lobechat/types';
+import { AGENT_RUN_BOARD_SCOPES, AGENT_RUN_BOARD_WINDOW_HOURS } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

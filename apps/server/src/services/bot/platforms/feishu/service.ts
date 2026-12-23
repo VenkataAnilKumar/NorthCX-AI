@@ -36,15 +36,15 @@ import type {
   SendMessageState,
   UnpinMessageParams,
   UnpinMessageState,
-} from '@lobechat/builtin-tool-message/executionRuntime';
-import type { LarkApiClient, LarkDocLink } from '@lobechat/chat-adapter-feishu';
+} from '@northcx/builtin-tool-message/executionRuntime';
+import type { LarkApiClient, LarkDocLink } from '@northcx/chat-adapter-feishu';
 import {
   flattenLarkMessageContent,
   parseLarkDocUrl,
   supportedFeishuEmojiTypes,
   toFeishuEmojiType,
-} from '@lobechat/chat-adapter-feishu';
-import { DEFAULT_BOT_HISTORY_LIMIT } from '@lobechat/const';
+} from '@northcx/chat-adapter-feishu';
+import { DEFAULT_BOT_HISTORY_LIMIT } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 
 import type { MessageRuntimeService } from '@/server/services/toolExecution/serverRuntimes/message/adapters/types';

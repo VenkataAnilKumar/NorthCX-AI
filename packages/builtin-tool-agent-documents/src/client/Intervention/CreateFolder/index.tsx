@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { FolderPlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

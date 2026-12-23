@@ -1,4 +1,4 @@
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -80,7 +80,7 @@ vi.mock('@/database/models/file', () => ({
   }),
 }));
 
-vi.mock('@lobechat/observability-otel/modules/agent-runtime', () => ({
+vi.mock('@northcx/observability-otel/modules/agent-runtime', () => ({
   tracer: {
     startActiveSpan: (_name: string, fn: (span: unknown) => unknown) => fn(discoverySpan),
     // Marked blocks (`openStageMark`) open a plain span.

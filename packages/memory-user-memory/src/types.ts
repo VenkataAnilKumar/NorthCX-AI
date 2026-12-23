@@ -2,8 +2,8 @@ import type {
   GenerateObjectPayload,
   ModelRuntime,
   OpenAIChatMessage,
-} from '@lobechat/model-runtime';
-import type { LayersEnum, MemorySourceType } from '@lobechat/types';
+} from '@northcx/model-runtime';
+import type { LayersEnum, MemorySourceType } from '@northcx/types';
 
 import type {
   ActivityExtractor,

@@ -1,4 +1,4 @@
-import { USD_TO_CNY } from '@lobechat/const/currency';
+import { USD_TO_CNY } from '@northcx/const/currency';
 import { type Pricing } from 'model-bank';
 import { describe, expect, it } from 'vitest';
 

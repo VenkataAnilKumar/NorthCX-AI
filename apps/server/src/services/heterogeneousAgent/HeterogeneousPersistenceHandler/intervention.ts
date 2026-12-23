@@ -3,11 +3,11 @@ import {
   type AgentInterventionProvider,
   type AgentInterventionRequestData,
   sanitizeAgentInterventionRequestForReview,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import type {
   MainAgentIntent,
   MainAgentInterventionTransition,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 
 import {
   deriveAgentInterventionActivityKey,

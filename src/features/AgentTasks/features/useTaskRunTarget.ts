@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceExecutionTarget, DeviceListItem, WorkingDirConfig } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { DeviceExecutionTarget, DeviceListItem, WorkingDirConfig } from '@northcx/types';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

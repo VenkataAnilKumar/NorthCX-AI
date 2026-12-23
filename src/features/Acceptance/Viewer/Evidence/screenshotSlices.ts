@@ -1,4 +1,4 @@
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 
 type Rect = AcceptanceReviewAnnotation['rect'];
 

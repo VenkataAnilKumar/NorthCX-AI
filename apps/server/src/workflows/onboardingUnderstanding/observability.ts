@@ -1,8 +1,8 @@
-import { context as otContext } from '@lobechat/observability-otel/api';
+import { context as otContext } from '@northcx/observability-otel/api';
 import {
   observeOnboardingUnderstandingOperation,
   type OnboardingUnderstandingOperationAttributes,
-} from '@lobechat/observability-otel/modules/onboarding-understanding';
+} from '@northcx/observability-otel/modules/onboarding-understanding';
 
 import { extractTraceContext, injectActiveTraceHeaders } from '@/libs/observability/traceparent';
 

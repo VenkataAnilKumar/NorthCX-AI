@@ -1,4 +1,4 @@
-import type { CanvasComponentSpec } from '@lobechat/canvas';
+import type { CanvasComponentSpec } from '@northcx/canvas';
 import type { ReactNode } from 'react';
 
 import type { CanvasHostRoot } from './host';

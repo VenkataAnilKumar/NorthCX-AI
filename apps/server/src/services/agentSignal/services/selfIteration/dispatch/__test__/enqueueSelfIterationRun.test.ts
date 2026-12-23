@@ -1,5 +1,5 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { RequestTrigger, ThreadType } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { RequestTrigger, ThreadType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { enqueueSelfIterationRun } from '../enqueueSelfIterationRun';

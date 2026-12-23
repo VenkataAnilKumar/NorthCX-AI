@@ -1,8 +1,8 @@
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { BrowserManifest } from '@lobechat/builtin-tool-browser';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { builtinTools } from '@lobechat/builtin-tools';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { BrowserManifest } from '@northcx/builtin-tool-browser';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { builtinTools } from '@northcx/builtin-tools';
 import { describe, expect, it } from 'vitest';
 
 import { buildAllowedBuiltinTools, isDeviceToolIdentifier } from './deviceToolRegistry';

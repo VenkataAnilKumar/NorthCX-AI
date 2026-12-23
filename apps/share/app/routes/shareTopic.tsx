@@ -1,4 +1,4 @@
-import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@lobechat/business-const';
+import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@northcx/business-const';
 import type { ClientLoaderFunctionArgs, LoaderFunctionArgs, MetaFunction } from 'react-router';
 import { useLoaderData } from 'react-router';
 import { SWRConfig, unstable_serialize } from 'swr';

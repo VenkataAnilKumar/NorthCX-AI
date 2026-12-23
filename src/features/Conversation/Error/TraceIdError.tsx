@@ -1,5 +1,5 @@
-import type { ChatMessageError } from '@lobechat/types';
 import { Button, copyToClipboard, cssVar, Flexbox, Icon, toast } from '@lobehub/ui';
+import type { ChatMessageError } from '@northcx/types';
 import { AlertTriangle, Copy, RotateCw } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

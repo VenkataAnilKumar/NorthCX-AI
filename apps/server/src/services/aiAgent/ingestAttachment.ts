@@ -1,4 +1,4 @@
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import debug from 'debug';
 import mime from 'mime';
 import sharp from 'sharp';
@@ -176,7 +176,7 @@ export async function ingestAttachment(
 
   // 4. Upload + create record
   const ext = source.name?.split('.').pop() || 'bin';
-  const { nanoid } = await import('@lobechat/utils');
+  const { nanoid } = await import('@northcx/utils');
   const pathname = `files/${userId}/${nanoid()}/${source.name || `file.${ext}`}`;
 
   // `uploadFromBuffer` writes straight through `FileService`, which has no quota

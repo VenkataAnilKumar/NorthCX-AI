@@ -2,7 +2,7 @@ import type {
   EvalCaseEnvironment,
   EvalConnectorSnapshots,
   EvalTestCaseMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { EvalRuntimeContext } from '@/server/services/agentRuntime/types';

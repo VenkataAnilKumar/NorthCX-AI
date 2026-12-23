@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { RegisterArtboardWorkParams } from '@lobechat/types';
+import type { RegisterArtboardWorkParams } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

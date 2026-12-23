@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 
-import type { AgentSignalRuntimeService } from '@lobechat/builtin-tool-agent-signal';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { tracer } from '@lobechat/observability-otel/modules/agent-signal';
-import { pickTrimmedString, toRecord } from '@lobechat/utils';
+import type { AgentSignalRuntimeService } from '@northcx/builtin-tool-agent-signal';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { tracer } from '@northcx/observability-otel/modules/agent-signal';
+import { pickTrimmedString, toRecord } from '@northcx/utils';
 import pMap from 'p-map';
 
 import { AgentModel } from '@/database/models/agent';

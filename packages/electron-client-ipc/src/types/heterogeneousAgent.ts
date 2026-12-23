@@ -1,8 +1,8 @@
-import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
+import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type {
   CodexQuotaSnapshot,
   CodexRateLimitResetOutcome,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 export {
   AMP_CLI_INSTALL_COMMANDS,
@@ -28,7 +28,7 @@ export {
   QODER_CLI_AUTH_DOCS_URL,
   QODER_CLI_INSTALL_COMMANDS,
   QODER_CLI_INSTALL_DOCS_URL,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 
 export const HeterogeneousAgentSessionErrorCode = {
   AuthRequired: 'auth_required',
@@ -70,7 +70,7 @@ export type {
   ClaudeCodeQuotaUnavailableReason,
   ClaudeCodeScopedWeekly,
   HeteroQuotaWindow,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 export type {
   CodexQuotaSnapshot,
   CodexQuotaWindow,
@@ -78,12 +78,12 @@ export type {
   CodexRateLimitResetCredits,
   CodexRateLimitResetOutcome,
   CodexRateLimitSnapshot,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 export type {
   KimiCodeExtraUsage,
   KimiCodeQuotaSnapshot,
   KimiCodeQuotaUnavailableReason,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 export interface CodexRateLimitResetResult {
   outcome: CodexRateLimitResetOutcome;

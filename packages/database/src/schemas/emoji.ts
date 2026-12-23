@@ -1,4 +1,4 @@
-import type { EmojiPackKind, EmojiPackScope, EmojiPackVisibility } from '@lobechat/types';
+import type { EmojiPackKind, EmojiPackScope, EmojiPackVisibility } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,

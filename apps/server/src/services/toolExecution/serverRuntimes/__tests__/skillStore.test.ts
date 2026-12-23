@@ -1,4 +1,4 @@
-import { RBAC_PERMISSIONS } from '@lobechat/const/rbac';
+import { RBAC_PERMISSIONS } from '@northcx/const/rbac';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -17,11 +17,11 @@ vi.mock('@/database/models/agent', () => ({
   }),
 }));
 
-vi.mock('@lobechat/builtin-tool-skill-store', () => ({
+vi.mock('@northcx/builtin-tool-skill-store', () => ({
   SkillStoreIdentifier: 'lobe-skill-store',
 }));
 
-vi.mock('@lobechat/builtin-tool-skill-store/executionRuntime', () => ({
+vi.mock('@northcx/builtin-tool-skill-store/executionRuntime', () => ({
   // Minimal stub so the factory can wrap the service without pulling the real
   // package runtime; the test only cares about how SkillImporter is constructed.
   SkillStoreExecutionRuntime: vi.fn(function (this: any, opts: any) {

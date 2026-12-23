@@ -1,4 +1,4 @@
-import { AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskStatus } from '@northcx/types';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { userMemoryKeys } from '@/libs/swr/keys';

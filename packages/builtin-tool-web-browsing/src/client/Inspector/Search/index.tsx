@@ -1,8 +1,7 @@
 'use client';
 
-import type { BuiltinInspectorProps, SearchQuery, UniformSearchResponse } from '@lobechat/types';
-import { Text } from '@lobehub/ui';
-import { cssVar, cx } from '@lobehub/ui';
+import { cssVar, cx, Text } from '@lobehub/ui';
+import type { BuiltinInspectorProps, SearchQuery, UniformSearchResponse } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

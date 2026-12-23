@@ -1,4 +1,4 @@
-import { evaluate, type EvaluateResult } from '@lobechat/eval-rubric';
+import { evaluate, type EvaluateResult } from '@northcx/eval-rubric';
 import type {
   EvalBenchmarkRubric,
   EvalCaseEnvironment,
@@ -9,8 +9,8 @@ import type {
   EvalTestCaseMetadata,
   EvalThreadResult,
   RubricType,
-} from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AiAgentService } from '@/server/services/aiAgent';

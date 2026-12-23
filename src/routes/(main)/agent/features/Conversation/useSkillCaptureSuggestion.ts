@@ -1,4 +1,4 @@
-import type { TopicSkillCaptureState } from '@lobechat/types';
+import type { TopicSkillCaptureState } from '@northcx/types';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { agentSignalService } from '@/services/agentSignal';

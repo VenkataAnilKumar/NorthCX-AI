@@ -16,32 +16,32 @@ import type {
   LLMTrace,
   LLMTraceInput,
   LLMTransport,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   resolveLLMMaxAttempts,
   resolveLLMRetryBudget,
   shouldRetryLLM,
-} from '@lobechat/agent-runtime';
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
+} from '@northcx/agent-runtime';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
 import {
   type ChatStreamPayload,
   consumeStreamUntilDone,
   ModelEmptyError,
   type ModelRuntime,
-} from '@lobechat/model-runtime';
+} from '@northcx/model-runtime';
 import {
   context as otelContext,
   SpanKind,
   SpanStatusCode,
   trace as otelTrace,
-} from '@lobechat/observability-otel/api';
+} from '@northcx/observability-otel/api';
 import {
   buildChatRequestAttributes,
   buildChatResponseAttributes,
   chatSpanName,
   tracer as agentRuntimeTracer,
-} from '@lobechat/observability-otel/modules/agent-runtime';
-import { RequestTrigger, toAgentShareVisitorIds } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/agent-runtime';
+import { RequestTrigger, toAgentShareVisitorIds } from '@northcx/types';
 import { type AiModelConfig, ModelProvider } from 'model-bank';
 
 import { AiModelModel } from '@/database/models/aiModel';

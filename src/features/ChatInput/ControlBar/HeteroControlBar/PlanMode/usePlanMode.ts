@@ -1,7 +1,7 @@
-import { isDesktop } from '@lobechat/const';
-import { getCodexAppServerUnsupportedArgs } from '@lobechat/heterogeneous-agents/codexAppServerArgs';
-import { CODEX_COLLABORATION_MODE_RUNTIME, getWorktreeModeKey } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { getCodexAppServerUnsupportedArgs } from '@northcx/heterogeneous-agents/codexAppServerArgs';
+import { CODEX_COLLABORATION_MODE_RUNTIME, getWorktreeModeKey } from '@northcx/types';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

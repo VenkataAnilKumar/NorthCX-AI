@@ -9,14 +9,14 @@ import type {
   UpdateContextToolInputSchema,
   UpdateIdentityToolInputSchema,
   UpdatePreferenceToolInputSchema,
-} from '@lobechat/memory-user-memory/schemas';
+} from '@northcx/memory-user-memory/schemas';
 import type {
   BuiltinToolContext,
   BuiltinToolResult,
   QueryTaxonomyOptionsParams,
   SearchMemoryParams,
-} from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+} from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 import type { z } from 'zod';
 
 import { userMemoryService } from '@/services/userMemory';

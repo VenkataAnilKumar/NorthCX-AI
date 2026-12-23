@@ -1,6 +1,5 @@
 'use client';
 
-import { MAX_WIDTH } from '@lobechat/const';
 import {
   Avatar,
   Button,
@@ -14,6 +13,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { MAX_WIDTH } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { CircleCheckIcon, LogOutIcon, UnplugIcon } from 'lucide-react';
 import { type ReactNode } from 'react';

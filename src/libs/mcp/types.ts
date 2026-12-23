@@ -1,5 +1,5 @@
-import type { MCPErrorType } from '@lobechat/types';
-import type { McpDeviceBinding } from '@lobechat/utils/mcpEndpoint';
+import type { MCPErrorType } from '@northcx/types';
+import type { McpDeviceBinding } from '@northcx/utils/mcpEndpoint';
 
 interface InputSchema {
   [k: string]: unknown;

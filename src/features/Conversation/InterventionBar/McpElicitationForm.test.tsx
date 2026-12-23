@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { MCP_CONTINUATION_CONTROL } from '@lobechat/mcp-elicitation/types';
+import { MCP_CONTINUATION_CONTROL } from '@northcx/mcp-elicitation/types';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 

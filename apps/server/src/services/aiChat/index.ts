@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { createTimingHelpers } from '@lobechat/utils';
+import type { LobeChatDatabase } from '@northcx/database';
+import { createTimingHelpers } from '@northcx/utils';
 
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';

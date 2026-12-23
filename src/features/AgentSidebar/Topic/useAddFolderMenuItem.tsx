@@ -1,5 +1,5 @@
-import { AGENT_CHAT_URL, isDesktop } from '@lobechat/const';
 import { type DropdownItem, Icon, toast } from '@lobehub/ui';
+import { AGENT_CHAT_URL, isDesktop } from '@northcx/const';
 import { FolderPlusIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

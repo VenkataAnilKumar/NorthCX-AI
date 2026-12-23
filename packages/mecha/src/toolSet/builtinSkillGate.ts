@@ -2,8 +2,8 @@ import {
   AgentBrowserIdentifier,
   ArtifactsIdentifier,
   LobeHubIdentifier,
-} from '@lobechat/builtin-skills/manifests';
-import { type LobeAgentChatConfig, resolveToolMode } from '@lobechat/types';
+} from '@northcx/builtin-skills/manifests';
+import { type LobeAgentChatConfig, resolveToolMode } from '@northcx/types';
 
 // #23412 changed an absent builtin skill preference from Auto to off. Older
 // clients did not write an entry even when a user explicitly chose Auto.

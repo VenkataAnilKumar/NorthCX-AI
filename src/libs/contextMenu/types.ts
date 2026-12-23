@@ -1,5 +1,5 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
 import type { ContextMenuItem, ItemType, showContextMenu as showWebContextMenu } from '@lobehub/ui';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 
 type NativeMenuIcon = {
   sfSymbol?: SFSymbol;

@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { connectorMcpEndpoint, shouldConnectViaDevice } from '@lobechat/utils/mcpEndpoint';
+import type { LobeChatDatabase } from '@northcx/database';
+import { connectorMcpEndpoint, shouldConnectViaDevice } from '@northcx/utils/mcpEndpoint';
 import debug from 'debug';
 
 import { ConnectorToolModel } from '@/database/models/connectorTool';

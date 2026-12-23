@@ -1,6 +1,6 @@
-import type { AgentState, ToolRunExecution } from '@lobechat/agent-runtime';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import type { ChatToolPayload } from '@lobechat/types';
+import type { AgentState, ToolRunExecution } from '@northcx/agent-runtime';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import type { ChatToolPayload } from '@northcx/types';
 import debug from 'debug';
 
 import {

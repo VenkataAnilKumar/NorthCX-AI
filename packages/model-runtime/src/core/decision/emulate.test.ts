@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { Type as SchemaType } from '@google/genai';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { convertOpenAISchemaToGoogleSchema } from '../../providers/google/generateObject';

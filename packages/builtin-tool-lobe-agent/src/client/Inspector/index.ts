@@ -1,5 +1,5 @@
-import { AskUserQuestionInspector } from '@lobechat/builtin-tool-user-interaction/client';
-import type { BuiltinInspector } from '@lobechat/types';
+import { AskUserQuestionInspector } from '@northcx/builtin-tool-user-interaction/client';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { LobeAgentApiName } from '../../types';
 import { AnalyzeMediaInspector } from './AnalyzeMedia';

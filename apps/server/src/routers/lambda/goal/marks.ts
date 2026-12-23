@@ -1,4 +1,4 @@
-import { GOAL_MARK_KINDS } from '@lobechat/const/goal';
+import { GOAL_MARK_KINDS } from '@northcx/const/goal';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -10,7 +10,7 @@ const boundary = vi.hoisted(() => ({ deliver: vi.fn(), queue: true }));
 vi.mock('@/server/services/queue/impls', () => ({
   isQueueAgentRuntimeEnabled: () => boundary.queue,
 }));
-vi.mock('@lobechat/env/agentHook', () => ({ getAgentHookConfig: () => ({}) }));
+vi.mock('@northcx/env/agentHook', () => ({ getAgentHookConfig: () => ({}) }));
 vi.mock('./httpWebhook', () => ({
   deliverWebhook: boundary.deliver,
   executeToolCallWebhook: vi.fn(),

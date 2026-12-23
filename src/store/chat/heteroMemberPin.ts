@@ -1,4 +1,4 @@
-import type { HeterogeneousReasoningEffort, HeterogeneousSpeedMode } from '@lobechat/types';
+import type { HeterogeneousReasoningEffort, HeterogeneousSpeedMode } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

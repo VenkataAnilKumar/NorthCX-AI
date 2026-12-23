@@ -13,12 +13,12 @@ import { qstashAuth as agentAuth } from '../../../agent/middlewares/qstashAuth';
 import { qstashAuth, workflowAuth } from '../qstashAuth';
 
 const desktop = vi.hoisted(() => ({ isDesktop: false }));
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return desktop.isDesktop;
   },
 }));
-vi.mock('@lobechat/observability-otel/modules/upstash-workflow', () => ({
+vi.mock('@northcx/observability-otel/modules/upstash-workflow', () => ({
   recordUpstashWorkflowEvent: vi.fn(),
 }));
 

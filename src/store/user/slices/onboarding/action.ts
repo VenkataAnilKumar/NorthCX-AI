@@ -1,10 +1,10 @@
-import { CURRENT_ONBOARDING_VERSION, INBOX_SESSION_ID } from '@lobechat/const';
+import { CURRENT_ONBOARDING_VERSION, INBOX_SESSION_ID } from '@northcx/const';
 import {
   CLASSIC_ONBOARDING_MAX_STEP,
   parsePluginEntry,
   setBuiltinPluginMode,
   upsertConnectorEnabled,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { userService } from '@/services/user';
 import { type StoreSetter } from '@/store/types';
@@ -109,8 +109,8 @@ export class OnboardingActionImpl {
     const [{ getAgentStoreState }, { isOnDemandBuiltinTool }, { legacyBuiltinSkillIds }] =
       await Promise.all([
         import('@/store/agent'),
-        import('@lobechat/builtin-tools'),
-        import('@lobechat/mecha/builtinSkillGate'),
+        import('@northcx/builtin-tools'),
+        import('@northcx/mecha/builtinSkillGate'),
       ]);
     const currentSettings = settingsSelectors.currentSettings(this.#get());
     const defaultEntry = currentSettings.defaultAgent?.config?.plugins?.find(

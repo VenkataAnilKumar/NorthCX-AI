@@ -1,10 +1,10 @@
-import { LobeHubIdentifier } from '@lobechat/builtin-skills/manifests';
-import { getUserDisabledToolIds } from '@lobechat/builtin-tools';
-import { isDesktop } from '@lobechat/const';
-import type { OperationSkillSet } from '@lobechat/context-engine';
-import { mentionsTopic } from '@lobechat/context-engine';
-import { assembleSkillPool, type ResolvedAgentConfig } from '@lobechat/mecha';
-import { getAutoPluginIds, type UIChatMessage } from '@lobechat/types';
+import { LobeHubIdentifier } from '@northcx/builtin-skills/manifests';
+import { getUserDisabledToolIds } from '@northcx/builtin-tools';
+import { isDesktop } from '@northcx/const';
+import type { OperationSkillSet } from '@northcx/context-engine';
+import { mentionsTopic } from '@northcx/context-engine';
+import { assembleSkillPool, type ResolvedAgentConfig } from '@northcx/mecha';
+import { getAutoPluginIds, type UIChatMessage } from '@northcx/types';
 import debug from 'debug';
 
 import { getAgentStoreState } from '@/store/agent';

@@ -1,4 +1,4 @@
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { type TFunction } from 'i18next';
 import { describe, expect, it, vi } from 'vitest';
 

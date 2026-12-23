@@ -5,7 +5,7 @@ import type {
   PageSelection,
   UploadFileItem,
   VoiceMessageRecording,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { fileService } from '@/services/file';
 import { getOptimisticMessageMedia } from '@/store/chat/slices/agentRun/actions/entries/conversationLifecycle/optimisticMessageMedia';

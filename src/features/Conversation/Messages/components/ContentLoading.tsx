@@ -1,5 +1,5 @@
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
 import { Flexbox, Spin } from '@lobehub/ui';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

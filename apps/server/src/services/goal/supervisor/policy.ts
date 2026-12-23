@@ -3,8 +3,8 @@ import type {
   GoalGraphSnapshot,
   GoalItem,
   TaskItem,
-} from '@lobechat/types';
-import { isAgentOperationInFlight } from '@lobechat/types';
+} from '@northcx/types';
+import { isAgentOperationInFlight } from '@northcx/types';
 
 import type { AgentOperationItem } from '@/database/schemas/agentOperations';
 import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/helpers/heteroErrors';

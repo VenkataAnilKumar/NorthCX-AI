@@ -1,4 +1,4 @@
-import { reportLargeAllocation } from '@lobechat/const/largeAllocation';
+import { reportLargeAllocation } from '@northcx/const/largeAllocation';
 
 /**
  * A remote file was larger than the byte cap the caller allows. Typed so provider

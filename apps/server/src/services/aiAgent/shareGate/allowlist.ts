@@ -1,19 +1,19 @@
 import {
   AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS,
   isBuiltinToolIdentifier,
-} from '@lobechat/builtin-tools';
-import { ChannelApiName, ChannelIdentifier } from '@lobechat/const';
+} from '@northcx/builtin-tools';
+import { ChannelApiName, ChannelIdentifier } from '@northcx/const';
 
 /**
  * See `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS`'s JSDoc in
- * `@lobechat/builtin-tools` for the full per-identifier evidence. Aliased here
+ * `@northcx/builtin-tools` for the full per-identifier evidence. Aliased here
  * so the two enforcement points below read as one local rule.
  */
 export const SHARE_VISITOR_ALLOWED_IDENTIFIERS = AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS;
 
 /**
  * Whether `identifier` belongs to the population this allowlist governs — the
- * real builtin tool registry (`@lobechat/builtin-tools`), the same source
+ * real builtin tool registry (`@northcx/builtin-tools`), the same source
  * `BuiltinToolsExecutor`/`hasServerRuntime` resolve against. MCP servers,
  * market plugins, and custom plugins never appear in this registry, so they
  * fall outside this allowlist's jurisdiction entirely and are left to

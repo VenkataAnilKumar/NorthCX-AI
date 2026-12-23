@@ -1,5 +1,5 @@
-import type { VerifyEvidenceChapterKind } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { VerifyEvidenceChapterKind } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 
 export const styles = stylex.create({

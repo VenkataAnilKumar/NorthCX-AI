@@ -5,9 +5,9 @@ import type {
   ISnapshotStore,
   PartialSnapshot,
   StepSnapshot,
-} from '@lobechat/agent-tracing';
-import type { ChatMessageErrorAttribution, ChatMessageErrorSeverity } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/agent-tracing';
+import type { ChatMessageErrorAttribution, ChatMessageErrorSeverity } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import { timeCpu } from '@/server/utils/agentLoopObservation';

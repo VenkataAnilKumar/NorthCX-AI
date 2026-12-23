@@ -5,8 +5,8 @@ import {
   StaleUnderstandingSessionError,
   UnderstandingResourceNotFoundError,
   UnderstandingSessionNotFoundError,
-} from '@lobechat/database';
-import { observeOnboardingUnderstandingOperation } from '@lobechat/observability-otel/modules/onboarding-understanding';
+} from '@northcx/database';
+import { observeOnboardingUnderstandingOperation } from '@northcx/observability-otel/modules/onboarding-understanding';
 import type { InvokableWorkflow, PublicServeOptions, WorkflowContext } from '@upstash/workflow';
 
 import { getServerDB } from '@/database/server';

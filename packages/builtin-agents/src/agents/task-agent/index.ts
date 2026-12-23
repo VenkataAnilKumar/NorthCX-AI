@@ -1,5 +1,5 @@
-import { TaskIdentifier } from '@lobechat/builtin-tool-task';
-import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
+import { TaskIdentifier } from '@northcx/builtin-tool-task';
+import { DEFAULT_INBOX_AVATAR } from '@northcx/const';
 
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';

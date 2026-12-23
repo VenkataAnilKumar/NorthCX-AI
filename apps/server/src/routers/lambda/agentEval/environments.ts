@@ -1,5 +1,5 @@
-import type { EvalCaseEnvironment } from '@lobechat/types';
-import { redactEnvironmentConnections } from '@lobechat/types';
+import type { EvalCaseEnvironment } from '@northcx/types';
+import { redactEnvironmentConnections } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

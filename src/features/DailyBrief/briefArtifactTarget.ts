@@ -1,4 +1,4 @@
-import type { BriefArtifactDocument } from '@lobechat/types';
+import type { BriefArtifactDocument } from '@northcx/types';
 
 /** What opening one brief artifact shows. */
 export type BriefArtifactTarget =

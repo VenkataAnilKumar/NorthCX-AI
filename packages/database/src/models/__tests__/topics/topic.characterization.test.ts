@@ -1,4 +1,4 @@
-import { ThreadType } from '@lobechat/types';
+import { ThreadType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

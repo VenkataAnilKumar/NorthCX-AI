@@ -4,9 +4,9 @@ import {
   crawlResultsPrompt,
   escapeXmlAttr,
   escapeXmlContent,
-} from '@lobechat/prompts';
-import { appendTextWindowNotice, sliceHead, sliceTextWindow } from '@lobechat/prompts/textWindow';
-import type { CrawlUniformResult } from '@lobechat/types';
+} from '@northcx/prompts';
+import { appendTextWindowNotice, sliceHead, sliceTextWindow } from '@northcx/prompts/textWindow';
+import type { CrawlUniformResult } from '@northcx/types';
 
 import { CRAWL_CONTENT_LIMITED_COUNT } from '../const';
 import { compactWebMarkdown } from './compactWebMarkdown';

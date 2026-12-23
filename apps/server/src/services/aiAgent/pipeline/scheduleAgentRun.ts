@@ -1,5 +1,5 @@
-import type { ScheduleAgentRunParams, ScheduleAgentRunResult } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { ScheduleAgentRunParams, ScheduleAgentRunResult } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

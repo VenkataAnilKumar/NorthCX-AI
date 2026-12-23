@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type { ScmProvider } from '@lobechat/types';
+import type { ScmProvider } from '@northcx/types';
 import debug from 'debug';
 
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';

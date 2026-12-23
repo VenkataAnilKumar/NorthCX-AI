@@ -1,4 +1,4 @@
-import { resolveOwnedWorktrees } from '@lobechat/types';
+import { resolveOwnedWorktrees } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

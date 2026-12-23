@@ -1,4 +1,4 @@
-import type { DeviceListItem, DeviceScope } from '@lobechat/types';
+import type { DeviceListItem, DeviceScope } from '@northcx/types';
 
 import type { DeviceListResult } from '@/store/device';
 

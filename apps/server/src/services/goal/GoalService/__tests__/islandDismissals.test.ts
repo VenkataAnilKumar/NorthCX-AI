@@ -3,7 +3,7 @@ import {
   goalClarificationIslandKey,
   goalDecisionIslandKey,
   goalSignOffIslandKey,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';

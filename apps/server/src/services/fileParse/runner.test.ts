@@ -2,7 +2,7 @@ import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { UnsupportedFileTypeError } from '@lobechat/file-loaders';
+import { UnsupportedFileTypeError } from '@northcx/file-loaders';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { FileParseError } from './errors';

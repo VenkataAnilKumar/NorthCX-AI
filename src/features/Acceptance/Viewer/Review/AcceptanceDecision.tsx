@@ -1,7 +1,7 @@
 'use client';
 
-import { buildAcceptanceRepairPrompt } from '@lobechat/prompts';
 import { Button, copyToClipboard, Flexbox, Text, toast } from '@lobehub/ui';
+import { buildAcceptanceRepairPrompt } from '@northcx/prompts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

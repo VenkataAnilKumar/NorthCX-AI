@@ -1,9 +1,9 @@
 // @vitest-environment node
-import { deriveOperationEditedFiles } from '@lobechat/builtin-tools/operationArtifacts';
-import { resolveConversationTail } from '@lobechat/conversation-flow';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { chatGroups, messagePlugins, messages, topics } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { deriveOperationEditedFiles } from '@northcx/builtin-tools/operationArtifacts';
+import { resolveConversationTail } from '@northcx/conversation-flow';
+import { type LobeChatDatabase } from '@northcx/database';
+import { chatGroups, messagePlugins, messages, topics } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageRouter } from '../../message';

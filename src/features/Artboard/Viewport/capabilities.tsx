@@ -1,4 +1,4 @@
-import type { ArtboardBoardView } from '@lobechat/types';
+import type { ArtboardBoardView } from '@northcx/types';
 import { createContext, type ReactNode, use } from 'react';
 
 import type { JourneyView } from '../Verify/flow';

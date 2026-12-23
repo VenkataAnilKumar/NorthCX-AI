@@ -1,6 +1,5 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import {
   ReactCodeblockPlugin,
   ReactCodePlugin,
@@ -13,6 +12,7 @@ import {
 import { Editor, useEditor } from '@lobehub/editor/react';
 import { Flexbox, TextArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';

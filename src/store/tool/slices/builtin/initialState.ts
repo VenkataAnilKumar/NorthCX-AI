@@ -1,6 +1,6 @@
-import { builtinSkillManifests } from '@lobechat/builtin-skills/manifests';
-import { builtinTools, defaultUninstalledBuiltinTools } from '@lobechat/builtin-tools';
-import { type BuiltinSkillManifest, type LobeBuiltinTool } from '@lobechat/types';
+import { builtinSkillManifests } from '@northcx/builtin-skills/manifests';
+import { builtinTools, defaultUninstalledBuiltinTools } from '@northcx/builtin-tools';
+import { type BuiltinSkillManifest, type LobeBuiltinTool } from '@northcx/types';
 
 import { filterBuiltinSkills } from '@/helpers/skillFilters';
 import { createReplicaState, type ReplicaState } from '@/libs/replica';

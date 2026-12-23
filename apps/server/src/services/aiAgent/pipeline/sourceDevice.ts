@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { SourceDeviceMetadata } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { SourceDeviceMetadata } from '@northcx/types';
 import debug from 'debug';
 
 import { DeviceModel } from '@/database/models/device';

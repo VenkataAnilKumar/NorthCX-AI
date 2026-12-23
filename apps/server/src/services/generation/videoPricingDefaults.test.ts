@@ -1,10 +1,10 @@
 // @vitest-environment node
-import { getModelParameters, getModelPricing } from '@lobechat/model-runtime';
+import { getModelParameters, getModelPricing } from '@northcx/model-runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fillVideoPricingDefaults } from './videoPricingDefaults';
 
-vi.mock('@lobechat/model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as object),
   getModelParameters: vi.fn(),
   getModelPricing: vi.fn(),

@@ -1,5 +1,5 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Flexbox, Skeleton } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { Clock3Icon, ClockArrowUp } from 'lucide-react';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';

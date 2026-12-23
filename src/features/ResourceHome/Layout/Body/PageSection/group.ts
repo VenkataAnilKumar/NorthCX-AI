@@ -1,4 +1,4 @@
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 
 import type { DocsPageSectionView } from '@/store/global/initialState';
 import { getTimeGroupId, sortTimeGroups } from '@/utils/client/topic';

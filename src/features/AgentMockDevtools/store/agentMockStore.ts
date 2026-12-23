@@ -1,4 +1,4 @@
-import type { PlaybackState, SpeedMultiplier } from '@lobechat/agent-mock';
+import type { PlaybackState, SpeedMultiplier } from '@northcx/agent-mock';
 import { create } from 'zustand';
 
 const LOOP_STORAGE_KEY = 'LOBE_AGENT_MOCK_LOOP';

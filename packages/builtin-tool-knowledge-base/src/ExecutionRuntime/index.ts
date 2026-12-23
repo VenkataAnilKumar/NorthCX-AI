@@ -1,12 +1,12 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import {
   formatSearchResults,
   promptFileContents,
   promptNoKnowledgeBaseInScope,
   promptNoSearchResults,
-} from '@lobechat/prompts';
-import { sliceReadWindow } from '@lobechat/prompts/textWindow';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+} from '@northcx/prompts';
+import { sliceReadWindow } from '@northcx/prompts/textWindow';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import type {
   AddFilesArgs,

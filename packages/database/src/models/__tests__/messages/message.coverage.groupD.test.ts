@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

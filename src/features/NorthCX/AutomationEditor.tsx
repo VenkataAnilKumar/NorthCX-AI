@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXAutomationCatalog, NorthCXAutomationDefinition } from '@lobechat/types';
 import { Button, Flexbox, Input, Select, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXAutomationCatalog, NorthCXAutomationDefinition } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FormEvent, memo, useState } from 'react';
 

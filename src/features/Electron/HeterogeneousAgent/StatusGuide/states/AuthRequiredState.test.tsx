@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { HETEROGENEOUS_AGENT_GUIDE_CONFIG } from '../config';
 import AuthRequiredState from './AuthRequiredState';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   isDesktop: false,
 }));

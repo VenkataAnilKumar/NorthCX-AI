@@ -1,9 +1,9 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobechatConstModule from '@lobechat/const';
-import type * as ElectronClientIpcModule from '@lobechat/electron-client-ipc';
-import type { DeviceListItem } from '@lobechat/types';
+import type * as LobechatConstModule from '@northcx/const';
+import type * as ElectronClientIpcModule from '@northcx/electron-client-ipc';
+import type { DeviceListItem } from '@northcx/types';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -34,12 +34,12 @@ const mockService = vi.hoisted(() => ({
   listClaudeCodeAccounts: vi.fn(async () => [] as unknown[]),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConstModule>()),
   isDesktop: true,
 }));
 
-vi.mock('@lobechat/electron-client-ipc', async (importOriginal) => ({
+vi.mock('@northcx/electron-client-ipc', async (importOriginal) => ({
   ...(await importOriginal<typeof ElectronClientIpcModule>()),
   useWatchBroadcast: vi.fn(),
 }));

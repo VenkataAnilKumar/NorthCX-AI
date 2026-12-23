@@ -6,7 +6,7 @@
  * the other stores' lists. The replica wiring itself is covered by
  * `replica.test.ts`.
  */
-import type { TrashItem } from '@lobechat/types';
+import type { TrashItem } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { forgetThreadRemovals } from '@/business/client/channel/storeHooks';

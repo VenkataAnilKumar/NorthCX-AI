@@ -1,11 +1,11 @@
-import { AcceptanceEvidenceIdentifier } from '@lobechat/builtin-tool-acceptance-evidence';
-import { DEFAULT_MAX_REPAIR_ROUNDS, isCheckWaivedByDispute } from '@lobechat/const/verify';
+import { AcceptanceEvidenceIdentifier } from '@northcx/builtin-tool-acceptance-evidence';
+import { DEFAULT_MAX_REPAIR_ROUNDS, isCheckWaivedByDispute } from '@northcx/const/verify';
 import {
   RequestTrigger,
   type VerifyAgentPlanConfig,
   type VerifyCheckItem,
   type VerifyRunMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

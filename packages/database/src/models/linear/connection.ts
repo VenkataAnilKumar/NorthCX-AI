@@ -2,7 +2,7 @@ import type {
   LinearConnectionCredentials,
   LinearConnectionMetadata,
   LinearConnectionView,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import type { LinearConnectionItem } from '../../schemas';

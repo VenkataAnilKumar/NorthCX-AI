@@ -1,5 +1,5 @@
-import type { StreamStartParentMessage } from '@lobechat/agent-gateway-client';
-import type { MainAgentRunState } from '@lobechat/heterogeneous-agents';
+import type { StreamStartParentMessage } from '@northcx/agent-gateway-client';
+import type { MainAgentRunState } from '@northcx/heterogeneous-agents';
 
 import type { MessageModel } from '@/database/models/message';
 import type { ThreadModel } from '@/database/models/thread';

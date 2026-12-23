@@ -1,4 +1,4 @@
-import type { ConnectorVisibility } from '@lobechat/types';
+import type { ConnectorVisibility } from '@northcx/types';
 
 import type { PluginModel } from '@/database/models/plugin';
 

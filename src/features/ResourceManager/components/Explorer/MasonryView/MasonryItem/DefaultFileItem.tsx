@@ -1,5 +1,5 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
 import { Button, createStaticStyles, cx, Flexbox, stopPropagation, Tooltip } from '@lobehub/ui';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { isNull } from 'es-toolkit/compat';
 import { FileBoxIcon, Folder } from 'lucide-react';
 import { memo } from 'react';

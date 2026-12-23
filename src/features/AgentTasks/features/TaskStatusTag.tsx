@@ -1,4 +1,3 @@
-import type { TaskStatus } from '@lobechat/types';
 import {
   createStaticStyles,
   cssVar,
@@ -9,6 +8,7 @@ import {
   Spin,
   Tooltip,
 } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
 import type { ReactNode } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

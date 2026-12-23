@@ -1,11 +1,11 @@
-import { TOPIC_MESSAGE_SEARCH_LIMIT } from '@lobechat/const';
+import { TOPIC_MESSAGE_SEARCH_LIMIT } from '@northcx/const';
 import type {
   DBMessageItem,
   IThreadType,
   ModelReasoning,
   TopicMessageSearchMatch,
-} from '@lobechat/types';
-import { ThreadType } from '@lobechat/types';
+} from '@northcx/types';
+import { ThreadType } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import {
   and,

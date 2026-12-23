@@ -1,5 +1,5 @@
-import type { InboundWebhookItem, InboundWebhookRouteItem } from '@lobechat/types';
-import { genericWebhookIdentifierOf } from '@lobechat/types';
+import type { InboundWebhookItem, InboundWebhookRouteItem } from '@northcx/types';
+import { genericWebhookIdentifierOf } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { visibleDeliveryChannels } from '@/business/server/channel/deliveryChannels';

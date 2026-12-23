@@ -1,5 +1,3 @@
-import { type DiscoverMcpDetail, type McpListResponse, type McpQueryParams } from '@lobechat/types';
-import { CacheRevalidate, CacheTag, McpCategory, McpSorts } from '@lobechat/types';
 import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
 import {
   type AgentEventRequest,
@@ -7,6 +5,8 @@ import {
   type InstallReportRequest,
   type PluginEventRequest,
 } from '@lobehub/market-types';
+import { type DiscoverMcpDetail, type McpListResponse, type McpQueryParams } from '@northcx/types';
+import { CacheRevalidate, CacheTag, McpCategory, McpSorts } from '@northcx/types';
 
 import { normalizeLocale } from '@/locales/resources';
 

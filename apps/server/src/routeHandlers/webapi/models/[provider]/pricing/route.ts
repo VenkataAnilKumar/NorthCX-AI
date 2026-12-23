@@ -1,5 +1,5 @@
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
-import { ChatErrorType } from '@lobechat/types';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
+import { ChatErrorType } from '@northcx/types';
 import debug from 'debug';
 
 import { AiProviderModel } from '@/database/models/aiProvider';

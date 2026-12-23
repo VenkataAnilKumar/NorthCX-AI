@@ -1,6 +1,6 @@
-import type { CrawlPluginState } from '@lobechat/types';
-import type { CrawlErrorResult } from '@lobechat/web-crawler';
 import { Flexbox, ScrollShadow } from '@lobehub/ui';
+import type { CrawlPluginState } from '@northcx/types';
+import type { CrawlErrorResult } from '@northcx/web-crawler';
 import { memo } from 'react';
 
 import Loading from './Loading';

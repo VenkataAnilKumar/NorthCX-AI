@@ -1,4 +1,4 @@
-import { buildCanvasComponentReference, CANVAS_LIMITS, CANVAS_PALETTE } from '@lobechat/canvas';
+import { buildCanvasComponentReference, CANVAS_LIMITS, CANVAS_PALETTE } from '@northcx/canvas';
 
 const rules = `# Canvas guide
 

@@ -1,9 +1,9 @@
-import type { MessengerAttachmentBudget, MessengerOversizeImageStrategy } from '@lobechat/const';
+import type { MessengerAttachmentBudget, MessengerOversizeImageStrategy } from '@northcx/const';
 import {
   DEFAULT_OVERSIZE_IMAGE_STRATEGY,
   MESSENGER_ATTACHMENT_BUDGETS,
   MESSENGER_MAX_COMPRESSION_SOURCE_BYTES,
-} from '@lobechat/const';
+} from '@northcx/const';
 import debug from 'debug';
 
 import { loadAttachmentBuffer } from './loadAttachmentBuffer';
@@ -24,7 +24,7 @@ const log = debug('bot-platform:attachment-budget');
  *
  *   original attachment → recompressed image → download-link text
  *
- * The values live in `@lobechat/const` (MESSENGER_ATTACHMENT_BUDGETS) because
+ * The values live in `@northcx/const` (MESSENGER_ATTACHMENT_BUDGETS) because
  * the push modal uses the same table to warn the user before sending.
  */
 export type PlatformAttachmentBudget = MessengerAttachmentBudget;

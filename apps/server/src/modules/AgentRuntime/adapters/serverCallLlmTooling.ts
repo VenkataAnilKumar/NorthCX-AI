@@ -2,10 +2,10 @@ import {
   type AgentState,
   selectOperationToolSet,
   selectUserInterventionConfig,
-} from '@lobechat/agent-runtime';
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { builtinTools } from '@lobechat/builtin-tools';
-import { ChannelIdentifier } from '@lobechat/const';
+} from '@northcx/agent-runtime';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { builtinTools } from '@northcx/builtin-tools';
+import { ChannelIdentifier } from '@northcx/const';
 import {
   buildStepSkillDelta,
   buildStepToolDelta,
@@ -16,7 +16,7 @@ import {
   type ToolDiscoveryConfig,
   ToolNameResolver,
   ToolResolver,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';
 
 import type { ExecutionPlan } from '@/helpers/executionTarget';
 

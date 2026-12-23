@@ -1,8 +1,4 @@
-import type {
-  AgentEvalRunDetail,
-  AgentEvalRunListItem,
-  AgentEvalRunResults,
-} from '@lobechat/types';
+import type { AgentEvalRunDetail, AgentEvalRunListItem, AgentEvalRunResults } from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

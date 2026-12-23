@@ -1,9 +1,9 @@
 'use client';
 
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { ChannelRunTopic } from '@lobechat/types';
 import { Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
+import type { ChannelRunTopic } from '@northcx/types';
 import { Hash } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

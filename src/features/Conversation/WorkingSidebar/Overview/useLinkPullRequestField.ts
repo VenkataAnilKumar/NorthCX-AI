@@ -1,5 +1,5 @@
-import { parsePullRequestUrl } from '@lobechat/utils/githubPullRequest';
 import { toast } from '@lobehub/ui';
+import { parsePullRequestUrl } from '@northcx/utils/githubPullRequest';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

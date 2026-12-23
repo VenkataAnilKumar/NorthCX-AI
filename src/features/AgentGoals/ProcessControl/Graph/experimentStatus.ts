@@ -1,4 +1,4 @@
-import type { GoalNodeStatus, GoalRolloutPhase } from '@lobechat/types';
+import type { GoalNodeStatus, GoalRolloutPhase } from '@northcx/types';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
 

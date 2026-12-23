@@ -1,7 +1,7 @@
-import * as businessConst from '@lobechat/business-const';
+import * as businessConst from '@northcx/business-const';
 
 /**
- * A distribution's `@lobechat/business-const` override replaces the whole
+ * A distribution's `@northcx/business-const` override replaces the whole
  * module rather than extending it, so one written before this slot existed
  * simply omits `API_KEY_PREFIX` — that reads as `undefined` here, not as "use
  * upstream's default". Falling back explicitly keeps behaviour identical to

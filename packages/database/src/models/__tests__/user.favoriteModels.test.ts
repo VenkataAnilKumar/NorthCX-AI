@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FAVORITE_MODELS_LIMIT } from '@lobechat/types';
+import { FAVORITE_MODELS_LIMIT } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

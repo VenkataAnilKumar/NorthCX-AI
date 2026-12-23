@@ -1,4 +1,4 @@
-import type { AgentEvalDatasetListItem, AgentEvalRunListItem } from '@lobechat/types';
+import type { AgentEvalDatasetListItem, AgentEvalRunListItem } from '@northcx/types';
 
 import { createReplicaSlice, recordLens } from '@/libs/replica';
 import { agentEvalService } from '@/services/agentEval';

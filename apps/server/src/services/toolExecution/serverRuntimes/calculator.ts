@@ -1,5 +1,5 @@
-import { CalculatorManifest } from '@lobechat/builtin-tool-calculator';
-import { CalculatorExecutionRuntime } from '@lobechat/builtin-tool-calculator/executionRuntime';
+import { CalculatorManifest } from '@northcx/builtin-tool-calculator';
+import { CalculatorExecutionRuntime } from '@northcx/builtin-tool-calculator/executionRuntime';
 
 import { type ServerRuntimeRegistration } from './types';
 

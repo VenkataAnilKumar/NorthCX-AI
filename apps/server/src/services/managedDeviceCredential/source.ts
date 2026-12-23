@@ -1,4 +1,4 @@
-import { isDeviceUnlockCredKey } from '@lobechat/const/deviceUnlock';
+import { isDeviceUnlockCredKey } from '@northcx/const/deviceUnlock';
 
 import { type CredentialVault, resolveCredentialVault } from '@/business/server/credentialVault';
 

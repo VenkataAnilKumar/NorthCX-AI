@@ -1,6 +1,6 @@
 // Fixture: a QStash step worker. Nothing here answers an HTTP request; a thrown
 // Error is recorded on the operation and retried, so bare Errors are fine.
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 
 import { TaskModel } from '@/database/models/task';
 

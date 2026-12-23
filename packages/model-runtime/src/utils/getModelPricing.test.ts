@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const loadModelsMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: loadModelsMock,
 }));
 

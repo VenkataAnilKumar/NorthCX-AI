@@ -1,4 +1,4 @@
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 
 import { isSkillMarkdownDocument } from '@/utils/skillMarkdown';
 

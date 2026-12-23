@@ -20,7 +20,7 @@ importer generates new database IDs for all imported rows.
 Every case must supply `evalMode` or inherit it from `dataset.evalMode`; grading
 cannot depend on a system benchmark that may not exist on the recipient's server.
 
-The contract is defined by `AgentEvalDatasetPackage` in `@lobechat/types`, validated
+The contract is defined by `AgentEvalDatasetPackage` in `@northcx/types`, validated
 by `datasetPackageSchema` in the agentEval router. Case grading and environment
 fields use the same schemas as existing case authoring. Grading rules are retained,
 not inferred from a CSV column mapping. Importing does not execute a case or judge.

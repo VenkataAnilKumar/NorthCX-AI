@@ -1,10 +1,10 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { RunCommandState } from '@lobechat/tool-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { RunCommandState } from '@northcx/tool-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Check, SquareChevronRight, X } from 'lucide-react';
 import { type ComponentType, memo } from 'react';

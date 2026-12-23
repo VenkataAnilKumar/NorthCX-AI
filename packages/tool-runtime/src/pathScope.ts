@@ -32,7 +32,7 @@ const isAbsolutePath = (input: string): boolean => {
  * Whether `input` starts with a home-directory shorthand (`~`, `~/…`, `~\\…`).
  *
  * The file executors expand exactly these forms to the user's home directory
- * (see `expandTilde` in `@lobechat/local-file-shell`), so such a path points
+ * (see `expandTilde` in `@northcx/local-file-shell`), so such a path points
  * outside any scope it is "joined" onto. It must be kept as-is, never treated
  * as relative to the working directory.
  */

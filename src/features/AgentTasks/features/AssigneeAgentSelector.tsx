@@ -1,4 +1,3 @@
-import { agentDisplayName } from '@lobechat/types';
 import {
   confirmModal,
   createStaticStyles,
@@ -9,6 +8,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { ChevronDown, ChevronRight, UserRoundX } from 'lucide-react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';

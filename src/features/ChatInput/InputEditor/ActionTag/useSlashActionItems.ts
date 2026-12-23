@@ -1,7 +1,7 @@
-import { isDesktop } from '@lobechat/const';
-import { type ProjectSkillItem } from '@lobechat/electron-client-ipc';
 import type { IEditor, SlashOptions } from '@lobehub/editor';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { isDesktop } from '@northcx/const';
+import { type ProjectSkillItem } from '@northcx/electron-client-ipc';
 import Fuse from 'fuse.js';
 import { $getSelection, $isRangeSelection } from 'lexical';
 import { ArchiveIcon, MessageSquarePlusIcon, TargetIcon } from 'lucide-react';

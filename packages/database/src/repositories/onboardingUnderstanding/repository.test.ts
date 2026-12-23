@@ -3,7 +3,7 @@ import type {
   OnboardingTaskRecommendationSession,
   OnboardingUnderstandingMessageMetadata,
   UnderstandingAnalysis,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 

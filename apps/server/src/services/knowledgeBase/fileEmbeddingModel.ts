@@ -1,6 +1,6 @@
-import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
-import type { FilesConfigItem, UserSystemAgentConfig } from '@lobechat/types';
+import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
+import type { FilesConfigItem, UserSystemAgentConfig } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

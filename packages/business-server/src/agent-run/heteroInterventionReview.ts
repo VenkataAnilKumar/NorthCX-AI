@@ -2,7 +2,7 @@ import type {
   AgentInterventionInteractionKind,
   AgentInterventionProvider,
   AgentInterventionResponseData,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 
 export type HeteroInterventionReviewStatus =
   | 'cancelled'

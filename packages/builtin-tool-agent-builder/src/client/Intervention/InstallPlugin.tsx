@@ -1,8 +1,8 @@
 'use client';
 
-import { resolveConnectorCatalogItem } from '@lobechat/const';
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Avatar, Flexbox } from '@lobehub/ui';
+import { resolveConnectorCatalogItem } from '@northcx/const';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { CheckCircle } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

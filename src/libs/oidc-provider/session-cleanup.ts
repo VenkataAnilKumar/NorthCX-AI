@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { oidcSessions } from '@lobechat/database/schemas';
+import type { LobeChatDatabase } from '@northcx/database';
+import { oidcSessions } from '@northcx/database/schemas';
 import { eq } from 'drizzle-orm';
 
 import {

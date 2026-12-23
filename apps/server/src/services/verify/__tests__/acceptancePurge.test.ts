@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   acceptances,
   files,
@@ -10,9 +10,9 @@ import {
   verifyCheckResults,
   verifyEvidence,
   verifyRuns,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { FileSource } from '@lobechat/types';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { FileSource } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

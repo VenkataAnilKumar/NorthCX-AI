@@ -1,5 +1,5 @@
-import type { VerifyUserDecision } from '@lobechat/const/verify';
-import type { VerifyCheckItem } from '@lobechat/types';
+import type { VerifyUserDecision } from '@northcx/const/verify';
+import type { VerifyCheckItem } from '@northcx/types';
 
 export interface ReviewPlanMark {
   content: string;

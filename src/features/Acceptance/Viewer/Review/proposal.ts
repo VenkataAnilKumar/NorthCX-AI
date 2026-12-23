@@ -2,7 +2,7 @@ import type {
   AcceptanceReviewAnnotation,
   ReviewPredictionAction,
   ReviewProposalEdit,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * The proposal shape the acceptance bundle hands the row. Structurally the

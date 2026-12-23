@@ -1,9 +1,9 @@
 'use client';
 
-import type { GrepContentState } from '@lobechat/tool-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GrepContentState } from '@northcx/tool-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Fragment, memo } from 'react';
 import { useTranslation } from 'react-i18next';

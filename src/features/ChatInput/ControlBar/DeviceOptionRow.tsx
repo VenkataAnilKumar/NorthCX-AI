@@ -1,8 +1,8 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
-import { isCodingPlanDevice, isManagedCloudDevice } from '@lobechat/types';
 import { Button, Icon } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
+import { isCodingPlanDevice, isManagedCloudDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { RefreshCwIcon } from 'lucide-react';
 import type { ReactNode } from 'react';

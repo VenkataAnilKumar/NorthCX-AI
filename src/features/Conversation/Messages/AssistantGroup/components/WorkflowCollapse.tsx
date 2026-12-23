@@ -1,5 +1,5 @@
-import { type ChatToolPayloadWithResult } from '@lobechat/types';
 import { Accordion, ActionIcon, cssVar, Flexbox, Icon, Spin, Text } from '@lobehub/ui';
+import { type ChatToolPayloadWithResult } from '@northcx/types';
 import { Check, HandIcon, Maximize2, Minimize2, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as motion from 'motion/react-m';

@@ -1,5 +1,5 @@
-import { AgentRuntimeErrorType } from '@lobechat/model-runtime';
-import { AsyncTaskErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/model-runtime';
+import { AsyncTaskErrorType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { CONTENT_POLICY_ERROR_MESSAGE } from './contentPolicyError';

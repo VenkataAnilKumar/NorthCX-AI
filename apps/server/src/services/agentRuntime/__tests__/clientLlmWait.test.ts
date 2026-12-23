@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
@@ -61,7 +61,7 @@ vi.mock('@/server/services/toolExecution/builtin', () => ({
     return {};
   }),
 }));
-vi.mock('@lobechat/builtin-tools/dynamicInterventionAudits', () => ({
+vi.mock('@northcx/builtin-tools/dynamicInterventionAudits', () => ({
   dynamicInterventionAudits: [],
 }));
 

@@ -1,10 +1,10 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { isDesktop } from '@lobechat/const';
 import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { isDesktop } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import SkeletonBar from '../../Bar';

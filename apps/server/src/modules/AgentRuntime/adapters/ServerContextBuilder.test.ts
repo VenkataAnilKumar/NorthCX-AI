@@ -1,5 +1,5 @@
-import type { ContextBuildInput } from '@lobechat/agent-runtime';
-import { countRequestPayloadTokens } from '@lobechat/context-engine';
+import type { ContextBuildInput } from '@northcx/agent-runtime';
+import { countRequestPayloadTokens } from '@northcx/context-engine';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { RuntimeExecutorContext } from '../context';

@@ -1,4 +1,4 @@
-import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import matter from 'gray-matter';
 
 import { safeMatterOptions } from './safeMatterOptions';

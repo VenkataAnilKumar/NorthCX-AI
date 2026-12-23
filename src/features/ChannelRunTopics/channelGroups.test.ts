@@ -1,4 +1,4 @@
-import type { ChannelRunTopic } from '@lobechat/types';
+import type { ChannelRunTopic } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { groupChannelRunTopicsByChannel } from './channelGroups';

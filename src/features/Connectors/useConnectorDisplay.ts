@@ -1,4 +1,4 @@
-import type { McpAppThreadEntry } from '@lobechat/const/mcpApp';
+import type { McpAppThreadEntry } from '@northcx/const/mcpApp';
 
 import { useToolStore } from '@/store/tool';
 

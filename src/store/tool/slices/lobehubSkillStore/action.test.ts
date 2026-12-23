@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type * as LobechatConstModule from '@lobechat/const';
+import type * as LobechatConstModule from '@northcx/const';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { SWRConfig } from 'swr';
@@ -27,7 +27,7 @@ beforeEach(() => {
   act(() => useToolStore.setState(initialLobehubSkillStoreState));
 });
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<typeof LobechatConstModule>();
   return {
     ...actual,

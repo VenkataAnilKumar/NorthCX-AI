@@ -1,5 +1,5 @@
-import type { ChatMessageError } from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import type { ChatMessageError } from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 export interface ClientLlmWaitBody {
   expiresAt?: string;

@@ -1,4 +1,4 @@
-import type { BuiltinManifestResolver } from '@lobechat/types';
+import type { BuiltinManifestResolver } from '@northcx/types';
 
 import { LobeAgentManifest } from './manifest';
 import { systemPromptWithoutSubAgent } from './systemRole';

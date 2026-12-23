@@ -1,14 +1,14 @@
 'use client';
 
-import type { AskUserDraft, AskUserQuestionArgs } from '@lobechat/shared-tool-ui/ask-user';
+import { Flexbox, Icon, Spin, Text } from '@lobehub/ui';
+import type { AskUserDraft, AskUserQuestionArgs } from '@northcx/shared-tool-ui/ask-user';
 import {
   AskUserQuestionView,
   DRAFT_PLUGIN_STATE_KEY,
   normalizeAskUserQuestions,
   useAskUserForm,
-} from '@lobechat/shared-tool-ui/ask-user';
-import type { BuiltinInterventionProps } from '@lobechat/types';
-import { Flexbox, Icon, Spin, Text } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/ask-user';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { CircleAlert } from 'lucide-react';
 import { memo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +20,7 @@ import { useChatStore } from '@/store/chat';
 /**
  * Builtin `askUserQuestion` intervention — the same multi-question form the
  * Claude Code surface uses, wired to the shared `useAskUserForm` +
- * `AskUserQuestionView` (`@lobechat/shared-tool-ui/ask-user`).
+ * `AskUserQuestionView` (`@northcx/shared-tool-ui/ask-user`).
  *
  * Unlike Claude Code there is no bridge timeout here, so `countdownMs` is
  * omitted (no countdown, no timeout fallback). This wrapper owns the two

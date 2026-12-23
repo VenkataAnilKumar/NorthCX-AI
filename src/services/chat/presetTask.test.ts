@@ -1,5 +1,5 @@
-import { chainTranslate } from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+import { chainTranslate } from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useAgentStore } from '@/store/agent';

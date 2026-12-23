@@ -2,7 +2,7 @@ import type {
   AssistantContentBlock,
   ChatToolPayloadWithResult,
   UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Snapshot indexes over the conversation's message arrays.

@@ -1,17 +1,17 @@
 'use client';
 
+import { cx } from '@lobehub/ui';
 import {
   GitHubInspector,
   LINEAR_TOOL_NAMES,
   LinearInspector,
-} from '@lobechat/shared-tool-ui/inspectors';
+} from '@northcx/shared-tool-ui/inspectors';
 import {
   highlightTextStyles,
   inspectorTextStyles,
   shinyTextStyles,
-} from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
-import { cx } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import type { ComponentType } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

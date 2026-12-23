@@ -1,7 +1,7 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { ActionIcon, cssVar, cx, DropdownMenu, Flexbox, Text } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { MoreHorizontal } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

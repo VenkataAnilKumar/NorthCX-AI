@@ -12,7 +12,7 @@ For where files live and how registries work, see [architecture.md](architecture
 | Thing                   | Convention                                                     | Example                                                      |
 | ----------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ |
 | Package directory       | `packages/builtin-tool-<kebab>/`                               | `builtin-tool-task`                                          |
-| npm name                | `@lobechat/builtin-tool-<kebab>`                               | `@lobechat/builtin-tool-task`                                |
+| npm name                | `@northcx/builtin-tool-<kebab>`                                | `@northcx/builtin-tool-task`                                 |
 | Tool `identifier`       | `builtin-<kebab-domain>` — **persisted in message history**    | `builtin-skills`, `builtin-goal`, `builtin-dashboard`        |
 | Identifier const        | `<Name>Identifier` exported from `manifest.ts` (or `types.ts`) | `export const SkillsIdentifier = 'builtin-skills'`           |
 | Legacy identifier const | `Legacy<Name>Identifier` — only after a rename                 | `export const LegacySkillsIdentifier = 'lobe-skills'`        |
@@ -95,7 +95,7 @@ export interface CreateTasksState {
 ## 3. `manifest.ts` — JSON Schema for the LLM
 
 ```ts
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { systemPrompt } from './systemRole';
 import { TaskApiName, TaskIdentifier } from './types';
@@ -232,7 +232,7 @@ Use when the runtime calls out to IPC, network, or DB.
 
 ```ts
 // ExecutionRuntime/index.ts
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 export interface IWebBrowsingService {
   search: (q: SearchQuery) => Promise<UniformSearchResponse>;
@@ -296,7 +296,7 @@ Every method returns:
 }
 ```
 
-Use `@lobechat/prompts` formatters (`searchResultsPrompt`, `crawlResultsPrompt`, `formatTaskCreated`, etc.) to produce structured `content`. They emit XML/markdown that's already tuned for token efficiency.
+Use `@northcx/prompts` formatters (`searchResultsPrompt`, `crawlResultsPrompt`, `formatTaskCreated`, etc.) to produce structured `content`. They emit XML/markdown that's already tuned for token efficiency.
 
 ---
 
@@ -305,7 +305,7 @@ Use `@lobechat/prompts` formatters (`searchResultsPrompt`, `crawlResultsPrompt`,
 The executor's job is to **resolve frontend defaults** (current agent, current task, scope) and **call the runtime**. It then funnels through `toResult()` into the `BuiltinToolResult` shape.
 
 ```ts
-import { BaseExecutor, type BuiltinToolContext, type BuiltinToolResult } from '@lobechat/types';
+import { BaseExecutor, type BuiltinToolContext, type BuiltinToolResult } from '@northcx/types';
 import debug from 'debug';
 
 import { taskService } from '@/services/task';
@@ -438,10 +438,10 @@ This entry is what `packages/builtin-tools/src/index.ts` and `identifiers.ts` im
 ```json
 {
   "dependencies": {
-    "@lobechat/prompts": "workspace:*"
+    "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -450,7 +450,7 @@ This entry is what `packages/builtin-tools/src/index.ts` and `identifiers.ts` im
     "./executionRuntime": "./src/ExecutionRuntime/index.ts"
   },
   "main": "./src/index.ts",
-  "name": "@lobechat/builtin-tool-<name>",
+  "name": "@northcx/builtin-tool-<name>",
   "peerDependencies": {
     "@lobehub/ui": "^6",
     "lucide-react": "*",

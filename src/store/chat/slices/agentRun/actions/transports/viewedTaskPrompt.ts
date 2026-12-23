@@ -1,11 +1,11 @@
-import { withConversationGoalPrompt } from '@lobechat/builtin-tool-goal';
+import { withConversationGoalPrompt } from '@northcx/builtin-tool-goal';
 import {
   buildGoalOverviewPrompt,
   buildTaskDetailPrompt,
   buildTaskListPrompt,
-} from '@lobechat/prompts';
-import type { ConversationContext } from '@lobechat/types';
-import { buildGoalOverviewContext } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { ConversationContext } from '@northcx/types';
+import { buildGoalOverviewContext } from '@northcx/types';
 
 import { getGoalStoreState } from '@/store/goal';
 import { getTaskStoreState } from '@/store/task';

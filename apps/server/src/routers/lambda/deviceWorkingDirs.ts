@@ -1,5 +1,5 @@
-import type { WorkingDirEntry } from '@lobechat/types';
-import { capWorkingDirs } from '@lobechat/types';
+import type { WorkingDirEntry } from '@northcx/types';
+import { capWorkingDirs } from '@northcx/types';
 
 /**
  * Re-attach the server-owned workspace-init cache (`workspace` /

@@ -4,9 +4,9 @@
  * Desktop version: all commands run locally via localFileService.
  * No cloud sandbox, no exportFile.
  */
-import { SkillsExecutionRuntime } from '@lobechat/builtin-tool-skills/executionRuntime';
-import { SkillsExecutor } from '@lobechat/builtin-tool-skills/executor';
-import type { BuiltinToolContext } from '@lobechat/types';
+import { SkillsExecutionRuntime } from '@northcx/builtin-tool-skills/executionRuntime';
+import { SkillsExecutor } from '@northcx/builtin-tool-skills/executor';
+import type { BuiltinToolContext } from '@northcx/types';
 
 import { agentSkillRegistryService } from '@/services/agentSkillRegistry';
 import { desktopSkillRuntimeService } from '@/services/electron/desktopSkillRuntime';

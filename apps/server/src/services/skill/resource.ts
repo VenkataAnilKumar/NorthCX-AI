@@ -1,10 +1,10 @@
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   type SkillResourceContent,
   type SkillResourceMeta,
   type SkillResourceTreeNode,
-} from '@lobechat/types';
-import { getMimeType } from '@lobechat/utils';
+} from '@northcx/types';
+import { getMimeType } from '@northcx/utils';
 import debug from 'debug';
 import { sha256 } from 'js-sha256';
 import pMap from 'p-map';

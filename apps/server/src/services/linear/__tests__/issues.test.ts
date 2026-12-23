@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LINEAR_NO_PROJECT_ID } from '@lobechat/types';
+import { LINEAR_NO_PROJECT_ID } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

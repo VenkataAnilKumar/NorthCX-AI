@@ -1,4 +1,4 @@
-import type { HeteroSessionDigest } from '@lobechat/types';
+import type { HeteroSessionDigest } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { deriveSessionStatus } from './utils';

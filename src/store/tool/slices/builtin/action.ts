@@ -1,4 +1,4 @@
-import { defaultUninstalledBuiltinTools, onDemandBuiltinToolIds } from '@lobechat/builtin-tools';
+import { defaultUninstalledBuiltinTools, onDemandBuiltinToolIds } from '@northcx/builtin-tools';
 import debug from 'debug';
 
 import {

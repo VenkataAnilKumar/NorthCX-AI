@@ -1,6 +1,5 @@
 'use client';
 
-import type { AcceptanceCommentTime, AcceptanceReviewAnnotation } from '@lobechat/types';
 import {
   createModal,
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- needs lobe-ui slot: createModal panel
@@ -13,6 +12,7 @@ import {
   useResponsive,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceCommentTime, AcceptanceReviewAnnotation } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t } from 'i18next';
 import { Film } from 'lucide-react';

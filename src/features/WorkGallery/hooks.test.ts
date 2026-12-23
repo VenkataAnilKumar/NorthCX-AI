@@ -3,7 +3,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { WorkSummaryItem } from '@lobechat/types';
+import type { WorkSummaryItem } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

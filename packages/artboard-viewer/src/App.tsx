@@ -1,6 +1,6 @@
-import type { ArtboardPublishSnapshot } from '@lobechat/types';
 import { ConfigProvider, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ArtboardPublishSnapshot } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';

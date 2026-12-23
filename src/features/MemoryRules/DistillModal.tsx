@@ -1,6 +1,5 @@
 'use client';
 
-import type { ExpertiseEnforcement } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -20,6 +19,7 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import type { ExpertiseEnforcement } from '@northcx/types';
 import dayjs from 'dayjs';
 import {
   ArrowLeftIcon,

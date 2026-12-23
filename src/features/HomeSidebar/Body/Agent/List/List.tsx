@@ -1,5 +1,5 @@
-import { type SidebarAgentItem } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { type SidebarAgentItem } from '@northcx/types';
 import { MoreHorizontal } from 'lucide-react';
 import { type CSSProperties } from 'react';
 import { memo, useMemo } from 'react';

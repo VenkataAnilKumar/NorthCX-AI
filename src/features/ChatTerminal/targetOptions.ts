@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 
 /**
  * Sentinel for "run on this machine". Not an empty string: Select treats `''`

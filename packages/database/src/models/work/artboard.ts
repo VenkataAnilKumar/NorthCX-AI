@@ -3,7 +3,7 @@ import type {
   RegisterArtboardWorkParams,
   WorkItem,
   WorkMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { projectWorks } from '../../schemas/projectWork';

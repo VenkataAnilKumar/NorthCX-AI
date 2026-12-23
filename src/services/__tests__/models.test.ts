@@ -1,5 +1,5 @@
-import type * as FetchSSE from '@lobechat/fetch-sse';
-import { getMessageError } from '@lobechat/fetch-sse';
+import type * as FetchSSE from '@northcx/fetch-sse';
+import { getMessageError } from '@northcx/fetch-sse';
 import { type Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,8 +12,8 @@ import { ModelsService } from '../models';
 
 vi.stubGlobal('fetch', vi.fn());
 
-vi.mock('@lobechat/fetch-sse', async () => {
-  const actual = (await vi.importActual('@lobechat/fetch-sse')) as typeof FetchSSE;
+vi.mock('@northcx/fetch-sse', async () => {
+  const actual = (await vi.importActual('@northcx/fetch-sse')) as typeof FetchSSE;
 
   return {
     ...actual,

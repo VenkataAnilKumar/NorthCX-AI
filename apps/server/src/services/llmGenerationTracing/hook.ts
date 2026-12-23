@@ -2,8 +2,8 @@ import {
   computePromptHash,
   resolveScenario,
   type TracingOptions,
-} from '@lobechat/llm-generation-tracing';
-import { describeGenerateObjectError, type ModelRuntimeHooks } from '@lobechat/model-runtime';
+} from '@northcx/llm-generation-tracing';
+import { describeGenerateObjectError, type ModelRuntimeHooks } from '@northcx/model-runtime';
 import debug from 'debug';
 
 import { after } from '@/server/utils/scheduleAfterResponse';

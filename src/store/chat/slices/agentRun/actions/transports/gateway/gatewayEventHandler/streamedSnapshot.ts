@@ -2,7 +2,7 @@ import {
   applyTextSnapshot,
   isSequencedSnapshot,
   spliceHasGap,
-} from '@lobechat/heterogeneous-agents/textSnapshot';
+} from '@northcx/heterogeneous-agents/textSnapshot';
 
 interface SnapshotChunk {
   content?: string;

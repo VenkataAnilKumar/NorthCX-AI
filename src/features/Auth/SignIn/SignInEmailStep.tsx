@@ -1,4 +1,3 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import {
   Alert,
   Badge,
@@ -11,6 +10,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { Form, type FormInstance } from '@lobehub/ui/form';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { Mail } from 'lucide-react';
 import { type CSSProperties, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

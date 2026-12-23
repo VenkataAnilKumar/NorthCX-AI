@@ -1,6 +1,6 @@
-import { verifyTextEvidenceTypes } from '@lobechat/const/verify';
-import type { JudgeEvidence } from '@lobechat/prompts';
-import type { RequiredEvidenceSpec, VerifyCheckItem } from '@lobechat/types';
+import { verifyTextEvidenceTypes } from '@northcx/const/verify';
+import type { JudgeEvidence } from '@northcx/prompts';
+import type { RequiredEvidenceSpec, VerifyCheckItem } from '@northcx/types';
 
 import { readRequiredEvidence } from './evidenceCoverage';
 

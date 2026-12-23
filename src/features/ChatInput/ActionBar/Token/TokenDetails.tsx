@@ -1,5 +1,5 @@
-import { formatUsageValue } from '@lobechat/utils';
 import { Center, cssVar, Flexbox, Tooltip } from '@lobehub/ui';
+import { formatUsageValue } from '@northcx/utils';
 import numeral from 'numeral';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

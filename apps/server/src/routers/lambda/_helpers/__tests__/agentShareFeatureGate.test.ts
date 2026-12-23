@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   getFlags: vi.fn(),
 }));
 
-vi.mock('@lobechat/business-const', () => mocks.businessConst);
+vi.mock('@northcx/business-const', () => mocks.businessConst);
 vi.mock('@/server/featureFlags', () => ({
   getServerFeatureFlagsStateFromRuntimeConfig: mocks.getFlags,
 }));

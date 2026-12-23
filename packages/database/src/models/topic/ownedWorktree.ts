@@ -3,13 +3,13 @@ import type {
   OwnedWorktree,
   OwnedWorktreeTopicRow,
   WorkingDirConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   claimAutoCreatedWorktree,
   getWorkingDirEffectivePath,
   isRetiredTopicStatus,
   resolveOwnedWorktrees,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, inArray, notInArray, or, type SQL, sql } from 'drizzle-orm';
 
 import { topics } from '../../schemas';
@@ -18,7 +18,7 @@ import { isInFlight } from './inFlight';
 
 /**
  * Persistence for `metadata.ownedWorktrees` — the worktrees the app created for
- * a topic and the state of their cleanup (see `@lobechat/types` ownedWorktree).
+ * a topic and the state of their cleanup (see `@northcx/types` ownedWorktree).
  *
  * Every read and write here spans the recycle bin (`trashScope`): a trashed
  * topic's worktree is exactly what gets cleaned up. Predicates over the jsonb
@@ -26,7 +26,7 @@ import { isInFlight } from './inFlight';
  * extracted value, which crashes the pg_search planner (see `./index.ts`).
  */
 
-export type { OwnedWorktreeTopicRow } from '@lobechat/types';
+export type { OwnedWorktreeTopicRow } from '@northcx/types';
 
 const rowColumns = {
   id: topics.id,

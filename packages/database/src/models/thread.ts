@@ -1,5 +1,5 @@
-import type { CreateThreadParams, ThreadMetadata } from '@lobechat/types';
-import { RequestTrigger, ThreadStatus } from '@lobechat/types';
+import type { CreateThreadParams, ThreadMetadata } from '@northcx/types';
+import { RequestTrigger, ThreadStatus } from '@northcx/types';
 import { and, desc, eq, inArray, isNull, notExists, sql } from 'drizzle-orm';
 
 import type { ThreadItem } from '../schemas';

@@ -3,7 +3,7 @@ import type {
   AcceptanceReviewMark,
   AcceptanceReviewMarkInput,
   UpdateAcceptanceReviewMarkInput,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   asc,

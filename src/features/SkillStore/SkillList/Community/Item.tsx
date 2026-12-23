@@ -1,6 +1,5 @@
 'use client';
 
-import { parsePluginEntry } from '@lobechat/types';
 import {
   ActionIcon,
   Block,
@@ -12,6 +11,7 @@ import {
   Icon,
   stopPropagation,
 } from '@lobehub/ui';
+import { parsePluginEntry } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { t as translate } from 'i18next';
 import { MoreHorizontalIcon, Plus, Trash2 } from 'lucide-react';

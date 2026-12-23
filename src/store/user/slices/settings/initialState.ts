@@ -1,5 +1,5 @@
-import { DEFAULT_SETTINGS } from '@lobechat/config';
-import { type UserSettings } from '@lobechat/types';
+import { DEFAULT_SETTINGS } from '@northcx/config';
+import { type UserSettings } from '@northcx/types';
 import { type PartialDeep } from 'type-fest';
 
 export interface UserSettingsState {

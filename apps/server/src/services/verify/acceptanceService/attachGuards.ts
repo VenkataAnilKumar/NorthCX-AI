@@ -1,5 +1,5 @@
-import type { VerifyCheckItem } from '@lobechat/types';
-import { buildCheckReviewOverlay } from '@lobechat/utils/verify/acceptanceReviewOverlay';
+import type { VerifyCheckItem } from '@northcx/types';
+import { buildCheckReviewOverlay } from '@northcx/utils/verify/acceptanceReviewOverlay';
 
 import type { VerifyCheckResultItem, VerifyRunItem } from '@/database/schemas/verify';
 

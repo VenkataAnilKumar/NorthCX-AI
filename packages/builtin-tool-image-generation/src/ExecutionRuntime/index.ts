@@ -3,7 +3,7 @@ import {
   AsyncTaskErrorType,
   AsyncTaskStatus,
   type BuiltinServerRuntimeOutput,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { RuntimeImageGenParams } from 'model-bank';
 import { extractDefaultValues } from 'model-bank';
 

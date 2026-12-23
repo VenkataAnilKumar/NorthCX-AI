@@ -1,5 +1,5 @@
-import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
 import { Accordion, Flexbox, Skeleton } from '@lobehub/ui';
+import { getBuiltinRender } from '@northcx/builtin-tools/renders';
 import { type CSSProperties } from 'react';
 import { memo, useState } from 'react';
 

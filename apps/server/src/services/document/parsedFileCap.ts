@@ -1,7 +1,7 @@
 // Pure module: the parse worker bundles it, so it must not import the document service, the
 // database, or anything that reads the environment.
-import type { FileDocument } from '@lobechat/file-loaders';
-import { sliceHead } from '@lobechat/prompts/textWindow';
+import type { FileDocument } from '@northcx/file-loaders';
+import { sliceHead } from '@northcx/prompts/textWindow';
 
 /**
  * Upper bound, in characters, of parsed file text stored in `documents.content`.

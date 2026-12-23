@@ -1,4 +1,4 @@
-import { SHARE_UPLOAD_STORAGE_BLOCK_PREFIX, SHARE_VISITOR_MAX_FILE_SIZE } from '@lobechat/const';
+import { SHARE_UPLOAD_STORAGE_BLOCK_PREFIX, SHARE_VISITOR_MAX_FILE_SIZE } from '@northcx/const';
 
 import { shareChatService } from '@/services/shareChat';
 import { uploadService } from '@/services/upload';

@@ -1,5 +1,5 @@
-import type { BinaryStatus, HeterogeneousCliAgentType } from '@lobechat/electron-client-ipc';
-import type { SidebarAgentItem } from '@lobechat/types';
+import type { BinaryStatus, HeterogeneousCliAgentType } from '@northcx/electron-client-ipc';
+import type { SidebarAgentItem } from '@northcx/types';
 import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 

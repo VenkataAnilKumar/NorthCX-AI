@@ -1,13 +1,13 @@
-import { DEFAULT_SECURITY_BLACKLIST, InterventionChecker } from '@lobechat/agent-runtime';
-import { isSyncedMcpToolVisibleTo } from '@lobechat/const/mcpApp';
-import { isMarketplaceInstallRunnable, mayRequireMandatoryApproval } from '@lobechat/const/plugin';
-import { connectorToolIntervention } from '@lobechat/mecha';
+import { DEFAULT_SECURITY_BLACKLIST, InterventionChecker } from '@northcx/agent-runtime';
+import { isSyncedMcpToolVisibleTo } from '@northcx/const/mcpApp';
+import { isMarketplaceInstallRunnable, mayRequireMandatoryApproval } from '@northcx/const/plugin';
+import { connectorToolIntervention } from '@northcx/mecha';
 import type {
   HumanInterventionConfig,
   HumanInterventionPolicy,
   ToolManifest,
-} from '@lobechat/types';
-import { getDisabledPluginIds } from '@lobechat/types';
+} from '@northcx/types';
+import { getDisabledPluginIds } from '@northcx/types';
 
 import { resolveRunConnector, type RunConnector } from '@/services/connectorRun';
 import { getRunConnectors } from '@/services/runConnectors';

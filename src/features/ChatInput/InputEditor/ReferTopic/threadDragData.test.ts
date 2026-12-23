@@ -1,4 +1,4 @@
-import { THREAD_DRAG_MIME } from '@lobechat/const';
+import { THREAD_DRAG_MIME } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { readThreadDragData, writeThreadDragData } from './threadDragData';

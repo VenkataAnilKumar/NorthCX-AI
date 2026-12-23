@@ -1,5 +1,5 @@
-import { getWechatTextSendCount, WechatApiClient } from '@lobechat/chat-adapter-wechat';
-import type { MessengerOversizeImageStrategy } from '@lobechat/const';
+import { getWechatTextSendCount, WechatApiClient } from '@northcx/chat-adapter-wechat';
+import type { MessengerOversizeImageStrategy } from '@northcx/const';
 import debug from 'debug';
 
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';

@@ -10,7 +10,7 @@ import {
   acceptanceIdFromReviewResource,
   isReviewResource,
   siteReviewFromResource,
-} from '@lobechat/const';
+} from '@northcx/const';
 
 import { APP_SIGN_IN_PATH, hasAppSignIn } from './appSignIn';
 

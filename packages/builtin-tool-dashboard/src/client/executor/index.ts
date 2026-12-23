@@ -3,8 +3,8 @@ import type {
   BuiltinToolContext,
   BuiltinToolResult,
   ToolAfterCallContext,
-} from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+} from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 import debug from 'debug';
 
 import { dashboardService } from '@/services/dashboard';

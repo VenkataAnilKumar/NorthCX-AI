@@ -2,11 +2,11 @@ import type {
   AgentStreamEvent,
   StepCompleteData,
   SubAgentProgressData,
-} from '@lobechat/agent-gateway-client';
-import type { BackgroundTaskEventData } from '@lobechat/heterogeneous-agents';
-import { isPermissionModeReport } from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
-import { isCollaborationModeReport } from '@lobechat/heterogeneous-agents/codexPlanMode';
-import type { ConversationContext } from '@lobechat/types';
+} from '@northcx/agent-gateway-client';
+import type { BackgroundTaskEventData } from '@northcx/heterogeneous-agents';
+import { isPermissionModeReport } from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
+import { isCollaborationModeReport } from '@northcx/heterogeneous-agents/codexPlanMode';
+import type { ConversationContext } from '@northcx/types';
 
 import { applyPermissionModeReport } from '@/store/chat/heteroPermissionMode';
 import { applyCollaborationModeReport } from '@/store/chat/heteroPlanMode';

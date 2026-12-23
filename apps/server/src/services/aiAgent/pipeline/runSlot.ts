@@ -1,6 +1,6 @@
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
-import { ChatErrorType } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
+import { ChatErrorType } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 
 import {

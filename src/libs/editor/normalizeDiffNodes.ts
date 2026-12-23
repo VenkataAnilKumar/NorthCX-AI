@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils';
+import { isRecord } from '@northcx/utils';
 
 type DiffType =
   'add' | 'listItemAdd' | 'listItemModify' | 'listItemRemove' | 'modify' | 'remove' | 'unchanged';

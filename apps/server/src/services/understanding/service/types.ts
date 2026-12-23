@@ -1,4 +1,4 @@
-import type { OnboardingUnderstandingRepository } from '@lobechat/database';
+import type { OnboardingUnderstandingRepository } from '@northcx/database';
 
 import type { AiGenerationService } from '@/server/services/aiGeneration';
 import type { ConnectorDataService } from '@/server/services/connectorData';

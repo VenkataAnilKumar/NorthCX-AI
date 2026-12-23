@@ -1,15 +1,15 @@
 'use client';
 
-import type { ClaudeCodePermissionInterventionArgs } from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
+import { createStaticStyles, cx } from '@lobehub/ui';
+import type { ClaudeCodePermissionInterventionArgs } from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
 import {
   type AskUserQuestionResultState,
   normalizeAskUserQuestions,
   resolveAskUserAnswers,
   summarizeAskUserAnswers,
-} from '@lobechat/shared-tool-ui/ask-user';
-import { inspectorTextStyles, shinyTextStyles } from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
-import { createStaticStyles, cx } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/ask-user';
+import { inspectorTextStyles, shinyTextStyles } from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

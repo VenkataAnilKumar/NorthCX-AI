@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinStreamingProps } from '@lobechat/types';
 import { Button, Flexbox, Markdown, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinStreamingProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ListTree } from 'lucide-react';
 import { memo, useCallback } from 'react';

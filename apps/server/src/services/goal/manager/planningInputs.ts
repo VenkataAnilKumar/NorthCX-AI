@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { GoalGraphSnapshot, GoalManagerState } from '@lobechat/types';
+import type { GoalGraphSnapshot, GoalManagerState } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

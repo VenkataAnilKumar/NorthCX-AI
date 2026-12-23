@@ -1,13 +1,10 @@
-import {
-  getHeterogeneousTypeLabel,
-  isLocalHeterogeneousType,
-} from '@lobechat/heterogeneous-agents';
+import { getHeterogeneousTypeLabel, isLocalHeterogeneousType } from '@northcx/heterogeneous-agents';
 import {
   formatHeteroErrorId,
   HETERO_ERROR_SPECS,
   type HeteroErrorKind,
-} from '@lobechat/heterogeneous-agents/errors';
-import type { ChatErrorHeterogeneousContext } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/errors';
+import type { ChatErrorHeterogeneousContext } from '@northcx/types';
 
 const COPY: Record<HeteroErrorKind, { description: string; title: string }> = {
   aborted: {

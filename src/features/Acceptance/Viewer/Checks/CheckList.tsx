@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceGroupFeedback } from '@lobechat/types';
 import { Button, Flexbox } from '@lobehub/ui';
+import type { AcceptanceGroupFeedback } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Fragment, memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

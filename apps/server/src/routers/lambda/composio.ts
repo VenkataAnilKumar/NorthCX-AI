@@ -1,7 +1,7 @@
-import { createGmailConnectorClient, hasGmailReadPermission } from '@lobechat/connector-data/gmail';
-import { getComposioAppByIdentifier } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { type ToolManifest } from '@lobechat/types';
+import { createGmailConnectorClient, hasGmailReadPermission } from '@northcx/connector-data/gmail';
+import { getComposioAppByIdentifier } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { type ToolManifest } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

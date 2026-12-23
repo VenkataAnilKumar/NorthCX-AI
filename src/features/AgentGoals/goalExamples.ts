@@ -1,4 +1,4 @@
-import { GOAL_MAX_ROUNDS_RANGE } from '@lobechat/const/verify';
+import { GOAL_MAX_ROUNDS_RANGE } from '@northcx/const/verify';
 
 /**
  * The seeded examples on the goal empty state.

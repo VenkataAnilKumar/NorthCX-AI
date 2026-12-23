@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { deriveSandboxStorageKey } from '@lobechat/builtin-tool-cloud-sandbox';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { deriveSandboxStorageKey } from '@northcx/builtin-tool-cloud-sandbox';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

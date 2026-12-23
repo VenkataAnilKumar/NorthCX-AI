@@ -1,11 +1,11 @@
-import type { EmitSourceEventResult, SignalTriggerMetadata } from '@lobechat/agent-signal';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import type { EmitSourceEventResult, SignalTriggerMetadata } from '@northcx/agent-signal';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   sourceEventCounter,
   sourceEventDurationHistogram,
   tracer,
-} from '@lobechat/observability-otel/modules/agent-signal';
-import { attributesCommon } from '@lobechat/observability-otel/node';
+} from '@northcx/observability-otel/modules/agent-signal';
+import { attributesCommon } from '@northcx/observability-otel/node';
 
 import { AGENT_SIGNAL_DEFAULTS } from '../constants';
 import { redisSourceEventStore } from '../store/adapters/redis/sourceEventStore';

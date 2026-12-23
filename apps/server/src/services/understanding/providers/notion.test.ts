@@ -1,5 +1,5 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
-import type { NotionItem } from '@lobechat/connector-data/notion';
+import { ConnectorDataError } from '@northcx/connector-data';
+import type { NotionItem } from '@northcx/connector-data/notion';
 import { describe, expect, it, vi } from 'vitest';
 
 import { notionUnderstandingProvider } from './notion';

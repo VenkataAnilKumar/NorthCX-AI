@@ -1,8 +1,8 @@
 /**
  * @vitest-environment happy-dom
  */
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
 import type { TooltipProps } from '@lobehub/ui';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -34,7 +34,7 @@ const createRenderProps = (
 
 const platform = vi.hoisted(() => ({ isDesktop: true }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   get isDesktop() {
     return platform.isDesktop;

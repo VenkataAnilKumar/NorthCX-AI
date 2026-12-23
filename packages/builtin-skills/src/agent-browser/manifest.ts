@@ -1,4 +1,4 @@
-import type { BuiltinSkillManifest } from '@lobechat/types';
+import type { BuiltinSkillManifest } from '@northcx/types';
 
 export const AgentBrowserIdentifier = 'lobe-agent-browser';
 

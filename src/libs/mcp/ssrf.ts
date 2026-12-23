@@ -1,10 +1,10 @@
+import type { FetchLike } from '@modelcontextprotocol/client';
 import {
   isSSRFBlockedError,
   LINK_LOCAL_IP_ADDRESS_LIST,
   ssrfSafeFetch,
-} from '@lobechat/ssrf-safe-fetch';
-import { toRecord } from '@lobechat/utils/object';
-import type { FetchLike } from '@modelcontextprotocol/client';
+} from '@northcx/ssrf-safe-fetch';
+import { toRecord } from '@northcx/utils/object';
 
 import { createMCPError, type MCPError } from './types';
 

@@ -1,6 +1,6 @@
-import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import { getHeterogeneousAgentConfig } from '@lobechat/heterogeneous-agents';
-import { ChatErrorType, type ErrorType } from '@lobechat/types';
+import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import { getHeterogeneousAgentConfig } from '@northcx/heterogeneous-agents';
+import { ChatErrorType, type ErrorType } from '@northcx/types';
 
 /**
  * Turn a raw device-gateway dispatch error code into a human-readable headline.

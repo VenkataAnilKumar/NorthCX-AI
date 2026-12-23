@@ -4,8 +4,8 @@ import type {
   UIChatMessage,
   UploadFileItem,
   VoiceMessageRecording,
-} from '@lobechat/types';
-import { generateEntityId } from '@lobechat/utils';
+} from '@northcx/types';
+import { generateEntityId } from '@northcx/utils';
 import { produce } from 'immer';
 import type { StoreApi } from 'zustand';
 

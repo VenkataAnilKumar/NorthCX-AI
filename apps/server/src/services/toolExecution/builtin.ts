@@ -1,14 +1,14 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
+import { builtinTools } from '@northcx/builtin-tools';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   type ChatToolPayload,
   isDeviceLockedPlan,
   isWorkSkillProvider,
   type WorkRegistrationIntent,
-} from '@lobechat/types';
-import { checkToolArguments, safeParseJSON } from '@lobechat/utils';
-import { parseShellCommandSegments } from '@lobechat/utils/shellCommandParsing';
+} from '@northcx/types';
+import { checkToolArguments, safeParseJSON } from '@northcx/utils';
+import { parseShellCommandSegments } from '@northcx/utils/shellCommandParsing';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

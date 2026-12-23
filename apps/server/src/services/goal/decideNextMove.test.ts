@@ -2,8 +2,8 @@ import {
   ACCEPTANCE_REVIEW_ERRORED_ERROR,
   VERIFICATION_OUT_OF_CREDITS_ERROR,
   VERIFICATION_UNJUDGEABLE_ERROR,
-} from '@lobechat/const/goal';
-import type { GoalGraphNode, GoalGraphSnapshot, TaskItem } from '@lobechat/types';
+} from '@northcx/const/goal';
+import type { GoalGraphNode, GoalGraphSnapshot, TaskItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

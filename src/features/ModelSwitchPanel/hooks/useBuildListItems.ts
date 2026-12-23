@@ -1,5 +1,5 @@
-import { type FavoriteModel, favoriteModelKey } from '@lobechat/types';
 import { modelMappings } from '@lobehub/icons';
+import { type FavoriteModel, favoriteModelKey } from '@northcx/types';
 import dayjs from 'dayjs';
 import { useMemo } from 'react';
 

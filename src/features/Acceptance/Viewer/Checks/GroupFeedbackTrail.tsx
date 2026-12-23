@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceGroupFeedback } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { AcceptanceGroupFeedback } from '@northcx/types';
 import dayjs from 'dayjs';
 import { MessageSquareText } from 'lucide-react';
 import { memo } from 'react';

@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,7 +12,7 @@ import { createEphemeralResetState } from '../../initialState';
 import { dataSelectors } from './selectors';
 
 // Mock conversation-flow parse function
-vi.mock('@lobechat/conversation-flow', () => ({
+vi.mock('@northcx/conversation-flow', () => ({
   parse: (messages: UIChatMessage[]) => {
     const messageMap: Record<string, UIChatMessage> = {};
     for (const msg of messages) {

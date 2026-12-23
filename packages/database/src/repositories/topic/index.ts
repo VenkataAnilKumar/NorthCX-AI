@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import type { CreateTopicParams, ModelTimingContext } from '../../models/topic';

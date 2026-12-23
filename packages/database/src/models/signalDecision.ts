@@ -3,8 +3,8 @@ import type {
   SignalDecisionLabelMetadata,
   SignalDecisionOutcome,
   SignalDecisionVerdict,
-} from '@lobechat/types';
-import { SIGNAL_DECISION_LABEL_CLEARED } from '@lobechat/types';
+} from '@northcx/types';
+import { SIGNAL_DECISION_LABEL_CLEARED } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import { and, asc, desc, eq, gte, inArray, isNull, ne, sql } from 'drizzle-orm';
 

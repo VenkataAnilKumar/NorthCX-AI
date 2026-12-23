@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { Plans } from '@lobechat/types';
+import { Plans } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getReferralStatus, getSubscriptionPlan } from '@/business/server/user';

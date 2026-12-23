@@ -1,5 +1,5 @@
-import type { AgentRunLlmExecutor, AgentRunToolChoice } from '@lobechat/agent-runtime';
-import type { BotPlatformContext } from '@lobechat/context-engine';
+import type { AgentRunLlmExecutor, AgentRunToolChoice } from '@northcx/agent-runtime';
+import type { BotPlatformContext } from '@northcx/context-engine';
 import type {
   AgentSenderMetadata,
   BotSenderMetadata,
@@ -16,7 +16,7 @@ import type {
   UserInterventionConfig,
   WorkingDirConfig,
   WorkspaceInitResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { EvalContext } from '@/server/modules/Mecha/ContextEngineering/types';
 import type { AgentConfigWithId } from '@/server/services/agent';

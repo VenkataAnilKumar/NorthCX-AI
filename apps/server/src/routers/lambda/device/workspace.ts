@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { isManagedCloudDevice, workingDirConfigSchema } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { isManagedCloudDevice, workingDirConfigSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

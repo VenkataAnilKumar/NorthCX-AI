@@ -1,9 +1,9 @@
 'use client';
 
-import type { AgentGraph, LobeAgentChatConfig } from '@lobechat/types';
-import { AgentGraphSchema } from '@lobechat/types/agent/graph';
 import { Alert, Button, Flexbox, Switch, TextArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentGraph, LobeAgentChatConfig } from '@northcx/types';
+import { AgentGraphSchema } from '@northcx/types/agent/graph';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';

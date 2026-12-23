@@ -2,7 +2,7 @@ import type {
   UpdateActivityToolParsed,
   UpdateContextToolParsed,
   UpdatePreferenceToolParsed,
-} from '@lobechat/memory-user-memory/schemas';
+} from '@northcx/memory-user-memory/schemas';
 
 import {
   type ActivityEntryPayload,

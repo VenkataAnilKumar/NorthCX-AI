@@ -1,4 +1,4 @@
-import type * as Const from '@lobechat/const';
+import type * as Const from '@northcx/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 interface Branding {
@@ -23,19 +23,19 @@ const ACME: Branding = {
 // so each config needs a fresh copy of the module.
 const loadWith = async (branding: Branding) => {
   vi.resetModules();
-  vi.doMock('@lobechat/const', async (importOriginal) => ({
+  vi.doMock('@northcx/const', async (importOriginal) => ({
     ...(await importOriginal<typeof Const>()),
     ...branding,
   }));
   // Under vitest 5 a `doMock` only lands once the test file itself imports
   // something, so pull the mocked module in before the one under test.
-  await import('@lobechat/const');
+  await import('@northcx/const');
 
   return import('./brandPostProcessor');
 };
 
 afterEach(() => {
-  vi.doUnmock('@lobechat/const');
+  vi.doUnmock('@northcx/const');
 });
 
 describe('brandPostProcessor', () => {

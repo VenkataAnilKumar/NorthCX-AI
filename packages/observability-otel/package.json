@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/observability-otel",
+  "name": "@northcx/observability-otel",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -18,7 +18,7 @@
     "./modules/upstash-workflow": "./src/modules/upstash-workflow/index.ts"
   },
   "dependencies": {
-    "@lobechat/utils": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "@opentelemetry/api": "^1.9.1",
     "@opentelemetry/auto-instrumentations-node": "^0.76.0",
     "@opentelemetry/exporter-metrics-otlp-http": "^0.208.0",

@@ -1,4 +1,4 @@
-import type { GitHubSkillUpstream, SkillListItem } from '@lobechat/types';
+import type { GitHubSkillUpstream, SkillListItem } from '@northcx/types';
 
 import { parseGithubSource } from './githubSource';
 

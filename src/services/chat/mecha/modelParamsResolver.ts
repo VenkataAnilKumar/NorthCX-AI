@@ -3,12 +3,12 @@ import {
   type ModelParamsRequest,
   type ResolvedModelParams,
   resolveModelParams,
-} from '@lobechat/mecha';
+} from '@northcx/mecha';
 import {
   type ModelExtendParams,
   resolveDefaultEnableAdaptiveThinkingForModel,
-} from '@lobechat/model-runtime/utils/modelExtendParams';
-import type { LobeAgentChatConfig } from '@lobechat/types';
+} from '@northcx/model-runtime/utils/modelExtendParams';
+import type { LobeAgentChatConfig } from '@northcx/types';
 import type { EnabledAiModel, LobeDefaultAiModelListItem } from 'model-bank';
 import { getChatCardImageResolutions } from 'model-bank/aiModel';
 
@@ -109,7 +109,7 @@ export interface BrowserModelParamsContext {
 
 /**
  * The model parameters of one browser-side LLM call, decided by the shared
- * rules in `@lobechat/mecha` (the same ones the server runtime applies) over
+ * rules in `@northcx/mecha` (the same ones the server runtime applies) over
  * the browser's stores.
  */
 export const resolveBrowserModelParams = (

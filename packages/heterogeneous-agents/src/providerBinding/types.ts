@@ -2,7 +2,7 @@ import type {
   AiProviderRuntimeConfig,
   HeterogeneousProviderApiConfig,
   HeterogeneousServerDefaultApiConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { LocalHeterogeneousAgentType } from '../config';
 

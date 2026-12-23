@@ -1,4 +1,4 @@
-import type * as ConstModule from '@lobechat/const';
+import type * as ConstModule from '@northcx/const';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,7 +9,7 @@ import { useAgentStore } from '../../store';
 
 const mocks = vi.hoisted(() => ({ isDesktop: false, resolveGatewayDeviceId: vi.fn() }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof ConstModule>()),
   get isDesktop() {
     return mocks.isDesktop;

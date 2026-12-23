@@ -1,9 +1,9 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { isExternalAgentType, isLocalHeterogeneousType } from '@lobechat/heterogeneous-agents';
-import type { FollowUpBehavior } from '@lobechat/types';
-import { isAgentOperationInFlight, ThreadStatus } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { LobeChatDatabase } from '@northcx/database';
+import { isExternalAgentType, isLocalHeterogeneousType } from '@northcx/heterogeneous-agents';
+import type { FollowUpBehavior } from '@northcx/types';
+import { isAgentOperationInFlight, ThreadStatus } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import debug from 'debug';
 
 import {

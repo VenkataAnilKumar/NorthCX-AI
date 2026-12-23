@@ -1,4 +1,4 @@
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -100,18 +100,18 @@ const getEditorStyle = async () => {
   return props!.style;
 };
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   isDesktop: false,
   TRACING_SCENARIOS: { InputCompletion: 'input_completion' },
 }));
-vi.mock('@lobechat/heterogeneous-agents', () => ({ HETEROGENEOUS_TYPE_LABELS: {} }));
-vi.mock('@lobechat/prompts', () => ({
+vi.mock('@northcx/heterogeneous-agents', () => ({ HETEROGENEOUS_TYPE_LABELS: {} }));
+vi.mock('@northcx/prompts', () => ({
   chainInputCompletion: mocks.chainInputCompletion,
   escapeXmlAttr: (value: string) => value,
   INPUT_COMPLETION_PROMPT_VERSION: 'v1',
   INPUT_COMPLETION_SCHEMA_NAME: 'InputCompletion',
 }));
-vi.mock('@lobechat/utils', () => ({
+vi.mock('@northcx/utils', () => ({
   isRecord: (value: unknown): value is Record<PropertyKey, unknown> =>
     Boolean(value) && typeof value === 'object' && !Array.isArray(value),
   isCommandPressed: vi.fn((event: Partial<KeyboardEvent>) => !!event.metaKey),

@@ -1,6 +1,6 @@
-import { getBuiltinPlaceholder } from '@lobechat/builtin-tools/placeholders';
-import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
-import { safeParseJSON } from '@lobechat/utils';
+import { getBuiltinPlaceholder } from '@northcx/builtin-tools/placeholders';
+import { getBuiltinStreaming } from '@northcx/builtin-tools/streamings';
+import { safeParseJSON } from '@northcx/utils';
 import { memo } from 'react';
 
 import Arguments from '../Arguments';

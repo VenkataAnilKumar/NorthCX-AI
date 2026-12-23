@@ -1,4 +1,4 @@
-import type { AgentMailAddress, AgentMailAttachment, AgentMailDirection } from '@lobechat/types';
+import type { AgentMailAddress, AgentMailAttachment, AgentMailDirection } from '@northcx/types';
 import { and, eq, gte, or, sql } from 'drizzle-orm';
 
 import type { AgentMailItem, NewAgentMail } from '../schemas';

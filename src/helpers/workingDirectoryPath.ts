@@ -1,4 +1,4 @@
-import type { WorkingDirConfig, WorkingDirGitState, WorkingDirRepoType } from '@lobechat/types';
+import type { WorkingDirConfig, WorkingDirGitState, WorkingDirRepoType } from '@northcx/types';
 
 import { isDesktop } from '@/const/version';
 

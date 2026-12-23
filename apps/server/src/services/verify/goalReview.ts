@@ -1,5 +1,5 @@
-import { isCheckWaivedByDispute, isDraftVerifyRun } from '@lobechat/const/verify';
-import type { VerifyCheckResultMetadata, VerifyRunMetadata } from '@lobechat/types';
+import { isCheckWaivedByDispute, isDraftVerifyRun } from '@northcx/const/verify';
+import type { VerifyCheckResultMetadata, VerifyRunMetadata } from '@northcx/types';
 
 import { GoalModel } from '@/database/models/goal';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';

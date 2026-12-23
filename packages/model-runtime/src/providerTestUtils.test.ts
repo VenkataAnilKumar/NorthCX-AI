@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ILobeAgentRuntimeErrorType } from '@lobechat/types';
+import type { ILobeAgentRuntimeErrorType } from '@northcx/types';
 import { describe } from 'vitest';
 
 import { createOpenAICompatibleRuntime } from './core/openaiCompatible';

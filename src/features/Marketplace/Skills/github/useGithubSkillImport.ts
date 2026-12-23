@@ -2,7 +2,7 @@ import type {
   GitHubSkillCandidate,
   GitHubSkillDiscovery,
   GitHubSkillOutcome,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';

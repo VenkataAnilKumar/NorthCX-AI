@@ -1,6 +1,6 @@
-import { McpEventsIdentifier } from '@lobechat/builtin-tool-mcp-events';
-import { WebhookIdentifier } from '@lobechat/builtin-tool-webhook';
-import { WorkIdentifier } from '@lobechat/builtin-tool-work';
+import { McpEventsIdentifier } from '@northcx/builtin-tool-mcp-events';
+import { WebhookIdentifier } from '@northcx/builtin-tool-webhook';
+import { WorkIdentifier } from '@northcx/builtin-tool-work';
 
 /**
  * Builtin tools only the server runtime can execute: they have no browser executor (their work

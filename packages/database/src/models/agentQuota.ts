@@ -1,4 +1,4 @@
-import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { and, desc, eq, gte, inArray, lte, notInArray, or, sql } from 'drizzle-orm';
 
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

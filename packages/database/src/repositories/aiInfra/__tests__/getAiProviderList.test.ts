@@ -1,4 +1,4 @@
-import type { AiProviderListItem } from '@lobechat/types';
+import type { AiProviderListItem } from '@northcx/types';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

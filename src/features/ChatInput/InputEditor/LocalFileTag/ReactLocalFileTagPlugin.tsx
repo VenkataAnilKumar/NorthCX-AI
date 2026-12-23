@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { useLexicalComposerContext } from '@lobehub/editor';
+import { isDesktop } from '@northcx/const';
 import { type FC, useLayoutEffect } from 'react';
 
 import { localFileService } from '@/services/electron/localFileService';

@@ -1,4 +1,4 @@
-import { GOAL_TURN_TAG } from '@lobechat/const';
+import { GOAL_TURN_TAG } from '@northcx/const';
 
 /**
  * CLI planning contract; v4 adds the takeover turn, where the coordinator hands

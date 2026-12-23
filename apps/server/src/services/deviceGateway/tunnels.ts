@@ -1,4 +1,4 @@
-import { devicePrincipal, GatewayHttpClient } from '@lobechat/device-gateway-client';
+import { devicePrincipal, GatewayHttpClient } from '@northcx/device-gateway-client';
 import debug from 'debug';
 
 import { gatewayEnv } from '@/envs/gateway';

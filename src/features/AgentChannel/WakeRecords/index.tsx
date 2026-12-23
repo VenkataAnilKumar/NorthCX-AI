@@ -1,8 +1,8 @@
 'use client';
 
-import type { SignalDecisionOutcome } from '@lobechat/types';
 import { ActionIcon, Button, Empty, Flexbox, Segmented, Skeleton, Switch, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { SignalDecisionOutcome } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { History, RotateCw } from 'lucide-react';
 import { useCallback, useState } from 'react';

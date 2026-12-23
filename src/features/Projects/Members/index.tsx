@@ -1,4 +1,3 @@
-import { agentDisplayName } from '@lobechat/types';
 import {
   ActionIcon,
   Block,
@@ -14,6 +13,7 @@ import {
   toast,
   Tooltip,
 } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowLeftRightIcon,

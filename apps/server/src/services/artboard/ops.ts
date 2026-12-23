@@ -4,7 +4,7 @@ import {
   type ArtboardOp,
   type ArtboardPhase,
   type ArtboardRect,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   ArtboardBoardRow,

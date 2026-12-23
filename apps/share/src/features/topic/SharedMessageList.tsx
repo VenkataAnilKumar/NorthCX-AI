@@ -1,7 +1,7 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Flexbox, Text } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

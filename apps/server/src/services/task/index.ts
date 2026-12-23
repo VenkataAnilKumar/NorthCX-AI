@@ -1,5 +1,5 @@
-import { TASK_ASSIGNEE_PERMISSION_CODES } from '@lobechat/const/rbac';
-import type { TaskContext, TaskDetailData, TaskItem, TaskStatus } from '@lobechat/types';
+import { TASK_ASSIGNEE_PERMISSION_CODES } from '@northcx/const/rbac';
+import type { TaskContext, TaskDetailData, TaskItem, TaskStatus } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 

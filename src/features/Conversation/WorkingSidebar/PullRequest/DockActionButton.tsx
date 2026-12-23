@@ -1,10 +1,10 @@
+import { Button, type DropdownItem, SplitButton } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   DeviceGitPullRequestAction,
   DeviceGitPullRequestDetail,
   DeviceGitPullRequestMergeMethod,
-} from '@lobechat/types';
-import { Button, type DropdownItem, SplitButton } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

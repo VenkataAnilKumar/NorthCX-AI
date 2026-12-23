@@ -1,4 +1,4 @@
-import { type RetrieveMemoryParams, type RetrieveMemoryResult } from '@lobechat/types';
+import { type RetrieveMemoryParams, type RetrieveMemoryResult } from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

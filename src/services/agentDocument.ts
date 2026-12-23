@@ -1,5 +1,5 @@
-import type { DocumentLoadFormat, DocumentLoadRule } from '@lobechat/agent-templates';
-import { type AgentContextDocument } from '@lobechat/context-engine';
+import type { DocumentLoadFormat, DocumentLoadRule } from '@northcx/agent-templates';
+import { type AgentContextDocument } from '@northcx/context-engine';
 
 import { revalidateReplica } from '@/libs/replica';
 import { lambdaClient, withLlmRelay } from '@/libs/trpc/client';

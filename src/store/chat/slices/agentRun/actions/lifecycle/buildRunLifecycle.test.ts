@@ -1,4 +1,4 @@
-import type { ConversationContext } from '@lobechat/types';
+import type { ConversationContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatStore } from '@/store/chat/store';
@@ -37,7 +37,7 @@ vi.mock('@/store/chat/utils/desktopNotification', () => ({
 // Force the desktop branch of afterRunComplete on (isDesktop is false in the
 // test env). Only afterRunComplete reads isDesktop, and it early-returns for
 // sub_agent runs before the check, so this is inert for every other test.
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, isDesktop: true };
 });

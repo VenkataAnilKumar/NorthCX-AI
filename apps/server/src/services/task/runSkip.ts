@@ -1,4 +1,4 @@
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { TaskServiceDeps } from './deps';

@@ -1,4 +1,4 @@
-import { CANVAS_COMPONENT_MAP } from '@lobechat/canvas';
+import { CANVAS_COMPONENT_MAP } from '@northcx/canvas';
 import { describe, expect, it } from 'vitest';
 
 import { parseAttributeValue, readChildItems, readJsonChildren, readProps } from './props';

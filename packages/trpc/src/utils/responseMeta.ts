@@ -3,7 +3,7 @@ import {
   AUTH_REQUIRED_HEADER,
   MARKET_AUTH_REQUIRED_MESSAGE,
   TRPC_ERROR_CODE_UNAUTHORIZED,
-} from '@lobechat/desktop-bridge';
+} from '@northcx/desktop-bridge';
 import { type TRPCError } from '@trpc/server';
 
 interface ResponseMetaParams {

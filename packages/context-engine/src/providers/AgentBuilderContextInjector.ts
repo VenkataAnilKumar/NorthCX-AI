@@ -1,4 +1,4 @@
-import { escapeXml } from '@lobechat/prompts';
+import { escapeXml } from '@northcx/prompts';
 import debug from 'debug';
 
 import { BaseFirstUserContentProvider } from '../base/BaseFirstUserContentProvider';

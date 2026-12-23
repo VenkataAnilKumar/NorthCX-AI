@@ -70,7 +70,7 @@ vi.mock('@/libs/better-auth/utils/client', () => ({
   normalizeProviderId: (p: string) => p,
 }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   BRANDING_NAME: 'LobeHub',
   ORG_NAME: 'LobeHub',

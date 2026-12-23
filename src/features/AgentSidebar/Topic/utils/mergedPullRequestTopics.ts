@@ -1,4 +1,4 @@
-import type { DeviceGitPullRequestDetail, TopicPullRequestItem } from '@lobechat/types';
+import type { DeviceGitPullRequestDetail, TopicPullRequestItem } from '@northcx/types';
 
 import {
   resolvePullRequestView,

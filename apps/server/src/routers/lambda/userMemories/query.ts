@@ -1,5 +1,5 @@
-import type { QueryTaxonomyOptionsResult } from '@lobechat/types';
-import { LayersEnum, queryTaxonomyOptionsSchema } from '@lobechat/types';
+import type { QueryTaxonomyOptionsResult } from '@northcx/types';
+import { LayersEnum, queryTaxonomyOptionsSchema } from '@northcx/types';
 import { z } from 'zod';
 
 import { router } from '@/libs/trpc/lambda';

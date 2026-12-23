@@ -1,8 +1,8 @@
 'use client';
 
-import type { GoalReleaseGateUnit } from '@lobechat/types';
 import { ActionIcon, DraggablePanel, Markdown } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GoalReleaseGateUnit } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

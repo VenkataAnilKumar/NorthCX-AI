@@ -1,4 +1,4 @@
-import type { BuiltinRenderProps } from '@lobechat/types';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import type { UpdatePromptParams, UpdatePromptState } from '../../types';

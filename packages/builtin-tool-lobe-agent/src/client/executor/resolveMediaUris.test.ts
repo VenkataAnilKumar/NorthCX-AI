@@ -1,10 +1,10 @@
-import { imageUrlToBase64 } from '@lobechat/utils/imageToBase64';
+import { imageUrlToBase64 } from '@northcx/utils/imageToBase64';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MediaFileItem } from '../../media';
 import { resolveClientMediaPayloadItems, resolveClientMediaUris } from './resolveMediaUris';
 
-vi.mock('@lobechat/utils/imageToBase64', () => ({
+vi.mock('@northcx/utils/imageToBase64', () => ({
   imageUrlToBase64: vi.fn(),
 }));
 

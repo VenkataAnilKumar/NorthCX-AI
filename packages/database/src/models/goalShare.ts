@@ -1,4 +1,4 @@
-import type { ShareVisibility } from '@lobechat/types';
+import type { ShareVisibility } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, sql } from 'drizzle-orm';
 

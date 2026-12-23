@@ -16,7 +16,7 @@ const log = debug('context-engine:provider:SkillImportRouteInjector');
 
 /**
  * Identifier of the Skill Store builtin tool. Duplicated as a literal rather than
- * imported so `@lobechat/context-engine` keeps no dependency on builtin-tool packages.
+ * imported so `@northcx/context-engine` keeps no dependency on builtin-tool packages.
  */
 export const SKILL_STORE_TOOL_ID = 'lobe-skill-store';
 

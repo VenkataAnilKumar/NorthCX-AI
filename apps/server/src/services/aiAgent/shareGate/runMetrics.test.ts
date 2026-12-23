@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { normalizeShareRunErrorType, recordShareRunResult } from './runMetrics';
 
 const { add } = vi.hoisted(() => ({ add: vi.fn() }));
-vi.mock('@lobechat/observability-otel/modules/agent-share', () => ({
+vi.mock('@northcx/observability-otel/modules/agent-share', () => ({
   agentShareRunCounter: { add },
 }));
 

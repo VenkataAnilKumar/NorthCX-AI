@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { BrowserSidebarState } from '@lobechat/electron-client-ipc';
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { BrowserSidebarState } from '@northcx/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useEffect, useMemo, useState } from 'react';
 
 import { electronBrowserSidebarService } from '@/services/electron/browserSidebar';

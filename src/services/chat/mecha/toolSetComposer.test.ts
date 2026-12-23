@@ -1,6 +1,6 @@
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import type { LobeToolManifest, ToolsGenerationResult } from '@lobechat/context-engine';
-import { generateToolsFromManifest } from '@lobechat/context-engine';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import type { LobeToolManifest, ToolsGenerationResult } from '@northcx/context-engine';
+import { generateToolsFromManifest } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import { composeEnabledTools } from './toolSetComposer';

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { FtsSearchDocumentEntity } from '@lobechat/types';
+import type { FtsSearchDocumentEntity } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { FtsSearchEntityGenerationStatus } from '../runtime/generationService';

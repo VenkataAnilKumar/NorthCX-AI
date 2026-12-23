@@ -1,20 +1,20 @@
-import type { AgentRunLlmExecutor, AgentState } from '@lobechat/agent-runtime';
+import type { AgentRunLlmExecutor, AgentState } from '@northcx/agent-runtime';
 import {
   AgentRuntime,
   findInMessages,
   GeneralChatAgent,
   resolveRunRootAgentId,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   AGENT_EMAIL_OUTBOUND_AUDIT,
   createAgentEmailOutboundAudit,
-} from '@lobechat/builtin-tool-agent-email';
-import { DASHBOARD_DRY_RUN_AUDIT } from '@lobechat/builtin-tool-dashboard';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import { dynamicInterventionAudits } from '@lobechat/builtin-tools/dynamicInterventionAudits';
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime';
-import { type UIChatMessage } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/builtin-tool-agent-email';
+import { DASHBOARD_DRY_RUN_AUDIT } from '@northcx/builtin-tool-dashboard';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { dynamicInterventionAudits } from '@northcx/builtin-tools/dynamicInterventionAudits';
+import { getModelPropertyWithFallback } from '@northcx/model-runtime';
+import { type UIChatMessage } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentInboxModel } from '@/database/models/agentInbox';

@@ -1,4 +1,4 @@
-import { type ChatMessageError } from '@lobechat/types';
+import { type ChatMessageError } from '@northcx/types';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, useState } from 'react';

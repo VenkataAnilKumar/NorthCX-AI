@@ -3,8 +3,8 @@ import type {
   TaskContext,
   TaskTopicHandoff,
   UserInterventionConfig,
-} from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';
 

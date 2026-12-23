@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceAttachment } from '@lobechat/types';
 import { Drawer, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceAttachment } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { memo } from 'react';

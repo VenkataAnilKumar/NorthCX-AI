@@ -1,5 +1,5 @@
-import type { GuidedPermission } from '@lobechat/electron-client-ipc';
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import type { GuidedPermission } from '@northcx/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useCallback, useEffect, useState } from 'react';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';

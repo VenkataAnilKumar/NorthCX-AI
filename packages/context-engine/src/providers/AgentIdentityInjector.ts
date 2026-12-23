@@ -1,4 +1,4 @@
-import { type AgentIdentityContext, agentIdentityPrompt } from '@lobechat/prompts';
+import { type AgentIdentityContext, agentIdentityPrompt } from '@northcx/prompts';
 import debug from 'debug';
 
 import { BaseSystemRoleProvider } from '../base/BaseSystemRoleProvider';

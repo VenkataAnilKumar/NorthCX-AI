@@ -1,16 +1,16 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import type {
   OnboardingTaskRecommendationProviderGuide,
   OnboardingTaskRecommendationProviderId,
   OnboardingTaskRecommendationWritingGuide,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import {
   chainOnboardingTaskRecommendation,
   ONBOARDING_TASK_RECOMMENDATION_JSON_SCHEMA,
   ONBOARDING_TASK_RECOMMENDATION_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 import type { AiGenerationService } from '@/server/services/aiGeneration';

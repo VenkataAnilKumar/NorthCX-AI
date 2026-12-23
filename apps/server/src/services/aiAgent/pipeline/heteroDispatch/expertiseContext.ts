@@ -1,7 +1,7 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ExpertisePromptDomain, ExpertisePromptLesson } from '@lobechat/prompts';
-import { promptExpertise } from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ExpertisePromptDomain, ExpertisePromptLesson } from '@northcx/prompts';
+import { promptExpertise } from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import pMap from 'p-map';
 
 import { ExpertiseModel } from '@/database/models/expertise';

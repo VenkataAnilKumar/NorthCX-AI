@@ -1,5 +1,5 @@
-import type { UIChatMessage } from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 
 export interface GroupMemberInfo {
   id: string;

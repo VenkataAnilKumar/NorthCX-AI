@@ -1,4 +1,4 @@
-import { setToolNameMaxLength } from '@lobechat/context-engine';
+import { setToolNameMaxLength } from '@northcx/context-engine';
 
 import { getServerConfigStoreState } from '@/store/serverConfig';
 

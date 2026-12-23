@@ -1,6 +1,6 @@
-import { useToolRenderCapabilities } from '@lobechat/shared-tool-ui';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { useToolRenderCapabilities } from '@northcx/shared-tool-ui';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRight } from 'lucide-react';
 import { memo } from 'react';

@@ -1,6 +1,6 @@
 'use client';
 
-import { type VoiceMessageRecording } from '@lobechat/types';
+import { type VoiceMessageRecording } from '@northcx/types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {

@@ -1,4 +1,4 @@
-import { AsyncTaskErrorType, AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskErrorType, AsyncTaskStatus } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ImageGenerationRuntimeService } from './index';

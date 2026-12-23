@@ -2,7 +2,7 @@ import {
   ARTBOARD_SITE_FILES_DIR,
   type ArtboardItem,
   type ArtboardPublishSnapshot,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export interface ViewerBoard {
   artboard: ArtboardItem;

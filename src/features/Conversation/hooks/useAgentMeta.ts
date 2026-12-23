@@ -1,5 +1,5 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
-import { type MetaData } from '@lobechat/types';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
+import { type MetaData } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useAgentStore } from '@/store/agent';

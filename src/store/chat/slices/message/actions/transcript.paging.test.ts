@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -15,7 +15,7 @@ import { operationSelectors } from '@/store/chat/selectors';
 
 import { resetTranscripts, rowsOf, seedRows, syncMessages } from './testUtils';
 
-vi.mock('@lobechat/conversation-flow', () => ({
+vi.mock('@northcx/conversation-flow', () => ({
   parse: (messages: UIChatMessage[]) => ({
     flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt),
     messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),

@@ -1,6 +1,6 @@
-import type { Asciicast, AsciicastEvent } from '@lobechat/utils/verify/asciicast';
-import { parseResize } from '@lobechat/utils/verify/asciicast';
-import { terminalTextFromStream } from '@lobechat/utils/verify/terminalEvidence';
+import type { Asciicast, AsciicastEvent } from '@northcx/utils/verify/asciicast';
+import { parseResize } from '@northcx/utils/verify/asciicast';
+import { terminalTextFromStream } from '@northcx/utils/verify/terminalEvidence';
 
 /**
  * Playback math for the read-only terminal player, kept pure so seeking,

@@ -9,7 +9,7 @@ import type {
   WidgetRuntime,
   WidgetRunTrigger,
   WidgetView,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export const DashboardIdentifier = 'builtin-dashboard';
 

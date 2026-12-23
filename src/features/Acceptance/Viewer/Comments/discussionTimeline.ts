@@ -1,4 +1,4 @@
-import type { AcceptanceCommentItem, AcceptanceCommentThread } from '@lobechat/types';
+import type { AcceptanceCommentItem, AcceptanceCommentThread } from '@northcx/types';
 
 /**
  * The discussion is a conversation, not a filing cabinet: it carries messages

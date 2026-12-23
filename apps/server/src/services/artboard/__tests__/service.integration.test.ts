@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { ArtboardOp } from '@lobechat/types';
+import { type LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { ArtboardOp } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

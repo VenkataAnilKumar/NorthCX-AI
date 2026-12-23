@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ensureFreshOAuthToken } from '../refresh';

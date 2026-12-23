@@ -1,4 +1,4 @@
-import type { CanvasStorageItem } from '@lobechat/types';
+import type { CanvasStorageItem } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { type CanvasBlobRecord, CanvasFileModel } from '../../models/canvasFile';

@@ -1,13 +1,13 @@
 'use client';
 
+import { cx } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   highlightTextStyles,
   inspectorTextStyles,
   shinyTextStyles,
-} from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
-import { cx } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

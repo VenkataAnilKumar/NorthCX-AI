@@ -17,7 +17,7 @@ const errors = vi.hoisted(() => {
   return { DomainError };
 });
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   StaleUnderstandingRevisionError: errors.DomainError,
   StaleUnderstandingSessionError: errors.DomainError,
   UnderstandingResourceNotFoundError: errors.DomainError,
@@ -27,7 +27,7 @@ vi.mock('@/database/server', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/server/services/understanding/service', () => ({
   createUnderstandingService: vi.fn(),
 }));
-vi.mock('@lobechat/observability-otel/modules/onboarding-understanding', () => ({
+vi.mock('@northcx/observability-otel/modules/onboarding-understanding', () => ({
   observeOnboardingUnderstandingOperation: async <Result>(
     _attributes: unknown,
     operation: () => Promise<Result>,

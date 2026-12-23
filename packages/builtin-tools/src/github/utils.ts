@@ -1,6 +1,6 @@
 'use client';
 
-import { getRunCommandStdout } from '@lobechat/shared-tool-ui/run-command';
+import { getRunCommandStdout } from '@northcx/shared-tool-ui/run-command';
 
 export interface GithubRunCommandArgs {
   command?: string;

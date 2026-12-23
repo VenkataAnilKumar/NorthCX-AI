@@ -1,7 +1,7 @@
 /**
  * @vitest-environment node
  */
-import { getTestDB } from '@lobechat/database/test-utils';
+import { getTestDB } from '@northcx/database/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 
 import { users } from '@/database/schemas';

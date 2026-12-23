@@ -1,5 +1,5 @@
-import { KnowledgeBaseIdentifier } from '@lobechat/builtin-tool-knowledge-base';
-import { KnowledgeBaseExecutionRuntime } from '@lobechat/builtin-tool-knowledge-base/executionRuntime';
+import { KnowledgeBaseIdentifier } from '@northcx/builtin-tool-knowledge-base';
+import { KnowledgeBaseExecutionRuntime } from '@northcx/builtin-tool-knowledge-base/executionRuntime';
 import { TRPCError } from '@trpc/server';
 
 import { AgentModel } from '@/database/models/agent';

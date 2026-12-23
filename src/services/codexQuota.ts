@@ -1,4 +1,4 @@
-import type { CodexQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type { CodexQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 
 import { getAgentQuotaStoreState } from '@/store/agentQuota';
 import { getElectronStoreState } from '@/store/electron';

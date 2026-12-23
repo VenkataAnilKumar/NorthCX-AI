@@ -1,5 +1,5 @@
-import { toRecord } from '@lobechat/utils/object';
-import { safeParseJSON } from '@lobechat/utils/safeParseJSON';
+import { toRecord } from '@northcx/utils/object';
+import { safeParseJSON } from '@northcx/utils/safeParseJSON';
 
 import type { UpdateAgentConfigParams } from './types';
 

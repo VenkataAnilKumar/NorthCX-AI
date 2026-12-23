@@ -1,6 +1,6 @@
 'use client';
 
-import { DEFAULT_HOTKEY_CONFIG } from '@lobechat/const';
+import { DEFAULT_HOTKEY_CONFIG } from '@northcx/const';
 import { useHotkeys } from 'react-hotkeys-hook';
 
 import { useElectronStore } from '@/store/electron';

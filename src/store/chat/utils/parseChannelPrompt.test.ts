@@ -1,4 +1,4 @@
-import { buildChannelPrompt } from '@lobechat/prompts';
+import { buildChannelPrompt } from '@northcx/prompts';
 import { describe, expect, it } from 'vitest';
 
 import { parseChannelPrompt } from './parseChannelPrompt';

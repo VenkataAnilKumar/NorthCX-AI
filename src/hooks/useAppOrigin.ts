@@ -1,6 +1,6 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { useContext } from 'react';
 
 import { useElectronStore } from '@/store/electron';

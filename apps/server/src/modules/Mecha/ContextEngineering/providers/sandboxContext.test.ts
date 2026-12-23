@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { SandboxContextSnapshot } from '@lobechat/agent-runtime';
-import { CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import { gatherContextFacts } from '@lobechat/mecha';
+import type { SandboxContextSnapshot } from '@northcx/agent-runtime';
+import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import { gatherContextFacts } from '@northcx/mecha';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,5 +1,5 @@
-import { CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { formatCommandResult } from '@lobechat/prompts/fileSystem';
+import { CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { formatCommandResult } from '@northcx/prompts/fileSystem';
 import { z } from 'zod';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

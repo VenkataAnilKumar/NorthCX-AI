@@ -1,4 +1,4 @@
-import type { OpenAIChatMessage } from '@lobechat/model-runtime';
+import type { OpenAIChatMessage } from '@northcx/model-runtime';
 
 import type { getServerDB } from '@/database/server';
 import type { ProviderConfig } from '@/types/user/settings';

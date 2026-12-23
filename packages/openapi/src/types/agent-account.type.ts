@@ -4,7 +4,7 @@ import {
   AGENT_ACCOUNT_PERSISTED_KINDS,
   AGENT_ACCOUNT_STATUSES,
   AGENT_ACCOUNT_WAKE_MODES,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import type { AgentAccountView } from '@/database/models/agentAccount';

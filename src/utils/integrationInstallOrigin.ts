@@ -1,4 +1,4 @@
-import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@lobechat/const';
+import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@northcx/const';
 
 // shortcut: keep cloud installs on the app origin until gateway login redirects are fixed.
 export const integrationInstallOrigin = (appOrigin: string): string =>

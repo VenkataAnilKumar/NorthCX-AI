@@ -1,4 +1,4 @@
-import { lobeHubCliGuideBlock } from '@lobechat/heterogeneous-agents/protocol';
+import { lobeHubCliGuideBlock } from '@northcx/heterogeneous-agents/protocol';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { spawnHeteroSandbox } from '../sandboxRunner';

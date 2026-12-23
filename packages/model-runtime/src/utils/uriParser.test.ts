@@ -1,9 +1,9 @@
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { parseDataUri, validateExternalUrl } from './uriParser';
 
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   ssrfSafeFetch: vi.fn(),
 }));
 

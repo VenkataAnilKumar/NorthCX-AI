@@ -4,17 +4,17 @@ import {
   type AgentRuntimeContext,
   getLlmCallCount,
   type SandboxContextSnapshot,
-} from '@lobechat/agent-runtime';
-import type { SkillIndexSnapshot } from '@lobechat/context-engine';
-import type { AgentDocumentIndexSnapshot } from '@lobechat/context-engine/agent-document';
-import { context as otelContext, trace as otelTrace } from '@lobechat/observability-otel/api';
+} from '@northcx/agent-runtime';
+import type { SkillIndexSnapshot } from '@northcx/context-engine';
+import type { AgentDocumentIndexSnapshot } from '@northcx/context-engine/agent-document';
+import { context as otelContext, trace as otelTrace } from '@northcx/observability-otel/api';
 import {
   buildInvokeAgentAttributes,
   buildInvokeAgentResultAttributes,
   invokeAgentSpanName,
   tracer as agentRuntimeTracer,
-} from '@lobechat/observability-otel/modules/agent-runtime';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/agent-runtime';
+import type { UIChatMessage } from '@northcx/types';
 import debug from 'debug';
 
 import { LocalQueueServiceImpl } from '@/server/services/queue/impls';

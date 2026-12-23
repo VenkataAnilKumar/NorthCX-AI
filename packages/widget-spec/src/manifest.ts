@@ -1,4 +1,4 @@
-import { WIDGET_HTML_MAX_LENGTH, WIDGET_OUTPUT_TYPES, WIDGET_RUNTIMES } from '@lobechat/types';
+import { WIDGET_HTML_MAX_LENGTH, WIDGET_OUTPUT_TYPES, WIDGET_RUNTIMES } from '@northcx/types';
 import { z } from 'zod';
 
 import { widgetLayoutSchema, widgetSurfaceSchema } from './layout';

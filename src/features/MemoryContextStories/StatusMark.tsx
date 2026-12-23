@@ -1,5 +1,5 @@
-import { type UserMemoryDossierStatus } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type UserMemoryDossierStatus } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import type { ProjectMemberRole } from '@lobechat/types';
+import type { ProjectMemberRole } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 
 import { ProjectMemberModel } from '@/database/models/projectReview';

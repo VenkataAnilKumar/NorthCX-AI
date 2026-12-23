@@ -44,7 +44,7 @@ describe('icon-size/no-literal-size', () => {
   it('reports hard-coded sizes on lobe-ui Icon and lucide components', () => {
     const lines = reportedLines(
       [
-        "import { ICON_SIZE } from '@lobechat/const/iconSize';",
+        "import { ICON_SIZE } from '@northcx/const/iconSize';",
         "import { Icon as UiIcon } from '@lobehub/ui';",
         "import { CheckIcon, X } from 'lucide-react';",
         'export const A = () => <UiIcon icon={X} size={14} />;',
@@ -61,7 +61,7 @@ describe('icon-size/no-literal-size', () => {
   it('accepts tokens, inherited sizes, and derived sizes', () => {
     const lines = reportedLines(
       [
-        "import { ICON_DISPLAY_SIZE, ICON_SIZE } from '@lobechat/const/iconSize';",
+        "import { ICON_DISPLAY_SIZE, ICON_SIZE } from '@northcx/const/iconSize';",
         "import { ActionIcon, Icon } from '@lobehub/ui';",
         "import { CheckIcon, X } from 'lucide-react';",
         'export const A = () => <Icon icon={X} />;',

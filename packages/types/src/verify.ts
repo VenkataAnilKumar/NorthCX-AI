@@ -11,11 +11,11 @@ export * from './verify/evidence';
  *
  * The unions below are declared here, and their runtime counterparts (the `as
  * const` arrays a schema or a `<Select>` iterates) live in
- * `@lobechat/const/verify`. The duplication is deliberate: this package is
+ * `@northcx/const/verify`. The duplication is deliberate: this package is
  * replaced by a hand-written stub inside the isolated desktop workspace, so a
  * runtime value exported from here is unreachable for members of that workspace
- * (`@lobehub/cli`), while `@lobechat/types` must stay dependency-free of
- * `@lobechat/const`. `packages/const/src/verify.test.ts` fails the type-check the
+ * (`@lobehub/cli`), while `@northcx/types` must stay dependency-free of
+ * `@northcx/const`. `packages/const/src/verify.test.ts` fails the type-check the
  * moment the two sides drift apart.
  */
 
@@ -230,7 +230,7 @@ export interface AcceptancePullRequestLink {
 export type AcceptanceCheckReviewAction = 'accept' | 'ignore' | 'reject';
 
 /**
- * Why a reviewer rejected a check — see `@lobechat/const/verify` for the reason
+ * Why a reviewer rejected a check — see `@northcx/const/verify` for the reason
  * this exists at all (one button, three unrelated jobs).
  *
  * - unmet:       the delivery does not satisfy THIS check
@@ -242,11 +242,11 @@ export type AcceptanceRejectIntent = 'unmet' | 'new-idea' | 'no-evidence';
 /** What an automated reviewer proposes for a check — never `ignore`, which is a
  *  statement about the reviewer's priorities rather than about the delivery.
  *  `unjudgeable` means no capture could settle the criterion from the reviewer's
- *  side; see `reviewPredictionActions` in `@lobechat/const/verify`. */
+ *  side; see `reviewPredictionActions` in `@northcx/const/verify`. */
 export type ReviewPredictionAction = 'accept' | 'reject' | 'unjudgeable';
 
 /**
- * How a review attempt ended — see `@lobechat/const/verify` for why this is
+ * How a review attempt ended — see `@northcx/const/verify` for why this is
  * separate from the verdict. `skipped` / `errored` carry no `action`.
  */
 export type ReviewPredictionStatus = 'judged' | 'skipped' | 'errored';
@@ -314,7 +314,7 @@ export interface AcceptanceReviewAnnotationTime {
  * image box (0–1) so the overlay renders at any display size. On video evidence
  * the region is drawn on the frame at `time.start`; a note that marks a moment
  * or a span without circling an area carries the whole frame
- * (`FULL_FRAME_RECT` in `@lobechat/const/verify`).
+ * (`FULL_FRAME_RECT` in `@northcx/const/verify`).
  */
 export interface AcceptanceReviewAnnotation {
   /** The note attached to this region. */

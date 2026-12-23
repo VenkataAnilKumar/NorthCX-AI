@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 
-import { type McpInvocationIdentity, mcpInvocationKey } from '@lobechat/mcp-elicitation/transport';
-import type { PendingMcpElicitation } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+import { type McpInvocationIdentity, mcpInvocationKey } from '@northcx/mcp-elicitation/transport';
+import type { PendingMcpElicitation } from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 import { and, asc, eq, gt, inArray, ne, notInArray, or, sql } from 'drizzle-orm';
 
 import {

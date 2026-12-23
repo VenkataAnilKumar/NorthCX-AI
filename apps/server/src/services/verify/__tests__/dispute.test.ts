@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { HOLISTIC_CHECK_TITLE } from '@lobechat/const/verify';
+import { HOLISTIC_CHECK_TITLE } from '@northcx/const/verify';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/type';

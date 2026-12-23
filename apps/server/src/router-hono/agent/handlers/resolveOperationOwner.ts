@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import { eq } from 'drizzle-orm';
 
 import { agentOperations } from '@/database/schemas/agentOperations';

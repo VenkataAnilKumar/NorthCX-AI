@@ -3,7 +3,7 @@ import {
   type SkillItem,
   type SkillListItem,
   type SkillResourceMeta,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentModel } from '@/database/models/agent';
 import { applyPlatformAgentOverlay } from '@/server/services/agent/platformAgent';

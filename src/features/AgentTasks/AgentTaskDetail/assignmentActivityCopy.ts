@@ -1,4 +1,4 @@
-import type { TaskDetailActivity } from '@lobechat/types';
+import type { TaskDetailActivity } from '@northcx/types';
 
 type AssignmentVerbKey =
   | 'taskDetail.activities.assignment.agentAssigned'

@@ -5,8 +5,8 @@ import type {
   AgentShareDeviceAccessAuthorizationSnapshot,
   AgentShareDisclosureAuthorizationSnapshot,
   AgentShareVisibilityAuthorizationSnapshot,
-} from '@lobechat/types';
-import { isLiveAgentShareVisibility } from '@lobechat/types';
+} from '@northcx/types';
+import { isLiveAgentShareVisibility } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import type { AgentShareConfig } from '../schemas';

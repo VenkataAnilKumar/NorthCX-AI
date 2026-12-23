@@ -1,8 +1,4 @@
-import type {
-  AgentAccountKind,
-  AgentInboxMessage,
-  AgentInboxMessageSummary,
-} from '@lobechat/types';
+import type { AgentAccountKind, AgentInboxMessage, AgentInboxMessageSummary } from '@northcx/types';
 import type { inferRouterOutputs } from '@trpc/server';
 
 import { lambdaClient } from '@/libs/trpc/client';

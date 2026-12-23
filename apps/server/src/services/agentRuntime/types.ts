@@ -3,7 +3,7 @@ import {
   type AgentRuntimeContext,
   type AgentRunToolChoice,
   type AgentState,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import type {
   AgentGroupConfig,
   BotPlatformContext,
@@ -12,7 +12,7 @@ import type {
   ProjectInstructionFile,
   ToolExecutor,
   ToolSource,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';
 import type {
   AgentRunInitRequest,
   AgentShareVisitorContext,
@@ -26,7 +26,7 @@ import type {
   RuntimeAdditionalContextFragment,
   UIChatMessage,
   UserInterventionConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { SearchDecision } from 'model-bank';
 
 import type { MessageRowCache } from '@/database/models/message';

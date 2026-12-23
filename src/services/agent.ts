@@ -6,7 +6,7 @@ import {
   type AgentRankItem,
   type LobeAgentConfig,
   type SharedExecutionTarget,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { type PartialDeep } from 'type-fest';
 
 import { lambdaClient } from '@/libs/trpc/client';

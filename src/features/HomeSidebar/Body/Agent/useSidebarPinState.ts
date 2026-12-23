@@ -1,6 +1,6 @@
 'use client';
 
-import type { SidebarVisibility } from '@lobechat/types';
+import type { SidebarVisibility } from '@northcx/types';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useUserStore } from '@/store/user';

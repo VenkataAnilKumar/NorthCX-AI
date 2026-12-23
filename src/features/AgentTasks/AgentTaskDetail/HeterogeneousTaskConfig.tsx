@@ -1,5 +1,5 @@
-import type { HeterogeneousRuntimeConfigField } from '@lobechat/types';
 import { Button, cssVar, Flexbox, Icon, Popover, Tag, Text } from '@lobehub/ui';
+import type { HeterogeneousRuntimeConfigField } from '@northcx/types';
 import { TerminalIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

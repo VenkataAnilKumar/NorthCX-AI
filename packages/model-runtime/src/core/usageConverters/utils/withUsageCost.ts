@@ -1,4 +1,4 @@
-import type { ModelUsage } from '@lobechat/types';
+import type { ModelUsage } from '@northcx/types';
 import type { Pricing } from 'model-bank';
 
 import type { ComputeChatCostOptions } from './computeChatCost';

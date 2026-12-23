@@ -28,7 +28,7 @@ export const sandboxDrivePath = (drive?: 'personal' | 'public') =>
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
 export const WORKS_PATH = '/resource/works';
-export { ARTBOARD_LIST_PATH as ARTBOARDS_PATH } from '@lobechat/types';
+export { ARTBOARD_LIST_PATH as ARTBOARDS_PATH } from '@northcx/types';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */
 export const DRIVE_CATEGORY_BY_SEGMENT: Record<string, FilesTabs> = {

@@ -1,14 +1,13 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { Flexbox, Markdown } from '@lobehub/ui';
-import { Text } from '@lobehub/ui';
-import { createStaticStyles, cx } from '@lobehub/ui';
+import { createStaticStyles, cx, Flexbox, Markdown, Text } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { CodexCollabToolArgs, CodexCollabToolState } from './collabToolUtils';
 import {
+  type CodexCollabToolArgs,
+  type CodexCollabToolState,
   formatCollabStatus,
   getCollabAgentEntries,
   getCollabPrompt,

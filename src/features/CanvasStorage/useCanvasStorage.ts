@@ -1,6 +1,6 @@
-import type { CanvasStorageItem } from '@lobechat/types';
-import { formatSize } from '@lobechat/utils/format';
 import { confirmModal, toast } from '@lobehub/ui';
+import type { CanvasStorageItem } from '@northcx/types';
+import { formatSize } from '@northcx/utils/format';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

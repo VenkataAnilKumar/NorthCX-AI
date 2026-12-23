@@ -1,6 +1,6 @@
-import { type AgentState, type SandboxContextSnapshot } from '@lobechat/agent-runtime';
-import type { SkillIndexSnapshot } from '@lobechat/context-engine';
-import type { AgentDocumentIndexSnapshot } from '@lobechat/context-engine/agent-document';
+import { type AgentState, type SandboxContextSnapshot } from '@northcx/agent-runtime';
+import type { SkillIndexSnapshot } from '@northcx/context-engine';
+import type { AgentDocumentIndexSnapshot } from '@northcx/context-engine/agent-document';
 import {
   type AgentShareVisitorContext,
   type CancelVirtualSubAgentParams,
@@ -9,7 +9,7 @@ import {
   type ExecSubAgentParams,
   type ExecSubAgentResult,
   type ExecVirtualSubAgentParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { type MessageModel } from '@/database/models/message';
 import { type LobeChatDatabase } from '@/database/type';

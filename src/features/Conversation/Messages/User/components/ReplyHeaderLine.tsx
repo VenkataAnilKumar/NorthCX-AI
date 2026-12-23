@@ -1,4 +1,4 @@
-import type { MessageContextSelection } from '@lobechat/types';
+import type { MessageContextSelection } from '@northcx/types';
 import { memo, useCallback } from 'react';
 
 import ReplyQuoteLine from '@/features/Conversation/components/ReplyQuoteLine';

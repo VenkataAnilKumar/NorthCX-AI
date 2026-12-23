@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig } from '@lobechat/types';
+import type { LobeAgentChatConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

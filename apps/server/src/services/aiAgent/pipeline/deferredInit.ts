@@ -1,5 +1,5 @@
-import type { AgentRuntimeContext, AgentState } from '@lobechat/agent-runtime';
-import type { AgentRunInitRequest } from '@lobechat/types';
+import type { AgentRuntimeContext, AgentState } from '@northcx/agent-runtime';
+import type { AgentRunInitRequest } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentShareModel } from '@/database/models/agentShare';

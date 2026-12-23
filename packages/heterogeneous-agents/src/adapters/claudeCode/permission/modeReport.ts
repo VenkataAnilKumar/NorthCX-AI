@@ -1,10 +1,10 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import type {
   ChatTopicMetadata,
   HeteroPermissionMode,
   HeteroPermissionModeFallback,
-} from '@lobechat/types';
-import { isHeteroPermissionMode } from '@lobechat/types';
+} from '@northcx/types';
+import { isHeteroPermissionMode } from '@northcx/types';
 
 import { resolveClaudeCodePermissionMode } from './mode';
 

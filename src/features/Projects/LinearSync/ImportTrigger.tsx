@@ -1,7 +1,7 @@
 'use client';
 
-import type { LinearConnectionView } from '@lobechat/types';
 import { ActionIcon, Button, DropdownMenu, Icon } from '@lobehub/ui';
+import type { LinearConnectionView } from '@northcx/types';
 import { DownloadIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

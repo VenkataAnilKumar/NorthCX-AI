@@ -8,8 +8,8 @@ import type {
   LinearSyncSkipReason,
   TaskItem,
   TaskLabel,
-} from '@lobechat/types';
-import { isLinearNoProject } from '@lobechat/types';
+} from '@northcx/types';
+import { isLinearNoProject } from '@northcx/types';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';
 import pMap from 'p-map';

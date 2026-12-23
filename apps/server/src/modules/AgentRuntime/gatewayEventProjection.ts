@@ -1,4 +1,4 @@
-import { projectToolEndResult } from '@lobechat/tool-view-model';
+import { projectToolEndResult } from '@northcx/tool-view-model';
 
 /**
  * The only `stream_end` fields anything on this wire reads.

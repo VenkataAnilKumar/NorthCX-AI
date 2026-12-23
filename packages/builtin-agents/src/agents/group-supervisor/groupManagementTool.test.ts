@@ -1,4 +1,4 @@
-import { GroupManagementManifest, systemPrompt } from '@lobechat/builtin-tool-group-management';
+import { GroupManagementManifest, systemPrompt } from '@northcx/builtin-tool-group-management';
 import { describe, expect, it } from 'vitest';
 
 const guidelines = systemPrompt.match(

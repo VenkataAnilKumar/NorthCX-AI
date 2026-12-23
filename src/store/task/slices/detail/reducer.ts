@@ -1,4 +1,4 @@
-import type { TaskDetailData, TaskDetailSubtask } from '@lobechat/types';
+import type { TaskDetailData, TaskDetailSubtask } from '@northcx/types';
 import { produce } from 'immer';
 
 export type TaskDetailDispatch =

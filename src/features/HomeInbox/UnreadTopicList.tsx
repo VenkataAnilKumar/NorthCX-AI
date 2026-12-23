@@ -1,6 +1,3 @@
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { ConversationContext } from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
 import {
   Button,
   createStaticStyles,
@@ -11,6 +8,9 @@ import {
   stopPropagation,
   Text,
 } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
+import type { ConversationContext } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 import { ChevronDownIcon, ChevronRightIcon, MessageSquarePlus } from 'lucide-react';
 import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

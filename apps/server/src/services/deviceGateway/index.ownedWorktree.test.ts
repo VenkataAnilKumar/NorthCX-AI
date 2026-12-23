@@ -3,7 +3,7 @@
  * cannot be asked (no gateway, offline, a client too old for the method)
  * folds to `unreachable` — the caller keeps those cleanups pending.
  */
-import type * as DeviceGatewayClientModule from '@lobechat/device-gateway-client';
+import type * as DeviceGatewayClientModule from '@northcx/device-gateway-client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DeviceGateway } from '.';
@@ -15,7 +15,7 @@ vi.mock('@/server/services/redis/client', () =>
 
 vi.mock('@/envs/gateway', () => import('./testUtils').then((m) => ({ gatewayEnv: m.mockEnv })));
 
-vi.mock('@lobechat/device-gateway-client', async (importOriginal) => ({
+vi.mock('@northcx/device-gateway-client', async (importOriginal) => ({
   ...(await importOriginal<typeof DeviceGatewayClientModule>()),
   GatewayHttpClient: (await import('./testUtils')).MockGatewayHttpClient,
 }));

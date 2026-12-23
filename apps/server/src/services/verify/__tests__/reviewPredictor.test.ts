@@ -1,4 +1,4 @@
-import { REVIEW_PREDICT_PROMPT_VERSION } from '@lobechat/prompts';
+import { REVIEW_PREDICT_PROMPT_VERSION } from '@northcx/prompts';
 import { describe, expect, it } from 'vitest';
 
 import { isCurrentReviewPrediction, shouldSurfaceProposal } from '../reviewPredictor';

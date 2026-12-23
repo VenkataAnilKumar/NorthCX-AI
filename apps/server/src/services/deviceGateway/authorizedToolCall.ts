@@ -1,9 +1,9 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   DeviceToolCallResult,
   GatewayToolCallCompletion,
-} from '@lobechat/device-gateway-client';
-import type { DeviceClient } from '@lobechat/types';
+} from '@northcx/device-gateway-client';
+import type { DeviceClient } from '@northcx/types';
 
 import { resolveDeviceDispatchAuthorizationFailure } from './dispatchAuthorization';
 import { deviceGateway } from './index';

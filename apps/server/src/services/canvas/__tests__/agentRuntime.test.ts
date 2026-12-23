@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
+import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agents, files, messages, messagesFiles, topics, users } from '@/database/schemas';

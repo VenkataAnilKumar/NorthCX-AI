@@ -7,9 +7,9 @@ import {
   type GeneralAgentCallingToolInstructionPayload,
   type GeneralAgentCallLLMInstructionPayload,
   type SubAgentTask,
-} from '@lobechat/agent-runtime';
-import { type ChatToolPayload } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/agent-runtime';
+import { type ChatToolPayload } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 
 /**
  * Create a mock call_llm instruction

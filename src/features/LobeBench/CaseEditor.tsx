@@ -1,6 +1,5 @@
 'use client';
 
-import type { EvalCaseEnvironment } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -13,6 +12,7 @@ import {
   TextArea,
   toast,
 } from '@lobehub/ui';
+import type { EvalCaseEnvironment } from '@northcx/types';
 import { X } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

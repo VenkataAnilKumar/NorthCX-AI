@@ -1,10 +1,10 @@
 // @vitest-environment node
-import type { AgentSignalSourceEvent, SourceAgentUserMessage } from '@lobechat/agent-signal/source';
-import { AGENT_SIGNAL_SOURCE_TYPES, createSourceEvent } from '@lobechat/agent-signal/source';
-import type { ISnapshotStore } from '@lobechat/agent-tracing';
-import { agents, messages, threads, topics, users } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { ChatErrorType } from '@lobechat/types';
+import type { AgentSignalSourceEvent, SourceAgentUserMessage } from '@northcx/agent-signal/source';
+import { AGENT_SIGNAL_SOURCE_TYPES, createSourceEvent } from '@northcx/agent-signal/source';
+import type { ISnapshotStore } from '@northcx/agent-tracing';
+import { agents, messages, threads, topics, users } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';
 

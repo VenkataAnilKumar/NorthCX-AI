@@ -20,7 +20,7 @@ vi.mock('../../utils/withTimeout', () => ({
   withTimeout: vi.fn(),
 }));
 
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   ssrfSafeFetch: vi.fn(),
 }));
 

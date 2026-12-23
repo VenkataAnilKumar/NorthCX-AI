@@ -1,4 +1,4 @@
-import { sanitizeAgentInterventionRequestForReview } from '@lobechat/agent-gateway-client';
+import { sanitizeAgentInterventionRequestForReview } from '@northcx/agent-gateway-client';
 import { describe, expect, it } from 'vitest';
 
 import {

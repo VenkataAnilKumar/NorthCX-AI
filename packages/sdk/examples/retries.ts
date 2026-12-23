@@ -2,7 +2,7 @@
 /* eslint-disable no-console -- examples print their results */
 import { randomUUID } from 'node:crypto';
 
-import { createLobeHub } from '@lobehub/sdk';
+import { createLobeHub } from '@northcx/sdk';
 
 import { options } from './client';
 

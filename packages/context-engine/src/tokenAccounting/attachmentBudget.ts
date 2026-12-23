@@ -2,9 +2,9 @@ import {
   FILE_PREVIEW_CHARS,
   isOversizedFileContent,
   previewLongFileContent,
-} from '@lobechat/prompts';
-import { estimateTextTokens } from '@lobechat/token-estimator';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/prompts';
+import { estimateTextTokens } from '@northcx/token-estimator';
+import type { UIChatMessage } from '@northcx/types';
 
 import { countContextTokens, DEFAULT_DRIFT_MULTIPLIER } from './index';
 import type { ContextTokenAccounting } from './types';

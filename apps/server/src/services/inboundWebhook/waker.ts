@@ -1,8 +1,8 @@
-import { A2uiApiName, A2uiIdentifier } from '@lobechat/builtin-tool-a2ui';
-import { WebhookDeliveryApiName, WebhookDeliveryIdentifier } from '@lobechat/builtin-tool-webhook';
-import type { InboundWebhookChannelRoute } from '@lobechat/types';
-import { activeWebhookRoutes } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import { A2uiApiName, A2uiIdentifier } from '@northcx/builtin-tool-a2ui';
+import { WebhookDeliveryApiName, WebhookDeliveryIdentifier } from '@northcx/builtin-tool-webhook';
+import type { InboundWebhookChannelRoute } from '@northcx/types';
+import { activeWebhookRoutes } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { and, eq, inArray, lt, or } from 'drizzle-orm';
 
 import { visibleDeliveryChannels } from '@/business/server/channel/deliveryChannels';

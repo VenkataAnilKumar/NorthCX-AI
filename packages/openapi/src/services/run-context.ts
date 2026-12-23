@@ -1,7 +1,7 @@
 import type {
   RuntimeAdditionalContextFragment,
   RuntimeAdditionalContextValue,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { RunContext } from '../types/run.type';
 

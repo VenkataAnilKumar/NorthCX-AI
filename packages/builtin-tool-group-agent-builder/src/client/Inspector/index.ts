@@ -4,8 +4,8 @@ import {
   InstallPluginInspector,
   SearchMarketToolsInspector,
   UpdateConfigInspector,
-} from '@lobechat/builtin-tool-agent-builder/client';
-import type { BuiltinInspector } from '@lobechat/types';
+} from '@northcx/builtin-tool-agent-builder/client';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { GroupAgentBuilderApiName } from '../../types';
 import { BatchCreateAgentsInspector } from './BatchCreateAgents';

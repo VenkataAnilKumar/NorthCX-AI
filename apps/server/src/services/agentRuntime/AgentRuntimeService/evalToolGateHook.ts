@@ -1,4 +1,4 @@
-import type { ToolCallHookEvent } from '@lobechat/agent-runtime';
+import type { ToolCallHookEvent } from '@northcx/agent-runtime';
 
 import { type AgentHook } from '../hooks';
 import { EVAL_TOOL_GATE_HOOK_ID } from './constants';

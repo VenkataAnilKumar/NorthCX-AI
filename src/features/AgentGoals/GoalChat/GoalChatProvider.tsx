@@ -1,4 +1,4 @@
-import type { ConversationContext } from '@lobechat/types';
+import type { ConversationContext } from '@northcx/types';
 import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo, useState } from 'react';
 

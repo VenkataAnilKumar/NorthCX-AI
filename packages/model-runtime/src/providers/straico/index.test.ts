@@ -8,7 +8,7 @@ import { LobeStraicoAI } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: loadModelsMock,
 }));
 

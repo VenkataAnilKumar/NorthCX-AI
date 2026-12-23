@@ -1,4 +1,4 @@
-import type { SignalDecisionOutcome } from '@lobechat/types';
+import type { SignalDecisionOutcome } from '@northcx/types';
 import debug from 'debug';
 
 import type { AgentAccountView } from '@/database/models/agentAccount';

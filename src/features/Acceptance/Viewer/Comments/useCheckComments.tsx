@@ -1,4 +1,4 @@
-import type { AcceptanceCommentThread } from '@lobechat/types';
+import type { AcceptanceCommentThread } from '@northcx/types';
 import { useCallback, useMemo } from 'react';
 
 import { useUserStore } from '@/store/user';

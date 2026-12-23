@@ -1,4 +1,4 @@
-import type { DashboardItemLayout, WidgetOutputType } from '@lobechat/types';
+import type { DashboardItemLayout, WidgetOutputType } from '@northcx/types';
 
 /** Board grid width in columns; `dashboard_items.layout` is expressed in these units. */
 export const DASHBOARD_GRID_COLUMNS = 12;

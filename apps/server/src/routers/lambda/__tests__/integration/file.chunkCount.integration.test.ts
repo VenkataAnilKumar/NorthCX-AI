@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
+import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { drizzle } from 'drizzle-orm/pglite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

@@ -1,4 +1,4 @@
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { matchTaskRefs, parseTaskRef } from '@/database/models/task/refs';

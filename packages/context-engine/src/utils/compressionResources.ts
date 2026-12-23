@@ -1,4 +1,4 @@
-import type { CompressionResources, UIChatMessage } from '@lobechat/types';
+import type { CompressionResources, UIChatMessage } from '@northcx/types';
 
 import { safeParseJSON } from './safeParseJSON';
 
@@ -66,7 +66,7 @@ const ARGUMENT_EXTRACTORS: Record<string, Record<string, (args: any) => Resource
 
 /**
  * Skill activations, as `extractActivatedSkillsFromMessages` in
- * `@lobechat/agent-runtime` reads them: the activation state names the skill
+ * `@northcx/agent-runtime` reads them: the activation state names the skill
  * only when it succeeded.
  */
 const SKILL_IDENTIFIERS = new Set(['builtin-skills', 'lobe-skills', 'lobe-activator']);

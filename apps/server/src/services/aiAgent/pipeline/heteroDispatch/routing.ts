@@ -1,4 +1,4 @@
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
 import pMap from 'p-map';
 
 import { resolveExecutionPlan, resolveWorkspaceScoped } from '@/helpers/executionTarget';

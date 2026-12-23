@@ -1,4 +1,4 @@
-import type { VerifyRunOrigin } from '@lobechat/types';
+import type { VerifyRunOrigin } from '@northcx/types';
 
 /**
  * The conversation a report was authored in, as an in-app route. Agent topics

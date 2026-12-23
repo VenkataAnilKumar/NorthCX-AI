@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 
-import { isDraftVerifyRun, type VerifyVisibility } from '@lobechat/const/verify';
+import { isDraftVerifyRun, type VerifyVisibility } from '@northcx/const/verify';
 import type {
   VerifyCheckItem,
   VerifyRunDecisionDetail,
   VerifyRunGroupFeedbackEntry,
   VerifyRunSource,
   VerifyRunStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, desc, eq, gt, ilike, inArray, isNotNull, lt, or, sql } from 'drizzle-orm';
 
 import { agentOperations } from '../schemas/agentOperations';

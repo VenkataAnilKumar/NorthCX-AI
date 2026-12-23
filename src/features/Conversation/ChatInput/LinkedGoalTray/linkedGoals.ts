@@ -1,6 +1,6 @@
-import { isGoalPrompt } from '@lobechat/builtin-tool-goal';
-import { deriveOperationGoals } from '@lobechat/builtin-tools/operationArtifacts';
-import type { UIChatMessage } from '@lobechat/types';
+import { isGoalPrompt } from '@northcx/builtin-tool-goal';
+import { deriveOperationGoals } from '@northcx/builtin-tools/operationArtifacts';
+import type { UIChatMessage } from '@northcx/types';
 
 import type { GoalListItem } from '@/services/goal';
 

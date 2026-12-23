@@ -1,16 +1,16 @@
-import { builtinSkills, LobeHubIdentifier } from '@lobechat/builtin-skills';
-import { getAgentScopedBuiltinSkills } from '@lobechat/builtin-skills/agentScoped';
-import type { OperationSkillSet } from '@lobechat/context-engine';
-import { mentionsTopic } from '@lobechat/context-engine';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { assembleSkillPool } from '@lobechat/mecha';
-import { resourcesTreePrompt } from '@lobechat/prompts';
+import { builtinSkills, LobeHubIdentifier } from '@northcx/builtin-skills';
+import { getAgentScopedBuiltinSkills } from '@northcx/builtin-skills/agentScoped';
+import type { OperationSkillSet } from '@northcx/context-engine';
+import { mentionsTopic } from '@northcx/context-engine';
+import type { LobeChatDatabase } from '@northcx/database';
+import { assembleSkillPool } from '@northcx/mecha';
+import { resourcesTreePrompt } from '@northcx/prompts';
 import {
   type BuiltinSkill,
   FILESYSTEM_SKILL_SELECTION_PREFIX,
   getActivePluginIds,
   getConnectorMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import {
@@ -388,7 +388,7 @@ export const buildOperationSkillSet = async (
     }
 
     // Precedence, name dedupe, the disabled drop, the share allowlist and the
-    // device-only builtin gate are the shared rules in `@lobechat/mecha`; this
+    // device-only builtin gate are the shared rules in `@northcx/mecha`; this
     // pipeline supplies the four sources and the run's facts.
     //
     // A shared run only sees skills its share configuration allows —

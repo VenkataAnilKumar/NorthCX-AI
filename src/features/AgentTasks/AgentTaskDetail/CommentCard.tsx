@@ -1,4 +1,3 @@
-import type { TaskDetailActivity } from '@lobechat/types';
 import { useEditor } from '@lobehub/editor/react';
 import { LexicalRenderer } from '@lobehub/editor/renderer';
 import {
@@ -14,6 +13,7 @@ import {
   Markdown,
   Text,
 } from '@lobehub/ui';
+import type { TaskDetailActivity } from '@northcx/types';
 import { MessageCircle, MoreHorizontal, Pencil, Trash } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

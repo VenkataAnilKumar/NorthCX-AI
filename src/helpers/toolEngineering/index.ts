@@ -1,21 +1,21 @@
 /**
  * Tools Engineering - Unified tools processing using ToolsEngine
  */
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
 import {
   getUnavailableBuiltinToolIds,
   getUserDisabledToolIds,
   isOnDemandBuiltinTool,
-} from '@lobechat/builtin-tools';
-import { getFeatureDisabledToolIds } from '@lobechat/builtin-tools/featureGates';
-import { serverOnlyToolIds } from '@lobechat/builtin-tools/serverOnly';
+} from '@northcx/builtin-tools';
+import { getFeatureDisabledToolIds } from '@northcx/builtin-tools/featureGates';
+import { serverOnlyToolIds } from '@northcx/builtin-tools/serverOnly';
 import {
   createEnableChecker,
   type LobeToolManifest,
   type PluginEnableChecker,
   ToolsEngine,
-} from '@lobechat/context-engine';
-import { assembleManifestPool, resolveToolRules } from '@lobechat/mecha';
+} from '@northcx/context-engine';
+import { assembleManifestPool, resolveToolRules } from '@northcx/mecha';
 import {
   type AgentPluginEntry,
   type BuiltinToolResolveContext,
@@ -27,7 +27,7 @@ import {
   resolveToolMode,
   type ToolManifest,
   type WorkingModel,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { applyToolNameMaxLength } from '@/helpers/applyToolNameMaxLength';
 import { isToolAvailableInCurrentEnv } from '@/helpers/toolAvailability';
@@ -267,7 +267,7 @@ export const createAgentToolsEngine = (
     options.runAgent?.connectors ?? resolveAgentConnectorActivation(agent, pluginIds);
 
   // The rules — mode, per-tool enablement and defaults — are shared with the
-  // server runtime through `@lobechat/mecha`; the browser only assembles its
+  // server runtime through `@northcx/mecha`; the browser only assembles its
   // facts. It has no device gateway, so no device walls apply here and the
   // remaining platform gate stays in `platformFilter` below.
   const resolved = resolveToolRules({

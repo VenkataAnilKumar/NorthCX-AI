@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType } from '@lobechat/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/model-runtime';
 import { describe, expect, it } from 'vitest';
 
 import { getRuntimeErrorMessage } from './runtimeErrorMessage';

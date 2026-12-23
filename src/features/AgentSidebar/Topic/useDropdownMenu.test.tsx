@@ -51,7 +51,7 @@ vi.mock('@/features/WorkspaceDeleteAllModal', () => ({
 
 const desktopMock = vi.hoisted(() => ({ isDesktop: true }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get isDesktop() {
     return desktopMock.isDesktop;

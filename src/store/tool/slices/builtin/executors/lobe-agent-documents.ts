@@ -1,8 +1,8 @@
-import type { DocumentLoadFormat, DocumentLoadRule } from '@lobechat/agent-templates';
-import { buildAgentDocumentUrl } from '@lobechat/builtin-tool-agent-documents';
-import { AgentDocumentsExecutionRuntime } from '@lobechat/builtin-tool-agent-documents/executionRuntime';
-import { AgentDocumentsExecutor } from '@lobechat/builtin-tool-agent-documents/executor';
-import { isDesktop } from '@lobechat/const';
+import type { DocumentLoadFormat, DocumentLoadRule } from '@northcx/agent-templates';
+import { buildAgentDocumentUrl } from '@northcx/builtin-tool-agent-documents';
+import { AgentDocumentsExecutionRuntime } from '@northcx/builtin-tool-agent-documents/executionRuntime';
+import { AgentDocumentsExecutor } from '@northcx/builtin-tool-agent-documents/executor';
+import { isDesktop } from '@northcx/const';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { agentDocumentService } from '@/services/agentDocument';

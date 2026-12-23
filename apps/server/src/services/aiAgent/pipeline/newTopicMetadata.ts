@@ -1,5 +1,5 @@
-import type { TopicOpenedBy, WorkingDirConfig } from '@lobechat/types';
-import { normalizeDirectoryPath } from '@lobechat/types';
+import type { TopicOpenedBy, WorkingDirConfig } from '@northcx/types';
+import { normalizeDirectoryPath } from '@northcx/types';
 
 import type { TopicModel } from '@/database/models/topic';
 

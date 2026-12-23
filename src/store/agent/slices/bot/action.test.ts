@@ -8,7 +8,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import { BOT_CREDENTIAL_MASK } from '@lobechat/const';
+import { BOT_CREDENTIAL_MASK } from '@northcx/const';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

@@ -1,5 +1,5 @@
-import { messagePlugins, messages, topics } from '@lobechat/database/schemas';
-import { isAgentOperationInFlight, type TopicSkillCaptureState } from '@lobechat/types';
+import { messagePlugins, messages, topics } from '@northcx/database/schemas';
+import { isAgentOperationInFlight, type TopicSkillCaptureState } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, count, desc, eq, gte, inArray, isNotNull, isNull, max, sql } from 'drizzle-orm';
 

@@ -1,5 +1,5 @@
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime/getModelPropertyWithFallback';
-import { merge } from '@lobechat/utils';
+import { getModelPropertyWithFallback } from '@northcx/model-runtime/getModelPropertyWithFallback';
+import { merge } from '@northcx/utils';
 import { produce } from 'immer';
 import {
   type AiFullModelCard,

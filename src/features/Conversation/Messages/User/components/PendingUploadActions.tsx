@@ -1,6 +1,6 @@
-import { type ChatImageItem } from '@lobechat/types';
 import { ActionIconGroup, Flexbox, Icon, Progress, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type ChatImageItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CircleAlert, RotateCcw, Trash, X } from 'lucide-react';
 import { memo } from 'react';

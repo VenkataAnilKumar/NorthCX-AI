@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { getLatestHeteroSessionId } from '@/helpers/heteroSessionByWorkingDirectory';

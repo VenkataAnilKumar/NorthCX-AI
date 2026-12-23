@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
 
 /**
  * A run that opens a NEW conversation and carries `extensions`: parameters a

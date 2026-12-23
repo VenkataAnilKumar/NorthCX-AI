@@ -4,7 +4,7 @@ import type {
   AgentDeliveryOutcomeSource,
   AgentDeliverySubjectType,
   AgentDeliveryWorkRole,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import {

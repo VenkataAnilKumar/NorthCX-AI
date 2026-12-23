@@ -1,6 +1,6 @@
-import { isDesktop, isHeterogeneousAgentModelId } from '@lobechat/const';
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
-import { applicableAgentDeviceOverride, resolveAgentAgencyConfig } from '@lobechat/types';
+import { isDesktop, isHeterogeneousAgentModelId } from '@northcx/const';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
+import { applicableAgentDeviceOverride, resolveAgentAgencyConfig } from '@northcx/types';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
 import { getAgentOwnDevice, projectTopicFallsBackToSandbox } from '@/helpers/agentOwnDevice';

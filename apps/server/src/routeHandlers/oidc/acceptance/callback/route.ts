@@ -1,4 +1,4 @@
-import { acceptanceReviewFromResource, siteReviewFromResource } from '@lobechat/const';
+import { acceptanceReviewFromResource, siteReviewFromResource } from '@northcx/const';
 import debug from 'debug';
 
 import { OIDCService } from '@/server/services/oidc';

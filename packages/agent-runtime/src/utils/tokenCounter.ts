@@ -2,8 +2,8 @@ import {
   countContextTokens,
   DEFAULT_DRIFT_MULTIPLIER,
   planAttachmentPreviews,
-} from '@lobechat/context-engine';
-import type { MessageContextAccounting, UIChatMessage } from '@lobechat/types';
+} from '@northcx/context-engine';
+import type { MessageContextAccounting, UIChatMessage } from '@northcx/types';
 
 import { findCompressionCutIndex } from './compressionCutPoint';
 

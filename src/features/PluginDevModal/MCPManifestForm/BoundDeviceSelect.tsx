@@ -1,6 +1,6 @@
-import type { DeviceListItem } from '@lobechat/types';
 import type { SelectOptions } from '@lobehub/ui';
 import { Select } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

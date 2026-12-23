@@ -1,4 +1,4 @@
-import { USD_TO_CNY } from '@lobechat/const';
+import { USD_TO_CNY } from '@northcx/const';
 import type { Pricing } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,7 +8,7 @@ import { ServerCompressionTransport } from './ServerCompressionTransport';
 
 const mocks = vi.hoisted(() => ({ pricing: undefined as Pricing | undefined }));
 
-vi.mock('@lobechat/model-runtime', () => ({
+vi.mock('@northcx/model-runtime', () => ({
   getModelPropertyWithFallback: vi.fn(async () => mocks.pricing),
 }));
 

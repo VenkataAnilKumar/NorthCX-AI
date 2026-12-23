@@ -1,12 +1,12 @@
-import { ClaudeCodeIdentifier } from '@lobechat/builtin-tool-claude-code';
+import { ClaudeCodeIdentifier } from '@northcx/builtin-tool-claude-code';
 import {
   isClaudeCodePlanApproval,
   resolveClaudeCodeRenderDisplayControl,
-} from '@lobechat/builtin-tool-claude-code/client/displayControls';
-import { CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import { resolveLocalSystemRenderDisplayControl } from '@lobechat/builtin-tool-local-system/client/displayControls';
-import { type RenderDisplayControl } from '@lobechat/types';
+} from '@northcx/builtin-tool-claude-code/client/displayControls';
+import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { resolveLocalSystemRenderDisplayControl } from '@northcx/builtin-tool-local-system/client/displayControls';
+import { type RenderDisplayControl } from '@northcx/types';
 
 import { CodexRenderDisplayControls } from './codex/displayControls';
 

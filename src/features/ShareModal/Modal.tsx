@@ -1,7 +1,7 @@
 'use client';
 
-import { type ConversationContext } from '@lobechat/types';
 import { createModal, cssVar, Flexbox, Icon, type ModalInstance, Tabs } from '@lobehub/ui';
+import { type ConversationContext } from '@northcx/types';
 import { t } from 'i18next';
 import { BracesIcon, FileDownIcon, FileTextIcon, ImageIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';

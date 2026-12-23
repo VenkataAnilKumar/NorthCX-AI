@@ -1,5 +1,5 @@
-import type { Message } from '@lobechat/conversation-flow';
-import { parse, toMessageRowId } from '@lobechat/conversation-flow';
+import type { Message } from '@northcx/conversation-flow';
+import { parse, toMessageRowId } from '@northcx/conversation-flow';
 import debug from 'debug';
 import pMap from 'p-map';
 

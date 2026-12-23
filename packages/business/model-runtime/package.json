@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/business-model-runtime",
+  "name": "@northcx/business-model-runtime",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -7,6 +7,6 @@
   },
   "main": "./src/index.ts",
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

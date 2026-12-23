@@ -1,7 +1,7 @@
 'use client';
 
-import { formatElapsedClockTime } from '@lobechat/utils';
 import { Text } from '@lobehub/ui';
+import { formatElapsedClockTime } from '@northcx/utils';
 import { memo, useEffect, useState } from 'react';
 
 interface GoalElapsedTimeProps {

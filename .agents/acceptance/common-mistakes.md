@@ -579,7 +579,7 @@ commits no lockfile, so a fresh resolve hits whatever the registry holds today
 `node_modules` — `cp -Rc` (APFS clonefile) takes \~100s and almost no disk for
 6.8 GB. Copy the per-package `node_modules` too (\~100 of them; the root tree
 alone leaves package-level deps unresolved), then symlink any workspace package
-the branch adds into `node_modules/@lobechat/`. The `@lobechat/*` links inside
+the branch adds into `node_modules/@northcx/`. The `@northcx/*` links inside
 are relative and resolve to the worktree's own `packages/`, which is what keeps
 the code under test in the path. A farm is fine for unit tests only.
 

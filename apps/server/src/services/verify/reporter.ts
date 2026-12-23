@@ -1,12 +1,12 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainVerifyReport,
   type JudgeEvidence,
   REPORT_NARRATIVE_JSON_SCHEMA,
   VERIFY_REPORT_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { DocumentModel } from '@/database/models/document';

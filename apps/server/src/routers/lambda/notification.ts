@@ -1,4 +1,4 @@
-import { REALTIME_USER_TOPICS } from '@lobechat/const';
+import { REALTIME_USER_TOPICS } from '@northcx/const';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';

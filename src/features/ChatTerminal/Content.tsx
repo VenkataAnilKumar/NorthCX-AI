@@ -1,6 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import {
   ActionIcon,
   Button,
@@ -15,6 +14,7 @@ import {
   TabsTab,
   Text,
 } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import {
   CopyXIcon,
   PlusIcon,

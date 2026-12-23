@@ -1,6 +1,6 @@
 'use client';
 
-import { ARTBOARD_LIST_PATH, artboardPagePath } from '@lobechat/types';
+import { ARTBOARD_LIST_PATH, artboardPagePath } from '@northcx/types';
 import { memo, useLayoutEffect } from 'react';
 import { useLocation, useParams } from 'react-router';
 

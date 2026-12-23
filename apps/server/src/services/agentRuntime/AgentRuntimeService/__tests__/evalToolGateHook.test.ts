@@ -1,4 +1,4 @@
-import type { ToolRunResult } from '@lobechat/agent-runtime';
+import type { ToolRunResult } from '@northcx/agent-runtime';
 import { describe, expect, it, vi } from 'vitest';
 
 import { EVAL_TOOL_GATE_HOOK_ID } from '../constants';

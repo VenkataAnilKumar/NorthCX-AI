@@ -1,5 +1,5 @@
-import type { MetricSubjectType } from '@lobechat/types';
-import { METRIC_SUBJECT_TYPES } from '@lobechat/types';
+import type { MetricSubjectType } from '@northcx/types';
+import { METRIC_SUBJECT_TYPES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

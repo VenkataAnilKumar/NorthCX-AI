@@ -1,7 +1,7 @@
-import { type CreateImagePayload } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType } from '@lobechat/model-runtime';
-import type * as SSRFSafeFetchModule from '@lobechat/ssrf-safe-fetch';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { type CreateImagePayload } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/model-runtime';
+import type * as SSRFSafeFetchModule from '@northcx/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ComfyUIClientService } from '@/server/services/comfyui/core/comfyUIClientService';
@@ -18,7 +18,7 @@ vi.mock('@/server/services/comfyui/core/workflowBuilderService');
 vi.mock('@/server/services/comfyui/core/errorHandlerService');
 vi.mock('@/server/services/comfyui/utils/workflowDetector');
 
-vi.mock('@lobechat/ssrf-safe-fetch', async (importOriginal) => {
+vi.mock('@northcx/ssrf-safe-fetch', async (importOriginal) => {
   const mod = await importOriginal<typeof SSRFSafeFetchModule>();
   return { ...mod, ssrfSafeFetch: vi.fn() };
 });
@@ -546,7 +546,7 @@ describe('ImageService', () => {
       vi.stubEnv('SSRF_ALLOW_PRIVATE_IP_ADDRESS', undefined);
 
       const { ssrfSafeFetch: realImpl } = await vi.importActual<typeof SSRFSafeFetchModule>(
-        '@lobechat/ssrf-safe-fetch',
+        '@northcx/ssrf-safe-fetch',
       );
       mockFetch.mockImplementation(realImpl);
       vi.spyOn(console, 'error').mockImplementation(() => {});

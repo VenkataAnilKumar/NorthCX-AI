@@ -5,12 +5,12 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { resolveSkillsManifest, SkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import { type DeviceControlDeps, executeDeviceRpc } from '@lobechat/device-control';
-import type { GatewayHttpClient } from '@lobechat/device-gateway-client';
-import { filesPrompts } from '@lobechat/prompts';
-import type { DeviceFileExportParams } from '@lobechat/types';
+import { resolveSkillsManifest, SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import { type DeviceControlDeps, executeDeviceRpc } from '@northcx/device-control';
+import type { GatewayHttpClient } from '@northcx/device-gateway-client';
+import { filesPrompts } from '@northcx/prompts';
+import type { DeviceFileExportParams } from '@northcx/types';
 import ExcelJS from 'exceljs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

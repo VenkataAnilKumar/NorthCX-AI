@@ -4,16 +4,16 @@ import {
   type OperationEditedFile,
   type OperationGoal,
   withoutCoveredFiles,
-} from '@lobechat/builtin-tools/operationArtifacts';
-import { LOADING_FLAT } from '@lobechat/const';
+} from '@northcx/builtin-tools/operationArtifacts';
+import { LOADING_FLAT } from '@northcx/const';
 import {
   type ConversationTailKind,
   findLatestWorkRootOperationId,
   getOperationFinalRootId,
   parse,
   resolveConversationTail,
-} from '@lobechat/conversation-flow';
-import type { AssistantContentBlock, UIChatMessage, WorkSummaryItem } from '@lobechat/types';
+} from '@northcx/conversation-flow';
+import type { AssistantContentBlock, UIChatMessage, WorkSummaryItem } from '@northcx/types';
 import { z } from 'zod';
 
 import { TopicModel } from '@/database/models/topic';

@@ -1,5 +1,5 @@
-import { MAX_ISLAND_DISMISSALS } from '@lobechat/const/goal';
-import { UserPreferenceSchema } from '@lobechat/types';
+import { MAX_ISLAND_DISMISSALS } from '@northcx/const/goal';
+import { UserPreferenceSchema } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

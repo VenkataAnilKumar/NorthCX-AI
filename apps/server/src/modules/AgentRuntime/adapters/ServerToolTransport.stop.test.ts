@@ -1,10 +1,10 @@
-import type { AgentRuntimeHost, AgentState } from '@lobechat/agent-runtime';
+import type { AgentRuntimeHost, AgentState } from '@northcx/agent-runtime';
 import {
   AgentRuntime,
   createAgentRuntimeExecutors,
   GeneralChatAgent,
-} from '@lobechat/agent-runtime';
-import type { ChatToolPayload } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import type { ChatToolPayload } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentHook } from '@/server/services/agentRuntime/hooks';

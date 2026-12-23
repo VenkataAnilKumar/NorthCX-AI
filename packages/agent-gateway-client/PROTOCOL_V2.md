@@ -67,7 +67,7 @@ it, so the event carries a second copy of the largest payload on the connection.
 The gateway push runs `result.state` through the same per-tool projectors the read
 path uses, keeping mid-run and settled renders identical, and drops `result.content`
 for the tools vouched for by the `eventBodyUnused` allowlist in
-`@lobechat/tool-view-model`. The allowlist exists because several renderer-side
+`@northcx/tool-view-model`. The allowlist exists because several renderer-side
 `onAfterCall` hooks parse the body for invisible side effects — a shell result tells
 the topic which branch it switched to and which PR it opened — so shell and worktree
 tools keep their body, and any tool not on the list is unchanged.

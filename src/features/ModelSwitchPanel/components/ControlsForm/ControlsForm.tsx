@@ -1,6 +1,6 @@
-import type { LobeAgentChatConfig } from '@lobechat/types';
 import { Flexbox, Switch } from '@lobehub/ui';
 import { Form, type FormFieldProps, useForm, useWatch } from '@lobehub/ui/form';
+import type { LobeAgentChatConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo } from 'react';

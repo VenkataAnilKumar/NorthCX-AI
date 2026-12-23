@@ -1,4 +1,4 @@
-import { type SSOProvider } from '@lobechat/types';
+import { type SSOProvider } from '@northcx/types';
 
 import { clearActiveScopeKey } from '@/libs/swr/useCacheScope';
 import { clearCachedRuntimeConfig } from '@/store/serverConfig/desktopCache';

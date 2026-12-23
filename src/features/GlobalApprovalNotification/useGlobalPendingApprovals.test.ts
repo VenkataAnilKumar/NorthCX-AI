@@ -1,4 +1,4 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { dispatchInterventionState } from '@/store/chat/slices/agentRun/actions/entries/interventionProjection';

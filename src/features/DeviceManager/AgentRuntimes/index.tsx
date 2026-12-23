@@ -1,7 +1,7 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { Button, createStaticStyles, cssVar, Flexbox, Tag, Text } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { CONNECTABLE_PROVIDERS } from '@/features/ConnectAgent/providers';

@@ -1,4 +1,4 @@
-import { GOAL_BATCH_RELEASE_TITLE, GOAL_MACHINE_GATE_TITLE } from '@lobechat/const/goal';
+import { GOAL_BATCH_RELEASE_TITLE, GOAL_MACHINE_GATE_TITLE } from '@northcx/const/goal';
 import { describe, expect, it } from 'vitest';
 
 import {

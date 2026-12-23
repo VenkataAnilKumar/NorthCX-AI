@@ -1,7 +1,7 @@
 'use client';
 
-import { type UIChatMessage } from '@lobechat/types';
 import { Block, cssVar, Flexbox, GroupAvatar, Icon, Tag } from '@lobehub/ui';
+import { type UIChatMessage } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { ListTodo } from 'lucide-react';
 import { memo, useMemo } from 'react';

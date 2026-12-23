@@ -1,7 +1,7 @@
 'use client';
 
-import { isChatGroupSessionId } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
+import { isChatGroupSessionId } from '@northcx/types';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
-import { normalizeDirectoryPath } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
+import { normalizeDirectoryPath } from '@northcx/types';
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 
 import { topics } from '../../schemas';

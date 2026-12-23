@@ -1,5 +1,5 @@
-import { getLibrarySkillMode } from '@lobechat/types';
 import { ActionIcon, confirmModal, Icon, toast } from '@lobehub/ui';
+import { getLibrarySkillMode } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { SettingsIcon, Trash2Icon } from 'lucide-react';
 import type React from 'react';

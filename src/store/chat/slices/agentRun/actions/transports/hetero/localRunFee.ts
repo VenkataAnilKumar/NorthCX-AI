@@ -1,6 +1,6 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { ChatMessageError, ConversationContext } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { ChatMessageError, ConversationContext } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 
 import { aiAgentService } from '@/services/aiAgent';
 

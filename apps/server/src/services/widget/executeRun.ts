@@ -1,5 +1,5 @@
-import type { WidgetOutput, WidgetRunError, WidgetRunFinalStatus } from '@lobechat/types';
-import { missingWidgetParams, parseWidgetOutput, widgetParamEnv } from '@lobechat/widget-spec';
+import type { WidgetOutput, WidgetRunError, WidgetRunFinalStatus } from '@northcx/types';
+import { missingWidgetParams, parseWidgetOutput, widgetParamEnv } from '@northcx/widget-spec';
 import debug from 'debug';
 
 import { WidgetModel } from '@/database/models/widget';

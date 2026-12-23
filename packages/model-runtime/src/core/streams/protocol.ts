@@ -1,4 +1,4 @@
-import type { ChatCitationItem, ModelPerformance, ModelUsage } from '@lobechat/types';
+import type { ChatCitationItem, ModelPerformance, ModelUsage } from '@northcx/types';
 import type { Pricing } from 'model-bank';
 
 import { getUpstreamQuotaCode } from '../../errors/upstreamQuota';

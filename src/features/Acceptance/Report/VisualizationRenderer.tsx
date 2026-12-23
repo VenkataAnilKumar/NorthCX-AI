@@ -1,5 +1,7 @@
 'use client';
 
+import { Flexbox, Icon, Text } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   VerifyBarChartView,
   VerifyHeatmapView,
@@ -9,9 +11,7 @@ import type {
   VerifyTableView,
   VerifyVisualizationDataset,
   VerifyVisualizationManifest,
-} from '@lobechat/types';
-import { Flexbox, Icon, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowDownRight, ArrowUpRight, ChartNoAxesCombined } from 'lucide-react';
 import type { ReactNode } from 'react';

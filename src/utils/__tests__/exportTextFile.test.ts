@@ -7,7 +7,7 @@ import { exportFileName, exportHtmlDocument } from '../exportTextFile';
 
 const mocks = vi.hoisted(() => ({ exportFile: vi.fn(), isDesktop: false }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get isDesktop() {
     return mocks.isDesktop;

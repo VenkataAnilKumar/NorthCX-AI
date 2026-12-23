@@ -1,12 +1,12 @@
-import { type BuiltinAgentSlug } from '@lobechat/builtin-agents';
-import { BUILTIN_AGENTS } from '@lobechat/builtin-agents';
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
+import { type BuiltinAgentSlug } from '@northcx/builtin-agents';
+import { BUILTIN_AGENTS } from '@northcx/builtin-agents';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
 import {
   DEFAULT_MODEL,
   isAgentShareModelRestrictionExempt,
   isHeterogeneousAgentModelId,
-} from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   type AgentItem,
   type AgentShareAuthorizationObserver,
@@ -17,7 +17,7 @@ import {
   parsePlatformAgentSlug,
   type PlatformAgentSummary,
   toPlatformAgentSlug,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { type PartialDeep } from 'type-fest';

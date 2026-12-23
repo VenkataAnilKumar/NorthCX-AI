@@ -1,4 +1,4 @@
-import type { ChatMethodOptions } from '@lobechat/model-runtime';
+import type { ChatMethodOptions } from '@northcx/model-runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

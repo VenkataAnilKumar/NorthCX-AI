@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import type { UIChatMessage } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import type { UIChatMessage } from '@northcx/types';
 
 const MAX_LINE = 80;
 

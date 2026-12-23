@@ -3,7 +3,7 @@ import type {
   HeteroSessionImportPayload,
   HeteroSessionImportResult,
   HeteroSessionImportStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, count, eq, inArray, isNotNull, like, or, sql } from 'drizzle-orm';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';
@@ -19,7 +19,7 @@ const IMPORT_CLIENT_ID_PREFIXES = ['claude-code-session-', 'codex-session-'];
 export interface ImportHeteroSessionsParams {
   agentId: string;
   groupId?: string | null;
-  /** normalized payloads produced by `@lobechat/heterogeneous-agents/transcript` */
+  /** normalized payloads produced by `@northcx/heterogeneous-agents/transcript` */
   sessions: HeteroSessionImportPayload[];
 }
 

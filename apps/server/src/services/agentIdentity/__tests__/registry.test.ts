@@ -1,4 +1,4 @@
-import type { AgentAccountProvider } from '@lobechat/types';
+import type { AgentAccountProvider } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { AgentAccountProviderRegistry } from '../registry';

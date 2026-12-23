@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata, ConversationMode } from '@lobechat/types';
+import type { ChatTopicMetadata, ConversationMode } from '@northcx/types';
 import { and, eq, or, sql } from 'drizzle-orm';
 import { translateLegacyReasoningConfig } from 'model-bank/aiModel';
 

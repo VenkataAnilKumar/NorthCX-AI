@@ -1,9 +1,4 @@
 import {
-  CUSTOM_DOCUMENT_FILE_TYPE,
-  CUSTOM_FOLDER_FILE_TYPE,
-  MARKDOWN_MIME_TYPES,
-} from '@lobechat/const';
-import {
   Checkbox,
   createStaticStyles,
   cssVar,
@@ -12,6 +7,11 @@ import {
   stopPropagation,
   Tooltip,
 } from '@lobehub/ui';
+import {
+  CUSTOM_DOCUMENT_FILE_TYPE,
+  CUSTOM_FOLDER_FILE_TYPE,
+  MARKDOWN_MIME_TYPES,
+} from '@northcx/const';
 import { LockIcon } from 'lucide-react';
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

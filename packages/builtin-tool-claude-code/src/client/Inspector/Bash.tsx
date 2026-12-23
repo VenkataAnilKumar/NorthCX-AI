@@ -1,11 +1,11 @@
 'use client';
 
-import { getGoalCommand } from '@lobechat/shared-tool-ui/goal-command';
+import { getGoalCommand } from '@northcx/shared-tool-ui/goal-command';
 import {
   createRunCommandInspector,
   GoalCommandInspector,
-} from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspectorProps } from '@lobechat/types';
+} from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo } from 'react';
 
 import { ClaudeCodeApiName } from '../../types';

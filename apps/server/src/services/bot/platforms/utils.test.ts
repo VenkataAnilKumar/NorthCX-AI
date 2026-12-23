@@ -1,4 +1,4 @@
-import { DEFAULT_BOT_DEBOUNCE_MS } from '@lobechat/const';
+import { DEFAULT_BOT_DEBOUNCE_MS } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import type { PlatformDefinition } from './types';

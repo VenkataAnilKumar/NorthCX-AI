@@ -10,7 +10,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { decodeJwt } from 'jose';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -38,7 +38,7 @@ vi.mock('@/database/models/user', () => ({
     findById: vi.fn(async () => ({ banExpires: null, banned: false, id: USER_ID })),
   },
 }));
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<typeof BusinessConst>()),
   BUSINESS_OIDC_CLIENTS: [
     {

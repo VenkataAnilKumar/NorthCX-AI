@@ -1,14 +1,14 @@
-import { ActivatorApiName, LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { SkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import { AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS } from '@lobechat/builtin-tools';
+import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS } from '@northcx/builtin-tools';
 import {
   hasShareToolGrant,
   resolveShareAllowedSkillIds,
   resolveShareToolGrants,
   type ShareToolGrant,
-} from '@lobechat/const';
+} from '@northcx/const';
 
 import { isGovernedByBuiltinAllowlist } from './allowlist';
 import { isShareDeviceBuiltin } from './deviceAccess';

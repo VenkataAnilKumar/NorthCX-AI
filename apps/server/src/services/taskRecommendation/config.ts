@@ -1,8 +1,8 @@
 import type {
   OnboardingTaskRecommendationProviderGuide,
   OnboardingTaskRecommendationWritingGuide,
-} from '@lobechat/prompts';
-import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@lobechat/prompts';
+} from '@northcx/prompts';
+import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@northcx/prompts';
 
 /** Allocation settings for distributing generated tasks across connected providers. */
 export interface TaskRecommendationAllocationConfig {

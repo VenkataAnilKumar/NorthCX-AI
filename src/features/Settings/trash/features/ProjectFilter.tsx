@@ -1,8 +1,8 @@
 'use client';
 
-import type { TrashProjectFilter } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Select, type SelectOptions, Text } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TrashProjectFilter } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FolderKanbanIcon, LockIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

@@ -5,7 +5,7 @@ import type {
   DocumentCommentJson,
   DocumentCommentThread,
   DocumentLikeSummary,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { type ReplicaPagedData, type ReplicaSyncResult } from '@/libs/replica';
 import { documentCommentService } from '@/services/documentComment';

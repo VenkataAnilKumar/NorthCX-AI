@@ -1,6 +1,6 @@
-import { BriefIdentifier } from '@lobechat/builtin-tool-brief';
-import { formatBriefCreated, formatCheckpointCreated } from '@lobechat/prompts';
-import { DEFAULT_BRIEF_ACTIONS, normalizeBriefDecisionMetadata } from '@lobechat/types';
+import { BriefIdentifier } from '@northcx/builtin-tool-brief';
+import { formatBriefCreated, formatCheckpointCreated } from '@northcx/prompts';
+import { DEFAULT_BRIEF_ACTIONS, normalizeBriefDecisionMetadata } from '@northcx/types';
 
 import { BriefModel } from '@/database/models/brief';
 import { TaskModel } from '@/database/models/task';

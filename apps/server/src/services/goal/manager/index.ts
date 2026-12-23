@@ -1,5 +1,5 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
-import { buildGoalManagerPrompt } from '@lobechat/prompts';
+import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
+import { buildGoalManagerPrompt } from '@northcx/prompts';
 import type {
   GoalGraphSnapshot,
   GoalItem,
@@ -7,8 +7,8 @@ import type {
   GoalPlanContext,
   GoalTickResult,
   TaskItem,
-} from '@lobechat/types';
-import { isAgentOperationInFlight } from '@lobechat/types';
+} from '@northcx/types';
+import { isAgentOperationInFlight } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { TopicTrigger } from '@/const/topic';

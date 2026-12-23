@@ -1,29 +1,29 @@
-import type { AgentRuntimeContext } from '@lobechat/agent-runtime';
-import { extractActivatedToolIdsFromMessages } from '@lobechat/agent-runtime';
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import { isGoalPrompt } from '@lobechat/builtin-tool-goal';
-import { getShellSyntaxGuidance } from '@lobechat/builtin-tool-local-system';
-import { TaskIdentifier } from '@lobechat/builtin-tool-task';
-import { ChannelIdentifier } from '@lobechat/const';
+import type { AgentRuntimeContext } from '@northcx/agent-runtime';
+import { extractActivatedToolIdsFromMessages } from '@northcx/agent-runtime';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import { isGoalPrompt } from '@northcx/builtin-tool-goal';
+import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
+import { TaskIdentifier } from '@northcx/builtin-tool-task';
+import { ChannelIdentifier } from '@northcx/const';
 import type {
   LobeToolManifest,
   OperationSkillSet,
   ProjectInstructionFile,
-} from '@lobechat/context-engine';
-import { buildExpertiseContextSnapshot } from '@lobechat/context-engine';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/context-engine';
+import { buildExpertiseContextSnapshot } from '@northcx/context-engine';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   EvalMemoryReference,
   LobeAgentAgencyConfig,
   UIChatMessage,
   WorkspaceInitResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   getWorkingDirEffectivePath,
   isWorkingDirectorySelectionFixed,
   RequestTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { AgentModel } from '@/database/models/agent';
@@ -721,7 +721,7 @@ export const prepareOperation = async (
   const deviceSystemInfo = await deviceSystemInfoPromise;
 
   // 9.5. The agent-management context (available agents / providers / plugins)
-  // is gathered per step by the shared context rules (`@lobechat/mecha`),
+  // is gathered per step by the shared context rules (`@northcx/mecha`),
   // together with the @-mentioned agents persisted on `initialContext` below.
 
   await throwIfExecutionAborted('tool preparation');

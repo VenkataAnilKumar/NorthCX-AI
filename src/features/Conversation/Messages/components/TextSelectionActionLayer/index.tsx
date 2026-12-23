@@ -1,9 +1,9 @@
 'use client';
 
-import type { ChatContextContent, UIChatMessage } from '@lobechat/types';
 import type { DropdownItem } from '@lobehub/ui';
 import { Button, copyToClipboard, DropdownMenu, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ChatContextContent, UIChatMessage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   CheckIcon,

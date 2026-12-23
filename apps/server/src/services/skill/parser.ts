@@ -5,7 +5,7 @@ import {
   type ParsedZipSkill,
   type SkillManifest,
   skillManifestSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { decodeHTML } from 'entities';
 import { unzip as fflateUnzip, zip as fflateZip } from 'fflate';
 import matter from 'gray-matter';

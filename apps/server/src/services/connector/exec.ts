@@ -1,19 +1,19 @@
-import { hasCallableMcpEndpoint, isMarketplaceInstallRunnable } from '@lobechat/const';
-import { isSyncedMcpToolVisibleTo } from '@lobechat/const/mcpApp';
-import { hasMandatoryApproval } from '@lobechat/const/plugin';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { McpElicitationCall } from '@lobechat/mcp-elicitation/types';
+import { hasCallableMcpEndpoint, isMarketplaceInstallRunnable } from '@northcx/const';
+import { isSyncedMcpToolVisibleTo } from '@northcx/const/mcpApp';
+import { hasMandatoryApproval } from '@northcx/const/plugin';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { McpElicitationCall } from '@northcx/mcp-elicitation/types';
 import {
   connectorIdentifierCandidates,
   getDisabledPluginIds,
   needsConnectorReauthorization,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
   type McpDeviceBinding,
   shouldConnectViaDevice,
-} from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/utils/mcpEndpoint';
 
 import type { AgentModel } from '@/database/models/agent';
 import type { DecryptedConnector } from '@/database/models/connector';

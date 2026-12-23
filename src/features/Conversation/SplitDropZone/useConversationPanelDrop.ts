@@ -1,4 +1,4 @@
-import { THREAD_DRAG_MIME, TOPIC_DRAG_MIME } from '@lobechat/const';
+import { THREAD_DRAG_MIME, TOPIC_DRAG_MIME } from '@northcx/const';
 import type React from 'react';
 import { useCallback, useRef, useState } from 'react';
 

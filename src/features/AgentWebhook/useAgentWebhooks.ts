@@ -1,4 +1,4 @@
-import type { InboundWebhookItem } from '@lobechat/types';
+import type { InboundWebhookItem } from '@northcx/types';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { inboundWebhookService } from '@/services/inboundWebhook';

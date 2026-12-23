@@ -1,11 +1,11 @@
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   type ChatSemanticSearchChunk,
   clampSemanticSearchTopK,
   type FileSearchResult,
   RequestTrigger,
   type SemanticSearchSchemaType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, inArray } from 'drizzle-orm';
 import pMap from 'p-map';
 

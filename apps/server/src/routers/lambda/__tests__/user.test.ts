@@ -4,8 +4,8 @@ import {
   StaleUnderstandingSessionError,
   UnderstandingPreconditionError,
   UnderstandingSessionNotFoundError,
-} from '@lobechat/database';
-import { Plans } from '@lobechat/types';
+} from '@northcx/database';
+import { Plans } from '@northcx/types';
 import { isTrackedEnvelope } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -48,7 +48,7 @@ vi.mock('@/server/utils/scheduleAfterResponse', () => ({
   },
 }));
 
-vi.mock('@lobechat/database', () => {
+vi.mock('@northcx/database', () => {
   class StaleUnderstandingSessionError extends Error {}
   class StaleUnderstandingRevisionError extends Error {}
   class UnderstandingPreconditionError extends Error {}

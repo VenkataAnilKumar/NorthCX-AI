@@ -1,7 +1,7 @@
 'use client';
 
-import { type TaskDetail } from '@lobechat/types';
-import { ThreadStatus } from '@lobechat/types';
+import { type TaskDetail } from '@northcx/types';
+import { ThreadStatus } from '@northcx/types';
 import { memo, useMemo } from 'react';
 
 import BubblesLoading from '@/components/BubblesLoading';

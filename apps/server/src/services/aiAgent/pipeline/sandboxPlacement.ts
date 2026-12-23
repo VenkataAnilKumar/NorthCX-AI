@@ -1,4 +1,4 @@
-import type { InitialTopicMetadata } from '@lobechat/types';
+import type { InitialTopicMetadata } from '@northcx/types';
 
 /**
  * The cloud-sandbox placement a first send carries onto the topic it creates —

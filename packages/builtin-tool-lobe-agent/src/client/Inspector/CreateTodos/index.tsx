@@ -1,7 +1,7 @@
 'use client';
 
-import { TodoInspectorSummary } from '@lobechat/shared-tool-ui/components';
-import type { BuiltinInspectorProps } from '@lobechat/types';
+import { TodoInspectorSummary } from '@northcx/shared-tool-ui/components';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

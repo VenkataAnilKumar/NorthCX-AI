@@ -1,7 +1,7 @@
-import type { CallLLMPayload } from '@lobechat/agent-runtime';
-import { MessagesEngine } from '@lobechat/context-engine';
-import { readFrozenModelFacts } from '@lobechat/mecha';
-import type { UIChatMessage } from '@lobechat/types';
+import type { CallLLMPayload } from '@northcx/agent-runtime';
+import { MessagesEngine } from '@northcx/context-engine';
+import { readFrozenModelFacts } from '@northcx/mecha';
+import type { UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createServerModelParamsProviders } from '@/server/modules/Mecha/ModelParams/providers';

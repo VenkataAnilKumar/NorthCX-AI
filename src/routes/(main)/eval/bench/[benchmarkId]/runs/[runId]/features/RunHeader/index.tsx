@@ -1,7 +1,5 @@
 'use client';
 
-import { AGENT_PROFILE_URL } from '@lobechat/const';
-import type { AgentEvalRunDetail } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -15,6 +13,8 @@ import {
   Tag,
   toast,
 } from '@lobehub/ui';
+import { AGENT_PROFILE_URL } from '@northcx/const';
+import type { AgentEvalRunDetail } from '@northcx/types';
 import {
   ArrowLeft,
   ChevronDown,

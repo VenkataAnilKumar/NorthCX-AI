@@ -120,20 +120,20 @@ vi.mock('@/business/server/image-generation/resolveImageModel', () => ({
 
 // The failure-reconciliation path is gated on ENABLE_BUSINESS_FEATURES, which
 // is false in the OSS default const package.
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   get ENABLE_BUSINESS_FEATURES() {
     return mockBusinessFeatures.value;
   },
 }));
 
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   resolveBusinessModelMapping: (...args: [string, string]) =>
     mockResolveBusinessModelMapping(...args),
 }));
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: (...args: unknown[]) => mockLoadModels(...args),
   isLobeHubModelAvailable: (
     ...args: [

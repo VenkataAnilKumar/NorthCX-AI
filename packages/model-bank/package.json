@@ -113,7 +113,7 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/business-const": "workspace:*",
+    "@northcx/business-const": "workspace:*",
     "type-fest": "^5.7.0"
   },
   "devDependencies": {

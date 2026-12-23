@@ -1,8 +1,8 @@
 'use client';
 
-import { LOADING_FLAT } from '@lobechat/const';
-import type { ChatToolPayload, UIChatMessage } from '@lobechat/types';
 import { createStaticStyles, Text } from '@lobehub/ui';
+import { LOADING_FLAT } from '@northcx/const';
+import type { ChatToolPayload, UIChatMessage } from '@northcx/types';
 import { memo, useMemo } from 'react';
 
 import {

@@ -1,7 +1,5 @@
 'use client';
 
-import { imageUrl } from '@lobechat/const';
-import type { AgentArtworkComposition, AgentArtworkStyle } from '@lobechat/prompts';
 import {
   AccordionHeader,
   AccordionItem,
@@ -21,6 +19,8 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import { imageUrl } from '@northcx/const';
+import type { AgentArtworkComposition, AgentArtworkStyle } from '@northcx/prompts';
 import {
   CircleUserRound,
   Frame,

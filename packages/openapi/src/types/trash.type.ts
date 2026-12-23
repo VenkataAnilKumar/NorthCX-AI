@@ -2,7 +2,7 @@ import {
   TRASH_RESOURCE_TYPES,
   TRASH_RESTORE_ERROR_CODES,
   TRASH_VISIBILITIES,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';

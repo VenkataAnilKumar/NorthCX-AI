@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { UNFINISHED_TASK_STATUSES } from '@lobechat/builtin-tool-task';
-import type { TaskContext, TaskItem, TaskSchedulerContext, TaskStatus } from '@lobechat/types';
+import { UNFINISHED_TASK_STATUSES } from '@northcx/builtin-tool-task';
+import type { TaskContext, TaskItem, TaskSchedulerContext, TaskStatus } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 

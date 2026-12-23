@@ -1,4 +1,4 @@
-import type { HeterogeneousAgentModelCatalogSuccess } from '@lobechat/types';
+import type { HeterogeneousAgentModelCatalogSuccess } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 

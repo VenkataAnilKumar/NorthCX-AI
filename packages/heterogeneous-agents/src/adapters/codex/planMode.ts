@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata, CodexCollaborationMode } from '@lobechat/types';
-import { isCodexCollaborationMode } from '@lobechat/types';
+import type { ChatTopicMetadata, CodexCollaborationMode } from '@northcx/types';
+import { isCodexCollaborationMode } from '@northcx/types';
 
 /*
  * Browser-safe slice of the Codex Plan switch:

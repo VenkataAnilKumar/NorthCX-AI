@@ -1,6 +1,6 @@
 'use client';
 
-import { fetchEventSource } from '@lobechat/utils/client';
+import { fetchEventSource } from '@northcx/utils/client';
 import { useEffect } from 'react';
 
 import { isPageVisible } from '@/utils/client/pageVisibility';

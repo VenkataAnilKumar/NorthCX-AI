@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 
-import type { ExecAgentResult } from '@lobechat/types';
+import type { ExecAgentResult } from '@northcx/types';
 import {
   ComposerUserMessageSchema,
   entityIdPattern,
   firstSendWorktreeSchema,
   RequestTrigger,
   UserInterventionConfigSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import pMap from 'p-map';

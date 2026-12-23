@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 
 export interface OnAgentCreatedParams {
   /** The Agent its creator just made. */

@@ -15,7 +15,7 @@
  * happy-dom timings are not browser timings; compare runs of this file against
  * each other, not against the browser.
  */
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

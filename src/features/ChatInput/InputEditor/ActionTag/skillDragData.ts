@@ -1,5 +1,5 @@
-import { SKILL_DRAG_MIME } from '@lobechat/const';
 import { cssVar } from '@lobehub/ui';
+import { SKILL_DRAG_MIME } from '@northcx/const';
 import type React from 'react';
 
 import type { ActionTagCategory, ActionTagType } from './types';

@@ -11,8 +11,8 @@ import type {
   DeviceRenameProjectFileResult,
   DeviceTrashProjectFilesResult,
   DeviceWriteProjectFileResult,
-} from '@lobechat/types';
-import { isValidDirectoryName } from '@lobechat/utils/directoryName';
+} from '@northcx/types';
+import { isValidDirectoryName } from '@northcx/utils/directoryName';
 import debug from 'debug';
 import { isAbsolute } from 'pathe';
 

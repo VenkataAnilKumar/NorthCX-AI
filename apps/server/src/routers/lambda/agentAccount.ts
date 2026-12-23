@@ -1,4 +1,4 @@
-import { AGENT_ACCOUNT_KINDS } from '@lobechat/types';
+import { AGENT_ACCOUNT_KINDS } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

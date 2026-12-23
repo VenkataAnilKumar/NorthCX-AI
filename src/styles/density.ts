@@ -1,4 +1,4 @@
-import { type InterfaceDensity } from '@lobechat/types';
+import { type InterfaceDensity } from '@northcx/types';
 import { createContext, useContext } from 'react';
 
 import { useUserStore } from '@/store/user';

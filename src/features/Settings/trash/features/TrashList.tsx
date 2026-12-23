@@ -1,13 +1,5 @@
 'use client';
 
-import { TRASH_RETENTION_DAYS } from '@lobechat/const';
-import type {
-  TrashCountByType,
-  TrashItem,
-  TrashProjectFilter,
-  TrashResourceType,
-  TrashVisibility,
-} from '@lobechat/types';
 import {
   Button,
   Center,
@@ -24,6 +16,14 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { TRASH_RETENTION_DAYS } from '@northcx/const';
+import type {
+  TrashCountByType,
+  TrashItem,
+  TrashProjectFilter,
+  TrashResourceType,
+  TrashVisibility,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
 import dayjs from 'dayjs';

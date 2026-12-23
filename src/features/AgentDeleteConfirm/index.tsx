@@ -1,5 +1,5 @@
-import { type AgentDeleteImpact } from '@lobechat/types';
 import { Alert, Button, createModal, ModalFooter, Skeleton, useModalContext } from '@lobehub/ui';
+import { type AgentDeleteImpact } from '@northcx/types';
 import { t } from 'i18next';
 import { type ReactNode, Suspense, use, useState } from 'react';
 

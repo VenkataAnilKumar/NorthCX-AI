@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/agent-address-mail",
+  "name": "@northcx/agent-address-mail",
   "version": "0.1.0",
   "description": "Agent Mail (lobe.id) transport behind an agent's own mail address",
   "type": "module",

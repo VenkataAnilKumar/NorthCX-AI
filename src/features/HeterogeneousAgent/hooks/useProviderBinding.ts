@@ -1,8 +1,8 @@
 import {
   type HeterogeneousProviderBindingError,
   isHeterogeneousProviderBindingSupported,
-} from '@lobechat/heterogeneous-agents';
-import type { HeterogeneousProviderApiConfig } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import type { HeterogeneousProviderApiConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { useMemo } from 'react';
 

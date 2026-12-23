@@ -1,5 +1,5 @@
-import { AgentManagementIdentifier } from '@lobechat/builtin-tool-agent-management';
-import type { UIChatMessage } from '@lobechat/types';
+import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
+import type { UIChatMessage } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

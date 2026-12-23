@@ -1,5 +1,5 @@
-import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@lobechat/connector-data';
-import type { NotionItem, NotionItemContent } from '@lobechat/connector-data/notion';
+import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@northcx/connector-data';
+import type { NotionItem, NotionItemContent } from '@northcx/connector-data/notion';
 
 import type { UnderstandingProvider } from '../types';
 

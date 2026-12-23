@@ -1,7 +1,7 @@
 'use client';
 
-import { type DeviceListItem, isManagedCloudDevice } from '@lobechat/types';
 import { Flexbox, Icon, Select, Tag, Text } from '@lobehub/ui';
+import { type DeviceListItem, isManagedCloudDevice } from '@northcx/types';
 import { CloudIcon, LaptopIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

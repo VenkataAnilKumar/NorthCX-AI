@@ -1,4 +1,4 @@
-import { CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
+import { CanvasIdentifier } from '@northcx/builtin-tool-canvas';
 
 import { createCanvasAgentRuntime } from '@/server/services/canvas/agentRuntime';
 

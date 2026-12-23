@@ -1,4 +1,4 @@
-import { AI_GENERATED_FILE_SOURCES, FileSource } from '@lobechat/types';
+import { AI_GENERATED_FILE_SOURCES, FileSource } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import {
   and,

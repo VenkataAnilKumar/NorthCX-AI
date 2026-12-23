@@ -1,5 +1,5 @@
-import { recordUpstashWorkflowEvent } from '@lobechat/observability-otel/modules/upstash-workflow';
-import { errorNameFrom } from '@lobechat/utils';
+import { recordUpstashWorkflowEvent } from '@northcx/observability-otel/modules/upstash-workflow';
+import { errorNameFrom } from '@northcx/utils';
 import debug from 'debug';
 import type { MiddlewareHandler } from 'hono';
 

@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { TRASH_RETENTION_MS } from '@lobechat/const';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { FileSource } from '@lobechat/types';
+import { TRASH_RETENTION_MS } from '@northcx/const';
+import { getTestDB } from '@northcx/database/test-utils';
+import { FileSource } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

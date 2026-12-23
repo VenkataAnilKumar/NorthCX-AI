@@ -1,14 +1,14 @@
-import { type BuiltinAgentSlug } from '@lobechat/builtin-agents';
+import { type BuiltinAgentSlug } from '@northcx/builtin-agents';
 import {
   BUILTIN_AGENT_SLUGS,
   getAgentRuntimeConfig,
   getReplyLanguageInstruction,
   isCollaborativeBuiltinAgentRow,
-} from '@lobechat/builtin-agents';
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import { TaskIdentifier } from '@lobechat/builtin-tool-task';
-import { isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { type LobeToolManifest } from '@lobechat/context-engine';
+} from '@northcx/builtin-agents';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import { TaskIdentifier } from '@northcx/builtin-tool-task';
+import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
+import { type LobeToolManifest } from '@northcx/context-engine';
 import {
   type AgentModelConfig,
   type AgentModelOverride,
@@ -24,7 +24,7 @@ import {
   resolveEffectiveMemberModelOverride,
   resolveToolMode,
   withConversationMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import { produce } from 'immer';
 
@@ -238,7 +238,7 @@ export interface ResolvedAgentConfig {
  *
  * For builtin agents (identified by slug), this will:
  * 1. Get the base config from the agent store
- * 2. Get the runtime config from @lobechat/builtin-agents
+ * 2. Get the runtime config from @northcx/builtin-agents
  * 3. Merge the runtime systemRole into the agent config
  *
  * For regular agents, this simply returns the config from the store.

@@ -1,4 +1,4 @@
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

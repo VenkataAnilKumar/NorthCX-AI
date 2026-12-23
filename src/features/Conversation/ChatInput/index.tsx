@@ -1,12 +1,12 @@
 'use client';
 
-import { type VoiceMessageRecording } from '@lobechat/types';
 import { type SlashOptions } from '@lobehub/editor';
 import {
   type ChatInputActionsProps,
   type ChatInputProps as EditorChatInputProps,
 } from '@lobehub/editor/react';
 import { Flexbox } from '@lobehub/ui';
+import { type VoiceMessageRecording } from '@northcx/types';
 import { type ReactNode } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 

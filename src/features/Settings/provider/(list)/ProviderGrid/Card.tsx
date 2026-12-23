@@ -1,5 +1,5 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Avatar, cssVar, Divider, Flexbox, Skeleton, Tag, Text } from '@lobehub/ui';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

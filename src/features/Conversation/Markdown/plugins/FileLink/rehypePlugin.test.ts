@@ -1,4 +1,4 @@
-import type * as LobechatConstModule from '@lobechat/const';
+import type * as LobechatConstModule from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useElectronStore } from '@/store/electron';
@@ -13,7 +13,7 @@ vi.mock('@/store/serverConfig', () => ({
   getServerConfigStoreState: () => ({ serverConfig: { ...mockServerConfig } }),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<typeof LobechatConstModule>();
   return {
     ...actual,

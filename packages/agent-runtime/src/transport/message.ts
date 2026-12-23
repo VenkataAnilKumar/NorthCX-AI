@@ -3,7 +3,7 @@ import type {
   CreateMessageParams,
   UIChatMessage,
   UpdateMessageParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Minimal reference an executor needs back after creating a message. */
 export interface RuntimeMessageRef {
@@ -59,7 +59,7 @@ export interface QueryMessagesInput {
 export interface QueryMessagesOptions {
   /**
    * Return the flattened conversation-flow list. Server adapters can implement
-   * this with `@lobechat/conversation-flow`; package executors stay unaware of
+   * this with `@northcx/conversation-flow`; package executors stay unaware of
    * that dependency.
    */
   flatten?: boolean;

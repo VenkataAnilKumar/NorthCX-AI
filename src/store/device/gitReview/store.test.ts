@@ -8,8 +8,8 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { GitWorkingTreePatch } from '@lobechat/electron-client-ipc';
-import type { DeviceGitPullRequestDetailResult } from '@lobechat/types';
+import type { GitWorkingTreePatch } from '@northcx/electron-client-ipc';
+import type { DeviceGitPullRequestDetailResult } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';
@@ -38,7 +38,7 @@ import {
 } from './projection';
 import { initialGitReviewState, useGitReviewStore } from './store';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

@@ -1,12 +1,6 @@
 'use client';
 
 import {
-  type InboundWebhookChannelRouteInput,
-  type InboundWebhookItem,
-  type InboundWebhookRouteItem,
-  WEBHOOK_ROUTE_INSTRUCTIONS_MAX,
-} from '@lobechat/types';
-import {
   Button,
   createModal,
   Flexbox,
@@ -16,6 +10,12 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import {
+  type InboundWebhookChannelRouteInput,
+  type InboundWebhookItem,
+  type InboundWebhookRouteItem,
+  WEBHOOK_ROUTE_INSTRUCTIONS_MAX,
+} from '@northcx/types';
 import { t as translate } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

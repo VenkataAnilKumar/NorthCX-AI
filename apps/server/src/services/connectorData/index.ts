@@ -2,21 +2,21 @@ import {
   ConnectorDataError,
   type ConnectorDataProvider,
   isConnectorDataProvider,
-} from '@lobechat/connector-data';
-import type { ConfluenceConnectorClient } from '@lobechat/connector-data/confluence';
-import { createConfluenceConnectorClient } from '@lobechat/connector-data/confluence';
-import type { GitHubConnectorClient } from '@lobechat/connector-data/github';
-import { createGitHubMarketConnectorClient } from '@lobechat/connector-data/github';
-import type { GmailConnectorClient } from '@lobechat/connector-data/gmail';
-import { createGmailConnectorClient, hasGmailReadPermission } from '@lobechat/connector-data/gmail';
-import type { JiraConnectorClient } from '@lobechat/connector-data/jira';
-import { createJiraConnectorClient } from '@lobechat/connector-data/jira';
-import type { LinearConnectorClient } from '@lobechat/connector-data/linear';
-import { createLinearMarketConnectorClient } from '@lobechat/connector-data/linear';
-import type { NotionConnectorClient } from '@lobechat/connector-data/notion';
-import { createNotionConnectorClient } from '@lobechat/connector-data/notion';
-import type { TwitterConnectorClient } from '@lobechat/connector-data/twitter';
-import { createTwitterMarketConnectorClient } from '@lobechat/connector-data/twitter';
+} from '@northcx/connector-data';
+import type { ConfluenceConnectorClient } from '@northcx/connector-data/confluence';
+import { createConfluenceConnectorClient } from '@northcx/connector-data/confluence';
+import type { GitHubConnectorClient } from '@northcx/connector-data/github';
+import { createGitHubMarketConnectorClient } from '@northcx/connector-data/github';
+import type { GmailConnectorClient } from '@northcx/connector-data/gmail';
+import { createGmailConnectorClient, hasGmailReadPermission } from '@northcx/connector-data/gmail';
+import type { JiraConnectorClient } from '@northcx/connector-data/jira';
+import { createJiraConnectorClient } from '@northcx/connector-data/jira';
+import type { LinearConnectorClient } from '@northcx/connector-data/linear';
+import { createLinearMarketConnectorClient } from '@northcx/connector-data/linear';
+import type { NotionConnectorClient } from '@northcx/connector-data/notion';
+import { createNotionConnectorClient } from '@northcx/connector-data/notion';
+import type { TwitterConnectorClient } from '@northcx/connector-data/twitter';
+import { createTwitterMarketConnectorClient } from '@northcx/connector-data/twitter';
 
 import { ConnectorModel } from '@/database/models/connector';
 import type { LobeChatDatabase } from '@/database/type';

@@ -1,4 +1,4 @@
-import type { EvalConnectorBindings } from '@lobechat/types';
+import type { EvalConnectorBindings } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import {

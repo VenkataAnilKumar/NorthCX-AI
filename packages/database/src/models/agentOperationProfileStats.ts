@@ -1,4 +1,4 @@
-import type { AgentProfileStats } from '@lobechat/types';
+import type { AgentProfileStats } from '@northcx/types';
 import { and, eq, exists, gte, isNull, sql } from 'drizzle-orm';
 
 import { today } from '@/utils/time';

@@ -1,5 +1,5 @@
-import { formatSize } from '@lobechat/utils/format';
 import { Button, Flexbox, Icon, Input, Text, toast, Upload, useModalContext } from '@lobehub/ui';
+import { formatSize } from '@northcx/utils/format';
 import { sha256 } from 'js-sha256';
 import { FileArchive, FileUp, Link } from 'lucide-react';
 import { useId, useState } from 'react';

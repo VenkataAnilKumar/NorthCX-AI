@@ -1,4 +1,4 @@
-import type { EvalRunConfig } from '@lobechat/types';
+import type { EvalRunConfig } from '@northcx/types';
 import { and, count, desc, eq, getTableColumns, inArray, ne, notInArray, sql } from 'drizzle-orm';
 
 import {

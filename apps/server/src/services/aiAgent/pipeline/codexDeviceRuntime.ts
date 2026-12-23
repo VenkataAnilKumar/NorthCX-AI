@@ -1,7 +1,7 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { getCodexAppServerUnsupportedArgs } from '@lobechat/heterogeneous-agents/codexAppServerParams';
-import type { DeviceClient, LobeAgentAgencyConfig } from '@lobechat/types';
-import { CODEX_COLLABORATION_MODE_RUNTIME } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { getCodexAppServerUnsupportedArgs } from '@northcx/heterogeneous-agents/codexAppServerParams';
+import type { DeviceClient, LobeAgentAgencyConfig } from '@northcx/types';
+import { CODEX_COLLABORATION_MODE_RUNTIME } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

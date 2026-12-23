@@ -1,15 +1,15 @@
-import { userMemories } from '@lobechat/database/schemas';
-import { type UserPersonaExtractionResult } from '@lobechat/memory-user-memory';
+import { userMemories } from '@northcx/database/schemas';
+import { type UserPersonaExtractionResult } from '@northcx/memory-user-memory';
 import {
   RetrievalUserMemoryContextProvider,
   RetrievalUserMemoryIdentitiesProvider,
   UserPersonaExtractor,
-} from '@lobechat/memory-user-memory';
+} from '@northcx/memory-user-memory';
 import type {
   UserPersonaDocument,
   UserPersonaDocumentHistory,
   UserServiceModelConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq } from 'drizzle-orm';
 
 import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';

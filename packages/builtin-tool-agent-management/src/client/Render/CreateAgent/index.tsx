@@ -1,10 +1,10 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Avatar, Block, Flexbox, Markdown, Tag } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRight } from 'lucide-react';
 import { memo, useCallback } from 'react';

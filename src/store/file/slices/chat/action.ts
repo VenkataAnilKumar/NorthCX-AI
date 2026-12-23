@@ -1,12 +1,12 @@
+import { toast } from '@lobehub/ui';
 import {
   MAX_UPLOAD_FILE_SIZE,
   SHARE_VISITOR_MAX_FILE_SIZE,
   UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE,
-} from '@lobechat/const';
-import { type ChatContextContent } from '@lobechat/types';
-import { createNanoId } from '@lobechat/utils';
-import { COMPRESSIBLE_IMAGE_TYPES, compressImageFile } from '@lobechat/utils/compressImage';
-import { toast } from '@lobehub/ui';
+} from '@northcx/const';
+import { type ChatContextContent } from '@northcx/types';
+import { createNanoId } from '@northcx/utils';
+import { COMPRESSIBLE_IMAGE_TYPES, compressImageFile } from '@northcx/utils/compressImage';
 import { Buffer } from 'buffer.js';
 import { t } from 'i18next';
 

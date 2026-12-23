@@ -1,4 +1,3 @@
-import type { SearchQuery } from '@lobechat/types';
 import {
   Block,
   CheckboxGroup,
@@ -9,6 +8,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { SearchQuery } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { memo, useState } from 'react';

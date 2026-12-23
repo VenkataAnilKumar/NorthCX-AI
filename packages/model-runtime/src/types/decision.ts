@@ -1,4 +1,4 @@
-import type { ModelUsage } from '@lobechat/types';
+import type { ModelUsage } from '@northcx/types';
 
 import type { ModelPricingContext } from './pricing';
 
@@ -153,7 +153,7 @@ export interface DecisionOptions {
   /**
    * Structured tracing config consumed by tracing hooks (e.g. `llm_generation_tracing`), the same
    * bag `generateObject` takes. Loosely typed so the runtime stays tracing-agnostic; callers
-   * import `TracingOptions` from `@lobechat/llm-generation-tracing` for the strongly typed shape.
+   * import `TracingOptions` from `@northcx/llm-generation-tracing` for the strongly typed shape.
    */
   tracing?: Record<string, unknown>;
   /**

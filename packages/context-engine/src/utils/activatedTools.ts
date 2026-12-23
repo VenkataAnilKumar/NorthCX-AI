@@ -1,6 +1,6 @@
 /**
  * Wire-format identifier of the activation tool. Literal copy of
- * `LobeActivatorIdentifier` (@lobechat/builtin-tool-activator): frozen, persisted in
+ * `LobeActivatorIdentifier` (@northcx/builtin-tool-activator): frozen, persisted in
  * message rows, and not importable here without a tool-package dependency.
  */
 const ACTIVATOR_IDENTIFIER = 'lobe-activator';

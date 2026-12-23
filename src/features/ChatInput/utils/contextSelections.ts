@@ -1,4 +1,4 @@
-import type { ChatContextContent, ContextSelection, PageSelection } from '@lobechat/types';
+import type { ChatContextContent, ContextSelection, PageSelection } from '@northcx/types';
 
 export interface MessageContextSelections {
   contextSelections: ContextSelection[];

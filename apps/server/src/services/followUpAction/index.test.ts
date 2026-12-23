@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ModelRuntime } from '@lobechat/model-runtime';
+import { ModelRuntime } from '@northcx/model-runtime';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as DatabaseModule from '@/database/core/db-adaptor';

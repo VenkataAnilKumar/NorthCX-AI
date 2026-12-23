@@ -26,7 +26,7 @@ const { mockFindByPlatform, mockFindByIdWithCredentials, mockSendMessage, redisH
     redisHolder: { current: null as unknown },
   }));
 
-vi.mock('@lobechat/chat-adapter-wechat', () => ({
+vi.mock('@northcx/chat-adapter-wechat', () => ({
   getWechatTextSendCount: (text: string) => Math.max(1, Math.ceil(text.length / 2000)),
   WechatApiClient: class {
     sendMessage = mockSendMessage;

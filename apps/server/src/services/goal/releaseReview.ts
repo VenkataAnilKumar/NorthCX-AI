@@ -1,4 +1,4 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
 import {
   GOAL_BATCH_RELEASE_OPTION,
   GOAL_BATCH_RELEASE_QUESTION_TAIL,
@@ -6,7 +6,7 @@ import {
   GOAL_COORDINATOR_ACTOR_ID,
   RELEASE_REVIEW_PAUSE_REASON,
   ROLLOUT_WAVE_SIZE_DEFAULT,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalGraphSnapshot,
   GoalItem,
@@ -15,7 +15,7 @@ import type {
   GoalRolloutState,
   GoalStatus,
   GoalTickResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

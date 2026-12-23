@@ -1,4 +1,4 @@
-import { ArtboardApiName, type ArtboardToolState } from '@lobechat/builtin-tool-artboard';
+import { ArtboardApiName, type ArtboardToolState } from '@northcx/builtin-tool-artboard';
 
 import { artboardActions, useArtboardStore } from '../store';
 import { mutateArtboard } from './useArtboard';

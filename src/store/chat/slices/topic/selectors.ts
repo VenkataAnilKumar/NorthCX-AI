@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { HeterogeneousTopicPin } from '@lobechat/types';
-import { getWorkingDirEffectivePath } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { HeterogeneousTopicPin } from '@northcx/types';
+import { getWorkingDirEffectivePath } from '@northcx/types';
 import { t } from 'i18next';
 import type { AiModelReasoningConfig } from 'model-bank';
 

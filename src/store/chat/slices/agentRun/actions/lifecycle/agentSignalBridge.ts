@@ -1,7 +1,7 @@
 import type {
   AgentSignalSourcePayloadMap,
   AgentSignalSourceType,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 
 import { agentSignalService } from '@/services/agentSignal';
 import { labPreferSelectors } from '@/store/user/selectors';

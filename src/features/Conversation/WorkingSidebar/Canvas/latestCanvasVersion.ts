@@ -1,5 +1,5 @@
-import { CanvasApiName, CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
-import type { UIChatMessage } from '@lobechat/types';
+import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
+import type { UIChatMessage } from '@northcx/types';
 
 const SAVE_APIS = new Set<string>([CanvasApiName.createCanvas, CanvasApiName.updateCanvas]);
 

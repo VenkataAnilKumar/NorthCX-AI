@@ -1,4 +1,4 @@
-import type { VerifyInteractionCost } from '@lobechat/types';
+import type { VerifyInteractionCost } from '@northcx/types';
 
 import { readInteractionCost } from '../../Report/interactionCostModel';
 

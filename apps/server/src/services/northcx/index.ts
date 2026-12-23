@@ -55,8 +55,8 @@ import type {
   NorthCXTryTurn,
   NorthCXWebsites,
   NorthCXWebsiteSettings,
-} from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
+} from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 
 const TIMEOUT_MS = 30_000;
 /** Deciding also runs the action and the agent's next turn before NorthCX answers. */

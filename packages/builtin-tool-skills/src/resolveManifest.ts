@@ -1,4 +1,4 @@
-import type { BuiltinManifestResolver, BuiltinToolResolveContext } from '@lobechat/types';
+import type { BuiltinManifestResolver, BuiltinToolResolveContext } from '@northcx/types';
 
 import { SkillsManifest } from './manifest';
 import { execScriptDeviceCommandDescription } from './manifest.base';

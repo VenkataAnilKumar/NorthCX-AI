@@ -1,6 +1,6 @@
-import type { WorkingDirConfig, WorkingDirEntry } from '@lobechat/types';
-import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@lobechat/types';
 import { confirmModal } from '@lobehub/ui';
+import type { WorkingDirConfig, WorkingDirEntry } from '@northcx/types';
+import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

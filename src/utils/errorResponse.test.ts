@@ -1,6 +1,6 @@
-import { AgentRuntimeErrorType } from '@lobechat/model-runtime';
-import { ERROR_CODE_SPECS } from '@lobechat/model-runtime/errors';
-import { ChatErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/model-runtime';
+import { ERROR_CODE_SPECS } from '@northcx/model-runtime/errors';
+import { ChatErrorType } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createErrorResponse } from './errorResponse';

@@ -4,13 +4,13 @@ import type {
   ModelUsage,
   NewMessageQueryParams,
   UpdateMessageParams,
-} from '@lobechat/types';
-import { runTimedSinkStage as runTimedStage } from '@lobechat/utils';
+} from '@northcx/types';
+import { runTimedSinkStage as runTimedStage } from '@northcx/utils';
 import {
   classifyToolCallId,
   isIndexRowSizeError,
   ToolCallIdTooLongError,
-} from '@lobechat/utils/toolCallIdIssue';
+} from '@northcx/utils/toolCallIdIssue';
 import { and, eq, inArray, type SQL, sql } from 'drizzle-orm';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';

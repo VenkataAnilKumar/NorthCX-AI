@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
+import { getTestDB } from '@northcx/database/test-utils';
 import { describe, expect, it } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/type';

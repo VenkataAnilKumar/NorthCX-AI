@@ -1,5 +1,5 @@
-import { type ModelPricingContext, type RouteAttemptIdentity } from '@lobechat/model-runtime';
-import { type ModelPerformance, type ModelUsage, type SpendOrigin } from '@lobechat/types';
+import { type ModelPricingContext, type RouteAttemptIdentity } from '@northcx/model-runtime';
+import { type ModelPerformance, type ModelUsage, type SpendOrigin } from '@northcx/types';
 
 interface ChargeParams {
   /** Generation params, to price fixed per-image models. */

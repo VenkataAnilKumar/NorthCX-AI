@@ -1,5 +1,5 @@
-import { PAGE_DOCUMENT_FILE_TYPES, PAGE_DOCUMENT_SOURCE_TYPES } from '@lobechat/const';
-import type { DocumentItem } from '@lobechat/database/schemas';
+import { PAGE_DOCUMENT_FILE_TYPES, PAGE_DOCUMENT_SOURCE_TYPES } from '@northcx/const';
+import type { DocumentItem } from '@northcx/database/schemas';
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@lobechat/database';
-import { agents, knowledgeBases, topics, workspaces } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import type { LobeChatDatabase } from '@northcx/database';
+import { agents, knowledgeBases, topics, workspaces } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { projectRouter } from '../../project';

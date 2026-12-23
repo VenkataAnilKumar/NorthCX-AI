@@ -1,4 +1,4 @@
-import type { TransferResourceType } from '@lobechat/types';
+import type { TransferResourceType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, isNull } from 'drizzle-orm';
 

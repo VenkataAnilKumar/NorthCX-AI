@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import { getOptedInPluginIds, type LobeAgentConfig } from '@lobechat/types';
 import { ActionIcon, cssVar, DropdownMenu, Flexbox, Icon, toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { getOptedInPluginIds, type LobeAgentConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import type { TFunction } from 'i18next';
 import {

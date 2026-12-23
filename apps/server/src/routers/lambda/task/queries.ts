@@ -1,4 +1,4 @@
-import { TASK_CALENDAR_MAX_RUNS, type TaskListItem, type TaskParticipant } from '@lobechat/types';
+import { TASK_CALENDAR_MAX_RUNS, type TaskListItem, type TaskParticipant } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { TaskLabelModel } from '@/database/models/taskLabel';

@@ -1,4 +1,4 @@
-import type { ToolActivationPlan } from '@lobechat/types';
+import type { ToolActivationPlan } from '@northcx/types';
 
 import type { LobeToolManifest } from '../engine/tools/types';
 import { generateToolsFromManifest } from '../engine/tools/utils';

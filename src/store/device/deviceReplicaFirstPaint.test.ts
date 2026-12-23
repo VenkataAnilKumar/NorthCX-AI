@@ -8,7 +8,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { DeviceListeningPortsResult } from '@lobechat/types';
+import type { DeviceListeningPortsResult } from '@northcx/types';
 import { renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';
@@ -23,7 +23,7 @@ import { gitService } from '@/services/git';
 import { useGitRemoteBranches } from './gitHooks';
 import { useFetchDeviceListeningPorts, useFetchDeviceTunnels } from './tunnelHooks';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

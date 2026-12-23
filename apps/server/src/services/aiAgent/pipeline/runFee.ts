@@ -1,5 +1,5 @@
-import type { AgentShareVisitorIds } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+import type { AgentShareVisitorIds } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 
 import {
   holdAgentRunFee,

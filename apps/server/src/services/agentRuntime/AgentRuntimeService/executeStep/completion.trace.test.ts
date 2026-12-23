@@ -1,4 +1,4 @@
-import type { ExecutionSnapshot, ISnapshotStore } from '@lobechat/agent-tracing';
+import type { ExecutionSnapshot, ISnapshotStore } from '@northcx/agent-tracing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type AppendStepParams, OperationTraceRecorder } from '../../OperationTraceRecorder';

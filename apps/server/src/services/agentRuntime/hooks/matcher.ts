@@ -1,5 +1,5 @@
-import type { AgentHookMatcher } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { AgentHookMatcher } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 /** Match the combined tool name; registration/restoration validates the regex first. */
 export function matchesHook(matcher: AgentHookMatcher | undefined, event: unknown): boolean {

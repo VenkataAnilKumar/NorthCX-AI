@@ -1,5 +1,5 @@
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { isLobeHubModelAvailable } from '@lobechat/business-model-bank/model-config';
+import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
 
 type MarketModel =
   string | { model?: string; parameters?: Record<string, unknown>; provider?: string };

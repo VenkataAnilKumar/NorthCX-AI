@@ -1,4 +1,4 @@
-import { USD_TO_CNY } from '@lobechat/const';
+import { USD_TO_CNY } from '@northcx/const';
 import { LOBE_DEFAULT_MODEL_LIST, type Pricing } from 'model-bank';
 
 import { type ModelUsage } from '@/types/message';

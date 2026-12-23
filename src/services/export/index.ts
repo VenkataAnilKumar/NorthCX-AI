@@ -1,4 +1,4 @@
-import { type DataExportView } from '@lobechat/types';
+import { type DataExportView } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

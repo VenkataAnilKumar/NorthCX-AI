@@ -1,4 +1,4 @@
-import { MessageToolIdentifier } from '@lobechat/builtin-tool-message';
+import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolExecutionContext } from '../../types';
@@ -48,7 +48,7 @@ vi.mock('@/server/services/gateway/runtimeStatus', async (importOriginal) => ({
 const mockWechatSendMessage = vi.fn();
 const wechatClientTokens: string[] = [];
 
-vi.mock('@lobechat/chat-adapter-wechat', async (importOriginal) => ({
+vi.mock('@northcx/chat-adapter-wechat', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   WechatApiClient: vi.fn().mockImplementation(function (botToken: string) {
     return {
@@ -252,7 +252,7 @@ vi.mock('@/server/services/bot/platforms/slack/api', () => ({
 const mockFeishuSendMessage = vi.fn();
 const mockFeishuGetDocxRawContent = vi.fn();
 const mockFeishuGetDocxDocument = vi.fn();
-vi.mock('@lobechat/chat-adapter-feishu', async (importOriginal) => ({
+vi.mock('@northcx/chat-adapter-feishu', async (importOriginal) => ({
   // Keep the pure helpers (URL parsing, content flattening) real — only the
   // HTTP client is mocked.
   ...(await importOriginal<Record<string, unknown>>()),
@@ -273,7 +273,7 @@ vi.mock('@lobechat/chat-adapter-feishu', async (importOriginal) => ({
 }));
 
 const mockQQSendGroupMessage = vi.fn();
-vi.mock('@lobechat/chat-adapter-qq', () => ({
+vi.mock('@northcx/chat-adapter-qq', () => ({
   QQApiClient: vi.fn().mockImplementation(function () {
     return {
       sendC2CMessage: vi.fn(),

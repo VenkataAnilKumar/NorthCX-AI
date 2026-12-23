@@ -1,5 +1,5 @@
-// Fixture: props typed with whole payload types from @lobechat/types, not slices of a response.
-import type { ChannelDetail, ChannelPublicMessage } from '@lobechat/types';
+// Fixture: props typed with whole payload types from @northcx/types, not slices of a response.
+import type { ChannelDetail, ChannelPublicMessage } from '@northcx/types';
 import { memo } from 'react';
 
 import { MessageAttachments } from './MessageAttachments';

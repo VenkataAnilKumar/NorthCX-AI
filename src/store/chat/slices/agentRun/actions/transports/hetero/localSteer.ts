@@ -1,5 +1,5 @@
-import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import type { ConversationContext } from '@lobechat/types';
+import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import type { ConversationContext } from '@northcx/types';
 import debug from 'debug';
 
 import { heterogeneousAgentService } from '@/services/electron/heterogeneousAgent';

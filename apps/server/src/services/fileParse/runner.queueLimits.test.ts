@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { MAX_UPLOAD_FILE_COUNT } from '@lobechat/const';
+import { MAX_UPLOAD_FILE_COUNT } from '@northcx/const';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { FileParseJob } from './protocol';

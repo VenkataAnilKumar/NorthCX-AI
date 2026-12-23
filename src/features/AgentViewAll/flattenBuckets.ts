@@ -1,4 +1,4 @@
-import { type SidebarAgentItem } from '@lobechat/types';
+import { type SidebarAgentItem } from '@northcx/types';
 
 /** Flatten sidebar buckets into one list, first occurrence of an id wins. */
 export const dedupeById = (items: SidebarAgentItem[]): SidebarAgentItem[] => {

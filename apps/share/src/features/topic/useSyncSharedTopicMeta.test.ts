@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 

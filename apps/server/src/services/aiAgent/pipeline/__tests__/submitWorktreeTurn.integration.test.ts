@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { idGenerator } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { AgentSenderMetadata } from '@lobechat/types';
-import { generateEntityId } from '@lobechat/utils';
+import { idGenerator } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { AgentSenderMetadata } from '@northcx/types';
+import { generateEntityId } from '@northcx/utils';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

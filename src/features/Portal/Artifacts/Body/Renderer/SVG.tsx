@@ -1,6 +1,6 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { copyImageToClipboard } from '@lobechat/utils/client';
 import { Button, DropdownMenu, Flexbox, toast, Tooltip } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { copyImageToClipboard } from '@northcx/utils/client';
 import * as stylex from '@stylexjs/stylex';
 import { CopyIcon, DownloadIcon } from 'lucide-react';
 import { useMemo, useRef } from 'react';

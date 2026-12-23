@@ -1,4 +1,4 @@
-import { type KnowledgeItem } from '@lobechat/types';
+import { type KnowledgeItem } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 

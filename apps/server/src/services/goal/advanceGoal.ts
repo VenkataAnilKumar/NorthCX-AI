@@ -1,5 +1,5 @@
-import type { GoalAdvanceTrigger } from '@lobechat/agent-tracing';
-import type { GoalTickOutcome, GoalTickResult } from '@lobechat/types';
+import type { GoalAdvanceTrigger } from '@northcx/agent-tracing';
+import type { GoalTickOutcome, GoalTickResult } from '@northcx/types';
 import debug from 'debug';
 
 import { GoalModel } from '@/database/models/goal';

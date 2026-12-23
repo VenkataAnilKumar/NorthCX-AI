@@ -1,9 +1,9 @@
-import { McpEventsIdentifier } from '@lobechat/builtin-tool-mcp-events';
+import { McpEventsIdentifier } from '@northcx/builtin-tool-mcp-events';
 import {
   AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS,
   builtinTools,
   runtimeManagedToolIds,
-} from '@lobechat/builtin-tools';
+} from '@northcx/builtin-tools';
 import { describe, expect, it } from 'vitest';
 
 import { resolveToolRules } from './resolveToolRules';

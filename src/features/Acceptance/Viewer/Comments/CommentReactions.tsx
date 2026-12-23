@@ -2,9 +2,9 @@
 
 import data from '@emoji-mart/data';
 import Picker from '@emoji-mart/react';
-import type { AcceptanceCommentReaction } from '@lobechat/types';
 import { Flexbox, Icon, Popover, toast, Tooltip, useTheme } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceCommentReaction } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { PlusIcon, SmilePlus } from 'lucide-react';
 import { memo, useState } from 'react';

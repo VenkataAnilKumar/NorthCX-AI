@@ -1,4 +1,4 @@
-import type { RuntimeGuardResult, RuntimeProcessorResult } from '@lobechat/agent-signal';
+import type { RuntimeGuardResult, RuntimeProcessorResult } from '@northcx/agent-signal';
 
 import type { RuntimeProcessorContext } from './context';
 

@@ -1,6 +1,6 @@
-import { generateWorktreeBranchName, isDesktop, WORKTREE_BRANCH_PREFIX } from '@lobechat/const';
-import type { ConversationContext, FirstSendWorktree, WorkingDirConfig } from '@lobechat/types';
-import { deriveWorktreePath } from '@lobechat/types';
+import { generateWorktreeBranchName, isDesktop, WORKTREE_BRANCH_PREFIX } from '@northcx/const';
+import type { ConversationContext, FirstSendWorktree, WorkingDirConfig } from '@northcx/types';
+import { deriveWorktreePath } from '@northcx/types';
 import type { TFunction } from 'i18next';
 
 import { deviceService } from '@/services/device';

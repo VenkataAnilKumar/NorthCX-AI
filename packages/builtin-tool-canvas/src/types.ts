@@ -1,5 +1,5 @@
-import type { CanvasChangeSet, CanvasFileWrite, CanvasIssue } from '@lobechat/canvas';
-import type { CanvasWorkVersionMetadata } from '@lobechat/types';
+import type { CanvasChangeSet, CanvasFileWrite, CanvasIssue } from '@northcx/canvas';
+import type { CanvasWorkVersionMetadata } from '@northcx/types';
 
 export const CanvasIdentifier = 'lobe-canvas';
 

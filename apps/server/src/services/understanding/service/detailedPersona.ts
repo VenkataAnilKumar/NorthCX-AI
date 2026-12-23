@@ -1,17 +1,17 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   getUnderstandingSourceFingerprint,
   StaleUnderstandingRevisionError,
   StaleUnderstandingSessionError,
-} from '@lobechat/database';
-import { observeOnboardingUnderstandingOperation } from '@lobechat/observability-otel/modules/onboarding-understanding';
+} from '@northcx/database';
+import { observeOnboardingUnderstandingOperation } from '@northcx/observability-otel/modules/onboarding-understanding';
 import {
   chainUnderstandingDetailedPersona,
   UNDERSTANDING_DETAILED_PERSONA_JSON_SCHEMA,
   UNDERSTANDING_DETAILED_PERSONA_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { UnderstandingPersonaProposal } from '@lobechat/types';
-import { RequestTrigger, UnderstandingPersonaProposalSchema } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { UnderstandingPersonaProposal } from '@northcx/types';
+import { RequestTrigger, UnderstandingPersonaProposalSchema } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { StoredUnderstandingProviderContext } from '../sourceStore';

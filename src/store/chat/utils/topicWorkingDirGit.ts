@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceGitUpstreamRef, WorkingDirConfig } from '@lobechat/types';
-import { dropStaleAutoCreated } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { DeviceGitUpstreamRef, WorkingDirConfig } from '@northcx/types';
+import { dropStaleAutoCreated } from '@northcx/types';
 
 import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
 import { applyTopicDeviceBinding } from '@/helpers/executionTarget';

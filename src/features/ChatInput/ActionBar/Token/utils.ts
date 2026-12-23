@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig, RuntimeEnvMode } from '@lobechat/types';
+import type { LobeAgentChatConfig, RuntimeEnvMode } from '@northcx/types';
 
 interface ToolContextRefreshKeyOptions {
   agentId?: string;

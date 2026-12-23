@@ -1,4 +1,4 @@
-import type { FeishuCliConnectionState } from '@lobechat/const';
+import type { FeishuCliConnectionState } from '@northcx/const';
 import { useCallback } from 'react';
 
 import { useClientDataSWR } from '@/libs/swr';

@@ -1,11 +1,11 @@
-import { GOAL_BATCH_TEMPLATE_TITLE, GOAL_MARK_KINDS } from '@lobechat/const/goal';
+import { GOAL_BATCH_TEMPLATE_TITLE, GOAL_MARK_KINDS } from '@northcx/const/goal';
 import type {
   GoalGraphNode,
   GoalGraphSnapshot,
   GoalMarkKind,
   GoalNodeKind,
   GoalNodeStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 type Graph = Pick<GoalGraphSnapshot, 'nodes' | 'edges'>;
 

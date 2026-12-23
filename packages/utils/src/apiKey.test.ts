@@ -29,12 +29,12 @@ describe('apiKey', () => {
     describe('with a customized prefix', () => {
       const loadWithPrefix = async (prefix: string) => {
         vi.resetModules();
-        vi.doMock('@lobechat/business-const', () => ({ API_KEY_PREFIX: prefix }));
+        vi.doMock('@northcx/business-const', () => ({ API_KEY_PREFIX: prefix }));
         return import('./apiKey');
       };
 
       afterEach(() => {
-        vi.doUnmock('@lobechat/business-const');
+        vi.doUnmock('@northcx/business-const');
         vi.resetModules();
       });
 

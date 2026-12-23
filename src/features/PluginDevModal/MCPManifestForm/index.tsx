@@ -1,5 +1,3 @@
-import { type LobeToolCustomPlugin, type McpConnectVia } from '@lobechat/types';
-import { isDeviceOnlyMcpEndpoint } from '@lobechat/utils/mcpEndpoint';
 import {
   Alert,
   Button,
@@ -11,6 +9,8 @@ import {
   Text,
 } from '@lobehub/ui';
 import { type FieldPath, Form, type FormInstance, useWatch } from '@lobehub/ui/form';
+import { type LobeToolCustomPlugin, type McpConnectVia } from '@northcx/types';
+import { isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
 import isEqual from 'fast-deep-equal';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

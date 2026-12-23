@@ -2,7 +2,7 @@ import type {
   CompletionBuiltinSound,
   CompletionSoundPlayback,
   CompletionSoundSettings,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

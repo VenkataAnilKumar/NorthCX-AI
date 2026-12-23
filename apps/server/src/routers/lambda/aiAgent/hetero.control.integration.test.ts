@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { PassThrough } from 'node:stream';
 
-import { ClaudeCodeLiveInput } from '@lobechat/heterogeneous-agents/spawn';
+import { ClaudeCodeLiveInput } from '@northcx/heterogeneous-agents/spawn';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { sendHeteroControl } from '@/server/services/aiAgent/steerQueue/heteroControl';

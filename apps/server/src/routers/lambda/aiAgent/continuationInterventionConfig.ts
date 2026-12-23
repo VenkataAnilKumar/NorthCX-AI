@@ -1,4 +1,4 @@
-import type { UserInterventionConfig, UserToolConfig } from '@lobechat/types';
+import type { UserInterventionConfig, UserToolConfig } from '@northcx/types';
 
 type PersistedIntervention = NonNullable<UserToolConfig['humanIntervention']>;
 

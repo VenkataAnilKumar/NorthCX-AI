@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-a2ui",
+  "name": "@northcx/builtin-tool-a2ui",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -10,11 +10,11 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/shared-tool-ui": "workspace:*",
-    "@lobehub/a2ui": "^1.7.1"
+    "@lobehub/a2ui": "^1.7.1",
+    "@northcx/shared-tool-ui": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.29.2",

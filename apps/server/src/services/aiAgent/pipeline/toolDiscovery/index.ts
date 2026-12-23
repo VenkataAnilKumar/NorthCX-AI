@@ -1,29 +1,29 @@
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { DashboardIdentifier, isDashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
-import { GoalIdentifier, isGoalIdentifier, isGoalPrompt } from '@lobechat/builtin-tool-goal';
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import type { DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
-import { generateSystemPrompt, RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { DashboardIdentifier, isDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { GoalIdentifier, isGoalIdentifier, isGoalPrompt } from '@northcx/builtin-tool-goal';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
+import { generateSystemPrompt, RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import {
   injectSelfFeedbackIntentTool,
   SELF_FEEDBACK_INTENT_IDENTIFIER,
   shouldExposeSelfFeedbackIntentTool,
-} from '@lobechat/builtin-tool-self-iteration';
+} from '@northcx/builtin-tool-self-iteration';
 import {
   AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS,
   getUnavailableBuiltinToolIds,
   runtimeManagedToolIds,
-} from '@lobechat/builtin-tools';
-import { getFeatureDisabledToolIds } from '@lobechat/builtin-tools/featureGates';
-import { isOptInCustomPlugin } from '@lobechat/const';
+} from '@northcx/builtin-tools';
+import { getFeatureDisabledToolIds } from '@northcx/builtin-tools/featureGates';
+import { isOptInCustomPlugin } from '@northcx/const';
 import type {
   AgentGroupConfig,
   LobeToolManifest,
   ToolExecutor,
   ToolsEngine,
   ToolSource,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';
 import {
   applyConnectorActivation,
   dropInvalidManifests,
@@ -34,15 +34,15 @@ import {
   resolveConnectorActivation,
   resolveDiscoveryPool,
   resolveInvocationToolIds,
-} from '@lobechat/mecha';
-import type { BuiltinToolResolveContext, FrozenCredentialFacts } from '@lobechat/types';
+} from '@northcx/mecha';
+import type { BuiltinToolResolveContext, FrozenCredentialFacts } from '@northcx/types';
 import {
   getActivePluginIds,
   getOptedInPluginIds,
   manifestBaseIdentifier,
   normalizeBuiltinToolIdentifier,
   resolveToolMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';
@@ -737,7 +737,7 @@ export const discoverTools = async (
     // 5f. Generate tools and manifest map
     // Which identifiers the engine considers, what the activator may discover
     // mid-run, and which tools dispatch to the client are shared rules in
-    // `@lobechat/mecha`; this pipeline only supplies the run's facts.
+    // `@northcx/mecha`; this pipeline only supplies the run's facts.
     const pluginIds = resolveInvocationToolIds({
       agentPlugins,
       composioIds: activeComposioManifests.map((m) => m.identifier),

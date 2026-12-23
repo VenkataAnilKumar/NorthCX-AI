@@ -1,4 +1,4 @@
-import { BRANDING_PROVIDER, isOfficialProvider } from '@lobechat/business-const';
+import { BRANDING_PROVIDER, isOfficialProvider } from '@northcx/business-const';
 
 interface UsageCostSource {
   /** Provider shown for the message, resolved from its model card. */

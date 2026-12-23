@@ -3,8 +3,8 @@ import {
   AGENT_DOCUMENT_FILE_TYPE,
   AGENT_DOCUMENT_SOURCE_TYPE,
   AGENT_SIGNAL_SOURCE_TYPE,
-} from '@lobechat/const';
-import { agentShareDocumentAccessScope } from '@lobechat/types';
+} from '@northcx/const';
+import { agentShareDocumentAccessScope } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 

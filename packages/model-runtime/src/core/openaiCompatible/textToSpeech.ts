@@ -1,5 +1,5 @@
-import type { ModelTokensUsage } from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import type { ModelTokensUsage } from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import debug from 'debug';
 import {
   DEFAULT_TTS_AUDIO_FORMAT,

@@ -1,4 +1,4 @@
-import type { AcceptanceReviewMark, SubmitAcceptanceReviewInput } from '@lobechat/types';
+import type { AcceptanceReviewMark, SubmitAcceptanceReviewInput } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';

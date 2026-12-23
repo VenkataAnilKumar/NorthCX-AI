@@ -1,5 +1,5 @@
-import { resolveBusinessModelMapping } from '@lobechat/business-model-runtime';
-import { AsyncTaskErrorType, AsyncTaskStatus } from '@lobechat/types';
+import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
+import { AsyncTaskErrorType, AsyncTaskStatus } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { chargeAfterGenerate } from '@/business/server/music-generation/chargeAfterGenerate';
@@ -31,11 +31,11 @@ vi.mock('@/business/server/getProviderContentPolicyErrorMessage', () => ({
 vi.mock('@/business/server/music-generation/chargeAfterGenerate', () => ({
   chargeAfterGenerate: vi.fn(),
 }));
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   ENABLE_BUSINESS_FEATURES: true,
 }));
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   buildMappedBusinessModelFields: vi.fn(() => ({})),
   resolveBusinessModelMapping: vi.fn(),

@@ -1,5 +1,5 @@
-import { ProjectIdentifier } from '@lobechat/builtin-tool-project';
-import { ProjectExecutionRuntime } from '@lobechat/builtin-tool-project/executionRuntime';
+import { ProjectIdentifier } from '@northcx/builtin-tool-project';
+import { ProjectExecutionRuntime } from '@northcx/builtin-tool-project/executionRuntime';
 
 import { createProjectToolService } from '@/server/services/project/toolService';
 

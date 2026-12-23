@@ -1,4 +1,4 @@
-import { type SidebarGroup } from '@lobechat/types';
+import { type SidebarGroup } from '@northcx/types';
 
 import type { SessionGroupItemBase } from '@/types/session';
 

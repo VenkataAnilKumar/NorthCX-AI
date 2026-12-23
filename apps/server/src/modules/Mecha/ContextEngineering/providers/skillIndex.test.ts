@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { SkillIndexSnapshot, SkillMeta } from '@lobechat/context-engine';
+import type { SkillIndexSnapshot, SkillMeta } from '@northcx/context-engine';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveServerSkillIndex } from './skillIndex';

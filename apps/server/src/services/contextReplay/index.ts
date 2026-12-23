@@ -1,11 +1,11 @@
-import { isWithholdableContextSource, memoryPersonaRevision } from '@lobechat/context-engine';
-import type { AgentShareVisitorContext, ContextReplaySnapshot } from '@lobechat/types';
+import { isWithholdableContextSource, memoryPersonaRevision } from '@northcx/context-engine';
+import type { AgentShareVisitorContext, ContextReplaySnapshot } from '@northcx/types';
 import {
   agentShareDocumentAccessScope,
   agentShareFileAccessScope,
   ordinaryDocumentAccessScope,
   ordinaryFileAccessScope,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 

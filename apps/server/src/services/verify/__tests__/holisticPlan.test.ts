@@ -1,4 +1,4 @@
-import type { VerifyCheckItem } from '@lobechat/types';
+import type { VerifyCheckItem } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AiGenerationService } from '@/server/services/aiGeneration';

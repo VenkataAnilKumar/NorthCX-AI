@@ -1,4 +1,4 @@
-import type { TaskTopicHandoff } from '@lobechat/types';
+import type { TaskTopicHandoff } from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { TaskModel } from '@/database/models/task';

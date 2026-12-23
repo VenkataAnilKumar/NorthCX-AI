@@ -4,7 +4,7 @@ import { loadBuiltinSkill, loadBuiltinSkills } from './loadBuiltinSkills';
 
 const chunk = vi.hoisted(() => ({ attempts: 0, failFirst: true }));
 
-vi.mock('@lobechat/builtin-skills', () => {
+vi.mock('@northcx/builtin-skills', () => {
   chunk.attempts += 1;
   if (chunk.failFirst && chunk.attempts === 1) throw new Error('chunk load failed');
   return {

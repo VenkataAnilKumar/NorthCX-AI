@@ -1,6 +1,6 @@
 // @vitest-environment node
 import Anthropic from '@anthropic-ai/sdk';
-import type { ToolActivationPlan } from '@lobechat/types';
+import type { ToolActivationPlan } from '@northcx/types';
 import OpenAI from 'openai';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,7 +10,7 @@ import { LobeHubAI } from './index';
 // The hosted router config lives outside this repository; each test supplies one channel.
 const channel = vi.hoisted(() => ({ current: undefined as Record<string, unknown> | undefined }));
 
-vi.mock('@lobechat/business-model-runtime', () => ({
+vi.mock('@northcx/business-model-runtime', () => ({
   lobehubRouterRuntimeOptions: {
     id: 'lobehub',
     routers: async () => {

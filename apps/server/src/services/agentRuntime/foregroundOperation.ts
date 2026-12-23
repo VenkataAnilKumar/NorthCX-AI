@@ -1,4 +1,4 @@
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 
 /**
  * Triggers of runs started by a producer other than the composer. Any other

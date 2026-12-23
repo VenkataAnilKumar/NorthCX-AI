@@ -2,7 +2,7 @@ import {
   type McpInvocationIdentity,
   mcpInvocationKey,
   mcpTransportCallId,
-} from '@lobechat/mcp-elicitation/transport';
+} from '@northcx/mcp-elicitation/transport';
 
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import type { ToolResultPayload } from '@/server/modules/AgentRuntime/ToolResultWaiter';

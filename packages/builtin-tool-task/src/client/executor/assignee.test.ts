@@ -42,7 +42,7 @@ vi.mock('@/services/task', () => ({
 }));
 
 // Keep the role gate deterministic: only 'viewer' is excluded here.
-vi.mock('@lobechat/const/rbac', () => ({
+vi.mock('@northcx/const/rbac', () => ({
   canWorkspaceRoleBeTaskAssignee: (role?: string | null) => !!role && role !== 'viewer',
 }));
 

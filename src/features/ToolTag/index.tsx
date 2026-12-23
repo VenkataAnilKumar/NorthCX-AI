@@ -1,8 +1,8 @@
 'use client';
 
-import { type ComposioAppType } from '@lobechat/const';
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
 import { Avatar, createStaticStyles, cssVar, Icon, Tag } from '@lobehub/ui';
+import { type ComposioAppType } from '@northcx/const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 

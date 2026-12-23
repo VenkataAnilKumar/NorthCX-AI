@@ -1,4 +1,4 @@
-import type { AgentInterventionSanitizedRequest } from '@lobechat/types';
+import type { AgentInterventionSanitizedRequest } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { canonicalJson, isCanonicalJsonSafe, providerOptionIds } from '../utils';

@@ -1,7 +1,7 @@
 import { createPrivateKey, sign } from 'node:crypto';
 import { connect } from 'node:http2';
 
-import type { ApnsEnvironment } from '@lobechat/types';
+import type { ApnsEnvironment } from '@northcx/types';
 
 import { getApnsEnv } from '@/envs/apns';
 

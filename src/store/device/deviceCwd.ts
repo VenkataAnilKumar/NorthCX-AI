@@ -1,5 +1,5 @@
-import type { WorkingDirEntry } from '@lobechat/types';
-import { capWorkingDirs } from '@lobechat/types';
+import type { WorkingDirEntry } from '@northcx/types';
+import { capWorkingDirs } from '@northcx/types';
 
 /** Max number of working directories persisted per device. Matches the
  * `workingDirs` cap enforced by the `device.updateDevice` tRPC input. */

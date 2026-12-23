@@ -1,4 +1,4 @@
-import type { EnvironmentConfiguration, EnvironmentInstanceConfiguration } from '@lobechat/types';
+import type { EnvironmentConfiguration, EnvironmentInstanceConfiguration } from '@northcx/types';
 import { and, asc, eq, getTableColumns, inArray, isNull, or, sql } from 'drizzle-orm';
 
 import type { EnvironmentInstanceItem, NewEnvironmentInstance } from '../schemas';

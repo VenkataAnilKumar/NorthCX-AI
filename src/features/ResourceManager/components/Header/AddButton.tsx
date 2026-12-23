@@ -1,13 +1,13 @@
 'use client';
 
+import { Notion } from '@lobehub/icons';
+import { type DropdownItem } from '@lobehub/ui';
+import { Button, DropdownMenu, Icon, toast, Tooltip, Upload } from '@lobehub/ui';
 import {
   CUSTOM_DOCUMENT_FILE_TYPE,
   CUSTOM_FOLDER_FILE_TYPE,
   DERIVED_DOCUMENT_SOURCE_TYPE,
-} from '@lobechat/const';
-import { Notion } from '@lobehub/icons';
-import { type DropdownItem } from '@lobehub/ui';
-import { Button, DropdownMenu, Icon, toast, Tooltip, Upload } from '@lobehub/ui';
+} from '@northcx/const';
 import { FilePenLine, FileUp, FolderIcon, FolderUp, Link, Plus } from 'lucide-react';
 import { type ChangeEvent } from 'react';
 import { useCallback, useId, useMemo, useState } from 'react';

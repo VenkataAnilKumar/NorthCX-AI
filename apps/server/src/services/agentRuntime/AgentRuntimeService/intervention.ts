@@ -1,4 +1,4 @@
-import type { AgentRuntimeContext, AgentState } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext, AgentState } from '@northcx/agent-runtime';
 import debug from 'debug';
 
 import {

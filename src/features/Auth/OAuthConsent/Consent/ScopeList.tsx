@@ -1,9 +1,9 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Center, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import {
   ActivityIcon,

@@ -1,5 +1,5 @@
-import type { SandboxCallToolResult, SandboxMode } from '@lobechat/builtin-tool-cloud-sandbox';
 import type { CodeInterpreterToolName } from '@lobehub/market-sdk';
+import type { SandboxCallToolResult, SandboxMode } from '@northcx/builtin-tool-cloud-sandbox';
 import debug from 'debug';
 
 import { getToolAccessDeniedError } from '@/server/services/toolExecution/errorClassification';

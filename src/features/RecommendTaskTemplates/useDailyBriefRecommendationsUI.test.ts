@@ -3,7 +3,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { TaskTemplate } from '@lobechat/const';
+import type { TaskTemplate } from '@northcx/const';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement } from 'react';

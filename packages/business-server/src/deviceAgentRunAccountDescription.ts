@@ -1,4 +1,4 @@
-import type { RunAccountSkipReason } from '@lobechat/types';
+import type { RunAccountSkipReason } from '@northcx/types';
 
 import type { ManagedDeviceScope } from './managedDevice';
 

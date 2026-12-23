@@ -5,7 +5,7 @@ import { openConnectorOAuthPopup, waitForConnectorOAuth } from './connectorOAuth
 const platform = vi.hoisted(() => ({ isDesktop: false }));
 const authorize = vi.hoisted(() => vi.fn());
 const cancel = vi.hoisted(() => vi.fn());
-vi.mock('@lobechat/const', () => platform);
+vi.mock('@northcx/const', () => platform);
 vi.mock('@/utils/electron/ipc', () => ({
   ensureElectronIpc: () => ({ connectorOAuth: { authorize, cancel } }),
 }));

@@ -6,9 +6,9 @@
  * the store does not pull every tool runtime into the initial SPA graph.
  */
 
-import { DashboardIdentifier, LegacyDashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
-import { GoalIdentifier, LegacyGoalIdentifier } from '@lobechat/builtin-tool-goal';
-import { LegacySkillsIdentifier, SkillsIdentifier } from '@lobechat/builtin-tool-skills';
+import { DashboardIdentifier, LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { GoalIdentifier, LegacyGoalIdentifier } from '@northcx/builtin-tool-goal';
+import { LegacySkillsIdentifier, SkillsIdentifier } from '@northcx/builtin-tool-skills';
 
 import type { BuiltinToolContext, BuiltinToolResult, IBuiltinToolExecutor } from '../types';
 import { stashBuiltinToolWorkIntent } from './workRegistration';

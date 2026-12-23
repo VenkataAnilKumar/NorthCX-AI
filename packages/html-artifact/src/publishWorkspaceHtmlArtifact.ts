@@ -1,5 +1,5 @@
-import { ARTIFACT_TAG } from '@lobechat/const';
-import { escapeXmlAttr } from '@lobechat/prompts';
+import { ARTIFACT_TAG } from '@northcx/const';
+import { escapeXmlAttr } from '@northcx/prompts';
 
 import { WORKSPACE_HTML_ARTIFACT_INLINE_MAX_BYTES } from './limits';
 import { hostedPath, packWorkspaceHtmlDocument } from './packWorkspaceHtmlDocument';

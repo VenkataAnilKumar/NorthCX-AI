@@ -1,4 +1,4 @@
-import { DEVICE_UNLOCK_CRED_VALUE, deviceUnlockCredKey } from '@lobechat/const/deviceUnlock';
+import { DEVICE_UNLOCK_CRED_VALUE, deviceUnlockCredKey } from '@northcx/const/deviceUnlock';
 
 import { createWorkspaceLambdaClient } from '@/libs/trpc/client';
 

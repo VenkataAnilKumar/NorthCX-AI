@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceExecutionTarget } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { DeviceExecutionTarget } from '@northcx/types';
 
 import { useSelectExecutionTarget } from '@/features/ChatInput/hooks/useSelectExecutionTarget';
 import { devicePoolForAgent } from '@/features/ExecutionTargetPicker';

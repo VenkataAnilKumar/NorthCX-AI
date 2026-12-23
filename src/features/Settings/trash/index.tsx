@@ -1,7 +1,7 @@
 'use client';
 
-import { TRASH_RETENTION_DAYS } from '@lobechat/const';
 import { Flexbox, Text } from '@lobehub/ui';
+import { TRASH_RETENTION_DAYS } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import SettingHeader from '@/features/Settings/features/SettingHeader';

@@ -7,8 +7,8 @@ import type {
   SearchMessagesArgs,
   SendMessageArgs,
   WaitForMessageArgs,
-} from '@lobechat/builtin-tool-agent-email';
-import { AgentEmailApiName, AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
+} from '@northcx/builtin-tool-agent-email';
+import { AgentEmailApiName, AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
 
 import { AgentAccountModel } from '@/database/models/agentAccount';
 import type { AgentInboxEntry } from '@/database/models/agentInbox';

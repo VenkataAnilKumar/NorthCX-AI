@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AgentRuntime } from '../../core/runtime';

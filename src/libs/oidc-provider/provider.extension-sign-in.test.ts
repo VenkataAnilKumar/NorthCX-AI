@@ -13,7 +13,7 @@ import {
   ACCEPTANCE_EXTENSION_CLIENT_ID,
   ACCEPTANCE_EXTENSION_IDS,
   ACCEPTANCE_EXTENSION_RESOURCE,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 const USER_ID = 'user_reviewer';

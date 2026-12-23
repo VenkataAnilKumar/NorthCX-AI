@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Highlighter } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 interface GlobArgs {

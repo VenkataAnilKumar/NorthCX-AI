@@ -1,11 +1,11 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import type { DeviceExecutionTarget, DeviceListItem } from '@lobechat/types';
-import { agentDisplayName, isManagedCloudDevice } from '@lobechat/types';
 import { Button, Flexbox, Icon, Popover, Tag, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import type { DeviceExecutionTarget, DeviceListItem } from '@northcx/types';
+import { agentDisplayName, isManagedCloudDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   ChevronDownIcon,
@@ -893,8 +893,8 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
         <DeviceGroupSubmenu
           activeDeviceId={activeDeviceId}
           devices={workspaceCloudDevices}
-          kind={'cloud'}
           footer={cloudMachineCreateFooter}
+          kind={'cloud'}
           label={t('heteroAgent.executionTarget.cloudMachinesGroup')}
           renderDevice={(d) =>
             renderDeviceRow(d, {

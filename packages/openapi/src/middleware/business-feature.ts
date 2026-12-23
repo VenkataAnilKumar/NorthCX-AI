@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 import type { Context, Next } from 'hono';
 
 import { ApiException } from '../common/errors';

@@ -1,4 +1,4 @@
-import { isDesktop, isOfficialCloudServer, OFFICIAL_URL } from '@lobechat/const';
+import { isDesktop, isOfficialCloudServer, OFFICIAL_URL } from '@northcx/const';
 import urlJoin from 'url-join';
 
 import { openChangelogModal } from '@/components/ChangelogModal';

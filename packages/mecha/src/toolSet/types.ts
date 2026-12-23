@@ -1,4 +1,4 @@
-import type { DeviceExecutionTarget, LobeAgentChatConfig, RuntimeEnvMode } from '@lobechat/types';
+import type { DeviceExecutionTarget, LobeAgentChatConfig, RuntimeEnvMode } from '@northcx/types';
 
 /**
  * What the run knows about its device through a device gateway. Present only

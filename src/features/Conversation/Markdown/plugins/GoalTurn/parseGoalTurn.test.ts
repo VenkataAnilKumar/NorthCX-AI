@@ -1,4 +1,4 @@
-import { buildGoalManagerPrompt, GOAL_MANAGER_PROMPT_VERSION } from '@lobechat/prompts';
+import { buildGoalManagerPrompt, GOAL_MANAGER_PROMPT_VERSION } from '@northcx/prompts';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { describe, expect, it } from 'vitest';

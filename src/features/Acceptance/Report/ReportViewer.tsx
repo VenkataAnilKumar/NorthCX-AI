@@ -1,5 +1,7 @@
 'use client';
 
+import { Block, Button, Center, Empty, Flexbox, Icon, Markdown, Text } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   VerifyAgentPlanConfig,
   VerifyCheckItem,
@@ -7,9 +9,7 @@ import type {
   VerifyRunOrigin,
   VerifySurface,
   VerifyVerdict,
-} from '@lobechat/types';
-import { Block, Button, Center, Empty, Flexbox, Icon, Markdown, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { TFunction } from 'i18next';
 import {

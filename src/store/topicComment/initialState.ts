@@ -1,4 +1,4 @@
-import type { TopicCommentItem, TopicCommentJson, TopicCommentSummary } from '@lobechat/types';
+import type { TopicCommentItem, TopicCommentJson, TopicCommentSummary } from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

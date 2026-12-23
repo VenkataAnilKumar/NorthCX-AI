@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListItem } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListItem } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

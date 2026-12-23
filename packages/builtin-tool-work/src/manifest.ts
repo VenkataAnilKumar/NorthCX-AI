@@ -1,5 +1,5 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
-import { COLLECTION_WORK_MAX_ITEMS } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
+import { COLLECTION_WORK_MAX_ITEMS } from '@northcx/types';
 
 import { systemPrompt } from './systemRole';
 import { WorkApiName, WorkIdentifier } from './types';

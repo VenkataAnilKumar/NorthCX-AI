@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 
 /**
  * Bounded recovery of collaboration channel work, invoked by the runtime recovery sweep. The

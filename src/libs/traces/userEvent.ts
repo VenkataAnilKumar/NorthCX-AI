@@ -1,4 +1,4 @@
-import { TraceEventType } from '@lobechat/types';
+import { TraceEventType } from '@northcx/types';
 
 import { type TraceEventBasePayload, type TraceEventPayloads } from '@/types/trace';
 

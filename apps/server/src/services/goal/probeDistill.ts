@@ -1,5 +1,5 @@
-import { GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
-import type { GoalGraphSnapshot, GoalRolloutState, GoalTickResult } from '@lobechat/types';
+import { GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
+import type { GoalGraphSnapshot, GoalRolloutState, GoalTickResult } from '@northcx/types';
 import debug from 'debug';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';

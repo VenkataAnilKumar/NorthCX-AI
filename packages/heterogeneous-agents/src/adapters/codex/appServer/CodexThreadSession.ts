@@ -1,7 +1,7 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { CodexCollaborationMode } from '@lobechat/types';
-import { isCodexCollaborationMode } from '@lobechat/types';
-import { isRecord, pickString } from '@lobechat/utils/object';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { CodexCollaborationMode } from '@northcx/types';
+import { isCodexCollaborationMode } from '@northcx/types';
+import { isRecord, pickString } from '@northcx/utils/object';
 
 import type { AskUserBridge, InterventionAnswer } from '../../../askUser';
 import type { HeterogeneousAgentRuntimeStatus } from '../../../spawn/runtimeStatus';

@@ -1,4 +1,4 @@
-import type { DedupedSourceEventResult } from '@lobechat/agent-signal';
+import type { DedupedSourceEventResult } from '@northcx/agent-signal';
 import {
   AGENT_SIGNAL_SOURCE_TYPES,
   type AgentSignalSourceEventInput as SharedAgentSignalSourceEventInput,
@@ -10,7 +10,7 @@ import {
   type SourceBotMessageMerged,
   type SourceRuntimeAfterStep,
   type SourceRuntimeBeforeStep,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 
 import type { LobeChatDatabase } from '@/database/type';
 import type { BotWakeConfig } from '@/server/services/conversationWake/types';

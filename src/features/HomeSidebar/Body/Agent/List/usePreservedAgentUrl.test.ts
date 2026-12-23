@@ -1,4 +1,4 @@
-import { AGENT_CHAT_URL } from '@lobechat/const';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { resolvePreservedAgentUrl } from './usePreservedAgentUrl';

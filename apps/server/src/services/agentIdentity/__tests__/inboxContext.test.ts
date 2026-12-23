@@ -1,9 +1,9 @@
 // @vitest-environment node
-import type { AgentState } from '@lobechat/agent-runtime';
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { gatherContextFacts } from '@lobechat/mecha';
-import type { AgentMailAttachment } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
+import { getTestDB } from '@northcx/database/test-utils';
+import { gatherContextFacts } from '@northcx/mecha';
+import type { AgentMailAttachment } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { agentAccounts, agentInboxMessages, agents, users } from '@/database/schemas';

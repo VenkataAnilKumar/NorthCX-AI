@@ -1,9 +1,9 @@
 'use client';
 
-import { AGENT_SHARE_VISITOR_TOPIC_URL, CHANNEL_URL } from '@lobechat/const';
-import type { ShareVisitorConversation } from '@lobechat/types';
-import { formatPrice, formatTokenNumber } from '@lobechat/utils/format';
 import { Block, Flexbox, Icon, Text } from '@lobehub/ui';
+import { AGENT_SHARE_VISITOR_TOPIC_URL, CHANNEL_URL } from '@northcx/const';
+import type { ShareVisitorConversation } from '@northcx/types';
+import { formatPrice, formatTokenNumber } from '@northcx/utils/format';
 import * as stylex from '@stylexjs/stylex';
 import { CircleDollarSign, Zap } from 'lucide-react';
 import { type KeyboardEvent, memo } from 'react';

@@ -1,4 +1,4 @@
-import type * as DeviceGatewayClientModule from '@lobechat/device-gateway-client';
+import type * as DeviceGatewayClientModule from '@northcx/device-gateway-client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DeviceGateway } from '.';
@@ -36,7 +36,7 @@ vi.mock('@/envs/gateway', () => import('./testUtils').then((m) => ({ gatewayEnv:
 // Partial mock: only the HTTP client is swapped. The transport-failure
 // describers are pure functions the service calls to phrase its errors, and
 // stubbing them would test nothing.
-vi.mock('@lobechat/device-gateway-client', async (importOriginal) => ({
+vi.mock('@northcx/device-gateway-client', async (importOriginal) => ({
   ...(await importOriginal<typeof DeviceGatewayClientModule>()),
   GatewayHttpClient: (await import('./testUtils')).MockGatewayHttpClient,
 }));

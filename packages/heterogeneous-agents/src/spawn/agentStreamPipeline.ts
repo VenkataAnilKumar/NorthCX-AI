@@ -1,4 +1,4 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 
 import { CodexFileChangeTracker } from '../adapters/codex/fileChangeTracker';
 import { createCodexImageOutputReader } from '../adapters/codex/imageOutputs';

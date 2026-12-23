@@ -6,7 +6,7 @@ import { canUseGatewayProtocolV2 } from './gatewayProtocol';
 /**
  * The conversation-list read every rendering surface shares.
  *
- * It asks for projected tool payloads (`@lobechat/tool-view-model`) only for a
+ * It asks for projected tool payloads (`@northcx/tool-view-model`) only for a
  * protocol-v2 client whose runs execute on the server. Both halves matter:
  *
  * - Protocol v2 is what the projection ships with, so it moves with the same

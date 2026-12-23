@@ -2,7 +2,7 @@ import type {
   HeteroSessionDigest,
   HeteroSessionImportMessage,
   HeteroSessionImportPayload,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   parseJsonlRecords,

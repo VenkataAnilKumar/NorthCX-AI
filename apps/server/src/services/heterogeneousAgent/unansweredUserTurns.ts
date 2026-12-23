@@ -1,6 +1,6 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import type { HeteroAttachedFileRef } from '@lobechat/heterogeneous-agents';
-import { appendAttachedFilesToPrompt } from '@lobechat/heterogeneous-agents';
+import { LOADING_FLAT } from '@northcx/const';
+import type { HeteroAttachedFileRef } from '@northcx/heterogeneous-agents';
+import { appendAttachedFilesToPrompt } from '@northcx/heterogeneous-agents';
 
 interface TopicMessageLike {
   content?: string | null;

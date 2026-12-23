@@ -1,7 +1,7 @@
-import { getLlmCallCount } from '@lobechat/agent-runtime';
-import type { Span } from '@lobechat/observability-otel/api';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { buildInvokeAgentResultAttributes } from '@lobechat/observability-otel/modules/agent-runtime';
+import { getLlmCallCount } from '@northcx/agent-runtime';
+import type { Span } from '@northcx/observability-otel/api';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { buildInvokeAgentResultAttributes } from '@northcx/observability-otel/modules/agent-runtime';
 import debug from 'debug';
 
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';

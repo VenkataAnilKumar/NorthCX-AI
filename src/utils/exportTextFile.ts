@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 
 export interface ExportTextFileOptions {
   /** File name before the extension; an existing matching extension is kept once. */

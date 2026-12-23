@@ -1,4 +1,4 @@
-import type { FollowUpBehavior } from '@lobechat/types';
+import type { FollowUpBehavior } from '@northcx/types';
 
 import { aiAgentService } from '@/services/aiAgent';
 import { shareChatService } from '@/services/shareChat';

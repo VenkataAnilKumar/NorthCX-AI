@@ -1,4 +1,4 @@
-import type { ListProjectSkillsResult } from '@lobechat/electron-client-ipc';
+import type { ListProjectSkillsResult } from '@northcx/electron-client-ipc';
 
 import { defineReplica } from '@/libs/replica';
 

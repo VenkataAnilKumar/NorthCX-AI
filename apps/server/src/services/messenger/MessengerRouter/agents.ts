@@ -1,4 +1,4 @@
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import { AgentModel } from '@/database/models/agent';

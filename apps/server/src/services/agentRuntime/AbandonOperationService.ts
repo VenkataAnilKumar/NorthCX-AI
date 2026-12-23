@@ -1,8 +1,8 @@
-import type { ISnapshotStore } from '@lobechat/agent-tracing';
-import { LOADING_FLAT } from '@lobechat/const';
-import { ABANDONED_OPERATION_ERROR_PREFIX } from '@lobechat/const/goal';
-import type { ChatMessageError } from '@lobechat/types';
-import { AgentRuntimeErrorType, isAgentOperationSettled } from '@lobechat/types';
+import type { ISnapshotStore } from '@northcx/agent-tracing';
+import { LOADING_FLAT } from '@northcx/const';
+import { ABANDONED_OPERATION_ERROR_PREFIX } from '@northcx/const/goal';
+import type { ChatMessageError } from '@northcx/types';
+import { AgentRuntimeErrorType, isAgentOperationSettled } from '@northcx/types';
 import debug from 'debug';
 import { and, desc, eq, gt, gte, isNull, lte, ne, or, sql } from 'drizzle-orm';
 

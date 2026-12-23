@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { isSkillsIdentifier } from '@lobechat/builtin-tool-skills';
+import { isSkillsIdentifier } from '@northcx/builtin-tool-skills';
 import {
   classifyEditedFile,
   CLOUD_SANDBOX_IDENTIFIER,
@@ -10,9 +10,9 @@ import {
   getBasename,
   normalizeScanPath,
   scanOperationFileEdits,
-} from '@lobechat/builtin-tools/fileEditScan';
-import type { WorkVersionCumulativeUsage, WorkVersionMetadata } from '@lobechat/types';
-import { isAgentOperationInFlight } from '@lobechat/types';
+} from '@northcx/builtin-tools/fileEditScan';
+import type { WorkVersionCumulativeUsage, WorkVersionMetadata } from '@northcx/types';
+import { isAgentOperationInFlight } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

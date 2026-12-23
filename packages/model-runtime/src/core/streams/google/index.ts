@@ -1,5 +1,5 @@
 import type { GenerateContentResponse, Part } from '@google/genai';
-import type { GroundingSearch } from '@lobechat/types';
+import type { GroundingSearch } from '@northcx/types';
 
 import type { ChatStreamCallbacks, ProviderSafetyRating } from '../../../types';
 import { AgentRuntimeErrorType } from '../../../types/error';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXCustomer, NorthCXCustomerTarget, NorthCXOrderMatches } from '@lobechat/types';
 import { Button, Center, confirmModal, Empty, Flexbox, Input, Segmented, toast } from '@lobehub/ui';
+import type { NorthCXCustomer, NorthCXCustomerTarget, NorthCXOrderMatches } from '@northcx/types';
 import { ContactIcon, MessageCircleIcon } from 'lucide-react';
 import { type FormEvent, memo, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';

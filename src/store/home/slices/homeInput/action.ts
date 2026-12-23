@@ -1,6 +1,6 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
-import type { ContextSelection, PageSelection } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { CUSTOM_DOCUMENT_FILE_TYPE } from '@northcx/const';
+import type { ContextSelection, PageSelection } from '@northcx/types';
 
 import { docsPagePath } from '@/features/ResourceHome/paths';
 import { stableWorkspaceAwareNavigate } from '@/features/Workspace/stableWorkspaceAwareNavigate';

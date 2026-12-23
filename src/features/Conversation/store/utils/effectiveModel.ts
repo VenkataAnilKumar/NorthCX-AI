@@ -1,11 +1,11 @@
-import { isCollaborativeBuiltinAgentRow } from '@lobechat/builtin-agents';
+import { isCollaborativeBuiltinAgentRow } from '@northcx/builtin-agents';
 import type {
   AgentItem,
   AgentModelOverride,
   ConversationContext,
   LobeAgentConfig,
-} from '@lobechat/types';
-import { resolveAgentModelConfig } from '@lobechat/types';
+} from '@northcx/types';
+import { resolveAgentModelConfig } from '@northcx/types';
 
 import { getAgentStoreState, useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';

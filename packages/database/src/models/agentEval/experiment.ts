@@ -3,7 +3,7 @@ import type {
   AgentEvalExperimentDetail,
   AgentEvalExperimentListItem,
   AgentEvalRunListItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, count, desc, eq, getTableColumns, inArray, isNull, or, sql } from 'drizzle-orm';
 
 import {

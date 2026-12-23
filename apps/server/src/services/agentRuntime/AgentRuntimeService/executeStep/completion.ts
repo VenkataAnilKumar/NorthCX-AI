@@ -1,5 +1,5 @@
-import type { Span } from '@lobechat/observability-otel/api';
-import { buildInvokeAgentResultAttributes } from '@lobechat/observability-otel/modules/agent-runtime';
+import type { Span } from '@northcx/observability-otel/api';
+import { buildInvokeAgentResultAttributes } from '@northcx/observability-otel/modules/agent-runtime';
 import debug from 'debug';
 
 import { logAgentRunSummary } from '@/server/utils/agentLoopObservation';

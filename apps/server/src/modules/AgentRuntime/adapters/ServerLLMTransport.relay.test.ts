@@ -1,8 +1,8 @@
 // @vitest-environment node
-import type { LLMAttemptInput } from '@lobechat/agent-runtime';
-import { ToolNameResolver } from '@lobechat/context-engine';
-import type { ChatMethodOptions } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import type { LLMAttemptInput } from '@northcx/agent-runtime';
+import { ToolNameResolver } from '@northcx/context-engine';
+import type { ChatMethodOptions } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';

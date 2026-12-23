@@ -1,8 +1,8 @@
 'use client';
 
-import { HotkeyScopeEnum } from '@lobechat/const/hotkeys';
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import { Flexbox } from '@lobehub/ui';
+import { HotkeyScopeEnum } from '@northcx/const/hotkeys';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import * as stylex from '@stylexjs/stylex';
 import { type CSSProperties, type FC } from 'react';
 import { Suspense } from 'react';

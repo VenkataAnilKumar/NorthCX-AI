@@ -1,4 +1,4 @@
-import type { WidgetRunStatus } from '@lobechat/types';
+import type { WidgetRunStatus } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

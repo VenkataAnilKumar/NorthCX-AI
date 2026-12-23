@@ -5,22 +5,22 @@ import type {
   CodexQuotaSnapshot,
   CodexRateLimitResetResult,
   KimiCodeQuotaSnapshot,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 import type {
   HeterogeneousAgentType,
   HeterogeneousProviderBindingReference,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import type {
   AntigravityQuotaParams,
   AntigravityQuotaSnapshot,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import type {
   CodexCollaborationMode,
   HeterogeneousAgentModelCatalog,
   HeteroPermissionMode,
   HeteroSessionImportMessage,
   ListHeterogeneousAgentModelsParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

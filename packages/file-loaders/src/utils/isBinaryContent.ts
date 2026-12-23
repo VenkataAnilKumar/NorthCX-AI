@@ -1,9 +1,9 @@
 import { open } from 'node:fs/promises';
 
-import type { BinarySniffResult } from '@lobechat/utils/isBinaryContent';
-import { sniffBinaryBuffer } from '@lobechat/utils/isBinaryContent';
+import type { BinarySniffResult } from '@northcx/utils/isBinaryContent';
+import { sniffBinaryBuffer } from '@northcx/utils/isBinaryContent';
 
-export { type BinarySniffResult, sniffBinaryBuffer } from '@lobechat/utils/isBinaryContent';
+export { type BinarySniffResult, sniffBinaryBuffer } from '@northcx/utils/isBinaryContent';
 
 const SNIFF_BYTES = 8192;
 

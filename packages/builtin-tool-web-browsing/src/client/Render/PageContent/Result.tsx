@@ -1,9 +1,16 @@
 'use client';
 
-import type { CrawlErrorResult, CrawlSuccessResult } from '@lobechat/web-crawler';
-import { Block, Flexbox, stopPropagation } from '@lobehub/ui';
-import { ActionIcon, Alert, Descriptions, Text } from '@lobehub/ui';
-import { createStaticStyles } from '@lobehub/ui';
+import {
+  ActionIcon,
+  Alert,
+  Block,
+  createStaticStyles,
+  Descriptions,
+  Flexbox,
+  stopPropagation,
+  Text,
+} from '@lobehub/ui';
+import type { CrawlErrorResult, CrawlSuccessResult } from '@northcx/web-crawler';
 import { ExternalLink } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-canvas",
+  "name": "@northcx/builtin-tool-canvas",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,10 +9,10 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/canvas": "workspace:*"
+    "@northcx/canvas": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

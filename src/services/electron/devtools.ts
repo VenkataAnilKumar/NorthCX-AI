@@ -1,5 +1,5 @@
-import type { AppProcessMetrics, GpuStatus, MemoryDump } from '@lobechat/electron-client-ipc';
-import type { ManagedProcessSnapshot } from '@lobechat/utils/managedProcess';
+import type { AppProcessMetrics, GpuStatus, MemoryDump } from '@northcx/electron-client-ipc';
+import type { ManagedProcessSnapshot } from '@northcx/utils/managedProcess';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

@@ -1,4 +1,4 @@
-import { estimateTextTokens } from '@lobechat/token-estimator';
+import { estimateTextTokens } from '@northcx/token-estimator';
 import debug from 'debug';
 
 import { BaseProcessor } from '../base/BaseProcessor';

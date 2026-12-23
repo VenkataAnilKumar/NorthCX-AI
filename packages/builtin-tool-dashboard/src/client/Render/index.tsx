@@ -1,6 +1,6 @@
 'use client';
 
-import type { BuiltinRender, BuiltinRenderProps } from '@lobechat/types';
+import type { BuiltinRender, BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import { DashboardFeatureGate } from '@/features/Dashboard/FeatureGate';

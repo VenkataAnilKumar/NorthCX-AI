@@ -1,7 +1,7 @@
 import {
   getHeterogeneousTaskModelProvider,
   type HeterogeneousProviderConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveMissingTaskModelConfig } from './modelSnapshot';

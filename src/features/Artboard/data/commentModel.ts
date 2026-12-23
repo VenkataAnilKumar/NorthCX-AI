@@ -1,4 +1,4 @@
-import type { ArtboardCommentThreadView } from '@lobechat/types';
+import type { ArtboardCommentThreadView } from '@northcx/types';
 
 import type { BoardModel } from '../model';
 

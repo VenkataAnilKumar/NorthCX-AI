@@ -1,8 +1,8 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Center, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { type LucideIcon, TimerOffIcon, TriangleAlertIcon } from 'lucide-react';
 import React, { memo, type ReactNode } from 'react';

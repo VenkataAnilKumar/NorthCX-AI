@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceAttachment } from '@lobechat/types';
 import { Button, Flexbox, Icon, Image, Spin, toast, Upload, useResponsive } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceAttachment } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ImagePlus, X } from 'lucide-react';
 import { type ClipboardEvent, memo, useCallback, useState } from 'react';

@@ -1,5 +1,5 @@
-import { formatContextSelections } from '@lobechat/prompts';
-import type { ContextSelection, PageSelection } from '@lobechat/types';
+import { formatContextSelections } from '@northcx/prompts';
+import type { ContextSelection, PageSelection } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseEveryUserContentProvider } from '../base/BaseEveryUserContentProvider';

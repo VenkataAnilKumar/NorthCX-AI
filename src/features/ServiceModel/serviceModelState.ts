@@ -1,4 +1,4 @@
-import { SERVICE_MODEL_TIER_SLOTS } from '@lobechat/const';
+import { SERVICE_MODEL_TIER_SLOTS } from '@northcx/const';
 import type { PartialDeep } from 'type-fest';
 
 import type {

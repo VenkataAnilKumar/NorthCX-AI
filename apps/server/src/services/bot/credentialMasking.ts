@@ -1,4 +1,4 @@
-import { BOT_CREDENTIAL_MASK, isMaskedBotCredential } from '@lobechat/const';
+import { BOT_CREDENTIAL_MASK, isMaskedBotCredential } from '@northcx/const';
 
 import { platformRegistry } from './platforms';
 

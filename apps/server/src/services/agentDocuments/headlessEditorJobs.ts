@@ -2,6 +2,8 @@
 // headless editor worker thread (`services/headlessEditorWorker/worker.ts`), or under
 // `withHeadlessEditorLock` on the request thread when no worker is available. Keep the imports
 // to editor code: the worker bundles this module and must not pull in database or auth code.
+import type { HeadlessEditorOptions, HeadlessLiteXMLOperation } from '@lobehub/editor/headless';
+import { createHeadlessEditor, DEFAULT_HEADLESS_EDITOR_PLUGINS } from '@lobehub/editor/headless';
 import {
   canApplyAsReviewDiff,
   describeLiteXMLEditStep,
@@ -11,9 +13,7 @@ import {
   normalizeLiteXMLFragment,
   planLiteXMLEditSteps,
   RichListDocumentPlugin,
-} from '@lobechat/editor-runtime';
-import type { HeadlessEditorOptions, HeadlessLiteXMLOperation } from '@lobehub/editor/headless';
-import { createHeadlessEditor, DEFAULT_HEADLESS_EDITOR_PLUGINS } from '@lobehub/editor/headless';
+} from '@northcx/editor-runtime';
 import type { SerializedEditorState, SerializedLexicalNode } from 'lexical';
 
 import { EMPTY_EDITOR_STATE } from '@/libs/editor/constants';

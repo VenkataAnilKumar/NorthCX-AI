@@ -1,12 +1,12 @@
-import type { ActivateToolsState } from '@lobechat/builtin-tool-activator';
-import { ActivatorApiName, LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { AuvApiName, AuvIdentifier } from '@lobechat/builtin-tool-auv';
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import { getBuiltinInspector } from '@lobechat/builtin-tools/inspectors';
-import { getFilePathDisplayInfo } from '@lobechat/shared-tool-ui/components';
-import type { ToolIntervention } from '@lobechat/types';
-import { safeParseJSON, safeParsePartialJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
+import type { ActivateToolsState } from '@northcx/builtin-tool-activator';
+import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { AuvApiName, AuvIdentifier } from '@northcx/builtin-tool-auv';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { getBuiltinInspector } from '@northcx/builtin-tools/inspectors';
+import { getFilePathDisplayInfo } from '@northcx/shared-tool-ui/components';
+import type { ToolIntervention } from '@northcx/types';
+import { safeParseJSON, safeParsePartialJSON } from '@northcx/utils';
 import { MessageCircleQuestion } from 'lucide-react';
 import { memo } from 'react';
 

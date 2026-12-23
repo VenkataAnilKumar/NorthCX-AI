@@ -1,4 +1,3 @@
-import type { DeviceListeningPort } from '@lobechat/types';
 import {
   DropdownMenuItem,
   DropdownMenuPopup,
@@ -10,6 +9,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceListeningPort } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   CopyIcon,

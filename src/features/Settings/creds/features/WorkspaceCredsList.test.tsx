@@ -1,4 +1,4 @@
-import { type UserCredSummary } from '@lobechat/types';
+import { type UserCredSummary } from '@northcx/types';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

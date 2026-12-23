@@ -4,7 +4,7 @@
  * the provider row, the server env and the network mocked, so provider='elevenlabs' runs
  * through the same code a tRPC / OpenAPI request does.
  */
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const providerRow = vi.hoisted(() => ({ current: undefined as any }));

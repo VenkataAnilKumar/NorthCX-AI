@@ -1,5 +1,5 @@
-import type { WorkListItem } from '@lobechat/types';
 import { ActionIcon, Center, Empty, Flexbox } from '@lobehub/ui';
+import type { WorkListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ClipboardListIcon, HistoryIcon, ListIcon } from 'lucide-react';

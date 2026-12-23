@@ -1,8 +1,8 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { FileSearchResult } from '@lobechat/types';
 import { Center, cx, Flexbox, Text, Tooltip } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { FileSearchResult } from '@northcx/types';
 import { useTheme } from 'next-themes';
 import { memo } from 'react';
 

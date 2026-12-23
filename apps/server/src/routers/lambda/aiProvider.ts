@@ -1,11 +1,11 @@
-import { isOfficialProvider, OFFICIAL_PROVIDER_DISABLE_ERROR } from '@lobechat/business-const';
-import { isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
+import { isOfficialProvider, OFFICIAL_PROVIDER_DISABLE_ERROR } from '@northcx/business-const';
+import { isFullAccessApiKey } from '@northcx/const/apiKeyScope';
 import {
   HETEROGENEOUS_PROVIDER_BINDING_AGENT_TYPES,
   type HeterogeneousProviderBindingRuntime,
   resolveHeterogeneousProviderBinding,
-} from '@lobechat/heterogeneous-agents';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { z } from 'zod';

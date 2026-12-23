@@ -1,8 +1,8 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import {
   File,
   FileArchive,

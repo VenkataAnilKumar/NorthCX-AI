@@ -1,6 +1,6 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import { useToolRenderCapabilities } from '@lobechat/shared-tool-ui';
 import { ActionIcon, createStaticStyles, Flexbox } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import { useToolRenderCapabilities } from '@northcx/shared-tool-ui';
 import dayjs from 'dayjs';
 import { FolderOpen } from 'lucide-react';
 import nodePath from 'path-browserify-esm';

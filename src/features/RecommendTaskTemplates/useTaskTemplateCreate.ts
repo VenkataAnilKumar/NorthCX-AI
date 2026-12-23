@@ -1,6 +1,6 @@
-import type { TaskTemplate } from '@lobechat/const';
-import { snapScheduleToStandardMinute } from '@lobechat/utils/cronEval';
 import { toast } from '@lobehub/ui';
+import type { TaskTemplate } from '@northcx/const';
+import { snapScheduleToStandardMinute } from '@northcx/utils/cronEval';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

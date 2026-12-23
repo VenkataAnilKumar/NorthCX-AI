@@ -1,6 +1,5 @@
 'use client';
 
-import type { TaskTemplate } from '@lobechat/const';
 import {
   ActionIcon,
   Button,
@@ -14,6 +13,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { TaskTemplate } from '@northcx/const';
 import { Clock, X } from 'lucide-react';
 import { memo, useEffect, useMemo } from 'react';
 

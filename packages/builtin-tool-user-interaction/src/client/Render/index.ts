@@ -1,4 +1,4 @@
-import type { BuiltinRender } from '@lobechat/types';
+import type { BuiltinRender } from '@northcx/types';
 
 import { UserInteractionApiName } from '../../types';
 import AskUserQuestionRender from './AskUserQuestion';

@@ -3,7 +3,7 @@ import type {
   ArtboardContent,
   ArtboardEdgeView,
   ArtboardItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { buildBoardModel } from '../model';
 

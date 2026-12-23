@@ -555,7 +555,7 @@ export class AiModelModel {
    * falls back to a same-id card from another provider (e.g. a custom provider serving a builtin id).
    */
   #resolveDefaultModelTypes = async (providerId: string, modelIds: string[]) => {
-    const { loadModels } = await import('@lobechat/business-model-bank/model-config');
+    const { loadModels } = await import('@northcx/business-model-bank/model-config');
     const defaultModels = await loadModels();
     const defaultModelMap = new Map(defaultModels.map((m) => [`${m.providerId}:${m.id}`, m]));
 

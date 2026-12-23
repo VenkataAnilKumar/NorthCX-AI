@@ -1,12 +1,8 @@
 'use client';
 
-import {
-  type DeviceListItem,
-  type DeviceMetricSeries,
-  isManagedCloudDevice,
-} from '@lobechat/types';
 import { ActionIcon, CopyButton, Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type DeviceListItem, type DeviceMetricSeries, isManagedCloudDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CloudIcon, SettingsIcon } from 'lucide-react';
 import { memo } from 'react';

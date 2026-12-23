@@ -1,4 +1,4 @@
-import { evalToolManifestsSchema } from '@lobechat/types';
+import { evalToolManifestsSchema } from '@northcx/types';
 import { z } from 'zod';
 
 import { evalMemoryFixtureSchema } from '@/server/services/agentEvalRun/evalMemory.schema';

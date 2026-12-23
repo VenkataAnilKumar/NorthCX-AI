@@ -1,4 +1,4 @@
-import { readHeterogeneousErrorContext } from '@lobechat/heterogeneous-agents/errors';
+import { readHeterogeneousErrorContext } from '@northcx/heterogeneous-agents/errors';
 
 import {
   formatErrorForState,

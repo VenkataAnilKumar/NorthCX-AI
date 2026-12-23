@@ -1,4 +1,4 @@
-import type { GitHubSkillDiscovery, GitHubSkillOutcome } from '@lobechat/types';
+import type { GitHubSkillDiscovery, GitHubSkillOutcome } from '@northcx/types';
 import { useState } from 'react';
 
 import { usePermission } from '@/hooks/usePermission';

@@ -2,8 +2,8 @@ import {
   getComposioAppByIdentifier,
   getLobehubSkillProviderById,
   OFFICIAL_URL,
-} from '@lobechat/const';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+} from '@northcx/const';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import { buildInjectCredsResult } from '../injectResult';
 import { buildRequestCredsInputResult } from '../requestCredsInput';

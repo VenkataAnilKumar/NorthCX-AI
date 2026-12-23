@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createAdapter } from '@lobechat/heterogeneous-agents';
+import { createAdapter } from '@northcx/heterogeneous-agents';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { __resetOperationStatesForTesting } from '.';

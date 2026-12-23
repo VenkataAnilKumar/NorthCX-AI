@@ -1,5 +1,5 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import type { LobeToolManifest } from '@lobechat/context-engine';
+import { builtinTools } from '@northcx/builtin-tools';
+import type { LobeToolManifest } from '@northcx/context-engine';
 
 interface ResolveShareToolManifestOptions {
   allowedApiNames: readonly string[];

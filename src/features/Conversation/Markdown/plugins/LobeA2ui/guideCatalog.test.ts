@@ -1,7 +1,7 @@
-import { inlineVisualsCatalogIndex, inlineVisualsPrompt } from '@lobechat/prompts';
 import { A2UI_AUTHORING_CATALOG_DOCUMENT } from '@lobehub/a2ui/catalog';
 import { catalogIndex } from '@lobehub/a2ui/prompt/index';
 import { validateSurface } from '@lobehub/a2ui/validate';
+import { inlineVisualsCatalogIndex, inlineVisualsPrompt } from '@northcx/prompts';
 import { describe, expect, it } from 'vitest';
 
 import { inlineFencesOf, parseInlineSurface } from './inlineSurface';

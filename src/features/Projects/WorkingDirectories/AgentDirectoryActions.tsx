@@ -1,5 +1,5 @@
-import type { ChatTopic } from '@lobechat/types';
 import { ActionIcon, type DropdownItem, DropdownMenu, Icon, toast } from '@lobehub/ui';
+import type { ChatTopic } from '@northcx/types';
 import {
   ArrowUpRightIcon,
   LinkIcon,

@@ -1,4 +1,4 @@
-import { STREAM_VIEWER_PORT_CHANNEL } from '@lobechat/electron-client-ipc/streaming';
+import { STREAM_VIEWER_PORT_CHANNEL } from '@northcx/electron-client-ipc/streaming';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ViewerClient } from './ViewerClient';

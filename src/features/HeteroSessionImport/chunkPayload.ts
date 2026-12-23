@@ -2,7 +2,7 @@ import type {
   HeteroSessionImportMessage,
   HeteroSessionImportPayload,
   HeteroSessionImportThread,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Serverless request bodies are capped (Vercel answers 413 above ~4.5MB), and

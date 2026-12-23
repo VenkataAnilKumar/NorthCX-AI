@@ -1,8 +1,8 @@
 'use client';
 
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Flexbox, Icon, Tabs } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
 import { BookOpenIcon, BrainCircuitIcon, ListIcon, SquareArrowOutUpRight } from 'lucide-react';
 import { memo } from 'react';

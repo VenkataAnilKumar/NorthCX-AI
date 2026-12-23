@@ -6,8 +6,8 @@ import {
   type ReplaceSkillIndexArgs,
   SkillMaintainerIdentifier,
   type SkillMaintainerRuntimeService,
-} from '@lobechat/builtin-tool-skill-maintainer';
-import { SkillMaintainerExecutionRuntime } from '@lobechat/builtin-tool-skill-maintainer/executionRuntime';
+} from '@northcx/builtin-tool-skill-maintainer';
+import { SkillMaintainerExecutionRuntime } from '@northcx/builtin-tool-skill-maintainer/executionRuntime';
 
 import { SkillManagementService } from '@/server/services/skillManagement';
 

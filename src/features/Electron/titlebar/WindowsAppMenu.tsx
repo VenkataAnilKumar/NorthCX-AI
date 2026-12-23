@@ -1,7 +1,7 @@
 'use client';
 
-import type { AppMenuNode } from '@lobechat/electron-client-ipc';
 import { createStaticStyles, cx, DropdownMenu, Tooltip } from '@lobehub/ui';
+import type { AppMenuNode } from '@northcx/electron-client-ipc';
 import { ChevronDown } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

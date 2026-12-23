@@ -1,10 +1,10 @@
 'use client';
 
-import type { HeteroPermissionMode } from '@lobechat/types';
-import { HETERO_PERMISSION_MODES } from '@lobechat/types';
 import { type DropdownItem } from '@lobehub/ui';
 import { Button, Center, DropdownMenu, Flexbox, Icon, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { HeteroPermissionMode } from '@northcx/types';
+import { HETERO_PERMISSION_MODES } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   Check,

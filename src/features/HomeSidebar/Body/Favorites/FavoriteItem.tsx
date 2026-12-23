@@ -1,7 +1,7 @@
 'use client';
 
-import type { FavoriteItem as FavoriteItemType } from '@lobechat/types';
 import { ActionIcon, type DropdownItem, Icon, toast } from '@lobehub/ui';
+import type { FavoriteItem as FavoriteItemType } from '@northcx/types';
 import { StarOffIcon, XIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

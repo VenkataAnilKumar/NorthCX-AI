@@ -1,5 +1,5 @@
 // cspell:ignore tokenx
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { estimateTokenCount } from 'tokenx';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

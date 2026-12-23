@@ -9,8 +9,8 @@ import {
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
-import { matchesTaskListFilter, type TaskListFilter } from '@lobechat/types';
 import { Center, createStaticStyles, cssVar, Empty, Flexbox } from '@lobehub/ui';
+import { matchesTaskListFilter, type TaskListFilter } from '@northcx/types';
 import { ClipboardCheckIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

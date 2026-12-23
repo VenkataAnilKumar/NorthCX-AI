@@ -1,4 +1,4 @@
-import { GOAL_CLARIFICATION_OPTION } from '@lobechat/const/goal';
+import { GOAL_CLARIFICATION_OPTION } from '@northcx/const/goal';
 import { z } from 'zod';
 
 import { MAX_ROLLOUT_ROSTER } from '../rolloutBatch';

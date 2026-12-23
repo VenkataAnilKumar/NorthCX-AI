@@ -1,7 +1,7 @@
 import {
   StaleUnderstandingSessionError,
   UnderstandingSessionNotFoundError,
-} from '@lobechat/database';
+} from '@northcx/database';
 
 import type { UnderstandingServiceDependencies } from './types';
 

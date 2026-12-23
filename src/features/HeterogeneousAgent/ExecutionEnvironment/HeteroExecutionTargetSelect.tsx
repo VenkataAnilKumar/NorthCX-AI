@@ -1,11 +1,11 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import type { DeviceExecutionTarget, DeviceListItem } from '@lobechat/types';
-import { isWakeableManagedDevice } from '@lobechat/types';
 import type { SelectOption, SelectOptions } from '@lobehub/ui';
 import { Select, Text } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import type { DeviceExecutionTarget, DeviceListItem } from '@northcx/types';
+import { isWakeableManagedDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

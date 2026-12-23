@@ -1,8 +1,8 @@
 /**
  * @vitest-environment node
  */
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime';
-import type { UIChatMessage } from '@lobechat/types';
+import { getModelPropertyWithFallback } from '@northcx/model-runtime';
+import type { UIChatMessage } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RUNTIME_HISTORY_WINDOW } from '@/server/modules/AgentRuntime/historyWindow';
@@ -12,7 +12,7 @@ import { type AgentExecutionParams } from '../../types';
 import { AgentRuntimeService } from '..';
 import { buildPersistedToolChain, setUpService } from './testUtils';
 
-vi.mock('@lobechat/model-runtime', (...args) =>
+vi.mock('@northcx/model-runtime', (...args) =>
   import('./testUtils').then((m) =>
     (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
   ),
@@ -20,7 +20,7 @@ vi.mock('@lobechat/model-runtime', (...args) =>
 
 const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: vi.fn() }));
 
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
 
 // Mock trusted client to avoid server-side env access
 vi.mock('@/libs/trusted-client', (...args) =>
@@ -86,7 +86,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 // Spread the real module and override only `AgentRuntime` (to stub `.step()`).
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
-vi.mock('@lobechat/agent-runtime', (...args) =>
+vi.mock('@northcx/agent-runtime', (...args) =>
   import('./testUtils').then((m) =>
     (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
   ),

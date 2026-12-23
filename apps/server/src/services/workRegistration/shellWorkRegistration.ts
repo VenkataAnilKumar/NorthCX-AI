@@ -1,9 +1,6 @@
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import {
-  CLAUDE_CODE_IDENTIFIER,
-  CODEX_IDENTIFIER,
-} from '@lobechat/heterogeneous-agents/transcript';
-import type { WorkVersionCumulativeUsage } from '@lobechat/types';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { CLAUDE_CODE_IDENTIFIER, CODEX_IDENTIFIER } from '@northcx/heterogeneous-agents/transcript';
+import type { WorkVersionCumulativeUsage } from '@northcx/types';
 import debug from 'debug';
 
 import type { WorkModel } from '@/database/models/work';
@@ -16,7 +13,7 @@ const log = debug('lobe-server:shell-work-registration');
 /**
  * Shell tool surfaces whose raw command text may carry Work-registerable CLI
  * runs (mirrors the hetero-shell sources of
- * `@lobechat/builtin-tools/fileEditScan`), keyed by plugin `identifier` →
+ * `@northcx/builtin-tools/fileEditScan`), keyed by plugin `identifier` →
  * shell `apiName`:
  *
  * - codex `command_execution` — stdout in `state.stdout` / `state.output`,

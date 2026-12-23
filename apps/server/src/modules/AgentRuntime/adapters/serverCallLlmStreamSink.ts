@@ -1,6 +1,6 @@
-import type { AgentEvent, BlobStore, LLMAttemptContentPart } from '@lobechat/agent-runtime';
-import type { Base64ImageData, ContentPartData } from '@lobechat/model-runtime';
-import type { ChatToolPayload } from '@lobechat/types';
+import type { AgentEvent, BlobStore, LLMAttemptContentPart } from '@northcx/agent-runtime';
+import type { Base64ImageData, ContentPartData } from '@northcx/model-runtime';
+import type { ChatToolPayload } from '@northcx/types';
 
 import { fileEnv } from '@/envs/file';
 import { nanoid } from '@/utils/uuid';

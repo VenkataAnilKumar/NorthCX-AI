@@ -1,4 +1,4 @@
-import type { AgentPluginEntry } from '@lobechat/types';
+import type { AgentPluginEntry } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

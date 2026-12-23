@@ -1,1 +1,1 @@
-export * from '@lobechat/token-estimator/audio';
+export * from '@northcx/token-estimator/audio';

@@ -4,8 +4,8 @@ import { z } from 'zod';
  * Normalized payload for importing an external CLI agent session
  * (Claude Code / Codex local transcript) into LobeHub.
  *
- * Produced by the transcript parsers in `@lobechat/heterogeneous-agents/transcript`,
- * consumed by `HeteroSessionImporterRepo` in `@lobechat/database`.
+ * Produced by the transcript parsers in `@northcx/heterogeneous-agents/transcript`,
+ * consumed by `HeteroSessionImporterRepo` in `@northcx/database`.
  *
  * All entities carry a deterministic `clientId` derived from the source transcript,
  * so re-importing the same session is idempotent (existing rows are skipped) and

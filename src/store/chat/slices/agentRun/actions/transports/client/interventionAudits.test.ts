@@ -1,5 +1,5 @@
-import { CLOUD_SANDBOX_DELETE_AUDIT } from '@lobechat/builtin-tool-cloud-sandbox';
-import { dynamicInterventionAudits } from '@lobechat/builtin-tools/dynamicInterventionAudits';
+import { CLOUD_SANDBOX_DELETE_AUDIT } from '@northcx/builtin-tool-cloud-sandbox';
+import { dynamicInterventionAudits } from '@northcx/builtin-tools/dynamicInterventionAudits';
 import { describe, expect, it, vi } from 'vitest';
 
 import { clientInterventionAudits } from './interventionAudits';

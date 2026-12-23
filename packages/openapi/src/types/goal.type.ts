@@ -1,4 +1,4 @@
-import type { GoalMetricCriteriaState } from '@lobechat/agent-tracing';
+import type { GoalMetricCriteriaState } from '@northcx/agent-tracing';
 import type {
   AcceptanceStatus,
   GoalAcceptancePolicy,
@@ -35,8 +35,8 @@ import type {
   VerifyCheckTally,
   WorkResourceType,
   WorkType,
-} from '@lobechat/types';
-import { GOAL_VISIBILITIES, GoalReportMetadataSchema } from '@lobechat/types';
+} from '@northcx/types';
+import { GOAL_VISIBILITIES, GoalReportMetadataSchema } from '@northcx/types';
 import { z } from 'zod';
 
 import { goalStatuses, goalSubjectTypes } from '@/const/goal';

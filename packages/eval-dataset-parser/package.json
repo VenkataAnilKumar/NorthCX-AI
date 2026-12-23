@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/eval-dataset-parser",
+  "name": "@northcx/eval-dataset-parser",
   "version": "1.0.0",
   "private": true,
   "description": "Parse CSV, XLSX, JSON, and JSONL files into structured dataset records",
@@ -27,7 +27,7 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/file-loaders": "workspace:*",
+    "@northcx/file-loaders": "workspace:*",
     "papaparse": "^5.5.4",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },

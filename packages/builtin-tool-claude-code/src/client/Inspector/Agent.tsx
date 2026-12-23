@@ -1,11 +1,11 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import { AnimatedNumber } from '@lobechat/shared-tool-ui/components';
-import { inspectorTextStyles, shinyTextStyles } from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
-import { createStaticStyles, cx,Tooltip } from '@lobehub/ui';
+import { createStaticStyles, cx, Tooltip } from '@lobehub/ui';
 import { GroupBotIcon } from '@lobehub/ui/icons';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import { AnimatedNumber } from '@northcx/shared-tool-ui/components';
+import { inspectorTextStyles, shinyTextStyles } from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

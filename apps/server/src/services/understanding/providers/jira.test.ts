@@ -1,4 +1,4 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
+import { ConnectorDataError } from '@northcx/connector-data';
 import { describe, expect, it, vi } from 'vitest';
 
 import { collectJiraUnderstanding, jiraUnderstandingProvider } from './jira';

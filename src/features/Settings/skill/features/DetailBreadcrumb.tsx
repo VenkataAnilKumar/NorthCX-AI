@@ -1,8 +1,8 @@
 'use client';
 
-import type { ConnectorVisibility } from '@lobechat/types';
 import { Breadcrumb, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight } from 'lucide-react';
 import { memo } from 'react';

@@ -8,7 +8,7 @@ const { mockListForContext, mockProvider } = vi.hoisted(() => ({
   mockProvider: { current: undefined as Record<string, unknown> | undefined },
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   isDesktop: false,
 }));

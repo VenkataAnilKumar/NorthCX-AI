@@ -1,8 +1,8 @@
 'use client';
 
-import { readEvidenceChapters } from '@lobechat/const/verify';
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
 import { Flexbox, Image, useResponsive } from '@lobehub/ui';
+import { readEvidenceChapters } from '@northcx/const/verify';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 

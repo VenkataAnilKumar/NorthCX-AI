@@ -1,5 +1,5 @@
-import type { TopicCommentJson } from '@lobechat/types';
 import { Editor, useEditor } from '@lobehub/editor/react';
+import type { TopicCommentJson } from '@northcx/types';
 import type { Ref } from 'react';
 import { memo, useCallback, useImperativeHandle } from 'react';
 

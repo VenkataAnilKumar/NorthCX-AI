@@ -1,8 +1,8 @@
 'use client';
 
-import { formatDuration } from '@lobechat/utils';
 import { Block, Button, Flexbox, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { formatDuration } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { SquareArrowOutUpRightIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';

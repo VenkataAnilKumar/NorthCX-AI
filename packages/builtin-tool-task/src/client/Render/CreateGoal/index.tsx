@@ -1,8 +1,8 @@
 'use client';
 
-import type { GoalStatus } from '@lobechat/const/goal';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { GoalStatus } from '@northcx/const/goal';
+import type { BuiltinRenderProps } from '@northcx/types';
 import type { TFunction } from 'i18next';
 import {
   AlertTriangle,

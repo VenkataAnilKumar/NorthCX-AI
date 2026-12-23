@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type { GenerateContentResponse, GoogleGenAI } from '@google/genai';
 import { ApiError } from '@google/genai';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import type { Pricing } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

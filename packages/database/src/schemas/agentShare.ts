@@ -3,7 +3,7 @@ import type {
   AgentShareGrantSource,
   AgentShareToolGrant,
   AgentShareVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 import { createdAt, timestamps, timestamptz } from './_helpers';

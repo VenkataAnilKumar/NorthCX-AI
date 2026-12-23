@@ -1,4 +1,4 @@
-import type { MessageMetadata, MessagePluginItem } from '@lobechat/types';
+import type { MessageMetadata, MessagePluginItem } from '@northcx/types';
 import type { AnyColumn, SQL } from 'drizzle-orm';
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lte, sql } from 'drizzle-orm';
 

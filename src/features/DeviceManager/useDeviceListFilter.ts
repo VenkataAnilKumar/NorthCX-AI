@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
-import { isManagedCloudDevice } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
+import { isManagedCloudDevice } from '@northcx/types';
 import { useState } from 'react';
 
 import {

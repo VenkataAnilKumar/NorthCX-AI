@@ -1,6 +1,6 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { getErrorCodeSpec } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType, type ChatMessageError } from '@lobechat/types';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { getErrorCodeSpec } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType, type ChatMessageError } from '@northcx/types';
 
 /**
  * User-attributed codes that still point at something the harness could have

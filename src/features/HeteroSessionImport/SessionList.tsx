@@ -1,4 +1,3 @@
-import type { HeteroSessionDigest } from '@lobechat/types';
 import { ClaudeCode, Codex } from '@lobehub/icons';
 import {
   Button,
@@ -12,6 +11,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { HeteroSessionDigest } from '@northcx/types';
 import dayjs from 'dayjs';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { memo } from 'react';

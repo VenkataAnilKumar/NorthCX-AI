@@ -16,5 +16,5 @@ export {
   type GenerateWorkspaceAvatarImageOptions,
 } from './workspaceAvatar';
 // Re-exported so downstream consumers can type their style parameters without
-// taking a direct dependency on `@lobechat/prompts`.
-export type { AgentArtworkKind, AgentArtworkStyle } from '@lobechat/prompts';
+// taking a direct dependency on `@northcx/prompts`.
+export type { AgentArtworkKind, AgentArtworkStyle } from '@northcx/prompts';

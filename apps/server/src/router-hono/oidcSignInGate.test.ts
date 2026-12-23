@@ -5,7 +5,7 @@ import { auth } from '@/auth';
 
 import { oidcSignInGate } from './oidcSignInGate';
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   BUSINESS_OIDC_APP_SIGN_INS: [
     {

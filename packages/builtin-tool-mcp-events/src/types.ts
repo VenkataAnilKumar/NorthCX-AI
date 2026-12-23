@@ -1,4 +1,4 @@
-import type { InboundWebhookError } from '@lobechat/types';
+import type { InboundWebhookError } from '@northcx/types';
 
 export const McpEventsIdentifier = 'lobe-mcp-events';
 

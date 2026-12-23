@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
-import { isMacOS } from '@lobechat/utils';
+import type { DeviceListItem } from '@northcx/types';
+import { isMacOS } from '@northcx/utils';
 import { useCallback } from 'react';
 
 import { useChatStore } from '@/store/chat';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { ExpertiseEnforcement } from '@lobechat/types';
 import { cx, Icon, Tooltip } from '@lobehub/ui';
+import type { ExpertiseEnforcement } from '@northcx/types';
 import { BellIcon, ShieldCheckIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

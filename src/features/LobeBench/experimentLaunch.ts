@@ -1,4 +1,4 @@
-import { createNanoId } from '@lobechat/utils';
+import { createNanoId } from '@northcx/utils';
 import { z } from 'zod';
 
 /**

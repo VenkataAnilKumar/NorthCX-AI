@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 import type { SteerContinuation } from '../../store/slices/data/steerChains';
 import { collectSteerChains } from '../../store/slices/data/steerChains';

@@ -1,4 +1,4 @@
-import { sanitizeConnectorPromptText } from '@lobechat/mecha';
+import { sanitizeConnectorPromptText } from '@northcx/mecha';
 
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/type';

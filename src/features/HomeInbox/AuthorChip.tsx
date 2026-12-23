@@ -1,5 +1,5 @@
-import { DEFAULT_USER_AVATAR_URL } from '@lobechat/const';
 import { Avatar, createStaticStyles, cssVar, Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
+import { DEFAULT_USER_AVATAR_URL } from '@northcx/const';
 import { AlarmClockIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

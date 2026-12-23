@@ -19,7 +19,7 @@ vi.mock('@/server/routers/lambda/agentNotify', () => ({
   createAgentNotifyRouter: () => ({ createCaller: () => ({ notify: holder.notify }) }),
 }));
 
-const { agentInboxScope } = await import('@lobechat/const/apiKeyScope');
+const { agentInboxScope } = await import('@northcx/const/apiKeyScope');
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { agentOperations, agents, apiKeys, topics, users } = await import('@/database/schemas');
 const { eq } = await import('drizzle-orm');

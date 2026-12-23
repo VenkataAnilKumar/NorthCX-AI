@@ -1,4 +1,4 @@
-import type { EvalCaseEnvironment, ImportedMessage } from '@lobechat/types';
+import type { EvalCaseEnvironment, ImportedMessage } from '@northcx/types';
 
 interface CaseContentDraft {
   category: string;

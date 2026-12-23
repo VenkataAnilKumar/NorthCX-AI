@@ -1,4 +1,4 @@
-import { type McpConnectVia } from '@lobechat/types';
+import { type McpConnectVia } from '@northcx/types';
 import { useState } from 'react';
 
 export interface AdvancedSectionFields {

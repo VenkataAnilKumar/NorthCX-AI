@@ -1,4 +1,4 @@
-import { isWorkspaceReadableVisibility } from '@lobechat/const/verify';
+import { isWorkspaceReadableVisibility } from '@northcx/const/verify';
 
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { AcceptanceItem } from '@/database/schemas/verify';

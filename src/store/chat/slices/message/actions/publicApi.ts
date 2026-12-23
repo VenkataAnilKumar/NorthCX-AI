@@ -1,5 +1,5 @@
-import { type MessageMetadata, TraceEventType } from '@lobechat/types';
 import { copyToClipboard } from '@lobehub/ui';
+import { type MessageMetadata, TraceEventType } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { messageService } from '@/services/message';

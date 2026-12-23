@@ -4,7 +4,7 @@ import { metrics, SpanStatusCode, trace } from '@opentelemetry/api';
 const meter = metrics.getMeter('server-services-onboarding-understanding');
 
 /** Shared tracer for the complete onboarding Understanding pipeline. */
-export const tracer = trace.getTracer('@lobechat/onboarding-understanding', '0.0.1');
+export const tracer = trace.getTracer('@northcx/onboarding-understanding', '0.0.1');
 
 /** Semantic operation attribute shared by spans and metrics. */
 export const ATTR_ONBOARDING_UNDERSTANDING_OPERATION =

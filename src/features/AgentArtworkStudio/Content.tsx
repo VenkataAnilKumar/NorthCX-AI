@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentArtworkComposition, AgentArtworkStyle } from '@lobechat/prompts';
-import type { AgentProfile } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { AgentArtworkComposition, AgentArtworkStyle } from '@northcx/prompts';
+import type { AgentProfile } from '@northcx/types';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

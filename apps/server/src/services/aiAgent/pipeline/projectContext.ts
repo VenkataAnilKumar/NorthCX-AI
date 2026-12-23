@@ -1,9 +1,9 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   buildCoordinatorHandoffPrompt,
   buildProjectContextPrompt,
   HETERO_ARTBOARD_RULES,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import debug from 'debug';
 
 import { ProjectModel } from '@/database/models/project';

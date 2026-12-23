@@ -1,5 +1,5 @@
-import { type MemoryContextStory } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type MemoryContextStory } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 

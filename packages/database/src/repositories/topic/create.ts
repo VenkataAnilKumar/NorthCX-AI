@@ -1,4 +1,4 @@
-import { runTimedSinkStage as runTimedStage } from '@lobechat/utils';
+import { runTimedSinkStage as runTimedStage } from '@northcx/utils';
 import { and, inArray, isNull } from 'drizzle-orm';
 import pMap from 'p-map';
 

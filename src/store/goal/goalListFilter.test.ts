@@ -1,4 +1,4 @@
-import { goalStatuses } from '@lobechat/const/goal';
+import { goalStatuses } from '@northcx/const/goal';
 import { describe, expect, it } from 'vitest';
 
 import { goalArchivedForFilter, goalStatusesForFilter } from './goalListFilter';

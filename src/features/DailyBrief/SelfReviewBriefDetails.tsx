@@ -1,10 +1,10 @@
+import { Button, createStaticStyles, Flexbox, Text } from '@lobehub/ui';
 import {
   formatSelfReviewKindLabel,
   getSelfReviewBriefLead,
   type SelfReviewBriefDetails as SelfReviewBriefDetailsModel,
   type SelfReviewProposalContentItem,
-} from '@lobechat/agent-signal/brief';
-import { Button, createStaticStyles, Flexbox, Text } from '@lobehub/ui';
+} from '@northcx/agent-signal/brief';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

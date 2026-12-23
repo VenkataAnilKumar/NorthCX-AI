@@ -1,4 +1,4 @@
-import type { DashboardItemLayout, DashboardVisibility, WidgetLevelFilter } from '@lobechat/types';
+import type { DashboardItemLayout, DashboardVisibility, WidgetLevelFilter } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

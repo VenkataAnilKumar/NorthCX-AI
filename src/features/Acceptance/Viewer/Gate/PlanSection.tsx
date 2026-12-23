@@ -1,8 +1,8 @@
 'use client';
 
-import type { GoalReleaseGateDossier } from '@lobechat/types';
 import { ActionIcon, Icon, Markdown } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GoalReleaseGateDossier } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDown, ChevronRight, PanelLeftCloseIcon, PanelLeftOpenIcon } from 'lucide-react';
 import { useState } from 'react';

@@ -1,5 +1,5 @@
-import type { ProjectFileIndexEntry } from '@lobechat/electron-client-ipc';
 import { copyToClipboard, toast } from '@lobehub/ui';
+import type { ProjectFileIndexEntry } from '@northcx/electron-client-ipc';
 import type { DragEvent, KeyboardEvent, RefObject } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

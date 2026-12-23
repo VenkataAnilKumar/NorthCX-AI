@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { PlatformAgentDefinition } from '@lobechat/types';
+import type { PlatformAgentDefinition } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getPlatformAgentDefinition, listPlatformAgents } from '@/business/server/platformAgents';
@@ -19,7 +19,7 @@ vi.mock('@/business/server/platformAgents', () => ({
   getPlatformAgentDefinition: vi.fn(),
   listPlatformAgents: vi.fn(),
 }));
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [{ identifier: 'builtin-skill' }],
 }));
 vi.mock('@/business/agent-share', () => ({ AGENT_SHARE_ALLOWED_PROVIDERS: undefined }));

@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { generateKeyPairSync } from 'node:crypto';
 
-import { API_KEY_SCOPES, isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import { DEVICE_EXEC_JWT_PURPOSE } from '@lobechat/types';
+import { API_KEY_SCOPES, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import { DEVICE_EXEC_JWT_PURPOSE } from '@northcx/types';
 import { decodeJwt } from 'jose';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

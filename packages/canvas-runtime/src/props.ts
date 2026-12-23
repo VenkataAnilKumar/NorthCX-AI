@@ -1,4 +1,4 @@
-import type { CanvasAttributeSpec, CanvasComponentSpec } from '@lobechat/canvas';
+import type { CanvasAttributeSpec, CanvasComponentSpec } from '@northcx/canvas';
 
 export const parseAttributeValue = (
   spec: CanvasAttributeSpec,

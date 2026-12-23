@@ -1,5 +1,5 @@
-import { agentDisplayName } from '@lobechat/types';
 import { type ItemType } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { AtSign } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

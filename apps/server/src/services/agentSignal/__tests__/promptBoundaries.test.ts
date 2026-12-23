@@ -11,7 +11,7 @@ const read = (filePath: string) => readFileSync(path.join(root, filePath), 'utf8
 describe('agent signal prompt boundaries', () => {
   /**
    * @example
-   * Memory writer delegates model-facing prompt words to @lobechat/prompts.
+   * Memory writer delegates model-facing prompt words to @northcx/prompts.
    */
   it('keeps memory writer prompt words out of user memory action service', () => {
     const source = read(

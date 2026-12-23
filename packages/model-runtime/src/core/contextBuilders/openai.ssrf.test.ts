@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type * as SSRFSafeFetchModule from '@lobechat/ssrf-safe-fetch';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import type * as SSRFSafeFetchModule from '@northcx/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { clearReferenceImageCache } from '../../utils/referenceImageCache';
@@ -8,7 +8,7 @@ import { convertImageUrlToFile } from './openai';
 
 // Wrap the real ssrfSafeFetch so call-through can be asserted while the real
 // request-filtering policy still applies.
-vi.mock('@lobechat/ssrf-safe-fetch', async (importOriginal) => {
+vi.mock('@northcx/ssrf-safe-fetch', async (importOriginal) => {
   const mod = await importOriginal<typeof SSRFSafeFetchModule>();
   return { ...mod, ssrfSafeFetch: vi.fn(mod.ssrfSafeFetch) };
 });

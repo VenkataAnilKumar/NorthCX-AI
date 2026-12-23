@@ -5,7 +5,7 @@ import {
   MANAGED_DEVICE_JWT_PURPOSE,
   TUNNEL_ACCESS_JWT_PURPOSE,
   WORKSPACE_DEVICE_CONNECT_JWT_PURPOSE,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import type { JSONWebKeySet, JWK, JWK_RSA_Public, JWTVerifyOptions } from 'jose';
 import {

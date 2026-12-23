@@ -1,4 +1,4 @@
-import type { SharedArtifactData } from '@lobechat/types';
+import type { SharedArtifactData } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

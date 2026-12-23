@@ -1,4 +1,4 @@
-import { getLobehubSkillProviderById } from '@lobechat/const';
+import { getLobehubSkillProviderById } from '@northcx/const';
 import { produce } from 'immer';
 
 import {

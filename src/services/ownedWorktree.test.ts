@@ -1,4 +1,4 @@
-import type { OwnedWorktree } from '@lobechat/types';
+import type { OwnedWorktree } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   restore: vi.fn(),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   get isDesktop() {
     return mocks.isDesktop;

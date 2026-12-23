@@ -1,5 +1,5 @@
-import type { AcceptanceCommentTime, AcceptanceReviewAnnotation } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { AcceptanceCommentTime, AcceptanceReviewAnnotation } from '@northcx/types';
 import type { ReactNode } from 'react';
 
 /**

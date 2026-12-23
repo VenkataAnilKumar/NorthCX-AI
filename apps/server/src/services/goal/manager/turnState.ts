@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-import type { GoalGraphSnapshot, GoalManagerState } from '@lobechat/types';
-import { withoutMarks } from '@lobechat/utils/goalGraph';
+import type { GoalGraphSnapshot, GoalManagerState } from '@northcx/types';
+import { withoutMarks } from '@northcx/utils/goalGraph';
 import { eq, sql } from 'drizzle-orm';
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';

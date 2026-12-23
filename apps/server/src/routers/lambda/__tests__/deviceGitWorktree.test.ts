@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { WORKTREE_BRANCH_PREFIX } from '@lobechat/const';
-import { deriveWorktreePath } from '@lobechat/types';
+import { WORKTREE_BRANCH_PREFIX } from '@northcx/const';
+import { deriveWorktreePath } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { deviceRouter } from '../device';

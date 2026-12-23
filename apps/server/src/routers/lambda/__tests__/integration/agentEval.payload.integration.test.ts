@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   agentEvalBenchmarks,
   agentEvalDatasets,
@@ -7,9 +7,9 @@ import {
   agentEvalRunTopics,
   agentEvalTestCases,
   topics,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { EvalRunConfig } from '@lobechat/types';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { EvalRunConfig } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

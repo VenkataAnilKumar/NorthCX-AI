@@ -1,4 +1,4 @@
-import type { CoreUpdateStatus, UpdaterState } from '@lobechat/electron-client-ipc';
+import type { CoreUpdateStatus, UpdaterState } from '@northcx/electron-client-ipc';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -15,7 +15,7 @@ const rendererOtaService = vi.hoisted(() => ({
   getStatus: vi.fn(),
 }));
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   getElectronIpc: () => ({}),
   useWatchBroadcast: () => {},
 }));

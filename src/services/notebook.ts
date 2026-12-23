@@ -1,5 +1,5 @@
-import { type DocumentType } from '@lobechat/builtin-tool-notebook';
-import type { AGENT_PLAN_FILE_TYPE } from '@lobechat/const';
+import { type DocumentType } from '@northcx/builtin-tool-notebook';
+import type { AGENT_PLAN_FILE_TYPE } from '@northcx/const';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

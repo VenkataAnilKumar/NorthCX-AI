@@ -1,4 +1,4 @@
-import type { ShareVisitorTopicGroup } from '@lobechat/types';
+import type { ShareVisitorTopicGroup } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useActiveLocation } from '@/hooks/useActiveLocation';

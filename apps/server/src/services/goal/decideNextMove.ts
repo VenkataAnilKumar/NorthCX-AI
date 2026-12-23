@@ -4,26 +4,26 @@ import type {
   GoalMetricCriteriaState,
   GoalTickBranch,
   GoalTickOutcome,
-} from '@lobechat/agent-tracing';
+} from '@northcx/agent-tracing';
 import {
   ABANDONED_OPERATION_ERROR_PREFIX,
   GOAL_ACCEPTANCE_TASK_TITLE,
   LEASE_EXPIRED_ERROR,
   VERIFICATION_ERRORED_ERROR,
   VERIFICATION_FAILED_ERROR,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalGraphNode,
   GoalGraphSnapshot,
   GoalMetricComparison,
   TaskItem,
-} from '@lobechat/types';
-import { toMetricScale } from '@lobechat/types';
+} from '@northcx/types';
+import { toMetricScale } from '@northcx/types';
 
 import { isGoalReportNode } from './report';
 import type { RolloutGateResult } from './rolloutGate';
 
-export { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+export { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 
 /** Reason strings the recovery paths key off, written by the settle path. */
 export { LEASE_EXPIRED_ERROR, VERIFICATION_ERRORED_ERROR, VERIFICATION_FAILED_ERROR };

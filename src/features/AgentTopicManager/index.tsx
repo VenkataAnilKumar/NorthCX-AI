@@ -1,11 +1,11 @@
 'use client';
 
+import { Flexbox } from '@lobehub/ui';
 import {
   getTopicWorkingDirectorySourcePath,
   groupTopicsByProject,
   groupTopicsByUpdatedTime,
-} from '@lobechat/utils/client/topic';
-import { Flexbox } from '@lobehub/ui';
+} from '@northcx/utils/client/topic';
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';

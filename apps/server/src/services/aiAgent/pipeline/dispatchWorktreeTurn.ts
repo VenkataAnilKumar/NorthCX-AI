@@ -1,7 +1,7 @@
-import { generateWorktreeBranchName } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ExecAgentResult, WorktreeStartRun } from '@lobechat/types';
-import { RequestTrigger, toComposerUserMessage } from '@lobechat/types';
+import { generateWorktreeBranchName } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ExecAgentResult, WorktreeStartRun } from '@northcx/types';
+import { RequestTrigger, toComposerUserMessage } from '@northcx/types';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';

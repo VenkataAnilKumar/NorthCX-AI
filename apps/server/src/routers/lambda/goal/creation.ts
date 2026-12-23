@@ -1,6 +1,6 @@
-import { ROLLOUT_MAX_CANARY_SIZE } from '@lobechat/const/goal';
-import type { GoalItem } from '@lobechat/types';
-import { GOAL_VISIBILITIES, MAX_GOAL_METRIC_CRITERIA } from '@lobechat/types';
+import { ROLLOUT_MAX_CANARY_SIZE } from '@northcx/const/goal';
+import type { GoalItem } from '@northcx/types';
+import { GOAL_VISIBILITIES, MAX_GOAL_METRIC_CRITERIA } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

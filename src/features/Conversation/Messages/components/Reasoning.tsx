@@ -1,5 +1,5 @@
-import { type MessageContentPart, type ModelReasoning } from '@lobechat/types';
-import { deserializeParts } from '@lobechat/utils';
+import { type MessageContentPart, type ModelReasoning } from '@northcx/types';
+import { deserializeParts } from '@northcx/utils';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import Thinking from '@/features/Conversation/components/Thinking';

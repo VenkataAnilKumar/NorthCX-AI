@@ -1,5 +1,5 @@
-import type { OnboardingTaskRecommendationProviderGuide } from '@lobechat/prompts';
-import type { CollectionDiagnostics, OnboardingTaskSource } from '@lobechat/types';
+import type { OnboardingTaskRecommendationProviderGuide } from '@northcx/prompts';
+import type { CollectionDiagnostics, OnboardingTaskSource } from '@northcx/types';
 
 import type { ConnectorDataService } from '@/server/services/connectorData';
 

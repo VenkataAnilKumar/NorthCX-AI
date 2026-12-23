@@ -1,6 +1,6 @@
 import { type GoogleGenAIOptions } from '@google/genai';
-import type { ServerDefaultHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/heterogeneous-agents';
+import type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 import {
   AgentRuntimeError,
   AgentRuntimeErrorType,
@@ -8,9 +8,9 @@ import {
   ModelRuntime,
   type ModelRuntimeHooks,
   setInlineImageNormalizer,
-} from '@lobechat/model-runtime';
-import { isResponsesAPIModel } from '@lobechat/model-runtime/providers/openai/modelId';
-import { LobeVertexAI } from '@lobechat/model-runtime/vertexai';
+} from '@northcx/model-runtime';
+import { isResponsesAPIModel } from '@northcx/model-runtime/providers/openai/modelId';
+import { LobeVertexAI } from '@northcx/model-runtime/vertexai';
 import {
   type AiProviderConfig,
   type AiProviderSettings,
@@ -27,8 +27,8 @@ import {
   type ServerDefaultHeterogeneousModelDescriptor,
   type SuperGrokKeyVault,
   type VertexAIKeyVault,
-} from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
+} from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 import type { AiFullModelCard } from 'model-bank';
 import { isAiModelVisible, ModelProvider } from 'model-bank';
 import { AiProviderBaseURLSchema } from 'model-bank/aiProvider';
@@ -51,8 +51,8 @@ import { createUserEndpointGuardedRuntime } from './userEndpointGuard';
 setInlineImageNormalizer(sharpInlineImageNormalizer);
 
 export * from './trace';
-export type { ServerDefaultHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-export { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/heterogeneous-agents';
+export type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+export { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 
 /**
  * Combined KeyVaults type for all providers

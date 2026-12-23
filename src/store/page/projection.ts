@@ -3,8 +3,8 @@ import {
   HTML_DOCUMENT_FILE_TYPE,
   PAGE_DOCUMENT_FILE_TYPES,
   PAGE_DOCUMENT_SOURCE_TYPES,
-} from '@lobechat/const';
-import type { DocumentItem } from '@lobechat/database/schemas';
+} from '@northcx/const';
+import type { DocumentItem } from '@northcx/database/schemas';
 
 import { definePagedReplica, defineReplica, type ReplicaPagedData } from '@/libs/replica';
 import { documentService } from '@/services/document';

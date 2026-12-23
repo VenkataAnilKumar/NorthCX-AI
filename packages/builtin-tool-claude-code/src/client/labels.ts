@@ -1,5 +1,5 @@
 // Component-free barrel for the tool-label helpers, exported as
-// `@lobechat/builtin-tool-claude-code/client/labels`.
+// `@northcx/builtin-tool-claude-code/client/labels`.
 //
 // The workflow summary (`toolDisplayNames.ts`) turns wire tool names into
 // human labels outside of React, so this entry must stay free of React /

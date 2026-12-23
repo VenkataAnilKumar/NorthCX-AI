@@ -1,6 +1,6 @@
 // Shared by the main-thread runner and the worker entry. Types and constants only: the worker
 // bundle imports this file, so it must stay free of runtime dependencies.
-import type { FileDocument, FileParseBudgetReason } from '@lobechat/file-loaders';
+import type { FileDocument, FileParseBudgetReason } from '@northcx/file-loaders';
 
 import type { DocumentChunk } from '@/libs/document-loaders/types';
 

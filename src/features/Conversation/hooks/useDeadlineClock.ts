@@ -1,4 +1,4 @@
-import { readHeterogeneousInterventionDeadline, type ToolIntervention } from '@lobechat/types';
+import { readHeterogeneousInterventionDeadline, type ToolIntervention } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useDeadlineClock } from '@/hooks/useDeadlineClock';

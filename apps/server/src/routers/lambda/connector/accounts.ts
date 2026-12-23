@@ -1,4 +1,4 @@
-import type { ConnectorOIDCConfig } from '@lobechat/types';
+import type { ConnectorOIDCConfig } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

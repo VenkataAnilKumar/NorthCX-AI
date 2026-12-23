@@ -1,8 +1,8 @@
 'use client';
 
-import type { ModifyNodesArgs } from '@lobechat/editor-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { createStaticStyles, cssVar, cx, Icon, Text } from '@lobehub/ui';
+import type { ModifyNodesArgs } from '@northcx/editor-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { DiffIcon, Minus, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { memo, useMemo } from 'react';

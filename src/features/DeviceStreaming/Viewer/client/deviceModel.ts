@@ -1,4 +1,4 @@
-import type { DeviceBody } from '@lobechat/electron-client-ipc/streaming';
+import type { DeviceBody } from '@northcx/electron-client-ipc/streaming';
 
 // Sizes on the back are shares of a 71.9 mm wide iPhone, which is 438 points across.
 const UNIT = 438;

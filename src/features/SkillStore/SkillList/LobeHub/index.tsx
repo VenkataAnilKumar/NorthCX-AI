@@ -1,7 +1,7 @@
 'use client';
 
-import { getConnectorCatalog } from '@lobechat/const';
 import { cx } from '@lobehub/ui';
+import { getConnectorCatalog } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo } from 'react';
 

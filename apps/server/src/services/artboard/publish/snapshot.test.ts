@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ArtboardItem } from '@lobechat/types';
+import type { ArtboardItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildArtboardPublishSnapshot, hashArtboardSnapshot } from './snapshot';

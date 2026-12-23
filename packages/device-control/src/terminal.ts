@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 
-import { detectWindowsShell } from '@lobechat/local-file-shell/shell';
-import type { DeviceClient } from '@lobechat/types';
+import { detectWindowsShell } from '@northcx/local-file-shell/shell';
+import type { DeviceClient } from '@northcx/types';
 
 import type {
   CloseTerminalParams,

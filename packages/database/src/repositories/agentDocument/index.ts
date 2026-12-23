@@ -1,6 +1,6 @@
-import { AGENT_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
-import type { DocumentAccessScope } from '@lobechat/types';
-import { ordinaryDocumentAccessScope } from '@lobechat/types';
+import { AGENT_DOCUMENT_SOURCE_TYPE } from '@northcx/const';
+import type { DocumentAccessScope } from '@northcx/types';
+import { ordinaryDocumentAccessScope } from '@northcx/types';
 
 import type { AgentDocumentContext } from '../../models/agentDocuments/agentDocument/context';
 import {

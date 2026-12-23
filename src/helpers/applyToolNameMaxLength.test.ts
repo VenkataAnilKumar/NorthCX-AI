@@ -1,4 +1,4 @@
-import { getToolNameMaxLength, setToolNameMaxLength } from '@lobechat/context-engine';
+import { getToolNameMaxLength, setToolNameMaxLength } from '@northcx/context-engine';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { applyToolNameMaxLength } from './applyToolNameMaxLength';

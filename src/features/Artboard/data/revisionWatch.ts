@@ -1,4 +1,4 @@
-import type { ArtboardItem } from '@lobechat/types';
+import type { ArtboardItem } from '@northcx/types';
 
 import { artboardService } from '@/services/artboard';
 

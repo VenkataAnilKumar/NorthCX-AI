@@ -1,4 +1,4 @@
-import type { AssistantContentBlock, MessageSignal } from '@lobechat/types';
+import type { AssistantContentBlock, MessageSignal } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveTaskCompletionSource } from './taskCompletionSource';

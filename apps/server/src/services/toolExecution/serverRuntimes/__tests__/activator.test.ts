@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   resolveRunWorkspaceId: vi.fn(),
 }));
 
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [],
 }));
 
@@ -542,7 +542,7 @@ describe('activatorRuntime', () => {
     };
 
     it('activates a plugin the run only discovered, and reports the APIs it unlocked', async () => {
-      const { resolveDiscoveryPool } = await import('@lobechat/mecha');
+      const { resolveDiscoveryPool } = await import('@northcx/mecha');
       const pool = resolveDiscoveryPool({
         builtinTools: [],
         enabledManifests: new Map(),
@@ -567,7 +567,7 @@ describe('activatorRuntime', () => {
     }, 20_000);
 
     it('still answers "Not found" for a plugin the run disabled', async () => {
-      const { resolveDiscoveryPool } = await import('@lobechat/mecha');
+      const { resolveDiscoveryPool } = await import('@northcx/mecha');
       const pool = resolveDiscoveryPool({
         builtinTools: [],
         disabledPluginIds: [mcpManifest.identifier],

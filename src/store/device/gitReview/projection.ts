@@ -1,12 +1,12 @@
 import type {
   GitWorkingTreePatch,
   SubmoduleWorkingTreePatches,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 import type {
   DeviceGitPullRequestActivity,
   DeviceGitPullRequestDetailResult,
   DeviceGitPullRequestMergeContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 import { deviceKeys } from '@/libs/swr/keys';

@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createReadableStream } from '../../core/streams/utils';
 import { LobeBedrockAI } from './index';
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

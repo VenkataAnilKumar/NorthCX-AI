@@ -1,4 +1,4 @@
-import type { ArtboardItem } from '@lobechat/types';
+import type { ArtboardItem } from '@northcx/types';
 import { t } from 'i18next';
 
 import { useChatStore } from '@/store/chat';

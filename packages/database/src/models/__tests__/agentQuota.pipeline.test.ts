@@ -13,8 +13,8 @@ import {
   type QuotaLimitReading,
   selectAccount,
   windowsToCalibrationIntervals,
-} from '@lobechat/heterogeneous-agents/quota';
-import { parseClaudeAccountIdentity } from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota';
+import { parseClaudeAccountIdentity } from '@northcx/heterogeneous-agents/quota-sampler';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

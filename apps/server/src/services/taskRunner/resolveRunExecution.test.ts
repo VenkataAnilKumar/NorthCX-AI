@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { LobeAgentAgencyConfig, TaskExecutionConfig } from '@lobechat/types';
-import { applyTaskDirectorySelection, toTaskExecutionConfigPatch } from '@lobechat/types';
+import type { LobeAgentAgencyConfig, TaskExecutionConfig } from '@northcx/types';
+import { applyTaskDirectorySelection, toTaskExecutionConfigPatch } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

@@ -1,4 +1,4 @@
-import { type LobeToolCustomPlugin } from '@lobechat/types';
+import { type LobeToolCustomPlugin } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { pruneHiddenFields } from './pruneHiddenFields';

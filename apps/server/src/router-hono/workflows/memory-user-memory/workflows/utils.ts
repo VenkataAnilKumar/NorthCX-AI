@@ -1,4 +1,4 @@
-import { AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskStatus } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 
 import { AsyncTaskModel } from '@/database/models/asyncTask';

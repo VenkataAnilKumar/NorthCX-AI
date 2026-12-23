@@ -1,5 +1,5 @@
-import type { LlmRelayDeadlines } from '@lobechat/agent-gateway-client';
-import { BRANDING_NAME } from '@lobechat/business-const';
+import type { LlmRelayDeadlines } from '@northcx/agent-gateway-client';
+import { BRANDING_NAME } from '@northcx/business-const';
 import type {
   ChatMethodOptions,
   ChatStreamPayload,
@@ -7,7 +7,7 @@ import type {
   GenerateObjectPayload,
   ModelRuntime,
   PullModelParams,
-} from '@lobechat/model-runtime';
+} from '@northcx/model-runtime';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

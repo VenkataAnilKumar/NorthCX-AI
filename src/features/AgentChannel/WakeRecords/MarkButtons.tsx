@@ -1,12 +1,12 @@
 'use client';
 
+import { ActionIcon, DropdownMenu, Flexbox, toast } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   BOT_WAKE_USER_LABELS_BY_OUTCOME,
   type BotWakeUserLabel,
   type SignalDecisionOutcome,
-} from '@lobechat/types';
-import { ActionIcon, DropdownMenu, Flexbox, toast } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Check, X } from 'lucide-react';
 import { useState } from 'react';

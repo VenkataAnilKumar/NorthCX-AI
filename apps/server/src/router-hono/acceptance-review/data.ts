@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 import { desc, eq } from 'drizzle-orm';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';

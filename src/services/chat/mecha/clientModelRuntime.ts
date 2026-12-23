@@ -20,7 +20,7 @@ export const initializeWithClientStore = async ({
   runtimeProvider,
   payload,
 }: InitializeWithClientStoreOptions) => {
-  const { ModelRuntime } = await import('@lobechat/model-runtime');
+  const { ModelRuntime } = await import('@northcx/model-runtime');
 
   /**
    * Since #5267, we map parameters for client-fetch in function `getProviderAuthPayload`

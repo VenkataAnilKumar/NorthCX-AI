@@ -1,4 +1,4 @@
-import { WORKSPACE_FILE_DRAG_MIME } from '@lobechat/const';
+import { WORKSPACE_FILE_DRAG_MIME } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { readWorkspaceFileDragData, writeWorkspaceFileDragData } from './workspaceFileDragData';

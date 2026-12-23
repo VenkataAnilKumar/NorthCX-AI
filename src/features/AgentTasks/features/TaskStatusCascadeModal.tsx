@@ -1,6 +1,5 @@
 'use client';
 
-import type { TaskStatus } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -12,6 +11,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

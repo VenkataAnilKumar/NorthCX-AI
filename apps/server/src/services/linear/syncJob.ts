@@ -3,8 +3,8 @@ import type {
   LinearSyncJobMetadata,
   LinearSyncJobView,
   LinearSyncResult,
-} from '@lobechat/types';
-import { AsyncTaskStatus } from '@lobechat/types';
+} from '@northcx/types';
+import { AsyncTaskStatus } from '@northcx/types';
 import debug from 'debug';
 
 import type { LinearSyncJobRow } from '@/database/models/linear';

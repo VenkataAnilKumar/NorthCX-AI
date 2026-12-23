@@ -1,5 +1,5 @@
-import { agentDisplayName } from '@lobechat/types';
 import { Button, createStaticStyles, cssVar, cx, Flexbox, Icon, Text } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

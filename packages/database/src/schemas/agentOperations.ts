@@ -1,9 +1,9 @@
-import { verifyRunStatuses } from '@lobechat/const/verify';
+import { verifyRunStatuses } from '@northcx/const/verify';
 import type {
   AgentOperationCompletionReason,
   AgentOperationStatus,
   VerifyCheckItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { bigint, boolean, index, integer, jsonb, pgTable, text } from 'drizzle-orm/pg-core';
 
@@ -73,7 +73,7 @@ export const agentOperations = pgTable(
     // longer read or written by the verify pipeline and are dropped in a later
     // cleanup migration.
     // Denormalized rollup of the verify (delivery checker) state. Shares the
-    // single `verifyRunStatuses` set from `@lobechat/const/verify` so it can't drift
+    // single `verifyRunStatuses` set from `@northcx/const/verify` so it can't drift
     // from `verify_runs.status`.
     /** @deprecated read from verify_runs.status */
     verifyStatus: text('verify_status', { enum: verifyRunStatuses }),

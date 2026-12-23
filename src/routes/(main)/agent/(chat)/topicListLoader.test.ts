@@ -27,7 +27,7 @@ const preHydrateVerifyRunsMock = vi.hoisted(() => vi.fn(async (_ids: string[]) =
 
 const chatState = vi.hoisted(() => ({ dbMessagesMap: {} as Record<string, unknown[]> }));
 
-vi.mock('@lobechat/builtin-agents', () => ({
+vi.mock('@northcx/builtin-agents', () => ({
   BUILTIN_AGENT_SLUGS: { inbox: 'inbox' },
 }));
 

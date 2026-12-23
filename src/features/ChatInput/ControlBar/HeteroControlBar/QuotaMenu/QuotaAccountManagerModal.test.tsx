@@ -32,7 +32,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: translate }),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

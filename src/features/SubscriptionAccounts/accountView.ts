@@ -4,7 +4,7 @@ import {
   isWeeklyAllLimit,
   type QuotaDisplayReading,
   toQuotaWindow,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 export type SubscriptionProvider = 'claude-code' | 'codex' | 'kimi-code';
 

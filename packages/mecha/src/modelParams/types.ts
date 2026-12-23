@@ -1,11 +1,11 @@
-import type { ModelExtendParams } from '@lobechat/model-runtime/utils/modelExtendParams';
+import type { ModelExtendParams } from '@northcx/model-runtime/utils/modelExtendParams';
 import type {
   FrozenModelFacts,
   LobeAgentChatConfig,
   ModelCardFacts,
   ModelMediaCapabilities,
   UserModelRowFacts,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type {
   AiModelChatConfig,
   AiModelReasoningConfig,
@@ -13,7 +13,7 @@ import type {
 } from 'model-bank';
 
 // The facts a host reads for the rules are also what an operation freezes onto
-// its state, so they are declared once in `@lobechat/types`.
+// its state, so they are declared once in `@northcx/types`.
 export type { FrozenModelFacts, ModelCardFacts, UserModelRowFacts };
 
 /** The reasoning config a topic pinned at creation, with the model it was pinned for. */

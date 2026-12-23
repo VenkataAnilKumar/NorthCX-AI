@@ -1,18 +1,18 @@
-import { AcceptanceEvidenceIdentifier } from '@lobechat/builtin-tool-acceptance-evidence';
-import { BriefIdentifier } from '@lobechat/builtin-tool-brief';
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { AcceptanceEvidenceIdentifier } from '@northcx/builtin-tool-acceptance-evidence';
+import { BriefIdentifier } from '@northcx/builtin-tool-brief';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import type {
   ChatTopicMetadata,
   ExecAgentResult,
   TaskContext,
   TaskItem,
   TaskRunTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   getHeterogeneousTaskModelProvider,
   readTaskExecutionConfig,
   resolveHeterogeneousModelOverride,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

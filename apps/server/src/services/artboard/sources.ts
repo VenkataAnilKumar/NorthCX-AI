@@ -1,4 +1,4 @@
-import { createMediaFileItemsFromMessage } from '@lobechat/builtin-tool-lobe-agent';
+import { createMediaFileItemsFromMessage } from '@northcx/builtin-tool-lobe-agent';
 
 import { getCanvasPublishRuntimeUrl } from '@/business/server/canvasPublish';
 import { FileModel } from '@/database/models/file';

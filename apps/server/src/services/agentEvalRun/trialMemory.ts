@@ -1,4 +1,4 @@
-import type { EvalCaseEnvironment, EvalMemoryReference, EvalMemorySnapshot } from '@lobechat/types';
+import type { EvalCaseEnvironment, EvalMemoryReference, EvalMemorySnapshot } from '@northcx/types';
 
 import { AgentEvalMemoryService } from '@/server/services/agentEvalMemory';
 

@@ -1,9 +1,9 @@
 'use client';
 
-import { ENABLE_CONTEXT_COMPRESSION_MODEL_SETTING } from '@lobechat/business-const';
-import { SERVICE_MODEL_TIER_SLOTS } from '@lobechat/const';
 import { Button, Flexbox, Icon, InputNumber, Switch, TextArea } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { ENABLE_CONTEXT_COMPRESSION_MODEL_SETTING } from '@northcx/business-const';
+import { SERVICE_MODEL_TIER_SLOTS } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronDown, ChevronUp } from 'lucide-react';

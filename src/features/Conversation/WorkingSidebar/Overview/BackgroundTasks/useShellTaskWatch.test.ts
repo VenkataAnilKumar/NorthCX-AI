@@ -1,4 +1,4 @@
-import type { ShellBackgroundTask } from '@lobechat/tool-runtime';
+import type { ShellBackgroundTask } from '@northcx/tool-runtime';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -15,7 +15,7 @@ vi.mock('./shellTaskControl', () => ({
   peekShellTask: mocks.peekShellTask,
   persistShellTask: mocks.persistShellTask,
 }));
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   useWatchBroadcast: (event: string, handler: (payload: any) => void) => {
     mocks.broadcastHandlers.set(event, handler);
   },

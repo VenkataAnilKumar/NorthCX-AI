@@ -1,10 +1,6 @@
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
-import type {
-  HeterogeneousProviderConfig,
-  TaskDetailData,
-  TaskVerifyConfig,
-} from '@lobechat/types';
-import { isTaskArchiveBlocked, resolveHeterogeneousRuntimeConfig } from '@lobechat/types';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
+import type { HeterogeneousProviderConfig, TaskDetailData, TaskVerifyConfig } from '@northcx/types';
+import { isTaskArchiveBlocked, resolveHeterogeneousRuntimeConfig } from '@northcx/types';
 
 import type { SaveStatus } from '@/types/saveState';
 

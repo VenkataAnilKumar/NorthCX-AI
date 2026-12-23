@@ -3,9 +3,9 @@ import type {
   AgentRuntimeHost,
   AgentState,
   OperationStore,
-} from '@lobechat/agent-runtime';
-import type { ToolsEngine } from '@lobechat/context-engine';
-import type { MessageMetadata } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import type { ToolsEngine } from '@northcx/context-engine';
+import type { MessageMetadata } from '@northcx/types';
 
 import type { ResolvedAgentConfig } from '@/services/chat/mecha';
 import type { ChatStore } from '@/store/chat/store';

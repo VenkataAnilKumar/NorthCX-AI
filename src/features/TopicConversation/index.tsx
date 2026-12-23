@@ -1,7 +1,7 @@
 'use client';
 
-import { TOPIC_URL } from '@lobechat/const';
 import { Center, Flexbox, Text } from '@lobehub/ui';
+import { TOPIC_URL } from '@northcx/const';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams } from 'react-router';

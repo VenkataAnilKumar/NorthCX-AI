@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 
 import { lambdaQuery } from '@/libs/trpc/client';
 

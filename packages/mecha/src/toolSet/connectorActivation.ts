@@ -1,5 +1,5 @@
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { type LobeAgentChatConfig, resolveToolMode } from '@lobechat/types';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { type LobeAgentChatConfig, resolveToolMode } from '@northcx/types';
 
 /** Agent mode provides the activator by default. Custom toolsets can declare it explicitly. */
 export const hasConnectorActivator = (

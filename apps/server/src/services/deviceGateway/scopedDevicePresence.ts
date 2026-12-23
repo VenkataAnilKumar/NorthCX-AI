@@ -1,4 +1,4 @@
-import type { DeviceScope } from '@lobechat/types';
+import type { DeviceScope } from '@northcx/types';
 
 /**
  * Reports whether a scope may surface a live device before its registry row exists.

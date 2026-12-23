@@ -1,5 +1,5 @@
-import type { ExecAgentResult, UserInterventionConfig } from '@lobechat/types';
-import { isAgentOperationInFlight, RequestTrigger } from '@lobechat/types';
+import type { ExecAgentResult, UserInterventionConfig } from '@northcx/types';
+import { isAgentOperationInFlight, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';

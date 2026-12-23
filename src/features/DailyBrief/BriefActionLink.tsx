@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
 import { Button, cssVar } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
 import type { LucideIcon } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
 import { memo, useCallback } from 'react';

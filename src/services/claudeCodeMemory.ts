@@ -1,7 +1,7 @@
 import type {
   DeviceClaudeCodeMemoryRunEnv,
   DeviceListClaudeCodeMemoryResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 import { ensureElectronIpc } from '@/utils/electron/ipc';

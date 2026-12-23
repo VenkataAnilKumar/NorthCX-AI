@@ -1,4 +1,4 @@
-import type { AcceptanceReview } from '@lobechat/types';
+import type { AcceptanceReview } from '@northcx/types';
 import { and, countDistinct, desc, eq, isNull, notInArray, or } from 'drizzle-orm';
 import type { Context } from 'hono';
 import pMap from 'p-map';

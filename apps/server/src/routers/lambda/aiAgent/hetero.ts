@@ -1,9 +1,9 @@
-import { type AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import { type AgentStreamEvent } from '@northcx/agent-gateway-client';
 import {
   CODEX_COLLABORATION_MODES,
   HETERO_PERMISSION_MODES,
   LocalExecutionHeterogeneousAgentTypeSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
@@ -60,7 +60,7 @@ const log = debug('lobe-server:ai-agent-router');
 
 /**
  * Wire shape of an `AgentStreamEvent` produced by `lh hetero exec`. Mirrors
- * `AgentStreamEvent` in `@lobechat/agent-gateway-client` (kept here as a Zod
+ * `AgentStreamEvent` in `@northcx/agent-gateway-client` (kept here as a Zod
  * schema for tRPC input validation; tRPC's type inference takes care of the
  * client-side typing). Republished verbatim through `StreamEventManager` so
  * gateway WS subscribers see the same shape regardless of producer.

@@ -1,4 +1,4 @@
-import { buildHeteroExecArgs, getHeterogeneousTaskModelProvider } from '@lobechat/types';
+import { buildHeteroExecArgs, getHeterogeneousTaskModelProvider } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentConfigWithId } from '@/server/services/agent';

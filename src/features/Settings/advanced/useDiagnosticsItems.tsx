@@ -1,9 +1,9 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DebugLoggingDuration, DebugLoggingSettings } from '@lobechat/electron-client-ipc';
 import { Button, Flexbox, Select, toast } from '@lobehub/ui';
 import { type FormFieldProps, type FormValues } from '@lobehub/ui/form';
+import { isDesktop } from '@northcx/const';
+import type { DebugLoggingDuration, DebugLoggingSettings } from '@northcx/electron-client-ipc';
 import { FolderOpen, PackageOpen } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

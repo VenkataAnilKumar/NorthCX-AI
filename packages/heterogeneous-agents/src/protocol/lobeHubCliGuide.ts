@@ -35,7 +35,7 @@ import type { AgentTextBlock } from './types';
  * `lh man <command>`, which renders the installed CLI's own command tree and
  * therefore cannot drift from the version actually on this machine; a
  * hand-copied flag list here would. The homogeneous runtime gets the same
- * material as `@lobechat/builtin-skills`'s `lobehub` skill.
+ * material as `@northcx/builtin-skills`'s `lobehub` skill.
  *
  * It forbids installing `lh` but not running a newer one. A global reinstall
  * can swap out the binary a `lh connect` device is running from, yet devices

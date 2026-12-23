@@ -1,7 +1,7 @@
 'use client';
 
-import type { GpuStatus } from '@lobechat/electron-client-ipc';
 import { createStaticStyles, cssVar, cx, Flexbox } from '@lobehub/ui';
+import type { GpuStatus } from '@northcx/electron-client-ipc';
 import { Fragment, memo, useEffect, useState } from 'react';
 
 import { devDockPanelStyles } from '@/features/DevDock/panelStyles';

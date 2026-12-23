@@ -1,10 +1,10 @@
-import { ClaudeCodeIdentifier } from '@lobechat/builtin-tool-claude-code';
-import { CredsApiName, CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
+import { ClaudeCodeIdentifier } from '@northcx/builtin-tool-claude-code';
+import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
 import {
   UserInteractionApiName,
   UserInteractionIdentifier,
-} from '@lobechat/builtin-tool-user-interaction';
+} from '@northcx/builtin-tool-user-interaction';
 
 const COPILOT_IDENTIFIER = 'copilot';
 const CURSOR_IDENTIFIER = 'cursor';

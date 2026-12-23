@@ -1,10 +1,10 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   chainExpertiseDomainDraft,
   EXPERTISE_DOMAIN_DRAFT_JSON_SCHEMA,
   EXPERTISE_DOMAIN_DRAFT_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 import { ExpertiseModel } from '@/database/models/expertise';

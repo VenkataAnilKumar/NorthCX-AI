@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { UserGeneralConfig } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { UserGeneralConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import type { ReplicaSlice } from 'local-replica/zustand';
 import useSWR from 'swr';

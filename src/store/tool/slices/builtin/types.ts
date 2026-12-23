@@ -2,10 +2,10 @@
  * Builtin Tool Types
  *
  * Type definitions for the builtin tool execution framework.
- * Core types are re-exported from @lobechat/types for consistency.
+ * Core types are re-exported from @northcx/types for consistency.
  */
 
-// Re-export core types from @lobechat/types
+// Re-export core types from @northcx/types
 export type {
   AfterCompletionCallback,
   BuiltinToolContext,
@@ -19,7 +19,7 @@ export type {
   TriggerExecuteTaskItem,
   TriggerExecuteTasksParams,
   TriggerSpeakParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Parameters for optimistic tool message update

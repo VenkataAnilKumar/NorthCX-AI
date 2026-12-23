@@ -3,7 +3,7 @@ import type {
   DocumentCommentDetail,
   DocumentCommentSummary,
   DocumentLikeSummary,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

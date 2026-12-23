@@ -1,6 +1,6 @@
-import { type ToolManifestSettings } from '@lobechat/types';
 import { Button, createStaticStyles, Flexbox, Markdown } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
+import { type ToolManifestSettings } from '@northcx/types';
 import * as m from 'motion/react-m';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

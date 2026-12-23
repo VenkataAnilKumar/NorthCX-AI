@@ -1,6 +1,6 @@
-import type { GitHubSkillCandidate } from '@lobechat/types';
 import { ActionIcon, Button, Checkbox, Flexbox, Icon, Input, Tabs, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GitHubSkillCandidate } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDown, ChevronUp, Search } from 'lucide-react';
 import { useState } from 'react';

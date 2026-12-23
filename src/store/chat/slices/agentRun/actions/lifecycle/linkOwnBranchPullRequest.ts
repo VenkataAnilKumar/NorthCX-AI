@@ -1,4 +1,4 @@
-import { getWorkingDirEffectivePath } from '@lobechat/types';
+import { getWorkingDirEffectivePath } from '@northcx/types';
 
 import { gitService } from '@/services/git';
 import { workService } from '@/services/work';

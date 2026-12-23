@@ -2,13 +2,13 @@ import type {
   InboundWebhookDeliveryPage,
   InboundWebhookItem,
   InboundWebhookItemWithSecret,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   GENERIC_WEBHOOK_TOPIC_MODES,
   INBOUND_WEBHOOK_KINDS,
   InboundWebhookChannelDeliverySchema,
   InboundWebhookChannelRouteInputSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

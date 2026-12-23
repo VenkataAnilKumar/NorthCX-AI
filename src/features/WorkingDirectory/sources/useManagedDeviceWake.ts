@@ -1,4 +1,4 @@
-import { isWakeableManagedDevice } from '@lobechat/types';
+import { isWakeableManagedDevice } from '@northcx/types';
 import { useCallback, useEffect, useState } from 'react';
 
 import {

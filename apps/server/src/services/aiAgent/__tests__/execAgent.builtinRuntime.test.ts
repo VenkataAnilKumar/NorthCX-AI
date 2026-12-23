@@ -1,9 +1,9 @@
-import { GeneralChatAgent, GraphAgent } from '@lobechat/agent-runtime';
-import { getAgentRuntimeConfig } from '@lobechat/builtin-agents';
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import { SELF_FEEDBACK_INTENT_IDENTIFIER } from '@lobechat/builtin-tool-self-iteration';
-import { promptAssistantName } from '@lobechat/const';
-import { RequestTrigger } from '@lobechat/types';
+import { GeneralChatAgent, GraphAgent } from '@northcx/agent-runtime';
+import { getAgentRuntimeConfig } from '@northcx/builtin-agents';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import { SELF_FEEDBACK_INTENT_IDENTIFIER } from '@northcx/builtin-tool-self-iteration';
+import { promptAssistantName } from '@northcx/const';
+import { RequestTrigger } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -492,7 +492,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
 
   // Regular agents get no builtin runtime prompt. They do get the user's reply
   // language appended — the same rule the client runtime applies, now shared
-  // through `@lobechat/mecha`.
+  // through `@northcx/mecha`.
   const REPLY_LANGUAGE_ONLY =
     'Preferred reply language: en-US. Use this language unless the user explicitly asks to switch.';
 

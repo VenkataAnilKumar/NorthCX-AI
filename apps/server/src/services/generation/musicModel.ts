@@ -1,5 +1,5 @@
-import { loadModels } from '@lobechat/business-model-bank/model-config';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { loadModels } from '@northcx/business-model-bank/model-config';
+import type { LobeChatDatabase } from '@northcx/database';
 import type { MusicModelParamsSchema, Pricing } from 'model-bank';
 
 import { AiModelModel } from '@/database/models/aiModel';

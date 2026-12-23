@@ -1,8 +1,8 @@
 import {
   isHeterogeneousProviderBindingSupported,
   isServerDefaultHeterogeneousAgentType,
-} from '@lobechat/heterogeneous-agents';
-import type { DeviceExecutionTarget, HeterogeneousAuthMode } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import type { DeviceExecutionTarget, HeterogeneousAuthMode } from '@northcx/types';
 
 /** Deployment relay support does not require user-provider credentials support. */
 export const supportsHeterogeneousApiMode = (agentType: string): boolean =>

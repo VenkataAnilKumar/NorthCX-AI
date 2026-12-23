@@ -1,12 +1,12 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainTopicAutoSummary,
   TOPIC_AUTO_SUMMARY_JSON_SCHEMA,
   TOPIC_AUTO_SUMMARY_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { SystemAgentItem, UserSystemAgentConfig } from '@lobechat/types';
-import { AgentRuntimeErrorType, RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { SystemAgentItem, UserSystemAgentConfig } from '@northcx/types';
+import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { and, desc, eq } from 'drizzle-orm';
 

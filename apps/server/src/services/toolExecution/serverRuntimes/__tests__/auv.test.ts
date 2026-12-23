@@ -1,4 +1,4 @@
-import { AuvApiName, AuvIdentifier } from '@lobechat/builtin-tool-auv';
+import { AuvApiName, AuvIdentifier } from '@northcx/builtin-tool-auv';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type ToolExecutionContext } from '../../types';

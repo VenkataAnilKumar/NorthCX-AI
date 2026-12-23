@@ -1,4 +1,4 @@
-import type { DashboardItemLayout, DashboardVisibility, WidgetLevelFilter } from '@lobechat/types';
+import type { DashboardItemLayout, DashboardVisibility, WidgetLevelFilter } from '@northcx/types';
 import { and, asc, count, eq, inArray, max } from 'drizzle-orm';
 
 import { agents } from '../schemas/agent';

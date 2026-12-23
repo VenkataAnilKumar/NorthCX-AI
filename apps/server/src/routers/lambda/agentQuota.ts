@@ -1,4 +1,4 @@
-import type { QuotaAgentAvailability, QuotaDeviceAccount } from '@lobechat/types';
+import type { QuotaAgentAvailability, QuotaDeviceAccount } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

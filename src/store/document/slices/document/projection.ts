@@ -1,4 +1,4 @@
-import type { DocumentItem } from '@lobechat/database/schemas';
+import type { DocumentItem } from '@northcx/database/schemas';
 
 import { defineReplica } from '@/libs/replica';
 

@@ -1,4 +1,4 @@
-import { type SSOProvider } from '@lobechat/types';
+import { type SSOProvider } from '@northcx/types';
 
 import { type LobeUser } from '@/types/user';
 

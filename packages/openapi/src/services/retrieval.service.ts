@@ -1,4 +1,4 @@
-import { AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskStatus } from '@northcx/types';
 import { HTTPException } from 'hono/http-exception';
 
 import { AsyncTaskModel } from '@/database/models/asyncTask';

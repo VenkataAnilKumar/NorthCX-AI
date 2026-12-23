@@ -1,7 +1,7 @@
 'use client';
 
-import { LOADING_FLAT } from '@lobechat/const';
 import { type MarkdownProps } from '@lobehub/ui';
+import { LOADING_FLAT } from '@northcx/const';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { HtmlPreviewDrawer } from '@/components/HtmlPreview';

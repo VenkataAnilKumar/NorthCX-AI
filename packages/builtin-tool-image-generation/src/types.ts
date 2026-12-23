@@ -1,4 +1,4 @@
-import type { AsyncTaskError, AsyncTaskStatus, Generation } from '@lobechat/types';
+import type { AsyncTaskError, AsyncTaskStatus, Generation } from '@northcx/types';
 import type { ModelParamsSchema, Pricing, RuntimeImageGenParams } from 'model-bank';
 
 export const ImageGenerationIdentifier = 'lobe-image-generation';

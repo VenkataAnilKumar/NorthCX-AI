@@ -280,7 +280,7 @@ export const StructureOutputSchema = z.object({
   /**
    * Structured tracing config (scenario / promptVersion / schemaName /
    * agentId / topicId / inputHint / ...). See `TracingOptions` from
-   * `@lobechat/llm-generation-tracing` for the typed shape.
+   * `@northcx/llm-generation-tracing` for the typed shape.
    *
    * `tracingId` is validated as UUID here because the value is reused as the
    * `llm_generation_tracing.id` primary key (uuid column) and is also accepted
@@ -298,7 +298,7 @@ const DecisionContentSchema = z.union([
   z.record(z.string(), z.unknown()),
 ]);
 
-/** One typed question for a decision model; mirrors `DecisionQuestion` in `@lobechat/model-runtime`. */
+/** One typed question for a decision model; mirrors `DecisionQuestion` in `@northcx/model-runtime`. */
 export const DecisionQuestionSchema = z.discriminatedUnion('type', [
   z.object({
     criteria: z.object({ false: DecisionContentSchema, true: DecisionContentSchema }).optional(),
@@ -366,7 +366,7 @@ export interface StructureOutputParams {
   /**
    * Structured tracing config (scenario / promptVersion / schemaName /
    * agentId / topicId / inputHint / ...). See `TracingOptions` from
-   * `@lobechat/llm-generation-tracing` for the typed shape.
+   * `@northcx/llm-generation-tracing` for the typed shape.
    */
   tracing?: Record<string, unknown>;
 }

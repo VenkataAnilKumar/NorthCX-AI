@@ -5,9 +5,9 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
-import { type LobeChatDatabase } from '@lobechat/database';
-import { parseDataUri } from '@lobechat/model-runtime';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { type LobeChatDatabase } from '@northcx/database';
+import { parseDataUri } from '@northcx/model-runtime';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import debug from 'debug';
 import { nanoid } from 'nanoid';
 import sharp from 'sharp';

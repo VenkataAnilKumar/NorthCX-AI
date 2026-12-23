@@ -3,8 +3,8 @@ import type {
   LinearSyncJobErrorCode,
   LinearSyncJobView,
   LinearSyncResult,
-} from '@lobechat/types';
-import { isLinearNoProject } from '@lobechat/types';
+} from '@northcx/types';
+import { isLinearNoProject } from '@northcx/types';
 import { TRPCClientError } from '@trpc/client';
 import type { TFunction } from 'i18next';
 

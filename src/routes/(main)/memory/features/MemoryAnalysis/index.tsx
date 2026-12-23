@@ -1,7 +1,7 @@
 'use client';
 
-import { AsyncTaskStatus } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { AsyncTaskStatus } from '@northcx/types';
 import { memo, useMemo } from 'react';
 
 import AnalysisAction from './Action';

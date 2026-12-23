@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 
 export const DEFAULT_CALLER_TOOL_TIMEOUT_MS = 30 * 60 * 1000;
 

@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 import { AcpSessionAdapter, type AcpSessionPayload } from '../../core/acp/adapter';
 import type { HeterogeneousAgentEvent, UsageData } from '../../types';

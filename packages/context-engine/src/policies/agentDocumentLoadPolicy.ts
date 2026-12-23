@@ -3,7 +3,7 @@
 // another package's source over a relative path blocks package extraction.
 // The database copy stays in place for now; folding it back is tracked separately.
 
-import { DocumentLoadRule, testLoadRuleRegexp } from '@lobechat/agent-templates';
+import { DocumentLoadRule, testLoadRuleRegexp } from '@northcx/agent-templates';
 
 export type AgentDocumentLoadRule = 'always' | 'by-keywords' | 'by-regexp' | 'by-time-range';
 

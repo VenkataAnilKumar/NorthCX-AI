@@ -1,8 +1,8 @@
 import type {
   AssistantGroupSegment,
   AssistantGroupSemanticBlock,
-} from '@lobechat/conversation-flow';
-import { partitionAssistantGroupBlocks } from '@lobechat/conversation-flow';
+} from '@northcx/conversation-flow';
+import { partitionAssistantGroupBlocks } from '@northcx/conversation-flow';
 
 import { LOADING_FLAT } from '@/const/message';
 import type {

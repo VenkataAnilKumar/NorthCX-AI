@@ -1,11 +1,11 @@
-import { escapeXmlAttr } from '@lobechat/prompts';
+import { escapeXmlAttr } from '@northcx/prompts';
 import type {
   ContextReplayInput,
   ContextReplaySegment,
   ContextReplaySnapshot,
   OpenAIChatMessage,
-} from '@lobechat/types';
-import { stableJsonDigest } from '@lobechat/utils';
+} from '@northcx/types';
+import { stableJsonDigest } from '@northcx/utils';
 import { escapeRegExp } from 'es-toolkit';
 
 import { SYSTEM_CONTEXT_END, SYSTEM_CONTEXT_START } from '../../../base/constants';

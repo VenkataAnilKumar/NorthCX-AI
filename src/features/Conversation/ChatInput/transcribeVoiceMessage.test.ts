@@ -1,4 +1,4 @@
-import { DEFAULT_ASR_MODEL, DEFAULT_ASR_PROVIDER } from '@lobechat/business-const';
+import { DEFAULT_ASR_MODEL, DEFAULT_ASR_PROVIDER } from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { asrService } from '@/services/asr';

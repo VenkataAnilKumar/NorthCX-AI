@@ -1,6 +1,6 @@
-import type { PipelineContextMetadata } from '@lobechat/context-engine';
-import { MessagesEngine } from '@lobechat/context-engine';
-import type { OpenAIChatMessage } from '@lobechat/types';
+import type { PipelineContextMetadata } from '@northcx/context-engine';
+import { MessagesEngine } from '@northcx/context-engine';
+import type { OpenAIChatMessage } from '@northcx/types';
 
 import { buildMessagesEngineParams } from './buildMessagesEngineParams';
 import type { ContextSnapshot } from './types';

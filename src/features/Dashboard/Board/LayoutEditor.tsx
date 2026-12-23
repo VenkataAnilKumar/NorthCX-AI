@@ -17,8 +17,8 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { DashboardItemLayout } from '@lobechat/types';
 import { ActionIcon, Button, cx, Flexbox, Icon, Text, toast } from '@lobehub/ui';
+import type { DashboardItemLayout } from '@northcx/types';
 import { GripVerticalIcon, MoveDiagonal2Icon, PencilIcon } from 'lucide-react';
 import {
   type KeyboardEvent as ReactKeyboardEvent,

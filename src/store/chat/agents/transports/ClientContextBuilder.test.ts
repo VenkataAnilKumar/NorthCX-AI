@@ -1,5 +1,5 @@
-import { AgentRuntime } from '@lobechat/agent-runtime';
-import type { ToolsEngine } from '@lobechat/context-engine';
+import { AgentRuntime } from '@northcx/agent-runtime';
+import type { ToolsEngine } from '@northcx/context-engine';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_AGENT_CHAT_CONFIG, DEFAULT_AGENT_CONFIG } from '@/const/settings';

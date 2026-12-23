@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { CacheRevalidate, CacheTag } from '@lobechat/types';
 import { MarketSDK } from '@lobehub/market-sdk';
+import { CacheRevalidate, CacheTag } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { generateTrustedClientToken, getTrustedClientTokenForSession } from '@/libs/trusted-client';

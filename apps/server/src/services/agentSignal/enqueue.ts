@@ -3,7 +3,7 @@ import {
   type AgentSignalSourceType,
   createSourceEvent,
   getSourceEventScopeKey,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 import debug from 'debug';
 
 import { getServerDB } from '@/database/server';

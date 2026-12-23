@@ -3,14 +3,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import type * as fileLoadersModule from '@lobechat/file-loaders';
+import type * as fileLoadersModule from '@northcx/file-loaders';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { readLocalFile } from '../read';
 
 const { sniffBinaryFile } = vi.hoisted(() => ({ sniffBinaryFile: vi.fn() }));
 
-vi.mock('@lobechat/file-loaders', async (importOriginal) => ({
+vi.mock('@northcx/file-loaders', async (importOriginal) => ({
   ...(await importOriginal<typeof fileLoadersModule>()),
   sniffBinaryFile,
 }));

@@ -1,4 +1,4 @@
-import { isPlainRecord } from '@lobechat/utils/object';
+import { isPlainRecord } from '@northcx/utils/object';
 import { and, asc, eq, inArray, not } from 'drizzle-orm';
 
 import { messages } from '../../schemas';

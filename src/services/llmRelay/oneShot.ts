@@ -2,12 +2,12 @@ import type {
   AgentStreamEvent,
   LlmCancelData,
   LlmExecuteData,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import {
   buildLlmRelayChannelId,
   LLM_RELAY_CHANNEL_HEADER,
   LLM_RELAY_CLIENT_ID_HEADER,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import debug from 'debug';
 
 import { getLlmRelayClientId } from './clientId';

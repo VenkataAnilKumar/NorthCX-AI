@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { CanvasRuntimeManifest } from '@lobechat/canvas/runtime';
+import type { CanvasRuntimeManifest } from '@northcx/canvas/runtime';
 import { build, createServer } from 'vite';
 import { expect, it } from 'vitest';
 

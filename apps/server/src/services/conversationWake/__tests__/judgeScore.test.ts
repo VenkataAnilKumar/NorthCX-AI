@@ -1,4 +1,4 @@
-import type { SignalDecisionVerdict } from '@lobechat/types';
+import type { SignalDecisionVerdict } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { pickWakeJudgeScore } from '../judgeScore';

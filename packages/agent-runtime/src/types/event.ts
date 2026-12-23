@@ -1,4 +1,4 @@
-import type { ChatToolPayload, ModelUsage } from '@lobechat/types';
+import type { ChatToolPayload, ModelUsage } from '@northcx/types';
 
 import type { CompressionCacheSignal, CompressionStrategy } from './instruction';
 import type { AgentState, ToolsCalling } from './state';

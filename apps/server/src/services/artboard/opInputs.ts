@@ -5,7 +5,7 @@ import {
   isArtboardHtmlPath,
   isArtboardImagePath,
   normalizeArtboardFilePath,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { ArtboardBoardRow } from '@/database/models/artboard';
 

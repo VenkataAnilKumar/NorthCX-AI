@@ -1,4 +1,4 @@
-import { AgentPluginEntrySchema } from '@lobechat/types';
+import { AgentPluginEntrySchema } from '@northcx/types';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';

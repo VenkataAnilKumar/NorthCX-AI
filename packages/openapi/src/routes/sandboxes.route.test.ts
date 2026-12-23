@@ -35,7 +35,7 @@ vi.mock('@/server/services/sandbox/factory', () => ({
 
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { apiKeys, environmentInstances, environments, users } = await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { MarketService } = await import('@/server/services/market');
 const { errorInitFromException, renderApiError } = await import('../common/errors');

@@ -2,8 +2,8 @@
  * Translation between bot-provider / messenger-link rows and the message
  * gateway: connect payloads out, connection status in.
  */
-import { resolveLarkWebhookToken } from '@lobechat/chat-adapter-feishu';
-import { resolveWechatWebhookToken } from '@lobechat/chat-adapter-wechat';
+import { resolveLarkWebhookToken } from '@northcx/chat-adapter-feishu';
+import { resolveWechatWebhookToken } from '@northcx/chat-adapter-wechat';
 
 import type { DecryptedMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { gatewayEnv } from '@/envs/gateway';

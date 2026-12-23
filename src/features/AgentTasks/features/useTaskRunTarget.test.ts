@@ -34,7 +34,7 @@ const mocks = vi.hoisted(() => ({
   electron: { currentDeviceId: undefined as string | undefined, isDesktop: false },
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

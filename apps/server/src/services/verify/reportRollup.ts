@@ -1,5 +1,5 @@
-import { isCheckWaivedByDispute } from '@lobechat/const/verify';
-import type { VerifyVerdict } from '@lobechat/types';
+import { isCheckWaivedByDispute } from '@northcx/const/verify';
+import type { VerifyVerdict } from '@northcx/types';
 
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
 

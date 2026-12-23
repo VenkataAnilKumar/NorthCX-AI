@@ -5,8 +5,8 @@
  * Provides unified error handling and abstraction over SDK
  * Uses modular services for authentication, connection, and caching
  */
-import { assertSsrfSafeUrl, ssrfSafeAgent, ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
-import { type ComfyUIKeyVault } from '@lobechat/types';
+import { assertSsrfSafeUrl, ssrfSafeAgent, ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
+import { type ComfyUIKeyVault } from '@northcx/types';
 import {
   type BasicCredentials,
   type BearerTokenCredentials,

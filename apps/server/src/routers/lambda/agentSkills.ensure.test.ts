@@ -68,8 +68,8 @@ vi.mock('@/server/services/skill', async () => ({
   },
   SkillResourceService: class {},
 }));
-vi.mock('@lobechat/builtin-skills/manifests', () => ({ builtinSkillManifests: [] }));
-vi.mock('@lobechat/builtin-tools/identifiers', () => ({
+vi.mock('@northcx/builtin-skills/manifests', () => ({ builtinSkillManifests: [] }));
+vi.mock('@northcx/builtin-tools/identifiers', () => ({
   builtinToolIdentifiers: ['builtin-tool'],
 }));
 

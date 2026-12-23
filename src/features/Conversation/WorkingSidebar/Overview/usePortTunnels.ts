@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListeningPort } from '@lobechat/types';
 import { copyToClipboard, toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListeningPort } from '@northcx/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

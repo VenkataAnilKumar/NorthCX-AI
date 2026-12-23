@@ -1,6 +1,6 @@
-import { getGoalCommand, isGoalCommandFailed } from '@lobechat/shared-tool-ui/goal-command';
 import { Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { getGoalCommand, isGoalCommandFailed } from '@northcx/shared-tool-ui/goal-command';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronRight } from 'lucide-react';

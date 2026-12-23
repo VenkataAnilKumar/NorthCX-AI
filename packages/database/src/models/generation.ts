@@ -8,8 +8,8 @@ import type {
   MusicGenerationAsset,
   VideoGenerationAsset,
   VideoGenerationTaskMetadata,
-} from '@lobechat/types';
-import { FileSource } from '@lobechat/types';
+} from '@northcx/types';
+import { FileSource } from '@northcx/types';
 import debug from 'debug';
 import { and, count, desc, eq, exists, inArray, sql } from 'drizzle-orm';
 import pMap from 'p-map';

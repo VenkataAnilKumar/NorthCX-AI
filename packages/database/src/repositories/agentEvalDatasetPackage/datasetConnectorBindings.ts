@@ -1,8 +1,8 @@
 import type {
   AgentEvalDatasetConnectorRequirement,
   AgentEvalDatasetPackageBindings,
-} from '@lobechat/types';
-import { parseEnvironmentConnectionId } from '@lobechat/types';
+} from '@northcx/types';
+import { parseEnvironmentConnectionId } from '@northcx/types';
 import { and, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 
 import {

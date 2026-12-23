@@ -1,4 +1,4 @@
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 import { chunk } from 'es-toolkit/compat';
 
 import { serverDBEnv } from '@/config/db';

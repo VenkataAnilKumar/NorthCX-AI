@@ -1,10 +1,10 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   ChatErrorDispatchContext,
   DeviceUnavailableErrorData,
   ErrorType,
-} from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+} from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';

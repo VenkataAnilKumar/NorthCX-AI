@@ -1,4 +1,4 @@
-import type { UploadFileItem } from '@lobechat/types';
+import type { UploadFileItem } from '@northcx/types';
 
 type RemoveFile = (id: string) => Promise<void>;
 

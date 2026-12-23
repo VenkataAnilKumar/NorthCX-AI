@@ -1,7 +1,7 @@
 'use client';
 
-import type { GitWorkingTreePatch } from '@lobechat/electron-client-ipc';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GitWorkingTreePatch } from '@northcx/electron-client-ipc';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRightIcon } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';

@@ -1,6 +1,6 @@
-import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import type { WorkspaceUserPreference } from '@lobechat/types';
-import { HETERO_PERMISSION_MODES } from '@lobechat/types';
+import { hasApiKeyScope, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import type { WorkspaceUserPreference } from '@northcx/types';
+import { HETERO_PERMISSION_MODES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,10 +1,10 @@
-import { AGENT_ARTIFACT_SOURCE_TYPES } from '@lobechat/const';
-import type { DocumentAccessScope, FileAccessScope } from '@lobechat/types';
+import { AGENT_ARTIFACT_SOURCE_TYPES } from '@northcx/const';
+import type { DocumentAccessScope, FileAccessScope } from '@northcx/types';
 import {
   ordinaryDocumentAccessScope,
   ordinaryFileAccessScope,
   stripAgentShareDocumentProvenance,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   asc,
@@ -446,7 +446,7 @@ export class DocumentModel {
    * Whether a parsed document that prompts preview instead of inline exists for the given files or
    * for any file attached to a message in `topicId`: longer than `minChars`, or cut at parse time
    * (`metadata.originalCharCount` above the stored length). Mirrors `isOversizedFileContent` in
-   * `@lobechat/prompts`, so the run gets a tool that can read those previews in windows.
+   * `@northcx/prompts`, so the run gets a tool that can read those previews in windows.
    */
   hasFileDocumentsOverChars = async ({
     fileIds = [],

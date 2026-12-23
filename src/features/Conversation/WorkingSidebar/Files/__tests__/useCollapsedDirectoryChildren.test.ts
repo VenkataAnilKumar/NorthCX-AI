@@ -1,4 +1,4 @@
-import type { ProjectFileIndexEntry } from '@lobechat/electron-client-ipc';
+import type { ProjectFileIndexEntry } from '@northcx/electron-client-ipc';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

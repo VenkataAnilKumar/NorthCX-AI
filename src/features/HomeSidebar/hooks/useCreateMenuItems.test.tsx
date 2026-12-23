@@ -25,7 +25,7 @@ const agentModalMock = vi.hoisted(() => ({
     | undefined,
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   isDesktop: true,
 }));
 

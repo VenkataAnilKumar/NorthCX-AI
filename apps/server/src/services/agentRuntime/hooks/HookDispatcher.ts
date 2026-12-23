@@ -1,11 +1,11 @@
-import type { ToolRunResult } from '@lobechat/agent-runtime';
-import type { SerializedAgentHook } from '@lobechat/types';
+import type { ToolRunResult } from '@northcx/agent-runtime';
+import type { SerializedAgentHook } from '@northcx/types';
 import {
   agentHookMatcherSchema,
   agentHookTypeSchema,
   resolveToolCallHookErrorPolicy,
   serializedAgentHookSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { isQueueAgentRuntimeEnabled } from '@/server/services/queue/impls';

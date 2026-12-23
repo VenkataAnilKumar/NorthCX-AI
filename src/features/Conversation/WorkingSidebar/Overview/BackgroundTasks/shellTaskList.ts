@@ -1,11 +1,11 @@
-import { CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   observeCommandOutput,
   settleShellBackgroundTask,
   type ShellBackgroundTask,
   type ShellCommandObservation,
-} from '@lobechat/tool-runtime';
+} from '@northcx/tool-runtime';
 
 const SHELL_TOOL_IDENTIFIERS = new Set([CloudSandboxIdentifier, LocalSystemIdentifier]);
 const SHELL_STATUSES = new Set(['completed', 'failed', 'interrupted', 'running', 'stopped']);

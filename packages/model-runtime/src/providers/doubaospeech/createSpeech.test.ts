@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import type { Pricing } from 'model-bank';
 import { DOUBAO_SPEECH_DEFAULT_VOICE_ID } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

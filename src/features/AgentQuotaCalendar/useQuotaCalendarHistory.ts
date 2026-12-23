@@ -1,4 +1,4 @@
-import type { QuotaLimitReading } from '@lobechat/heterogeneous-agents/quota';
+import type { QuotaLimitReading } from '@northcx/heterogeneous-agents/quota';
 import { useMemo } from 'react';
 
 import { cacheScope } from '@/libs/replica';

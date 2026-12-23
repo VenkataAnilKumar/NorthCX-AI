@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { generateKeyPairSync } from 'node:crypto';
 
-import { DEVICE_EXEC_JWT_PURPOSE } from '@lobechat/types';
+import { DEVICE_EXEC_JWT_PURPOSE } from '@northcx/types';
 import { decodeJwt } from 'jose';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 

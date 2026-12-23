@@ -1,4 +1,4 @@
-import { isOAuthApiScope } from '@lobechat/const';
+import { isOAuthApiScope } from '@northcx/const';
 
 import { scopeDescriptionKey } from './scopeDescription';
 

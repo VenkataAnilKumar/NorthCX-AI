@@ -1,5 +1,5 @@
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { groupSupervisorToolIds } from '@lobechat/builtin-tools';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { groupSupervisorToolIds } from '@northcx/builtin-tools';
 import { describe, expect, it } from 'vitest';
 
 import { filterAllowedBuiltinTools } from './deviceTools';

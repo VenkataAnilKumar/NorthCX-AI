@@ -1,4 +1,4 @@
-import { GroupManagementManifest } from '@lobechat/builtin-tool-group-management';
+import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { describe, expect, it } from 'vitest';
 
 import { createServerAgentToolsEngine } from '../index';

@@ -1,4 +1,4 @@
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

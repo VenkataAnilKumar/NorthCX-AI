@@ -1,9 +1,9 @@
-import type { ToolRunResult } from '@lobechat/agent-runtime';
+import type { ToolRunResult } from '@northcx/agent-runtime';
 import {
   observeCommandOutput,
   settleShellBackgroundTask,
   type ShellBackgroundTask,
-} from '@lobechat/tool-runtime';
+} from '@northcx/tool-runtime';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';

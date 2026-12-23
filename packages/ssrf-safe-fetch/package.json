@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/ssrf-safe-fetch",
+  "name": "@northcx/ssrf-safe-fetch",
   "version": "1.0.0",
   "private": true,
   "description": "SSRF-safe fetch implementation with browser/node conditional exports",

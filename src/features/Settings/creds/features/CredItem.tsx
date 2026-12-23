@@ -1,7 +1,7 @@
 'use client';
 
-import type { UserCredSummary } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { UserCredSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FC, memo, type ReactNode } from 'react';
 

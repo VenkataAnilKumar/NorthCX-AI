@@ -1,4 +1,4 @@
-import { PUSH_APPS } from '@lobechat/types';
+import { PUSH_APPS } from '@northcx/types';
 import { z } from 'zod';
 
 import {

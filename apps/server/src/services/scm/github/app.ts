@@ -3,7 +3,7 @@ import type {
   ScmInstallationRepository,
   ScmInstallationSnapshot,
   ScmRepositoryListItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import { App, Octokit } from 'octokit';
 

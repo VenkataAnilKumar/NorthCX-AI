@@ -1,4 +1,4 @@
-import { LOADING_FLAT } from '@lobechat/const';
+import { LOADING_FLAT } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { collectUnansweredUserTurns, formatUnansweredUserTurns } from './unansweredUserTurns';

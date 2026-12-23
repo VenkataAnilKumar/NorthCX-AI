@@ -1,4 +1,4 @@
-import type { ExecAgentResult } from '@lobechat/types';
+import type { ExecAgentResult } from '@northcx/types';
 
 /**
  * Client-facing shape of an `execAgent` result.

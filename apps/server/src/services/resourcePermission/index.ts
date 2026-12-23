@@ -1,5 +1,5 @@
-import { isCollaborativeBuiltinAgentRow } from '@lobechat/builtin-agents';
-import type { PERMISSION_ACTIONS } from '@lobechat/const/rbac';
+import { isCollaborativeBuiltinAgentRow } from '@northcx/builtin-agents';
+import type { PERMISSION_ACTIONS } from '@northcx/const/rbac';
 import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 

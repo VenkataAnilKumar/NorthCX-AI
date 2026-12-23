@@ -1,4 +1,4 @@
-import { HETERO_CALLER_SCOPES } from '@lobechat/const/apiKeyScope';
+import { HETERO_CALLER_SCOPES } from '@northcx/const/apiKeyScope';
 import { TRPCError } from '@trpc/server';
 
 import type { HeteroOperationJwtClaims } from '../../utils/internalJwt';

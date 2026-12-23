@@ -1,5 +1,3 @@
-import { isDesktop } from '@lobechat/const';
-import type { OpenInAppId } from '@lobechat/electron-client-ipc';
 import {
   createStaticStyles,
   cssVar,
@@ -8,6 +6,8 @@ import {
   Icon,
   Tooltip,
 } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { OpenInAppId } from '@northcx/electron-client-ipc';
 import { ChevronDownIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

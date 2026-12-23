@@ -1,8 +1,8 @@
-import { getWorkingDirEffectivePath } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
 import { ActionIcon, DropdownMenu, Flexbox, Skeleton } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { getWorkingDirEffectivePath } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import {
   BoxesIcon,

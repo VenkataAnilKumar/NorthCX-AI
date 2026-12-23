@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { TASK_LIST_FILTER_NONE } from '@lobechat/types';
+import { TASK_LIST_FILTER_NONE } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';

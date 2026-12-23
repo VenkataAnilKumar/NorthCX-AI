@@ -1,4 +1,4 @@
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { SkillRefineInput } from '../../tools/shared';
@@ -30,7 +30,7 @@ const { spanEnd, spanSetAttribute, spanSetStatus, startActiveSpan } = vi.hoisted
   return { spanEnd, spanSetAttribute, spanSetStatus, startActiveSpan };
 });
 
-vi.mock('@lobechat/observability-otel/modules/agent-signal', () => ({
+vi.mock('@northcx/observability-otel/modules/agent-signal', () => ({
   tracer: { startActiveSpan },
 }));
 

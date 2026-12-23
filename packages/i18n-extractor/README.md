@@ -1,4 +1,4 @@
-# @lobechat/i18n-extractor
+# @northcx/i18n-extractor
 
 Static extraction of the translation keys a TypeScript program can reach. Starting from entry files, it follows runtime imports, finds calls to namespace-branded translators with the type checker, derives the key patterns each call can produce, and projects only the matching keys out of your catalogs.
 
@@ -9,7 +9,7 @@ It fails instead of guessing: opaque keys, erased translator types, unresolved l
 A translator is any function whose type carries the phantom `__i18nNamespace` property. The property never exists at runtime; it only lets the checker see the namespace through aliases, callbacks, destructuring and package boundaries.
 
 ```ts
-import type { NamespacedTranslate } from '@lobechat/i18n-extractor/marker';
+import type { NamespacedTranslate } from '@northcx/i18n-extractor/marker';
 
 export interface Translator<N extends string> {
   find: NamespacedTranslate<N, string | undefined>;
@@ -26,7 +26,7 @@ export interface Translator<N extends string> {
 i18next already brands its `TFunction` with `$TFunctionBrand` once `CustomTypeOptions.resources` is declared. The analysis program includes every declaration file of the tsconfig; list one it does not include in `declarations`, or the brand loses its namespace and extraction fails with `unknown translation namespace`. Pass `i18nextPreset` as the extract options:
 
 ```ts
-import { extractI18n, i18nextPreset } from '@lobechat/i18n-extractor';
+import { extractI18n, i18nextPreset } from '@northcx/i18n-extractor';
 
 await extractI18n({ ...config, extract: i18nextPreset });
 ```
@@ -54,7 +54,7 @@ Calls whose result type includes `undefined` (such as `find`) are optional: thei
 ## Orchestrator
 
 ```ts
-import { extractI18n, isUseClientBoundary } from '@lobechat/i18n-extractor';
+import { extractI18n, isUseClientBoundary } from '@northcx/i18n-extractor';
 
 const { resources, report } = await extractI18n({
   root: '/repo',
@@ -104,7 +104,7 @@ node --import tsx packages/i18n-extractor/src/bin.ts --config i18n.config.ts
 Dependents also get an `i18n-extract` bin. The config module default-exports the `extractI18n` options plus output settings, or a function returning them:
 
 ```ts
-import { defineConfig } from '@lobechat/i18n-extractor';
+import { defineConfig } from '@northcx/i18n-extractor';
 
 export default defineConfig({
   entries: ['src/server.ts'],

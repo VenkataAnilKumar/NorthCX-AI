@@ -3,7 +3,7 @@ import type {
   ScmInstallationRepository,
   ScmInstallationSnapshot,
   ScmProvider,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, isNull, ne } from 'drizzle-orm';
 
 import type { ScmInstallationItem } from '../../schemas';

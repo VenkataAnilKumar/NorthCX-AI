@@ -1,4 +1,4 @@
-import type { KnowledgeBaseItem } from '@lobechat/types';
+import type { KnowledgeBaseItem } from '@northcx/types';
 import { and, count, desc, eq, inArray, ne, or, sum } from 'drizzle-orm';
 
 import type { NewDocument, NewFile, NewKnowledgeBase } from '../schemas';

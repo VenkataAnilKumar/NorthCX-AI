@@ -1,4 +1,4 @@
-import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@lobechat/const';
+import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@northcx/const';
 
 /** Query key `ThreadHydration` reads to reopen a thread in the side panel. */
 export const PORTAL_THREAD_QUERY_KEY = 'portalThread';

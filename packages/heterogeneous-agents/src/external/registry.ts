@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
-import type { ExternalAgentRegistration } from '@lobechat/types';
-import { ExternalAgentRegistrationSchema } from '@lobechat/types';
+import type { ExternalAgentRegistration } from '@northcx/types';
+import { ExternalAgentRegistrationSchema } from '@northcx/types';
 
 /**
  * The device-side registry of external agents a person connected themselves: one JSON file per

@@ -3,8 +3,8 @@ import type {
   HeteroSessionImportResult,
   HeteroSessionImportStatus,
   UpdateTopicMetadataInput,
-} from '@lobechat/types';
-import { isRetiredTopicStatus } from '@lobechat/types';
+} from '@northcx/types';
+import { isRetiredTopicStatus } from '@northcx/types';
 
 import { INBOX_SESSION_ID } from '@/const/session';
 import { TopicTrigger } from '@/const/topic';

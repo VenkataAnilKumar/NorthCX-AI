@@ -1,4 +1,4 @@
-import type { GitWorkingTreeFiles, ProjectFileIndexResult } from '@lobechat/electron-client-ipc';
+import type { GitWorkingTreeFiles, ProjectFileIndexResult } from '@northcx/electron-client-ipc';
 
 import { createReplicaSlice, recordLens } from '@/libs/replica';
 import { gitService } from '@/services/git';

@@ -1,7 +1,7 @@
-import type { SandboxMode } from '@lobechat/builtin-tool-cloud-sandbox';
-import { CredsIdentifier, type ICredsService } from '@lobechat/builtin-tool-creds';
-import { CredsExecutionRuntime } from '@lobechat/builtin-tool-creds/executionRuntime';
-import { isDeviceUnlockCredKey } from '@lobechat/const/deviceUnlock';
+import type { SandboxMode } from '@northcx/builtin-tool-cloud-sandbox';
+import { CredsIdentifier, type ICredsService } from '@northcx/builtin-tool-creds';
+import { CredsExecutionRuntime } from '@northcx/builtin-tool-creds/executionRuntime';
+import { isDeviceUnlockCredKey } from '@northcx/const/deviceUnlock';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

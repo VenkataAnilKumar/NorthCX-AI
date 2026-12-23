@@ -1,5 +1,5 @@
-import { HotkeyEnum } from '@lobechat/const/hotkeys';
 import { type DropdownItem, Hotkey, Icon } from '@lobehub/ui';
+import { HotkeyEnum } from '@northcx/const/hotkeys';
 import { StarIcon, StarOffIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

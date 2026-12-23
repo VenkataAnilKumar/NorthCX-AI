@@ -1,4 +1,4 @@
-import type { ModelReasoning } from '@lobechat/types';
+import type { ModelReasoning } from '@northcx/types';
 
 import { hasRenderableReasoning } from '../components/Reasoning';
 

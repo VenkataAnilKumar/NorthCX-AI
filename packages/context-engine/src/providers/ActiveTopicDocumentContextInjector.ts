@@ -1,5 +1,5 @@
-import { escapeXmlAttr, formatPageContentContext } from '@lobechat/prompts';
-import type { RuntimeActiveTopicDocumentContext } from '@lobechat/types';
+import { escapeXmlAttr, formatPageContentContext } from '@northcx/prompts';
+import type { RuntimeActiveTopicDocumentContext } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseLastUserContentProvider } from '../base/BaseLastUserContentProvider';

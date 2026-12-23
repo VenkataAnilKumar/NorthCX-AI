@@ -1,4 +1,4 @@
-import type { ExecAgentResult } from '@lobechat/types';
+import type { ExecAgentResult } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { toClientExecAgentResult } from './groupMemberContinuationResult';

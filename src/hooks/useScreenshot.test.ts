@@ -12,7 +12,7 @@ const { snapdom, toBlob, toRaw } = vi.hoisted(() => {
 
 vi.mock('@zumer/snapdom', () => ({ snapdom }));
 
-vi.mock('@lobechat/business-const', () => ({
+vi.mock('@northcx/business-const', () => ({
   BRANDING_NAME: 'LobeHub',
 }));
 

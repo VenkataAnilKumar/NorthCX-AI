@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import type {
   CopyLocalFileItem,
   CreateLocalEntryResult,
@@ -11,8 +11,8 @@ import type {
   ProjectFileSearchResult,
   RenameLocalFileResult,
   TrashLocalFilesResult,
-} from '@lobechat/electron-client-ipc';
-import type { DeviceLocalFilePreview } from '@lobechat/types';
+} from '@northcx/electron-client-ipc';
+import type { DeviceLocalFilePreview } from '@northcx/types';
 import { isAbsolute, relative, resolve } from 'pathe';
 
 import { mutate } from '@/libs/swr';

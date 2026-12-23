@@ -1,13 +1,13 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   ChatAudioItem,
   ChatFileItem,
   ChatImageItem,
   ChatVideoItem,
   FileAccessScope,
-} from '@lobechat/types';
-import { ordinaryFileAccessScope } from '@lobechat/types';
-import { readAudioDurationMs } from '@lobechat/utils/audio';
+} from '@northcx/types';
+import { ordinaryFileAccessScope } from '@northcx/types';
+import { readAudioDurationMs } from '@northcx/utils/audio';
 import debug from 'debug';
 
 import { FileModel } from '@/database/models/file';

@@ -1,6 +1,6 @@
 'use client';
 
-import { type MainBroadcastParams, useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import { type MainBroadcastParams, useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { memo, useCallback, useEffect } from 'react';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';

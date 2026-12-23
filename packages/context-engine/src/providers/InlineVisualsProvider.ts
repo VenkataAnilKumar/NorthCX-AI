@@ -1,4 +1,4 @@
-import { inlineVisualsPrompt } from '@lobechat/prompts';
+import { inlineVisualsPrompt } from '@northcx/prompts';
 import debug from 'debug';
 
 import { BaseSystemRoleProvider } from '../base/BaseSystemRoleProvider';

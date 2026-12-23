@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-skill-store",
+  "name": "@northcx/builtin-tool-skill-store",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -10,10 +10,10 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*"
+    "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

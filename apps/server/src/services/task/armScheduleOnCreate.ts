@@ -1,4 +1,4 @@
-import type { TaskContext, TaskStatus } from '@lobechat/types';
+import type { TaskContext, TaskStatus } from '@northcx/types';
 
 /**
  * Arms a task created directly in schedule mode, matching what starting a

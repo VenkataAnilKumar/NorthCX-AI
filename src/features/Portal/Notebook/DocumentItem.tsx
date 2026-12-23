@@ -1,6 +1,6 @@
-import { type NotebookDocument } from '@lobechat/types';
 import { ActionIcon, confirmModal, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type NotebookDocument } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FileTextIcon, Trash2Icon } from 'lucide-react';
 import { type MouseEvent } from 'react';

@@ -1,9 +1,9 @@
 'use client';
 
-import { FilePathDisplay } from '@lobechat/shared-tool-ui/components';
-import { inspectorTextStyles, shinyTextStyles } from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cssVar, cx, Icon } from '@lobehub/ui';
+import { FilePathDisplay } from '@northcx/shared-tool-ui/components';
+import { inspectorTextStyles, shinyTextStyles } from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { Check, X } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

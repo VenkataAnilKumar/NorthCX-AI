@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BuiltinToolsExecutor } from '../builtin';
@@ -42,7 +42,7 @@ vi.mock('@/server/services/market', () => ({
 // registry: both mocked identifiers are "builtin", neither is share-allowed —
 // except `lobe-user-memory`, granted so the memory-permission dispatch tests
 // below can exercise the per-API data-tool rules.
-vi.mock('@lobechat/builtin-tools', () => ({
+vi.mock('@northcx/builtin-tools', () => ({
   AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS: new Set(['lobe-user-memory']),
   AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS: new Set<string>(),
   isBuiltinToolIdentifier: (id: string) =>

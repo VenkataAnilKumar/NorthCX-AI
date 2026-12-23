@@ -1,7 +1,7 @@
-import { type AgentState, normalizeAgentState } from '@lobechat/agent-runtime';
-import { LobeActivatorManifest } from '@lobechat/builtin-tool-activator';
-import { CredsIdentifier, CredsManifest } from '@lobechat/builtin-tool-creds';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
+import { type AgentState, normalizeAgentState } from '@northcx/agent-runtime';
+import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { CredsIdentifier, CredsManifest } from '@northcx/builtin-tool-creds';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { describe, expect, it } from 'vitest';
 
 import { resolveServerCallLlmTooling } from '../serverCallLlmTooling';

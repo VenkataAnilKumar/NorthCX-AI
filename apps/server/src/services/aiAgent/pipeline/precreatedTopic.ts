@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ExecGroupAgentParams } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ExecGroupAgentParams } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { TopicRepository } from '@/database/repositories/topic';

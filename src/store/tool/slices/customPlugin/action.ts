@@ -1,4 +1,4 @@
-import { DESKTOP_STDIO_EXECUTION_KEY } from '@lobechat/const';
+import { DESKTOP_STDIO_EXECUTION_KEY } from '@northcx/const';
 
 import { type StoreSetter } from '@/store/types';
 

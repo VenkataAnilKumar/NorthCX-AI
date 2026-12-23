@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { agentShareDocumentAccessScope, agentShareWorkAccessScope } from '@lobechat/types';
+import { agentShareDocumentAccessScope, agentShareWorkAccessScope } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

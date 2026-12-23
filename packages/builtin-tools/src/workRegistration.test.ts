@@ -1,4 +1,4 @@
-import type { LobeBuiltinTool, WorkRegistrationIntent } from '@lobechat/types';
+import type { LobeBuiltinTool, WorkRegistrationIntent } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

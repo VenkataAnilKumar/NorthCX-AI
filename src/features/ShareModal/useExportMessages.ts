@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import useSWR from 'swr';
 
 import { messageService } from '@/services/message';

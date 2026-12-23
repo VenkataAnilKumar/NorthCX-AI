@@ -1,5 +1,5 @@
-import type { GoalGraphSnapshot } from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
+import type { GoalGraphSnapshot } from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
 import { useMemo, useState } from 'react';
 
 import { isContainerKind } from '../../Experiments/model';

@@ -1,5 +1,5 @@
-import { type LobeChatDatabase } from '@lobechat/database';
-import { agentShareFileAccessScope } from '@lobechat/types';
+import { type LobeChatDatabase } from '@northcx/database';
+import { agentShareFileAccessScope } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { PgDialect } from 'drizzle-orm/pg-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -26,7 +26,7 @@ vi.mock('../history');
 vi.mock('../../resourceEvents', () => ({ publishResourceEvent: vi.fn() }));
 
 const publishResourceEventMock = vi.mocked(publishResourceEvent);
-vi.mock('@lobechat/file-loaders', () => ({
+vi.mock('@northcx/file-loaders', () => ({
   isFileParseBudgetError: (error: unknown) =>
     error instanceof Error && error.name === 'FileParseBudgetError',
   loadFile: vi.fn(),
@@ -43,7 +43,7 @@ vi.mock('@lobechat/file-loaders', () => ({
 // The worker-thread boundary. Real threads are covered by `fileParse/*.test.ts`; here the same
 // pure steps run in-process so these cases keep asserting how the service uses the result.
 vi.mock('../../fileParse', async () => {
-  const { loadFile } = await import('@lobechat/file-loaders');
+  const { loadFile } = await import('@northcx/file-loaders');
   const { capParsedFileDocument, stripPageWrappers } = await import('../parsedFileCap');
   return {
     parseFileInWorker: vi.fn(async (filePath: string, { mode }: { mode: 'document' | 'file' }) => {
@@ -56,7 +56,7 @@ vi.mock('debug', () => ({
   default: () => vi.fn(),
 }));
 
-const { loadFile, UnsupportedFileTypeError } = await import('@lobechat/file-loaders');
+const { loadFile, UnsupportedFileTypeError } = await import('@northcx/file-loaders');
 
 const createEditorDataWithDiffNode = () => ({
   root: {

@@ -1,8 +1,8 @@
 'use client';
 
-import { nanoid } from '@lobechat/utils';
 import { ActionIcon, Button, Text, TextArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { nanoid } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon, ListIcon, Trash2Icon } from 'lucide-react';
 import type { PointerEvent } from 'react';

@@ -1,17 +1,13 @@
+import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
 import {
   type DiscoverModelDetail,
   type DiscoverModelItem,
   type IdentifiersResponse,
   type ModelListResponse,
   type ModelQueryParams,
-} from '@lobechat/types';
-import { ModelSorts } from '@lobechat/types';
-import {
-  getAudioInputUnitRate,
-  getTextInputUnitRate,
-  getTextOutputUnitRate,
-} from '@lobechat/utils';
-import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+} from '@northcx/types';
+import { ModelSorts } from '@northcx/types';
+import { getAudioInputUnitRate, getTextInputUnitRate, getTextOutputUnitRate } from '@northcx/utils';
 import dayjs from 'dayjs';
 import { countBy, uniq } from 'es-toolkit/compat';
 import { isAiModelVisible } from 'model-bank';

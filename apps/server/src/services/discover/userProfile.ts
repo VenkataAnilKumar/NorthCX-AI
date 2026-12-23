@@ -1,11 +1,11 @@
-import { discoverUrl } from '@lobechat/const';
+import { type UserInfoResponse } from '@lobehub/market-sdk';
+import { discoverUrl } from '@northcx/const';
 import {
   type DiscoverAssistantItem,
   type DiscoverPluginItem,
   type DiscoverSkillItem,
   type DiscoverUserProfile,
-} from '@lobechat/types';
-import { type UserInfoResponse } from '@lobehub/market-sdk';
+} from '@northcx/types';
 
 import type { DiscoverService } from './index';
 import { isMarketNotFound, log } from './utils';

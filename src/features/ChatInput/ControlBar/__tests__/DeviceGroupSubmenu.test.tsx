@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
-import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
+import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';

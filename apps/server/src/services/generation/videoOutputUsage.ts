@@ -1,4 +1,4 @@
-import { countVideoOutputTokens, type VideoGenerationUsage } from '@lobechat/model-runtime';
+import { countVideoOutputTokens, type VideoGenerationUsage } from '@northcx/model-runtime';
 
 import type { VideoProcessResult } from './video';
 

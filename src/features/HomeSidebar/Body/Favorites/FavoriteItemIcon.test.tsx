@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { FavoriteItem } from '@lobechat/types';
+import type { FavoriteItem } from '@northcx/types';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

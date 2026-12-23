@@ -1,6 +1,5 @@
 'use client';
 
-import { isMaskedBotCredential } from '@lobechat/const';
 import type { CheckboxProps, SelectOption } from '@lobehub/ui';
 import {
   ActionIcon,
@@ -14,6 +13,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { Form, useFormInstance, useWatch } from '@lobehub/ui/form';
+import { isMaskedBotCredential } from '@northcx/const';
 import { Plus, Trash2 } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
-import type { InboundWebhookError, McpEventsWebhookState } from '@lobechat/types';
-import { INBOUND_WEBHOOK_ERRORS } from '@lobechat/types';
+import type { InboundWebhookError, McpEventsWebhookState } from '@northcx/types';
+import { INBOUND_WEBHOOK_ERRORS } from '@northcx/types';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { ConnectorStatus } from '@/database/schemas';

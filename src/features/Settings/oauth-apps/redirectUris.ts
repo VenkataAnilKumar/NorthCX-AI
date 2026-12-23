@@ -2,7 +2,7 @@ import {
   MAX_OAUTH_REDIRECT_URIS,
   normalizeRedirectUris,
   validateRedirectUri,
-} from '@lobechat/utils/oauthApp';
+} from '@northcx/utils/oauthApp';
 
 export { MAX_OAUTH_REDIRECT_URIS, normalizeRedirectUris };
 

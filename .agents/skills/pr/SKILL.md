@@ -118,7 +118,7 @@ A PR may only merge **after** every layer it calls is already on the trunk.
 The non-obvious calls:
 
 - **Frontend that adapts to a contract change goes WITH the server PR.** If you widen a TRPC return shape (e.g. `listDevices` now returns `platform: string | null`), the component consuming it must change in the _same_ PR — otherwise the server PR breaks the build on its own. Contract + its in-repo consumers ship together.
-- **A new shared package goes with its consumer**, not the server, unless the server imports it too. A `@lobechat/*` package imported only by desktop/CLI ships in the client PR. Don't carry an unused package in the lower PR.
+- **A new shared package goes with its consumer**, not the server, unless the server imports it too. A `@northcx/*` package imported only by desktop/CLI ships in the client PR. Don't carry an unused package in the lower PR.
 - **Workspace dep declarations** (`package.json` `workspace:*`, `pnpm-workspace.yaml`) travel with the code that imports the package.
 
 ## The git recipe — split an existing full branch
@@ -162,7 +162,7 @@ cd apps/cli && bun run type-check 2>&1 | grep -iE "connect\.ts|device\.register"
 # empty (re: your change) = the stacked base supplies device.register ✓
 ```
 
-Filter to your touched files — this repo's standalone type-check emits pre-existing env noise (`__ELECTRON__`, `@/types/llm`, unbuilt `@lobechat/types`) that isn't yours.
+Filter to your touched files — this repo's standalone type-check emits pre-existing env noise (`__ELECTRON__`, `@/types/llm`, unbuilt `@northcx/types`) that isn't yours.
 
 ## PR + task bookkeeping
 

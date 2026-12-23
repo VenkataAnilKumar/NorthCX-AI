@@ -1,4 +1,4 @@
-import type { InboundWebhookItem } from '@lobechat/types';
+import type { InboundWebhookItem } from '@northcx/types';
 
 /** Whether a webhook has anything for the details modal to show. */
 export const hasWebhookDetails = (

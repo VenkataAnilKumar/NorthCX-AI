@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { GOAL_TITLE_MAX_LENGTH } from '@lobechat/const/goal';
+import { GOAL_TITLE_MAX_LENGTH } from '@northcx/const/goal';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/database/core/db-adaptor', () => ({

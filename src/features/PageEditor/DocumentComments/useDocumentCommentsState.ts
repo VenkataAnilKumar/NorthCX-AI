@@ -1,7 +1,7 @@
 'use client';
 
-import type { DocumentCommentAnchorItem, DocumentCommentThread } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { DocumentCommentAnchorItem, DocumentCommentThread } from '@northcx/types';
 import { type RefObject, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { type CredType } from '@lobechat/types';
 import { Flexbox, Tooltip } from '@lobehub/ui';
+import { type CredType } from '@northcx/types';
 import { useState } from 'react';
 
 import { usePermission } from '@/hooks/usePermission';

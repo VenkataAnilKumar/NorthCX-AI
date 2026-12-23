@@ -1,4 +1,4 @@
-import type { AcceptanceStatus, AcceptanceSubjectType } from '@lobechat/types';
+import type { AcceptanceStatus, AcceptanceSubjectType } from '@northcx/types';
 import debug from 'debug';
 
 import type {

@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-webhook",
+  "name": "@northcx/builtin-tool-webhook",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -11,10 +11,10 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*"
+    "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

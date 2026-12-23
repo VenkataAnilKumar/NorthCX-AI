@@ -1,7 +1,7 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { cx, Divider, Flexbox } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { type FC, type PropsWithChildren } from 'react';
 import { useLocation } from 'react-router';
 

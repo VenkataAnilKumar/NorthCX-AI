@@ -1,8 +1,8 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, SearchBar, Skeleton, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { type ChangeEvent } from 'react';

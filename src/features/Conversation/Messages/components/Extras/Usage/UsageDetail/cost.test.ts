@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { canShowUsageCost } from './cost';
 
 // The official provider only exists in the business build, where `lobehub` is official.
-vi.mock('@lobechat/business-const', () => ({
+vi.mock('@northcx/business-const', () => ({
   BRANDING_PROVIDER: 'lobehub',
   isOfficialProvider: (id: string) => id === 'lobehub',
 }));

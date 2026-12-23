@@ -1,5 +1,5 @@
-import { AgentDocumentsApiName } from '@lobechat/builtin-tool-agent-documents';
-import type { ToolAfterCallContext } from '@lobechat/types';
+import { AgentDocumentsApiName } from '@northcx/builtin-tool-agent-documents';
+import type { ToolAfterCallContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { invalidateSpy, getDocumentStoreStateSpy } = vi.hoisted(() => ({

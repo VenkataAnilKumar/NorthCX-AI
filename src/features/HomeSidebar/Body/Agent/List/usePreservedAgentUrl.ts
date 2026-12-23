@@ -1,4 +1,4 @@
-import { AGENT_CHAT_URL } from '@lobechat/const';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import { useMemo } from 'react';
 
 import { useActiveLocation } from '@/hooks/useActiveLocation';

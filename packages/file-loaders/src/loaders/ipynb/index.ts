@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import { sniffBinaryBuffer } from '@lobechat/utils/isBinaryContent';
+import { sniffBinaryBuffer } from '@northcx/utils/isBinaryContent';
 import debug from 'debug';
 
 import type { DocumentPage, FileLoaderInterface } from '../../types';

@@ -1,8 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
-import { type SkillResourceTreeNode } from '@lobechat/types';
 import {
   Alert,
   Button,
@@ -13,6 +10,9 @@ import {
   toast,
 } from '@lobehub/ui';
 import { useForm } from '@lobehub/ui/form';
+import { isDesktop } from '@northcx/const';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
+import { type SkillResourceTreeNode } from '@northcx/types';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

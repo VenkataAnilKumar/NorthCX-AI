@@ -1,6 +1,6 @@
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import { Avatar, Icon, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { FileTextIcon, GlobeIcon, LockIcon } from 'lucide-react';
 import { type MouseEvent } from 'react';

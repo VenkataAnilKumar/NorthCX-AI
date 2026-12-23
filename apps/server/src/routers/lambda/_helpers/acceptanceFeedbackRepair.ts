@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { buildAcceptanceRepairPrompt } from '@lobechat/prompts';
-import type { AcceptanceRepairRequest } from '@lobechat/types';
+import { buildAcceptanceRepairPrompt } from '@northcx/prompts';
+import type { AcceptanceRepairRequest } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 

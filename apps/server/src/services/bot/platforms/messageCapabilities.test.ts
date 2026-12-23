@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { resolveMessageManifest } from '@lobechat/builtin-tool-message';
+import { resolveMessageManifest } from '@northcx/builtin-tool-message';
 import { describe, expect, it } from 'vitest';
 
 import {

@@ -1,5 +1,5 @@
-import type { GoalSpend } from '@lobechat/types';
-import { formatUsageValue } from '@lobechat/utils';
+import type { GoalSpend } from '@northcx/types';
+import { formatUsageValue } from '@northcx/utils';
 
 import { formatUsd } from '@/features/AgentGoals/goalPresentation';
 import type { GoalGraphView } from '@/features/AgentGoals/ProcessControl/goalGraphViewModel';

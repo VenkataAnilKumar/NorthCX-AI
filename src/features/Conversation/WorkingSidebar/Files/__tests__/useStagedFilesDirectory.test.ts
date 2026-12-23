@@ -1,4 +1,4 @@
-import type * as LobeConst from '@lobechat/const';
+import type * as LobeConst from '@northcx/const';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,7 +8,7 @@ const state = vi.hoisted(() => ({
   pending: undefined as { agentId: string; projectWorkingDirectoryId: string } | undefined,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobeConst>()),
   isDesktop: true,
 }));

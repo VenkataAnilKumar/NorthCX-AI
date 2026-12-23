@@ -3,7 +3,7 @@ import {
   getModelPricing,
   getVideoOutputTokenParamNames,
   getVideoPricingParamNames,
-} from '@lobechat/model-runtime';
+} from '@northcx/model-runtime';
 import type { VideoModelParamsSchema } from 'model-bank';
 
 /**

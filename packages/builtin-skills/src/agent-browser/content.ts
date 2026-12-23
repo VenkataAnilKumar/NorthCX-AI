@@ -1,4 +1,4 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 /** The agent-browser release the `npx` fallback below runs. */
 export const AGENT_BROWSER_PINNED_VERSION = '0.31.1';
 

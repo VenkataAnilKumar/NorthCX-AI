@@ -1,6 +1,6 @@
-import { agentDisplayName } from '@lobechat/types';
 import { Icon, Tag, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { agentDisplayName } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { CornerDownRight } from 'lucide-react';
 import { type MouseEventHandler } from 'react';

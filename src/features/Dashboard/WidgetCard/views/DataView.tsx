@@ -1,7 +1,7 @@
 'use client';
 
-import type { WidgetDataOutput } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
+import type { WidgetDataOutput } from '@northcx/types';
 import { memo } from 'react';
 
 import { formatLayoutValue } from './LayoutView/resolve';

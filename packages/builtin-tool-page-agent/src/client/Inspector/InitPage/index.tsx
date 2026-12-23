@@ -1,9 +1,9 @@
 'use client';
 
-import type { InitDocumentArgs } from '@lobechat/editor-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { InitDocumentArgs } from '@northcx/editor-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Plus } from 'lucide-react';
 import { memo } from 'react';

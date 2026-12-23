@@ -1,4 +1,4 @@
-import { type DeviceListItem } from '@lobechat/types';
+import { type DeviceListItem } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { useIsWorkspaceAdmin } from '@/business/client/hooks/useIsWorkspaceAdmin';

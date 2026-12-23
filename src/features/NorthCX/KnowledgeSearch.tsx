@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXKnowledgeDocument, NorthCXPassage } from '@lobechat/types';
 import { Button, Flexbox, Input } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXKnowledgeDocument, NorthCXPassage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 

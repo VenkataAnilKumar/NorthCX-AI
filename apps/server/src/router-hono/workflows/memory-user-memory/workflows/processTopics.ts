@@ -1,9 +1,9 @@
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   buildUpstashWorkflowMetricAttributes,
   tracer as upstashWorkflowTracer,
-} from '@lobechat/observability-otel/modules/upstash-workflow';
-import { LayersEnum, MemorySourceType } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/upstash-workflow';
+import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { type WorkflowContext } from '@upstash/workflow';
 import { WorkflowAbort } from '@upstash/workflow';
 

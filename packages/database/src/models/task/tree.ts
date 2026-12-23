@@ -1,4 +1,4 @@
-import type { TaskItem, TaskProjectMoveRefusal } from '@lobechat/types';
+import type { TaskItem, TaskProjectMoveRefusal } from '@northcx/types';
 import { and, eq, inArray, isNotNull, ne, notInArray, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 

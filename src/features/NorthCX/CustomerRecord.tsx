@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXCustomer, NorthCXCustomerTarget } from '@lobechat/types';
 import { Button, Flexbox, Input, toast } from '@lobehub/ui';
+import type { NorthCXCustomer, NorthCXCustomerTarget } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BotIcon, MessageCircleIcon } from 'lucide-react';
 import { type FormEvent, memo, useState } from 'react';

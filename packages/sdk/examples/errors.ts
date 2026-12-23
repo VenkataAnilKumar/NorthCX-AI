@@ -1,6 +1,6 @@
 /** bun examples/errors.ts — the two error-handling styles. */
 /* eslint-disable no-console -- examples print their results */
-import { createLobeHub, LobeHubAPIError, LobeHubConnectionError } from '@lobehub/sdk';
+import { createLobeHub, LobeHubAPIError, LobeHubConnectionError } from '@northcx/sdk';
 
 import { lobehub, options } from './client';
 

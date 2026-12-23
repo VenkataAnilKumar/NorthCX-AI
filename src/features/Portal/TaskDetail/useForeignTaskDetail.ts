@@ -1,4 +1,4 @@
-import type { TaskDetailData } from '@lobechat/types';
+import type { TaskDetailData } from '@northcx/types';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { taskService } from '@/services/task';

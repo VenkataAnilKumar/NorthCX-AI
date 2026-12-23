@@ -1,4 +1,4 @@
-import type { CanvasRuntimeManifest } from '@lobechat/canvas/runtime';
+import type { CanvasRuntimeManifest } from '@northcx/canvas/runtime';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { CanvasRuntimeManager } from './CanvasRuntimeManager';

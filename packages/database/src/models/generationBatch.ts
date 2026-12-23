@@ -1,4 +1,4 @@
-import type { Generation, GenerationBatch, GenerationConfig } from '@lobechat/types';
+import type { Generation, GenerationBatch, GenerationConfig } from '@northcx/types';
 import debug from 'debug';
 import { and, desc, eq, exists, sql } from 'drizzle-orm';
 

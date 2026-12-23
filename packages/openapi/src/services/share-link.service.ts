@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 
 import { agentShareRouter } from '@/business/server/lambda-routers/agentShare';
 import { marketDeploymentsRouter } from '@/business/server/lambda-routers/marketDeployments';

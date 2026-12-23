@@ -1,10 +1,10 @@
-import { type BuilderSuggestionMode } from '@lobechat/prompts';
+import { type BuilderSuggestionMode } from '@northcx/prompts';
 import {
   agentDisplayName,
   type AgentGroupDetail,
   type AgentPluginEntry,
   getOptedInPluginIds,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,4 +1,4 @@
-import { HETERO_ERROR_SPECS } from '@lobechat/heterogeneous-agents/errors';
+import { HETERO_ERROR_SPECS } from '@northcx/heterogeneous-agents/errors';
 import { describe, expect, it } from 'vitest';
 
 import { renderAgentError } from '../replyTemplate';

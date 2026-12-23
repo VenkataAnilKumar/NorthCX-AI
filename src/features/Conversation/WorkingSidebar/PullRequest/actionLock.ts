@@ -1,4 +1,4 @@
-import type { DeviceGitPullRequestMergeContext } from '@lobechat/types';
+import type { DeviceGitPullRequestMergeContext } from '@northcx/types';
 
 interface ActionLockInput {
   /** The sidebar's branch + linked-PR reads confirmed this PR number. */

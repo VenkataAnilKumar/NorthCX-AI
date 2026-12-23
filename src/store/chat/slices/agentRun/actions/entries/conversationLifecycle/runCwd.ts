@@ -1,5 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
+import { toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
 import type {
   ChatTopic,
   ConversationContext,
@@ -7,9 +8,8 @@ import type {
   LobeAgentAgencyConfig,
   LobeAgentChatConfig,
   WorkingDirConfig,
-} from '@lobechat/types';
-import { getWorkingDirEffectivePath, getWorkingDirSessionPath } from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
+import { getWorkingDirEffectivePath, getWorkingDirSessionPath } from '@northcx/types';
 import { t } from 'i18next';
 
 import { ownDeviceNoticeKey, OwnDeviceUnavailableError } from '@/helpers/agentOwnDevice';

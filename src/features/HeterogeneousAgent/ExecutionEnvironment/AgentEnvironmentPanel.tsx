@@ -1,16 +1,16 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
+import { Alert, Button, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import {
   agentDisplayName,
   type DeviceExecutionTarget,
   type DeviceListItem,
   isManagedCloudDevice,
   isWakeableManagedDevice,
-} from '@lobechat/types';
-import { Alert, Button, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   BoxIcon,

@@ -1,5 +1,5 @@
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
 import type {
   ChatTopic,
   ChatTopicMetadata,
@@ -8,8 +8,8 @@ import type {
   ExecAgentAppContext,
   PageSelection,
   RuntimeMentionedAgent,
-} from '@lobechat/types';
-import { applicableAgentDeviceOverride, resolveAgentAgencyConfig } from '@lobechat/types';
+} from '@northcx/types';
+import { applicableAgentDeviceOverride, resolveAgentAgencyConfig } from '@northcx/types';
 
 import { isDesktop } from '@/const/version';
 import {

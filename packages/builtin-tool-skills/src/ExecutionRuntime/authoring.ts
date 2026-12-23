@@ -1,4 +1,4 @@
-import type { BuiltinServerRuntimeOutput, SkillVersionOrigin } from '@lobechat/types';
+import type { BuiltinServerRuntimeOutput, SkillVersionOrigin } from '@northcx/types';
 
 import {
   AGENT_SKILL_ERROR_CODES,

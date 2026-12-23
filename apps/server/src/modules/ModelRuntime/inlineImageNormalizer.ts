@@ -1,4 +1,4 @@
-import type { InlineImageNormalizer } from '@lobechat/model-runtime';
+import type { InlineImageNormalizer } from '@northcx/model-runtime';
 
 const OUTPUT_FORMATS = {
   'image/jpeg': 'jpeg',

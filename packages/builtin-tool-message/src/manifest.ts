@@ -1,5 +1,5 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { BuiltinToolManifest } from '@lobechat/types';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { systemPrompt } from './systemRole';
 import { MessageApiName, MessageToolIdentifier, MESSENGER_PUSH_CONTENT_MAX_LENGTH } from './types';

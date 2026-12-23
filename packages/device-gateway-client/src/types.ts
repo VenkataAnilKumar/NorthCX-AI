@@ -1,4 +1,4 @@
-import type { McpElicitationCall } from '@lobechat/mcp-elicitation/types';
+import type { McpElicitationCall } from '@northcx/mcp-elicitation/types';
 import type {
   AgentRunCredential,
   CodexCollaborationMode,
@@ -6,7 +6,7 @@ import type {
   HeteroBuiltinTools,
   HeteroCallerTool,
   HeteroPermissionMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 // ─── Device Info ───
 

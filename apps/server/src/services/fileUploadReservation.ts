@@ -1,4 +1,4 @@
-import type { FileUploadItem } from '@lobechat/database/schemas';
+import type { FileUploadItem } from '@northcx/database/schemas';
 import { TRPCError } from '@trpc/server';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';

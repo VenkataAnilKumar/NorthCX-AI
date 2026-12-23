@@ -1,5 +1,5 @@
-import { buildGoalOverviewPrompt } from '@lobechat/prompts';
-import type { InitialGoalOverviewContext } from '@lobechat/types';
+import { buildGoalOverviewPrompt } from '@northcx/prompts';
+import type { InitialGoalOverviewContext } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseProcessor } from '../base/BaseProcessor';

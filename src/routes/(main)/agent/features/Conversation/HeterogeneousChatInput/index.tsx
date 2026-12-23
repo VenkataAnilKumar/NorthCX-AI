@@ -1,9 +1,9 @@
 'use client';
 
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import { isHeteroSelectorAvailable } from '@lobechat/types';
 import { type ChatInputActionsProps } from '@lobehub/editor/react';
 import { Alert, Button, Flexbox } from '@lobehub/ui';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import { isHeteroSelectorAvailable } from '@northcx/types';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { AGENT_DOCUMENT_FILE_TYPE } from '@lobechat/const';
-import { DOCUMENT_FOLDER_TYPE } from '@lobechat/database/schemas';
-import { FileSource } from '@lobechat/types';
 import { createHeadlessEditor } from '@lobehub/editor/headless';
+import { AGENT_DOCUMENT_FILE_TYPE } from '@northcx/const';
+import { DOCUMENT_FOLDER_TYPE } from '@northcx/database/schemas';
+import { FileSource } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentModel } from '@/database/models/agent';

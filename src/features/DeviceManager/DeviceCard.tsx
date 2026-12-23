@@ -1,8 +1,5 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
-import { isManagedCloudDevice } from '@lobechat/types';
-import { deviceClientKinds } from '@lobechat/utils/deviceLabel';
 import {
   ActionIcon,
   confirmModal,
@@ -15,6 +12,9 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
+import { isManagedCloudDevice } from '@northcx/types';
+import { deviceClientKinds } from '@northcx/utils/deviceLabel';
 import { useInViewport } from 'ahooks';
 import {
   CloudIcon,

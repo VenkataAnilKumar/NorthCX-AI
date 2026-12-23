@@ -1,6 +1,6 @@
-import type { GitHubSkillCheck } from '@lobechat/types';
 import { ActionIcon, Avatar, Button, DropdownMenu, Icon, Text } from '@lobehub/ui';
 import { GithubIcon } from '@lobehub/ui/icons';
+import type { GitHubSkillCheck } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ExternalLinkIcon, MoreHorizontalIcon, StarIcon, Trash2Icon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

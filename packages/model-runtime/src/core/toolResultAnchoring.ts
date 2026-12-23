@@ -1,4 +1,4 @@
-import type { ToolActivationPlan } from '@lobechat/types';
+import type { ToolActivationPlan } from '@northcx/types';
 
 import type { ChatCompletionTool, ChatStreamPayload, OpenAIChatMessage } from '../types';
 import {

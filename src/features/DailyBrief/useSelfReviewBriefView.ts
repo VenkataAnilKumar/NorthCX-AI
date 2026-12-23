@@ -6,7 +6,7 @@ import {
   type SelfReviewBriefDetails,
   type SelfReviewBriefDetailsTranslator,
   type SelfReviewProposalContentItem,
-} from '@lobechat/agent-signal/brief';
+} from '@northcx/agent-signal/brief';
 import { useTranslation } from 'react-i18next';
 
 import { type BriefItem } from './types';

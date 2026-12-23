@@ -1,18 +1,18 @@
-import type { AgentRuntimeContext } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext } from '@northcx/agent-runtime';
 import type {
   AgenticAttempt,
   BaseAction,
   ExecutorResult,
   SignalAttempt,
-} from '@lobechat/agent-signal';
-import { MemoryIdentifier } from '@lobechat/builtin-tool-memory';
-import type { LobeToolManifest, ToolExecutor, ToolSource } from '@lobechat/context-engine';
+} from '@northcx/agent-signal';
+import { MemoryIdentifier } from '@northcx/builtin-tool-memory';
+import type { LobeToolManifest, ToolExecutor, ToolSource } from '@northcx/context-engine';
 import {
   createAgentSignalMemoryWriterPrompt,
   createAgentSignalMemoryWriterSystemRole,
-} from '@lobechat/prompts';
-import { RequestTrigger, ThreadType } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/prompts';
+import { RequestTrigger, ThreadType } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 
 import { MessageModel } from '@/database/models/message';
 import { PluginModel } from '@/database/models/plugin';

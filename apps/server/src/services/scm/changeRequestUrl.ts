@@ -1,4 +1,4 @@
-import type { ScmProvider } from '@lobechat/types';
+import type { ScmProvider } from '@northcx/types';
 
 export interface ParsedChangeRequestUrl {
   number: number;

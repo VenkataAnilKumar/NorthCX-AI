@@ -1,4 +1,4 @@
-import type { UserInterventionConfig, UserToolConfig } from '@lobechat/types';
+import type { UserInterventionConfig, UserToolConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/type';

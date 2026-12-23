@@ -1,5 +1,5 @@
-import type { TopicPullRequestAutoFix } from '@lobechat/types';
 import type { DropdownItem } from '@lobehub/ui';
+import type { TopicPullRequestAutoFix } from '@northcx/types';
 import { ExternalLinkIcon, LinkIcon, MessageSquareShareIcon, XIcon } from 'lucide-react';
 
 type OwnerTopic = NonNullable<TopicPullRequestAutoFix['ownerTopic']>;

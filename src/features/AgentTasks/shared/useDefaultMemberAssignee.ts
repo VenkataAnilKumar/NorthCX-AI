@@ -1,4 +1,4 @@
-import { canWorkspaceRoleBeTaskAssignee } from '@lobechat/const/rbac';
+import { canWorkspaceRoleBeTaskAssignee } from '@northcx/const/rbac';
 import { useMemo } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

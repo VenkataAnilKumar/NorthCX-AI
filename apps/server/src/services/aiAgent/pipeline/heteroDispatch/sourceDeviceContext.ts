@@ -1,5 +1,5 @@
-import { escapeXmlAttr } from '@lobechat/prompts';
-import type { SourceDeviceMetadata } from '@lobechat/types';
+import { escapeXmlAttr } from '@northcx/prompts';
+import type { SourceDeviceMetadata } from '@northcx/types';
 
 /**
  * Tells an external CLI agent (Claude Code, Codex…) which of the user's

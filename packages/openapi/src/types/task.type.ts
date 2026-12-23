@@ -1,4 +1,4 @@
-import { TASK_STATUSES } from '@lobechat/builtin-tool-task';
+import { TASK_STATUSES } from '@northcx/builtin-tool-task';
 import type {
   ChatFileItem,
   CheckpointConfig,
@@ -15,7 +15,7 @@ import type {
   TaskLabelRef,
   TaskRunVerifySummary,
   TaskVerifyConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import {

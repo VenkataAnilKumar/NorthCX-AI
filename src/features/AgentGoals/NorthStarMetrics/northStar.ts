@@ -4,7 +4,7 @@ import {
   type MetricActorType,
   type MetricPointSourceType,
   toMetricScale,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { MetricSeriesPoint, MetricSeriesWithPoints } from '@/services/metric';
 

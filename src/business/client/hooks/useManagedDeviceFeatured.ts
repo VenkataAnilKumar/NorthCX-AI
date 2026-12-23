@@ -1,4 +1,4 @@
-import type { DeviceScope } from '@lobechat/types';
+import type { DeviceScope } from '@northcx/types';
 
 /**
  * Whether managed cloud devices take the primary slot in the device list

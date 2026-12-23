@@ -1,4 +1,4 @@
-import { DEFAULT_COST_ESTIMATE_WARNING_THRESHOLD } from '@lobechat/const';
+import { DEFAULT_COST_ESTIMATE_WARNING_THRESHOLD } from '@northcx/const';
 
 import type { UserStore } from '../../../store';
 import { currentSettings } from './settings';

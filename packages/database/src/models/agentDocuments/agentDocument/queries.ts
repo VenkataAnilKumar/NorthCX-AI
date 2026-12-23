@@ -1,4 +1,4 @@
-import { ordinaryDocumentAccessScope } from '@lobechat/types';
+import { ordinaryDocumentAccessScope } from '@northcx/types';
 import {
   and,
   asc,

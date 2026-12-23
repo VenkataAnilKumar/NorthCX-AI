@@ -4,7 +4,7 @@ import type {
   AiProviderRuntimeConfig,
   CreateAiProviderParams,
   UpdateAiProviderConfigParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, desc, eq, isNotNull, isNull } from 'drizzle-orm';
 import { isEmpty } from 'es-toolkit/compat';
 import { ModelProvider } from 'model-bank';

@@ -27,7 +27,7 @@ describe('customBrandingLoadingScreen', () => {
   });
 
   it('keeps the default LobeHub wordmark untouched', async () => {
-    vi.doMock('@lobechat/business-const/branding', () => ({
+    vi.doMock('@northcx/business-const/branding', () => ({
       BRANDING_LOGO_URL: '/logo.svg',
       BRANDING_NAME: 'LobeHub',
     }));
@@ -37,7 +37,7 @@ describe('customBrandingLoadingScreen', () => {
   });
 
   it('replaces the wordmark with the custom brand name', async () => {
-    vi.doMock('@lobechat/business-const/branding', () => ({
+    vi.doMock('@northcx/business-const/branding', () => ({
       BRANDING_LOGO_URL: '/logo.svg',
       BRANDING_NAME: 'AI Workstation',
     }));
@@ -56,7 +56,7 @@ describe('customBrandingLoadingScreen', () => {
   // The brand sits inside the boot-shell card in the real page; the rewrite
   // must replace only the wordmark and keep that structure.
   it('rewrites the real index.html without breaking the boot-shell markup', async () => {
-    vi.doMock('@lobechat/business-const/branding', () => ({
+    vi.doMock('@northcx/business-const/branding', () => ({
       BRANDING_LOGO_URL: '/logo.svg',
       BRANDING_NAME: 'AI Workstation',
     }));
@@ -72,7 +72,7 @@ describe('customBrandingLoadingScreen', () => {
   });
 
   it('escapes HTML-sensitive characters in the brand name', async () => {
-    vi.doMock('@lobechat/business-const/branding', () => ({
+    vi.doMock('@northcx/business-const/branding', () => ({
       BRANDING_LOGO_URL: '/logo.svg',
       BRANDING_NAME: 'A<B>&"C',
     }));

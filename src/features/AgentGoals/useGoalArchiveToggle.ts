@@ -1,5 +1,5 @@
-import { isGoalArchiveBlocked } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { isGoalArchiveBlocked } from '@northcx/types';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

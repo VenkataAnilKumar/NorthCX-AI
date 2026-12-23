@@ -1,4 +1,4 @@
-import { agentShareFileAccessScope } from '@lobechat/types';
+import { agentShareFileAccessScope } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

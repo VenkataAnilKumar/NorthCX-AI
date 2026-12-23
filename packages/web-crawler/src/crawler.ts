@@ -17,7 +17,7 @@ import { getNonDocumentExtension, normalizeCrawlUrl } from './utils/urlPreflight
 
 /**
  * Built-in crawler impl order used when no impls are provided. Re-exported from
- * the package entry (`@lobechat/web-crawler`) so callers resolving a
+ * the package entry (`@northcx/web-crawler`) so callers resolving a
  * user-preferred order can intersect against the same default set the Crawler
  * falls back to.
  */

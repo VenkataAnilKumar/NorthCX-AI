@@ -6,7 +6,7 @@ import {
   PageSelectionSchema,
   RequestTrigger,
   UserInterventionConfigSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import { execAgentClientIdsSchema } from '@/server/routers/lambda/_helpers/execAgentClientIds';

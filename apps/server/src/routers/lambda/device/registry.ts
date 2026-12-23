@@ -7,12 +7,12 @@ import type {
   DeviceWorkspaceShare,
   ManagedDevicePhase,
   WorkingDirEntry,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   isManagedCloudDevice,
   sortDevicesByActivity,
   workingDirConfigSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

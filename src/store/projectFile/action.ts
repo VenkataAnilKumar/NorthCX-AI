@@ -1,4 +1,4 @@
-import type { GitWorkingTreeFiles, ProjectFileIndexResult } from '@lobechat/electron-client-ipc';
+import type { GitWorkingTreeFiles, ProjectFileIndexResult } from '@northcx/electron-client-ipc';
 import type { ReplicaSyncOptions } from 'local-replica/zustand';
 
 import type { ReplicaSyncResult } from '@/libs/replica';

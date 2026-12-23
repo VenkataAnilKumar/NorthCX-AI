@@ -1,6 +1,6 @@
-import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import { type SidebarAgentItem } from '@lobechat/types';
 import { createStaticStyles } from '@lobehub/ui';
+import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@northcx/const';
+import { type SidebarAgentItem } from '@northcx/types';
 import LazyLoad from 'react-lazy-load';
 
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';

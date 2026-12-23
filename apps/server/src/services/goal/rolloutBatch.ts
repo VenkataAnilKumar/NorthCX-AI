@@ -3,15 +3,15 @@ import {
   GOAL_BATCH_TEMPLATE_TITLE,
   GOAL_BATCH_TITLE,
   ROLLOUT_WAVE_SIZE_DEFAULT,
-} from '@lobechat/const/goal';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/const/goal';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   GoalGraphSnapshot,
   GoalRolloutPlanSkill,
   GoalRolloutPolicy,
   GoalRolloutState,
   GoalRolloutVariantAxis,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { GoalModel } from '@/database/models/goal';

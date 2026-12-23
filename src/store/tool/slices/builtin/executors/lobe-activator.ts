@@ -13,10 +13,10 @@ import {
   ActivatorExecutionRuntime,
   type ActivatorRuntimeService,
   type ToolManifestInfo,
-} from '@lobechat/builtin-tool-activator/executionRuntime';
-import { ActivatorExecutor } from '@lobechat/builtin-tool-activator/executor';
-import { SkillsExecutionRuntime } from '@lobechat/builtin-tool-skills/executionRuntime';
-import type { BuiltinToolContext } from '@lobechat/types';
+} from '@northcx/builtin-tool-activator/executionRuntime';
+import { ActivatorExecutor } from '@northcx/builtin-tool-activator/executor';
+import { SkillsExecutionRuntime } from '@northcx/builtin-tool-skills/executionRuntime';
+import type { BuiltinToolContext } from '@northcx/types';
 
 import { agentSkillService } from '@/services/skill';
 import { getToolStoreState } from '@/store/tool';

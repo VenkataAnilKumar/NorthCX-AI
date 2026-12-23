@@ -1,6 +1,6 @@
-import { WEBHOOK_EVENT_TAG } from '@lobechat/const';
-import type { SignalItem } from '@lobechat/types';
-import { genericWebhookIdentifierOf } from '@lobechat/types';
+import { WEBHOOK_EVENT_TAG } from '@northcx/const';
+import type { SignalItem } from '@northcx/types';
+import { genericWebhookIdentifierOf } from '@northcx/types';
 
 import type { InboundWebhookViewOf } from '@/database/models/inboundWebhook';
 

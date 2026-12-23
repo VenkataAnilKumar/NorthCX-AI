@@ -1,4 +1,4 @@
-import type { TopicVisibility } from '@lobechat/types';
+import type { TopicVisibility } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { inArray } from 'drizzle-orm';
 

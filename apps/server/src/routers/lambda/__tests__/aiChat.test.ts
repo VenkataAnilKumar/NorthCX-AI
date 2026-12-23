@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { CreateMessageParams } from '@lobechat/types';
-import { ThreadType } from '@lobechat/types';
+import type { CreateMessageParams } from '@northcx/types';
+import { ThreadType } from '@northcx/types';
 import type { Mock } from 'vitest';
 import { describe, expect, it, vi } from 'vitest';
 

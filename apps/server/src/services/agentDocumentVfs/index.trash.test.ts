@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { AGENT_DOCUMENT_FILE_TYPE } from '@lobechat/const';
-import { FileSource } from '@lobechat/types';
+import { AGENT_DOCUMENT_FILE_TYPE } from '@northcx/const';
+import { FileSource } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentAccess } from '@/database/models/agentDocuments';

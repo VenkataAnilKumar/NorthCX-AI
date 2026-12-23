@@ -29,7 +29,7 @@ const findModelCard = async (
   hasProperty: (card: LobeDefaultAiModelListItem) => boolean,
 ): Promise<LobeDefaultAiModelListItem | undefined> => {
   const { loadModels } =
-    (await import('@lobechat/business-model-bank/model-config')) as BusinessModelConfigModule;
+    (await import('@northcx/business-model-bank/model-config')) as BusinessModelConfigModule;
   const models = await loadModels(pricingContext ? { pricingContext } : undefined);
 
   if (provider) {

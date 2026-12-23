@@ -6,7 +6,7 @@ let registrationPromise: Promise<void> | undefined;
  */
 export const ensureBuiltinToolSurfaces = (): Promise<void> => {
   if (!registrationPromise) {
-    registrationPromise = import('@lobechat/builtin-tools/register')
+    registrationPromise = import('@northcx/builtin-tools/register')
       .then(({ registerBuiltinToolSurfaces }) => {
         registerBuiltinToolSurfaces();
       })

@@ -1,5 +1,5 @@
-import type { GoalEdgeKind, GoalGraphSnapshot } from '@lobechat/types';
-import { experimentMembers, experimentOwner } from '@lobechat/utils/goalGraph';
+import type { GoalEdgeKind, GoalGraphSnapshot } from '@northcx/types';
+import { experimentMembers, experimentOwner } from '@northcx/utils/goalGraph';
 
 /**
  * Reject a `contains` / `answers` edge that would break experiment scoping.

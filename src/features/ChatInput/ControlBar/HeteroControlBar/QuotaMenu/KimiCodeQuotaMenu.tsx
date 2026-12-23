@@ -1,8 +1,8 @@
 'use client';
 
-import type { KimiCodeQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { KimiCodeQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 import * as stylex from '@stylexjs/stylex';
 import { WalletIcon } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';

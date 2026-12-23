@@ -1,4 +1,4 @@
-import type { ImporterEntryData } from '@lobechat/types';
+import type { ImporterEntryData } from '@northcx/types';
 import { and, inArray, sql } from 'drizzle-orm';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';

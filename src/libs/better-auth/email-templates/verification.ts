@@ -1,4 +1,4 @@
-import { COPYRIGHT_FULL } from '@lobechat/business-const';
+import { COPYRIGHT_FULL } from '@northcx/business-const';
 
 import { getEmailSupportText } from '@/libs/email/support';
 

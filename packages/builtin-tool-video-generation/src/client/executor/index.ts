@@ -2,8 +2,8 @@ import type {
   BuiltinServerRuntimeOutput,
   BuiltinToolContext,
   BuiltinToolResult,
-} from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+} from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 import type { AiModelForSelect, AiProviderModelListItem, VideoModelParamsSchema } from 'model-bank';
 
 import { aiModelService } from '@/services/aiModel';

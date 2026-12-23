@@ -1,5 +1,5 @@
-import * as agentRuntime from '@lobechat/agent-runtime';
-import type { UIChatMessage } from '@lobechat/types';
+import * as agentRuntime from '@northcx/agent-runtime';
+import type { UIChatMessage } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

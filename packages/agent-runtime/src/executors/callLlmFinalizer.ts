@@ -7,7 +7,7 @@ import type {
   ModelPerformance,
   ModelReasoning,
   ModelUsage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { UsageCounter } from '../core/UsageCounter';
 import type { AgentRuntimeHost, LLMAttemptOutput } from '../transport';

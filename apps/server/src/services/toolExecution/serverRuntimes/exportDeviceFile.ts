@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 
-import type { ExportFileResult } from '@lobechat/builtin-tool-skills/executionRuntime';
-import { DEVICE_FILE_BYTES_LIMIT, FileSource } from '@lobechat/types';
-import { isValidDirectoryName } from '@lobechat/utils/directoryName';
+import type { ExportFileResult } from '@northcx/builtin-tool-skills/executionRuntime';
+import { DEVICE_FILE_BYTES_LIMIT, FileSource } from '@northcx/types';
+import { isValidDirectoryName } from '@northcx/utils/directoryName';
 import { dirname, isAbsolute, resolve } from 'pathe';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';

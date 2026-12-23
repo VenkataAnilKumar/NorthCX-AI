@@ -1,5 +1,6 @@
-import { TASK_STATUSES } from '@lobechat/builtin-tool-task';
-import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
+import { Avatar, Icon } from '@lobehub/ui';
+import { TASK_STATUSES } from '@northcx/builtin-tool-task';
+import { DEFAULT_INBOX_AVATAR } from '@northcx/const';
 import {
   agentDisplayName,
   formatTaskLabelPath,
@@ -7,8 +8,7 @@ import {
   type TaskListFilterDateField,
   type TaskListFilterSetField,
   toTaskListFilterAgentCreator,
-} from '@lobechat/types';
-import { Avatar, Icon } from '@lobehub/ui';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import type { LucideIcon } from 'lucide-react';
 import {

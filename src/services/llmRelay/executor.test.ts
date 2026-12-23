@@ -1,4 +1,4 @@
-import type { LlmExecuteData, LlmRelayBatch } from '@lobechat/agent-gateway-client';
+import type { LlmExecuteData, LlmRelayBatch } from '@northcx/agent-gateway-client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

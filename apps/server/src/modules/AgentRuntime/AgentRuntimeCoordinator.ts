@@ -1,5 +1,5 @@
-import { type AgentState } from '@lobechat/agent-runtime';
-import { type FollowUpBehavior, type UIChatMessage } from '@lobechat/types';
+import { type AgentState } from '@northcx/agent-runtime';
+import { type FollowUpBehavior, type UIChatMessage } from '@northcx/types';
 import debug from 'debug';
 
 import { type AgentOperationMetadata, type StepResult } from './AgentStateManager';

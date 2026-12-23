@@ -1,4 +1,4 @@
-import { OFFICIAL_MCP_SERVERS } from '@lobechat/const';
+import { OFFICIAL_MCP_SERVERS } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { initialState } from '@/store/tool/initialState';

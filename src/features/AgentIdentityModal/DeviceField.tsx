@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { LockIcon, ServerIcon } from 'lucide-react';
 import type { KeyboardEvent } from 'react';

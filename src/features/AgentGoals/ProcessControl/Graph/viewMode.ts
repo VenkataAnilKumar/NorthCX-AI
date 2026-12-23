@@ -1,4 +1,4 @@
-import type { GoalStatus } from '@lobechat/types';
+import type { GoalStatus } from '@northcx/types';
 
 import type { GoalGraphView } from '../goalGraphViewModel';
 

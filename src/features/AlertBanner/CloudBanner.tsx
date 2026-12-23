@@ -1,6 +1,5 @@
 'use client';
 
-import { LOBE_CHAT_CLOUD, UTM_SOURCE } from '@lobechat/business-const';
 import {
   Button,
   Center,
@@ -10,6 +9,7 @@ import {
   Icon,
   lobeStaticStylish,
 } from '@lobehub/ui';
+import { LOBE_CHAT_CLOUD, UTM_SOURCE } from '@northcx/business-const';
 import { useSize } from 'ahooks';
 import { ArrowRightIcon } from 'lucide-react';
 import { memo, useEffect, useRef, useState } from 'react';

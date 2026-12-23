@@ -1,4 +1,4 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ExecutionPlan } from './agencyConfig';
@@ -12,19 +12,19 @@ const offlineBoundDevice = {
 const loadDescribe = async (branding?: Partial<Record<'BRANDING_NAME', string>>) => {
   vi.resetModules();
   if (branding) {
-    vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+    vi.doMock('@northcx/business-const', async (importOriginal) => ({
       ...(await importOriginal<typeof BusinessConst>()),
       ...branding,
     }));
     // Under vitest 5 a `doMock` only lands once the test file itself imports
     // something, so pull the mocked module in before the one under test.
-    await import('@lobechat/business-const');
+    await import('@northcx/business-const');
   }
   return (await import('./executionTargetRules')).describeLockedDevicePicker;
 };
 
 afterEach(() => {
-  vi.doUnmock('@lobechat/business-const');
+  vi.doUnmock('@northcx/business-const');
   vi.resetModules();
 });
 

@@ -1,4 +1,4 @@
-import { isPersistentSandboxMode, type SandboxMode } from '@lobechat/builtin-tool-cloud-sandbox';
+import { isPersistentSandboxMode, type SandboxMode } from '@northcx/builtin-tool-cloud-sandbox';
 
 import type { UnansweredUserTurn } from './unansweredUserTurns';
 import { formatUnansweredUserTurns } from './unansweredUserTurns';

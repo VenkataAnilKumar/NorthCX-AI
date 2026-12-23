@@ -1,9 +1,9 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { confirmModal, ContextMenuTrigger, type DropdownItem, Icon, ScrollArea } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { XIcon } from 'lucide-react';
 import { memo, useCallback } from 'react';

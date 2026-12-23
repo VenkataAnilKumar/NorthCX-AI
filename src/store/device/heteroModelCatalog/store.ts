@@ -1,4 +1,4 @@
-import type { HeterogeneousAgentModelCatalogSuccess } from '@lobechat/types';
+import type { HeterogeneousAgentModelCatalogSuccess } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

@@ -46,10 +46,10 @@ bun run dev:spa
 bun run dev
 
 # Standalone Hono backend service
-pnpm --filter @lobechat/server dev
+pnpm --filter @northcx/server dev
 ```
 
-The file-parse worker is a prebuilt file the server starts by absolute path. `bun run dev` builds it before starting (`bun run build:file-parse-worker`); the standalone `pnpm --filter @lobechat/server dev` does not, so build it from the repo root first. Both run the server from the repo root, where it finds `public/` and `dist/file-parse-worker/`.
+The file-parse worker is a prebuilt file the server starts by absolute path. `bun run dev` builds it before starting (`bun run build:file-parse-worker`); the standalone `pnpm --filter @northcx/server dev` does not, so build it from the repo root first. Both run the server from the repo root, where it finds `public/` and `dist/file-parse-worker/`.
 
 After `dev:spa` starts, the terminal prints a **Debug Proxy** URL:
 

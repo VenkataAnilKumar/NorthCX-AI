@@ -8,8 +8,8 @@
  * keystroke instead of swapping placeholder ids once the server answers.
  *
  * Kept here (a zero-dependency package) so both the edge schemas and the client
- * generator share one definition; `@lobechat/utils` builds the generator on top.
- * Prefixes mirror `idGenerator`'s table in `@lobechat/database`.
+ * generator share one definition; `@northcx/utils` builds the generator on top.
+ * Prefixes mirror `idGenerator`'s table in `@northcx/database`.
  */
 export const CLIENT_ALLOCATABLE_PREFIXES = {
   messages: 'msg',

@@ -1,4 +1,4 @@
-import { isGoalPrompt } from '@lobechat/builtin-tool-goal';
+import { isGoalPrompt } from '@northcx/builtin-tool-goal';
 
 import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
 

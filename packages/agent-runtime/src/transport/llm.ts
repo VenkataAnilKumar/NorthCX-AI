@@ -8,7 +8,7 @@ import type {
   ModelReasoning,
   ModelUsage,
   OpenAIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentEvent, AgentState, CallLLMPayload } from '../types';
 import type { ClassifiedLLMError } from '../utils';
@@ -159,7 +159,7 @@ export interface LLMTrace {
  *
  * Generalizes today's primitive `Agent.modelRuntime` hook. The adapter maps the
  * runtime payload to its provider format, so the package stays free of
- * `@lobechat/model-runtime`.
+ * `@northcx/model-runtime`.
  */
 export interface LLMTransport {
   /** Creates an optional host tracing scope; no instruction orchestration lives behind it. */

@@ -1,4 +1,4 @@
-import { DEVICE_GIT_OUTDATED } from '@lobechat/types';
+import { DEVICE_GIT_OUTDATED } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DeviceGitOutdatedError, gitService, isDeviceGitOutdated } from './git';

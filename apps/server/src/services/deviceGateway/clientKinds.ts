@@ -1,7 +1,7 @@
-import { deviceRpcClients } from '@lobechat/device-control/rpc-clients';
-import type { GatewayDispatchTarget } from '@lobechat/device-gateway-client';
-import { deviceToolClients } from '@lobechat/mecha';
-import type { DeviceClient } from '@lobechat/types';
+import { deviceRpcClients } from '@northcx/device-control/rpc-clients';
+import type { GatewayDispatchTarget } from '@northcx/device-gateway-client';
+import { deviceToolClients } from '@northcx/mecha';
+import type { DeviceClient } from '@northcx/types';
 
 const DESKTOP_ONLY: DeviceClient[] = ['desktop'];
 
@@ -15,7 +15,7 @@ const DESKTOP_ONLY: DeviceClient[] = ['desktop'];
  *   that is the one client known to run them without reading the device's
  *   system info (an older `lh connect` dispatches them by `apiName`)
  * - message API → desktop only (only the desktop app implements a messenger)
- * - RPC → `deviceRpcClients` in `@lobechat/device-control`
+ * - RPC → `deviceRpcClients` in `@northcx/device-control`
  *
  * Sent to the gateway as `clientKinds` so a device holding both the desktop
  * app and `lh connect` routes each call to a client that can run it.

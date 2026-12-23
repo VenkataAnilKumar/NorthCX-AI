@@ -1,4 +1,4 @@
-import type { ChatToolPayload, HeterogeneousToolStateSnapshot } from '@lobechat/types';
+import type { ChatToolPayload, HeterogeneousToolStateSnapshot } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { merge } from '@/utils/merge';

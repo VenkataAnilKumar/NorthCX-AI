@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { ASYNC_TASK_TIMEOUT } from '@lobechat/business-config/server';
-import { FileParseBudgetError } from '@lobechat/file-loaders';
+import { ASYNC_TASK_TIMEOUT } from '@northcx/business-config/server';
+import { FileParseBudgetError } from '@northcx/file-loaders';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

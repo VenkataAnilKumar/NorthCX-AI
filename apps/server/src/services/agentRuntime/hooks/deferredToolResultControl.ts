@@ -1,7 +1,7 @@
-import type { AgentState, ToolRunResult } from '@lobechat/agent-runtime';
-import { selectToolSourceMap } from '@lobechat/agent-runtime';
-import type { SerializedAgentHook } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { AgentState, ToolRunResult } from '@northcx/agent-runtime';
+import { selectToolSourceMap } from '@northcx/agent-runtime';
+import type { SerializedAgentHook } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import type { MessageModel } from '@/database/models/message';

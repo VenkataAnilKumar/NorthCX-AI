@@ -1,4 +1,4 @@
-import type { ExecAgentResult } from '@lobechat/types';
+import type { ExecAgentResult } from '@northcx/types';
 import debug from 'debug';
 
 import { onAgentInboxRunQueued } from '@/business/server/agentInboxQueued';

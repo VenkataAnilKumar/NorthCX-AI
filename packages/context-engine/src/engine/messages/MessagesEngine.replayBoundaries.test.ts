@@ -1,4 +1,4 @@
-import type { ContextReplaySnapshot, UIChatMessage } from '@lobechat/types';
+import type { ContextReplaySnapshot, UIChatMessage } from '@northcx/types';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { MessagesEngine } from './MessagesEngine';

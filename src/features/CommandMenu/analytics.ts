@@ -1,4 +1,4 @@
-import { uuid } from '@lobechat/utils';
+import { uuid } from '@northcx/utils';
 import { useCallback, useEffect, useRef } from 'react';
 
 import { isDesktop } from '@/const/version';

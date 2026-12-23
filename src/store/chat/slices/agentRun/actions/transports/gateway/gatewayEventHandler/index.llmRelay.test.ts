@@ -1,5 +1,5 @@
-import type { AgentStreamEvent, LlmExecuteData } from '@lobechat/agent-gateway-client';
-import type { ConversationContext, UIChatMessage } from '@lobechat/types';
+import type { AgentStreamEvent, LlmExecuteData } from '@northcx/agent-gateway-client';
+import type { ConversationContext, UIChatMessage } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageService } from '@/services/message';

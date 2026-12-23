@@ -1,4 +1,4 @@
-import type * as WechatAdapterModule from '@lobechat/chat-adapter-wechat';
+import type * as WechatAdapterModule from '@northcx/chat-adapter-wechat';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as PublicUrlFetchModule from '../publicUrlFetch';
@@ -46,7 +46,7 @@ const WechatUploadMediaType = vi.hoisted(() => ({
   VOICE: 2,
 }));
 
-vi.mock('@lobechat/chat-adapter-wechat', async (importOriginal) => {
+vi.mock('@northcx/chat-adapter-wechat', async (importOriginal) => {
   const actual = await importOriginal<typeof WechatAdapterModule>();
   return {
     createWechatAdapter: mockCreateWechatAdapter,
@@ -231,7 +231,7 @@ describe('WechatGatewayClient', () => {
   it('authorizes forwarded messages with the token derived from the bot token', async () => {
     let resolveLoop: ((value: any) => void) | undefined;
     const { deriveWechatWebhookToken } = await vi.importActual<typeof WechatAdapterModule>(
-      '@lobechat/chat-adapter-wechat',
+      '@northcx/chat-adapter-wechat',
     );
 
     mockGetUpdates

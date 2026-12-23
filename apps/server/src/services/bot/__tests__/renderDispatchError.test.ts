@@ -1,4 +1,4 @@
-import type { ChatErrorDispatchContext } from '@lobechat/types';
+import type { ChatErrorDispatchContext } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { renderAgentError } from '../replyTemplate';

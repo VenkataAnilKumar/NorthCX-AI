@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { executeToolWithRetry } from '@lobechat/agent-runtime';
-import { CloudSandboxExecutionRuntime } from '@lobechat/builtin-tool-cloud-sandbox/executionRuntime';
 import { SdkErrorCode, SdkHttpError } from '@modelcontextprotocol/client';
+import { executeToolWithRetry } from '@northcx/agent-runtime';
+import { CloudSandboxExecutionRuntime } from '@northcx/builtin-tool-cloud-sandbox/executionRuntime';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

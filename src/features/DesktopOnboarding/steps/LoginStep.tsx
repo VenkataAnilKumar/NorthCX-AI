@@ -1,8 +1,8 @@
 'use client';
 
-import { type AuthorizationPhase, type AuthorizationProgress } from '@lobechat/electron-client-ipc';
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import { Alert, Button, Center, cssVar, Divider, Flexbox, Icon, Input, Text } from '@lobehub/ui';
+import { type AuthorizationPhase, type AuthorizationProgress } from '@northcx/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { Cloud, LogOutIcon, Server, Undo2Icon } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -3,8 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { FtsSearchDocumentEntity } from '@lobechat/types';
-import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
+import type { FtsSearchDocumentEntity } from '@northcx/types';
+import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as FtsSearchDocumentRepository from '../../../../packages/database/src/repositories/ftsSearchDocument';

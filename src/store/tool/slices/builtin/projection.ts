@@ -1,18 +1,18 @@
-import { onDemandBuiltinToolIds } from '@lobechat/builtin-tools';
+import { onDemandBuiltinToolIds } from '@northcx/builtin-tools';
 import {
   getImplicitBuiltinSkillIds,
   getLegacyDisabledBuiltinSkillIds,
   legacyBuiltinSkillIds,
   type SkillDiscoveryChatConfig,
-} from '@lobechat/mecha/builtinSkillGate';
-import type { AgentPluginEntry } from '@lobechat/types';
-import { getBuiltinOverrides } from '@lobechat/types';
+} from '@northcx/mecha/builtinSkillGate';
+import type { AgentPluginEntry } from '@northcx/types';
+import { getBuiltinOverrides } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 
 import type { BuiltinToolState } from './initialState';
 
-export { resolveUninstalledBuiltinTools } from '@lobechat/builtin-tools';
+export { resolveUninstalledBuiltinTools } from '@northcx/builtin-tools';
 
 /**
  * The uninstalled-builtin list is one entry: the active identity

@@ -1,5 +1,5 @@
-import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE, INBOX_SESSION_ID } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
+import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE, INBOX_SESSION_ID } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { eq, not, or, type SQL, sql } from 'drizzle-orm';
 
 import { agents } from '../schemas';

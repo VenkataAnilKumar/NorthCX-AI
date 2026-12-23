@@ -1,6 +1,6 @@
-import { LarkApiClient } from '@lobechat/chat-adapter-feishu';
-import { LineApiClient } from '@lobechat/chat-adapter-line';
-import { fetchQrCode, pollQrStatus } from '@lobechat/chat-adapter-wechat';
+import { LarkApiClient } from '@northcx/chat-adapter-feishu';
+import { LineApiClient } from '@northcx/chat-adapter-line';
+import { fetchQrCode, pollQrStatus } from '@northcx/chat-adapter-wechat';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

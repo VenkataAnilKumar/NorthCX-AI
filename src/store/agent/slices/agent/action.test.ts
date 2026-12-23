@@ -1,6 +1,6 @@
-import { DEFAULT_AGENT_CONFIG } from '@lobechat/const';
-import { CHAT_GROUP_SESSION_ID_PREFIX } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { DEFAULT_AGENT_CONFIG } from '@northcx/const';
+import { CHAT_GROUP_SESSION_ID_PREFIX } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

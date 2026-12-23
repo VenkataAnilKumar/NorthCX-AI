@@ -1,7 +1,7 @@
 'use client';
 
-import { MARKDOWN_MIME_TYPES } from '@lobechat/const';
 import { Center, Spin } from '@lobehub/ui';
+import { MARKDOWN_MIME_TYPES } from '@northcx/const';
 import type { CSSProperties, JSXElementConstructor, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useState } from 'react';
 

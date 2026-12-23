@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ArtboardBoardView, ArtboardItem } from '@lobechat/types';
+import type { ArtboardBoardView, ArtboardItem } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ArtboardPublishService } from '.';

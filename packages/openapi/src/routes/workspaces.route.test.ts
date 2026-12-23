@@ -27,7 +27,7 @@ vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: async () => holder.serverDB,
 }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   get ENABLE_BUSINESS_FEATURES() {
     return holder.business;
@@ -148,7 +148,7 @@ vi.mock('@/business/server/lambda-routers/workspaceAuditLog', () => ({
 
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { apiKeys, users, workspaceMembers, workspaces } = await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { errorInitFromException, renderApiError } = await import('../common/errors');
 const { userAuthMiddleware } = await import('../middleware/auth');

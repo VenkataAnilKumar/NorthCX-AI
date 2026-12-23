@@ -1,4 +1,4 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   chainExpertiseRuleDirection,
   chainExpertiseRuleDraft,
@@ -9,8 +9,8 @@ import {
   EXPERTISE_RULE_DRAFT_PROMPT_VERSION,
   EXPERTISE_RULE_GROUP_DRAFT_JSON_SCHEMA,
   EXPERTISE_RULE_GROUP_DRAFT_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import { EXPERTISE_RULE_DIRECTIONS, RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { EXPERTISE_RULE_DIRECTIONS, RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 import { ExpertiseModel } from '@/database/models/expertise';

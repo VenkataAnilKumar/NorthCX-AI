@@ -1,4 +1,4 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // Each case re-imports the agent modules from cold after `vi.resetModules()`,
@@ -20,14 +20,14 @@ vi.setConfig({ testTimeout: 30_000 });
  */
 const loadAvatars = async (brandingLogoUrl: string) => {
   vi.resetModules();
-  vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+  vi.doMock('@northcx/business-const', async (importOriginal) => ({
     ...(await importOriginal<typeof BusinessConst>()),
     BRANDING_LOGO_URL: brandingLogoUrl,
   }));
   // Import the mocked module from the test file first. Under vitest 5 a
   // `doMock` only lands once the test file itself imports something, so modules
   // reached transitively below would otherwise see the previous case's mock.
-  await import('@lobechat/business-const');
+  await import('@northcx/business-const');
 
   const [agentBuilder, groupAgentBuilder, pageAgent, inbox] = await Promise.all([
     import('./agent-builder'),
@@ -45,7 +45,7 @@ const loadAvatars = async (brandingLogoUrl: string) => {
 };
 
 afterEach(() => {
-  vi.doUnmock('@lobechat/business-const');
+  vi.doUnmock('@northcx/business-const');
   vi.resetModules();
 });
 

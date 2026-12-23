@@ -1,8 +1,8 @@
 'use client';
 
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@lobechat/const';
 import { Avatar, cssVar, Icon, Tag } from '@lobehub/ui';
 import { McpIcon } from '@lobehub/ui/icons';
+import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
 import { memo } from 'react';
 
 import type { AgentBoundConnector } from '@/store/tool/slices/connector/types';

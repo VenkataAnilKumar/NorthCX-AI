@@ -4,8 +4,8 @@
  * live in a replica (`replica:sync` keys) instead of the `notebook:documents`
  * SWR entry.
  */
-import { lobeAgentExecutor } from '@lobechat/builtin-tool-lobe-agent/client/executor';
-import type { BuiltinToolContext } from '@lobechat/types';
+import { lobeAgentExecutor } from '@northcx/builtin-tool-lobe-agent/client/executor';
+import type { BuiltinToolContext } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

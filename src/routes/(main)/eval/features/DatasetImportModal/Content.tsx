@@ -1,10 +1,10 @@
 'use client';
 
+import { Alert, Flexbox, toast } from '@lobehub/ui';
 import type {
   AgentEvalDatasetPackageBindings,
   AgentEvalDatasetPackagePreview,
-} from '@lobechat/types';
-import { Alert, Flexbox, toast } from '@lobehub/ui';
+} from '@northcx/types';
 import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

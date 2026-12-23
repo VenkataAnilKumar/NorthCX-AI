@@ -1,8 +1,8 @@
 'use client';
 
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
 import { ActionIcon, Alert, Button, Center, Flexbox, Icon, Spin, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowLeftIcon, RefreshCwIcon, Trash2Icon } from 'lucide-react';
 import { memo } from 'react';

@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata, ChatTopicStatus, TopicQuerySortBy } from '@lobechat/types';
-import type { TimingSink } from '@lobechat/utils';
+import type { ChatTopicMetadata, ChatTopicStatus, TopicQuerySortBy } from '@northcx/types';
+import type { TimingSink } from '@northcx/utils';
 
 import { type TopicItem } from '../../schemas';
 

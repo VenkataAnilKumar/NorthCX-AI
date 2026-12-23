@@ -1,3 +1,4 @@
+import { cssVar } from '@lobehub/ui';
 import type {
   WidgetLayoutColor,
   WidgetLayoutCondition,
@@ -6,13 +7,8 @@ import type {
   WidgetLayoutSurface,
   WidgetLayoutValue,
   WidgetOutput,
-} from '@lobechat/types';
-import {
-  WIDGET_LAYOUT_COLORS,
-  WIDGET_LAYOUT_LIMITS,
-  WIDGET_LAYOUT_SURFACES,
-} from '@lobechat/types';
-import { cssVar } from '@lobehub/ui';
+} from '@northcx/types';
+import { WIDGET_LAYOUT_COLORS, WIDGET_LAYOUT_LIMITS, WIDGET_LAYOUT_SURFACES } from '@northcx/types';
 import dayjs from 'dayjs';
 
 /** What layout paths read from: `data.*`, `output.*`, and `item` / `index` inside a repeat. */

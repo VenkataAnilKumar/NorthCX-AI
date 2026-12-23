@@ -1,4 +1,4 @@
-import { DEFAULT_MINI_SYSTEM_AGENT_ITEM } from '@lobechat/const';
+import { DEFAULT_MINI_SYSTEM_AGENT_ITEM } from '@northcx/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { messageService } from '@/services/message';

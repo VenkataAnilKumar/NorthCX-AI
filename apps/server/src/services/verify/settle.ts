@@ -4,8 +4,8 @@ import {
   VERIFICATION_FAILED_ERROR,
   VERIFICATION_OUT_OF_CREDITS_ERROR,
   VERIFICATION_UNJUDGEABLE_ERROR,
-} from '@lobechat/const/goal';
-import { isCheckWaivedByDispute } from '@lobechat/const/verify';
+} from '@northcx/const/goal';
+import { isCheckWaivedByDispute } from '@northcx/const/verify';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
@@ -300,7 +300,7 @@ export const driveTaskFromVerify = async (
 
       // Every summary is a contract string, not copy: the Goal coordinator
       // matches on them to decide whether a paused Goal Task starts another
-      // attempt or opens a decision gate. They live in `@lobechat/const/goal`
+      // attempt or opens a decision gate. They live in `@northcx/const/goal`
       // so the writer and the reader cannot drift apart.
       const pauseSummary =
         outcome === 'unjudgeable'

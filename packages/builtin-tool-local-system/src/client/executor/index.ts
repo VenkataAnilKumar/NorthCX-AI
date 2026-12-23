@@ -11,10 +11,10 @@ import type {
   MoveLocalFilesParams,
   RunCommandParams,
   WriteLocalFileParams,
-} from '@lobechat/electron-client-ipc';
-import { LocalSystemExecutionRuntime, withShellBackgroundTask } from '@lobechat/tool-runtime';
-import type { BuiltinToolContext, BuiltinToolResult } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+} from '@northcx/electron-client-ipc';
+import { LocalSystemExecutionRuntime, withShellBackgroundTask } from '@northcx/tool-runtime';
+import type { BuiltinToolContext, BuiltinToolResult } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { localFileService } from '@/services/electron/localFileService';
 import { getElectronStoreState } from '@/store/electron';

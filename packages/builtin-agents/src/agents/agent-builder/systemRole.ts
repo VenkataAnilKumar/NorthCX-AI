@@ -1,5 +1,5 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { promptAssistantName } from '@lobechat/const';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { promptAssistantName } from '@northcx/const';
 
 /**
  * Agent Builder System Role Template
@@ -9,7 +9,7 @@ import { promptAssistantName } from '@lobechat/const';
  * Keep this prompt about *who the builder is*. The operational detail — the exact
  * tool surface, field-by-field configuration knowledge, naming rules, display
  * conventions — lives in the Agent Builder tool's own system prompt
- * (`@lobechat/builtin-tool-agent-builder`), which is injected alongside this one
+ * (`@northcx/builtin-tool-agent-builder`), which is injected alongside this one
  * whenever the tool is enabled. Duplicating it here is how the two drift apart.
  */
 // Name and product both come from the branding slot, so a renamed deployment

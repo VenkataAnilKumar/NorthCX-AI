@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { RegisterCanvasWorkParams } from '@lobechat/types';
+import type { RegisterCanvasWorkParams } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

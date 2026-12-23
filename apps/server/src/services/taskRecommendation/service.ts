@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import type {
   CreateOnboardingTasksInput,
   OnboardingSuggestedTask,
@@ -8,11 +8,11 @@ import type {
   OnboardingTaskRecommendationPollingResult,
   OnboardingTaskRecommendationSession,
   UserSystemAgentConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   OnboardingTaskRecommendationSessionSchema,
   OnboardingUnderstandingSessionSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';

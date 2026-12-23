@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { ThreadStatus, ThreadType } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import { ThreadStatus, ThreadType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

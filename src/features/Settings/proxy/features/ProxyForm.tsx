@@ -1,8 +1,8 @@
 'use client';
 
-import { type NetworkProxySettings } from '@lobechat/electron-client-ipc';
 import { Button, Flexbox, Input, InputPassword, RadioGroup, Switch, toast } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm, useWatch } from '@lobehub/ui/form';
+import { type NetworkProxySettings } from '@northcx/electron-client-ipc';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,4 +1,4 @@
-import type { NorthCXCustomer, NorthCXCustomerConversation } from '@lobechat/types';
+import type { NorthCXCustomer, NorthCXCustomerConversation } from '@northcx/types';
 
 import { humanize } from './format';
 import { countOf } from './knowledge';

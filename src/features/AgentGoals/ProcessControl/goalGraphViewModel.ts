@@ -1,4 +1,4 @@
-import { GOAL_CLARIFICATION_TITLE, GOAL_MACHINE_GATE_TITLE } from '@lobechat/const/goal';
+import { GOAL_CLARIFICATION_TITLE, GOAL_MACHINE_GATE_TITLE } from '@northcx/const/goal';
 import type {
   GoalGraphDecision,
   GoalGraphEdge,
@@ -11,9 +11,9 @@ import type {
   GoalReportState,
   GoalSpend,
   WorkType,
-} from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
-import { isClosedByRetirement } from '@lobechat/utils/verify/acceptanceStatus';
+} from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
+import { isClosedByRetirement } from '@northcx/utils/verify/acceptanceStatus';
 
 /**
  * Read model for the Goal process-control surface.

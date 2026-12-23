@@ -1,6 +1,5 @@
 'use client';
 
-import type { DeviceListItem, DeviceVisibility } from '@lobechat/types';
 import {
   Button,
   confirmModal,
@@ -14,6 +13,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { DeviceListItem, DeviceVisibility } from '@northcx/types';
 import { t } from 'i18next';
 import { CircleCheck, Lock, Users } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';

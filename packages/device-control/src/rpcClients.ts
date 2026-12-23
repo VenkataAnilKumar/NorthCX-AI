@@ -1,9 +1,9 @@
-import type { DeviceClient } from '@lobechat/types';
+import type { DeviceClient } from '@northcx/types';
 
 import type { DeviceRpcMethod } from './dispatch';
 
 // Dependency-free on purpose: the server imports this through the
-// `@lobechat/device-control/rpc-clients` subpath. The package root pulls in
+// `@northcx/device-control/rpc-clients` subpath. The package root pulls in
 // the local file shell and native agent runtimes, which would be traced into
 // every serverless function.
 

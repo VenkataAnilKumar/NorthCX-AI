@@ -1,4 +1,4 @@
-import type { BuiltinRender } from '@lobechat/types';
+import type { BuiltinRender } from '@northcx/types';
 
 import { MemoryApiName } from '../../types';
 import AddActivityMemoryRender from './AddActivityMemory';

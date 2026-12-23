@@ -1,5 +1,5 @@
-import type { WeComOutbound, WeComThreadId } from '@lobechat/chat-adapter-wecom';
-import { createInProcessWeComOutbound } from '@lobechat/chat-adapter-wecom';
+import type { WeComOutbound, WeComThreadId } from '@northcx/chat-adapter-wecom';
+import { createInProcessWeComOutbound } from '@northcx/chat-adapter-wecom';
 import debug from 'debug';
 
 import { getServerDB } from '@/database/core/db-adaptor';

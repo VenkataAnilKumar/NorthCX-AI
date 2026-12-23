@@ -1,4 +1,4 @@
-import type { HeteroPermissionMode } from '@lobechat/types';
+import type { HeteroPermissionMode } from '@northcx/types';
 
 import type { TopicModel } from '@/database/models/topic';
 

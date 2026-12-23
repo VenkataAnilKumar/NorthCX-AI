@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Alert, Flexbox, Text } from '@lobehub/ui';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import type { WebhookIdArgs } from '../../types';

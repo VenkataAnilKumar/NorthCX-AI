@@ -1,7 +1,7 @@
-import { BrowserIdentifier, BrowserManifest } from '@lobechat/builtin-tool-browser';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { DeviceClient } from '@lobechat/types';
+import { BrowserIdentifier, BrowserManifest } from '@northcx/builtin-tool-browser';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { DeviceClient } from '@northcx/types';
 import debug from 'debug';
 
 import { deviceGateway } from '@/server/services/deviceGateway';

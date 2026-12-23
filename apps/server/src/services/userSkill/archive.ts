@@ -1,5 +1,5 @@
-import { SKILL_INDEX_FILENAME } from '@lobechat/database/schemas';
-import type { SkillArchiveFile } from '@lobechat/types';
+import { SKILL_INDEX_FILENAME } from '@northcx/database/schemas';
+import type { SkillArchiveFile } from '@northcx/types';
 import { unzipSync, zipSync } from 'fflate';
 import { sha256 } from 'js-sha256';
 

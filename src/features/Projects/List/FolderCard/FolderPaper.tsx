@@ -1,7 +1,7 @@
-import type { TaskStatus } from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
 import { Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskStatus } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';

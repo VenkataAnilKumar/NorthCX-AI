@@ -1,6 +1,5 @@
 'use client';
 
-import { formatSize } from '@lobechat/utils/format';
 import {
   ActionIcon,
   Button,
@@ -16,6 +15,7 @@ import {
   Text,
   useAppElement,
 } from '@lobehub/ui';
+import { formatSize } from '@northcx/utils/format';
 import { ArrowLeft, ArrowRight, Download, ExternalLink, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';

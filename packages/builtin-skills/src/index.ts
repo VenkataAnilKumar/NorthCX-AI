@@ -1,4 +1,4 @@
-import type { BuiltinSkill } from '@lobechat/types';
+import type { BuiltinSkill } from '@northcx/types';
 
 import { AgentBrowserSkill } from './agent-browser';
 import { ArtifactsSkill } from './artifacts';
@@ -24,7 +24,7 @@ export {
   type ReactArtifactProject,
   type ReactArtifactTemplateOptions,
   type ReactArtifactTemplateOverrides,
-} from '@lobechat/artifact-template';
+} from '@northcx/artifact-template';
 
 export const builtinSkills: BuiltinSkill[] = [
   AgentBrowserSkill,

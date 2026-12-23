@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXTestDefinition } from '@lobechat/types';
 import { Button, Checkbox, Flexbox, Input, Select, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXTestDefinition } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FormEvent, memo, useState } from 'react';
 

@@ -1,6 +1,6 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Button, Checkbox, Flexbox, Icon, InputPassword, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { Loader2Icon, LockIcon } from 'lucide-react';
 import { type FormEvent, useState } from 'react';

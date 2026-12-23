@@ -1,4 +1,4 @@
-import { CanvasApiName } from '@lobechat/builtin-tool-canvas';
+import { CanvasApiName } from '@northcx/builtin-tool-canvas';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { takeWorkIntent } from '@/utils/clientWorkIntentStash';

@@ -1,4 +1,4 @@
-import type { HeteroPermissionMode } from '@lobechat/types';
+import type { HeteroPermissionMode } from '@northcx/types';
 
 import { ASK_USER_TOOL_FULL_NAME } from '../../../askUser/constants';
 import {

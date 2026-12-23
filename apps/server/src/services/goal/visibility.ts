@@ -1,4 +1,4 @@
-import type { GoalVisibility } from '@lobechat/types';
+import type { GoalVisibility } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 

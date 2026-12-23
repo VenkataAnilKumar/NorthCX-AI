@@ -3,7 +3,7 @@ import {
   type HeteroSessionImportPayload,
   type HeteroSessionImportSource,
   type HeteroSessionScanResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

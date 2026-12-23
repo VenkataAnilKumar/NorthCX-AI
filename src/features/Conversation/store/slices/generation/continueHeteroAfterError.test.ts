@@ -1,4 +1,4 @@
-import { HETERO_CONTINUE_PROMPT } from '@lobechat/const';
+import { HETERO_CONTINUE_PROMPT } from '@northcx/const';
 import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

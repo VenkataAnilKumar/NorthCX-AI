@@ -2,7 +2,7 @@ import {
   goalClarificationIslandKey,
   goalDecisionIslandKey,
   goalSignOffIslandKey,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalDecisionOption,
   GoalEventEntityType,
@@ -11,7 +11,7 @@ import type {
   GoalGraphSnapshot,
   GoalNodeAcceptance,
   GoalStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 

@@ -20,7 +20,7 @@ const { getTestDB } = await import('@/database/core/getTestDB');
 const { eq } = await import('drizzle-orm');
 const { apiKeys, topics, trashItems, users, workspaceMembers, workspaces } =
   await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { TrashService } = await import('@/server/services/trash');
 const { errorInitFromException, renderApiError } = await import('../common/errors');

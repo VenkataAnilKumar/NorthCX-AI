@@ -1,5 +1,5 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { getConnectorCatalog } from '@lobechat/const';
+import { builtinTools } from '@northcx/builtin-tools';
+import { getConnectorCatalog } from '@northcx/const';
 
 import type { ConnectorModel } from '@/database/models/connector';
 import type { PluginModel } from '@/database/models/plugin';

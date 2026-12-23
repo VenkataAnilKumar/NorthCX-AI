@@ -1,4 +1,4 @@
-import { pickString, toRecord } from '@lobechat/utils/object';
+import { pickString, toRecord } from '@northcx/utils/object';
 
 import type { AskUserQuestionArgs, AskUserQuestionItem, AskUserQuestionOption } from './types';
 

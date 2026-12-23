@@ -1,5 +1,5 @@
-import { useToolRenderCapabilities } from '@lobechat/shared-tool-ui';
-import type { SearchFilesState } from '@lobechat/tool-runtime';
+import { useToolRenderCapabilities } from '@northcx/shared-tool-ui';
+import type { SearchFilesState } from '@northcx/tool-runtime';
 import { memo } from 'react';
 
 import SearchView from './SearchView';

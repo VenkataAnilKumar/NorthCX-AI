@@ -1,10 +1,10 @@
 import {
   ImageGenerationApiName,
   ImageGenerationIdentifier,
-} from '@lobechat/builtin-tool-image-generation';
-import { isCallSubAgentCall } from '@lobechat/builtin-tool-lobe-agent';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import type { ChatToolResult } from '@lobechat/types';
+} from '@northcx/builtin-tool-image-generation';
+import { isCallSubAgentCall } from '@northcx/builtin-tool-lobe-agent';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import type { ChatToolResult } from '@northcx/types';
 
 interface CustomToolRenderInput {
   apiName: string;

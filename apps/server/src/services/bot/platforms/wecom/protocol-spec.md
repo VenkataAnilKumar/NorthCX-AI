@@ -1,6 +1,6 @@
 # 企业微信智能机器人（API 模式・长连接）通信协议规范
 
-> 适用对象：`@lobechat/chat-adapter-wecom` 与 `platforms/wecom` 的实现与维护者。
+> 适用对象：`@northcx/chat-adapter-wecom` 与 `platforms/wecom` 的实现与维护者。
 >
 > 整理依据（均于 2026-11-05 核对）：企业微信开发者文档 [长连接](https://developer.work.weixin.qq.com/document/path/101463)、[接收消息](https://developer.work.weixin.qq.com/document/path/100719)、[userid 转换](https://developer.work.weixin.qq.com/document/path/101521)，以及官方 Node SDK `@wecom/aibot-node-sdk@1.0.7`（MIT）的帧格式与行为。
 >

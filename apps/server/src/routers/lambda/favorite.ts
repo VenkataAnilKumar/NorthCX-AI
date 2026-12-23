@@ -1,9 +1,4 @@
-import {
-  FAVORITE_LIMIT,
-  FAVORITE_TYPES,
-  type FavoriteItem,
-  toFavoriteTitle,
-} from '@lobechat/types';
+import { FAVORITE_LIMIT, FAVORITE_TYPES, type FavoriteItem, toFavoriteTitle } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,5 +1,5 @@
-import type { HeterogeneousAgentModel } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { HeterogeneousAgentModel } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import type { AskUserBridge, InterventionAnswer } from '../../askUser/AskUserBridge';
 import type { AcpAgentSessionOptions } from '../../core/acp/agentSession';

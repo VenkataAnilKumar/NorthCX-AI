@@ -5,8 +5,8 @@ import {
   defaultToolIds,
   isAgentShareAllowedBuiltinIdentifier,
   runtimeManagedToolIds,
-} from '@lobechat/builtin-tools';
-import { getFeatureDisabledToolIds } from '@lobechat/builtin-tools/featureGates';
+} from '@northcx/builtin-tools';
+import { getFeatureDisabledToolIds } from '@northcx/builtin-tools/featureGates';
 import { describe, expect, it } from 'vitest';
 
 import { resolveDiscoveryPool } from './discoveryPool';

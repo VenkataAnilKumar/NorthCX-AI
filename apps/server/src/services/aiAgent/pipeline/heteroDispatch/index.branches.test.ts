@@ -1,6 +1,6 @@
-import { HETEROGENEOUS_PROVIDER_BINDING_LOCAL_ONLY_ERROR } from '@lobechat/heterogeneous-agents';
-import { CHANNEL_CLI_INSTRUCTIONS } from '@lobechat/prompts';
-import { ChatErrorType } from '@lobechat/types';
+import { HETEROGENEOUS_PROVIDER_BINDING_LOCAL_ONLY_ERROR } from '@northcx/heterogeneous-agents';
+import { CHANNEL_CLI_INSTRUCTIONS } from '@northcx/prompts';
+import { ChatErrorType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

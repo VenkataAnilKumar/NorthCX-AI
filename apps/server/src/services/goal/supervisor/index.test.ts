@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { ExecAgentResult } from '@lobechat/types';
-import { summarizeGoalSupervision } from '@lobechat/types';
+import type { ExecAgentResult } from '@northcx/types';
+import { summarizeGoalSupervision } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

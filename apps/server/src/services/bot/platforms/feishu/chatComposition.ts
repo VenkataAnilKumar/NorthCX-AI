@@ -1,4 +1,4 @@
-import type { LarkApiClient } from '@lobechat/chat-adapter-feishu';
+import type { LarkApiClient } from '@northcx/chat-adapter-feishu';
 import debug from 'debug';
 
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';

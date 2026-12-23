@@ -2,7 +2,7 @@ import {
   DEFAULT_SANDBOX_DRIVE,
   deriveSandboxStorageKey,
   type SandboxDrive,
-} from '@lobechat/builtin-tool-cloud-sandbox';
+} from '@northcx/builtin-tool-cloud-sandbox';
 import { TRPCError } from '@trpc/server';
 
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';

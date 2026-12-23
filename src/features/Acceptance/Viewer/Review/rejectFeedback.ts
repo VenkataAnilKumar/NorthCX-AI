@@ -1,4 +1,4 @@
-import type { AcceptanceAttachment, AcceptanceCommentItem } from '@lobechat/types';
+import type { AcceptanceAttachment, AcceptanceCommentItem } from '@northcx/types';
 
 import type { AcceptanceBundle } from '@/services/verify';
 

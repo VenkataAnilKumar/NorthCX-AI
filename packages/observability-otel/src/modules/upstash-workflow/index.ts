@@ -1,8 +1,8 @@
-import { errorNameFrom } from '@lobechat/utils';
+import { errorNameFrom } from '@northcx/utils';
 import { metrics, trace } from '@opentelemetry/api';
 
 const meter = metrics.getMeter('server-services-upstash-workflow');
-export const tracer = trace.getTracer('@lobechat/upstash-workflow', '0.0.1');
+export const tracer = trace.getTracer('@northcx/upstash-workflow', '0.0.1');
 
 export const ATTR_UPSTASH_WORKFLOW_OPERATION = 'upstash_workflow_operation' as const;
 export const ATTR_UPSTASH_WORKFLOW_STATUS = 'upstash_workflow_status' as const;

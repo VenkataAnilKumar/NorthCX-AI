@@ -1,9 +1,9 @@
 'use client';
 
-import { isSkillRegistryId } from '@lobechat/const';
-import { LayersEnum } from '@lobechat/types';
 import { Icon, toast } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { isSkillRegistryId } from '@northcx/const';
+import { LayersEnum } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { LucideIcon } from 'lucide-react';
 import { Brain, ClipboardCheck } from 'lucide-react';

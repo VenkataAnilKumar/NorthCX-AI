@@ -1,5 +1,5 @@
-import type { ToolRunContext } from '@lobechat/agent-runtime';
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ToolRunContext } from '@northcx/agent-runtime';
+import type { ChatToolPayload } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatStore } from '@/store/chat/store';

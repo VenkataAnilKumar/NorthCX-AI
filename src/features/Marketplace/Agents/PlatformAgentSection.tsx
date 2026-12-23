@@ -1,8 +1,8 @@
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import type { PlatformAgentSummary } from '@lobechat/types';
-import { toPlatformAgentSlug } from '@lobechat/types';
 import { Icon, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import type { PlatformAgentSummary } from '@northcx/types';
+import { toPlatformAgentSlug } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon } from 'lucide-react';
 import { memo, useState } from 'react';

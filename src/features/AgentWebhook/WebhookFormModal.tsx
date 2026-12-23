@@ -1,12 +1,5 @@
 'use client';
 
-import type {
-  GenericWebhookTopicMode,
-  InboundWebhookDeliverySelection,
-  InboundWebhookItem,
-  InboundWebhookItemWithSecret,
-  InboundWebhookRouteItem,
-} from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -24,6 +17,13 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type {
+  GenericWebhookTopicMode,
+  InboundWebhookDeliverySelection,
+  InboundWebhookItem,
+  InboundWebhookItemWithSecret,
+  InboundWebhookRouteItem,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t as translate } from 'i18next';
 import { CheckCircle2 } from 'lucide-react';

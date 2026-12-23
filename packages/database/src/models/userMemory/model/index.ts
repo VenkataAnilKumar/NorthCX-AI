@@ -1,4 +1,4 @@
-import { AssociatedObjectSchema } from '@lobechat/memory-user-memory';
+import { AssociatedObjectSchema } from '@northcx/memory-user-memory';
 import type {
   LayersEnum,
   QueryTaxonomyOptionsParams,
@@ -6,8 +6,8 @@ import type {
   SearchMemoryParams,
   UserMemoryDetail,
   UserMemoryInsert,
-} from '@lobechat/types';
-import { MemorySourceType } from '@lobechat/types';
+} from '@northcx/types';
+import { MemorySourceType } from '@northcx/types';
 
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
 import type { LobeChatDatabase } from '../../../type';

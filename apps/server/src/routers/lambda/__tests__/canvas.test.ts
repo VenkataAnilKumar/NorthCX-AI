@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
+import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WorkModel } from '@/database/models/work';
@@ -53,7 +53,7 @@ const snapshots = vi.hoisted(() => ({
 
 vi.mock('@/server/services/canvas', async () => {
   const { createHash } = await import('node:crypto');
-  const { validateCanvasProject } = await import('@lobechat/canvas');
+  const { validateCanvasProject } = await import('@northcx/canvas');
   return {
     createCanvasStorageService: (_db: unknown, ownerId: string) => ({
       commit: async (canvasId: string, files: any[]) => {

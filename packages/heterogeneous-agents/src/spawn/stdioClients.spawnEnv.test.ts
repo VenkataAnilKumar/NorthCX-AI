@@ -12,7 +12,7 @@ const { resolveCliSpawnPlan, spawnManaged } = vi.hoisted(() => ({
 }));
 
 vi.mock('./cliSpawn', () => ({ resolveCliSpawnPlan }));
-vi.mock('@lobechat/utils/managedProcess', () => ({ spawnManaged }));
+vi.mock('@northcx/utils/managedProcess', () => ({ spawnManaged }));
 
 const fakeChild = () =>
   Object.assign(new EventEmitter(), {

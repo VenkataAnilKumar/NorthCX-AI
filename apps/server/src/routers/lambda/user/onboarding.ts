@@ -1,4 +1,4 @@
-import { UserOnboardingSchema } from '@lobechat/types';
+import { UserOnboardingSchema } from '@northcx/types';
 import { z } from 'zod';
 
 import { router } from '@/libs/trpc/lambda';

@@ -3,7 +3,7 @@ import type {
   ScmIdentityCredentials,
   ScmProvider,
   ScmUpsertIdentityParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import type { ScmIdentityItem } from '../../schemas';

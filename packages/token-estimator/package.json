@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/token-estimator",
+  "name": "@northcx/token-estimator",
   "version": "1.0.0",
   "private": true,
   "description": "Provider-agnostic input-token estimates for chat requests",

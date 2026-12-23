@@ -3,7 +3,7 @@ import type {
   ConnectorLinkProfile,
   ConnectorLinkStatus,
   ConnectorVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { ConnectorToolPermission } from '@/database/schemas';
 

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { type ListItem } from '../../../types';
 import { getRowPriceMultiplier, resolveMetaColumns } from '../metaColumns';
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   isOfficialProvider: (id: string) => id === 'lobehub',
 }));

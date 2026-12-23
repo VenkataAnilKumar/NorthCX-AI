@@ -1,6 +1,6 @@
-import type { DeviceUnavailableErrorData } from '@lobechat/types';
+import type { DeviceUnavailableErrorData } from '@northcx/types';
 
-export type { DeviceUnavailableErrorData } from '@lobechat/types';
+export type { DeviceUnavailableErrorData } from '@northcx/types';
 
 /**
  * Human- and model-readable descriptions for device-channel transport

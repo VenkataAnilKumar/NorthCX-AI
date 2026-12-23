@@ -1,9 +1,9 @@
 'use client';
 
-import type { ModifyNodesArgs, ModifyOperation } from '@lobechat/editor-runtime';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Block, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ModifyNodesArgs, ModifyOperation } from '@northcx/editor-runtime';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Check, DiffIcon, Minus, Plus, X } from 'lucide-react';
 import { memo } from 'react';

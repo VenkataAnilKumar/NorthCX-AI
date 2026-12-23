@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Image, Text, Tooltip } from '@lobehub/ui';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { BadgeCheck, Ban, MessageSquareX } from 'lucide-react';

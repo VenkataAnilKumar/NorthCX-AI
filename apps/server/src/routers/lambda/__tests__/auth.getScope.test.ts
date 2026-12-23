@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { API_KEY_PREFIX } from '@lobechat/utils/apiKey';
+import { API_KEY_PREFIX } from '@northcx/utils/apiKey';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createLambdaContext } from '@/libs/trpc/lambda/context';

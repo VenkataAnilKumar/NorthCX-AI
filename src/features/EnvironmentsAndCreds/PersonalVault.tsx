@@ -1,7 +1,7 @@
 'use client';
 
-import { type CredType } from '@lobechat/types';
 import { Block, Flexbox, Tooltip } from '@lobehub/ui';
+import { type CredType } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode, useState } from 'react';
 

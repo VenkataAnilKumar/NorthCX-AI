@@ -21,7 +21,7 @@ vi.mock('@/services/projectFile', () => ({
 vi.mock('@/services/git', () => ({
   gitService: { getGitWorkingTreeFiles: services.getGitWorkingTreeFiles },
 }));
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   isDesktop: true,
 }));

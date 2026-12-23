@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 import { z } from 'zod';
 
 import type { DeliveryResult, InboundWebhookContext } from '../types';

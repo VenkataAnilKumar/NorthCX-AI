@@ -1,8 +1,19 @@
-import type { CrawlPluginState, CrawlResult } from '@lobechat/types';
-import type { CrawlSuccessResult } from '@lobechat/web-crawler';
-import { CopyButton, Flexbox, Highlighter, Icon, Markdown, stopPropagation } from '@lobehub/ui';
-import { Alert, Descriptions, Segmented, Skeleton, Text } from '@lobehub/ui';
-import { createStaticStyles } from '@lobehub/ui';
+import {
+  Alert,
+  CopyButton,
+  createStaticStyles,
+  Descriptions,
+  Flexbox,
+  Highlighter,
+  Icon,
+  Markdown,
+  Segmented,
+  Skeleton,
+  stopPropagation,
+  Text,
+} from '@lobehub/ui';
+import type { CrawlPluginState, CrawlResult } from '@northcx/types';
+import type { CrawlSuccessResult } from '@northcx/web-crawler';
 import { ExternalLink } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

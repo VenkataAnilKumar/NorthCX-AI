@@ -1,5 +1,5 @@
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import type { LobeToolManifest, MessagesEngineParams } from '@lobechat/context-engine';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import type { LobeToolManifest, MessagesEngineParams } from '@northcx/context-engine';
 import { ModelProvider } from 'model-bank/modelProvider';
 
 import type { ContextSnapshot } from './types';

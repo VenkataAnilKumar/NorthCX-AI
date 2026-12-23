@@ -1,5 +1,5 @@
-import type { BrowserSidebarOpenTabRequest } from '@lobechat/electron-client-ipc';
-import { nanoid } from '@lobechat/utils';
+import type { BrowserSidebarOpenTabRequest } from '@northcx/electron-client-ipc';
+import { nanoid } from '@northcx/utils';
 import { create } from 'zustand';
 
 import { electronBrowserSidebarService } from './browserSidebar';

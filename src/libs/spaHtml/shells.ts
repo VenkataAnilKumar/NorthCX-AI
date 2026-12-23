@@ -1,5 +1,5 @@
-import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@lobechat/business-const';
-import { OG_URL } from '@lobechat/const';
+import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@northcx/business-const';
+import { OG_URL } from '@northcx/const';
 
 import { getServerFeatureFlagsValue } from '@/config/featureFlags';
 import { appEnv } from '@/envs/app';

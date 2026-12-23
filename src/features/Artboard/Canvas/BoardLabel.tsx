@@ -1,6 +1,6 @@
-import type { ArtboardBoardView } from '@lobechat/types';
 import { Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ArtboardBoardView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ImageIcon, LockIcon, StarIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

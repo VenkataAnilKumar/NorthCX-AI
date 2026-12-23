@@ -3,8 +3,8 @@ import {
   GOAL_ACCEPTANCE_TASK_TITLE,
   GOAL_COORDINATOR_ACTOR_ID,
   GOAL_MANAGER_QUESTION_TITLE,
-} from '@lobechat/const/goal';
-import type { GoalConfig } from '@lobechat/types';
+} from '@northcx/const/goal';
+import type { GoalConfig } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

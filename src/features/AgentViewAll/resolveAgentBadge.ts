@@ -1,5 +1,5 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import type { SidebarAgentItem } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import type { SidebarAgentItem } from '@northcx/types';
 
 import { usableBackground } from '@/components/Avatar/fallback';
 import { resolveAgentBackground } from '@/features/AgentProfileArtwork/utils';

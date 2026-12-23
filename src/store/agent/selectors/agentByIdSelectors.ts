@@ -1,15 +1,15 @@
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
 import {
   DEFAULT_MODEL,
   DEFAUTT_AGENT_TTS_CONFIG,
   isAgentShareModelRestrictionExempt,
   isDesktop,
-} from '@lobechat/const';
-import { type AgentBuilderContext } from '@lobechat/context-engine';
+} from '@northcx/const';
+import { type AgentBuilderContext } from '@northcx/context-engine';
 import {
   isExternalAgentType,
   usesHeterogeneousAgentSystemRole,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import {
   type AgentMode,
   getActivePluginIds,
@@ -18,7 +18,7 @@ import {
   type LobeAgentAgencyConfig,
   type LobeAgentTTSConfig,
   type RuntimeEnvConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
 import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';

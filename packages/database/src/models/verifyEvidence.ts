@@ -1,6 +1,6 @@
-import { verifyEvidenceFileIds } from '@lobechat/const/verify';
-import type { VerifyEvidence } from '@lobechat/types';
-import { FileSource } from '@lobechat/types';
+import { verifyEvidenceFileIds } from '@northcx/const/verify';
+import type { VerifyEvidence } from '@northcx/types';
+import { FileSource } from '@northcx/types';
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
 
 import { files } from '../schemas/file';

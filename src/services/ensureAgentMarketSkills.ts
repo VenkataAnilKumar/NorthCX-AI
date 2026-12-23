@@ -1,6 +1,6 @@
-import { getConnectorCatalog } from '@lobechat/const';
-import { type AgentPluginEntry, parsePluginEntry } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { getConnectorCatalog } from '@northcx/const';
+import { type AgentPluginEntry, parsePluginEntry } from '@northcx/types';
 import { t } from 'i18next';
 
 import { agentSkillService, type EnsureMarketSkillResult } from '@/services/skill';

@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName, getOptedInPluginIds } from '@lobechat/types';
 import {
   ActionIcon,
   createStaticStyles,
@@ -11,6 +10,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { agentDisplayName, getOptedInPluginIds } from '@northcx/types';
 import { BookOpen, FileText, Settings, SquareTerminal, UserRound, X } from 'lucide-react';
 import { memo, type PropsWithChildren, useState } from 'react';
 import { useTranslation } from 'react-i18next';

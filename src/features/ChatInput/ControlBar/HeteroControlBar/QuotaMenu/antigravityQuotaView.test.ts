@@ -1,4 +1,4 @@
-import type { AntigravityQuotaBucket } from '@lobechat/heterogeneous-agents/quota';
+import type { AntigravityQuotaBucket } from '@northcx/heterogeneous-agents/quota';
 import { describe, expect, it } from 'vitest';
 
 import { antigravityGroupLabel, toAntigravityWindow } from './antigravityQuotaView';

@@ -1,4 +1,4 @@
-import type { AgentEvalRunTopicResult } from '@lobechat/types';
+import type { AgentEvalRunTopicResult } from '@northcx/types';
 
 import { runStats } from './lobeBench';
 

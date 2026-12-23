@@ -14,7 +14,7 @@ import type {
   SkillSource,
   SkillVisibility,
   UpdateSkillInput,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

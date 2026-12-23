@@ -1,4 +1,4 @@
-import type { EvalBenchmarkRubric } from '@lobechat/types';
+import type { EvalBenchmarkRubric } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { matchRuleChecklist, parseChecklistRules } from '../ruleChecklist';

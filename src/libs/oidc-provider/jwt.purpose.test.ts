@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from 'node:crypto';
 
-import { MANAGED_DEVICE_JWT_PURPOSE } from '@lobechat/types';
+import { MANAGED_DEVICE_JWT_PURPOSE } from '@northcx/types';
 import { decodeJwt, decodeProtectedHeader, SignJWT } from 'jose';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 

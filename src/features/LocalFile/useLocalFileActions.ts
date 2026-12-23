@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 
 import { parseLocalFileHref } from '@/features/Conversation/Markdown/plugins/LocalFileLink/parse';
 import { localFileService } from '@/services/electron/localFileService';

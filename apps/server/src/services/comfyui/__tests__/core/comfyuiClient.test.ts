@@ -1,5 +1,5 @@
-import type * as SSRFSafeFetchModule from '@lobechat/ssrf-safe-fetch';
-import { assertSsrfSafeUrl, ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import type * as SSRFSafeFetchModule from '@northcx/ssrf-safe-fetch';
+import { assertSsrfSafeUrl, ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { ComfyApi } from '@saintno/comfyui-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -21,7 +21,7 @@ vi.mock('@/server/services/comfyui/core/comfyUIConnectionService');
 
 // The baseURL gate is stubbed to resolve by default; the SSRF describe
 // overrides it with the real implementation.
-vi.mock('@lobechat/ssrf-safe-fetch', async (importOriginal) => {
+vi.mock('@northcx/ssrf-safe-fetch', async (importOriginal) => {
   const mod = await importOriginal<typeof SSRFSafeFetchModule>();
   return {
     ...mod,
@@ -709,7 +709,7 @@ describe('ComfyUIClientService SSRF boundary', () => {
     vi.stubEnv('SSRF_ALLOW_PRIVATE_IP_ADDRESS', undefined);
 
     const { assertSsrfSafeUrl: realAssert } = await vi.importActual<typeof SSRFSafeFetchModule>(
-      '@lobechat/ssrf-safe-fetch',
+      '@northcx/ssrf-safe-fetch',
     );
     vi.mocked(assertSsrfSafeUrl).mockImplementation(realAssert);
 

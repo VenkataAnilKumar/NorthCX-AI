@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
 
 import type { CreateAgentCloudHostState } from '@/business/client/hooks/useBusinessCreateAgentCloudHost';
 

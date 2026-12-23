@@ -1,4 +1,3 @@
-import type { TopicCommentItem } from '@lobechat/types';
 import type { DropdownItem } from '@lobehub/ui';
 import {
   ActionIcon,
@@ -12,6 +11,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { TopicCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { MessageCircle, MoreHorizontal, Pencil, Trash } from 'lucide-react';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';

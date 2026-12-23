@@ -1,4 +1,4 @@
-import type { FileUploadSessionStatus } from '@lobechat/types';
+import type { FileUploadSessionStatus } from '@northcx/types';
 import { and, asc, desc, eq, inArray, isNull, lte, or, sql, sum } from 'drizzle-orm';
 
 import type { FileUploadItem, NewFileUpload } from '../schemas';

@@ -1,4 +1,4 @@
-import { BOT_CREDENTIAL_MASK } from '@lobechat/const';
+import { BOT_CREDENTIAL_MASK } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { buildValidate } from './SchemaField';

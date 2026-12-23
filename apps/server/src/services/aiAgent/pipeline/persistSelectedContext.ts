@@ -1,5 +1,5 @@
-import type { LobeToolManifest, SkillMeta } from '@lobechat/context-engine';
-import { formatSelectedSkillsContext, formatSelectedToolsContext } from '@lobechat/context-engine';
+import type { LobeToolManifest, SkillMeta } from '@northcx/context-engine';
+import { formatSelectedSkillsContext, formatSelectedToolsContext } from '@northcx/context-engine';
 
 /** Gateway matches the browser's persisted selection carrier before its first call. */
 export const persistSelectedContext = async ({

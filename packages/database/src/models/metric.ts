@@ -1,4 +1,4 @@
-import type { MetricConfig, MetricKind, MetricSubjectType } from '@lobechat/types';
+import type { MetricConfig, MetricKind, MetricSubjectType } from '@northcx/types';
 import { and, asc, desc, eq, gte, inArray, lte, sql } from 'drizzle-orm';
 
 import type { MetricItem, MetricPointItem, NewMetricPoint } from '../schemas/metric';

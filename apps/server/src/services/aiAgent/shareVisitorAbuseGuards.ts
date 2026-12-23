@@ -1,6 +1,6 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { CreateMessageParams, DBMessageItem } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { CreateMessageParams, DBMessageItem } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, isNull } from 'drizzle-orm';
 

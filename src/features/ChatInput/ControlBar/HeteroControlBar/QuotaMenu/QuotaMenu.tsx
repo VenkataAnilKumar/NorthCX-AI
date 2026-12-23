@@ -1,8 +1,8 @@
 'use client';
 
-import type { HeteroQuotaWindow } from '@lobechat/electron-client-ipc';
 import { ActionIcon, Alert, Flexbox, Icon, Popover, Skeleton, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { HeteroQuotaWindow } from '@northcx/electron-client-ipc';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDownIcon, GaugeIcon, RefreshCwIcon } from 'lucide-react';
 import type { ReactNode } from 'react';

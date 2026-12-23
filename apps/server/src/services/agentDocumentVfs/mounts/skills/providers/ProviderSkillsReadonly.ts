@@ -1,4 +1,4 @@
-import type { SkillResourceMeta } from '@lobechat/types';
+import type { SkillResourceMeta } from '@northcx/types';
 
 import { AgentDocumentVfsError } from '@/server/services/agentDocumentVfs/errors';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { memo } from 'react';
 

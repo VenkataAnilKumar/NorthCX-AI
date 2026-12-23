@@ -1,4 +1,4 @@
-import type { AgentAccountContext } from '@lobechat/types';
+import type { AgentAccountContext } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseSystemRoleProvider } from '../base/BaseSystemRoleProvider';

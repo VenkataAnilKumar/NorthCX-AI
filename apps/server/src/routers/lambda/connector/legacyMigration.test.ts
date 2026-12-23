@@ -1,4 +1,4 @@
-import type { LobeTool } from '@lobechat/types';
+import type { LobeTool } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildConnectorMigrationRow } from './legacyMigration';

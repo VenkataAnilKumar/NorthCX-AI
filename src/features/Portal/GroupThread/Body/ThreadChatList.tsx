@@ -1,6 +1,6 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

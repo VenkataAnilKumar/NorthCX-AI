@@ -1,6 +1,6 @@
-import type { DeviceGitPullRequestAction, DeviceGitPullRequestDetail } from '@lobechat/types';
 import { Button, Flexbox, Icon, ScrollArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceGitPullRequestAction, DeviceGitPullRequestDetail } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowUpIcon, ChevronRightIcon } from 'lucide-react';
 import { memo, useState } from 'react';

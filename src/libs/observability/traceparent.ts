@@ -2,8 +2,8 @@ import {
   type Context as OtContext,
   type Span,
   type TextMapGetter,
-} from '@lobechat/observability-otel/api';
-import { context as otContext, propagation, trace } from '@lobechat/observability-otel/api';
+} from '@northcx/observability-otel/api';
+import { context as otContext, propagation, trace } from '@northcx/observability-otel/api';
 
 // NOTICE: do not try to optimize this into .repeat(...) or similar,
 // here served for better search / semantic search purpose for further diagnostic

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { TextToSpeechOptions, TextToSpeechPayload, TextToSpeechResponse } from '../../types';

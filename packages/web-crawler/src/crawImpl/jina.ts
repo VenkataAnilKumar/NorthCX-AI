@@ -1,4 +1,4 @@
-import { getJinaReaderBaseUrl } from '@lobechat/utils';
+import { getJinaReaderBaseUrl } from '@northcx/utils';
 
 import type { CrawlImpl } from '../type';
 import { assertNotChallengePage, CHALLENGE_PAGE_MAX_LENGTH } from '../utils/challengePage';

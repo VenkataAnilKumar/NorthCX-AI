@@ -1,5 +1,5 @@
-import type { WidgetManifest, WidgetOutput, WidgetOutputType, WidgetView } from '@lobechat/types';
-import { validateCronPattern } from '@lobechat/utils/cronEval';
+import type { WidgetManifest, WidgetOutput, WidgetOutputType, WidgetView } from '@northcx/types';
+import { validateCronPattern } from '@northcx/utils/cronEval';
 
 import type {
   DashboardWidgetDetail,

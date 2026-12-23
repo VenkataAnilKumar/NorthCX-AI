@@ -35,7 +35,7 @@ against the database. That pass also surfaced ⑬.
 | Overview + Detail (data)              | list row → `/settings/oauth-apps/:id` (`OAuthApps.tsx`)                        | ✅      | deep-linkable detail, back returns to list                    |
 | Modal Panel (nav)                     | create modal (`CreateAppModal/index.tsx`)                                      | ✅ 亮点 | mask-dismiss locks once dirty (`Content.tsx:150,155`)         |
 | Illustrated Choices (input)           | app-type cards with icon + desc (`Content.tsx` `TypeSelect`)                   | ✅      | immutability stated at choice time (`Content.tsx:220-221`)    |
-| Same-Page / Inline Errors (input)     | redirect URI row + list validation (`RedirectUrisCard.tsx`, `redirectUris.ts`) | ✅ 亮点 | rules shared with the server via `@lobechat/utils/oauthApp`   |
+| Same-Page / Inline Errors (input)     | redirect URI row + list validation (`RedirectUrisCard.tsx`, `redirectUris.ts`) | ✅ 亮点 | rules shared with the server via `@northcx/utils/oauthApp`    |
 | Titled Sections (layout)              | `SectionCard` basic info / redirect URIs                                       | ✅      | read-only until **Edit**, explicit Save / Cancel              |
 | Empty state as next step (onboarding) | redirect URIs "not configured" + **Configure** (`RedirectUrisCard.tsx:93,183`) | ✅ 亮点 | the label switches from Edit to Configure when nothing is set |
 | One-time reveal (commands)            | client secret — **was** a modal, now `FreshSecretCard`                         | ⚠️ → ✅ | gap ③                                                         |

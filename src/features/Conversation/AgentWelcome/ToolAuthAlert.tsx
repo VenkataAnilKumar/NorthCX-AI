@@ -1,7 +1,5 @@
 'use client';
 
-import type { TaskTemplateConnectorReference } from '@lobechat/const';
-import { getOptedInPluginIds } from '@lobechat/types';
 import {
   ActionIcon,
   Alert,
@@ -14,6 +12,8 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskTemplateConnectorReference } from '@northcx/const';
+import { getOptedInPluginIds } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { PlusIcon, XIcon } from 'lucide-react';

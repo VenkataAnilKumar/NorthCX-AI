@@ -1,4 +1,4 @@
-import { createAdapter, type HeterogeneousAgentEvent } from '@lobechat/heterogeneous-agents';
+import { createAdapter, type HeterogeneousAgentEvent } from '@northcx/heterogeneous-agents';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { __resetOperationStatesForTesting } from '../HeterogeneousPersistenceHandler';

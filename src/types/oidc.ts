@@ -1,4 +1,4 @@
-import type { ProjectMemberRole } from '@lobechat/types';
+import type { ProjectMemberRole } from '@northcx/types';
 
 import type { OIDCClientAccess } from '@/business/server/oidcClientAccess';
 

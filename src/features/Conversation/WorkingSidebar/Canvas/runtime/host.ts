@@ -1,4 +1,4 @@
-import { isCanvasAddonName } from '@lobechat/canvas/runtime';
+import { isCanvasAddonName } from '@northcx/canvas/runtime';
 import manifestUrl from 'virtual:canvas-runtime';
 
 import { CanvasRuntimeManager } from './CanvasRuntimeManager';

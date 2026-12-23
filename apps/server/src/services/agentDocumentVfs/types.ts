@@ -1,4 +1,4 @@
-import type { DocumentWriteSource } from '@lobechat/types';
+import type { DocumentWriteSource } from '@northcx/types';
 
 import type { AgentAccess } from '@/database/models/agentDocuments';
 

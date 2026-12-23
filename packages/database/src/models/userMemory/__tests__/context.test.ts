@@ -1,4 +1,4 @@
-import type { UserMemoryContextInsert } from '@lobechat/types';
+import type { UserMemoryContextInsert } from '@northcx/types';
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
 

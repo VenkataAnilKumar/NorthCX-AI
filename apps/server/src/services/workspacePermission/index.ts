@@ -1,4 +1,4 @@
-import type { PERMISSION_ACTIONS, PermissionScope } from '@lobechat/const/rbac';
+import type { PERMISSION_ACTIONS, PermissionScope } from '@northcx/const/rbac';
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { RbacModel } from '@/database/models/rbac';

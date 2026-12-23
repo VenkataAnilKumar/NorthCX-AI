@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 
 import { createWakeClassify } from '../classify';
 

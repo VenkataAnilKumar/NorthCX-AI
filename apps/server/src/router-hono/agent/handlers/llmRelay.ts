@@ -1,4 +1,4 @@
-import type { LlmRelayBatchAck } from '@lobechat/agent-gateway-client';
+import type { LlmRelayBatchAck } from '@northcx/agent-gateway-client';
 import debug from 'debug';
 import type { Context } from 'hono';
 import type Redis from 'ioredis';

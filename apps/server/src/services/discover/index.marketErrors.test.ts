@@ -30,7 +30,7 @@ vi.mock('@/server/modules/PluginStore', () => ({
   },
 }));
 vi.mock('@/locales/resources', () => ({ normalizeLocale: (locale?: string) => locale || 'en' }));
-vi.mock('@lobechat/builtin-tools', () => ({
+vi.mock('@northcx/builtin-tools', () => ({
   builtinTools: [
     { identifier: 'builtin-test', manifest: { meta: { title: 'Builtin test tool' } } },
   ],

@@ -1,4 +1,4 @@
-import { runTimedSinkStage as runTimedStage } from '@lobechat/utils';
+import { runTimedSinkStage as runTimedStage } from '@northcx/utils';
 
 import { type TopicItem, topics } from '../../schemas';
 import { joinTopicAgentsToProjects } from '../../utils/projectTopicAgents';

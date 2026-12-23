@@ -1,4 +1,4 @@
-import type { AgentDeviceOverride, AgentModelOverride } from '@lobechat/types';
+import type { AgentDeviceOverride, AgentModelOverride } from '@northcx/types';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { type UserStore } from '@/store/user';

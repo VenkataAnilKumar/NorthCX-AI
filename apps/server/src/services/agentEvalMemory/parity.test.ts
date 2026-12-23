@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { EvalMemoryFixture, SearchMemoryParams, SearchMemoryResult } from '@lobechat/types';
+import type { EvalMemoryFixture, SearchMemoryParams, SearchMemoryResult } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

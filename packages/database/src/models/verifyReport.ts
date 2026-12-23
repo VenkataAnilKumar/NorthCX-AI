@@ -1,4 +1,4 @@
-import type { VerifyReport } from '@lobechat/types';
+import type { VerifyReport } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { verifyReports, verifyRuns } from '../schemas/verify';

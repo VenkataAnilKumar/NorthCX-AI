@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@lobechat/database';
-import { agentShareFileAccessScope } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { agentShareFileAccessScope } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveAttachmentMetadata, resolveAttachmentsByFileIds } from './resolveAttachments';

@@ -239,7 +239,7 @@ export const migrationProfiles: Record<string, FixtureProfile> = {
       ['index.tsx', './useReviewPatches'],
       ['index.tsx', './FileTreeNav'],
       ['index.tsx', './reviewTreeNodes'],
-      ['FileItem.tsx', '@lobechat/utils'],
+      ['FileItem.tsx', '@northcx/utils'],
       ['FileItem.tsx', '@/services/git'],
       ['FileItem.tsx', '@/store/file'],
       ['FileItem.tsx', '@/store/global'],

@@ -1,4 +1,4 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 
 import type { DocumentModel } from '@/database/models/document';

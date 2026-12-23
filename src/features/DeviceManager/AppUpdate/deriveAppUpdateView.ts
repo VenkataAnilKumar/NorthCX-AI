@@ -1,4 +1,4 @@
-import type { DeviceAppUpdateStateResult } from '@lobechat/types';
+import type { DeviceAppUpdateStateResult } from '@northcx/types';
 
 /** A restart the user asked for, followed until the device comes back. */
 export interface AppUpdateInstall {

@@ -9,7 +9,7 @@
 
 /**
  * Tool identifier a device lists in `supportedTools` when it can run the
- * browser tool. Mirrors `BrowserIdentifier` in `@lobechat/builtin-tool-browser`,
+ * browser tool. Mirrors `BrowserIdentifier` in `@northcx/builtin-tool-browser`,
  * which device runtimes do not import because it carries the React renders.
  */
 import {

@@ -1,9 +1,9 @@
 'use client';
 
-import type { McpAppDisplayMode } from '@lobechat/const/mcpApp';
 import { Flexbox, Skeleton, Spin, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { type AppBridge } from '@modelcontextprotocol/ext-apps/app-bridge';
+import type { McpAppDisplayMode } from '@northcx/const/mcpApp';
 import * as stylex from '@stylexjs/stylex';
 import { useLatest } from 'ahooks';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';

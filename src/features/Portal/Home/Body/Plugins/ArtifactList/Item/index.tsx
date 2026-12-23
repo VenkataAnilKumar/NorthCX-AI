@@ -1,5 +1,5 @@
-import { type ChatPluginPayload } from '@lobechat/types';
 import { Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import { type ChatPluginPayload } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { CircuitBoard } from 'lucide-react';

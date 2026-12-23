@@ -7,7 +7,7 @@ import type {
   InboundWebhookItem,
   InboundWebhookKind,
   InboundWebhookRouteItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   CreateWebhookArgs,

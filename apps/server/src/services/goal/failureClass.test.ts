@@ -1,4 +1,4 @@
-import { VERIFICATION_OUT_OF_CREDITS_ERROR } from '@lobechat/const/goal';
+import { VERIFICATION_OUT_OF_CREDITS_ERROR } from '@northcx/const/goal';
 import { describe, expect, it } from 'vitest';
 
 import { classifyGoalFailure, parseQuotaResetAt } from './failureClass';

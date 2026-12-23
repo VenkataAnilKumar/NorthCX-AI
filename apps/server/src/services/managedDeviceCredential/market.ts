@@ -1,7 +1,7 @@
 import {
   isManagedCredentialEnv,
   isManagedCredentialEnvName,
-} from '@lobechat/local-file-shell/managed-credential-env';
+} from '@northcx/local-file-shell/managed-credential-env';
 import { z } from 'zod';
 
 import { generateTrustedClientToken, type TrustedClientUserInfo } from '@/libs/trusted-client';

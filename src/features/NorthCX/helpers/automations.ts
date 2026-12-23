@@ -5,7 +5,7 @@ import type {
   NorthCXAutomationRun,
   NorthCXAutomationStep,
   NorthCXAutomationTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { seconds } from './analytics';
 import { agentName, humanize } from './format';

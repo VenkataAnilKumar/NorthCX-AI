@@ -4,7 +4,7 @@ import {
   buildSubmitPayload,
   FREEFORM_PAYLOAD_KEY,
   SUPPLEMENT_PAYLOAD_KEY,
-} from '@lobechat/shared-tool-ui/ask-user';
+} from '@northcx/shared-tool-ui/ask-user';
 
 /**
  * A question the product asks on its own behalf — not a tool call — rendered

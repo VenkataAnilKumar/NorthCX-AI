@@ -29,7 +29,7 @@ const {
 }));
 
 vi.mock('@/const/rbac', () => ({ ALL_SCOPE: 'all' }));
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   buildWorkspacePayload: vi.fn(),
   buildWorkspaceWhere: vi.fn(),
 }));

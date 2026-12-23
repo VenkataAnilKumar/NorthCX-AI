@@ -1,4 +1,4 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 import type { TFunction } from 'i18next';
 import type { LucideIcon } from 'lucide-react';
 import {

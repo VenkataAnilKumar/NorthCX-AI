@@ -1,4 +1,3 @@
-import type { TaskAutomationMode } from '@lobechat/types';
 import {
   ActionIcon,
   Avatar,
@@ -15,6 +14,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { TaskAutomationMode } from '@northcx/types';
 import dayjs from 'dayjs';
 import { CalendarClockIcon, CalendarDays, Clock, RefreshCw, TimerIcon, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';

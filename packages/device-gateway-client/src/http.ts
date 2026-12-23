@@ -4,7 +4,7 @@ import type {
   DeviceClient,
   DeviceMetricSample,
   HeteroPermissionMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   describeGatewayRequestFailure,

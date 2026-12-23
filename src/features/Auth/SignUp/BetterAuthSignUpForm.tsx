@@ -1,8 +1,8 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Button, cssVar, Flexbox, Icon, Input, InputPassword, Text } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { Lock, Mail } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

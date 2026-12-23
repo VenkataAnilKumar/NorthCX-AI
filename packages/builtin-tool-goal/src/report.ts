@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest, GoalReportMetadata } from '@lobechat/types';
+import type { BuiltinToolManifest, GoalReportMetadata } from '@northcx/types';
 
 export const GoalReportIdentifier = 'lobe-goal-report';
 export const GoalReportApiName = {

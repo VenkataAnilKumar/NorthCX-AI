@@ -1,5 +1,5 @@
-import { ROLLOUT_MIN_HOMOGENEOUS_UNITS } from '@lobechat/const/goal';
-import type { GoalRolloutVariantAxis } from '@lobechat/types';
+import { ROLLOUT_MIN_HOMOGENEOUS_UNITS } from '@northcx/const/goal';
+import type { GoalRolloutVariantAxis } from '@northcx/types';
 
 /**
  * The planner's batch claim, already parsed.

@@ -11,7 +11,7 @@ const testState = vi.hoisted(() => ({
   repoType: 'git' as 'git' | 'github' | undefined,
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return testState.isDesktop;
   },

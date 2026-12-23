@@ -1,4 +1,4 @@
-import type { GoalGraphEdge, GoalGraphNode } from '@lobechat/types';
+import type { GoalGraphEdge, GoalGraphNode } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { hideKinds, layoutGraph } from './layout';

@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 
 import type { ChatModelCard, ModelProviderCard } from '../types';
 import Ai21Provider from './ai21';

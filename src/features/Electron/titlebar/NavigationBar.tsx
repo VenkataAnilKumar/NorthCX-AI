@@ -1,7 +1,7 @@
 'use client';
 
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import { ActionIcon, createStaticStyles, Flexbox, Popover, Tooltip } from '@lobehub/ui';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

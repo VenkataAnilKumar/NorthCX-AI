@@ -1,7 +1,7 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
-import type { GmailMessage } from '@lobechat/connector-data/gmail';
-import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@lobechat/prompts';
-import type { OnboardingTaskSource } from '@lobechat/types';
+import { ConnectorDataError } from '@northcx/connector-data';
+import type { GmailMessage } from '@northcx/connector-data/gmail';
+import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@northcx/prompts';
+import type { OnboardingTaskSource } from '@northcx/types';
 
 import type { GmailTaskRecommendationProviderConfig } from '../config';
 import type { TaskRecommendationProvider } from '../types';

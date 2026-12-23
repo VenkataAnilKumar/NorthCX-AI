@@ -1,4 +1,4 @@
-import { type UserCredSummary } from '@lobechat/types';
+import { type UserCredSummary } from '@northcx/types';
 
 /**
  * What the signed-in member may do with a row of a workspace credential list

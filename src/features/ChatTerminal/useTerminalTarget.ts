@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListItem } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListItem } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { isCurrentMachineDevice, useCurrentMachine } from '@/features/DeviceManager/devicePicker';

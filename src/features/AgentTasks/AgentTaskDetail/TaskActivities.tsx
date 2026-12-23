@@ -1,10 +1,10 @@
+import { Button, Collapsible, cssVar, Empty, Flexbox, Icon, Text } from '@lobehub/ui';
 import type {
   BriefType,
   TaskAutomationSnapshot,
   TaskDetailActivity,
   TaskDetailActivityAuthor,
-} from '@lobechat/types';
-import { Button, Collapsible, cssVar, Empty, Flexbox, Icon, Text } from '@lobehub/ui';
+} from '@northcx/types';
 import type { TFunction } from 'i18next';
 import type { LucideIcon } from 'lucide-react';
 import {

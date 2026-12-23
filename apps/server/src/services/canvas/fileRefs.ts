@@ -4,7 +4,7 @@ import {
   type CanvasIssue,
   getCanvasContentType,
   isCanvasTextPath,
-} from '@lobechat/canvas';
+} from '@northcx/canvas';
 
 export interface CanvasRefFile {
   fileType: string;

@@ -1,4 +1,4 @@
-import type { WorkRegistrationIntent } from '@lobechat/types';
+import type { WorkRegistrationIntent } from '@northcx/types';
 
 /**
  * Per-tool-call hand-off for client (legacy, non-gateway) Work registration.

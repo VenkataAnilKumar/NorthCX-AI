@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { markDegradedStage, traceDiscoveryStage } from '../discoveryTracing';
@@ -12,7 +12,7 @@ const { span, startActiveSpan } = vi.hoisted(() => {
   };
 });
 
-vi.mock('@lobechat/observability-otel/modules/agent-runtime', () => ({
+vi.mock('@northcx/observability-otel/modules/agent-runtime', () => ({
   tracer: { startActiveSpan },
 }));
 

@@ -247,7 +247,7 @@ magnitude pile up inside a smaller unit. `10285.7M` is a bug: past 1000M it shou
 reader to count zeros and defeats the point of abbreviating. Keep precision compact —
 one decimal, drop a trailing `.0` (`1M` not `1.0M`; `9.1B` not `9.09B`) — and put full
 precision in a tooltip / detail row. Use the shared helpers rather than re-rolling:
-token/usage counts through `formatUsageValue` (`@lobechat/utils`), general shortenings
+token/usage counts through `formatUsageValue` (`@northcx/utils`), general shortenings
 through `formatShortenNumber`; both already carry the K/M/B/T ladder.
 
 > ✅ `10.3B` ❌ `10285.7M`

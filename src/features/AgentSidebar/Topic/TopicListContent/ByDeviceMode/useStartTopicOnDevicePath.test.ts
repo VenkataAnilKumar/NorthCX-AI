@@ -22,7 +22,7 @@ const testState = vi.hoisted(() => ({
   toastError: vi.fn(),
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return testState.isDesktop;
   },

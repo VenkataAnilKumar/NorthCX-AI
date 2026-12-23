@@ -1,4 +1,4 @@
-import { AgentPluginEntrySchema, getBuiltinOverrides, setBuiltinPluginMode } from '@lobechat/types';
+import { AgentPluginEntrySchema, getBuiltinOverrides, setBuiltinPluginMode } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { getLegacyDisabledBuiltinSkillIds } from './builtinSkillGate';

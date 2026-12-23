@@ -63,7 +63,7 @@ export const browserBundleRestrictedImportPaths = [
   {
     allowTypeImports: true,
     message:
-      'The @lobechat/model-runtime root re-exports every provider with its SDK (~420 KB gzipped on the share page). Import a subpath such as "@lobechat/model-runtime/errors", and enums like AgentRuntimeErrorType from "@lobechat/types".',
-    name: '@lobechat/model-runtime',
+      'The @northcx/model-runtime root re-exports every provider with its SDK (~420 KB gzipped on the share page). Import a subpath such as "@northcx/model-runtime/errors", and enums like AgentRuntimeErrorType from "@northcx/types".',
+    name: '@northcx/model-runtime',
   },
 ];

@@ -9,7 +9,7 @@ Every surface file is the same shape, so internalize it once instead of re-deriv
 ```tsx
 'use client'; // (a) leaves of the chat tree must not block server rendering
 
-import type { BuiltinInspectorProps, SearchQuery, UniformSearchResponse } from '@lobechat/types';
+import type { BuiltinInspectorProps, SearchQuery, UniformSearchResponse } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -66,6 +66,6 @@ export const Preview = ({ content }: { content: string }) => (
 );
 ```
 
-For the common "icon + file/title header" shape, reuse a shared Inspector factory from `@lobechat/shared-tool-ui/inspectors` (`createReadLocalFileInspector`, `createGrepContentInspector`, `createGlobLocalFilesInspector`, `createWriteLocalFileInspector`, `createRunCommandInspector`, …) instead of rebuilding the header — this is what CC `Read` / `Grep` / `Glob` / `Write` / `Bash` reuse (see `packages/builtin-tool-claude-code/src/client/Inspector/index.ts`). There's no equivalent shared component for the content box itself — `Write` / `WebSearch` / `WebFetch` each render their own single `Highlighter`/`Markdown` block following the single-layer rules above.
+For the common "icon + file/title header" shape, reuse a shared Inspector factory from `@northcx/shared-tool-ui/inspectors` (`createReadLocalFileInspector`, `createGrepContentInspector`, `createGlobLocalFilesInspector`, `createWriteLocalFileInspector`, `createRunCommandInspector`, …) instead of rebuilding the header — this is what CC `Read` / `Grep` / `Glob` / `Write` / `Bash` reuse (see `packages/builtin-tool-claude-code/src/client/Inspector/index.ts`). There's no equivalent shared component for the content box itself — `Write` / `WebSearch` / `WebFetch` each render their own single `Highlighter`/`Markdown` block following the single-layer rules above.
 
 The exception is a deliberate **panel** pattern — an `<Block variant="outlined">` with a header bar + list rows (CC `TodoWrite` / `Task`). There the single outlined block is the panel and the header fill is a header bar, not a nested card. One structured panel is fine; stacked decorative fills are not.

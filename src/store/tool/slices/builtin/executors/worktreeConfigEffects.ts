@@ -1,5 +1,5 @@
-import type { DeviceGitUpstreamRef, WorkingDirConfig } from '@lobechat/types';
-import { dropStaleAutoCreated } from '@lobechat/types';
+import type { DeviceGitUpstreamRef, WorkingDirConfig } from '@northcx/types';
+import { dropStaleAutoCreated } from '@northcx/types';
 
 /**
  * How each detected git / gh side effect rewrites a topic's working-directory

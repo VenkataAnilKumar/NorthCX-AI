@@ -2,14 +2,14 @@ import {
   type ContextEngineeringResult,
   type ContextSnapshot,
   runContextEngineering,
-} from '@lobechat/mecha';
+} from '@northcx/mecha';
 
 import { type ServerMessagesEngineParams } from './types';
 
 /**
  * Shape the server's per-step gathering into the host-agnostic context
  * snapshot. The assembly itself (engine parameters, placeholder generators,
- * page-agent gating) lives in `@lobechat/mecha` and is shared with the client.
+ * page-agent gating) lives in `@northcx/mecha` and is shared with the client.
  */
 export const toContextSnapshot = ({
   additionalContexts,

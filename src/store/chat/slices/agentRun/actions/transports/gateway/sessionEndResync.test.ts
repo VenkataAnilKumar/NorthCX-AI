@@ -1,4 +1,4 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createSessionEndResync } from './sessionEndResync';

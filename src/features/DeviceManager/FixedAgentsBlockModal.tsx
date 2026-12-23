@@ -1,7 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import { agentDisplayName, type DeviceFixedAgentBindingItem } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -13,6 +11,8 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import { agentDisplayName, type DeviceFixedAgentBindingItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

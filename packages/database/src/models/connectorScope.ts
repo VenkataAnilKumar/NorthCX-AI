@@ -1,4 +1,4 @@
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 import { and, eq, exists, isNull, ne, notExists, notInArray, or, sql } from 'drizzle-orm';
 
 import { agentEvalDatasets, agents, topics, topicShares, userConnectors } from '../schemas';

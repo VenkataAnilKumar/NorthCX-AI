@@ -1,4 +1,4 @@
-import type { GoalEventType } from '@lobechat/types';
+import type { GoalEventType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { nodeTwinKey, presentLifecycleEvent } from './lifecycleEvent';

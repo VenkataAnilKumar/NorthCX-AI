@@ -1,4 +1,4 @@
-import { AUTH_FAILURE_HEADER } from '@lobechat/desktop-bridge';
+import { AUTH_FAILURE_HEADER } from '@northcx/desktop-bridge';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it } from 'vitest';
 

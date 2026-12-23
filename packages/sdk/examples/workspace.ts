@@ -1,6 +1,6 @@
 /** LOBEHUB_WORKSPACE_ID=ws_... bun examples/workspace.ts — list a workspace's agents. */
 /* eslint-disable no-console -- examples print their results */
-import { createLobeHub } from '@lobehub/sdk';
+import { createLobeHub } from '@northcx/sdk';
 
 import { options } from './client';
 

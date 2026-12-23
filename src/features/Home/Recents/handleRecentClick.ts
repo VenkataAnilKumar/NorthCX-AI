@@ -1,4 +1,4 @@
-import type { RecentItem } from '@lobechat/types';
+import type { RecentItem } from '@northcx/types';
 
 import { trackProductUsageEvent } from '@/libs/analytics/productUsageEvent';
 import { useGlobalStore } from '@/store/global';

@@ -1,4 +1,4 @@
-import type { ViewerInput } from '@lobechat/electron-client-ipc/streaming';
+import type { ViewerInput } from '@northcx/electron-client-ipc/streaming';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { attachPointerInput } from './pointerInput';

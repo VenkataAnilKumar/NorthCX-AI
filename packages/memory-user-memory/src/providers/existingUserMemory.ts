@@ -3,7 +3,7 @@ import type {
   UserMemoryActivityWithoutVectors,
   UserMemoryContextWithoutVectors,
   UserMemoryPreferenceWithoutVectors,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { u } from 'unist-builder';
 import { toXml } from 'xast-util-to-xml';
 import type { Child } from 'xastscript';

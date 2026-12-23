@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LobeDoubaoSpeechAI, LobeFishAudioAI, ModelRuntime } from '@lobechat/model-runtime';
+import { LobeDoubaoSpeechAI, LobeFishAudioAI, ModelRuntime } from '@northcx/model-runtime';
 import { ModelProvider } from 'model-bank';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

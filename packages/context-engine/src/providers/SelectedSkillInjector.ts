@@ -1,5 +1,5 @@
-import { escapeXml } from '@lobechat/prompts';
-import type { RuntimeSelectedSkill } from '@lobechat/types';
+import { escapeXml } from '@northcx/prompts';
+import type { RuntimeSelectedSkill } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseLastUserContentProvider } from '../base/BaseLastUserContentProvider';

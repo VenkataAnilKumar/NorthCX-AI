@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 /**

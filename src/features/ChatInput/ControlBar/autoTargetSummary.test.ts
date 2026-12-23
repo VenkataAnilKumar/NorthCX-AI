@@ -1,4 +1,4 @@
-import { type DeviceListItem, MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+import { type DeviceListItem, MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { autoDispatchPool, summarizeAutoTarget } from './autoTargetSummary';

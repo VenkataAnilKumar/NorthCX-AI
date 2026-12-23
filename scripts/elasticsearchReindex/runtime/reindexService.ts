@@ -1,6 +1,6 @@
-import type { FtsSearchDocumentEntity } from '@lobechat/types';
-import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { FtsSearchDocumentEntity } from '@northcx/types';
+import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import type {
   FtsSearchBuiltIndexMeta,

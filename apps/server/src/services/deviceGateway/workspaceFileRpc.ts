@@ -1,5 +1,5 @@
-import { deviceRpcClients } from '@lobechat/device-control/rpc-clients';
-import type { GatewayHttpClient } from '@lobechat/device-gateway-client';
+import { deviceRpcClients } from '@northcx/device-control/rpc-clients';
+import type { GatewayHttpClient } from '@northcx/device-gateway-client';
 
 export interface DeviceWorktree {
   approvedRoot: string;

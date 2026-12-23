@@ -6,8 +6,8 @@ import {
   SERVER_DEFAULT_HETEROGENEOUS_PROVIDER,
   type ServerDefaultRelayUsage,
   unwrapServerDefaultHeterogeneousModel,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import { type MessageMetadata, type ModelUsage } from '@/types/message';

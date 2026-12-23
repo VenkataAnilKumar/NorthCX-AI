@@ -1,11 +1,11 @@
-import { taskExecutor } from '@lobechat/builtin-tool-task/client/executor';
+import { taskExecutor } from '@northcx/builtin-tool-task/client/executor';
 import type {
   BuiltinToolContext,
   BuiltinToolResult,
   GoalGraphSnapshot,
   ToolAfterCallContext,
-} from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+} from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { goalService } from '@/services/goal';
 

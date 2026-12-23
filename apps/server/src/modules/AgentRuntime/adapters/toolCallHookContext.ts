@@ -1,5 +1,5 @@
-import type { ToolCallHookContext, ToolRunContext } from '@lobechat/agent-runtime';
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ToolCallHookContext, ToolRunContext } from '@northcx/agent-runtime';
+import type { ChatToolPayload } from '@northcx/types';
 
 import type { RuntimeExecutorContext } from '../context';
 import { resolveRunActiveDeviceId } from '../executors/resolveRunActiveDeviceId';

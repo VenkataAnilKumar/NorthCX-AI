@@ -1,4 +1,4 @@
-import type { DocumentCommentSelectionAnchor } from '@lobechat/types';
+import type { DocumentCommentSelectionAnchor } from '@northcx/types';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {

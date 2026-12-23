@@ -1,4 +1,4 @@
-import { DEVICE_LOGIN_RUN_ACCOUNT_ID, RUN_ACCOUNT_METADATA_KEY } from '@lobechat/types';
+import { DEVICE_LOGIN_RUN_ACCOUNT_ID, RUN_ACCOUNT_METADATA_KEY } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ExecRunContext } from '../../types';

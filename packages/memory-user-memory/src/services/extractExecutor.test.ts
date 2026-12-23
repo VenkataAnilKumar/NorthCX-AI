@@ -1,6 +1,6 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { GenerateObjectPayload, ModelRuntime } from '@lobechat/model-runtime';
-import { LayersEnum, MemorySourceType } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { GenerateObjectPayload, ModelRuntime } from '@northcx/model-runtime';
+import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ExtractorRunOptions, MemoryExtractionJob } from '../types';

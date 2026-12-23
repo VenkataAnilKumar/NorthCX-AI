@@ -1,7 +1,7 @@
 import path from 'node:path';
 
-import type { CodexSpeedMode, HeterogeneousAgentModel } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { CodexSpeedMode, HeterogeneousAgentModel } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import { resolveHeteroSpawnCwd } from '../../spawn/workingDirectory';
 import { CodexAppServerClient, CodexAppServerRpcError } from './appServer/CodexAppServerClient';

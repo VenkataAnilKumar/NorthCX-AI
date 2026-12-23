@@ -1,4 +1,4 @@
-import type { EvalRunMetrics } from '@lobechat/types';
+import type { EvalRunMetrics } from '@northcx/types';
 
 import { assertRunCaseCompatibility } from './caseCompatibility';
 import { assertRunConnectorBindings } from './connectorBindings';

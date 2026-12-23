@@ -1,9 +1,9 @@
-import * as builtinAgents from '@lobechat/builtin-agents';
-import { GroupManagementIdentifier } from '@lobechat/builtin-tool-group-management';
-import { LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
-import { NotebookIdentifier } from '@lobechat/builtin-tool-notebook';
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import { TaskIdentifier } from '@lobechat/builtin-tool-task';
+import * as builtinAgents from '@northcx/builtin-agents';
+import { GroupManagementIdentifier } from '@northcx/builtin-tool-group-management';
+import { LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NotebookIdentifier } from '@northcx/builtin-tool-notebook';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as agentStore from '@/store/agent';

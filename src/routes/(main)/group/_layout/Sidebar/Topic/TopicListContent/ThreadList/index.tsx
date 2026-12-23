@@ -1,5 +1,5 @@
-import { ThreadType } from '@lobechat/types';
 import { ScrollShadow } from '@lobehub/ui';
+import { ThreadType } from '@northcx/types';
 import { memo } from 'react';
 
 import { isSubagentThread } from '@/features/AgentSidebar/Topic/TopicListContent/ThreadList/subagent';

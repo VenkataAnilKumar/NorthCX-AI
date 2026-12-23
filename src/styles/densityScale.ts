@@ -1,4 +1,4 @@
-import type { InterfaceDensity } from '@lobechat/types';
+import type { InterfaceDensity } from '@northcx/types';
 
 /**
  * Interface density scale — the single hand-written source of truth.

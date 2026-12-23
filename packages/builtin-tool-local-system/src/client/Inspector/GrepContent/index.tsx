@@ -1,6 +1,6 @@
 'use client';
 
-import { createGrepContentInspector } from '@lobechat/shared-tool-ui/inspectors';
+import { createGrepContentInspector } from '@northcx/shared-tool-ui/inspectors';
 
 export const GrepContentInspector = createGrepContentInspector({
   noResultsKey: 'builtins.lobe-local-system.inspector.noResults',

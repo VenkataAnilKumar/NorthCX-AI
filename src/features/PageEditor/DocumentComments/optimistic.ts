@@ -4,7 +4,7 @@ import type {
   DocumentCommentJson,
   DocumentCommentSelectionAnchor,
   DocumentCommentThread,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { DocumentCommentEditorValue } from '@/store/documentComment';
 

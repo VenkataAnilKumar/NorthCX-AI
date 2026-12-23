@@ -3,7 +3,7 @@ import {
   DEVICE_OFFLINE_RUN_STATUS,
   GOAL_MACHINE_GATE_TITLE,
   QUOTA_LIMITED_RUN_STATUS,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

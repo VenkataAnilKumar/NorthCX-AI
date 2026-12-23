@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { SearchMemoryParams } from '@lobechat/types';
+import type { SearchMemoryParams } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { UserMemoryQueryContext } from '../query/context';

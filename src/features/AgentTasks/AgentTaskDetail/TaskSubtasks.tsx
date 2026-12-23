@@ -1,4 +1,3 @@
-import type { TaskDetailSubtask } from '@lobechat/types';
 import type { TreeDataNode } from '@lobehub/ui';
 import {
   ActionIcon,
@@ -12,6 +11,7 @@ import {
   Tree,
 } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskDetailSubtask } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArchiveIcon, ListTodoIcon, PlayCircle, Plus } from 'lucide-react';
 import type { MouseEvent } from 'react';

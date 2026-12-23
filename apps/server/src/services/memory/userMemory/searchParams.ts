@@ -1,6 +1,6 @@
-import { MEMORY_SEARCH_EXPLICIT_CONTEXT_TOP_K, MEMORY_SEARCH_TOP_K_LIMITS } from '@lobechat/const';
-import type { SearchMemoryParams, SearchMemoryTimeIntent } from '@lobechat/types';
-import { LayersEnum, searchMemorySchema } from '@lobechat/types';
+import { MEMORY_SEARCH_EXPLICIT_CONTEXT_TOP_K, MEMORY_SEARCH_TOP_K_LIMITS } from '@northcx/const';
+import type { SearchMemoryParams, SearchMemoryTimeIntent } from '@northcx/types';
+import { LayersEnum, searchMemorySchema } from '@northcx/types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

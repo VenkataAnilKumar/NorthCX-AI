@@ -1,4 +1,4 @@
-import { MANDATORY_APPROVAL_KEY } from '@lobechat/const/plugin';
+import { MANDATORY_APPROVAL_KEY } from '@northcx/const/plugin';
 import { and, asc, eq, exists, inArray, isNull, ne, notInArray, or, sql } from 'drizzle-orm';
 
 import type {

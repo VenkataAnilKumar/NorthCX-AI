@@ -1,4 +1,4 @@
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 import { and, count, desc, eq, inArray, isNotNull, max, sql, sum } from 'drizzle-orm';
 
 import { files } from '../schemas';

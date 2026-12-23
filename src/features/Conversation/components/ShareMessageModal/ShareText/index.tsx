@@ -1,5 +1,5 @@
-import { type UIChatMessage } from '@lobechat/types';
 import { Button, copyToClipboard, Flexbox, toast } from '@lobehub/ui';
+import { type UIChatMessage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { CopyIcon } from 'lucide-react';

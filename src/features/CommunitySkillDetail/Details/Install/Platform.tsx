@@ -1,7 +1,5 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { AGENT_CHAT_URL, DEFAULT_INBOX_AVATAR } from '@lobechat/const';
 import { Claude, Cline, Cursor, OpenAI } from '@lobehub/icons';
 import {
   Avatar,
@@ -18,6 +16,8 @@ import {
   Tabs,
   Text,
 } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { AGENT_CHAT_URL, DEFAULT_INBOX_AVATAR } from '@northcx/const';
 import { BotIcon, UserRoundIcon } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

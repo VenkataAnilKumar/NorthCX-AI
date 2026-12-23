@@ -3,7 +3,7 @@
  * factories (each test file keeps its own `vi.mock` calls and points them
  * here) and the per-test service setup.
  */
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { vi } from 'vitest';
 

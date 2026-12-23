@@ -1,5 +1,5 @@
-import type { TaskAutomationPauseCause } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import type { TaskAutomationPauseCause } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 
 /** Refusals that say the account has no usage left to pay for the run. */
 const INSUFFICIENT_BUDGET_ERROR_TYPES = new Set<string>([

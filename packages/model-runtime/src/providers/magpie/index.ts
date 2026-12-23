@@ -1,5 +1,5 @@
-import { CURRENT_VERSION } from '@lobechat/const';
-import type { ChatModelCard } from '@lobechat/types';
+import { CURRENT_VERSION } from '@northcx/const';
+import type { ChatModelCard } from '@northcx/types';
 import { loadModels, ModelProvider } from 'model-bank';
 import OpenAI from 'openai';
 

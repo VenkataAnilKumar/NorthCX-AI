@@ -88,7 +88,7 @@ vi.mock('./useImageUpload', () => ({
   useImageUpload: () => vi.fn(),
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   isDesktop: false,
 }));
 

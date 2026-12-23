@@ -1,5 +1,5 @@
-import type { BotNoReplyResult, BotWakeKind } from '@lobechat/types';
-import { BOT_STAND_DOWN_TOKEN, parseBotNoReplyToken } from '@lobechat/types';
+import type { BotNoReplyResult, BotWakeKind } from '@northcx/types';
+import { BOT_STAND_DOWN_TOKEN, parseBotNoReplyToken } from '@northcx/types';
 
 /** `STAND_DOWN` ending the text, alone or after the reply, tolerating backticks / brackets. */
 const STAND_DOWN_PATTERN = new RegExp(

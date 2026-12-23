@@ -1,4 +1,4 @@
-import type { AgentState } from '@lobechat/agent-runtime';
+import type { AgentState } from '@northcx/agent-runtime';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { RuntimeExecutorContext } from '../context';

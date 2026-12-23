@@ -1,7 +1,7 @@
 'use client';
 
-import type { MemoryDumpNode, MemoryDumpProcess } from '@lobechat/electron-client-ipc';
 import { cx } from '@lobehub/ui';
+import type { MemoryDumpNode, MemoryDumpProcess } from '@northcx/electron-client-ipc';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Fragment, memo, useState } from 'react';
 

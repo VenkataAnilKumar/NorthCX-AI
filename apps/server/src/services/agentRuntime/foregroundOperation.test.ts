@@ -1,4 +1,4 @@
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { isComposerSupersedableTrigger, isForegroundOperationTrigger } from './foregroundOperation';

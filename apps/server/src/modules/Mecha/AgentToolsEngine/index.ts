@@ -9,11 +9,11 @@
  * - Gets model capabilities from provided function
  * - No dependency on frontend stores (useToolStore, useAgentStore, etc.)
  */
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import { builtinTools } from '@lobechat/builtin-tools';
-import { createEnableChecker, type LobeToolManifest, ToolsEngine } from '@lobechat/context-engine';
-import { assembleManifestPool, resolveToolRules } from '@lobechat/mecha';
-import { type RuntimePlatform } from '@lobechat/types';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import { builtinTools } from '@northcx/builtin-tools';
+import { createEnableChecker, type LobeToolManifest, ToolsEngine } from '@northcx/context-engine';
+import { assembleManifestPool, resolveToolRules } from '@northcx/mecha';
+import { type RuntimePlatform } from '@northcx/types';
 import debug from 'debug';
 
 import { isDeviceLockedPlan, resolveExecutionTarget } from '@/helpers/executionTarget';
@@ -142,7 +142,7 @@ export const createServerAgentToolsEngine = (
     : !!deviceContext?.autoActivated || !!deviceContext?.boundDeviceId;
 
   // The rules — mode, per-tool enablement, defaults and the device walls —
-  // are shared with the browser through `@lobechat/mecha`; this engine only
+  // are shared with the browser through `@northcx/mecha`; this engine only
   // assembles the server's facts.
   const resolved = resolveToolRules({
     agent: { chatConfig: agentConfig.chatConfig, plugins: agentConfig.plugins },

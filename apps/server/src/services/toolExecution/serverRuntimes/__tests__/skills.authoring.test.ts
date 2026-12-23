@@ -1,7 +1,7 @@
 import {
   LEARNING_LOG_PATH,
   LEARNING_LOG_TEMPLATE,
-} from '@lobechat/builtin-tool-skills/executionRuntime';
+} from '@northcx/builtin-tool-skills/executionRuntime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
@@ -48,7 +48,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [],
 }));
 

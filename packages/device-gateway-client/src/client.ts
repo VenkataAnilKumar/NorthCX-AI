@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import os from 'node:os';
 
-import type { DeviceMetricSample } from '@lobechat/types';
+import type { DeviceMetricSample } from '@northcx/types';
 import { decodeJwt } from 'jose';
 import WebSocket from 'ws';
 

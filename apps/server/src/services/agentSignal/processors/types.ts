@@ -1,4 +1,4 @@
-import type { RuntimeProcessorResult } from '@lobechat/agent-signal';
+import type { RuntimeProcessorResult } from '@northcx/agent-signal';
 
 /**
  * Represents a continue decision without a local value.
@@ -40,8 +40,7 @@ export interface SignalProcessorValuedContinueResult<TValue> {
  * @param TValue - Optional value shape produced for the next local processor step.
  */
 export type SignalProcessorContinueResult<TValue = unknown> =
-  | SignalProcessorValuedContinueResult<TValue>
-  | SignalProcessorValuelessContinueResult;
+  SignalProcessorValuedContinueResult<TValue> | SignalProcessorValuelessContinueResult;
 
 /**
  * Represents a processor decision that stops local processing.

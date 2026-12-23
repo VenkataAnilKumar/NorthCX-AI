@@ -1,5 +1,5 @@
-import { formatAgentProfile } from '@lobechat/prompts';
-import type { BuiltinToolResult } from '@lobechat/types';
+import { formatAgentProfile } from '@northcx/prompts';
+import type { BuiltinToolResult } from '@northcx/types';
 
 import { agentService } from '@/services/agent';
 import type { GroupMemberConfig } from '@/services/chatGroup';

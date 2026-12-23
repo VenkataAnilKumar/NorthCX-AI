@@ -1,8 +1,8 @@
 'use client';
 
-import { type DeviceListItem, isWakeableManagedDevice } from '@lobechat/types';
 import { Button, Flexbox, Icon, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type DeviceListItem, isWakeableManagedDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import {

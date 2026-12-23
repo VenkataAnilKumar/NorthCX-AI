@@ -1,7 +1,7 @@
-import { type UserMemoryEffort } from '@lobechat/types';
 import { Center, Divider, Flexbox, Icon } from '@lobehub/ui';
 import { BrainOffIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type UserMemoryEffort } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type LucideIcon } from 'lucide-react';
 import { Brain } from 'lucide-react';

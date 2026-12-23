@@ -1,4 +1,4 @@
-import type { ChannelRunTopic, ChatTopic, GroupedTopic } from '@lobechat/types';
+import type { ChannelRunTopic, ChatTopic, GroupedTopic } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

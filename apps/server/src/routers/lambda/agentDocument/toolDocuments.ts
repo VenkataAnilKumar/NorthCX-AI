@@ -4,8 +4,8 @@ import {
   isLoadRuleRegexpSupported,
   LOAD_RULE_REGEXP_UNSUPPORTED_MESSAGE,
   MAX_LOAD_RULE_REGEXP_LENGTH,
-} from '@lobechat/agent-templates';
-import { MOVE_DOCUMENTS_MAX_IDS } from '@lobechat/builtin-tool-agent-documents';
+} from '@northcx/agent-templates';
+import { MOVE_DOCUMENTS_MAX_IDS } from '@northcx/builtin-tool-agent-documents';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

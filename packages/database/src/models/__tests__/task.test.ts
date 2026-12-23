@@ -3,7 +3,7 @@ import {
   applyTaskReposSelection,
   readTaskExecutionConfig,
   toTaskExecutionConfigPatch,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

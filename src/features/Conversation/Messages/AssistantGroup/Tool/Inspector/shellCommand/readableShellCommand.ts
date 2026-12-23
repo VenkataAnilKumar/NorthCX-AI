@@ -1,4 +1,4 @@
-import { getRunCommandDisplayCommand } from '@lobechat/shared-tool-ui/run-command';
+import { getRunCommandDisplayCommand } from '@northcx/shared-tool-ui/run-command';
 
 /**
  * Turns a raw shell command into the one-line title of a tool row that has no

@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata, CodexCollaborationMode } from '@lobechat/types';
-import { codexCollaborationModeOf } from '@lobechat/types';
+import type { ChatTopicMetadata, CodexCollaborationMode } from '@northcx/types';
+import { codexCollaborationModeOf } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

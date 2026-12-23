@@ -1,8 +1,8 @@
-import type { QuotaLimitReading } from '@lobechat/heterogeneous-agents/quota';
+import type { QuotaLimitReading } from '@northcx/heterogeneous-agents/quota';
 import {
   CLAUDE_SESSION_WINDOW_SECONDS,
   CLAUDE_WEEKLY_WINDOW_SECONDS,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import dayjs from 'dayjs';
 
 /**

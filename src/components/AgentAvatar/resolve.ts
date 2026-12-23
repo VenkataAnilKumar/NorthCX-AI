@@ -1,5 +1,5 @@
-import { DEFAULT_AVATAR } from '@lobechat/const';
 import { type AgentAvatarValue, parseAgentAvatar } from '@lobehub/ui';
+import { DEFAULT_AVATAR } from '@northcx/const';
 
 import { replaceLegacyPersona } from '@/components/Avatar/legacyPersona';
 

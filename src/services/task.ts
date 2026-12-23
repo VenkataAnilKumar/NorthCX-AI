@@ -1,4 +1,4 @@
-import type { TaskCompletedWindow } from '@lobechat/builtin-tool-task';
+import type { TaskCompletedWindow } from '@northcx/builtin-tool-task';
 import type {
   CheckpointConfig,
   TaskAutomationMode,
@@ -6,7 +6,7 @@ import type {
   TaskIntentAnalysis,
   TaskListFilter,
   TaskStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { createWorkspaceLambdaClient, lambdaClient, withLlmRelay } from '@/libs/trpc/client';
 import { buildLlmExecutorDeclaration, oneShotRelay } from '@/services/llmRelay';

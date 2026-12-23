@@ -1,5 +1,5 @@
-import type * as EvalRubric from '@lobechat/eval-rubric';
-import type { EvaluateResult } from '@lobechat/eval-rubric';
+import type * as EvalRubric from '@northcx/eval-rubric';
+import type { EvaluateResult } from '@northcx/eval-rubric';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -27,7 +27,7 @@ import { cleanupDB, serverDB, setupEvalChain, setupMultiCaseRun, userId } from '
  * candidate run.
  */
 const evaluate = vi.fn<(...args: unknown[]) => Promise<EvaluateResult>>();
-vi.mock('@lobechat/eval-rubric', async (importOriginal) => ({
+vi.mock('@northcx/eval-rubric', async (importOriginal) => ({
   ...(await importOriginal<typeof EvalRubric>()),
   evaluate: (...args: unknown[]) => evaluate(...args),
 }));

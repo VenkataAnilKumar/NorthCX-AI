@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { type PartialDeep } from 'type-fest';
 
 import { BusinessGlobalService } from '@/business/client/services/BusinessGlobalService';

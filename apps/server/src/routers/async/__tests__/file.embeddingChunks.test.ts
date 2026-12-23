@@ -11,7 +11,7 @@ import { AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
 
 import { fileRouter } from '../file';
 
-vi.mock('@lobechat/business-config/server', () => ({ ASYNC_TASK_TIMEOUT: 20 }));
+vi.mock('@northcx/business-config/server', () => ({ ASYNC_TASK_TIMEOUT: 20 }));
 vi.mock('@/envs/file', () => ({ fileEnv: { EMBEDDING_BATCH_SIZE: 1, EMBEDDING_CONCURRENCY: 2 } }));
 vi.mock('@/database/models/asyncTask', () => ({ AsyncTaskModel: vi.fn() }));
 vi.mock('@/database/models/chunk', () => ({ ChunkModel: vi.fn() }));

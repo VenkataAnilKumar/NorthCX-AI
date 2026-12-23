@@ -1,6 +1,5 @@
 'use client';
 
-import type { ScmInstallationItem } from '@lobechat/database/schemas';
 import {
   Avatar,
   Block,
@@ -12,6 +11,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { ScmInstallationItem } from '@northcx/database/schemas';
 import { ChevronDownIcon, PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

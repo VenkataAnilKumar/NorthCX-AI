@@ -1,22 +1,22 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
+import { getModelPropertyWithFallback } from '@northcx/model-runtime';
 import {
   BATCH_VERDICT_JSON_SCHEMA,
   chainVerifyJudge,
   type JudgeEvidence,
   SINGLE_VERDICT_JSON_SCHEMA,
   VERIFY_JUDGE_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   ToulminVerdict,
   VerifyCheckItem,
   VerifyCheckResultStatus,
   VerifyVerdict,
-} from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { AiModelModel } from '@/database/models/aiModel';

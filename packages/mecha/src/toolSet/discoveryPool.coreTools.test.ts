@@ -1,10 +1,10 @@
-import { AttachmentsManifest } from '@lobechat/builtin-tool-attachments';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { KnowledgeBaseManifest } from '@lobechat/builtin-tool-knowledge-base';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { createEnableChecker, ToolsEngine } from '@lobechat/context-engine';
+import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { createEnableChecker, ToolsEngine } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import { initialToolSelection } from './discoveryPool';

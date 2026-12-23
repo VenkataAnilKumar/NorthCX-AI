@@ -1,13 +1,13 @@
 'use client';
 
+import { Button, Flexbox, toast } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   NorthCXTestMode,
   NorthCXTestResult,
   NorthCXTestRunSummary,
   NorthCXTests,
-} from '@lobechat/types';
-import { Button, Flexbox, toast } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CircleCheckIcon, CircleXIcon } from 'lucide-react';
 import { memo, useState } from 'react';

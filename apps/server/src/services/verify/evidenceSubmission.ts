@@ -1,5 +1,5 @@
-import { AcceptanceEvidenceIdentifier } from '@lobechat/builtin-tool-acceptance-evidence';
-import { RequestTrigger, type VerifyCheckItem } from '@lobechat/types';
+import { AcceptanceEvidenceIdentifier } from '@northcx/builtin-tool-acceptance-evidence';
+import { RequestTrigger, type VerifyCheckItem } from '@northcx/types';
 
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';

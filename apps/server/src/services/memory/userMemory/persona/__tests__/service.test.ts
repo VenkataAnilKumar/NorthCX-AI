@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
-import { users, userSettings } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { type LobeChatDatabase } from '@northcx/database';
+import { users, userSettings } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
@@ -69,7 +69,7 @@ const structuredResult = {
 
 const toolCall = vi.fn().mockResolvedValue(structuredResult);
 
-vi.mock('@lobechat/memory-user-memory', () => ({
+vi.mock('@northcx/memory-user-memory', () => ({
   UserPersonaExtractor: vi.fn().mockImplementation(function () {
     return {
       toolCall,

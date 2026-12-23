@@ -1,5 +1,5 @@
-import type { ConnectorVisibility } from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
+import type { ConnectorVisibility } from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 import type { SQL } from 'drizzle-orm';
 import { and, asc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import pMap from 'p-map';

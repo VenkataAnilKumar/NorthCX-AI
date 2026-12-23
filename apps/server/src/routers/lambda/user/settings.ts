@@ -1,14 +1,14 @@
-import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import { MAX_DISMISSED_CARD_KEY_LENGTH, MAX_DISMISSED_CARDS } from '@lobechat/const/dismissedCards';
-import { MAX_ISLAND_DISMISSALS } from '@lobechat/const/goal';
-import type { UserSettings } from '@lobechat/types';
+import { hasApiKeyScope, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import { MAX_DISMISSED_CARD_KEY_LENGTH, MAX_DISMISSED_CARDS } from '@northcx/const/dismissedCards';
+import { MAX_ISLAND_DISMISSALS } from '@northcx/const/goal';
+import type { UserSettings } from '@northcx/types';
 import {
   HETERO_PERMISSION_MODES,
   NotificationSettingsSchema,
   PERSONAL_SYSTEM_AGENT_KEYS,
   UserPreferenceSchema,
   UserSettingsSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

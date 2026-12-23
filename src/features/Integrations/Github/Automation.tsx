@@ -1,7 +1,7 @@
 'use client';
 
-import type { GithubIntegrationPreference } from '@lobechat/types';
 import { Block, createStaticStyles, Flexbox, Icon, Switch, Text } from '@lobehub/ui';
+import type { GithubIntegrationPreference } from '@northcx/types';
 import {
   CircleXIcon,
   GitMergeIcon,

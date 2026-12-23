@@ -2,8 +2,8 @@ import {
   hasCallableMcpEndpoint,
   isMarketplaceInstallCompleted,
   isMarketplaceInstallRunnable,
-} from '@lobechat/const';
-import { connectorToolIdentifier, type ConnectorVisibility } from '@lobechat/types';
+} from '@northcx/const';
+import { connectorToolIdentifier, type ConnectorVisibility } from '@northcx/types';
 
 import type { ToolStoreState } from '../../initialState';
 import type { ToolStore } from '../../store';

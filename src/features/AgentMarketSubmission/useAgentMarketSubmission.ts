@@ -1,5 +1,5 @@
-import { getOptedInPluginIds, type LobeAgentConfig } from '@lobechat/types';
 import { confirmModal, toast } from '@lobehub/ui';
+import { getOptedInPluginIds, type LobeAgentConfig } from '@northcx/types';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

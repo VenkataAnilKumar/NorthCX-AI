@@ -1,4 +1,4 @@
-import type { BuiltinToolResult } from '@lobechat/types';
+import type { BuiltinToolResult } from '@northcx/types';
 
 export const handleError = (error: unknown, context: string): BuiltinToolResult => {
   const err = error as Error;

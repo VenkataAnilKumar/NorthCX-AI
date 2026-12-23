@@ -1,7 +1,7 @@
-import type { ExpertisePromptDomain, ExpertisePromptLesson } from '@lobechat/prompts';
-import { promptExpertise } from '@lobechat/prompts';
-import type { ExpertiseContextSnapshot } from '@lobechat/types';
-import { EXPERTISE_CONTEXT_SCHEMA_VERSION } from '@lobechat/types';
+import type { ExpertisePromptDomain, ExpertisePromptLesson } from '@northcx/prompts';
+import { promptExpertise } from '@northcx/prompts';
+import type { ExpertiseContextSnapshot } from '@northcx/types';
+import { EXPERTISE_CONTEXT_SCHEMA_VERSION } from '@northcx/types';
 import { Md5 } from 'ts-md5';
 
 import { BaseFirstUserContentProvider } from '../base/BaseFirstUserContentProvider';

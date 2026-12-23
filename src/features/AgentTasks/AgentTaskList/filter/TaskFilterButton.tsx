@@ -1,7 +1,5 @@
 'use client';
 
-import { HotkeyEnum } from '@lobechat/const/hotkeys';
-import { TASK_LIST_FILTER_DATE_WINDOWS, type TaskListFilter } from '@lobechat/types';
 import {
   ActionIcon,
   cssVar as cssVarJs,
@@ -11,6 +9,8 @@ import {
   Icon,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HotkeyEnum } from '@northcx/const/hotkeys';
+import { TASK_LIST_FILTER_DATE_WINDOWS, type TaskListFilter } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CalendarIcon, ListFilterIcon, TextSearchIcon } from 'lucide-react';
 import type { KeyboardEvent } from 'react';

@@ -1,10 +1,10 @@
-import type { BaseAction, BaseSignal } from '@lobechat/agent-signal';
+import type { BaseAction, BaseSignal } from '@northcx/agent-signal';
 import type {
   SourceAgentExecutionCompleted,
   SourceAgentExecutionFailed,
   SourceRuntimeAfterStep,
   SourceRuntimeBeforeStep,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 
 /** Server-owned built-in AgentSignal policy identifiers. */
 export const AGENT_SIGNAL_POLICIES = {

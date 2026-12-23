@@ -2,10 +2,10 @@ import {
   alwaysOnToolIds,
   isOnDemandBuiltinTool,
   runtimeManagedToolIds,
-} from '@lobechat/builtin-tools';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { legacyBuiltinSkillIds } from '@lobechat/mecha/builtinSkillGate';
-import type { BuiltinSkillManifest, LobeToolMeta } from '@lobechat/types';
+} from '@northcx/builtin-tools';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
+import type { BuiltinSkillManifest, LobeToolMeta } from '@northcx/types';
 
 import {
   isBuiltinSkillAvailableInCurrentEnv,

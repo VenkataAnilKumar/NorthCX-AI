@@ -1,4 +1,4 @@
-import { getMessageError } from '@lobechat/fetch-sse';
+import { getMessageError } from '@northcx/fetch-sse';
 
 import { getBusinessTrpcHeaders } from '@/business/client/trpc-headers';
 import { createHeaderWithAuth } from '@/services/_auth';

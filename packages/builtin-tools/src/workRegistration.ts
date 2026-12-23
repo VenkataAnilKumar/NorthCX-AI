@@ -15,7 +15,7 @@ import type {
   WorkTaskTarget,
   WorkVersionChangeType,
   WorkVersionCumulativeUsage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Shared, dependency-light helpers for manifest-driven Work registration.
@@ -568,7 +568,7 @@ export const WORK_REGISTRATION_ADAPTERS = {
  * Cost stamping happens in the wrappers, not here: the cumulative cost of a tool
  * call is known only after `accumulateTool` runs, so each wrapper computes
  * `cumulativeCost` / `cumulativeUsage` and passes them in via provenance. This
- * dispatcher stays dependency-light (type-only `@lobechat/types` imports) so it
+ * dispatcher stays dependency-light (type-only `@northcx/types` imports) so it
  * can be pulled into either bundle cheaply.
  *
  * Multi-target fan-out uses `Promise.allSettled` so one target's failure never

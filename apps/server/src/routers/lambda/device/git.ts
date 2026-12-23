@@ -1,5 +1,5 @@
-import { WORKTREE_BRANCH_PREFIX } from '@lobechat/const';
-import { deriveWorktreePath } from '@lobechat/types';
+import { WORKTREE_BRANCH_PREFIX } from '@northcx/const';
+import { deriveWorktreePath } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

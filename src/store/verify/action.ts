@@ -3,7 +3,7 @@ import type {
   CreatableAcceptanceSubjectType,
   UserSkillVersionDetail,
   VerifyRubricConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { debounce } from 'es-toolkit/compat';
 import isEqual from 'fast-deep-equal';
 import { type StateCreator } from 'zustand';

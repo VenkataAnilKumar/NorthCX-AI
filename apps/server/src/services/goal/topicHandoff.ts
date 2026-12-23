@@ -1,4 +1,4 @@
-import type { GoalItem } from '@lobechat/types';
+import type { GoalItem } from '@northcx/types';
 
 import { GoalModel } from '@/database/models/goal';
 import type { LobeChatDatabase } from '@/database/type';

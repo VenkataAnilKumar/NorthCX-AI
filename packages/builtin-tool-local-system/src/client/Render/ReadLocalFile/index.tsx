@@ -1,6 +1,6 @@
-import { useToolRenderCapabilities } from '@lobechat/shared-tool-ui';
-import type { ReadFileState } from '@lobechat/tool-runtime';
-import type { BuiltinRenderProps } from '@lobechat/types';
+import { useToolRenderCapabilities } from '@northcx/shared-tool-ui';
+import type { ReadFileState } from '@northcx/tool-runtime';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo, useMemo } from 'react';
 
 import type { ReadFileArgs } from './buildReadFileState';

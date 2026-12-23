@@ -1,11 +1,11 @@
-import type * as Constants from '@lobechat/const';
+import type * as Constants from '@northcx/const';
 import {
   AGENT_CHAT_TOPIC_URL,
   AGENT_CHAT_URL,
   GROUP_CHAT_TOPIC_URL,
   GROUP_CHAT_URL,
-} from '@lobechat/const';
-import type { ChatMessageError } from '@lobechat/types';
+} from '@northcx/const';
+import type { ChatMessageError } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatStore } from '@/store/chat/store';
@@ -29,7 +29,7 @@ const { getNotificationSoundFile, playSound, showNotification } = vi.hoisted(() 
   playSound: vi.fn(),
   showNotification: vi.fn(),
 }));
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof Constants>()),
   isDesktop: true,
 }));

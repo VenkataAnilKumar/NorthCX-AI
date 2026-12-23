@@ -1,3 +1,3 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
 
 export const ARTBOARD_TOOL = ArtboardIdentifier;

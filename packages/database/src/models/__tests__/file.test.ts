@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { agentShareFileAccessScope, FileSource, FilesTabs, SortType } from '@lobechat/types';
+import { agentShareFileAccessScope, FileSource, FilesTabs, SortType } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

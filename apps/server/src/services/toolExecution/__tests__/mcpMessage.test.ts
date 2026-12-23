@@ -1,10 +1,10 @@
 // @vitest-environment node
+import { UnauthorizedError } from '@modelcontextprotocol/client';
 import {
   type AgentRuntimeHost,
   type AgentState,
   createAgentRuntimeExecutors,
-} from '@lobechat/agent-runtime';
-import { UnauthorizedError } from '@modelcontextprotocol/client';
+} from '@northcx/agent-runtime';
 import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LayersEnum, TypesEnum } from '@lobechat/types';
+import { LayersEnum, TypesEnum } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Flexbox, RadioGroup } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Trash2 } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';

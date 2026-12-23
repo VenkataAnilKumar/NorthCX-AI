@@ -1,7 +1,7 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { Popover } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import type { ReactElement } from 'react';
 
 import DeviceHoverPanel from '@/features/DeviceManager/DeviceHoverPanel';

@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

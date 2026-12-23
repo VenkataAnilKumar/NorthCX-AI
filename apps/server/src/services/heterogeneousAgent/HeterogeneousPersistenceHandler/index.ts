@@ -1,24 +1,24 @@
-import { type AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import { type AgentStreamEvent } from '@northcx/agent-gateway-client';
 import type {
   MainAgentIntent,
   MainAgentReduceCtx,
   MainAgentRunState,
   SubagentIntent,
-} from '@lobechat/heterogeneous-agents';
-import { getEventScope, reduceMainAgent } from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
+import { getEventScope, reduceMainAgent } from '@northcx/heterogeneous-agents';
 import {
   isPermissionModeReport,
   permissionModeReportPatch,
-} from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
+} from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
 import {
   collaborationModeReportPatch,
   isCollaborationModeReport,
-} from '@lobechat/heterogeneous-agents/codexPlanMode';
-import { isEchoedErrorText } from '@lobechat/heterogeneous-agents/errors';
-import { isHeteroStatusGuideErrorData } from '@lobechat/heterogeneous-agents/processFailure';
-import type { HeteroResyncChannel } from '@lobechat/heterogeneous-agents/textSnapshot';
-import { ThreadType } from '@lobechat/types';
-import { createNanoId } from '@lobechat/utils';
+} from '@northcx/heterogeneous-agents/codexPlanMode';
+import { isEchoedErrorText } from '@northcx/heterogeneous-agents/errors';
+import { isHeteroStatusGuideErrorData } from '@northcx/heterogeneous-agents/processFailure';
+import type { HeteroResyncChannel } from '@northcx/heterogeneous-agents/textSnapshot';
+import { ThreadType } from '@northcx/types';
+import { createNanoId } from '@northcx/utils';
 import debug from 'debug';
 
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';

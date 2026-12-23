@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { deriveLarkForwardToken } from '@lobechat/chat-adapter-feishu';
-import { deriveWechatWebhookToken } from '@lobechat/chat-adapter-wechat';
+import { deriveLarkForwardToken } from '@northcx/chat-adapter-feishu';
+import { deriveWechatWebhookToken } from '@northcx/chat-adapter-wechat';
 
 import { resolveBotGatewayCapabilities, withInboundWebhookToken } from './gatewayMapping';
 

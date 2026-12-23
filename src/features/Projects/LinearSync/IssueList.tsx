@@ -1,8 +1,8 @@
 'use client';
 
-import type { LinearIssuePage, LinearIssueSummary } from '@lobechat/types';
 import { ActionIcon, Button, Center, Checkbox, Flexbox, Icon, Skeleton, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { LinearIssuePage, LinearIssueSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon, ExternalLinkIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import * as business from '@lobechat/business-knowledge';
+import * as business from '@northcx/business-knowledge';
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/pglite';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -33,7 +33,7 @@ vi.mock('@/server/services/file', () => ({
     return { createCachedPreSignedUrlForPreview: boundary.sign, createDownloadUrl: boundary.sign };
   }),
 }));
-vi.mock('@lobechat/business-knowledge', async (original) => ({
+vi.mock('@northcx/business-knowledge', async (original) => ({
   ...(await original<typeof business>()),
   isEnterpriseKnowledgeEnabled: vi.fn(() => false),
   listEnterpriseKbIds: vi.fn(),
@@ -446,7 +446,7 @@ describe('knowledge content node policies', () => {
   });
 
   it('keeps the default disabled seam at the original early return with no queries', async () => {
-    const actual = await vi.importActual<typeof business>('@lobechat/business-knowledge');
+    const actual = await vi.importActual<typeof business>('@northcx/business-knowledge');
     vi.mocked(business.isEnterpriseKnowledgeEnabled).mockImplementation(
       actual.isEnterpriseKnowledgeEnabled,
     );

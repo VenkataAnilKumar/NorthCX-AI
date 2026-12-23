@@ -1,5 +1,5 @@
-import type { NotificationMetadata } from '@lobechat/types';
-import { NotificationSettingsSchema } from '@lobechat/types';
+import type { NotificationMetadata } from '@northcx/types';
+import { NotificationSettingsSchema } from '@northcx/types';
 import { z } from 'zod';
 
 import type { NotificationItem } from '@/database/schemas';

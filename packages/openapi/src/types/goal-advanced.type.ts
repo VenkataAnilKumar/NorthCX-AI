@@ -1,4 +1,4 @@
-import { MAX_GOAL_METRIC_CRITERIA } from '@lobechat/types';
+import { MAX_GOAL_METRIC_CRITERIA } from '@northcx/types';
 import { z } from 'zod';
 
 import { paginatedListSchema } from '../helpers/pagination';

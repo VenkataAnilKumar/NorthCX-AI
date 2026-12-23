@@ -1,10 +1,5 @@
 'use client';
 
-import {
-  CUSTOM_DOCUMENT_FILE_TYPE,
-  CUSTOM_FOLDER_FILE_TYPE,
-  DERIVED_DOCUMENT_SOURCE_TYPE,
-} from '@lobechat/const';
 import { Notion } from '@lobehub/icons';
 import {
   ActionIcon,
@@ -15,6 +10,11 @@ import {
   toast,
   Upload,
 } from '@lobehub/ui';
+import {
+  CUSTOM_DOCUMENT_FILE_TYPE,
+  CUSTOM_FOLDER_FILE_TYPE,
+  DERIVED_DOCUMENT_SOURCE_TYPE,
+} from '@northcx/const';
 import { FilePenLine, FileUp, FolderIcon, FolderUp, Link, Plus } from 'lucide-react';
 import { type ChangeEvent } from 'react';
 import { memo, useCallback, useId, useMemo, useState } from 'react';

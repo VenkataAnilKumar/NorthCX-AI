@@ -1,7 +1,7 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { Block, Flexbox, Tag, Text } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import dayjs from 'dayjs';
 import type { ReactNode } from 'react';
 import { useRef } from 'react';

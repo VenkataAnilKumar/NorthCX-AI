@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-auv",
+  "name": "@northcx/builtin-tool-auv",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,10 +9,10 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/shared-tool-ui": "workspace:*"
+    "@northcx/shared-tool-ui": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "lucide-react": "*",

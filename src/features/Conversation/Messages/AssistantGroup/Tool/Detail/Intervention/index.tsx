@@ -1,7 +1,7 @@
-import { getBuiltinIntervention } from '@lobechat/builtin-tools/interventions';
-import type { BuiltinRememberApproval } from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
+import { getBuiltinIntervention } from '@northcx/builtin-tools/interventions';
+import type { BuiltinRememberApproval } from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 import { memo, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 

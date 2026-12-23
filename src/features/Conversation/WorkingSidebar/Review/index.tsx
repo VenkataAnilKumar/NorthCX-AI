@@ -1,8 +1,8 @@
 'use client';
 
-import type { GitWorkingTreePatch } from '@lobechat/electron-client-ipc';
 import { ActionIcon, Center, type DropdownItem, DropdownMenu, Empty, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GitWorkingTreePatch } from '@northcx/electron-client-ipc';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowLeftIcon,

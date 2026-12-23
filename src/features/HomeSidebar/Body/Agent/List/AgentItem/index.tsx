@@ -1,7 +1,7 @@
-import type { SidebarAgentItem } from '@lobechat/types';
-import { agentDisplayName, agentSecondaryDisplayName } from '@lobechat/types';
 import { ActionIcon, Spin } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { SidebarAgentItem } from '@northcx/types';
+import { agentDisplayName, agentSecondaryDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { PinIcon } from 'lucide-react';
 import { type CSSProperties, type DragEvent, type RefObject } from 'react';

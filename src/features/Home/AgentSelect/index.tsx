@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import {
   Button,
   createStaticStyles,
@@ -11,6 +10,7 @@ import {
   DropdownMenuTrigger,
   Text,
 } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { ChevronsUpDownIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

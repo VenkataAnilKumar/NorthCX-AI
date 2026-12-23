@@ -1,6 +1,6 @@
-import { SELF_FEEDBACK_INTENT_IDENTIFIER } from '@lobechat/builtin-tool-self-iteration';
-import { SelfFeedbackIntentExecutionRuntime } from '@lobechat/builtin-tool-self-iteration/executionRuntime';
-import { nanoid } from '@lobechat/utils';
+import { SELF_FEEDBACK_INTENT_IDENTIFIER } from '@northcx/builtin-tool-self-iteration';
+import { SelfFeedbackIntentExecutionRuntime } from '@northcx/builtin-tool-self-iteration/executionRuntime';
+import { nanoid } from '@northcx/utils';
 
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import {

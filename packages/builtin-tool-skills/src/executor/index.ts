@@ -3,7 +3,7 @@ import {
   type BuiltinServerRuntimeOutput,
   type BuiltinToolContext,
   type BuiltinToolResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { SkillsExecutionRuntime } from '../ExecutionRuntime';
 import {

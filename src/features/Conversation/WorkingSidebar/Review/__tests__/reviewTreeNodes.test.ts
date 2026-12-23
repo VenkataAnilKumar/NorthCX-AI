@@ -1,4 +1,4 @@
-import type { GitWorkingTreePatch } from '@lobechat/electron-client-ipc';
+import type { GitWorkingTreePatch } from '@northcx/electron-client-ipc';
 import { describe, expect, it } from 'vitest';
 
 import { buildReviewTreeNodes, getDefaultExpandedKeys, itemKey } from '../reviewTreeNodes';

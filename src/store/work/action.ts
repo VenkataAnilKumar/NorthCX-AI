@@ -1,4 +1,4 @@
-import type { TopicPullRequestItem, WorkListItem, WorkVersionItem } from '@lobechat/types';
+import type { TopicPullRequestItem, WorkListItem, WorkVersionItem } from '@northcx/types';
 import type { ReplicaSyncOptions } from 'local-replica/zustand';
 
 import type { ReplicaSyncResult } from '@/libs/replica';

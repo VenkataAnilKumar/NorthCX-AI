@@ -1,12 +1,12 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { type DropdownItem } from '@lobehub/ui';
+import { Icon, toast } from '@lobehub/ui';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import {
   agentRenameField,
   SessionDefaultGroup,
   type SidebarAgentLabel,
   type SidebarVisibility,
-} from '@lobechat/types';
-import { type DropdownItem } from '@lobehub/ui';
-import { Icon, toast } from '@lobehub/ui';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import {
   Check,

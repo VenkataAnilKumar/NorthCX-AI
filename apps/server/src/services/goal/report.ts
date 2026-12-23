@@ -1,16 +1,16 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 import type {
   GoalEdgeKind,
   GoalGraphNode,
   GoalGraphSnapshot,
   GoalReportMetadata,
   GoalReportTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   GOAL_REPORT_MAX_DETOUR_TEXT_LENGTH,
   GOAL_REPORT_MAX_DETOUR_TITLE_LENGTH,
   GOAL_REPORT_MAX_DETOURS_PER_CHAPTER,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * The wrap-up branch of the Goal coordinator: once the Goal-level acceptance

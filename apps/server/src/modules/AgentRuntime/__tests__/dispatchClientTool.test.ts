@@ -1,5 +1,5 @@
-import { mcpTransportCallId } from '@lobechat/mcp-elicitation/transport';
-import type { ChatToolPayload } from '@lobechat/types';
+import { mcpTransportCallId } from '@northcx/mcp-elicitation/transport';
+import type { ChatToolPayload } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { dispatchClientTool } from '../dispatchClientTool';

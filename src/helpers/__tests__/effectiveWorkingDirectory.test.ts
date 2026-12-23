@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveEffectiveWorkingDirectory } from '../effectiveWorkingDirectory';
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   isDesktop: true,
 }));
 

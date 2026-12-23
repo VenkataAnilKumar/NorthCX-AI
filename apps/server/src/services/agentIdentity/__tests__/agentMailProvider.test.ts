@@ -1,7 +1,7 @@
-import { createInMemoryLinqWebhookDedupeStore } from '@lobechat/agent-address-linq';
-import type { EmailMessageDetail } from '@lobechat/agent-address-mail';
-import { computeAgentMailSignature } from '@lobechat/agent-address-mail';
-import type { AgentAccountRef } from '@lobechat/types';
+import { createInMemoryLinqWebhookDedupeStore } from '@northcx/agent-address-linq';
+import type { EmailMessageDetail } from '@northcx/agent-address-mail';
+import { computeAgentMailSignature } from '@northcx/agent-address-mail';
+import type { AgentAccountRef } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { AgentAccountError } from '../errors';
@@ -219,7 +219,7 @@ describe('agent-mail provider — provisioning', () => {
     });
   });
 
-  it('answers a refused prefix as a conflict with the provider\'s reason', async () => {
+  it("answers a refused prefix as a conflict with the provider's reason", async () => {
     // A released address, or one another agent holds, is a state refusal — never a failed
     // provision, which is what a generic 500 would say.
     const fetchImpl: typeof fetch = async () =>

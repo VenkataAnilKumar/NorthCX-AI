@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Alert, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

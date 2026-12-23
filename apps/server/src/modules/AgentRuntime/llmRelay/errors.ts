@@ -1,5 +1,5 @@
-import { AgentRuntimeError } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType, CLIENT_LLM_WAITABLE_REASONS } from '@lobechat/types';
+import { AgentRuntimeError } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType, CLIENT_LLM_WAITABLE_REASONS } from '@northcx/types';
 
 /**
  * Errors of a relayed LLM attempt, shaped like every other provider error

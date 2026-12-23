@@ -8,8 +8,8 @@ import type {
   GenerateObjectSchema,
   OnFinishData,
   OnUsageCallback,
-} from '@lobechat/model-runtime';
-import type { ModelUsage, OpenAIChatMessage, RequestTrigger } from '@lobechat/types';
+} from '@northcx/model-runtime';
+import type { ModelUsage, OpenAIChatMessage, RequestTrigger } from '@northcx/types';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
@@ -63,7 +63,7 @@ export interface AiGenerationObjectOptions {
    * Structured tracing config (scenario / promptVersion / schemaName /
    * agentId / topicId / inputHint / ...). Forwarded to the
    * `llm_generation_tracing` hook. Strongly typed by `TracingOptions` from
-   * `@lobechat/llm-generation-tracing` at call sites.
+   * `@northcx/llm-generation-tracing` at call sites.
    */
   tracing?: Record<string, unknown>;
 }

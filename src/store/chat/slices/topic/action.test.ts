@@ -1,8 +1,8 @@
-import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { TOPIC_TITLE_JSON_SCHEMA } from '@lobechat/prompts';
-import type { LobeUser, UIChatMessage } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
+import { TOPIC_TITLE_JSON_SCHEMA } from '@northcx/prompts';
+import type { LobeUser, UIChatMessage } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { type Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

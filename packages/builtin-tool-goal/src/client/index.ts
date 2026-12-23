@@ -2,8 +2,8 @@ import {
   CreateGoalInspector,
   CreateGoalRender,
   TaskInterventions,
-} from '@lobechat/builtin-tool-task/client';
-import type { BuiltinInspector, BuiltinIntervention, BuiltinRender } from '@lobechat/types';
+} from '@northcx/builtin-tool-task/client';
+import type { BuiltinInspector, BuiltinIntervention, BuiltinRender } from '@northcx/types';
 
 import { GoalIdentifier, GoalManifest, LegacyGoalIdentifier } from '../manifest';
 import { GoalApiName } from '../types';

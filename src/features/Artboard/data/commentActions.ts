@@ -1,4 +1,4 @@
-import type { ArtboardCommentAnchor, ArtboardRect } from '@lobechat/types';
+import type { ArtboardCommentAnchor, ArtboardRect } from '@northcx/types';
 
 import { artboardService } from '@/services/artboard';
 

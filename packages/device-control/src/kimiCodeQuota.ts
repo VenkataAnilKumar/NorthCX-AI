@@ -1,10 +1,10 @@
-import type { KimiCodeQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type { KimiCodeQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 import {
   createQuotaCacheKey,
   fetchKimiCodeQuota,
   KIMI_CODE_QUOTA_FRESH_MS,
   QuotaSnapshotCache,
-} from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota-sampler';
 
 export interface GetKimiCodeQuotaParams {
   /** Agent-configured env overrides (KIMI_CODE_HOME / KIMI_CODE_BASE_URL). */

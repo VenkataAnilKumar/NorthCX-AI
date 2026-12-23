@@ -1,4 +1,4 @@
-import type { TaskVerifyConfig } from '@lobechat/types';
+import type { TaskVerifyConfig } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -4,8 +4,8 @@ import type {
   TaskAutomationSnapshot,
   TaskDetailData,
   TaskExecutionConfig,
-} from '@lobechat/types';
-import { toTaskExecutionConfigPatch } from '@lobechat/types';
+} from '@northcx/types';
+import { toTaskExecutionConfigPatch } from '@northcx/types';
 import type { Draft } from 'immer';
 
 import { taskService } from '@/services/task';

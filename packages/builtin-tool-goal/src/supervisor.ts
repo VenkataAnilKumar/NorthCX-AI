@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 export const GoalSupervisorIdentifier = 'lobe-goal-supervisor';
 export const GoalSupervisorApiName = {

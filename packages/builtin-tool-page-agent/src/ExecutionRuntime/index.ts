@@ -1,5 +1,5 @@
-import type { InitDocumentArgs } from '@lobechat/editor-runtime';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+import type { InitDocumentArgs } from '@northcx/editor-runtime';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import type { PageAgentToolState } from '../types';
 

@@ -23,8 +23,8 @@ import type {
   TopicReferenceItem,
   UserMemoryConfig,
   WorkspaceContext,
-} from '@lobechat/context-engine';
-import type { AgentIdentityContext } from '@lobechat/prompts';
+} from '@northcx/context-engine';
+import type { AgentIdentityContext } from '@northcx/prompts';
 import type {
   AgentAccountContext,
   ContextReplayInput,
@@ -35,7 +35,7 @@ import type {
   RuntimeSelectedTool,
   RuntimeStepContext,
   UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Placeholder values, eager or lazy. */
 export type ContextVariables = Record<string, string | (() => string)>;

@@ -1,5 +1,5 @@
-import { SearchMarketToolsInspector } from '@lobechat/builtin-tool-agent-builder/client';
-import { type BuiltinInspector } from '@lobechat/types';
+import { SearchMarketToolsInspector } from '@northcx/builtin-tool-agent-builder/client';
+import { type BuiltinInspector } from '@northcx/types';
 
 import { AgentManagementApiName } from '../../types';
 import { CallAgentInspector } from './CallAgent';

@@ -1,7 +1,9 @@
 'use client';
 
-import type { EditedFileEntry } from '@lobechat/builtin-tools/fileEditScan';
-import type { OperationEditedFile } from '@lobechat/builtin-tools/operationArtifacts';
+import { Button, Center, Flexbox, PatchDiff, Text } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { EditedFileEntry } from '@northcx/builtin-tools/fileEditScan';
+import type { OperationEditedFile } from '@northcx/builtin-tools/operationArtifacts';
 import {
   FilePathDisplay,
   getFileLanguage,
@@ -9,9 +11,7 @@ import {
   getFilePathDisplayInfo,
   KindDot,
   LineStats,
-} from '@lobechat/shared-tool-ui/components';
-import { Button, Center, Flexbox, PatchDiff, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/shared-tool-ui/components';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowUpRightIcon,

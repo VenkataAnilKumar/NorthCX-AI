@@ -1,8 +1,8 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRight } from 'lucide-react';
 import { memo, useCallback } from 'react';

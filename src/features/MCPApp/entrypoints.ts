@@ -1,12 +1,12 @@
-import { isDesktop } from '@lobechat/const';
-import type { McpAppThreadEntry } from '@lobechat/const/mcpApp';
-import { connectorToolIdentifier, type LobeTool } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { McpAppThreadEntry } from '@northcx/const/mcpApp';
+import { connectorToolIdentifier, type LobeTool } from '@northcx/types';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
   type McpEndpointShape,
   shouldConnectViaDevice,
-} from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/utils/mcpEndpoint';
 
 import { isInstalledPluginAvailableInCurrentEnv } from '@/helpers/toolAvailability';
 import type { RunConnectorRow } from '@/services/runConnectors';

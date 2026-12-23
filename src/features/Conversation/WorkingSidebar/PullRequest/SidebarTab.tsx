@@ -1,5 +1,5 @@
-import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { DeviceGitLinkedPullRequest } from '@northcx/types';
 import { Activity, memo } from 'react';
 
 import PullRequest from '.';

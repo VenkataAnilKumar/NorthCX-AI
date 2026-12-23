@@ -1,5 +1,5 @@
-import type { McpEventsToolErrorCode } from '@lobechat/builtin-tool-mcp-events';
-import { isRecord } from '@lobechat/utils/object';
+import type { McpEventsToolErrorCode } from '@northcx/builtin-tool-mcp-events';
+import { isRecord } from '@northcx/utils/object';
 
 import { getMcpEventErrorName } from '@/libs/mcp/events/errors';
 import { getMCPConnectionErrorType } from '@/libs/mcp/utils';

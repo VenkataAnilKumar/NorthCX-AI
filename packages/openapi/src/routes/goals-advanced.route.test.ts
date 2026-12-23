@@ -32,7 +32,7 @@ const { aiModels, aiProviders, apiKeys, goals, users, workspaceMembers, workspac
   await import('@/database/schemas');
 const { GoalGraphModel } = await import('@/database/models/goalGraph');
 const { GoalService } = await import('@/server/services/goal');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { errorInitFromException, renderApiError } = await import('../common/errors');
 const { userAuthMiddleware } = await import('../middleware/auth');

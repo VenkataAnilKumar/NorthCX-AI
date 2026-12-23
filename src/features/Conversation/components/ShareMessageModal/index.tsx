@@ -1,5 +1,5 @@
-import { type UIChatMessage } from '@lobechat/types';
 import { createModal } from '@lobehub/ui';
+import { type UIChatMessage } from '@northcx/types';
 import { t } from 'i18next';
 import { lazy, Suspense } from 'react';
 

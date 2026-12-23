@@ -1,4 +1,4 @@
-import { type BuiltinSkillManifest } from '@lobechat/types';
+import { type BuiltinSkillManifest } from '@northcx/types';
 import { type TFunction } from 'i18next';
 
 type Translate = TFunction<'setting'>;

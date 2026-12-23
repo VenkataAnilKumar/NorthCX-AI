@@ -1,8 +1,8 @@
 'use client';
 
-import { DOWNLOAD_URL } from '@lobechat/const';
-import type { DeviceScope, DeviceVisibility } from '@lobechat/types';
 import { Button, createStaticStyles, cssVar, Flexbox, Icon, Tabs, Text } from '@lobehub/ui';
+import { DOWNLOAD_URL } from '@northcx/const';
+import type { DeviceScope, DeviceVisibility } from '@northcx/types';
 import {
   DownloadIcon,
   KeyRoundIcon,

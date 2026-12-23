@@ -1,4 +1,4 @@
-import { TRANSIENT_FAILED_RUN_STATUS } from '@lobechat/const/goal';
+import { TRANSIENT_FAILED_RUN_STATUS } from '@northcx/const/goal';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ORPHANED_RUN_GRACE_MS } from '@/server/services/taskLifecycle/reconcile';

@@ -1,4 +1,4 @@
-import type { AcceptanceCommentTime } from '@lobechat/types';
+import type { AcceptanceCommentTime } from '@northcx/types';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 

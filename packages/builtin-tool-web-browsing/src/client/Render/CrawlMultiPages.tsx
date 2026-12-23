@@ -1,4 +1,4 @@
-import type { BuiltinRenderProps, CrawlMultiPagesQuery, CrawlPluginState } from '@lobechat/types';
+import type { BuiltinRenderProps, CrawlMultiPagesQuery, CrawlPluginState } from '@northcx/types';
 import { memo } from 'react';
 
 import PageContent from './PageContent';

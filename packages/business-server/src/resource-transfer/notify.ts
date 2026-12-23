@@ -1,4 +1,4 @@
-import type { TransferResourceType } from '@lobechat/types';
+import type { TransferResourceType } from '@northcx/types';
 
 /**
  * Member-to-member transfer lifecycle moments worth telling someone about:

@@ -1,6 +1,6 @@
-import { selectUserInterventionConfig } from '@lobechat/agent-runtime';
-import type { ExecAgentResult, UserInterventionConfig, UserToolConfig } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import { selectUserInterventionConfig } from '@northcx/agent-runtime';
+import type { ExecAgentResult, UserInterventionConfig, UserToolConfig } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import pMap from 'p-map';

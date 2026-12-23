@@ -12,7 +12,7 @@ import type {
   ArtboardRect,
   ArtboardRoundMetadata,
   ArtboardRoundStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import {

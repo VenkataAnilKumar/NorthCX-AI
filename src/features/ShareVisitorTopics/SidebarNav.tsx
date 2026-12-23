@@ -1,7 +1,5 @@
 'use client';
 
-import { AGENT_SHARE_VISITOR_TOPIC_URL } from '@lobechat/const';
-import type { ShareVisitorTopicGroup } from '@lobechat/types';
 import {
   AccordionHeader,
   AccordionItem,
@@ -12,6 +10,8 @@ import {
   Text,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_SHARE_VISITOR_TOPIC_URL } from '@northcx/const';
+import type { ShareVisitorTopicGroup } from '@northcx/types';
 import { ChevronLeftIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

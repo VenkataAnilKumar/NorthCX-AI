@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Button, Icon, SplitButton } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { SquareArrowOutUpRight } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

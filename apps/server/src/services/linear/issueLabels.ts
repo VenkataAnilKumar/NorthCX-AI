@@ -1,4 +1,4 @@
-import { TASK_LABEL_COLOR_PATTERN, TASK_LABEL_NAME_MAX_LENGTH } from '@lobechat/types';
+import { TASK_LABEL_COLOR_PATTERN, TASK_LABEL_NAME_MAX_LENGTH } from '@northcx/types';
 
 import type { LinearIssue } from './issues';
 

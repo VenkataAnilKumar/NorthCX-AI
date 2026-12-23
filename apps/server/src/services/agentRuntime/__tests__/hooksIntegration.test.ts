@@ -79,7 +79,7 @@ vi.mock('@/server/services/toolExecution/builtin', () => ({
     return {};
   }),
 }));
-vi.mock('@lobechat/builtin-tools/dynamicInterventionAudits', () => ({
+vi.mock('@northcx/builtin-tools/dynamicInterventionAudits', () => ({
   dynamicInterventionAudits: [],
 }));
 

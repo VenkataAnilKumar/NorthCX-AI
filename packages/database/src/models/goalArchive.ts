@@ -1,4 +1,4 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { goals } from '../schemas/goal';

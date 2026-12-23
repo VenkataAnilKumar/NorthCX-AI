@@ -1,5 +1,5 @@
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
 
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import {

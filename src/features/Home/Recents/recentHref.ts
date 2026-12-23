@@ -1,5 +1,5 @@
-import { TOPIC_URL } from '@lobechat/const';
-import type { RecentItem } from '@lobechat/types';
+import { TOPIC_URL } from '@northcx/const';
+import type { RecentItem } from '@northcx/types';
 
 /**
  * Where a Recent row opens. An agent conversation opens at `/topic/:id`, beside the Home sidebar;

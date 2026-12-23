@@ -1,7 +1,7 @@
 'use client';
 
-import { type AgentGroupMember } from '@lobechat/types';
 import { createStaticStyles, Flexbox, SortableList } from '@lobehub/ui';
+import { type AgentGroupMember } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

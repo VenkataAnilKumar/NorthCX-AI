@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import { LINEAR_NO_PROJECT_ID, type LinearSyncResult } from '@lobechat/types';
+import { getTestDB } from '@northcx/database/test-utils';
+import { LINEAR_NO_PROJECT_ID, type LinearSyncResult } from '@northcx/types';
 import { TRPCClientError } from '@trpc/client';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

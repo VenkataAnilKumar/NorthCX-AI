@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/chat-adapter-line",
+  "name": "@northcx/chat-adapter-line",
   "version": "0.1.0",
   "description": "LINE Messaging API Bot adapter for chat SDK",
   "type": "module",

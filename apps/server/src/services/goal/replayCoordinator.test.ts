@@ -1,4 +1,4 @@
-import type { GoalGraphState, GoalTickSnapshot, GoalTrajectory } from '@lobechat/agent-tracing';
+import type { GoalGraphState, GoalTickSnapshot, GoalTrajectory } from '@northcx/agent-tracing';
 import { describe, expect, it } from 'vitest';
 
 import {

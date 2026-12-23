@@ -1,4 +1,4 @@
-import type { WechatRawMessage } from '@lobechat/chat-adapter-wechat';
+import type { WechatRawMessage } from '@northcx/chat-adapter-wechat';
 import {
   createWechatAdapter,
   downloadMediaFromRawMessage,
@@ -8,7 +8,7 @@ import {
   MessageType,
   resolveWechatWebhookToken,
   WechatApiClient,
-} from '@lobechat/chat-adapter-wechat';
+} from '@northcx/chat-adapter-wechat';
 import type { Message } from 'chat';
 import debug from 'debug';
 

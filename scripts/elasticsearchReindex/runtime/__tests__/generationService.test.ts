@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { FtsSearchDocumentEntity, FtsSearchReindexEntityStatus } from '@lobechat/types';
-import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
+import type { FtsSearchDocumentEntity, FtsSearchReindexEntityStatus } from '@northcx/types';
+import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

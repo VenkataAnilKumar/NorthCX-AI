@@ -1,4 +1,4 @@
-import type { FtsSearchDocumentEntity } from '@lobechat/types';
+import type { FtsSearchDocumentEntity } from '@northcx/types';
 
 import type { FtsSearchEntityGenerationStatus } from './runtime/generationService';
 

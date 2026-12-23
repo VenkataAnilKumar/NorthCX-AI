@@ -1,4 +1,4 @@
-import { layoutRepositorySources } from '@lobechat/types';
+import { layoutRepositorySources } from '@northcx/types';
 import { eq, max } from 'drizzle-orm';
 
 import { AgentModel } from '../../models/agent';

@@ -3,7 +3,7 @@ import type {
   BotWakeDecisionPage,
   BotWakeUserLabel,
   SignalDecisionOutcome,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { useCallback } from 'react';
 
 import { mutate, useClientDataSWR } from '@/libs/swr';

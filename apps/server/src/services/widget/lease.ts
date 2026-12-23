@@ -1,4 +1,4 @@
-import type { WidgetManifest } from '@lobechat/types';
+import type { WidgetManifest } from '@northcx/types';
 
 import { clampSandboxTimeout, WIDGET_SANDBOX_REQUEST_OVERHEAD_MS } from './sandbox/types';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { downloadFile } from '@lobechat/utils/client/downloadFile';
-import { terminalTextFromStream } from '@lobechat/utils/verify/terminalEvidence';
 import { ActionIcon, CopyButton, Input, Spin } from '@lobehub/ui';
+import { downloadFile } from '@northcx/utils/client/downloadFile';
+import { terminalTextFromStream } from '@northcx/utils/verify/terminalEvidence';
 import { Download, Search } from 'lucide-react';
 import { Fragment, memo, type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

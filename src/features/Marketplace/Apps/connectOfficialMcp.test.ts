@@ -1,4 +1,4 @@
-import type { OfficialMcpServerType } from '@lobechat/const';
+import type { OfficialMcpServerType } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolStore } from '@/store/tool/store';

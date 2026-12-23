@@ -6,12 +6,12 @@ import {
   type SearchMarketToolsParams,
   type UpdateAgentConfigParams,
   type UpdatePromptParams,
-} from '@lobechat/builtin-tool-agent-builder';
-import { builtinTools, isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { legacyBuiltinSkillIds } from '@lobechat/mecha/builtinSkillGate';
-import { modelsResultsPrompt } from '@lobechat/prompts';
-import { parsePluginEntry, setBuiltinPluginMode, upsertConnectorEnabled } from '@lobechat/types';
+} from '@northcx/builtin-tool-agent-builder';
+import { builtinTools, isOnDemandBuiltinTool } from '@northcx/builtin-tools';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
+import { modelsResultsPrompt } from '@northcx/prompts';
+import { parsePluginEntry, setBuiltinPluginMode, upsertConnectorEnabled } from '@northcx/types';
 
 import { getHiddenBuiltinModelsForUser } from '@/business/server/aiProvider';
 import { AgentModel } from '@/database/models/agent';

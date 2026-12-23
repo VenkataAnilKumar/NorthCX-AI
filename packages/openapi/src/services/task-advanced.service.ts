@@ -1,4 +1,4 @@
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 
 import { DocumentModel } from '@/database/models/document';
 import { TaskModel } from '@/database/models/task';

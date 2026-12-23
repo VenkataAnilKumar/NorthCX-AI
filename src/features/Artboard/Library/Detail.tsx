@@ -1,8 +1,8 @@
 'use client';
 
-import { artboardPagePath } from '@lobechat/types';
 import { ActionIcon, Button, copyToClipboard, Flexbox, Icon, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { artboardPagePath } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { CopyIcon, FrameIcon, GlobeIcon, LockIcon, MessageSquareIcon } from 'lucide-react';

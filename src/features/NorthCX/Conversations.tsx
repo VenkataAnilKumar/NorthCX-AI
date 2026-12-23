@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXConversationSummary } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, SearchBar } from '@lobehub/ui';
+import type { NorthCXConversationSummary } from '@northcx/types';
 import { useDebounceFn } from 'ahooks';
 import {
   BotIcon,

@@ -1,4 +1,4 @@
-import { INVITATION_EXPIRY_DAYS } from '@lobechat/const';
+import { INVITATION_EXPIRY_DAYS } from '@northcx/const';
 import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

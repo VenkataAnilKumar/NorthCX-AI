@@ -6,9 +6,9 @@ import type {
   FtsSearchDocumentEntity,
   FtsSearchReindexEntityStatus,
   FtsSearchReindexRunStatus,
-} from '@lobechat/types';
-import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { z } from 'zod';
 
 import {

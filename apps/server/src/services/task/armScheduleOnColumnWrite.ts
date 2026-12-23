@@ -1,4 +1,4 @@
-import type { TaskStatus } from '@lobechat/types';
+import type { TaskStatus } from '@northcx/types';
 
 /**
  * Arms the run-count window for a schedule write that does not pass through

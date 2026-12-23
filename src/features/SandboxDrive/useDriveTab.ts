@@ -1,4 +1,4 @@
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 

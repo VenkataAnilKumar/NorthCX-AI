@@ -1,4 +1,4 @@
-import type { SidebarAgentListResponse } from '@lobechat/types';
+import type { SidebarAgentListResponse } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { isCheckWaivedByDispute } from '@lobechat/const/verify';
 import { cssVar, Flexbox, useResponsive } from '@lobehub/ui';
+import { isCheckWaivedByDispute } from '@northcx/const/verify';
 import * as stylex from '@stylexjs/stylex';
 import { Scale } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';

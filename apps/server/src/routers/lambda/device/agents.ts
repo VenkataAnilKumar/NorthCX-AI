@@ -3,7 +3,7 @@ import {
   EXTERNAL_AGENT_TYPES,
   type ExternalAgentListing,
   type HeterogeneousAgentScanMap,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import { z } from 'zod';
 
 import { resolveDeviceClaudeCodeQuota } from '@/business/server/deviceClaudeCodeQuota';

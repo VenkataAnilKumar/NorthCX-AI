@@ -2,8 +2,8 @@ import type {
   EvalCaseEnvironment,
   EvalEnvironmentConnection,
   EvalToolManifest,
-} from '@lobechat/types';
-import { environmentConnectionId, parseEnvironmentConnectionId } from '@lobechat/types';
+} from '@northcx/types';
+import { environmentConnectionId, parseEnvironmentConnectionId } from '@northcx/types';
 import { and, eq, inArray, isNull, ne, or } from 'drizzle-orm';
 
 import { agentEvalEnvironments, agentEvalTestCases } from '../../schemas';

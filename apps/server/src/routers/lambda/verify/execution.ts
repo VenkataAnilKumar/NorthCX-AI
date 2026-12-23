@@ -1,4 +1,4 @@
-import { fetchAcceptanceSkillBundle } from '@lobechat/builtin-skills/acceptance';
+import { fetchAcceptanceSkillBundle } from '@northcx/builtin-skills/acceptance';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

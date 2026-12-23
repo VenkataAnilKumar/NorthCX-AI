@@ -2,8 +2,8 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import { computeAgentMailSignature } from '@lobechat/agent-address-mail';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { computeAgentMailSignature } from '@northcx/agent-address-mail';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -198,7 +198,7 @@ beforeEach(async () => {
   queue.scheduled.length = 0;
   qstash.valid = true;
   mails.clear();
-  const { createInMemoryLinqWebhookDedupeStore } = await import('@lobechat/agent-address-linq');
+  const { createInMemoryLinqWebhookDedupeStore } = await import('@northcx/agent-address-linq');
   claims.store = createInMemoryLinqWebhookDedupeStore();
 
   await serverDB.delete(users);

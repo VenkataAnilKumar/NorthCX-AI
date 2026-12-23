@@ -1,8 +1,8 @@
 'use client';
 
-import type { ReadFileState } from '@lobechat/tool-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
+import type { ReadFileState } from '@northcx/tool-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

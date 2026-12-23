@@ -1,6 +1,6 @@
-import type { BriefArtifactDocument, BriefArtifacts } from '@lobechat/types';
 import { Block, createStaticStyles, cssVar, Flexbox, Icon, Skeleton, Text } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import type { BriefArtifactDocument, BriefArtifacts } from '@northcx/types';
 import { ChevronRightIcon, FileTextIcon, type LucideIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 

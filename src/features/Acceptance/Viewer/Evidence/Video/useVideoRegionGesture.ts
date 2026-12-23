@@ -1,5 +1,5 @@
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
 import type { VideoPlayer } from '@lobehub/ui';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useState } from 'react';
 

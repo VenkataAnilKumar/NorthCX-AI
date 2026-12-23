@@ -1,5 +1,5 @@
-import { DashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
-import { DashboardExecutionRuntime } from '@lobechat/builtin-tool-dashboard/executionRuntime';
+import { DashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { DashboardExecutionRuntime } from '@northcx/builtin-tool-dashboard/executionRuntime';
 
 import {
   createDashboardToolService,

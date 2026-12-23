@@ -1,4 +1,4 @@
-import type { ServerDefaultHeterogeneousIngress } from '@lobechat/heterogeneous-agents';
+import type { ServerDefaultHeterogeneousIngress } from '@northcx/heterogeneous-agents';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

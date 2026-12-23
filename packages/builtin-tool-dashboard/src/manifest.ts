@@ -1,5 +1,5 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
-import { WIDGET_OUTPUT_TYPES, WIDGET_RUNTIMES } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
+import { WIDGET_OUTPUT_TYPES, WIDGET_RUNTIMES } from '@northcx/types';
 
 import { DASHBOARD_DRY_RUN_AUDIT } from './interventionAudit';
 import { systemPrompt } from './systemRole';

@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { ChatErrorType, type ConversationContext, type UIChatMessage } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import { ChatErrorType, type ConversationContext, type UIChatMessage } from '@northcx/types';
 
 import { messageService } from '@/services/message';
 import { hydrateProjectedConversation } from '@/services/message/hydrateProjectedTools';

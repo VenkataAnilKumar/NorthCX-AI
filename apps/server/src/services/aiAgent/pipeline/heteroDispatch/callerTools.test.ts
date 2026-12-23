@@ -1,4 +1,4 @@
-import type { RuntimeAdditionalContextFragment } from '@lobechat/types';
+import type { RuntimeAdditionalContextFragment } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { planHeteroCallerTools } from './callerTools';

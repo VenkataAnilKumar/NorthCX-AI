@@ -1,7 +1,7 @@
 'use client';
 
-import type { AgentEvalDatasetListItem } from '@lobechat/types';
 import { ActionIcon, Button, createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { AgentEvalDatasetListItem } from '@northcx/types';
 import { ChevronRight, Database, Play } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

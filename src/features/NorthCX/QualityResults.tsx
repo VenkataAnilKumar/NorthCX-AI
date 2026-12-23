@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXQualityResults } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { NorthCXQualityResults } from '@northcx/types';
 import { ScaleIcon } from 'lucide-react';
 import { memo } from 'react';
 

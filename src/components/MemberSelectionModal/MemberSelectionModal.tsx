@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName, type SidebarAgentItem } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -15,6 +14,7 @@ import {
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { agentDisplayName, type SidebarAgentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useHover } from 'ahooks';
 import { X } from 'lucide-react';

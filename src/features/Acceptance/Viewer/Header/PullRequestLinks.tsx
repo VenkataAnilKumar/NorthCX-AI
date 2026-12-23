@@ -1,8 +1,8 @@
 'use client';
 
-import type { VerifyCodingPullRequest } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { VerifyCodingPullRequest } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   GitMerge,

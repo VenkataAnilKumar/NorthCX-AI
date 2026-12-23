@@ -2,7 +2,7 @@ import type {
   BuiltinManifestResolver,
   BuiltinToolManifest,
   HumanInterventionConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * `lh` anywhere in a command, the same permissive test the server uses to inject

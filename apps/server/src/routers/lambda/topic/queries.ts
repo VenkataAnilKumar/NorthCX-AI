@@ -1,10 +1,10 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import {
   type RecentTopic,
   type RecentTopicGroup,
   type RecentTopicGroupMember,
-} from '@lobechat/types';
-import { cleanObject } from '@lobechat/utils';
+} from '@northcx/types';
+import { cleanObject } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';

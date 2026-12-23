@@ -1,6 +1,6 @@
-import type { AgentRunBoardScope, AgentRunBoardWindowHours } from '@lobechat/types';
 import { Flexbox, Segmented, Skeleton } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentRunBoardScope, AgentRunBoardWindowHours } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

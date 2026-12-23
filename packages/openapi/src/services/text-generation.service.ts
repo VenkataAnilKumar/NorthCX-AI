@@ -1,14 +1,14 @@
-import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import { computePromptHash } from '@lobechat/llm-generation-tracing';
-import type { GenerateObjectPayload } from '@lobechat/model-runtime';
+import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import { computePromptHash } from '@northcx/llm-generation-tracing';
+import type { GenerateObjectPayload } from '@northcx/model-runtime';
 import {
   applyModelExtendParams,
   getErrorCodeSpec,
   StructuredOutputError,
-} from '@lobechat/model-runtime';
-import type { ModelUsage, OpenAIChatMessage } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/model-runtime';
+import type { ModelUsage, OpenAIChatMessage } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import type { ReasoningEffortLevel } from 'model-bank/aiModel';
 
 import type { LobeChatDatabase } from '@/database/type';

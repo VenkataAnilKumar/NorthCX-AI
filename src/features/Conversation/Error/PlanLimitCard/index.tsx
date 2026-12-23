@@ -1,7 +1,7 @@
-import { BRANDING_URL } from '@lobechat/business-const';
-import { ChatErrorType, Plans } from '@lobechat/types';
 import { Avatar, Button, Center, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_URL } from '@northcx/business-const';
+import { ChatErrorType, Plans } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

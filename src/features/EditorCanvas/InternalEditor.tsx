@@ -1,6 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import type { IEditor } from '@lobehub/editor';
 import {
   ReactAlertPlugin,
@@ -20,6 +19,7 @@ import {
 import { Editor, useEditorState } from '@lobehub/editor/react';
 // oxlint-disable-next-line stylex-migration/no-emotion-styles -- list markers live in editor content DOM no prop reaches
 import { createStaticStyles, cx } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import type { CSSProperties, RefObject } from 'react';

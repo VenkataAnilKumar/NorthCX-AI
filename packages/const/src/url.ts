@@ -1,4 +1,4 @@
-import { BRANDING_URL } from '@lobechat/business-const';
+import { BRANDING_URL } from '@northcx/business-const';
 import urlJoin from 'url-join';
 
 export const OFFICIAL_URL = 'https://app.lobehub.com';

@@ -1,4 +1,4 @@
-import type { GoalNodeStatus } from '@lobechat/types';
+import type { GoalNodeStatus } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

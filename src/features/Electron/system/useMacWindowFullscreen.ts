@@ -1,4 +1,4 @@
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useEffect, useRef } from 'react';
 
 import { isDesktop } from '@/const/version';

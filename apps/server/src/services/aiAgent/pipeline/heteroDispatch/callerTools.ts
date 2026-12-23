@@ -1,9 +1,9 @@
-import { renderRuntimeAdditionalContextFragment } from '@lobechat/context-engine';
+import { renderRuntimeAdditionalContextFragment } from '@northcx/context-engine';
 import type {
   HeteroBuiltinTools,
   HeteroCallerTool,
   RuntimeAdditionalContextFragment,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 const LOBE_CC_TOOL_NAMES = new Set(['ask_user_question', 'lobehub_exec', 'lobehub_search']);
 

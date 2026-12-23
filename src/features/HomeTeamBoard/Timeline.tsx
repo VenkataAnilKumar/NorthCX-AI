@@ -1,6 +1,6 @@
-import type { AgentRunBoardData, AgentRunBoardLane, AgentRunBoardRunStatus } from '@lobechat/types';
 import { Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentRunBoardData, AgentRunBoardLane, AgentRunBoardRunStatus } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';

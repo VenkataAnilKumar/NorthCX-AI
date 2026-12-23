@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/app-config",
+  "name": "@northcx/app-config",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -10,10 +10,10 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/business-const": "workspace:*",
-    "@lobechat/database": "workspace:*",
-    "@lobechat/types": "workspace:*",
-    "@lobechat/utils": "workspace:*",
+    "@northcx/business-const": "workspace:*",
+    "@northcx/database": "workspace:*",
+    "@northcx/types": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "@t3-oss/env-nextjs": "^0.13.11",
     "debug": "^4.4.3",
     "lucide-react": "^1.22.0",

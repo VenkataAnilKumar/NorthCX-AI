@@ -1,6 +1,6 @@
-import type { AgentRuntimeContext } from '@lobechat/agent-runtime';
-import type { ExecAgentResult, MessagePluginItem } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+import type { AgentRuntimeContext } from '@northcx/agent-runtime';
+import type { ExecAgentResult, MessagePluginItem } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import { matchesAgentInterventionContinuationProvenance } from '@/business/server/agent-run/agentInterventionIdentity';

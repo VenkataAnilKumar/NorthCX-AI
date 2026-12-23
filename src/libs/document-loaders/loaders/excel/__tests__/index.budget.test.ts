@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { FileParseBudgetError } from '@lobechat/file-loaders';
-import { buildTestZip } from '@lobechat/file-loaders/src/loaders/excel/testUtils';
+import { FileParseBudgetError } from '@northcx/file-loaders';
+import { buildTestZip } from '@northcx/file-loaders/src/loaders/excel/testUtils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const load = vi.hoisted(() => vi.fn());

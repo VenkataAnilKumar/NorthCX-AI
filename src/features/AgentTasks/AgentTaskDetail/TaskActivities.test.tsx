@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { TaskDetailActivity } from '@lobechat/types';
+import type { TaskDetailActivity } from '@northcx/types';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -5,8 +5,8 @@ import type {
   GoalRolloutGateEvaluation,
   GoalRolloutPolicy,
   GoalRolloutState,
-} from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
+} from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
 
 import { uncoveredAxisValues } from './spec';
 

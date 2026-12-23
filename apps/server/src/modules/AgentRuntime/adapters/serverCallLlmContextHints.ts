@@ -2,8 +2,8 @@ import {
   type AgentWorldSnapshot,
   type CallLLMPayload,
   stripAssistantReasoningForReplay,
-} from '@lobechat/agent-runtime';
-import { getSlicedMessages } from '@lobechat/context-engine';
+} from '@northcx/agent-runtime';
+import { getSlicedMessages } from '@northcx/context-engine';
 import {
   createFrozenModelParamsProviders,
   type ResolvedModelExtendParamList,
@@ -11,8 +11,8 @@ import {
   resolveHistoryCount,
   resolveModelExtendParamList,
   resolveModelParams,
-} from '@lobechat/mecha';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/mecha';
+import type { UIChatMessage } from '@northcx/types';
 import { type LobeDefaultAiModelListItem, ModelProvider } from 'model-bank';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';
@@ -91,7 +91,7 @@ export const resolveModelExtendParamsForUser = async ({
 
 /**
  * The model-parameter facts of one LLM attempt. The rules live in
- * `@lobechat/mecha`; this adapter only supplies the server's lookups and the
+ * `@northcx/mecha`; this adapter only supplies the server's lookups and the
  * run's frozen snapshots (media capabilities, search decision).
  */
 export const resolveServerCallLlmContextHints = async ({

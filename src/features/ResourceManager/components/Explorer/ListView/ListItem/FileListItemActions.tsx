@@ -1,6 +1,6 @@
-import type { IAsyncTaskError } from '@lobechat/types';
 import type { ItemType } from '@lobehub/ui';
 import { Button, Flexbox, stopPropagation } from '@lobehub/ui';
+import type { IAsyncTaskError } from '@northcx/types';
 import { isNull } from 'es-toolkit/compat';
 import { FileBoxIcon } from 'lucide-react';
 import type { ReactNode } from 'react';

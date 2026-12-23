@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { WorkVersionItem } from '@lobechat/types';
+import type { WorkVersionItem } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { WorkModel } from '@/database/models/work';

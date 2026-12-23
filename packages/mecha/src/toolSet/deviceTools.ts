@@ -1,8 +1,8 @@
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { BrowserManifest } from '@lobechat/builtin-tool-browser';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import type { DeviceClient, LobeBuiltinTool } from '@lobechat/types';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { BrowserManifest } from '@northcx/builtin-tool-browser';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import type { DeviceClient, LobeBuiltinTool } from '@northcx/types';
 
 /** Builtin tools that only exist for a run with a device (local machine or routed device). */
 export const DEVICE_TOOL_MANIFESTS = [

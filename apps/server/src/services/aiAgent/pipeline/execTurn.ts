@@ -1,16 +1,16 @@
-import type { SandboxStorageClaim } from '@lobechat/builtin-tool-cloud-sandbox';
-import { getLegacyDisabledBuiltinToolIds } from '@lobechat/builtin-tools';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { getLegacyDisabledBuiltinSkillIds } from '@lobechat/mecha/builtinSkillGate';
-import { buildSentAt } from '@lobechat/prompts';
+import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
+import { getLegacyDisabledBuiltinToolIds } from '@northcx/builtin-tools';
+import type { LobeChatDatabase } from '@northcx/database';
+import { getLegacyDisabledBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
+import { buildSentAt } from '@northcx/prompts';
 import type {
   AgentSenderMetadata,
   ExecAgentResult,
   UIChatMessage,
   UserInterventionConfig,
-} from '@lobechat/types';
-import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/types';
+import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import {

@@ -1,26 +1,26 @@
-import { type AgentState, selectToolSourceMap } from '@lobechat/agent-runtime';
-import { CredsIdentifier } from '@lobechat/builtin-tool-creds';
+import { type AgentState, selectToolSourceMap } from '@northcx/agent-runtime';
+import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import {
   resolveUninstalledBuiltinTools,
   type UninstalledBuiltinToolsScope,
-} from '@lobechat/builtin-tools';
-import { AGENT_PLAN_FILE_TYPE } from '@lobechat/const';
-import type { AvailablePluginInfo } from '@lobechat/context-engine';
+} from '@northcx/builtin-tools';
+import { AGENT_PLAN_FILE_TYPE } from '@northcx/const';
+import type { AvailablePluginInfo } from '@northcx/context-engine';
 import {
   type AgentContextDocument,
   agentDocumentChangesByMessage,
   type AgentDocumentIndexSnapshot,
   agentDocumentsFromSnapshot,
   reusablePinnedAgentDocumentIndex,
-} from '@lobechat/context-engine/agent-document';
-import type { ContextFactProviders, ContextFactRequest } from '@lobechat/mecha';
+} from '@northcx/context-engine/agent-document';
+import type { ContextFactProviders, ContextFactRequest } from '@northcx/mecha';
 import {
   agentShareDocumentAccessScope,
   getOptedInPluginIds,
   isLiveAgentAccount,
   ordinaryDocumentAccessScope,
   type ProviderConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';
 import { composioEnv } from '@/config/composio';
@@ -97,7 +97,7 @@ export interface ServerContextFactProviders extends ContextFactProviders {
  * How the server fetches the facts the shared context rules ask for. Every
  * method is a plain lookup against the database, the market service or the
  * run's own tool set; which facts a turn needs, and what a share visitor may
- * see, is decided by `gatherContextFacts` in `@lobechat/mecha`.
+ * see, is decided by `gatherContextFacts` in `@northcx/mecha`.
  */
 export const createServerContextFactProviders = ({
   ctx,

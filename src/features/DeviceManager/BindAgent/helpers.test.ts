@@ -1,6 +1,6 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import type { SidebarAgentItem } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import type { SidebarAgentItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

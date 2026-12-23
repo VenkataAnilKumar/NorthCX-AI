@@ -1,11 +1,11 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { type LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
 import {
   LINEAR_DEFAULT_IMPORT_STATE_TYPES,
   LINEAR_NO_PROJECT_ID,
   LINEAR_OPEN_ISSUE_STATE_TYPES,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import type { EvalRunTopicResult } from '@lobechat/types';
-import { formatCost, formatShortenNumber } from '@lobechat/utils';
 import { ActionIcon, createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { EvalRunTopicResult } from '@northcx/types';
+import { formatCost, formatShortenNumber } from '@northcx/utils';
 import {
   ArrowLeft,
   ChevronLeft,

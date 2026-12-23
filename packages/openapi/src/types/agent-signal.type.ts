@@ -1,5 +1,5 @@
-import { AGENT_SIGNAL_CLIENT_SOURCE_TYPES } from '@lobechat/agent-signal/source';
-import { LayersEnum } from '@lobechat/types';
+import { AGENT_SIGNAL_CLIENT_SOURCE_TYPES } from '@northcx/agent-signal/source';
+import { LayersEnum } from '@northcx/types';
 import { z } from 'zod';
 
 import type { QueuedAgentSignalEmissionResult } from '@/server/services/agentSignal/enqueue';

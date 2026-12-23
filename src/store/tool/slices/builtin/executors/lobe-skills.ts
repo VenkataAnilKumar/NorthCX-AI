@@ -4,10 +4,10 @@
  * Creates and exports the SkillsExecutor instance for registration.
  * Injects agentSkillService as dependency.
  */
-import type { CommandResult } from '@lobechat/builtin-tool-skills';
-import { SkillsExecutionRuntime } from '@lobechat/builtin-tool-skills/executionRuntime';
-import { SkillsExecutor } from '@lobechat/builtin-tool-skills/executor';
-import type { BuiltinToolContext } from '@lobechat/types';
+import type { CommandResult } from '@northcx/builtin-tool-skills';
+import { SkillsExecutionRuntime } from '@northcx/builtin-tool-skills/executionRuntime';
+import { SkillsExecutor } from '@northcx/builtin-tool-skills/executor';
+import type { BuiltinToolContext } from '@northcx/types';
 
 import type { CallToolResult } from '@/server/routers/tools/market';
 import { agentSkillRegistryService } from '@/services/agentSkillRegistry';

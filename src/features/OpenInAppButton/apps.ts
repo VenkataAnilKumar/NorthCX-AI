@@ -1,5 +1,5 @@
-import type { OpenInAppId } from '@lobechat/electron-client-ipc';
 import { Cursor } from '@lobehub/icons';
+import type { OpenInAppId } from '@northcx/electron-client-ipc';
 import {
   AppleIcon,
   CodeIcon,

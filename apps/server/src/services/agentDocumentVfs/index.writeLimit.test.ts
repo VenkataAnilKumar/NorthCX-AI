@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { AGENT_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { AGENT_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { checkDocumentCharLimit } from '@/business/server/document/writeLimit';

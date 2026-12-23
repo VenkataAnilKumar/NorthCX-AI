@@ -1,5 +1,5 @@
-import type { HeterogeneousApiConfig, LobeAgentAgencyConfig } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { HeterogeneousApiConfig, LobeAgentAgencyConfig } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 /** Keep provider credentials and arbitrary client fields out of persisted Agent API bindings. */
 export const sanitizeAgentApiConfig = (

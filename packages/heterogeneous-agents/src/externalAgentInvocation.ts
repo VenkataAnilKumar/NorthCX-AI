@@ -1,4 +1,4 @@
-import type { ExternalAgentInvocation, ExternalAgentRegistration } from '@lobechat/types';
+import type { ExternalAgentInvocation, ExternalAgentRegistration } from '@northcx/types';
 
 /**
  * Turning an external agent's invocation into one turn's command line, and reading what the turn

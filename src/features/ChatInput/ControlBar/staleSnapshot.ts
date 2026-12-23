@@ -1,4 +1,4 @@
-import type { WorkingDirGitState } from '@lobechat/types';
+import type { WorkingDirGitState } from '@northcx/types';
 
 import { getWorkingDirectoryName, isWorktreeCheckout } from '@/helpers/workingDirectoryPath';
 

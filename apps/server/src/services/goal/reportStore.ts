@@ -1,12 +1,12 @@
-import { GoalReportApiName, GoalReportIdentifier } from '@lobechat/builtin-tool-goal/report';
-import { GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
+import { GoalReportApiName, GoalReportIdentifier } from '@northcx/builtin-tool-goal/report';
+import { GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
 import type {
   GoalGraphSnapshot,
   GoalReportDispatch,
   GoalReportMetadata,
   GoalReportState,
-} from '@lobechat/types';
-import { GoalReportMetadataSchema } from '@lobechat/types';
+} from '@northcx/types';
+import { GoalReportMetadataSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 

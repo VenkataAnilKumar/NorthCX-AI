@@ -1,4 +1,4 @@
-import type { HeterogeneousProviderConfig } from '@lobechat/types';
+import type { HeterogeneousProviderConfig } from '@northcx/types';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
@@ -11,7 +11,7 @@ const { detectHeterogeneousAgentCommand, getClaudeAuthStatus } = vi.hoisted(() =
   getClaudeAuthStatus: vi.fn(),
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   isDesktop: true,
 }));
 

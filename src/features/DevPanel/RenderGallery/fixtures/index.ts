@@ -1,8 +1,8 @@
 'use client';
 
-import { builtinTools } from '@lobechat/builtin-tools';
-import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@lobechat/const';
-import type { BuiltinToolManifest, LobeChatPluginApi } from '@lobechat/types';
+import { builtinTools } from '@northcx/builtin-tools';
+import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@northcx/const';
+import type { BuiltinToolManifest, LobeChatPluginApi } from '@northcx/types';
 
 import type { ToolRenderFixture } from '../lifecycleMode';
 import { buildSchemaSample, humanize, single, type ToolsetFixtureModule } from './_helpers';

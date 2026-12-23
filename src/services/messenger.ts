@@ -1,4 +1,4 @@
-import type { MessengerOversizeImageStrategy } from '@lobechat/const';
+import type { MessengerOversizeImageStrategy } from '@northcx/const';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

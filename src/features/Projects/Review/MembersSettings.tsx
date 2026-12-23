@@ -1,5 +1,5 @@
-import type { ProjectMemberRole } from '@lobechat/types';
 import { Block, Button, confirmModal, Empty, Flexbox, Text, toast } from '@lobehub/ui';
+import type { ProjectMemberRole } from '@northcx/types';
 import { ArrowLeftRightIcon, UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

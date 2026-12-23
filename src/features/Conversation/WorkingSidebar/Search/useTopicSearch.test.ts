@@ -1,4 +1,4 @@
-import type { TopicMessageSearchMatch } from '@lobechat/types';
+import type { TopicMessageSearchMatch } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { selectTopicSearchView } from './useTopicSearch';

@@ -1,4 +1,4 @@
-import type { AgentOperationStatus } from '@lobechat/types';
+import type { AgentOperationStatus } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

@@ -465,7 +465,7 @@ describe('files.upload', () => {
 
     const file = await sentFile(requests[0]);
     expect(file.name).toBe('package.json');
-    expect(JSON.parse(await file.text()).name).toBe('@lobehub/sdk');
+    expect(JSON.parse(await file.text()).name).toBe('@northcx/sdk');
   });
 
   it('throws with throwOnError like any other method', async () => {

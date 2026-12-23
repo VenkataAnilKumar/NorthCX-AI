@@ -2,19 +2,19 @@ import { createHash, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 
 import type {
-  McpElicitationCheckpoint,
-  McpElicitationContinuation,
-  McpElicitationHost,
-} from '@lobechat/mcp-elicitation';
-import { validateMcpElicitationResponse } from '@lobechat/mcp-elicitation/form';
-import { mcpInvocationKey } from '@lobechat/mcp-elicitation/transport';
-import { MCP_CONTINUATION_CONTROL } from '@lobechat/mcp-elicitation/types';
-import type { ChatToolPayload } from '@lobechat/types';
-import type {
   ElicitRequestParams,
   ElicitResult,
   InputResponses,
 } from '@modelcontextprotocol/client';
+import type {
+  McpElicitationCheckpoint,
+  McpElicitationContinuation,
+  McpElicitationHost,
+} from '@northcx/mcp-elicitation';
+import { validateMcpElicitationResponse } from '@northcx/mcp-elicitation/form';
+import { mcpInvocationKey } from '@northcx/mcp-elicitation/transport';
+import { MCP_CONTINUATION_CONTROL } from '@northcx/mcp-elicitation/types';
+import type { ChatToolPayload } from '@northcx/types';
 import { isEqual } from 'es-toolkit';
 
 import { AgentInterventionModel } from '@/database/models/agentIntervention';

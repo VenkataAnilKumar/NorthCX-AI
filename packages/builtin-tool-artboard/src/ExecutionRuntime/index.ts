@@ -5,7 +5,7 @@ import type {
   ArtboardContent,
   BuiltinServerRuntimeOutput,
   WorkRegistrationIntent,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   ArtboardApiName,

@@ -1,4 +1,4 @@
-import { type LobeTool } from '@lobechat/types';
+import { type LobeTool } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 

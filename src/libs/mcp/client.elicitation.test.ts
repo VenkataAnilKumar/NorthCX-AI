@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { fileURLToPath } from 'node:url';
 
-import { McpInputRequiredError } from '@lobechat/mcp-elicitation';
+import { McpInputRequiredError } from '@northcx/mcp-elicitation';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { startElicitationServers } from './__tests__/fixtures/elicitationServers';

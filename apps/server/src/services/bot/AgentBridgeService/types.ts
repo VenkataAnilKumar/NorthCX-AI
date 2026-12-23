@@ -1,5 +1,5 @@
-import type { BotPlatformContext } from '@lobechat/context-engine';
-import type { BotNoReplyResult, BotWakeKind, ChatTopicBotContext } from '@lobechat/types';
+import type { BotPlatformContext } from '@northcx/context-engine';
+import type { BotNoReplyResult, BotWakeKind, ChatTopicBotContext } from '@northcx/types';
 import type { Message, SentMessage, Thread } from 'chat';
 
 import type { LobeChatDatabase } from '@/database/type';

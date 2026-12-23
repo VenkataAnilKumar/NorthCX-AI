@@ -3,7 +3,7 @@ import {
   ComposioConnectedAccountNotFoundError,
   ConnectedAccountErrorCodes,
 } from '@composio/core';
-import { toRecord } from '@lobechat/utils/object';
+import { toRecord } from '@northcx/utils/object';
 
 import { getServerComposioApiKey } from '@/config/composio';
 

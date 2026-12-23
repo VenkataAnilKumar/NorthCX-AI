@@ -25,7 +25,7 @@ const mocks = vi.hoisted(() => {
   return { counters, histograms, span, startActiveSpan };
 });
 
-vi.mock('@lobechat/observability-otel/api', () => ({
+vi.mock('@northcx/observability-otel/api', () => ({
   diag: { error: vi.fn() },
   metrics: {
     getMeter: () => ({

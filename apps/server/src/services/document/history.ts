@@ -1,6 +1,6 @@
-import { buildWorkspaceWhere } from '@lobechat/database';
-import type { DocumentItem } from '@lobechat/database/schemas';
-import { documentHistories, documents } from '@lobechat/database/schemas';
+import { buildWorkspaceWhere } from '@northcx/database';
+import type { DocumentItem } from '@northcx/database/schemas';
+import { documentHistories, documents } from '@northcx/database/schemas';
 import { and, desc, eq, gte, inArray, lt, or } from 'drizzle-orm';
 
 import {

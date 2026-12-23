@@ -1,5 +1,5 @@
-import type { WidgetOutput, WidgetRunError, WidgetRunStatus } from '@lobechat/types';
-import { WIDGET_RUN_OUTPUT_STATUSES } from '@lobechat/types';
+import type { WidgetOutput, WidgetRunError, WidgetRunStatus } from '@northcx/types';
+import { WIDGET_RUN_OUTPUT_STATUSES } from '@northcx/types';
 
 /** A run whose output the card renders: `succeeded`, or `partial` (incomplete but usable). */
 export const isUsableRunStatus = (status?: WidgetRunStatus | null) =>

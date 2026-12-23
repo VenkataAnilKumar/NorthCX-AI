@@ -1,4 +1,4 @@
-import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@lobechat/business-const';
+import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@northcx/business-const';
 
 import { translation } from '@/libs/i18n/serverTranslation';
 import { normalizeLocale } from '@/locales/resources';

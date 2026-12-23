@@ -1,4 +1,6 @@
-import { isDesktop } from '@lobechat/const';
+import { type DeploymentOption } from '@lobehub/market-sdk';
+import { ProtocolError, SdkError, SdkErrorCode } from '@modelcontextprotocol/client';
+import { isDesktop } from '@northcx/const';
 import {
   getMcpAppEntrypoints,
   getMcpServerFingerprint,
@@ -6,13 +8,13 @@ import {
   lacksUiResourceMeta,
   partitionMcpToolsForViews,
   withListingUiMeta,
-} from '@lobechat/const/mcpApp';
+} from '@northcx/const/mcpApp';
 import {
   McpCallNotStartedError,
   type McpElicitationContinuation,
   type McpElicitationHost,
   McpInputRequiredError,
-} from '@lobechat/mcp-elicitation';
+} from '@northcx/mcp-elicitation';
 import {
   type CheckMcpInstallResult,
   ConnectorErrorCode,
@@ -20,11 +22,9 @@ import {
   type LobeChatPluginApi,
   type ToolManifest,
   type ToolManifestSettings,
-} from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
-import { getMcpServerDescription } from '@lobechat/utils/mcpServerDescription';
-import { type DeploymentOption } from '@lobehub/market-sdk';
-import { ProtocolError, SdkError, SdkErrorCode } from '@modelcontextprotocol/client';
+} from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
+import { getMcpServerDescription } from '@northcx/utils/mcpServerDescription';
 import { TRPCError } from '@trpc/server';
 import retry from 'async-retry';
 import debug from 'debug';

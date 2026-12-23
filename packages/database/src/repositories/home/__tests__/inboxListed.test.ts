@@ -2,7 +2,7 @@
 // the sidebar list used to drop every virtual row — so once a user hid Lobe AI
 // from the sidebar, nothing listed it again. The scope's inbox is now an
 // ordinary list item; other virtual rows and other scopes' inboxes stay out.
-import { DEFAULT_INBOX_TITLE, INBOX_SESSION_ID } from '@lobechat/const';
+import { DEFAULT_INBOX_TITLE, INBOX_SESSION_ID } from '@northcx/const';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

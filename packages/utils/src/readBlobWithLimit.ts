@@ -1,4 +1,4 @@
-import { reportLargeAllocation } from '@lobechat/const/largeAllocation';
+import { reportLargeAllocation } from '@northcx/const/largeAllocation';
 
 const sizeLimitError = (maxBytes: number) =>
   new RangeError(`Remote binary exceeds the ${maxBytes}-byte download limit`);

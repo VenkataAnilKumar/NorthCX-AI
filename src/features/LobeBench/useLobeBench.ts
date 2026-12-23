@@ -1,4 +1,4 @@
-import type { AgentEvalExperimentListItem } from '@lobechat/types';
+import type { AgentEvalExperimentListItem } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { isLobeBenchBenchmark, isLobeBenchMeta } from '@/features/LobeBench/lobeBench';

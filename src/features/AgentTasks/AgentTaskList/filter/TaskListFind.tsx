@@ -1,7 +1,7 @@
 'use client';
 
-import { HotkeyEnum, HotkeyScopeEnum } from '@lobechat/const/hotkeys';
 import { ActionIcon, Icon, Input } from '@lobehub/ui';
+import { HotkeyEnum, HotkeyScopeEnum } from '@northcx/const/hotkeys';
 import { SearchIcon, XIcon } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import { memo, useEffect, useRef } from 'react';

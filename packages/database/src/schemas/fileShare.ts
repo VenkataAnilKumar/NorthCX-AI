@@ -1,4 +1,4 @@
-import type { FileShareConfig, ShareVisibility } from '@lobechat/types';
+import type { FileShareConfig, ShareVisibility } from '@northcx/types';
 import { index, integer, jsonb, pgTable, text, uniqueIndex } from 'drizzle-orm/pg-core';
 
 import { generateShareToken } from '../utils/idGenerator';

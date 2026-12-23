@@ -1,5 +1,5 @@
-import type { DocumentCommentSelectionAnchor } from '@lobechat/types';
 import { type IEditor } from '@lobehub/editor';
+import type { DocumentCommentSelectionAnchor } from '@northcx/types';
 
 import { type EditLockHealth } from '@/features/EditLock';
 

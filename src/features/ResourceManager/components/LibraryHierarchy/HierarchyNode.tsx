@@ -1,7 +1,7 @@
 'use client';
 
-import { DERIVED_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
 import { Block, cx, Flexbox, Icon, Input, stopPropagation, toast, Tooltip } from '@lobehub/ui';
+import { DERIVED_DOCUMENT_SOURCE_TYPE } from '@northcx/const';
 import { FileText, FolderIcon, FolderOpenIcon, LockIcon } from 'lucide-react';
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

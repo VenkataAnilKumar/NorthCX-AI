@@ -1,7 +1,7 @@
 import { addClassNamesToElement } from '@lexical/utils';
-import { formatImageRef } from '@lobechat/const/imageRef';
 import { getKernelFromEditor } from '@lobehub/editor';
 import type { HeadlessRenderableNode, HeadlessRenderContext } from '@lobehub/editor/renderer';
+import { formatImageRef } from '@northcx/const/imageRef';
 import {
   $applyNodeReplacement,
   DecoratorNode,

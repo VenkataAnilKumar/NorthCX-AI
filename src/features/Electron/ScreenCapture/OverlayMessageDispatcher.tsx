@@ -1,11 +1,11 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import {
   type OverlayDispatchMessagePayload,
   useWatchBroadcast,
-} from '@lobechat/electron-client-ipc';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/electron-client-ipc';
+import { nanoid } from '@northcx/utils';
 import { memo, useCallback } from 'react';
 
 import { useQueryRoute } from '@/hooks/useQueryRoute';

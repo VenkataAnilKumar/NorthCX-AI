@@ -1,4 +1,4 @@
-import type { AgentState } from '@lobechat/agent-runtime';
+import type { AgentState } from '@northcx/agent-runtime';
 import debug from 'debug';
 import type { Context } from 'hono';
 

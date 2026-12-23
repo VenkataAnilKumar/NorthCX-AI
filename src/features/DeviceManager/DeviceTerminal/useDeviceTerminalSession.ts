@@ -1,4 +1,4 @@
-import type { DeviceScope } from '@lobechat/types';
+import type { DeviceScope } from '@northcx/types';
 import { useCallback, useEffect, useState } from 'react';
 
 import { DeviceTerminalSession } from '@/features/ChatTerminal/deviceTerminal';

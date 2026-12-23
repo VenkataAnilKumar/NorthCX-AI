@@ -2,9 +2,9 @@ import type {
   AgentConfigResolverContext,
   AgentConfigSnapshot,
   ResolvedAgentConfig,
-} from '@lobechat/mecha';
-import { resolveAgentConfig as resolveFromSnapshot } from '@lobechat/mecha';
-import type { ConversationMode } from '@lobechat/types';
+} from '@northcx/mecha';
+import { resolveAgentConfig as resolveFromSnapshot } from '@northcx/mecha';
+import type { ConversationMode } from '@northcx/types';
 
 import { getRuntimeCanManageAgent } from '@/helpers/agentManagementAccess';
 import { getAgentStoreState } from '@/store/agent';
@@ -25,7 +25,7 @@ export type { AgentConfigResolverContext, ResolvedAgentConfig };
  * Read everything the resolution rules need out of the client stores.
  *
  * This is the whole of what made the rules browser-specific. They now live in
- * `@lobechat/mecha` — the shared home for this layer, which the server and a
+ * `@northcx/mecha` — the shared home for this layer, which the server and a
  * device reach by gathering this value from their own sources rather than
  * re-implementing the rules against them.
  */

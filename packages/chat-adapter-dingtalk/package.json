@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/chat-adapter-dingtalk",
+  "name": "@northcx/chat-adapter-dingtalk",
   "version": "0.1.0",
   "description": "DingTalk (钉钉) bot adapter for chat SDK",
   "type": "module",

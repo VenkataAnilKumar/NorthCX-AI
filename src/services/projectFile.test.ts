@@ -48,7 +48,7 @@ vi.mock('@/libs/swr', () => ({
   mutate: mockMutate,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   isDesktop: true,
 }));

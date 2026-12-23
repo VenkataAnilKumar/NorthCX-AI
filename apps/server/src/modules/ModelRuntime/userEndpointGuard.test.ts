@@ -2,8 +2,8 @@
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import { SSRFBlockedError, validateSsrfAddress } from '@lobechat/ssrf-safe-fetch';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { SSRFBlockedError, validateSsrfAddress } from '@northcx/ssrf-safe-fetch';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -16,7 +16,7 @@ import {
 
 const edition = vi.hoisted(() => ({ cloud: false }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   get ENABLE_BUSINESS_FEATURES() {
     return edition.cloud;

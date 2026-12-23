@@ -1,12 +1,12 @@
 'use client';
 
+import { createStaticStyles, cssVar, Flexbox, Icon } from '@lobehub/ui';
 import type {
   DeviceExecutionTarget,
   DeviceListItem,
   ExecutionTargetSelectionPolicy,
-} from '@lobechat/types';
-import { isManagedCloudDevice, isWakeableManagedDevice } from '@lobechat/types';
-import { createStaticStyles, cssVar, Flexbox, Icon } from '@lobehub/ui';
+} from '@northcx/types';
+import { isManagedCloudDevice, isWakeableManagedDevice } from '@northcx/types';
 import {
   BoxIcon,
   CloudIcon,

@@ -1,5 +1,5 @@
-import type { AsyncTaskError, ImageGenerationAsset, VideoGenerationAsset } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { AsyncTaskError, ImageGenerationAsset, VideoGenerationAsset } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { AsyncTaskModel } from '@/database/models/asyncTask';
 import type { GenerationKind, GenerationWithBatch } from '@/database/models/generation';

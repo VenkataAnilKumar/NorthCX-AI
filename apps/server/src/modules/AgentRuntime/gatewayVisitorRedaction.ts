@@ -1,4 +1,4 @@
-import type { ChatMessageError, UIChatMessage } from '@lobechat/types';
+import type { ChatMessageError, UIChatMessage } from '@northcx/types';
 
 import {
   redactCreatorPrivateBlob,

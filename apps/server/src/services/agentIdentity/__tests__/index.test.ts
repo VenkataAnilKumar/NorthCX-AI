@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { EmailMessageDetail } from '@lobechat/agent-address-mail';
-import { computeAgentMailSignature } from '@lobechat/agent-address-mail';
-import { getTestDB } from '@lobechat/database/test-utils';
+import type { EmailMessageDetail } from '@northcx/agent-address-mail';
+import { computeAgentMailSignature } from '@northcx/agent-address-mail';
+import { getTestDB } from '@northcx/database/test-utils';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

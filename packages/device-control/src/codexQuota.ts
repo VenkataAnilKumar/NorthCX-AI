@@ -1,9 +1,9 @@
-import type { CodexQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type { CodexQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 import {
   createQuotaCacheKey,
   fetchCodexQuota,
   QuotaSnapshotCache,
-} from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota-sampler';
 
 export interface GetCodexQuotaParams {
   command?: string;

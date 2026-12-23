@@ -1,9 +1,5 @@
-import type {
-  ContextBuilder,
-  ContextBuildInput,
-  ContextBuildOutput,
-} from '@lobechat/agent-runtime';
-import { tryCountRequestPayloadTokens } from '@lobechat/context-engine';
+import type { ContextBuilder, ContextBuildInput, ContextBuildOutput } from '@northcx/agent-runtime';
+import { tryCountRequestPayloadTokens } from '@northcx/context-engine';
 
 import { revokedContextSources } from '@/server/services/contextReplay';
 import { recordStepSubPhases } from '@/server/utils/agentLoopObservation';

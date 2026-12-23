@@ -1,6 +1,6 @@
-import type { ChatTopicMetadata, OwnedWorktree } from '@lobechat/types';
-import { getTopicWorktreePaths, resolveOwnedWorktrees } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { ChatTopicMetadata, OwnedWorktree } from '@northcx/types';
+import { getTopicWorktreePaths, resolveOwnedWorktrees } from '@northcx/types';
 import { t } from 'i18next';
 
 import { restoreOwnedWorktree } from '@/services/ownedWorktree';

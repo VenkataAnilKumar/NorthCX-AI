@@ -1,5 +1,5 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { ISnapshotStore } from '@lobechat/agent-tracing';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { ISnapshotStore } from '@northcx/agent-tracing';
 import debug from 'debug';
 import { describe, expect, it, vi } from 'vitest';
 

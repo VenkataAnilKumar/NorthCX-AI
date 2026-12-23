@@ -3,8 +3,8 @@ import {
   isCheckWaivedByDispute,
   normalizeVerifySurface,
   type VerifySurface,
-} from '@lobechat/const/verify';
-import type { VerifyCheckItem, VerifyCodingScope } from '@lobechat/types';
+} from '@northcx/const/verify';
+import type { VerifyCheckItem, VerifyCodingScope } from '@northcx/types';
 
 import type { VerifyStatus } from '@/database/models/agentOperation';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';

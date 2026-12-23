@@ -1,5 +1,5 @@
-import { AGENT_CHAT_URL } from '@lobechat/const';
 import { toast } from '@lobehub/ui';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

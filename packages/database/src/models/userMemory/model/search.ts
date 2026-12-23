@@ -2,7 +2,7 @@ import type {
   UserMemoryActivityWithoutVectors,
   UserMemoryContextWithoutVectors,
   UserMemoryPreferenceWithoutVectors,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, cosineDistance, desc, eq, sql } from 'drizzle-orm';
 
 import {

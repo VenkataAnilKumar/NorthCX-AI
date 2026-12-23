@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXAction, NorthCXAgentSpec, NorthCXLiveAgent } from '@lobechat/types';
 import { Button, Flexbox } from '@lobehub/ui';
+import type { NorthCXAction, NorthCXAgentSpec, NorthCXLiveAgent } from '@northcx/types';
 import { FileTextIcon, GitCommitVerticalIcon, HeadsetIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 

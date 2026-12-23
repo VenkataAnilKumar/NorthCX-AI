@@ -1,6 +1,6 @@
 import { lstat, realpath } from 'node:fs/promises';
 
-import type { AntigravityQuotaParams } from '@lobechat/heterogeneous-agents/quota';
+import type { AntigravityQuotaParams } from '@northcx/heterogeneous-agents/quota';
 import {
   copyLocalFiles,
   createLocalDirectory,
@@ -8,7 +8,7 @@ import {
   moveLocalFiles,
   renameLocalFile,
   writeLocalFile,
-} from '@lobechat/local-file-shell/file';
+} from '@northcx/local-file-shell/file';
 import {
   addGitWorktree,
   assertLinkedWorktree,
@@ -36,18 +36,18 @@ import {
   restoreOwnedWorktree,
   revertGitFile,
   runPullRequestAction,
-} from '@lobechat/local-file-shell/git';
+} from '@northcx/local-file-shell/git';
 import type {
   CopyFilesParams,
   CreateDirectoryParams,
   CreateFileParams,
-} from '@lobechat/local-file-shell/types';
+} from '@northcx/local-file-shell/types';
 import {
   AGENT_CREDENTIAL_UNSUPPORTED_MESSAGE,
   type DeviceCliRestartParams,
   type DeviceFileExportParams,
-} from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 
 import {
   assertOutsideAgentCredentialRoot,

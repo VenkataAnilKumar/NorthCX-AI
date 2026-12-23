@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ScmProvider } from '@lobechat/types';
+import type { ScmProvider } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

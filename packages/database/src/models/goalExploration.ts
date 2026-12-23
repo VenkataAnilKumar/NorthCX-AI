@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
-import type { GoalExplorationDecision, GoalGraphSnapshot } from '@lobechat/types';
+import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
+import type { GoalExplorationDecision, GoalGraphSnapshot } from '@northcx/types';
 import {
   experimentOwner,
   experimentScope,
@@ -9,7 +9,7 @@ import {
   MAX_PROTOCOL_REVISIONS,
   protocolRevisionCount,
   withoutMarks,
-} from '@lobechat/utils/goalGraph';
+} from '@northcx/utils/goalGraph';
 import { and, eq } from 'drizzle-orm';
 
 import { goals } from '../schemas/goal';

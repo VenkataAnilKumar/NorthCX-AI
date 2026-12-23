@@ -1,4 +1,4 @@
-import type { GoalGraphEvent } from '@lobechat/types';
+import type { GoalGraphEvent } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildLifecycleDays } from './lifecycleRows';

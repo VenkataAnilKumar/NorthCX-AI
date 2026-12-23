@@ -1,6 +1,6 @@
-import type { GoalGraphSnapshot, GoalObjective } from '@lobechat/types';
-import { experimentOwner } from '@lobechat/utils/goalGraph';
-import { isBetterScore } from '@lobechat/utils/goalObjective';
+import type { GoalGraphSnapshot, GoalObjective } from '@northcx/types';
+import { experimentOwner } from '@northcx/utils/goalGraph';
+import { isBetterScore } from '@northcx/utils/goalObjective';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { MetricModel } from '@/database/models/metric';

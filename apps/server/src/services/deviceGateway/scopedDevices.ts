@@ -1,6 +1,6 @@
-import { type DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { isManagedCloudDevice, sortDevicesByActivity } from '@lobechat/types';
+import { type DeviceAttachment } from '@northcx/builtin-tool-remote-device';
+import { type LobeChatDatabase } from '@northcx/database';
+import { isManagedCloudDevice, sortDevicesByActivity } from '@northcx/types';
 import debug from 'debug';
 
 import { DeviceModel } from '@/database/models/device';

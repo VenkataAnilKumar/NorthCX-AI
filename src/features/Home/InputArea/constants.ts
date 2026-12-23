@@ -1,4 +1,4 @@
-import type { InterfaceDensity } from '@lobechat/types';
+import type { InterfaceDensity } from '@northcx/types';
 
 export interface HomeInputMetrics {
   actionBarHeight: number;

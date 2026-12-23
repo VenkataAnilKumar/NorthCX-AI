@@ -7,7 +7,7 @@ import { MusicGenerationService, resolveAudioFormat } from './music';
 vi.mock('@/server/services/file');
 
 const fetchMock = vi.hoisted(() => vi.fn());
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   ssrfSafeFetch: (...args: unknown[]) => fetchMock(...args),
 }));
 

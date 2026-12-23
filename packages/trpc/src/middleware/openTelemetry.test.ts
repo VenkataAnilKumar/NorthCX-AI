@@ -1,4 +1,4 @@
-import type * as OtelTrpcModule from '@lobechat/observability-otel/trpc';
+import type * as OtelTrpcModule from '@northcx/observability-otel/trpc';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as TraceparentModule from '@/libs/observability/traceparent';
@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
   recordRequestSize: vi.fn(),
 }));
 
-vi.mock('@lobechat/observability-otel/trpc', async (importOriginal) => {
+vi.mock('@northcx/observability-otel/trpc', async (importOriginal) => {
   const actual = await importOriginal<typeof OtelTrpcModule>();
 
   return {
@@ -26,7 +26,7 @@ vi.mock('@lobechat/observability-otel/trpc', async (importOriginal) => {
   };
 });
 
-vi.mock('@lobechat/observability-otel/api', () => {
+vi.mock('@northcx/observability-otel/api', () => {
   const tracer = {
     startSpan: vi.fn(() => ({
       spanContext: () => spanContext,

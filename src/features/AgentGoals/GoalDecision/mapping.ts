@@ -4,8 +4,8 @@ import {
   GOAL_CLARIFICATION_TITLE,
   GOAL_MACHINE_GATE_TITLE,
   GOAL_MANAGER_QUESTION_TITLE,
-} from '@lobechat/const/goal';
-import type { GoalDecisionOption } from '@lobechat/types';
+} from '@northcx/const/goal';
+import type { GoalDecisionOption } from '@northcx/types';
 
 import type {
   ClarificationAnswer,

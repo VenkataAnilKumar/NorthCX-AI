@@ -1,7 +1,7 @@
 'use client';
 
-import { LinearRender } from '@lobechat/shared-tool-ui/renders';
-import type { BuiltinRender } from '@lobechat/types';
+import { LinearRender } from '@northcx/shared-tool-ui/renders';
+import type { BuiltinRender } from '@northcx/types';
 
 import {
   isLinearMcpApiName,

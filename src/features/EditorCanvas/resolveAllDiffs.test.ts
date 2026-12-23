@@ -1,4 +1,3 @@
-import { EditorRuntime } from '@lobechat/editor-runtime';
 import type { IEditor } from '@lobehub/editor';
 import {
   CommonPlugin,
@@ -8,6 +7,7 @@ import {
   MarkdownPlugin,
   moment,
 } from '@lobehub/editor';
+import { EditorRuntime } from '@northcx/editor-runtime';
 import { $getSelection } from 'lexical';
 import { afterEach, describe, expect, it } from 'vitest';
 

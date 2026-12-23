@@ -1,5 +1,5 @@
-import { formatTodoStateSummary } from '@lobechat/prompts';
-import type { BuiltinToolResult } from '@lobechat/types';
+import { formatTodoStateSummary } from '@northcx/prompts';
+import type { BuiltinToolResult } from '@northcx/types';
 
 import type {
   ClearTodosParams,

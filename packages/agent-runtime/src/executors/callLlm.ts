@@ -1,4 +1,4 @@
-import type { ContextReplaySnapshot } from '@lobechat/types';
+import type { ContextReplaySnapshot } from '@northcx/types';
 import { isEqual } from 'es-toolkit';
 
 import type {

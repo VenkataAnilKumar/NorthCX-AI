@@ -1,5 +1,5 @@
-import type { GoalGraphSnapshot } from '@lobechat/types';
 import { Accordion, Button, Flexbox, Markdown, Text } from '@lobehub/ui';
+import type { GoalGraphSnapshot } from '@northcx/types';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

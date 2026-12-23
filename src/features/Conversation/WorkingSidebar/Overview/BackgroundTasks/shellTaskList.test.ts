@@ -1,4 +1,4 @@
-import type { ShellBackgroundTask } from '@lobechat/tool-runtime';
+import type { ShellBackgroundTask } from '@northcx/tool-runtime';
 import { describe, expect, it } from 'vitest';
 
 import {

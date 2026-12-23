@@ -4,7 +4,7 @@ import {
   isArtboardImagePath,
   isArtboardTextPath,
   normalizeArtboardFilePath,
-} from '@lobechat/types';
+} from '@northcx/types';
 import pMap from 'p-map';
 
 import type { ArtboardFileModel, ArtboardStoredFile } from '@/database/models/artboardFile';

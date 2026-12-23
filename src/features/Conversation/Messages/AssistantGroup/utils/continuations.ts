@@ -1,6 +1,4 @@
-import type { UIChatMessage, UISignalCallbacksBlock } from '@lobechat/types';
-
-import type { AssistantContentBlock } from '@/types/index';
+import type { AssistantContentBlock, UIChatMessage, UISignalCallbacksBlock } from '@northcx/types';
 
 import type { SteerContinuation } from '../../../store/slices/data/steerChains';
 import type { GroupChainInput } from '../components/groupChain';

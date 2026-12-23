@@ -1,13 +1,13 @@
-import { getUserDisabledToolIds, isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { resolveSubAgentChatConfig } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { type AgentConfigSnapshot, resolveAgentConfig } from '@lobechat/mecha';
+import { getUserDisabledToolIds, isOnDemandBuiltinTool } from '@northcx/builtin-tools';
+import { resolveSubAgentChatConfig } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { type AgentConfigSnapshot, resolveAgentConfig } from '@northcx/mecha';
 import type {
   AgentModelOverride,
   LobeAgentAgencyConfig,
   LobeAgentChatConfig,
   MessageMapScope,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   applicableAgentDeviceOverride,
   applyTopicModelToHeterogeneousProvider,
@@ -17,7 +17,7 @@ import {
   resolveAgentAgencyConfig,
   resolveHeterogeneousModelOverride,
   withConversationMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';
@@ -197,7 +197,7 @@ const loadUserLocale = async (
  *
  * Gathers what the shared rules need from the server's own sources (the agent
  * row, the caller's workspace member overrides, author-or-admin access, the
- * user's reply language), runs `resolveAgentConfig` from `@lobechat/mecha` —
+ * user's reply language), runs `resolveAgentConfig` from `@northcx/mecha` —
  * the same rules the client runtime applies — and then layers the per-call
  * intents only a run knows about: the member device override, callSubAgent
  * chatConfig patches, the IM `/mode` override, the persistence-attribution

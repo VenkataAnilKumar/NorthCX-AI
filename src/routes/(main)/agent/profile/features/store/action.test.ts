@@ -1,5 +1,5 @@
-import { EDITOR_DEBOUNCE_TIME } from '@lobechat/const';
 import type { IEditor } from '@lobehub/editor';
+import { EDITOR_DEBOUNCE_TIME } from '@northcx/const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createStore } from '.';

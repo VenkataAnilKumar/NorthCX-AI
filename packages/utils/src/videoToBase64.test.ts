@@ -1,11 +1,11 @@
-import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@lobechat/const/largeAllocation';
+import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@northcx/const/largeAllocation';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { videoUrlToBase64 } from './videoToBase64';
 
-// Mock @lobechat/ssrf-safe-fetch module
+// Mock @northcx/ssrf-safe-fetch module
 const mockSsrfSafeFetch = vi.fn();
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   ssrfSafeFetch: mockSsrfSafeFetch,
 }));
 

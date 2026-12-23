@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/fetch-sse",
+  "name": "@northcx/fetch-sse",
   "version": "1.0.0",
   "private": true,
   "description": "SSE fetch utilities with streaming support",
@@ -24,13 +24,13 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/model-runtime": "workspace:*",
-    "@lobechat/utils": "workspace:*",
+    "@northcx/const": "workspace:*",
+    "@northcx/model-runtime": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "i18next": "^24.2.3",
     "model-bank": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

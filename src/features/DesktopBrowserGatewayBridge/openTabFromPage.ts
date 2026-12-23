@@ -1,4 +1,4 @@
-import type { BrowserSidebarOpenTabRequest } from '@lobechat/electron-client-ipc';
+import type { BrowserSidebarOpenTabRequest } from '@northcx/electron-client-ipc';
 
 import { handleOpenTabRequest } from '@/services/electron/browserTabs';
 import { useChatStore } from '@/store/chat';

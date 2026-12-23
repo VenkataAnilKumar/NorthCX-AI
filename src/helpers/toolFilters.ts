@@ -2,10 +2,10 @@
  * Shared tool filtering logic used across both runtime (ToolsEngine)
  * and display layer (selectors)
  */
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { isToolEnabledByFeatureFlags } from '@lobechat/builtin-tools/featureGates';
-import { isDesktop } from '@lobechat/const';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { isToolEnabledByFeatureFlags } from '@northcx/builtin-tools/featureGates';
+import { isDesktop } from '@northcx/const';
 
 import { getServerConfigStoreState } from '@/store/serverConfig';
 

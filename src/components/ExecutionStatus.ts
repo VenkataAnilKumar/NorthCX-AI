@@ -1,6 +1,6 @@
-import type { ChatTopicStatus, ProjectStatus, TaskStatus } from '@lobechat/types';
-import { PROJECT_STATUSES } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { ChatTopicStatus, ProjectStatus, TaskStatus } from '@northcx/types';
+import { PROJECT_STATUSES } from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 import {
   Archive,

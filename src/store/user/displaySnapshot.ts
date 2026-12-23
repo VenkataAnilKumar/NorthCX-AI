@@ -1,5 +1,5 @@
-import { UserPreferenceSchema } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import { UserPreferenceSchema } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import type { PartialDeep } from 'type-fest';
 
 import { AppLocalStorage } from '@/libs/replica/storage';

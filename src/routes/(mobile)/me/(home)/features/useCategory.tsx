@@ -1,4 +1,4 @@
-import { FEEDBACK } from '@lobechat/const';
+import { FEEDBACK } from '@northcx/const';
 import { CircleUserRound, Feather, Settings2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';

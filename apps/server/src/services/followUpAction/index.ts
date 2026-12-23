@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainFollowUpAction,
   FOLLOW_UP_JSON_SCHEMA,
   FOLLOW_UP_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { FollowUpChip, FollowUpExtractInput, FollowUpExtractResult } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { FollowUpChip, FollowUpExtractInput, FollowUpExtractResult } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

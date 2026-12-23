@@ -1,7 +1,7 @@
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { isLobeHubModelAvailable } from '@lobechat/business-model-bank/model-config';
-import { resolveBusinessModelMapping } from '@lobechat/business-model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
+import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
+import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, eq } from 'drizzle-orm';

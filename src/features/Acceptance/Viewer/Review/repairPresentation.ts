@@ -1,4 +1,4 @@
-import type { AcceptanceStatus, VerifyRunStatus } from '@lobechat/types';
+import type { AcceptanceStatus, VerifyRunStatus } from '@northcx/types';
 
 interface RepairProgress {
   deliveryRunStatus?: VerifyRunStatus | null;

@@ -1,5 +1,5 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Icon, Tag } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { BadgeCheck, CircleUser, Package } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

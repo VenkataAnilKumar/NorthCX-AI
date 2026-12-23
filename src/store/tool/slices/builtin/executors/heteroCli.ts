@@ -1,6 +1,6 @@
-import type { ToolAfterCallContext } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { ToolAfterCallContext } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import {
   recordGitCommandEffects,

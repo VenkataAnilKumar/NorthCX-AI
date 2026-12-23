@@ -1,5 +1,5 @@
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { WorkIdentifier } from '@lobechat/builtin-tool-work';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { WorkIdentifier } from '@northcx/builtin-tool-work';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

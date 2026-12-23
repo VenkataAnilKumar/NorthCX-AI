@@ -1,4 +1,4 @@
-import { onDemandBuiltinToolIds } from '@lobechat/builtin-tools';
+import { onDemandBuiltinToolIds } from '@northcx/builtin-tools';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

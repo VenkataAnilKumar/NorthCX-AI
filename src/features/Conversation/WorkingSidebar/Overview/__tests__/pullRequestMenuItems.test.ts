@@ -1,4 +1,4 @@
-import type { TopicPullRequestAutoFix } from '@lobechat/types';
+import type { TopicPullRequestAutoFix } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,4 +1,4 @@
-import { createSSEHeaders, createSSEWriter } from '@lobechat/utils/server';
+import { createSSEHeaders, createSSEWriter } from '@northcx/utils/server';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

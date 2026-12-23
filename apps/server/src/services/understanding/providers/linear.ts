@@ -1,5 +1,5 @@
-import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@lobechat/connector-data';
-import type { CollectionError } from '@lobechat/types';
+import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@northcx/connector-data';
+import type { CollectionError } from '@northcx/types';
 
 import type { ConnectorDataService } from '@/server/services/connectorData';
 

@@ -1,9 +1,4 @@
-import type {
-  GroundingSearch,
-  ModelReasoning,
-  ModelUsage,
-  ToolIntervention,
-} from '@lobechat/types';
+import type { GroundingSearch, ModelReasoning, ModelUsage, ToolIntervention } from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import {
   boolean,

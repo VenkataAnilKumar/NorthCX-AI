@@ -4,8 +4,8 @@
  * params, and what each method returns when the gateway is unconfigured, when
  * the device answers `success: false`, and when the transport throws.
  */
-import type * as DeviceGatewayClientModule from '@lobechat/device-gateway-client';
-import type { DeviceGitPullRequestAction } from '@lobechat/types';
+import type * as DeviceGatewayClientModule from '@northcx/device-gateway-client';
+import type { DeviceGitPullRequestAction } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DeviceGateway } from '.';
@@ -17,7 +17,7 @@ vi.mock('@/server/services/redis/client', () =>
 
 vi.mock('@/envs/gateway', () => import('./testUtils').then((m) => ({ gatewayEnv: m.mockEnv })));
 
-vi.mock('@lobechat/device-gateway-client', async (importOriginal) => ({
+vi.mock('@northcx/device-gateway-client', async (importOriginal) => ({
   ...(await importOriginal<typeof DeviceGatewayClientModule>()),
   GatewayHttpClient: (await import('./testUtils')).MockGatewayHttpClient,
 }));

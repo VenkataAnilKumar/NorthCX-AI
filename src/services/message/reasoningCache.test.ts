@@ -1,4 +1,4 @@
-import type { ModelReasoning } from '@lobechat/types';
+import type { ModelReasoning } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { localDatabase } from '@/libs/localDatabase';

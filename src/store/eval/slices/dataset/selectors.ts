@@ -1,4 +1,4 @@
-import type { AgentEvalDatasetListItem } from '@lobechat/types';
+import type { AgentEvalDatasetListItem } from '@northcx/types';
 
 import { isLobeBenchKind } from '@/store/eval/kinds';
 import type { EvalStore } from '@/store/eval/store';

@@ -1,5 +1,5 @@
-import { getModelParameters, getModelPricing } from '@lobechat/model-runtime';
-import { isPlainRecord } from '@lobechat/utils/object';
+import { getModelParameters, getModelPricing } from '@northcx/model-runtime';
+import { isPlainRecord } from '@northcx/utils/object';
 import { IMAGE_TASK_LAYERS } from 'model-bank/imageParameters';
 
 /**

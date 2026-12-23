@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { TraceEventType } from '@lobechat/types';
+import { TraceEventType } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type TraceClient } from './index';

@@ -20,7 +20,7 @@ export const DINGTALK_CHAR_LIMIT = 4000;
  */
 export const DINGTALK_IDENTIFIER_PATTERN = '^[A-Za-z0-9_-]+$';
 
-/** Thread id prefix shared with `@lobechat/chat-adapter-dingtalk`. */
+/** Thread id prefix shared with `@northcx/chat-adapter-dingtalk`. */
 export const DINGTALK_THREAD_PREFIX = 'dingtalk';
 
 /** Only DingTalk-issued reply webhooks are ever stored or called. */

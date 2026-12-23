@@ -1,5 +1,5 @@
-import type { GoalStatus } from '@lobechat/const/goal';
 import { Icon } from '@lobehub/ui';
+import type { GoalStatus } from '@northcx/const/goal';
 import { memo } from 'react';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';

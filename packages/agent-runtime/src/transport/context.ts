@@ -1,10 +1,10 @@
-import type { ResolvedToolSet } from '@lobechat/context-engine';
+import type { ResolvedToolSet } from '@northcx/context-engine';
 import type {
   ContextReplayInput,
   ContextReplaySnapshot,
   MessageContextAccounting,
   ResolveToolActivationContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentState, CallLLMPayload } from '../types';
 

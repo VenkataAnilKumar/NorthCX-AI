@@ -1429,7 +1429,7 @@ for the `agencyConfig.heterogeneousProvider` SQL seed, and the Electron auth/por
 
 - `src/services/electron/heterogeneousAgent.ts` — the `ipc` getter returns an in-page object
   whose `sendPrompt` feeds scripted stream-json lines through
-  `new ClaudeCodeAdapter().adapt(line)` (importable from `@lobechat/heterogeneous-agents` in
+  `new ClaudeCodeAdapter().adapt(line)` (importable from `@northcx/heterogeneous-agents` in
   the renderer) and emits each event on `window.__HETERO_BUS` as `heteroAgentEvent
 { event, sessionId }`, then `heteroAgentSessionComplete`. `startSession` reuses
   `resumeSessionId` so turn 2 chains; stub every other method the executor calls

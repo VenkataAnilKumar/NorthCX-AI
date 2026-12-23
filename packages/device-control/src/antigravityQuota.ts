@@ -1,12 +1,12 @@
 import type {
   AntigravityQuotaParams,
   AntigravityQuotaSnapshot,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import {
   createQuotaCacheKey,
   fetchAntigravityQuota,
   QuotaSnapshotCache,
-} from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota-sampler';
 
 const quotaCache = new QuotaSnapshotCache<AntigravityQuotaSnapshot>({ freshMs: 60_000 });
 

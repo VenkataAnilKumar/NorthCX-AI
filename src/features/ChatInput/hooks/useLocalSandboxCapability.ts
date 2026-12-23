@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceSandboxCapabilityResult } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { DeviceSandboxCapabilityResult } from '@northcx/electron-client-ipc';
 import type { SWRResponse } from 'swr';
 
 import { useClientDataSWR } from '@/libs/swr';

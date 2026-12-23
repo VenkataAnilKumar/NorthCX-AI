@@ -1,4 +1,4 @@
-import { CLI_CONNECTORS, OFFICIAL_MCP_SERVERS } from '@lobechat/const';
+import { CLI_CONNECTORS, OFFICIAL_MCP_SERVERS } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 
 import { useFeishuCliConnection } from '@/features/Connectors/FeishuCliConnect';

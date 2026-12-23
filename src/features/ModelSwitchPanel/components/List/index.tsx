@@ -1,6 +1,6 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import { type FavoriteModel, favoriteModelKey } from '@lobechat/types';
 import { Center, cssVar, Flexbox, Icon, toast } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import { type FavoriteModel, favoriteModelKey } from '@northcx/types';
 import { StarIcon } from 'lucide-react';
 import {
   type ComponentType,

@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 
 import type { LobeRuntimeAI } from '../../core/BaseAI';

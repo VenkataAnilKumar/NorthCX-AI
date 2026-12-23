@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { VerifyCheckItem } from '@lobechat/types';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { VerifyCheckItem } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

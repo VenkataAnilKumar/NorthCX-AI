@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 import { and, eq, inArray, isNull, not, or } from 'drizzle-orm';
 
 import { agentsToSessions, messagePlugins, messages } from '../../schemas';

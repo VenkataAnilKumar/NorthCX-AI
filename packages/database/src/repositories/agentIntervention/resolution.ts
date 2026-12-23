@@ -1,4 +1,4 @@
-import type { AgentInterventionSource } from '@lobechat/types';
+import type { AgentInterventionSource } from '@northcx/types';
 import { and, eq, gt, isNull, lte, sql } from 'drizzle-orm';
 
 import {

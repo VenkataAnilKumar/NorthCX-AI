@@ -1,5 +1,5 @@
-import type { AppProcessRow } from '@lobechat/electron-client-ipc';
 import type { TreeDataNode } from '@lobehub/ui';
+import type { AppProcessRow } from '@northcx/electron-client-ipc';
 
 import type { Activity, ProcessRow } from '../state';
 

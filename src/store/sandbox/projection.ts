@@ -1,4 +1,4 @@
-import type { EnvironmentKind, EnvironmentVisibility } from '@lobechat/types';
+import type { EnvironmentKind, EnvironmentVisibility } from '@northcx/types';
 
 import { arrayEntity, defineReplica, type ReplicaEntityAdapter } from '@/libs/replica';
 import type { environmentService } from '@/services/environment';

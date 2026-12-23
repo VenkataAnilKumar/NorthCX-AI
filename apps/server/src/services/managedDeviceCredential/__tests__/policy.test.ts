@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   agents,
   tasks,
@@ -10,10 +10,10 @@ import {
   userSettings,
   workspaceMembers,
   workspaces,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { TaskRunTrigger } from '@lobechat/types';
-import { channelRunMetadata } from '@lobechat/types';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { TaskRunTrigger } from '@northcx/types';
+import { channelRunMetadata } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 

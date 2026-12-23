@@ -1,6 +1,6 @@
-import { isHeterogeneousAgentModelId, LOADING_FLAT } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
+import { isHeterogeneousAgentModelId, LOADING_FLAT } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type {
   AgentSenderMetadata,
   ChatTopicMetadata,
@@ -8,7 +8,7 @@ import type {
   HeterogeneousRuntimePinSources,
   HeterogeneousTopicPin,
   SentAtMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   agentShareFileAccessScope,
   allowsAgentWorkingDirectory,
@@ -16,7 +16,7 @@ import {
   resolveHeterogeneousModelOverride,
   resolveHeterogeneousProviderTopicModel,
   resolveHeterogeneousTopicRuntimeSnapshot,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { pickReasoningConfig } from 'model-bank/aiModel';

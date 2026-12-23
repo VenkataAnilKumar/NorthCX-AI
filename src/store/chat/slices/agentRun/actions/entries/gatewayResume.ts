@@ -1,9 +1,9 @@
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
 import {
   applicableAgentDeviceOverride,
   type ConversationContext,
   resolveAgentAgencyConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   ensureAgentManagementAccess,

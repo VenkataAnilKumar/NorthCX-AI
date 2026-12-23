@@ -1,7 +1,7 @@
 'use client';
 
-import type { TaskExecutionConfig } from '@lobechat/types';
-import { readTaskExecutionConfig } from '@lobechat/types';
+import type { TaskExecutionConfig } from '@northcx/types';
+import { readTaskExecutionConfig } from '@northcx/types';
 import { memo, useCallback, useMemo } from 'react';
 
 import { usePermission } from '@/hooks/usePermission';

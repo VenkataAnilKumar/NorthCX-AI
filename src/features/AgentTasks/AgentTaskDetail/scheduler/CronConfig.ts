@@ -1,4 +1,4 @@
-import { parseCronWeekdays } from '@lobechat/utils/cronEval';
+import { parseCronWeekdays } from '@northcx/utils/cronEval';
 import { type Dayjs } from 'dayjs';
 
 export type ScheduleType = 'daily' | 'hourly' | 'weekly';

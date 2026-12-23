@@ -1,4 +1,4 @@
-import type { GoalSpend } from '@lobechat/types';
+import type { GoalSpend } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { GoalGraphView } from '@/features/AgentGoals/ProcessControl/goalGraphViewModel';

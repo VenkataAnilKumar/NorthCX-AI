@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { MemoryIdentifier } from '@lobechat/builtin-tool-memory';
+import { MemoryIdentifier } from '@northcx/builtin-tool-memory';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { runMemoryActionAgent } from '../userMemory';

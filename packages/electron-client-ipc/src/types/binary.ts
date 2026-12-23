@@ -1,7 +1,7 @@
 import type {
   HeterogeneousAgentType,
   LocalHeterogeneousAgentType,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 
 /**
  * Status of a registered binary

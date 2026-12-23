@@ -1,7 +1,7 @@
 import { inspect } from 'node:util';
 
-import { type LobeChatDatabase } from '@lobechat/database';
-import { FileParseBudgetError } from '@lobechat/file-loaders';
+import { type LobeChatDatabase } from '@northcx/database';
+import { FileParseBudgetError } from '@northcx/file-loaders';
 import { TRPCError } from '@trpc/server';
 import { DrizzleQueryError } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,6 +1,6 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import type { DeviceVisibility, SidebarAgentItem } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import type { DeviceVisibility, SidebarAgentItem } from '@northcx/types';
 
 import type { ExecutionScope } from '@/features/HeterogeneousAgent/ExecutionEnvironment/executionScope';
 

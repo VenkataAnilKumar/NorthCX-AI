@@ -16,7 +16,7 @@ export interface RuntimeErrorI18nKey {
  * canonical code so the lookup hits the key that actually exists.
  *
  * Shared by the React-side `getRuntimeErrorMessage` and the non-React
- * `getMessageError` in `@lobechat/fetch-sse`, so the routing rule has a single
+ * `getMessageError` in `@northcx/fetch-sse`, so the routing rule has a single
  * source of truth.
  */
 export const getRuntimeErrorI18nKey = (code: string | number): RuntimeErrorI18nKey => {

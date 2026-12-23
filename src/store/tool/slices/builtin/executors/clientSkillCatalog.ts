@@ -1,13 +1,13 @@
-import { builtinSkills } from '@lobechat/builtin-skills';
-import { LobeHubIdentifier } from '@lobechat/builtin-skills/manifests';
-import type { SkillRuntimeService } from '@lobechat/builtin-tool-skills/executionRuntime';
-import { mentionsTopic } from '@lobechat/context-engine';
+import { builtinSkills } from '@northcx/builtin-skills';
+import { LobeHubIdentifier } from '@northcx/builtin-skills/manifests';
+import type { SkillRuntimeService } from '@northcx/builtin-tool-skills/executionRuntime';
+import { mentionsTopic } from '@northcx/context-engine';
 import {
   type BuiltinToolContext,
   getDisabledPluginIds,
   getLibrarySkillMode,
   type MessageMapScope,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { filterBuiltinSkills } from '@/helpers/skillFilters';
 import { agentSkillService } from '@/services/skill';

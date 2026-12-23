@@ -1,4 +1,4 @@
-import type { AgentOperationStatus } from '@lobechat/types';
+import type { AgentOperationStatus } from '@northcx/types';
 import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 
 import { TopicModel } from '@/database/models/topic';

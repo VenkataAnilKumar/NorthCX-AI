@@ -1,5 +1,5 @@
-import { hasCallableMcpEndpoint } from '@lobechat/const';
-import type { ConnectorVisibility } from '@lobechat/types';
+import { hasCallableMcpEndpoint } from '@northcx/const';
+import type { ConnectorVisibility } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

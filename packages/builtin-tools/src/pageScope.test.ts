@@ -1,5 +1,5 @@
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import type { HumanInterventionRule } from '@lobechat/types';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import type { HumanInterventionRule } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveCloudSandboxInPageScope } from './pageScope';

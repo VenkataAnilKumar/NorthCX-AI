@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cssVar, cx, Icon, Text } from '@lobehub/ui';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { Plus } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

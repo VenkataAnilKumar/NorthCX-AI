@@ -1,5 +1,5 @@
-import { getExternalAgentPreset, isExternalAgentType } from '@lobechat/heterogeneous-agents';
-import { isWakeableManagedDevice } from '@lobechat/types';
+import { getExternalAgentPreset, isExternalAgentType } from '@northcx/heterogeneous-agents';
+import { isWakeableManagedDevice } from '@northcx/types';
 import { useCallback, useEffect, useState } from 'react';
 
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';

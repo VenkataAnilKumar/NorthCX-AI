@@ -1,7 +1,7 @@
 'use client';
 
-import { formatUsd } from '@lobechat/utils';
 import { Block, Flexbox, Table, type TableColumn, Tag, Text } from '@lobehub/ui';
+import { formatUsd } from '@northcx/utils';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

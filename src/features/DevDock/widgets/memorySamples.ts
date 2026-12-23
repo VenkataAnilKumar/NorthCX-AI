@@ -1,4 +1,4 @@
-import type { RendererMemoryInfo } from '@lobechat/electron-client-ipc';
+import type { RendererMemoryInfo } from '@northcx/electron-client-ipc';
 import { useSyncExternalStore } from 'react';
 
 export interface MemorySample {

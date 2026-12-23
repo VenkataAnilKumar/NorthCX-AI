@@ -1,4 +1,4 @@
-import { verifyEvidenceChapterKinds } from '@lobechat/const/verify';
+import { verifyEvidenceChapterKinds } from '@northcx/const/verify';
 import { z } from 'zod';
 
 /**

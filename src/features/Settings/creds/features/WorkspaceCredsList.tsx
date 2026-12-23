@@ -1,8 +1,8 @@
 'use client';
 
-import type { UserCredSummary } from '@lobechat/types';
 import { Empty, Icon, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { UserCredSummary } from '@northcx/types';
 import { EyeOffIcon, GlobeIcon, LockIcon, UsersIcon } from 'lucide-react';
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
-import { agents, documentHistories, topics, users } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { agents, documentHistories, topics, users } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

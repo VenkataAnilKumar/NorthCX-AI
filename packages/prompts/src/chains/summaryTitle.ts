@@ -1,5 +1,5 @@
-import { stripImageRefs } from '@lobechat/const/imageRef';
-import type { OpenAIChatMessage, UIChatMessage } from '@lobechat/types';
+import { stripImageRefs } from '@northcx/const/imageRef';
+import type { OpenAIChatMessage, UIChatMessage } from '@northcx/types';
 
 export const TOPIC_TITLE_PROMPT_VERSION = 'v1';
 

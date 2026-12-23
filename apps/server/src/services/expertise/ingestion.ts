@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   acceptances,
   expertiseDomains,
@@ -13,7 +13,7 @@ import {
   projects,
   topics,
   verifyCheckResults,
-} from '@lobechat/database/schemas';
+} from '@northcx/database/schemas';
 import {
   chainExpertiseRejectionIngestion,
   chainExpertiseTopicIngestion,
@@ -21,9 +21,9 @@ import {
   EXPERTISE_REJECTION_INGESTION_PROMPT_VERSION,
   EXPERTISE_TOPIC_INGESTION_JSON_SCHEMA,
   EXPERTISE_TOPIC_INGESTION_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { VerifyCheckDecisionDetail } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { VerifyCheckDecisionDetail } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { and, asc, desc, eq, inArray, isNotNull, isNull, max, sql } from 'drizzle-orm';
 import pMap from 'p-map';

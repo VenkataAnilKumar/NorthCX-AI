@@ -1,13 +1,13 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
+import { Flexbox, Icon, Tooltip } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
 import {
   type HeterogeneousAgentRuntimeState,
   type HeterogeneousAgentRuntimeStatus,
   useWatchBroadcast,
-} from '@lobechat/electron-client-ipc';
-import { Flexbox, Icon, Tooltip } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/electron-client-ipc';
 import * as stylex from '@stylexjs/stylex';
 import { ActivityIcon, CircleAlertIcon, RadioTowerIcon, TimerResetIcon } from 'lucide-react';
 import { memo, useState } from 'react';

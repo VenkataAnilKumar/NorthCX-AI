@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import type { ChatToolResult } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import type { ChatToolResult } from '@northcx/types';
 
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
 

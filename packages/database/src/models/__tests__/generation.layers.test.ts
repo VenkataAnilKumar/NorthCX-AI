@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { ImageGenerationAsset } from '@lobechat/types';
-import { AsyncTaskStatus, FileSource } from '@lobechat/types';
+import type { ImageGenerationAsset } from '@northcx/types';
+import { AsyncTaskStatus, FileSource } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

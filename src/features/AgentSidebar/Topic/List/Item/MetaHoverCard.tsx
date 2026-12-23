@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
 import { createStaticStyles, cssVar, Icon } from '@lobehub/ui';
+import type { ChatTopicMetadata } from '@northcx/types';
 import type { Clock } from 'lucide-react';
 import { GitBranchIcon, GitForkIcon } from 'lucide-react';
 import type { ReactNode } from 'react';

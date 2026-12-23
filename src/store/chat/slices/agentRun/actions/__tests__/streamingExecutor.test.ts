@@ -1,9 +1,9 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import * as agentRuntime from '@lobechat/agent-runtime';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import type * as LobeChatConst from '@lobechat/const';
-import { FILE_PREVIEW_CHARS } from '@lobechat/prompts';
-import { type LobeChatPluginApi, type UIChatMessage } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import * as agentRuntime from '@northcx/agent-runtime';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import type * as LobeChatConst from '@northcx/const';
+import { FILE_PREVIEW_CHARS } from '@northcx/prompts';
+import { type LobeChatPluginApi, type UIChatMessage } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { type EnabledAiModel, ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -108,7 +108,7 @@ const completionSoundMock = vi.hoisted(() => ({
   getNotificationSoundFile: vi.fn(),
   play: vi.fn(),
 }));
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<typeof LobeChatConst>();
   return {
     ...actual,

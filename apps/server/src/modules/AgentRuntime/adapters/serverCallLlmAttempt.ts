@@ -1,5 +1,5 @@
-import type { AgentEvent, BlobStore, LLMAttemptOutput } from '@lobechat/agent-runtime';
-import { ToolNameResolver } from '@lobechat/context-engine';
+import type { AgentEvent, BlobStore, LLMAttemptOutput } from '@northcx/agent-runtime';
+import { ToolNameResolver } from '@northcx/context-engine';
 import type {
   Base64ImageData,
   ChatMethodOptions,
@@ -8,7 +8,7 @@ import type {
   ModelRuntime,
   ModelRuntimeDiagnostics,
   OnFinishData,
-} from '@lobechat/model-runtime';
+} from '@northcx/model-runtime';
 import {
   cacheTTLToSeconds,
   consumeStreamUntilDone,
@@ -17,8 +17,8 @@ import {
   ModelEmptyError,
   ModelRefusalError,
   resolveImplicitCacheTTLSeconds,
-} from '@lobechat/model-runtime';
-import { createStreamExecutionError as createStreamExecutionErrorBase } from '@lobechat/model-runtime/errors';
+} from '@northcx/model-runtime';
+import { createStreamExecutionError as createStreamExecutionErrorBase } from '@northcx/model-runtime/errors';
 import type {
   AgentShareVisitorIds,
   ChatImageItem,
@@ -29,8 +29,8 @@ import type {
   ModelPerformance,
   ModelReasoning,
   ModelUsage,
-} from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+} from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 import type { ModelCompletionFailureReason } from '@/business/server/recordModelCompletionFailure';
 import { recordModelCompletionFailure } from '@/business/server/recordModelCompletionFailure';

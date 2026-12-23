@@ -1,4 +1,4 @@
-import { TRASH_PURGE_TIME_BUDGET_MS } from '@lobechat/const';
+import { TRASH_PURGE_TIME_BUDGET_MS } from '@northcx/const';
 import { vi } from 'vitest';
 
 /**

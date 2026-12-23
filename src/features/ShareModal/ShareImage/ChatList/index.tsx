@@ -1,5 +1,5 @@
-import { type ConversationContext, type UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { type ConversationContext, type UIChatMessage } from '@northcx/types';
 import { memo } from 'react';
 
 import { ConversationProvider } from '@/features/Conversation/ConversationProvider';

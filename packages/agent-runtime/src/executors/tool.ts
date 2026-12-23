@@ -1,4 +1,4 @@
-import type { ChatToolPayload, WorkRegistrationIntent } from '@lobechat/types';
+import type { ChatToolPayload, WorkRegistrationIntent } from '@northcx/types';
 
 import { UsageCounter } from '../core';
 import type {

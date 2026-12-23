@@ -1,6 +1,6 @@
-import type { TaskRunPromptGoalMarks } from '@lobechat/prompts';
-import type { GoalGraphSnapshot, GoalMarkKind } from '@lobechat/types';
-import { isMarkKind } from '@lobechat/utils/goalGraph';
+import type { TaskRunPromptGoalMarks } from '@northcx/prompts';
+import type { GoalGraphSnapshot, GoalMarkKind } from '@northcx/types';
+import { isMarkKind } from '@northcx/utils/goalGraph';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalMarkModel, type GoalMarkRunNode } from '@/database/models/goalMark';

@@ -1,10 +1,10 @@
 /**
- * Compile-time check that the account pool row types declared in `@lobechat/types`
+ * Compile-time check that the account pool row types declared in `@northcx/types`
  * (`packages/types/src/agentQuota.ts`) are identical to these tables. The rest of the code base
  * imports those declared types; this file is the only place that infers from the schema.
  * A mismatch fails `type-check`.
  */
-import type { AccountPool, AccountPoolMember } from '@lobechat/types';
+import type { AccountPool, AccountPoolMember } from '@northcx/types';
 
 import type { agentAccountPoolMembers, agentAccountPools } from './agentQuota';
 

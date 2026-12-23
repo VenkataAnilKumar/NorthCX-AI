@@ -1,14 +1,14 @@
 'use client';
 
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
+import { Button, Flexbox, Icon, Select, Tag, Text, toast } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import {
   agentDisplayName,
   type DeviceScope,
   type DeviceVisibility,
   type SidebarAgentItem,
-} from '@lobechat/types';
-import { Button, Flexbox, Icon, Select, Tag, Text, toast } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRightIcon } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';

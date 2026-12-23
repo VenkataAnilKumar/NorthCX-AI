@@ -11,8 +11,8 @@ describe('generate-sdk', () => {
     // same command the release workflow uses), so committed output failing to
     // match the spec fails this test with the generator's own diagnostics.
     // On PRs, Test Packages runs in affected mode (`.github/scripts/ci-scope.mjs`)
-    // and runs this test only when `@lobehub/sdk` or a package it depends on
-    // changed. The `@lobechat/openapi` devDependency makes any `openapi.yml`
+    // and runs this test only when `@northcx/sdk` or a package it depends on
+    // changed. The `@northcx/openapi` devDependency makes any `openapi.yml`
     // change select it, so a route or schema change that regenerates the spec
     // must commit the regenerated SDK in the same PR.
     try {

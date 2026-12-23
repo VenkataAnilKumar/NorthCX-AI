@@ -1,4 +1,4 @@
-# @lobehub/sdk
+# @northcx/sdk
 
 Official TypeScript SDK for the [LobeHub REST API](https://app.lobehub.com/api/v1/docs), generated from the OpenAPI spec in [`packages/openapi`](../openapi) via [@hey-api/openapi-ts](https://heyapi.dev).
 
@@ -7,13 +7,13 @@ Resource-style methods with full typing — every path, parameter, request body,
 ## Installation
 
 ```bash
-npm install @lobehub/sdk
+npm install @northcx/sdk
 ```
 
 ## Usage
 
 ```ts
-import { createLobeHub } from '@lobehub/sdk';
+import { createLobeHub } from '@northcx/sdk';
 
 const lobehub = createLobeHub({
   // LobeHub API Key (`sk-lh-...`) or an OIDC JWT
@@ -35,7 +35,7 @@ Point the client at another deployment with `baseURL`, and pass any other client
 const lobehub = createLobeHub({ apiKey: 'sk-lh-...', baseURL: 'http://localhost:3010' });
 ```
 
-Raw spec types are exported from `@lobehub/sdk` and `@lobehub/sdk/types`.
+Raw spec types are exported from `@northcx/sdk` and `@northcx/sdk/types`.
 
 ## Resources
 
@@ -123,7 +123,7 @@ An error answer comes back as a `LobeHubAPIError` with `status`, `code` (stable,
 By default methods do not throw:
 
 ```ts
-import { LobeHubAPIError } from '@lobehub/sdk';
+import { LobeHubAPIError } from '@northcx/sdk';
 
 const { data, error } = await lobehub.agents.get({ path: { id } });
 if (error) {
@@ -288,7 +288,7 @@ import {
   exchangeAuthorizationCode,
   parseAuthorizationCallback,
   refreshAccessToken,
-} from '@lobehub/sdk';
+} from '@northcx/sdk';
 
 const client = { clientId: 'toby', redirectUri: 'https://app.lobehub.com/oidc/callback/toby' };
 const pkce = await createPkcePair(); // or create it natively where crypto.subtle is missing

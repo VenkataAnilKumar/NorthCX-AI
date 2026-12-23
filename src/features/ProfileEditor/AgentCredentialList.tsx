@@ -1,8 +1,8 @@
 'use client';
 
-import { CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { getDisabledPluginIds } from '@lobechat/types';
 import { Button, Flexbox, Icon, Switch, Text } from '@lobehub/ui';
+import { CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { getDisabledPluginIds } from '@northcx/types';
 import { KeyRoundIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

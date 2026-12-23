@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobeConst from '@lobechat/const';
+import type * as LobeConst from '@northcx/const';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -65,7 +65,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   getCliConnectorById: (await importOriginal<typeof LobeConst>()).getCliConnectorById,
   hasCallableMcpEndpoint: (await importOriginal<typeof LobeConst>()).hasCallableMcpEndpoint,
   getComposioAppByIdentifier: () => undefined,

@@ -1,9 +1,9 @@
 'use client';
 
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import type { DeviceListItem, LobeAgentAgencyConfig } from '@lobechat/types';
 import type { SelectOption, SelectOptions } from '@lobehub/ui';
 import { Select } from '@lobehub/ui';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import type { DeviceListItem, LobeAgentAgencyConfig } from '@northcx/types';
 import { MonitorSmartphone } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

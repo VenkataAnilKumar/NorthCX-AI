@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { isManagedCloudDevice } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { isManagedCloudDevice } from '@northcx/types';
 
 import { managedDeviceProvider } from '@/business/server/managedDevice';
 import { getServerDB } from '@/database/core/web-server';

@@ -1,5 +1,3 @@
-import { BRANDING_MODEL_IDS } from '@lobechat/business-const';
-import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
 import type {
   ModelIcon as LobeModelIcon,
   ModelTag as LobeModelTag,
@@ -7,6 +5,8 @@ import type {
   ProviderIcon as LobeProviderIcon,
 } from '@lobehub/icons';
 import { Avatar, Skeleton, Tag } from '@lobehub/ui';
+import { BRANDING_MODEL_IDS } from '@northcx/business-const';
+import { DEFAULT_INBOX_AVATAR } from '@northcx/const';
 import type { ComponentProps } from 'react';
 import { lazy, Suspense } from 'react';
 

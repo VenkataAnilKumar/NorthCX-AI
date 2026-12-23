@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentEvalRunListItem } from '@lobechat/types';
-import { formatCost } from '@lobechat/utils';
 import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { AgentEvalRunListItem } from '@northcx/types';
+import { formatCost } from '@northcx/utils';
 import { CircleDollarSign, Clock, Layers, type LucideIcon, Trophy } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

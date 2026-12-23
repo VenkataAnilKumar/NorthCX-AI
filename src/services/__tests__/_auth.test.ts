@@ -1,4 +1,4 @@
-import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@lobechat/const';
+import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@northcx/const';
 import { act } from '@testing-library/react';
 import { ModelProvider } from 'model-bank';
 import { afterEach, describe, expect, it, vi } from 'vitest';

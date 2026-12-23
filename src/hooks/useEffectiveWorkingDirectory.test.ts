@@ -9,7 +9,7 @@ import { useUserStore } from '@/store/user';
 
 import { useEffectiveWorkingDirectory } from './useEffectiveWorkingDirectory';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   isDesktop: true,
 }));

@@ -1,4 +1,4 @@
-import { MessageApiName } from '@lobechat/builtin-tool-message';
+import { MessageApiName } from '@northcx/builtin-tool-message';
 
 import { isGuestTelegramThreadId } from './telegram/threadId';
 

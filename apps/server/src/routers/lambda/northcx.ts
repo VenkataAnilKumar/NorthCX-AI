@@ -1,4 +1,4 @@
-import type { NorthCXStatus } from '@lobechat/types';
+import type { NorthCXStatus } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

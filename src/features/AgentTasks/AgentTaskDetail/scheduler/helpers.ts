@@ -1,4 +1,4 @@
-import { validateCronPattern } from '@lobechat/utils/cronEval';
+import { validateCronPattern } from '@northcx/utils/cronEval';
 import dayjs, { type Dayjs } from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';

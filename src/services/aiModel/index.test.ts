@@ -1,6 +1,6 @@
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_SETTINGS } from '@lobechat/config';
-import { DEFAULT_MINI_MODEL, DEFAULT_MODEL } from '@lobechat/const';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { DEFAULT_SETTINGS } from '@northcx/config';
+import { DEFAULT_MINI_MODEL, DEFAULT_MODEL } from '@northcx/const';
 import { LOBE_DEFAULT_MODEL_LIST } from 'model-bank';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

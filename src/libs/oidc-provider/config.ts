@@ -1,4 +1,4 @@
-import { BRANDING_NAME, BUSINESS_OIDC_CLIENTS } from '@lobechat/business-const';
+import { BRANDING_NAME, BUSINESS_OIDC_CLIENTS } from '@northcx/business-const';
 import {
   ACCEPTANCE_CLIENT_ID,
   ACCEPTANCE_EXTENSION_CLIENT_ID,
@@ -8,7 +8,7 @@ import {
   API_KEY_FULL_ACCESS_SCOPE,
   API_KEY_SCOPES,
   LOBEHUB_DESKTOP_CLIENT_ID,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { type ClientMetadata } from 'oidc-provider';
 import urlJoin from 'url-join';
 

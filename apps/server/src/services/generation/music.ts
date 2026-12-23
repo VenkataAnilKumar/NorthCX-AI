@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@lobechat/database';
-import type { MusicTrack } from '@lobechat/model-runtime';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { type LobeChatDatabase } from '@northcx/database';
+import type { MusicTrack } from '@northcx/model-runtime';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import debug from 'debug';
 import { nanoid } from 'nanoid';
 

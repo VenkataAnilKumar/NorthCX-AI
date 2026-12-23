@@ -4,10 +4,10 @@ import type {
   MessageImageCandidate,
   MessageImageResolver,
   MessageToolImage,
-} from '@lobechat/builtin-tool-message/executionRuntime';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
-import { readBlobWithLimit } from '@lobechat/utils/imageToBase64';
+} from '@northcx/builtin-tool-message/executionRuntime';
+import type { LobeChatDatabase } from '@northcx/database';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
+import { readBlobWithLimit } from '@northcx/utils/imageToBase64';
 import debug from 'debug';
 import pMap from 'p-map';
 

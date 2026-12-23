@@ -1,29 +1,29 @@
-import { ActivatorApiName, LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
+import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import {
   AgentDocumentsApiName,
   AgentDocumentsIdentifier,
-} from '@lobechat/builtin-tool-agent-documents';
-import { AgentManagementIdentifier } from '@lobechat/builtin-tool-agent-management';
-import { BrowserIdentifier } from '@lobechat/builtin-tool-browser';
-import { CalculatorIdentifier } from '@lobechat/builtin-tool-calculator';
+} from '@northcx/builtin-tool-agent-documents';
+import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
+import { BrowserIdentifier } from '@northcx/builtin-tool-browser';
+import { CalculatorIdentifier } from '@northcx/builtin-tool-calculator';
 import {
   KnowledgeBaseApiName,
   KnowledgeBaseIdentifier,
-} from '@lobechat/builtin-tool-knowledge-base';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import { MemoryApiName, MemoryIdentifier } from '@lobechat/builtin-tool-memory';
-import { RemoteDeviceIdentifier } from '@lobechat/builtin-tool-remote-device';
+} from '@northcx/builtin-tool-knowledge-base';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { MemoryApiName, MemoryIdentifier } from '@northcx/builtin-tool-memory';
+import { RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
 import {
   LegacySkillsIdentifier,
   SkillsApiName,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
+} from '@northcx/builtin-tool-skills';
 import {
   AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS,
   AGENT_SHARE_NO_DATA_GRANT_BUILTIN_IDENTIFIERS,
   builtinTools,
-} from '@lobechat/builtin-tools';
+} from '@northcx/builtin-tools';
 import { describe, expect, it } from 'vitest';
 
 import { isShareBlockedBuiltinDispatch, isShareBlockedDataToolCall } from '.';

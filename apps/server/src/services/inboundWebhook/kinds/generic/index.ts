@@ -1,5 +1,5 @@
-import type { SignalItem } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { SignalItem } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import type { InboundWebhookViewOf } from '@/database/models/inboundWebhook';
 import { TopicModel } from '@/database/models/topic';

@@ -1,5 +1,5 @@
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
-import type { ChatVideoItem } from '@lobechat/types';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
+import type { ChatVideoItem } from '@northcx/types';
 
 const videoPrompt = (
   item: ChatVideoItem,

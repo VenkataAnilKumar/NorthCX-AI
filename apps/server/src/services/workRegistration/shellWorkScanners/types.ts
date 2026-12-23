@@ -1,4 +1,4 @@
-import type { WorkVersionCumulativeUsage } from '@lobechat/types';
+import type { WorkVersionCumulativeUsage } from '@northcx/types';
 
 import type { WorkModel } from '@/database/models/work';
 

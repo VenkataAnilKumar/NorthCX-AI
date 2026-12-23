@@ -1,4 +1,4 @@
-import { buildAcceptanceRepairPrompt } from '@lobechat/prompts';
+import { buildAcceptanceRepairPrompt } from '@northcx/prompts';
 
 interface RejectCopyOnlyParams {
   acceptanceId: string;

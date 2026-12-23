@@ -1,10 +1,10 @@
 'use client';
 
-import { type ChatMessageError } from '@lobechat/types';
-import { RequestTrigger, TraceNameMap } from '@lobechat/types';
-import { isRecord, pickTrimmedString } from '@lobechat/utils/object';
 import { Alert, Button, Flexbox, Highlighter, Select, Spin } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type ChatMessageError } from '@northcx/types';
+import { RequestTrigger, TraceNameMap } from '@northcx/types';
+import { isRecord, pickTrimmedString } from '@northcx/utils/object';
 import * as stylex from '@stylexjs/stylex';
 import { CircleCheckIcon } from 'lucide-react';
 import { type ReactNode } from 'react';

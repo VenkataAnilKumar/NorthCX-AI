@@ -1,4 +1,4 @@
-import type { ISandboxService } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { ISandboxService } from '@northcx/builtin-tool-cloud-sandbox';
 
 import { createPageSessions } from '@/server/services/pageCollab';
 import { withPageSync } from '@/server/services/pageCollab/sandboxSync';

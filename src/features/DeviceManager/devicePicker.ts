@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import { type DeviceListItem, isWakeableManagedDevice } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import { type DeviceListItem, isWakeableManagedDevice } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useLocalMachineDeviceIds } from '@/hooks/useLocalMachineDeviceIds';

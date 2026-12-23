@@ -1,4 +1,4 @@
-import { isManagedCloudDevice } from '@lobechat/types';
+import { isManagedCloudDevice } from '@northcx/types';
 
 import { onManagedDeviceRemoved } from '@/business/server/managedDevice';
 import type { DeviceItem } from '@/database/schemas';

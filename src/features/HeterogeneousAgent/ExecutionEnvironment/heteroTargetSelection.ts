@@ -1,4 +1,4 @@
-import type { DeviceExecutionTarget } from '@lobechat/types';
+import type { DeviceExecutionTarget } from '@northcx/types';
 
 import { executionTargetValue } from '@/features/ExecutionTargetPicker';
 

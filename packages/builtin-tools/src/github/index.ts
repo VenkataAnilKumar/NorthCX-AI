@@ -1,6 +1,6 @@
-import { GITHUB_TOOL_NAMES, GitHubInspector } from '@lobechat/shared-tool-ui/inspectors';
-import { GitHubRender as SharedGitHubRender } from '@lobechat/shared-tool-ui/renders';
-import { type BuiltinInspector, type BuiltinRender } from '@lobechat/types';
+import { GITHUB_TOOL_NAMES, GitHubInspector } from '@northcx/shared-tool-ui/inspectors';
+import { GitHubRender as SharedGitHubRender } from '@northcx/shared-tool-ui/renders';
+import { type BuiltinInspector, type BuiltinRender } from '@northcx/types';
 
 import GithubRunCommandInspector from './RunCommandInspector';
 import GithubRunCommandRender from './RunCommandRender';

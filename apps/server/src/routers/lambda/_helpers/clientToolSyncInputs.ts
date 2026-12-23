@@ -2,8 +2,8 @@ import {
   marketplaceToolIntervention,
   marketplaceToolPoliciesOf,
   withMandatoryApprovalMark,
-} from '@lobechat/const';
-import { buildMcpToolMetadata } from '@lobechat/const/mcpApp';
+} from '@northcx/const';
+import { buildMcpToolMetadata } from '@northcx/const/mcpApp';
 
 import { inferCrudType } from '@/libs/mcp/utils';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';

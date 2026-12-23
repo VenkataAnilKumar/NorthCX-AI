@@ -1,11 +1,3 @@
-import type {
-  ExternalAgentType,
-  HeterogeneousAgentType,
-  LocalHeterogeneousAgentType,
-  LocalRuntimeHeterogeneousAgentType,
-} from '@lobechat/heterogeneous-agents';
-import type { ConnectableAgentDescriptor } from '@lobechat/heterogeneous-agents/connectAgent';
-import { CONNECTABLE_AGENT_DESCRIPTORS } from '@lobechat/heterogeneous-agents/connectAgent';
 import {
   Amp,
   Antigravity,
@@ -25,18 +17,26 @@ import {
   Qoder,
   Trae,
 } from '@lobehub/icons';
+import type {
+  ExternalAgentType,
+  HeterogeneousAgentType,
+  LocalHeterogeneousAgentType,
+  LocalRuntimeHeterogeneousAgentType,
+} from '@northcx/heterogeneous-agents';
+import type { ConnectableAgentDescriptor } from '@northcx/heterogeneous-agents/connectAgent';
+import { CONNECTABLE_AGENT_DESCRIPTORS } from '@northcx/heterogeneous-agents/connectAgent';
 
 import { DroidIcon, ExternalAgentIcon } from '@/features/HeterogeneousAgent/clientConfig';
 
 export type {
   BuildConnectAgentConfigOptions,
   ConnectAgentProfile,
-} from '@lobechat/heterogeneous-agents/connectAgent';
+} from '@northcx/heterogeneous-agents/connectAgent';
 export {
   buildConnectAgentConfig,
   buildExternalAgencyConfig,
   registeredExternalAgentDescriptor,
-} from '@lobechat/heterogeneous-agents/connectAgent';
+} from '@northcx/heterogeneous-agents/connectAgent';
 
 /**
  * One row in the connect wizard's agent inventory: the shared descriptor plus

@@ -1,4 +1,4 @@
-import { ChatErrorType, RequestTrigger } from '@lobechat/types';
+import { ChatErrorType, RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 

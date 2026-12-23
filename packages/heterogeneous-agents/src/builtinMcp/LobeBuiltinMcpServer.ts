@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import type { HeteroBuiltinTools, HeteroCallerTool } from '@lobechat/types';
 import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { fromJsonSchema, isInitializeRequest, McpServer } from '@modelcontextprotocol/server';
+import type { HeteroBuiltinTools, HeteroCallerTool } from '@northcx/types';
 import { z } from 'zod';
 
 import type { InterventionAnswer } from '../askUser/AskUserBridge';

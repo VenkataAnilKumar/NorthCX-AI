@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Flexbox } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 
 import SkeletonBar from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';

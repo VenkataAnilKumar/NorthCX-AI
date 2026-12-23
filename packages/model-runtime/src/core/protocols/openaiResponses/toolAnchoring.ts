@@ -1,5 +1,5 @@
-import type { ToolActivationPlan } from '@lobechat/types';
-import { stableJsonDigest } from '@lobechat/utils';
+import type { ToolActivationPlan } from '@northcx/types';
+import { stableJsonDigest } from '@northcx/utils';
 import type OpenAI from 'openai';
 
 import type { ChatCompletionTool, OpenAIChatMessage } from '../../../types';

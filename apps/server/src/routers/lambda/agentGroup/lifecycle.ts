@@ -1,4 +1,4 @@
-import { AgentPluginEntrySchema, InsertChatGroupSchema } from '@lobechat/types';
+import { AgentPluginEntrySchema, InsertChatGroupSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 import { z } from 'zod';

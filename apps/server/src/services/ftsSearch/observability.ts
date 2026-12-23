@@ -1,5 +1,5 @@
-import type { Attributes, Span } from '@lobechat/observability-otel/api';
-import { diag, metrics, SpanStatusCode, trace } from '@lobechat/observability-otel/api';
+import type { Attributes, Span } from '@northcx/observability-otel/api';
+import { diag, metrics, SpanStatusCode, trace } from '@northcx/observability-otel/api';
 
 import type {
   ElasticsearchFtsSearchEntity,

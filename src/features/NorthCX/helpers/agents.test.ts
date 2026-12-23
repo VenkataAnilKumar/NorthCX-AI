@@ -1,4 +1,4 @@
-import type { NorthCXAction, NorthCXAgentSpec } from '@lobechat/types';
+import type { NorthCXAction, NorthCXAgentSpec } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

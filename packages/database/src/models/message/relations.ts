@@ -1,5 +1,5 @@
-import type { TaskDetail, ThreadStatus, WorkAccessScope, WorkSummaryItem } from '@lobechat/types';
-import { logTimingSink as logTiming, runTimedSinkStage as runTimedStage } from '@lobechat/utils';
+import type { TaskDetail, ThreadStatus, WorkAccessScope, WorkSummaryItem } from '@northcx/types';
+import { logTimingSink as logTiming, runTimedSinkStage as runTimedStage } from '@northcx/utils';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { unionAll } from 'drizzle-orm/pg-core';
 import pMap from 'p-map';

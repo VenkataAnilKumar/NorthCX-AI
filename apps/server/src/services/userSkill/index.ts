@@ -1,7 +1,7 @@
-import { buildUserSkillIdentifier, USER_SKILLS_IDENTIFIER_PREFIX } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { resourcesTreePrompt } from '@lobechat/prompts';
-import type { SkillResourceMeta, UserSkillVersionDetail } from '@lobechat/types';
+import { buildUserSkillIdentifier, USER_SKILLS_IDENTIFIER_PREFIX } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { resourcesTreePrompt } from '@northcx/prompts';
+import type { SkillResourceMeta, UserSkillVersionDetail } from '@northcx/types';
 import { sha256 } from 'js-sha256';
 import pMap from 'p-map';
 

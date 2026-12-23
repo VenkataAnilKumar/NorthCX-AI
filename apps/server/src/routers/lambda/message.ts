@@ -1,5 +1,5 @@
-import { omitToolWorkRegistration } from '@lobechat/agent-runtime';
-import { projectToolViewModels } from '@lobechat/tool-view-model';
+import { omitToolWorkRegistration } from '@northcx/agent-runtime';
+import { projectToolViewModels } from '@northcx/tool-view-model';
 import {
   AgentSenderMetadataSchema,
   CreateNewMessageParamsSchema,
@@ -7,8 +7,8 @@ import {
   UpdateMessageParamsSchema,
   UpdateMessagePluginSchema,
   UpdateMessageRAGParamsSchema,
-} from '@lobechat/types';
-import { createTimingHelpers, createTimingRequestId } from '@lobechat/utils';
+} from '@northcx/types';
+import { createTimingHelpers, createTimingRequestId } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
@@ -564,7 +564,7 @@ export const messageRouter = router({
         pageSize: getMessagesPageSizeSchema,
         /**
          * Hand back render-facing tool view models instead of the stored
-         * payloads (`@lobechat/tool-view-model`). Opt-in per read: see the
+         * payloads (`@northcx/tool-view-model`). Opt-in per read: see the
          * note where it is applied.
          */
         projectToolPayloads: z.boolean().optional(),

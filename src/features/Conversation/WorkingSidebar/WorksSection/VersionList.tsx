@@ -1,6 +1,6 @@
-import type { WorkVersionItem } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { WorkVersionItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

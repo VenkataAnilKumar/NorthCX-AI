@@ -1,4 +1,4 @@
-import { match } from '@lobechat/eval-rubric';
+import { match } from '@northcx/eval-rubric';
 
 import { createJudgeContext } from './judge';
 import {

@@ -1,5 +1,5 @@
-import { USD_TO_CNY } from '@lobechat/const/currency';
-import { getTextInputUnitRate } from '@lobechat/utils';
+import { USD_TO_CNY } from '@northcx/const/currency';
+import { getTextInputUnitRate } from '@northcx/utils';
 import { type Pricing } from 'model-bank';
 
 import { type ListItem } from './types';

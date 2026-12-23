@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { ActionIcon, type HighlighterProps } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { PlayIcon } from 'lucide-react';
 import { lazy, Suspense, use, useState } from 'react';
 import { useTranslation } from 'react-i18next';

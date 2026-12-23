@@ -1,7 +1,7 @@
 'use client';
 
-import { type DataExportView } from '@lobechat/types';
 import { Button, Flexbox, Icon, toast } from '@lobehub/ui';
+import { type DataExportView } from '@northcx/types';
 import dayjs from 'dayjs';
 import { Download, HardDriveUpload } from 'lucide-react';
 import { type ReactNode, useCallback, useState } from 'react';

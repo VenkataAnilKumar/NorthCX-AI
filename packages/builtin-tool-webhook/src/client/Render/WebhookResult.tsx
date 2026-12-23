@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 
 import { WebhookApiName, type WebhookState } from '../../types';
 import ManageLink from '../components/ManageLink';

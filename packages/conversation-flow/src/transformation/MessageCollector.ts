@@ -12,7 +12,7 @@ import { BranchResolver } from './BranchResolver';
 
 /**
  * Persisted external-signal lineage on `message.metadata.signal` —
- * mirrors `MessageSignal` in `@lobechat/types/message/common/metadata.ts`.
+ * mirrors `MessageSignal` in `@northcx/types/message/common/metadata.ts`.
  * Locally duplicated to avoid a cross-package import for a single
  * structural type.
  *

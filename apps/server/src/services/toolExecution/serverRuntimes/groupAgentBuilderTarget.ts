@@ -2,8 +2,8 @@ import {
   findSiblingCreateGroupCallIds,
   GroupAgentBuilderApiName,
   GroupAgentBuilderIdentifier,
-} from '@lobechat/builtin-tool-group-agent-builder';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/builtin-tool-group-agent-builder';
+import type { LobeChatDatabase } from '@northcx/database';
 
 import { MessageModel } from '@/database/models/message';
 

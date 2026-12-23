@@ -1,4 +1,4 @@
-import type { EnvironmentVisibility } from '@lobechat/types';
+import type { EnvironmentVisibility } from '@northcx/types';
 
 import { sandboxActions, sandboxSelectors, useSandboxStore } from '@/store/sandbox';
 

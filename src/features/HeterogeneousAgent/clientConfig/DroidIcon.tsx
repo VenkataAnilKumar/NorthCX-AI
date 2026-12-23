@@ -1,5 +1,5 @@
-import { DROID_AVATAR_URL } from '@lobechat/heterogeneous-agents/connectAgent';
 import type { IconType } from '@lobehub/icons';
+import { DROID_AVATAR_URL } from '@northcx/heterogeneous-agents/connectAgent';
 import type { ImgHTMLAttributes } from 'react';
 import { memo } from 'react';
 

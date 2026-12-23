@@ -1,6 +1,6 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Icon, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { SettingsIcon, StarIcon } from 'lucide-react';
 import {

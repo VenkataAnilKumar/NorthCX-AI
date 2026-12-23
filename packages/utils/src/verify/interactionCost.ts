@@ -2,12 +2,12 @@ import {
   GOMS_KLM_MODEL,
   GOMS_KLM_TIMING_SECONDS,
   GOMS_KLM_TRACE_SCHEMA,
-} from '@lobechat/const/verify';
+} from '@northcx/const/verify';
 import type {
   VerifyInteractionCost,
   VerifyInteractionCostOperators,
   VerifyInteractionCostPhase,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * The standard GOMS-KLM counting logic for acceptance rounds.

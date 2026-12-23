@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { DeviceUnavailableErrorData } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { DeviceUnavailableErrorData } from '@northcx/types';
 
 import { DeviceModel } from '@/database/models/device';
 

@@ -1,5 +1,5 @@
-import type { LlmCancelData, LlmExecuteData, LlmRelayBatch } from '@lobechat/agent-gateway-client';
-import { LLM_RELAY_LEASE_HEADER } from '@lobechat/agent-gateway-client';
+import type { LlmCancelData, LlmExecuteData, LlmRelayBatch } from '@northcx/agent-gateway-client';
+import { LLM_RELAY_LEASE_HEADER } from '@northcx/agent-gateway-client';
 import debug from 'debug';
 
 import type { RelayUploadRejection } from './batchUploader';

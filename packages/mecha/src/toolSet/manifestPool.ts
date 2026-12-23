@@ -1,8 +1,8 @@
-import { isSyncedMcpToolVisibleTo, type McpAppThreadEntry } from '@lobechat/const/mcpApp';
-import { hasMandatoryApproval, mayRequireMandatoryApproval } from '@lobechat/const/plugin';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import type { BuiltinToolResolveContext, LobeBuiltinTool } from '@lobechat/types';
-import { manifestBaseIdentifier } from '@lobechat/types';
+import { isSyncedMcpToolVisibleTo, type McpAppThreadEntry } from '@northcx/const/mcpApp';
+import { hasMandatoryApproval, mayRequireMandatoryApproval } from '@northcx/const/plugin';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import type { BuiltinToolResolveContext, LobeBuiltinTool } from '@northcx/types';
+import { manifestBaseIdentifier } from '@northcx/types';
 import debug from 'debug';
 
 import { injectConnectorLinkParam, resolveConnectorLinkParam } from './connectorLinks';

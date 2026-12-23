@@ -1,4 +1,4 @@
-import type { OnboardingUnderstandingSession } from '@lobechat/types';
+import type { OnboardingUnderstandingSession } from '@northcx/types';
 
 export const getUnderstandingSourceFingerprint = (session: OnboardingUnderstandingSession) =>
   Object.entries(session.sources)

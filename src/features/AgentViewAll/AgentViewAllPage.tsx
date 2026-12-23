@@ -1,7 +1,5 @@
 'use client';
 
-import { DEFAULT_USER_AVATAR_URL } from '@lobechat/const';
-import { agentDisplayName, type SidebarAgentItem } from '@lobechat/types';
 import {
   Avatar,
   Button,
@@ -19,6 +17,8 @@ import {
   toast,
   Tooltip,
 } from '@lobehub/ui';
+import { DEFAULT_USER_AVATAR_URL } from '@northcx/const';
+import { agentDisplayName, type SidebarAgentItem } from '@northcx/types';
 import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from 'lucide-react';

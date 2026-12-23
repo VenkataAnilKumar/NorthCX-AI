@@ -1,11 +1,10 @@
+import { createStaticStyles, Flexbox, Markdown } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   DeviceGitPullRequestAction,
   DeviceGitPullRequestActivity,
   DeviceGitPullRequestDetail,
-} from '@lobechat/types';
-// oxlint-disable-next-line stylex-migration/no-emotion-styles -- Markdown output gets no className
-import { createStaticStyles, Flexbox, Markdown } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FolderOpenIcon, GitCommitHorizontalIcon } from 'lucide-react';
 import { memo, type ReactNode, useId, useState } from 'react';

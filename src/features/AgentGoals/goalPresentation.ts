@@ -1,6 +1,6 @@
-import type { GoalStatus } from '@lobechat/const/goal';
-import type { GoalConfig, GoalSpend, TaskStatus } from '@lobechat/types';
-import { formatDuration } from '@lobechat/utils';
+import type { GoalStatus } from '@northcx/const/goal';
+import type { GoalConfig, GoalSpend, TaskStatus } from '@northcx/types';
+import { formatDuration } from '@northcx/utils';
 
 /** Goal lifecycle state → i18n status key (goal list vocabulary). */
 const goalStatusKeyMap = {

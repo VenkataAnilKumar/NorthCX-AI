@@ -1,7 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_URL, DEFAULT_INBOX_AVATAR } from '@lobechat/const';
-import { agentDisplayName, type SidebarAgentItem } from '@lobechat/types';
 import {
   Button,
   createStaticStyles,
@@ -12,6 +10,8 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import { AGENT_CHAT_URL, DEFAULT_INBOX_AVATAR } from '@northcx/const';
+import { agentDisplayName, type SidebarAgentItem } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { CircleCheck } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';

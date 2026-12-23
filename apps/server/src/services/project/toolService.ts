@@ -4,10 +4,10 @@ import {
   type ProjectToolRunner,
   type ProjectToolService,
   SANDBOX_RUNNER_ID,
-} from '@lobechat/builtin-tool-project';
-import { applyEnvironmentEdit } from '@lobechat/builtin-tool-project/executionRuntime';
-import { RBAC_PERMISSIONS } from '@lobechat/const/rbac';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/builtin-tool-project';
+import { applyEnvironmentEdit } from '@northcx/builtin-tool-project/executionRuntime';
+import { RBAC_PERMISSIONS } from '@northcx/const/rbac';
+import type { LobeChatDatabase } from '@northcx/database';
 
 import { ProjectWorkingDirectoryModel } from '@/database/models/projectWorkingDirectory';
 import { RbacModel } from '@/database/models/rbac';

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 const branding = vi.hoisted(() => ({ email: { replyTo: undefined, support: '' } }));
-vi.mock('@lobechat/business-const', () => ({ BRANDING_EMAIL: branding.email }));
+vi.mock('@northcx/business-const', () => ({ BRANDING_EMAIL: branding.email }));
 
 const { getEmailSupportHtml, getEmailSupportText } = await import('./support');
 

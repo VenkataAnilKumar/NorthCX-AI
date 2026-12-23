@@ -1,5 +1,5 @@
-import type { AgentRankItem, ModelRankItem, TopicRankItem } from '@lobechat/types';
 import type { HeatmapsProps } from '@lobehub/charts';
+import type { AgentRankItem, ModelRankItem, TopicRankItem } from '@northcx/types';
 import dayjs from 'dayjs';
 
 import { defineReplica } from '@/libs/replica';

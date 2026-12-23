@@ -1,5 +1,5 @@
-import { type TopicPullRequestItem } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { type TopicPullRequestItem } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { workService } from '@/services/work';

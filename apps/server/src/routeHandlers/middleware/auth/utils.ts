@@ -1,5 +1,5 @@
-import { AgentRuntimeError } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { AgentRuntimeError } from '@northcx/model-runtime';
+import { ChatErrorType } from '@northcx/types';
 
 interface CheckAuthParams {
   betterAuthAuthorized?: boolean;

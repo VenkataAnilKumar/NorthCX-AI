@@ -1,4 +1,4 @@
-import { MAX_RESOURCE_COLLABORATORS_PER_ADD } from '@lobechat/const';
+import { MAX_RESOURCE_COLLABORATORS_PER_ADD } from '@northcx/const';
 import { z } from 'zod';
 
 import type { PermissionResourceType } from '@/database/schemas';

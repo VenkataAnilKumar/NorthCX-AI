@@ -1,5 +1,5 @@
-import { siteReviewFromResource } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { siteReviewFromResource } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
 import debug from 'debug';
 import type { Configuration, CookiesSetOptions, KoaContextWithOIDC } from 'oidc-provider';
 import Provider, { errors } from 'oidc-provider';

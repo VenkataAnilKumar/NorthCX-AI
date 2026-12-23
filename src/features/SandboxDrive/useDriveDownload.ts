@@ -1,5 +1,5 @@
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
 import { toast } from '@lobehub/ui';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

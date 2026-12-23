@@ -1,5 +1,5 @@
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 import { translateLegacyReasoningConfig } from 'model-bank/aiModel';
 
 /**

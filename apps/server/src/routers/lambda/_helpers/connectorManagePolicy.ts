@@ -1,4 +1,4 @@
-import type { ConnectorVisibility, WorkspaceConnectorMemberManage } from '@lobechat/types';
+import type { ConnectorVisibility, WorkspaceConnectorMemberManage } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { WorkspaceModel } from '@/database/models/workspace';

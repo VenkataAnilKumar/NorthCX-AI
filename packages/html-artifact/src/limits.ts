@@ -1,4 +1,4 @@
-import { getMimeType } from '@lobechat/utils';
+import { getMimeType } from '@northcx/utils';
 
 export const WORKSPACE_HTML_ARTIFACT_MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const WORKSPACE_HTML_ARTIFACT_MAX_TOTAL_BYTES = 50 * 1024 * 1024;

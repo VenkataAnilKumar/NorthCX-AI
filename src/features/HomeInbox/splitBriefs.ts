@@ -1,4 +1,4 @@
-import { HOME_FEED_EXCLUDED_BRIEF_TYPES, NEWS_BRIEF_TYPES } from '@lobechat/types';
+import { HOME_FEED_EXCLUDED_BRIEF_TYPES, NEWS_BRIEF_TYPES } from '@northcx/types';
 
 import { briefPriorityRank } from '@/features/DailyBrief/briefPriority';
 import { type BriefItem } from '@/features/DailyBrief/types';

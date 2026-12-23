@@ -1,4 +1,4 @@
-import { INBOUND_WEBHOOK_ERRORS, type InboundWebhookError } from '@lobechat/types';
+import { INBOUND_WEBHOOK_ERRORS, type InboundWebhookError } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { automationErrorKey, isAutomationHealthy, resolveAutomationStatus } from './status';

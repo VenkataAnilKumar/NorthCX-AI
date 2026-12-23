@@ -1,6 +1,6 @@
-import { buildHeterogeneousSystemPrompt } from '@lobechat/heterogeneous-agents';
-import { formatContextSelections, formatPageSelections } from '@lobechat/prompts';
-import type { ContextSelection, PageSelection } from '@lobechat/types';
+import { buildHeterogeneousSystemPrompt } from '@northcx/heterogeneous-agents';
+import { formatContextSelections, formatPageSelections } from '@northcx/prompts';
+import type { ContextSelection, PageSelection } from '@northcx/types';
 
 import {
   formatUncommittedChangesContext,

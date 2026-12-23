@@ -1,4 +1,4 @@
-import { HotkeyEnum, HOTKEYS_REGISTRATION, HotkeyScopeEnum } from '@lobechat/const/hotkeys';
+import { HotkeyEnum, HOTKEYS_REGISTRATION, HotkeyScopeEnum } from '@northcx/const/hotkeys';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

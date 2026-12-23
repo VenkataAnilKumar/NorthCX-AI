@@ -3,7 +3,7 @@ import {
   type ChatTopicStatus,
   parseTopicScheduledRun,
   type TopicScheduledRun,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, or, sql } from 'drizzle-orm';
 
 import { topics } from '../../schemas';

@@ -1,5 +1,5 @@
-import { AUTH_FAILURE_HEADER } from '@lobechat/desktop-bridge';
-import { API_KEY_PREFIX } from '@lobechat/utils/apiKey';
+import { AUTH_FAILURE_HEADER } from '@northcx/desktop-bridge';
+import { API_KEY_PREFIX } from '@northcx/utils/apiKey';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiKeyModel } from '@/database/models/apiKey';

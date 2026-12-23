@@ -4,7 +4,7 @@
  * Handles connection validation and state management for ComfyUI server
  * Provides TTL-based connection validation caching
  */
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import debug from 'debug';
 
 import { ServicesError } from '@/server/services/comfyui/errors';

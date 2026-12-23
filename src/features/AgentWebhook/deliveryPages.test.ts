@@ -1,4 +1,4 @@
-import type { InboundWebhookDeliveryPage } from '@lobechat/types';
+import type { InboundWebhookDeliveryPage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { visibleDeliveries } from './deliveryPages';

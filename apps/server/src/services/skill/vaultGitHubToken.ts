@@ -1,4 +1,4 @@
-import type { CredWithPlaintext, UserCredSummary } from '@lobechat/types';
+import type { CredWithPlaintext, UserCredSummary } from '@northcx/types';
 import debug from 'debug';
 
 const log = debug('lobe-chat:service:skill-vault-github-token');

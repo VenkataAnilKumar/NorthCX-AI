@@ -1,6 +1,6 @@
-import { CredsApiName, CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { GroupManagementIdentifier } from '@lobechat/builtin-tool-group-management';
-import { LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
+import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { GroupManagementIdentifier } from '@northcx/builtin-tool-group-management';
+import { LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
 
 /**
  * Creds APIs that change what the credential list contains.

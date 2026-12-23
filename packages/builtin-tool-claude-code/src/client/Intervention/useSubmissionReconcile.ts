@@ -1,4 +1,4 @@
-import { SUBMIT_ACK_TIMEOUT_MS } from '@lobechat/shared-tool-ui/ask-user';
+import { SUBMIT_ACK_TIMEOUT_MS } from '@northcx/shared-tool-ui/ask-user';
 import { useEffect } from 'react';
 
 import { useConversationStore } from '@/features/Conversation/store';

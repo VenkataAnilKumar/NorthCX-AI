@@ -1,5 +1,5 @@
-import { readHeterogeneousErrorContext } from '@lobechat/heterogeneous-agents/errors';
 import { Button, Flexbox, Text } from '@lobehub/ui';
+import { readHeterogeneousErrorContext } from '@northcx/heterogeneous-agents/errors';
 import { CalendarClock, Forward, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

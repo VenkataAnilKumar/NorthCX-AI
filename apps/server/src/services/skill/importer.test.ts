@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@lobechat/database';
-import { agentSkills, files, globalFiles, users, workspaces } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import type { LobeChatDatabase } from '@northcx/database';
+import { agentSkills, files, globalFiles, users, workspaces } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -67,7 +67,7 @@ vi.mock('./parser', () => ({
 // to throw, so any regression back to `fetch(userUrl)` fails loudly instead of silently
 // re-opening the SSRF hole (GHSA-53h9-fmjf-frwr / #16536).
 const { mockSsrfSafeFetch } = vi.hoisted(() => ({ mockSsrfSafeFetch: vi.fn() }));
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
 
 const mockFetch = vi.fn(() => {
   throw new Error('raw global fetch must not be used for user-supplied URLs; use ssrfSafeFetch');

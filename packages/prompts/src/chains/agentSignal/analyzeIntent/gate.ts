@@ -1,4 +1,4 @@
-import type { ChatStreamPayload } from '@lobechat/types';
+import type { ChatStreamPayload } from '@northcx/types';
 
 import {
   AGENT_SIGNAL_ANALYZE_INTENT_GATE_SYSTEM_ROLE,

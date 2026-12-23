@@ -1,4 +1,4 @@
-import type { LobeTool } from '@lobechat/types';
+import type { LobeTool } from '@northcx/types';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import type { InstalledPluginItem, NewInstalledPlugin } from '../schemas';

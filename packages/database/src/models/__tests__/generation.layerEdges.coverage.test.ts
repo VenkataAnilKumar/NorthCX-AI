@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { ImageGenerationAsset, ImageGenerationLayer } from '@lobechat/types';
-import { FileSource } from '@lobechat/types';
+import type { ImageGenerationAsset, ImageGenerationLayer } from '@northcx/types';
+import { FileSource } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

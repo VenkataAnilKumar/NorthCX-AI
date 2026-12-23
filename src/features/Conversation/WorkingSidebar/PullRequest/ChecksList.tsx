@@ -1,6 +1,6 @@
-import type { DeviceGitPullRequestCheck } from '@lobechat/types';
 import { Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceGitPullRequestCheck } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ExternalLinkIcon } from 'lucide-react';
 import { memo } from 'react';

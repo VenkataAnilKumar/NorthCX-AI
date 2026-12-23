@@ -1,8 +1,8 @@
-import { showsBuiltinStreamingWhilePending } from '@lobechat/builtin-tools/displayControls';
-import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
-import { type ChatToolResult, type ToolIntervention } from '@lobechat/types';
-import { safeParsePartialJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
+import { showsBuiltinStreamingWhilePending } from '@northcx/builtin-tools/displayControls';
+import { getBuiltinStreaming } from '@northcx/builtin-tools/streamings';
+import { type ChatToolResult, type ToolIntervention } from '@northcx/types';
+import { safeParsePartialJSON } from '@northcx/utils';
 import { memo, Suspense } from 'react';
 
 import { useIsTimedOutUnanswered } from '../../../../hooks/useDeadlineClock';

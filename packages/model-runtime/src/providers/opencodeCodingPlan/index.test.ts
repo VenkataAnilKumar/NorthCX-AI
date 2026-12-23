@@ -12,7 +12,7 @@ import { LobeOpenCodeCodingPlanAI, params, sanitizeJsonSchema } from './index';
 // which transitively imports server-only modules (e.g. redis-client). Stub it
 // so the OpenAI-compatible chat route can be exercised in the node test env.
 const { loadModelsMock } = vi.hoisted(() => ({ loadModelsMock: vi.fn() }));
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: loadModelsMock,
 }));
 

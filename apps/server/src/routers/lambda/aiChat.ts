@@ -1,17 +1,17 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { DecisionPayload, DecisionQuestions } from '@lobechat/model-runtime';
-import { StructuredOutputError } from '@lobechat/model-runtime';
-import type { CreateMessageParams, SendMessageServerResponse } from '@lobechat/types';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { DecisionPayload, DecisionQuestions } from '@northcx/model-runtime';
+import { StructuredOutputError } from '@northcx/model-runtime';
+import type { CreateMessageParams, SendMessageServerResponse } from '@northcx/types';
 import {
   AiSendMessageServerSchema,
   DecisionOutputSchema,
   omitServerSpendOrigin,
   RequestTrigger,
   StructureOutputSchema,
-} from '@lobechat/types';
-import { createTimingHelpers, createTimingRequestId } from '@lobechat/utils';
+} from '@northcx/types';
+import { createTimingHelpers, createTimingRequestId } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

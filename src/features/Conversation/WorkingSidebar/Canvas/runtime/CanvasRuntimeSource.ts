@@ -1,4 +1,4 @@
-import type { CanvasRuntimeBundle, CanvasRuntimeManifest } from '@lobechat/canvas/runtime';
+import type { CanvasRuntimeBundle, CanvasRuntimeManifest } from '@northcx/canvas/runtime';
 
 export type CanvasRuntimeEntry = keyof CanvasRuntimeManifest['entries'];
 export interface CanvasRuntimeSource {

@@ -5,7 +5,7 @@ import type {
   UserMemoryInsert,
   UserMemoryPreferenceWithoutVectors,
   UserMemoryWithoutVectors,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
 import type { LobeChatDatabase } from '../../../type';

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type {

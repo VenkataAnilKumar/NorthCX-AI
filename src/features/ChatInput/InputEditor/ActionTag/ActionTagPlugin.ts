@@ -1,9 +1,9 @@
-import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@lobechat/const';
 import {
   type getKernelFromEditor,
   ILitexmlService,
   IMarkdownShortCutService,
 } from '@lobehub/editor';
+import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@northcx/const';
 import { type LexicalEditor, type LexicalNode, TextNode } from 'lexical';
 
 import {

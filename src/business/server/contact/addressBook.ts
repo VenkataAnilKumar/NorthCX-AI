@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ContactCard, ContactCardInput, ContactUserProfile } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ContactCard, ContactCardInput, ContactUserProfile } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import type { SQL } from 'drizzle-orm';
 import { sql } from 'drizzle-orm';

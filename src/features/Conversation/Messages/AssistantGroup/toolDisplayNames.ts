@@ -1,14 +1,13 @@
 import {
   formatBrowserMcpShortLabel,
   formatLinearMcpShortLabel,
-} from '@lobechat/builtin-tool-claude-code/client/labels';
-import { getGoalCommand, isGoalCommandFailed } from '@lobechat/shared-tool-ui/goal-command';
-import type { ChatToolPayloadWithResult } from '@lobechat/types';
-import { formatDuration } from '@lobechat/utils';
+} from '@northcx/builtin-tool-claude-code/client/labels';
+import { getGoalCommand, isGoalCommandFailed } from '@northcx/shared-tool-ui/goal-command';
+import type { AssistantContentBlock, ChatToolPayloadWithResult } from '@northcx/types';
+import { formatDuration } from '@northcx/utils';
 import { t } from 'i18next';
 
 import { LOADING_FLAT } from '@/const/message';
-import type { AssistantContentBlock } from '@/types/index';
 
 import {
   TIME_MS_PER_SECOND,

@@ -1,4 +1,4 @@
-import { type LobeToolCustomPlugin } from '@lobechat/types';
+import { type LobeToolCustomPlugin } from '@northcx/types';
 
 import { ConnectorSourceType } from '@/database/schemas';
 

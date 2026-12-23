@@ -1,8 +1,8 @@
 'use client';
 
-import { displayPlanTier, type QuotaAccountIdentity } from '@lobechat/heterogeneous-agents/quota';
 import { ActionIcon, Button, Flexbox, Text, usePopoverContext } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { displayPlanTier, type QuotaAccountIdentity } from '@northcx/heterogeneous-agents/quota';
 import * as stylex from '@stylexjs/stylex';
 import { CalendarDaysIcon } from 'lucide-react';
 import { memo, useCallback } from 'react';

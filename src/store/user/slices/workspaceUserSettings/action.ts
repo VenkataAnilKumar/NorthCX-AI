@@ -1,10 +1,10 @@
-import type { HeteroPermissionMode, WorkspaceUserPreference } from '@lobechat/types';
+import type { HeteroPermissionMode, WorkspaceUserPreference } from '@northcx/types';
 import {
   applyHeteroPermissionModeDir,
   applyHeteroPlanModeDir,
   applyWorktreeModeDir,
-} from '@lobechat/types';
-import { mergeNotificationSettings } from '@lobechat/utils/mergeNotificationSettings';
+} from '@northcx/types';
+import { mergeNotificationSettings } from '@northcx/utils/mergeNotificationSettings';
 import isEqual from 'fast-deep-equal';
 import type { ReplicaSlice } from 'local-replica/zustand';
 import { useSyncExternalStore } from 'react';

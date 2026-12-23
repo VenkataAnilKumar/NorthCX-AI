@@ -1,6 +1,6 @@
-import { ICON_DISPLAY_SIZE } from '@lobechat/const/iconSize';
 import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_DISPLAY_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { type LucideIcon, MonitorCheckIcon, MonitorCogIcon, MonitorXIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

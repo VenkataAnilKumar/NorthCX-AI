@@ -1,4 +1,4 @@
-import { LIBRARY_HIDDEN_FILE_SOURCES } from '@lobechat/types';
+import { LIBRARY_HIDDEN_FILE_SOURCES } from '@northcx/types';
 
 import { DOCUMENT_FOLDER_TYPE } from '../../../schemas';
 import { getFtsSearchIndexAlias } from '../../ftsSearchDocument';

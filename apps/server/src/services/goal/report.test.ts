@@ -1,4 +1,4 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_REPORT_TASK_TITLE } from '@lobechat/const/goal';
+import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_REPORT_TASK_TITLE } from '@northcx/const/goal';
 import type {
   GoalGraphDecision,
   GoalGraphEdge,
@@ -6,8 +6,8 @@ import type {
   GoalGraphSnapshot,
   GoalReportMetadata,
   TaskItem,
-} from '@lobechat/types';
-import { GoalReportMetadataSchema } from '@lobechat/types';
+} from '@northcx/types';
+import { GoalReportMetadataSchema } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { decideNextMove, selectFrontier } from './decideNextMove';

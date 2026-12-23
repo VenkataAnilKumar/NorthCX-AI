@@ -1,7 +1,7 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { VerifyToolIdentifier } from '@lobechat/builtin-tool-verify';
-import { buildVerifierPrompt } from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { VerifyToolIdentifier } from '@northcx/builtin-tool-verify';
+import { buildVerifierPrompt } from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';

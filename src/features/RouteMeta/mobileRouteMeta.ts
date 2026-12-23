@@ -1,4 +1,4 @@
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 import { t } from 'i18next';
 import { Settings } from 'lucide-react';
 

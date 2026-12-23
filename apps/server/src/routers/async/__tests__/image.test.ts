@@ -2,8 +2,8 @@
 import {
   buildMappedBusinessModelFields,
   resolveBusinessModelMapping,
-} from '@lobechat/business-model-runtime';
-import { AsyncTaskStatus } from '@lobechat/types';
+} from '@northcx/business-model-runtime';
+import { AsyncTaskStatus } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getProviderContentPolicyErrorMessage } from '@/business/server/getProviderContentPolicyErrorMessage';
@@ -41,12 +41,12 @@ vi.mock('@/business/server/trpc-middlewares/async', () => ({
 
 // The failure-reconciliation path is gated on ENABLE_BUSINESS_FEATURES, which is
 // false in the OSS default const package.
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   ENABLE_BUSINESS_FEATURES: true,
 }));
 
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   buildMappedBusinessModelFields: vi.fn(function () {
     return {};

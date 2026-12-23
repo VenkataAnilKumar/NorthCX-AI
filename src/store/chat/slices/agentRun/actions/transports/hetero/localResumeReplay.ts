@@ -1,4 +1,4 @@
-import type { HeteroSessionImportMessage, UIChatMessage } from '@lobechat/types';
+import type { HeteroSessionImportMessage, UIChatMessage } from '@northcx/types';
 
 import { messageService } from '@/services/message';
 import { hydrateProjectedToolMessages } from '@/services/message/hydrateProjectedTools';

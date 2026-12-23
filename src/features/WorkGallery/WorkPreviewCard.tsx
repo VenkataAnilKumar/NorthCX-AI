@@ -1,7 +1,5 @@
 'use client';
 
-import type { CanvasStorageItem, WorkSummaryItem } from '@lobechat/types';
-import { formatSize, formatTokenNumber } from '@lobechat/utils/format';
 import {
   ActionIcon,
   createStaticStyles,
@@ -11,6 +9,8 @@ import {
   Flexbox,
   Tag,
 } from '@lobehub/ui';
+import type { CanvasStorageItem, WorkSummaryItem } from '@northcx/types';
+import { formatSize, formatTokenNumber } from '@northcx/utils/format';
 import { MoreHorizontalIcon } from 'lucide-react';
 import { memo, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';

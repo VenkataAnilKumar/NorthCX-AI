@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceChecklistItem } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import type { AcceptanceChecklistItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BadgeCheck, Ban, ChevronRight, CircleDashed, PencilLine, RotateCcw } from 'lucide-react';
 import { memo } from 'react';

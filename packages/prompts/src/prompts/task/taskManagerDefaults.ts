@@ -1,4 +1,4 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 
 export interface TaskManagerPromptDefaults {
   defaultAssigneeAgentId?: string;

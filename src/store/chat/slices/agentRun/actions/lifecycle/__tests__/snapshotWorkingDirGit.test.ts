@@ -1,11 +1,11 @@
-import type * as LobechatConstModule from '@lobechat/const';
+import type * as LobechatConstModule from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { snapshotTopicWorkingDirGit } from '../snapshotWorkingDirGit';
 
 const mockConstEnv = vi.hoisted(() => ({ isDesktop: true }));
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<typeof LobechatConstModule>();
   return {
     ...actual,

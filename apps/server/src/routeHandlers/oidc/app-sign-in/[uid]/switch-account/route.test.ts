@@ -8,7 +8,7 @@ import { createRouteRequest } from '@/server/utils/routeRequest';
 import { POST } from './route';
 
 /** An app with sign-in pages of its own; the open-source default lists none. */
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   BUSINESS_OIDC_APP_SIGN_INS: [
     {
@@ -28,7 +28,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('debug', () => ({ default: () => vi.fn() }));
-vi.mock('@lobechat/database', () => ({ serverDB: {} }));
+vi.mock('@northcx/database', () => ({ serverDB: {} }));
 vi.mock('@/envs/auth', () => ({ authEnv: mocks.authEnv }));
 vi.mock('@/auth', () => ({ auth: { handler: mocks.handler } }));
 vi.mock('@/libs/oidc-provider/session-cleanup', () => ({

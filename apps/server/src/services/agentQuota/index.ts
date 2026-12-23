@@ -20,8 +20,8 @@ import {
   summarizeAvailability,
   windowSecondsForKind,
   windowsToCalibrationIntervals,
-} from '@lobechat/heterogeneous-agents/quota';
-import type { QuotaAgentAvailability, RunAccountHeadroom, RunAccountSkip } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/quota';
+import type { QuotaAgentAvailability, RunAccountHeadroom, RunAccountSkip } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 
@@ -80,7 +80,7 @@ export interface QuotaUsageTurn {
  * Server-side orchestration for the quota data layer: turns the append-only
  * snapshot + ledger facts into windows and calibrated capacity, and resolves
  * which account an agent should run on. The math all lives in the pure
- * `@lobechat/heterogeneous-agents/quota` module; this class only wires it to
+ * `@northcx/heterogeneous-agents/quota` module; this class only wires it to
  * the database models.
  */
 interface SelectAccountOptions {

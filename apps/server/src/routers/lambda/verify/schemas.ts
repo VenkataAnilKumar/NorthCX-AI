@@ -1,4 +1,4 @@
-import { verifyCheckDefinitionSchema } from '@lobechat/types';
+import { verifyCheckDefinitionSchema } from '@northcx/types';
 import { z } from 'zod';
 
 export const verifierTypeSchema = z.enum(['program', 'agent', 'llm']);

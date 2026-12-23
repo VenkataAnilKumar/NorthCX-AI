@@ -3,7 +3,7 @@ import {
   TASK_COMPLETED_WINDOWS,
   TASK_STATUSES,
   type TaskCompletedWindow,
-} from '@lobechat/builtin-tool-task';
+} from '@northcx/builtin-tool-task';
 import {
   TASK_CALENDAR_MAX_RANGE_DAYS,
   TASK_LIST_FILTER_CONTENT_MAX_LENGTH,
@@ -12,7 +12,7 @@ import {
   TASK_LIST_FILTER_MAX_VALUES,
   TASK_LIST_FILTER_NONE,
   TASK_LIST_FILTER_OPERATORS,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 const filterSet = <T extends z.ZodTypeAny>(value: T) =>
@@ -45,7 +45,7 @@ const calendarWindow = z
   });
 
 /**
- * The Tasks page filter (`TaskListFilter` in `@lobechat/types`). Ids may hold
+ * The Tasks page filter (`TaskListFilter` in `@northcx/types`). Ids may hold
  * `TASK_LIST_FILTER_NONE` for "no agent / member / project"; a creator is
  * never missing, so that set takes member ids and `agent:<id>` agent creators. Ownership is still enforced by
  * the model, so a filter can only narrow what the caller may already see.

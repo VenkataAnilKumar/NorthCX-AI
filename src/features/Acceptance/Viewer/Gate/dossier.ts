@@ -1,4 +1,4 @@
-import type { GoalReleaseGateUnit } from '@lobechat/types';
+import type { GoalReleaseGateUnit } from '@northcx/types';
 
 /** The round a gate report shows: its newest. A bundle without rounds has none. */
 export const latestRound = <R>(bundle?: { rounds?: R[] | null } | null): R | undefined =>

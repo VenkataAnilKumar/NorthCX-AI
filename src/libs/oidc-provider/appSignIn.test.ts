@@ -11,7 +11,7 @@ import {
 } from './appSignIn';
 
 /** An app with sign-in pages of its own; the open-source default lists none. */
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   BUSINESS_OIDC_APP_SIGN_INS: [
     {
@@ -28,7 +28,9 @@ vi.mock('@/envs/auth', () => ({ authEnv: { AUTH_SECRET: 'test-auth-secret' } }))
 const STARTED_AT = Date.parse('2026-12-09T10:00:00Z');
 
 const cookieFor = (authorization: string) => {
-  const response = markAppSignInStarted(new Response(null), new URL(authorization), { now: STARTED_AT });
+  const response = markAppSignInStarted(new Response(null), new URL(authorization), {
+    now: STARTED_AT,
+  });
   const header = response.headers.get('set-cookie');
   if (!header) return undefined;
   expect(header).toContain('HttpOnly');

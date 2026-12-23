@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 
 import { DeviceModel } from '@/database/models/device';
 import type { ManagedDevicePrincipal } from '@/libs/trpc/utils/internalJwt';

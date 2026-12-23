@@ -1,4 +1,4 @@
-import type { FollowUpBehavior } from '@lobechat/types';
+import type { FollowUpBehavior } from '@northcx/types';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

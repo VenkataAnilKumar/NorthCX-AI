@@ -1,4 +1,4 @@
-import type { GoalGraphEdge } from '@lobechat/types';
+import type { GoalGraphEdge } from '@northcx/types';
 
 import type { LayoutBox } from './layout';
 

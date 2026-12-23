@@ -1,4 +1,4 @@
-import { type BuilderSuggestionItem, type BuilderSuggestionMode } from '@lobechat/prompts';
+import { type BuilderSuggestionItem, type BuilderSuggestionMode } from '@northcx/prompts';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 
 import { useSingleton } from '@/hooks/useSingleton';

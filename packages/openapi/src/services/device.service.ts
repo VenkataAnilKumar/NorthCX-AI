@@ -1,5 +1,5 @@
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import type { DeviceListItem } from '@lobechat/types';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import type { DeviceListItem } from '@northcx/types';
 import { z } from 'zod';
 
 import { DeviceModel } from '@/database/models/device';

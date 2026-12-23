@@ -1,4 +1,4 @@
-import type { ArtboardCommentAuthor } from '@lobechat/types';
+import type { ArtboardCommentAuthor } from '@northcx/types';
 import { and, asc, count, eq, inArray, isNull } from 'drizzle-orm';
 
 import { agents } from '../../schemas/agent';

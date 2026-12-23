@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { usePrevious, useUnmount } from 'ahooks';
 import { use, useEffect, useLayoutEffect } from 'react';
 import { useParams } from 'react-router';

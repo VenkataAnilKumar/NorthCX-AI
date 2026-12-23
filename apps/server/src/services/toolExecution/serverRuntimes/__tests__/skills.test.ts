@@ -44,7 +44,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [],
 }));
 
@@ -236,7 +236,7 @@ describe('skillsRuntime', () => {
   )(
     'does not replay the side-effecting $api after a $mode timeout',
     async ({ api, mode }) => {
-      const { executeToolWithRetry } = await import('@lobechat/agent-runtime');
+      const { executeToolWithRetry } = await import('@northcx/agent-runtime');
       const { skillsRuntime } = await import('../skills');
       const { ToolExecutionService } = await import('../../index');
       // A timeout at the gateway says nothing about whether the command ran:

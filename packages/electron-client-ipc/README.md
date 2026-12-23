@@ -1,4 +1,4 @@
-# @lobechat/electron-client-ipc
+# @northcx/electron-client-ipc
 
 This package is a client-side toolkit for handling IPC (Inter-Process Communication) in LobeHub's Electron environment.
 
@@ -6,8 +6,8 @@ This package is a client-side toolkit for handling IPC (Inter-Process Communicat
 
 In Electron applications, IPC (Inter-Process Communication) serves as a bridge connecting the Main Process, Renderer Process, and the server process. To better organize and manage these communications, we have split the IPC-related code into two packages:
 
-- `@lobechat/electron-client-ipc`: **Client-side IPC package**
-- `@lobechat/electron-server-ipc`: **Server-side IPC package**
+- `@northcx/electron-client-ipc`: **Client-side IPC package**
+- `@northcx/electron-server-ipc`: **Server-side IPC package**
 
 ## Key Differences
 

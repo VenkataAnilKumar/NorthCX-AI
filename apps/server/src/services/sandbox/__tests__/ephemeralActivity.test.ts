@@ -1,4 +1,4 @@
-import type { SandboxCallToolResult } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { SandboxCallToolResult } from '@northcx/builtin-tool-cloud-sandbox';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MarketService } from '@/server/services/market';

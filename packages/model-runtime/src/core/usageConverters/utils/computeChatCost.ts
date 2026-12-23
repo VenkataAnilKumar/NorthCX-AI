@@ -1,4 +1,4 @@
-import type { ModelTokensUsage } from '@lobechat/types';
+import type { ModelTokensUsage } from '@northcx/types';
 import debug from 'debug';
 import type {
   FixedPricingUnit,

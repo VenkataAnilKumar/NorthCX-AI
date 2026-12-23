@@ -1,5 +1,5 @@
-import { canWorkspaceRoleBeTaskAssignee } from '@lobechat/const/rbac';
-import type { TaskAssignableMember } from '@lobechat/prompts';
+import { canWorkspaceRoleBeTaskAssignee } from '@northcx/const/rbac';
+import type { TaskAssignableMember } from '@northcx/prompts';
 import {
   formatDependencyAdded,
   formatDependencyRemoved,
@@ -11,16 +11,16 @@ import {
   formatTasksCreated,
   formatWorkspaceMembers,
   priorityLabel,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   BuiltinToolContext,
   BuiltinToolResult,
   TaskAutomationMode,
   TaskStatus,
   ToolAfterCallContext,
-} from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
-import { formatInvalidScheduleMessage, validateScheduleUpdate } from '@lobechat/utils/cronEval';
+} from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
+import { formatInvalidScheduleMessage, validateScheduleUpdate } from '@northcx/utils/cronEval';
 import debug from 'debug';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';

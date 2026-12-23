@@ -1,4 +1,4 @@
-import type { WidgetOutput } from '@lobechat/types';
+import type { WidgetOutput } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

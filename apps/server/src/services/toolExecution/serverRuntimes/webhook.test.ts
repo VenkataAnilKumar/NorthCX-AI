@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { WebhookIdentifier } from '@lobechat/builtin-tool-webhook';
+import { WebhookIdentifier } from '@northcx/builtin-tool-webhook';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolExecutionContext } from '../types';

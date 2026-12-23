@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { Flexbox, Highlighter, Snippet, Text } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import { HETEROGENEOUS_AGENT_GUIDE_CONFIG } from '../config';

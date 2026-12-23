@@ -1,12 +1,12 @@
-import { type ComposioAppType } from '@lobechat/const';
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
-import { ToolNameResolver } from '@lobechat/context-engine';
-import { type API } from '@lobechat/prompts';
-import { apiPrompt, toolPrompt } from '@lobechat/prompts';
-import { type ToolManifest } from '@lobechat/types';
 import { type IEditor } from '@lobehub/editor';
 import { INSERT_MENTION_COMMAND } from '@lobehub/editor';
 import { cssVar, Icon, Image } from '@lobehub/ui';
+import { type ComposioAppType } from '@northcx/const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
+import { ToolNameResolver } from '@northcx/context-engine';
+import { type API } from '@northcx/prompts';
+import { apiPrompt, toolPrompt } from '@northcx/prompts';
+import { type ToolManifest } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo } from 'react';
 

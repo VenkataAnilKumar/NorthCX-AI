@@ -2,8 +2,8 @@ import {
   DEVICE_OFFLINE_RUN_STATUS,
   QUOTA_LIMITED_RUN_STATUS,
   TRANSIENT_FAILED_RUN_STATUS,
-} from '@lobechat/const/goal';
-import type { GoalItem, TaskItem } from '@lobechat/types';
+} from '@northcx/const/goal';
+import type { GoalItem, TaskItem } from '@northcx/types';
 
 import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/helpers/heteroErrors';
 

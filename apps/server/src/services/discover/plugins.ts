@@ -1,15 +1,15 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { COMPOSIO_APP_TYPES, DEFAULT_DISCOVER_PLUGIN_ITEM, GITHUB } from '@lobechat/const';
+import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+import { builtinTools } from '@northcx/builtin-tools';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { COMPOSIO_APP_TYPES, DEFAULT_DISCOVER_PLUGIN_ITEM, GITHUB } from '@northcx/const';
 import {
   type DiscoverPluginDetail,
   type DiscoverPluginItem,
   type IdentifiersResponse,
   type PluginListResponse,
   type PluginQueryParams,
-} from '@lobechat/types';
-import { PluginSorts } from '@lobechat/types';
-import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+} from '@northcx/types';
+import { PluginSorts } from '@northcx/types';
 import dayjs from 'dayjs';
 import { cloneDeep, countBy, isString, merge } from 'es-toolkit/compat';
 

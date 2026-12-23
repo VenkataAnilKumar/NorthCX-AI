@@ -1,11 +1,6 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { DataExportTaskMetadata, DataExportView } from '@lobechat/types';
-import {
-  AsyncTaskError,
-  AsyncTaskErrorType,
-  AsyncTaskStatus,
-  AsyncTaskType,
-} from '@lobechat/types';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { DataExportTaskMetadata, DataExportView } from '@northcx/types';
+import { AsyncTaskError, AsyncTaskErrorType, AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import dayjs from 'dayjs';
 
 import { notifyDataExportResult } from '@/business/server/data-export/notifyDataExportResult';

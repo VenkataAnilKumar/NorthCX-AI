@@ -1,5 +1,5 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { isRecord } from '@lobechat/utils/object';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { isRecord } from '@northcx/utils/object';
 
 import type { AgentStreamPipelineOptions } from '../../spawn/agentStreamPipeline';
 import { AgentStreamPipeline } from '../../spawn/agentStreamPipeline';

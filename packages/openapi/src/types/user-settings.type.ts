@@ -1,4 +1,4 @@
-import { UserPreferenceSchema } from '@lobechat/types';
+import { UserPreferenceSchema } from '@northcx/types';
 import { z } from 'zod';
 
 /** Settings sections the public API reads and writes. */

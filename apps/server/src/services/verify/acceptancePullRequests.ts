@@ -3,7 +3,7 @@ import type {
   ScmChangeRequestState,
   ScmCiStatus,
   ScmReviewDecision,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 
 import type { ScmChangeRequestItem } from '@/database/schemas';

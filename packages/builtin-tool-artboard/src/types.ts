@@ -1,4 +1,4 @@
-import type { ArtboardCommentThreadView, ArtboardContent, ArtboardPhase } from '@lobechat/types';
+import type { ArtboardCommentThreadView, ArtboardContent, ArtboardPhase } from '@northcx/types';
 
 export const ArtboardIdentifier = 'builtin-artboard';
 

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { parseEnvironmentConnectionId } from '@lobechat/types';
+import { parseEnvironmentConnectionId } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,4 +1,4 @@
-import type { CanvasAddonName, CanvasRuntimeBundle } from '@lobechat/canvas/runtime';
+import type { CanvasAddonName, CanvasRuntimeBundle } from '@northcx/canvas/runtime';
 
 import type { CanvasRuntimeEntry, CanvasRuntimeSource } from './CanvasRuntimeSource';
 

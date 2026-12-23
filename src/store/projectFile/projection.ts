@@ -1,4 +1,4 @@
-import type { GitWorkingTreeFiles, ProjectFileIndexResult } from '@lobechat/electron-client-ipc';
+import type { GitWorkingTreeFiles, ProjectFileIndexResult } from '@northcx/electron-client-ipc';
 
 import { AppIndexedDBStorage, AppLocalStorage, cacheScope, defineReplica } from '@/libs/replica';
 import { localFileKeys } from '@/libs/swr/keys';

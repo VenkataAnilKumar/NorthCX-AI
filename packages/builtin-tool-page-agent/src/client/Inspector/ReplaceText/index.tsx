@@ -1,8 +1,8 @@
 'use client';
 
-import type { ReplaceTextArgs } from '@lobechat/editor-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { createStaticStyles, cx, Icon, Text } from '@lobehub/ui';
+import type { ReplaceTextArgs } from '@northcx/editor-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { ArrowRight } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import { LayersEnum } from '@lobechat/types';
+import { LayersEnum } from '@northcx/types';
 
 /**
  * Memory layers that have a detail surface (memory page right panel + chat Portal view). The

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FAVORITE_LIMIT } from '@lobechat/types';
+import { FAVORITE_LIMIT } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';

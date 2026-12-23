@@ -4,12 +4,12 @@ import type {
   CodexReasoningEffort,
   CodexServerDefaultCustomModel,
   ServerDefaultHeterogeneousModelDescriptor,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   formatServerDefaultHeterogeneousModel,
   getCodexReasoningEffortLevels,
   isCodexServerDefaultCustomModel,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   HarnessLaunchArgsParams,

@@ -1,5 +1,5 @@
-import { CanvasApiName } from '@lobechat/builtin-tool-canvas';
-import type { BuiltinServerRuntimeOutput, WorkRegistrationIntent } from '@lobechat/types';
+import { CanvasApiName } from '@northcx/builtin-tool-canvas';
+import type { BuiltinServerRuntimeOutput, WorkRegistrationIntent } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

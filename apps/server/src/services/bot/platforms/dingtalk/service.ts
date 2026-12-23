@@ -33,8 +33,8 @@ import type {
   SendMessageState,
   UnpinMessageParams,
   UnpinMessageState,
-} from '@lobechat/builtin-tool-message/executionRuntime';
-import type { DingTalkApiClient } from '@lobechat/chat-adapter-dingtalk';
+} from '@northcx/builtin-tool-message/executionRuntime';
+import type { DingTalkApiClient } from '@northcx/chat-adapter-dingtalk';
 
 import type { MessageRuntimeService } from '@/server/services/toolExecution/serverRuntimes/message/adapters/types';
 import { PlatformUnsupportedError } from '@/server/services/toolExecution/serverRuntimes/message/PlatformUnsupportedError';

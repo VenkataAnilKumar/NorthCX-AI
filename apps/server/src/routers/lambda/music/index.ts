@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 
-import { resolveBusinessModelMapping } from '@lobechat/business-model-runtime';
-import { type MusicGenerationTaskMetadata } from '@lobechat/types';
+import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
+import { type MusicGenerationTaskMetadata } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, eq } from 'drizzle-orm';

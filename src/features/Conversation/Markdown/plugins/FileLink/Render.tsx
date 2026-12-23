@@ -1,9 +1,9 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
 import { A, copyToClipboard, Icon, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
 import * as stylex from '@stylexjs/stylex';
 import { CopyIcon, ExternalLinkIcon } from 'lucide-react';
 import type { MouseEvent } from 'react';

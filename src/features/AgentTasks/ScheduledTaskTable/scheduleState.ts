@@ -2,10 +2,10 @@ import {
   DEVICE_OFFLINE_RUN_STATUS,
   QUOTA_LIMITED_RUN_STATUS,
   TRANSIENT_FAILED_RUN_STATUS,
-} from '@lobechat/const/goal';
-import type { TaskAutomationPauseCause, TaskContext, TaskRecentRun } from '@lobechat/types';
-import { TASK_AUTOMATION_FAILURE_FUSE, TASK_RUN_SKIPPED_STATUS } from '@lobechat/types';
-import { DEFAULT_SCHEDULE_GRACE_MINUTES, validateCronPattern } from '@lobechat/utils/cronEval';
+} from '@northcx/const/goal';
+import type { TaskAutomationPauseCause, TaskContext, TaskRecentRun } from '@northcx/types';
+import { TASK_AUTOMATION_FAILURE_FUSE, TASK_RUN_SKIPPED_STATUS } from '@northcx/types';
+import { DEFAULT_SCHEDULE_GRACE_MINUTES, validateCronPattern } from '@northcx/utils/cronEval';
 
 /**
  * What a recurring task is doing, in the terms its owner acts on. The task's

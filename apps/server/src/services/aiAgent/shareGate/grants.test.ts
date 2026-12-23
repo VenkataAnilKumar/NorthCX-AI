@@ -1,9 +1,9 @@
-import { ActivatorApiName, LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { AuvIdentifier } from '@lobechat/builtin-tool-auv';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
-import { WorkIdentifier } from '@lobechat/builtin-tool-work';
+import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { AuvIdentifier } from '@northcx/builtin-tool-auv';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { WorkIdentifier } from '@northcx/builtin-tool-work';
 import { describe, expect, it } from 'vitest';
 
 import {

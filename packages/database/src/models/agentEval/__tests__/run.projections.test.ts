@@ -1,4 +1,4 @@
-import type { EvalConnectorSnapshots, EvalRunConfig } from '@lobechat/types';
+import type { EvalConnectorSnapshots, EvalRunConfig } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

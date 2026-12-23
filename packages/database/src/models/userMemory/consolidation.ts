@@ -1,4 +1,4 @@
-import type { UserMemoryDossierStatus } from '@lobechat/types';
+import type { UserMemoryDossierStatus } from '@northcx/types';
 import { and, asc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import {

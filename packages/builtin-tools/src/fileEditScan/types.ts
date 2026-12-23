@@ -8,7 +8,7 @@
  * - client: one tool payload held in the chat store (same fields).
  *
  * The scanner reads `state` / `arguments` structurally (duck-typed) and never
- * imports `@lobechat/tool-runtime` or `@lobechat/heterogeneous-agents`, so this
+ * imports `@northcx/tool-runtime` or `@northcx/heterogeneous-agents`, so this
  * module stays dependency-light and safe for both bundles.
  */
 

@@ -6,7 +6,7 @@ import { AgentRuntimeErrorType } from '../../types/error';
 import { createOpenAICompatibleRuntime } from './index';
 
 // Price from the real OpenRouter cards so the test also covers the decision card's pricing.
-vi.mock('@lobechat/business-model-bank/model-config', async () => {
+vi.mock('@northcx/business-model-bank/model-config', async () => {
   const { default: openrouterModels } = await import('model-bank/openrouter');
   return {
     loadModels: async () =>

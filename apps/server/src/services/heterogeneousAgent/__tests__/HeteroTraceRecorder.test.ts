@@ -1,10 +1,10 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import type {
   ExecutionSnapshot,
   ISnapshotStore,
   PartialSaveOptions,
   PartialSaveResult,
-} from '@lobechat/agent-tracing';
+} from '@northcx/agent-tracing';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HeteroTraceRecorder } from '../HeteroTraceRecorder';

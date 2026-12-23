@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
 import { Avatar } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { isDesktop } from '@northcx/const';
 import {
   AppWindowIcon,
   BellIcon,

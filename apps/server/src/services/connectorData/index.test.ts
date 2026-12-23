@@ -23,33 +23,33 @@ const mocks = vi.hoisted(() => ({
   queryComposioReferences: vi.fn(),
 }));
 
-vi.mock('@lobechat/connector-data/github', () => ({
+vi.mock('@northcx/connector-data/github', () => ({
   createGitHubMarketConnectorClient: mocks.createGitHubMarketClient,
 }));
 
-vi.mock('@lobechat/connector-data/gmail', () => ({
+vi.mock('@northcx/connector-data/gmail', () => ({
   createGmailConnectorClient: mocks.createGmailClient,
   hasGmailReadPermission: (scopes: readonly string[]) =>
     scopes.some((scope) => scope.endsWith('gmail.readonly')),
 }));
 
-vi.mock('@lobechat/connector-data/jira', () => ({
+vi.mock('@northcx/connector-data/jira', () => ({
   createJiraConnectorClient: mocks.createJiraClient,
 }));
 
-vi.mock('@lobechat/connector-data/confluence', () => ({
+vi.mock('@northcx/connector-data/confluence', () => ({
   createConfluenceConnectorClient: mocks.createConfluenceClient,
 }));
 
-vi.mock('@lobechat/connector-data/linear', () => ({
+vi.mock('@northcx/connector-data/linear', () => ({
   createLinearMarketConnectorClient: mocks.createLinearMarketClient,
 }));
 
-vi.mock('@lobechat/connector-data/notion', () => ({
+vi.mock('@northcx/connector-data/notion', () => ({
   createNotionConnectorClient: mocks.createNotionClient,
 }));
 
-vi.mock('@lobechat/connector-data/twitter', () => ({
+vi.mock('@northcx/connector-data/twitter', () => ({
   createTwitterMarketConnectorClient: mocks.createTwitterClient,
 }));
 

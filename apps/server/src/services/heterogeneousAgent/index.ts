@@ -1,20 +1,20 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { type ISnapshotStore, parseOperationId } from '@lobechat/agent-tracing';
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { type ISnapshotStore, parseOperationId } from '@northcx/agent-tracing';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   type LocalHeterogeneousAgentType,
   type LocalRuntimeHeterogeneousAgentType,
-} from '@lobechat/heterogeneous-agents';
-import { normalizeHeterogeneousMessageError } from '@lobechat/heterogeneous-agents/errors';
+} from '@northcx/heterogeneous-agents';
+import { normalizeHeterogeneousMessageError } from '@northcx/heterogeneous-agents/errors';
 import {
   classifyHeteroProcessFailure,
   isHeteroStatusGuideErrorData,
-} from '@lobechat/heterogeneous-agents/processFailure';
+} from '@northcx/heterogeneous-agents/processFailure';
 import {
   HETERO_TEXT_SPLICE_CAPABILITY,
   type HeteroResyncChannel,
-} from '@lobechat/heterogeneous-agents/textSnapshot';
-import { type ChatMessageError, ThreadStatus, ThreadType } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/textSnapshot';
+import { type ChatMessageError, ThreadStatus, ThreadType } from '@northcx/types';
 import debug from 'debug';
 
 import {

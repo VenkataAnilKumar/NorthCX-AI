@@ -1,5 +1,5 @@
-import type { DeviceExecutionTarget, HeterogeneousProviderConfig } from '@lobechat/types';
-import { getHeteroSelectorCapability } from '@lobechat/types';
+import type { DeviceExecutionTarget, HeterogeneousProviderConfig } from '@northcx/types';
+import { getHeteroSelectorCapability } from '@northcx/types';
 
 interface ShouldShowHeteroModelSelectorParams {
   boundDeviceId?: string;

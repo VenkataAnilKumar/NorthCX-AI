@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/env",
+  "name": "@northcx/env",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -10,8 +10,8 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/types": "workspace:*",
+    "@northcx/const": "workspace:*",
+    "@northcx/types": "workspace:*",
     "@t3-oss/env-core": "^0.13.11",
     "zod": "^4.4.3"
   }

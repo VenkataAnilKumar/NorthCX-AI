@@ -1,4 +1,4 @@
-import type { MessageMapScope } from '@lobechat/types';
+import type { MessageMapScope } from '@northcx/types';
 
 export type AgentInterventionReviewStatus =
   | 'approved'

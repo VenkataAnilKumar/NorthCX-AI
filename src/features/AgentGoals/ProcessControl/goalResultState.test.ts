@@ -1,5 +1,5 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_REPORT_TASK_TITLE } from '@lobechat/const/goal';
-import type { GoalReportState } from '@lobechat/types';
+import { GOAL_ACCEPTANCE_TASK_TITLE, GOAL_REPORT_TASK_TITLE } from '@northcx/const/goal';
+import type { GoalReportState } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { GoalGraphView, GoalNodeView } from './goalGraphViewModel';

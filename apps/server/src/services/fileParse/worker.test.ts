@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { UnsupportedFileTypeError } from '@lobechat/file-loaders';
+import { UnsupportedFileTypeError } from '@northcx/file-loaders';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { buildFileParseWorker } from '../../../../../scripts/buildFileParseWorker.mjs';

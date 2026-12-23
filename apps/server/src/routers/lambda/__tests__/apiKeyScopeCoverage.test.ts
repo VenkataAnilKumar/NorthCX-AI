@@ -1,4 +1,4 @@
-import { TRPC_NAMESPACE_API_KEY_RULES } from '@lobechat/const';
+import { TRPC_NAMESPACE_API_KEY_RULES } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { lambdaRouter } from '@/server/routers/lambda';

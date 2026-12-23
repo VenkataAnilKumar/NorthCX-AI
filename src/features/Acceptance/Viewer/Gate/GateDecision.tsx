@@ -1,8 +1,8 @@
 'use client';
 
-import type { GoalReleaseGateDossier } from '@lobechat/types';
 import { Button, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GoalReleaseGateDossier } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

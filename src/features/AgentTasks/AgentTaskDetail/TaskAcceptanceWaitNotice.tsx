@@ -1,8 +1,8 @@
 'use client';
 
-import type { TaskDetailActivity } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskDetailActivity } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight, Stamp } from 'lucide-react';
 import { memo } from 'react';

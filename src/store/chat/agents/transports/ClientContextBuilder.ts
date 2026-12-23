@@ -3,15 +3,15 @@ import type {
   ContextBuilder,
   ContextBuildInput,
   ContextBuildOutput,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   ToolResolver,
   type ToolsEngine,
   tryCountRequestPayloadTokens,
-} from '@lobechat/context-engine';
-import type { MessageMetadata } from '@lobechat/types';
-import { TraceNameMap } from '@lobechat/types';
-import { dedupeBy } from '@lobechat/utils';
+} from '@northcx/context-engine';
+import type { MessageMetadata } from '@northcx/types';
+import { TraceNameMap } from '@northcx/types';
+import { dedupeBy } from '@northcx/utils';
 
 import { chatService } from '@/services/chat';
 import type { ResolvedAgentConfig } from '@/services/chat/mecha';

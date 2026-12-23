@@ -2,9 +2,9 @@ import {
   CODEX_PROPOSED_PLAN_API_NAME,
   type CollaborationModeReportData,
   collaborationModeReportPatch,
-} from '@lobechat/heterogeneous-agents/codexPlanMode';
-import type { ChatTopicMetadata, CodexCollaborationMode } from '@lobechat/types';
-import { codexCollaborationModeOf } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/codexPlanMode';
+import type { ChatTopicMetadata, CodexCollaborationMode } from '@northcx/types';
+import { codexCollaborationModeOf } from '@northcx/types';
 
 import { topicSelectors } from '@/store/chat/selectors';
 import type { ChatStore } from '@/store/chat/store';

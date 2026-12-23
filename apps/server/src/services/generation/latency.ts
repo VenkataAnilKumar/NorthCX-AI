@@ -1,4 +1,4 @@
-import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
+import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { and, eq, gte, isNotNull, or, sql } from 'drizzle-orm';
 
 import { asyncTasks, generationBatches, generations } from '@/database/schemas';

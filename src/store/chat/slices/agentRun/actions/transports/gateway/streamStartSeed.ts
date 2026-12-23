@@ -1,5 +1,5 @@
-import type { StreamStartData, StreamStartParentMessage } from '@lobechat/agent-gateway-client';
-import type { ConversationContext } from '@lobechat/types';
+import type { StreamStartData, StreamStartParentMessage } from '@northcx/agent-gateway-client';
+import type { ConversationContext } from '@northcx/types';
 
 import { dbMessageSelectors } from '@/store/chat/slices/message/selectors';
 import type { OperationMetadata } from '@/store/chat/slices/operation/types';

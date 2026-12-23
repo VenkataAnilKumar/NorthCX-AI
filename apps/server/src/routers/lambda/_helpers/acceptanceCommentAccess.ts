@@ -1,4 +1,4 @@
-import { isWorkspaceReadableVisibility } from '@lobechat/const/verify';
+import { isWorkspaceReadableVisibility } from '@northcx/const/verify';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 

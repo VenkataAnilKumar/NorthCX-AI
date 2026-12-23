@@ -8,7 +8,7 @@ import type {
   AgentAccountOutboundMessage,
   AgentAccountRef,
   AgentAccountSettings,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   AgentAccountGateKeeper,

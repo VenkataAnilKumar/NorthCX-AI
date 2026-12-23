@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { DocumentWriteSource } from '@lobechat/types';
+import type { DocumentWriteSource } from '@northcx/types';
 import debug from 'debug';
 import * as Y from 'yjs';
 

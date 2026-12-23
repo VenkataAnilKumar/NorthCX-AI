@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceCommentThread } from '@lobechat/types';
 import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceCommentThread } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BadgeCheck, Info, MessagesSquare, RefreshCw, Undo2 } from 'lucide-react';
 import { nanoid } from 'nanoid';

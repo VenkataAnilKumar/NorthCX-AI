@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ImporterEntryData } from '@lobechat/types';
+import type { ImporterEntryData } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 

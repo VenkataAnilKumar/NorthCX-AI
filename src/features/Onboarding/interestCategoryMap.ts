@@ -1,4 +1,4 @@
-import type { InterestAreaKey } from '@lobechat/const';
+import type { InterestAreaKey } from '@northcx/const';
 
 import { MarketplaceCategory } from '@/types/agentTemplate';
 

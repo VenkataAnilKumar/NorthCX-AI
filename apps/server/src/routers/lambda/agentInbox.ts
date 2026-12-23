@@ -1,4 +1,4 @@
-import { resolveAgentInboxAgentId } from '@lobechat/const';
+import { resolveAgentInboxAgentId } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

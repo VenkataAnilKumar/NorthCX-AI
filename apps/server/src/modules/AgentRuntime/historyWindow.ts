@@ -1,4 +1,4 @@
-import type { QueryMessageParams } from '@lobechat/types';
+import type { QueryMessageParams } from '@northcx/types';
 
 /**
  * Mainline rows the agent runtime reads into model context, for every read that

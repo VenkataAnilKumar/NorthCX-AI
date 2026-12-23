@@ -1,4 +1,4 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 import { act, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -68,7 +68,7 @@ const assistantPlaceholder = (): UIChatMessage => ({
   updatedAt: 2001,
 });
 
-vi.mock('@lobechat/conversation-flow', () => ({
+vi.mock('@northcx/conversation-flow', () => ({
   parse: (messages: UIChatMessage[]) => ({
     flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt),
     messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),

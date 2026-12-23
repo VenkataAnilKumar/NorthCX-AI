@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { ABANDONED_OPERATION_ERROR_PREFIX } from '@lobechat/const/goal';
-import { ChatErrorType } from '@lobechat/types';
+import { ABANDONED_OPERATION_ERROR_PREFIX } from '@northcx/const/goal';
+import { ChatErrorType } from '@northcx/types';
 
 import type { emitAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import { toAgentSignalTraceEvents } from '@/server/services/agentSignal/observability/traceEvents';

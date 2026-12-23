@@ -1,4 +1,4 @@
-import type { ViewerInput } from '@lobechat/electron-client-ipc/streaming';
+import type { ViewerInput } from '@northcx/electron-client-ipc/streaming';
 
 const PROBE_SAMPLES = 20;
 const PROBE_INTERVAL_MS = 1500;

@@ -9,7 +9,7 @@ import type { ChatCompletionTool, OpenAIChatMessage } from '../../types';
 
 // A plain function, not `vi.fn()`: `vi.restoreAllMocks()` in `afterEach` resets a
 // `vi.fn()` implementation, so every test after the first saw `undefined` models.
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: async () => [],
 }));
 

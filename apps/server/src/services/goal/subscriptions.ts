@@ -1,5 +1,5 @@
-import type { GoalSubscriptionCursor } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { GoalSubscriptionCursor } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import pMap from 'p-map';

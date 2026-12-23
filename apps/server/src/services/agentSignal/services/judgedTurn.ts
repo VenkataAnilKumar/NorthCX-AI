@@ -1,5 +1,5 @@
-import { AGENT_SIGNAL_FEEDBACK_SATISFACTION_PROMPT_VERSION } from '@lobechat/prompts';
-import type { OperationFeedbackEvidence, OperationFeedbackFault } from '@lobechat/types';
+import { AGENT_SIGNAL_FEEDBACK_SATISFACTION_PROMPT_VERSION } from '@northcx/prompts';
+import type { OperationFeedbackEvidence, OperationFeedbackFault } from '@northcx/types';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import {

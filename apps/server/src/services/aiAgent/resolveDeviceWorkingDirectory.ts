@@ -1,7 +1,7 @@
 import path from 'node:path';
 
-import type { WorkingDirConfig, WorkingDirConfigValue } from '@lobechat/types';
-import { getWorkingDirEffectivePath, isCheckoutOfSource } from '@lobechat/types';
+import type { WorkingDirConfig, WorkingDirConfigValue } from '@northcx/types';
+import { getWorkingDirEffectivePath, isCheckoutOfSource } from '@northcx/types';
 
 const toWorkingDirConfig = (
   value: WorkingDirConfigValue | null | undefined,

@@ -1,13 +1,13 @@
 import {
   type PermissionModeReportData,
   permissionModeReportPatch,
-} from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
+} from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
 import type {
   ChatTopicMetadata,
   HeteroPermissionMode,
   HeteroPermissionModeFallback,
-} from '@lobechat/types';
-import { DEFAULT_HETERO_PERMISSION_MODE, isHeteroPermissionMode } from '@lobechat/types';
+} from '@northcx/types';
+import { DEFAULT_HETERO_PERMISSION_MODE, isHeteroPermissionMode } from '@northcx/types';
 
 import { topicSelectors } from '@/store/chat/selectors';
 import type { ChatStore } from '@/store/chat/store';

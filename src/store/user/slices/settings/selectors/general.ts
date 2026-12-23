@@ -2,7 +2,7 @@ import {
   DEFAULT_FOLLOW_UP_BEHAVIOR,
   type FollowUpBehavior,
   type InterfaceDensity,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { DEFAULT_LANG } from '@/const/locale';
 import { type Locales, normalizeLocale } from '@/locales/resources';

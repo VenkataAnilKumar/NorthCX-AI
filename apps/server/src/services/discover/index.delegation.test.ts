@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
-import { AssistantCategory, AssistantSorts, McpCategory, McpSorts } from '@lobechat/types';
 import { MarketAPIError } from '@lobehub/market-sdk';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
+import { AssistantCategory, AssistantSorts, McpCategory, McpSorts } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DiscoverService } from './index';
@@ -62,7 +62,7 @@ vi.mock('@/server/modules/PluginStore', () => ({
   },
 }));
 vi.mock('@/locales/resources', () => ({ normalizeLocale: (locale?: string) => locale || 'en' }));
-vi.mock('@lobechat/builtin-tools', () => ({ builtinTools: [] }));
+vi.mock('@northcx/builtin-tools', () => ({ builtinTools: [] }));
 vi.mock('@/business/client/model-bank/loadModels', () => ({
   loadModels: vi.fn().mockResolvedValue([
     { displayName: 'GPT-4', id: 'gpt-4', providerId: 'openai' },

@@ -1,7 +1,8 @@
-import { isDesktop } from '@lobechat/const';
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
-import { readHeterogeneousErrorContext } from '@lobechat/heterogeneous-agents/errors';
-import { getErrorCodeSpec } from '@lobechat/model-runtime/errors';
+import { type AlertProps, Block, Highlighter, Skeleton, toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
+import { readHeterogeneousErrorContext } from '@northcx/heterogeneous-agents/errors';
+import { getErrorCodeSpec } from '@northcx/model-runtime/errors';
 import {
   AgentRuntimeErrorType,
   ChatErrorType,
@@ -9,9 +10,8 @@ import {
   type ErrorType,
   type ILobeAgentRuntimeErrorType,
   type IToolErrorType,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
-import { type AlertProps, Block, Highlighter, Skeleton, toast } from '@lobehub/ui';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

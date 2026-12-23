@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { ExecAgentResult, GenericWebhookConfig } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { ExecAgentResult, GenericWebhookConfig } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

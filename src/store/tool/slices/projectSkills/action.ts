@@ -1,4 +1,4 @@
-import type { ListProjectSkillsResult } from '@lobechat/electron-client-ipc';
+import type { ListProjectSkillsResult } from '@northcx/electron-client-ipc';
 import { useEffect } from 'react';
 
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';

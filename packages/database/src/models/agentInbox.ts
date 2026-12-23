@@ -1,4 +1,4 @@
-import type { AgentInboxSourceType, AgentMailAddress, AgentMailAttachment } from '@lobechat/types';
+import type { AgentInboxSourceType, AgentMailAddress, AgentMailAttachment } from '@northcx/types';
 import {
   and,
   asc,

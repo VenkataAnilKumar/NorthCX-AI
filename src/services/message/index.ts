@@ -1,5 +1,6 @@
-import { normalizeHeterogeneousMessageError } from '@lobechat/heterogeneous-agents/errors';
-import { normalizeChatMessageError } from '@lobechat/model-runtime/errors';
+import { type HeatmapsProps } from '@lobehub/charts';
+import { normalizeHeterogeneousMessageError } from '@northcx/heterogeneous-agents/errors';
+import { normalizeChatMessageError } from '@northcx/model-runtime/errors';
 import {
   type ChatMessageError,
   type ChatMessagePluginError,
@@ -16,8 +17,7 @@ import {
   type UpdateMessageParams,
   type UpdateMessageRAGParams,
   type UpdateMessageResult,
-} from '@lobechat/types';
-import { type HeatmapsProps } from '@lobehub/charts';
+} from '@northcx/types';
 import pMap from 'p-map';
 
 import { lambdaClient } from '@/libs/trpc/client';

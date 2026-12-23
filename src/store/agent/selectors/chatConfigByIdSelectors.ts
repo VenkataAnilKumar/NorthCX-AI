@@ -2,12 +2,12 @@ import {
   DEFAULT_AGENT_CHAT_CONFIG,
   DEFAULT_AGENT_SEARCH_FC_MODEL,
   isDesktop,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   type DeviceExecutionTarget,
   type LobeAgentChatConfig,
   type RuntimeEnvMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   executionTargetToRuntimeMode,

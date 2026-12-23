@@ -1,4 +1,3 @@
-import { type SidebarGroup } from '@lobechat/types';
 import {
   AccordionHeader,
   AccordionItem,
@@ -12,6 +11,7 @@ import {
   Spin,
   Text,
 } from '@lobehub/ui';
+import { type SidebarGroup } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { HashIcon } from 'lucide-react';
 import React, { memo, useMemo, useState } from 'react';

@@ -1,4 +1,4 @@
-import type { OperationEditedFile } from '@lobechat/builtin-tools/operationArtifacts';
+import type { OperationEditedFile } from '@northcx/builtin-tools/operationArtifacts';
 import { useCallback } from 'react';
 
 import { isDesktop } from '@/const/version';

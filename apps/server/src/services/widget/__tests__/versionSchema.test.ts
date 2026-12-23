@@ -1,4 +1,4 @@
-import { WIDGET_HTML_MAX_LENGTH } from '@lobechat/types';
+import { WIDGET_HTML_MAX_LENGTH } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { widgetManifestSchema, widgetViewSchema } from '../versionSchema';

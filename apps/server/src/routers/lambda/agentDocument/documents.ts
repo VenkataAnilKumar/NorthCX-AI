@@ -1,4 +1,4 @@
-import { DOCUMENT_TEMPLATES } from '@lobechat/agent-templates';
+import { DOCUMENT_TEMPLATES } from '@northcx/agent-templates';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

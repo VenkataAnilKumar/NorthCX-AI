@@ -2,14 +2,14 @@
  * TRPC adapters for the Message tool executor.
  *
  * Implements the `BotProviderQuery` and `MessageRuntimeService` interfaces
- * from `@lobechat/builtin-tool-message/executionRuntime` by routing every
+ * from `@northcx/builtin-tool-message/executionRuntime` by routing every
  * call through `lambdaClient.*`. This lets the frontend reuse the runtime's
  * orchestration + formatting logic instead of duplicating it.
  */
 import type {
   BotProviderQuery,
   MessageRuntimeService,
-} from '@lobechat/builtin-tool-message/executionRuntime';
+} from '@northcx/builtin-tool-message/executionRuntime';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

@@ -1,12 +1,12 @@
-import type { UIChatMessage } from '@lobechat/types';
-import { imageUrlToBase64 } from '@lobechat/utils/imageToBase64';
+import type { UIChatMessage } from '@northcx/types';
+import { imageUrlToBase64 } from '@northcx/utils/imageToBase64';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createMediaFileRef } from '../const/mediaRef';
 import type { PipelineContext } from '../types';
 import { MessageContentProcessor } from './MessageContent';
 
-vi.mock('@lobechat/utils/imageToBase64', async (importOriginal) => ({
+vi.mock('@northcx/utils/imageToBase64', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   imageUrlToBase64: vi.fn(),
 }));

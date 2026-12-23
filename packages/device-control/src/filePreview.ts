@@ -4,13 +4,13 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { buffer as readBuffer } from 'node:stream/consumers';
 
-import { WORKSPACE_HTML_ARTIFACT_MAX_FILE_BYTES } from '@lobechat/html-artifact/limits';
+import { WORKSPACE_HTML_ARTIFACT_MAX_FILE_BYTES } from '@northcx/html-artifact/limits';
 import {
   DEVICE_FILE_BYTES_LIMIT,
   type DeviceFileExportBytes,
   type DeviceFileExportParams,
-} from '@lobechat/types';
-import { getMimeType, resolveMimeType } from '@lobechat/utils/mimeType';
+} from '@northcx/types';
+import { getMimeType, resolveMimeType } from '@northcx/utils/mimeType';
 
 import type {
   CopyAssetForPublishParams,

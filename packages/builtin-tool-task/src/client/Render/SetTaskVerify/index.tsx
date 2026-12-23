@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Icon, Markdown } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Check, ShieldCheck, X } from 'lucide-react';
 import { memo } from 'react';

@@ -1,5 +1,5 @@
-import { isDesktop, randomAgentName } from '@lobechat/const';
 import { stringifyAgentAvatar } from '@lobehub/ui';
+import { isDesktop, randomAgentName } from '@northcx/const';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -2,8 +2,8 @@ import type {
   VerifyInteractionCost,
   VerifyInteractionCostOperators,
   VerifyInteractionCostPhase,
-} from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 
 /**
  * Reading and pricing helpers for a round's user-equivalent interaction cost.

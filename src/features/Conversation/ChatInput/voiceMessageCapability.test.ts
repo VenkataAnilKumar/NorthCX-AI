@@ -1,4 +1,4 @@
-import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@lobechat/const';
+import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@northcx/const';
 import { act, renderHook } from '@testing-library/react';
 import { ModelProvider } from 'model-bank/modelProvider';
 import { createElement, type PropsWithChildren } from 'react';

@@ -1,6 +1,6 @@
 // Plays the stream's sound: Opus packets decoded with WebCodecs, scheduled back to back about 40 ms
 // ahead on a Web Audio clock. Video is never delayed to match; the two may drift tens of ms apart.
-import { AudioPlayout } from '@lobechat/electron-client-ipc/streaming';
+import { AudioPlayout } from '@northcx/electron-client-ipc/streaming';
 
 const SAMPLE_RATE = 48_000;
 const CHANNELS = 2;

@@ -1,7 +1,7 @@
-import { chainLangDetect, chainTranslate } from '@lobechat/prompts';
-import { type ChatTranslate, type TracePayload } from '@lobechat/types';
-import { RequestTrigger, TraceNameMap } from '@lobechat/types';
-import { merge } from '@lobechat/utils';
+import { chainLangDetect, chainTranslate } from '@northcx/prompts';
+import { type ChatTranslate, type TracePayload } from '@northcx/types';
+import { RequestTrigger, TraceNameMap } from '@northcx/types';
+import { merge } from '@northcx/utils';
 
 import { supportLocales } from '@/locales/resources';
 import { chatService } from '@/services/chat';

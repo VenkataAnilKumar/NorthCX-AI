@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { isDraftVerifyRun } from '@lobechat/const/verify';
+import { isDraftVerifyRun } from '@northcx/const/verify';
 import type {
   AcceptanceFlowDefinition,
   AcceptanceFlowReview,
@@ -9,9 +9,9 @@ import type {
   VerifyCheckDefinition,
   VerifyCheckItem,
   VerifyFlowSnapshot,
-} from '@lobechat/types';
-import { verifyCheckDefinitionSchema } from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { verifyCheckDefinitionSchema } from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 
 import {

@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-import type { ChatToolPayload } from '@lobechat/types';
-import { isDeviceOnlyMcpEndpoint } from '@lobechat/utils/mcpEndpoint';
-import { toRecord } from '@lobechat/utils/object';
+import type { ChatToolPayload } from '@northcx/types';
+import { isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
+import { toRecord } from '@northcx/utils/object';
 
 import { appEnv } from '@/envs/app';
 import { getMcpToolTimeoutMs } from '@/libs/mcp/timeout';

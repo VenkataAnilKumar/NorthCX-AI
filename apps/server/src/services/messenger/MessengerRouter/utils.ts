@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 import type { SlashCommandEvent } from 'chat';
 
 import type { MessengerPlatform } from '@/config/messenger';

@@ -1,4 +1,4 @@
-import type { WidgetLevelFilter } from '@lobechat/types';
+import type { WidgetLevelFilter } from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 import type {

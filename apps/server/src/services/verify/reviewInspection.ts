@@ -1,4 +1,4 @@
-import { verifyTextEvidenceTypes } from '@lobechat/const/verify';
+import { verifyTextEvidenceTypes } from '@northcx/const/verify';
 
 /**
  * What the review predictor could NOT look at.

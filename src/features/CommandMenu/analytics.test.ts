@@ -7,7 +7,7 @@ import { trackProductUsageEvent } from '@/libs/analytics/productUsageEvent';
 import type { CommandMenuAnalyticsInput } from './analytics';
 import { GLOBAL_SEARCH_EVENTS, useCommandMenuAnalytics } from './analytics';
 
-vi.mock('@lobechat/utils', () => ({ uuid: () => 'search-session-1' }));
+vi.mock('@northcx/utils', () => ({ uuid: () => 'search-session-1' }));
 vi.mock('@/const/version', () => ({ isDesktop: false }));
 vi.mock('@/libs/analytics/productUsageEvent', () => ({
   trackProductUsageEvent: vi.fn(),

@@ -1,9 +1,9 @@
-import type { AgentRuntimeContext } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext } from '@northcx/agent-runtime';
 import type {
   ConversationContext,
   InitialPageEditorContext,
   RuntimeActiveTopicDocumentContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { agentDocumentService } from '@/services/agentDocument';
 

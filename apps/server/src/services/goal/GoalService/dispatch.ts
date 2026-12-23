@@ -1,7 +1,7 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
-import type { GoalGraphNode, GoalGraphSnapshot, GoalTickResult, TaskItem } from '@lobechat/types';
-import { provenanceParentId } from '@lobechat/utils/goalGraph';
-import { getGoalOriginalInput } from '@lobechat/utils/goalOriginalInput';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
+import type { GoalGraphNode, GoalGraphSnapshot, GoalTickResult, TaskItem } from '@northcx/types';
+import { provenanceParentId } from '@northcx/utils/goalGraph';
+import { getGoalOriginalInput } from '@northcx/utils/goalOriginalInput';
 import { sql } from 'drizzle-orm';
 
 import { GoalModel } from '@/database/models/goal';

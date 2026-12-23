@@ -1,7 +1,7 @@
 import {
   GroupAgentBuilderIdentifier,
   GroupAgentBuilderManifest,
-} from '@lobechat/builtin-tool-group-agent-builder';
+} from '@northcx/builtin-tool-group-agent-builder';
 import { describe, expect, it } from 'vitest';
 
 import { getAgentRuntimeConfig } from '../../index';

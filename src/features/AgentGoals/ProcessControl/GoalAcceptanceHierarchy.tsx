@@ -1,7 +1,7 @@
 'use client';
 
-import type { VerifyCheckTally } from '@lobechat/types';
 import { Button, createStaticStyles, cssVar, cx, Flexbox, Icon } from '@lobehub/ui';
+import type { VerifyCheckTally } from '@northcx/types';
 import {
   BadgeCheck,
   CheckCheck,

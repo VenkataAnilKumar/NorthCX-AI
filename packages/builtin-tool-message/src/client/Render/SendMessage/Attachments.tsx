@@ -1,9 +1,9 @@
 'use client';
 
-import { ICON_DISPLAY_SIZE } from '@lobechat/const/iconSize';
-import { FileKindIcon } from '@lobechat/shared-tool-ui/components';
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_DISPLAY_SIZE } from '@northcx/const/iconSize';
+import { FileKindIcon } from '@northcx/shared-tool-ui/components';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

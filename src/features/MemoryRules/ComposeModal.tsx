@@ -1,11 +1,6 @@
 'use client';
 
 import {
-  EXPERTISE_RULE_DIRECTIONS,
-  type ExpertiseEnforcement,
-  type ExpertiseRuleDirection,
-} from '@lobechat/types';
-import {
   ActionIcon,
   Button,
   createModal,
@@ -21,6 +16,11 @@ import {
   Tooltip,
   useModalContext,
 } from '@lobehub/ui';
+import {
+  EXPERTISE_RULE_DIRECTIONS,
+  type ExpertiseEnforcement,
+  type ExpertiseRuleDirection,
+} from '@northcx/types';
 import {
   ArrowLeftIcon,
   BellIcon,

@@ -1,4 +1,4 @@
-import type { DocumentCommentAnchorItem, DocumentCommentSelectionAnchor } from '@lobechat/types';
+import type { DocumentCommentAnchorItem, DocumentCommentSelectionAnchor } from '@northcx/types';
 
 import type { AnchorMatch, FlattenedText } from './textAnchor';
 import { locateAnchor } from './textAnchor';

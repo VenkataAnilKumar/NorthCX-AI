@@ -2,7 +2,7 @@ import {
   type AgentSignalSourceVariants,
   isAgentUserMessageSource,
   type SourceAgentUserMessage,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 
 import type { AgentSignalBudgetDecision } from '../budget';
 import { describeBudgetDenial } from '../budget';

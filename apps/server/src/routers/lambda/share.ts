@@ -1,4 +1,4 @@
-import { type SharedAgentData, type SharedTopicData, type UIChatMessage } from '@lobechat/types';
+import { type SharedAgentData, type SharedTopicData, type UIChatMessage } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

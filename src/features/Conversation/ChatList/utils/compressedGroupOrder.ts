@@ -1,4 +1,4 @@
-import type { CompressionGroupMetadata, UIChatMessage } from '@lobechat/types';
+import type { CompressionGroupMetadata, UIChatMessage } from '@northcx/types';
 
 const isCompressedGroup = (message: UIChatMessage) => message.role === 'compressedGroup';
 

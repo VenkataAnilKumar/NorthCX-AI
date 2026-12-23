@@ -1,4 +1,4 @@
-import type { TaskRunTrigger } from '@lobechat/types';
+import type { TaskRunTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 const taskRun = z.object({

@@ -1,4 +1,4 @@
-import { extractLinqLinkCode } from '@lobechat/agent-address-linq';
+import { extractLinqLinkCode } from '@northcx/agent-address-linq';
 import debug from 'debug';
 
 import { getMessengerLinqConfig, type MessengerLinqConfig } from '@/config/messenger';

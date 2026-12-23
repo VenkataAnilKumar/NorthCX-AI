@@ -1,6 +1,6 @@
 'use client';
 
-import type { LobeChatPluginApi } from '@lobechat/types';
+import type { LobeChatPluginApi } from '@northcx/types';
 
 import type { ToolRenderFixture, ToolRenderFixtureVariant } from '../lifecycleMode';
 

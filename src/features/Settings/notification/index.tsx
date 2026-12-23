@@ -1,9 +1,9 @@
+import { Alert, Button, Flexbox, Segmented, Select, Slider, Switch } from '@lobehub/ui';
+import { Form, useForm } from '@lobehub/ui/form';
 import {
   COMPLETION_BUILTIN_SOUNDS,
   type CompletionSoundSettings,
-} from '@lobechat/electron-client-ipc';
-import { Alert, Button, Flexbox, Segmented, Select, Slider, Switch } from '@lobehub/ui';
-import { Form, useForm } from '@lobehub/ui/form';
+} from '@northcx/electron-client-ipc';
 import { Play } from 'lucide-react';
 import { useCallback, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';

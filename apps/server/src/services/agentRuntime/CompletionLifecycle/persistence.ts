@@ -2,8 +2,8 @@
  * Terminal persistence: the `agent_operations` completion row, the topic
  * running mark, and the topic usage rollup.
  */
-import { getLlmCallCount, isParkedStatus } from '@lobechat/agent-runtime';
-import { type AgentOperationStatus, isAgentOperationInFlight, ThreadStatus } from '@lobechat/types';
+import { getLlmCallCount, isParkedStatus } from '@northcx/agent-runtime';
+import { type AgentOperationStatus, isAgentOperationInFlight, ThreadStatus } from '@northcx/types';
 import debug from 'debug';
 
 import type { ChildUsageRollup } from '@/database/models/agentOperation';

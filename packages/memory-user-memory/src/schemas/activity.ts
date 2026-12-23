@@ -1,6 +1,6 @@
-import type { GenerateObjectSchema } from '@lobechat/model-runtime';
-import type { LayersEnum } from '@lobechat/types';
-import { ActivityTypeEnum, TypesEnum } from '@lobechat/types';
+import type { GenerateObjectSchema } from '@northcx/model-runtime';
+import type { LayersEnum } from '@northcx/types';
+import { ActivityTypeEnum, TypesEnum } from '@northcx/types';
 import type { JSONSchema7 } from 'json-schema';
 import { z } from 'zod';
 

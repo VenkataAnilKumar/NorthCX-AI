@@ -1,4 +1,4 @@
-import { safeParseJSON } from '@lobechat/utils';
+import { safeParseJSON } from '@northcx/utils';
 
 import type { ToolCallContent } from '@/libs/mcp';
 

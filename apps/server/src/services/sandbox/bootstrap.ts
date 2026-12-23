@@ -3,7 +3,7 @@ import posixPath from 'node:path/posix';
 import {
   SANDBOX_UPLOADED_FILES_DIR,
   sandboxUploadedFilePath,
-} from '@lobechat/builtin-tool-cloud-sandbox';
+} from '@northcx/builtin-tool-cloud-sandbox';
 
 /**
  * Directory of per-file markers: `<dir>/<fileId>` exists once that file has

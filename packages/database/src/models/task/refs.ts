@@ -1,4 +1,4 @@
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 import { and, inArray, or } from 'drizzle-orm';
 
 import { tasks } from '../../schemas/task';

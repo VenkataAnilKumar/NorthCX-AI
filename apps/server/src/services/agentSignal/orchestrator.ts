@@ -6,9 +6,9 @@ import type {
   ExecutorResult,
   GeneratedSourceEventResult,
   SignalPlan,
-} from '@lobechat/agent-signal';
-import type { AgentSignalSourceType } from '@lobechat/agent-signal/source';
-import { createSourceEvent } from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal';
+import type { AgentSignalSourceType } from '@northcx/agent-signal/source';
+import { createSourceEvent } from '@northcx/agent-signal/source';
 
 import type { WakeDecision } from '@/server/services/conversationWake/types';
 import { ExpertiseIngestionService } from '@/server/services/expertise/ingestion';

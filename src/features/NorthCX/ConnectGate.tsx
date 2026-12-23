@@ -1,8 +1,8 @@
 'use client';
 
-import { ICON_DISPLAY_SIZE } from '@lobechat/const/iconSize';
 import { Button, Center, Flexbox, InputPassword, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_DISPLAY_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { KeyRoundIcon } from 'lucide-react';
 import { type FormEvent, memo, type ReactNode, useState } from 'react';

@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import type {
   DeviceGitAheadBehind,
   DeviceGitBranchListItem,
@@ -9,7 +9,7 @@ import type {
   DeviceGitRemoteBranchListItem,
   DeviceGitWorkingTreeStatus,
   DeviceGitWorktreeListItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { ReplicaOptimisticToken } from 'local-replica';
 import type { ReplicaSlice, ReplicaSyncSchedule } from 'local-replica/zustand';
 import { useCallback, useEffect, useMemo, useRef } from 'react';

@@ -1,4 +1,4 @@
-import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@lobechat/const/largeAllocation';
+import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@northcx/const/largeAllocation';
 
 import { readBlobWithLimit } from './readBlobWithLimit';
 import { ssrfFetch } from './ssrfFetch';

@@ -1,4 +1,4 @@
-import { resolveAskUserAnswers } from '@lobechat/shared-tool-ui/ask-user';
+import { resolveAskUserAnswers } from '@northcx/shared-tool-ui/ask-user';
 
 export const isAnsweredAskUserQuestion = (
   apiName: string,

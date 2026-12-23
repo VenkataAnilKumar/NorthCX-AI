@@ -1,4 +1,4 @@
-import type * as LobeChatConst from '@lobechat/const';
+import type * as LobeChatConst from '@northcx/const';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type * as LucideReact from 'lucide-react';
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
@@ -66,7 +66,7 @@ vi.mock('@/business/client/useAgentShareSupported', () => ({
   useAgentShareSupported: () => mocks.shareSupport,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobeChatConst>()),
   isDesktop: false,
 }));

@@ -1,4 +1,4 @@
-import { MARKDOWN_MIME_TYPES } from '@lobechat/const';
+import { MARKDOWN_MIME_TYPES } from '@northcx/const';
 import {
   type AuditSafePathsParams,
   type AuditSafePathsResult,
@@ -56,7 +56,7 @@ import {
   type TrashLocalFilesParams,
   type TrashLocalFilesResult,
   type WriteLocalFileParams,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

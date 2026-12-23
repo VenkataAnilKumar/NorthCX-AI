@@ -4,11 +4,11 @@ import {
   contextReplayFileIds,
   type RevokedDocumentReads,
   withholdRevokedDocumentReads,
-} from '@lobechat/context-engine';
-import { type CompressionGroupResult, type LobeChatDatabase } from '@lobechat/database';
-import { CompressionRepository } from '@lobechat/database';
-import { normalizeHeterogeneousMessageError } from '@lobechat/heterogeneous-agents/errors';
-import { normalizeChatMessageError } from '@lobechat/model-runtime/errors';
+} from '@northcx/context-engine';
+import { type CompressionGroupResult, type LobeChatDatabase } from '@northcx/database';
+import { CompressionRepository } from '@northcx/database';
+import { normalizeHeterogeneousMessageError } from '@northcx/heterogeneous-agents/errors';
+import { normalizeChatMessageError } from '@northcx/model-runtime/errors';
 import {
   type CreateMessageParams,
   type HeterogeneousToolStateSnapshot,
@@ -16,8 +16,8 @@ import {
   type UIChatMessage,
   type UpdateMessageParams,
   type WorkAccessScope,
-} from '@lobechat/types';
-import { createTimingHelpers, getDurationMs } from '@lobechat/utils';
+} from '@northcx/types';
+import { createTimingHelpers, getDurationMs } from '@northcx/utils';
 import pMap from 'p-map';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
@@ -245,7 +245,7 @@ export class MessageService {
   /**
    * The stored tool payload behind a projected message.
    *
-   * The UI read path hands back a view model (see `@lobechat/tool-view-model`),
+   * The UI read path hands back a view model (see `@northcx/tool-view-model`),
    * which is all the inline card renders. Surfaces that show the real thing —
    * the crawl detail portal, the raw/debug viewer — call this when the message
    * they hold is flagged `payloadOmitted`.

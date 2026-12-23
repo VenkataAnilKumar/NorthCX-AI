@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListItem, DeviceScope } from '@lobechat/types';
 import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListItem, DeviceScope } from '@northcx/types';
 import { ArrowLeftIcon, MonitorXIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

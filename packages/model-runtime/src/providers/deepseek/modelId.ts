@@ -1,6 +1,6 @@
 /**
  * DeepSeek model-id predicates. Kept dependency-free so callers outside the
- * runtime (the shared `@lobechat/mecha` rules) can import them without
+ * runtime (the shared `@northcx/mecha` rules) can import them without
  * pulling the model bank in.
  */
 export const isDeepSeekV4FamilyModel = (model: string | undefined): boolean =>

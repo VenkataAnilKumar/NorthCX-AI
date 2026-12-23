@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import { resolveConnectorLinkParam } from '@lobechat/mecha';
-import { connectorIdentifierCandidates } from '@lobechat/types';
 import type { ElicitResult } from '@modelcontextprotocol/client';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import { resolveConnectorLinkParam } from '@northcx/mecha';
+import { connectorIdentifierCandidates } from '@northcx/types';
 
 import { canonicalJson } from '@/database/models/agentIntervention/utils';
 import { ConnectorModel } from '@/database/models/connector';

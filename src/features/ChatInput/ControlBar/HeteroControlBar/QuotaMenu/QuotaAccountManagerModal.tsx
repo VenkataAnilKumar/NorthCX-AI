@@ -1,11 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import {
-  currentUtilization,
-  displayPlanTier,
-  isWeeklyAllLimit,
-} from '@lobechat/heterogeneous-agents/quota';
 import {
   ActionIcon,
   Button,
@@ -23,6 +17,12 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import {
+  currentUtilization,
+  displayPlanTier,
+  isWeeklyAllLimit,
+} from '@northcx/heterogeneous-agents/quota';
 import * as stylex from '@stylexjs/stylex';
 import { t as i18nT } from 'i18next';
 import {

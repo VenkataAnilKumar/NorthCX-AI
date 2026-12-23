@@ -9,8 +9,8 @@ import type {
   UpdateContextToolInputSchema,
   UpdateIdentityToolInputSchema,
   UpdatePreferenceToolInputSchema,
-} from '@lobechat/memory-user-memory/schemas';
-import type { QueryTaxonomyOptionsResult, SearchMemoryResult } from '@lobechat/types';
+} from '@northcx/memory-user-memory/schemas';
+import type { QueryTaxonomyOptionsResult, SearchMemoryResult } from '@northcx/types';
 import type { z } from 'zod';
 
 export const MemoryApiName = {
@@ -156,4 +156,4 @@ export {
   type QueryTaxonomyOptionsResult,
   type SearchMemoryParams,
   type SearchMemoryResult,
-} from '@lobechat/types';
+} from '@northcx/types';

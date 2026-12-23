@@ -1,4 +1,4 @@
-import type { VerifyCheckItem, VerifyRunMetadata, VerifyRunStatus } from '@lobechat/types';
+import type { VerifyCheckItem, VerifyRunMetadata, VerifyRunStatus } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { failureSignature, isVerificationStalled } from './verificationStall';

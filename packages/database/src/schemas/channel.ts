@@ -30,7 +30,7 @@ import type {
   ChannelThreadMetadata,
   ChannelThreadStatus,
   ChannelVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import type { AnyPgColumn, PgTableExtraConfigValue } from 'drizzle-orm/pg-core';
 import {

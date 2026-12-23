@@ -1,4 +1,4 @@
-import { agentDisplayName, type SidebarAgentItem, type SidebarGroup } from '@lobechat/types';
+import { agentDisplayName, type SidebarAgentItem, type SidebarGroup } from '@northcx/types';
 
 export interface MoveTargetSources {
   agentGroups: SidebarGroup[];

@@ -2,14 +2,14 @@ import {
   type MarketSkillItem,
   type SearchSkillParams,
   SkillStoreIdentifier,
-} from '@lobechat/builtin-tool-skill-store';
+} from '@northcx/builtin-tool-skill-store';
 import {
   type SkillImportServiceResult,
   SkillStoreExecutionRuntime,
   type SkillStoreRuntimeService,
-} from '@lobechat/builtin-tool-skill-store/executionRuntime';
-import { RBAC_PERMISSIONS } from '@lobechat/const/rbac';
-import { LIBRARY_SKILL_IMPLICIT_MODE, parsePluginEntry, upsertPluginMode } from '@lobechat/types';
+} from '@northcx/builtin-tool-skill-store/executionRuntime';
+import { RBAC_PERMISSIONS } from '@northcx/const/rbac';
+import { LIBRARY_SKILL_IMPLICIT_MODE, parsePluginEntry, upsertPluginMode } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';

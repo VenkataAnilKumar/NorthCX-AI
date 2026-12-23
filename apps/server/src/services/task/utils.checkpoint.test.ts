@@ -1,4 +1,4 @@
-import type { CheckpointConfig } from '@lobechat/types';
+import type { CheckpointConfig } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskModel } from '@/database/models/task';

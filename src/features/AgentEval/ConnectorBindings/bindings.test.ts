@@ -1,4 +1,4 @@
-import type { AgentEvalDatasetPackageConnectionRequirement } from '@lobechat/types';
+import type { AgentEvalDatasetPackageConnectionRequirement } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { hasPartialConnectorBindings, setConnectorBinding } from './bindings';

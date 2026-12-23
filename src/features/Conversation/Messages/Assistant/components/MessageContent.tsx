@@ -1,6 +1,6 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { type UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { LOADING_FLAT } from '@northcx/const';
+import { type UIChatMessage } from '@northcx/types';
 import { memo } from 'react';
 
 import { messageStateSelectors, useConversationStore } from '../../../store';

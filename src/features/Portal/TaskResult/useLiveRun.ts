@@ -1,4 +1,4 @@
-import type { TaskDetailActivity } from '@lobechat/types';
+import type { TaskDetailActivity } from '@northcx/types';
 
 import { useTaskStore } from '@/store/task';
 import { taskActivitySelectors } from '@/store/task/selectors';

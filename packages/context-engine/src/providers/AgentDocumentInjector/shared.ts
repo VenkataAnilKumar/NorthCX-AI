@@ -1,4 +1,4 @@
-import type { AgentDocumentPolicyLoad } from '@lobechat/types';
+import type { AgentDocumentPolicyLoad } from '@northcx/types';
 
 import type {
   AgentDocumentLoadRule,

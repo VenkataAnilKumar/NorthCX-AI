@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { ToolActivationContext } from '@lobechat/types';
-import { stableJsonDigest } from '@lobechat/utils';
+import type { ToolActivationContext } from '@northcx/types';
+import { stableJsonDigest } from '@northcx/utils';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import type { ChatStreamPayload } from '../../types';
@@ -8,7 +8,7 @@ import { LobeAnthropicAI } from './index';
 
 // Pricing lookup loads the model list; inside the Cloud superproject that resolves to a
 // module needing Redis, so stub it the way the OpenAI anchoring tests do.
-vi.mock('@lobechat/business-model-bank/model-config', () => ({ loadModels: async () => [] }));
+vi.mock('@northcx/business-model-bank/model-config', () => ({ loadModels: async () => [] }));
 
 beforeEach(() => vi.stubEnv('ANTHROPIC_ENABLE_INLINE_TOOLS', '1'));
 afterEach(() => {

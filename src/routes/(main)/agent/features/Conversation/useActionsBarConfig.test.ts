@@ -1,4 +1,4 @@
-import type * as LobechatConst from '@lobechat/const';
+import type * as LobechatConst from '@northcx/const';
 import { cleanup, renderHook } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,7 +8,7 @@ import { useAgentStore } from '@/store/agent';
 import { useActionsBarConfig } from './useActionsBarConfig';
 
 const runtime = vi.hoisted(() => ({ isDesktop: true }));
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConst>()),
   get isDesktop() {
     return runtime.isDesktop;

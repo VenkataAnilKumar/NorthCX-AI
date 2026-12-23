@@ -2,7 +2,7 @@ import {
   deriveSandboxStorageKey,
   type SandboxStorageClaim,
   type SandboxStorageScope,
-} from '@lobechat/builtin-tool-cloud-sandbox';
+} from '@northcx/builtin-tool-cloud-sandbox';
 import debug from 'debug';
 
 import { resolveSandboxStorageEntitlement } from '@/business/server/sandboxStorage';

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { S3Client } from '@aws-sdk/client-s3';
-import { LARGE_ALLOCATION_WARN_BYTES } from '@lobechat/const/largeAllocation';
+import { LARGE_ALLOCATION_WARN_BYTES } from '@northcx/const/largeAllocation';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FileS3, FileTooLargeError } from './index';

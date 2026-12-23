@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXAutomationRun } from '@lobechat/types';
 import { Button, Flexbox, Input, toast } from '@lobehub/ui';
+import type { NorthCXAutomationRun } from '@northcx/types';
 import { memo, useState } from 'react';
 
 import Loading from '@/components/Loading/BrandTextLoading';

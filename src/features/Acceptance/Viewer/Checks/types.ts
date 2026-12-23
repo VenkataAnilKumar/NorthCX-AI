@@ -3,7 +3,7 @@ import type {
   AcceptanceReviewAnnotation,
   ReviewAdjudication,
   ReviewProposalEdit,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AcceptanceBundle } from '@/services/verify';
 

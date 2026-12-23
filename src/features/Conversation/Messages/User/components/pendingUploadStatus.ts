@@ -1,4 +1,4 @@
-import { type ChatImageItem } from '@lobechat/types';
+import { type ChatImageItem } from '@northcx/types';
 
 import { type VoiceMessageUploadState } from '@/store/chat/slices/voiceMessage/initialState';
 

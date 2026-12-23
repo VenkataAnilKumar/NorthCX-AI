@@ -14,7 +14,7 @@ import type {
   AgentInterventionStatus,
   AgentInterventionSurface,
   AgentInterventionSystemActionEligibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   AgentInterventionItem,

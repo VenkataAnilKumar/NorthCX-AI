@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import type { ModelReasoning } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import type { ModelReasoning } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 
 import { messages } from '../../schemas';

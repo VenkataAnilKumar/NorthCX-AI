@@ -1,4 +1,4 @@
-import type { ChatTranslate, ChatTTS, UpdateMessageRAGParams } from '@lobechat/types';
+import type { ChatTranslate, ChatTTS, UpdateMessageRAGParams } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import {

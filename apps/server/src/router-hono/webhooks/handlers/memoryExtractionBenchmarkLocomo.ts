@@ -1,5 +1,5 @@
-import { BenchmarkLocomoContextProvider } from '@lobechat/memory-user-memory';
-import { MemorySourceType } from '@lobechat/types';
+import { BenchmarkLocomoContextProvider } from '@northcx/memory-user-memory';
+import { MemorySourceType } from '@northcx/types';
 import type { Context } from 'hono';
 import { z } from 'zod';
 

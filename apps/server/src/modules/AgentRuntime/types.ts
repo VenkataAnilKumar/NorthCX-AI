@@ -1,10 +1,6 @@
-import type {
-  LlmCancelData,
-  LlmExecuteData,
-  ToolExecuteData,
-} from '@lobechat/agent-gateway-client';
-import { type AgentState } from '@lobechat/agent-runtime';
-import { type FollowUpBehavior, type UIChatMessage } from '@lobechat/types';
+import type { LlmCancelData, LlmExecuteData, ToolExecuteData } from '@northcx/agent-gateway-client';
+import { type AgentState } from '@northcx/agent-runtime';
+import { type FollowUpBehavior, type UIChatMessage } from '@northcx/types';
 
 import {
   type AgentOperationMetadata,

@@ -2,7 +2,7 @@ import type {
   ShareVisitorConversation,
   ShareVisitorTopicDetail,
   ShareVisitorTopicGroup,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Visitors' conversations with the caller's shared Agent. The default has none. */
 export const fetchShareVisitors = async (

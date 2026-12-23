@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { CRAWL_MAX_URLS } from './const';
 import { systemPrompt } from './systemRole';

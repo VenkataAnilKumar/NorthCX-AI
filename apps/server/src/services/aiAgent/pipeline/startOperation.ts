@@ -1,4 +1,4 @@
-import type { ExecAgentResult, LobeAgentChatConfig } from '@lobechat/types';
+import type { ExecAgentResult, LobeAgentChatConfig } from '@northcx/types';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';

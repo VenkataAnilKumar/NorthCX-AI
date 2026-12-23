@@ -1,6 +1,6 @@
-import type { TopicCommentJson } from '@lobechat/types';
 import type { IEditor, ISlashMenuOption } from '@lobehub/editor';
 import { INSERT_MENTION_COMMAND } from '@lobehub/editor';
+import type { TopicCommentJson } from '@northcx/types';
 import { $getSelection, $isRangeSelection } from 'lexical';
 
 import { getWorkspaceMemberName } from '@/utils/workspaceMemberName';

@@ -3,11 +3,11 @@
  *
  * Handles web search and page crawling tool calls.
  */
-import { WebBrowsingApiName, WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import { WebBrowsingApiName, WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
   type WebBrowsingDocumentService,
   WebBrowsingExecutionRuntime,
-} from '@lobechat/builtin-tool-web-browsing/executionRuntime';
+} from '@northcx/builtin-tool-web-browsing/executionRuntime';
 import {
   type BuiltinServerRuntimeOutput,
   type BuiltinToolContext,
@@ -15,8 +15,8 @@ import {
   type CrawlMultiPagesQuery,
   type CrawlSinglePageQuery,
   type SearchQuery,
-} from '@lobechat/types';
-import { BaseExecutor, SEARCH_SEARXNG_NOT_CONFIG } from '@lobechat/types';
+} from '@northcx/types';
+import { BaseExecutor, SEARCH_SEARXNG_NOT_CONFIG } from '@northcx/types';
 
 import { agentDocumentService } from '@/services/agentDocument';
 import { searchService } from '@/services/search';

@@ -1,4 +1,4 @@
-import { PROJECT_DUPLICATE_IDENTIFIER, PROJECT_DUPLICATE_SLUG } from '@lobechat/types';
+import { PROJECT_DUPLICATE_IDENTIFIER, PROJECT_DUPLICATE_SLUG } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { getPostgresErrorField } from '../sandboxStorage/constraintErrors';

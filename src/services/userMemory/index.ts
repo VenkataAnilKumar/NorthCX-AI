@@ -9,7 +9,7 @@ import {
   type UpdateContextToolParsed,
   type UpdateIdentityToolInputSchema,
   type UpdatePreferenceToolParsed,
-} from '@lobechat/memory-user-memory/schemas';
+} from '@northcx/memory-user-memory/schemas';
 import {
   type ActivityListParams,
   type ActivityListResult,
@@ -33,7 +33,7 @@ import {
   type UpdateContextMemoryResult,
   type UpdateIdentityMemoryResult,
   type UpdatePreferenceMemoryResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { type z } from 'zod';
 
 import { lambdaClient } from '@/libs/trpc/client';

@@ -1,10 +1,10 @@
-import type { AgentState } from '@lobechat/agent-runtime';
+import type { AgentState } from '@northcx/agent-runtime';
 import {
   resolveSkillIndex,
   type ResolveSkillIndexInput,
   type SkillIndexSnapshot,
   type SkillMeta,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';
 
 import type { RuntimeExecutorContext } from '@/server/modules/AgentRuntime/context';
 import { redisService } from '@/server/services/redis';

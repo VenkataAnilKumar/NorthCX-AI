@@ -1,9 +1,9 @@
 'use client';
 
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, Icon, Input, Popover, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { MoreHorizontalIcon } from 'lucide-react';

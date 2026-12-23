@@ -1,7 +1,7 @@
-import { CredsApiName, CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { TaskContext, TaskRunTrigger, UserInterventionConfig } from '@lobechat/types';
-import { readChannelRun } from '@lobechat/types';
+import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { TaskContext, TaskRunTrigger, UserInterventionConfig } from '@northcx/types';
+import { readChannelRun } from '@northcx/types';
 
 import { TaskModel } from '@/database/models/task';
 import { TopicModel } from '@/database/models/topic';
@@ -11,7 +11,7 @@ import { readTaskRun } from '@/server/services/taskRunner/runProvenance';
 import type { ToolExecutionContext } from '@/server/services/toolExecution/types';
 
 /** Which variables a managed device accepts; a credential under any other name never reaches it. */
-export { isManagedCredentialEnvName } from '@lobechat/local-file-shell/managed-credential-env';
+export { isManagedCredentialEnvName } from '@northcx/local-file-shell/managed-credential-env';
 
 const AUTHORIZE_TOOL_KEY = `${CredsIdentifier}/${CredsApiName.authorizeDeviceCredential}`;
 

@@ -1,4 +1,4 @@
-import type { WorkspaceItem } from '@lobechat/database/schemas';
+import type { WorkspaceItem } from '@northcx/database/schemas';
 
 export type WorkspaceListItem = WorkspaceItem & {
   /**

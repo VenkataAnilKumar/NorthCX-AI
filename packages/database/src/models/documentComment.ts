@@ -2,7 +2,7 @@ import type {
   DocumentCommentAnchorItem,
   DocumentCommentJson,
   DocumentCommentSelectionAnchor,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   asc,

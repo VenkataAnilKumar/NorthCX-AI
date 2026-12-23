@@ -2,7 +2,7 @@
 
 Model-backed lint rules for the judgement calls eslint cannot express. Each rule is a prompt plus a structured-output schema, run per file by [alint](https://github.com/moeru-ai/alint) and cached by file content, so a repeated run over unchanged files costs nothing.
 
-This is Phase 0: the rule set is a private workspace package (`@lobechat/alint`) of declarative `rule.alint.toml` files. Rules that prove generic move to `@lobehub/lint` as a published plugin later; repo-specific rules stay here.
+This is Phase 0: the rule set is a private workspace package (`@northcx/alint`) of declarative `rule.alint.toml` files. Rules that prove generic move to `@lobehub/lint` as a published plugin later; repo-specific rules stay here.
 
 ## Rules
 
@@ -14,8 +14,8 @@ This is Phase 0: the rule set is a private workspace package (`@lobechat/alint`)
 | `no-dynamic-import-in-server`         | error    | `apps/server/src`, `packages/database`                        | backend code uses static top-level imports                                                                        |
 | `no-mode-flags`                       | warn     | `src/**/*.tsx`                                                | `compose-atoms` skill                                                                                             |
 | `no-unguarded-response-field`         | error    | `src/**/*.tsx`                                                | a newer client must survive an older server omitting a response field                                             |
-| `no-inferred-service-types`           | warn     | `src/**/*.{ts,tsx}`                                           | payload types live in `@lobechat/types`, not `Awaited<ReturnType<…>>`                                             |
-| `no-inferred-schema-types`            | warn     | `packages/*/src`, `apps/server/src`, `src` (not `schemas/`)   | row types live in `@lobechat/types`, not `typeof table.$inferSelect`                                              |
+| `no-inferred-service-types`           | warn     | `src/**/*.{ts,tsx}`                                           | payload types live in `@northcx/types`, not `Awaited<ReturnType<…>>`                                              |
+| `no-inferred-schema-types`            | warn     | `packages/*/src`, `apps/server/src`, `src` (not `schemas/`)   | row types live in `@northcx/types`, not `typeof table.$inferSelect`                                               |
 | `no-node-in-browser`                  | error    | browser code in `src/` (not `app/`, `libs/`), package `*.tsx` | no Node-only npm package where the SPA runs it (paths: ESLint)                                                    |
 | `no-benchmark-in-tests`               | warn     | `**/*.test.ts(x)` except `packages/database`                  | a unit test asserts on behaviour, not on a wall-clock measurement                                                 |
 | `no-unsafe-user-url-fetch`            | warn     | `apps/server/src`                                             | user-controlled URLs must use SSRF-safe transport (#16601)                                                        |
@@ -88,7 +88,7 @@ Historical anchors:
 
 - **SSRF:** [#16601](https://github.com/lobehub/lobehub/pull/16601)
   (GHSA-53h9-fmjf-frwr) replaced raw fetch for imported skill/image URLs with
-  `@lobechat/ssrf-safe-fetch`. URL parsing or HTTPS-only validation is insufficient.
+  `@northcx/ssrf-safe-fetch`. URL parsing or HTTPS-only validation is insufficient.
   Fixed destinations, administrator configuration, and unknown URL provenance are
   excluded to avoid treating every backend fetch as vulnerable.
 

@@ -1,4 +1,4 @@
-import type { DynamicInterventionResolver } from '@lobechat/types';
+import type { DynamicInterventionResolver } from '@northcx/types';
 
 /** Registry key of the `deleteFiles` approval audit (see `dynamicInterventionAudits`). */
 export const CLOUD_SANDBOX_DELETE_AUDIT = 'cloudSandboxDeleteAudit';

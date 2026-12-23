@@ -1,8 +1,8 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { type LobeChatDatabase } from '@lobechat/database';
-import type { GatewayMcpParams } from '@lobechat/device-gateway-client';
-import type { DeviceClient } from '@lobechat/types';
-import type { McpDeviceBinding } from '@lobechat/utils/mcpEndpoint';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { type LobeChatDatabase } from '@northcx/database';
+import type { GatewayMcpParams } from '@northcx/device-gateway-client';
+import type { DeviceClient } from '@northcx/types';
+import type { McpDeviceBinding } from '@northcx/utils/mcpEndpoint';
 import debug from 'debug';
 
 import type { HttpMCPClientParams, McpTool, StdioMCPParams } from '@/libs/mcp/types';

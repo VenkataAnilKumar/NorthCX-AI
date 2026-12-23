@@ -1,4 +1,4 @@
-import type { ArtboardBoardView } from '@lobechat/types';
+import type { ArtboardBoardView } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { MAX_LIVE, nextLiveBoards } from './visibleBoards';

@@ -2,16 +2,16 @@ import type {
   ClaudeCodeAccountResolution,
   ClaudeCodeAccountRouting,
   ClaudeCodeLocalAccount,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import {
   claudeCodeRoutesExternally,
   pickClaudeCodeLogin,
   ROUTED_ACCOUNT_ENV,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import {
   hasClaudeCodeLogin,
   readClaudeCodeIdentity,
-} from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota-sampler';
 
 export interface ResolveClaudeAccountSpawnEnvDeps {
   /** Env the spawned CLI inherits on this device (Bedrock / Vertex flags). */

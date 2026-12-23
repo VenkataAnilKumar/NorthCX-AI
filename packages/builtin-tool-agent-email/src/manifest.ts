@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { AGENT_EMAIL_OUTBOUND_AUDIT } from './outboundAudit';
 import { systemPrompt } from './systemRole';

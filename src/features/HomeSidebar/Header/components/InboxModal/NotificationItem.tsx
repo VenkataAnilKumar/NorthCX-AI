@@ -1,7 +1,5 @@
 'use client';
 
-import { DEFAULT_USER_AVATAR_URL } from '@lobechat/const';
-import type { NotificationMetadata } from '@lobechat/types';
 import {
   Avatar,
   Block,
@@ -13,6 +11,8 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { DEFAULT_USER_AVATAR_URL } from '@northcx/const';
+import type { NotificationMetadata } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArchiveIcon, BellIcon, ImageIcon, MegaphoneIcon, VideoIcon } from 'lucide-react';
 import type { MouseEvent } from 'react';

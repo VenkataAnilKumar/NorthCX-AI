@@ -1,5 +1,5 @@
-import { agentDisplayName, type SidebarAgentItem } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { agentDisplayName, type SidebarAgentItem } from '@northcx/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

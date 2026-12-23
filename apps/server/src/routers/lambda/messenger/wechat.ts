@@ -1,5 +1,5 @@
-import { fetchQrCode, pollQrStatus } from '@lobechat/chat-adapter-wechat';
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { fetchQrCode, pollQrStatus } from '@northcx/chat-adapter-wechat';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

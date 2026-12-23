@@ -6,15 +6,15 @@ import type {
   CreateCanvasParams,
   ReadCanvasParams,
   UpdateCanvasParams,
-} from '@lobechat/builtin-tool-canvas';
+} from '@northcx/builtin-tool-canvas';
 import {
   applyCanvasChanges,
   type CanvasChangeSet,
   collectCanvasFileRefs,
   isCanvasTextPath,
   normalizeCanvasPath,
-} from '@lobechat/canvas';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/canvas';
+import { nanoid } from '@northcx/utils';
 
 import type { WorkModel } from '@/database/models/work';
 

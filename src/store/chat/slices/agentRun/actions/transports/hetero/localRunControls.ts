@@ -1,5 +1,5 @@
-import { isPermissionModeReport } from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
-import { isCollaborationModeReport } from '@lobechat/heterogeneous-agents/codexPlanMode';
+import { isPermissionModeReport } from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
+import { isCollaborationModeReport } from '@northcx/heterogeneous-agents/codexPlanMode';
 
 import { heterogeneousAgentService } from '@/services/electron/heterogeneousAgent';
 import {

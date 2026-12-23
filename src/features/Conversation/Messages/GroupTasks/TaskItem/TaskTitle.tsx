@@ -1,7 +1,7 @@
 'use client';
 
-import { ThreadStatus } from '@lobechat/types';
 import { Block, cssVar, Flexbox, Icon, Spin, Text } from '@lobehub/ui';
+import { ThreadStatus } from '@northcx/types';
 import { BrainCircuit, ListChecksIcon, Wrench, XIcon } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

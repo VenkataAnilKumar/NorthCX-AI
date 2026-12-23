@@ -4,7 +4,7 @@ import {
   getDisabledPluginIds,
   getLibrarySkillMode,
   LIBRARY_SKILL_IMPLICIT_MODE,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Identifiers the Tools popover lists under Disabled: everything the agent

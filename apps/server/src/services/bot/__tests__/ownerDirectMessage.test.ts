@@ -14,7 +14,7 @@ vi.mock('../messageTarget', () => ({ createMessageServiceForCredentials: mockCre
 vi.mock('../platforms/wecom/outbound', () => ({
   resolveWeComOutbound: mockResolveWeComOutbound,
 }));
-vi.mock('@lobechat/chat-adapter-feishu', () => ({
+vi.mock('@northcx/chat-adapter-feishu', () => ({
   LarkApiClient: vi.fn(function (...args: unknown[]) {
     mockLarkCtor(...args);
     return { sendMessage: mockLarkSend };

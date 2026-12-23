@@ -1,4 +1,4 @@
-import type { ConversationContext, UIChatMessage } from '@lobechat/types';
+import type { ConversationContext, UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { lambdaClient } from '@/libs/trpc/client';
@@ -10,7 +10,7 @@ import { createStore } from '../../index';
 import { createEphemeralResetState } from '../../initialState';
 import { dataSelectors } from './selectors';
 
-vi.mock('@lobechat/conversation-flow', () => ({
+vi.mock('@northcx/conversation-flow', () => ({
   parse: (messages: UIChatMessage[]) => ({
     flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt),
     messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),

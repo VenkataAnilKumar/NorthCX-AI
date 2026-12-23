@@ -1,4 +1,4 @@
-import type { OpenAIChatMessage } from '@lobechat/types';
+import type { OpenAIChatMessage } from '@northcx/types';
 
 /**
  * Bump when editing the builder-suggestion system prompt or schema below.

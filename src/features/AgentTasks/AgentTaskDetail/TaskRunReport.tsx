@@ -1,7 +1,7 @@
 'use client';
 
-import type { TaskDetailActivity } from '@lobechat/types';
 import { ActionIcon, Avatar, Flexbox, Markdown, Text } from '@lobehub/ui';
+import type { TaskDetailActivity } from '@northcx/types';
 import { MessageCircle, MessagesSquare } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

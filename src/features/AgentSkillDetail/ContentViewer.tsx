@@ -1,7 +1,7 @@
 'use client';
 
-import { type SkillItem } from '@lobechat/types';
 import { CopyButton, createStaticStyles, Highlighter, Markdown } from '@lobehub/ui';
+import { type SkillItem } from '@northcx/types';
 import { memo } from 'react';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({

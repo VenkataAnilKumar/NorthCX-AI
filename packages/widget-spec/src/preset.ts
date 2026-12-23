@@ -1,5 +1,5 @@
-import type { WidgetPreset } from '@lobechat/types';
-import { WIDGET_PRESET_CATEGORIES } from '@lobechat/types';
+import type { WidgetPreset } from '@northcx/types';
+import { WIDGET_PRESET_CATEGORIES } from '@northcx/types';
 import { z } from 'zod';
 
 import { widgetContentSchema } from './manifest';

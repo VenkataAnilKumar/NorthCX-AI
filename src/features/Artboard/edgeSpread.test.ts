@@ -1,4 +1,4 @@
-import type { ArtboardRect } from '@lobechat/types';
+import type { ArtboardRect } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { EDGE_LABEL_HEIGHT } from './Canvas/edgeLabel';

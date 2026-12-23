@@ -1,4 +1,4 @@
-import { MergeStrategyEnum } from '@lobechat/types';
+import { MergeStrategyEnum } from '@northcx/types';
 import { z } from 'zod';
 
 import { dropNullFields, MemoryTypeSchema } from './common';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceCommentThread } from '@lobechat/types';
 import { Button, Flexbox, Icon, Tag, toast } from '@lobehub/ui';
+import type { AcceptanceCommentThread } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckCircle2 } from 'lucide-react';
 import { memo, useState } from 'react';

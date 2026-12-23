@@ -1,4 +1,4 @@
-import type { AgentInterventionInteractionKind } from '@lobechat/agent-gateway-client';
+import type { AgentInterventionInteractionKind } from '@northcx/agent-gateway-client';
 
 import type { InterventionAnswer } from '../../../askUser/AskUserBridge';
 

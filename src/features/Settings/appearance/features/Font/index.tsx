@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Select, Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { isDesktop } from '@northcx/const';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

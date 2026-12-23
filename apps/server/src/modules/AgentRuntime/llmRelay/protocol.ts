@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-import type { LlmRelayDeadlines } from '@lobechat/agent-gateway-client';
+import type { LlmRelayDeadlines } from '@northcx/agent-gateway-client';
 import {
   CLIENT_LLM_WAIT_CAPABILITY,
   LLM_RELAY_CAPABILITY,
   LLM_RELAY_LEASE_HEADER,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 
 /**
  * Shared constants and keys of the LLM relay: a server-driven agent loop hands

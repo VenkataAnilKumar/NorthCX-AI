@@ -1,5 +1,5 @@
-import { GOAL_TITLE_MAX_LENGTH } from '@lobechat/const/goal';
-import { GOAL_VISIBILITIES, MAX_GOAL_METRIC_CRITERIA } from '@lobechat/types';
+import { GOAL_TITLE_MAX_LENGTH } from '@northcx/const/goal';
+import { GOAL_VISIBILITIES, MAX_GOAL_METRIC_CRITERIA } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

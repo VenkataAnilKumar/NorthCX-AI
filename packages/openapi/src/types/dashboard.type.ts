@@ -1,8 +1,8 @@
 import {
   DASHBOARD_DESCRIPTION_MAX_LENGTH,
   DASHBOARD_TITLE_MAX_LENGTH,
-} from '@lobechat/builtin-tool-dashboard';
-import { DASHBOARD_VISIBILITIES } from '@lobechat/types';
+} from '@northcx/builtin-tool-dashboard';
+import { DASHBOARD_VISIBILITIES } from '@northcx/types';
 import { z } from 'zod';
 
 import { DASHBOARD_MAX_ITEMS } from '@/database/models/dashboard';

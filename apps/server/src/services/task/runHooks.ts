@@ -1,4 +1,4 @@
-import type { TaskRunTrigger } from '@lobechat/types';
+import type { TaskRunTrigger } from '@northcx/types';
 
 import type { LobeChatDatabase } from '@/database/type';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';

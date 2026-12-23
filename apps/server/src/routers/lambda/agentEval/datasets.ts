@@ -1,4 +1,4 @@
-import type { ParseResult } from '@lobechat/eval-dataset-parser';
+import type { ParseResult } from '@northcx/eval-dataset-parser';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

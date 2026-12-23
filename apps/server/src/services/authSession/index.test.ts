@@ -1,4 +1,4 @@
-import { users } from '@lobechat/database/schemas';
+import { users } from '@northcx/database/schemas';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { revokeOIDCArtifactsByUserId } from '@/libs/oidc-provider/access-control';

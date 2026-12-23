@@ -1,8 +1,8 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

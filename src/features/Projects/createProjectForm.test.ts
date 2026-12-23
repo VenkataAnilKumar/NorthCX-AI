@@ -1,4 +1,4 @@
-import { PROJECT_AGENT_ID_REGEX, PROJECT_ID_REGEX } from '@lobechat/types';
+import { PROJECT_AGENT_ID_REGEX, PROJECT_ID_REGEX } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

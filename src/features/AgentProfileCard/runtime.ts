@@ -1,4 +1,4 @@
-import { getHeterogeneousTypeLabel } from '@lobechat/heterogeneous-agents';
+import { getHeterogeneousTypeLabel } from '@northcx/heterogeneous-agents';
 
 /**
  * Runtime label of an external agent (Claude Code, Codex, …), or `undefined`

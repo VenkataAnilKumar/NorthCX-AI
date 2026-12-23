@@ -1,4 +1,4 @@
-import type { LobeTool } from '@lobechat/types';
+import type { LobeTool } from '@northcx/types';
 
 import type { MCPClientParams } from '@/libs/mcp';
 

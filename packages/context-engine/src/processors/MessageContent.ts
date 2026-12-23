@@ -1,9 +1,9 @@
-import { filesPrompts } from '@lobechat/prompts';
-import { normalizeAudioDurationMs } from '@lobechat/token-estimator/audio';
-import type { ChatAudioItem, MessageContentPart } from '@lobechat/types';
-import { imageUrlToBase64 } from '@lobechat/utils/imageToBase64';
-import { parseDataUri } from '@lobechat/utils/uriParser';
-import { isDesktopLocalStaticServerUrl } from '@lobechat/utils/url';
+import { filesPrompts } from '@northcx/prompts';
+import { normalizeAudioDurationMs } from '@northcx/token-estimator/audio';
+import type { ChatAudioItem, MessageContentPart } from '@northcx/types';
+import { imageUrlToBase64 } from '@northcx/utils/imageToBase64';
+import { parseDataUri } from '@northcx/utils/uriParser';
+import { isDesktopLocalStaticServerUrl } from '@northcx/utils/url';
 import debug from 'debug';
 
 import { BaseProcessor } from '../base/BaseProcessor';

@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { LlmCancelData, LlmExecuteData } from '@lobechat/agent-gateway-client';
-import { consumeStreamUntilDone } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import type { LlmCancelData, LlmExecuteData } from '@northcx/agent-gateway-client';
+import { consumeStreamUntilDone } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { llmRelayChunks, llmRelayPayload } from '@/server/router-hono/agent/handlers/llmRelay';

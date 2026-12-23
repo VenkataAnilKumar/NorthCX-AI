@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/python-interpreter",
+  "name": "@northcx/python-interpreter",
   "version": "1.0.0",
   "private": true,
   "main": "src/index.ts",

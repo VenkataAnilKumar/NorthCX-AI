@@ -1,5 +1,5 @@
-import type { SkillManifest } from '@lobechat/types';
-import { SKILL_VISIBILITY, skillManifestSchema } from '@lobechat/types';
+import type { SkillManifest } from '@northcx/types';
+import { SKILL_VISIBILITY, skillManifestSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
@@ -193,7 +193,7 @@ const skillProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =>
 // Personal mode is unrestricted (middleware passes through when no
 // workspaceId). Replaces the legacy `requireWorkspaceRoleWhenScoped('owner')`
 // which was overly restrictive (member should be able to manage skills they
-// own, per the role-permission matrix in @lobechat/const/rbac).
+// own, per the role-permission matrix in @northcx/const/rbac).
 const skillWriteProcedure = skillProcedure
   .use(withScopedPermission('agent:update'))
   // Rebuild the importer AFTER the RBAC middleware so it sees the resolved

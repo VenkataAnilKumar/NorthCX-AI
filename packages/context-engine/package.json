@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/context-engine",
+  "name": "@northcx/context-engine",
   "version": "0.1.0",
   "private": true,
   "description": "Context Pipeline Engine for LobeChat - A flexible and configurable context processing system",
@@ -24,11 +24,11 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@lobechat/agent-templates": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/token-estimator": "workspace:*",
-    "@lobechat/types": "workspace:*",
-    "@lobechat/utils": "workspace:*",
+    "@northcx/agent-templates": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/token-estimator": "workspace:*",
+    "@northcx/types": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "debug": "^4.4.3",
     "es-toolkit": "^1.49.0",
     "immer": "^10.2.0",

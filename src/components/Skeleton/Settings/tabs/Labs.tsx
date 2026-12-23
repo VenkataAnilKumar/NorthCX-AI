@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Alert, Flexbox, Tag } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { FlaskConicalIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

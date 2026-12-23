@@ -1,5 +1,5 @@
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
-import { alwaysOnToolIds } from '@lobechat/builtin-tools';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
+import { alwaysOnToolIds } from '@northcx/builtin-tools';
 import { describe, expect, it } from 'vitest';
 
 import { resolveToolRules } from './resolveToolRules';

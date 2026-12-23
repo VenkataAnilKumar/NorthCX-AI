@@ -1,4 +1,4 @@
-import { type SpendOrigin } from '@lobechat/types';
+import { type SpendOrigin } from '@northcx/types';
 
 import { type NewGeneration, type NewGenerationBatch } from '@/database/schemas';
 import { type CreateImageServicePayload } from '@/server/routers/lambda/image';

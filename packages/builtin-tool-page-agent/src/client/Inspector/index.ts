@@ -1,5 +1,5 @@
-import { createRunCommandInspector } from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspector } from '@lobechat/types';
+import { createRunCommandInspector } from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { DocumentApiName } from '../../types';
 import { EditTitleInspector } from './EditTitle';

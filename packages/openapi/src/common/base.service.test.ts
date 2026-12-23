@@ -29,7 +29,7 @@ const {
   mockHasAnyPermission: vi.fn(),
 }));
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   buildWorkspacePayload: mockBuildWorkspacePayload,
   buildWorkspaceWhere: mockBuildWorkspaceWhere,
 }));

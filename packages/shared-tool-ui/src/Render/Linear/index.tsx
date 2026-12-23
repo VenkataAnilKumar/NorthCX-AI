@@ -1,10 +1,10 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { fromNow } from '@lobechat/utils/time';
 import { Block, Flexbox, Highlighter, Icon, Markdown, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { BuiltinRenderProps } from '@northcx/types';
+import { fromNow } from '@northcx/utils/time';
 import * as stylex from '@stylexjs/stylex';
 import { ExternalLink, Inbox, Link2 } from 'lucide-react';
 import type { ReactNode } from 'react';

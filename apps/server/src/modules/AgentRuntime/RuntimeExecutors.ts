@@ -1,5 +1,5 @@
-import type { AgentInstruction, InstructionExecutor } from '@lobechat/agent-runtime';
-import { createAgentRuntimeExecutors } from '@lobechat/agent-runtime';
+import type { AgentInstruction, InstructionExecutor } from '@northcx/agent-runtime';
+import { createAgentRuntimeExecutors } from '@northcx/agent-runtime';
 
 import { buildHost } from './buildHost';
 import type { RuntimeExecutorContext } from './context';

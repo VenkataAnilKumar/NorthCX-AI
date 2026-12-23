@@ -1,5 +1,5 @@
-import type { ChatTopicBotContext } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { ChatTopicBotContext } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import type { Message, Thread } from 'chat';
 import debug from 'debug';
 

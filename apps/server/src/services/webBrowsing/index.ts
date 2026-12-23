@@ -1,6 +1,6 @@
-import { CRAWL_SAVE_MAX_CHARS } from '@lobechat/builtin-tool-web-browsing/executionRuntime';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { type DocumentAccessScope, ordinaryDocumentAccessScope } from '@lobechat/types';
+import { CRAWL_SAVE_MAX_CHARS } from '@northcx/builtin-tool-web-browsing/executionRuntime';
+import type { LobeChatDatabase } from '@northcx/database';
+import { type DocumentAccessScope, ordinaryDocumentAccessScope } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { Md5 } from 'ts-md5';
 

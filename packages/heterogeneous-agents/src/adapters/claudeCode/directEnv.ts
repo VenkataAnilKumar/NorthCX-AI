@@ -1,4 +1,4 @@
-import type { AiProviderSDKType } from '@lobechat/types';
+import type { AiProviderSDKType } from '@northcx/types';
 
 export interface BuildClaudeCodeDirectEnvInput {
   /** Decrypted provider credentials. This function is for trusted local execution only. */

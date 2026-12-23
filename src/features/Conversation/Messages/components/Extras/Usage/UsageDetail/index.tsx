@@ -1,6 +1,6 @@
-import { type ModelPerformance, type ModelUsage } from '@lobechat/types';
-import { formatUsageValue, formatUsd } from '@lobechat/utils';
 import { Center, cssVar, Divider, Flexbox, Icon, Popover } from '@lobehub/ui';
+import { type ModelPerformance, type ModelUsage } from '@northcx/types';
+import { formatUsageValue, formatUsd } from '@northcx/utils';
 import { BadgeCent, CoinsIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

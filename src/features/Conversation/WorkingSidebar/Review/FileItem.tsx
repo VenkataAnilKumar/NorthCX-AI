@@ -1,7 +1,5 @@
 'use client';
 
-import type { GitFileDiffStatus } from '@lobechat/electron-client-ipc';
-import { nanoid } from '@lobechat/utils';
 import {
   ActionIcon,
   confirmModal,
@@ -13,6 +11,8 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GitFileDiffStatus } from '@northcx/electron-client-ipc';
+import { nanoid } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { CopyIcon, LocateFixedIcon, Undo2Icon } from 'lucide-react';
 import path from 'path-browserify-esm';

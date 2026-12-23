@@ -1,10 +1,10 @@
-# @lobechat/web-crawler
+# @northcx/web-crawler
 
 LobeHub 内置的网页抓取模块，用于智能提取网页内容并转换为 Markdown 格式。
 
 ## 📝 简介
 
-`@lobechat/web-crawler` 是 LobeHub 的核心组件，负责网页内容的智能抓取与处理。它能够从各类网页中提取有价值的内容，过滤掉干扰元素，并生成结构化的 Markdown 文本。
+`@northcx/web-crawler` 是 LobeHub 的核心组件，负责网页内容的智能抓取与处理。它能够从各类网页中提取有价值的内容，过滤掉干扰元素，并生成结构化的 Markdown 文本。
 
 ## 🛠️ 核心功能
 

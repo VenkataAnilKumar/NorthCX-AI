@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { ConnectorOAuthIpc } from '@lobechat/electron-client-ipc/types';
+import { isDesktop } from '@northcx/const';
+import type { ConnectorOAuthIpc } from '@northcx/electron-client-ipc/types';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

@@ -1,4 +1,4 @@
-import { OAUTH_API_SCOPES } from '@lobechat/const';
+import { OAUTH_API_SCOPES } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import oauth from '@/locales/default/oauth';

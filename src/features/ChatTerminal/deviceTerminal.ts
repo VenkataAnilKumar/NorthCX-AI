@@ -1,4 +1,4 @@
-import type { DeviceClient, DeviceScope } from '@lobechat/types';
+import type { DeviceClient, DeviceScope } from '@northcx/types';
 import debug from 'debug';
 
 import { deviceService } from '@/services/device';

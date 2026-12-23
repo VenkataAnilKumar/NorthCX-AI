@@ -1,4 +1,4 @@
-import { hasCallableMcpEndpoint, hasMandatoryApproval } from '@lobechat/const';
+import { hasCallableMcpEndpoint, hasMandatoryApproval } from '@northcx/const';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

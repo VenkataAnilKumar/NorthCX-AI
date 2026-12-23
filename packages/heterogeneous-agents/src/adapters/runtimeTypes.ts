@@ -1,7 +1,7 @@
 import type {
   HeteroPermissionMode,
   ServerDefaultHeterogeneousModelDescriptor,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentPromptInput } from '../protocol/types';
 import type {

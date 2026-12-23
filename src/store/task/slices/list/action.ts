@@ -1,5 +1,5 @@
-import type { TaskCompletedWindow } from '@lobechat/builtin-tool-task';
-import { normalizeTaskListFilter, type TaskListFilter, type TaskStatus } from '@lobechat/types';
+import type { TaskCompletedWindow } from '@northcx/builtin-tool-task';
+import { normalizeTaskListFilter, type TaskListFilter, type TaskStatus } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';

@@ -1,5 +1,5 @@
 // Fixture: the payload shapes are declared in the types package and imported.
-import type { ProjectDetail, ProjectListItem, ProjectListResponse } from '@lobechat/types';
+import type { ProjectDetail, ProjectListItem, ProjectListResponse } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 

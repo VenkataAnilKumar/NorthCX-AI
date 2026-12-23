@@ -1,4 +1,4 @@
-import type { AgentShareGrantSource } from '@lobechat/types';
+import type { AgentShareGrantSource } from '@northcx/types';
 
 type RequestGrantSource = Extract<AgentShareGrantSource, { type: 'request' }>;
 

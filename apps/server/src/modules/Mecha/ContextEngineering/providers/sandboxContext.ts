@@ -4,14 +4,14 @@ import type {
   SandboxContextSnapshot,
   SandboxPlacementFact,
   SandboxUploadedFileFact,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   formatSandboxStoragePrompt,
   formatUploadedFilesPrompt,
   SANDBOX_UPLOADED_FILES_DIR,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import type { ContextFactProviders } from '@lobechat/mecha';
-import type { RuntimeAdditionalContextFragment } from '@lobechat/types';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import type { ContextFactProviders } from '@northcx/mecha';
+import type { RuntimeAdditionalContextFragment } from '@northcx/types';
 
 import type { RuntimeExecutorContext } from '@/server/modules/AgentRuntime/context';
 import { redisService } from '@/server/services/redis';

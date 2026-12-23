@@ -1,4 +1,4 @@
-export { getFileExtension } from '@lobechat/html-artifact';
+export { getFileExtension } from '@northcx/html-artifact';
 
 const EXT_TO_LANG: Record<string, string> = {
   bash: 'bash',

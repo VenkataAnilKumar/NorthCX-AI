@@ -1,4 +1,4 @@
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { DocumentService } from '@/server/services/document';

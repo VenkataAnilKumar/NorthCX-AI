@@ -1,4 +1,4 @@
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { AgentDocumentVfsDeps } from './deps';

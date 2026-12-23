@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ToolActivationPlan } from '@lobechat/types';
+import type { ToolActivationPlan } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatCompletionTool, OpenAIChatMessage } from '../../../types';

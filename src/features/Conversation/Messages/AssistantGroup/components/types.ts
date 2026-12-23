@@ -1,4 +1,4 @@
-import type { AssistantGroupSemanticBlock } from '@lobechat/conversation-flow';
+import type { AssistantGroupSemanticBlock } from '@northcx/conversation-flow';
 
 export interface RenderableAssistantContentBlock extends AssistantGroupSemanticBlock {
   contentOverride?: string;

@@ -1,4 +1,4 @@
-import { shouldBypassToolResultArchive, truncateToolResult } from '@lobechat/prompts/toolResult';
+import { shouldBypassToolResultArchive, truncateToolResult } from '@northcx/prompts/toolResult';
 
 import { lambdaClient } from '@/libs/trpc/client';
 import { chatConfigByIdSelectors } from '@/store/agent/selectors';

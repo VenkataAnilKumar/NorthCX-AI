@@ -1,5 +1,5 @@
-import type { UpdateAgentConfigParams } from '@lobechat/builtin-tool-agent-builder';
-import type { LobeAgentConfig, MetaData } from '@lobechat/types';
+import type { UpdateAgentConfigParams } from '@northcx/builtin-tool-agent-builder';
+import type { LobeAgentConfig, MetaData } from '@northcx/types';
 
 /**
  * Group Agent Builder Tool Identifier

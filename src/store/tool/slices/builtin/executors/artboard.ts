@@ -1,6 +1,6 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import type { ToolAfterCallContext } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import type { ToolAfterCallContext } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 const EMPTY_API_ENUM = {} as Record<string, string>;
 

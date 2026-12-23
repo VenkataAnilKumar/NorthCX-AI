@@ -1,4 +1,4 @@
-import type { VerifyCheckDispute, VerifyDisputeArbitration } from '@lobechat/types';
+import type { VerifyCheckDispute, VerifyDisputeArbitration } from '@northcx/types';
 
 /**
  * The builder's dispute on a check result, or undefined when there is none.

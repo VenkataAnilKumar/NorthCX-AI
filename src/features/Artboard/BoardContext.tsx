@@ -1,4 +1,4 @@
-import type { ArtboardItem } from '@lobechat/types';
+import type { ArtboardItem } from '@northcx/types';
 import { createContext, type ReactNode, use, useMemo } from 'react';
 
 import { type BoardModel, buildBoardModel } from './model';

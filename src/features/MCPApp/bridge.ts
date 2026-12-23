@@ -1,6 +1,3 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { CURRENT_VERSION } from '@lobechat/const';
-import type { McpAppDisplayMode } from '@lobechat/const/mcpApp';
 import type { CallToolResult } from '@modelcontextprotocol/client';
 import {
   AppBridge,
@@ -9,6 +6,9 @@ import {
   type McpUiUpdateModelContextRequest,
   PostMessageTransport,
 } from '@modelcontextprotocol/ext-apps/app-bridge';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { CURRENT_VERSION } from '@northcx/const';
+import type { McpAppDisplayMode } from '@northcx/const/mcpApp';
 
 import type { McpAppLink } from '@/store/mcpApp/store';
 

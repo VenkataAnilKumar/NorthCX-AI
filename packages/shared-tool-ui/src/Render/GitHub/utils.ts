@@ -1,5 +1,5 @@
-import { isRecord } from '@lobechat/utils/object';
-import { safeParseJSON } from '@lobechat/utils/safeParseJSON';
+import { isRecord } from '@northcx/utils/object';
+import { safeParseJSON } from '@northcx/utils/safeParseJSON';
 
 import { parseGitHubToolName, staticGitHubLabelFor } from '../../Inspector/GitHub/labels';
 

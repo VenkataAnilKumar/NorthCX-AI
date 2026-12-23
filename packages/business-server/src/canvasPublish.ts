@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { CanvasPublishBundle } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { CanvasPublishBundle } from '@northcx/types';
 
 export interface PublishCanvasSiteParams {
   bundle: CanvasPublishBundle;

@@ -1,4 +1,4 @@
-import { getMcpServerFingerprint, type McpServerAddress } from '@lobechat/const/mcpApp';
+import { getMcpServerFingerprint, type McpServerAddress } from '@northcx/const/mcpApp';
 
 import type { HttpMCPClientParams, StdioMCPParams } from '@/libs/mcp/types';
 

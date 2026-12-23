@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXAgentVersion, NorthCXLiveAgent } from '@lobechat/types';
 import { Button, confirmModal, Flexbox, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXAgentVersion, NorthCXLiveAgent } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { Link } from 'react-router';

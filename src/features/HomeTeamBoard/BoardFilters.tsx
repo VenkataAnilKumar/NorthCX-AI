@@ -1,5 +1,5 @@
-import type { AgentRunBoardFilterOptions } from '@lobechat/types';
 import { Flexbox, Select } from '@lobehub/ui';
+import type { AgentRunBoardFilterOptions } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaceMemberProfiles } from '@/business/client/hooks/useWorkspaceMemberProfiles';

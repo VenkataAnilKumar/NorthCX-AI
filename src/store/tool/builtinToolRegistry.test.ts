@@ -1,50 +1,50 @@
-import { AuvApiName, AuvIdentifier, AuvManifest } from '@lobechat/builtin-tool-auv/client';
+import { AuvApiName, AuvIdentifier, AuvManifest } from '@northcx/builtin-tool-auv/client';
 import {
   BrowserApiName,
   BrowserIdentifier,
   BrowserInspectors,
   BrowserRenders,
-} from '@lobechat/builtin-tool-browser/client';
+} from '@northcx/builtin-tool-browser/client';
 import {
   ClaudeCodeIdentifier as ClaudeCodeToolIdentifier,
   ClaudeCodeInspectors,
   ClaudeCodeInterventions,
   ClaudeCodeRenders,
   ClaudeCodeStreamings,
-} from '@lobechat/builtin-tool-claude-code/client';
+} from '@northcx/builtin-tool-claude-code/client';
 import {
   GroupAgentBuilderApiName,
   GroupAgentBuilderIdentifier,
-} from '@lobechat/builtin-tool-group-agent-builder';
-import { GroupAgentBuilderInspectors } from '@lobechat/builtin-tool-group-agent-builder/client';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
+} from '@northcx/builtin-tool-group-agent-builder';
+import { GroupAgentBuilderInspectors } from '@northcx/builtin-tool-group-agent-builder/client';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
 import {
   LocalSystemApiName,
   LocalSystemIdentifier,
   LocalSystemRenders,
   LocalSystemStreamings,
-} from '@lobechat/builtin-tool-local-system/client';
-import { RemoteDeviceApiName, RemoteDeviceIdentifier } from '@lobechat/builtin-tool-remote-device';
-import { SkillStoreApiName, SkillStoreIdentifier } from '@lobechat/builtin-tool-skill-store';
-import { SkillStoreInspectors, SkillStoreRenders } from '@lobechat/builtin-tool-skill-store/client';
+} from '@northcx/builtin-tool-local-system/client';
+import { RemoteDeviceApiName, RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
+import { SkillStoreApiName, SkillStoreIdentifier } from '@northcx/builtin-tool-skill-store';
+import { SkillStoreInspectors, SkillStoreRenders } from '@northcx/builtin-tool-skill-store/client';
 import {
   LegacySkillsIdentifier,
   SkillsApiName,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
+} from '@northcx/builtin-tool-skills';
 import {
   UserInteractionApiName,
   UserInteractionIdentifier,
-} from '@lobechat/builtin-tool-user-interaction';
-import { alwaysOnToolIds } from '@lobechat/builtin-tools';
-import { getBuiltinRenderDisplayControl } from '@lobechat/builtin-tools/displayControls';
-import { builtinToolIdentifiers } from '@lobechat/builtin-tools/identifiers';
-import { getBuiltinInspector } from '@lobechat/builtin-tools/inspectors';
-import { getBuiltinIntervention } from '@lobechat/builtin-tools/interventions';
-import { registerBuiltinToolSurfaces } from '@lobechat/builtin-tools/register';
-import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
-import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
-import { shinyTextStyles } from '@lobechat/shared-tool-ui/styles';
+} from '@northcx/builtin-tool-user-interaction';
+import { alwaysOnToolIds } from '@northcx/builtin-tools';
+import { getBuiltinRenderDisplayControl } from '@northcx/builtin-tools/displayControls';
+import { builtinToolIdentifiers } from '@northcx/builtin-tools/identifiers';
+import { getBuiltinInspector } from '@northcx/builtin-tools/inspectors';
+import { getBuiltinIntervention } from '@northcx/builtin-tools/interventions';
+import { registerBuiltinToolSurfaces } from '@northcx/builtin-tools/register';
+import { getBuiltinRender } from '@northcx/builtin-tools/renders';
+import { getBuiltinStreaming } from '@northcx/builtin-tools/streamings';
+import { shinyTextStyles } from '@northcx/shared-tool-ui/styles';
 import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';

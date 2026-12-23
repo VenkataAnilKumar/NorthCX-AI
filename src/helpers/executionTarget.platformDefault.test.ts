@@ -1,5 +1,5 @@
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

@@ -1,4 +1,4 @@
-import type { DeviceGitPullRequestDetail, TopicPullRequestItem } from '@lobechat/types';
+import type { DeviceGitPullRequestDetail, TopicPullRequestItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { type ChatTopic } from '@/types/topic';

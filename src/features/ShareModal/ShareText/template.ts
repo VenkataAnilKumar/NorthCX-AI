@@ -1,5 +1,5 @@
-import { isCallSubAgentCall, stripSubAgentReference } from '@lobechat/builtin-tool-lobe-agent';
-import { type UIChatMessage } from '@lobechat/types';
+import { isCallSubAgentCall, stripSubAgentReference } from '@northcx/builtin-tool-lobe-agent';
+import { type UIChatMessage } from '@northcx/types';
 
 import { normalizeThinkTags, processWithArtifact } from '@/features/Conversation/utils/markdown';
 import { excludeLoadingPlaceholders } from '@/features/ShareModal/excludeLoadingPlaceholders';

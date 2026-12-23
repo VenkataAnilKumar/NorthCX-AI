@@ -1,7 +1,7 @@
 'use client';
 
-import { randomAgentName } from '@lobechat/const';
 import { ActionIcon, cssVar, Flexbox, Input, Text, TextArea } from '@lobehub/ui';
+import { randomAgentName } from '@northcx/const';
 import { DicesIcon } from 'lucide-react';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

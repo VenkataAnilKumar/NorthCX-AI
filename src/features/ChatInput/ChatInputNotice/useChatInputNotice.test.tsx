@@ -76,7 +76,7 @@ const testState = vi.hoisted(() => ({
 
 type StoreSelector<T = unknown, S = Record<PropertyKey, unknown>> = (state: S) => T;
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return testState.isDesktop;
   },

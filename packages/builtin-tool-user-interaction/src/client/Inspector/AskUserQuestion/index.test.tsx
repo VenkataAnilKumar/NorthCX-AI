@@ -12,7 +12,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@lobechat/shared-tool-ui/styles', () => ({
+vi.mock('@northcx/shared-tool-ui/styles', () => ({
   inspectorTextStyles: { root: 'inspector-root' },
   shinyTextStyles: { shinyText: 'shiny-text' },
 }));

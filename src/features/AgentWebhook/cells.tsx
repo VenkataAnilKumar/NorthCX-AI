@@ -1,9 +1,9 @@
 'use client';
 
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
-import { agentDisplayName, type InboundWebhookItem } from '@lobechat/types';
 import { Center, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
+import { agentDisplayName, type InboundWebhookItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { WebhookIcon } from 'lucide-react';
 import { memo } from 'react';

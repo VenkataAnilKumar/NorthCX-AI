@@ -1,4 +1,4 @@
-import { CLIENT_VERSION_HEADER } from '@lobechat/const';
+import { CLIENT_VERSION_HEADER } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { parseClientMetadata } from '../clientMetadata';

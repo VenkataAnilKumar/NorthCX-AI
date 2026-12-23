@@ -1,4 +1,4 @@
-import type { TrashCountByType, TrashProjectFilter, TrashVisibility } from '@lobechat/types';
+import type { TrashCountByType, TrashProjectFilter, TrashVisibility } from '@northcx/types';
 
 import type { TrashCountFilter } from '@/services/trash';
 

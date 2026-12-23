@@ -1,5 +1,5 @@
-import { type AddFavoriteParams, FAVORITE_LIMIT, type FavoriteType } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { type AddFavoriteParams, FAVORITE_LIMIT, type FavoriteType } from '@northcx/types';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 

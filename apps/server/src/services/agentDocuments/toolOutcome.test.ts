@@ -1,4 +1,4 @@
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { emitAgentDocumentToolOutcomeSafely as EmitAgentDocumentToolOutcomeSafely } from './toolOutcome';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox, Highlighter, Image, PreviewGroup } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import path from 'path-browserify-esm';
 import { memo, useMemo } from 'react';
 

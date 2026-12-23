@@ -1,4 +1,4 @@
-import { CHANNEL_IDLE_REFRESH_MS } from '@lobechat/const';
+import { CHANNEL_IDLE_REFRESH_MS } from '@northcx/const';
 
 import {
   fetchChannelRunTopic,

@@ -1,6 +1,6 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { resolveWorkRegistration } from '@lobechat/builtin-tools/workRegistration';
-import { type WorkRegistrationIntent } from '@lobechat/types';
+import { builtinTools } from '@northcx/builtin-tools';
+import { resolveWorkRegistration } from '@northcx/builtin-tools/workRegistration';
+import { type WorkRegistrationIntent } from '@northcx/types';
 
 import { type ToolExecutionResult } from './types';
 

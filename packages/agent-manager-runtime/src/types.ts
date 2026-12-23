@@ -4,7 +4,7 @@ import type {
   HeterogeneousProviderConfig,
   LobeAgentConfig,
   MetaData,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
 // ==================== Service Interfaces ====================

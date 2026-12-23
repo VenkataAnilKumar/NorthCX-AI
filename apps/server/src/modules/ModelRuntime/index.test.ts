@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/heterogeneous-agents';
+import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 import {
   LobeAnthropicAI,
   LobeAzureOpenAI,
@@ -21,9 +21,9 @@ import {
   LobeZeroOneAI,
   LobeZhipuAI,
   ModelRuntime,
-} from '@lobechat/model-runtime';
-import { LobeVertexAI } from '@lobechat/model-runtime/vertexai';
-import { ChatErrorType, type ClientSecretPayload } from '@lobechat/types';
+} from '@northcx/model-runtime';
+import { LobeVertexAI } from '@northcx/model-runtime/vertexai';
+import { ChatErrorType, type ClientSecretPayload } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -666,7 +666,7 @@ describe('initModelRuntimeFromServerConfig', () => {
 
 /**
  * Test cases for function initModelRuntimeWithUserPayload
- * this method will use ModelRuntime from `@lobechat/model-runtime`
+ * this method will use ModelRuntime from `@northcx/model-runtime`
  * and method `getLlmOptionsFromPayload` to initialize runtime
  * with user payload. Test case below will test both the methods
  */

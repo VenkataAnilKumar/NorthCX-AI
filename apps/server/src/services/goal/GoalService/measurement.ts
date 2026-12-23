@@ -1,11 +1,11 @@
-import type { GoalMetricCriteriaState } from '@lobechat/agent-tracing';
+import type { GoalMetricCriteriaState } from '@northcx/agent-tracing';
 import type {
   GoalGraphSnapshot,
   GoalItem,
   GoalMetricCriterion,
   GoalPauseReason,
   MetricKind,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { MetricModel } from '@/database/models/metric';

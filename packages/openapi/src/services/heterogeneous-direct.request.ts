@@ -2,8 +2,8 @@ import type {
   ChatStreamPayload,
   OpenAIChatMessage,
   UserMessageContentPart,
-} from '@lobechat/model-runtime';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/model-runtime';
+import { isRecord } from '@northcx/utils/object';
 import type OpenAI from 'openai';
 
 const textFromParts = (content: unknown, transformFirst = (text: string) => text): string => {

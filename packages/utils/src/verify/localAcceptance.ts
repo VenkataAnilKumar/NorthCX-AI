@@ -10,8 +10,8 @@ import type {
   VerifyUserDecision,
   VerifyVerdict,
   VerifyVisibility,
-} from '@lobechat/const/verify';
-import { acceptanceSubjectTypes } from '@lobechat/const/verify';
+} from '@northcx/const/verify';
+import { acceptanceSubjectTypes } from '@northcx/const/verify';
 import type {
   AcceptanceCheckReviewAction,
   AcceptanceCommentItem,
@@ -30,7 +30,7 @@ import type {
   VerifyRunDecisionDetail,
   VerifyRunMetadata,
   VerifyRunScenario,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   type AcceptanceCheckRow,

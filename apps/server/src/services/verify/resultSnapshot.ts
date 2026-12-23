@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { VerifyCheckItem } from '@lobechat/types';
+import type { VerifyCheckItem } from '@northcx/types';
 
 import type { NewVerifyCheckResult } from '@/database/schemas/verify';
 

@@ -3,36 +3,36 @@ import {
   getSystemPromptForShareVisitor as getActivatorSystemPromptForShareVisitor,
   LobeActivatorIdentifier,
   systemPrompt as activatorSystemPrompt,
-} from '@lobechat/builtin-tool-activator';
+} from '@northcx/builtin-tool-activator';
 import {
   AgentDocumentsApiName,
   AgentDocumentsIdentifier,
   AgentDocumentsManifest,
   agentShareSystemPrompt,
-} from '@lobechat/builtin-tool-agent-documents';
-import { AgentManagementIdentifier } from '@lobechat/builtin-tool-agent-management';
-import { AuvIdentifier } from '@lobechat/builtin-tool-auv';
-import { CalculatorIdentifier } from '@lobechat/builtin-tool-calculator';
+} from '@northcx/builtin-tool-agent-documents';
+import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
+import { AuvIdentifier } from '@northcx/builtin-tool-auv';
+import { CalculatorIdentifier } from '@northcx/builtin-tool-calculator';
 import {
   LobeAgentApiName,
   LobeAgentIdentifier,
   systemPromptForShareVisitor,
-} from '@lobechat/builtin-tool-lobe-agent';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+} from '@northcx/builtin-tool-lobe-agent';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   MemoryApiName,
   MemoryIdentifier,
   memoryReadOnlySystemPrompt,
-} from '@lobechat/builtin-tool-memory';
-import { RemoteDeviceIdentifier } from '@lobechat/builtin-tool-remote-device';
+} from '@northcx/builtin-tool-memory';
+import { RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
 import {
   agentShareSystemPrompt as skillsAgentShareSystemPrompt,
   SkillsApiName,
   SkillsIdentifier,
   SkillsManifest,
-} from '@lobechat/builtin-tool-skills';
-import { ChannelApiName, ChannelIdentifier } from '@lobechat/const';
-import { generateToolsFromManifest } from '@lobechat/context-engine';
+} from '@northcx/builtin-tool-skills';
+import { ChannelApiName, ChannelIdentifier } from '@northcx/const';
+import { generateToolsFromManifest } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import { buildToolDiscoveryConfig } from '@/server/modules/AgentRuntime/executorHelpers';

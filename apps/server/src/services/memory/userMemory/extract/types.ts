@@ -1,4 +1,4 @@
-import type { ModelRuntime } from '@lobechat/model-runtime';
+import type { ModelRuntime } from '@northcx/model-runtime';
 
 import type { ListTopicsForMemoryExtractorCursor } from '@/database/models/topic';
 import type { ListUsersForMemoryExtractorCursor } from '@/database/models/user';

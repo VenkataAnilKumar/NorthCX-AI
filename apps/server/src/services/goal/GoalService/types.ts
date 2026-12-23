@@ -3,8 +3,8 @@ import type {
   GoalNodeKind,
   GoalNodeStatus,
   GoalVisibility,
-} from '@lobechat/types';
-import type { GoalSeedTask } from '@lobechat/utils/goalSeeds';
+} from '@northcx/types';
+import type { GoalSeedTask } from '@northcx/utils/goalSeeds';
 
 import type { AgentModel } from '@/database/models/agent';
 import type { GoalModel } from '@/database/models/goal';

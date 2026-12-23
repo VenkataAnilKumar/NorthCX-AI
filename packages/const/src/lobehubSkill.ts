@@ -4,7 +4,7 @@ import SiLinear from '@icons-pack/react-simple-icons/icons/SiLinear';
 import SiPosthog from '@icons-pack/react-simple-icons/icons/SiPosthog';
 import SiVercel from '@icons-pack/react-simple-icons/icons/SiVercel';
 import SiX from '@icons-pack/react-simple-icons/icons/SiX';
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 
 import { GITHUB } from './url';
 

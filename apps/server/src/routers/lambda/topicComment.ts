@@ -1,5 +1,5 @@
-import type { TopicCommentItem as TopicCommentDTO } from '@lobechat/types';
-import { pickNonEmptyString, toRecord } from '@lobechat/utils/object';
+import type { TopicCommentItem as TopicCommentDTO } from '@northcx/types';
+import { pickNonEmptyString, toRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { z } from 'zod';

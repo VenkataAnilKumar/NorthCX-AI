@@ -1,8 +1,8 @@
 'use client';
 
-import { type SkillListItem } from '@lobechat/types';
 import { Button, confirmModal, DropdownMenu, Flexbox, Icon, stopPropagation } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { type SkillListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { DownloadIcon, MoreHorizontalIcon, Trash2 } from 'lucide-react';
 import { memo, useState } from 'react';

@@ -1,4 +1,4 @@
-import { type WorkspaceContextInfo, workspaceContextPrompt } from '@lobechat/prompts';
+import { type WorkspaceContextInfo, workspaceContextPrompt } from '@northcx/prompts';
 import debug from 'debug';
 
 import { BaseSystemRoleProvider } from '../base/BaseSystemRoleProvider';

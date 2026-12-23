@@ -1,8 +1,8 @@
 'use client';
 
-import type { OperationGoal } from '@lobechat/builtin-tools/operationArtifacts';
 import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { OperationGoal } from '@northcx/builtin-tools/operationArtifacts';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRightIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';

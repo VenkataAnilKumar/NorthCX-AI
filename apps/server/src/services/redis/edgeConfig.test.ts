@@ -1,4 +1,4 @@
-import { EdgeConfig as EdgeConfigReader } from '@lobechat/edge-config';
+import { EdgeConfig as EdgeConfigReader } from '@northcx/edge-config';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { closeInternalRedisClient } from '@/server/modules/Redis/internal';

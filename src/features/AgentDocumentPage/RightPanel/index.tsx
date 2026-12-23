@@ -1,7 +1,7 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { createStaticStyles, Flexbox, Icon } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { ChevronLeftIcon } from 'lucide-react';
 import { memo, type MouseEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

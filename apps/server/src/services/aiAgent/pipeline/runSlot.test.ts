@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

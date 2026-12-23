@@ -2,7 +2,7 @@ import type {
   GenericWebhookTopicMode,
   InboundWebhookDeliveryItem,
   InboundWebhookError,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export const WebhookIdentifier = 'lobe-webhook';
 

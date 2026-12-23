@@ -1,5 +1,3 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { type SidebarAgentItem } from '@lobechat/types';
 import {
   ActionIcon,
   confirmModal,
@@ -8,6 +6,8 @@ import {
   Icon,
   toast,
 } from '@lobehub/ui';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { type SidebarAgentItem } from '@northcx/types';
 import { Check, Copy, ListTree, MoreVertical, Pin, PinOff, Plus, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

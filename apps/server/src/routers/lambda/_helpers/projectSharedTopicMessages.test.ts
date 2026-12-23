@@ -1,10 +1,10 @@
-import { parse } from '@lobechat/conversation-flow';
+import { parse } from '@northcx/conversation-flow';
 import {
   AgentRuntimeErrorType,
   ChatErrorType,
   type ChatMessageError,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { projectSharedTopicMessages } from './projectSharedTopicMessages';

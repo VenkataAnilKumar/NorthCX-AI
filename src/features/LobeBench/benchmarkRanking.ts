@@ -1,4 +1,4 @@
-import type { AgentEvalRunListItem, EvalRunConfig } from '@lobechat/types';
+import type { AgentEvalRunListItem, EvalRunConfig } from '@northcx/types';
 
 import {
   describeSettings,

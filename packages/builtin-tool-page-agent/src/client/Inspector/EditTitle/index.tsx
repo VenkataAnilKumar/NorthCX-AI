@@ -1,8 +1,8 @@
 'use client';
 
-import type { EditTitleArgs } from '@lobechat/editor-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
+import type { EditTitleArgs } from '@northcx/editor-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 

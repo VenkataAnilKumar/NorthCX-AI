@@ -1,5 +1,5 @@
-import { HotkeyEnum } from '@lobechat/const/hotkeys';
 import { ActionIcon, Button, Flexbox } from '@lobehub/ui';
+import { HotkeyEnum } from '@northcx/const/hotkeys';
 import { SearchIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

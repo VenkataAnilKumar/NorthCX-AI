@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentEvalExperimentListItem, AgentEvalRunListItem } from '@lobechat/types';
 import { Button, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentEvalExperimentListItem, AgentEvalRunListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRight, Beaker, Database, Play, User } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

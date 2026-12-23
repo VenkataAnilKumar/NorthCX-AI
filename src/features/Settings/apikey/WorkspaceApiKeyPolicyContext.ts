@@ -1,4 +1,4 @@
-import type { WorkspaceApiKeyMemberCreation } from '@lobechat/types';
+import type { WorkspaceApiKeyMemberCreation } from '@northcx/types';
 import { createContext, useContext } from 'react';
 
 export interface WorkspaceApiKeyPolicy {

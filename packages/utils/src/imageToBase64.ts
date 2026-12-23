@@ -1,4 +1,4 @@
-import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@lobechat/const/largeAllocation';
+import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@northcx/const/largeAllocation';
 import { Buffer } from 'buffer.js';
 
 import { resolveMimeTypeFromBytes } from './imageMimeType';
@@ -67,7 +67,7 @@ export const imageUrlToBase64 = async (
     const maxBytes = options.maxBytes ?? DEFAULT_REMOTE_BINARY_MAX_BYTES;
     // Use SSRF-safe fetch on server-side to prevent SSRF attacks
     const res = isServer
-      ? await import('@lobechat/ssrf-safe-fetch').then((m) => m.ssrfSafeFetch(imageUrl))
+      ? await import('@northcx/ssrf-safe-fetch').then((m) => m.ssrfSafeFetch(imageUrl))
       : await fetch(imageUrl);
 
     const blob = await readBlobWithLimit(res, maxBytes, 'imageUrlToBase64');

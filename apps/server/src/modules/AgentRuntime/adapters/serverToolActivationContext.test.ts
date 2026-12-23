@@ -1,18 +1,18 @@
 // @vitest-environment node
-import type { AgentState } from '@lobechat/agent-runtime';
-import { LobeActivatorManifest } from '@lobechat/builtin-tool-activator';
-import { AgentDocumentsManifest } from '@lobechat/builtin-tool-agent-documents';
-import { AgentEmailManifest } from '@lobechat/builtin-tool-agent-email';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { CredsManifest } from '@lobechat/builtin-tool-creds';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import type { AgentState } from '@northcx/agent-runtime';
+import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { AgentDocumentsManifest } from '@northcx/builtin-tool-agent-documents';
+import { AgentEmailManifest } from '@northcx/builtin-tool-agent-email';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { CredsManifest } from '@northcx/builtin-tool-creds';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
   generateToolsFromManifest,
   type LobeToolManifest,
   ToolResolver,
-} from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 import { expect, it } from 'vitest';
 
 import { serverMessagesEngine } from '@/server/modules/Mecha/ContextEngineering';

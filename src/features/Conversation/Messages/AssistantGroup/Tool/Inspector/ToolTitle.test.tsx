@@ -1,4 +1,4 @@
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

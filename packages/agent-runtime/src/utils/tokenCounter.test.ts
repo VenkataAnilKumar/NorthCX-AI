@@ -1,4 +1,4 @@
-import type { MessageContextAccounting, UIChatMessage } from '@lobechat/types';
+import type { MessageContextAccounting, UIChatMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

@@ -1,9 +1,9 @@
 'use client';
 
-import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { Spin } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type CSSProperties } from 'react';
 import { memo } from 'react';

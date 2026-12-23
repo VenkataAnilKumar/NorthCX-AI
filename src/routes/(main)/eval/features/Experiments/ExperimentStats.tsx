@@ -1,7 +1,7 @@
 'use client';
 
-import type { AgentEvalExperimentDetail } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { AgentEvalExperimentDetail } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceGitUpstreamRef } from '@lobechat/types';
-import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { DeviceGitUpstreamRef } from '@northcx/types';
+import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { gitService } from '@/services/git';

@@ -1,4 +1,4 @@
-import type { QuotaLimitReading } from '@lobechat/heterogeneous-agents/quota';
+import type { QuotaLimitReading } from '@northcx/heterogeneous-agents/quota';
 import dayjs from 'dayjs';
 import { describe, expect, it } from 'vitest';
 

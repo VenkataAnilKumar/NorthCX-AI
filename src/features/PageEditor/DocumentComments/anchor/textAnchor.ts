@@ -1,4 +1,4 @@
-import type { DocumentCommentSelectionAnchor } from '@lobechat/types';
+import type { DocumentCommentSelectionAnchor } from '@northcx/types';
 
 /** Kept in sync with the router's `selectionAnchorSchema`. */
 export const ANCHOR_QUOTE_MAX_LENGTH = 2000;

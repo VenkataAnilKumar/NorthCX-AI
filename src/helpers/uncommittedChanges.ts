@@ -2,7 +2,7 @@ import type {
   DeviceGitBranchInfo,
   DeviceGitWorkingTreeStatus,
   WorkingDirConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 const log = debug('lobe-hetero:uncommitted-changes');

@@ -1,4 +1,4 @@
-import type { NorthCXConversationFilter } from '@lobechat/types';
+import type { NorthCXConversationFilter } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useClientDataSWR } from '@/libs/swr';

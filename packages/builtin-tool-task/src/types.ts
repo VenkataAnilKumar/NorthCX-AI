@@ -1,4 +1,4 @@
-import type { TaskAutomationMode, TaskChannelDeliveryInput, TaskStatus } from '@lobechat/types';
+import type { TaskAutomationMode, TaskChannelDeliveryInput, TaskStatus } from '@northcx/types';
 
 export const TaskApiName = {
   /** Add a comment to a task */

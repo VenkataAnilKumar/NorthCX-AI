@@ -2,7 +2,7 @@ import type {
   AcceptanceAccessDecision,
   AcceptanceCommentList,
   CreateAcceptanceCommentInput,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { useCallback, useMemo } from 'react';
 
 import { acceptanceCommentService } from '@/services/acceptanceComment';

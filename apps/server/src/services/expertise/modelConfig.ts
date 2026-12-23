@@ -1,4 +1,4 @@
-import type { UserSystemAgentConfig } from '@lobechat/types';
+import type { UserSystemAgentConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/type';

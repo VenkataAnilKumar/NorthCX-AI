@@ -1,4 +1,4 @@
-import type { AskUserQuestionArgs } from '@lobechat/shared-tool-ui/ask-user';
+import type { AskUserQuestionArgs } from '@northcx/shared-tool-ui/ask-user';
 
 export const UserInteractionIdentifier = 'lobe-user-interaction';
 
@@ -14,7 +14,7 @@ export type InteractionStatus = 'cancelled' | 'pending' | 'skipped' | 'submitted
 
 /**
  * The AskUserQuestion data model is shared with Claude Code and lobe-agent — it
- * lives in `@lobechat/shared-tool-ui/ask-user`. Re-exported here so consumers
+ * lives in `@northcx/shared-tool-ui/ask-user`. Re-exported here so consumers
  * get the argument types from this package's single import surface.
  */
 export type {
@@ -22,7 +22,7 @@ export type {
   AskUserQuestionArgs,
   AskUserQuestionItem,
   AskUserQuestionOption,
-} from '@lobechat/shared-tool-ui/ask-user';
+} from '@northcx/shared-tool-ui/ask-user';
 
 export interface SubmitUserResponseArgs {
   requestId: string;

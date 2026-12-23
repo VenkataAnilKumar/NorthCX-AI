@@ -1,4 +1,4 @@
-import type { ClaudeCodeLocalAccount } from '@lobechat/electron-client-ipc';
+import type { ClaudeCodeLocalAccount } from '@northcx/electron-client-ipc';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

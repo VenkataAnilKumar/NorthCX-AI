@@ -1,8 +1,8 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Center, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_NAME } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
 import { MessageSquareHeart } from 'lucide-react';
 import { type PropsWithChildren } from 'react';

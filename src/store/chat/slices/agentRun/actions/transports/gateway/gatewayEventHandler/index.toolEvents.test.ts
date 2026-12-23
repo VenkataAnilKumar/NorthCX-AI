@@ -1,4 +1,4 @@
-import { createAdapter } from '@lobechat/heterogeneous-agents';
+import { createAdapter } from '@northcx/heterogeneous-agents';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageService } from '@/services/message';

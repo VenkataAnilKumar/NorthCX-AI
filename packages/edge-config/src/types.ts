@@ -1,4 +1,4 @@
-import type { BusinessEdgeConfigData } from '@lobechat/business-config/server';
+import type { BusinessEdgeConfigData } from '@northcx/business-config/server';
 
 /**
  * Localizable fields for a single Billboard item.

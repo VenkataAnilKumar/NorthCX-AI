@@ -1,9 +1,9 @@
-import { LOADING_FLAT } from '@lobechat/const';
+import { LOADING_FLAT } from '@northcx/const';
 import type {
   AssistantContentBlock,
   ChatToolPayloadWithResult,
   UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 const ASSISTANT_GROUP_STATUS_TEXT_MAX_LENGTH = 100;
 const MARKDOWN_HEADING_MAX_LEVEL = 6;

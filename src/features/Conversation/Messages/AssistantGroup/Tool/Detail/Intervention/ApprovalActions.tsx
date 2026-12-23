@@ -1,8 +1,8 @@
-import { registerPendingHotkeyCard } from '@lobechat/shared-tool-ui/pending-hotkeys';
-import type { BuiltinRememberApproval, DynamicInterventionResolver } from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
 import { Button, Flexbox, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { registerPendingHotkeyCard } from '@northcx/shared-tool-ui/pending-hotkeys';
+import type { BuiltinRememberApproval, DynamicInterventionResolver } from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { CircleStop, CornerDownLeft, Zap } from 'lucide-react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';

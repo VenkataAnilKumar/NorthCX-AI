@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { LobeReplicateAI } from './index';
 
 const { mockSsrfSafeFetch } = vi.hoisted(() => ({ mockSsrfSafeFetch: vi.fn() }));
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
 
 describe('LobeReplicateAI createImage', () => {
   it('releases the unread body when a local reference image fails to download', async () => {

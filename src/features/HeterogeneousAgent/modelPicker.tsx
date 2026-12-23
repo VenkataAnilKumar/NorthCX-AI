@@ -1,5 +1,5 @@
-import type { ServerDefaultHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
 import { createStaticStyles } from '@lobehub/ui';
+import type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type { LobeDefaultAiModelListItem } from 'model-bank';
 
 import { ModelItemRender, TAG_CLASSNAME } from '@/components/ModelSelect';

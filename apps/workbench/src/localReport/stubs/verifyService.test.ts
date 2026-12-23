@@ -4,7 +4,7 @@
  * The offline report decides the whole delivery the way the hosted page does:
  * the decision lands in the local review log, and the acceptance settles.
  */
-import type { LocalAcceptanceSource } from '@lobechat/utils/verify/localAcceptance';
+import type { LocalAcceptanceSource } from '@northcx/utils/verify/localAcceptance';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const source = (settled: boolean): LocalAcceptanceSource => ({

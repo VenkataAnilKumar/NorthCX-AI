@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinInterventionProps, InboundWebhookItem } from '@lobechat/types';
 import { Alert, Flexbox, Text } from '@lobehub/ui';
+import type { BuiltinInterventionProps, InboundWebhookItem } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { useClientDataSWR } from '@/libs/swr';

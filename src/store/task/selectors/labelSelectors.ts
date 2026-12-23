@@ -1,4 +1,4 @@
-import type { TaskLabelWithUsage } from '@lobechat/types';
+import type { TaskLabelWithUsage } from '@northcx/types';
 
 import type { TaskStoreState } from '../initialState';
 

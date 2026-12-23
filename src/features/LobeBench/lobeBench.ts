@@ -3,7 +3,7 @@ import {
   evalCaseVersionOf,
   type EvalRunChatConfig,
   type EvalRunModelParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { LOBE_BENCH_KIND } from '@/store/eval/kinds';
 

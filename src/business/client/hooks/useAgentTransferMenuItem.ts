@@ -1,5 +1,5 @@
-import type { MetaData } from '@lobechat/types';
 import type { ItemType } from '@lobehub/ui';
+import type { MetaData } from '@northcx/types';
 
 export interface AgentTransferScope {
   userId?: string | null;

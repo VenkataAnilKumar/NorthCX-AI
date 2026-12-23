@@ -1,5 +1,5 @@
-import { formatDuration as formatDurationMs } from '@lobechat/utils';
 import { Block, cssVar, Divider, Flexbox, Skeleton } from '@lobehub/ui';
+import { formatDuration as formatDurationMs } from '@northcx/utils';
 import { Fragment, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

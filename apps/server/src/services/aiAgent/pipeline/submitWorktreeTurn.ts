@@ -4,13 +4,13 @@ import type {
   FirstSendWorktree,
   WorkingDirConfig,
   WorktreeStartRun,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   allowsAgentWorkingDirectory,
   isCheckoutOfSource,
   isWorkingDirectorySelectionFixed,
   RequestTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { sql } from 'drizzle-orm';
 

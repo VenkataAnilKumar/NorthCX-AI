@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
 import {
   GOAL_CLARIFICATION_TITLE,
   GOAL_COORDINATOR_ACTOR_ID,
   ROLLOUT_CANARY_SIZE_DEFAULT,
   ROLLOUT_MAX_CANARY_SIZE,
-} from '@lobechat/const/goal';
-import type { GoalGraphSnapshot, GoalRolloutPolicy } from '@lobechat/types';
+} from '@northcx/const/goal';
+import type { GoalGraphSnapshot, GoalRolloutPolicy } from '@northcx/types';
 
 import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';

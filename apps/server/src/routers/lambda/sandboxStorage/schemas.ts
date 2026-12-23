@@ -1,4 +1,4 @@
-import { isSafeSandboxCwd, SANDBOX_DRIVES } from '@lobechat/builtin-tool-cloud-sandbox';
+import { isSafeSandboxCwd, SANDBOX_DRIVES } from '@northcx/builtin-tool-cloud-sandbox';
 import { z } from 'zod';
 
 /** Relative workspace path, validated with the same rule the runtime applies. */

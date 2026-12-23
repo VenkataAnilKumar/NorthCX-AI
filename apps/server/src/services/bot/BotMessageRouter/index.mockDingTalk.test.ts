@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { signCallback } from '@lobechat/chat-adapter-dingtalk';
+import { signCallback } from '@northcx/chat-adapter-dingtalk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { platformRegistry } from '../platforms';
@@ -17,7 +17,7 @@ import {
 /**
  * Mock-DingTalk acceptance for the inbound → agent → outbound chain.
  *
- * Real: `chat` SDK, `@lobechat/chat-adapter-dingtalk` (signature check,
+ * Real: `chat` SDK, `@northcx/chat-adapter-dingtalk` (signature check,
  * single / group parsing, thread ids, sessionWebhook-first send), the DingTalk
  * platform definition and client from the shared `platformRegistry`, and
  * `BotMessageRouter` (on-demand bot load, access gates, mention / subscribed

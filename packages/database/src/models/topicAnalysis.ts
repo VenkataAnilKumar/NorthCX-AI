@@ -2,7 +2,7 @@ import type {
   TopicAnalysisResult,
   TopicAnalysisReview,
   TopicAnalysisReviewSource,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   count,

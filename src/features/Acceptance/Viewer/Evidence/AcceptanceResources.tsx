@@ -1,8 +1,8 @@
 'use client';
 
-import { isDraftVerifyRun } from '@lobechat/const/verify';
 import { Button, Select } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDraftVerifyRun } from '@northcx/const/verify';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { Paperclip } from 'lucide-react';

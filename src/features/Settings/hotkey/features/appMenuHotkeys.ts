@@ -1,4 +1,4 @@
-import type { AppMenuNode } from '@lobechat/electron-client-ipc';
+import type { AppMenuNode } from '@northcx/electron-client-ipc';
 
 export interface AppMenuHotkey {
   id: string;

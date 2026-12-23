@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinInspector, BuiltinInspectorProps } from '@lobechat/types';
 import { createStaticStyles, cx } from '@lobehub/ui';
+import type { BuiltinInspector, BuiltinInspectorProps } from '@northcx/types';
 import { ImageIcon, ListTree, RefreshCw, SlidersHorizontal } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

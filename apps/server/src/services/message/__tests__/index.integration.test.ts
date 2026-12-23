@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   agents,
   agentsToSessions,
@@ -10,11 +10,11 @@ import {
   sessions,
   topics,
   users,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
-import { AgentRuntimeErrorType } from '@lobechat/model-runtime';
-import { MessageGroupType } from '@lobechat/types';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
+import { AgentRuntimeErrorType } from '@northcx/model-runtime';
+import { MessageGroupType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

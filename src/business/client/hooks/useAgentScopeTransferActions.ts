@@ -1,4 +1,4 @@
-import type { MetaData } from '@lobechat/types';
+import type { MetaData } from '@northcx/types';
 
 import type { AgentTransferScope } from './useAgentTransferMenuItem';
 

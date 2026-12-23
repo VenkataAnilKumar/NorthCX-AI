@@ -1,6 +1,6 @@
-import { DEFAULT_SECURITY_BLACKLIST, InterventionChecker } from '@lobechat/agent-runtime';
-import type { HumanInterventionConfig } from '@lobechat/types';
-import { classifyToolInterventionPresentation } from '@lobechat/types';
+import { DEFAULT_SECURITY_BLACKLIST, InterventionChecker } from '@northcx/agent-runtime';
+import type { HumanInterventionConfig } from '@northcx/types';
+import { classifyToolInterventionPresentation } from '@northcx/types';
 
 export type ApprovalChoice = 'approve' | 'approve-remember' | 'reject';
 

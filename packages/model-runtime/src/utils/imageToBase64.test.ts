@@ -1,12 +1,12 @@
 // @vitest-environment node
-import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@lobechat/const/largeAllocation';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { DEFAULT_REMOTE_BINARY_MAX_BYTES } from '@northcx/const/largeAllocation';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { imageUrlToBase64 } from './imageToBase64';
 import { RemoteBinaryTooLargeError } from './readBlobWithLimit';
 
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   ssrfSafeFetch: vi.fn(),
 }));
 

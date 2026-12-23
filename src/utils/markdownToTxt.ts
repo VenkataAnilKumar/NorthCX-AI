@@ -1,4 +1,4 @@
-import { stripImageRefs } from '@lobechat/const/imageRef';
+import { stripImageRefs } from '@northcx/const/imageRef';
 import removeMarkdown from 'remove-markdown';
 
 /**

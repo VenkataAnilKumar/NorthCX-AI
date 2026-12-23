@@ -1,16 +1,16 @@
 'use client';
 
+import { Flexbox, Icon, Text } from '@lobehub/ui';
 import {
   CLAUDE_CODE_PERMISSION_NOTE_KEY,
   type ClaudeCodePermissionInterventionArgs,
   type ClaudeCodePermissionOptionId,
-} from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
+} from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
 import {
   type AskUserQuestionResultState,
   resolveAskUserAnswers,
-} from '@lobechat/shared-tool-ui/ask-user';
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { Flexbox, Icon, Text } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/ask-user';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Check, CircleSlash, ClipboardList, X } from 'lucide-react';
 import { memo } from 'react';

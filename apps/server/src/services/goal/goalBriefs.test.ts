@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { GOAL_BRIEF_TRIGGER } from '@lobechat/const/goal';
-import type { BriefAction } from '@lobechat/types';
+import { GOAL_BRIEF_TRIGGER } from '@northcx/const/goal';
+import type { BriefAction } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

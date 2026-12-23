@@ -1,4 +1,4 @@
-import type { ApnsEnvironment, PushApp } from '@lobechat/types';
+import type { ApnsEnvironment, PushApp } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { check, index, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 

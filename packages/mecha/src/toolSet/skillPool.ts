@@ -1,4 +1,4 @@
-import { type OperationSkillSet, SkillEngine, type SkillMeta } from '@lobechat/context-engine';
+import { type OperationSkillSet, SkillEngine, type SkillMeta } from '@northcx/context-engine';
 import debug from 'debug';
 
 import { type BuiltinSkillEnvironment, isBuiltinSkillEnabled } from './builtinSkillGate';

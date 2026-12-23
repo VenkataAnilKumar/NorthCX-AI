@@ -1,5 +1,5 @@
-import type { TaskTemplateConnectorReference } from '@lobechat/const';
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
+import type { TaskTemplateConnectorReference } from '@northcx/const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { LOBEHUB_SKILL_AUTH_SUCCESS_MESSAGE } from '@/const/skillConnection';

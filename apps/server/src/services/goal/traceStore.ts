@@ -1,4 +1,4 @@
-import { FileGoalTraceStore, type IGoalTraceStore } from '@lobechat/agent-tracing';
+import { FileGoalTraceStore, type IGoalTraceStore } from '@northcx/agent-tracing';
 
 import { S3GoalTraceStore } from '@/server/modules/GoalTracing';
 

@@ -1,9 +1,9 @@
 'use client';
 
-import type { InitDocumentArgs } from '@lobechat/editor-runtime';
-import type { BuiltinStreamingProps } from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { InitDocumentArgs } from '@northcx/editor-runtime';
+import type { BuiltinStreamingProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FileText, Hash, ListTree } from 'lucide-react';
 import { memo, useMemo } from 'react';

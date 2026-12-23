@@ -5,7 +5,7 @@ import {
   PROJECT_IDENTIFIER_REGEX,
   PROJECT_STATUSES,
   PROJECT_VISIBILITIES,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,4 +1,4 @@
-import { formatDuration as formatDurationMs } from '@lobechat/utils';
+import { formatDuration as formatDurationMs } from '@northcx/utils';
 
 export const formatDuration = (ms: number): string => formatDurationMs(ms, { minUnit: 's' });
 

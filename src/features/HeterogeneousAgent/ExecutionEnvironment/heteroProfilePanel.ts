@@ -1,5 +1,5 @@
-import { isLocalRuntimeHeterogeneousType } from '@lobechat/heterogeneous-agents';
-import type { DeviceExecutionTarget } from '@lobechat/types';
+import { isLocalRuntimeHeterogeneousType } from '@northcx/heterogeneous-agents';
+import type { DeviceExecutionTarget } from '@northcx/types';
 
 export type HeteroProfilePanel =
   /** Claude Code's cloud sandbox: token, GitHub credential and repositories. */

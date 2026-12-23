@@ -1,6 +1,6 @@
-import { isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
-import { RequestTrigger } from '@lobechat/types';
+import { isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

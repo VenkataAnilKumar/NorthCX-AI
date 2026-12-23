@@ -1,4 +1,4 @@
-import type { ClipboardMime } from '@lobechat/electron-client-ipc/streaming';
+import type { ClipboardMime } from '@northcx/electron-client-ipc/streaming';
 
 export interface ClipboardContent {
   data: ArrayBuffer;

@@ -1,4 +1,4 @@
-import type { ReviewAdjudication, ReviewProposalEdit } from '@lobechat/types';
+import type { ReviewAdjudication, ReviewProposalEdit } from '@northcx/types';
 import { and, desc, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 
 import type { NewVerifyReviewPrediction } from '../schemas/verify';

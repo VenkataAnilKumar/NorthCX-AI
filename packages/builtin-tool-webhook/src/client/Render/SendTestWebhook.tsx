@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Text } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import type { SendTestWebhookState, WebhookIdArgs } from '../../types';

@@ -1,4 +1,4 @@
-import type { AcceptanceAccessDecision, AcceptanceAccessRequestStatus } from '@lobechat/types';
+import type { AcceptanceAccessDecision, AcceptanceAccessRequestStatus } from '@northcx/types';
 
 /**
  * The answers a viewer is offered on one access request. Deciders answer

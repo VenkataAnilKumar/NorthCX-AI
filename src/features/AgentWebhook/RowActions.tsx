@@ -1,7 +1,7 @@
 'use client';
 
-import type { InboundWebhookItem } from '@lobechat/types';
 import { ActionIcon, type DropdownItem, DropdownMenu, Flexbox, Icon } from '@lobehub/ui';
+import type { InboundWebhookItem } from '@northcx/types';
 import {
   CopyIcon,
   HistoryIcon,

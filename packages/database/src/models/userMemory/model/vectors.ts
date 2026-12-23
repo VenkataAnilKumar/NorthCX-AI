@@ -4,7 +4,7 @@ import type {
   UserMemoryIdentityInsert,
   UserMemoryInsert,
   UserMemoryPreferenceInsert,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import {

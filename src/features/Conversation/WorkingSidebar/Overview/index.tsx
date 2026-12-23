@@ -1,10 +1,10 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, toast } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import type { DeviceGitLinkedPullRequest } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowDownIcon,

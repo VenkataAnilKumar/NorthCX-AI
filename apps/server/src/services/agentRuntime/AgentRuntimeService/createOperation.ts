@@ -1,9 +1,9 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import { resolveRunRootAgentId } from '@lobechat/agent-runtime';
-import { WebhookDeliveryApiName, WebhookDeliveryIdentifier } from '@lobechat/builtin-tool-webhook';
-import { ToolNameResolver } from '@lobechat/context-engine';
-import { RequestTrigger } from '@lobechat/types';
+import { resolveRunRootAgentId } from '@northcx/agent-runtime';
+import { WebhookDeliveryApiName, WebhookDeliveryIdentifier } from '@northcx/builtin-tool-webhook';
+import { ToolNameResolver } from '@northcx/context-engine';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import {

@@ -1,10 +1,10 @@
-import { readAttachmentContinuation } from '@lobechat/prompts';
+import { readAttachmentContinuation } from '@northcx/prompts';
 import {
   formatTextWindowAttributes,
   formatTextWindowNotice,
   sliceReadWindow,
-} from '@lobechat/prompts/textWindow';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+} from '@northcx/prompts/textWindow';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import type { ReadAttachmentArgs, ReadAttachmentState } from '../types';
 

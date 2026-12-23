@@ -1,25 +1,25 @@
-import { topics } from '@lobechat/database/schemas';
+import { topics } from '@northcx/database/schemas';
 import type {
   MemoryExtractionAgent,
   MemoryExtractionJob,
   MemoryExtractionResult,
-} from '@lobechat/memory-user-memory';
+} from '@northcx/memory-user-memory';
 import {
   LobeChatTopicContextProvider,
   LobeChatTopicResultRecorder,
   MemoryExtractionService,
   RetrievalUserMemoryContextProvider,
   RetrievalUserMemoryIdentitiesProvider,
-} from '@lobechat/memory-user-memory';
-import type { GenerateObjectPayload } from '@lobechat/model-runtime';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { tracer } from '@lobechat/observability-otel/modules/memory-user-memory';
+} from '@northcx/memory-user-memory';
+import type { GenerateObjectPayload } from '@northcx/model-runtime';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { tracer } from '@northcx/observability-otel/modules/memory-user-memory';
 import type {
   ChatTopicMetadata,
   MemoryExtractionAgentCallTrace,
   MemoryExtractionTracePayload,
   UserServiceModelConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { join } from 'pathe';
 

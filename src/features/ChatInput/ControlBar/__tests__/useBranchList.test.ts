@@ -8,7 +8,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { DeviceGitBranchListItem } from '@lobechat/types';
+import type { DeviceGitBranchListItem } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';
@@ -23,7 +23,7 @@ import { initialGitStatusState, useGitStatusStore } from '@/store/device/gitStat
 import { useBranchList } from '../useBranchList';
 import { useWorktreeBranchSeed } from '../useWorktreeBranchSeed';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

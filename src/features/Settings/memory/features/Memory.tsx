@@ -1,8 +1,8 @@
 'use client';
 
-import { type UserMemoryEffort, type UserMemorySettings } from '@lobechat/types';
 import { Flexbox, Icon, Switch, Tooltip } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { type UserMemoryEffort, type UserMemorySettings } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { CircleHelpIcon } from 'lucide-react';
 import { memo } from 'react';

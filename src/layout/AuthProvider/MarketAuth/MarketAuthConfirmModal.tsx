@@ -1,7 +1,7 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Block, Text } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 

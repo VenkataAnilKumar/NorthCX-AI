@@ -13,7 +13,7 @@ import {
   UploadPartCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { reportLargeAllocation } from '@lobechat/const/largeAllocation';
+import { reportLargeAllocation } from '@northcx/const/largeAllocation';
 import mime from 'mime';
 import { z } from 'zod';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktopOidcClient } from '@lobechat/const';
 import { Button, Flexbox } from '@lobehub/ui';
+import { isDesktopOidcClient } from '@northcx/const';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

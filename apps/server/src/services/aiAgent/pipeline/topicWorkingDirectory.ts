@@ -1,4 +1,4 @@
-import { getWorkingDirEffectivePath } from '@lobechat/types';
+import { getWorkingDirEffectivePath } from '@northcx/types';
 import debug from 'debug';
 
 import type { TopicModel } from '@/database/models/topic';

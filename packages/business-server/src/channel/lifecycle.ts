@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 
 export interface DefaultChannelParams {
   /** The main Agent of the new workspace or project. */

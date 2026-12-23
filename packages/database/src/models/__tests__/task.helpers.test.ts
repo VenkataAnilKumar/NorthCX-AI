@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { isUniqueViolation } from '../../utils/uniqueViolation';

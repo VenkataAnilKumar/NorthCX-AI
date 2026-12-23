@@ -1,5 +1,5 @@
-import { MAX_READ_WINDOW_LINES } from '@lobechat/prompts/textWindow';
-import { type BuiltinToolManifest } from '@lobechat/types';
+import { MAX_READ_WINDOW_LINES } from '@northcx/prompts/textWindow';
+import { type BuiltinToolManifest } from '@northcx/types';
 
 import { AttachmentsApiName, AttachmentsIdentifier } from './types';
 

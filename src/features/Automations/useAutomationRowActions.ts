@@ -1,5 +1,5 @@
-import { agentDisplayName, type InboundWebhookItem } from '@lobechat/types';
 import { confirmModal, toast } from '@lobehub/ui';
+import { agentDisplayName, type InboundWebhookItem } from '@northcx/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

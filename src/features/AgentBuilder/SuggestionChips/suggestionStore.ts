@@ -1,11 +1,11 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   BUILDER_SUGGESTION_PROMPT_VERSION,
   BUILDER_SUGGESTION_SCHEMA_NAME,
   type BuilderSuggestionItem,
   chainBuilderSuggestion,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

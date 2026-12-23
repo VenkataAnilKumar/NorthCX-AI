@@ -3,11 +3,11 @@ import type {
   KimiCodeQuotaSnapshot,
   QuotaAccountIdentity,
   QuotaLimitReading,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import {
   buildKimiCodeQuotaWindows,
   kimiCodeQuotaReadings,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 export const buildKimiCodePanelSnapshot = (
   account: {

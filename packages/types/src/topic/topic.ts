@@ -577,7 +577,7 @@ export interface ChatTopicMetadata {
    * own. Ignored outside a workspace, where there is one drive. The server
    * issues the run's storage claim for this drive and nothing else, so a
    * folder path always means a folder on the drive named here. Mirrors
-   * `SandboxDrive` in `@lobechat/builtin-tool-cloud-sandbox`, inlined to keep
+   * `SandboxDrive` in `@northcx/builtin-tool-cloud-sandbox`, inlined to keep
    * this package free of a dependency on the tool layer.
    */
   sandboxDrive?: 'personal' | 'public';

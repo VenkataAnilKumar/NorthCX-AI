@@ -3,7 +3,7 @@ import type {
   WorkListItem,
   WorkSummaryItem,
   WorkVersionItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { createReplicaState, type ReplicaPagedData, type ReplicaState } from '@/libs/replica';
 

@@ -1,4 +1,4 @@
-import type { TaskAutomationPauseCause } from '@lobechat/types';
+import type { TaskAutomationPauseCause } from '@northcx/types';
 
 export interface NotifyScheduledTaskCompletedParams {
   /** Agent executing the task — lets inbox surfaces render its avatar. */

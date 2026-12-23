@@ -1,6 +1,6 @@
-import { CanvasApiName, CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
-import type { BuiltinToolContext, BuiltinToolResult } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
+import type { BuiltinToolContext, BuiltinToolResult } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { canvasService } from '@/services/canvas';
 import { stashWorkIntent } from '@/utils/clientWorkIntentStash';

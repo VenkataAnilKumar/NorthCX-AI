@@ -1,4 +1,4 @@
-import type { ChatTopic, ConversationMode, UIChatMessage } from '@lobechat/types';
+import type { ChatTopic, ConversationMode, UIChatMessage } from '@northcx/types';
 
 export const getSendConversationMode = (
   _agentId: string,

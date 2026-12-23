@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { WorkingDirEntry } from '@lobechat/types';
+import type { WorkingDirEntry } from '@northcx/types';
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

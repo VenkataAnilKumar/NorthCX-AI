@@ -1,8 +1,8 @@
 'use client';
 
-import type { DeviceScope } from '@lobechat/types';
 import { AreaChart, Tracker } from '@lobehub/charts';
 import { Button, Flexbox, Text } from '@lobehub/ui';
+import type { DeviceScope } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 

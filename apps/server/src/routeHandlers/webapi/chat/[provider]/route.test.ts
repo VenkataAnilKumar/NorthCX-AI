@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { REQUEST_TOPIC_ID_HEADER } from '@lobechat/const';
-import { type LobeRuntimeAI } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType, ModelEmptyError, ModelRuntime } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { REQUEST_TOPIC_ID_HEADER } from '@northcx/const';
+import { type LobeRuntimeAI } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType, ModelEmptyError, ModelRuntime } from '@northcx/model-runtime';
+import { ChatErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';

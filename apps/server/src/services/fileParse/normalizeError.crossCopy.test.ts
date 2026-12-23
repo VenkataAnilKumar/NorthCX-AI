@@ -58,13 +58,13 @@ const loadCopies = async () => {
   vi.resetModules();
   const copyA = await import('./index');
   const errorsA = await import('./errors');
-  const loadersA = await import('@lobechat/file-loaders');
+  const loadersA = await import('@northcx/file-loaders');
   copyA.getSharedFileParseRunner();
 
   vi.resetModules();
   const { DocumentService } = await import('../document');
   const errorsB = await import('./errors');
-  const loadersB = await import('@lobechat/file-loaders');
+  const loadersB = await import('@northcx/file-loaders');
   const { DocumentModel } = await import('@/database/models/document');
   const { FileModel } = await import('@/database/models/file');
   const { KnowledgeBaseModel } = await import('@/database/models/knowledgeBase');

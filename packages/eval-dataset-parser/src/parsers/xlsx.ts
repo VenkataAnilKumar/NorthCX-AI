@@ -1,4 +1,4 @@
-import { clampSheetRefToData } from '@lobechat/file-loaders/src/xlsxBudget';
+import { clampSheetRefToData } from '@northcx/file-loaders/src/xlsxBudget';
 import * as XLSX from 'xlsx';
 
 import type { ParseOptions, ParseResult } from '../types';

@@ -1,12 +1,12 @@
-import { AgentRuntime } from '@lobechat/agent-runtime';
+import { AgentRuntime } from '@northcx/agent-runtime';
 import {
   getSystemPrompt as getActivatorSystemPrompt,
   LobeActivatorIdentifier,
   LobeActivatorManifest,
-} from '@lobechat/builtin-tool-activator';
-import { SkillsApiName, SkillsIdentifier, SkillsManifest } from '@lobechat/builtin-tool-skills';
-import { generateToolsFromManifest, type LobeToolManifest } from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/builtin-tool-activator';
+import { SkillsApiName, SkillsIdentifier, SkillsManifest } from '@northcx/builtin-tool-skills';
+import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_AGENT_CHAT_CONFIG, DEFAULT_AGENT_CONFIG } from '@/const/settings';

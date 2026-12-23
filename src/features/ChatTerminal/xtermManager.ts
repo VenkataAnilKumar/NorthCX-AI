@@ -1,6 +1,6 @@
 import '@xterm/xterm/css/xterm.css';
 
-import type { TerminalDataPayload, TerminalExitPayload } from '@lobechat/electron-client-ipc';
+import type { TerminalDataPayload, TerminalExitPayload } from '@northcx/electron-client-ipc';
 import { FitAddon } from '@xterm/addon-fit';
 import { WebLinksAddon } from '@xterm/addon-web-links';
 import { WebglAddon } from '@xterm/addon-webgl';

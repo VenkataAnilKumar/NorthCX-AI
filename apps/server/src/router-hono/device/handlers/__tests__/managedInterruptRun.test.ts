@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@lobechat/database';
-import { agentOperations, topics, users, workspaces } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import type { LobeChatDatabase } from '@northcx/database';
+import { agentOperations, topics, users, workspaces } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { inArray } from 'drizzle-orm';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

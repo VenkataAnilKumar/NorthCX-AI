@@ -1,4 +1,4 @@
-import type { ArtboardBoardView } from '@lobechat/types';
+import type { ArtboardBoardView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FilePenLineIcon, FileXIcon, ImageOffIcon } from 'lucide-react';
 import { memo } from 'react';

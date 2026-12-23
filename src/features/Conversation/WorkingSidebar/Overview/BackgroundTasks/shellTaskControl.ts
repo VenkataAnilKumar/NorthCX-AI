@@ -2,7 +2,7 @@ import {
   observeCommandOutput,
   type ShellBackgroundTask,
   type ShellCommandObservation,
-} from '@lobechat/tool-runtime';
+} from '@northcx/tool-runtime';
 
 import { cloudSandboxService } from '@/services/cloudSandbox';
 import { deviceService } from '@/services/device';

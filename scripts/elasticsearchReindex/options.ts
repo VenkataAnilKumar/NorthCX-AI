@@ -1,5 +1,5 @@
-import type { FtsSearchDocumentEntity } from '@lobechat/types';
-import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
+import type { FtsSearchDocumentEntity } from '@northcx/types';
+import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
 
 export interface FtsSearchReindexElasticsearchEnvironment {
   apiKeyEnvironmentName: string;

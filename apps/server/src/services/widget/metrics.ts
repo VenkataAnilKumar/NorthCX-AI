@@ -1,4 +1,4 @@
-import type { WidgetManifest, WidgetOutput } from '@lobechat/types';
+import type { WidgetManifest, WidgetOutput } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { MetricModel } from '@/database/models/metric';

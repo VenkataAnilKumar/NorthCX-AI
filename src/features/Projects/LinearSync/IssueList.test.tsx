@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { LinearIssuePage, LinearIssueSummary } from '@lobechat/types';
+import type { LinearIssuePage, LinearIssueSummary } from '@northcx/types';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,6 +1,6 @@
-import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@lobechat/const';
-import type { ScreenCaptureAgentOption } from '@lobechat/electron-client-ipc';
-import { agentDisplayName } from '@lobechat/types';
+import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@northcx/const';
+import type { ScreenCaptureAgentOption } from '@northcx/electron-client-ipc';
+import { agentDisplayName } from '@northcx/types';
 
 import { isGeneratedAgentAvatar } from '@/components/AgentAvatar/resolve';
 

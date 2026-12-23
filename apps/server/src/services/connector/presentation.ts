@@ -1,4 +1,4 @@
-import type { ConnectorAuthKind } from '@lobechat/types';
+import type { ConnectorAuthKind } from '@northcx/types';
 
 import type { DecryptedConnector } from '@/database/models/connector';
 

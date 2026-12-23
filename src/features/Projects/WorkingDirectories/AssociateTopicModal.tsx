@@ -1,4 +1,3 @@
-import { getWorkingDirSourcePath } from '@lobechat/types';
 import {
   Alert,
   Button,
@@ -9,6 +8,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import { getWorkingDirSourcePath } from '@northcx/types';
 import { t } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

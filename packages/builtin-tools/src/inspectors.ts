@@ -1,4 +1,4 @@
-import type { BuiltinInspector } from '@lobechat/types';
+import type { BuiltinInspector } from '@northcx/types';
 
 /**
  * Builtin tools inspector registry

@@ -1,6 +1,6 @@
-import { hasCallableMcpEndpoint, isOptInMcpConnector } from '@lobechat/const';
-import { getConnectorMode, upsertConnectorEnabled, upsertPluginMode } from '@lobechat/types';
 import { confirmModal, toast } from '@lobehub/ui';
+import { hasCallableMcpEndpoint, isOptInMcpConnector } from '@northcx/const';
+import { getConnectorMode, upsertConnectorEnabled, upsertPluginMode } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

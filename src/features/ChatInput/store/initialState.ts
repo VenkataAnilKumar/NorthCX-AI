@@ -1,11 +1,11 @@
+import { type IEditor, type SlashOptions } from '@lobehub/editor';
+import { type ChatInputProps } from '@lobehub/editor/react';
 import {
   type MessageContextAccounting,
   type OpenAIChatMessage,
   type UIChatMessage,
   type VoiceMessageRecording,
-} from '@lobechat/types';
-import { type IEditor, type SlashOptions } from '@lobehub/editor';
-import { type ChatInputProps } from '@lobehub/editor/react';
+} from '@northcx/types';
 
 import { type ActionKeys } from '@/features/ChatInput';
 

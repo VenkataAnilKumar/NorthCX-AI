@@ -1,5 +1,5 @@
-import { deserializeParts } from '@lobechat/utils';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { deserializeParts } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 

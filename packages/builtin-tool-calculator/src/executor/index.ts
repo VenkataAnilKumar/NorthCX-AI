@@ -1,4 +1,4 @@
-import { BaseExecutor, type BuiltinToolResult, type IBuiltinToolExecutor } from '@lobechat/types';
+import { BaseExecutor, type BuiltinToolResult, type IBuiltinToolExecutor } from '@northcx/types';
 import { defBase } from '@thi.ng/base-n/base';
 import { all, create } from 'mathjs';
 import nerdamer from 'nerdamer-prime/all';

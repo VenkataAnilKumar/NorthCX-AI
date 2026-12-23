@@ -6,11 +6,11 @@ import type {
   McpEventSubscriptionSummary,
   SubscribeEventArgs,
   SubscribeEventState,
-} from '@lobechat/builtin-tool-mcp-events';
-import type { InboundWebhookChannelDelivery } from '@lobechat/types';
-import { isInboundWebhookOfKind } from '@lobechat/types';
-import { isLocalOrPrivateUrl } from '@lobechat/utils';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/builtin-tool-mcp-events';
+import type { InboundWebhookChannelDelivery } from '@northcx/types';
+import { isInboundWebhookOfKind } from '@northcx/types';
+import { isLocalOrPrivateUrl } from '@northcx/utils';
+import { isPlainRecord } from '@northcx/utils/object';
 import Ajv from 'ajv';
 import pMap from 'p-map';
 

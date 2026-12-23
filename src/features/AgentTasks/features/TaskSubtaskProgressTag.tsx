@@ -1,6 +1,6 @@
-import type { TaskDetailSubtask, TaskSubtaskProgress } from '@lobechat/types';
 import type { DropdownMenuProps } from '@lobehub/ui';
 import { Block, cssVar, DropdownMenu, Flexbox, Progress, Text, toast } from '@lobehub/ui';
+import type { TaskDetailSubtask, TaskSubtaskProgress } from '@northcx/types';
 import type { MouseEvent } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

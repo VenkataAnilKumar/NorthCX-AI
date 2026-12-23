@@ -1,4 +1,4 @@
-import type { ReadCardDocsParams, RenderUIParams } from '@lobechat/builtin-tool-a2ui';
+import type { ReadCardDocsParams, RenderUIParams } from '@northcx/builtin-tool-a2ui';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

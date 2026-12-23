@@ -3,7 +3,7 @@ import {
   ContextStatusEnum,
   TypesEnum,
   type UserMemoryExtractionMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { z } from 'zod';
 
 import { TopicModel } from '@/database/models/topic';

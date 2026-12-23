@@ -1,4 +1,4 @@
-import { reviewPredictionActions } from '@lobechat/const/verify';
+import { reviewPredictionActions } from '@northcx/const/verify';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -18,7 +18,7 @@ const buildSystemPrompt = () => {
 
 /**
  * The vocabulary lives twice: this list drives the model's JSON schema, and
- * `@lobechat/const/verify` drives the column it is stored in. A value added to
+ * `@northcx/const/verify` drives the column it is stored in. A value added to
  * one and not the other is a row the model can emit and the database refuses.
  */
 describe('REVIEW_PREDICTION_ACTIONS', () => {

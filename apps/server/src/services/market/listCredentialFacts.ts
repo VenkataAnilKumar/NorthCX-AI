@@ -1,5 +1,5 @@
-import { isDeviceUnlockCredKey } from '@lobechat/const/deviceUnlock';
 import type { MarketSDK } from '@lobehub/market-sdk';
+import { isDeviceUnlockCredKey } from '@northcx/const/deviceUnlock';
 
 // Discovery is on the first-token path even for tasks that never use a credential.
 const CREDENTIAL_DISCOVERY_TIMEOUT_MS = 3_000;

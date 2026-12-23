@@ -1,4 +1,4 @@
-import { GOMS_KLM_MODEL, GOMS_KLM_TRACE_SCHEMA } from '@lobechat/const/verify';
+import { GOMS_KLM_MODEL, GOMS_KLM_TRACE_SCHEMA } from '@northcx/const/verify';
 import { describe, expect, it } from 'vitest';
 
 import { parseKlmTrace, summarizeKlmTrace } from './interactionCost';

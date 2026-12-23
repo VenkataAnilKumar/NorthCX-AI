@@ -1,4 +1,4 @@
-import type { VerifyEvidenceType } from '@lobechat/types';
+import type { VerifyEvidenceType } from '@northcx/types';
 
 /** The stored-file fields that reveal what an artifact actually is. */
 export interface EvidenceFileShape {

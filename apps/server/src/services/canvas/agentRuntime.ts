@@ -1,6 +1,6 @@
-import { CanvasApiName, CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
-import { CanvasExecutionRuntime } from '@lobechat/builtin-tool-canvas/executionRuntime';
-import { createMediaFileItemsFromMessage } from '@lobechat/builtin-tool-lobe-agent';
+import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
+import { CanvasExecutionRuntime } from '@northcx/builtin-tool-canvas/executionRuntime';
+import { createMediaFileItemsFromMessage } from '@northcx/builtin-tool-lobe-agent';
 
 import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';

@@ -1,4 +1,3 @@
-import { type KnowledgeItem } from '@lobechat/types';
 import {
   Alert,
   Button,
@@ -10,6 +9,7 @@ import {
   Segmented,
   Select,
 } from '@lobehub/ui';
+import { type KnowledgeItem } from '@northcx/types';
 import { BookOpen, FileText, PlusIcon, SearchX, ServerCrash } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

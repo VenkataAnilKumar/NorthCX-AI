@@ -1,5 +1,5 @@
-import { TASK_STATUSES } from '@lobechat/builtin-tool-task';
-import type { TaskDetailActivity, TaskDetailData, TaskDetailSubtask } from '@lobechat/types';
+import { TASK_STATUSES } from '@northcx/builtin-tool-task';
+import type { TaskDetailActivity, TaskDetailData, TaskDetailSubtask } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { hasInFlightActivity } from './inFlight';

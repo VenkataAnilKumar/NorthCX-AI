@@ -1,4 +1,4 @@
-import type { SignalDecisionVerdict } from '@lobechat/types';
+import type { SignalDecisionVerdict } from '@northcx/types';
 
 import { aggregateWakeVerdictsAsync } from './aggregator';
 import type { WakeParticipant } from './conversation';

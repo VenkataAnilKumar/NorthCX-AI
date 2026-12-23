@@ -1,7 +1,7 @@
-import type { RecentItem } from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
 import type { FlexboxProps } from '@lobehub/ui';
 import { createStaticStyles, cssVar, cx, Flexbox, Icon, Skeleton, Text } from '@lobehub/ui';
+import type { RecentItem } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 import { HashIcon } from 'lucide-react';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

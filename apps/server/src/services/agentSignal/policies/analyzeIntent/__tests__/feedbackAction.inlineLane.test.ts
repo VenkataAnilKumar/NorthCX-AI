@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createProcedurePolicyOptions } from '../../../procedure';

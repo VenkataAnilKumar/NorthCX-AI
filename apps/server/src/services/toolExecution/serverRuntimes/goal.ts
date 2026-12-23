@@ -3,7 +3,7 @@ import {
   GoalIdentifier,
   resolveGoalAttemptBudget,
   resolveGoalScheduleConfig,
-} from '@lobechat/builtin-tool-goal';
+} from '@northcx/builtin-tool-goal';
 
 import { GoalService } from '@/server/services/goal';
 import { advanceGoal } from '@/server/services/goal/advanceGoal';

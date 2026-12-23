@@ -1,4 +1,4 @@
-import type { GoalRolloutGateCheck, GoalRolloutGateCheckKey } from '@lobechat/types';
+import type { GoalRolloutGateCheck, GoalRolloutGateCheckKey } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

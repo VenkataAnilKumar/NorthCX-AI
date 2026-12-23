@@ -1,7 +1,7 @@
 'use client';
 
-import type { ArtboardPhase } from '@lobechat/types';
 import { Flexbox, SearchBar, Segmented, Select } from '@lobehub/ui';
+import type { ArtboardPhase } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

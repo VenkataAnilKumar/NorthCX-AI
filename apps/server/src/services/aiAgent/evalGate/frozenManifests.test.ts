@@ -1,4 +1,4 @@
-import { generateToolsFromManifest } from '@lobechat/context-engine';
+import { generateToolsFromManifest } from '@northcx/context-engine';
 import { expect, it } from 'vitest';
 
 import type { ShareGateToolSet } from '../shareGate/types';

@@ -1,7 +1,5 @@
 'use client';
 
-import type { FileShareSettings, FileShareVisibility } from '@lobechat/types';
-import { fileShareUrl } from '@lobechat/utils/fileShare';
 import {
   Button,
   copyToClipboard,
@@ -13,6 +11,8 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import type { FileShareSettings, FileShareVisibility } from '@northcx/types';
+import { fileShareUrl } from '@northcx/utils/fileShare';
 import { CopyIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { cssVar, DraggablePanel } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { lazy, memo, Suspense, useEffect, useState } from 'react';
 
 import { useToggleTerminalPanelHotkey } from '@/hooks/useHotkeys';

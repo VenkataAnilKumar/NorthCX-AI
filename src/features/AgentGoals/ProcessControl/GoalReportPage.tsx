@@ -1,7 +1,7 @@
 'use client';
 
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import { Button, createStaticStyles, cssVar, Skeleton } from '@lobehub/ui';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import { Maximize2 } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

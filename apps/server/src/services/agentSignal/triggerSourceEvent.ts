@@ -1,7 +1,7 @@
 import {
   AGENT_SIGNAL_SOURCE_TYPES,
   type AgentSignalSourcePayloadMap,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 import { TRPCError } from '@trpc/server';
 
 import type { AgentSignalSourceEventInput } from './emitter';

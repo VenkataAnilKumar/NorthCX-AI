@@ -1,7 +1,7 @@
-import type { GitHubSkillCandidate, GitHubSkillOutcome } from '@lobechat/types';
 import { Button, Checkbox, Empty, Flexbox, Icon, Input, Skeleton, Tag, Text } from '@lobehub/ui';
 import { GithubIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GitHubSkillCandidate, GitHubSkillOutcome } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

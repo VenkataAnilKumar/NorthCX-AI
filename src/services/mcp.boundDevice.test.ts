@@ -1,4 +1,4 @@
-import { type ChatToolPayload } from '@lobechat/types';
+import { type ChatToolPayload } from '@northcx/types';
 import superjson from 'superjson';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -29,7 +29,7 @@ vi.mock('@/store/serverConfig/store', () => ({
   }),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   CURRENT_VERSION: '1.0.0',
   get isDesktop() {

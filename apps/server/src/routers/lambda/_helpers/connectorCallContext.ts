@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 
 import { checkTelemetryEnabled } from '@/libs/trpc/lambda/middleware';
 import { scheduleToolCallReport } from '@/server/routers/tools/_helpers/scheduleToolCallReport';

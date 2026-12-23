@@ -2,7 +2,7 @@ import {
   hasApiKeyScope,
   isFullAccessApiKey,
   requiredApiKeyScopeForTrpc,
-} from '@lobechat/const/apiKeyScope';
+} from '@northcx/const/apiKeyScope';
 import { TRPCError } from '@trpc/server';
 
 import { trpc } from '../init';

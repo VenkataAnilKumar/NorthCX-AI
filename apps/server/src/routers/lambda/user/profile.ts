@@ -1,7 +1,7 @@
-import { isDesktop } from '@lobechat/const';
-import { isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import type { UserInitializationState, UserPreference } from '@lobechat/types';
-import { Plans, UserGuideSchema } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import { isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import type { UserInitializationState, UserPreference } from '@northcx/types';
+import { Plans, UserGuideSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';

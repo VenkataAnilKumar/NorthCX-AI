@@ -1,4 +1,4 @@
-import type { LobeToolMeta } from '@lobechat/types';
+import type { LobeToolMeta } from '@northcx/types';
 
 import type { ToolStoreState } from '../../initialState';
 import {

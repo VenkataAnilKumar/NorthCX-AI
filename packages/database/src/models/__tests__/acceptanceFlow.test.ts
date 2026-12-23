@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { FULL_FRAME_RECT } from '@lobechat/const/verify';
-import type { AcceptanceFlowDefinition, AcceptanceReviewAnnotation } from '@lobechat/types';
+import { FULL_FRAME_RECT } from '@northcx/const/verify';
+import type { AcceptanceFlowDefinition, AcceptanceReviewAnnotation } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

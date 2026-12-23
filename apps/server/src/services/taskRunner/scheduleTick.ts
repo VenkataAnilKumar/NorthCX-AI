@@ -1,4 +1,4 @@
-import { isCronOccurrence } from '@lobechat/utils/cronEval';
+import { isCronOccurrence } from '@northcx/utils/cronEval';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, eq } from 'drizzle-orm';

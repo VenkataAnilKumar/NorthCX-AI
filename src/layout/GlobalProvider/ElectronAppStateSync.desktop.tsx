@@ -1,7 +1,7 @@
 'use client';
 
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import { Button, createModal, ModalFooter } from '@lobehub/ui';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,4 +1,4 @@
-import type { ChatModelCard } from '@lobechat/types';
+import type { ChatModelCard } from '@northcx/types';
 import type {
   AIBaseModelCard,
   AiFullModelCard,
@@ -500,7 +500,7 @@ const getProviderLocalConfig = async (
 
   if (provider === ModelProvider.LobeHub) {
     const { loadModels } =
-      (await import('@lobechat/business-model-bank/model-config')) as BusinessModelConfigModule;
+      (await import('@northcx/business-model-bank/model-config')) as BusinessModelConfigModule;
     const models = await loadModels();
     return models.filter((model) => model.providerId === ModelProvider.LobeHub);
   }
@@ -749,7 +749,7 @@ export const processMultiProviderModelList = async (
   providerid?: ModelProviderKey,
 ): Promise<ChatModelCard[]> => {
   const { loadModels } =
-    (await import('@lobechat/business-model-bank/model-config')) as BusinessModelConfigModule;
+    (await import('@northcx/business-model-bank/model-config')) as BusinessModelConfigModule;
   const builtinModels = await loadModels();
 
   // If providerid is provided, try to get the local configuration for that provider

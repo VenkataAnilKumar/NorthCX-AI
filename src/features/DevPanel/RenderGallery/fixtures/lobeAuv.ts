@@ -1,6 +1,6 @@
 'use client';
 
-import { AuvApiName, AuvIdentifier } from '@lobechat/builtin-tool-auv';
+import { AuvApiName, AuvIdentifier } from '@northcx/builtin-tool-auv';
 
 import { defineFixtures, variants } from './_helpers';
 

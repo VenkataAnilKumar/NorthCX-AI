@@ -1,7 +1,7 @@
 'use client';
 
-import type { UserCredSummary } from '@lobechat/types';
 import { Empty, Tag } from '@lobehub/ui';
+import type { UserCredSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useMutation } from '@tanstack/react-query';
 import { Share2 } from 'lucide-react';

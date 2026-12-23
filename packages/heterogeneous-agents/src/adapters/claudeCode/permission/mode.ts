@@ -1,4 +1,4 @@
-import type { HeteroPermissionMode, HeteroPermissionModeFallback } from '@lobechat/types';
+import type { HeteroPermissionMode, HeteroPermissionModeFallback } from '@northcx/types';
 
 /**
  * The mode Claude Code can actually run in: as root, `bypassPermissions` falls

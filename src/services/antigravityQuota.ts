@@ -1,7 +1,7 @@
 import type {
   AntigravityQuotaParams,
   AntigravityQuotaSnapshot,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

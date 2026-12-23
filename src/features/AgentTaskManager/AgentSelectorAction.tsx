@@ -1,5 +1,5 @@
-import { agentDisplayName } from '@lobechat/types';
 import { Center, createStaticStyles, cx, Flexbox, Popover } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { ChevronsUpDownIcon } from 'lucide-react';
 import { memo, Suspense, useCallback, useMemo, useState } from 'react';

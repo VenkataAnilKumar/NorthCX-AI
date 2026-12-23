@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { fileChatSelectors, useFileStore } from '@/store/file';

@@ -1,6 +1,6 @@
-import type { SearchFilesState } from '@lobechat/tool-runtime';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { SearchFilesState } from '@northcx/tool-runtime';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import SearchResult from './Result';

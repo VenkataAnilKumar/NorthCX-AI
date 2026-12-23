@@ -1,4 +1,4 @@
-import { type BusinessOidcAppSignIn } from '@lobechat/business-const';
+import { type BusinessOidcAppSignIn } from '@northcx/business-const';
 
 export interface BusinessAppSignInPageProps {
   /** The app whose page is shown, from `BUSINESS_OIDC_APP_SIGN_INS`. */

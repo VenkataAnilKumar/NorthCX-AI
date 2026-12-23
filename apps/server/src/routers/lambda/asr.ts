@@ -1,5 +1,5 @@
-import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import { RequestTrigger } from '@lobechat/types';
+import { hasApiKeyScope, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

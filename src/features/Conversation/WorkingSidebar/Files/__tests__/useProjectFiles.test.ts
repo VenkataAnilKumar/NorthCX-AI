@@ -5,7 +5,7 @@ const captured = vi.hoisted(() => ({
   options: undefined as { refreshInterval?: number; revalidateOnFocus?: boolean } | undefined,
 }));
 
-vi.mock('@lobechat/const', () => ({ isDesktop: true }));
+vi.mock('@northcx/const', () => ({ isDesktop: true }));
 vi.mock('@/store/chat', () => ({ useChatStore: () => true }));
 vi.mock('@/store/chat/selectors', () => ({
   operationSelectors: { isAgentRuntimeRunning: Symbol('isAgentRuntimeRunning') },

@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentProfileStats } from '@lobechat/types';
-import { formatDuration } from '@lobechat/utils';
 import { Block, cssVar, Divider, Flexbox, Skeleton } from '@lobehub/ui';
+import type { AgentProfileStats } from '@northcx/types';
+import { formatDuration } from '@northcx/utils';
 import { Fragment, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

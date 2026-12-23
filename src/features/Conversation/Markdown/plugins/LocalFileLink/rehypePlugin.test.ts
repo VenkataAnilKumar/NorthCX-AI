@@ -5,7 +5,7 @@ import { rehypeLobeLink } from '@/features/EntityLink/rehypePlugin';
 import { LOBE_LOCAL_FILE_LINK_TAG } from './parse';
 import { rehypeLocalFileLink } from './rehypePlugin';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   isDesktop: false,
 }));

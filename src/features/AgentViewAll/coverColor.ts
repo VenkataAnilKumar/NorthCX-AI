@@ -1,5 +1,5 @@
-import type { SidebarAgentItem } from '@lobechat/types';
 import { parseAgentAvatar } from '@lobehub/ui';
+import type { SidebarAgentItem } from '@northcx/types';
 
 import { isDefaultAgentAvatar } from '@/components/AgentAvatar';
 import { AGENT_TILE_COLORS, getAgentTileTraits } from '@/components/AgentAvatar/tile';

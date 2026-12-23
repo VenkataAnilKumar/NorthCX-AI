@@ -1,9 +1,9 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceExecutionTarget } from '@lobechat/types';
-import { isSharedExecutionTarget, isSharedExecutionTargetAgent } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceExecutionTarget } from '@northcx/types';
+import { isSharedExecutionTarget, isSharedExecutionTargetAgent } from '@northcx/types';
 import { t } from 'i18next';
 import { useCallback } from 'react';
 

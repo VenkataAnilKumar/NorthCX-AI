@@ -1,4 +1,4 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
+import { ConnectorDataError } from '@northcx/connector-data';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { gmailUnderstandingProvider } from './gmail';

@@ -3,7 +3,7 @@ import {
   AGENT_DOCUMENT_FILE_TYPE,
   AGENT_DOCUMENT_SKILL_CATEGORY,
   AGENT_SIGNAL_SOURCE_TYPE,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import type * as ReactRouterDom from 'react-router';

@@ -1,4 +1,4 @@
-import type { DiscoverAssistantDetail } from '@lobechat/types';
+import type { DiscoverAssistantDetail } from '@northcx/types';
 import { customAlphabet } from 'nanoid/non-secure';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

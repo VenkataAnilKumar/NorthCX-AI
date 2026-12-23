@@ -1,7 +1,7 @@
 'use client';
 
-import { isValidDirectoryName } from '@lobechat/utils/directoryName';
 import { Button, createModal, Flexbox, Input, Text, useModalContext } from '@lobehub/ui';
+import { isValidDirectoryName } from '@northcx/utils/directoryName';
 import { t } from 'i18next';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

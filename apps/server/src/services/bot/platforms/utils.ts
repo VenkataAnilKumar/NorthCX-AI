@@ -1,5 +1,5 @@
-import { DEFAULT_BOT_DEBOUNCE_MS } from '@lobechat/const';
-import { formatDuration as formatDurationMs, merge } from '@lobechat/utils';
+import { DEFAULT_BOT_DEBOUNCE_MS } from '@northcx/const';
+import { formatDuration as formatDurationMs, merge } from '@northcx/utils';
 
 import type {
   BotProviderConfig,

@@ -1,6 +1,6 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { type SidebarVisibility } from '@lobechat/types';
 import { confirmModal, toast } from '@lobehub/ui';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { type SidebarVisibility } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

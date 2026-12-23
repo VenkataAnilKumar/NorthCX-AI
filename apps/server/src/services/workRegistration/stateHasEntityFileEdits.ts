@@ -2,13 +2,13 @@ import {
   isSkillsIdentifier,
   LegacySkillsIdentifier,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
+} from '@northcx/builtin-tool-skills';
 import {
   classifyEditedFile,
   CLOUD_SANDBOX_IDENTIFIER,
   type FileEditToolCallRecord,
   scanOperationFileEdits,
-} from '@lobechat/builtin-tools/fileEditScan';
+} from '@northcx/builtin-tools/fileEditScan';
 
 /** Whether a sandbox `exportFile` call's arguments target an entity file. */
 const exportArgsTargetEntityFile = (rawArguments: string): boolean => {

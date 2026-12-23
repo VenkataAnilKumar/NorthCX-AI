@@ -1,13 +1,13 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { GoalIdentifier, hasUnfinishedGoalProposal } from '@lobechat/builtin-tool-goal';
-import { LobeAgentManifest } from '@lobechat/builtin-tool-lobe-agent';
-import { MessageToolIdentifier } from '@lobechat/builtin-tool-message';
-import { ProjectIdentifier } from '@lobechat/builtin-tool-project';
-import { TaskIdentifier } from '@lobechat/builtin-tool-task';
-import type { AgentGroupConfig } from '@lobechat/context-engine';
-import type { CompressedToolSelection } from '@lobechat/types';
-import { isNonEmptyString } from '@lobechat/utils/object';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { GoalIdentifier, hasUnfinishedGoalProposal } from '@northcx/builtin-tool-goal';
+import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
+import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
+import { ProjectIdentifier } from '@northcx/builtin-tool-project';
+import { TaskIdentifier } from '@northcx/builtin-tool-task';
+import type { AgentGroupConfig } from '@northcx/context-engine';
+import type { CompressedToolSelection } from '@northcx/types';
+import { isNonEmptyString } from '@northcx/utils/object';
 import debug from 'debug';
 import type { ModelAbilities } from 'model-bank';
 

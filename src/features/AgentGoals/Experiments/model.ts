@@ -1,5 +1,5 @@
-import type { GoalGraphSnapshot, GoalNodeKind } from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
+import type { GoalGraphSnapshot, GoalNodeKind } from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
 
 import type { GoalGraphView, GoalNodeView } from '../ProcessControl/goalGraphViewModel';
 

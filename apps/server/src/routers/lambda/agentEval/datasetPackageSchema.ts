@@ -1,4 +1,4 @@
-import type { AgentEvalDatasetPackage } from '@lobechat/types';
+import type { AgentEvalDatasetPackage } from '@northcx/types';
 import { z } from 'zod';
 
 import {

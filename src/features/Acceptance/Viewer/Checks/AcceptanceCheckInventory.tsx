@@ -1,8 +1,8 @@
 'use client';
 
-import { isDraftVerifyRun } from '@lobechat/const/verify';
 import { ActionIcon, Flexbox, Select, toast, useResponsive } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDraftVerifyRun } from '@northcx/const/verify';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import type { ReactNode } from 'react';

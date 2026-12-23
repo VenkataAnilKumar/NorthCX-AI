@@ -1,37 +1,37 @@
-import { A2uiInspectors, A2uiManifest, A2uiRenders } from '@lobechat/builtin-tool-a2ui/client';
+import { A2uiInspectors, A2uiManifest, A2uiRenders } from '@northcx/builtin-tool-a2ui/client';
 import {
   LobeActivatorInspectors,
   LobeActivatorManifest,
   LobeActivatorRenders,
-} from '@lobechat/builtin-tool-activator/client';
+} from '@northcx/builtin-tool-activator/client';
 import {
   AgentBuilderInspectors,
   AgentBuilderInterventions,
   AgentBuilderManifest,
   AgentBuilderRenders,
   AgentBuilderStreamings,
-} from '@lobechat/builtin-tool-agent-builder/client';
+} from '@northcx/builtin-tool-agent-builder/client';
 import {
   AgentDocumentsInspectors,
   AgentDocumentsInterventions,
   AgentDocumentsManifest,
   AgentDocumentsRenders,
   AgentDocumentsStreamings,
-} from '@lobechat/builtin-tool-agent-documents/client';
+} from '@northcx/builtin-tool-agent-documents/client';
 import {
   AgentManagementInspectors,
   AgentManagementManifest,
   AgentManagementRenders,
   AgentManagementStreamings,
-} from '@lobechat/builtin-tool-agent-management/client';
-import { ArtboardInspectors, ArtboardManifest } from '@lobechat/builtin-tool-artboard/client';
-import { AuvIdentifier, AuvInspectors } from '@lobechat/builtin-tool-auv/client';
+} from '@northcx/builtin-tool-agent-management/client';
+import { ArtboardInspectors, ArtboardManifest } from '@northcx/builtin-tool-artboard/client';
+import { AuvIdentifier, AuvInspectors } from '@northcx/builtin-tool-auv/client';
 import {
   BrowserInspectors,
   BrowserManifest,
   BrowserRenders,
-} from '@lobechat/builtin-tool-browser/client';
-import { CanvasInspectors, CanvasManifest } from '@lobechat/builtin-tool-canvas/client';
+} from '@northcx/builtin-tool-browser/client';
+import { CanvasInspectors, CanvasManifest } from '@northcx/builtin-tool-canvas/client';
 import {
   ClaudeCodeApiName,
   ClaudeCodeIdentifier,
@@ -39,22 +39,22 @@ import {
   ClaudeCodeInterventions,
   ClaudeCodeRenders,
   ClaudeCodeStreamings,
-} from '@lobechat/builtin-tool-claude-code/client';
+} from '@northcx/builtin-tool-claude-code/client';
 import {
   CloudSandboxInspectors,
   CloudSandboxInterventions,
   CloudSandboxManifest,
   CloudSandboxRenders,
   CloudSandboxStreamings,
-} from '@lobechat/builtin-tool-cloud-sandbox/client';
-import { CredsIdentifier, CredsInterventions } from '@lobechat/builtin-tool-creds/client';
+} from '@northcx/builtin-tool-cloud-sandbox/client';
+import { CredsIdentifier, CredsInterventions } from '@northcx/builtin-tool-creds/client';
 import {
   DashboardInspectors,
   DashboardInterventions,
   DashboardManifest,
   DashboardRenders,
   LegacyDashboardIdentifier,
-} from '@lobechat/builtin-tool-dashboard/client';
+} from '@northcx/builtin-tool-dashboard/client';
 import {
   GoalInspectors,
   GoalInterventions,
@@ -63,38 +63,38 @@ import {
   GoalSupervisorInspectors,
   GoalSupervisorManifest,
   LegacyGoalIdentifier,
-} from '@lobechat/builtin-tool-goal/client';
+} from '@northcx/builtin-tool-goal/client';
 import {
   GroupAgentBuilderInspectors,
   GroupAgentBuilderManifest,
   GroupAgentBuilderRenders,
   GroupAgentBuilderStreamings,
-} from '@lobechat/builtin-tool-group-agent-builder/client';
+} from '@northcx/builtin-tool-group-agent-builder/client';
 import {
   GroupManagementInspectors,
   GroupManagementInterventions,
   GroupManagementManifest,
   GroupManagementRenders,
   GroupManagementStreamings,
-} from '@lobechat/builtin-tool-group-management/client';
+} from '@northcx/builtin-tool-group-management/client';
 import {
   ImageGenerationInspectors,
   ImageGenerationManifest,
   ImageGenerationRenders,
   ImageGenerationStreamings,
-} from '@lobechat/builtin-tool-image-generation/client';
+} from '@northcx/builtin-tool-image-generation/client';
 import {
   KnowledgeBaseInspectors,
   KnowledgeBaseManifest,
   KnowledgeBaseRenders,
-} from '@lobechat/builtin-tool-knowledge-base/client';
+} from '@northcx/builtin-tool-knowledge-base/client';
 import {
   LobeAgentInspectors,
   LobeAgentInterventions,
   LobeAgentManifest,
   LobeAgentRenders,
   LobeAgentStreamings,
-} from '@lobechat/builtin-tool-lobe-agent/client';
+} from '@northcx/builtin-tool-lobe-agent/client';
 import {
   LocalSystemApiName,
   LocalSystemIdentifier,
@@ -105,72 +105,72 @@ import {
   LocalSystemRenders,
   LocalSystemSearchFilesPlaceholder,
   LocalSystemStreamings,
-} from '@lobechat/builtin-tool-local-system/client';
+} from '@northcx/builtin-tool-local-system/client';
 import {
   McpEventsIdentifier,
   McpEventsInspectors,
   McpEventsInterventions,
   McpEventsRenders,
-} from '@lobechat/builtin-tool-mcp-events/client';
+} from '@northcx/builtin-tool-mcp-events/client';
 import {
   MemoryInspectors,
   MemoryInterventions,
   MemoryManifest,
   MemoryRenders,
   MemoryStreamings,
-} from '@lobechat/builtin-tool-memory/client';
+} from '@northcx/builtin-tool-memory/client';
 import {
   MessageInspectors,
   MessageInterventions,
   MessageManifest,
   MessageRenders,
   MessageStreamings,
-} from '@lobechat/builtin-tool-message/client';
+} from '@northcx/builtin-tool-message/client';
 import {
   PageAgentInspectors,
   PageAgentManifest,
   PageAgentRenders,
   PageAgentStreamings,
-} from '@lobechat/builtin-tool-page-agent/client';
-import { ProjectInspectors, ProjectManifest } from '@lobechat/builtin-tool-project/client';
+} from '@northcx/builtin-tool-page-agent/client';
+import { ProjectInspectors, ProjectManifest } from '@northcx/builtin-tool-project/client';
 import {
   RemoteDeviceInspectors,
   RemoteDeviceManifest,
   RemoteDeviceRenders,
-} from '@lobechat/builtin-tool-remote-device/client';
+} from '@northcx/builtin-tool-remote-device/client';
 import {
   SelfFeedbackIntentInspectors,
   selfFeedbackIntentManifest,
-} from '@lobechat/builtin-tool-self-iteration/client';
+} from '@northcx/builtin-tool-self-iteration/client';
 import {
   SkillStoreInspectors,
   SkillStoreManifest,
   SkillStoreRenders,
-} from '@lobechat/builtin-tool-skill-store/client';
+} from '@northcx/builtin-tool-skill-store/client';
 import {
   LegacySkillsIdentifier,
   SkillsInspectors,
   SkillsManifest,
   SkillsRenders,
-} from '@lobechat/builtin-tool-skills/client';
+} from '@northcx/builtin-tool-skills/client';
 import {
   TaskInspectors,
   TaskInterventions,
   TaskManifest,
   TaskRenders,
-} from '@lobechat/builtin-tool-task/client';
+} from '@northcx/builtin-tool-task/client';
 import {
   UserInteractionIdentifier,
   UserInteractionInspectors,
   UserInteractionInterventions,
   UserInteractionRenders,
-} from '@lobechat/builtin-tool-user-interaction/client';
+} from '@northcx/builtin-tool-user-interaction/client';
 import {
   VideoGenerationInspectors,
   VideoGenerationManifest,
   VideoGenerationPlaceholders,
   VideoGenerationRenders,
-} from '@lobechat/builtin-tool-video-generation/client';
+} from '@northcx/builtin-tool-video-generation/client';
 import {
   WebBrowsingInspectors,
   WebBrowsingManifest,
@@ -178,25 +178,25 @@ import {
   WebBrowsingPortal,
   WebBrowsingPortalTitle,
   WebBrowsingRenders,
-} from '@lobechat/builtin-tool-web-browsing/client';
+} from '@northcx/builtin-tool-web-browsing/client';
 import {
   WebhookIdentifier,
   WebhookInspectors,
   WebhookInterventions,
   WebhookRenders,
-} from '@lobechat/builtin-tool-webhook/client';
-import { WorkIdentifier, WorkInspectors } from '@lobechat/builtin-tool-work/client';
+} from '@northcx/builtin-tool-webhook/client';
+import { WorkIdentifier, WorkInspectors } from '@northcx/builtin-tool-work/client';
 import {
   businessBuiltinInspectors,
   businessBuiltinRenders,
-} from '@lobechat/business-builtin-tools/client';
+} from '@northcx/business-builtin-tools/client';
 import {
   createEditLocalFileInspector,
   createReadLocalFileInspector,
   createRunCommandInspector,
   createWriteLocalFileInspector,
-} from '@lobechat/shared-tool-ui/inspectors';
-import { RunCommandRender } from '@lobechat/shared-tool-ui/renders';
+} from '@northcx/shared-tool-ui/inspectors';
+import { RunCommandRender } from '@northcx/shared-tool-ui/renders';
 import type {
   BuiltinInspector,
   BuiltinIntervention,
@@ -205,7 +205,7 @@ import type {
   BuiltinPortalTitle,
   BuiltinRender,
   BuiltinStreaming,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { CodexInspectors, CodexRenders } from './codex';
 import { GithubIdentifier, GithubInspectors, GithubRenders } from './github';

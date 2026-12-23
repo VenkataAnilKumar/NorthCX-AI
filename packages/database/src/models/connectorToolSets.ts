@@ -1,9 +1,9 @@
-import { hasCallableMcpEndpoint } from '@lobechat/const';
+import { hasCallableMcpEndpoint } from '@northcx/const';
 import {
   connectorShortToolIdentifier,
   connectorToolIdentifier,
   isOwnConnectorRow,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import { and, asc, inArray, notInArray } from 'drizzle-orm';
 

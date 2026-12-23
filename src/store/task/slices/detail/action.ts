@@ -1,11 +1,11 @@
-import type { TaskDetailActivity, TaskDetailActivityAuthor, TaskDetailData } from '@lobechat/types';
+import { toast } from '@lobehub/ui';
+import type { TaskDetailActivity, TaskDetailActivityAuthor, TaskDetailData } from '@northcx/types';
 import {
   clearTaskReposSelection,
   readTaskExecutionConfig,
   TASK_RUN_SKIPPED_STATUS,
   toTaskExecutionConfigPatch,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
 

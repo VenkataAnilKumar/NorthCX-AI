@@ -1,4 +1,4 @@
-import type { SandboxCallToolResult } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { SandboxCallToolResult } from '@northcx/builtin-tool-cloud-sandbox';
 import debug from 'debug';
 
 import type { EphemeralSandboxActivity } from '@/server/services/redis/ephemeralSandbox';

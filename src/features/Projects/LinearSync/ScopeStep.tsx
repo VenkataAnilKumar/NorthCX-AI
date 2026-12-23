@@ -1,9 +1,9 @@
 'use client';
 
-import type { LinearIssueStateType } from '@lobechat/types';
-import { LINEAR_ISSUE_STATE_TYPES, LINEAR_NO_PROJECT_ID } from '@lobechat/types';
 import { Flexbox, Select, Text } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
+import type { LinearIssueStateType } from '@northcx/types';
+import { LINEAR_ISSUE_STATE_TYPES, LINEAR_NO_PROJECT_ID } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

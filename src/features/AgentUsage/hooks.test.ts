@@ -5,7 +5,7 @@
  * the last session saw are there before the network answers, then the server's
  * answer replaces them.
  */
-import type { AgentUsageStats } from '@lobechat/types';
+import type { AgentUsageStats } from '@northcx/types';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

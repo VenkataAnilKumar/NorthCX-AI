@@ -1,4 +1,4 @@
-import type { VerifyEvidenceType } from '@lobechat/types';
+import type { VerifyEvidenceType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { AcceptanceCheck } from '../Checks/types';

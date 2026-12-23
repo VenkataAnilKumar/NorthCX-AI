@@ -2,13 +2,13 @@ import type {
   HeteroPermissionMode,
   HeteroPermissionModeDir,
   WorkspaceUserPreference,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   applyHeteroPermissionModeDir,
   applyHeteroPlanModeDir,
   applyWorktreeModeDir,
-} from '@lobechat/types';
-import { mergeNotificationSettings } from '@lobechat/utils/mergeNotificationSettings';
+} from '@northcx/types';
+import { mergeNotificationSettings } from '@northcx/utils/mergeNotificationSettings';
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { MAX_PINNED_ORDER_ITEMS } from '../repositories/home/pinnedOrder';

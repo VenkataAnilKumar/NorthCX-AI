@@ -4,7 +4,7 @@ import type {
   GoalReleaseGateUnit,
   GoalRolloutState,
   VerifyCheckItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';

@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { expect, it } from 'vitest';
 
 import { MessagesEngine } from './MessagesEngine';

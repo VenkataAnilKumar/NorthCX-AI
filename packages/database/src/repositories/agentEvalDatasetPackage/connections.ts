@@ -2,7 +2,7 @@ import type {
   AgentEvalDatasetPackage,
   AgentEvalDatasetPackageBindings,
   EvalEnvironmentConnection,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getReferencedPackageConnections, validatePackageConnectionSelections } from './bindings';
 import { AgentEvalDatasetPackageImportError } from './errors';

@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Button, Flexbox, Icon, Input, Text, toast } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { GenerationConfig } from '@lobechat/types';
-import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
+import type { GenerationConfig } from '@northcx/types';
+import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

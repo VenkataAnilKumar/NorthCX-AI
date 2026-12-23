@@ -1,4 +1,4 @@
-import { entityIdPattern } from '@lobechat/types';
+import { entityIdPattern } from '@northcx/types';
 import { z } from 'zod';
 
 /**

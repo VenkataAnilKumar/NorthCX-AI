@@ -1,5 +1,5 @@
-import { documentBlocksPrompt } from '@lobechat/prompts';
 import { createHeadlessEditor } from '@lobehub/editor/headless';
+import { documentBlocksPrompt } from '@northcx/prompts';
 import { describe, expect, it } from 'vitest';
 
 const examples = (language: 'markdown' | 'xml') => {

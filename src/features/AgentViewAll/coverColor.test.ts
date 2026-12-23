@@ -1,5 +1,5 @@
-import { DEFAULT_AVATAR } from '@lobechat/const';
-import type { SidebarAgentItem } from '@lobechat/types';
+import { DEFAULT_AVATAR } from '@northcx/const';
+import type { SidebarAgentItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { AGENT_TILE_COLORS } from '@/components/AgentAvatar/tile';

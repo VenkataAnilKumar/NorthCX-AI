@@ -1,5 +1,5 @@
-import type { KnowledgeItem } from '@lobechat/types';
-import { KnowledgeType } from '@lobechat/types';
+import type { KnowledgeItem } from '@northcx/types';
+import { KnowledgeType } from '@northcx/types';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';

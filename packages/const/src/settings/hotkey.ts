@@ -1,4 +1,4 @@
-import type { HotkeyId } from '@lobechat/types';
+import type { HotkeyId } from '@northcx/types';
 
 import { HOTKEYS_REGISTRATION } from '../hotkeys';
 

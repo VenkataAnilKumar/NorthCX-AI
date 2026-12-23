@@ -1,4 +1,4 @@
-import { resolveToolMode } from '@lobechat/types';
+import { resolveToolMode } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentShareConfig } from '@/database/schemas';

@@ -1,4 +1,4 @@
-import type { EvalRunConfig } from '@lobechat/types';
+import type { EvalRunConfig } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';

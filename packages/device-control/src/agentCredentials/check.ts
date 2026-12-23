@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import type { CheckAgentCredentialResult, DeviceAgentCredentialProvider } from '@lobechat/types';
+import type { CheckAgentCredentialResult, DeviceAgentCredentialProvider } from '@northcx/types';
 
 import { scrubAgentCredentialText } from './redact';
 import {

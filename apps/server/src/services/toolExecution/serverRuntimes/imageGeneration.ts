@@ -1,6 +1,6 @@
-import type { ImageGenerationModelSummary } from '@lobechat/builtin-tool-image-generation';
-import { ImageGenerationIdentifier } from '@lobechat/builtin-tool-image-generation';
-import { ImageGenerationExecutionRuntime } from '@lobechat/builtin-tool-image-generation/executionRuntime';
+import type { ImageGenerationModelSummary } from '@northcx/builtin-tool-image-generation';
+import { ImageGenerationIdentifier } from '@northcx/builtin-tool-image-generation';
+import { ImageGenerationExecutionRuntime } from '@northcx/builtin-tool-image-generation/executionRuntime';
 import type { AiProviderModelListItem, ModelParamsSchema } from 'model-bank';
 
 import { isBusinessRoutedImageModel } from '@/business/server/image-generation/resolveImageModel';

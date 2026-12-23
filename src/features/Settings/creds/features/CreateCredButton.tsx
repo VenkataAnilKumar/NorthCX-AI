@@ -1,7 +1,7 @@
 'use client';
 
-import { type CredType } from '@lobechat/types';
 import { Button, DropdownMenu, Icon } from '@lobehub/ui';
+import { type CredType } from '@northcx/types';
 import { ChevronDown } from 'lucide-react';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';

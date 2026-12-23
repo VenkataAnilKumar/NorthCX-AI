@@ -2,7 +2,7 @@ import type {
   AgentEvalEnvironmentInsert,
   EvalCaseEnvironment,
   EvalConnectorBindings,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, count, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 
 import { agentEvalEnvironments, agentEvalTestCases } from '../../schemas';

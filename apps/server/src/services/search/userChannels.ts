@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { UserChannelPreferences, UserToolConfig } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { UserChannelPreferences, UserToolConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 

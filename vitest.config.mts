@@ -12,19 +12,19 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const alias = {
-  // Downstream workspaces sometimes pnpm-override @lobechat/business-* packages to
+  // Downstream workspaces sometimes pnpm-override @northcx/business-* packages to
   // internal implementations whose source files import alias paths that only exist
   // in the outer workspace, causing vite import-analysis to fail when running tests
   // from this repo. Pin the package to the local stub so tests here stay hermetic.
-  '@lobechat/business-model-runtime': resolve(
+  '@northcx/business-model-runtime': resolve(
     __dirname,
     './packages/business/model-runtime/src/index.ts',
   ),
-  '@lobechat/business-model-bank/model-config': resolve(
+  '@northcx/business-model-bank/model-config': resolve(
     __dirname,
     './packages/business/model-bank/src/model-config.ts',
   ),
-  '@lobechat/business-model-bank': resolve(
+  '@northcx/business-model-bank': resolve(
     __dirname,
     './packages/business/model-bank/src/index.ts',
   ),

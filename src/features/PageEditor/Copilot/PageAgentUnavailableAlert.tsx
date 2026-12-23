@@ -1,7 +1,7 @@
 'use client';
 
-import { SELF_HOSTING_DOCUMENTS } from '@lobechat/const';
 import { Alert, Button, Flexbox } from '@lobehub/ui';
+import { SELF_HOSTING_DOCUMENTS } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 

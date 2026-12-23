@@ -1,4 +1,4 @@
-import type { BriefItem } from '@lobechat/database/schemas';
+import type { BriefItem } from '@northcx/database/schemas';
 
 export interface OnBriefResolvedParams {
   action?: string;

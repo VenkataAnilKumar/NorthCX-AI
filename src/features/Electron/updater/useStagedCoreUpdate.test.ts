@@ -1,4 +1,4 @@
-import type { CoreUpdateStatus } from '@lobechat/electron-client-ipc';
+import type { CoreUpdateStatus } from '@northcx/electron-client-ipc';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -6,7 +6,7 @@ import { useStagedCoreUpdate } from './useStagedCoreUpdate';
 
 const handlers = new Map<string, (data: any) => void>();
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   useWatchBroadcast: (event: string, handler: (data: any) => void) => {
     handlers.set(event, handler);
   },

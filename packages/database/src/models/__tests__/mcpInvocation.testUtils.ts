@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-import type { McpInvocationIdentity } from '@lobechat/mcp-elicitation/transport';
-import type { AgentInterventionCustomResult, ChatToolPayload } from '@lobechat/types';
+import type { McpInvocationIdentity } from '@northcx/mcp-elicitation/transport';
+import type { AgentInterventionCustomResult, ChatToolPayload } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 
 import { getTestDB } from '../../core/getTestDB';

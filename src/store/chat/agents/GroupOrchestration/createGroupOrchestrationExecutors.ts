@@ -10,8 +10,8 @@ import {
   type SupervisorInstructionExecAsyncTask,
   type SupervisorInstructionExecClientAsyncTask,
   type SupervisorInstructionParallelCallAgents,
-} from '@lobechat/agent-runtime';
-import { type ConversationContext, type UIChatMessage } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { type ConversationContext, type UIChatMessage } from '@northcx/types';
 import debug from 'debug';
 
 import { aiAgentService } from '@/services/aiAgent';

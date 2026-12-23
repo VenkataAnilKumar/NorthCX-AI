@@ -8,7 +8,7 @@ const { mockHashLocalFile, mockHashFileStream, desktopFlag } = vi.hoisted(() => 
   mockHashLocalFile: vi.fn(async () => 'main-hash'),
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return desktopFlag.value;
   },

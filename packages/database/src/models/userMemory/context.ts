@@ -1,4 +1,4 @@
-import type { UserMemoryContext, UserMemoryContextInsert } from '@lobechat/types';
+import type { UserMemoryContext, UserMemoryContextInsert } from '@northcx/types';
 import { and, desc, eq } from 'drizzle-orm';
 
 import { userMemories, userMemoriesContexts } from '../../schemas';
@@ -47,12 +47,10 @@ export class UserMemoryContextModel {
         .delete(userMemoriesContexts)
         .where(and(eq(userMemoriesContexts.id, id), this.memoryWhere(userMemoriesContexts)));
 
-      if (memoryIds.length > 0) {
-        for (const memoryId of memoryIds) {
-          await tx
-            .delete(userMemories)
-            .where(and(eq(userMemories.id, memoryId), this.memoryWhere(userMemories)));
-        }
+      for (const memoryId of memoryIds) {
+        await tx
+          .delete(userMemories)
+          .where(and(eq(userMemories.id, memoryId), this.memoryWhere(userMemories)));
       }
 
       return { success: true };

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { agentShareWorkAccessScope, type RegisterExternalWorkParams } from '@lobechat/types';
+import { agentShareWorkAccessScope, type RegisterExternalWorkParams } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

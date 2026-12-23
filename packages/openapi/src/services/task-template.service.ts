@@ -1,4 +1,4 @@
-import type { TaskTemplate } from '@lobechat/const';
+import type { TaskTemplate } from '@northcx/const';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { taskTemplateRouter } from '@/server/routers/lambda/taskTemplate';

@@ -8,7 +8,7 @@ import { LobeSuperGrokAI } from '../superGrok';
 import type { XAIModelCard } from './index';
 import { LobeXAI } from './index';
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

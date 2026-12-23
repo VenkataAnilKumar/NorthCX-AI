@@ -1,5 +1,5 @@
-import type { MemoryExtractionTraceError } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import type { MemoryExtractionTraceError } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 
 import type { AsyncTaskErrorBody, AsyncTaskStructuredErrorItem } from '@/types/asyncTask';
 import { AsyncTaskError, AsyncTaskErrorType } from '@/types/asyncTask';

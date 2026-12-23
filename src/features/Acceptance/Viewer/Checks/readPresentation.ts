@@ -1,4 +1,4 @@
-import type { AcceptanceGroupFeedback } from '@lobechat/types';
+import type { AcceptanceGroupFeedback } from '@northcx/types';
 
 import type { AcceptanceBundle } from '@/services/verify';
 

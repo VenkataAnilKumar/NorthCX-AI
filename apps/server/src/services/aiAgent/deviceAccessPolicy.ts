@@ -1,4 +1,4 @@
-import type { ChatTopicBotContext } from '@lobechat/types';
+import type { ChatTopicBotContext } from '@northcx/types';
 
 /**
  * Decision path produced by `resolveDeviceAccessPolicy`. Carried through to

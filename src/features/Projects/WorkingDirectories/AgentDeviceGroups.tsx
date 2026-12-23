@@ -1,7 +1,7 @@
-import { getHeterogeneousTypeLabel } from '@lobechat/heterogeneous-agents';
-import type { LobeAgentAgencyConfig, resolveAgencyConfig } from '@lobechat/types';
-import { agentDisplayName, resolveAgentAgencyConfig } from '@lobechat/types';
 import { Button, cssVar, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import { getHeterogeneousTypeLabel } from '@northcx/heterogeneous-agents';
+import type { LobeAgentAgencyConfig, resolveAgencyConfig } from '@northcx/types';
+import { agentDisplayName, resolveAgentAgencyConfig } from '@northcx/types';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

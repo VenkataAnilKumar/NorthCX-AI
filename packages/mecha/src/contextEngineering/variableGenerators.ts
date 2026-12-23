@@ -1,6 +1,6 @@
-import { formatSandboxStoragePromptVariables } from '@lobechat/builtin-tool-cloud-sandbox';
-import { getShellSyntaxGuidance } from '@lobechat/builtin-tool-local-system';
-import type { VariableGenerators } from '@lobechat/context-engine';
+import { formatSandboxStoragePromptVariables } from '@northcx/builtin-tool-cloud-sandbox';
+import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
+import type { VariableGenerators } from '@northcx/context-engine';
 
 import type { ContextVariables } from './types';
 

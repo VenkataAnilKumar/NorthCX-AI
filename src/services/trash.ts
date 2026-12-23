@@ -3,7 +3,7 @@ import type {
   TrashProjectFilter,
   TrashResourceType,
   TrashVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

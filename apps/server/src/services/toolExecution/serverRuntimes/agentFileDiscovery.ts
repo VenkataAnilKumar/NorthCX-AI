@@ -3,14 +3,14 @@ import path from 'node:path';
 import {
   AGENT_FILE_DISCOVERY_STATE_KEY,
   type PendingAgentFileDiscovery,
-} from '@lobechat/agent-runtime';
-import { LocalSystemApiName } from '@lobechat/builtin-tool-local-system';
+} from '@northcx/agent-runtime';
+import { LocalSystemApiName } from '@northcx/builtin-tool-local-system';
 import {
   AGENT_FILE_SCAN_ARG,
   AGENT_FILE_SCAN_STATE_KEY,
   type CommandFileTarget,
   extractCommandFileTargets,
-} from '@lobechat/tool-runtime';
+} from '@northcx/tool-runtime';
 import debug from 'debug';
 
 import type { RunAgentFiles } from '../types';

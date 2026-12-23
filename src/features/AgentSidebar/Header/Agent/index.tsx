@@ -1,6 +1,6 @@
 'use client';
 
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 import type { PropsWithChildren } from 'react';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';

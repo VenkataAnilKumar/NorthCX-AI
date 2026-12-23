@@ -1,5 +1,5 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 
 import { type SharedTopicData } from '@/types/topic';
 

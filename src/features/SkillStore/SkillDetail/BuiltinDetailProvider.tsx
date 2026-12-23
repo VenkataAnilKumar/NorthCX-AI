@@ -1,6 +1,6 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import isEqual from 'fast-deep-equal';
 import { type ReactNode } from 'react';
 import { useMemo } from 'react';

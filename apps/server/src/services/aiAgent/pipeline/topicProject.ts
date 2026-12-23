@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';

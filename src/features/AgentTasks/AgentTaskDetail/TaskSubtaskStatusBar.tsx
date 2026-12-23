@@ -1,7 +1,7 @@
 'use client';
 
-import type { TaskDetailSubtask, TaskStatus } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskDetailSubtask, TaskStatus } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

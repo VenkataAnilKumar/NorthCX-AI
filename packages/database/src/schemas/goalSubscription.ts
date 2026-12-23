@@ -3,7 +3,7 @@ import type {
   GoalSubscriptionFreshnessPolicy,
   GoalSubscriptionSemanticBinding,
   GoalSubscriptionWakeCondition,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,

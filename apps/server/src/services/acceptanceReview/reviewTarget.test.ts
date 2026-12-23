@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { acceptanceReviewResource, siteReviewResource } from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { acceptances, verifyRuns } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { acceptanceReviewResource, siteReviewResource } from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
+import { acceptances, verifyRuns } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ProjectRepository } from '@/database/repositories/project';

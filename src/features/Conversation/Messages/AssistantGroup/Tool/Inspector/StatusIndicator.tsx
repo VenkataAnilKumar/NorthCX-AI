@@ -1,5 +1,5 @@
-import { type ToolIntervention } from '@lobechat/types';
 import { cssVar, Icon, Spin, Tooltip } from '@lobehub/ui';
+import { type ToolIntervention } from '@northcx/types';
 import {
   AlertTriangle,
   Ban,

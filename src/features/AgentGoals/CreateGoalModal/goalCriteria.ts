@@ -1,4 +1,4 @@
-import type { GoalCriterionDraft } from '@lobechat/builtin-tool-task';
+import type { GoalCriterionDraft } from '@northcx/builtin-tool-task';
 
 import type { VerifyCriterionDraft } from '@/services/verify';
 import { verifyService } from '@/services/verify';

@@ -1,4 +1,4 @@
-import type { WorkVisibility } from '@lobechat/types';
+import type { WorkVisibility } from '@northcx/types';
 
 import type { WorkContext } from './context';
 import { createDisplayWorkAdapter } from './displayWork';

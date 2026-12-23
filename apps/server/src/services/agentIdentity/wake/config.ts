@@ -1,5 +1,5 @@
-import type { AgentAccountSettings, AgentAccountWakeMode } from '@lobechat/types';
-import { AGENT_ACCOUNT_DIGEST_MINUTES_RANGE, AGENT_ACCOUNT_WAKE_MODES } from '@lobechat/types';
+import type { AgentAccountSettings, AgentAccountWakeMode } from '@northcx/types';
+import { AGENT_ACCOUNT_DIGEST_MINUTES_RANGE, AGENT_ACCOUNT_WAKE_MODES } from '@northcx/types';
 import { z } from 'zod';
 
 import { normalizeMailAddress } from '@/database/models/agentMail';

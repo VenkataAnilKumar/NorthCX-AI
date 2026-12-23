@@ -1,8 +1,8 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Button } from '@lobehub/ui';
 import { Flexbox } from '@lobehub/ui/es/Flex/index';
+import { BRANDING_NAME } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

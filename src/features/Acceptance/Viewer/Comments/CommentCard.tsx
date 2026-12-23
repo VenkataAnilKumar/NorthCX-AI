@@ -1,6 +1,5 @@
 'use client';
 
-import type { AcceptanceCommentItem } from '@lobechat/types';
 import type { DropdownItem } from '@lobehub/ui';
 import {
   ActionIcon,
@@ -13,6 +12,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { AcceptanceCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Link2, MoreHorizontal, Trash2 } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';

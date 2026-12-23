@@ -1,6 +1,6 @@
-import { isDeviceUnlockCredKey } from '@lobechat/const/deviceUnlock';
-import type { UserCredSummary } from '@lobechat/types';
 import { MarketAPIError, orgRefToPathSegment } from '@lobehub/market-sdk';
+import { isDeviceUnlockCredKey } from '@northcx/const/deviceUnlock';
+import type { UserCredSummary } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

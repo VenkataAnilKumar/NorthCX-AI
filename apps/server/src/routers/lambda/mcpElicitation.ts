@@ -1,8 +1,8 @@
 import { setTimeout as delay } from 'node:timers/promises';
 
-import type { McpElicitationCheckpoint } from '@lobechat/mcp-elicitation';
-import { parseMcpElicitationRequest } from '@lobechat/mcp-elicitation';
-import type { PendingMcpElicitation } from '@lobechat/types';
+import type { McpElicitationCheckpoint } from '@northcx/mcp-elicitation';
+import { parseMcpElicitationRequest } from '@northcx/mcp-elicitation';
+import type { PendingMcpElicitation } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -3,7 +3,7 @@ import {
   AGENT_DOCUMENT_SKILL_CATEGORY,
   CUSTOM_DOCUMENT_FILE_TYPE,
   CUSTOM_FOLDER_FILE_TYPE,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { DragEvent as ReactDragEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';

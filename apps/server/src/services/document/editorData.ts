@@ -1,4 +1,4 @@
-import { CUSTOM_FOLDER_FILE_TYPE, HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE, HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 
 import { extractMarkdownH1Title } from '@/database/models/agentDocuments';
 import { isValidEditorData } from '@/libs/editor/isValidEditorData';

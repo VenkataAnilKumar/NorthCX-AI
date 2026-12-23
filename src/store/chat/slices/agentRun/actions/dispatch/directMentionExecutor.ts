@@ -4,7 +4,7 @@ import {
   type ChatMessageError,
   type ConversationContext,
   ThreadStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { aiAgentService } from '@/services/aiAgent';
 import { ClientSubAgentTransport } from '@/store/chat/agents/transports/ClientSubAgentTransport';

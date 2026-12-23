@@ -1,4 +1,4 @@
-import * as businessDefaults from '@lobechat/business-const';
+import * as businessDefaults from '@northcx/business-const';
 import {
   DEFAULT_ASR_MODEL,
   DEFAULT_ASR_PROVIDER,
@@ -7,7 +7,7 @@ import {
   DEFAULT_PROVIDER,
   DEFAULT_VERIFY_MODEL,
   DEFAULT_VERIFY_PROVIDER,
-} from '@lobechat/business-const';
+} from '@northcx/business-const';
 import type {
   PromptRewriteSystemAgent,
   ServiceModelTier,
@@ -15,7 +15,7 @@ import type {
   SystemAgentItem,
   UserServiceModelConfig,
   UserServiceModelConfigKey,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from './knowledge';
 import { DEFAULT_EMBEDDING_MODEL, DEFAULT_MINI_MODEL, DEFAULT_MODEL } from './llm';

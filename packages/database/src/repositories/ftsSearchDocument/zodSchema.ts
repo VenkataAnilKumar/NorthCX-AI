@@ -1,8 +1,8 @@
-import type { FtsSearchDocumentEntity } from '@lobechat/types';
+import type { FtsSearchDocumentEntity } from '@northcx/types';
 import { z } from 'zod';
 
-export type { FtsSearchDocumentEntity } from '@lobechat/types';
-export { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
+export type { FtsSearchDocumentEntity } from '@northcx/types';
+export { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
 
 export const FTS_SEARCH_MEMORY_DOCUMENT_ENTITIES = [
   'memoryActivities',

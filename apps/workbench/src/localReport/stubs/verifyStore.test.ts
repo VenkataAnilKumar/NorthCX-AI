@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import type { LocalAcceptanceSource } from '@lobechat/utils/verify/localAcceptance';
+import type { LocalAcceptanceSource } from '@northcx/utils/verify/localAcceptance';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { collectStubUsage, parseStubSurface, stubUsageGaps } from '../../../app/stubs/surface';

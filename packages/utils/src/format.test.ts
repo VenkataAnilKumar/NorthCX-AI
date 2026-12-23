@@ -1,4 +1,4 @@
-import { USD_TO_CNY } from '@lobechat/const';
+import { USD_TO_CNY } from '@northcx/const';
 import dayjs from 'dayjs';
 import { describe, expect, it } from 'vitest';
 

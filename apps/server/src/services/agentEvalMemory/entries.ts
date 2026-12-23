@@ -3,7 +3,7 @@ import type {
   EvalMemoryEntry,
   EvalMemoryFixture,
   EvalMemoryLayer,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** What a Memory entry is made of before it has an id, a clock and an embedding. */
 export interface EvalMemoryDraft {

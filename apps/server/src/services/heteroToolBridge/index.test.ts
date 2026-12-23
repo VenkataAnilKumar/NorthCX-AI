@@ -24,8 +24,8 @@ vi.mock('@/server/services/aiAgent/runFacts', () => ({ createRunFacts: () => ({}
 vi.mock('@/server/featureFlags', () => ({
   getServerFeatureFlagsStateFromRuntimeConfig: async () => ({}),
 }));
-vi.mock('@lobechat/builtin-tools/featureGates', () => ({ getFeatureDisabledToolIds: () => [] }));
-vi.mock('@lobechat/builtin-tools', () => ({
+vi.mock('@northcx/builtin-tools/featureGates', () => ({ getFeatureDisabledToolIds: () => [] }));
+vi.mock('@northcx/builtin-tools', () => ({
   getUnavailableBuiltinToolIds: (_: unknown, __: unknown, uninstalled: string[]) => uninstalled,
   builtinTools: [
     ...[

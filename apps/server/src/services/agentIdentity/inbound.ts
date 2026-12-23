@@ -2,7 +2,7 @@ import type {
   AgentAccountInboundEvent,
   AgentAccountInboundMessage,
   AgentAccountInboundRequest,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentAccountView } from '@/database/models/agentAccount';
 import { AgentAccountModel } from '@/database/models/agentAccount';

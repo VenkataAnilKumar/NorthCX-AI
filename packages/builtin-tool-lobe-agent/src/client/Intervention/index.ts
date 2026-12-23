@@ -1,5 +1,5 @@
-import { AskUserQuestionIntervention } from '@lobechat/builtin-tool-user-interaction/client';
-import type { BuiltinIntervention } from '@lobechat/types';
+import { AskUserQuestionIntervention } from '@northcx/builtin-tool-user-interaction/client';
+import type { BuiltinIntervention } from '@northcx/types';
 
 import { LobeAgentApiName } from '../../types';
 import AddTodoIntervention from './AddTodo';

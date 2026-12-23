@@ -1,5 +1,6 @@
 'use client';
 
+import { CodeDiff, cx, Highlighter, Markdown, Skeleton } from '@lobehub/ui';
 import {
   createEditLocalFileInspector,
   createGlobLocalFilesInspector,
@@ -7,17 +8,14 @@ import {
   createReadLocalFileInspector,
   createRunCommandInspector,
   createWriteLocalFileInspector,
-} from '@lobechat/shared-tool-ui/inspectors';
-import { RunCommandRender } from '@lobechat/shared-tool-ui/renders';
+} from '@northcx/shared-tool-ui/inspectors';
+import { RunCommandRender } from '@northcx/shared-tool-ui/renders';
 import {
   highlightTextStyles,
   inspectorTextStyles,
   shinyTextStyles,
-} from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspector, BuiltinInspectorProps, BuiltinRenderProps } from '@lobechat/types';
-import { CodeDiff, Highlighter, Markdown } from '@lobehub/ui';
-import { Skeleton } from '@lobehub/ui';
-import { cx } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspector, BuiltinInspectorProps, BuiltinRenderProps } from '@northcx/types';
 import path from 'path-browserify-esm';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

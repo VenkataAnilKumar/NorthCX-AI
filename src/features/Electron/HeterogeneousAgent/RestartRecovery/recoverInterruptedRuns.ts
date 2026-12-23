@@ -1,6 +1,6 @@
-import { stripGoalCommand } from '@lobechat/builtin-tool-goal';
-import { HETERO_RESTART_CONTINUE_PROMPT } from '@lobechat/const';
-import type { ChatTopic, ConversationContext, UIChatMessage } from '@lobechat/types';
+import { stripGoalCommand } from '@northcx/builtin-tool-goal';
+import { HETERO_RESTART_CONTINUE_PROMPT } from '@northcx/const';
+import type { ChatTopic, ConversationContext, UIChatMessage } from '@northcx/types';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import {

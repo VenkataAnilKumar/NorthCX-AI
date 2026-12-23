@@ -1,4 +1,4 @@
-import { MessageGroupType } from '@lobechat/types';
+import { MessageGroupType } from '@northcx/types';
 import { eq, inArray, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

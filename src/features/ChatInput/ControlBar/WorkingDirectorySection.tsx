@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { getWorkingDirEffectivePath } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import { getWorkingDirEffectivePath } from '@northcx/types';
 import { memo } from 'react';
 
 import SafeBoundary from '@/components/ErrorBoundary';

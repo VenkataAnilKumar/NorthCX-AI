@@ -1,4 +1,4 @@
-import type { HeteroSessionImportMessage, HeteroSessionImportPayload } from '@lobechat/types';
+import type { HeteroSessionImportMessage, HeteroSessionImportPayload } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { splitImportPayload } from './chunkPayload';

@@ -1,4 +1,4 @@
-import type { ArtboardPublishSnapshot } from '@lobechat/types';
+import type { ArtboardPublishSnapshot } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { snapshotToBoard } from './snapshot';

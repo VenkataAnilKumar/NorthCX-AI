@@ -1,9 +1,9 @@
-import { normalizeEvidenceMetadata } from '@lobechat/const/verify';
-import type { VerifyEvidenceType } from '@lobechat/types';
+import { normalizeEvidenceMetadata } from '@northcx/const/verify';
+import type { VerifyEvidenceType } from '@northcx/types';
 import {
   parseTerminalEvidenceMetadata,
   TERMINAL_ARTIFACT_KEYS,
-} from '@lobechat/utils/verify/terminalEvidence';
+} from '@northcx/utils/verify/terminalEvidence';
 import { TRPCError } from '@trpc/server';
 
 interface ArtifactFile {

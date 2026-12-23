@@ -17,7 +17,7 @@ const errors = vi.hoisted(() => {
   return { DomainError };
 });
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   getUnderstandingSourceFingerprint: ({
     sources,
   }: {

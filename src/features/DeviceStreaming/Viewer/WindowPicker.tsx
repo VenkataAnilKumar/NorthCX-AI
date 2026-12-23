@@ -1,5 +1,5 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { ActionIcon, DropdownMenu, Flexbox, Icon, Text } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { AppWindowIcon, CheckIcon, MonitorIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

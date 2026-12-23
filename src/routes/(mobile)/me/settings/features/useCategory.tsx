@@ -1,5 +1,5 @@
-import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@lobechat/business-const';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@northcx/business-const';
 import {
   AppWindowIcon,
   Brain,

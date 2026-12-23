@@ -1,5 +1,5 @@
-import type { LinqInboundMessage } from '@lobechat/agent-address-linq';
-import { normalizeLinqNumber } from '@lobechat/agent-address-linq';
+import type { LinqInboundMessage } from '@northcx/agent-address-linq';
+import { normalizeLinqNumber } from '@northcx/agent-address-linq';
 
 /**
  * The stable platform user id for a Linq sender. Phone handles normalize to

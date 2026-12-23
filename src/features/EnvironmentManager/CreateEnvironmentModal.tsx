@@ -1,7 +1,5 @@
 'use client';
 
-import type { EnvironmentVisibility } from '@lobechat/types';
-import { layoutRepositorySources } from '@lobechat/types';
 import {
   Button,
   confirmModal,
@@ -12,6 +10,8 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { EnvironmentVisibility } from '@northcx/types';
+import { layoutRepositorySources } from '@northcx/types';
 import { t as translate } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

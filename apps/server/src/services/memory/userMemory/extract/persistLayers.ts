@@ -2,9 +2,9 @@ import type {
   MemoryExtractionJob,
   MemoryExtractionResult,
   WithActivity,
-} from '@lobechat/memory-user-memory';
-import { ActivityMemoryItemSchema } from '@lobechat/memory-user-memory';
-import type { ModelRuntime } from '@lobechat/model-runtime';
+} from '@northcx/memory-user-memory';
+import { ActivityMemoryItemSchema } from '@northcx/memory-user-memory';
+import type { ModelRuntime } from '@northcx/model-runtime';
 
 import { UserMemoryModel } from '@/database/models/userMemory';
 import type { getServerDB } from '@/database/server';

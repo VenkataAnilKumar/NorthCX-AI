@@ -1,8 +1,8 @@
 'use client';
 
-import { AGENT_PLAN_FILE_TYPE } from '@lobechat/const';
 import { Checkbox, cssVar as cssVarValue, Flexbox, Icon, Tag } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_PLAN_FILE_TYPE } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDown, ChevronUp, ListTodo } from 'lucide-react';
 import { memo, useState } from 'react';

@@ -3,8 +3,8 @@ import type {
   ComposerUserMessageMetadata,
   SentAtMetadata,
   SourceDeviceMetadata,
-} from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import type { InternalExecAgentParams } from '../types';
 

@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { LobeChatGPTAI } from '../../providers/chatGPT';
 import { createOpenAICompatibleRuntime } from './index';
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

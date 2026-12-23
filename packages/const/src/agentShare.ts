@@ -1,5 +1,5 @@
-import type { AgentShareToolGrant } from '@lobechat/types';
-import { LocalExecutionHeterogeneousAgentTypeSchema } from '@lobechat/types';
+import type { AgentShareToolGrant } from '@northcx/types';
+import { LocalExecutionHeterogeneousAgentTypeSchema } from '@northcx/types';
 
 /**
  * Default `AgentShareConfig.maxMessagesPerVisitor` applied when a share is
@@ -36,7 +36,7 @@ export const AGENT_SHARE_DEFAULT_MONTHLY_SPEND_LIMIT = 10;
  * covers legitimate long-form asks (pasted code, long questions) while
  * keeping a single turn's contribution to storage/transport negligible.
  *
- * Kept in `@lobechat/const` (instead of inline in a router) so both the
+ * Kept in `@northcx/const` (instead of inline in a router) so both the
  * server input schema and any client-side `maxLength`/error copy share one
  * source of truth — the server bound is still the real gate; a client mirror
  * is convenience only.
@@ -109,8 +109,8 @@ export const AGENT_SHARE_SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/;
  *    still resolved there, where an own agent always wins the lookup. A share
  *    on a builtin slug would be unreachable from any of those links.
  *
- * The builtin slugs are duplicated here rather than imported: `@lobechat/const`
- * sits *below* `@lobechat/builtin-agents` in the dependency graph. The copy is
+ * The builtin slugs are duplicated here rather than imported: `@northcx/const`
+ * sits *below* `@northcx/builtin-agents` in the dependency graph. The copy is
  * kept honest by a test that diffs it against `BUILTIN_AGENT_SLUGS`.
  *
  * Checked by `AgentShareModel.updateSlug` before a custom slug is written.
@@ -240,9 +240,9 @@ export const AGENT_SHARE_DEVICE_ALLOW_USERS_LIMIT = 100;
  * dispatch, so the device grant covers them alike. Platform agents (OpenClaw /
  * Hermes) run as remote tasks with no visitor-scoped dispatch and stay excluded.
  *
- * The schema is read on call, not at module load: `@lobechat/const` is imported
+ * The schema is read on call, not at module load: `@northcx/const` is imported
  * almost everywhere, and a module-level read would crash every test that
- * replaces `@lobechat/types` with a partial `vi.mock` factory.
+ * replaces `@northcx/types` with a partial `vi.mock` factory.
  */
 export const isAgentShareVisitorHeteroType = (type?: string | null): boolean =>
   !!type &&

@@ -5,8 +5,8 @@ import {
   type AskUserQuestionResultState,
   normalizeAskUserQuestions,
   resolveAskUserAnswers,
-} from '@lobechat/shared-tool-ui/ask-user';
-import type { BuiltinRenderProps } from '@lobechat/types';
+} from '@northcx/shared-tool-ui/ask-user';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

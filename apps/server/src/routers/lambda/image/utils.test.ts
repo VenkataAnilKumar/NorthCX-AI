@@ -12,7 +12,7 @@ import {
 const getModelPricingMock = vi.hoisted(() => vi.fn());
 const getModelParametersMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/model-runtime', () => ({
+vi.mock('@northcx/model-runtime', () => ({
   getModelPricing: getModelPricingMock,
   getModelParameters: getModelParametersMock,
 }));

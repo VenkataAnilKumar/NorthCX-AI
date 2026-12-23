@@ -23,10 +23,10 @@ So the test surface is three layers:
   ```
 - **Electron dev running with CDP**: `.agents/acceptance/scripts/electron-dev.sh start`
 - The **iMessage Desktop branch** checked out (the `imessageBridge` IPC group
-  and `@lobechat/chat-adapter-imessage` must be compiled into the main bundle).
+  and `@northcx/chat-adapter-imessage` must be compiled into the main bundle).
   Run `pnpm install --ignore-scripts` at the repo root **and** in `apps/desktop/`
   after switching branches — the new workspace package must be linked or the
-  main build fails to resolve `@lobechat/chat-adapter-imessage`.
+  main build fails to resolve `@northcx/chat-adapter-imessage`.
 
 ## Fast path: automated script
 
@@ -228,5 +228,5 @@ ignored; text replies still work.
   the _remote_ server. iMessage only appears in `listPlatforms` once the server
   registration is deployed there, regardless of local branch.
 - **Restart to load main-process fixes.** Editing `imessageBridgeSrv.ts` /
-  `@lobechat/chat-adapter-imessage` needs `electron-dev.sh restart` — main isn't
+  `@northcx/chat-adapter-imessage` needs `electron-dev.sh restart` — main isn't
   hot-replaced. On restart, enabled configs auto-register their webhook again.

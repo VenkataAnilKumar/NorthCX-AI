@@ -1,22 +1,22 @@
-import { CredsApiName, CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import { isSkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import { getUserDisabledToolIds } from '@lobechat/builtin-tools';
-import type { LobeToolManifest } from '@lobechat/context-engine';
+import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { isSkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { getUserDisabledToolIds } from '@northcx/builtin-tools';
+import type { LobeToolManifest } from '@northcx/context-engine';
 import type {
   AgentPluginEntry,
   ChatToolPayload,
   ContextReplayExecutionBinding,
   ConversationMode,
   LobeAgentChatConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   getOptedInPluginIds,
   manifestBaseIdentifier,
   resolveToolMode,
   withConversationMode,
-} from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
+} from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 
 import { isDeviceToolIdentifier } from './deviceTools';
 

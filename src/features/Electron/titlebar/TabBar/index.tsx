@@ -1,7 +1,7 @@
 'use client';
 
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import { ActionIcon, cx, type DropdownItem, DropdownMenu, Flexbox } from '@lobehub/ui';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { ChevronDown, Plus } from 'lucide-react';
 import { useMotionValue, useSpring } from 'motion/react';
 import * as m from 'motion/react-m';

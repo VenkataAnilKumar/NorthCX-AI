@@ -1,7 +1,5 @@
 'use client';
 
-import type { EvalMemorySnapshot, EvalRubricScore } from '@lobechat/types';
-import { formatCost, formatShortenNumber } from '@lobechat/utils';
 import {
   Accordion,
   Alert,
@@ -13,6 +11,8 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import type { EvalMemorySnapshot, EvalRubricScore } from '@northcx/types';
+import { formatCost, formatShortenNumber } from '@northcx/utils';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

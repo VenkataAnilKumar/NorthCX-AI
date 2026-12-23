@@ -4,7 +4,7 @@ import type {
   UserMemoryContextInsert,
   UserPersonaDocument,
   UserPersonaDocumentHistory,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { userMemoriesActivities } from '../../schemas';
 import type { LobeChatDatabase } from '../../type';

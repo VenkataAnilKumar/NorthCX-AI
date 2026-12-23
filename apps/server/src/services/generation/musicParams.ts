@@ -1,4 +1,4 @@
-import type { MusicGenerationParams } from '@lobechat/model-runtime';
+import type { MusicGenerationParams } from '@northcx/model-runtime';
 import type { MusicModelParamsSchema } from 'model-bank';
 import { MUSIC_AUDIO_FORMATS } from 'model-bank/standardParameters';
 import { z } from 'zod';

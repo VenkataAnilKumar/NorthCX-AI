@@ -1,4 +1,4 @@
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 import type {
   GoalEdgeKind,
   GoalGraphSnapshot,
@@ -6,7 +6,7 @@ import type {
   GoalNodeStatus,
   GoalReportDetourKind,
   GoalStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** One verified criterion of an Acceptance, as a visitor reads it. */
 export interface SharedGoalCheck {

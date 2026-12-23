@@ -356,7 +356,7 @@ export interface GitRemoveWorktreeResult {
   success: boolean;
 }
 
-/** See `cleanupOwnedWorktree`; mirrors `OwnedWorktreeCleanupResult` in `@lobechat/types`. */
+/** See `cleanupOwnedWorktree`; mirrors `OwnedWorktreeCleanupResult` in `@northcx/types`. */
 export interface GitOwnedWorktreeCleanupResult {
   branch?: string;
   dirtyFiles?: number;
@@ -366,7 +366,7 @@ export interface GitOwnedWorktreeCleanupResult {
   unpushedSubmodules?: number;
 }
 
-/** See `restoreOwnedWorktree`; mirrors `OwnedWorktreeRestoreResult` in `@lobechat/types`. */
+/** See `restoreOwnedWorktree`; mirrors `OwnedWorktreeRestoreResult` in `@northcx/types`. */
 export interface GitOwnedWorktreeRestoreResult {
   error?: string;
   outcome: 'branchMissing' | 'error' | 'refused' | 'restored';

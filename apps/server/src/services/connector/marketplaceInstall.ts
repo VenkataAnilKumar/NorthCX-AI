@@ -5,8 +5,8 @@ import {
   isMarketplaceInstallCompleted,
   MARKETPLACE_INSTALL_COMPLETED_KEY,
   MARKETPLACE_TOOL_POLICIES_KEY,
-} from '@lobechat/const';
-import { shouldConnectViaDevice } from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/const';
+import { shouldConnectViaDevice } from '@northcx/utils/mcpEndpoint';
 import debug from 'debug';
 
 import type { DecryptedConnector } from '@/database/models/connector';

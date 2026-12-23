@@ -1,4 +1,4 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 

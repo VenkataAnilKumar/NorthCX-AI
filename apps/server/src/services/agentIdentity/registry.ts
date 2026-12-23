@@ -2,7 +2,7 @@ import type {
   AgentAccountCapabilities,
   AgentAccountKind,
   AgentAccountProvider,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Provider names this codebase implements, reserved whether or not the

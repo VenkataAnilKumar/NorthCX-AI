@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { MessagesEngine } from '@lobechat/context-engine';
-import { LobeOpenAI, ModelRuntime } from '@lobechat/model-runtime';
+import { MessagesEngine } from '@northcx/context-engine';
+import { LobeOpenAI, ModelRuntime } from '@northcx/model-runtime';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const fn = (name: string) => ({

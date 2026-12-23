@@ -1,4 +1,4 @@
-import type { LobeTool, LobeToolCustomPlugin } from '@lobechat/types';
+import type { LobeTool, LobeToolCustomPlugin } from '@northcx/types';
 
 export type LegacyMigrationPlugin =
   | (Omit<LobeToolCustomPlugin, 'type'> & { type: 'customPlugin' })

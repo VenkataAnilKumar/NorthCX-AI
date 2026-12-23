@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mergeNotificationSettings } from '@lobechat/utils/mergeNotificationSettings';
+import { mergeNotificationSettings } from '@northcx/utils/mergeNotificationSettings';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/type';
@@ -15,7 +15,7 @@ const { countLinkedMock, getNavigationCountsMock, getUnreadCountMock, listPendin
   }));
 
 vi.mock('@/const/rbac', () => ({ ALL_SCOPE: 'all' }));
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   buildWorkspacePayload: vi.fn(),
   buildWorkspaceWhere: vi.fn(),
 }));

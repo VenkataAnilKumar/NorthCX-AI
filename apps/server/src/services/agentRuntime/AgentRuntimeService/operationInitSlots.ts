@@ -1,5 +1,5 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { extractToolActivationsFromMessages, UsageCounter } from '@lobechat/agent-runtime';
+import type { AgentState } from '@northcx/agent-runtime';
+import { extractToolActivationsFromMessages, UsageCounter } from '@northcx/agent-runtime';
 
 import { type OperationCreationParams } from '../types';
 

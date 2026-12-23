@@ -1,7 +1,7 @@
-import type { VerifierType } from '@lobechat/types';
-import { formatDuration as formatDurationMs } from '@lobechat/utils';
 import { Button, Flexbox, Markdown, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { VerifierType } from '@northcx/types';
+import { formatDuration as formatDurationMs } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { ListTree } from 'lucide-react';
 import type { ReactNode } from 'react';

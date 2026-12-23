@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { imageUrl } from '@lobechat/const';
+import { imageUrl } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { ARTWORK_STYLE_OPTIONS, styleReferencesForArtworkStyle } from './styleReferences';

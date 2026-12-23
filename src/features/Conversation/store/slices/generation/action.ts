@@ -1,8 +1,8 @@
-import { AgentManagementIdentifier } from '@lobechat/builtin-tool-agent-management';
-import { collectHeteroAttachedFiles } from '@lobechat/heterogeneous-agents';
-import { shouldDropUnsupportedClaudeAssistantPrefill } from '@lobechat/model-runtime/providers/anthropic/modelId';
-import type { ConversationContext } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
+import { collectHeteroAttachedFiles } from '@northcx/heterogeneous-agents';
+import { shouldDropUnsupportedClaudeAssistantPrefill } from '@northcx/model-runtime/providers/anthropic/modelId';
+import type { ConversationContext } from '@northcx/types';
 import { t } from 'i18next';
 import { type StateCreator } from 'zustand';
 

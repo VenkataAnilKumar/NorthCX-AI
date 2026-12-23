@@ -1,4 +1,4 @@
-import { TRANSFER_RESOURCE_TYPES } from '@lobechat/types';
+import { TRANSFER_RESOURCE_TYPES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';

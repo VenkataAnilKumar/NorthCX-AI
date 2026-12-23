@@ -3,7 +3,7 @@ import type {
   ProjectStatus,
   ProjectVisibility,
   ProjectWorkingDirectoryPermission,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,

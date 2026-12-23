@@ -1,4 +1,4 @@
-import type { AgentSignalSource, BaseAction, BaseSignal } from '@lobechat/agent-signal';
+import type { AgentSignalSource, BaseAction, BaseSignal } from '@northcx/agent-signal';
 
 import {
   AgentSignalScheduler,

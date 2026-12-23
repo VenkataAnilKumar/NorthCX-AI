@@ -1,24 +1,24 @@
-import { AgentEmailManifest } from '@lobechat/builtin-tool-agent-email';
-import { AttachmentsManifest } from '@lobechat/builtin-tool-attachments';
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { BrowserManifest } from '@lobechat/builtin-tool-browser';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { ImageGenerationManifest } from '@lobechat/builtin-tool-image-generation';
-import { KnowledgeBaseManifest } from '@lobechat/builtin-tool-knowledge-base';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { McpEventsManifest } from '@lobechat/builtin-tool-mcp-events';
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { MessageManifest } from '@lobechat/builtin-tool-message';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { VideoGenerationManifest } from '@lobechat/builtin-tool-video-generation';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import { AgentEmailManifest } from '@northcx/builtin-tool-agent-email';
+import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { BrowserManifest } from '@northcx/builtin-tool-browser';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
+import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { MessageManifest } from '@northcx/builtin-tool-message';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
   alwaysOnToolIds,
   defaultToolIds,
   groupSupervisorToolIds,
   runtimeManagedToolIds,
-} from '@lobechat/builtin-tools';
-import { executionTargetToRuntimeMode, resolveToolMode } from '@lobechat/types';
+} from '@northcx/builtin-tools';
+import { executionTargetToRuntimeMode, resolveToolMode } from '@northcx/types';
 
 import {
   DEVICE_TOOL_IDENTIFIERS,

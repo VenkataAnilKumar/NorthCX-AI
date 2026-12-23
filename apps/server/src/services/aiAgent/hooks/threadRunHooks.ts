@@ -1,7 +1,7 @@
-import type { AgentHookEvent, AgentState } from '@lobechat/agent-runtime';
-import { getLlmCallCount } from '@lobechat/agent-runtime';
-import type { ThreadMetadata } from '@lobechat/types';
-import { ThreadStatus } from '@lobechat/types';
+import type { AgentHookEvent, AgentState } from '@northcx/agent-runtime';
+import { getLlmCallCount } from '@northcx/agent-runtime';
+import type { ThreadMetadata } from '@northcx/types';
+import { ThreadStatus } from '@northcx/types';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';
@@ -504,5 +504,5 @@ export function createGroupActionMemberBridgeHook(
 
 /**
  * Calculate total tokens from AgentState usage object
- * AgentState.usage is of type Usage from @lobechat/agent-runtime
+ * AgentState.usage is of type Usage from @northcx/agent-runtime
  */

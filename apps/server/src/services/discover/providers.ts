@@ -1,12 +1,12 @@
-import { DEFAULT_DISCOVER_PROVIDER_ITEM } from '@lobechat/const';
+import { DEFAULT_DISCOVER_PROVIDER_ITEM } from '@northcx/const';
 import {
   type DiscoverProviderDetail,
   type DiscoverProviderItem,
   type IdentifiersResponse,
   type ProviderListResponse,
   type ProviderQueryParams,
-} from '@lobechat/types';
-import { CacheTag, ProviderSorts } from '@lobechat/types';
+} from '@northcx/types';
+import { CacheTag, ProviderSorts } from '@northcx/types';
 import dayjs from 'dayjs';
 import { cloneDeep, merge, uniq, uniqBy } from 'es-toolkit/compat';
 import matter from 'gray-matter';

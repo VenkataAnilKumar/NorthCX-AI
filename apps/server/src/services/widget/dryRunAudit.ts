@@ -1,5 +1,5 @@
-import { createDryRunAudit } from '@lobechat/builtin-tool-dashboard';
-import type { DynamicInterventionResolver, UserToolConfig } from '@lobechat/types';
+import { createDryRunAudit } from '@northcx/builtin-tool-dashboard';
+import type { DynamicInterventionResolver, UserToolConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 import { WidgetModel } from '@/database/models/widget';

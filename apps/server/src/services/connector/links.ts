@@ -2,7 +2,7 @@ import {
   resolveConnectorLinkParam,
   sanitizeConnectorPromptText,
   splitConnectorLinkArg,
-} from '@lobechat/mecha';
+} from '@northcx/mecha';
 
 import type { ConnectorModel, DecryptedConnector } from '@/database/models/connector';
 import type { ConnectorLinkModel, DecryptedConnectorLink } from '@/database/models/connectorLink';

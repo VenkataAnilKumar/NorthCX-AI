@@ -1,4 +1,4 @@
-import type { TaskOriginContext } from '@lobechat/types';
+import type { TaskOriginContext } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

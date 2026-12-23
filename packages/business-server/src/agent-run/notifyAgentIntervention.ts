@@ -2,7 +2,7 @@ import type {
   AgentInterventionInteractionKind,
   AgentInterventionProvider,
   AgentInterventionRequestData,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 
 export type AgentInterventionNotificationStatus =
   'cancelled' | 'pending' | 'resolved' | 'session_ended' | 'timed_out';

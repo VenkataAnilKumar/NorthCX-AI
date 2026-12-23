@@ -1,4 +1,4 @@
-import type { CanvasStorageItem } from '@lobechat/types';
+import type { CanvasStorageItem } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

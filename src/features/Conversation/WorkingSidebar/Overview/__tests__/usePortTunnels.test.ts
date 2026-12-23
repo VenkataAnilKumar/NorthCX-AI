@@ -47,7 +47,7 @@ vi.mock('@/store/device', () => ({
   },
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return isDesktop.value;
   },

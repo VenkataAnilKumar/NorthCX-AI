@@ -35,7 +35,7 @@ vi.mock('@/server/modules/S3', () => ({
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { apiKeys, userSettings, users, workspaceMembers, workspaces } =
   await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { eq } = await import('drizzle-orm');
 const { HTTPException } = await import('hono/http-exception');
 const { errorInitFromException, renderApiError } = await import('../common/errors');

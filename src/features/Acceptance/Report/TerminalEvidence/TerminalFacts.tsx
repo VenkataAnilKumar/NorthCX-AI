@@ -1,8 +1,8 @@
 'use client';
 
-import type { VerifyTerminalEvidenceMetadata } from '@lobechat/types';
-import { formatSize } from '@lobechat/utils/format';
 import { Alert, CopyButton, Tag } from '@lobehub/ui';
+import type { VerifyTerminalEvidenceMetadata } from '@northcx/types';
+import { formatSize } from '@northcx/utils/format';
 import dayjs from 'dayjs';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

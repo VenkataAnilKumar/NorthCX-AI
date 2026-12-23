@@ -1,4 +1,4 @@
-import type { SidebarAgentItem, SidebarGroup } from '@lobechat/types';
+import type { SidebarAgentItem, SidebarGroup } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

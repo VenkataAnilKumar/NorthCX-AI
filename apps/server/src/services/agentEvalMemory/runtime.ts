@@ -1,5 +1,5 @@
-import type { MemoryRuntimeService } from '@lobechat/builtin-tool-memory/executionRuntime';
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { MemoryRuntimeService } from '@northcx/builtin-tool-memory/executionRuntime';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
@@ -11,7 +11,7 @@ import type {
   UpdateContextToolParsed,
   UpdateIdentityToolInputSchema,
   UpdatePreferenceToolParsed,
-} from '@lobechat/memory-user-memory/schemas';
+} from '@northcx/memory-user-memory/schemas';
 import type {
   AddActivityMemoryResult,
   AddContextMemoryResult,
@@ -31,7 +31,7 @@ import type {
   UpdateContextMemoryResult,
   UpdateIdentityMemoryResult,
   UpdatePreferenceMemoryResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, eq } from 'drizzle-orm';
 import type { z } from 'zod';
 

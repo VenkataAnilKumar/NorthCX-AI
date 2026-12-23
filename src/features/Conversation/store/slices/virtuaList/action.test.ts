@@ -1,11 +1,11 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createStore } from '../../index';
 import { type VirtuaScrollMethods } from './initialState';
 
-vi.mock('@lobechat/conversation-flow', () => ({
+vi.mock('@northcx/conversation-flow', () => ({
   parse: (messages: UIChatMessage[]) => ({
     flatList: messages,
     messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),

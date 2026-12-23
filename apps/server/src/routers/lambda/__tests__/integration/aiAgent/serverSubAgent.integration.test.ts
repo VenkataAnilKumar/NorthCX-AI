@@ -12,10 +12,10 @@
  *      sub-agent's answer and resumes the parent.
  *   5. The parent op runs one more LLM step and reaches `done`.
  */
-import { LobeAgentIdentifier, stripSubAgentReference } from '@lobechat/builtin-tool-lobe-agent';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { agentOperations, agents, messages } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { LobeAgentIdentifier, stripSubAgentReference } from '@northcx/builtin-tool-lobe-agent';
+import { type LobeChatDatabase } from '@northcx/database';
+import { agentOperations, agents, messages } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import OpenAI from 'openai';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

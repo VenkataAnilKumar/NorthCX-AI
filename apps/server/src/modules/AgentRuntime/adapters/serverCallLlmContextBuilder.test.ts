@@ -1,6 +1,6 @@
-import type { AgentState, AgentWorldSnapshot, CallLLMPayload } from '@lobechat/agent-runtime';
-import { CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import type { ResolvedToolSet } from '@lobechat/context-engine';
+import type { AgentState, AgentWorldSnapshot, CallLLMPayload } from '@northcx/agent-runtime';
+import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import type { ResolvedToolSet } from '@northcx/context-engine';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { RuntimeExecutorContext } from '../context';

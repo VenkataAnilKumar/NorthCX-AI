@@ -1,6 +1,6 @@
-import { buildUserSkillIdentifier } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { GoalRolloutLearning, GoalRolloutPlanSkill } from '@lobechat/types';
+import { buildUserSkillIdentifier } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { GoalRolloutLearning, GoalRolloutPlanSkill } from '@northcx/types';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
 import { type ExpertiseCarrier, ExpertiseModel } from '@/database/models/expertise';

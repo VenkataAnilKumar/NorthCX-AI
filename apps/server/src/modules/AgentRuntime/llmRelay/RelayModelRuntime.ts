@@ -3,7 +3,7 @@ import type {
   LlmExecuteData,
   LlmRelayDeadlines,
   LlmRelayMethod,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import type {
   ChatMethodOptions,
   ChatStreamPayload,
@@ -12,9 +12,9 @@ import type {
   ModelRuntime,
   ProviderResponseDiagnostics,
   PullModelParams,
-} from '@lobechat/model-runtime';
-import { createCallbacksTransformer, estimateOpenAIChatInputTokens } from '@lobechat/model-runtime';
-import type { ModelUsage } from '@lobechat/types';
+} from '@northcx/model-runtime';
+import { createCallbacksTransformer, estimateOpenAIChatInputTokens } from '@northcx/model-runtime';
+import type { ModelUsage } from '@northcx/types';
 import debug from 'debug';
 import type Redis from 'ioredis';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import type { SharedFileData } from '@lobechat/types';
 import { Center, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { SharedFileData } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

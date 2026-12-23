@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 import { AcpSessionAdapter } from '../../core/acp/adapter';
 import { classifyCliMessageError } from '../../errors/classifyCliMessageError';

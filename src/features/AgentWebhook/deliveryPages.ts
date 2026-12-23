@@ -1,4 +1,4 @@
-import type { InboundWebhookDeliveryPage } from '@lobechat/types';
+import type { InboundWebhookDeliveryPage } from '@northcx/types';
 
 /** Older pages loaded by "Load more", and the first-page boundary they continue from. */
 export interface OlderDeliveryPages {

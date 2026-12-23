@@ -1,10 +1,10 @@
-import type { TaskTemplate, TaskTemplateConnector } from '@lobechat/const';
+import type { TaskTemplate, TaskTemplateConnector } from '@northcx/const';
 import {
   INTEREST_AREA_KEYS,
   TASK_TEMPLATE_CATEGORIES,
   TASK_TEMPLATE_ICONS,
   TASK_TEMPLATE_RECOMMEND_MAX_COUNT,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { z } from 'zod';
 
 // ==================== Query Schemas ====================

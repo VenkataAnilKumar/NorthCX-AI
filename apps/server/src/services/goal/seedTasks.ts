@@ -1,4 +1,4 @@
-import type { GoalSeedTask } from '@lobechat/utils/goalSeeds';
+import type { GoalSeedTask } from '@northcx/utils/goalSeeds';
 
 import type { GoalGraphModel } from '@/database/models/goalGraph';
 

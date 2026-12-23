@@ -1,5 +1,5 @@
-import { contextReplayMessageIds } from '@lobechat/context-engine';
-import type { ContextReplaySnapshot } from '@lobechat/types';
+import { contextReplayMessageIds } from '@northcx/context-engine';
+import type { ContextReplaySnapshot } from '@northcx/types';
 
 import { UsageCounter } from '../core';
 import type {

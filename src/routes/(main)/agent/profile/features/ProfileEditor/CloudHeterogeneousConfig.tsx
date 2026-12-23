@@ -1,6 +1,5 @@
 'use client';
 
-import { type HeterogeneousProviderConfig, type UserCredSummary } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import {
   Avatar,
@@ -17,6 +16,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import { type HeterogeneousProviderConfig, type UserCredSummary } from '@northcx/types';
 import { CheckCircle2, KeyRound, X } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

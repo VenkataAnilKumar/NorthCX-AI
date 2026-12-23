@@ -6,7 +6,7 @@ import { createMessageImageStore, MAX_MESSAGE_IMAGE_BYTES } from './storeMessage
 const uploadFromBuffer = vi.hoisted(() => vi.fn());
 const fetchMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: fetchMock }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: fetchMock }));
 
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn().mockImplementation(function () {

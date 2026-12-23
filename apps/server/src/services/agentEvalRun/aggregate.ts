@@ -1,4 +1,4 @@
-import type { EvalRunConfig, EvalRunMetrics, EvalRunTopicResult } from '@lobechat/types';
+import type { EvalRunConfig, EvalRunMetrics, EvalRunTopicResult } from '@northcx/types';
 
 const roundCost = (v: number): number => Math.round(v * 1e6) / 1e6;
 

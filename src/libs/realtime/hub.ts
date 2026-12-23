@@ -3,7 +3,7 @@ import {
   type GatewayMuxStatus,
   isLlmRelayChannelId,
   type MuxOpLifecycleMessage,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 
 /**
  * A run's notice can reach the client before its database row reflects it (the server announces

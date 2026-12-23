@@ -1,4 +1,4 @@
-import type { GatewayToolCallCompletion } from '@lobechat/device-gateway-client';
+import type { GatewayToolCallCompletion } from '@northcx/device-gateway-client';
 import urlJoin from 'url-join';
 
 import { appEnv } from '@/envs/app';

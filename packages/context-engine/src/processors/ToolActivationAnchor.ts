@@ -1,5 +1,5 @@
-import { pluginPrompts } from '@lobechat/prompts';
-import type { ToolActivationPlan } from '@lobechat/types';
+import { pluginPrompts } from '@northcx/prompts';
+import type { ToolActivationPlan } from '@northcx/types';
 
 import { BaseProcessor } from '../base/BaseProcessor';
 import type { LobeToolManifest } from '../engine/tools/types';

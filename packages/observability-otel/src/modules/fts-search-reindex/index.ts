@@ -1,4 +1,4 @@
-import { errorCauseFrom, errorNameFrom } from '@lobechat/utils';
+import { errorCauseFrom, errorNameFrom } from '@northcx/utils';
 import type { Attributes, Span } from '@opentelemetry/api';
 import { diag, metrics, SpanStatusCode, trace } from '@opentelemetry/api';
 

@@ -1,4 +1,4 @@
-import { TOPIC_AGENT_QUERY } from '@lobechat/const';
+import { TOPIC_AGENT_QUERY } from '@northcx/const';
 import { useParams, useSearchParams } from 'react-router';
 
 import { useResolvedAgentRouteId } from '@/features/AgentRoute/useResolvedAgentRouteId';

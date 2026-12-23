@@ -1,4 +1,4 @@
-import type { BuiltinToolContext } from '@lobechat/types';
+import type { BuiltinToolContext } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { VentParams } from '../../types';

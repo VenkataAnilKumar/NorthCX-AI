@@ -1,7 +1,7 @@
 // Fixture: a client helper that only needs a Node-side type.
 import type { ChildProcess } from 'node:child_process';
 
-import { isRemoteHeterogeneousType } from '@lobechat/heterogeneous-agents';
+import { isRemoteHeterogeneousType } from '@northcx/heterogeneous-agents';
 
 export type ProcessHandle = Pick<ChildProcess, 'pid'>;
 

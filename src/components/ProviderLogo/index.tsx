@@ -1,5 +1,5 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Avatar } from '@lobehub/ui';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
 
 import { ProductLogo } from '@/components/Branding';
 import { ProviderIcon } from '@/components/LobeIcons';

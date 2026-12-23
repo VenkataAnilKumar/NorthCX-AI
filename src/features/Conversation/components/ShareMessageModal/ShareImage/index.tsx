@@ -1,6 +1,6 @@
-import { agentDisplayName, type UIChatMessage } from '@lobechat/types';
 import { Button, Flexbox, Switch, Tabs } from '@lobehub/ui';
 import { Form, type FormFieldProps, useForm } from '@lobehub/ui/form';
+import { agentDisplayName, type UIChatMessage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CopyIcon } from 'lucide-react';
 import { memo, useState } from 'react';

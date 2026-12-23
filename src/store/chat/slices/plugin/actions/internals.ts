@@ -1,10 +1,10 @@
-import { builtinTools } from '@lobechat/builtin-tools';
+import { builtinTools } from '@northcx/builtin-tools';
 import {
   type ResolvedToolSet,
   ToolArgumentsRepairer,
   ToolNameResolver,
-} from '@lobechat/context-engine';
-import { type ChatToolPayload, type MessageToolCall, type ToolManifest } from '@lobechat/types';
+} from '@northcx/context-engine';
+import { type ChatToolPayload, type MessageToolCall, type ToolManifest } from '@northcx/types';
 
 import { type ChatStore } from '@/store/chat/store';
 import { getServerConfigStoreState, serverConfigSelectors } from '@/store/serverConfig';

@@ -1,7 +1,7 @@
-import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@lobechat/business-const';
-import type { LobeAgentAgencyConfig, LobeAgentChatConfig } from '@lobechat/types';
+import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
+import type { LobeAgentAgencyConfig, LobeAgentChatConfig } from '@northcx/types';
 
-export { DEFAULT_MINI_MODEL, DEFAULT_MODEL } from '@lobechat/business-const';
+export { DEFAULT_MINI_MODEL, DEFAULT_MODEL } from '@northcx/business-const';
 
 export const DEFAULT_EMBEDDING_MODEL = 'text-embedding-3-small';
 
@@ -13,7 +13,7 @@ export const DEFAULT_EMBEDDING_MODEL = 'text-embedding-3-small';
  *    setups otherwise strand sub-agents on a provider the user has moved away
  *    from (Claude Code / Codex sub-agents inherit the parent model the same way).
  * 3. The global default, when the spawn site has no parent model at hand. Both
- *    halves come from `@lobechat/business-const`, so a build that swaps it (the
+ *    halves come from `@northcx/business-const`, so a build that swaps it (the
  *    cloud one routes through its own official provider) never pairs its
  *    provider with a model id only the self-hosted catalog carries.
  *

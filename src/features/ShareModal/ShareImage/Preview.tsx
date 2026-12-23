@@ -1,11 +1,11 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
+import { cx, Flexbox, Markdown, Text } from '@lobehub/ui';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 import {
   agentDisplayName,
   type ConversationContext,
   getOptedInPluginIds,
   type UIChatMessage,
-} from '@lobechat/types';
-import { cx, Flexbox, Markdown, Text } from '@lobehub/ui';
+} from '@northcx/types';
 import { memo } from 'react';
 
 import AgentAvatar from '@/components/AgentAvatar';

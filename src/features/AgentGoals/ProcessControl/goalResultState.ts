@@ -6,8 +6,8 @@ import type {
   GoalReportMetadata,
   GoalReportVersion,
   ToulminVerdict,
-} from '@lobechat/types';
-import { GoalReportMetadataSchema } from '@lobechat/types';
+} from '@northcx/types';
+import { GoalReportMetadataSchema } from '@northcx/types';
 
 import { isGoalAcceptanceTask } from './coordinatorCopy';
 import type { GoalArtifactView, GoalGraphView, GoalNodeView } from './goalGraphViewModel';

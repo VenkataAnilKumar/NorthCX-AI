@@ -1,4 +1,3 @@
-import { EMPTY_ARRAY } from '@lobechat/const';
 import {
   ActionIcon,
   createStaticStyles,
@@ -11,6 +10,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { EMPTY_ARRAY } from '@northcx/const';
 import { ChevronRightIcon, EyeIcon, FileIcon, FolderIcon, MoreHorizontalIcon } from 'lucide-react';
 import type React from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';

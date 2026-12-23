@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-skills",
+  "name": "@northcx/builtin-skills",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -11,13 +11,13 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/artifact-template": "workspace:*",
-    "@lobechat/business-const": "workspace:*",
+    "@northcx/artifact-template": "workspace:*",
+    "@northcx/business-const": "workspace:*",
     "fflate": "^0.8.3",
     "yaml": "^2.9.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

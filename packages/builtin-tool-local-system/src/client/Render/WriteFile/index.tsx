@@ -1,7 +1,7 @@
-import type { WriteLocalFileParams } from '@lobechat/electron-client-ipc';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox, Icon, Markdown, PatchDiff, Skeleton } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { WriteLocalFileParams } from '@northcx/electron-client-ipc';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight } from 'lucide-react';
 import path from 'path-browserify-esm';

@@ -1,4 +1,4 @@
-import { isDesktop, OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@lobechat/const';
+import { isDesktop, OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@northcx/const';
 
 import { useElectronStore } from '@/store/electron';
 import { electronSyncSelectors } from '@/store/electron/selectors';

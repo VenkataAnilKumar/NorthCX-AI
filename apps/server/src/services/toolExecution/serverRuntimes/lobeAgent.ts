@@ -7,7 +7,7 @@ import type {
   MediaSourceMessage,
   VentParams,
   VentState,
-} from '@lobechat/builtin-tool-lobe-agent';
+} from '@northcx/builtin-tool-lobe-agent';
 import {
   buildAnalyzeMediaContent,
   buildBackgroundSubAgentReceipt,
@@ -22,16 +22,16 @@ import {
   normalizeAnalyzeMediaInput,
   selectMediaFileItems,
   validateMediaUrls,
-} from '@lobechat/builtin-tool-lobe-agent';
-import { PlanExecutionRuntime } from '@lobechat/builtin-tool-lobe-agent/planRuntime';
-import { UserInteractionExecutionRuntime } from '@lobechat/builtin-tool-user-interaction/executionRuntime';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ChatStreamPayload } from '@lobechat/model-runtime';
-import { consumeStreamUntilDone } from '@lobechat/model-runtime';
-import type { BuiltinServerRuntimeOutput, SpendOrigin } from '@lobechat/types';
-import { ChatErrorType, RequestTrigger } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
-import { parseDataUri } from '@lobechat/utils/uriParser';
+} from '@northcx/builtin-tool-lobe-agent';
+import { PlanExecutionRuntime } from '@northcx/builtin-tool-lobe-agent/planRuntime';
+import { UserInteractionExecutionRuntime } from '@northcx/builtin-tool-user-interaction/executionRuntime';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ChatStreamPayload } from '@northcx/model-runtime';
+import { consumeStreamUntilDone } from '@northcx/model-runtime';
+import type { BuiltinServerRuntimeOutput, SpendOrigin } from '@northcx/types';
+import { ChatErrorType, RequestTrigger } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
+import { parseDataUri } from '@northcx/utils/uriParser';
 
 import { MessageModel } from '@/database/models/message';
 import { toolsEnv } from '@/envs/tools';

@@ -1,5 +1,5 @@
-import { isGoalPrompt } from '@lobechat/builtin-tool-goal';
-import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@lobechat/const';
+import { isGoalPrompt } from '@northcx/builtin-tool-goal';
+import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import {

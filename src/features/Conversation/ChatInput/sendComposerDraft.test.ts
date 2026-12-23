@@ -1,4 +1,4 @@
-import type { ChatContextContent, ConversationContext } from '@lobechat/types';
+import type { ChatContextContent, ConversationContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { checkProjectExecution } from '@/features/Projects/WorkingDirectories/checkExecution';

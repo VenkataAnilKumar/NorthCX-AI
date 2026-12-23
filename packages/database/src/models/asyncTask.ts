@@ -1,15 +1,10 @@
-import { ASYNC_TASK_TIMEOUT } from '@lobechat/business-config/server';
+import { ASYNC_TASK_TIMEOUT } from '@northcx/business-config/server';
 import type {
   HourlyUserMemoryExtractionMetadata,
   HourlyUserMemoryExtractionProgress,
   UserMemoryExtractionMetadata,
-} from '@lobechat/types';
-import {
-  AsyncTaskError,
-  AsyncTaskErrorType,
-  AsyncTaskStatus,
-  AsyncTaskType,
-} from '@lobechat/types';
+} from '@northcx/types';
+import { AsyncTaskError, AsyncTaskErrorType, AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 
 import type { AsyncTaskSelectItem, NewAsyncTaskItem } from '../schemas';

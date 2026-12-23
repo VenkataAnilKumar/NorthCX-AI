@@ -1,7 +1,7 @@
-import { DEFAULT_AGENT_CONFIG, DEFAULT_CHAT_GROUP_CHAT_CONFIG } from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { type LobeAgentConfig } from '@lobechat/types';
-import { cleanObject, merge } from '@lobechat/utils';
+import { DEFAULT_AGENT_CONFIG, DEFAULT_CHAT_GROUP_CHAT_CONFIG } from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
+import { type LobeAgentConfig } from '@northcx/types';
+import { cleanObject, merge } from '@northcx/utils';
 import { type PartialDeep } from 'type-fest';
 
 import { serverDBEnv } from '@/config/db';

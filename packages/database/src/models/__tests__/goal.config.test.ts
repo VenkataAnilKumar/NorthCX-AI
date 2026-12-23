@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { GOAL_CLARIFICATION_TITLE } from '@lobechat/const/goal';
+import { GOAL_CLARIFICATION_TITLE } from '@northcx/const/goal';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

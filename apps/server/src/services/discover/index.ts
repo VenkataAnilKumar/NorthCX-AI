@@ -1,5 +1,5 @@
-import { CURRENT_VERSION, isDesktop } from '@lobechat/const';
 import { type MarketSDK } from '@lobehub/market-sdk';
+import { CURRENT_VERSION, isDesktop } from '@northcx/const';
 
 import { type TrustedClientUserInfo } from '@/libs/trusted-client';
 import { AssistantStore } from '@/server/modules/AssistantStore';

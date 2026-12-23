@@ -2,19 +2,19 @@ import {
   type AgentState,
   selectUserInterventionConfig,
   type ToolRunResult,
-} from '@lobechat/agent-runtime';
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { dispatchWorkRegistrationIntent } from '@lobechat/builtin-tools/workRegistration';
-import { getSubAgentChatConfigOverride, resolveSubAgentModel } from '@lobechat/const';
-import { type OperationToolSet } from '@lobechat/context-engine';
-import { type ToolType } from '@lobechat/observability-otel/modules/agent-runtime';
+} from '@northcx/agent-runtime';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { dispatchWorkRegistrationIntent } from '@northcx/builtin-tools/workRegistration';
+import { getSubAgentChatConfigOverride, resolveSubAgentModel } from '@northcx/const';
+import { type OperationToolSet } from '@northcx/context-engine';
+import { type ToolType } from '@northcx/observability-otel/modules/agent-runtime';
 import {
   type ChatToolPayload,
   type LobeAgentConfig,
   RequestTrigger,
   type WorkAccessScope,
   type WorkRegistrationIntent,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

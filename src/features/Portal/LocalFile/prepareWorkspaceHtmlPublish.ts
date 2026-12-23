@@ -1,3 +1,4 @@
+import { toast } from '@lobehub/ui';
 import {
   type EscapedResourceRef,
   type GatheredWorkspaceHtmlArtifact,
@@ -7,8 +8,7 @@ import {
   packWorkspaceHtmlDocument,
   type WorkspaceHtmlArtifactPublisher,
   type WorkspaceHtmlArtifactPublishResult,
-} from '@lobechat/html-artifact';
-import { toast } from '@lobehub/ui';
+} from '@northcx/html-artifact';
 import { t } from 'i18next';
 
 import { readExternalAssetForPublish } from './readExternalAssetForPublish';

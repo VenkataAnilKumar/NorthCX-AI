@@ -1,4 +1,4 @@
-import { agentShareWorkAccessScope, type WorkAccessScope } from '@lobechat/types';
+import { agentShareWorkAccessScope, type WorkAccessScope } from '@northcx/types';
 
 /** The share-visitor marker slice every Work registration path needs. */
 export interface ShareVisitorWorkIdentity {

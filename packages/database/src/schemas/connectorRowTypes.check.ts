@@ -1,5 +1,5 @@
 /**
- * Compile-time check that the connector shapes declared in `@lobechat/types`
+ * Compile-time check that the connector shapes declared in `@northcx/types`
  * (`packages/types/src/connector.ts`) match `user_connectors`. Code outside the
  * schema imports those declared types; a mismatch fails `type-check`.
  */
@@ -7,7 +7,7 @@ import type {
   ConnectorOIDCConfig,
   ResolvedConnectorRef,
   UserConnectorInsert,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { userConnectors } from './connector';
 

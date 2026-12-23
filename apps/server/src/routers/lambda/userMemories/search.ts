@@ -1,10 +1,10 @@
 import {
   DEFAULT_SEARCH_USER_MEMORY_TOP_K,
   DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM,
-} from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
-import type { SearchMemoryResult } from '@lobechat/types';
-import { searchMemorySchema } from '@lobechat/types';
+} from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
+import type { SearchMemoryResult } from '@northcx/types';
+import { searchMemorySchema } from '@northcx/types';
 import { z } from 'zod';
 
 import type { UserMemoryModel } from '@/database/models/userMemory';

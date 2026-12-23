@@ -4,10 +4,10 @@ import {
   type TokenSourceType,
   ToolNameResolver,
   withoutRecordedOutputUsage,
-} from '@lobechat/context-engine';
-import { initialToolSelection } from '@lobechat/mecha';
-import { pluginPrompts } from '@lobechat/prompts';
-import { type UIChatMessage, withConversationMode } from '@lobechat/types';
+} from '@northcx/context-engine';
+import { initialToolSelection } from '@northcx/mecha';
+import { pluginPrompts } from '@northcx/prompts';
+import { type UIChatMessage, withConversationMode } from '@northcx/types';
 import { debounce } from 'es-toolkit/compat';
 import { startTransition, useEffect, useMemo, useState } from 'react';
 

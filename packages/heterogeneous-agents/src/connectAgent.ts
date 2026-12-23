@@ -12,7 +12,7 @@ import {
 /**
  * React-free agent-creation contract shared by the Web "Connect agent" wizard
  * and `lh agent connect`, so both create the same agent row for the same pick.
- * Import it from `@lobechat/heterogeneous-agents/connectAgent`.
+ * Import it from `@northcx/heterogeneous-agents/connectAgent`.
  */
 
 export const DROID_AVATAR_URL = 'https://factory.ai/favicon.svg';

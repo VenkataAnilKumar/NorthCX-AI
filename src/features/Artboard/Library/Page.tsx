@@ -1,7 +1,7 @@
 'use client';
 
-import { ARTBOARD_LIST_PATH } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { ARTBOARD_LIST_PATH } from '@northcx/types';
 import { memo, useEffect } from 'react';
 import { useParams } from 'react-router';
 

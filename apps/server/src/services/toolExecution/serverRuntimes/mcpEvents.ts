@@ -1,5 +1,5 @@
-import { McpEventsIdentifier } from '@lobechat/builtin-tool-mcp-events';
-import { McpEventsExecutionRuntime } from '@lobechat/builtin-tool-mcp-events/executionRuntime';
+import { McpEventsIdentifier } from '@northcx/builtin-tool-mcp-events';
+import { McpEventsExecutionRuntime } from '@northcx/builtin-tool-mcp-events/executionRuntime';
 
 import { McpEventsService } from '@/server/services/inboundWebhook/kinds/mcpEvents/service';
 import { InboundWebhookManager } from '@/server/services/inboundWebhook/manage';

@@ -2,7 +2,7 @@ import {
   type MemoryContextStoryDossier,
   type MemoryContextStorySummary,
   type UserMemoryDossierStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export const STORY_STATUSES: UserMemoryDossierStatus[] = ['active', 'dormant', 'closed'];
 

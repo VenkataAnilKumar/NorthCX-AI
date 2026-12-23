@@ -1,5 +1,5 @@
-import { TOPIC_AGENT_QUERY } from '@lobechat/const';
-import type { ChatTopic, RecentItem } from '@lobechat/types';
+import { TOPIC_AGENT_QUERY } from '@northcx/const';
+import type { ChatTopic, RecentItem } from '@northcx/types';
 
 /** The server's topic row carries its owner; `ChatTopic` leaves those columns out. */
 export type TopicOwnerRow = ChatTopic & { agentId?: string | null; groupId?: string | null };

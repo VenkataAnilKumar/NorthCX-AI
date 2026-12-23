@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type { GoalItem, GoalManagerState } from '@lobechat/types';
+import type { GoalItem, GoalManagerState } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { eq, sql } from 'drizzle-orm';
 

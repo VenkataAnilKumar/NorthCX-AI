@@ -1,7 +1,7 @@
 import {
   MESSENGER_ATTACHMENT_BUDGETS,
   MESSENGER_MAX_COMPRESSION_SOURCE_BYTES,
-} from '@lobechat/const';
+} from '@northcx/const';
 
 import type { MessengerPlatform } from '../constants';
 import type { MessengerAttachmentType } from './resolveAttachmentType';

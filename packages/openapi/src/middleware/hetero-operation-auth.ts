@@ -1,5 +1,5 @@
-import type { ServerDefaultHeterogeneousIngress } from '@lobechat/heterogeneous-agents';
-import { getServerDefaultHeterogeneousAgentConfig } from '@lobechat/heterogeneous-agents';
+import type { ServerDefaultHeterogeneousIngress } from '@northcx/heterogeneous-agents';
+import { getServerDefaultHeterogeneousAgentConfig } from '@northcx/heterogeneous-agents';
 import type { MiddlewareHandler } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 

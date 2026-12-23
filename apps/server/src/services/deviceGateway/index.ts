@@ -1,12 +1,12 @@
-import { type DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
-import type { ManagedCredentialCommandResult } from '@lobechat/device-control';
+import { type DeviceAttachment } from '@northcx/builtin-tool-remote-device';
+import type { ManagedCredentialCommandResult } from '@northcx/device-control';
 import {
   describeGatewayRequestFailure,
   type DeviceStatusResult,
   type DeviceSystemInfo,
   GatewayHttpClient,
-} from '@lobechat/device-gateway-client';
-import type { DeviceClient, DeviceMetricSample } from '@lobechat/types';
+} from '@northcx/device-gateway-client';
+import type { DeviceClient, DeviceMetricSample } from '@northcx/types';
 import debug from 'debug';
 
 import { gatewayEnv } from '@/envs/gateway';
@@ -28,7 +28,7 @@ const log = debug('lobe-server:device-gateway');
 
 export type { AgentCredentialRpcAddress, AgentCredentialRpcResult } from './agentCredentials';
 export { isPathWithinRoot, joinDevicePath } from './paths';
-export { isValidDirectoryName } from '@lobechat/utils/directoryName';
+export { isValidDirectoryName } from '@northcx/utils/directoryName';
 
 export type { DeviceAttachment, DeviceStatusResult, DeviceSystemInfo };
 

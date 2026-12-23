@@ -1,15 +1,15 @@
 'use client';
 
+import type { ItemType } from '@lobehub/ui';
+import { Avatar, Button, cssVar, Flexbox, Icon } from '@lobehub/ui';
+import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
 import {
   getLegacyDisabledBuiltinToolIds,
   isOnDemandBuiltinTool,
   onDemandBuiltinToolIds,
-} from '@lobechat/builtin-tools';
-import { CLI_CONNECTORS, getConnectorCatalog } from '@lobechat/const';
-import {
-  getImplicitBuiltinSkillIds,
-  legacyBuiltinSkillIds,
-} from '@lobechat/mecha/builtinSkillGate';
+} from '@northcx/builtin-tools';
+import { CLI_CONNECTORS, getConnectorCatalog } from '@northcx/const';
+import { getImplicitBuiltinSkillIds, legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
 import {
   getBuiltinOverrides,
   getDisabledPluginIds,
@@ -19,10 +19,7 @@ import {
   setBuiltinPluginMode,
   upsertConnectorEnabled,
   upsertPluginMode,
-} from '@lobechat/types';
-import type { ItemType } from '@lobehub/ui';
-import { Avatar, Button, cssVar, Flexbox, Icon } from '@lobehub/ui';
-import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { PlusIcon } from 'lucide-react';
 import React, { memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';

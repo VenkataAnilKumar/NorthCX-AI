@@ -1,6 +1,6 @@
 'use client';
 
-import { taskTitleSlug } from '@lobechat/utils/taskSlug';
+import { taskTitleSlug } from '@northcx/utils/taskSlug';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 

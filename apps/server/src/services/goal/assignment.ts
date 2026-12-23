@@ -1,5 +1,5 @@
-import type { GoalItem, TaskItem } from '@lobechat/types';
-import { resolveAgentModelSelectionPolicy } from '@lobechat/types';
+import type { GoalItem, TaskItem } from '@northcx/types';
+import { resolveAgentModelSelectionPolicy } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, notInArray, sql } from 'drizzle-orm';
 

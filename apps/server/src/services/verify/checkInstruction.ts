@@ -1,4 +1,4 @@
-import type { VerifyCheckItem } from '@lobechat/types';
+import type { VerifyCheckItem } from '@northcx/types';
 
 import type { DocumentModel } from '@/database/models/document';
 

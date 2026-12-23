@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ThreadStatus } from '@lobechat/types';
+import { ThreadStatus } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { settleRunThread } from './persistence';

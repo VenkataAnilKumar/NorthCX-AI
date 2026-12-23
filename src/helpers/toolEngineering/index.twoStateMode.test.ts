@@ -1,5 +1,5 @@
-import { ImageGenerationManifest } from '@lobechat/builtin-tool-image-generation';
-import { TaskManifest } from '@lobechat/builtin-tool-task';
+import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
+import { TaskManifest } from '@northcx/builtin-tool-task';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createAgentToolsEngine } from './index';

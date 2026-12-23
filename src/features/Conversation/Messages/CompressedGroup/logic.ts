@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 export const isCompressionSummaryGenerating = (operationType?: string) =>
   operationType === 'generateSummary' || operationType === 'contextCompression';

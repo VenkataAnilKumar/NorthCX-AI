@@ -4,7 +4,7 @@ import type {
   NorthCXChecklist,
   NorthCXTryAnswer,
   NorthCXTryTurn,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { diffWordsWithSpace } from 'diff';
 
 import { testTitle } from './simulations';

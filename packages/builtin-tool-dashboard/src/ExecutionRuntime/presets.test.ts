@@ -1,4 +1,4 @@
-import { findBuiltinWidgetPreset } from '@lobechat/widget-spec';
+import { findBuiltinWidgetPreset } from '@northcx/widget-spec';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DashboardExecutionRuntime, type DashboardToolService } from './index';

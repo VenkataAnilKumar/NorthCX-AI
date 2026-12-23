@@ -1,17 +1,17 @@
-import { UserInteractionApiName } from '@lobechat/builtin-tool-user-interaction';
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+import { UserInteractionApiName } from '@northcx/builtin-tool-user-interaction';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 import {
   buildTaskRunPrompt,
   type TaskRunPromptGoalLoop,
   type TaskRunPromptGoalMarks,
   type TaskRunPromptGoalObjective,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   TaskItem,
   TaskTopicHandoff,
   VerifyCheckResultMetadata,
   WorkspaceData,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AcceptanceModel } from '@/database/models/acceptance';
 import type { BriefModel } from '@/database/models/brief';
@@ -313,7 +313,7 @@ export interface BuiltTaskPrompt {
  * Server-side orchestrator: fetches task context from the DB and renders the
  * prompt that `task.run` injects into the agent runtime.
  *
- * Pure prompt rendering lives in `@lobechat/prompts` (`buildTaskRunPrompt`).
+ * Pure prompt rendering lives in `@northcx/prompts` (`buildTaskRunPrompt`).
  * This wrapper is the DB-aware layer that assembles the input from models.
  */
 export async function buildTaskPrompt(

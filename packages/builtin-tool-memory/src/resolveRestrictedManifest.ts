@@ -1,4 +1,4 @@
-import type { BuiltinRestrictedManifestResolver } from '@lobechat/types';
+import type { BuiltinRestrictedManifestResolver } from '@northcx/types';
 
 import { MemoryManifest } from './manifest';
 import { memoryReadOnlySystemPrompt } from './readOnlySystemRole';

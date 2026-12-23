@@ -4,8 +4,8 @@ import type {
   AgentModelSelectionPolicy,
   AgentTopicSharePolicy,
   LobeAgentAgencyConfig,
-} from '@lobechat/types';
-import { isWorkingDirectorySelectionFixed } from '@lobechat/types';
+} from '@northcx/types';
+import { isWorkingDirectorySelectionFixed } from '@northcx/types';
 import { useCallback, useMemo } from 'react';
 
 import {

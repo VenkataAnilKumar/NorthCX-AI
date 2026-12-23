@@ -1,5 +1,5 @@
-import { type BriefType } from '@lobechat/types';
 import { Block, cssVar, Icon } from '@lobehub/ui';
+import { type BriefType } from '@northcx/types';
 import type { CircleDot } from 'lucide-react';
 import { CheckCheckIcon, EyeIcon, HandIcon, Lightbulb, SirenIcon } from 'lucide-react';
 import { memo } from 'react';

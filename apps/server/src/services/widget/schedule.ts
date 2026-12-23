@@ -1,4 +1,4 @@
-import { validateCronPattern } from '@lobechat/utils/cronEval';
+import { validateCronPattern } from '@northcx/utils/cronEval';
 
 /** The first cron occurrence strictly after `from`, or null when the pattern is invalid. */
 export const nextScheduleOccurrence = (

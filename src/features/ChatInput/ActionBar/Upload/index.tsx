@@ -1,5 +1,5 @@
-import { validateVideoFileSize } from '@lobechat/utils/client';
 import { Icon, toast, Tooltip, Upload } from '@lobehub/ui';
+import { validateVideoFileSize } from '@northcx/utils/client';
 import * as stylex from '@stylexjs/stylex';
 import { FileUp, FolderUp, ImageUp, type LucideIcon, Paperclip } from 'lucide-react';
 import { memo, Suspense, useState } from 'react';

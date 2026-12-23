@@ -3,8 +3,8 @@ import {
   PROJECT_DUPLICATE_SLUG,
   PROJECT_IDENTIFIER_REGEX,
   type ProjectDuplicateField,
-} from '@lobechat/types';
-import { createNanoId } from '@lobechat/utils';
+} from '@northcx/types';
+import { createNanoId } from '@northcx/utils';
 import { kebabCase } from 'es-toolkit';
 import { pinyin } from 'pinyin-pro';
 

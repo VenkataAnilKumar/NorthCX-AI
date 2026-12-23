@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { OnboardingTaskRecommendationSession } from '@lobechat/types';
+import type { OnboardingTaskRecommendationSession } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/type';

@@ -3,7 +3,7 @@ import type {
   QQPassiveSlot,
   QQPassiveStore,
   QQPassiveToken,
-} from '@lobechat/chat-adapter-qq';
+} from '@northcx/chat-adapter-qq';
 
 import { RedisKeys } from '@/server/modules/Redis';
 
@@ -81,7 +81,7 @@ interface LocalWindow {
  * instance handled, so it is a best-effort degradation, not a second source of truth.
  *
  * Written out here rather than imported from the adapter package: this module sits in the Redis
- * barrel every service imports, and a runtime import of `@lobechat/chat-adapter-qq` would drag the
+ * barrel every service imports, and a runtime import of `@northcx/chat-adapter-qq` would drag the
  * adapter (and `chat` itself) into callers that never touch QQ.
  */
 /**

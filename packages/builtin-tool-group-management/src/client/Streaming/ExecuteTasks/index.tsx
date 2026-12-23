@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentGroupMember, BuiltinStreamingProps } from '@lobechat/types';
 import { Flexbox, Markdown, useTheme } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentGroupMember, BuiltinStreamingProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 

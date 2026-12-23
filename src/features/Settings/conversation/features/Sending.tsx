@@ -1,8 +1,8 @@
 'use client';
 
-import { KeyEnum } from '@lobechat/const/hotkeys';
 import { combineKeys, Flexbox, Hotkey, Select, Switch } from '@lobehub/ui';
 import { Form, type FormFieldProps, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { KeyEnum } from '@northcx/const/hotkeys';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 

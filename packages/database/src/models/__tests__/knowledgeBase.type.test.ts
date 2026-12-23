@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { KnowledgeBaseItem } from '@lobechat/types';
+import type { KnowledgeBaseItem } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 

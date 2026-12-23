@@ -1,4 +1,4 @@
-import type { CredSummary } from '@lobechat/builtin-tool-creds';
+import type { CredSummary } from '@northcx/builtin-tool-creds';
 import type {
   AgentContextDocument,
   AgentDocumentChangesByMessage,
@@ -7,14 +7,14 @@ import type {
   AvailableProviderInfo,
   RevokedDocumentReads,
   ToolDiscoveryConfig,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';
 import type {
   AgentAccountContext,
   AgentShareVisitorContext,
   LobeAgentChatConfig,
   RuntimeMentionedAgent,
   UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { ContextStepSnapshot, ContextVariables } from '../types';
 

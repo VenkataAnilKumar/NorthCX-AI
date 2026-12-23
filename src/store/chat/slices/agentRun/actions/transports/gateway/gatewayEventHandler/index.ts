@@ -12,13 +12,13 @@ import type {
   ToolExecuteData,
   ToolStartData,
   ToolStateChunkData,
-} from '@lobechat/agent-gateway-client';
-import { isSessionTerminalEvent } from '@lobechat/agent-gateway-client';
-import { normalizeHeterogeneousMessageError } from '@lobechat/heterogeneous-agents/errors';
-import { normalizeChatMessageError } from '@lobechat/model-runtime/errors';
-import type { BuiltinToolResult, ConversationContext, UIChatMessage } from '@lobechat/types';
-import { isClientLlmWaitableError } from '@lobechat/types';
-import { isRecord, pickNonEmptyString, toRecord } from '@lobechat/utils/object';
+} from '@northcx/agent-gateway-client';
+import { isSessionTerminalEvent } from '@northcx/agent-gateway-client';
+import { normalizeHeterogeneousMessageError } from '@northcx/heterogeneous-agents/errors';
+import { normalizeChatMessageError } from '@northcx/model-runtime/errors';
+import type { BuiltinToolResult, ConversationContext, UIChatMessage } from '@northcx/types';
+import { isClientLlmWaitableError } from '@northcx/types';
+import { isRecord, pickNonEmptyString, toRecord } from '@northcx/utils/object';
 
 import { readConversationMessages } from '@/helpers/conversationMessageRead';
 import { llmRelayExecutor } from '@/services/llmRelay';

@@ -15,7 +15,7 @@ import type {
   DeviceGitWorkingTreePatches,
   DeviceGitWorkingTreeStatus,
   DeviceGitWorktreeListItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { invokeDeviceRead } from './deviceRead';

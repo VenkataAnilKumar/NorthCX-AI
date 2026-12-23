@@ -1,4 +1,4 @@
-import type { DeviceListeningPortsResult } from '@lobechat/types';
+import type { DeviceListeningPortsResult } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

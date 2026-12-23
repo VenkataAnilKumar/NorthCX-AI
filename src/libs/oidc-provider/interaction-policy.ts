@@ -1,4 +1,4 @@
-import { isDesktopOidcClient } from '@lobechat/const';
+import { isDesktopOidcClient } from '@northcx/const';
 import debug from 'debug';
 import { interactionPolicy } from 'oidc-provider';
 

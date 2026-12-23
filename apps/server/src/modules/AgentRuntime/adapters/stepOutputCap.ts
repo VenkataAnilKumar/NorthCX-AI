@@ -1,4 +1,4 @@
-import type { ModelCardFacts } from '@lobechat/types';
+import type { ModelCardFacts } from '@northcx/types';
 
 /**
  * Default output budget of one server-runtime LLM step.

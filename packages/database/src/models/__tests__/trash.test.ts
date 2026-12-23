@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFile } from 'node:fs/promises';
 
-import { TRASH_RETENTION_MS } from '@lobechat/const';
+import { TRASH_RETENTION_MS } from '@northcx/const';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

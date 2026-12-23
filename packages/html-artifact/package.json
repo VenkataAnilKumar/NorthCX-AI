@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/html-artifact",
+  "name": "@northcx/html-artifact",
   "version": "1.0.0",
   "private": true,
   "sideEffects": false,
@@ -14,9 +14,9 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/utils": "workspace:*",
+    "@northcx/const": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "es-toolkit": "^1.50.0",
     "js-sha256": "^0.11.1"
   }

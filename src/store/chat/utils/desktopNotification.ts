@@ -5,13 +5,13 @@ import {
   GROUP_CHAT_URL,
   isDesktop,
   LOADING_FLAT,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   type DesktopNotificationSender,
   HeterogeneousAgentSessionErrorCode,
-} from '@lobechat/electron-client-ipc';
-import type { ChatMessageError, ConversationContext } from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
+} from '@northcx/electron-client-ipc';
+import type { ChatMessageError, ConversationContext } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 import { t } from 'i18next';
 
 import { getAgentStoreState } from '@/store/agent';

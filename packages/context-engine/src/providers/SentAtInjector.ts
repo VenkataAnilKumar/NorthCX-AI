@@ -1,5 +1,5 @@
-import { formatSentAtTag } from '@lobechat/prompts';
-import type { SentAtMetadata } from '@lobechat/types';
+import { formatSentAtTag } from '@northcx/prompts';
+import type { SentAtMetadata } from '@northcx/types';
 
 import { BaseEveryUserContentProvider } from '../base/BaseEveryUserContentProvider';
 import type { Message, ProcessorOptions } from '../types';

@@ -14,7 +14,7 @@ vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: mocks.getServerDB })
 vi.mock('@/server/services/inboundWebhook/sweep', () => ({ sweepInboundWebhooks: mocks.sweep }));
 vi.mock('@/server/services/inboundWebhook/waker', () => ({ wakeInboundWebhook: mocks.wake }));
 vi.mock('@/libs/qstash', () => ({ verifyQStashSignature: mocks.verify }));
-vi.mock('@lobechat/observability-otel/modules/upstash-workflow', () => ({
+vi.mock('@northcx/observability-otel/modules/upstash-workflow', () => ({
   recordUpstashWorkflowEvent: vi.fn(),
 }));
 

@@ -3,7 +3,7 @@ import type {
   OperationFeedbackEvidence,
   OperationFeedbackFault,
   OperationFeedbackResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { index, jsonb, pgTable, real, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 

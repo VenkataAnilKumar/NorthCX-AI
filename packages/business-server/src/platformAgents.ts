@@ -1,6 +1,6 @@
-import type { PlatformAgentDefinition, PlatformAgentSummary } from '@lobechat/types';
+import type { PlatformAgentDefinition, PlatformAgentSummary } from '@northcx/types';
 
-export type { PlatformAgentDefinition, PlatformAgentSummary } from '@lobechat/types';
+export type { PlatformAgentDefinition, PlatformAgentSummary } from '@northcx/types';
 
 /**
  * The current definition of platform agent `id`, or `undefined` when the

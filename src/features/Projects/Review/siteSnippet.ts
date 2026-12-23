@@ -1,4 +1,4 @@
-import { normalizeSiteOrigin, type SiteOriginError } from '@lobechat/utils/siteOrigin';
+import { normalizeSiteOrigin, type SiteOriginError } from '@northcx/utils/siteOrigin';
 
 const ACCEPTANCE_SDK_SRC =
   'https://web-assets.lobehub.com/acceptance-sdk/assets/v1/lobehub-acceptance.js';

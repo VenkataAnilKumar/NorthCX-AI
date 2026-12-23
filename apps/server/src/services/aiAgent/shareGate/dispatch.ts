@@ -1,5 +1,5 @@
-import { isShareToolApiGranted } from '@lobechat/const';
-import { type AgentShareToolGrant, normalizeBuiltinToolIdentifier } from '@lobechat/types';
+import { isShareToolApiGranted } from '@northcx/const';
+import { type AgentShareToolGrant, normalizeBuiltinToolIdentifier } from '@northcx/types';
 
 import {
   isGovernedByBuiltinAllowlist,
@@ -24,7 +24,7 @@ import type { ShareDataToolPermissions } from './types';
  * run if the model calls it anyway).
  *
  * DEFAULT-DENY for the builtin population: an `identifier` that resolves
- * against the real `@lobechat/builtin-tools` registry
+ * against the real `@northcx/builtin-tools` registry
  * (`isGovernedByBuiltinAllowlist`) but is NOT in
  * `SHARE_VISITOR_ALLOWED_IDENTIFIERS` is blocked outright, with no
  * `apiName`-level distinction. A non-builtin identifier (MCP server, market

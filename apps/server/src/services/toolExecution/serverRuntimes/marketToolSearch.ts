@@ -1,5 +1,5 @@
-import type { MarketToolItem, SearchMarketToolsParams } from '@lobechat/builtin-tool-agent-builder';
-import { hasCallableMcpEndpoint, isMarketplaceInstallCompleted } from '@lobechat/const';
+import type { MarketToolItem, SearchMarketToolsParams } from '@northcx/builtin-tool-agent-builder';
+import { hasCallableMcpEndpoint, isMarketplaceInstallCompleted } from '@northcx/const';
 
 import type { ConnectorModel } from '@/database/models/connector';
 import type { PluginModel } from '@/database/models/plugin';

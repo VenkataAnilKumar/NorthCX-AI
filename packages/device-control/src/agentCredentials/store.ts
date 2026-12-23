@@ -10,7 +10,7 @@ import {
   type InstallAgentCredentialResult,
   type RemoveAgentCredentialParams,
   type RemoveAgentCredentialResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   agentCredentialRunDir,

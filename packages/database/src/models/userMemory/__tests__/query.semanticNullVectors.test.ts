@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LayersEnum, RelationshipEnum, TypesEnum } from '@lobechat/types';
+import { LayersEnum, RelationshipEnum, TypesEnum } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

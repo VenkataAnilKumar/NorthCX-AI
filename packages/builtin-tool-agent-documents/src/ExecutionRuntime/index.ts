@@ -8,9 +8,9 @@ import {
   formatRenameDocumentResult,
   formatReplaceDocumentResult,
   formatUpdateLoadRuleResult,
-} from '@lobechat/prompts';
-import { appendTextWindowNotice, sliceTextWindow } from '@lobechat/prompts/textWindow';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+} from '@northcx/prompts';
+import { appendTextWindowNotice, sliceTextWindow } from '@northcx/prompts/textWindow';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import type {
   CopyDocumentArgs,

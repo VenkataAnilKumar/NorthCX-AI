@@ -1,7 +1,7 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Button, Flexbox, Text } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { HandIcon, HeadsetIcon, MessageCircleIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

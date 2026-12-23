@@ -7,7 +7,7 @@ import type {
   DeviceCloseTerminalResult,
   DeviceCreateTerminalSessionResult,
   DeviceReadTerminalResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { DeviceClientGetter } from './types';
 

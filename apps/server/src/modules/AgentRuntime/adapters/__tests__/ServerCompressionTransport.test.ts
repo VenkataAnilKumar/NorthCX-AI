@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { DEFAULT_MINI_SYSTEM_AGENT_ITEM } from '@lobechat/const';
+import { DEFAULT_MINI_SYSTEM_AGENT_ITEM } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ServerCompressionTransport } from '../ServerCompressionTransport';

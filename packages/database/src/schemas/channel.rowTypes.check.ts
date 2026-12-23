@@ -1,4 +1,4 @@
-import type { ChannelMessage } from '@lobechat/types';
+import type { ChannelMessage } from '@northcx/types';
 
 import type { channelMessages } from './channel';
 

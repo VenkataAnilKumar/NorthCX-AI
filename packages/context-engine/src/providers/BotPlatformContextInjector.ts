@@ -1,5 +1,5 @@
-import type { BotPlatformInfo } from '@lobechat/prompts';
-import { formatBotPlatformContext } from '@lobechat/prompts';
+import type { BotPlatformInfo } from '@northcx/prompts';
+import { formatBotPlatformContext } from '@northcx/prompts';
 import debug from 'debug';
 
 import { BaseSystemRoleProvider } from '../base/BaseSystemRoleProvider';

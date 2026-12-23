@@ -1,14 +1,14 @@
 // Fixture: a user-triggered model call whose runtime refusal is mapped to its
 // spec status (402/429/403), so an out-of-credits reader gets a 4xx, not a 500.
-import { type LobeChatDatabase } from '@lobechat/database';
-import { getErrorCodeSpec } from '@lobechat/model-runtime';
+import { type LobeChatDatabase } from '@northcx/database';
+import { getErrorCodeSpec } from '@northcx/model-runtime';
 import { TRPCError } from '@trpc/server';
 
 import { DEFAULT_MINI_MODEL, DEFAULT_MINI_PROVIDER } from '@/const/settings';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
+import { buildSummaryPrompt, SUMMARY_SCHEMA } from './prompt';
 import { getTRPCErrorCodeFromStatus } from './status';
-import { SUMMARY_SCHEMA, buildSummaryPrompt } from './prompt';
 
 /** Summarizes a document for the reader who asked (`document.summarize`), on their quota. */
 export const summarizeDocument = async (

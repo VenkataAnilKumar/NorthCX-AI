@@ -1,4 +1,4 @@
-import type { ModelUsage } from '@lobechat/types';
+import type { ModelUsage } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import type { TTSAudioFormat } from 'model-bank';
 import { z } from 'zod';

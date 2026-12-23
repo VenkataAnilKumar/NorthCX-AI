@@ -1,4 +1,4 @@
-import type { ProjectStatus } from '@lobechat/types';
+import type { ProjectStatus } from '@northcx/types';
 
 export type ProjectAcceptanceAction =
   'accept' | 'reopen' | 'reject' | 'requestCompletion' | 'start';

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { QuotaLimitReading } from '@lobechat/heterogeneous-agents/quota';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { QuotaLimitReading } from '@northcx/heterogeneous-agents/quota';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

@@ -1,4 +1,4 @@
-import { onlineDevicesPrompt } from '@lobechat/prompts';
+import { onlineDevicesPrompt } from '@northcx/prompts';
 
 import { type DeviceAttachment, toAvailableDevices } from './ExecutionRuntime/types';
 

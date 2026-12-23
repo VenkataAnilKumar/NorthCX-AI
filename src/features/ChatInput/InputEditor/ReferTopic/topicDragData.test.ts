@@ -1,4 +1,4 @@
-import { TOPIC_DRAG_MIME } from '@lobechat/const';
+import { TOPIC_DRAG_MIME } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { readTopicDragData, writeTopicDragData } from './topicDragData';

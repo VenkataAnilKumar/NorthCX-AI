@@ -1,6 +1,6 @@
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@lobechat/const';
 import { Avatar, Icon } from '@lobehub/ui';
 import { McpIcon } from '@lobehub/ui/icons';
+import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
 import { memo } from 'react';
 
 import { ConnectorSourceType } from '@/database/schemas';

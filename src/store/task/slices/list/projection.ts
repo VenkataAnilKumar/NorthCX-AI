@@ -1,5 +1,5 @@
-import type { TaskCompletedWindow } from '@lobechat/builtin-tool-task';
-import type { TaskListFilter, TaskStatus } from '@lobechat/types';
+import type { TaskCompletedWindow } from '@northcx/builtin-tool-task';
+import type { TaskListFilter, TaskStatus } from '@northcx/types';
 
 import { defineReplica, type ReplicaEntityAdapter, stableQueryKey } from '@/libs/replica';
 import type { taskService } from '@/services/task';

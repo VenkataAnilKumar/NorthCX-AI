@@ -1,4 +1,4 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -11,7 +11,7 @@ import {
 
 const businessConst = vi.hoisted(() => ({ enabled: false }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<typeof BusinessConst>()),
   // A getter so per-test mutation is observed by the already-imported schema module.
   get ENABLE_BUSINESS_FEATURES() {

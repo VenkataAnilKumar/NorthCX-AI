@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { StructuredOutputError } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType, ChatErrorType } from '@lobechat/types';
+import { StructuredOutputError } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';
 

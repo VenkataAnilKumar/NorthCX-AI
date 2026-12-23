@@ -4,12 +4,12 @@ import {
   selectSecurityBlacklist,
   selectToolManifestMap,
   selectUserInterventionConfig,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   type ChatToolPayload,
   classifyToolInterventionPresentation,
   type MessageMapScope,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   deriveAgentInterventionActivityKey,

@@ -4,7 +4,7 @@ import type {
   ConnectorVisibility,
   CustomPluginParams,
   ToolManifest,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
@@ -27,9 +27,9 @@ import { workspaces } from './workspace';
 // user_connectors — types & consts
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Declared in `@lobechat/types`; re-exported for the existing schema imports. */
+/** Declared in `@northcx/types`; re-exported for the existing schema imports. */
 export type OIDCConfig = ConnectorOIDCConfig;
-export type { ConnectorCredentials } from '@lobechat/types';
+export type { ConnectorCredentials } from '@northcx/types';
 
 export const ConnectorSourceType = {
   builtin: 'builtin',
@@ -56,7 +56,7 @@ export const ConnectorMcpConnectionType = {
 export type ConnectorMcpConnectionType =
   (typeof ConnectorMcpConnectionType)[keyof typeof ConnectorMcpConnectionType];
 
-export type { ComposioConnectorMetadata, ConnectorMetadata } from '@lobechat/types';
+export type { ComposioConnectorMetadata, ConnectorMetadata } from '@northcx/types';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // user_connectors

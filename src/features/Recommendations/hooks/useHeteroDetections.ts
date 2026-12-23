@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { BinaryStatus } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { BinaryStatus } from '@northcx/electron-client-ipc';
 import useSWR from 'swr';
 
 import { HETEROGENEOUS_AGENT_CLIENT_CONFIGS } from '@/features/HeterogeneousAgent/clientConfig';

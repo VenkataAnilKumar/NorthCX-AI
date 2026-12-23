@@ -1,5 +1,5 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { ChatMessageError, ConversationContext, UIChatMessage } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { ChatMessageError, ConversationContext, UIChatMessage } from '@northcx/types';
 
 import type { AgentRuntimeType } from '@/store/chat/slices/agentRun/actions/dispatch/agentDispatcher';
 import type { OperationStatus } from '@/store/chat/slices/operation/types';
@@ -113,7 +113,7 @@ export interface RunErrorEvent extends RunLifecycleEventBase {
  * decide where title / signal / queue-drain / notification / metadata effects run.
  *
  * NOT to be confused with the runtime-internal, bidirectional, BLOCKING hooks in
- * `@lobechat/agent-runtime` (`beforeStep` / `beforeToolCall` / `onComplete` …)
+ * `@northcx/agent-runtime` (`beforeStep` / `beforeToolCall` / `onComplete` …)
  * that intercept execution and can mock/halt it. This layer is one-way and only
  * reacts to a run's lifecycle — the two must not be conflated.
  */

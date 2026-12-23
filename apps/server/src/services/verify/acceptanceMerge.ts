@@ -1,4 +1,4 @@
-import type { VerifyCheckItem } from '@lobechat/types';
+import type { VerifyCheckItem } from '@northcx/types';
 import debug from 'debug';
 import { count, eq } from 'drizzle-orm';
 

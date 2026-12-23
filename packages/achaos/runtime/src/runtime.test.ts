@@ -1,7 +1,7 @@
 import type { ChaosExperiment, ChaosRunContext } from '@achaos/core';
 import { createSeededRandom } from '@achaos/core';
-import type { AgentHookEvent, AgentHookType } from '@lobechat/agent-runtime/src/types/hooks';
-import { executeToolWithRetry } from '@lobechat/agent-runtime/src/utils/runtimeRetry';
+import type { AgentHookEvent, AgentHookType } from '@northcx/agent-runtime/src/types/hooks';
+import { executeToolWithRetry } from '@northcx/agent-runtime/src/utils/runtimeRetry';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createRuntimeChaosAdapter } from './adapter';

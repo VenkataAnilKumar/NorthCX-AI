@@ -3,7 +3,7 @@ import {
   getConnectorCatalog,
   getConnectorCategory,
   OFFICIAL_MCP_SERVERS,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import type { MessengerPlatformItem } from '@/store/messenger/projection';

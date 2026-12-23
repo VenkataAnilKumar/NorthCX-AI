@@ -3,8 +3,8 @@ import type {
   SearchQuery,
   UniformSearchResponse,
   UserChannelPreferences,
-} from '@lobechat/types';
-import type { Crawler, CrawlImplType, CrawlUniformResult } from '@lobechat/web-crawler';
+} from '@northcx/types';
+import type { Crawler, CrawlImplType, CrawlUniformResult } from '@northcx/web-crawler';
 import debug from 'debug';
 import pMap from 'p-map';
 
@@ -22,8 +22,8 @@ const log = debug('lobe-oom:web-browsing:search-service');
 /**
  * Built-in crawler impl order applied when `CRAWLER_IMPLS` is not configured.
  *
- * Intentional copy of `DEFAULT_CRAWL_IMPLS` from `@lobechat/web-crawler`: the
- * search service only loads `@lobechat/web-crawler` lazily inside `crawlPages`,
+ * Intentional copy of `DEFAULT_CRAWL_IMPLS` from `@northcx/web-crawler`: the
+ * search service only loads `@northcx/web-crawler` lazily inside `crawlPages`,
  * so importing this value eagerly would pull the whole crawler module graph
  * into every request path. Drift between the two is guarded by a test that
  * asserts equality against the package export.
@@ -198,7 +198,7 @@ export class SearchService {
       }
     } catch {}
 
-    const { Crawler } = await import('@lobechat/web-crawler');
+    const { Crawler } = await import('@northcx/web-crawler');
     const crawler = new Crawler(this.crawlerOptions);
 
     const results = await pMap(

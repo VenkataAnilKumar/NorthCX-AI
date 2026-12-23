@@ -2,7 +2,7 @@ import {
   CUSTOM_EXTERNAL_AGENT_TYPE,
   EXTERNAL_AGENT_CONFIGS,
   LOCAL_HETEROGENEOUS_AGENT_TYPES,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   agentOperations,
   agents,
@@ -11,8 +11,8 @@ import {
   threads,
   topics,
   workspaces,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 import type * as ModelBankModule from 'model-bank';

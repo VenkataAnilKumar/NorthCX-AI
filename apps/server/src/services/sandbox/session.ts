@@ -8,8 +8,8 @@ import {
   sandboxDriveOfKey,
   type SandboxMode,
   type SandboxStorageClaim,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import type { LobeChatDatabase } from '@northcx/database';
 import debug from 'debug';
 
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';

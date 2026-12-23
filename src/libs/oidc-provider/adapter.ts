@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   oidcAccessTokens,
   oidcAuthorizationCodes,
@@ -8,7 +8,7 @@ import {
   oidcInteractions,
   oidcRefreshTokens,
   oidcSessions,
-} from '@lobechat/database/schemas';
+} from '@northcx/database/schemas';
 import debug from 'debug';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
@@ -215,7 +215,7 @@ class OIDCAdapter {
       log('[%s] Setting userId: %s', this.name, payload.accountId);
     } else {
       try {
-        const { getUserAuth } = await import('@lobechat/utils/server');
+        const { getUserAuth } = await import('@northcx/utils/server');
         try {
           const { userId } = await getUserAuth();
           if (userId) {

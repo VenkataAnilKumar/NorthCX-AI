@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { formatServerDefaultHeterogeneousModel } from '@lobechat/types';
+import { formatServerDefaultHeterogeneousModel } from '@northcx/types';
 
 import type { HeterogeneousProviderBindingProtocol } from '../../providerBinding/types';
 import type {

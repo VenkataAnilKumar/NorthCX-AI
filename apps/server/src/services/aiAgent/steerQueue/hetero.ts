@@ -1,5 +1,5 @@
-import type { AgentSenderMetadata, ChatImageItem, SentAtMetadata } from '@lobechat/types';
-import { channelRunMetadata, RequestTrigger } from '@lobechat/types';
+import type { AgentSenderMetadata, ChatImageItem, SentAtMetadata } from '@northcx/types';
+import { channelRunMetadata, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

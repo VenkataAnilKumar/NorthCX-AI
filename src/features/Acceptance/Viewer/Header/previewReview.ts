@@ -1,4 +1,4 @@
-import { ACCEPTANCE_REVIEW_ACTIVATION_PARAM } from '@lobechat/const';
+import { ACCEPTANCE_REVIEW_ACTIVATION_PARAM } from '@northcx/const';
 
 interface RoundLike {
   run: { metadata?: unknown };

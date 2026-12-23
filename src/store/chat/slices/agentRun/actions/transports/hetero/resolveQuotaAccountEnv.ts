@@ -1,7 +1,7 @@
 import {
   claudeCodeAgentEnvPicksLogin,
   claudeCodeRoutesExternally,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import { t } from 'i18next';
 
 import { agentQuotaService } from '@/services/agentQuota';

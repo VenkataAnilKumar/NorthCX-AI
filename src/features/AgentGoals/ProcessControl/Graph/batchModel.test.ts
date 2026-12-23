@@ -2,14 +2,14 @@ import {
   GOAL_BATCH_ASSAY_TITLE,
   GOAL_BATCH_RELEASE_TITLE,
   GOAL_BATCH_TEMPLATE_TITLE,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalGraphDecision,
   GoalGraphEdge,
   GoalGraphNode,
   GoalGraphSnapshot,
   GoalRolloutState,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildGoalGraphView } from '../goalGraphViewModel';

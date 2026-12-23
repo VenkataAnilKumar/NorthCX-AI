@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { buildTaskDetailPrompt, buildTaskManagerDefaultsPrompt } from '@lobechat/prompts';
+import type { LobeChatDatabase } from '@northcx/database';
+import { buildTaskDetailPrompt, buildTaskManagerDefaultsPrompt } from '@northcx/prompts';
 import debug from 'debug';
 
 import { TaskModel } from '@/database/models/task';

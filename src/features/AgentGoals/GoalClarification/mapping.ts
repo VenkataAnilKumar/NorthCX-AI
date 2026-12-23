@@ -1,5 +1,5 @@
-import { GOAL_CLARIFICATION_OPTION } from '@lobechat/const/goal';
-import type { GoalDecisionOption } from '@lobechat/types';
+import { GOAL_CLARIFICATION_OPTION } from '@northcx/const/goal';
+import type { GoalDecisionOption } from '@northcx/types';
 
 import type {
   ClarificationAnswer,

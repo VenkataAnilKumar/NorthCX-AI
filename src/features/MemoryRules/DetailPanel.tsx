@@ -1,11 +1,6 @@
 'use client';
 
 import {
-  EXPERTISE_RULE_DIRECTIONS,
-  type ExpertiseEnforcement,
-  type ExpertiseReasonKind,
-} from '@lobechat/types';
-import {
   ActionIcon,
   Block,
   Button,
@@ -21,6 +16,11 @@ import {
   Text,
   TextArea,
 } from '@lobehub/ui';
+import {
+  EXPERTISE_RULE_DIRECTIONS,
+  type ExpertiseEnforcement,
+  type ExpertiseReasonKind,
+} from '@northcx/types';
 import dayjs from 'dayjs';
 import {
   ActivityIcon,

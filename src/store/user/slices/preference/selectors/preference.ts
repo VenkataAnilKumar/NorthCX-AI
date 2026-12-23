@@ -1,5 +1,5 @@
-import { DEFAULT_PREFERENCE } from '@lobechat/const';
-import type { FavoriteModel } from '@lobechat/types';
+import { DEFAULT_PREFERENCE } from '@northcx/const';
+import type { FavoriteModel } from '@northcx/types';
 
 import { type UserStore } from '@/store/user';
 

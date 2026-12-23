@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { DEVICE_OFFLINE_RUN_STATUS } from '@lobechat/const/goal';
-import type { ChatTopicMetadata } from '@lobechat/types';
+import { DEVICE_OFFLINE_RUN_STATUS } from '@northcx/const/goal';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 

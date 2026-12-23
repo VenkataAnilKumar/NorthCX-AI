@@ -3,11 +3,11 @@ import {
   StaleUnderstandingSessionError,
   UnderstandingResourceNotFoundError,
   UnderstandingSessionNotFoundError,
-} from '@lobechat/database';
+} from '@northcx/database';
 import {
   observeOnboardingUnderstandingOperation,
   recordOnboardingUnderstandingEndToEndDuration,
-} from '@lobechat/observability-otel/modules/onboarding-understanding';
+} from '@northcx/observability-otel/modules/onboarding-understanding';
 import type { PublicServeOptions, WorkflowContext } from '@upstash/workflow';
 
 import { getServerDB } from '@/database/server';

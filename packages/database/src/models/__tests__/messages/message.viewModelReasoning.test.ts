@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LOADING_FLAT } from '@lobechat/const';
+import { LOADING_FLAT } from '@northcx/const';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

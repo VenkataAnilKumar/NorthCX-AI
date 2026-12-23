@@ -1,4 +1,4 @@
-import { REALTIME_USER_TOPICS } from '@lobechat/const';
+import { REALTIME_USER_TOPICS } from '@northcx/const';
 
 import { useRealtimeTopic } from '@/libs/realtime';
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';

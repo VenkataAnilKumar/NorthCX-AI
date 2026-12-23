@@ -1,8 +1,8 @@
 import {
   CLOUD_SANDBOX_DELETE_AUDIT,
   CloudSandboxManifest,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import { DASHBOARD_DRY_RUN_AUDIT, DashboardManifest } from '@lobechat/builtin-tool-dashboard';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import { DASHBOARD_DRY_RUN_AUDIT, DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import { describe, expect, it } from 'vitest';
 
 import { dynamicInterventionAudits } from './dynamicInterventionAudits';

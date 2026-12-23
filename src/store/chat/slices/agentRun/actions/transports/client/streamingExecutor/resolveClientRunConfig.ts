@@ -1,6 +1,6 @@
-import { resolveSubAgentChatConfig } from '@lobechat/const';
-import type { AgentConfigResolverContext } from '@lobechat/mecha';
-import type { ConversationMode, LobeAgentChatConfig } from '@lobechat/types';
+import { resolveSubAgentChatConfig } from '@northcx/const';
+import type { AgentConfigResolverContext } from '@northcx/mecha';
+import type { ConversationMode, LobeAgentChatConfig } from '@northcx/types';
 
 import { resolveAgentConfig } from '@/services/chat/mecha';
 

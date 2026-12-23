@@ -3,7 +3,7 @@ import { mkdtemp, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import type { SandboxPolicy } from '@lobechat/device-sandbox';
+import type { SandboxPolicy } from '@northcx/device-sandbox';
 
 import type { RunCommandParams, RunCommandResult } from '../types';
 import type { ShellBackend, ShellOutputFiles } from './backend';
@@ -217,7 +217,7 @@ export async function runCommand(
     // The device sandbox is an opt-in PoC. Keep the existing runner path untouched unless a caller
     // explicitly supplies a policy, and avoid loading the experimental runtime on the default path.
     if (sandboxPolicy) {
-      const { createSandboxLaunchPlan } = await import('@lobechat/device-sandbox');
+      const { createSandboxLaunchPlan } = await import('@northcx/device-sandbox');
       // Narrow try/catch: only a failure to BUILD the sandbox counts as the
       // sandbox being unavailable. Everything after this — spawn errors, a
       // non-zero exit — is the command's own failure and must not make the

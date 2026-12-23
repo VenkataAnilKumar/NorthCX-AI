@@ -3,7 +3,7 @@ import type {
   ChatToolPayload,
   MessageSignal,
   MessageTaskStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * What kind of background work ended, in the reader's terms rather than the

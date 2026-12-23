@@ -1,4 +1,4 @@
-import { type FeishuCliConnectionState, getCliConnectorById } from '@lobechat/const';
+import { type FeishuCliConnectionState, getCliConnectorById } from '@northcx/const';
 
 /**
  * Connecting Feishu is two device flows in a row, each a QR code the user

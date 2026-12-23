@@ -1,8 +1,8 @@
-import { A2uiApiName, A2uiIdentifier } from '@lobechat/builtin-tool-a2ui';
-import type { UIChatMessage } from '@lobechat/types';
 import { type ActionField, parseActionMessage, readActionMessage } from '@lobehub/a2ui/action';
 import { A2UI_CATALOG_ID, A2UI_VERSION } from '@lobehub/a2ui/constants';
 import type { A2uiSurfaceRecord } from '@lobehub/a2ui/types';
+import { A2uiApiName, A2uiIdentifier } from '@northcx/builtin-tool-a2ui';
+import type { UIChatMessage } from '@northcx/types';
 
 import {
   inlineFencesOf,

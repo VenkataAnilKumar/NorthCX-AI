@@ -1,8 +1,8 @@
-import { isDesktop } from '@lobechat/const';
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
-import type { UniformSearchResult } from '@lobechat/types';
 import { Block, Flexbox, Text } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
+import type { UniformSearchResult } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { CSSProperties, MouseEvent } from 'react';
 import { memo } from 'react';

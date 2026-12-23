@@ -3,7 +3,7 @@ import type {
   DesktopLocalDatabaseKey,
   DesktopLocalDatabasePrefix,
   DesktopLocalDatabaseSet,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createElectronLocalDatabaseAdapter } from './electronAdapter';

@@ -1,8 +1,8 @@
-import { buildSkillUrl } from '@lobechat/builtin-tool-skills';
-import { buildAgentSkillIdentifier } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { agents } from '@lobechat/database/schemas';
-import type { SkillResourceMeta, SkillVersionOrigin, SkillVisibility } from '@lobechat/types';
+import { buildSkillUrl } from '@northcx/builtin-tool-skills';
+import { buildAgentSkillIdentifier } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { agents } from '@northcx/database/schemas';
+import type { SkillResourceMeta, SkillVersionOrigin, SkillVisibility } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import matter from 'gray-matter';
 import pMap from 'p-map';

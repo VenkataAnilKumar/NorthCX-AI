@@ -1,6 +1,6 @@
-import { PLUGIN_SCHEMA_SEPARATOR } from '@lobechat/const';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import { generateToolsFromManifest, ToolNameResolver } from '@lobechat/context-engine';
+import { PLUGIN_SCHEMA_SEPARATOR } from '@northcx/const';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import { generateToolsFromManifest, ToolNameResolver } from '@northcx/context-engine';
 
 import { resolveShareToolManifest } from '../shareToolManifest';
 import type { ShareGateToolSet } from './types';

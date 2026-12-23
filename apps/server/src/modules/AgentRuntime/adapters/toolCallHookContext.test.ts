@@ -5,9 +5,9 @@ import type {
   ToolCallHookEvent,
   ToolRunContext,
   ToolRunResult,
-} from '@lobechat/agent-runtime';
-import { AgentRuntime } from '@lobechat/agent-runtime';
-import type { ChatToolPayload, ToolExecutor } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { AgentRuntime } from '@northcx/agent-runtime';
+import type { ChatToolPayload, ToolExecutor } from '@northcx/types';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { buildToolCallHookContext } from './toolCallHookContext';

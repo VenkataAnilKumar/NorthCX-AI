@@ -1,11 +1,11 @@
-import { A2uiIdentifier } from '@lobechat/builtin-tool-a2ui';
+import { A2uiIdentifier } from '@northcx/builtin-tool-a2ui';
 import type {
   RunChannelPostResult,
   TaskChannelDelivery,
   TaskChannelDeliveryInput,
   TaskDeliveryContext,
-} from '@lobechat/types';
-import { readTaskChannelDelivery, readTaskDeliveryContext } from '@lobechat/types';
+} from '@northcx/types';
+import { readTaskChannelDelivery, readTaskDeliveryContext } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

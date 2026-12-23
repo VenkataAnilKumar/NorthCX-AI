@@ -2,9 +2,9 @@ import type {
   AcceptanceCriterionSummary,
   DisputeAcceptanceCriterionParams,
   SubmitAcceptanceEvidenceParams,
-} from '@lobechat/builtin-tool-acceptance-evidence';
-import { AcceptanceEvidenceIdentifier } from '@lobechat/builtin-tool-acceptance-evidence';
-import { VERIFY_DISPUTE_KINDS } from '@lobechat/const/verify';
+} from '@northcx/builtin-tool-acceptance-evidence';
+import { AcceptanceEvidenceIdentifier } from '@northcx/builtin-tool-acceptance-evidence';
+import { VERIFY_DISPUTE_KINDS } from '@northcx/const/verify';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { DocumentModel } from '@/database/models/document';

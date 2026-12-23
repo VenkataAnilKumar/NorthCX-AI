@@ -4,8 +4,8 @@ import type {
   AcceptanceRepairRequest,
   AcceptanceStatus,
   AcceptanceSubjectType,
-} from '@lobechat/types';
-import { isClosedByRetirement } from '@lobechat/utils/verify/acceptanceStatus';
+} from '@northcx/types';
+import { isClosedByRetirement } from '@northcx/utils/verify/acceptanceStatus';
 import type { SQL } from 'drizzle-orm';
 import { and, desc, eq, exists, inArray, isNull, lt, ne, not, or, sql } from 'drizzle-orm';
 

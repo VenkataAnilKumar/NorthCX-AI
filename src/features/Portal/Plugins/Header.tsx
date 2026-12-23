@@ -1,5 +1,5 @@
-import { getBuiltinPortalAction } from '@lobechat/builtin-tools/portals';
-import type { BuiltinPortalTitle } from '@lobechat/types';
+import { getBuiltinPortalAction } from '@northcx/builtin-tools/portals';
+import type { BuiltinPortalTitle } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { useChatStore } from '@/store/chat';

@@ -1,4 +1,4 @@
-import type { ArtboardBoardView } from '@lobechat/types';
+import type { ArtboardBoardView } from '@northcx/types';
 
 import { flowStateColor } from '@/features/Acceptance/Viewer/Flow/flowStateColor';
 import { sx } from '@/styles/sx';

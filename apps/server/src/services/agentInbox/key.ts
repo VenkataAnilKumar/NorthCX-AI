@@ -1,5 +1,5 @@
-import { agentInboxScope } from '@lobechat/const/apiKeyScope';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { agentInboxScope } from '@northcx/const/apiKeyScope';
+import type { LobeChatDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 

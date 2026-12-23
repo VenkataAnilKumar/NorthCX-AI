@@ -6,10 +6,10 @@
  * ownership note, turn-scoped builtins, device routing and the fixed-device
  * failure, group-supervisor authorization, and the credential snapshot.
  */
-import { LobeAgentManifest } from '@lobechat/builtin-tool-lobe-agent';
-import { MessageToolIdentifier } from '@lobechat/builtin-tool-message';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { TaskIdentifier } from '@lobechat/builtin-tool-task';
+import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
+import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

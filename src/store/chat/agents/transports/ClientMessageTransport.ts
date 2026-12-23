@@ -6,17 +6,17 @@ import type {
   RuntimeMessageRef,
   RuntimeToolMessage,
   UpdateToolMessageInput,
-} from '@lobechat/agent-runtime';
-import { omitToolWorkRegistration } from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
+import { omitToolWorkRegistration } from '@northcx/agent-runtime';
 import type {
   ChatMessagePluginError,
   CreateMessageParams,
   ModelReasoning,
   UIChatMessage,
   UpdateMessageParams,
-} from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 
 import { type MessageBatchOperation, messageService } from '@/services/message';
 import {

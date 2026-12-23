@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import { FAVORITE_LIMIT } from '@lobechat/types';
+import { FAVORITE_LIMIT } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

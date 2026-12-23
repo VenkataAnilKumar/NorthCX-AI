@@ -1,6 +1,6 @@
 'use client';
 
-import type { WidgetOutput, WidgetView as WidgetViewHints } from '@lobechat/types';
+import type { WidgetOutput, WidgetView as WidgetViewHints } from '@northcx/types';
 import { memo } from 'react';
 
 import type { DashboardTrendSeries } from '@/services/dashboard';

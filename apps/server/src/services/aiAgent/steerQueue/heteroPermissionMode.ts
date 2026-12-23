@@ -1,5 +1,5 @@
-import type { HeteroPermissionMode } from '@lobechat/types';
-import { isHeteroPermissionMode } from '@lobechat/types';
+import type { HeteroPermissionMode } from '@northcx/types';
+import { isHeteroPermissionMode } from '@northcx/types';
 
 import { sendHeteroControl } from './heteroControl';
 import { type HeteroStopTaskResult, toHeteroStopTaskResult } from './heteroStopTask';

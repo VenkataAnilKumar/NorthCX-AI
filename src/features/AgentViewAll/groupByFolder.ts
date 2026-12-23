@@ -1,4 +1,4 @@
-import type { SidebarAgentItem, SidebarGroup } from '@lobechat/types';
+import type { SidebarAgentItem, SidebarGroup } from '@northcx/types';
 
 export interface FolderSection {
   /** The folder itself; absent for the trailing "No folder" bucket. */

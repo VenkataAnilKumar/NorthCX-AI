@@ -1,4 +1,4 @@
-import { MemorySourceType } from '@lobechat/types';
+import { MemorySourceType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createStepRunner } from '@/server/workflows/testing/stepContext';

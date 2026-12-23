@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceCommentItem } from '@lobechat/types';
 import { Button, createModal, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Play } from 'lucide-react';
 import { memo, useState } from 'react';

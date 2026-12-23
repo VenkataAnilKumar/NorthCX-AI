@@ -10,8 +10,8 @@ import type {
   MeetingSegmentSource,
   MeetingStatus,
   MeetingVisibility,
-} from '@lobechat/types';
-import { MEETING_LIVE_STATUSES, MEETING_REFINED_STATUSES } from '@lobechat/types';
+} from '@northcx/types';
+import { MEETING_LIVE_STATUSES, MEETING_REFINED_STATUSES } from '@northcx/types';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import type { MeetingItem } from '../schemas/meeting';

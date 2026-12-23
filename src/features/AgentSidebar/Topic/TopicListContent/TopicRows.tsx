@@ -1,6 +1,6 @@
 'use client';
 
-import type { ChatTopic } from '@lobechat/types';
+import type { ChatTopic } from '@northcx/types';
 import { memo } from 'react';
 
 import ChannelRunTopicItem from '@/features/ChannelRunTopics/ChannelRunTopicItem';

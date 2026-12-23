@@ -1,4 +1,4 @@
-import type { ConversationContext, UIChatMessage } from '@lobechat/types';
+import type { ConversationContext, UIChatMessage } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 
 import { cacheScope, createReplicaState, replicaKeys } from '@/libs/replica';

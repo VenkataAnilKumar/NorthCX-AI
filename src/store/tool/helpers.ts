@@ -1,4 +1,4 @@
-import { type LobeTool, type ToolManifestSettings } from '@lobechat/types';
+import { type LobeTool, type ToolManifestSettings } from '@northcx/types';
 
 import { type MetaData } from '@/types/meta';
 

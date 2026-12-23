@@ -1,5 +1,5 @@
-import type { TaskAutomationPauseCause } from '@lobechat/types';
 import { Alert } from '@lobehub/ui';
+import type { TaskAutomationPauseCause } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -2,8 +2,8 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import { computeAgentMailSignature } from '@lobechat/agent-address-mail';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { computeAgentMailSignature } from '@northcx/agent-address-mail';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -185,8 +185,7 @@ beforeAll(async () => {
       if (method === 'GET' && /^\/v1\/messages\/[^/]+\/raw$/.test(pathname)) {
         res.writeHead(200, { 'content-type': 'message/rfc822' });
         return res.end(
-          rawOverride ??
-            'From: login@service.com\r\nSubject: Your verification code\r\n\r\nx',
+          rawOverride ?? 'From: login@service.com\r\nSubject: Your verification code\r\n\r\nx',
         );
       }
       return json(404, { error: { message: `unexpected ${method} ${pathname}` } });
@@ -207,7 +206,7 @@ afterAll(async () => {
 beforeEach(async () => {
   agentCalls.length = 0;
   rawOverride = undefined;
-  const { createInMemoryLinqWebhookDedupeStore } = await import('@lobechat/agent-address-linq');
+  const { createInMemoryLinqWebhookDedupeStore } = await import('@northcx/agent-address-linq');
   claims.store = createInMemoryLinqWebhookDedupeStore();
   await serverDB.delete(users);
   await serverDB.insert(users).values({ id: userId });

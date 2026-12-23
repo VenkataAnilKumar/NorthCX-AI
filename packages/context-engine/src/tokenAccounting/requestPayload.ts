@@ -1,16 +1,16 @@
-import { estimateTextTokens } from '@lobechat/token-estimator';
+import { estimateTextTokens } from '@northcx/token-estimator';
 import type {
   MessageContextAccounting,
   MessageContextMediaCounts,
   UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { countContextTokens } from './index';
 
 /**
  * One message of a final chat request payload (OpenAI chat shape), as produced
  * by the context engine and sent to the model runtime. Typed structurally so
- * both `@lobechat/types` and `@lobechat/model-runtime` message types fit.
+ * both `@northcx/types` and `@northcx/model-runtime` message types fit.
  */
 export interface RequestPayloadMessage {
   content?: unknown;

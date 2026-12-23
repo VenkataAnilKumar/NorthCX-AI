@@ -1,4 +1,4 @@
-import type { ChannelRunTopic, TopicGroupMode } from '@lobechat/types';
+import type { ChannelRunTopic, TopicGroupMode } from '@northcx/types';
 
 import { useChannelRunTopics } from '@/features/ChannelRunTopics/useChannelRunTopics';
 import { useChannelSidebarEnabled } from '@/hooks/useChannelSidebarEnabled';

@@ -1,5 +1,5 @@
-import type { AgentRuntimeContext, AgentState } from '@lobechat/agent-runtime';
-import { isParkedStatus } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext, AgentState } from '@northcx/agent-runtime';
+import { isParkedStatus } from '@northcx/agent-runtime';
 import debug from 'debug';
 
 import type { AgentRuntimeServiceContext } from './types';

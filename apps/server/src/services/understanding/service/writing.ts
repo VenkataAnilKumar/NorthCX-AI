@@ -1,28 +1,28 @@
 import { createHash } from 'node:crypto';
 
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   getUnderstandingSourceFingerprint,
   StaleUnderstandingRevisionError,
   StaleUnderstandingSessionError,
-} from '@lobechat/database';
-import { observeOnboardingUnderstandingOperation } from '@lobechat/observability-otel/modules/onboarding-understanding';
+} from '@northcx/database';
+import { observeOnboardingUnderstandingOperation } from '@northcx/observability-otel/modules/onboarding-understanding';
 import {
   chainUnderstandingPersona,
   UNDERSTANDING_ANALYSIS_JSON_SCHEMA,
   UNDERSTANDING_ANALYSIS_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   CollectionDiagnostics,
   OnboardingUnderstandingSession,
   UnderstandingFeedbackTurn,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   MAX_COLLECTION_ERRORS,
   OnboardingUnderstandingMessageMetadataSchema,
   RequestTrigger,
   UnderstandingAnalysisSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import pMap from 'p-map';
 
 import type { StoredUnderstandingProviderContext } from '../sourceStore';

@@ -1,10 +1,10 @@
 'use client';
 
-import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@lobechat/const';
-import { type BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@northcx/const';
+import { type BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

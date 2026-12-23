@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/eval-rubric",
+  "name": "@northcx/eval-rubric",
   "version": "1.0.0",
   "private": true,
   "description": "Rubric evaluator engine for agent evaluation benchmarks",
@@ -26,7 +26,7 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/types": "workspace:*",
+    "@northcx/types": "workspace:*",
     "ajv": "^8.20.0"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { mcpService } from '@/services/mcp';

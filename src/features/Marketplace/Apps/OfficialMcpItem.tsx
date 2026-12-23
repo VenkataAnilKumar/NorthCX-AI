@@ -1,7 +1,7 @@
 'use client';
 
-import type { OfficialMcpServerType } from '@lobechat/const';
 import { toast } from '@lobehub/ui';
+import type { OfficialMcpServerType } from '@northcx/const';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

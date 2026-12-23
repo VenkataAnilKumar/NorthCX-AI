@@ -1,4 +1,4 @@
-import type { RenderDisplayControl } from '@lobechat/types';
+import type { RenderDisplayControl } from '@northcx/types';
 
 import { ClaudeCodeApiName } from '../../types';
 import { parseBrowserMcpApi } from '../Inspector/browserMcpLabels';

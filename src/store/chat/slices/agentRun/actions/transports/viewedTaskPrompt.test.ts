@@ -1,4 +1,4 @@
-import type { TaskDetailData } from '@lobechat/types';
+import type { TaskDetailData } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { useGoalStore } from '@/store/goal';

@@ -1,4 +1,4 @@
-import { isSkillRegistryId } from '@lobechat/const';
+import { isSkillRegistryId } from '@northcx/const';
 
 import { openAgentOwnedSkillModal } from '@/features/AgentOwnedSkillModal/loader';
 

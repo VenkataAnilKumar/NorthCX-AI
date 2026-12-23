@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXReviewItem } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, Segmented } from '@lobehub/ui';
+import type { NorthCXReviewItem } from '@northcx/types';
 import { CircleCheckIcon, ClipboardCheckIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useSearchParams } from 'react-router';

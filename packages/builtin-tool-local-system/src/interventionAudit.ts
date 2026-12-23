@@ -2,8 +2,8 @@ import {
   isHomeRelativePath,
   normalizePathForScope,
   resolvePathWithScope,
-} from '@lobechat/tool-runtime';
-import { type DynamicInterventionResolver } from '@lobechat/types';
+} from '@northcx/tool-runtime';
+import { type DynamicInterventionResolver } from '@northcx/types';
 
 const SAFE_PATH_PREFIXES = ['/tmp', '/var/tmp'] as const;
 

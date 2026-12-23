@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import { serializedAgentHookSchema } from '@lobechat/types';
+import { serializedAgentHookSchema } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HookDispatcher } from '../HookDispatcher';

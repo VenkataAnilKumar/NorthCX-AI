@@ -1,7 +1,7 @@
 'use client';
 
-import type { VerifyAgentPlanConfig } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, Icon, Spin, Tag, Text, toast } from '@lobehub/ui';
+import type { VerifyAgentPlanConfig } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

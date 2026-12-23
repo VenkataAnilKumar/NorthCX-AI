@@ -1,4 +1,3 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import type {
   AuthorizationServerMetadata,
   FetchLike,
@@ -19,6 +18,7 @@ import {
   registerClient,
   startAuthorization,
 } from '@modelcontextprotocol/client';
+import { BRANDING_NAME } from '@northcx/business-const';
 import debug from 'debug';
 
 import type { OIDCConfig } from '@/database/schemas';

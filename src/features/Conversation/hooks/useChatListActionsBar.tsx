@@ -1,5 +1,5 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
 import { type ActionIconGroupItemType } from '@lobehub/ui';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 import {
   ArrowDownFromLine,
   Copy,

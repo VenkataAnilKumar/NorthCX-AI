@@ -1,8 +1,8 @@
-import type { HeteroBackgroundTaskStatus } from '@lobechat/heterogeneous-agents';
-import { settleShellBackgroundTask } from '@lobechat/tool-runtime';
-import { formatDuration } from '@lobechat/utils';
 import { ActionIcon, Icon, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { HeteroBackgroundTaskStatus } from '@northcx/heterogeneous-agents';
+import { settleShellBackgroundTask } from '@northcx/tool-runtime';
+import { formatDuration } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import {
   CircleCheckIcon,

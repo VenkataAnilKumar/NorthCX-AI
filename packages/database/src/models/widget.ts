@@ -10,8 +10,8 @@ import type {
   WidgetVersionSource,
   WidgetView,
   WidgetVisibility,
-} from '@lobechat/types';
-import { WIDGET_RUN_OUTPUT_STATUSES } from '@lobechat/types';
+} from '@northcx/types';
+import { WIDGET_RUN_OUTPUT_STATUSES } from '@northcx/types';
 import {
   and,
   asc,

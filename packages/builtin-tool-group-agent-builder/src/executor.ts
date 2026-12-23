@@ -4,14 +4,14 @@
  * Handles all group agent builder tool calls for configuring groups and their agents.
  * Extends AgentBuilder functionality with group-specific operations.
  */
-import { AgentManagerRuntime } from '@lobechat/agent-manager-runtime';
+import { AgentManagerRuntime } from '@northcx/agent-manager-runtime';
 import type {
   GetAvailableModelsParams,
   InstallPluginParams,
   SearchMarketToolsParams,
-} from '@lobechat/builtin-tool-agent-builder';
-import type { BuiltinToolContext, BuiltinToolResult, ToolAfterCallContext } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+} from '@northcx/builtin-tool-agent-builder';
+import type { BuiltinToolContext, BuiltinToolResult, ToolAfterCallContext } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { agentService } from '@/services/agent';
 import { chatGroupService } from '@/services/chatGroup';

@@ -1,5 +1,5 @@
-import { INVITATION_EXPIRY_DAYS } from '@lobechat/const';
-import { canWorkspaceRoleBeTaskAssignee } from '@lobechat/const/rbac';
+import { INVITATION_EXPIRY_DAYS } from '@northcx/const';
+import { canWorkspaceRoleBeTaskAssignee } from '@northcx/const/rbac';
 import {
   and,
   asc,

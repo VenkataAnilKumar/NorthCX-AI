@@ -1,4 +1,4 @@
-import type { WidgetPreset } from '@lobechat/types';
+import type { WidgetPreset } from '@northcx/types';
 
 // The script runs in the widget sandbox (node, global fetch, no packages).
 const SCRIPT = String.raw`// The top Hacker News stories right now.

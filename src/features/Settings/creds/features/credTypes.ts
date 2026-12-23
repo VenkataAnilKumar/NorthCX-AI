@@ -1,4 +1,4 @@
-import { type CredType } from '@lobechat/types';
+import { type CredType } from '@northcx/types';
 import { File, Globe, Key, type LucideIcon, TerminalSquare } from 'lucide-react';
 
 /** Every credential type, in the order the create menu and the type filter list them. */

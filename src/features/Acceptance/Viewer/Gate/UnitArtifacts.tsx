@@ -1,7 +1,7 @@
 'use client';
 
-import type { GoalReleaseGateUnit, WorkSummaryItem } from '@lobechat/types';
 import { Block, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { GoalReleaseGateUnit, WorkSummaryItem } from '@northcx/types';
 import { ArrowUpRight, ExternalLink, FileDown, FileText } from 'lucide-react';
 import { createElement, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

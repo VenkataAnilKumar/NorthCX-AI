@@ -1,6 +1,6 @@
 // @vitest-environment node
 import Anthropic from '@anthropic-ai/sdk';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ModelRuntimeDiagnostics } from '../../types/providerDiagnostics';
@@ -38,11 +38,11 @@ vi.mock('@anthropic-ai/sdk', () => {
   return { default: MockAnthropic };
 });
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   CURRENT_VERSION: '1.0.0-test',
 }));
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

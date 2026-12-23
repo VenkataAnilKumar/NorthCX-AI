@@ -1,5 +1,5 @@
-import { isDesktopOidcClient, LOBOT_MOBILE_CLIENT_ID } from '@lobechat/const';
-import { MAX_TOPIC_CREDENTIAL_KEYS } from '@lobechat/types';
+import { isDesktopOidcClient, LOBOT_MOBILE_CLIENT_ID } from '@northcx/const';
+import { MAX_TOPIC_CREDENTIAL_KEYS } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

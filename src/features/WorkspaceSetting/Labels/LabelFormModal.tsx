@@ -1,6 +1,6 @@
-import { type AgentLabelListItem } from '@lobechat/types';
 import { Button, createModal, Flexbox, Input, ModalFooter, useModalContext } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type AgentLabelListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t as translate } from 'i18next';
 import { memo, useState } from 'react';

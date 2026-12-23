@@ -1,4 +1,4 @@
-import { type AgentGroupDetail, type AgentGroupMember } from '@lobechat/types';
+import { type AgentGroupDetail, type AgentGroupMember } from '@northcx/types';
 import { useEffect } from 'react';
 
 import { useAgentStore } from '@/store/agent';

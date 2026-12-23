@@ -1,4 +1,3 @@
-import { workspaceHtmlArtifactIdentifierForFile } from '@lobechat/html-artifact';
 import {
   Accordion,
   Button,
@@ -11,6 +10,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import { workspaceHtmlArtifactIdentifierForFile } from '@northcx/html-artifact';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 

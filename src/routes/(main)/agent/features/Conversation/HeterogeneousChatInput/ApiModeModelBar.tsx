@@ -1,9 +1,9 @@
 'use client';
 
-import { isServerDefaultHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import type { HeterogeneousApiConfig } from '@lobechat/types';
-import { applyTopicModelToHeterogeneousProvider } from '@lobechat/types';
 import { Select, TooltipGroup } from '@lobehub/ui';
+import { isServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import type { HeterogeneousApiConfig } from '@northcx/types';
+import { applyTopicModelToHeterogeneousProvider } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 

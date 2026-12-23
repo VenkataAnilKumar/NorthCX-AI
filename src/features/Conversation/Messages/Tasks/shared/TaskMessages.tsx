@@ -1,8 +1,8 @@
 'use client';
 
-import { type AssistantContentBlock, type UIChatMessage } from '@lobechat/types';
 import { Accordion, Block, Flexbox, Icon, Markdown, Spin, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type AssistantContentBlock, type UIChatMessage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ScrollText, Workflow } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';

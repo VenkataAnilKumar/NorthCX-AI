@@ -1,8 +1,8 @@
 'use client';
 
-import { SecretInputView } from '@lobechat/shared-tool-ui/secret-input';
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Flexbox, Tag, Text } from '@lobehub/ui';
+import { SecretInputView } from '@northcx/shared-tool-ui/secret-input';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

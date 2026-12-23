@@ -3,15 +3,15 @@ import type {
   MemoryExtractionLayer,
   MemoryExtractionResult,
   PersistedMemoryResult,
-} from '@lobechat/memory-user-memory';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+} from '@northcx/memory-user-memory';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   layerEntriesHistogram,
   processedDurationHistogram,
   processedSourceCounter,
   tracer,
-} from '@lobechat/observability-otel/modules/memory-user-memory';
-import { attributesCommon } from '@lobechat/observability-otel/node';
+} from '@northcx/observability-otel/modules/memory-user-memory';
+import { attributesCommon } from '@northcx/observability-otel/node';
 
 import type { getServerDB } from '@/database/server';
 import { LayersEnum } from '@/types/userMemory';

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { GeneralChatAgent, GraphAgent } from '@lobechat/agent-runtime';
-import type { AgentGraph } from '@lobechat/types';
+import { GeneralChatAgent, GraphAgent } from '@northcx/agent-runtime';
+import type { AgentGraph } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -74,7 +74,7 @@ vi.mock('@/server/services/toolExecution/builtin', () => ({
     return {};
   }),
 }));
-vi.mock('@lobechat/builtin-tools/dynamicInterventionAudits', () => ({
+vi.mock('@northcx/builtin-tools/dynamicInterventionAudits', () => ({
   dynamicInterventionAudits: [],
 }));
 

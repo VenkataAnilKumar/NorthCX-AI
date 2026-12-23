@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/electron-client-ipc",
+  "name": "@northcx/electron-client-ipc",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -11,7 +11,7 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "dependencies": {
-    "@lobechat/heterogeneous-agents": "workspace:*",
+    "@northcx/heterogeneous-agents": "workspace:*",
     "sf-symbols-typescript": "^2.2.0",
     "zod": "^4.4.3"
   },

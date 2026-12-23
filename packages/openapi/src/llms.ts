@@ -53,7 +53,7 @@ const RULES = [
   'Lists take `limit` (1–100, default 20) and `cursor`. Follow `nextCursor` until it is `null`. Do not use the deprecated `page`, `pageSize` or `offset`.',
   'On 429 `rate_limited`, wait `Retry-After` seconds. Retry 500, 502 and 503 with backoff, and send the same `Idempotency-Key` header on every retry of a POST so it runs once.',
   'Long work is asynchronous: `POST /runs` and `POST /videos/generations` answer 202 with an id. Poll the resource or stream `GET /runs/{id}/events` instead of waiting on the first response.',
-  'In TypeScript prefer the official SDK `@lobehub/sdk` (`createLobeHub({ apiKey })`): its method names are the operationIds listed here, such as `agents.list`.',
+  'In TypeScript prefer the official SDK `@northcx/sdk` (`createLobeHub({ apiKey })`): its method names are the operationIds listed here, such as `agents.list`.',
 ];
 
 const isRecord = (value: unknown): value is Schema =>

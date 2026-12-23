@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": "../../",
     "paths": {
-      "@lobehub/sdk": ["./src/index.ts"]
+      "@northcx/sdk": ["./src/index.ts"]
     }
   },
   "extends": "../../tsconfig.json",

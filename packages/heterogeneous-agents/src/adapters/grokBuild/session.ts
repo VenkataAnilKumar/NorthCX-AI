@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 
-import { getAnyCliFlagValue, GROK_BUILD_REASONING_EFFORT_FLAGS } from '@lobechat/types';
+import { getAnyCliFlagValue, GROK_BUILD_REASONING_EFFORT_FLAGS } from '@northcx/types';
 
 import type { AcpAgentSessionOptions } from '../../core/acp/agentSession';
 import {

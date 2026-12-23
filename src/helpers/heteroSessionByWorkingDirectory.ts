@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata, UIChatMessage } from '@lobechat/types';
+import type { ChatTopicMetadata, UIChatMessage } from '@northcx/types';
 
 export const getHeteroWorkingDirectoryKey = (workingDirectory: string | undefined): string =>
   workingDirectory ?? '';

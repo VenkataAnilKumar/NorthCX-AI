@@ -1,4 +1,4 @@
-import type { MemoryExtractionLayer } from '@lobechat/memory-user-memory';
+import type { MemoryExtractionLayer } from '@northcx/memory-user-memory';
 
 import { LayersEnum } from '@/types/userMemory';
 

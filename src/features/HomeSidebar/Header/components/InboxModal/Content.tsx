@@ -1,8 +1,8 @@
 'use client';
 
-import type { NotificationMetadata } from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NotificationMetadata } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BellOffIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef } from 'react';

@@ -1,4 +1,4 @@
-import type { BuiltinIntervention } from '@lobechat/types';
+import type { BuiltinIntervention } from '@northcx/types';
 
 import { WebhookApiName } from '../../types';
 import CreateWebhookIntervention from './CreateWebhook';

@@ -1,5 +1,5 @@
-import { getMcpServerFingerprint } from '@lobechat/const/mcpApp';
-import { deserializeMcpIpcPayload, serializeMcpIpcPayload } from '@lobechat/utils/mcpIpcPayload';
+import { getMcpServerFingerprint } from '@northcx/const/mcpApp';
+import { deserializeMcpIpcPayload, serializeMcpIpcPayload } from '@northcx/utils/mcpIpcPayload';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mcpService } from './mcp';
@@ -39,7 +39,7 @@ const {
   },
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   get isDesktop() {
     return environment.isDesktop;

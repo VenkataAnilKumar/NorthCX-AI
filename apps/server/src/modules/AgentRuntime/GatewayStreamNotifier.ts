@@ -1,9 +1,5 @@
-import type {
-  LlmCancelData,
-  LlmExecuteData,
-  ToolExecuteData,
-} from '@lobechat/agent-gateway-client';
-import type { ChatMessageError } from '@lobechat/types';
+import type { LlmCancelData, LlmExecuteData, ToolExecuteData } from '@northcx/agent-gateway-client';
+import type { ChatMessageError } from '@northcx/types';
 import debug from 'debug';
 import urlJoin from 'url-join';
 

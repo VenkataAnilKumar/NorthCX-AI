@@ -1,4 +1,4 @@
-import type { FollowUpChip, FollowUpModelConfig } from '@lobechat/types';
+import type { FollowUpChip, FollowUpModelConfig } from '@northcx/types';
 
 import { cacheScope, createReplicaSlice, recordLens } from '@/libs/replica';
 import { aiChatService } from '@/services/aiChat';

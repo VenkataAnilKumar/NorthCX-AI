@@ -3,8 +3,8 @@
 import {
   createGlobLocalFilesInspector,
   createGrepContentInspector,
-} from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspector } from '@lobechat/types';
+} from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { ClaudeCodeApiName } from '../../types';
 import { AgentInspector } from './Agent';

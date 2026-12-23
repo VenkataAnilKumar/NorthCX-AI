@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { dispatchWorkRegistrationIntent } from '@lobechat/builtin-tools/workRegistration';
-import type { WorkRegistrationIntent } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { dispatchWorkRegistrationIntent } from '@northcx/builtin-tools/workRegistration';
+import type { WorkRegistrationIntent } from '@northcx/types';
 import debug from 'debug';
 
 import { workService } from '@/services/work';

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { GOAL_CLARIFICATION_TITLE, type GoalStatus } from '@lobechat/const/goal';
+import { GOAL_CLARIFICATION_TITLE, type GoalStatus } from '@northcx/const/goal';
 import type {
   GoalDecisionOption,
   GoalManagerPolicy,
@@ -9,7 +9,7 @@ import type {
   GoalRolloutState,
   GoalSupervisionState,
   GoalUnderstanding,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, inArray, isNotNull, isNull, ne, notInArray, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 

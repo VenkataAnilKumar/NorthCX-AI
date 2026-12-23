@@ -1,11 +1,11 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { SkillsIdentifier } from '@lobechat/builtin-tool-skills';
+import type { AgentState } from '@northcx/agent-runtime';
+import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
 import {
   applySkillsToolDeferral,
   canDeferSkillsTool,
   planSkillsToolDeferral,
-} from '@lobechat/mecha';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/mecha';
+import type { UIChatMessage } from '@northcx/types';
 
 import type { ResolvedAgentConfig } from '@/services/chat/mecha';
 import { resolveClientRunHasSkills } from '@/services/chat/mecha/skillEngineering';

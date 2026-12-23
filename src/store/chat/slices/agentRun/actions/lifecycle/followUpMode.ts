@@ -1,4 +1,4 @@
-import type { FollowUpBehavior } from '@lobechat/types';
+import type { FollowUpBehavior } from '@northcx/types';
 
 import { getUserStoreState } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';

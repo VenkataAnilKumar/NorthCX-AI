@@ -34,7 +34,7 @@ const mocks = vi.hoisted(() => ({
   userId: 'user-1' as string | undefined,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   resolveConnectorCatalogItem: mocks.resolveConnector,
 }));

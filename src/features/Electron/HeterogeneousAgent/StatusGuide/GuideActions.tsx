@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { Button, Flexbox } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { ExternalLink, RotateCcw, Settings2 } from 'lucide-react';
 
 import { electronSystemService } from '@/services/electron/system';

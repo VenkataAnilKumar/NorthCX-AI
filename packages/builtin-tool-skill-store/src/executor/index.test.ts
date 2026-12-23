@@ -1,4 +1,4 @@
-import type { ToolAfterCallContext } from '@lobechat/types';
+import type { ToolAfterCallContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { SkillStoreExecutionRuntime } from '../ExecutionRuntime';

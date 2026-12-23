@@ -1,6 +1,5 @@
 'use client';
 
-import type { WidgetLevelFilter } from '@lobechat/types';
 import {
   ActionIcon,
   confirmModal,
@@ -9,6 +8,7 @@ import {
   Icon,
   toast,
 } from '@lobehub/ui';
+import type { WidgetLevelFilter } from '@northcx/types';
 import { MoreHorizontalIcon, Settings2Icon, TrashIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

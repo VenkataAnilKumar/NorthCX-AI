@@ -1,10 +1,10 @@
-import { formatSandboxRecreation } from '@lobechat/prompts/fileSystem';
+import { formatSandboxRecreation } from '@northcx/prompts/fileSystem';
 import {
   ComputerRuntime,
   type RunCommandParams,
   withShellBackgroundTask,
-} from '@lobechat/tool-runtime';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+} from '@northcx/tool-runtime';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import type {
   AnalyzeStorageParams,

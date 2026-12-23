@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXSaveStatus } from '@lobechat/types';
 import { Button, Flexbox, Input, TextArea } from '@lobehub/ui';
+import type { NorthCXSaveStatus } from '@northcx/types';
 import { type FormEvent, memo, useState } from 'react';
 
 import { confirmDiscard, Field, FormError, useLeaveGuard } from './Form';

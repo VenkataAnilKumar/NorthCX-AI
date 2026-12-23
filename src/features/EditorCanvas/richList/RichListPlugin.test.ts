@@ -1,6 +1,5 @@
 import { $isListItemNode, $isListNode, INSERT_ORDERED_LIST_COMMAND } from '@lexical/list';
 import { $isHeadingNode } from '@lexical/rich-text';
-import { $getListItemHeading } from '@lobechat/editor-runtime';
 import {
   CommonPlugin,
   INSERT_HEADING_COMMAND,
@@ -8,6 +7,7 @@ import {
   ListPlugin,
   MarkdownPlugin,
 } from '@lobehub/editor';
+import { $getListItemHeading } from '@northcx/editor-runtime';
 import {
   $createParagraphNode,
   $getRoot,

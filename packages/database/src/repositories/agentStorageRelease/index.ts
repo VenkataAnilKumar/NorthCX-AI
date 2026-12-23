@@ -1,4 +1,4 @@
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 
 import { FileModel } from '../../models/file';
 import type { FileItem } from '../../schemas';

@@ -1,7 +1,7 @@
 import {
   acceptanceReviewDecisionSchema,
   createAcceptanceReviewCommentSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { Context } from 'hono';
 import { z } from 'zod';
 

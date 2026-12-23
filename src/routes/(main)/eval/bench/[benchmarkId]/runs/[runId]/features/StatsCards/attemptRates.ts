@@ -1,4 +1,4 @@
-import type { EvalRunMetrics } from '@lobechat/types';
+import type { EvalRunMetrics } from '@northcx/types';
 
 export interface AttemptRate {
   /** Cases counted, when the rate is a share of whole cases. */

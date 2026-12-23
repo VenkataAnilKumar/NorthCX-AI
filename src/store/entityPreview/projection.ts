@@ -1,4 +1,4 @@
-import type { GoalStatus } from '@lobechat/const/goal';
+import type { GoalStatus } from '@northcx/const/goal';
 
 import { defineReplica } from '@/libs/replica';
 

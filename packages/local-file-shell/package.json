@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/local-file-shell",
+  "name": "@northcx/local-file-shell",
   "version": "1.0.0",
   "private": true,
   "sideEffects": false,
@@ -18,8 +18,8 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "dependencies": {
-    "@lobechat/device-sandbox": "workspace:*",
-    "@lobechat/file-loaders": "workspace:*",
+    "@northcx/device-sandbox": "workspace:*",
+    "@northcx/file-loaders": "workspace:*",
     "debug": "^4.4.3",
     "diff": "^8.0.4",
     "execa": "^9.6.1",

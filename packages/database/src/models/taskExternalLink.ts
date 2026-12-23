@@ -1,4 +1,4 @@
-import type { TaskExternalProvider } from '@lobechat/types';
+import type { TaskExternalProvider } from '@northcx/types';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { NewTaskExternalLink, TaskExternalLinkItem } from '../schemas';

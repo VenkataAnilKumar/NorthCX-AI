@@ -1,4 +1,4 @@
-import { discoverUrl } from '@lobechat/const';
+import { discoverUrl } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { customAlphabet } from 'nanoid/non-secure';

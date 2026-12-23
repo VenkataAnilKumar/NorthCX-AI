@@ -9,9 +9,9 @@ import {
   type ModelReasoning,
   type UIChatMessage,
   type UpdateMessageRAGParams,
-} from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 
 import { messageService } from '@/services/message';
 import { type ChatStore } from '@/store/chat/store';

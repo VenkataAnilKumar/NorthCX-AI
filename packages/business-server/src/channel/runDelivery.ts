@@ -1,11 +1,11 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   ChannelMessageMetadata,
   InboundWebhookChannelDelivery,
   InboundWebhookChannelRoute,
   RunChannelPostResult,
   WebhookChannelReportResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
 import { ChannelDeliveryError } from '@/server/services/inboundWebhook/reportRun';

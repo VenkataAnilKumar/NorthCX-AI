@@ -1,4 +1,4 @@
-import type { AcceptanceCommentItem } from '@lobechat/types';
+import type { AcceptanceCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 

@@ -1,4 +1,4 @@
-import type { ArtboardItem } from '@lobechat/types';
+import type { ArtboardItem } from '@northcx/types';
 import { useEffect, useRef } from 'react';
 
 import { useAgentRunningInTopic } from './agentRunning';

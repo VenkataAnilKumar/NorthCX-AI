@@ -4,7 +4,7 @@ import {
   type ArtboardContent,
   type ArtboardEdgeView,
   artboardJourneyOf,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export interface JourneyFlow {
   boardNodeIds: Record<string, string>;

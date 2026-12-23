@@ -1,4 +1,4 @@
-import type { GoalItem, TaskItem } from '@lobechat/types';
+import type { GoalItem, TaskItem } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

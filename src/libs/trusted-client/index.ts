@@ -1,9 +1,9 @@
-import type { SandboxStorageClaim } from '@lobechat/builtin-tool-cloud-sandbox';
 import {
   buildTrustedClientPayload,
   createTrustedClientToken,
   type TrustedClientPayload,
 } from '@lobehub/market-sdk';
+import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 
 import type { SandboxRunLimits } from '@/business/server/sandboxRun';
 import { appEnv } from '@/envs/app';

@@ -1,7 +1,7 @@
-import type * as lobechatConstModule from '@lobechat/const';
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
-import type * as lobechatTypesModule from '@lobechat/types';
-import { AgentRuntimeErrorType, ChatErrorType } from '@lobechat/types';
+import type * as lobechatConstModule from '@northcx/const';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
+import type * as lobechatTypesModule from '@northcx/types';
+import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -46,13 +46,13 @@ const businessErrorContentMock = vi.hoisted(() =>
   })),
 );
 
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = (await importOriginal()) as typeof lobechatConstModule;
 
   return { ...actual, isDesktop: true };
 });
 
-vi.mock('@lobechat/types', async (importOriginal) => {
+vi.mock('@northcx/types', async (importOriginal) => {
   const actual = (await importOriginal()) as typeof lobechatTypesModule;
 
   return {

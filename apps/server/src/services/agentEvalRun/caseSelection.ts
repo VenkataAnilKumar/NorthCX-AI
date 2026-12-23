@@ -1,4 +1,4 @@
-import type { EvalCaseSelection } from '@lobechat/types';
+import type { EvalCaseSelection } from '@northcx/types';
 
 interface SelectableCase {
   id: string;

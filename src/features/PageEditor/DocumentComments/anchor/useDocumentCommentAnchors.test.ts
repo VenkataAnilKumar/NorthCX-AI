@@ -1,4 +1,4 @@
-import type { DocumentCommentAnchorItem } from '@lobechat/types';
+import type { DocumentCommentAnchorItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildAnchorSignature } from './useDocumentCommentAnchors';

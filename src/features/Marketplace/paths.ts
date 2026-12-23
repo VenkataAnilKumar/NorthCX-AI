@@ -1,4 +1,4 @@
-import type { ConnectorVisibility } from '@lobechat/types';
+import type { ConnectorVisibility } from '@northcx/types';
 
 import type { ToolDetailType } from '@/features/Settings/skill/features/SkillDetail';
 import {

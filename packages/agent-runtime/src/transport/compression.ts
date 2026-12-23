@@ -1,4 +1,4 @@
-import type { OpenAIChatMessage, UIChatMessage } from '@lobechat/types';
+import type { OpenAIChatMessage, UIChatMessage } from '@northcx/types';
 
 export interface CompressionGroupCreateInput {
   agentId?: string;

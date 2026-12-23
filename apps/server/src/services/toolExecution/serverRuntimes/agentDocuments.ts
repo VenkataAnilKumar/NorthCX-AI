@@ -2,10 +2,10 @@ import {
   type DocumentLoadRule,
   isLoadRuleRegexpSupported,
   LOAD_RULE_REGEXP_UNSUPPORTED_MESSAGE,
-} from '@lobechat/agent-templates';
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { AgentDocumentsExecutionRuntime } from '@lobechat/builtin-tool-agent-documents/executionRuntime';
-import { agentShareDocumentAccessScope, ordinaryDocumentAccessScope } from '@lobechat/types';
+} from '@northcx/agent-templates';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { AgentDocumentsExecutionRuntime } from '@northcx/builtin-tool-agent-documents/executionRuntime';
+import { agentShareDocumentAccessScope, ordinaryDocumentAccessScope } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { AgentDocumentListItem } from '@/database/models/agentDocuments';

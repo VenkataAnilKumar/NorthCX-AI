@@ -12,14 +12,14 @@ import {
   type OperationClient,
   type OperationClientOptions,
   type ToolResultPayload,
-} from '@lobechat/agent-gateway-client';
-import { AGENT_SHARE_VISITOR_TOPIC_LIST_LIMIT } from '@lobechat/const';
+} from '@northcx/agent-gateway-client';
+import { AGENT_SHARE_VISITOR_TOPIC_LIST_LIMIT } from '@northcx/const';
 import type {
   ChatTopic,
   ChatTopicStatus,
   ConversationContext,
   ExecAgentResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getGatewayServerConfig, resolveGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';

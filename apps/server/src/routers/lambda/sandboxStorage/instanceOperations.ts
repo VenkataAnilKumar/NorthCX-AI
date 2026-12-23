@@ -1,7 +1,7 @@
 import {
   derivedInstanceDirectory,
   MAX_DERIVED_DIRECTORY_ATTEMPTS,
-} from '@lobechat/utils/environmentInstance';
+} from '@northcx/utils/environmentInstance';
 import { TRPCError } from '@trpc/server';
 
 import type { EnvironmentInstanceModel } from '@/database/models/environmentInstance';

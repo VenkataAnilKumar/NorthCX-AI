@@ -1,18 +1,18 @@
 'use client';
 
-import { listBuiltinInspectorEntries } from '@lobechat/builtin-tools/inspectors';
-import { listBuiltinInterventionEntries } from '@lobechat/builtin-tools/interventions';
-import { listBuiltinPlaceholderEntries } from '@lobechat/builtin-tools/placeholders';
-import { listBuiltinRenderEntries } from '@lobechat/builtin-tools/renders';
-import { listBuiltinStreamingEntries } from '@lobechat/builtin-tools/streamings';
+import type { DropdownItem } from '@lobehub/ui';
+import { listBuiltinInspectorEntries } from '@northcx/builtin-tools/inspectors';
+import { listBuiltinInterventionEntries } from '@northcx/builtin-tools/interventions';
+import { listBuiltinPlaceholderEntries } from '@northcx/builtin-tools/placeholders';
+import { listBuiltinRenderEntries } from '@northcx/builtin-tools/renders';
+import { listBuiltinStreamingEntries } from '@northcx/builtin-tools/streamings';
 import type {
   BuiltinInspector,
   BuiltinIntervention,
   BuiltinPlaceholder,
   BuiltinRender,
   BuiltinStreaming,
-} from '@lobechat/types';
-import type { DropdownItem } from '@lobehub/ui';
+} from '@northcx/types';
 import { useMemo } from 'react';
 
 import { getToolRenderFixture, getToolRenderMeta, type ToolRenderFixture } from './fixtures';

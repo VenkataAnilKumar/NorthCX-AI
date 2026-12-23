@@ -2,7 +2,7 @@ import type {
   ChatTopicMetadata,
   HeteroSessionCarryoverFields,
   UpdateTopicMetadataInput,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Bare values that only hold on the machine they were written on. */
 const MACHINE_BOUND_CLEARED: Record<keyof HeteroSessionCarryoverFields, undefined> = {

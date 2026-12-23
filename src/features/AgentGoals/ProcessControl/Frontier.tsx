@@ -1,6 +1,5 @@
 'use client';
 
-import type { AcceptanceStatus } from '@lobechat/types';
 import {
   Block,
   Button,
@@ -12,6 +11,7 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import type { AcceptanceStatus } from '@northcx/types';
 import { ChevronDown, ChevronRight, History, ListTodo, Plus } from 'lucide-react';
 import { Fragment, memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

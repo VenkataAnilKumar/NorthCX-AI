@@ -1,5 +1,5 @@
-import type { RegisterExternalWorkParams } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils';
+import type { RegisterExternalWorkParams } from '@northcx/types';
+import { toRecord } from '@northcx/utils';
 
 /**
  * Parsing primitives shared by the provider tool-result normalizers

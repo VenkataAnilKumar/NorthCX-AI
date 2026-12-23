@@ -2,7 +2,7 @@
 import type {
   AgentShareAuthorizationChangeSet,
   AgentShareAuthorizationObserver,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

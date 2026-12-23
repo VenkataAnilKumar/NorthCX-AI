@@ -1,5 +1,5 @@
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
 import { ActionIcon, copyToClipboard, DropdownMenu, toast } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
 import { EllipsisIcon } from 'lucide-react';
 import { type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';

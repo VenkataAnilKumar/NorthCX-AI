@@ -1,4 +1,4 @@
-import type { TaskActivityLogPayload, TaskActivityLogType } from '@lobechat/types';
+import type { TaskActivityLogPayload, TaskActivityLogType } from '@northcx/types';
 
 /**
  * How long a run of edits to one property by one person stays a single line.

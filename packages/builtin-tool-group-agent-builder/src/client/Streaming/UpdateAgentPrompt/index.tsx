@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinStreamingProps } from '@lobechat/types';
 import { Block, Markdown } from '@lobehub/ui';
+import type { BuiltinStreamingProps } from '@northcx/types';
 import { memo } from 'react';
 
 import type { UpdateAgentPromptParams } from '../../../types';

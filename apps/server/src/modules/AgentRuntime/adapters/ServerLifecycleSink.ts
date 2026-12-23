@@ -2,7 +2,7 @@ import type {
   LifecycleDispatchParams,
   LifecycleSink,
   ToolCallMockResult,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 
 import { type HookDispatcher } from '@/server/services/agentRuntime/hooks/HookDispatcher';
 

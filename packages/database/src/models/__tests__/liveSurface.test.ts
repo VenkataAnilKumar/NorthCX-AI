@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LiveSurface, LiveSurfaceRun, LiveSurfaceSandboxSpec } from '@lobechat/types';
+import type { LiveSurface, LiveSurfaceRun, LiveSurfaceSandboxSpec } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

@@ -1,4 +1,4 @@
-import type { EvalRunMetrics, EvalRunTopicResult } from '@lobechat/types';
+import type { EvalRunMetrics, EvalRunTopicResult } from '@northcx/types';
 import { z } from 'zod';
 
 import type {

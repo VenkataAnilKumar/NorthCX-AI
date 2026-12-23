@@ -1,13 +1,10 @@
-import type { AfterToolCallHookEvent, ToolRunResult } from '@lobechat/agent-runtime';
-import type { SerializedAgentHook } from '@lobechat/types';
-import {
-  BLOCKED_TOOL_RESULT_CONTENT,
-  pickToolResultUsage,
-} from '@lobechat/utils/toolResultControl';
+import type { AfterToolCallHookEvent, ToolRunResult } from '@northcx/agent-runtime';
+import type { SerializedAgentHook } from '@northcx/types';
+import { BLOCKED_TOOL_RESULT_CONTENT, pickToolResultUsage } from '@northcx/utils/toolResultControl';
 
 import type { HookDispatcher } from './HookDispatcher';
 
-export { BLOCKED_TOOL_RESULT_CONTENT } from '@lobechat/utils/toolResultControl';
+export { BLOCKED_TOOL_RESULT_CONTENT } from '@northcx/utils/toolResultControl';
 
 export interface ToolResultControlOutcome {
   blocked: boolean;

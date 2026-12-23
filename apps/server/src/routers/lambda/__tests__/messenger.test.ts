@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getMessengerTelegramConfig } from '@/config/messenger';
@@ -86,7 +86,7 @@ const {
   mockUpsertForPlatform: vi.fn(),
 }));
 
-vi.mock('@lobechat/chat-adapter-wechat', () => ({
+vi.mock('@northcx/chat-adapter-wechat', () => ({
   fetchQrCode: vi.fn(),
   getWechatTextSendCount: (text: string) => Math.max(1, Math.ceil(text.length / 2000)),
   pollQrStatus: mockPollQrStatus,
@@ -164,7 +164,7 @@ vi.mock('@/server/modules/AgentRuntime/redis', () => ({
   getAgentRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
 }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => {
+vi.mock('@northcx/business-const', async (importOriginal) => {
   const actual = await importOriginal<typeof BusinessConst>();
   return {
     ...actual,

@@ -1,5 +1,5 @@
-import { type InterfaceDensity } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import { type InterfaceDensity } from '@northcx/types';
 import { useContext } from 'react';
 
 import { DENSITY_TOKENS, PanelDensityContext, useInterfaceDensity } from '@/styles/density';

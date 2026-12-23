@@ -3,7 +3,7 @@ import {
   PROJECT_IDENTIFIER_REGEX,
   PROJECT_STATUSES,
   PROJECT_VISIBILITIES,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';

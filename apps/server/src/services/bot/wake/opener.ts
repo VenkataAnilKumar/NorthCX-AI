@@ -1,7 +1,7 @@
-import { DEFAULT_MINI_MODEL, DEFAULT_MINI_PROVIDER } from '@lobechat/business-const';
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
-import type { GenerateObjectPayload, ModelRuntime } from '@lobechat/model-runtime';
+import { DEFAULT_MINI_MODEL, DEFAULT_MINI_PROVIDER } from '@northcx/business-const';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
+import type { GenerateObjectPayload, ModelRuntime } from '@northcx/model-runtime';
 import {
   BOT_REPLY_OPENER_JSON_SCHEMA,
   BOT_REPLY_OPENER_MAX_ACK_LENGTH,
@@ -11,8 +11,8 @@ import {
   type BotReplyOpenerInput,
   type BotReplyPlacement,
   chainBotReplyOpener,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 

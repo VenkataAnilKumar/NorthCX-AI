@@ -1,5 +1,5 @@
-import { MARKET_AUTH_REQUIRED_MESSAGE } from '@lobechat/desktop-bridge';
 import { MarketAPIError } from '@lobehub/market-sdk';
+import { MARKET_AUTH_REQUIRED_MESSAGE } from '@northcx/desktop-bridge';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

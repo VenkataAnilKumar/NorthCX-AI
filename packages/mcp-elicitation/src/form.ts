@@ -1,10 +1,10 @@
 import { Validator } from '@cfworker/json-schema';
-import { isPlainRecord } from '@lobechat/utils/object';
 import type {
   ElicitRequestParams,
   ElicitResult,
   PrimitiveSchemaDefinition,
 } from '@modelcontextprotocol/client';
+import { isPlainRecord } from '@northcx/utils/object';
 
 export interface McpFormOption {
   label: string;

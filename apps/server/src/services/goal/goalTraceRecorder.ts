@@ -6,7 +6,7 @@ import {
   type GoalTrajectory,
   type IGoalTraceStore,
   type RecordTickInput,
-} from '@lobechat/agent-tracing';
+} from '@northcx/agent-tracing';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';
 

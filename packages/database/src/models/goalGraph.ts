@@ -13,9 +13,9 @@ import type {
   GoalNodeStatus,
   GoalNodeWorkVersionRelation,
   GoalStatus,
-} from '@lobechat/types';
-import { experimentStatus } from '@lobechat/utils/goalGraph';
-import { ACCEPTANCE_STATUSES_CLOSED_BY_RETIREMENT } from '@lobechat/utils/verify/acceptanceStatus';
+} from '@northcx/types';
+import { experimentStatus } from '@northcx/utils/goalGraph';
+import { ACCEPTANCE_STATUSES_CLOSED_BY_RETIREMENT } from '@northcx/utils/verify/acceptanceStatus';
 import {
   and,
   asc,

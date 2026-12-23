@@ -1,5 +1,5 @@
-import type { EnvironmentConfiguration, EnvironmentSource } from '@lobechat/types';
-import { DEFAULT_REGENERABLE_PATHS, layoutRepositorySources } from '@lobechat/types';
+import type { EnvironmentConfiguration, EnvironmentSource } from '@northcx/types';
+import { DEFAULT_REGENERABLE_PATHS, layoutRepositorySources } from '@northcx/types';
 import { and, asc, desc, eq, inArray, ne, notExists } from 'drizzle-orm';
 
 import { ProjectModel } from '../../models/project';

@@ -1,6 +1,6 @@
 'use client';
 
-import { ClaudeCodeIdentifier } from '@lobechat/builtin-tool-claude-code/client';
+import { ClaudeCodeIdentifier } from '@northcx/builtin-tool-claude-code/client';
 
 import { defineFixtures, single, variants } from './_helpers';
 
@@ -400,7 +400,7 @@ export default defineFixtures({
     Read: single({
       args: { file_path: 'packages/builtin-tools/src/renders.ts' },
       content:
-        "1  import { RunCommandRender } from '@lobechat/shared-tool-ui/renders';\n2  export interface BuiltinRenderRegistryEntry { ... }",
+        "1  import { RunCommandRender } from '@northcx/shared-tool-ui/renders';\n2  export interface BuiltinRenderRegistryEntry { ... }",
     }),
     ScheduleWakeup: single({
       args: {

@@ -1,6 +1,6 @@
-import { type MemoryContextStoryDossier } from '@lobechat/types';
 import { Button } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type MemoryContextStoryDossier } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 

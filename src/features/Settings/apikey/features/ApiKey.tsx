@@ -1,6 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import {
   ActionIcon,
   Button,
@@ -14,6 +13,7 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { useMutation } from '@tanstack/react-query';
 import dayjs from 'dayjs';

@@ -1,5 +1,5 @@
-import { renderPlaceholderTemplate } from '@lobechat/context-engine';
-import type { ModelRuntime } from '@lobechat/model-runtime';
+import { renderPlaceholderTemplate } from '@northcx/context-engine';
+import type { ModelRuntime } from '@northcx/model-runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { gatekeeperPrompt } from '../prompts';

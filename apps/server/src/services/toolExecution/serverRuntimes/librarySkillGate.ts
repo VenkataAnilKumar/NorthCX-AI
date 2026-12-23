@@ -1,17 +1,17 @@
 import {
   resolveUninstalledBuiltinTools,
   type UninstalledBuiltinToolsScope,
-} from '@lobechat/builtin-tools';
+} from '@northcx/builtin-tools';
 import {
   getLegacyDisabledBuiltinSkillIds,
   legacyBuiltinSkillIds,
-} from '@lobechat/mecha/builtinSkillGate';
+} from '@northcx/mecha/builtinSkillGate';
 import {
   type AgentPluginEntry,
   getBuiltinOverrides,
   getDisabledPluginIds,
   getLibrarySkillMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { UserModel } from '@/database/models/user';

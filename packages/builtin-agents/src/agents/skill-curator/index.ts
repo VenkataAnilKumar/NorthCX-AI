@@ -1,17 +1,17 @@
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_MODEL } from '@lobechat/const';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { DEFAULT_MODEL } from '@northcx/const';
 
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';
 import { systemRole } from './systemRole';
 
-/** Skill read/write tools of the curated agent (`@lobechat/builtin-tool-agent-signal`). */
+/** Skill read/write tools of the curated agent (`@northcx/builtin-tool-agent-signal`). */
 const SKILL_CURATOR_TOOL_IDENTIFIER = 'agent-signal-skill-curator';
 /** The cloud sandbox's runCommand runs `lh topic view`. */
 const CLOUD_SANDBOX_IDENTIFIER = 'lobe-cloud-sandbox';
 /** Teaches the `lh` CLI. */
 const LOBEHUB_SKILL_IDENTIFIER = 'lobehub';
-/** How to distill transcripts into a skill (`@lobechat/builtin-skills`). */
+/** How to distill transcripts into a skill (`@northcx/builtin-skills`). */
 const SKILL_CURATION_SKILL_IDENTIFIER = 'skill-curation';
 
 /**

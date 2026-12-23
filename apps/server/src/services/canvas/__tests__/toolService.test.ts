@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
+import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WorkModel } from '@/database/models/work';

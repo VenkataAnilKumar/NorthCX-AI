@@ -1,6 +1,5 @@
 'use client';
 
-import { displayPlanTier } from '@lobechat/heterogeneous-agents/quota';
 import { ClaudeCode, Codex, Kimi } from '@lobehub/icons';
 import {
   ActionIcon,
@@ -15,6 +14,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { displayPlanTier } from '@northcx/heterogeneous-agents/quota';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import {

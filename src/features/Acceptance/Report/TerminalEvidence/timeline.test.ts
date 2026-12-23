@@ -1,5 +1,5 @@
-import type { AsciicastEvent } from '@lobechat/utils/verify/asciicast';
-import { createTerminalSanitizer } from '@lobechat/utils/verify/terminalEvidence';
+import type { AsciicastEvent } from '@northcx/utils/verify/asciicast';
+import { createTerminalSanitizer } from '@northcx/utils/verify/terminalEvidence';
 import { describe, expect, it } from 'vitest';
 
 import {

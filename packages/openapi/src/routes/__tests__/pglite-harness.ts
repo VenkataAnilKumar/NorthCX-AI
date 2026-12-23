@@ -1,4 +1,4 @@
-import { hashApiKey } from '@lobechat/utils/server';
+import { hashApiKey } from '@northcx/utils/server';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 

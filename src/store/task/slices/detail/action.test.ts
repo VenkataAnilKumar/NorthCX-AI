@@ -1,9 +1,9 @@
+import { toast } from '@lobehub/ui';
 import {
   applyTaskReposSelection,
   readTaskExecutionConfig,
   toTaskExecutionConfigPatch,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import { cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

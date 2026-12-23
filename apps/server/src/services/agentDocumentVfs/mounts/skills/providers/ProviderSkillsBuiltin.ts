@@ -1,5 +1,5 @@
-import { builtinSkills } from '@lobechat/builtin-skills';
-import type { BuiltinSkill } from '@lobechat/types';
+import { builtinSkills } from '@northcx/builtin-skills';
+import type { BuiltinSkill } from '@northcx/types';
 
 import { AgentDocumentVfsError } from '@/server/services/agentDocumentVfs/errors';
 import { loadBusinessConnectorSkills } from '@/server/services/businessConnectorSkills';

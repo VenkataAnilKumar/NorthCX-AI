@@ -1,4 +1,4 @@
-import { type CredType, type UserCredSummary } from '@lobechat/types';
+import { type CredType, type UserCredSummary } from '@northcx/types';
 
 import { CRED_TYPES } from './credTypes';
 

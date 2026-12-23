@@ -12,7 +12,7 @@ import {
   type InstallAgentCredentialResult,
   type RemoveAgentCredentialParams,
   type RemoveAgentCredentialResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { DeviceClientGetter } from './types';

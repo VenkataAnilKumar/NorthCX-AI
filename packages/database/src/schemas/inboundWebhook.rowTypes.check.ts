@@ -1,4 +1,4 @@
-import type { InboundWebhookInsert, InboundWebhookRow } from '@lobechat/types';
+import type { InboundWebhookInsert, InboundWebhookRow } from '@northcx/types';
 
 import type { inboundWebhooks } from './inboundWebhook';
 

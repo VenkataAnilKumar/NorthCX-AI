@@ -11,7 +11,7 @@ const { clientOptions, listTools, notificationHandlers } = vi.hoisted(() => ({
   notificationHandlers: new Map<string, () => void>(),
 }));
 
-vi.mock('@lobechat/mcp-elicitation', async (importOriginal) => ({
+vi.mock('@northcx/mcp-elicitation', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   McpProtocolClient: class {
     getProtocolEra = () => 'legacy';

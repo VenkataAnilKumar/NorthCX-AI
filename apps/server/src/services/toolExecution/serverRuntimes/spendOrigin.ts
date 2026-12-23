@@ -1,4 +1,4 @@
-import { RequestTrigger, type SpendOrigin, toAgentShareVisitorIds } from '@lobechat/types';
+import { RequestTrigger, type SpendOrigin, toAgentShareVisitorIds } from '@northcx/types';
 
 import { type ToolExecutionContext } from '../types';
 

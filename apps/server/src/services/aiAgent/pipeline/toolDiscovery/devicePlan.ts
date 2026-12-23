@@ -1,5 +1,5 @@
-import type { DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
-import type { DeviceUnavailableErrorData } from '@lobechat/device-gateway-client';
+import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
+import type { DeviceUnavailableErrorData } from '@northcx/device-gateway-client';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

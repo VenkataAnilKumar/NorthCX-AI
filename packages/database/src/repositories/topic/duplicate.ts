@@ -1,5 +1,5 @@
-import type { DBMessageItem } from '@lobechat/types';
-import { withoutTopicCredentials } from '@lobechat/types';
+import type { DBMessageItem } from '@northcx/types';
+import { withoutTopicCredentials } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';

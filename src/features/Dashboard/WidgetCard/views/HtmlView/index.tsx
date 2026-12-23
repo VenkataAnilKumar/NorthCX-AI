@@ -1,8 +1,8 @@
 'use client';
 
-import type { WidgetOutput } from '@lobechat/types';
 import { ActionIcon, Center, Text, useThemeMode } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { WidgetOutput } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Maximize2Icon, Minimize2Icon } from 'lucide-react';
 import { memo, useMemo, useRef } from 'react';

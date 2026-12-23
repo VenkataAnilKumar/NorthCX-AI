@@ -1,4 +1,4 @@
-import { HETERO_CONTINUE_PROMPT, LOADING_FLAT } from '@lobechat/const';
+import { HETERO_CONTINUE_PROMPT, LOADING_FLAT } from '@northcx/const';
 
 import { isHeterogeneousAgentStatusGuideError } from '@/features/Conversation/Error/heterogeneous';
 import { useChatStore } from '@/store/chat';

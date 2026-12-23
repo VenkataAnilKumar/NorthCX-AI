@@ -1,8 +1,8 @@
 'use client';
 
-import type { UpdatePromptState } from '@lobechat/agent-manager-runtime';
-import { PromptDiffView } from '@lobechat/builtin-tool-agent-builder/client';
-import type { BuiltinRenderProps } from '@lobechat/types';
+import type { UpdatePromptState } from '@northcx/agent-manager-runtime';
+import { PromptDiffView } from '@northcx/builtin-tool-agent-builder/client';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import type { UpdatePromptParams } from '../../../types';

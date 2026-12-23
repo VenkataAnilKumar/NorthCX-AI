@@ -1,4 +1,4 @@
-import type { BotWakeDecisionPage } from '@lobechat/types';
+import type { BotWakeDecisionPage } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { pageLoadFailed, recordsEmpty, withUserLabel } from './useWakeRecords';

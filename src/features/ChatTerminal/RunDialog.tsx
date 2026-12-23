@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { Flexbox, Highlighter, Input, Modal, Select, Text } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import { WorkingDirectoryMenu } from '@/features/ChatInput/ControlBar/WorkingDirectoryMenu';

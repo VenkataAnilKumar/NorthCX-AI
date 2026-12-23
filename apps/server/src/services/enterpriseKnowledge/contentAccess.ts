@@ -1,11 +1,11 @@
-import type { EnterpriseKbAccess, EnterpriseKbAccessLevel } from '@lobechat/business-knowledge';
+import type { EnterpriseKbAccess, EnterpriseKbAccessLevel } from '@northcx/business-knowledge';
 import {
   isEnterpriseKnowledgeEnabled,
   listEnterpriseKbIds,
   resolveEnterpriseKbAccess,
   resolveEnterpriseKbUserTree,
-} from '@lobechat/business-knowledge';
-import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
+} from '@northcx/business-knowledge';
+import { hasApiKeyScope, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, isNull, or } from 'drizzle-orm';
 import pMap from 'p-map';

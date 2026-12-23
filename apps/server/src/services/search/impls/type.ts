@@ -1,4 +1,4 @@
-import { type SearchParams, type UniformSearchResponse } from '@lobechat/types';
+import { type SearchParams, type UniformSearchResponse } from '@northcx/types';
 
 /**
  * Search service implementation interface.

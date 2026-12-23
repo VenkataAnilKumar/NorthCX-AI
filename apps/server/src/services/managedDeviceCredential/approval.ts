@@ -1,7 +1,7 @@
-import { CredsApiName, CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import type { MessagePluginItem } from '@lobechat/types';
-import { readChannelRun } from '@lobechat/types';
+import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import type { MessagePluginItem } from '@northcx/types';
+import { readChannelRun } from '@northcx/types';
 import { z } from 'zod';
 
 /** This exact reference is presented for approval. Never resolve a key to a new id on reuse. */

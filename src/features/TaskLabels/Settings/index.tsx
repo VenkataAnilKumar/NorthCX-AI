@@ -1,6 +1,5 @@
 'use client';
 
-import type { TaskLabelWithUsage } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -15,6 +14,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskLabelWithUsage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { EllipsisIcon, FolderPlusIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';

@@ -1,4 +1,4 @@
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
 import {
   DEFAULT_AGENT_CONFIG,
   DEFAULT_BACKGROUND_COLOR,
@@ -7,7 +7,7 @@ import {
   DEFAULT_MODEL,
   DEFAUTT_AGENT_TTS_CONFIG,
   isDesktop,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   agentDisplayName,
   type AgentMode,
@@ -20,7 +20,7 @@ import {
   type LobeAgentTTSConfig,
   type MetaData,
   type RuntimeEnvConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { DEFAULT_OPENING_QUESTIONS } from '@/features/AgentSetting/store/selectors';
 import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';

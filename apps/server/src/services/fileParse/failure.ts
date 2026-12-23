@@ -1,4 +1,4 @@
-import { isFileParseBudgetError } from '@lobechat/file-loaders';
+import { isFileParseBudgetError } from '@northcx/file-loaders';
 
 import { AsyncTaskErrorType } from '@/types/asyncTask';
 

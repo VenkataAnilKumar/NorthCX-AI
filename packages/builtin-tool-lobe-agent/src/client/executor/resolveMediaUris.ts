@@ -1,6 +1,6 @@
-import { imageUrlToBase64 } from '@lobechat/utils/imageToBase64';
-import { parseDataUri } from '@lobechat/utils/uriParser';
-import { isDesktopLocalStaticServerUrl } from '@lobechat/utils/url';
+import { imageUrlToBase64 } from '@northcx/utils/imageToBase64';
+import { parseDataUri } from '@northcx/utils/uriParser';
+import { isDesktopLocalStaticServerUrl } from '@northcx/utils/url';
 
 import type { MediaFileItem } from '../../media';
 

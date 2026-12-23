@@ -1,4 +1,4 @@
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
+import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
 import type {
   BenchmarkLocomoContextProvider,
   BenchmarkLocomoPart,
@@ -6,18 +6,18 @@ import type {
   MemoryExtractionLayer,
   MemoryExtractionResult,
   PersistedMemoryResult,
-} from '@lobechat/memory-user-memory';
+} from '@northcx/memory-user-memory';
 import type {
   GenerateObjectPayload,
   ModelRuntime,
   OpenAIChatMessage,
-} from '@lobechat/model-runtime';
+} from '@northcx/model-runtime';
 import type {
   AiProviderRuntimeState,
   IdentityMemoryDetail,
   MemoryExtractionTracePayload,
   UserServiceModelConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { ListTopicsForMemoryExtractorCursor } from '@/database/models/topic';
 import type { ListUsersForMemoryExtractorCursor } from '@/database/models/user';

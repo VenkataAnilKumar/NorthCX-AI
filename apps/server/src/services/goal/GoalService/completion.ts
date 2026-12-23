@@ -1,13 +1,13 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
-import { GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
+import { GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
 import type {
   GoalGraphSnapshot,
   GoalTickResult,
   TaskItem,
   TaskTopicHandoff,
   WorkVersionEventItem,
-} from '@lobechat/types';
-import { experimentOwner } from '@lobechat/utils/goalGraph';
+} from '@northcx/types';
+import { experimentOwner } from '@northcx/utils/goalGraph';
 import debug from 'debug';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';

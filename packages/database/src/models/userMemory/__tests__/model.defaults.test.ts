@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LayersEnum, MemorySourceType, MergeStrategyEnum } from '@lobechat/types';
+import { LayersEnum, MemorySourceType, MergeStrategyEnum } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

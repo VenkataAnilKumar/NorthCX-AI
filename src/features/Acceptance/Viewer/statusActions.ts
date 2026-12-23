@@ -1,4 +1,4 @@
-import type { AcceptanceStatus, AcceptanceSubjectType } from '@lobechat/types';
+import type { AcceptanceStatus, AcceptanceSubjectType } from '@northcx/types';
 
 export type AcceptanceStatusAction = 'accept' | 'close' | 'reopen';
 

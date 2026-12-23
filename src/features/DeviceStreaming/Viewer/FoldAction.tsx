@@ -1,5 +1,5 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { ActionIcon } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { FoldHorizontalIcon, UnfoldHorizontalIcon } from 'lucide-react';
 import { memo, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';

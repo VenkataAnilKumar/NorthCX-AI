@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 
-import { LOBEHUB_SKILL_PROVIDERS } from '@lobechat/const';
-import type { WidgetEnvRequirement } from '@lobechat/types';
+import { LOBEHUB_SKILL_PROVIDERS } from '@northcx/const';
+import type { WidgetEnvRequirement } from '@northcx/types';
 
 import type { DecryptedConnector } from '@/database/models/connector';
 

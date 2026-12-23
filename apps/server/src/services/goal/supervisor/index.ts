@@ -1,12 +1,12 @@
-import { GoalSupervisorIdentifier } from '@lobechat/builtin-tool-goal/supervisor';
-import { buildGoalSupervisorPrompt, GOAL_SUPERVISOR_INSTRUCTIONS } from '@lobechat/prompts';
+import { GoalSupervisorIdentifier } from '@northcx/builtin-tool-goal/supervisor';
+import { buildGoalSupervisorPrompt, GOAL_SUPERVISOR_INSTRUCTIONS } from '@northcx/prompts';
 import type {
   GoalGraphSnapshot,
   GoalSupervisionIncident,
   GoalSupervisionState,
   GoalTickResult,
   TaskItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { TopicTrigger } from '@/const/topic';

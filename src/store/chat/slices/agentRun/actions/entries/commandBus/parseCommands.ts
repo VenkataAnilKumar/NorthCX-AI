@@ -1,11 +1,11 @@
-import { CredsIdentifier, CredsManifest } from '@lobechat/builtin-tool-creds';
+import { CredsIdentifier, CredsManifest } from '@northcx/builtin-tool-creds';
 import type {
   RuntimeMentionedAgent,
   RuntimeSelectedSkill,
   RuntimeSelectedTool,
   UIChatMessage,
-} from '@lobechat/types';
-import { FILESYSTEM_SKILL_SELECTION_PREFIX } from '@lobechat/types';
+} from '@northcx/types';
+import { FILESYSTEM_SKILL_SELECTION_PREFIX } from '@northcx/types';
 
 import type {
   ActionTagCategory,

@@ -1,4 +1,4 @@
-import type { DataExportView } from '@lobechat/types';
+import type { DataExportView } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '@/database/type';

@@ -1,11 +1,11 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import {
   type SidebarAgentItem,
   type SidebarAgentLabel,
   type SidebarAgentListResponse,
   type SidebarGroup,
-} from '@lobechat/types';
-import { cleanObject } from '@lobechat/utils';
+} from '@northcx/types';
+import { cleanObject } from '@northcx/utils';
 import { and, asc, count, desc, eq, inArray, isNull, not, or, sql } from 'drizzle-orm';
 
 import { ChatGroupModel } from '../../models/chatGroup';
@@ -59,7 +59,7 @@ export type {
   SidebarAgentListResponse,
   SidebarGroup,
   SidebarItemType,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Home Repository - provides sidebar agent list data

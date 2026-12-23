@@ -1,9 +1,9 @@
 import {
   ImageGenerationApiName,
   ImageGenerationIdentifier,
-} from '@lobechat/builtin-tool-image-generation';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
-import { WebBrowsingApiName, WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+} from '@northcx/builtin-tool-image-generation';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { WebBrowsingApiName, WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { describe, expect, it } from 'vitest';
 
 import { shouldShowCustomToolRender } from './shouldShowCustomToolRender';

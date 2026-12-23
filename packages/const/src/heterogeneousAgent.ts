@@ -1,4 +1,4 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 
 /** Model instruction used when resuming an interrupted Claude Code or Codex session. */
 export const HETERO_CONTINUE_PROMPT =

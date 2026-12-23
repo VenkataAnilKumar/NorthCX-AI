@@ -1,5 +1,5 @@
-import { ChannelApiName } from '@lobechat/const';
-import type { BuiltinRestrictedManifestResolver } from '@lobechat/types';
+import { ChannelApiName } from '@northcx/const';
+import type { BuiltinRestrictedManifestResolver } from '@northcx/types';
 
 import { CredsManifest } from './manifest';
 import { buildCredsSystemPrompt } from './systemRole';

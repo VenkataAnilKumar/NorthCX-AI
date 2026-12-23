@@ -1,4 +1,4 @@
-import type { DingTalkApiClient } from '@lobechat/chat-adapter-dingtalk';
+import type { DingTalkApiClient } from '@northcx/chat-adapter-dingtalk';
 import debug from 'debug';
 
 import type { AttachmentFailure, AttachmentSendResult } from '../attachmentDelivery';

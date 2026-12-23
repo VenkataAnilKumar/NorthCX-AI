@@ -1,4 +1,4 @@
-import type { ScmChangeRequestLinks } from '@lobechat/types';
+import type { ScmChangeRequestLinks } from '@northcx/types';
 import { and, desc, eq, inArray, isNotNull, isNull, or, type SQL, sql } from 'drizzle-orm';
 
 import { ScmIdentityModel } from '@/database/models/scm';

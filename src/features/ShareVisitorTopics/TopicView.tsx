@@ -1,8 +1,8 @@
 'use client';
 
-import type { ConversationContext } from '@lobechat/types';
-import { formatTokenNumber, formatUsd } from '@lobechat/utils/format';
 import { Center, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import type { ConversationContext } from '@northcx/types';
+import { formatTokenNumber, formatUsd } from '@northcx/utils/format';
 import { CoinsIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

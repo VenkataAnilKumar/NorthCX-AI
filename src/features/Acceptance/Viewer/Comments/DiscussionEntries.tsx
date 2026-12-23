@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceCommentItem, AcceptanceCommentThread } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceCommentItem, AcceptanceCommentThread } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { GitCommitHorizontal, MessageSquare } from 'lucide-react';
 import { memo } from 'react';

@@ -1,8 +1,8 @@
 'use client';
 
-import type { DocumentLikeSummary } from '@lobechat/types';
 import { Flexbox, Skeleton, Text, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DocumentLikeSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ThumbsUp } from 'lucide-react';
 import { memo, useCallback, useRef } from 'react';

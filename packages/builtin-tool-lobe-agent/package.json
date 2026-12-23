@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-lobe-agent",
+  "name": "@northcx/builtin-tool-lobe-agent",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -15,14 +15,14 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@lobechat/builtin-tool-user-interaction": "workspace:*",
-    "@lobechat/const": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/shared-tool-ui": "workspace:*",
-    "@lobechat/utils": "workspace:*"
+    "@northcx/builtin-tool-user-interaction": "workspace:*",
+    "@northcx/const": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/shared-tool-ui": "workspace:*",
+    "@northcx/utils": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/editor": "^7.0.0",

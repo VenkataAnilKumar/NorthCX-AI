@@ -32,7 +32,7 @@ export const getModelPropertyWithFallback = async <T>(
 ): Promise<T> => {
   if (!models) {
     const { loadModels } =
-      (await import('@lobechat/business-model-bank/model-config')) as BusinessModelConfigModule;
+      (await import('@northcx/business-model-bank/model-config')) as BusinessModelConfigModule;
     models = await loadModels();
   }
 

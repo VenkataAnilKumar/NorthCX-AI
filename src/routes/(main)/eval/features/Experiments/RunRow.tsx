@@ -1,7 +1,7 @@
 'use client';
 
-import type { AgentEvalRunListItem } from '@lobechat/types';
 import { ActionIcon, createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { AgentEvalRunListItem } from '@northcx/types';
 import { ChevronRight } from 'lucide-react';
 import { memo } from 'react';
 

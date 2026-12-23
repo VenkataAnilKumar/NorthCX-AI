@@ -1,4 +1,4 @@
-import { BRANDING_NAME, COPYRIGHT_FULL } from '@lobechat/business-const';
+import { BRANDING_NAME, COPYRIGHT_FULL } from '@northcx/business-const';
 
 import { getEmailSupportText } from '@/libs/email/support';
 

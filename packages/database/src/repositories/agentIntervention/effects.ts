@@ -1,4 +1,4 @@
-import type { AgentInterventionResolutionAction, ChatToolPayload } from '@lobechat/types';
+import type { AgentInterventionResolutionAction, ChatToolPayload } from '@northcx/types';
 import { and, asc, eq, inArray, isNull, ne } from 'drizzle-orm';
 
 import {

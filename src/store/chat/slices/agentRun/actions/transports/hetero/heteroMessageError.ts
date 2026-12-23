@@ -1,16 +1,16 @@
-import type { HeterogeneousAgentSessionError } from '@lobechat/electron-client-ipc';
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
+import type { HeterogeneousAgentSessionError } from '@northcx/electron-client-ipc';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
 import {
   buildHeterogeneousAgentAuthRequiredError,
   isHeterogeneousAgentAuthRequired,
   isLocalHeterogeneousType,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import {
   isEchoedErrorText,
   normalizeHeterogeneousMessageError,
-} from '@lobechat/heterogeneous-agents/errors';
-import type { ChatMessageError } from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/errors';
+import type { ChatMessageError } from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 const maybeClassifyCliAuthRequiredError = (
   error: unknown,

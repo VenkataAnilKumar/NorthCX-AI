@@ -1,5 +1,5 @@
-import type { WidgetRuntime } from '@lobechat/types';
-import { WIDGET_MAX_TIMEOUT_MS } from '@lobechat/widget-spec';
+import type { WidgetRuntime } from '@northcx/types';
+import { WIDGET_MAX_TIMEOUT_MS } from '@northcx/widget-spec';
 
 /** Upper bound any provider accepts for one script execution. */
 export const WIDGET_SANDBOX_MAX_TIMEOUT_MS = WIDGET_MAX_TIMEOUT_MS;

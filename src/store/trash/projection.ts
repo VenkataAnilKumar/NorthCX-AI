@@ -3,7 +3,7 @@ import type {
   TrashItem,
   TrashProjectFilter,
   TrashVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { definePagedReplica, defineReplica } from '@/libs/replica';
 import type { TrashCountFilter, TrashViewFilter } from '@/services/trash';

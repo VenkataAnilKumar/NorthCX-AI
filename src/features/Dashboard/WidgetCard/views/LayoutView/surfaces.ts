@@ -1,5 +1,5 @@
 // lobe-design-ignore-file LOBE-RAW-COLOR: widget surfaces are fixed, theme-independent card colors under white text (like OS home-screen widgets); palette tokens cannot express them because the dark algorithm inverts palette steps (gray10 / geekblue9 turn light), which made "night" pale in dark mode.
-import type { WidgetLayoutSurface } from '@lobechat/types';
+import type { WidgetLayoutSurface } from '@northcx/types';
 import type { CSSProperties } from 'react';
 
 const gradient = (from: string, to: string): CSSProperties => ({

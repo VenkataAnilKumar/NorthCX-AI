@@ -4,16 +4,16 @@ import {
   CUSTOM_DOCUMENT_FILE_TYPE,
   CUSTOM_FOLDER_FILE_TYPE,
   HTML_DOCUMENT_FILE_TYPE,
-} from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { type DocumentItem } from '@lobechat/database/schemas';
-import { documents, files } from '@lobechat/database/schemas';
-import type { DocumentAccessScope, DocumentWriteSource, FileAccessScope } from '@lobechat/types';
+} from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
+import { type DocumentItem } from '@northcx/database/schemas';
+import { documents, files } from '@northcx/database/schemas';
+import type { DocumentAccessScope, DocumentWriteSource, FileAccessScope } from '@northcx/types';
 import {
   ordinaryDocumentAccessScope,
   ordinaryFileAccessScope,
   stripAgentShareDocumentProvenance,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, eq, sql } from 'drizzle-orm';

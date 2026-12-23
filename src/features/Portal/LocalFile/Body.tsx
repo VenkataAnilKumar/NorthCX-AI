@@ -1,7 +1,7 @@
-import { isDesktop } from '@lobechat/const';
 import type { MarkdownProps } from '@lobehub/ui';
 import { Center, Empty, Flexbox, Image, Markdown, Text, ToggleGroup } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { CodeIcon, ExternalLinkIcon, EyeIcon, RefreshCwIcon } from 'lucide-react';
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';

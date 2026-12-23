@@ -1,5 +1,5 @@
-import { AgentRuntimeError } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeError } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import debug from 'debug';
 
 import { AiProviderModel } from '@/database/models/aiProvider';

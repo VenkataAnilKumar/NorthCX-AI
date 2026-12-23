@@ -1,7 +1,7 @@
 'use client';
 
-import { formatCost, formatShortenNumber } from '@lobechat/utils';
 import { createStaticStyles, cssVar, Divider, Flexbox, Tag, Tooltip, useTheme } from '@lobehub/ui';
+import { formatCost, formatShortenNumber } from '@northcx/utils';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

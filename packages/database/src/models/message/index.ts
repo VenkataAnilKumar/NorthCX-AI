@@ -1,4 +1,4 @@
-import type { UpdateMessageRAGParams } from '@lobechat/types';
+import type { UpdateMessageRAGParams } from '@northcx/types';
 import { inArray } from 'drizzle-orm';
 
 import type { FtsSearchCandidateSource } from '../../repositories/ftsSearch';

@@ -1,7 +1,7 @@
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
-import { extractHtmlTitle } from '@lobechat/html-artifact';
-import { exportFile } from '@lobechat/utils/client';
 import { Block, Button, Drawer, Flexbox, Highlighter, HtmlPreview, Tabs } from '@lobehub/ui';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
+import { extractHtmlTitle } from '@northcx/html-artifact';
+import { exportFile } from '@northcx/utils/client';
 import * as stylex from '@stylexjs/stylex';
 import { Code2, Download, Eye } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';

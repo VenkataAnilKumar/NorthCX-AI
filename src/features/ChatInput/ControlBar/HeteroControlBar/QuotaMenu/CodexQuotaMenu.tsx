@@ -1,13 +1,13 @@
 'use client';
 
+import { Accordion, Button, confirmModal, Flexbox, Icon, Text, toast } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   CodexQuotaSnapshot,
   CodexQuotaWindow,
   CodexRateLimitResetCredit,
-} from '@lobechat/electron-client-ipc';
-import { uuid } from '@lobechat/utils';
-import { Accordion, Button, confirmModal, Flexbox, Icon, Text, toast } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/electron-client-ipc';
+import { uuid } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { RotateCcwIcon, WalletIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';

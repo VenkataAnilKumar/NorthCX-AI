@@ -3,7 +3,7 @@ import type {
   SignalDecisionOutcome,
   SignalDecisionVerdict,
   SignalMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { SignalModel } from '@/database/models/signal';

@@ -1,8 +1,8 @@
 'use client';
 
-import { type WindowsShellMode } from '@lobechat/electron-client-ipc';
 import { Select, Text } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { type WindowsShellMode } from '@northcx/electron-client-ipc';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

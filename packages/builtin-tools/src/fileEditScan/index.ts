@@ -1,11 +1,11 @@
-import { CloudSandboxApiName, CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import { CloudSandboxApiName, CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   isSkillsIdentifier,
   LegacySkillsIdentifier,
   SkillsApiName,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
+} from '@northcx/builtin-tool-skills';
 
 import type {
   EditedFileCategory,
@@ -35,14 +35,14 @@ export type {
 
 /**
  * Built-in cloud sandbox tool.
- * Source: `@lobechat/builtin-tool-cloud-sandbox` `CloudSandboxIdentifier` +
- * `CloudSandboxApiName`. States: `@lobechat/tool-runtime` `WriteFileState`
+ * Source: `@northcx/builtin-tool-cloud-sandbox` `CloudSandboxIdentifier` +
+ * `CloudSandboxApiName`. States: `@northcx/tool-runtime` `WriteFileState`
  * (`{ path, success }`), `EditFileState` (`{ path, diffText?, linesAdded?,
  * linesDeleted? }`), `MoveFilesState` (`{ results: [{ source?, destination?,
  * success }] }`).
  *
- * The local-system tool (`@lobechat/builtin-tool-local-system`) exposes the
- * SAME three file apiNames backed by the same `@lobechat/tool-runtime` states
+ * The local-system tool (`@northcx/builtin-tool-local-system`) exposes the
+ * SAME three file apiNames backed by the same `@northcx/tool-runtime` states
  * (its runtime is `LocalSystemExecutionRuntime`), so both identifiers share
  * one structured extraction — see `STRUCTURED_FILE_APIS` in
  * `extractRecordOps`. The only difference is downstream: local-system files
@@ -66,7 +66,7 @@ const LOCAL_SYSTEM_FILE_APIS = new Map<string, StructuredFileApiKind>([
 
 /**
  * Codex heterogeneous agent.
- * Source: `@lobechat/heterogeneous-agents` `adapters/codex/` — `toToolPayload`
+ * Source: `@northcx/heterogeneous-agents` `adapters/codex/` — `toToolPayload`
  * stamps every Codex tool call with `identifier = 'codex'` (`CODEX_IDENTIFIER`)
  * and `synthesizeFileChangePluginState` produces apiName `file_change`, state
  * shape `{ changes: [{ path, kind, diffText?, linesAdded, linesDeleted }] }`
@@ -80,7 +80,7 @@ const CODEX_FILE_CHANGE_API = 'file_change';
 
 /**
  * Claude Code heterogeneous agent.
- * Source: `@lobechat/heterogeneous-agents` `adapters/claudeCode/adapter.ts` — the
+ * Source: `@northcx/heterogeneous-agents` `adapters/claudeCode/adapter.ts` — the
  * `tool_use` mapping stamps `identifier = 'claude-code'`
  * (`CLAUDE_CODE_IDENTIFIER`), `apiName = block.name`, and
  * `arguments = JSON.stringify(input)`. The file-editing tools all carry a single
@@ -96,18 +96,18 @@ const CLAUDE_CODE_EDIT_APIS = new Set(['Edit', 'Write', 'MultiEdit']);
  * entity-document write markers (see `extractShellCommandOps`). Each carries the
  * command in its `arguments` JSON as `{ command: string }`.
  *
- * - lobe-local-system runCommand. Source: `@lobechat/builtin-tool-local-system`
+ * - lobe-local-system runCommand. Source: `@northcx/builtin-tool-local-system`
  *   `LocalSystemIdentifier` + `LocalSystemApiName.runCommand`; state
- *   `@lobechat/tool-runtime` `RunCommandState` (`{ exitCode?, success, … }`).
- * - claude-code Bash. Source: `@lobechat/heterogeneous-agents`
+ *   `@northcx/tool-runtime` `RunCommandState` (`{ exitCode?, success, … }`).
+ * - claude-code Bash. Source: `@northcx/heterogeneous-agents`
  *   `adapters/claudeCode/transcript/index.ts` `CLAUDE_CODE_IDENTIFIER` + tool name `Bash`;
  *   failures surface via the tool-result `error` (is_error), not a state field.
- * - codex command_execution. Source: `@lobechat/heterogeneous-agents`
+ * - codex command_execution. Source: `@northcx/heterogeneous-agents`
  *   `adapters/codex/` `CODEX_IDENTIFIER` + `CODEX_COMMAND_API`; state pluginState
  *   carries `{ exitCode?, success, … }`.
  *
  * - builtin-skills runCommand / execScript, DEVICE rows only. Source:
- *   `@lobechat/builtin-tool-skills` — both APIs carry the shell text in
+ *   `@northcx/builtin-tool-skills` — both APIs carry the shell text in
  *   `arguments.command` (execScript's script body shares the field name), and
  *   the server runtime stamps `state.executionEnv: 'device' | 'sandbox'` on
  *   every persisted result. Only `executionEnv === 'device'` rows are scanned:

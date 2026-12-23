@@ -1,12 +1,12 @@
+import { Flexbox, Icon, SliderWithInput, Spin, Switch, TextArea } from '@lobehub/ui';
+import { useForm } from '@lobehub/ui/form';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   DEFAULT_AGENT_CONFIG,
   resolveSubAgentChatConfig,
   resolveSubAgentModel,
-} from '@lobechat/const';
-import { resolveEffectiveReasoningChatConfig } from '@lobechat/model-runtime/utils/modelExtendParams';
-import { Flexbox, Icon, SliderWithInput, Spin, Switch, TextArea } from '@lobehub/ui';
-import { useForm } from '@lobehub/ui/form';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/const';
+import { resolveEffectiveReasoningChatConfig } from '@northcx/model-runtime/utils/modelExtendParams';
 import * as stylex from '@stylexjs/stylex';
 import { debounce } from 'es-toolkit/compat';
 import isEqual from 'fast-deep-equal';

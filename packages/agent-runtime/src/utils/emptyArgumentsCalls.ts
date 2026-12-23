@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 
 import type { AgentState } from '../types';
 import { selectEffectiveToolManifestMap } from './operationToolSet';

@@ -3,7 +3,7 @@ import {
   agentShareWorkAccessScope,
   type CollectionWorkItem,
   type GoalReportMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,4 +1,4 @@
-import { AgentBuilderIdentifier } from '@lobechat/builtin-tool-agent-builder';
+import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
 import { describe, expect, it } from 'vitest';
 
 import { getAgentRuntimeConfig } from '../../index';

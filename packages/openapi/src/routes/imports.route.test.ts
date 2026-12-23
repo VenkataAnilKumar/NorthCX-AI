@@ -81,7 +81,7 @@ vi.mock('@/server/services/file', async (importOriginal) => ({
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { agents, apiKeys, files, users, workspaceMembers, workspaces } =
   await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { errorInitFromException, renderApiError } = await import('../common/errors');
 const { userAuthMiddleware } = await import('../middleware/auth');

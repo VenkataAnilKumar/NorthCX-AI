@@ -1,4 +1,4 @@
-import type { WechatRawMessage } from '@lobechat/chat-adapter-wechat';
+import type { WechatRawMessage } from '@northcx/chat-adapter-wechat';
 import debug from 'debug';
 
 import { getMessengerWechatConfig } from '@/config/messenger';

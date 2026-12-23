@@ -2,7 +2,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 
-import type { FileDocument } from '@lobechat/file-loaders';
+import type { FileDocument } from '@northcx/file-loaders';
 import debug from 'debug';
 
 import { FILE_PARSE_SIZE_LIMIT_ERROR_MESSAGE, MAX_FILE_PARSE_SIZE } from '@/const/file';

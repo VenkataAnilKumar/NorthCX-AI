@@ -1,4 +1,4 @@
-import { StructuredOutputError } from '@lobechat/model-runtime';
+import { StructuredOutputError } from '@northcx/model-runtime';
 import OpenAI from 'openai';
 import { describe, expect, it } from 'vitest';
 

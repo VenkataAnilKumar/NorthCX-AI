@@ -2,8 +2,8 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import { readFileForExport } from '@lobechat/device-control/file-preview';
-import { initWorkspace } from '@lobechat/device-control/workspace';
+import { readFileForExport } from '@northcx/device-control/file-preview';
+import { initWorkspace } from '@northcx/device-control/workspace';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

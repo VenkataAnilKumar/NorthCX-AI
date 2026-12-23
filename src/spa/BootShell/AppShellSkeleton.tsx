@@ -1,12 +1,12 @@
 'use client';
 
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import {
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- StyleX cannot target the shell from a body :has() condition without a universal selector
   createStaticStyles,
   Flexbox,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';

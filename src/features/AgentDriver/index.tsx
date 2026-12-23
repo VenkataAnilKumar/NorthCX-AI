@@ -1,10 +1,10 @@
 'use client';
 
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_MODEL } from '@lobechat/const';
-import { CUSTOM_EXTERNAL_AGENT_TYPE, isExternalAgentType } from '@lobechat/heterogeneous-agents';
-import { resolveExternalAgentId } from '@lobechat/types';
 import { confirmModal, cssVar, Flexbox, Text, toast } from '@lobehub/ui';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { DEFAULT_MODEL } from '@northcx/const';
+import { CUSTOM_EXTERNAL_AGENT_TYPE, isExternalAgentType } from '@northcx/heterogeneous-agents';
+import { resolveExternalAgentId } from '@northcx/types';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

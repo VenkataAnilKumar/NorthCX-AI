@@ -1,4 +1,4 @@
-import type { OperationToolSet } from '@lobechat/context-engine';
+import type { OperationToolSet } from '@northcx/context-engine';
 
 import type { AgentState } from '../types';
 

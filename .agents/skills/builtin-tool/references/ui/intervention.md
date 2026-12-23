@@ -42,8 +42,8 @@ interface BuiltinInterventionProps<Arguments = any> {
 `packages/builtin-tool-local-system/src/client/Intervention/RunCommand/index.tsx`:
 
 ```tsx
-import type { RunCommandParams } from '@lobechat/electron-client-ipc';
-import type { BuiltinInterventionProps } from '@lobechat/types';
+import type { RunCommandParams } from '@northcx/electron-client-ipc';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { Flexbox, Highlighter, Text } from '@lobehub/ui';
 import { memo } from 'react';
 

@@ -1,9 +1,9 @@
-import type { LinqWebhookDedupeStore } from '@lobechat/agent-address-linq';
+import type { LinqWebhookDedupeStore } from '@northcx/agent-address-linq';
 import {
   createInMemoryLinqWebhookDedupeStore,
   LinqWebhookDeduplicator,
   verifyLinqWebhookRequest,
-} from '@lobechat/agent-address-linq';
+} from '@northcx/agent-address-linq';
 import debug from 'debug';
 
 import { getMessengerLinqConfig } from '@/config/messenger';

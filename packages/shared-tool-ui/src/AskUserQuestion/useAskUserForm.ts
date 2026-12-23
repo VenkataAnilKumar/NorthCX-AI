@@ -1,4 +1,4 @@
-import type { BuiltinInterventionProps } from '@lobechat/types';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { AskUserPrimaryAction } from './draft';

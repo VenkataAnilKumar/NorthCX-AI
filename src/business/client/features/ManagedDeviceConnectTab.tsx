@@ -1,6 +1,6 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 import { memo } from 'react';
 
 export interface ManagedDeviceConnectTabProps {

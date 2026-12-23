@@ -1,4 +1,4 @@
-import type { TaskIntentAnalysis } from '@lobechat/types';
+import type { TaskIntentAnalysis } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

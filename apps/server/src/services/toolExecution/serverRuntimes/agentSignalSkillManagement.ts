@@ -2,8 +2,8 @@ import {
   AGENT_SIGNAL_SKILL_CURATOR_IDENTIFIER,
   AGENT_SIGNAL_SKILL_MANAGEMENT_IDENTIFIER,
   AGENT_SIGNAL_SKILL_MANAGEMENT_TOOL_API_NAMES,
-} from '@lobechat/builtin-tool-agent-signal';
-import { AgentSignalToolExecutionRuntime } from '@lobechat/builtin-tool-agent-signal/executionRuntime';
+} from '@northcx/builtin-tool-agent-signal';
+import { AgentSignalToolExecutionRuntime } from '@northcx/builtin-tool-agent-signal/executionRuntime';
 
 import { createResourceRuntimePrimitives } from '@/server/services/agentSignal/services/selfIteration/tools/runtimePrimitives';
 import { SkillManagementService } from '@/server/services/skillManagement';

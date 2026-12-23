@@ -1,4 +1,4 @@
-import type { LinearConnectionCredentials } from '@lobechat/types';
+import type { LinearConnectionCredentials } from '@northcx/types';
 import debug from 'debug';
 
 import { appEnv } from '@/envs/app';

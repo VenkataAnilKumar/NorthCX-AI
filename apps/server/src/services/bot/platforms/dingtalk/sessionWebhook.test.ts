@@ -1,4 +1,4 @@
-import { signCallback } from '@lobechat/chat-adapter-dingtalk';
+import { signCallback } from '@northcx/chat-adapter-dingtalk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const botReply = vi.hoisted(() => ({ rememberDingTalkSessionWebhook: vi.fn() }));

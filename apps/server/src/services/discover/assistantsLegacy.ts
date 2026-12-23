@@ -1,4 +1,5 @@
-import { DEFAULT_DISCOVER_ASSISTANT_ITEM } from '@lobechat/const';
+import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+import { DEFAULT_DISCOVER_ASSISTANT_ITEM } from '@northcx/const';
 import {
   type AssistantListResponse,
   type AssistantMarketSource,
@@ -6,9 +7,8 @@ import {
   type DiscoverAssistantDetail,
   type DiscoverAssistantItem,
   type IdentifiersResponse,
-} from '@lobechat/types';
-import { AssistantSorts } from '@lobechat/types';
-import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+} from '@northcx/types';
+import { AssistantSorts } from '@northcx/types';
 import dayjs from 'dayjs';
 import { cloneDeep, countBy, merge } from 'es-toolkit/compat';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import type { AgentEvalExperimentDetail } from '@lobechat/types';
 import { ActionIcon, Block, createStaticStyles, Empty, Flexbox } from '@lobehub/ui';
+import type { AgentEvalExperimentDetail } from '@northcx/types';
 import { ChevronRight, Database } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

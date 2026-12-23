@@ -19,9 +19,16 @@ vi.mock('@/database/core/db-adaptor', () => ({
 }));
 
 const { getTestDB } = await import('@/database/core/getTestDB');
-const { apiKeys, deviceExecGrants, devices, users, workspaceAuditLogs, workspaceMembers, workspaces } =
-  await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const {
+  apiKeys,
+  deviceExecGrants,
+  devices,
+  users,
+  workspaceAuditLogs,
+  workspaceMembers,
+  workspaces,
+} = await import('@/database/schemas');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { eq } = await import('drizzle-orm');
 const { deviceGateway } = await import('@/server/services/deviceGateway');

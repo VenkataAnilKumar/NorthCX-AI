@@ -1,6 +1,6 @@
-import { ToolNameResolver } from '@lobechat/context-engine';
-import type { AgentGraph, AgentGraphEdge, AgentGraphNode } from '@lobechat/types';
-import { AGENT_GRAPH_ROOT_NODE_ID } from '@lobechat/types/agent/graph';
+import { ToolNameResolver } from '@northcx/context-engine';
+import type { AgentGraph, AgentGraphEdge, AgentGraphNode } from '@northcx/types';
+import { AGENT_GRAPH_ROOT_NODE_ID } from '@northcx/types/agent/graph';
 import Ajv from 'ajv';
 
 import type {

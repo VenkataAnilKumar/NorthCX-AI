@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { isDesktop } from '@lobechat/const';
-import type { ConversationContext, UIChatMessage } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { isDesktop } from '@northcx/const';
+import type { ConversationContext, UIChatMessage } from '@northcx/types';
 import debug from 'debug';
 import { t } from 'i18next';
 

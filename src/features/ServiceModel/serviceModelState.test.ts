@@ -1,4 +1,4 @@
-import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@lobechat/const';
+import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import {

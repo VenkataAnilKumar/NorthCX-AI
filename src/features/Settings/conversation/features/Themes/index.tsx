@@ -1,8 +1,8 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Flexbox, highlighterThemes, mermaidThemes, Select, Tabs } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
+import { BRANDING_NAME } from '@northcx/business-const';
 import isEqual from 'fast-deep-equal';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

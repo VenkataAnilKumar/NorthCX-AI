@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { SkillResourceMeta } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { SkillResourceMeta } from '@northcx/types';
 
 import { FileService } from '../file';
 import { SkillResourceService } from '../skill/resource';

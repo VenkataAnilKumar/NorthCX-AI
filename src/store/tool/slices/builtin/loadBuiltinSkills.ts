@@ -1,11 +1,11 @@
-import type { BuiltinSkill } from '@lobechat/types';
+import type { BuiltinSkill } from '@northcx/types';
 
 import { filterBuiltinSkills } from '@/helpers/skillFilters';
 
 let loading: Promise<BuiltinSkill[]> | undefined;
 
 export const loadBuiltinSkills = async () => {
-  loading ??= import('@lobechat/builtin-skills').then((m) => filterBuiltinSkills(m.builtinSkills));
+  loading ??= import('@northcx/builtin-skills').then((m) => filterBuiltinSkills(m.builtinSkills));
   try {
     return await loading;
   } catch (error) {

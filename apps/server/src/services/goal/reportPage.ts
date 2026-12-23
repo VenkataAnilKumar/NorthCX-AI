@@ -1,4 +1,4 @@
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 
 import { DocumentModel } from '@/database/models/document';
 import { ResourcePermissionModel } from '@/database/models/resourcePermission';

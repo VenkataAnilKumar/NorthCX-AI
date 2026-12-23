@@ -1,4 +1,4 @@
-import { promptAssistantName } from '@lobechat/const';
+import { promptAssistantName } from '@northcx/const';
 
 /**
  * Inbox Agent System Role Template

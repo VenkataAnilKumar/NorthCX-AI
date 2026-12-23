@@ -1,6 +1,6 @@
 import '@/styles/stylex.css';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import type { PropsWithChildren } from 'react';
 import type { LoaderFunctionArgs, MetaFunction } from 'react-router';
 import {

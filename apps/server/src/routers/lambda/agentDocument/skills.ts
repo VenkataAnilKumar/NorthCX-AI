@@ -1,4 +1,4 @@
-import { AGENT_DOCUMENT_CATEGORY } from '@lobechat/const';
+import { AGENT_DOCUMENT_CATEGORY } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import matter from 'gray-matter';
 import { z } from 'zod';

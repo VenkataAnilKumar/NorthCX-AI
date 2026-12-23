@@ -1,4 +1,4 @@
-import { type WorkspaceConnectorMemberManage } from '@lobechat/types';
+import { type WorkspaceConnectorMemberManage } from '@northcx/types';
 
 /**
  * Where the connector member policy renders. `column` is the bordered strip

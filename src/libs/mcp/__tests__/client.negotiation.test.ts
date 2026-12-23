@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { McpInputRequiredError } from '@lobechat/mcp-elicitation';
+import { McpInputRequiredError } from '@northcx/mcp-elicitation';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MCPClient } from '../client';

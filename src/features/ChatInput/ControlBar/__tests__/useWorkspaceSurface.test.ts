@@ -1,8 +1,8 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobechatConstModule from '@lobechat/const';
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
+import type * as LobechatConstModule from '@northcx/const';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,7 +18,7 @@ const effective = vi.hoisted(() => ({
   workspaceScoped: false,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConstModule>()),
   isDesktop: true,
 }));

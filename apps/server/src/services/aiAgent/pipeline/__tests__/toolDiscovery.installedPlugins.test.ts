@@ -1,7 +1,7 @@
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { onDemandBuiltinToolIds } from '@lobechat/builtin-tools';
-import { isToolEnabledByFeatureFlags } from '@lobechat/builtin-tools/featureGates';
-import { type LobeToolManifest, ToolResolver } from '@lobechat/context-engine';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { onDemandBuiltinToolIds } from '@northcx/builtin-tools';
+import { isToolEnabledByFeatureFlags } from '@northcx/builtin-tools/featureGates';
+import { type LobeToolManifest, ToolResolver } from '@northcx/context-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildToolDiscoveryConfig } from '@/server/modules/AgentRuntime/executorHelpers';

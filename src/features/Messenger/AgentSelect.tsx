@@ -1,7 +1,7 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, Select, type SelectProps, Text } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 

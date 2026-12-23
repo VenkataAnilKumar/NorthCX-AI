@@ -1,4 +1,4 @@
-import type { RequiredEvidenceSpec, VerifyEvidenceType } from '@lobechat/types';
+import type { RequiredEvidenceSpec, VerifyEvidenceType } from '@northcx/types';
 
 import { isExecutionEvidence } from './terminalEvidence';
 

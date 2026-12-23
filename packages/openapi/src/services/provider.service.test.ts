@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type * as BusinessConst from '@lobechat/business-const';
-import { OFFICIAL_PROVIDER_DISABLE_ERROR } from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
+import { OFFICIAL_PROVIDER_DISABLE_ERROR } from '@northcx/business-const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/type';
@@ -11,7 +11,7 @@ vi.mock('@/const/rbac', () => ({
   ALL_SCOPE: 'all',
 }));
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   buildWorkspacePayload: vi.fn(),
   buildWorkspaceWhere: vi.fn(),
 }));
@@ -41,8 +41,8 @@ vi.mock('@/utils/rbac', () => ({
   getScopePermissions: vi.fn(() => []),
 }));
 
-vi.mock('@lobechat/business-const', async () => {
-  const actual = await vi.importActual<typeof BusinessConst>('@lobechat/business-const');
+vi.mock('@northcx/business-const', async () => {
+  const actual = await vi.importActual<typeof BusinessConst>('@northcx/business-const');
 
   return {
     ...actual,

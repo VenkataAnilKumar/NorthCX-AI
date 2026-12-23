@@ -3,7 +3,7 @@ import type {
   ContactRequestSource,
   ContactRequestStatus,
   ContactType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   check,

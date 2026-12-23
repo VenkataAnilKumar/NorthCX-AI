@@ -1,4 +1,4 @@
-import type { SandboxStorageClaim } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 
 import { MarketService } from '@/server/services/market';
 

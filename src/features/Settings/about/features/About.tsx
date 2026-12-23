@@ -1,9 +1,9 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { isDesktop } from '@lobechat/const';
 import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { isDesktop } from '@northcx/const';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

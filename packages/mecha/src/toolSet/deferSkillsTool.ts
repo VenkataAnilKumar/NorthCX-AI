@@ -1,20 +1,20 @@
 import {
   extractActivatedSkillsFromMessages,
   hasHistoricalToolInvocation,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   getSystemPrompt as getActivatorSystemPrompt,
   LobeActivatorIdentifier,
   systemPrompt as activatorSystemPrompt,
-} from '@lobechat/builtin-tool-activator';
+} from '@northcx/builtin-tool-activator';
 import {
   LegacySkillsIdentifier,
   resolveSkillsShellManifest,
   SKILL_BOUND_API_NAMES,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
-import { type LobeToolManifest, ToolNameResolver } from '@lobechat/context-engine';
-import { type LobeAgentChatConfig, resolveToolMode, type UIChatMessage } from '@lobechat/types';
+} from '@northcx/builtin-tool-skills';
+import { type LobeToolManifest, ToolNameResolver } from '@northcx/context-engine';
+import { type LobeAgentChatConfig, resolveToolMode, type UIChatMessage } from '@northcx/types';
 
 const toolNameResolver = new ToolNameResolver();
 

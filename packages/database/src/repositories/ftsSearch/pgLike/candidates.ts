@@ -1,4 +1,4 @@
-import { LIBRARY_HIDDEN_FILE_SOURCES } from '@lobechat/types';
+import { LIBRARY_HIDDEN_FILE_SOURCES } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import {
   and,

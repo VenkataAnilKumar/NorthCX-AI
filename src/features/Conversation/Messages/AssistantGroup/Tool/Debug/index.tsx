@@ -1,5 +1,5 @@
-import { type ToolIntervention } from '@lobechat/types';
 import { Block, Highlighter, Icon, Tabs, type TabsProps } from '@lobehub/ui';
+import { type ToolIntervention } from '@northcx/types';
 import {
   BracesIcon,
   CircleAlertIcon,

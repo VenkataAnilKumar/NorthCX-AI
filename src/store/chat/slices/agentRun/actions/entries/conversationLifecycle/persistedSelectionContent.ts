@@ -1,5 +1,5 @@
-import { formatSelectedSkillsContext, formatSelectedToolsContext } from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+import { formatSelectedSkillsContext, formatSelectedToolsContext } from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 
 import { parseSelectedSkillsFromEditorData, parseSelectedToolsFromEditorData } from '../commandBus';
 

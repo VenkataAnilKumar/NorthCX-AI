@@ -1,4 +1,4 @@
-import type { AgentRuntimeHost } from '@lobechat/agent-runtime';
+import type { AgentRuntimeHost } from '@northcx/agent-runtime';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatStore } from '@/store/chat/store';

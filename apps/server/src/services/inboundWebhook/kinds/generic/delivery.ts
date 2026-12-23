@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-import { GENERIC_WEBHOOK_THREAD_KEY_MAX } from '@lobechat/types';
+import { GENERIC_WEBHOOK_THREAD_KEY_MAX } from '@northcx/types';
 
 import type { DeliveryResult, InboundDeliveryRequest } from '../types';
 

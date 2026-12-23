@@ -3,7 +3,7 @@ import type {
   CreateMessageParams,
   UIChatMessage,
   WorkRegistrationIntent,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { AgentRuntimeHost, ToolRunExecution } from '../transport';

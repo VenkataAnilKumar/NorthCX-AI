@@ -1,5 +1,5 @@
-import { isFullFrameRect } from '@lobechat/const/verify';
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
+import { isFullFrameRect } from '@northcx/const/verify';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 
 // Regions are normalized 0-1; percentages read better to a model than raw floats.
 const pct = (value: number) => `${Math.round(value * 100)}%`;

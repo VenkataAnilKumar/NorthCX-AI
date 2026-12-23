@@ -1,4 +1,4 @@
-import type { AcceptanceReviewAnnotation, VerifyEvidenceChapter } from '@lobechat/types';
+import type { AcceptanceReviewAnnotation, VerifyEvidenceChapter } from '@northcx/types';
 
 import type { PendingAttachment } from '../Evidence/attachments';
 

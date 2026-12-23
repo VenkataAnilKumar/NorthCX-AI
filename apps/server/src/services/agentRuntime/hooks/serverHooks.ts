@@ -1,4 +1,4 @@
-import { getAgentHookConfig } from '@lobechat/env/agentHook';
+import { getAgentHookConfig } from '@northcx/env/agentHook';
 
 import type { AgentHook, SerializedHook } from './types';
 

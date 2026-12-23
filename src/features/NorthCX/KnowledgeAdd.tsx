@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXKnowledgeSource } from '@lobechat/types';
 import { Button, Flexbox, Input, Segmented, Select, Switch, toast } from '@lobehub/ui';
+import type { NorthCXKnowledgeSource } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { UploadIcon } from 'lucide-react';
 import { type FormEvent, memo, useRef, useState } from 'react';

@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { ClaudeCodeLocalAccount } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { ClaudeCodeLocalAccount } from '@northcx/electron-client-ipc';
 import isEqual from 'fast-deep-equal';
 import { type SWRResponse } from 'swr';
 import { type StateCreator } from 'zustand';

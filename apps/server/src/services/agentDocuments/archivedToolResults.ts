@@ -1,4 +1,4 @@
-import { DOCUMENT_FOLDER_TYPE } from '@lobechat/database/schemas';
+import { DOCUMENT_FOLDER_TYPE } from '@northcx/database/schemas';
 
 import type { AgentDocument } from '@/database/models/agentDocuments';
 

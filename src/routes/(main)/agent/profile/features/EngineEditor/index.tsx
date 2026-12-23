@@ -1,14 +1,14 @@
 'use client';
 
+import { Alert, Button, Flexbox, Switch, Text } from '@lobehub/ui';
+import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import {
   CLAUDE_CODE_ENTRYPOINT,
   CLAUDE_CODE_ENTRYPOINT_ENV,
   HETEROGENEOUS_TYPE_LABELS,
   resolveClaudeCodeEntrypoint,
   usesHeterogeneousAgentSystemRole,
-} from '@lobechat/heterogeneous-agents';
-import { Alert, Button, Flexbox, Switch, Text } from '@lobehub/ui';
-import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+} from '@northcx/heterogeneous-agents';
 import isEqual from 'fast-deep-equal';
 import { ChevronDown } from 'lucide-react';
 import React, { memo, useState } from 'react';

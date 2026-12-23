@@ -1,6 +1,6 @@
-import { DEFAULT_USER_MEMORY_EMBEDDING_DIMENSIONS } from '@lobechat/const';
-import type { ModelRuntime } from '@lobechat/model-runtime';
-import { RequestTrigger, type SpendOrigin } from '@lobechat/types';
+import { DEFAULT_USER_MEMORY_EMBEDDING_DIMENSIONS } from '@northcx/const';
+import type { ModelRuntime } from '@northcx/model-runtime';
+import { RequestTrigger, type SpendOrigin } from '@northcx/types';
 
 import { parseMemoryExtractionConfig } from '@/server/globalConfig/parseMemoryExtractionConfig';
 import { encodeAsync } from '@/utils/tokenizer';

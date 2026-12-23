@@ -1,5 +1,5 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
-import type { GoalTickResult } from '@lobechat/types';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
+import type { GoalTickResult } from '@northcx/types';
 
 import {
   decideNextMove,

@@ -1,6 +1,6 @@
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
 import { BarList } from '@lobehub/charts';
 import { ActionIcon, cssVar, Icon } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
 import { MaximizeIcon, MessageSquareIcon } from 'lucide-react';
 import qs from 'query-string';
 import { memo, useState } from 'react';

@@ -1,4 +1,4 @@
-import type { DeviceClient } from '@lobechat/types';
+import type { DeviceClient } from '@northcx/types';
 import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';

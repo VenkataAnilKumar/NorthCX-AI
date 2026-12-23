@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { AgentRunInitRequest, RequestTrigger } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { AgentRunInitRequest, RequestTrigger } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { AgentModel } from '@/database/models/agent';
@@ -23,7 +23,7 @@ import { traceSendStage } from './sendTracing';
 import { discoverTools, type ToolDiscoveryResult } from './toolDiscovery';
 
 /**
- * The turn's raw ask. Declared in `@lobechat/types` because it is also the shape
+ * The turn's raw ask. Declared in `@northcx/types` because it is also the shape
  * of `AgentState.request`: a run whose init is deferred carries it there until
  * the step-0 worker consumes it.
  */

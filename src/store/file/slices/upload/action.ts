@@ -1,5 +1,5 @@
-import { LOBE_CHAT_CLOUD } from '@lobechat/business-const';
 import { toast } from '@lobehub/ui';
+import { LOBE_CHAT_CLOUD } from '@northcx/business-const';
 import { t } from 'i18next';
 
 import { handleFileUploadError } from '@/business/client/handleFileUploadError';

@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceAccessDecision, AcceptanceCommentItem } from '@lobechat/types';
 import { Button, Flexbox, Tag, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceAccessDecision, AcceptanceCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { UsersRound } from 'lucide-react';
 import { useState } from 'react';

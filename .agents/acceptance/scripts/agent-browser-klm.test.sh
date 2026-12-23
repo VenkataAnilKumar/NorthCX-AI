@@ -4,7 +4,7 @@
 #
 # Scope: the wrapper's job is to forward the command and append correct operator
 # counts. Turning counts into seconds belongs to the platform
-# (`@lobechat/utils/verify/interactionCost`, exercised by its own unit test) and
+# (`@northcx/utils/verify/interactionCost`, exercised by its own unit test) and
 # is deliberately not re-asserted here.
 
 set -euo pipefail

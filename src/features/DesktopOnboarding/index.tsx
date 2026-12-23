@@ -1,7 +1,7 @@
 'use client';
 
-import { APP_WINDOW_MIN_SIZE } from '@lobechat/desktop-bridge';
 import { Flexbox, Skeleton } from '@lobehub/ui';
+import { APP_WINDOW_MIN_SIZE } from '@northcx/desktop-bridge';
 import { memo, Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 

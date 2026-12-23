@@ -1,8 +1,8 @@
 'use client';
 
-import { evalCaseVersionOf } from '@lobechat/types';
 import { Block, Button, confirmModal, Empty, Flexbox, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { evalCaseVersionOf } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Plus } from 'lucide-react';
 import { memo, useMemo } from 'react';

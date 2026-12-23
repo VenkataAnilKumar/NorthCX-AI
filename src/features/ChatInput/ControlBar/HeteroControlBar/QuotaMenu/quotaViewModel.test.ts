@@ -1,4 +1,4 @@
-import type { ClaudeCodeQuotaSnapshot } from '@lobechat/electron-client-ipc';
+import type { ClaudeCodeQuotaSnapshot } from '@northcx/electron-client-ipc';
 import { describe, expect, it } from 'vitest';
 
 import type { QuotaReadingRow } from './quotaViewModel';

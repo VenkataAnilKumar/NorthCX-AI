@@ -1,4 +1,4 @@
-import type { ClaudeCodeQuotaSnapshot } from '@lobechat/electron-client-ipc';
+import type { ClaudeCodeQuotaSnapshot } from '@northcx/electron-client-ipc';
 
 import { lambdaClient } from '@/libs/trpc/client';
 import { heterogeneousAgentService } from '@/services/electron/heterogeneousAgent';

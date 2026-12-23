@@ -1,4 +1,4 @@
-import type { GoalReleaseGateUnit } from '@lobechat/types';
+import type { GoalReleaseGateUnit } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { latestRound, unitArtifacts } from './dossier';

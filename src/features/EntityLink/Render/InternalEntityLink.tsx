@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
 import { ActionIcon, createStaticStyles, Icon } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
 import {
   BadgeCheckIcon,
   BotIcon,

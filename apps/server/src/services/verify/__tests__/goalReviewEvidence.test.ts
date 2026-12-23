@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { REVIEW_PREDICT_PROMPT_VERSION } from '@lobechat/prompts';
+import { REVIEW_PREDICT_PROMPT_VERSION } from '@northcx/prompts';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

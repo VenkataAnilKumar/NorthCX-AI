@@ -1,6 +1,6 @@
-import type { Span } from '@lobechat/observability-otel/api';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { tracer as agentRuntimeTracer } from '@lobechat/observability-otel/modules/agent-runtime';
+import type { Span } from '@northcx/observability-otel/api';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { tracer as agentRuntimeTracer } from '@northcx/observability-otel/modules/agent-runtime';
 
 export type StageTracer = <T>(stage: string, fn: (span: Span) => Promise<T>) => Promise<T>;
 

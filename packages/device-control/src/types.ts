@@ -1,6 +1,6 @@
 /**
  * Types for the device-control RPC surface. These mirror the shapes in
- * `@lobechat/electron-client-ipc` (desktop) and `@lobechat/types` (server), but
+ * `@northcx/electron-client-ipc` (desktop) and `@northcx/types` (server), but
  * are re-declared here so this package stays a leaf with no UI / server
  * dependency. They are structurally compatible with their counterparts, so the
  * desktop wiring can pass its own IPC-typed implementations directly.
@@ -13,7 +13,7 @@ import type {
   DeviceCliUpdateState,
   InstallAgentCredentialResult,
   RemoveAgentCredentialResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 // ─── Workspace scan ───
 
@@ -376,7 +376,7 @@ export interface WorkspaceScanDeps {
 /**
  * Platform-specific handlers the device-control dispatcher delegates to. Git and
  * workspace-scan methods are implemented inside this package (over
- * `@lobechat/local-file-shell`); the handlers below differ per host:
+ * `@northcx/local-file-shell`); the handlers below differ per host:
  *
  * - Desktop injects implementations backed by its `localFileProtocolManager`
  *   (preview-protocol approval, secure file reads).
@@ -385,7 +385,7 @@ export interface WorkspaceScanDeps {
  */
 // ─── Trash ───
 
-/** Mirrors `@lobechat/electron-client-ipc` `TrashLocalFilesParams`. */
+/** Mirrors `@northcx/electron-client-ipc` `TrashLocalFilesParams`. */
 export interface TrashLocalFilesParams {
   paths: string[];
 }
@@ -576,7 +576,7 @@ export interface DeviceControlDeps extends SkillDirectoryDeps, WorkspaceScanDeps
 // ─── Heterogeneous agent model discovery ───
 
 /**
- * Structural mirrors of the canonical `@lobechat/types` catalog contracts.
+ * Structural mirrors of the canonical `@northcx/types` catalog contracts.
  * Kept local so device-control remains a leaf package with no app/type-layer dependency.
  */
 /**

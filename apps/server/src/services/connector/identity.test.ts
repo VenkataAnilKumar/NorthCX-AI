@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resolveLinkIdentity } from './identity';
 
 const mocks = vi.hoisted(() => ({ fetch: vi.fn() }));
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mocks.fetch }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mocks.fetch }));
 const metadata = {
   issuer: 'https://as.example',
   userinfo_endpoint: 'https://as.example/me',

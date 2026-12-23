@@ -1,4 +1,4 @@
-import { REALTIME_USER_TOPICS } from '@lobechat/const';
+import { REALTIME_USER_TOPICS } from '@northcx/const';
 import { useEffect } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

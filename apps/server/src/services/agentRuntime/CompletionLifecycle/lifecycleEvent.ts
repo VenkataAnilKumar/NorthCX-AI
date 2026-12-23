@@ -1,8 +1,8 @@
 /**
  * The lifecycle event payload every completion consumer receives.
  */
-import { getLlmCallCount } from '@lobechat/agent-runtime';
-import { readHeterogeneousErrorContext } from '@lobechat/heterogeneous-agents/errors';
+import { getLlmCallCount } from '@northcx/agent-runtime';
+import { readHeterogeneousErrorContext } from '@northcx/heterogeneous-agents/errors';
 
 import {
   formatErrorForState,

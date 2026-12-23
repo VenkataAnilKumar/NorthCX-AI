@@ -10,8 +10,8 @@ import type {
   RetryOnboardingUnderstandingProviderInput,
   ReviseOnboardingUnderstandingInput,
   StartOnboardingUnderstandingInput,
-} from '@lobechat/types';
-import { MAX_COLLECTION_COUNT, MAX_UNDERSTANDING_FEEDBACK_LENGTH } from '@lobechat/types';
+} from '@northcx/types';
+import { MAX_COLLECTION_COUNT, MAX_UNDERSTANDING_FEEDBACK_LENGTH } from '@northcx/types';
 import { tracked } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,5 +1,5 @@
-import { escapeXmlAttr, escapeXmlContent } from '@lobechat/prompts';
-import type { RuntimeAdditionalContextFragment } from '@lobechat/types';
+import { escapeXmlAttr, escapeXmlContent } from '@northcx/prompts';
+import type { RuntimeAdditionalContextFragment } from '@northcx/types';
 
 import { BaseProcessor } from '../base/BaseProcessor';
 import type { PipelineContext, ProcessorOptions } from '../types';

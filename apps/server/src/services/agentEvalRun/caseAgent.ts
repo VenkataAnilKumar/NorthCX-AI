@@ -1,6 +1,6 @@
-import { DEFAULT_AGENT_CONFIG } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { EvalCaseEnvironment, EvalRunConfig } from '@lobechat/types';
+import { DEFAULT_AGENT_CONFIG } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { EvalCaseEnvironment, EvalRunConfig } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { serverDBEnv } from '@/config/db';

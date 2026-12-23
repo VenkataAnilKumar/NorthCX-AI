@@ -7,8 +7,8 @@ import type {
   GoalMetricCriteriaState,
   GoalTickBranch,
   GoalTickOutcome,
-} from '@lobechat/agent-tracing';
-import type { GoalGraphSnapshot, GoalItem, TaskItem } from '@lobechat/types';
+} from '@northcx/agent-tracing';
+import type { GoalGraphSnapshot, GoalItem, TaskItem } from '@northcx/types';
 
 /**
  * What one tick read and what it did, handed to the trajectory recorder.

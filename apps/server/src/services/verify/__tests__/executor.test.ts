@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { terminalRecord } from '@lobechat/utils/verify/terminalEvidence.fixture';
+import { terminalRecord } from '@northcx/utils/verify/terminalEvidence.fixture';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AiGenerationService } from '@/server/services/aiGeneration';
@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
   statusRecompute: vi.fn(),
 }));
 
-vi.mock('@lobechat/model-runtime', () => ({
+vi.mock('@northcx/model-runtime', () => ({
   getModelPropertyWithFallback: vi.fn(async () => ({ vision: false })),
 }));
 vi.mock('@/database/models/aiModel', () => ({

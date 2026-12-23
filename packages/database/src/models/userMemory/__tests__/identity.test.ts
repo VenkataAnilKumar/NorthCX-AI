@@ -1,6 +1,6 @@
-import type { UserMemoryIdentityInsert } from '@lobechat/types';
+import type { UserMemoryIdentityInsert } from '@northcx/types';
 // @vitest-environment node
-import { RelationshipEnum } from '@lobechat/types';
+import { RelationshipEnum } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,5 +1,5 @@
-import { createProjectCoordinatorAgentConfig } from '@lobechat/builtin-agents';
-import type { ProjectVisibility } from '@lobechat/types';
+import { createProjectCoordinatorAgentConfig } from '@northcx/builtin-agents';
+import type { ProjectVisibility } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import { agentLabelAssignments, agentLabels } from '../schemas/agentLabel';

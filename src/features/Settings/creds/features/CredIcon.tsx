@@ -1,10 +1,10 @@
 'use client';
 
 import { type IconType } from '@icons-pack/react-simple-icons';
-import { COMPOSIO_APP_TYPES, LOBEHUB_SKILL_PROVIDERS } from '@lobechat/const';
-import { type UserCredSummary } from '@lobechat/types';
 import { Avatar, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { COMPOSIO_APP_TYPES, LOBEHUB_SKILL_PROVIDERS } from '@northcx/const';
+import { type UserCredSummary } from '@northcx/types';
 import { memo } from 'react';
 
 import { ICON_SIZE } from '@/const/iconSize';

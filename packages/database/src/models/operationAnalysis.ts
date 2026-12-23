@@ -3,7 +3,7 @@ import type {
   OperationAnalysisReviewSource,
   OperationClassificationResult,
   OperationFeedback,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { operationAnalyses, type OperationAnalysisItem } from '../schemas';

@@ -1,8 +1,8 @@
 'use client';
 
-import { formatUsd } from '@lobechat/utils';
 import { BarChart, ChartTooltipFrame, ChartTooltipRow } from '@lobehub/charts';
 import { Block, cssVar, Divider, Flexbox, Segmented, Skeleton, Text } from '@lobehub/ui';
+import { formatUsd } from '@northcx/utils';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

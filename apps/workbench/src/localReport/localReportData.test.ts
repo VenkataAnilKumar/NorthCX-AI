@@ -7,7 +7,7 @@
 import type {
   LocalAcceptanceSource,
   LocalReviewEvent,
-} from '@lobechat/utils/verify/localAcceptance';
+} from '@northcx/utils/verify/localAcceptance';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const source = (reviews: LocalReviewEvent[] = []): LocalAcceptanceSource => ({

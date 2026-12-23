@@ -1,4 +1,4 @@
-import type { GoalNodeAcceptance } from '@lobechat/types';
+import type { GoalNodeAcceptance } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { LobeChatDatabase } from '@/database/type';

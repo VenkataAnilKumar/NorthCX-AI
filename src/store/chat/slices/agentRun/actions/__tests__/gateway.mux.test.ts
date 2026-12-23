@@ -1,4 +1,4 @@
-import type { GatewayMuxClient, OperationClient } from '@lobechat/agent-gateway-client';
+import type { GatewayMuxClient, OperationClient } from '@northcx/agent-gateway-client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ConstVersion from '@/const/version';

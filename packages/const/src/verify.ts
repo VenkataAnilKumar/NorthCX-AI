@@ -2,14 +2,14 @@
  * Verify vocabulary — the runtime closed sets every layer agrees on (schema,
  * server, CLI, store, UI), plus the small shapes that travel with them.
  *
- * Deliberately kept here rather than in `@lobechat/types`: these are runtime
- * values, and `@lobechat/types` is replaced by a hand-written stub inside the
+ * Deliberately kept here rather than in `@northcx/types`: these are runtime
+ * values, and `@northcx/types` is replaced by a hand-written stub inside the
  * isolated desktop workspace (`apps/desktop/stubs/types`), so a value imported
  * from it is unreachable for members of that workspace — `@lobehub/cli` among
  * them. This module imports nothing, so it resolves from every workspace.
  *
  * `packages/types/src/verify.ts` declares the same unions independently (it must
- * not depend on `@lobechat/const`) and owns the domain model built on top of them
+ * not depend on `@northcx/const`) and owns the domain model built on top of them
  * — plan items, Toulmin narrative, evidence, reports. The two sides are pinned
  * together by `./verify.test.ts`, which fails the type-check on any drift.
  */
@@ -198,7 +198,7 @@ export const DISPUTE_SETTLED_RUN_STATUSES = [
   'repairing',
 ] as const satisfies readonly VerifyRunStatus[];
 
-/** Why a builder disputes a check; see `VerifyCheckDisputeKind` in `@lobechat/types`. */
+/** Why a builder disputes a check; see `VerifyCheckDisputeKind` in `@northcx/types`. */
 export const VERIFY_DISPUTE_KINDS = ['invalid_criterion', 'missed_evidence'] as const;
 
 /**

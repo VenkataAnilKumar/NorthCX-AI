@@ -1,8 +1,8 @@
 'use client';
 
-import type { WorkingDirConfig, WorkingDirEntry } from '@lobechat/types';
-import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@lobechat/types';
 import { Block, cx, Flexbox, Icon, Popover, Text, Tooltip } from '@lobehub/ui';
+import type { WorkingDirConfig, WorkingDirEntry } from '@northcx/types';
+import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@northcx/types';
 import { CheckIcon, ChevronDownIcon, FolderPlusIcon } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

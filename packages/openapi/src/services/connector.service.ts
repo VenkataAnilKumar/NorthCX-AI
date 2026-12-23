@@ -1,4 +1,4 @@
-import { hasMandatoryApproval } from '@lobechat/const/plugin';
+import { hasMandatoryApproval } from '@northcx/const/plugin';
 
 import { AgentModel } from '@/database/models/agent';
 import { ConnectorModel, type PublicConnectorRecord } from '@/database/models/connector';

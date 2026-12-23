@@ -1,6 +1,6 @@
 'use client';
 
-import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@lobechat/business-const';
+import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@northcx/business-const';
 import { Navigate } from 'react-router';
 
 import ToolSetting from '@/features/ToolSetting';

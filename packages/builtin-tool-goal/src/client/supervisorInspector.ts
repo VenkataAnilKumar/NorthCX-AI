@@ -1,4 +1,4 @@
-import type { BuiltinInspector } from '@lobechat/types';
+import type { BuiltinInspector } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import type { GoalSupervisorApiName } from '../supervisor';

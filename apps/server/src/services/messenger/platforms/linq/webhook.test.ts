@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { signLinqWebhookPayload } from '@lobechat/agent-address-linq';
+import { signLinqWebhookPayload } from '@northcx/agent-address-linq';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { linqWebhookGate } from './webhook';

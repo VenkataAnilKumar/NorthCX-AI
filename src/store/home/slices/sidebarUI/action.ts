@@ -1,5 +1,5 @@
-import type { WorkspaceUserPreference } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { WorkspaceUserPreference } from '@northcx/types';
 import { t } from 'i18next';
 
 import { cacheScope } from '@/libs/replica';

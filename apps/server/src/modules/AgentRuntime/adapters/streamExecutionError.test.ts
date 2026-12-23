@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { formatErrorForState } from '../formatErrorForState';

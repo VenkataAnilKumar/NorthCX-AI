@@ -1,4 +1,4 @@
-import type { AgentOperationStatus } from '@lobechat/types';
+import type { AgentOperationStatus } from '@northcx/types';
 import { and, desc, eq, gt, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 
 import {

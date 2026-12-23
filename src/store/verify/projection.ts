@@ -2,7 +2,7 @@ import type {
   AcceptanceCommentList,
   CreatableAcceptanceSubjectType,
   UserSkillVersionDetail,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   VerifyCheckResultItem,

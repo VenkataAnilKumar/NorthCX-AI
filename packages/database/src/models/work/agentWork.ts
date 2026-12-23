@@ -7,8 +7,8 @@ import type {
   WorkItem,
   WorkVersionCumulativeUsage,
   WorkVersionMetadata,
-} from '@lobechat/types';
-import { AGENT_WORK_CLI_TOOL_IDENTIFIER, COLLECTION_WORK_MAX_ITEMS } from '@lobechat/types';
+} from '@northcx/types';
+import { AGENT_WORK_CLI_TOOL_IDENTIFIER, COLLECTION_WORK_MAX_ITEMS } from '@northcx/types';
 import { and, eq, exists, inArray, isNull } from 'drizzle-orm';
 
 import { agentDeliveryWorks } from '../../schemas/agentDelivery';

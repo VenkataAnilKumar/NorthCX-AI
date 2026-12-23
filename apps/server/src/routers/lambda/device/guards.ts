@@ -1,4 +1,4 @@
-import { isManagedCloudDevice } from '@lobechat/types';
+import { isManagedCloudDevice } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

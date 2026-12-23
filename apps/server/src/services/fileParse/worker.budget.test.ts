@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { FileParseBudgetError, isFileParseBudgetError } from '@lobechat/file-loaders';
+import { FileParseBudgetError, isFileParseBudgetError } from '@northcx/file-loaders';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { buildTestZip } from '../../../../../packages/file-loaders/src/loaders/excel/testUtils';

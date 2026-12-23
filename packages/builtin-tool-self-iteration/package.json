@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-self-iteration",
+  "name": "@northcx/builtin-tool-self-iteration",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -10,11 +10,11 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*"
+    "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/context-engine": "workspace:*",
-    "@lobechat/types": "workspace:*"
+    "@northcx/context-engine": "workspace:*",
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

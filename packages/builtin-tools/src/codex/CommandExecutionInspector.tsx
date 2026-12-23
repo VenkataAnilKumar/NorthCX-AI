@@ -4,15 +4,15 @@ import SiGit from '@icons-pack/react-simple-icons/icons/SiGit';
 import SiGooglechrome from '@icons-pack/react-simple-icons/icons/SiGooglechrome';
 import SiNodedotjs from '@icons-pack/react-simple-icons/icons/SiNodedotjs';
 import SiPython from '@icons-pack/react-simple-icons/icons/SiPython';
-import { getGoalCommand } from '@lobechat/shared-tool-ui/goal-command';
+import { getGoalCommand } from '@northcx/shared-tool-ui/goal-command';
 import {
   createGrepContentInspector,
   createReadLocalFileInspector,
   GoalCommandInspector,
   RunCommandInspector,
-} from '@lobechat/shared-tool-ui/inspectors';
-import type { RunCommandState } from '@lobechat/tool-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
+} from '@northcx/shared-tool-ui/inspectors';
+import type { RunCommandState } from '@northcx/tool-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import {
   Camera,
   CodeXml,

@@ -1,4 +1,4 @@
-import { EXTERNAL_AGENT_CONFIGS } from '@lobechat/types';
+import { EXTERNAL_AGENT_CONFIGS } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

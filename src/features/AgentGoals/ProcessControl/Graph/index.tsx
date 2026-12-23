@@ -2,8 +2,6 @@
 
 import '@xyflow/react/dist/style.css';
 
-import type { GoalGraphEdge } from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
 import {
   ActionIcon,
   Button,
@@ -14,6 +12,8 @@ import {
   Segmented,
   Text,
 } from '@lobehub/ui';
+import type { GoalGraphEdge } from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
 import {
   Background,
   BackgroundVariant,

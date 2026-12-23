@@ -1,4 +1,4 @@
-import { documentBlocksPrompt } from '@lobechat/prompts';
+import { documentBlocksPrompt } from '@northcx/prompts';
 
 export const systemPrompt = `You have access to an Agent Documents tool for creating and managing agent-scoped documents.
 

@@ -1,11 +1,11 @@
-import { claudeCodeAgentEnvPicksLogin } from '@lobechat/heterogeneous-agents/quota';
-import type { ExecAgentResult } from '@lobechat/types';
+import { claudeCodeAgentEnvPicksLogin } from '@northcx/heterogeneous-agents/quota';
+import type { ExecAgentResult } from '@northcx/types';
 import {
   ChatErrorType,
   DEVICE_LOGIN_RUN_ACCOUNT_ID,
   getWorkingDirSessionPath,
   isWorkingDirectorySelectionFixed,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { describeDeviceAgentRunAccount } from '@/business/server/deviceAgentRunAccountDescription';

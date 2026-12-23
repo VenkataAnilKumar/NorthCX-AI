@@ -1,4 +1,4 @@
-import type { HeteroBackgroundTask } from '@lobechat/heterogeneous-agents';
+import type { HeteroBackgroundTask } from '@northcx/heterogeneous-agents';
 import { describe, expect, it } from 'vitest';
 
 import {

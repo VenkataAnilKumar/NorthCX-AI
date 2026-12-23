@@ -1,4 +1,4 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

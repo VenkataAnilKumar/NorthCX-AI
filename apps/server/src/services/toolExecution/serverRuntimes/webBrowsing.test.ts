@@ -1,4 +1,4 @@
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentDocumentsService } from '@/server/services/agentDocuments';

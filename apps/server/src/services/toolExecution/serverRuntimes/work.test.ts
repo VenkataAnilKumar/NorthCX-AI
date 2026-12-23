@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { WorkIdentifier } from '@lobechat/builtin-tool-work';
+import { WorkIdentifier } from '@northcx/builtin-tool-work';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as AgentWorkModel from '@/database/models/work/agentWork';

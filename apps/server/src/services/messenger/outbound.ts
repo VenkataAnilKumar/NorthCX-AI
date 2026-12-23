@@ -1,5 +1,5 @@
-import { markdownToPlainText } from '@lobechat/agent-address-linq';
-import type { MessengerOversizeImageStrategy } from '@lobechat/const';
+import { markdownToPlainText } from '@northcx/agent-address-linq';
+import type { MessengerOversizeImageStrategy } from '@northcx/const';
 import debug from 'debug';
 
 import { getMessengerLinqConfig } from '@/config/messenger';

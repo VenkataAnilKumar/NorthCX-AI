@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import { topics } from '../../schemas';

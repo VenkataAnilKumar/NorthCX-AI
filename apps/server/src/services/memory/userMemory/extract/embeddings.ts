@@ -1,13 +1,13 @@
-import { DEFAULT_USER_MEMORY_EMBEDDING_DIMENSIONS } from '@lobechat/const';
-import type { Embeddings, ModelRuntime, OpenAIChatMessage } from '@lobechat/model-runtime';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import { DEFAULT_USER_MEMORY_EMBEDDING_DIMENSIONS } from '@northcx/const';
+import type { Embeddings, ModelRuntime, OpenAIChatMessage } from '@northcx/model-runtime';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   ATTR_GEN_AI_OPERATION_NAME,
   ATTR_GEN_AI_REQUEST_MODEL,
-} from '@lobechat/observability-otel/gen-ai';
-import { tracer } from '@lobechat/observability-otel/modules/memory-user-memory';
-import { attributesCommon } from '@lobechat/observability-otel/node';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/observability-otel/gen-ai';
+import { tracer } from '@northcx/observability-otel/modules/memory-user-memory';
+import { attributesCommon } from '@northcx/observability-otel/node';
+import { RequestTrigger } from '@northcx/types';
 
 import { trimBasedOnBatchProbe } from '@/utils/chunkers';
 import { encodeAsync } from '@/utils/tokenizer';

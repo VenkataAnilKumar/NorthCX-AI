@@ -1,5 +1,5 @@
-import { type AgentState, GeneralChatAgent } from '@lobechat/agent-runtime';
-import { withMandatoryApprovalMark } from '@lobechat/const';
+import { type AgentState, GeneralChatAgent } from '@northcx/agent-runtime';
+import { withMandatoryApprovalMark } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import type { DecryptedConnector } from '@/database/models/connector';

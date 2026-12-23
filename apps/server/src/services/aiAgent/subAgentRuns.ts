@@ -1,5 +1,5 @@
-import type { AgentRunLlmExecutor } from '@lobechat/agent-runtime';
-import { isCallSubAgentCall } from '@lobechat/builtin-tool-lobe-agent';
+import type { AgentRunLlmExecutor } from '@northcx/agent-runtime';
+import { isCallSubAgentCall } from '@northcx/builtin-tool-lobe-agent';
 import type {
   CancelVirtualSubAgentParams,
   CancelVirtualSubAgentResult,
@@ -10,13 +10,8 @@ import type {
   LobeAgentChatConfig,
   ThreadMetadata,
   UserInterventionConfig,
-} from '@lobechat/types';
-import {
-  isAgentOperationInFlight,
-  RequestTrigger,
-  ThreadStatus,
-  ThreadType,
-} from '@lobechat/types';
+} from '@northcx/types';
+import { isAgentOperationInFlight, RequestTrigger, ThreadStatus, ThreadType } from '@northcx/types';
 import debug from 'debug';
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';

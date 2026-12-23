@@ -1,9 +1,9 @@
-import { builtinSkills } from '@lobechat/builtin-skills';
+import { builtinSkills } from '@northcx/builtin-skills';
 import {
   type AgentPluginEntry,
   parsePlatformAgentSlug,
   type PlatformAgentDefinition,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

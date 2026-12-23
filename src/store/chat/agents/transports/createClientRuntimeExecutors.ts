@@ -1,6 +1,6 @@
-import { type AgentState, createAgentRuntimeExecutors } from '@lobechat/agent-runtime';
-import type { ToolsEngine } from '@lobechat/context-engine';
-import type { LobeAgentConfig, MessageMetadata } from '@lobechat/types';
+import { type AgentState, createAgentRuntimeExecutors } from '@northcx/agent-runtime';
+import type { ToolsEngine } from '@northcx/context-engine';
+import type { LobeAgentConfig, MessageMetadata } from '@northcx/types';
 
 import type { ResolvedAgentConfig } from '@/services/chat/mecha';
 import type { ChatStore } from '@/store/chat/store';

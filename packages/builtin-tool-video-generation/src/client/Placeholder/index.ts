@@ -1,4 +1,4 @@
-import type { BuiltinPlaceholder } from '@lobechat/types';
+import type { BuiltinPlaceholder } from '@northcx/types';
 
 import { VideoGenerationApiName } from '../../types';
 import { GenerateVideoPlaceholder } from './GenerateVideo';

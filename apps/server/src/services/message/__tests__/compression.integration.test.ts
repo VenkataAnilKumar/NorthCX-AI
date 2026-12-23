@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { MessagesEngine, withContextReplays } from '@lobechat/context-engine';
+import { MessagesEngine, withContextReplays } from '@northcx/context-engine';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 

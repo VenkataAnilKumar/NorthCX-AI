@@ -1,5 +1,5 @@
-import type { FileContent, KnowledgeBaseInfo } from '@lobechat/prompts';
-import { promptAgentKnowledge } from '@lobechat/prompts';
+import type { FileContent, KnowledgeBaseInfo } from '@northcx/prompts';
+import { promptAgentKnowledge } from '@northcx/prompts';
 import debug from 'debug';
 
 import { BaseFirstUserContentProvider } from '../base/BaseFirstUserContentProvider';

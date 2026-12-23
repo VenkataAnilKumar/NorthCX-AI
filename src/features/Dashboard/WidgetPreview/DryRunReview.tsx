@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRememberApproval } from '@lobechat/types';
 import { Flexbox, Highlighter, Skeleton, Text, toast } from '@lobehub/ui';
+import type { BuiltinRememberApproval } from '@northcx/types';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 

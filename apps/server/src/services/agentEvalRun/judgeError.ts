@@ -1,5 +1,5 @@
-import type { EvaluateResult } from '@lobechat/eval-rubric';
-import type { EvalRubricScore } from '@lobechat/types';
+import type { EvaluateResult } from '@northcx/eval-rubric';
+import type { EvalRubricScore } from '@northcx/types';
 
 /**
  * A judge failure is not a verdict. When the judge model, its configuration

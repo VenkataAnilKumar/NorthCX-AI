@@ -1,4 +1,4 @@
-import { ToolNameResolver } from '@lobechat/context-engine';
+import { ToolNameResolver } from '@northcx/context-engine';
 
 import type { AgentShareGate, ShareGateToolSet } from '.';
 

@@ -1,13 +1,13 @@
+import { cssVar } from '@lobehub/ui';
 import type {
   ChatTopicMetadata,
   DeviceGitLinkedPullRequest,
   DeviceGitPullRequestCiStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   getTopicMetadataWorkingDirectoryEffectivePath,
   getTopicMetadataWorkingDirectorySourcePath,
-} from '@lobechat/utils/client/topic';
-import { cssVar } from '@lobehub/ui';
+} from '@northcx/utils/client/topic';
 import type { LucideIcon } from 'lucide-react';
 import {
   CircleCheck,

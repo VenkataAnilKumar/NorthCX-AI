@@ -1,13 +1,9 @@
 import {
   extractActivatedSkillsFromMessages,
   extractTodosFromMessages,
-} from '@lobechat/agent-runtime';
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import {
-  type StepActivatedSkill,
-  type StepContextTodos,
-  type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { type StepActivatedSkill, type StepContextTodos, type UIChatMessage } from '@northcx/types';
 
 import { chatHelpers } from '../../../helpers';
 import { type ChatStoreState } from '../../../initialState';
@@ -236,9 +232,8 @@ export const selectActivatedSkillsFromMessages = (
  * @param messages - Array of chat messages to search
  * @returns The latest todos state or undefined if not found
  */
-export const selectTodosFromMessages = (
-  messages: UIChatMessage[],
-): StepContextTodos | undefined => extractTodosFromMessages(messages);
+export const selectTodosFromMessages = (messages: UIChatMessage[]): StepContextTodos | undefined =>
+  extractTodosFromMessages(messages);
 
 /**
  * Select todos from the current agent turn only — messages after the last

@@ -1,6 +1,6 @@
-import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { Command } from 'cmdk';
 import dayjs from 'dayjs';
 import {

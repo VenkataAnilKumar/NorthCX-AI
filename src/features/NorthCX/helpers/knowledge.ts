@@ -1,4 +1,4 @@
-import type { NorthCXCrawl, NorthCXKnowledgeDocument, NorthCXSaveStatus } from '@lobechat/types';
+import type { NorthCXCrawl, NorthCXKnowledgeDocument, NorthCXSaveStatus } from '@northcx/types';
 
 /** The action an agent needs before it can look anything up. */
 export const SEARCH_TOOL = 'search_knowledge';

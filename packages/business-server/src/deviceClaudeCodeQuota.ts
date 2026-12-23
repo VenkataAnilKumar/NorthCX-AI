@@ -1,4 +1,4 @@
-import type { ClaudeCodeQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type { ClaudeCodeQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 
 import type { ManagedDeviceScope } from './managedDevice';
 

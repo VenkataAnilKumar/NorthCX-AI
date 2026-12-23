@@ -1,6 +1,6 @@
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { MemoryIdentifier } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { MemoryIdentifier } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
   type AgentPluginEntry,
   getActivePluginIds,
@@ -8,7 +8,7 @@ import {
   getOptedInPluginIds,
   type LobeAgentChatConfig,
   resolveToolMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   AGENT_SHARE_NO_DATA_GRANT_BUILTIN_IDENTIFIERS,

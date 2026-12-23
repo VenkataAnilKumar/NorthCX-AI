@@ -1,10 +1,10 @@
-import { evaluate, type EvaluateResult } from '@lobechat/eval-rubric';
+import { evaluate, type EvaluateResult } from '@northcx/eval-rubric';
 import type {
   EvalBenchmarkRubric,
   EvalRunMetrics,
   EvalRunTopicResult,
   RubricType,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { EVAL_HISTORY_TAIL_METADATA_KEY } from './constants';
 import { classifyEmptyAnswer } from './emptyAnswer';

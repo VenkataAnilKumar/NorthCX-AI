@@ -1,4 +1,4 @@
-import type { WidgetTableCell } from '@lobechat/types';
+import type { WidgetTableCell } from '@northcx/types';
 
 /** Cap for stdout / stderr shown inline; the server already truncates what it stores. */
 export const LOG_PREVIEW_LIMIT = 4000;

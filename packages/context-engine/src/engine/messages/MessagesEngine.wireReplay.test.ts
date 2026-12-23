@@ -1,5 +1,5 @@
-import { MessagesEngine } from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+import { MessagesEngine } from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 import { expect, it } from 'vitest';
 
 import { buildDefaultAnthropicPayload } from '../../../../model-runtime/src/core/protocols/anthropicMessages/payload';

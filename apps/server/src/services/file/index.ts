@@ -1,7 +1,7 @@
-import { type LobeChatDatabase, type Transaction } from '@lobechat/database';
-import type { FileAccessScope, FileSource } from '@lobechat/types';
-import { ordinaryFileAccessScope } from '@lobechat/types';
-import { inferContentTypeFromImageUrl, nanoid } from '@lobechat/utils';
+import { type LobeChatDatabase, type Transaction } from '@northcx/database';
+import type { FileAccessScope, FileSource } from '@northcx/types';
+import { ordinaryFileAccessScope } from '@northcx/types';
+import { inferContentTypeFromImageUrl, nanoid } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 import { sha256 } from 'js-sha256';
 

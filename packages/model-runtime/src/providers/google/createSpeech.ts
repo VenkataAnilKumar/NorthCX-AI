@@ -6,7 +6,7 @@ import type {
   GoogleGenAI,
   Part,
 } from '@google/genai';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import createDebug from 'debug';
 import type { TTSAudioFormat } from 'model-bank';
 import { DEFAULT_TTS_AUDIO_FORMAT } from 'model-bank';

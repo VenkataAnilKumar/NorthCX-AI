@@ -1,4 +1,4 @@
-import { observeCommandOutput, type ShellCommandObservation } from '@lobechat/tool-runtime';
+import { observeCommandOutput, type ShellCommandObservation } from '@northcx/tool-runtime';
 
 import type { SandboxService } from './types';
 

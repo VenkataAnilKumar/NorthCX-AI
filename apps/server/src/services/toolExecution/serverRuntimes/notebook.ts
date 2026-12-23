@@ -1,5 +1,5 @@
-import { NotebookIdentifier } from '@lobechat/builtin-tool-notebook';
-import { NotebookExecutionRuntime } from '@lobechat/builtin-tool-notebook/executionRuntime';
+import { NotebookIdentifier } from '@northcx/builtin-tool-notebook';
+import { NotebookExecutionRuntime } from '@northcx/builtin-tool-notebook/executionRuntime';
 
 import { NotebookRuntimeService } from '@/server/services/notebook';
 

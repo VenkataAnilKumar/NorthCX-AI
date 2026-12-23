@@ -2,7 +2,7 @@ import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import * as os from 'node:os';
 import path from 'node:path';
 
-import { safeMatterOptions } from '@lobechat/utils/safeMatterOptions';
+import { safeMatterOptions } from '@northcx/utils/safeMatterOptions';
 import matter from 'gray-matter';
 
 import type {

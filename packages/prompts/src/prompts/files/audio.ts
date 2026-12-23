@@ -1,5 +1,5 @@
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
-import type { ChatAudioItem } from '@lobechat/types';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
+import type { ChatAudioItem } from '@northcx/types';
 
 const audioPrompt = (
   item: ChatAudioItem,

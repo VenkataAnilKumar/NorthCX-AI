@@ -1,23 +1,23 @@
 import {
   type AgentInterventionInteractionKind,
   type AgentInterventionProvider,
-} from '@lobechat/agent-gateway-client';
-import { LOADING_FLAT } from '@lobechat/const';
+} from '@northcx/agent-gateway-client';
+import { LOADING_FLAT } from '@northcx/const';
 import type {
   MainAgentInterventionTransition,
   MainAgentTurnToolState,
   SubagentRun,
   SubagentThreadMessage,
   ToolCallPayload,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import {
   buildFinalizedSubagentRunSnapshot,
   buildSubagentRunSnapshot,
   createMainAgentRunState,
   restoreFinalizedSubagentRun,
   restoreSubagentRun,
-} from '@lobechat/heterogeneous-agents';
-import { type ChatToolPayload, ThreadStatus, ThreadType } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import { type ChatToolPayload, ThreadStatus, ThreadType } from '@northcx/types';
 import debug from 'debug';
 
 import { restoreHeteroProvenance } from '../heteroProvenance';

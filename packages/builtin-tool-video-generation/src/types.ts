@@ -1,4 +1,4 @@
-import type { AsyncTaskError, AsyncTaskStatus, Generation } from '@lobechat/types';
+import type { AsyncTaskError, AsyncTaskStatus, Generation } from '@northcx/types';
 import type { Pricing, RuntimeVideoGenParams, VideoModelParamsSchema } from 'model-bank';
 
 export const VideoGenerationIdentifier = 'lobe-video-generation';

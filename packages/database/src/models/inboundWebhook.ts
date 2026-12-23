@@ -6,7 +6,7 @@ import type {
   InboundWebhookRow,
   InboundWebhookState,
   InboundWebhookStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   INBOUND_WEBHOOK_DELIVERY_ERRORS,
   INBOUND_WEBHOOK_ERRORS,
@@ -15,7 +15,7 @@ import {
   INBOUND_WEBHOOK_RUN_ERRORS,
   INBOUND_WEBHOOK_STATUSES,
   InboundWebhookDataSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   count,

@@ -1,4 +1,4 @@
-import type { UserSkillVersionDetail } from '@lobechat/types';
+import type { UserSkillVersionDetail } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

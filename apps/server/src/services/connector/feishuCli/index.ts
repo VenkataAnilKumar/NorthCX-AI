@@ -1,4 +1,4 @@
-import { type ConnectorOAuthCredentials, getConnectorMode } from '@lobechat/types';
+import { type ConnectorOAuthCredentials, getConnectorMode } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';
@@ -270,7 +270,9 @@ export const isFeishuCliOnForAgent = async (
   if (!agent?.agentId) return true;
   let config: Awaited<ReturnType<AgentModel['getAgentToolPolicy']>>;
   try {
-    config = await new AgentModel(db, userId, agent.workspaceId ?? undefined).getAgentToolPolicy(agent.agentId);
+    config = await new AgentModel(db, userId, agent.workspaceId ?? undefined).getAgentToolPolicy(
+      agent.agentId,
+    );
   } catch (error) {
     // Unknown switch: hand nothing over, but do not blame the Feishu connection
     // (a throw here would read as "reauthorize Feishu" to the user).

@@ -1,4 +1,4 @@
-import { AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskStatus } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveGenerationDisplayState } from './resolveGenerationDisplayState';

@@ -5,7 +5,7 @@ const { desktop, remoteServerUrl } = vi.hoisted(() => ({
   remoteServerUrl: vi.fn(() => 'https://lobe.example.com/'),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get isDesktop() {
     return desktop.value;

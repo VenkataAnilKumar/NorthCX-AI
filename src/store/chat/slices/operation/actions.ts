@@ -1,5 +1,5 @@
-import { nanoid } from '@lobechat/utils';
 import { toast } from '@lobehub/ui';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 import { t } from 'i18next';
 import { produce } from 'immer';

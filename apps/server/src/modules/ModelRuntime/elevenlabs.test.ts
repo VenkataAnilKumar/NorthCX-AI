@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LobeElevenLabsAI, ModelRuntime } from '@lobechat/model-runtime';
+import { LobeElevenLabsAI, ModelRuntime } from '@northcx/model-runtime';
 import { ModelProvider } from 'model-bank';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

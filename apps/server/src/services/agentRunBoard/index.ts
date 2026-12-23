@@ -7,7 +7,7 @@ import {
   type AgentRunBoardLane,
   type AgentRunBoardRun,
   type AgentRunBoardRunStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   AgentRunBoardInterventionRow,

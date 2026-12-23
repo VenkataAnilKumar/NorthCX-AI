@@ -1,5 +1,5 @@
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
-import type { CustomPluginParams } from '@lobechat/types';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
+import type { CustomPluginParams } from '@northcx/types';
 
 import type { ComposioPluginMirror, ConnectorModel } from '@/database/models/connector';
 

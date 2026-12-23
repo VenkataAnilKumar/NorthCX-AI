@@ -1,4 +1,4 @@
-import { GoalReportIdentifier } from '@lobechat/builtin-tool-goal/report';
+import { GoalReportIdentifier } from '@northcx/builtin-tool-goal/report';
 
 import { GoalReportTools } from '@/server/services/goal/reportTools';
 

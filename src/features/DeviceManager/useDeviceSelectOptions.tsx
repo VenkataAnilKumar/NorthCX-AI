@@ -1,9 +1,9 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
-import { labelDevices } from '@lobechat/utils/deviceLabel';
 import type { SelectOptions } from '@lobehub/ui';
 import { Flexbox, Tag, Text } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
+import { labelDevices } from '@northcx/utils/deviceLabel';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

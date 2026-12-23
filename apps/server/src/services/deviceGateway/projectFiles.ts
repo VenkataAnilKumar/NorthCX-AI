@@ -15,7 +15,7 @@ import type {
   DeviceProjectDirectoryListResult,
   DeviceProjectFileIndexResult,
   DeviceProjectFileSearchResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { assertPathsWithinWorkspace } from './paths';

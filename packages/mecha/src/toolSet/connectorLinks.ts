@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 export const CONNECTOR_LINK_ID_PARAM = 'link_id';
 export interface ConnectorLinkChoice {

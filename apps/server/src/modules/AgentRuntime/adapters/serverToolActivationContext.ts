@@ -1,16 +1,16 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
+import type { AgentState } from '@northcx/agent-runtime';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
 import {
   generateToolsFromManifest,
   renderPlaceholderTemplate,
   renderToolInstructions,
   replayToolActivationContext,
   type ResolvedToolSet,
-} from '@lobechat/context-engine';
-import { createVariableGenerators } from '@lobechat/mecha';
-import type { ChatStreamPayload } from '@lobechat/model-runtime';
-import type { ResolveToolActivationContext, ToolActivationContext } from '@lobechat/types';
+} from '@northcx/context-engine';
+import { createVariableGenerators } from '@northcx/mecha';
+import type { ChatStreamPayload } from '@northcx/model-runtime';
+import type { ResolveToolActivationContext, ToolActivationContext } from '@northcx/types';
 
 import {
   serverMessagesEngine,

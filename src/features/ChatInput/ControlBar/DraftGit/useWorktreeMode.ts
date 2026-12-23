@@ -1,5 +1,5 @@
-import { getWorktreeModeKey } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { getWorktreeModeKey } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

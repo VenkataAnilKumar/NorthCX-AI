@@ -1,4 +1,4 @@
-import { connectorToolIdentifier, getDisabledPluginIds } from '@lobechat/types';
+import { connectorToolIdentifier, getDisabledPluginIds } from '@northcx/types';
 import { useEffect, useState } from 'react';
 
 import { getRunConnectors, refreshRunConnectors } from '@/services/runConnectors';

@@ -161,7 +161,7 @@ export class LobeReplicateAI implements LobeRuntimeAI {
             '[Replicate createImage] Local URL detected, will fetch and upload as data',
           );
           try {
-            const { ssrfSafeFetch } = await import('@lobechat/ssrf-safe-fetch');
+            const { ssrfSafeFetch } = await import('@northcx/ssrf-safe-fetch');
             const imageResponse = await ssrfSafeFetch(imageUrl);
             if (!imageResponse.ok) {
               // The error body is never read; release its connection now rather than at GC.

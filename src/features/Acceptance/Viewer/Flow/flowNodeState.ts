@@ -1,4 +1,4 @@
-import type { AcceptanceFlowVerdict } from '@lobechat/types';
+import type { AcceptanceFlowVerdict } from '@northcx/types';
 
 /** A node passes only when every required incoming branch (and entry) passes. */
 export function getFlowNodeState(

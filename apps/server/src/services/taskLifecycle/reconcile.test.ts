@@ -2,7 +2,7 @@ import {
   ABANDONED_OPERATION_ERROR_PREFIX,
   DEVICE_OFFLINE_RUN_STATUS,
   LEASE_EXPIRED_ERROR,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { OrphanedRunningTopic } from '@/database/models/task';

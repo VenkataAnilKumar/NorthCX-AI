@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 

@@ -1,5 +1,5 @@
-import type { DeviceListItem, DeviceScope } from '@lobechat/types';
-import { isManagedCloudDevice } from '@lobechat/types';
+import type { DeviceListItem, DeviceScope } from '@northcx/types';
+import { isManagedCloudDevice } from '@northcx/types';
 
 /**
  * How the picker's reconnect control ended:

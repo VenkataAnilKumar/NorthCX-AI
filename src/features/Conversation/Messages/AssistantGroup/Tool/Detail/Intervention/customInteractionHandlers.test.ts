@@ -1,9 +1,9 @@
-import { CredsApiName, CredsIdentifier } from '@lobechat/builtin-tool-creds';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
+import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
 import {
   UserInteractionApiName,
   UserInteractionIdentifier,
-} from '@lobechat/builtin-tool-user-interaction';
+} from '@northcx/builtin-tool-user-interaction';
 import { describe, expect, it } from 'vitest';
 
 import {

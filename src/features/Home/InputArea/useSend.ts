@@ -1,5 +1,5 @@
-import { TOPIC_AGENT_QUERY, TOPIC_DRAFT_URL, TOPIC_URL } from '@lobechat/const';
 import { toast } from '@lobehub/ui';
+import { TOPIC_AGENT_QUERY, TOPIC_DRAFT_URL, TOPIC_URL } from '@northcx/const';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

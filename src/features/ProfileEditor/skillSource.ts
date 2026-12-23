@@ -1,4 +1,4 @@
-import type { SkillListItem } from '@lobechat/types';
+import type { SkillListItem } from '@northcx/types';
 
 import { githubSkillUrl } from '@/features/Marketplace/Skills/github/githubInstalled';
 

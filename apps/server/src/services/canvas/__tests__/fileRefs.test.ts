@@ -1,4 +1,4 @@
-import { CANVAS_LIMITS } from '@lobechat/canvas';
+import { CANVAS_LIMITS } from '@northcx/canvas';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type CanvasRefFile, createCanvasFileRefResolver } from '../fileRefs';

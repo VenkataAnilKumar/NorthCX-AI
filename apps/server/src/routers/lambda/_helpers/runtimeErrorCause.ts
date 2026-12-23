@@ -1,4 +1,4 @@
-import { toRecord } from '@lobechat/utils/object';
+import { toRecord } from '@northcx/utils/object';
 
 /**
  * Build the `cause` for a TRPCError raised from a model-runtime error.

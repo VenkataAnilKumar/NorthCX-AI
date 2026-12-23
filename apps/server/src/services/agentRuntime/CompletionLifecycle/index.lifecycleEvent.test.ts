@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type Message, parse } from '@lobechat/conversation-flow';
+import { type Message, parse } from '@northcx/conversation-flow';
 import { describe, expect, it, vi } from 'vitest';
 
 import type * as WorkRegistrationModule from '@/server/services/workRegistration';

@@ -6,8 +6,8 @@ import type {
   ChannelInputManifest,
   ChannelJobWake,
   ChannelPromptPinnedMessage,
-} from '@lobechat/types';
-import { BOT_NO_REPLY_TOKEN, channelVoiceDurationLabel } from '@lobechat/types';
+} from '@northcx/types';
+import { BOT_NO_REPLY_TOKEN, channelVoiceDurationLabel } from '@northcx/types';
 
 import { formatOptionalReplyBody } from '../prompts/optionalReply';
 import { buildChannelToolGuide, type ChannelRuntime } from './channelCapabilities';

@@ -9,8 +9,8 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { SidebarAgentItem } from '@lobechat/types';
 import { ActionIcon, cssVar, Flexbox, Icon, Text, toast } from '@lobehub/ui';
+import type { SidebarAgentItem } from '@northcx/types';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, PlusIcon } from 'lucide-react';
 import { memo, type MouseEvent, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

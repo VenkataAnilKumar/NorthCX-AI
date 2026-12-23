@@ -10,7 +10,7 @@ const errors = vi.hoisted(() => {
   return { DomainError };
 });
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   StaleUnderstandingRevisionError: errors.DomainError,
   StaleUnderstandingSessionError: errors.DomainError,
   UnderstandingResourceNotFoundError: errors.DomainError,

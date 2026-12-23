@@ -2,7 +2,7 @@ import {
   GOAL_CLARIFICATION_TITLE,
   GOAL_MACHINE_GATE_TITLE,
   GOAL_MANAGER_QUESTION_TITLE,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import { describe, expect, it } from 'vitest';
 
 import { gateAnswerProblem, goalGateCategory, toGateAnswer, toGateQuestion } from './mapping';

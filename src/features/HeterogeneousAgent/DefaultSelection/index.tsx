@@ -1,7 +1,7 @@
 'use client';
 
-import type { HeteroSelection, ListHeterogeneousAgentModelsParams } from '@lobechat/types';
-import { applyHeteroSelection } from '@lobechat/types';
+import type { HeteroSelection, ListHeterogeneousAgentModelsParams } from '@northcx/types';
+import { applyHeteroSelection } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback } from 'react';
 

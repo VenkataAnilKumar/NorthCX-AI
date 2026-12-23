@@ -1,4 +1,4 @@
-import { type SecurityBlacklistConfig } from '@lobechat/types';
+import { type SecurityBlacklistConfig } from '@northcx/types';
 
 /**
  * Default Security Blacklist

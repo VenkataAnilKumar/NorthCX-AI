@@ -1,11 +1,11 @@
-import { AttachmentsManifest } from '@lobechat/builtin-tool-attachments';
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { runtimeManagedToolIds } from '@lobechat/builtin-tools';
-import type { GenerateToolsParams, LobeToolManifest } from '@lobechat/context-engine';
+import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { runtimeManagedToolIds } from '@northcx/builtin-tools';
+import type { GenerateToolsParams, LobeToolManifest } from '@northcx/context-engine';
 import {
   type BuiltinToolResolveContext,
   type DeviceExecutionTarget,
@@ -16,7 +16,7 @@ import {
   resolveToolMode,
   type ToolExecutor,
   type ToolSource,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { isDeviceToolIdentifier, REMOTE_DEVICE_TOOL_IDENTIFIERS } from './deviceTools';
 import type { ToolRuleDeviceAccess, ToolRuleDeviceFacts } from './types';

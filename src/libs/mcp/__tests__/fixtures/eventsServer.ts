@@ -1,8 +1,8 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 
-import { toRecord } from '@lobechat/utils/object';
 import { createMcpHandler, McpServer, ProtocolError } from '@modelcontextprotocol/server';
+import { toRecord } from '@northcx/utils/object';
 import { z } from 'zod';
 
 import { MCP_EVENT_ERROR_CODES } from '../../events/errors';

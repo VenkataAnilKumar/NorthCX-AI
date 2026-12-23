@@ -1,11 +1,11 @@
+import { BarChart } from '@lobehub/charts';
+import { Flexbox, Icon } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   AgentRunBoardActivityBucket,
   AgentRunBoardRunStatus,
   AgentRunBoardSummary,
-} from '@lobechat/types';
-import { BarChart } from '@lobehub/charts';
-import { Flexbox, Icon } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import type { ReactNode } from 'react';

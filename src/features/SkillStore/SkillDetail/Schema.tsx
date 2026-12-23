@@ -1,7 +1,7 @@
 'use client';
 
-import { type SkillItem } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Tabs, Tag } from '@lobehub/ui';
+import { type SkillItem } from '@northcx/types';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

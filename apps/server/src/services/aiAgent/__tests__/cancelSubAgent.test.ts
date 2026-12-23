@@ -1,4 +1,4 @@
-import { ThreadStatus, ThreadType } from '@lobechat/types';
+import { ThreadStatus, ThreadType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { CancelSubAgentRunDeps, SubAgentRunDeps } from '../subAgentRuns';

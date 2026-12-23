@@ -8,16 +8,16 @@ import type {
   RuntimeProcessorResult,
   RuntimeScheduleProcessorResult,
   RuntimeWaitProcessorResult,
-} from '@lobechat/agent-signal';
-import { AGENT_SIGNAL_TYPES, createSource } from '@lobechat/agent-signal';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+} from '@northcx/agent-signal';
+import { AGENT_SIGNAL_TYPES, createSource } from '@northcx/agent-signal';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   handlerCounter,
   handlerDurationHistogram,
   terminalResultCounter,
   tracer,
-} from '@lobechat/observability-otel/modules/agent-signal';
-import { attributesCommon } from '@lobechat/observability-otel/node';
+} from '@northcx/observability-otel/modules/agent-signal';
+import { attributesCommon } from '@northcx/observability-otel/node';
 
 import {
   createRuntimeProcessorContext,
@@ -166,9 +166,7 @@ const resolveRuntimeNodeType = (node: RuntimeNode) => {
 
 const resolveTerminalReason = (
   result:
-    | RuntimeConcludeProcessorResult
-    | RuntimeScheduleProcessorResult
-    | RuntimeWaitProcessorResult,
+    RuntimeConcludeProcessorResult | RuntimeScheduleProcessorResult | RuntimeWaitProcessorResult,
 ) => {
   if (result.status === 'wait') {
     return typeof result.pending?.reason === 'string' ? result.pending.reason : 'wait';
@@ -184,9 +182,7 @@ const resolveTerminalReason = (
 const recordTerminalResultMetric = (
   node: RuntimeNode,
   result:
-    | RuntimeConcludeProcessorResult
-    | RuntimeScheduleProcessorResult
-    | RuntimeWaitProcessorResult,
+    RuntimeConcludeProcessorResult | RuntimeScheduleProcessorResult | RuntimeWaitProcessorResult,
 ) => {
   terminalResultCounter.add(1, {
     'agent.signal.node_kind': resolveRuntimeNodeKind(node),

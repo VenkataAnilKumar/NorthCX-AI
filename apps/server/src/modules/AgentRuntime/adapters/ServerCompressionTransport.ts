@@ -10,12 +10,12 @@ import type {
   CompressionPromptInput,
   CompressionPromptResult,
   CompressionTransport,
-} from '@lobechat/agent-runtime';
-import { resolveContextCompressionModel, USD_TO_CNY } from '@lobechat/const';
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime';
-import { chainCompressContext, compressContextPrefixInstruction } from '@lobechat/prompts';
-import type { UserSettings } from '@lobechat/types';
-import { getTextInputUnitRate } from '@lobechat/utils';
+} from '@northcx/agent-runtime';
+import { resolveContextCompressionModel, USD_TO_CNY } from '@northcx/const';
+import { getModelPropertyWithFallback } from '@northcx/model-runtime';
+import { chainCompressContext, compressContextPrefixInstruction } from '@northcx/prompts';
+import type { UserSettings } from '@northcx/types';
+import { getTextInputUnitRate } from '@northcx/utils';
 import type { Pricing } from 'model-bank';
 
 import { UserModel } from '@/database/models/user';

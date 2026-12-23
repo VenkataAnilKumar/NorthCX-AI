@@ -1,4 +1,4 @@
-import type { AgentProfileStatsDay } from '@lobechat/types';
+import type { AgentProfileStatsDay } from '@northcx/types';
 import dayjs from 'dayjs';
 
 export interface TokenHeatmapCell {

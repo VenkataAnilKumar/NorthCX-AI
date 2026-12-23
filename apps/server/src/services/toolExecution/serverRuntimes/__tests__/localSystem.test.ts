@@ -2,7 +2,7 @@ import {
   LocalSystemApiName,
   LocalSystemIdentifier,
   LocalSystemManifest,
-} from '@lobechat/builtin-tool-local-system';
+} from '@northcx/builtin-tool-local-system';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as AppEnvModule from '@/envs/app';

@@ -1,9 +1,9 @@
 'use client';
 
-import { inspectorTextStyles, shinyTextStyles } from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { inspectorTextStyles, shinyTextStyles } from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -54,7 +54,7 @@ const styles = stylex.create({
 /**
  * Items shape the CC adapter emits on `pluginState.todos` — normalized
  * `todo|processing|completed` alphabet. Mirrors `StepContextTodos` from
- * `@lobechat/types` but inlined to keep this package light.
+ * `@northcx/types` but inlined to keep this package light.
  *
  * `id` is optional: legacy TodoWrite-derived snapshots are positional and
  * have no stable id, while the Task* tools (CC 2.1.143+) populate it with

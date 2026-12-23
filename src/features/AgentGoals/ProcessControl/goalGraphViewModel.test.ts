@@ -2,7 +2,7 @@ import {
   GOAL_ACCEPTANCE_TASK_TITLE,
   GOAL_CLARIFICATION_TITLE,
   GOAL_MACHINE_GATE_TITLE,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalGraphDecision,
   GoalGraphEdge,
@@ -10,7 +10,7 @@ import type {
   GoalGraphNode,
   GoalGraphSnapshot,
   GoalItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { experimentRelations, graphNodeKind, isExperiment } from '../Experiments/model';

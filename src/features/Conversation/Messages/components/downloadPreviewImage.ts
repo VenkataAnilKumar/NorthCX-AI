@@ -1,4 +1,4 @@
-import { downloadFile } from '@lobechat/utils/client';
+import { downloadFile } from '@northcx/utils/client';
 
 import { resolveImageSource } from '@/components/ImageItem/imageDownload';
 import { getFileDownloadUrl } from '@/features/EditorCanvas/fileDownload';

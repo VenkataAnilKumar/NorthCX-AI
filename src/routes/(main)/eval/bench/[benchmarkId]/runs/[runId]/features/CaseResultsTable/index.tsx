@@ -1,7 +1,5 @@
 'use client';
 
-import type { EvalThreadResult } from '@lobechat/types';
-import { formatCost, formatShortenNumber } from '@lobechat/utils';
 import {
   ActionIcon,
   Badge,
@@ -16,6 +14,8 @@ import {
   Tag,
   Tooltip,
 } from '@lobehub/ui';
+import type { EvalThreadResult } from '@northcx/types';
+import { formatCost, formatShortenNumber } from '@northcx/utils';
 import { Footprints, Play, RotateCcw, SearchIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

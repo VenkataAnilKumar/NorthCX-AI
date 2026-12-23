@@ -1,4 +1,4 @@
-import type { HeteroSessionDigest, HeteroSessionImportSource } from '@lobechat/types';
+import type { HeteroSessionDigest, HeteroSessionImportSource } from '@northcx/types';
 
 import { electronHeteroSessionService } from '@/services/electron/heteroSession';
 import { topicService } from '@/services/topic';

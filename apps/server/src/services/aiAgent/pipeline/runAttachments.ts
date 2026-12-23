@@ -1,4 +1,4 @@
-import type { ChatAudioItem, ChatFileItem, ChatVideoItem, FileAccessScope } from '@lobechat/types';
+import type { ChatAudioItem, ChatFileItem, ChatVideoItem, FileAccessScope } from '@northcx/types';
 import debug from 'debug';
 
 import { DocumentService } from '@/server/services/document';

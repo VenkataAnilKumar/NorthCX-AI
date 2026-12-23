@@ -1,11 +1,11 @@
-import { LOADING_FLAT } from '@lobechat/const';
+import { LOADING_FLAT } from '@northcx/const';
 import { type SQL, sql } from 'drizzle-orm';
 
 import { messagePlugins, messages } from '../../schemas';
 
 /**
  * Tools whose result renders through the shared `RunCommand` card. Mirrors the
- * `runCommandProjector` entries in `@lobechat/tool-view-model`'s registry.
+ * `runCommandProjector` entries in `@northcx/tool-view-model`'s registry.
  */
 const RUN_COMMAND_TOOLS: [identifier: string, apiName: string][] = [
   ['claude-code', 'Bash'],
@@ -23,7 +23,7 @@ const CRAWL_PREVIEW_CHARS = 200;
 
 /**
  * Every `identifier/apiName` this SQL reduces. Each one must also have a
- * projector in `@lobechat/tool-view-model`, which the equivalence test checks.
+ * projector in `@northcx/tool-view-model`, which the equivalence test checks.
  */
 export const VIEW_MODEL_REDUCED_TOOLS: string[] = [
   ...RUN_COMMAND_TOOLS.map(([identifier, apiName]) => `${identifier}/${apiName}`),
@@ -76,7 +76,7 @@ const crawlResults = sql`(
 
 /**
  * `message_plugins.state` with the keys the UI view-model projection
- * (`projectToolViewModels` in `@lobechat/tool-view-model`) would drop already
+ * (`projectToolViewModels` in `@northcx/tool-view-model`) would drop already
  * removed, so they never leave the database.
  *
  * Invariant: for every row, projecting this state gives exactly what projecting

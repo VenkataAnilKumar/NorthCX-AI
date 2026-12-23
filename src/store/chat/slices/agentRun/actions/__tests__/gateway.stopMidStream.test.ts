@@ -1,6 +1,6 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { LOADING_FLAT } from '@lobechat/const';
-import type { UIChatMessage } from '@lobechat/types';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { LOADING_FLAT } from '@northcx/const';
+import type { UIChatMessage } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ConstVersion from '@/const/version';

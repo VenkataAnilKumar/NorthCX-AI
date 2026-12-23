@@ -1,7 +1,7 @@
 /** Shared harness for the heterogeneous agent executor scenario tests. */
 
-import type { AgentEventAdapter } from '@lobechat/heterogeneous-agents';
-import { createAdapter } from '@lobechat/heterogeneous-agents';
+import type { AgentEventAdapter } from '@northcx/heterogeneous-agents';
+import { createAdapter } from '@northcx/heterogeneous-agents';
 import { vi } from 'vitest';
 
 import type { HeterogeneousAgentExecutorParams } from '../transports/hetero/heterogeneousAgentExecutor';

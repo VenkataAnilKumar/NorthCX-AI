@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { AgentPluginEntry } from '@lobechat/types';
+import type { AgentPluginEntry } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

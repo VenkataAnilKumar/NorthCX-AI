@@ -1,8 +1,8 @@
 'use client';
 
-import type { VerifyEvidenceChapter } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { VerifyEvidenceChapter } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useState } from 'react';

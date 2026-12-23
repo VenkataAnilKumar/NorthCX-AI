@@ -6,7 +6,7 @@ import type {
   AgentInterventionRequestData,
   AgentInterventionResponseData,
   AgentStreamEvent,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 
 import { DEFAULT_ASK_USER_TIMEOUT_MS } from './constants';
 

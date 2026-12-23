@@ -2,12 +2,12 @@ import {
   formatErrorRef,
   getErrorCodeSpec,
   normalizeChatMessageError,
-} from '@lobechat/model-runtime/errors';
+} from '@northcx/model-runtime/errors';
 import type {
   ChatErrorBudgetContext,
   ChatErrorDispatchContext,
   ChatErrorHeterogeneousContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { StepPresentationData } from '../agentRuntime/types';
 import { getExtremeAck } from './ackPhrases';

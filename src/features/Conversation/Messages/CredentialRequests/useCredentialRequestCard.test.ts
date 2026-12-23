@@ -1,4 +1,4 @@
-import type { TopicCredentialRequest } from '@lobechat/types';
+import type { TopicCredentialRequest } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

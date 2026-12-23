@@ -2,9 +2,9 @@ import type {
   ISandboxService,
   SandboxExportFileResult,
   SandboxMode,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { AgentShareVisitorContext } from '@lobechat/types';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { AgentShareVisitorContext } from '@northcx/types';
 
 import type { FileService } from '@/server/services/file';
 import type { MarketService } from '@/server/services/market';

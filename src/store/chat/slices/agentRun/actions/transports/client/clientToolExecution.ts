@@ -1,6 +1,6 @@
-import { type ToolExecuteData, type ToolResultMessage } from '@lobechat/agent-gateway-client';
-import { mcpTransportContext } from '@lobechat/mcp-elicitation/transport';
-import { type BuiltinToolContext } from '@lobechat/types';
+import { type ToolExecuteData, type ToolResultMessage } from '@northcx/agent-gateway-client';
+import { mcpTransportContext } from '@northcx/mcp-elicitation/transport';
+import { type BuiltinToolContext } from '@northcx/types';
 import debug from 'debug';
 import { produce } from 'immer';
 

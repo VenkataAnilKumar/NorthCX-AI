@@ -4,7 +4,7 @@ import {
   skillPrompt,
   type SkillSource,
   type SkillsPromptOptions,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 
 import type { SkillMeta } from './SkillContextProvider';
 

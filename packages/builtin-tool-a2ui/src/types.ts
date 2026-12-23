@@ -1,8 +1,3 @@
-import type {
-  CreateLiveSurfaceInput,
-  LiveSurfaceToolState,
-  RepairLiveSurfaceScriptInput,
-} from '@lobechat/types';
 import { A2UI_TOOL_IDENTIFIER } from '@lobehub/a2ui/records';
 import {
   A2UI_DOCS_TOOL_NAME,
@@ -11,6 +6,11 @@ import {
   type A2uiToolParams,
   type A2uiToolState,
 } from '@lobehub/a2ui/tool';
+import type {
+  CreateLiveSurfaceInput,
+  LiveSurfaceToolState,
+  RepairLiveSurfaceScriptInput,
+} from '@northcx/types';
 
 export const A2uiIdentifier = A2UI_TOOL_IDENTIFIER;
 

@@ -1,4 +1,4 @@
-import type { VerifyEvidenceType } from '@lobechat/types';
+import type { VerifyEvidenceType } from '@northcx/types';
 import type { TFunction } from 'i18next';
 
 import type { VerifyEvidenceWithUrl } from '@/services/verify';

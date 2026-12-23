@@ -1,4 +1,4 @@
-import type { SkillResourceTreeNode } from '@lobechat/types';
+import type { SkillResourceTreeNode } from '@northcx/types';
 
 /**
  * A skill's files as the file tree takes them: `scripts/check.sh` becomes a

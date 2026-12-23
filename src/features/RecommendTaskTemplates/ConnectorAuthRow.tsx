@@ -1,5 +1,5 @@
-import type { TaskTemplateConnectorReference } from '@lobechat/const';
 import { Button, cssVar, Flexbox, Icon, Image, Text } from '@lobehub/ui';
+import type { TaskTemplateConnectorReference } from '@northcx/const';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinRender, BuiltinRenderProps } from '@lobechat/types';
 import { Block, Flexbox, Highlighter, Image, PreviewGroup, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinRender, BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Globe } from 'lucide-react';
 import { memo } from 'react';

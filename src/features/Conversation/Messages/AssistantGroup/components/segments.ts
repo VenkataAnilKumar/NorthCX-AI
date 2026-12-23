@@ -1,5 +1,5 @@
-import type { AssistantGroupSegment } from '@lobechat/conversation-flow';
-import { splitAssistantGroupFinalAnswer } from '@lobechat/conversation-flow';
+import type { AssistantGroupSegment } from '@northcx/conversation-flow';
+import { splitAssistantGroupFinalAnswer } from '@northcx/conversation-flow';
 
 import { LOADING_FLAT } from '@/const/message';
 

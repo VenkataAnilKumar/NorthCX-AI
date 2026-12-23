@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { WorktreeStartRun } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { WorktreeStartRun } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { dispatchWorktreeTurn } from './dispatchWorktreeTurn';

@@ -12,7 +12,7 @@ import type {
   RefreshLiveSurfaceResult,
   RepairLiveSurfaceScriptInput,
   RepairLiveSurfaceScriptResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   LiveSurfaceModel,

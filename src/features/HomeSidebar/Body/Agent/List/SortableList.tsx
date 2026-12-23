@@ -16,9 +16,9 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { SidebarAgentItem } from '@lobechat/types';
 import { Flexbox, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { SidebarAgentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';

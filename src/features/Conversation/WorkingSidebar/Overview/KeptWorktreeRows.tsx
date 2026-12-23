@@ -1,12 +1,12 @@
 'use client';
 
-import type { ChatTopicMetadata, OwnedWorktree } from '@lobechat/types';
+import { Button, confirmModal, cssVar, Flexbox, Text, toast } from '@lobehub/ui';
+import type { ChatTopicMetadata, OwnedWorktree } from '@northcx/types';
 import {
   isRetiredTopicStatus,
   resolveOwnedWorktrees,
   SUBMODULE_COMMITS_REASON,
-} from '@lobechat/types';
-import { Button, confirmModal, cssVar, Flexbox, Text, toast } from '@lobehub/ui';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { GitBranchIcon, TriangleAlertIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';

@@ -1,5 +1,5 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { type AgentPluginEntry, type AgentPluginMode, getPluginMode } from '@lobechat/types';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { type AgentPluginEntry, type AgentPluginMode, getPluginMode } from '@northcx/types';
 import { and, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
 
 import { agents } from '../../schemas';

@@ -1,7 +1,7 @@
 // cspell:ignore tokenx
-import { filesPrompts } from '@lobechat/prompts';
-import { estimateSerializableTokens } from '@lobechat/token-estimator';
-import type { AssistantContentBlock, UIChatMessage } from '@lobechat/types';
+import { filesPrompts } from '@northcx/prompts';
+import { estimateSerializableTokens } from '@northcx/token-estimator';
+import type { AssistantContentBlock, UIChatMessage } from '@northcx/types';
 
 import { DEFAULT_TEMPLATE, formatTaskMessage } from '../processors/TaskMessage';
 import type {

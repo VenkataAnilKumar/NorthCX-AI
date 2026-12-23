@@ -1,11 +1,11 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
-import { DEVICE_OFFLINE_RUN_STATUS } from '@lobechat/const/goal';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
+import { DEVICE_OFFLINE_RUN_STATUS } from '@northcx/const/goal';
 import type {
   ChatTopicMetadata,
   GoalGraphSnapshot,
   GoalTickResult,
   TaskItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalModel } from '@/database/models/goal';

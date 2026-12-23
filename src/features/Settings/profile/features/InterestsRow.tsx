@@ -1,8 +1,8 @@
 'use client';
 
-import type { InterestAreaKey } from '@lobechat/const';
-import { normalizeInterestsForStorage, resolveInterestAreaKey } from '@lobechat/const';
 import { Block, cssVar, Flexbox, Icon, Input, Text } from '@lobehub/ui';
+import type { InterestAreaKey } from '@northcx/const';
+import { normalizeInterestsForStorage, resolveInterestAreaKey } from '@northcx/const';
 import { BriefcaseIcon } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

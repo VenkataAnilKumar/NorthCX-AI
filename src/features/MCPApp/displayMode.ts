@@ -1,4 +1,4 @@
-import type { McpAppDisplayMode, McpUiResourceMeta } from '@lobechat/const/mcpApp';
+import type { McpAppDisplayMode, McpUiResourceMeta } from '@northcx/const/mcpApp';
 
 export interface DisplayModeOptions {
   appModes?: readonly McpAppDisplayMode[];

@@ -1,6 +1,6 @@
-import { GOAL_GRAPH_CAPABILITY } from '@lobechat/const/goal';
-import type { GoalEdgeKind, GoalGraphSnapshot, GoalNodeKind } from '@lobechat/types';
-import { isMarkKind } from '@lobechat/utils/goalGraph';
+import { GOAL_GRAPH_CAPABILITY } from '@northcx/const/goal';
+import type { GoalEdgeKind, GoalGraphSnapshot, GoalNodeKind } from '@northcx/types';
+import { isMarkKind } from '@northcx/utils/goalGraph';
 
 /** The edge kinds a client without the `marks` capability already draws. */
 const LEGACY_MARK_EDGE: Partial<Record<GoalEdgeKind, GoalEdgeKind>> = {

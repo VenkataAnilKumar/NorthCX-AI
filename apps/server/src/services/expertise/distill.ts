@@ -1,11 +1,11 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   chainExpertiseRuleDistill,
   EXPERTISE_RULE_DISTILL_JSON_SCHEMA,
   EXPERTISE_RULE_DISTILL_PROMPT_VERSION,
   sliceHead,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

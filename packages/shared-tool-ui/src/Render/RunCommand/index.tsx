@@ -1,8 +1,8 @@
 'use client';
 
-import type { RunCommandState } from '@lobechat/tool-runtime';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Block, Flexbox, Highlighter } from '@lobehub/ui';
+import type { RunCommandState } from '@northcx/tool-runtime';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 

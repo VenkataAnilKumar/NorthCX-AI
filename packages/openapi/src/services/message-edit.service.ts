@@ -1,5 +1,5 @@
-import { TOPIC_MESSAGE_SEARCH_LIMIT } from '@lobechat/const';
-import { omitServerOwnedMessageMetadata } from '@lobechat/types';
+import { TOPIC_MESSAGE_SEARCH_LIMIT } from '@northcx/const';
+import { omitServerOwnedMessageMetadata } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray } from 'drizzle-orm';
 

@@ -1,4 +1,4 @@
-import { deriveSandboxStorageKey } from '@lobechat/builtin-tool-cloud-sandbox';
+import { deriveSandboxStorageKey } from '@northcx/builtin-tool-cloud-sandbox';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { readDriveUsage } from '../driveUsage';

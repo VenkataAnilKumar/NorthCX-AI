@@ -1,5 +1,5 @@
-import type { TaskDetailData, TaskDetailSubtask } from '@lobechat/types';
 import { Button, Flexbox, Text } from '@lobehub/ui';
+import type { TaskDetailData, TaskDetailSubtask } from '@northcx/types';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

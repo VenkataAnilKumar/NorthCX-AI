@@ -1,4 +1,4 @@
-import type { ArtboardCommentThreadView } from '@lobechat/types';
+import type { ArtboardCommentThreadView } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ArtboardToolService, ArtboardToolSnapshot } from '../types';

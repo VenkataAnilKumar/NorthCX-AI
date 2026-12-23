@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { EdgeConfig as EdgeConfigReader } from '@lobechat/edge-config';
+import { EdgeConfig as EdgeConfigReader } from '@northcx/edge-config';
 import IORedis from 'ioredis';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

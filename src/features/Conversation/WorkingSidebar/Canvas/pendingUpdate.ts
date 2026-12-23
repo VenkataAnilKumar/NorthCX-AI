@@ -1,6 +1,6 @@
-import { CanvasApiName, CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
-import type { UIChatMessage } from '@lobechat/types';
-import { safeParsePartialJSON } from '@lobechat/utils';
+import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
+import type { UIChatMessage } from '@northcx/types';
+import { safeParsePartialJSON } from '@northcx/utils';
 
 export type CanvasUpdateStatus = 'awaitingApproval' | 'executing' | 'none' | 'streaming';
 

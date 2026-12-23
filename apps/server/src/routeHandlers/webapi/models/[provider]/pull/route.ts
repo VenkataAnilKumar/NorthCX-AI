@@ -1,5 +1,5 @@
-import { type ChatCompletionErrorPayload, type PullModelParams } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { type ChatCompletionErrorPayload, type PullModelParams } from '@northcx/model-runtime';
+import { ChatErrorType } from '@northcx/types';
 
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { runRouteWithLlmRelayRequest } from '@/server/modules/AgentRuntime/llmRelay/requestScope';

@@ -1,5 +1,5 @@
-import { type IThreadType, type ThreadItem } from '@lobechat/types';
-import { ThreadType } from '@lobechat/types';
+import { type IThreadType, type ThreadItem } from '@northcx/types';
+import { ThreadType } from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

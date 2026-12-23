@@ -1,4 +1,4 @@
-import type { DeviceChannel, DeviceListItem } from '@lobechat/types';
+import type { DeviceChannel, DeviceListItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

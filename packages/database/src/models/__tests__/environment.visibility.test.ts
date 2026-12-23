@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { pickDefaultInstance } from '@lobechat/utils/environmentInstance';
+import { pickDefaultInstance } from '@northcx/utils/environmentInstance';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

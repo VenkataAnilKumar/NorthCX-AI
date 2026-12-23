@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 
-import { trace } from '@lobechat/observability-otel/api';
+import { trace } from '@northcx/observability-otel/api';
 import { z } from 'zod';
 
 import type {

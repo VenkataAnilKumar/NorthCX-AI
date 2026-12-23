@@ -1,6 +1,6 @@
-import { getShellSyntaxGuidance } from '@lobechat/builtin-tool-local-system';
-import { isDesktop } from '@lobechat/const';
-import { uuid } from '@lobechat/utils';
+import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
+import { isDesktop } from '@northcx/const';
+import { uuid } from '@northcx/utils';
 
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
@@ -39,7 +39,7 @@ export const getEffectiveWorkingDirectoryPath = (topicId?: string | null): strin
  *
  * Only `parsePlaceholderVariables` (client-side text expansion) still uses
  * these. Agent runs render their temporal placeholders through the shared
- * context engineering core (`@lobechat/mecha`), localized to the user's
+ * context engineering core (`@northcx/mecha`), localized to the user's
  * timezone the same way on every host.
  */
 export const TEMPORAL_VARIABLE_GENERATORS = {

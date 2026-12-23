@@ -1,9 +1,9 @@
 /**
  * @vitest-environment node
  */
-import type { AgentState } from '@lobechat/agent-runtime';
-import { filesPrompts } from '@lobechat/prompts';
-import type { UIChatMessage } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { filesPrompts } from '@northcx/prompts';
+import type { UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type MessagesDeps, queryMessagesFromDB, queryStepEntryMessages } from '../messages';

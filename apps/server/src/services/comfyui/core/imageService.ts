@@ -4,8 +4,8 @@
  * Business logic for image processing including URL fetching
  * and workflow execution
  */
-import { type CreateImagePayload, type CreateImageResponse } from '@lobechat/model-runtime';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { type CreateImagePayload, type CreateImageResponse } from '@northcx/model-runtime';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { type PromptBuilder } from '@saintno/comfyui-sdk';
 import debug from 'debug';
 

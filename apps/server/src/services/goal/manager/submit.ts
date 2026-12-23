@@ -1,5 +1,5 @@
-import { GOAL_MANAGER_QUESTION_TITLE, ROLLOUT_MAX_CANARY_SIZE } from '@lobechat/const/goal';
-import type { GoalItem, GoalManagerState } from '@lobechat/types';
+import { GOAL_MANAGER_QUESTION_TITLE, ROLLOUT_MAX_CANARY_SIZE } from '@northcx/const/goal';
+import type { GoalItem, GoalManagerState } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import type { z } from 'zod';
 

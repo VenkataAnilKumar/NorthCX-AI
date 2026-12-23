@@ -1,4 +1,4 @@
-import { LocalSystemApiName } from '@lobechat/builtin-tool-local-system';
+import { LocalSystemApiName } from '@northcx/builtin-tool-local-system';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ManagedDeviceWake from '@/server/services/deviceGateway/managedDeviceWake';

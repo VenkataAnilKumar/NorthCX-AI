@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { isLocalHeterogeneousType } from '@lobechat/heterogeneous-agents';
+import type { LobeChatDatabase } from '@northcx/database';
+import { isLocalHeterogeneousType } from '@northcx/heterogeneous-agents';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 

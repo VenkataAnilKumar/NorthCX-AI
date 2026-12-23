@@ -1,4 +1,4 @@
-import { explicitScopesBeyondIssuer } from '@lobechat/const';
+import { explicitScopesBeyondIssuer } from '@northcx/const';
 import type { Context } from 'hono';
 
 import { BaseController } from '../common/base.controller';

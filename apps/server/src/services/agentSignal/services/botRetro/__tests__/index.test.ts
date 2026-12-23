@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { PolicyLoad } from '@lobechat/agent-templates';
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import { BOT_RETRO_JSON_SCHEMA, BOT_RETRO_PROMPT_VERSION } from '@lobechat/prompts';
+import { PolicyLoad } from '@northcx/agent-templates';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import { BOT_RETRO_JSON_SCHEMA, BOT_RETRO_PROMPT_VERSION } from '@northcx/prompts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentDocumentVfsError } from '@/server/services/agentDocumentVfs/errors';

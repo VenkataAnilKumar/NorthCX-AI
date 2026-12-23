@@ -1,17 +1,17 @@
-import type * as SSRFSafeFetchModule from '@lobechat/ssrf-safe-fetch';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import type * as SSRFSafeFetchModule from '@northcx/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ComfyUIConnectionService } from '@/server/services/comfyui/core/comfyUIConnectionService';
 import { ServicesError } from '@/server/services/comfyui/errors';
 
-vi.mock('@lobechat/ssrf-safe-fetch', async (importOriginal) => {
+vi.mock('@northcx/ssrf-safe-fetch', async (importOriginal) => {
   const mod = await importOriginal<typeof SSRFSafeFetchModule>();
   return { ...mod, ssrfSafeFetch: vi.fn() };
 });
 
 const realSsrfSafeFetch = async () =>
-  (await vi.importActual<typeof SSRFSafeFetchModule>('@lobechat/ssrf-safe-fetch')).ssrfSafeFetch;
+  (await vi.importActual<typeof SSRFSafeFetchModule>('@northcx/ssrf-safe-fetch')).ssrfSafeFetch;
 
 describe('ComfyUIConnectionService', () => {
   let service: ComfyUIConnectionService;

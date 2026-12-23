@@ -6,7 +6,7 @@ import type {
   CanvasRuntimeBundle,
   CanvasRuntimeManifest,
   CanvasRuntimeModule,
-} from '@lobechat/canvas/runtime';
+} from '@northcx/canvas/runtime';
 import { build, type ESTree, parseAst, type Plugin, type ResolvedConfig, Visitor } from 'vite';
 
 const virtualId = 'virtual:canvas-runtime';

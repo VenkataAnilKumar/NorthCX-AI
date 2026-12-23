@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   resolveReviewAccess: vi.fn(),
 }));
 
-vi.mock('@lobechat/utils/server', () => ({
+vi.mock('@northcx/utils/server', () => ({
   getUserAuth: mocks.getUserAuth,
 }));
 

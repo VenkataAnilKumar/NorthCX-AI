@@ -1,4 +1,4 @@
-import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import type { SQL } from 'drizzle-orm';
 import { sql } from 'drizzle-orm';
 

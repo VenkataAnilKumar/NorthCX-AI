@@ -1,4 +1,4 @@
-import type { ToolAfterCallContext } from '@lobechat/types';
+import type { ToolAfterCallContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agentBuilderExecutor } from './executor';
@@ -18,7 +18,7 @@ const {
   mockUpdateAgentConfig: vi.fn(),
 }));
 
-vi.mock('@lobechat/agent-manager-runtime', () => ({
+vi.mock('@northcx/agent-manager-runtime', () => ({
   AgentManagerRuntime: vi.fn(function () {
     return { updateAgentConfig: mockUpdateAgentConfig };
   }),

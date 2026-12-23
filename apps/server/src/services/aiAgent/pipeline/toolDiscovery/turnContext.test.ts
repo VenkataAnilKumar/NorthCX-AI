@@ -1,6 +1,6 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { GoalIdentifier } from '@lobechat/builtin-tool-goal';
-import { ProjectIdentifier } from '@lobechat/builtin-tool-project';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { GoalIdentifier } from '@northcx/builtin-tool-goal';
+import { ProjectIdentifier } from '@northcx/builtin-tool-project';
 import { describe, expect, it, vi } from 'vitest';
 
 import { collectSelectedToolIds, resolveTurnScopedPluginIds } from './turnContext';

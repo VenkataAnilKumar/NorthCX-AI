@@ -1,4 +1,4 @@
-import { type MemoryContextStoryDossier, type MemoryContextStorySummary } from '@lobechat/types';
+import { type MemoryContextStoryDossier, type MemoryContextStorySummary } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { groupStories, splitDossiers } from './derive';

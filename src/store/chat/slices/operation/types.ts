@@ -4,8 +4,8 @@ import type {
   MessageMapScope,
   MessageMetadata,
   UploadFileItem,
-} from '@lobechat/types';
-import { mergeMcpAppSource } from '@lobechat/types';
+} from '@northcx/types';
+import { mergeMcpAppSource } from '@northcx/types';
 
 import type { QueuedFollowUpRequest } from '@/services/aiAgent';
 

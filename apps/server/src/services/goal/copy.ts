@@ -1,4 +1,4 @@
-import type { GoalConfig, GoalCreateConfig, VerifyCheckDefinition } from '@lobechat/types';
+import type { GoalConfig, GoalCreateConfig, VerifyCheckDefinition } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, asc, eq } from 'drizzle-orm';
 

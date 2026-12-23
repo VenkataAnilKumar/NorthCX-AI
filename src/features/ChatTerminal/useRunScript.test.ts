@@ -17,7 +17,7 @@ const { refresh, env, closeTab, createTab, writeInput, toggleTerminalPanel } = v
   writeInput: vi.fn(),
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return env.desktop;
   },

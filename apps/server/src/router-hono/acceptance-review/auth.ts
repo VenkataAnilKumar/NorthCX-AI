@@ -1,4 +1,4 @@
-import { siteOriginMatches } from '@lobechat/utils/siteOrigin';
+import { siteOriginMatches } from '@northcx/utils/siteOrigin';
 import type { MiddlewareHandler } from 'hono';
 
 import { getServerDB } from '@/database/core/db-adaptor';

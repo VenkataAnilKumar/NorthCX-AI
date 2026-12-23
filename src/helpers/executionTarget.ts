@@ -1,4 +1,4 @@
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
 import type {
   AgentDeviceOverride,
   DeviceExecutionTarget,
@@ -6,17 +6,17 @@ import type {
   LobeAgentAgencyConfig,
   LobeAgentChatConfig,
   RuntimeEnvMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   executionTargetToRuntimeMode,
   isDeviceCapablePlan,
   isDeviceLockedPlan,
   RequestTrigger,
   resolveToolMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
-// The pure mode / plan predicates live in `@lobechat/types` so the shared
-// tool rules in `@lobechat/mecha` can use them; re-exported here for the
+// The pure mode / plan predicates live in `@northcx/types` so the shared
+// tool rules in `@northcx/mecha` can use them; re-exported here for the
 // existing host consumers.
 export { executionTargetToRuntimeMode, isDeviceCapablePlan, isDeviceLockedPlan, resolveToolMode };
 
@@ -535,7 +535,7 @@ export const resolveRuntimeMode = (
     }),
   );
 
-export type { ExecutionPlan, ExecutionPlanUnroutedReason } from '@lobechat/types';
+export type { ExecutionPlan, ExecutionPlanUnroutedReason } from '@northcx/types';
 
 export type ExecutionManifestEnvironment =
   Exclude<ExecutionPlan['kind'], 'device-wakeable'> | 'local';

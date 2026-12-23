@@ -3,8 +3,8 @@ import {
   type CanvasManifest,
   getCanvasFileExtension,
   isCanvasTextPath,
-} from '@lobechat/canvas';
-import type { CanvasPublishBundle, CanvasPublishFile } from '@lobechat/types';
+} from '@northcx/canvas';
+import type { CanvasPublishBundle, CanvasPublishFile } from '@northcx/types';
 import { z } from 'zod';
 
 import type { CanvasStorageService } from './storage';

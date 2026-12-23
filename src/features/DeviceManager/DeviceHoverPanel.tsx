@@ -1,7 +1,7 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import dayjs from 'dayjs';
 import {
   CableIcon,

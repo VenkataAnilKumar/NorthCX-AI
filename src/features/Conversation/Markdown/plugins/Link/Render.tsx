@@ -1,4 +1,4 @@
-import { parsePullRequestUrl } from '@lobechat/utils/githubPullRequest';
+import { parsePullRequestUrl } from '@northcx/utils/githubPullRequest';
 
 import { EntityLinkElement } from '@/features/EntityLink';
 import type { EntityLinkElementProps } from '@/features/EntityLink/types';

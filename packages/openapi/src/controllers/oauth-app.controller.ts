@@ -1,5 +1,5 @@
-import type { ApiKeyScope } from '@lobechat/const';
-import { hasApiKeyScope, isOAuthApiScope } from '@lobechat/const';
+import type { ApiKeyScope } from '@northcx/const';
+import { hasApiKeyScope, isOAuthApiScope } from '@northcx/const';
 import type { Context } from 'hono';
 
 import { BaseController } from '../common/base.controller';

@@ -5,8 +5,8 @@ import {
   resolveWorkspaceAssetContentType,
   toWorkspaceAbsolutePath,
   WORKSPACE_HTML_ARTIFACT_MAX_FILE_BYTES,
-} from '@lobechat/html-artifact';
-import { base64ToBytes, getMimeType } from '@lobechat/utils';
+} from '@northcx/html-artifact';
+import { base64ToBytes, getMimeType } from '@northcx/utils';
 
 import { cloudSandboxService } from '@/services/cloudSandbox';
 import { type LocalFilePreview, projectFileService } from '@/services/projectFile';
@@ -22,7 +22,7 @@ export {
   WORKSPACE_HTML_ARTIFACT_MAX_FILE_BYTES,
   WORKSPACE_HTML_ARTIFACT_MAX_FILES,
   WORKSPACE_HTML_ARTIFACT_MAX_TOTAL_BYTES,
-} from '@lobechat/html-artifact';
+} from '@northcx/html-artifact';
 
 const quoteShellArg = (value: string): string => `'${value.replaceAll("'", `'\\''`)}'`;
 

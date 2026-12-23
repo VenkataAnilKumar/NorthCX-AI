@@ -1,5 +1,5 @@
-import type * as LobechatConst from '@lobechat/const';
-import { OFFICIAL_URL } from '@lobechat/const';
+import type * as LobechatConst from '@northcx/const';
+import { OFFICIAL_URL } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -48,7 +48,7 @@ vi.mock('@/services/electron/system', () => ({
 
 const importDesktopActions = async () => {
   vi.resetModules();
-  vi.doMock('@lobechat/const', async (importOriginal) => ({
+  vi.doMock('@northcx/const', async (importOriginal) => ({
     ...((await importOriginal()) as typeof LobechatConst),
     isDesktop: true,
   }));
@@ -56,7 +56,7 @@ const importDesktopActions = async () => {
 };
 
 const restoreDesktopMock = () => {
-  vi.doUnmock('@lobechat/const');
+  vi.doUnmock('@northcx/const');
   vi.resetModules();
 };
 

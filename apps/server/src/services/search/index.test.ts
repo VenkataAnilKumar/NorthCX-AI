@@ -1,4 +1,4 @@
-import { Crawler } from '@lobechat/web-crawler';
+import { Crawler } from '@northcx/web-crawler';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { toolsEnv } from '@/envs/tools';
@@ -37,7 +37,7 @@ const crawlResult = (crawler: string, content: string) => ({
 });
 
 // Mock dependencies
-vi.mock('@lobechat/web-crawler');
+vi.mock('@northcx/web-crawler');
 vi.mock('./impls');
 vi.mock('@/envs/tools', () => ({
   toolsEnv: {
@@ -728,13 +728,13 @@ describe('SearchService', () => {
   });
 
   describe('DEFAULT_CRAWLER_IMPLS', () => {
-    it('should stay in sync with DEFAULT_CRAWL_IMPLS from @lobechat/web-crawler', async () => {
+    it('should stay in sync with DEFAULT_CRAWL_IMPLS from @northcx/web-crawler', async () => {
       // The local copy is an intentional duplicate to avoid eagerly importing
       // the crawler module graph; this guards against the two drifting apart.
-      // `@lobechat/web-crawler` is auto-mocked in this file (which empties its
+      // `@northcx/web-crawler` is auto-mocked in this file (which empties its
       // arrays), so read the real export via importActual.
       const { DEFAULT_CRAWL_IMPLS } = await vi.importActual<{ DEFAULT_CRAWL_IMPLS: string[] }>(
-        '@lobechat/web-crawler',
+        '@northcx/web-crawler',
       );
 
       expect(DEFAULT_CRAWLER_IMPLS).toEqual(DEFAULT_CRAWL_IMPLS);

@@ -1,13 +1,6 @@
 'use client';
 
 import {
-  CUSTOM_EXTERNAL_AGENT_TYPE,
-  EXTERNAL_AGENT_CONFIGS,
-  type ExternalAgentType,
-} from '@lobechat/heterogeneous-agents';
-import { registeredExternalAgentDescriptor } from '@lobechat/heterogeneous-agents/connectAgent';
-import type { DeviceListItem } from '@lobechat/types';
-import {
   ActionIcon,
   Button,
   createModal,
@@ -18,6 +11,13 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import {
+  CUSTOM_EXTERNAL_AGENT_TYPE,
+  EXTERNAL_AGENT_CONFIGS,
+  type ExternalAgentType,
+} from '@northcx/heterogeneous-agents';
+import { registeredExternalAgentDescriptor } from '@northcx/heterogeneous-agents/connectAgent';
+import type { DeviceListItem } from '@northcx/types';
 import { t as i18nT } from 'i18next';
 import { RefreshCw } from 'lucide-react';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';

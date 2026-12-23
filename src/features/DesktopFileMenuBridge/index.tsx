@@ -1,7 +1,7 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useCallback } from 'react';
 
 import { useOpenCreateAgentModal } from '@/features/AgentIdentityModal/useOpenCreateAgentModal';

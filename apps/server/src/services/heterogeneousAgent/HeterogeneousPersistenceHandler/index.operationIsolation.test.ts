@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { parse } from '@lobechat/conversation-flow';
+import { parse } from '@northcx/conversation-flow';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { __resetOperationStatesForTesting } from '.';

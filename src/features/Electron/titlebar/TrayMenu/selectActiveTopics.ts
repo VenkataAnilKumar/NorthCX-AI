@@ -1,4 +1,4 @@
-import type { TrayActiveTopicItem } from '@lobechat/electron-client-ipc';
+import type { TrayActiveTopicItem } from '@northcx/electron-client-ipc';
 
 import type { ChatStoreState } from '@/store/chat/initialState';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';

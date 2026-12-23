@@ -1,4 +1,4 @@
-import { AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskStatus } from '@northcx/types';
 import { z } from 'zod';
 
 import { dateTimeSchema } from './common.type';

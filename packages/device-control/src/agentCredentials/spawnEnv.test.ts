@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/
 import os from 'node:os';
 import path from 'node:path';
 
-import type { AgentRunCredential } from '@lobechat/types';
+import type { AgentRunCredential } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { resolveAgentCredentialSpawnEnv, resolveRunCredentialSpawnEnv } from './spawnEnv';

@@ -18,7 +18,7 @@ vi.mock('./oidcProvider', () => ({
   getOIDCProvider: vi.fn(),
 }));
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   getServerDB: vi.fn(async () => ({
     select: vi.fn(function (fields: Record<string, unknown>) {
       return {
@@ -40,7 +40,7 @@ vi.mock('@lobechat/database', () => ({
   })),
 }));
 
-vi.mock('@lobechat/database/schemas', () => ({
+vi.mock('@northcx/database/schemas', () => ({
   oidcClients: { id: 'id', name: 'name', policyUri: 'policyUri', userId: 'userId' },
   users: { fullName: 'fullName', id: 'id', username: 'username' },
 }));

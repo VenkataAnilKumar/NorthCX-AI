@@ -1,5 +1,5 @@
-import { isGoalIdentifier } from '@lobechat/builtin-tool-goal';
-import type { AssistantContentBlock, ChatToolPayloadWithResult } from '@lobechat/types';
+import { isGoalIdentifier } from '@northcx/builtin-tool-goal';
+import type { AssistantContentBlock, ChatToolPayloadWithResult } from '@northcx/types';
 
 export interface OperationGoal {
   criteriaCount: number;

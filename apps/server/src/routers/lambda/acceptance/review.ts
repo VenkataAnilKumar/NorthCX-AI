@@ -3,7 +3,7 @@ import {
   acceptanceRejectIntents,
   reviewAdjudications,
   reviewProposalEdits,
-} from '@lobechat/const/verify';
+} from '@northcx/const/verify';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

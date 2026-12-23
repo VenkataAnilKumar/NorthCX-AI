@@ -1,4 +1,4 @@
-import { type ProviderConfig } from '@lobechat/types';
+import { type ProviderConfig } from '@northcx/types';
 import * as AiModels from 'model-bank';
 import { type AiFullModelCard, type LobeDefaultAiModelListItem, ModelProvider } from 'model-bank';
 

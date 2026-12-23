@@ -4,7 +4,7 @@ import {
   type GatewayConnectionError,
   type GatewayConnectionStatus,
   type NetworkProxySettings,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 

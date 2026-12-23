@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   acceptances,
   agents,
@@ -9,9 +9,9 @@ import {
   verifyRuns,
   workspaceMembers,
   workspaces,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { PROJECT_CREATOR_TRANSFER_FIRST, PROJECT_PRIVATE_TRANSFER } from '@lobechat/types';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { PROJECT_CREATOR_TRANSFER_FIRST, PROJECT_PRIVATE_TRANSFER } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

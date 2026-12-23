@@ -1,6 +1,6 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import type { ProjectStatus, ProjectVisibility } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import type { ProjectStatus, ProjectVisibility } from '@northcx/types';
 import { and, asc, desc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 
 import { agents } from '../../schemas/agent';

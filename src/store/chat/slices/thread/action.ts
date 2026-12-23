@@ -1,17 +1,17 @@
 // Disable the auto sort key eslint rule to make the code more logic and readable
-import { LOADING_FLAT, TRACING_SCENARIOS } from '@lobechat/const';
+import { LOADING_FLAT, TRACING_SCENARIOS } from '@northcx/const';
 import {
   chainSummaryTitle,
   TOPIC_TITLE_JSON_SCHEMA,
   TOPIC_TITLE_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import {
   type CreateMessageParams,
   type IThreadType,
   RequestTrigger,
   type ThreadItem,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';

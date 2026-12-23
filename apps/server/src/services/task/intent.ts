@@ -1,5 +1,5 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainTaskInstruction,
   chainTaskIntent,
@@ -7,9 +7,9 @@ import {
   TASK_INSTRUCTION_PROMPT_VERSION,
   TASK_INTENT_JSON_SCHEMA,
   TASK_INTENT_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { TaskInstructionSynthesis, TaskIntentAnalysis } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { TaskInstructionSynthesis, TaskIntentAnalysis } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 

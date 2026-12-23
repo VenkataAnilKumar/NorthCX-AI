@@ -1,4 +1,4 @@
-import type { MatchContext } from '@lobechat/eval-rubric';
+import type { MatchContext } from '@northcx/eval-rubric';
 import type {
   EvalBenchmarkRubric,
   EvalConfig,
@@ -6,7 +6,7 @@ import type {
   EvalRunConfig,
   RubricType,
   UserSystemAgentConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';
@@ -35,7 +35,7 @@ vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
 }));
 
 const mockSsrfSafeFetch = vi.fn();
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({
+vi.mock('@northcx/ssrf-safe-fetch', () => ({
   ssrfSafeFetch: (...args: any[]) => mockSsrfSafeFetch(...args),
 }));
 

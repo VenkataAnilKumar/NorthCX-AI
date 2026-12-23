@@ -1,8 +1,8 @@
 'use client';
 
-import { EMPTY_ARRAY } from '@lobechat/const';
 import { ActionIcon, DropdownMenu, Icon, Text } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { EMPTY_ARRAY } from '@northcx/const';
 import { MoreHorizontalIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

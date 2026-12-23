@@ -2,14 +2,15 @@
  * Agent-facing device RPCs: CLI quotas and model catalogs, agent run dispatch,
  * and tool / MCP / message-API calls.
  */
+import type { ReadResourceResult } from '@modelcontextprotocol/client';
 import {
   describeGatewayRequestFailure,
   type DeviceMessageApiResult,
   type DeviceToolCallResult,
   type GatewayMcpParams,
   type GatewayToolCallCompletion,
-} from '@lobechat/device-gateway-client';
-import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
+} from '@northcx/device-gateway-client';
+import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type {
   AntigravityQuotaParams,
   AntigravityQuotaSnapshot,
@@ -18,7 +19,7 @@ import type {
   CodexQuotaSnapshot,
   KimiCodeQuotaSnapshot,
   SubscriptionAccountRouting,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 import type {
   AgentRunCredential,
   CodexCollaborationMode,
@@ -29,8 +30,7 @@ import type {
   HeterogeneousAgentModelCatalog,
   HeteroPermissionMode,
   ListHeterogeneousAgentModelsParams,
-} from '@lobechat/types';
-import type { ReadResourceResult } from '@modelcontextprotocol/client';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { McpTool } from '@/libs/mcp/types';

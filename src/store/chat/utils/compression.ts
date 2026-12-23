@@ -1,9 +1,9 @@
-import { contextReplayMessageIds } from '@lobechat/context-engine';
+import { contextReplayMessageIds } from '@northcx/context-engine';
 import {
   type CompressionGroupMetadata,
   type ConversationContext,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { type Operation } from '../slices/operation/types';
 

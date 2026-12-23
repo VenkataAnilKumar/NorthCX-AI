@@ -1,5 +1,5 @@
-import type { FollowUpBehavior, UserGeneralConfig } from '@lobechat/types';
-import { DEFAULT_FOLLOW_UP_BEHAVIOR } from '@lobechat/types';
+import type { FollowUpBehavior, UserGeneralConfig } from '@northcx/types';
+import { DEFAULT_FOLLOW_UP_BEHAVIOR } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

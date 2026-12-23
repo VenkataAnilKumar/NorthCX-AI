@@ -1,7 +1,4 @@
-import {
-  getWorkspaceRolePermissionCodes,
-  PERSONAL_DEFAULT_PERMISSIONS,
-} from '@lobechat/const/rbac';
+import { getWorkspaceRolePermissionCodes, PERSONAL_DEFAULT_PERMISSIONS } from '@northcx/const/rbac';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '@/database/type';

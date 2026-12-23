@@ -1,11 +1,11 @@
-import { DEFAULT_MINI_SYSTEM_AGENT_ITEM, TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { DEFAULT_MINI_SYSTEM_AGENT_ITEM, TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   AGENT_SIGNAL_FEEDBACK_DOMAIN_JSON_SCHEMA,
   AGENT_SIGNAL_FEEDBACK_DOMAIN_PROMPT_VERSION,
   chainAgentSignalAnalyzeIntentRoute,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 

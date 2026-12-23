@@ -1,13 +1,13 @@
-import { isDesktop, randomAgentName } from '@lobechat/const';
-import { type AgentContextDocument } from '@lobechat/context-engine';
-import { getHeterogeneousTypeLabel } from '@lobechat/heterogeneous-agents';
+import { toast } from '@lobehub/ui';
+import { isDesktop, randomAgentName } from '@northcx/const';
+import { type AgentContextDocument } from '@northcx/context-engine';
+import { getHeterogeneousTypeLabel } from '@northcx/heterogeneous-agents';
 import {
   applyWorkingDirByDevicePatch,
   isChatGroupSessionId,
   isSharedExecutionTarget,
   type LobeAgentAgencyConfig,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
 import { produce } from 'immer';

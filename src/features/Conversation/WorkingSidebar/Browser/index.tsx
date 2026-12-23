@@ -1,7 +1,7 @@
-import { isDesktop } from '@lobechat/const';
-import { nanoid } from '@lobechat/utils';
 import { ActionIcon, Button, Center, Empty, Flexbox, Icon, Input, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import { nanoid } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import {
   Camera,

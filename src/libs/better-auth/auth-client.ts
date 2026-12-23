@@ -1,4 +1,4 @@
-import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@lobechat/const';
+import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@northcx/const';
 import { adminClient, inferAdditionalFields, magicLinkClient } from 'better-auth/client/plugins';
 import { createAuthClient } from 'better-auth/react';
 

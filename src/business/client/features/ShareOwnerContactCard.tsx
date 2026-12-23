@@ -1,4 +1,4 @@
-import type { ContactUserProfile } from '@lobechat/types';
+import type { ContactUserProfile } from '@northcx/types';
 
 export interface ShareOwnerContactCardProps {
   /** The shared Agent's creator, whose limit refused the reply. */

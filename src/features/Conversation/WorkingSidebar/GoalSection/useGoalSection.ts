@@ -1,7 +1,7 @@
 import {
   deriveOperationGoals,
   type OperationGoal,
-} from '@lobechat/builtin-tools/operationArtifacts';
+} from '@northcx/builtin-tools/operationArtifacts';
 import { useMemo } from 'react';
 
 import {

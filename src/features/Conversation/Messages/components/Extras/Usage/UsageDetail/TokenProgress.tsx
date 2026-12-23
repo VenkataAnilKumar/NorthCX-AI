@@ -1,5 +1,5 @@
-import { formatUsageValue } from '@lobechat/utils';
 import { cssVar, Flexbox } from '@lobehub/ui';
+import { formatUsageValue } from '@northcx/utils';
 import { memo } from 'react';
 
 export interface TokenProgressItem {

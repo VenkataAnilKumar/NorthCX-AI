@@ -1,4 +1,4 @@
-import type { AgentOperationStatus } from '@lobechat/types';
+import type { AgentOperationStatus } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

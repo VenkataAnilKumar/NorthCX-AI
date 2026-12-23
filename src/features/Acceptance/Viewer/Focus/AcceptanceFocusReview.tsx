@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceChecklistItem } from '@lobechat/types';
 import { Button, Flexbox, Icon, Text, useResponsive } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceChecklistItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Plus } from 'lucide-react';
 import { useState } from 'react';

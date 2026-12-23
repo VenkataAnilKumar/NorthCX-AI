@@ -2,9 +2,9 @@ import {
   type DeliverToRouteParams,
   type DeliverToRouteState,
   WebhookDeliveryIdentifier,
-} from '@lobechat/builtin-tool-webhook';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
-import { activeWebhookRoutes, isInboundWebhookOfKind, RequestTrigger } from '@lobechat/types';
+} from '@northcx/builtin-tool-webhook';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
+import { activeWebhookRoutes, isInboundWebhookOfKind, RequestTrigger } from '@northcx/types';
 
 import { deliverWebhookRouteToChannel } from '@/business/server/channel/runDelivery';
 import { AgentOperationModel } from '@/database/models/agentOperation';

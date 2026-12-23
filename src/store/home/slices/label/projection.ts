@@ -1,4 +1,4 @@
-import type { AgentLabelListItem } from '@lobechat/types';
+import type { AgentLabelListItem } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 

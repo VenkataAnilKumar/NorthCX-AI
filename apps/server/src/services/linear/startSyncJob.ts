@@ -1,5 +1,5 @@
-import type { LinearSyncJobErrorCode, LinearSyncJobMetadata } from '@lobechat/types';
-import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
+import type { LinearSyncJobErrorCode, LinearSyncJobMetadata } from '@northcx/types';
+import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { TRPCClientError } from '@trpc/client';
 
 import { AsyncTaskModel } from '@/database/models/asyncTask';

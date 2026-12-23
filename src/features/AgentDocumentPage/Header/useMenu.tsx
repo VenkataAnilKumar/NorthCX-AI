@@ -1,8 +1,8 @@
-import { buildAgentDocumentUrl } from '@lobechat/builtin-tool-agent-documents';
-import { isDesktop } from '@lobechat/const';
 import { useEditor } from '@lobehub/editor/react';
 import type { DropdownItem } from '@lobehub/ui';
 import { confirmModal, cssVar, Icon, toast, useResponsive } from '@lobehub/ui';
+import { buildAgentDocumentUrl } from '@northcx/builtin-tool-agent-documents';
+import { isDesktop } from '@northcx/const';
 import { Download, Link2, Maximize2, Trash2 } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

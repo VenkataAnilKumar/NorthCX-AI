@@ -1,7 +1,7 @@
-import type { CanvasPreviewProject } from '@lobechat/canvas';
-import { createCanvasPreviewDocument } from '@lobechat/canvas/preview';
 import { Alert, useThemeMode } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { CanvasPreviewProject } from '@northcx/canvas';
+import { createCanvasPreviewDocument } from '@northcx/canvas/preview';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

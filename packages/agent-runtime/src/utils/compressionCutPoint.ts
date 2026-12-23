@@ -1,5 +1,5 @@
-import { countContextTokens } from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+import { countContextTokens } from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 
 /**
  * Mark every index a compression cut may not land on.

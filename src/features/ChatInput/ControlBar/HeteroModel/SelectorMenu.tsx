@@ -1,13 +1,3 @@
-import type {
-  HeterogeneousAgentMode,
-  HeterogeneousProviderConfig,
-  HeterogeneousReasoningEffort,
-  HeterogeneousSpeedMode,
-  HeterogeneousTopicPin,
-  HeteroSelection,
-  HeteroSelectorCapability,
-  ListHeterogeneousAgentModelsParams,
-} from '@lobechat/types';
 import {
   DropdownMenuPopup,
   DropdownMenuPortal,
@@ -17,6 +7,16 @@ import {
   renderDropdownMenuItems,
   Tooltip,
 } from '@lobehub/ui';
+import type {
+  HeterogeneousAgentMode,
+  HeterogeneousProviderConfig,
+  HeterogeneousReasoningEffort,
+  HeterogeneousSpeedMode,
+  HeterogeneousTopicPin,
+  HeteroSelection,
+  HeteroSelectorCapability,
+  ListHeterogeneousAgentModelsParams,
+} from '@northcx/types';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

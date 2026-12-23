@@ -8,7 +8,7 @@ import { aiModels, users, workspaces } from '../../schemas';
 import type { LobeChatDatabase } from '../../type';
 import { AiModelModel } from '../aiModel';
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([
     { id: 'gpt-4', providerId: 'openai', type: 'chat' },
     { id: 'dall-e-3', providerId: 'openai', type: 'image' },

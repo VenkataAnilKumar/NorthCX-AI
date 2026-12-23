@@ -1,6 +1,6 @@
-import { CHANNEL_URL } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { ActionIcon, copyToClipboard, DropdownMenu, toast } from '@lobehub/ui';
+import { CHANNEL_URL } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { ArrowRight, Copy } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { UserCredSummary } from '@lobechat/types';
+import type { UserCredSummary } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

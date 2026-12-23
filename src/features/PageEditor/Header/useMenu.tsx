@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
 import type { DropdownItem } from '@lobehub/ui';
 import { confirmModal, cssVar, Icon, toast, useResponsive } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import {
   Clock3Icon,
   CopyPlus,

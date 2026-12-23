@@ -1,7 +1,7 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
-import type { TwitterPost, TwitterProfile } from '@lobechat/connector-data/twitter';
-import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@lobechat/prompts';
-import type { OnboardingTaskSource } from '@lobechat/types';
+import { ConnectorDataError } from '@northcx/connector-data';
+import type { TwitterPost, TwitterProfile } from '@northcx/connector-data/twitter';
+import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@northcx/prompts';
+import type { OnboardingTaskSource } from '@northcx/types';
 
 import type { TwitterTaskRecommendationProviderConfig } from '../config';
 import type { TaskRecommendationProvider } from '../types';

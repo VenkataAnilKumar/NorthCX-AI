@@ -4,7 +4,7 @@ import type {
   NorthCXTestMode,
   NorthCXTestStep,
   NorthCXTestSummary,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { formatValue, humanize } from './format';
 import { phrasesOf } from './quality';

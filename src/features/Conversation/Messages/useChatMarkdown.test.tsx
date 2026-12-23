@@ -1,4 +1,4 @@
-import { LOADING_FLAT } from '@lobechat/const';
+import { LOADING_FLAT } from '@northcx/const';
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

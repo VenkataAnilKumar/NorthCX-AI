@@ -1,7 +1,7 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { HeterogeneousAgentModel } from '@lobechat/types';
-import { parseModelTuple } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { HeterogeneousAgentModel } from '@northcx/types';
+import { parseModelTuple } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import type { AcpAgentSessionOptions } from '../../core/acp/agentSession';
 import {

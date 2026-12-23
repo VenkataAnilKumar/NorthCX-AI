@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   openAllAgentsDrawer: vi.fn(),
 }));
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   useWatchBroadcast: (event: string, handler: () => void) => mocks.handlers.set(event, handler),
 }));
 

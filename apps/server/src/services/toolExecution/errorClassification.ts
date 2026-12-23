@@ -1,4 +1,4 @@
-import { pickString, toRecord } from '@lobechat/utils/object';
+import { pickString, toRecord } from '@northcx/utils/object';
 
 export type ToolErrorKind = 'replan' | 'retry' | 'stop';
 

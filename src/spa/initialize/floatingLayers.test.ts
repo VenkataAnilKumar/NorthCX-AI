@@ -1,5 +1,5 @@
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import { getFloatingCollisionPadding, setFloatingCollisionPadding } from '@lobehub/ui';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { reserveTitleBarForFloatingLayers } from './floatingLayers';

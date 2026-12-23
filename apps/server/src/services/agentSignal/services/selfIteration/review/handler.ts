@@ -1,10 +1,10 @@
-import type { SourceAgentNightlyReviewRequested } from '@lobechat/agent-signal/source';
-import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { tracer } from '@lobechat/observability-otel/modules/agent-signal';
-import { createAgentSignalSelfIterationPrompt } from '@lobechat/prompts';
-import { isNonEmptyString } from '@lobechat/utils';
+import type { SourceAgentNightlyReviewRequested } from '@northcx/agent-signal/source';
+import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { tracer } from '@northcx/observability-otel/modules/agent-signal';
+import { createAgentSignalSelfIterationPrompt } from '@northcx/prompts';
+import { isNonEmptyString } from '@northcx/utils';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

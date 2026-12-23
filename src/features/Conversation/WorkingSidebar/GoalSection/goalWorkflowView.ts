@@ -1,5 +1,5 @@
-import type { OperationGoal } from '@lobechat/builtin-tools/operationArtifacts';
-import type { GoalNodeStatus } from '@lobechat/types';
+import type { OperationGoal } from '@northcx/builtin-tools/operationArtifacts';
+import type { GoalNodeStatus } from '@northcx/types';
 
 export type GoalWorkflowRowState = 'done' | 'running' | 'waiting' | 'pending';
 

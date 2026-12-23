@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 
 import { type labPreferSelectors } from '@/store/user/slices/preference/selectors/labPrefer';
 

@@ -1,5 +1,5 @@
-import type { EnvironmentConfiguration } from '@lobechat/types';
-import { layoutRepositorySources, withRepositorySetup } from '@lobechat/types';
+import type { EnvironmentConfiguration } from '@northcx/types';
+import { layoutRepositorySources, withRepositorySetup } from '@northcx/types';
 
 /** Long enough for a shallow clone and a dependency install. */
 export const SANDBOX_ENVIRONMENT_INIT_TIMEOUT_MS = 600_000;

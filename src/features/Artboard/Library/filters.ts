@@ -1,4 +1,4 @@
-import type { ArtboardPhase } from '@lobechat/types';
+import type { ArtboardPhase } from '@northcx/types';
 
 /** The fields of a Docs artboard list row the filters read. */
 export interface ArtboardListFilterable {

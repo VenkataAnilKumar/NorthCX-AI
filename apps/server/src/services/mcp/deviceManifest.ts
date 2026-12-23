@@ -1,6 +1,6 @@
-import { type LobeChatDatabase } from '@lobechat/database';
-import { GetStreamableMcpServerManifestInputSchema } from '@lobechat/types';
-import type { McpDeviceBinding } from '@lobechat/utils/mcpEndpoint';
+import { type LobeChatDatabase } from '@northcx/database';
+import { GetStreamableMcpServerManifestInputSchema } from '@northcx/types';
+import type { McpDeviceBinding } from '@northcx/utils/mcpEndpoint';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

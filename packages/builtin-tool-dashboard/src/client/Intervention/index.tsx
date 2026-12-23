@@ -1,6 +1,6 @@
 'use client';
 
-import type { BuiltinIntervention, BuiltinInterventionProps } from '@lobechat/types';
+import type { BuiltinIntervention, BuiltinInterventionProps } from '@northcx/types';
 import { memo, useCallback, useLayoutEffect } from 'react';
 
 import { DashboardFeatureGate } from '@/features/Dashboard/FeatureGate';

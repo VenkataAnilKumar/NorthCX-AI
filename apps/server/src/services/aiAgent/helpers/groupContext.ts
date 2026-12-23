@@ -1,5 +1,5 @@
-import type { AgentGroupConfig } from '@lobechat/context-engine';
-import { agentIdentityLabel } from '@lobechat/types';
+import type { AgentGroupConfig } from '@northcx/context-engine';
+import { agentIdentityLabel } from '@northcx/types';
 
 /**
  * Format error for storage in thread metadata

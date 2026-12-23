@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LinearSyncResult } from '@lobechat/types';
+import type { LinearSyncResult } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

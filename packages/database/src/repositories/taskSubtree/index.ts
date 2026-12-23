@@ -1,4 +1,4 @@
-import type { TaskItem } from '@lobechat/types';
+import type { TaskItem } from '@northcx/types';
 
 import { AcceptanceModel } from '../../models/acceptance';
 import { TaskModel } from '../../models/task';

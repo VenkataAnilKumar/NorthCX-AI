@@ -1,4 +1,4 @@
-import { getRunCommandDisplayCommand } from '@lobechat/shared-tool-ui/run-command';
+import { getRunCommandDisplayCommand } from '@northcx/shared-tool-ui/run-command';
 
 import { describeShellCommand } from './commandAction';
 import { readableShellCommand } from './readableShellCommand';

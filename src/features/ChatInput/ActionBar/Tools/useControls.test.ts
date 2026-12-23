@@ -1,6 +1,6 @@
-import { getUnavailableBuiltinToolIds } from '@lobechat/builtin-tools';
-import { getBuiltinOverrides } from '@lobechat/types';
 import type { ItemType } from '@lobehub/ui';
+import { getUnavailableBuiltinToolIds } from '@northcx/builtin-tools';
+import { getBuiltinOverrides } from '@northcx/types';
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { createElement, Fragment } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

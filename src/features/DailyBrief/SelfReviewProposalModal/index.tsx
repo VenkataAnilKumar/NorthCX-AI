@@ -1,7 +1,7 @@
 'use client';
 
-import { type SelfReviewProposalContentItem } from '@lobechat/agent-signal/brief';
 import { createModal } from '@lobehub/ui';
+import { type SelfReviewProposalContentItem } from '@northcx/agent-signal/brief';
 import { t } from 'i18next';
 import { lazy, Suspense } from 'react';
 

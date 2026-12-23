@@ -1,8 +1,8 @@
+import { Block, createStaticStyles, Flexbox, Markdown, Text } from '@lobehub/ui';
 import {
   formatSelfReviewItemHeadline,
   type SelfReviewProposalContentItem,
-} from '@lobechat/agent-signal/brief';
-import { Block, createStaticStyles, Flexbox, Markdown, Text } from '@lobehub/ui';
+} from '@northcx/agent-signal/brief';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

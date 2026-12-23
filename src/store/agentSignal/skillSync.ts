@@ -1,4 +1,4 @@
-import { isSkillRegistryId } from '@lobechat/const';
+import { isSkillRegistryId } from '@northcx/const';
 
 import { revalidateReplica } from '@/libs/replica';
 import { invalidateDocumentMutation } from '@/services/document/invalidation';

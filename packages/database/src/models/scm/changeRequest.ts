@@ -8,7 +8,7 @@ import type {
   ScmProvider,
   ScmReviewDecision,
   ScmUpsertChangeRequestParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, inArray, isNull, lt, or, type SQL, sql } from 'drizzle-orm';
 
 import type { ScmChangeRequestItem } from '../../schemas';

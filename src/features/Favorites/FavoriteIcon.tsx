@@ -1,7 +1,7 @@
 'use client';
 
-import type { FavoriteType } from '@lobechat/types';
 import { cssVar, Icon } from '@lobehub/ui';
+import type { FavoriteType } from '@northcx/types';
 import {
   BotIcon,
   FileTextIcon,

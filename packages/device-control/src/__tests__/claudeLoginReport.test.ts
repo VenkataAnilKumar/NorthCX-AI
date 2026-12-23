@@ -1,4 +1,4 @@
-import type { QuotaLimitReading } from '@lobechat/heterogeneous-agents/quota';
+import type { QuotaLimitReading } from '@northcx/heterogeneous-agents/quota';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

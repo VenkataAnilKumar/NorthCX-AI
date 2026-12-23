@@ -1,4 +1,4 @@
-import type { BuiltinSkill } from '@lobechat/types';
+import type { BuiltinSkill } from '@northcx/types';
 
 import { SkillCurationSkill } from './skill-curation';
 
@@ -9,7 +9,7 @@ import { SkillCurationSkill } from './skill-curation';
  * skill activation on the server.
  */
 export const agentScopedBuiltinSkills: Readonly<Record<string, readonly BuiltinSkill[]>> = {
-  // `BUILTIN_AGENT_SLUGS.skillCurator` (`@lobechat/builtin-agents`).
+  // `BUILTIN_AGENT_SLUGS.skillCurator` (`@northcx/builtin-agents`).
   'skill-curator': [SkillCurationSkill],
 };
 

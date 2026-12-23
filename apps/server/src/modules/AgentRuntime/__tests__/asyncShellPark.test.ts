@@ -1,4 +1,4 @@
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { describe, expect, it, vi } from 'vitest';
 
 import { parkAsyncShell } from '../asyncShellPark';

@@ -1,5 +1,5 @@
-import type { DeviceListItem } from '@lobechat/types';
-import { isManagedCloudDevice, isWakeableManagedDevice } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
+import { isManagedCloudDevice, isWakeableManagedDevice } from '@northcx/types';
 
 export type DeviceListState = 'empty' | 'error' | 'loading' | 'ready';
 

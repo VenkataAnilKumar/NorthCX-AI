@@ -1,6 +1,6 @@
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { contextEngineering } from './contextEngineering';

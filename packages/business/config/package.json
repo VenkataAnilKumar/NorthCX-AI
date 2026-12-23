@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/business-config",
+  "name": "@northcx/business-config",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -8,11 +8,11 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/business-const": "workspace:*",
-    "@lobechat/const": "workspace:*",
+    "@northcx/business-const": "workspace:*",
+    "@northcx/const": "workspace:*",
     "model-bank": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

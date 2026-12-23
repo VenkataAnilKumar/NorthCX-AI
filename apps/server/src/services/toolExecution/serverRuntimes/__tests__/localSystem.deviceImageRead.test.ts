@@ -3,17 +3,17 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { LocalSystemApiName } from '@lobechat/builtin-tool-local-system';
-import { type DeviceControlDeps, executeDeviceRpc } from '@lobechat/device-control';
-import type { GatewayHttpClient } from '@lobechat/device-gateway-client';
-import { readLocalFile } from '@lobechat/local-file-shell/file';
+import { LocalSystemApiName } from '@northcx/builtin-tool-local-system';
+import { type DeviceControlDeps, executeDeviceRpc } from '@northcx/device-control';
+import type { GatewayHttpClient } from '@northcx/device-gateway-client';
+import { readLocalFile } from '@northcx/local-file-shell/file';
 import {
   getLocalImageMimeType,
   MAX_IMAGE_READ_BYTES,
   readLocalImageFile,
-} from '@lobechat/local-file-shell/read-image';
-import { LocalSystemExecutionRuntime } from '@lobechat/tool-runtime';
-import { FileSource } from '@lobechat/types';
+} from '@northcx/local-file-shell/read-image';
+import { LocalSystemExecutionRuntime } from '@northcx/tool-runtime';
+import { FileSource } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { readExternalAssetForPublish } from '@/server/services/deviceGateway/projectFiles';

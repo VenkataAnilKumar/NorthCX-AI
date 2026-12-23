@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  agentDisplayName,
-  agentSecondaryDisplayName,
-  type SidebarAgentItem,
-} from '@lobechat/types';
+import { agentDisplayName, agentSecondaryDisplayName, type SidebarAgentItem } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

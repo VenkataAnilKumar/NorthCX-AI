@@ -1,4 +1,4 @@
-import { type SidebarAgentItem } from '@lobechat/types';
+import { type SidebarAgentItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { flattenAgentBuckets } from './flattenBuckets';

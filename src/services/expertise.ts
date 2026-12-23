@@ -3,7 +3,7 @@ import type {
   ExpertiseHistoryTopicsCursor,
   ExpertiseHistoryTopicsPage,
   ExpertiseIngestHistoryOptions,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient, withLlmRelay } from '@/libs/trpc/client';
 import { oneShotRelay, type OneShotRelayHandle } from '@/services/llmRelay';

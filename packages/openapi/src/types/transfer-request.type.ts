@@ -1,4 +1,4 @@
-import { RESOURCE_TRANSFER_REQUEST_STATUSES, TRANSFER_RESOURCE_TYPES } from '@lobechat/types';
+import { RESOURCE_TRANSFER_REQUEST_STATUSES, TRANSFER_RESOURCE_TYPES } from '@northcx/types';
 import { z } from 'zod';
 
 import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';

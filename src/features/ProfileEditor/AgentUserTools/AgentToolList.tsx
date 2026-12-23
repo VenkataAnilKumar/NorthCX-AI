@@ -1,7 +1,7 @@
 'use client';
 
-import { upsertConnectorEnabled } from '@lobechat/types';
 import { Button, Flexbox, type ItemType, Text } from '@lobehub/ui';
+import { upsertConnectorEnabled } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';

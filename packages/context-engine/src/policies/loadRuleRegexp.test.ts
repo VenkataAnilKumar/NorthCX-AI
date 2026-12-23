@@ -3,7 +3,7 @@ import {
   MAX_LOAD_RULE_REGEXP_INPUT_LENGTH,
   MAX_LOAD_RULE_REGEXP_LENGTH,
   testLoadRuleRegexp,
-} from '@lobechat/agent-templates';
+} from '@northcx/agent-templates';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const SUPPORTED = [
@@ -108,7 +108,7 @@ describe('testLoadRuleRegexp without a time budget (browser)', () => {
   const loadUntimed = async () => {
     vi.spyOn(process, 'getBuiltinModule').mockReturnValue(undefined as never);
     vi.resetModules();
-    return import('@lobechat/agent-templates');
+    return import('@northcx/agent-templates');
   };
 
   it('still matches simple patterns', async () => {

@@ -1,6 +1,6 @@
-import type { ScmRepositoryListItem } from '@lobechat/types';
 import { Avatar, Button, Flexbox, Icon, SearchBar, Skeleton, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ScmRepositoryListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRightIcon, LockIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';

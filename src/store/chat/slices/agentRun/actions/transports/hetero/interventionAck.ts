@@ -1,4 +1,4 @@
-import type { ToolIntervention } from '@lobechat/types';
+import type { ToolIntervention } from '@northcx/types';
 
 export const preserveSkippedIntervention = (
   incoming: ToolIntervention,

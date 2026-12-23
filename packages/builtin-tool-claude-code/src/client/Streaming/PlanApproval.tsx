@@ -1,7 +1,7 @@
 'use client';
 
-import type { ClaudeCodePermissionInterventionArgs } from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
-import type { BuiltinStreamingProps } from '@lobechat/types';
+import type { ClaudeCodePermissionInterventionArgs } from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
+import type { BuiltinStreamingProps } from '@northcx/types';
 import { memo } from 'react';
 
 import PlanView from '../Render/PermissionRequest/PlanView';

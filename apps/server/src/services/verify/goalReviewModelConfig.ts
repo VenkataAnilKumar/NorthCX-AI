@@ -1,7 +1,7 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { DEFAULT_ACCEPTANCE_DISPUTE_PANEL } from '@lobechat/business-const';
-import type { ProviderConfig } from '@lobechat/types';
-import { pickTrimmedString, toRecord } from '@lobechat/utils/object';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { DEFAULT_ACCEPTANCE_DISPUTE_PANEL } from '@northcx/business-const';
+import type { ProviderConfig } from '@northcx/types';
+import { pickTrimmedString, toRecord } from '@northcx/utils/object';
 
 import { AgentModel } from '@/database/models/agent';
 import { TaskModel } from '@/database/models/task';

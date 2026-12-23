@@ -1,7 +1,7 @@
 'use client';
 
-import { type McpInstallSchema } from '@lobechat/electron-client-ipc';
 import { Block, createStaticStyles, Flexbox, Text } from '@lobehub/ui';
+import { type McpInstallSchema } from '@northcx/electron-client-ipc';
 import { LinkIcon, Settings2Icon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

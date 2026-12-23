@@ -1,10 +1,10 @@
-import { readBlobWithLimit } from '@lobechat/utils/readBlobWithLimit';
+import { readBlobWithLimit } from '@northcx/utils/readBlobWithLimit';
 import {
   type Asciicast,
   ASCIICAST_LIMITS,
   AsciicastError,
   parseAsciicast,
-} from '@lobechat/utils/verify/asciicast';
+} from '@northcx/utils/verify/asciicast';
 import { useEffect, useState } from 'react';
 
 export type AsciicastLoadError =

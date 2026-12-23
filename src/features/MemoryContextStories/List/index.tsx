@@ -1,6 +1,6 @@
-import { type MemoryContextStoryList } from '@lobechat/types';
 import { Button, Empty, Icon, SearchBar } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type MemoryContextStoryList } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArchiveIcon, ChevronDownIcon, ChevronRightIcon, SearchXIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';

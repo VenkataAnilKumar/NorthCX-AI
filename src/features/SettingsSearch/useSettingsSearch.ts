@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import type { IconProps } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

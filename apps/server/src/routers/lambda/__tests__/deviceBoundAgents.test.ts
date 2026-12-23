@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { AgentDeviceOverride, LobeAgentAgencyConfig } from '@lobechat/types';
+import type { AgentDeviceOverride, LobeAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { DeviceBindingCandidate } from '@/database/models/agent';

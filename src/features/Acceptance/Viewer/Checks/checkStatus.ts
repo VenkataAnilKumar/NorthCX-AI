@@ -1,5 +1,5 @@
-import { isCheckWaivedByDispute } from '@lobechat/const/verify';
 import { cssVar } from '@lobehub/ui';
+import { isCheckWaivedByDispute } from '@northcx/const/verify';
 import {
   Check,
   CheckCheck,

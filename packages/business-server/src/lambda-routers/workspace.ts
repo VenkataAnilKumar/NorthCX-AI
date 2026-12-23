@@ -1,9 +1,5 @@
-import {
-  isWorkspaceSlugFormatValid,
-  WORKSPACE_SLUG_MAX,
-  WORKSPACE_SLUG_MIN,
-} from '@lobechat/const';
-import type { WorkspaceItem } from '@lobechat/database/schemas';
+import { isWorkspaceSlugFormatValid, WORKSPACE_SLUG_MAX, WORKSPACE_SLUG_MIN } from '@northcx/const';
+import type { WorkspaceItem } from '@northcx/database/schemas';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

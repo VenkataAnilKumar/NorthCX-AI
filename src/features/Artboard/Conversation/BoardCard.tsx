@@ -1,11 +1,11 @@
+import { Block, Button, Center, Flexbox, Icon } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   ArtboardApiName,
   type ArtboardToolState,
   type CreateArtboardParams,
-} from '@lobechat/builtin-tool-artboard';
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { Block, Button, Center, Flexbox, Icon } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/builtin-tool-artboard';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { PresentationIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

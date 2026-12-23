@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-user-interaction",
+  "name": "@northcx/builtin-tool-user-interaction",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -10,11 +10,11 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/shared-tool-ui": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/shared-tool-ui": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

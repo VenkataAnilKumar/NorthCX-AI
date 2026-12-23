@@ -1,4 +1,4 @@
-import { agentDisplayName, type SidebarAgentItem } from '@lobechat/types';
+import { agentDisplayName, type SidebarAgentItem } from '@northcx/types';
 import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 

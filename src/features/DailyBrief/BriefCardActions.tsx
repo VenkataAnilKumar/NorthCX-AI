@@ -1,5 +1,5 @@
-import { type BriefAction, DEFAULT_BRIEF_ACTIONS, type TaskStatus } from '@lobechat/types';
 import { Button, cssVar, Flexbox, Icon, Text, toast, Tooltip } from '@lobehub/ui';
+import { type BriefAction, DEFAULT_BRIEF_ACTIONS, type TaskStatus } from '@northcx/types';
 import { Check, SquarePen, Target, Workflow } from 'lucide-react';
 import { lazy, memo, type ReactNode, Suspense, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

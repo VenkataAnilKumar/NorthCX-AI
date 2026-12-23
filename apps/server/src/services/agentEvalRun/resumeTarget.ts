@@ -1,5 +1,5 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import type { EvalRunTopicResult, EvalThreadResult } from '@lobechat/types';
+import { LOADING_FLAT } from '@northcx/const';
+import type { EvalRunTopicResult, EvalThreadResult } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { ThreadModel } from '@/database/models/thread';

@@ -4,7 +4,7 @@ import {
   setBuiltinPluginMode,
   upsertConnectorEnabled,
   upsertPluginMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { produce } from 'immer';
 
 import { type StoreSetter } from '@/store/types';
@@ -47,8 +47,8 @@ export class PluginSliceActionImpl {
 
     // This store is on the first screen; the builtin-tools entry carries every tool manifest.
     const [{ isOnDemandBuiltinTool }, { legacyBuiltinSkillIds }] = await Promise.all([
-      import('@lobechat/builtin-tools'),
-      import('@lobechat/mecha/builtinSkillGate'),
+      import('@northcx/builtin-tools'),
+      import('@northcx/mecha/builtinSkillGate'),
     ]);
 
     const originConfig = agentSelectors.getAgentConfigById(agentId)(this.#get());

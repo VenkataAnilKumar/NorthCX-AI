@@ -1,4 +1,4 @@
-import { sliceHead } from '@lobechat/prompts/textWindow';
+import { sliceHead } from '@northcx/prompts/textWindow';
 
 // Keep the prompt's escaping intact, including when the cutoff lands inside &amp; etc.
 const xmlHead = (text: string, limit: number) => {

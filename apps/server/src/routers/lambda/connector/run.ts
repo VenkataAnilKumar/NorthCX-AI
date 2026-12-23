@@ -1,7 +1,7 @@
 import {
   DESKTOP_STDIO_EXECUTION_KEY,
   MARKETPLACE_INSTALL_COMPLETED_KEY,
-} from '@lobechat/const/plugin';
+} from '@northcx/const/plugin';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
@@ -29,7 +29,7 @@ import { connectorProcedure, connectorWriteProcedure } from './procedures';
 
 /**
  * The fields of a row's metadata the client routes a call by: the two install
- * marks (`@lobechat/const/plugin`), and where an HTTP server is reached from —
+ * marks (`@northcx/const/plugin`), and where an HTTP server is reached from —
  * `connectVia` sends one that looks public through the device
  * (`connectorMcpEndpoint`), `boundDeviceId` pins it to a device
  * (`connectorDeviceBinding`).

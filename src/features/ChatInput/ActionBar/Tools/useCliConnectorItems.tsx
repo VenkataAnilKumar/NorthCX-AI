@@ -1,5 +1,5 @@
-import { CLI_CONNECTORS, type CliConnectorType } from '@lobechat/const';
 import { Avatar, Icon } from '@lobehub/ui';
+import { CLI_CONNECTORS, type CliConnectorType } from '@northcx/const';
 import { SquareTerminal } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useMemo } from 'react';

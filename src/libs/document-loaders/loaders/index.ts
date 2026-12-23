@@ -2,7 +2,7 @@ import {
   convertIpynbToMarkdown,
   isFileParseBudgetError,
   scrubIpynbFallbackText,
-} from '@lobechat/file-loaders';
+} from '@northcx/file-loaders';
 
 import { GITHUB_ISSUES } from '@/const/url';
 
@@ -59,7 +59,7 @@ export class ChunkingLoader {
         }
 
         case 'doc': {
-          const { extractDocText } = await import('@lobechat/file-loaders/src/loaders/doc');
+          const { extractDocText } = await import('@northcx/file-loaders/src/loaders/doc');
           return await TextLoader(await extractDocText(Buffer.from(content)));
         }
 

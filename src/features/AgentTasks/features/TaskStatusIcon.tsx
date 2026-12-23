@@ -1,5 +1,5 @@
-import type { TaskStatus } from '@lobechat/types';
 import { ActionIcon } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
 import { memo } from 'react';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';

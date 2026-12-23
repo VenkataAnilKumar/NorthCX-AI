@@ -1,6 +1,5 @@
 'use client';
 
-import type { AgentGroupMember, BuiltinRenderProps } from '@lobechat/types';
 import {
   Accordion,
   Block,
@@ -10,6 +9,7 @@ import {
   Text,
   useTheme,
 } from '@lobehub/ui';
+import type { AgentGroupMember, BuiltinRenderProps } from '@northcx/types';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

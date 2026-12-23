@@ -1,8 +1,8 @@
 'use client';
 
-import type { ConnectorVisibility } from '@lobechat/types';
 import { Button, Icon, Tabs, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Grid2x2Plus, Import, LockIcon, Store, UsersIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';

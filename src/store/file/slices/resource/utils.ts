@@ -1,4 +1,4 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 
 import { SortType } from '@/types/files';
 import { type ResourceItem, type ResourceQueryParams, type ResourceSorter } from '@/types/resource';

@@ -5,7 +5,7 @@ import type {
   TaskWorkSummaryItem,
   WorkListItem,
   WorkSummaryItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { expect } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

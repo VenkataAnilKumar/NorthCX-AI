@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 import { systemPrompt } from './systemRole';
 import { ProjectApiName, ProjectIdentifier, SANDBOX_RUNNER_ID } from './types';

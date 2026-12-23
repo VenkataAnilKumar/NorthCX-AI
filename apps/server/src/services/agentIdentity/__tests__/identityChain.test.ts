@@ -2,9 +2,9 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import type { EmailMessageDetail } from '@lobechat/agent-address-mail';
-import { computeAgentMailSignature } from '@lobechat/agent-address-mail';
-import { getTestDB } from '@lobechat/database/test-utils';
+import type { EmailMessageDetail } from '@northcx/agent-address-mail';
+import { computeAgentMailSignature } from '@northcx/agent-address-mail';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -21,7 +21,7 @@ import { AgentAccountProviderRegistry } from '../registry';
  * End-to-end evidence run for the identity service chain.
  *
  * Unlike the unit tests, nothing here is stubbed in-process: the service talks
- * to the real `@lobechat/agent-address-mail` client over a loopback HTTP server
+ * to the real `@northcx/agent-address-mail` client over a loopback HTTP server
  * (a stand-in for the lobe.id tenant that operations has not provisioned yet),
  * against the real Drizzle model on the PGlite test database, with the real
  * AES-GCM KeyVaults gatekeeper. Only the SaaS on the other side of the wire is

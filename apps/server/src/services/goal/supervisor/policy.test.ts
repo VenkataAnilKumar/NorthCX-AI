@@ -1,5 +1,5 @@
-import type { GoalGraphSnapshot, GoalItem, GoalSupervisionState, TaskItem } from '@lobechat/types';
-import { summarizeGoalSupervision } from '@lobechat/types';
+import type { GoalGraphSnapshot, GoalItem, GoalSupervisionState, TaskItem } from '@northcx/types';
+import { summarizeGoalSupervision } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { AgentOperationItem } from '@/database/schemas/agentOperations';

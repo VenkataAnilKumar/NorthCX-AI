@@ -1,5 +1,5 @@
-import { type AgentState } from '@lobechat/agent-runtime';
-import { type ChatToolPayload, RequestTrigger } from '@lobechat/types';
+import { type AgentState } from '@northcx/agent-runtime';
+import { type ChatToolPayload, RequestTrigger } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type RuntimeExecutorContext } from '../context';

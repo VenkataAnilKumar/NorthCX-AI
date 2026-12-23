@@ -1,4 +1,4 @@
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import { extractCommandFileTargets } from './commandFileTargets';
 import { ComputerRuntime } from './ComputerRuntime';
@@ -562,7 +562,7 @@ export class LocalSystemExecutionRuntime extends ComputerRuntime {
 
   async readFiles(params: any): Promise<BuiltinServerRuntimeOutput> {
     try {
-      const { formatMultipleFiles } = await import('@lobechat/prompts/fileSystem');
+      const { formatMultipleFiles } = await import('@northcx/prompts/fileSystem');
       const results = await this.service.readLocalFiles(params);
 
       return {

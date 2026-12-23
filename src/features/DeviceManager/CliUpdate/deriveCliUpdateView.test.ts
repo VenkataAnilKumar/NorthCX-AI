@@ -2,7 +2,7 @@ import type {
   DeviceCliUpdateOperation,
   DeviceCliUpdateState,
   DeviceCliUpdateStateResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { deriveCliUpdateView } from './deriveCliUpdateView';

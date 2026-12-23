@@ -1,13 +1,13 @@
 import {
   MessageToolIdentifier,
   MESSENGER_PUSH_CONTENT_MAX_LENGTH,
-} from '@lobechat/builtin-tool-message';
+} from '@northcx/builtin-tool-message';
 import type {
   BotProviderQuery,
   MessageRuntimeService,
-} from '@lobechat/builtin-tool-message/executionRuntime';
-import { MessageExecutionRuntime } from '@lobechat/builtin-tool-message/executionRuntime';
-import type { ChatTopicBotContext } from '@lobechat/types';
+} from '@northcx/builtin-tool-message/executionRuntime';
+import { MessageExecutionRuntime } from '@northcx/builtin-tool-message/executionRuntime';
+import type { ChatTopicBotContext } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 

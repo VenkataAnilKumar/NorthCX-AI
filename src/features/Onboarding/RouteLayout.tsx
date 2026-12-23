@@ -1,7 +1,7 @@
 'use client';
 
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import { Flexbox } from '@lobehub/ui';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import { memo } from 'react';
 import { Outlet } from 'react-router';
 

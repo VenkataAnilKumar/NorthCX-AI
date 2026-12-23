@@ -1,4 +1,4 @@
-import { AGENT_CHAT_TOPIC_URL, AGENT_CHAT_URL } from '@lobechat/const';
+import { AGENT_CHAT_TOPIC_URL, AGENT_CHAT_URL } from '@northcx/const';
 import { useCallback, useMemo } from 'react';
 import urlJoin from 'url-join';
 

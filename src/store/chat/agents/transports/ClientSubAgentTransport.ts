@@ -1,10 +1,10 @@
-import { llmRelayChannelScope } from '@lobechat/agent-gateway-client';
-import type { SubAgentExecutionResult, SubAgentTransport } from '@lobechat/agent-runtime';
+import { llmRelayChannelScope } from '@northcx/agent-gateway-client';
+import type { SubAgentExecutionResult, SubAgentTransport } from '@northcx/agent-runtime';
 import type {
   ExecSubAgentParams,
   ExecSubAgentResult,
   ExecVirtualSubAgentParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getBusinessTrpcHeaders } from '@/business/client/trpc-headers';
 import type { ExecSubAgentTaskParams } from '@/services/aiAgent';

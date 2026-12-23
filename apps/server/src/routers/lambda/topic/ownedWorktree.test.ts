@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@lobechat/database';
-import { topics, workspaces } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { ChatTopicMetadata } from '@lobechat/types';
+import { type LobeChatDatabase } from '@northcx/database';
+import { topics, workspaces } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { cleanupTestUser, createTestUser } from '../__tests__/integration/setup';

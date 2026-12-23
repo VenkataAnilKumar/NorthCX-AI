@@ -1,12 +1,12 @@
-import type { Agent, AgentState, GeneralAgentConfig } from '@lobechat/agent-runtime';
-import type { ISnapshotStore } from '@lobechat/agent-tracing';
+import type { Agent, AgentState, GeneralAgentConfig } from '@northcx/agent-runtime';
+import type { ISnapshotStore } from '@northcx/agent-tracing';
 import {
   type CancelVirtualSubAgentParams,
   type CancelVirtualSubAgentResult,
   type ExecSubAgentParams,
   type ExecSubAgentResult,
   type ExecVirtualSubAgentParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import type { MessageModel } from '@/database/models/message';

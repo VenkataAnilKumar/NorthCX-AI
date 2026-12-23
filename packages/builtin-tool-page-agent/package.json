@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-page-agent",
+  "name": "@northcx/builtin-tool-page-agent",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,13 +9,13 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/editor-runtime": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/shared-tool-ui": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/editor-runtime": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/shared-tool-ui": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

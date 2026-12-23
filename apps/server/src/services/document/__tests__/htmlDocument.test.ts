@@ -1,5 +1,5 @@
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';

@@ -1,4 +1,4 @@
-import { type WorkspaceConnectorMemberManage } from '@lobechat/types';
+import { type WorkspaceConnectorMemberManage } from '@northcx/types';
 
 import { mutate } from '@/libs/swr';
 import { lambdaClient } from '@/libs/trpc/client';

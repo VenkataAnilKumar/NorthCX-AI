@@ -1,5 +1,5 @@
-import type { ChatContextContent } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { ChatContextContent } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

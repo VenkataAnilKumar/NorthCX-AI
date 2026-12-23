@@ -1,4 +1,4 @@
-import { LayersEnum, MemorySourceType } from '@lobechat/types';
+import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

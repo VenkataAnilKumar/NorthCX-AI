@@ -1,5 +1,5 @@
-import { type ComposioAppType } from '@lobechat/const';
 import { cssVar, Icon } from '@lobehub/ui';
+import { type ComposioAppType } from '@northcx/const';
 import { memo } from 'react';
 
 export const SKILL_ICON_SIZE = 20;

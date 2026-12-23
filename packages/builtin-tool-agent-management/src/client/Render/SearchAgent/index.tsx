@@ -1,10 +1,10 @@
 'use client';
 
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { agentDisplayName, agentSecondaryDisplayName } from '@lobechat/types';
 import { Flexbox, useTheme } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import type { BuiltinRenderProps } from '@northcx/types';
+import { agentDisplayName, agentSecondaryDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

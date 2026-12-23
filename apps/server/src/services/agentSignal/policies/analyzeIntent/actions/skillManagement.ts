@@ -3,10 +3,10 @@ import type {
   BaseAction,
   ExecutorResult,
   SignalAttempt,
-} from '@lobechat/agent-signal';
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_MODEL } from '@lobechat/const';
+} from '@northcx/agent-signal';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { DEFAULT_MODEL } from '@northcx/const';
 
 import type { LobeChatDatabase } from '@/database/type';
 import type { AgentSignalOperationMarker } from '@/server/services/agentSignal/operationMarker';

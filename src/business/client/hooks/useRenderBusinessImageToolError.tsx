@@ -1,4 +1,4 @@
-import type { AsyncTaskError } from '@lobechat/types';
+import type { AsyncTaskError } from '@northcx/types';
 import type { ReactNode } from 'react';
 
 export interface RenderBusinessImageToolErrorParams {

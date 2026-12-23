@@ -1,5 +1,5 @@
-import type { GitHubSkillCheck } from '@lobechat/types';
 import { confirmModal } from '@lobehub/ui';
+import type { GitHubSkillCheck } from '@northcx/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

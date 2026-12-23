@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash, randomUUID } from 'node:crypto';
 
-import { MCP_CONTINUATION_CONTROL } from '@lobechat/mcp-elicitation/types';
+import { MCP_CONTINUATION_CONTROL } from '@northcx/mcp-elicitation/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -780,7 +780,7 @@ it.each(['bearer', 'header', 'oauth-config'])(
   },
 );
 it('persists and cancels a state-only wait without sending another tools/call', async () => {
-  const { MCP_CONTINUATION_CONTROL } = await import('@lobechat/mcp-elicitation/types');
+  const { MCP_CONTINUATION_CONTROL } = await import('@northcx/mcp-elicitation/types');
   const checkpoint = {
     inputRequired: { resultType: 'input_required' as const, requestState: 'external-pending' },
     round: 1,

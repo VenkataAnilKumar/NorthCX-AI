@@ -1,4 +1,4 @@
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 import type { PointerEvent } from 'react';
 import { useRef, useState } from 'react';
 

@@ -1,5 +1,5 @@
-import type { VerifyCheckItem } from '@lobechat/types';
-import { isAgentOperationInFlight } from '@lobechat/types';
+import type { VerifyCheckItem } from '@northcx/types';
+import { isAgentOperationInFlight } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

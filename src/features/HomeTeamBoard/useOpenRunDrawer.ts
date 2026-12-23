@@ -1,4 +1,4 @@
-import type { AgentRunBoardRunningOperation } from '@lobechat/types';
+import type { AgentRunBoardRunningOperation } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { useTaskStore } from '@/store/task';

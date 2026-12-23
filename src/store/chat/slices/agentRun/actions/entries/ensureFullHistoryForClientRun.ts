@@ -1,4 +1,4 @@
-import type { ConversationContext } from '@lobechat/types';
+import type { ConversationContext } from '@northcx/types';
 
 import { isPartialHeadWindow } from '@/services/message/roundCursorPage';
 import { displayMessageSelectors } from '@/store/chat/selectors';

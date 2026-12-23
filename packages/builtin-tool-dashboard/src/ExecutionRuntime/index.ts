@@ -1,10 +1,10 @@
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 import {
   applyWidgetParamValues,
   BUILTIN_WIDGET_PRESETS,
   findBuiltinWidgetPreset,
   widgetParamValue,
-} from '@lobechat/widget-spec';
+} from '@northcx/widget-spec';
 
 import {
   type AddWidgetToDashboardParams,

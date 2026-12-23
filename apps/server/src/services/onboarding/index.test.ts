@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { CURRENT_ONBOARDING_VERSION } from '@lobechat/const';
-import { OnboardingUnderstandingRepository } from '@lobechat/database';
-import { merge } from '@lobechat/utils';
+import { CURRENT_ONBOARDING_VERSION } from '@northcx/const';
+import { OnboardingUnderstandingRepository } from '@northcx/database';
+import { merge } from '@northcx/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentModel } from '@/database/models/agent';
@@ -30,7 +30,7 @@ vi.mock('@/server/services/agent', () => ({
   AgentService: vi.fn(),
 }));
 
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   OnboardingUnderstandingRepository: vi.fn(),
 }));
 

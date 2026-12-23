@@ -1,4 +1,4 @@
-import type { WorkspaceInvitationItem, WorkspaceMemberItem } from '@lobechat/database/schemas';
+import type { WorkspaceInvitationItem, WorkspaceMemberItem } from '@northcx/database/schemas';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,5 +1,5 @@
 /* eslint-disable perfectionist/sort-interfaces */
-import type { AgentIdentityContext, FileContent, KnowledgeBaseInfo } from '@lobechat/prompts';
+import type { AgentIdentityContext, FileContent, KnowledgeBaseInfo } from '@northcx/prompts';
 import type {
   AgentAccountContext,
   ContextReplayInput,
@@ -9,7 +9,7 @@ import type {
   RuntimeSelectedSkill,
   RuntimeSelectedTool,
   RuntimeStepContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { OpenAIChatMessage, UIChatMessage } from '@/types/index';
 
@@ -159,7 +159,7 @@ export interface UserMemoryPersonaItem {
 
 /**
  * User memory data structure
- * Compatible with SearchMemoryResult from @lobechat/types
+ * Compatible with SearchMemoryResult from @northcx/types
  */
 export interface UserMemoryData {
   activities?: UserMemoryActivityItem[];
@@ -439,4 +439,4 @@ export { type ToolDiscoveryMeta } from '../../providers/ToolDiscoveryProvider';
 export { type TopicReferenceItem } from '../../providers/TopicReferenceContextInjector';
 export { type WorkspaceContext } from '../../providers/WorkspaceContextInjector';
 export { type OpenAIChatMessage, type UIChatMessage } from '@/types/index';
-export { type FileContent, type KnowledgeBaseInfo } from '@lobechat/prompts';
+export { type FileContent, type KnowledgeBaseInfo } from '@northcx/prompts';

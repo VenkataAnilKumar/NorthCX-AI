@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FileSource, FilesTabs, ResourceSourceFilter } from '@lobechat/types';
+import { FileSource, FilesTabs, ResourceSourceFilter } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';

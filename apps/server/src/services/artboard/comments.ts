@@ -4,7 +4,7 @@ import type {
   ArtboardCommentAnchor,
   ArtboardCommentThreadView,
   ArtboardCommentView,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   ArtboardCommentModel,

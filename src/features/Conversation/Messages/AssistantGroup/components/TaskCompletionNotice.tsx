@@ -1,5 +1,5 @@
-import type { MessageTaskStatus } from '@lobechat/types';
 import { Block, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { MessageTaskStatus } from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 import { Bell, CircleAlert, CircleCheck, CircleSlash } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

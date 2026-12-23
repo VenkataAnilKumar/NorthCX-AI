@@ -1,4 +1,4 @@
-import { botWakeRetentionCounter } from '@lobechat/observability-otel/modules/bot-wake';
+import { botWakeRetentionCounter } from '@northcx/observability-otel/modules/bot-wake';
 import debug from 'debug';
 import type { Context } from 'hono';
 

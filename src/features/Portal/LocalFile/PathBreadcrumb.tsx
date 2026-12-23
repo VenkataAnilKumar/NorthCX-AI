@@ -1,8 +1,8 @@
 'use client';
 
-import type { ProjectFileIndexEntry } from '@lobechat/electron-client-ipc';
 import { type DropdownItem, DropdownMenu, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ProjectFileIndexEntry } from '@northcx/electron-client-ipc';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRightIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';

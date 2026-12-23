@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { NotionItem } from '@lobechat/connector-data/notion';
+import type { NotionItem } from '@northcx/connector-data/notion';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createNotionTaskRecommendationProvider } from './notion';

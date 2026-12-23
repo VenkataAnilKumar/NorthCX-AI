@@ -1,5 +1,5 @@
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { describe, expect, it } from 'vitest';
 
 import { isCapabilityTool, resolveCapabilityConfigPatch } from './capabilityTools';

@@ -1,4 +1,4 @@
-import type * as EvalRubric from '@lobechat/eval-rubric';
+import type * as EvalRubric from '@northcx/eval-rubric';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -14,7 +14,7 @@ import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';
 import { cleanupDB, serverDB, setupEvalChain, userId } from './_setup';
 
 const mocks = vi.hoisted(() => ({ evaluate: vi.fn(), exec: vi.fn(), interrupt: vi.fn() }));
-vi.mock('@lobechat/eval-rubric', async (original) => ({
+vi.mock('@northcx/eval-rubric', async (original) => ({
   ...(await original<typeof EvalRubric>()),
   evaluate: mocks.evaluate,
 }));

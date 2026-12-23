@@ -1,4 +1,4 @@
-import type { GatewayHttpClient } from '@lobechat/device-gateway-client';
+import type { GatewayHttpClient } from '@northcx/device-gateway-client';
 
 /** Returns the lazily built gateway client, or `null` when the gateway is not configured. */
 export type DeviceClientGetter = () => GatewayHttpClient | null;

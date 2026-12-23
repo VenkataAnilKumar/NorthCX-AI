@@ -1,5 +1,5 @@
-import { AttachmentsIdentifier } from '@lobechat/builtin-tool-attachments';
-import type { LobeToolManifest } from '@lobechat/context-engine';
+import { AttachmentsIdentifier } from '@northcx/builtin-tool-attachments';
+import type { LobeToolManifest } from '@northcx/context-engine';
 
 import type { RunConnectorsTarget } from '@/services/runConnectors';
 import type { ToolStoreState } from '@/store/tool/initialState';

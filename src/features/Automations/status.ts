@@ -1,4 +1,4 @@
-import type { InboundWebhookError, InboundWebhookItem } from '@lobechat/types';
+import type { InboundWebhookError, InboundWebhookItem } from '@northcx/types';
 
 /**
  * What the user can do about an automation's current state.

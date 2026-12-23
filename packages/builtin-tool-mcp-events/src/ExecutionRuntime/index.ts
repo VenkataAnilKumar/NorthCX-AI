@@ -2,7 +2,7 @@ import type {
   BuiltinServerRuntimeOutput,
   InboundWebhookItem,
   InboundWebhookKind,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   ListEventTypesArgs,

@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/editor-runtime",
+  "name": "@northcx/editor-runtime",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -12,7 +12,7 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@lobechat/prompts": "workspace:*"
+    "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {
     "@lexical/list": "0.46.0",

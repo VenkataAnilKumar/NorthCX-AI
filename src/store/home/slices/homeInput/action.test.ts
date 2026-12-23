@@ -51,7 +51,7 @@ const agentState = vi.hoisted(() => ({
   updateAgentConfigById: updateAgentConfigByIdMock,
 }));
 
-vi.mock('@lobechat/builtin-agents', () => ({
+vi.mock('@northcx/builtin-agents', () => ({
   BUILTIN_AGENT_SLUGS: {
     agentBuilder: 'agent-builder',
     groupAgentBuilder: 'group-agent-builder',

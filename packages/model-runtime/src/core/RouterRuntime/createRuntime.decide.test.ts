@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType, RequestTrigger } from '@lobechat/types';
+import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { DecisionBooleanAnswer, DecisionRefusalAnswer } from '../../types';

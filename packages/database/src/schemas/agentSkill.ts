@@ -6,7 +6,7 @@ import type {
   SkillResourceMeta,
   SkillVersionOrigin,
   SkillVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { relations, sql } from 'drizzle-orm';
 import {
   index,

@@ -1,4 +1,4 @@
-import type { BotWakeMessageKind } from '@lobechat/prompts';
+import type { BotWakeMessageKind } from '@northcx/prompts';
 
 import type {
   WakeConversation,

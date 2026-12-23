@@ -1,6 +1,6 @@
 /** Antigravity ACP stream → tool persistence, final reply and resumable session identity. */
-import type { AgentEventAdapter } from '@lobechat/heterogeneous-agents';
-import { createAdapter } from '@lobechat/heterogeneous-agents';
+import type { AgentEventAdapter } from '@northcx/heterogeneous-agents';
+import { createAdapter } from '@northcx/heterogeneous-agents';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { HeterogeneousAgentExecutorParams } from '../transports/hetero/heterogeneousAgentExecutor';

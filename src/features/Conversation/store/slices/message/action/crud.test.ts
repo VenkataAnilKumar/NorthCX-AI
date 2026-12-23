@@ -1,4 +1,4 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -57,7 +57,7 @@ const userMessage = (): Extract<MessageDispatch, { type: 'createMessage' }> => (
 });
 
 // Mock conversation-flow parse function (必须 mock，因为这是外部库)
-vi.mock('@lobechat/conversation-flow', () => ({
+vi.mock('@northcx/conversation-flow', () => ({
   parse: (messages: UIChatMessage[]) => {
     const messageMap: Record<string, UIChatMessage> = {};
     for (const msg of messages) {

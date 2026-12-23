@@ -6,8 +6,8 @@ import {
   operationAnalyses,
   topics,
   users,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 

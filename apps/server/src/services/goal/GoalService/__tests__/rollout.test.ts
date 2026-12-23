@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { GOAL_BATCH_ASSAY_TITLE } from '@lobechat/const/goal';
+import { GOAL_BATCH_ASSAY_TITLE } from '@northcx/const/goal';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 

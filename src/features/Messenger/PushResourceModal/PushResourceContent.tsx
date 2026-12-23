@@ -1,7 +1,5 @@
 'use client';
 
-import type { MessengerOversizeImageStrategy } from '@lobechat/const';
-import { DEFAULT_OVERSIZE_IMAGE_STRATEGY } from '@lobechat/const';
 import {
   Alert,
   Block,
@@ -16,6 +14,8 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import type { MessengerOversizeImageStrategy } from '@northcx/const';
+import { DEFAULT_OVERSIZE_IMAGE_STRATEGY } from '@northcx/const';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

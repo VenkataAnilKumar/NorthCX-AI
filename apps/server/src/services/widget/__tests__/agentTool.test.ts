@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { DashboardExecutionRuntime } from '@lobechat/builtin-tool-dashboard/executionRuntime';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { DashboardExecutionRuntime } from '@northcx/builtin-tool-dashboard/executionRuntime';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   agents,
   projects,
@@ -10,8 +10,8 @@ import {
   widgetVersions,
   workspaceMembers,
   workspaces,
-} from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+} from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

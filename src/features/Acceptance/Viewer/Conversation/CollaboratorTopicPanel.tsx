@@ -1,8 +1,8 @@
 'use client';
 
-import type { UIChatMessage } from '@lobechat/types';
 import { ActionIcon, Button, Flexbox, Text, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { UIChatMessage } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { PanelRightClose } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';

@@ -1,5 +1,5 @@
-import { deriveOperationEditedFiles } from '@lobechat/builtin-tools/operationArtifacts';
-import type { AssistantContentBlock, ChatToolPayloadWithResult } from '@lobechat/types';
+import { deriveOperationEditedFiles } from '@northcx/builtin-tools/operationArtifacts';
+import type { AssistantContentBlock, ChatToolPayloadWithResult } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { summarizeEditedFilesTotals } from './deriveEditedFiles';

@@ -1,5 +1,5 @@
-import { type UIChatMessage } from '@lobechat/types';
 import { Button, Center, createStaticStyles, Flexbox, Text, toast } from '@lobehub/ui';
+import { type UIChatMessage } from '@northcx/types';
 import { DownloadIcon, RotateCwIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

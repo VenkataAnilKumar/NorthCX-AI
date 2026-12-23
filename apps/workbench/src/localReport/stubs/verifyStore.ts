@@ -1,4 +1,4 @@
-import type { AcceptanceCommentList } from '@lobechat/types';
+import type { AcceptanceCommentList } from '@northcx/types';
 import { useSyncExternalStore } from 'react';
 
 import type { AcceptanceBundle } from '@/services/verify';

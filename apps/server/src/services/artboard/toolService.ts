@@ -2,13 +2,13 @@ import type {
   ArtboardToolFailure,
   ArtboardToolService,
   ArtboardToolSnapshot,
-} from '@lobechat/builtin-tool-artboard';
+} from '@northcx/builtin-tool-artboard';
 import {
   artboardFileChangesSchema,
   type ArtboardItem,
   type ArtboardOp,
   artboardOpSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import type { LobeChatDatabase } from '@/database/type';

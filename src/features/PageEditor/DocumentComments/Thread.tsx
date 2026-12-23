@@ -1,5 +1,5 @@
-import type { DocumentCommentItem, DocumentCommentThread } from '@lobechat/types';
 import { Button, Center, Flexbox, Skeleton } from '@lobehub/ui';
+import type { DocumentCommentItem, DocumentCommentThread } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Fragment, memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

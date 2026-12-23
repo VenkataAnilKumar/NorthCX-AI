@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { WebhookDeliveryIdentifier, WebhookDeliveryManifest } from '@lobechat/builtin-tool-webhook';
-import { generateToolsFromManifest, type LobeToolManifest } from '@lobechat/context-engine';
-import { RequestTrigger } from '@lobechat/types';
+import { WebhookDeliveryIdentifier, WebhookDeliveryManifest } from '@northcx/builtin-tool-webhook';
+import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { WEBHOOK_ROUTE_TOOL_UNAVAILABLE } from '@/server/services/inboundWebhook/routeGrant';

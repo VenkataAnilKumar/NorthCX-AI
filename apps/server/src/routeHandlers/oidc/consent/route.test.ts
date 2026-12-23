@@ -37,7 +37,7 @@ vi.mock('@/server/services/acceptanceReview/previewOrigin', () => ({
 }));
 vi.mock('debug', () => ({ default: () => vi.fn() }));
 
-vi.mock('@lobechat/utils/server', () => ({ getUserAuth: mocks.getUserAuth }));
+vi.mock('@northcx/utils/server', () => ({ getUserAuth: mocks.getUserAuth }));
 
 vi.mock('@/server/services/oidc', () => ({
   OIDCService: {

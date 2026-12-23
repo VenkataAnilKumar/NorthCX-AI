@@ -1,5 +1,5 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
-import { agentDisplayName, type AgentNameFields, type MessageSender } from '@lobechat/types';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
+import { agentDisplayName, type AgentNameFields, type MessageSender } from '@northcx/types';
 
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';

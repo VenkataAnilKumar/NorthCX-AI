@@ -1,4 +1,4 @@
-import { AGENT_GRAPH_ROOT_NODE_ID } from '@lobechat/types/agent/graph';
+import { AGENT_GRAPH_ROOT_NODE_ID } from '@northcx/types/agent/graph';
 import { describe, expect, it } from 'vitest';
 
 import type { AgentRuntimeContext, AgentState } from '../../../types';

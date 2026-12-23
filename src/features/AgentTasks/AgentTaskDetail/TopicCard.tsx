@@ -1,5 +1,3 @@
-import type { TaskDetailActivity } from '@lobechat/types';
-import { formatDuration } from '@lobechat/utils';
 import {
   ActionIcon,
   Avatar,
@@ -15,6 +13,8 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { TaskDetailActivity } from '@northcx/types';
+import { formatDuration } from '@northcx/utils';
 import {
   ChevronDown,
   ChevronRight,

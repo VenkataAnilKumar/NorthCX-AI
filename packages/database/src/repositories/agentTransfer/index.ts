@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@lobechat/types';
+import type { LobeAgentAgencyConfig } from '@northcx/types';
 import { and, asc, count, eq, inArray, isNull, like, notExists, notInArray, or } from 'drizzle-orm';
 
 import { type AgentModelContext, createAgentModelContext } from '../../models/agent/context';

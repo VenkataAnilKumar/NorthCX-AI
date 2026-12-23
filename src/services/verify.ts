@@ -1,5 +1,5 @@
-import { DEFAULT_VERIFY_PLAN_PROVIDER } from '@lobechat/business-const';
-import type { AcceptanceVisibility } from '@lobechat/const/verify';
+import { DEFAULT_VERIFY_PLAN_PROVIDER } from '@northcx/business-const';
+import type { AcceptanceVisibility } from '@northcx/const/verify';
 import type {
   AcceptanceChecklistItem,
   AcceptanceCheckReviewAction,
@@ -16,7 +16,7 @@ import type {
   VerifyReport,
   VerifyRubricConfig,
   VerifyUserDecision,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { VerifyStatus } from '@/database/models/agentOperation';
 import type { VerifyAutoRepairOutcome } from '@/database/models/verifyRun';

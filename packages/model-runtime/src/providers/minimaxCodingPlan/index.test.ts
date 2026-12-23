@@ -6,7 +6,7 @@ import { testProvider } from '../../providerTestUtils';
 import { LobeMinimaxCodingPlanAI } from './index';
 
 // The always-thinking path reuses the MiniMax payload builder, which reads model cards.
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

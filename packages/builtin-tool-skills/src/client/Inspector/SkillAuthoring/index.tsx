@@ -1,6 +1,6 @@
 'use client';
 
-import type { BuiltinInspector, BuiltinInspectorProps } from '@lobechat/types';
+import type { BuiltinInspector, BuiltinInspectorProps } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

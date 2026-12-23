@@ -1,12 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { type BinaryStatus, type ClaudeAuthStatus } from '@lobechat/electron-client-ipc';
-import type {
-  HeterogeneousApiConfig,
-  HeterogeneousAuthMode,
-  HeterogeneousProviderConfig,
-} from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -23,6 +16,13 @@ import {
   TooltipGroup,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import { type BinaryStatus, type ClaudeAuthStatus } from '@northcx/electron-client-ipc';
+import type {
+  HeterogeneousApiConfig,
+  HeterogeneousAuthMode,
+  HeterogeneousProviderConfig,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckCircle2, KeyRound, PencilLine, RefreshCw, XCircle } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';

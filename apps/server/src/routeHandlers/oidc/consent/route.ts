@@ -1,4 +1,4 @@
-import { getUserAuth } from '@lobechat/utils/server';
+import { getUserAuth } from '@northcx/utils/server';
 import debug from 'debug';
 
 import { authorizeOIDCClientAccess } from '@/business/server/oidcClientAccess';

@@ -2,7 +2,7 @@ import '@lobehub/ui/theme.css';
 import '@lobehub/ui/style.css';
 import './base.css';
 
-import { CANVAS_COMPONENTS } from '@lobechat/canvas';
+import { CANVAS_COMPONENTS } from '@northcx/canvas';
 
 import { defineCanvasElement } from './element';
 import { type CanvasHostRoot, createHostRoot } from './host';

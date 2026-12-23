@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 import { TRPCError } from '@trpc/server';
 
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';

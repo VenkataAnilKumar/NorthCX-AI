@@ -11,17 +11,17 @@ import {
 import { $createHeadingNode, $isHeadingNode, type HeadingNode } from '@lexical/rich-text';
 import { mergeRegister } from '@lexical/utils';
 import {
-  $getListItemHeading,
-  $setListItemHeading,
-  registerRichListDocument,
-  type RichListMarkdownService,
-} from '@lobechat/editor-runtime';
-import {
   type getKernelFromEditor,
   IMarkdownShortCutService,
   INSERT_HEADING_COMMAND,
   useLexicalComposerContext,
 } from '@lobehub/editor';
+import {
+  $getListItemHeading,
+  $setListItemHeading,
+  registerRichListDocument,
+  type RichListMarkdownService,
+} from '@northcx/editor-runtime';
 import {
   $getNodeByKey,
   $getSelection,

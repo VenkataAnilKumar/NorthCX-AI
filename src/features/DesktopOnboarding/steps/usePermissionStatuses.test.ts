@@ -23,7 +23,7 @@ const { broadcastHandlers, ipc } = vi.hoisted(() => {
   return { broadcastHandlers: new Map<string, (data?: any) => void>(), ipc };
 });
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   useWatchBroadcast: (event: string, handler: (data?: any) => void) => {
     broadcastHandlers.set(event, handler);
   },

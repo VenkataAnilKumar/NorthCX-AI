@@ -1,15 +1,15 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ModelRuntime } from '@lobechat/model-runtime';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ModelRuntime } from '@northcx/model-runtime';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   gateKeeperCallDurationHistogram,
   gateKeeperCallsCounter,
   layerCallDurationHistogram,
   layersCallsCounter,
   tracer,
-} from '@lobechat/observability-otel/modules/memory-user-memory';
-import { attributesCommon } from '@lobechat/observability-otel/node';
-import { LayersEnum } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/memory-user-memory';
+import { attributesCommon } from '@northcx/observability-otel/node';
+import { LayersEnum } from '@northcx/types';
 
 import {
   ActivityExtractor,

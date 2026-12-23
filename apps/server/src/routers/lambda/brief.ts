@@ -1,4 +1,4 @@
-import { REALTIME_USER_TOPICS } from '@lobechat/const';
+import { REALTIME_USER_TOPICS } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

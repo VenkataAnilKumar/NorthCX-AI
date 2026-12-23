@@ -1,7 +1,7 @@
-import type * as LobechatConst from '@lobechat/const';
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
-import type { BriefAction } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type * as LobechatConst from '@northcx/const';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
+import type { BriefAction } from '@northcx/types';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router';
@@ -14,7 +14,7 @@ import BriefCardActions from '../BriefCardActions';
 
 const renderWithRouter = (ui: ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConst>()),
   isDesktop: true,
 }));

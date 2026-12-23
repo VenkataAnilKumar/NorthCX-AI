@@ -1,5 +1,5 @@
-import { MAX_UPLOAD_FILE_SIZE, UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE } from '@lobechat/const';
-import type { FileUploadItem } from '@lobechat/database/schemas';
+import { MAX_UPLOAD_FILE_SIZE, UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE } from '@northcx/const';
+import type { FileUploadItem } from '@northcx/database/schemas';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

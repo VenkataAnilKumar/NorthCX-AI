@@ -1,5 +1,5 @@
-import { PERMISSION_ACTIONS } from '@lobechat/const/rbac';
-import { canPublishAgentTopicLink } from '@lobechat/types';
+import { PERMISSION_ACTIONS } from '@northcx/const/rbac';
+import { canPublishAgentTopicLink } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { AgentModel } from '@/database/models/agent';

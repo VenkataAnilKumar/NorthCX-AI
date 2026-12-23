@@ -4,7 +4,7 @@ import {
   VERIFICATION_ERRORED_ERROR,
   VERIFICATION_OUT_OF_CREDITS_ERROR,
   VERIFICATION_UNJUDGEABLE_ERROR,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';

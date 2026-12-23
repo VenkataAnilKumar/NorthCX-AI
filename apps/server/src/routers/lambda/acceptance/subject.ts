@@ -1,4 +1,4 @@
-import { creatableAcceptanceSubjectTypes } from '@lobechat/const/verify';
+import { creatableAcceptanceSubjectTypes } from '@northcx/const/verify';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

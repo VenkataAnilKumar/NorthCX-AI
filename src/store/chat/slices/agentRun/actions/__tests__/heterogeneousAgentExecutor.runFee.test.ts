@@ -1,7 +1,7 @@
 /** The agent run fee of an external agent this desktop spawns itself. */
 
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
-import { ChatErrorType } from '@lobechat/types';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
+import { ChatErrorType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { executeHeterogeneousAgent } from '../transports/hetero/heterogeneousAgentExecutor';

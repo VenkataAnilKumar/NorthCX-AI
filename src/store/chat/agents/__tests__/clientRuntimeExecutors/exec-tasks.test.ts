@@ -1,7 +1,4 @@
-import {
-  type AgentRuntimeContext,
-  type SubAgentsBatchResultPayload,
-} from '@lobechat/agent-runtime';
+import { type AgentRuntimeContext, type SubAgentsBatchResultPayload } from '@northcx/agent-runtime';
 import { type Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

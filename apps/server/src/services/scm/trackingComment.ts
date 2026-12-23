@@ -1,5 +1,5 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { AcceptanceStatus, ScmProvider } from '@lobechat/types';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { AcceptanceStatus, ScmProvider } from '@northcx/types';
 
 /**
  * The comment LobeHub keeps on a tracked pull request. Modelled on Vercel's

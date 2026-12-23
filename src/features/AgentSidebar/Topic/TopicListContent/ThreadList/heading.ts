@@ -1,4 +1,4 @@
-import { type ThreadMetadata } from '@lobechat/types';
+import { type ThreadMetadata } from '@northcx/types';
 
 import { isSubagentThread } from './subagent';
 

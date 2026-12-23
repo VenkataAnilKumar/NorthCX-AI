@@ -1,4 +1,4 @@
-import type { DeviceClaudeCodeMemoryFile } from '@lobechat/types';
+import type { DeviceClaudeCodeMemoryFile } from '@northcx/types';
 
 /** Claude Code's memory types, in the order the pane lists them. */
 const MEMORY_TYPES = ['user', 'feedback', 'project', 'reference'] as const;

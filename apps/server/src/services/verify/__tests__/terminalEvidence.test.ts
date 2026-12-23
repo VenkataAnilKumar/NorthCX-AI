@@ -1,4 +1,4 @@
-import { terminalRecord } from '@lobechat/utils/verify/terminalEvidence.fixture';
+import { terminalRecord } from '@northcx/utils/verify/terminalEvidence.fixture';
 import { describe, expect, it, vi } from 'vitest';
 
 import { resolveEvidenceFiles } from '../evidenceFiles';

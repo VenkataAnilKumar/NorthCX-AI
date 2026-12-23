@@ -4,7 +4,7 @@ import type {
   VerifierType,
   VerifyOnFailStrategy,
   VerifyRubricConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { VerifyCriterionItem, VerifyRubricItem } from '@/database/schemas/verify';
 import { createReplicaState, type ReplicaState } from '@/libs/replica';

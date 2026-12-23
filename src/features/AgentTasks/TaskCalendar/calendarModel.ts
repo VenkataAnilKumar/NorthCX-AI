@@ -1,5 +1,5 @@
-import type { TaskCalendarRun } from '@lobechat/types';
-import { validateCronPattern } from '@lobechat/utils/cronEval';
+import type { TaskCalendarRun } from '@northcx/types';
+import { validateCronPattern } from '@northcx/utils/cronEval';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import type { TaskListItem } from '@/store/task/slices/list/initialState';

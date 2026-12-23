@@ -1,8 +1,8 @@
-import { resolveAgentInboxAgentId, WORK_TYPES_HEADER } from '@lobechat/const';
-import { type Context as OtContext } from '@lobechat/observability-otel/api';
-import { type ClientSecretPayload, type SpendOrigin } from '@lobechat/types';
-import type { ClientMetadata } from '@lobechat/utils/server';
-import { parseClientMetadata } from '@lobechat/utils/server';
+import { resolveAgentInboxAgentId, WORK_TYPES_HEADER } from '@northcx/const';
+import { type Context as OtContext } from '@northcx/observability-otel/api';
+import { type ClientSecretPayload, type SpendOrigin } from '@northcx/types';
+import type { ClientMetadata } from '@northcx/utils/server';
+import { parseClientMetadata } from '@northcx/utils/server';
 import { parse } from 'cookie';
 import debug from 'debug';
 

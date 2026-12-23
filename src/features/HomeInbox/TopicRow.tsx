@@ -1,6 +1,6 @@
-import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { createStaticStyles, cx, Flexbox, Text } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { memo, type ReactNode } from 'react';
 
 import AgentAvatar from '@/components/AgentAvatar';

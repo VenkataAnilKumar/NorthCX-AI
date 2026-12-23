@@ -1,4 +1,3 @@
-import type { DocumentCommentItem } from '@lobechat/types';
 import { ChatInput, ChatInputActionBar, useEditor } from '@lobehub/editor/react';
 import {
   ActionIcon,
@@ -10,6 +9,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { DocumentCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight, MessageCircle, Pencil, Trash } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';

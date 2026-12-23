@@ -1,4 +1,4 @@
-import type { SentAtMetadata } from '@lobechat/types';
+import type { SentAtMetadata } from '@northcx/types';
 
 import { escapeXmlAttr } from '../search/xmlEscape';
 

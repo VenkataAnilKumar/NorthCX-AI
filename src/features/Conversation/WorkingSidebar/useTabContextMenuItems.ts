@@ -1,4 +1,4 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 import { PinIcon, PinOffIcon, XIcon } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

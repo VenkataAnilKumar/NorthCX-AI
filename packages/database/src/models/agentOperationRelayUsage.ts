@@ -1,4 +1,4 @@
-import type { ServerDefaultRelayUsage } from '@lobechat/types';
+import type { ServerDefaultRelayUsage } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { agentOperations } from '../schemas/agentOperations';

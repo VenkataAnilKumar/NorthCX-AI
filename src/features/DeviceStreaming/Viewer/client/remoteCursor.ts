@@ -1,4 +1,4 @@
-import type { ControlMessage } from '@lobechat/electron-client-ipc/streaming';
+import type { ControlMessage } from '@northcx/electron-client-ipc/streaming';
 
 // Chromium ignores a cursor image larger than 128 × 128.
 const MAX_CURSOR_PX = 128;

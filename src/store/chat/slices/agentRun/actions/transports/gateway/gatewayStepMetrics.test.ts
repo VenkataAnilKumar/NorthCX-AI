@@ -1,5 +1,5 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { ConversationContext } from '@lobechat/types';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { ConversationContext } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createGatewayEventHandler } from './gatewayEventHandler';

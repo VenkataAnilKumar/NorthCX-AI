@@ -1,4 +1,3 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import {
   cx,
   Flexbox,
@@ -10,6 +9,7 @@ import {
   Tree,
   type TreeDataNode,
 } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import {
   AppWindowIcon,
   BoxIcon,

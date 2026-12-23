@@ -6,14 +6,14 @@ import type {
   OwnedWorktreeCleanupTrigger,
   OwnedWorktreeRestoreResult,
   OwnedWorktreeTopicRow,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   getTopicWorktreePaths,
   isRetiredTopicStatus,
   OWNED_WORKTREE_HOLD_STATUSES,
   resolveOwnedWorktrees,
   SUBMODULE_COMMITS_REASON,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';

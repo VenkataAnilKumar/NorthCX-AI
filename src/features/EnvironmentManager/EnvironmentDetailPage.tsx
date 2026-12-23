@@ -1,9 +1,9 @@
 'use client';
 
-import type { EnvironmentVisibility } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { Button, Empty, Flexbox, Icon, Tag, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { EnvironmentVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { ArrowLeftIcon, ContainerIcon, LockIcon } from 'lucide-react';

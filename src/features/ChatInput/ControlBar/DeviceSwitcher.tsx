@@ -1,7 +1,7 @@
 'use client';
 
-import { isWakeableManagedDevice } from '@lobechat/types';
 import { confirmModal, toast } from '@lobehub/ui';
+import { isWakeableManagedDevice } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { useSelectExecutionTarget } from '@/features/ChatInput/hooks/useSelectExecutionTarget';

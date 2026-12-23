@@ -1,6 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 
-import type { OwnedWorktree } from '@lobechat/types';
+import type { OwnedWorktree } from '@northcx/types';
 
 /**
  * Creation receipts for the worktrees the app makes for a conversation.

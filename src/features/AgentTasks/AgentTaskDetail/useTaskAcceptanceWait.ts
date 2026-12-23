@@ -1,4 +1,4 @@
-import type { TaskDetailActivity } from '@lobechat/types';
+import type { TaskDetailActivity } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useTaskStore } from '@/store/task';

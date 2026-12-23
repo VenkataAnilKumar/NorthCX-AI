@@ -1,4 +1,4 @@
-import type { ToolHookContext } from '@lobechat/types';
+import type { ToolHookContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { chatState, documentState, invalidateSpy } = vi.hoisted(() => ({

@@ -1,7 +1,7 @@
 import type {
   ReadGoalGraphParams,
   SubmitGoalReportParams,
-} from '@lobechat/builtin-tool-goal/report';
+} from '@northcx/builtin-tool-goal/report';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import type { ToolExecutionContext } from '@/server/services/toolExecution/types';

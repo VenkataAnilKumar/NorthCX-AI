@@ -1,19 +1,19 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
 import {
   GOAL_BATCH_BREAK_OPTION,
   GOAL_BATCH_RELEASE_OPTION,
   GOAL_CLARIFICATION_OPTION,
   GOAL_COORDINATOR_ACTOR_ID,
   GOAL_MACHINE_GATE_TITLE,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalDecisionOption,
   GoalGraphNode,
   GoalGraphSnapshot,
   GoalManagerAsk,
   GoalTickResult,
-} from '@lobechat/types';
-import { experimentOwner } from '@lobechat/utils/goalGraph';
+} from '@northcx/types';
+import { experimentOwner } from '@northcx/utils/goalGraph';
 import { TRPCError } from '@trpc/server';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';

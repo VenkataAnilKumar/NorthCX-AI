@@ -1,8 +1,8 @@
-import { contextReplayMessageIds } from '@lobechat/context-engine';
-import { chainCompressContext } from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
 import { toast } from '@lobehub/ui';
+import { contextReplayMessageIds } from '@northcx/context-engine';
+import { chainCompressContext } from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import { t } from 'i18next';
 
 import { chatService } from '@/services/chat';

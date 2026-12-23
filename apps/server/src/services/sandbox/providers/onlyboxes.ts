@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 
-import type { SandboxCallToolResult } from '@lobechat/builtin-tool-cloud-sandbox';
-import { isRecord } from '@lobechat/utils';
+import type { SandboxCallToolResult } from '@northcx/builtin-tool-cloud-sandbox';
+import { isRecord } from '@northcx/utils';
 import debug from 'debug';
 import { sha256 } from 'js-sha256';
 

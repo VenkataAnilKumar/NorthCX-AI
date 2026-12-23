@@ -1,15 +1,15 @@
 import type {
   ClaudeCodeAccountIdentity,
   ClaudeCodeQuotaReading,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 import type {
   CodexQuotaSnapshot,
   KimiCodeExtraUsage,
   KimiCodeQuotaSnapshot,
   QuotaAccountIdentity,
   QuotaLimitReading,
-} from '@lobechat/heterogeneous-agents/quota';
-import type { QuotaDeviceAccount } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/quota';
+import type { QuotaDeviceAccount } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

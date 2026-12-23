@@ -5,12 +5,12 @@ import type {
   ComposerUserMessage,
   FollowUpBehavior,
   MessageMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   COMPOSER_USER_MESSAGE_METADATA_KEYS,
   mergeMcpAppSource,
   toComposerUserMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

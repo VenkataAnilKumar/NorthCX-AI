@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
-import { agents, signalDecisions, signals, users } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
+import { agents, signalDecisions, signals, users } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { recordSignalDecision } from '../recordDecision';

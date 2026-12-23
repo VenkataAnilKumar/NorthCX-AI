@@ -1,5 +1,5 @@
-import type { ExecAgentResult } from '@lobechat/types';
-import { resolveExternalAgentId } from '@lobechat/types';
+import type { ExecAgentResult } from '@northcx/types';
+import { resolveExternalAgentId } from '@northcx/types';
 import debug from 'debug';
 
 import { signHeteroOperationJWT } from '@/libs/trpc/utils/internalJwt';

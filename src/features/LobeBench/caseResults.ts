@@ -1,4 +1,4 @@
-import type { AgentEvalRunTopicResult, EvalRuleVerdict, EvalRunTopicResult } from '@lobechat/types';
+import type { AgentEvalRunTopicResult, EvalRuleVerdict, EvalRunTopicResult } from '@northcx/types';
 
 // ---------- attempts ----------
 

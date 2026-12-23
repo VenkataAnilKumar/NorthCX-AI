@@ -1,4 +1,3 @@
-import type { DeviceListItem } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -12,6 +11,7 @@ import {
   toast,
   Tooltip,
 } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import { BoxIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

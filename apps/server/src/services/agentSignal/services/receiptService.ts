@@ -1,5 +1,5 @@
-import type { AgentSignalSource, BaseAction, ExecutorResult } from '@lobechat/agent-signal';
-import { LayersEnum } from '@lobechat/types';
+import type { AgentSignalSource, BaseAction, ExecutorResult } from '@northcx/agent-signal';
+import { LayersEnum } from '@northcx/types';
 
 import { AGENT_SIGNAL_DEFAULTS } from '../constants';
 import { redisReceiptStore } from '../store/adapters/redis/receiptStore';

@@ -1,6 +1,6 @@
 import { readFile, stat } from 'node:fs/promises';
 
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 import { parseJsonlRecords } from '../../transcript/utils';
 import type { HeterogeneousToolResultImage } from '../../types';

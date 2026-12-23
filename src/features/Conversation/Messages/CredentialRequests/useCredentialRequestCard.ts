@@ -1,5 +1,5 @@
-import type { TopicCredentialRequest } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { TopicCredentialRequest } from '@northcx/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

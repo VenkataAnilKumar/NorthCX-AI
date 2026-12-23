@@ -1,5 +1,5 @@
-import { MAX_DISMISSED_CARDS } from '@lobechat/const/dismissedCards';
-import { UserPreferenceSchema } from '@lobechat/types';
+import { MAX_DISMISSED_CARDS } from '@northcx/const/dismissedCards';
+import { UserPreferenceSchema } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

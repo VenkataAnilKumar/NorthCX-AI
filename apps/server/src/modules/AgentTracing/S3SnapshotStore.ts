@@ -11,8 +11,8 @@ import {
   type PartialSnapshot,
   type SnapshotSummary,
   type StepSnapshot,
-} from '@lobechat/agent-tracing';
-import { reportLargeAllocation } from '@lobechat/const/largeAllocation';
+} from '@northcx/agent-tracing';
+import { reportLargeAllocation } from '@northcx/const/largeAllocation';
 import debug from 'debug';
 import pMap from 'p-map';
 

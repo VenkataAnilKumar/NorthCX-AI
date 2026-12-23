@@ -1,4 +1,4 @@
-import { nanoid } from '@lobechat/utils';
+import { nanoid } from '@northcx/utils';
 import { vi } from 'vitest';
 
 import { messageService } from '@/services/message';

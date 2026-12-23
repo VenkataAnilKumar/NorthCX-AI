@@ -1,6 +1,5 @@
 'use client';
 
-import type { LinearConnectionView } from '@lobechat/types';
 import {
   Avatar,
   Block,
@@ -14,6 +13,7 @@ import {
   toast,
   Tooltip,
 } from '@lobehub/ui';
+import type { LinearConnectionView } from '@northcx/types';
 import { ChevronDownIcon, PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

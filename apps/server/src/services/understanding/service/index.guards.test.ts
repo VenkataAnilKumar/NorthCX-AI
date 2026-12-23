@@ -1,8 +1,5 @@
-import {
-  StaleUnderstandingRevisionError,
-  StaleUnderstandingSessionError,
-} from '@lobechat/database';
-import type { OnboardingUnderstandingSession } from '@lobechat/types';
+import { StaleUnderstandingRevisionError, StaleUnderstandingSessionError } from '@northcx/database';
+import type { OnboardingUnderstandingSession } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createHarness, createSession, providerState } from './testUtils';

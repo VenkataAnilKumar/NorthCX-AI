@@ -1,4 +1,4 @@
-import type { GoalAdvanceTrigger } from '@lobechat/agent-tracing';
+import type { GoalAdvanceTrigger } from '@northcx/agent-tracing';
 
 export interface ScheduleGoalAdvanceParams {
   /** Seconds to wait before advancing. Defaults to 0 (as soon as possible). */

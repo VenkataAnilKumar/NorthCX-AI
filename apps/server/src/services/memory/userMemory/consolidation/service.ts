@@ -1,7 +1,7 @@
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
-import type { ModelRuntime } from '@lobechat/model-runtime';
-import { RequestTrigger } from '@lobechat/types';
+import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
+import type { ModelRuntime } from '@northcx/model-runtime';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';

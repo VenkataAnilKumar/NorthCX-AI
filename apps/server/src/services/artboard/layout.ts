@@ -1,4 +1,4 @@
-import type { ArtboardRect } from '@lobechat/types';
+import type { ArtboardRect } from '@northcx/types';
 
 const GROUP_PADDING = { bottom: 48, left: 48, right: 48, top: 144 };
 

@@ -1,4 +1,4 @@
-import type { CollectionWorkVersionMetadata } from '@lobechat/types';
+import type { CollectionWorkVersionMetadata } from '@northcx/types';
 
 import { createDisplayWorkAdapter } from './displayWork';
 

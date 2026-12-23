@@ -2,8 +2,8 @@ import type {
   CodexQuotaSnapshot,
   QuotaAccountIdentity,
   QuotaLimitReading,
-} from '@lobechat/heterogeneous-agents/quota';
-import { buildCodexRateLimits, codexQuotaReadings } from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
+import { buildCodexRateLimits, codexQuotaReadings } from '@northcx/heterogeneous-agents/quota';
 
 export const buildCodexPanelSnapshot = (
   account: { externalAccountId?: string | null; updatedAt?: Date | string | null },

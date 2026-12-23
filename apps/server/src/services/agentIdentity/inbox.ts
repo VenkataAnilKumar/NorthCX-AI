@@ -2,7 +2,7 @@ import type {
   AgentAccountInboundMessage,
   AgentInboxSummary,
   AgentMailAddress,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentInboxModel } from '@/database/models/agentInbox';

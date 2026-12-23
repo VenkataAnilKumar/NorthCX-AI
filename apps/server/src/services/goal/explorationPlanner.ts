@@ -1,11 +1,11 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { GoalExploreInput } from '@lobechat/prompts';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { GoalExploreInput } from '@northcx/prompts';
 import {
   chainGoalExplore,
   GOAL_EXPLORE_JSON_SCHEMA,
   GOAL_EXPLORE_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import { type GoalConfig, RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import { type GoalConfig, RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 import type { LobeChatDatabase } from '@/database/type';

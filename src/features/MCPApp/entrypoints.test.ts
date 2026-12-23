@@ -10,7 +10,7 @@ import {
 } from './entrypoints';
 
 const env = vi.hoisted(() => ({ desktop: false, gateway: true }));
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get isDesktop() {
     return env.desktop;

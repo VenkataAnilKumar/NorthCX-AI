@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
 
-import { ARTBOARD_FILE_LIMITS } from '@lobechat/types';
+import { ARTBOARD_FILE_LIMITS } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ArtboardServiceError } from '../errors';

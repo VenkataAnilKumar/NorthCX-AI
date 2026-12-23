@@ -1,11 +1,11 @@
 // @vitest-environment node
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import type {
   ExecutionSnapshot,
   ISnapshotStore,
   PartialSaveOptions,
   PartialSaveResult,
-} from '@lobechat/agent-tracing';
+} from '@northcx/agent-tracing';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { HeterogeneousPersistenceHandler } from '..';

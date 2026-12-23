@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { agents, signalDecisions, signals, users } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { agents, signalDecisions, signals, users } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { Hono } from 'hono';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

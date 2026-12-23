@@ -6,7 +6,7 @@ export interface FileOpError {
   message: string;
 }
 
-// Mirrors TRASH_UNSUPPORTED_MESSAGE in @lobechat/device-control: a device
+// Mirrors TRASH_UNSUPPORTED_MESSAGE in @northcx/device-control: a device
 // without a recoverable trash (the `lh connect` daemon) refuses to delete.
 const TRASH_UNSUPPORTED = 'does not support moving files to the trash';
 // A device whose client predates the RPC.

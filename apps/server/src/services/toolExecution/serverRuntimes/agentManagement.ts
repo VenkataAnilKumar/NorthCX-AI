@@ -10,17 +10,17 @@ import {
   type SearchMarketToolsParams,
   type UpdateAgentParams,
   type UpdatePromptParams,
-} from '@lobechat/builtin-tool-agent-management';
-import { buildBackgroundSubAgentReceipt } from '@lobechat/builtin-tool-lobe-agent';
-import { isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
-import { searchAgentsResultsPrompt } from '@lobechat/prompts';
+} from '@northcx/builtin-tool-agent-management';
+import { buildBackgroundSubAgentReceipt } from '@northcx/builtin-tool-lobe-agent';
+import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
+import { searchAgentsResultsPrompt } from '@northcx/prompts';
 import {
   type HeterogeneousProviderConfig,
   parsePluginEntry,
   setBuiltinPluginMode,
   upsertConnectorEnabled,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { serverDBEnv } from '@/config/db';
@@ -635,7 +635,7 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
  * Mirrors the client `AgentManagerRuntime.getMarketAgentDetail`; market config
  * almost never carries `agencyConfig`, so the hetero runtime descriptor is
  * intentionally not mirrored here (apps/server does not depend on
- * `@lobechat/agent-manager-runtime`).
+ * `@northcx/agent-manager-runtime`).
  */
 const getMarketAgentDetail = async (
   discoverService: DiscoverService,

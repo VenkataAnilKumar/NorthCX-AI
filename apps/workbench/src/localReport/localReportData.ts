@@ -2,13 +2,13 @@ import type {
   LocalAcceptanceSource,
   LocalReviewEvent,
   LocalReviewLog,
-} from '@lobechat/utils/verify/localAcceptance';
+} from '@northcx/utils/verify/localAcceptance';
 import {
   assembleLocalAcceptance,
   LOCAL_ACCEPTANCE_FORMAT,
   localAcceptanceComments,
   mergeLocalReviewEvents,
-} from '@lobechat/utils/verify/localAcceptance';
+} from '@northcx/utils/verify/localAcceptance';
 
 /** The `<script type="application/json">` the CLI writes the acceptance into. */
 export const LOCAL_DATA_ELEMENT_ID = 'acceptance-local-data';

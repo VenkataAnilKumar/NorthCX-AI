@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import {
   AccordionHeader,
   AccordionItem,
@@ -19,6 +18,7 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { ListFilter, LucideCheck, PlusIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';

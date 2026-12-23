@@ -1,10 +1,10 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 /**
  * Consumer-side metadata extensions for PipelineContext.metadata.
  *
  * Example:
- * declare module '@lobechat/context-engine' {
+ * declare module '@northcx/context-engine' {
  *   interface PipelineContextMetadataOverrides {
  *     myCustomFlag?: boolean;
  *   }
@@ -262,4 +262,4 @@ export class PipelineError extends Error {
   }
 }
 
-export type { UIChatMessage } from '@lobechat/types';
+export type { UIChatMessage } from '@northcx/types';

@@ -1,7 +1,5 @@
-import type { BuiltinPlaceholderProps, SearchQuery } from '@lobechat/types';
-import { Flexbox, Icon } from '@lobehub/ui';
-import { Skeleton } from '@lobehub/ui';
-import { createStaticStyles, cx } from '@lobehub/ui';
+import { createStaticStyles, cx, Flexbox, Icon, Skeleton } from '@lobehub/ui';
+import type { BuiltinPlaceholderProps, SearchQuery } from '@northcx/types';
 import { SearchIcon } from 'lucide-react';
 import { memo } from 'react';
 

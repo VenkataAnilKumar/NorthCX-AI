@@ -1,11 +1,11 @@
-import { MemoryIdentifier } from '@lobechat/builtin-tool-memory';
+import { MemoryIdentifier } from '@northcx/builtin-tool-memory';
 import {
   MemoryExecutionRuntime,
   type MemoryRuntimeService,
-} from '@lobechat/builtin-tool-memory/executionRuntime';
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/builtin-tool-memory/executionRuntime';
+import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
@@ -17,7 +17,7 @@ import type {
   UpdateContextToolParsed,
   UpdateIdentityToolInputSchema,
   UpdatePreferenceToolParsed,
-} from '@lobechat/memory-user-memory/schemas';
+} from '@northcx/memory-user-memory/schemas';
 import type {
   AddActivityMemoryResult,
   AddContextMemoryResult,
@@ -36,9 +36,9 @@ import type {
   UpdateContextMemoryResult,
   UpdateIdentityMemoryResult,
   UpdatePreferenceMemoryResult,
-} from '@lobechat/types';
-import { LayersEnum } from '@lobechat/types';
-import { errorTextFrom } from '@lobechat/utils';
+} from '@northcx/types';
+import { LayersEnum } from '@northcx/types';
+import { errorTextFrom } from '@northcx/utils';
 import { eq } from 'drizzle-orm';
 import type { z } from 'zod';
 

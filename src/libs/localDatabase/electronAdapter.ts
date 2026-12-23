@@ -1,4 +1,4 @@
-import type { DesktopLocalDatabaseEntry } from '@lobechat/electron-client-ipc';
+import type { DesktopLocalDatabaseEntry } from '@northcx/electron-client-ipc';
 import superjson from 'superjson';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';

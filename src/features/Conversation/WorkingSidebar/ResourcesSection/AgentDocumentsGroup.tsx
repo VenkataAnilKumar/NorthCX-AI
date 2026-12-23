@@ -1,10 +1,4 @@
 import {
-  AGENT_DOCUMENT_CATEGORY,
-  AGENT_DOCUMENT_WEB_CATEGORY,
-  buildAgentSkillIdentifier,
-  EMPTY_ARRAY,
-} from '@lobechat/const';
-import {
   ActionIcon,
   Center,
   confirmModal,
@@ -17,6 +11,12 @@ import {
 } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import {
+  AGENT_DOCUMENT_CATEGORY,
+  AGENT_DOCUMENT_WEB_CATEGORY,
+  buildAgentSkillIdentifier,
+  EMPTY_ARRAY,
+} from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';

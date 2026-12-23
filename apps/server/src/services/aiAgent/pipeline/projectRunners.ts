@@ -1,6 +1,6 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ProjectContextEnvironment, ProjectContextRunner } from '@lobechat/prompts';
-import type { EnvironmentConfiguration } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ProjectContextEnvironment, ProjectContextRunner } from '@northcx/prompts';
+import type { EnvironmentConfiguration } from '@northcx/types';
 
 import { ProjectWorkingDirectoryModel } from '@/database/models/projectWorkingDirectory';
 import { ProjectDirectoryRepository } from '@/database/repositories/projectDirectory';

@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { OwnerChannelReportResult } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { OwnerChannelReportResult } from '@northcx/types';
 
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
 

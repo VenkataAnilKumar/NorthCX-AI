@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { McpEventsIdentifier } from '@lobechat/builtin-tool-mcp-events';
+import { McpEventsIdentifier } from '@northcx/builtin-tool-mcp-events';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolExecutionContext } from '../types';

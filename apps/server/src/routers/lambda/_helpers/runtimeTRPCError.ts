@@ -1,5 +1,5 @@
-import { getErrorCodeSpec } from '@lobechat/model-runtime';
-import { pickNonEmptyString, toRecord } from '@lobechat/utils/object';
+import { getErrorCodeSpec } from '@northcx/model-runtime';
+import { pickNonEmptyString, toRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import { getStatusKeyFromCode } from '@trpc/server/unstable-core-do-not-import';
 

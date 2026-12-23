@@ -1,4 +1,4 @@
-import type { AgentEvalTestCaseInsert } from '@lobechat/types';
+import type { AgentEvalTestCaseInsert } from '@northcx/types';
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or } from 'drizzle-orm';
 import isEqual from 'fast-deep-equal';
 

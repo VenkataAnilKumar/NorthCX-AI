@@ -7,7 +7,7 @@ import type {
   EvalRunTopicResult,
   EvalTestCaseContent,
   EvalTestCaseMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { isNotNull, isNull, sql } from 'drizzle-orm';
 import {
   boolean,

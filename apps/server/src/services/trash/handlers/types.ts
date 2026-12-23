@@ -1,4 +1,4 @@
-import type { TrashResourceType, TrashRestoreErrorCode } from '@lobechat/types';
+import type { TrashResourceType, TrashRestoreErrorCode } from '@northcx/types';
 
 import type { TrashRegisterEntry } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';

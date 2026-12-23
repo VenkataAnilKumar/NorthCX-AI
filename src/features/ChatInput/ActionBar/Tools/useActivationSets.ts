@@ -1,6 +1,6 @@
-import { getLegacyDisabledBuiltinToolIds, onDemandBuiltinToolIds } from '@lobechat/builtin-tools';
-import { CLI_CONNECTORS } from '@lobechat/const';
-import { type AgentPluginEntry, getBuiltinOverrides } from '@lobechat/types';
+import { getLegacyDisabledBuiltinToolIds, onDemandBuiltinToolIds } from '@northcx/builtin-tools';
+import { CLI_CONNECTORS } from '@northcx/const';
+import { type AgentPluginEntry, getBuiltinOverrides } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { useMemo } from 'react';
 

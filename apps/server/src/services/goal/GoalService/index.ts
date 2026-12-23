@@ -1,4 +1,4 @@
-import { GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
+import { GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
 
 import { AgentModel } from '@/database/models/agent';
 import { GoalGraphModel } from '@/database/models/goalGraph';

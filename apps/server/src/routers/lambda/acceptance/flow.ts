@@ -1,4 +1,4 @@
-import { verifyCheckDefinitionSchema } from '@lobechat/types';
+import { verifyCheckDefinitionSchema } from '@northcx/types';
 import { z } from 'zod';
 
 import { AcceptanceFlowModel } from '@/database/models/acceptanceFlow';

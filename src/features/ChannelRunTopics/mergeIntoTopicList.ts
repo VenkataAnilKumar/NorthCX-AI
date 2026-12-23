@@ -1,4 +1,4 @@
-import type { ChannelRunTopic, ChatTopic, GroupedTopic, TopicSortBy } from '@lobechat/types';
+import type { ChannelRunTopic, ChatTopic, GroupedTopic, TopicSortBy } from '@northcx/types';
 
 import { getTimeGroupId, getTopicSortTime, sortTimeGroups } from '@/utils/client/topic';
 

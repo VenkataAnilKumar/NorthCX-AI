@@ -1,4 +1,4 @@
-import type { TodoSummary } from '@lobechat/shared-tool-ui/components';
+import type { TodoSummary } from '@northcx/shared-tool-ui/components';
 
 import type { TodoItem, TodoList } from '../../types';
 

@@ -1,10 +1,10 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Block, Flexbox, Icon, Text } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { BriefcaseIcon } from 'lucide-react';
 import { type ReactNode } from 'react';

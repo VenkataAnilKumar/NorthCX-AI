@@ -1,5 +1,5 @@
-import type { BlobRef, BlobStore } from '@lobechat/agent-runtime';
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { BlobRef, BlobStore } from '@northcx/agent-runtime';
+import type { LobeChatDatabase } from '@northcx/database';
 
 import { FileService } from '@/server/services/file';
 

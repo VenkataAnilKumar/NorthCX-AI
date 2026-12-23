@@ -1,6 +1,6 @@
-import type { ListLocalFileParams } from '@lobechat/electron-client-ipc';
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { ListLocalFileParams } from '@northcx/electron-client-ipc';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { memo } from 'react';
 
 import { LocalFolder } from '@/features/LocalFile';

@@ -1,6 +1,6 @@
 'use client';
 
-import { upsertConnectorEnabled } from '@lobechat/types';
+import { upsertConnectorEnabled } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { useCallback, useEffect, useRef, useState } from 'react';
 

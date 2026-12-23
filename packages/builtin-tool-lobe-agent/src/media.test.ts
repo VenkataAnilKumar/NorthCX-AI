@@ -1,4 +1,4 @@
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
 import { describe, expect, it } from 'vitest';
 
 import {

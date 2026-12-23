@@ -1,8 +1,8 @@
 'use client';
 
-import { validateVideoFileSize } from '@lobechat/utils/client';
 import { Icon, toast, Upload } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { validateVideoFileSize } from '@northcx/utils/client';
 import * as stylex from '@stylexjs/stylex';
 import {
   CheckIcon,

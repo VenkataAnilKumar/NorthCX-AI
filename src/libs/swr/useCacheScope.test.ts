@@ -18,7 +18,7 @@ let mockIsIdentityResolved = false;
 let mockWorkspaceId: string | null = null;
 let mockIsDesktop = false;
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   get isDesktop() {
     return mockIsDesktop;
   },

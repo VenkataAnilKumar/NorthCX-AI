@@ -3,8 +3,8 @@ import {
   AddIdentityActionSchema,
   ContextMemoryItemSchema,
   PreferenceMemoryItemSchema,
-} from '@lobechat/memory-user-memory/schemas';
-import type { EvalMemoryFixture } from '@lobechat/types';
+} from '@northcx/memory-user-memory/schemas';
+import type { EvalMemoryFixture } from '@northcx/types';
 import { z } from 'zod';
 
 const nativeEvalMemoryFixtureSchema = z
@@ -57,7 +57,7 @@ const nativeEvalMemoryFixtureSchema = z
 
 /**
  * Keep the shared transport type independent of the Memory schema package
- * (which itself imports @lobechat/types), and validate every nested native
+ * (which itself imports @northcx/types), and validate every nested native
  * input here. The transform's output is the precise native schema type used
  * by the seed service; invalid transport input never reaches execution.
  */

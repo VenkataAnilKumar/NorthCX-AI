@@ -1,4 +1,4 @@
-import type { DeviceAppUpdateState, DeviceAppUpdateStateResult } from '@lobechat/types';
+import type { DeviceAppUpdateState, DeviceAppUpdateStateResult } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { deriveAppUpdateView, getAppUpdateAction, isAppUpdatePolling } from './deriveAppUpdateView';

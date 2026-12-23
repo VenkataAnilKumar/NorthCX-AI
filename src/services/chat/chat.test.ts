@@ -1,9 +1,9 @@
-import { AgentBuilderIdentifier } from '@lobechat/builtin-tool-agent-builder';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { REQUEST_OPERATION_ID_HEADER, REQUEST_TRIGGER_HEADER } from '@lobechat/const';
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
-import type { ChatStreamPayload, LobeTool, UIChatMessage } from '@lobechat/types';
-import { ChatErrorType, RequestTrigger } from '@lobechat/types';
+import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { REQUEST_OPERATION_ID_HEADER, REQUEST_TRIGGER_HEADER } from '@northcx/const';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
+import type { ChatStreamPayload, LobeTool, UIChatMessage } from '@northcx/types';
+import { ChatErrorType, RequestTrigger } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { type EnabledAiModel, ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -104,25 +104,25 @@ vi.stubGlobal(
 );
 
 // Mock image processing utilities
-vi.mock('@lobechat/fetch-sse', async (importOriginal) => {
+vi.mock('@northcx/fetch-sse', async (importOriginal) => {
   const module = await importOriginal();
 
   return { ...(module as any), getMessageError: vi.fn() };
 });
-vi.mock('@lobechat/fetch-sse', async (importOriginal) => {
+vi.mock('@northcx/fetch-sse', async (importOriginal) => {
   const module = await importOriginal();
   return {
     ...(module as any),
     fetchSSE: vi.fn(),
   };
 });
-vi.mock('@lobechat/utils/url', () => ({
+vi.mock('@northcx/utils/url', () => ({
   isDesktopLocalStaticServerUrl: vi.fn(),
 }));
-vi.mock('@lobechat/utils/imageToBase64', () => ({
+vi.mock('@northcx/utils/imageToBase64', () => ({
   imageUrlToBase64: vi.fn(),
 }));
-vi.mock('@lobechat/utils/uriParser', () => ({
+vi.mock('@northcx/utils/uriParser', () => ({
   parseDataUri: vi.fn(),
 }));
 
@@ -600,8 +600,8 @@ describe('ChatService', () => {
         vi.spyOn(helpers, 'isCanUseVision').mockReturnValue(true);
 
         // Mock utility functions used in processImageList
-        const { parseDataUri } = await import('@lobechat/utils/uriParser');
-        const { isDesktopLocalStaticServerUrl } = await import('@lobechat/utils/url');
+        const { parseDataUri } = await import('@northcx/utils/uriParser');
+        const { isDesktopLocalStaticServerUrl } = await import('@northcx/utils/url');
         vi.mocked(parseDataUri).mockReturnValue({ type: 'url', base64: null, mimeType: null });
         vi.mocked(isDesktopLocalStaticServerUrl).mockReturnValue(false); // Not a local URL
 
@@ -725,9 +725,9 @@ describe('ChatService', () => {
       });
 
       it('should convert local image URLs to base64 and call processImageList', async () => {
-        const { imageUrlToBase64 } = await import('@lobechat/utils/imageToBase64');
-        const { parseDataUri } = await import('@lobechat/utils/uriParser');
-        const { isDesktopLocalStaticServerUrl } = await import('@lobechat/utils/url');
+        const { imageUrlToBase64 } = await import('@northcx/utils/imageToBase64');
+        const { parseDataUri } = await import('@northcx/utils/uriParser');
+        const { isDesktopLocalStaticServerUrl } = await import('@northcx/utils/url');
 
         // Mock for local URL
         vi.mocked(parseDataUri).mockReturnValue({ type: 'url', base64: null, mimeType: null });
@@ -830,9 +830,9 @@ describe('ChatService', () => {
       });
 
       it('should not convert remote URLs to base64 and call processImageList', async () => {
-        const { imageUrlToBase64 } = await import('@lobechat/utils/imageToBase64');
-        const { parseDataUri } = await import('@lobechat/utils/uriParser');
-        const { isDesktopLocalStaticServerUrl } = await import('@lobechat/utils/url');
+        const { imageUrlToBase64 } = await import('@northcx/utils/imageToBase64');
+        const { parseDataUri } = await import('@northcx/utils/uriParser');
+        const { isDesktopLocalStaticServerUrl } = await import('@northcx/utils/url');
 
         // Mock for remote URL
         vi.mocked(parseDataUri).mockReturnValue({ type: 'url', base64: null, mimeType: null });
@@ -928,9 +928,9 @@ describe('ChatService', () => {
       });
 
       it('should handle mixed local and remote URLs correctly', async () => {
-        const { imageUrlToBase64 } = await import('@lobechat/utils/imageToBase64');
-        const { parseDataUri } = await import('@lobechat/utils/uriParser');
-        const { isDesktopLocalStaticServerUrl } = await import('@lobechat/utils/url');
+        const { imageUrlToBase64 } = await import('@northcx/utils/imageToBase64');
+        const { parseDataUri } = await import('@northcx/utils/uriParser');
+        const { isDesktopLocalStaticServerUrl } = await import('@northcx/utils/url');
 
         // Mock parseDataUri to always return url type
         vi.mocked(parseDataUri).mockReturnValue({ type: 'url', base64: null, mimeType: null });
@@ -1498,7 +1498,7 @@ describe('ChatService', () => {
 
     beforeEach(async () => {
       // Setup common fetchSSE mock for getChatCompletion tests
-      const { fetchSSE } = await import('@lobechat/fetch-sse');
+      const { fetchSSE } = await import('@northcx/fetch-sse');
       mockFetchSSE = vi.fn().mockResolvedValue(new Response('mock response'));
       vi.mocked(fetchSSE).mockImplementation(mockFetchSSE);
       mockCreateHeaderWithAuth.mockClear();
@@ -1507,7 +1507,7 @@ describe('ChatService', () => {
     it('should preserve the topic ID when using the browser runtime', async () => {
       vi.spyOn(chatHelper, 'isEnableFetchOnClient').mockReturnValue(true);
       useUserStore.setState({ isSignedIn: true });
-      const runtime = await import('@lobechat/model-runtime');
+      const runtime = await import('@northcx/model-runtime');
       const chat = vi.fn().mockResolvedValue(new Response('ok'));
       vi.spyOn(mechaModule, 'initializeWithClientStore').mockResolvedValue(
         new runtime.ModelRuntime({ chat }),
@@ -1717,7 +1717,7 @@ describe('ChatService', () => {
 
     it('should return InvalidAccessCode error when enableFetchOnClient is true and auth is enabled but user is not signed in', async () => {
       // Mock fetchSSE to call onErrorHandle with the error
-      const { fetchSSE } = await import('@lobechat/fetch-sse');
+      const { fetchSSE } = await import('@northcx/fetch-sse');
 
       const mockFetchSSEWithError = vi.fn().mockImplementation((url, options) => {
         // Simulate the error being caught and passed to onErrorHandle
@@ -1896,7 +1896,7 @@ vi.mock('../_auth', async (importOriginal) => {
 describe('ChatService private methods', () => {
   describe('getChatCompletion', () => {
     it('should merge responseAnimation styles correctly', async () => {
-      const { fetchSSE } = await import('@lobechat/fetch-sse');
+      const { fetchSSE } = await import('@northcx/fetch-sse');
 
       // Mock provider config
       const { aiProviderSelectors } = await import('@/store/aiInfra');

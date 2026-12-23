@@ -1,5 +1,5 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Flexbox, Icon, Tag, Tooltip } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { LockIcon } from 'lucide-react';
 import { type AiModelForSelect } from 'model-bank';
 import { memo } from 'react';

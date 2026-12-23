@@ -1,9 +1,6 @@
-import {
-  type DeviceAttachment,
-  RemoteDeviceIdentifier,
-} from '@lobechat/builtin-tool-remote-device';
-import { RemoteDeviceExecutionRuntime } from '@lobechat/builtin-tool-remote-device/executionRuntime';
-import { getWorkingDirEffectivePath } from '@lobechat/types';
+import { type DeviceAttachment, RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
+import { RemoteDeviceExecutionRuntime } from '@northcx/builtin-tool-remote-device/executionRuntime';
+import { getWorkingDirEffectivePath } from '@northcx/types';
 import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';

@@ -9,8 +9,8 @@ import {
   UpdateContextToolInputSchema,
   UpdateIdentityToolInputSchema,
   UpdatePreferenceToolInputSchema,
-} from '@lobechat/memory-user-memory/schemas';
-import { formatMemorySearchResults } from '@lobechat/prompts';
+} from '@northcx/memory-user-memory/schemas';
+import { formatMemorySearchResults } from '@northcx/prompts';
 import type {
   AddActivityMemoryResult,
   AddContextMemoryResult,
@@ -29,7 +29,7 @@ import type {
   UpdateContextMemoryResult,
   UpdateIdentityMemoryResult,
   UpdatePreferenceMemoryResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { z } from 'zod';
 
 export interface MemoryRuntimeService {

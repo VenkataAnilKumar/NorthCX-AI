@@ -1,5 +1,5 @@
-import { AGENT_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
-import type { AgentKnowledgeSpaceItem } from '@lobechat/types';
+import { AGENT_DOCUMENT_SOURCE_TYPE } from '@northcx/const';
+import type { AgentKnowledgeSpaceItem } from '@northcx/types';
 import { and, asc, desc, eq, inArray, isNull, not, sql } from 'drizzle-orm';
 
 import {

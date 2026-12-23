@@ -2,7 +2,7 @@ import type {
   AgentShareAuthorizationObserver,
   AgentShareGrantSource,
   AgentSharePersonGrantAuthorizationSnapshot,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import { agents, agentShareGrants, agentShares } from '../../schemas';

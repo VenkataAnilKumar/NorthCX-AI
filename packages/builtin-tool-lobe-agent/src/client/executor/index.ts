@@ -1,6 +1,6 @@
-import { UserInteractionExecutionRuntime } from '@lobechat/builtin-tool-user-interaction/executionRuntime';
-import type { BuiltinToolContext, BuiltinToolResult, ChatStreamPayload } from '@lobechat/types';
-import { BaseExecutor, RequestTrigger } from '@lobechat/types';
+import { UserInteractionExecutionRuntime } from '@northcx/builtin-tool-user-interaction/executionRuntime';
+import type { BuiltinToolContext, BuiltinToolResult, ChatStreamPayload } from '@northcx/types';
+import { BaseExecutor, RequestTrigger } from '@northcx/types';
 
 import { notebookService } from '@/services/notebook';
 import { useNotebookStore } from '@/store/notebook';

@@ -1,5 +1,5 @@
-import type { AgentStreamClientFeature } from '@lobechat/agent-gateway-client';
-import { CLIENT_PROTOCOL_VERSION } from '@lobechat/agent-gateway-client';
+import type { AgentStreamClientFeature } from '@northcx/agent-gateway-client';
+import { CLIENT_PROTOCOL_VERSION } from '@northcx/agent-gateway-client';
 import type {
   ClientLlmWaitItem,
   CodexCollaborationMode,
@@ -17,7 +17,7 @@ import type {
   ScheduleAgentRunParams,
   ScheduleAgentRunResult,
   UserInterventionConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';
 import { createWorkspaceLambdaClient, lambdaClient } from '@/libs/trpc/client';

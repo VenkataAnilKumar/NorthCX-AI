@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { InboundWebhookChannelRoute } from '@lobechat/types';
+import type { InboundWebhookChannelRoute } from '@northcx/types';
 import { z } from 'zod';
 
 /** The waker's internal exec parameter cannot be supplied by a JSON caller. */

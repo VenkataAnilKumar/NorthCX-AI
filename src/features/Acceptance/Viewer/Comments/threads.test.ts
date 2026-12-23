@@ -1,4 +1,4 @@
-import type { AcceptanceCommentItem } from '@lobechat/types';
+import type { AcceptanceCommentItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

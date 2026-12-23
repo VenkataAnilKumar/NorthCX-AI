@@ -1,11 +1,11 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import { DISPUTE_SETTLED_RUN_STATUSES, HOLISTIC_CHECK_TITLE } from '@lobechat/const/verify';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import { DISPUTE_SETTLED_RUN_STATUSES, HOLISTIC_CHECK_TITLE } from '@northcx/const/verify';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainVerifyDisputeArbitration,
   DISPUTE_RULING_JSON_SCHEMA,
   VERIFY_DISPUTE_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import type {
   VerifyCheckDispute,
   VerifyCheckDisputeKind,
@@ -13,8 +13,8 @@ import type {
   VerifyCheckResultMetadata,
   VerifyDisputeArbitration,
   VerifyDisputeVote,
-} from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 import { z } from 'zod';

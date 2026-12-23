@@ -1,4 +1,4 @@
-import { ThreadType } from '@lobechat/types';
+import { ThreadType } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import { threads } from '@/database/schemas';

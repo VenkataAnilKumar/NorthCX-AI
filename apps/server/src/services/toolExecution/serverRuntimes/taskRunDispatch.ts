@@ -1,5 +1,5 @@
-import { readTaskExecutionConfig, type TaskExecutionConfig, type TaskItem } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import { readTaskExecutionConfig, type TaskExecutionConfig, type TaskItem } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import { resolveTaskOrThrow } from '@/server/services/task/utils';
 

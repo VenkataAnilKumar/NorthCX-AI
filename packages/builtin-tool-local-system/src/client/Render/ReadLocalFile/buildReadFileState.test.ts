@@ -1,4 +1,4 @@
-import type { ReadFileState } from '@lobechat/tool-runtime';
+import type { ReadFileState } from '@northcx/tool-runtime';
 import { describe, expect, it } from 'vitest';
 
 import {

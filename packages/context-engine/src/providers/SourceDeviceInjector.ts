@@ -1,5 +1,5 @@
-import { escapeXmlAttr } from '@lobechat/prompts';
-import type { SourceDeviceMetadata } from '@lobechat/types';
+import { escapeXmlAttr } from '@northcx/prompts';
+import type { SourceDeviceMetadata } from '@northcx/types';
 
 import { BaseEveryUserContentProvider } from '../base/BaseEveryUserContentProvider';
 import type { Message, ProcessorOptions } from '../types';

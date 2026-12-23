@@ -1,7 +1,7 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { INBOX_SESSION_ID, isHeterogeneousAgentModelId } from '@lobechat/const';
-import { applyWorkingDirByDevicePatch, isPlatformAgentSlug } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { INBOX_SESSION_ID, isHeterogeneousAgentModelId } from '@northcx/const';
+import { applyWorkingDirByDevicePatch, isPlatformAgentSlug } from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import { and, eq, isNull, type SQL } from 'drizzle-orm';
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core';

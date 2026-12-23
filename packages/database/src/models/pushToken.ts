@@ -1,4 +1,4 @@
-import type { ApnsEnvironment, PushApp } from '@lobechat/types';
+import type { ApnsEnvironment, PushApp } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import type {

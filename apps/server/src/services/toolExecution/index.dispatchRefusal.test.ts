@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { executeToolWithRetry } from '@lobechat/agent-runtime';
-import { ToolDispatchRefusedError } from '@lobechat/mecha';
+import { executeToolWithRetry } from '@northcx/agent-runtime';
+import { ToolDispatchRefusedError } from '@northcx/mecha';
 import { describe, expect, it, vi } from 'vitest';
 
 import { assertCurrentToolDispatch } from '@/server/services/contextReplay/toolDispatch';

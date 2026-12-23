@@ -1,4 +1,4 @@
-import type { DocumentLikeSummary } from '@lobechat/types';
+import type { DocumentLikeSummary } from '@northcx/types';
 import { and, count, desc, eq } from 'drizzle-orm';
 
 import { documentLikes } from '../schemas/documentLike';

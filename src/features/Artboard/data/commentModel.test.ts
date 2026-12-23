@@ -1,4 +1,4 @@
-import type { ArtboardCommentThreadView, ArtboardItem } from '@lobechat/types';
+import type { ArtboardCommentThreadView, ArtboardItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildBoardModel } from '../model';

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type CodexAgentHandleOptions, createCodexAgentHandle } from './agentHandle';

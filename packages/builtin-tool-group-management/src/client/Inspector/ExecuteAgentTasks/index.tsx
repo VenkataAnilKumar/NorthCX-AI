@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentGroupMember, BuiltinInspectorProps } from '@lobechat/types';
-import { safeParsePartialJSON } from '@lobechat/utils';
 import { Avatar, createStaticStyles, cx, Flexbox, useTheme } from '@lobehub/ui';
+import type { AgentGroupMember, BuiltinInspectorProps } from '@northcx/types';
+import { safeParsePartialJSON } from '@northcx/utils';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,5 +1,5 @@
-import type { ChatErrorHeterogeneousContext, ChatMessageError } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { ChatErrorHeterogeneousContext, ChatMessageError } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import { isLocalHeterogeneousType } from '../config';
 import { classifyCliQuotaMessage } from './cliQuota';

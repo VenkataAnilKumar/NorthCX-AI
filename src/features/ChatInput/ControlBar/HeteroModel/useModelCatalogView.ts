@@ -1,8 +1,8 @@
 import type {
   HeterogeneousAgentModel,
   HeterogeneousAgentModelCatalogSuccess,
-} from '@lobechat/types';
-import { HETEROGENEOUS_AGENT_DEFAULT_SELECTION } from '@lobechat/types';
+} from '@northcx/types';
+import { HETEROGENEOUS_AGENT_DEFAULT_SELECTION } from '@northcx/types';
 import { useMemo } from 'react';
 
 interface ModelCatalogViewParams {

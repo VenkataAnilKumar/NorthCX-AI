@@ -1,5 +1,5 @@
-import { matchesLinkPrefix, type McpAppDisplayMode } from '@lobechat/const/mcpApp';
-import type { LobeTool, SendMessageParams } from '@lobechat/types';
+import { matchesLinkPrefix, type McpAppDisplayMode } from '@northcx/const/mcpApp';
+import type { LobeTool, SendMessageParams } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

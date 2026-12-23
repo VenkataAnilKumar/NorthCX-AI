@@ -1,6 +1,6 @@
-import { getRuntimeErrorI18nKey, normalizeChatMessageError } from '@lobechat/model-runtime/errors';
-import type { ChatMessageError, ErrorResponse, ErrorType } from '@lobechat/types';
-import { isRecord, pickTrimmedString } from '@lobechat/utils';
+import { getRuntimeErrorI18nKey, normalizeChatMessageError } from '@northcx/model-runtime/errors';
+import type { ChatMessageError, ErrorResponse, ErrorType } from '@northcx/types';
+import { isRecord, pickTrimmedString } from '@northcx/utils';
 import i18next, { t } from 'i18next';
 import { getProviderDisplayName } from 'model-bank/modelProviders';
 

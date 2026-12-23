@@ -1,4 +1,4 @@
-import { agentIdentityLabel } from '@lobechat/types';
+import { agentIdentityLabel } from '@northcx/types';
 
 import type { TaskSummary } from '../task';
 import { priorityLabel, statusIcon } from '../task';

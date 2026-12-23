@@ -113,7 +113,7 @@ vi.mock('../useSandboxEnvironmentList', () => ({
 vi.mock('@/services/sandboxStorage', () => ({
   sandboxStorageService: { getEntitlement: vi.fn() },
 }));
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   ENABLE_BUSINESS_FEATURES: true,
 }));

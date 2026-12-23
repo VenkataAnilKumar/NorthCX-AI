@@ -1,6 +1,6 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { buildGoalOverviewPrompt } from '@lobechat/prompts';
-import { buildGoalOverviewContext } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { buildGoalOverviewPrompt } from '@northcx/prompts';
+import { buildGoalOverviewContext } from '@northcx/types';
 import debug from 'debug';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';

@@ -1,4 +1,4 @@
-import type { TaskLabelRef, TaskStatus } from '@lobechat/types';
+import type { TaskLabelRef, TaskStatus } from '@northcx/types';
 
 import type {
   TaskGroupItem,

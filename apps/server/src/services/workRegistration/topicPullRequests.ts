@@ -7,7 +7,7 @@ import type {
   TopicPullRequestLinkMeta,
   TopicPullRequestScmState,
   TopicPullRequestWork,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';

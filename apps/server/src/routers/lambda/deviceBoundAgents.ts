@@ -1,10 +1,10 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   AgentDeviceOverride,
   DeviceBoundAgentItem,
   LobeAgentAgencyConfig,
-} from '@lobechat/types';
-import { resolveAgentAgencyConfig } from '@lobechat/types';
+} from '@northcx/types';
+import { resolveAgentAgencyConfig } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AgentModel, type DeviceBindingCandidate } from '@/database/models/agent';

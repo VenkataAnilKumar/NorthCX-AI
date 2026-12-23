@@ -1,4 +1,4 @@
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useEffect, useRef, useState } from 'react';
 
 import { rendererOtaService } from '@/services/electron/rendererOta';

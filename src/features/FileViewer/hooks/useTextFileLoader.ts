@@ -1,5 +1,5 @@
-import { decodeTextBuffer } from '@lobechat/utils/isBinaryContent';
-import { readBlobWithLimit } from '@lobechat/utils/readBlobWithLimit';
+import { decodeTextBuffer } from '@northcx/utils/isBinaryContent';
+import { readBlobWithLimit } from '@northcx/utils/readBlobWithLimit';
 import { useEffect, useState } from 'react';
 
 import { toSameOriginFileProxyUrl } from '../fileProxyUrl';

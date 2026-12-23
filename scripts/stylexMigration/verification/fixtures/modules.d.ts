@@ -1,7 +1,7 @@
 declare module 'verification:component' {
-  import type { AskUserQuestionViewProps } from '@lobechat/shared-tool-ui/ask-user';
-  import type { WorkSummaryItem } from '@lobechat/types';
   import type { ListProps } from '@lobehub/ui';
+  import type { AskUserQuestionViewProps } from '@northcx/shared-tool-ui/ask-user';
+  import type { WorkSummaryItem } from '@northcx/types';
   import type { LucideIcon } from 'lucide-react';
   import type { ComponentType, CSSProperties, ReactNode } from 'react';
 

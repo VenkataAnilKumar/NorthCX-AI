@@ -1,5 +1,5 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
+import type { AgentState } from '@northcx/agent-runtime';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
 import debug from 'debug';
 import { ModelProvider } from 'model-bank';
 import { isProviderFetchOnClient } from 'model-bank/modelProviders';

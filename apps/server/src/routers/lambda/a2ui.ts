@@ -1,4 +1,4 @@
-import { A2uiExecutionRuntime } from '@lobechat/builtin-tool-a2ui/executionRuntime';
+import { A2uiExecutionRuntime } from '@northcx/builtin-tool-a2ui/executionRuntime';
 import { z } from 'zod';
 
 import { authedProcedure, router } from '@/libs/trpc/lambda';

@@ -1,4 +1,4 @@
-import { type LobeToolManifest, ToolNameResolver } from '@lobechat/context-engine';
+import { type LobeToolManifest, ToolNameResolver } from '@northcx/context-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildToolDiscoveryConfig } from '@/server/modules/AgentRuntime/executorHelpers';

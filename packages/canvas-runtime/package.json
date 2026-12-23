@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/canvas-runtime",
+  "name": "@northcx/canvas-runtime",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@lobechat/canvas": "workspace:*",
     "@lobehub/a2ui": "^1.7.1",
+    "@northcx/canvas": "workspace:*",
     "@pierre/highlights": "^0.2.0",
     "katex": "^0.19.1",
     "pele": "^1.6.0"

@@ -1,6 +1,6 @@
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

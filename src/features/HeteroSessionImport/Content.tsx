@@ -1,11 +1,5 @@
 'use client';
 
-import type {
-  HeteroSessionDigest,
-  HeteroSessionDirGroup,
-  HeteroSessionDirPref,
-  HeteroSessionImportStatus,
-} from '@lobechat/types';
 import {
   Button,
   Checkbox,
@@ -20,6 +14,12 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type {
+  HeteroSessionDigest,
+  HeteroSessionDirGroup,
+  HeteroSessionDirPref,
+  HeteroSessionImportStatus,
+} from '@northcx/types';
 import { Check, FolderSearch, TriangleAlert } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

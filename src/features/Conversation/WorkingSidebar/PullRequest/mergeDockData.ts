@@ -1,4 +1,4 @@
-import type { DeviceGitPullRequestDetail, DeviceGitPullRequestMergeMethod } from '@lobechat/types';
+import type { DeviceGitPullRequestDetail, DeviceGitPullRequestMergeMethod } from '@northcx/types';
 
 export type Tone = 'success' | 'warning' | 'error' | 'neutral' | 'merged';
 

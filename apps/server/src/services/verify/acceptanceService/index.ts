@@ -1,4 +1,4 @@
-import { isDraftVerifyRun } from '@lobechat/const/verify';
+import { isDraftVerifyRun } from '@northcx/const/verify';
 import type {
   AcceptanceCheckGroup,
   AcceptanceConfig,
@@ -6,8 +6,8 @@ import type {
   AcceptanceSubjectType,
   VerifyCheckTally,
   VerifyRunDecisionDetail,
-} from '@lobechat/types';
-import { statusFromRound } from '@lobechat/utils/verify/acceptanceStatus';
+} from '@northcx/types';
+import { statusFromRound } from '@northcx/utils/verify/acceptanceStatus';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 
@@ -76,8 +76,8 @@ export type {
   AcceptanceCheckReviewEvent,
   AcceptanceCheckReviewOverlay,
   AcceptanceCheckUserReview,
-} from '@lobechat/utils/verify/acceptanceReviewOverlay';
-export { buildCheckReviewOverlay } from '@lobechat/utils/verify/acceptanceReviewOverlay';
+} from '@northcx/utils/verify/acceptanceReviewOverlay';
+export { buildCheckReviewOverlay } from '@northcx/utils/verify/acceptanceReviewOverlay';
 
 const log = debug('lobe-server:verify-acceptance');
 

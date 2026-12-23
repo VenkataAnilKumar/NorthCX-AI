@@ -1,4 +1,4 @@
-import type { ArtboardBoardView } from '@lobechat/types';
+import type { ArtboardBoardView } from '@northcx/types';
 
 export const LIVE_MIN_WIDTH = 96;
 export const MAX_LIVE = 24;

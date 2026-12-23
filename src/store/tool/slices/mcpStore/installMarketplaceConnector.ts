@@ -1,5 +1,5 @@
-import { MARKETPLACE_INSTALL_COMPLETED_KEY } from '@lobechat/const';
-import type { ToolManifest } from '@lobechat/types';
+import { MARKETPLACE_INSTALL_COMPLETED_KEY } from '@northcx/const';
+import type { ToolManifest } from '@northcx/types';
 import debug from 'debug';
 
 import { cloudManifestTools } from '@/libs/mcp/cloudManifest';

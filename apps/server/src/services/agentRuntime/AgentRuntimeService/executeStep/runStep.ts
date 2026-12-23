@@ -1,5 +1,5 @@
-import type { AgentRuntime, AgentRuntimeContext } from '@lobechat/agent-runtime';
-import { getLlmCallCount } from '@lobechat/agent-runtime';
+import type { AgentRuntime, AgentRuntimeContext } from '@northcx/agent-runtime';
+import { getLlmCallCount } from '@northcx/agent-runtime';
 import debug from 'debug';
 
 import type { MessageRowCache } from '@/database/models/message';

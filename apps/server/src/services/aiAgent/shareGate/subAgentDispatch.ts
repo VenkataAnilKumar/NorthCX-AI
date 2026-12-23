@@ -2,8 +2,8 @@ import {
   LOBE_AGENT_SUB_AGENT_APIS,
   LobeAgentIdentifier,
   systemPromptForShareVisitor,
-} from '@lobechat/builtin-tool-lobe-agent';
-import { PLUGIN_SCHEMA_SEPARATOR } from '@lobechat/const';
+} from '@northcx/builtin-tool-lobe-agent';
+import { PLUGIN_SCHEMA_SEPARATOR } from '@northcx/const';
 
 import { pruneArrayInPlace } from './toolSetMutation';
 import type { ShareGateToolSet } from './types';

@@ -1,5 +1,5 @@
-import type { AppMenuNode } from '@lobechat/electron-client-ipc';
 import type { DropdownItem } from '@lobehub/ui';
+import type { AppMenuNode } from '@northcx/electron-client-ipc';
 
 export const formatMenuAccelerator = (accelerator?: string): string | undefined => {
   if (!accelerator) return undefined;

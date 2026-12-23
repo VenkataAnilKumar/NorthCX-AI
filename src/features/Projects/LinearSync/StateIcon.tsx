@@ -1,5 +1,5 @@
-import type { LinearIssueStateType } from '@lobechat/types';
 import { cssVar, Icon } from '@lobehub/ui';
+import type { LinearIssueStateType } from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 import {
   CircleArrowRightIcon,

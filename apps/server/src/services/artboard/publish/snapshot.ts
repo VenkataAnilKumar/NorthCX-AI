@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { ArtboardItem, ArtboardPublishSnapshot } from '@lobechat/types';
+import type { ArtboardItem, ArtboardPublishSnapshot } from '@northcx/types';
 
 import { withoutDraftPicks } from '../view';
 

@@ -1,10 +1,10 @@
-import type { ClaudeCodeQuotaSnapshot } from '@lobechat/heterogeneous-agents/quota';
+import type { ClaudeCodeQuotaSnapshot } from '@northcx/heterogeneous-agents/quota';
 import {
   CLAUDE_CODE_QUOTA_FRESH_MS,
   createQuotaCacheKey,
   fetchClaudeCodeQuota,
   QuotaSnapshotCache,
-} from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota-sampler';
 
 export interface GetClaudeCodeQuotaParams {
   /** Agent-configured env overrides (external-auth detection, CLAUDE_CONFIG_DIR). */

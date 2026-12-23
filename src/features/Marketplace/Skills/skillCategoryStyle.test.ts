@@ -1,4 +1,4 @@
-import { SkillCategory } from '@lobechat/types';
+import { SkillCategory } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { getSkillCategoryStyle } from './skillCategoryStyle';

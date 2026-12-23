@@ -2,8 +2,8 @@ import type {
   AgentStreamEvent,
   StreamChunkData,
   StreamStartData,
-} from '@lobechat/agent-gateway-client';
-import type { ConversationContext, UIChatMessage } from '@lobechat/types';
+} from '@northcx/agent-gateway-client';
+import type { ConversationContext, UIChatMessage } from '@northcx/types';
 
 import type { ChatStore } from '@/store/chat/store';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';

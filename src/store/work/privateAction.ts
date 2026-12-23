@@ -3,7 +3,7 @@ import type {
   WorkListItem,
   WorkSummaryItem,
   WorkVersionItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   arrayEntity,

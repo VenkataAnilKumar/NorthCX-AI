@@ -1,4 +1,4 @@
-import { builtinToolIdentifiers } from '@lobechat/builtin-tools/identifiers';
+import { builtinToolIdentifiers } from '@northcx/builtin-tools/identifiers';
 
 /**
  * The `plugin` key naming a pending call's tab the way its card names it: two

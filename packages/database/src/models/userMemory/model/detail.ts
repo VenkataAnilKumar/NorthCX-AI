@@ -3,8 +3,8 @@ import type {
   UserMemoryContextWithoutVectors,
   UserMemoryDetail,
   UserMemoryWithoutVectors,
-} from '@lobechat/types';
-import { LayersEnum } from '@lobechat/types';
+} from '@northcx/types';
+import { LayersEnum } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import {

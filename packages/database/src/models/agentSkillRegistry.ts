@@ -4,7 +4,7 @@ import type {
   SkillResourceMeta,
   SkillVersionOrigin,
   SkillVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import {

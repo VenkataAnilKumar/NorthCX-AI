@@ -1,5 +1,5 @@
-import { GOAL_CLARIFICATION_TITLE } from '@lobechat/const/goal';
-import type { GoalGraphDecision, GoalGraphNode, GoalGraphSnapshot } from '@lobechat/types';
+import { GOAL_CLARIFICATION_TITLE } from '@northcx/const/goal';
+import type { GoalGraphDecision, GoalGraphNode, GoalGraphSnapshot } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

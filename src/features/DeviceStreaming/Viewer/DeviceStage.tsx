@@ -1,6 +1,6 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { DeviceBody } from '@lobechat/electron-client-ipc/streaming';
 import { ActionIcon } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { DeviceBody } from '@northcx/electron-client-ipc/streaming';
 import * as stylex from '@stylexjs/stylex';
 import { RotateCcwIcon } from 'lucide-react';
 import { memo, type RefObject, useEffect, useRef, useState } from 'react';

@@ -1,8 +1,4 @@
-import {
-  isWorkspaceSlugFormatValid,
-  WORKSPACE_SLUG_MAX,
-  WORKSPACE_SLUG_MIN,
-} from '@lobechat/const';
+import { isWorkspaceSlugFormatValid, WORKSPACE_SLUG_MAX, WORKSPACE_SLUG_MIN } from '@northcx/const';
 import { z } from 'zod';
 
 import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';

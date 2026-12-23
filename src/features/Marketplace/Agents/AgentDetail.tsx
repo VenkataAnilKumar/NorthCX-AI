@@ -1,8 +1,8 @@
 'use client';
 
-import { AGENT_CHAT_URL, AGENTS_OFFICIAL_URL } from '@lobechat/const';
 import { Avatar, Button, copyToClipboard, Flexbox, Icon, Markdown, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { AGENT_CHAT_URL, AGENTS_OFFICIAL_URL } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight, Puzzle, UsersRound } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';

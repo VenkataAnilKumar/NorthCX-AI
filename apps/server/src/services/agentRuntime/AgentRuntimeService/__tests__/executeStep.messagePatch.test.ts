@@ -5,7 +5,7 @@
  * in the same invocation leaves its patch to the next step's entry read instead
  * of reading the conversation again when it ends.
  */
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentExecutionParams, DeferredMessagePatch } from '../../types';
@@ -13,13 +13,13 @@ import { AgentRuntimeService } from '..';
 import { stepMessagesScopeKey } from '../executeStep/messagePatch';
 import { stubRunningDurableOperation } from './testUtils';
 
-vi.mock('@lobechat/model-runtime', (...args) =>
+vi.mock('@northcx/model-runtime', (...args) =>
   import('./testUtils').then((m) =>
     (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
   ),
 );
 
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: vi.fn() }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: vi.fn() }));
 
 vi.mock('@/libs/trusted-client', (...args) =>
   import('./testUtils').then((m) => (m.libsTrustedClientModule as (...a: any[]) => any)(...args)),
@@ -75,7 +75,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
   ),
 );
 
-vi.mock('@lobechat/agent-runtime', (...args) =>
+vi.mock('@northcx/agent-runtime', (...args) =>
   import('./testUtils').then((m) =>
     (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
   ),

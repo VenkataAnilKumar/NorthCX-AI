@@ -1,4 +1,4 @@
-import type { QuotaModelPrice } from '@lobechat/heterogeneous-agents/quota';
+import type { QuotaModelPrice } from '@northcx/heterogeneous-agents/quota';
 import anthropicModels from 'model-bank/anthropic';
 import openaiModels from 'model-bank/openai';
 

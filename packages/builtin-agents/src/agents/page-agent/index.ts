@@ -1,4 +1,4 @@
-import { DEFAULT_PAGE_AGENT_AVATAR } from '@lobechat/const';
+import { DEFAULT_PAGE_AGENT_AVATAR } from '@northcx/const';
 
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';

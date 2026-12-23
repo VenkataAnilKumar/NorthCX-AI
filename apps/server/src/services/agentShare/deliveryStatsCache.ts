@@ -1,4 +1,4 @@
-import type { SharedAgentDeliveryStats } from '@lobechat/types';
+import type { SharedAgentDeliveryStats } from '@northcx/types';
 
 /** Aggregate snapshots may lag by one minute; access checks and curated Works are never cached. */
 const TTL_MS = 60_000;

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 /**
  * Token source categories of one LLM request, matching `TokenSourceType` in
- * `@lobechat/context-engine` (`countContextTokens`).
+ * `@northcx/context-engine` (`countContextTokens`).
  */
 export const MESSAGE_CONTEXT_TOKEN_SOURCES = [
   'content',

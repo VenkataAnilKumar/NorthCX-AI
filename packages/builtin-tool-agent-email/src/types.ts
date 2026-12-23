@@ -1,4 +1,4 @@
-import type { AgentAccountContextItem } from '@lobechat/types';
+import type { AgentAccountContextItem } from '@northcx/types';
 
 export const AgentEmailIdentifier = 'builtin-agent-mail';
 

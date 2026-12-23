@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type { DocumentCommentItem } from '@lobechat/types';
+import type { DocumentCommentItem } from '@northcx/types';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { documentCommentRouter } from '@/server/routers/lambda/documentComment';

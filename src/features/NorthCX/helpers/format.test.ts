@@ -1,4 +1,4 @@
-import type { NorthCXApproval, NorthCXHandoff } from '@lobechat/types';
+import type { NorthCXApproval, NorthCXHandoff } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

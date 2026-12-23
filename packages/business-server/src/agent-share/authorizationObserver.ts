@@ -1,8 +1,8 @@
-import type { AuthContext } from '@lobechat/trpc/lambda/context';
+import type { AuthContext } from '@northcx/trpc/lambda/context';
 import type {
   AgentShareAuthorizationObserver,
   AgentShareAuthorizationSource,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Optional business hook: the observer handed to the share mutations one request makes (see

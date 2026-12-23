@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig, LobeAgentChatConfig, LobeAgentConfig } from '@lobechat/types';
+import type { LobeAgentAgencyConfig, LobeAgentChatConfig, LobeAgentConfig } from '@northcx/types';
 
 import type { GroupSupervisorContext } from './agents/group-supervisor/type';
 

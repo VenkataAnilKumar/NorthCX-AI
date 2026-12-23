@@ -1,9 +1,9 @@
+import { Checkbox, Flexbox, Icon, Spin, stopPropagation } from '@lobehub/ui';
 import {
   getConnectorMode,
   shouldEnableConnectorOnConnect,
   upsertConnectorEnabled,
-} from '@lobechat/types';
-import { Checkbox, Flexbox, Icon, Spin, stopPropagation } from '@lobehub/ui';
+} from '@northcx/types';
 import { SquareArrowOutUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';

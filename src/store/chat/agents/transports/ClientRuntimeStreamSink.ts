@@ -1,5 +1,5 @@
-import type { RuntimeStreamEvent, StreamErrorInput, StreamSink } from '@lobechat/agent-runtime';
-import { ChatErrorType, type ChatMessageError } from '@lobechat/types';
+import type { RuntimeStreamEvent, StreamErrorInput, StreamSink } from '@northcx/agent-runtime';
+import { ChatErrorType, type ChatMessageError } from '@northcx/types';
 
 import type { ChatStore } from '@/store/chat/store';
 

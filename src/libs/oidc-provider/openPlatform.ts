@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto';
 
-import { apiScopesFromOAuthScope, OAUTH_API_SCOPES } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { MAX_OAUTH_REDIRECT_URIS, validateRedirectUri } from '@lobechat/utils/oauthApp';
+import { apiScopesFromOAuthScope, OAUTH_API_SCOPES } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { MAX_OAUTH_REDIRECT_URIS, validateRedirectUri } from '@northcx/utils/oauthApp';
 import debug from 'debug';
 import { and, eq, sql } from 'drizzle-orm';
 import type { Configuration, KoaContextWithOIDC } from 'oidc-provider';

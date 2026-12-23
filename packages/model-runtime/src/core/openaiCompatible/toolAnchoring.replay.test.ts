@@ -4,17 +4,17 @@ import {
   type LobeToolManifest,
   MessagesEngine,
   replayToolActivationContext,
-} from '@lobechat/context-engine';
-import type { ContextReplaySnapshot, UIChatMessage } from '@lobechat/types';
+} from '@northcx/context-engine';
+import type { ContextReplaySnapshot, UIChatMessage } from '@northcx/types';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { LobeAnthropicAI } from '../../providers/anthropic';
 import { LobeOpenAI } from '../../providers/openai';
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('@lobechat/agent-templates', () => ({
+vi.mock('@northcx/agent-templates', () => ({
   DocumentLoadRule: { ALWAYS: 'always', ONCE: 'once', NEVER: 'never' },
 }));
 const activator: LobeToolManifest = {

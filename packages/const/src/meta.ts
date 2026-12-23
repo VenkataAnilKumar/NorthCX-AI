@@ -1,5 +1,5 @@
-import { BRANDING_INBOX_TITLE, BRANDING_LOGO_URL } from '@lobechat/business-const';
-import type { MetaData } from '@lobechat/types';
+import { BRANDING_INBOX_TITLE, BRANDING_LOGO_URL } from '@northcx/business-const';
+import type { MetaData } from '@northcx/types';
 
 export const DEFAULT_AVATAR = '/avatars/agent-default.png';
 export const DEFAULT_USER_AVATAR = '😀';

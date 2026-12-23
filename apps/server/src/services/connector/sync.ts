@@ -4,20 +4,20 @@ import {
   marketplaceToolIntervention,
   marketplaceToolPoliciesOf,
   withMandatoryApprovalMark,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   buildMcpToolMetadata,
   getMcpAppEntrypoints,
   resolveMcpUiToolMeta,
-} from '@lobechat/const/mcpApp';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { ConnectorErrorCode, needsConnectorReauthorization } from '@lobechat/types';
+} from '@northcx/const/mcpApp';
+import { type LobeChatDatabase } from '@northcx/database';
+import { ConnectorErrorCode, needsConnectorReauthorization } from '@northcx/types';
 import {
   connectorConnectVia,
   connectorDeviceBinding,
   connectorMcpEndpoint,
   shouldConnectViaDevice,
-} from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/utils/mcpEndpoint';
 
 import type { ConnectorModel, DecryptedConnector } from '@/database/models/connector';
 import type { ConnectorLinkModel, DecryptedConnectorLink } from '@/database/models/connectorLink';

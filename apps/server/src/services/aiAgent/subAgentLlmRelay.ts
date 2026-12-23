@@ -1,6 +1,6 @@
-import { isOwnLlmRelayChannelId, isScopedLlmRelayChannelId } from '@lobechat/agent-gateway-client';
-import type { AgentRunLlmExecutor } from '@lobechat/agent-runtime';
-import type { ExecAgentLlmExecutor } from '@lobechat/types';
+import { isOwnLlmRelayChannelId, isScopedLlmRelayChannelId } from '@northcx/agent-gateway-client';
+import type { AgentRunLlmExecutor } from '@northcx/agent-runtime';
+import type { ExecAgentLlmExecutor } from '@northcx/types';
 import debug from 'debug';
 
 import type { IStreamEventManager } from '@/server/modules/AgentRuntime/types';

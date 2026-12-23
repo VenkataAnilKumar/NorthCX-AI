@@ -1,5 +1,5 @@
-import { buildLinqDeepLink, createLinqLinkCode } from '@lobechat/agent-address-linq';
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { buildLinqDeepLink, createLinqLinkCode } from '@northcx/agent-address-linq';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -14,7 +14,7 @@
  *   dist-tag instead, so consumers of `latest` only get changelogged releases.
  *
  * Usage (prints JSON `{ version, tag }`):
- *   bun scripts/release-version.ts --published "$(npm view @lobehub/sdk versions --json)"
+ *   bun scripts/release-version.ts --published "$(npm view @northcx/sdk versions --json)"
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

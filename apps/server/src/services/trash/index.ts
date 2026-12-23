@@ -3,7 +3,7 @@ import {
   TRASH_PURGE_BATCH_SIZE,
   TRASH_PURGE_TIME_BUDGET_MS,
   TRASH_RETENTION_MS,
-} from '@lobechat/const';
+} from '@northcx/const';
 import type {
   TrashCountByType,
   TrashItem,
@@ -11,7 +11,7 @@ import type {
   TrashListResult,
   TrashRestoreErrorCode,
   TrashRootFilter,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';

@@ -25,7 +25,7 @@ export type {
   AskUserQuestionArgs,
   AskUserQuestionItem,
   AskUserQuestionOption,
-} from '@lobechat/builtin-tool-user-interaction';
+} from '@northcx/builtin-tool-user-interaction';
 
 // ==================== Vent ====================
 

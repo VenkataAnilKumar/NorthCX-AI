@@ -2,8 +2,8 @@ import type {
   MainAgentIntent,
   SubagentIntent,
   ToolCallPayload,
-} from '@lobechat/heterogeneous-agents';
-import { ThreadStatus, ThreadType } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import { ThreadStatus, ThreadType } from '@northcx/types';
 import debug from 'debug';
 
 import { onHeteroTurnUsage } from '@/business/server/agent-run/heteroTurnUsage';

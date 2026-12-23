@@ -1,7 +1,7 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { topics } from '@lobechat/database/schemas';
-import type { OpenAIChatMessage } from '@lobechat/model-runtime';
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { topics } from '@northcx/database/schemas';
+import type { OpenAIChatMessage } from '@northcx/model-runtime';
+import type { ChatTopicMetadata } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import { u } from 'unist-builder';
 import { toXml } from 'xast-util-to-xml';

@@ -1,5 +1,5 @@
-import { isWorkspaceReadableVisibility } from '@lobechat/const/verify';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { isWorkspaceReadableVisibility } from '@northcx/const/verify';
+import type { LobeChatDatabase } from '@northcx/database';
 import { asc, eq } from 'drizzle-orm';
 import pMap from 'p-map';
 import { z } from 'zod';

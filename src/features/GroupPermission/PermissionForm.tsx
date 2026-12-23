@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentModelSelectionPolicy, AgentTopicSharePolicy } from '@lobechat/types';
 import { Alert, Button, createStaticStyles, Empty, Icon } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import type { AgentModelSelectionPolicy, AgentTopicSharePolicy } from '@northcx/types';
 import {
   Bot,
   FolderLock,

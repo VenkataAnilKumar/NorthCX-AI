@@ -1,9 +1,5 @@
 'use client';
 
-import { resolveGoalAttemptBudget } from '@lobechat/builtin-tool-goal';
-import type { CreateGoalParams, GoalCriterionDraft } from '@lobechat/builtin-tool-task';
-import { GOAL_TITLE_MAX_LENGTH } from '@lobechat/const/goal';
-import { DEFAULT_GOAL_MAX_ROUNDS } from '@lobechat/const/verify';
 import { useEditor } from '@lobehub/editor/react';
 import {
   ActionIcon,
@@ -19,6 +15,10 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import { resolveGoalAttemptBudget } from '@northcx/builtin-tool-goal';
+import type { CreateGoalParams, GoalCriterionDraft } from '@northcx/builtin-tool-task';
+import { GOAL_TITLE_MAX_LENGTH } from '@northcx/const/goal';
+import { DEFAULT_GOAL_MAX_ROUNDS } from '@northcx/const/verify';
 import {
   ArrowLeft,
   Paperclip,

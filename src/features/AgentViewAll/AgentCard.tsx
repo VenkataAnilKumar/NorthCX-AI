@@ -1,8 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_URL, DEFAULT_USER_AVATAR_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import type { SidebarAgentItem } from '@lobechat/types';
-import { agentDisplayName, agentSecondaryDisplayName } from '@lobechat/types';
 import {
   Avatar,
   Block,
@@ -12,6 +9,9 @@ import {
   type DropdownItem,
   Text,
 } from '@lobehub/ui';
+import { AGENT_CHAT_URL, DEFAULT_USER_AVATAR_URL, GROUP_CHAT_URL } from '@northcx/const';
+import type { SidebarAgentItem } from '@northcx/types';
+import { agentDisplayName, agentSecondaryDisplayName } from '@northcx/types';
 import { type CSSProperties, memo, type ReactNode, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

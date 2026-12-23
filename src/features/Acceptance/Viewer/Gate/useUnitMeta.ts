@@ -1,4 +1,4 @@
-import type { GoalReleaseGateUnit } from '@lobechat/types';
+import type { GoalReleaseGateUnit } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { formatTokens } from './gateSummary';

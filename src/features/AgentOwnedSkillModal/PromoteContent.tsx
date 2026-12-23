@@ -1,7 +1,7 @@
 'use client';
 
-import type { SkillVisibility } from '@lobechat/types';
 import { Button, cssVar, Flexbox, Segmented, Text, toast, useModalContext } from '@lobehub/ui';
+import type { SkillVisibility } from '@northcx/types';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

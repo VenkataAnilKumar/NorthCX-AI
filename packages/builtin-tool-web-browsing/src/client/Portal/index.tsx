@@ -1,4 +1,4 @@
-import type { BuiltinPortalProps, CrawlPluginState, SearchQuery } from '@lobechat/types';
+import type { BuiltinPortalProps, CrawlPluginState, SearchQuery } from '@northcx/types';
 import { memo } from 'react';
 
 import { WebBrowsingApiName } from '../../types';

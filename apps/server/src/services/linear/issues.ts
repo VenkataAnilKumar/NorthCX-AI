@@ -3,8 +3,8 @@ import type {
   LinearIssueStateType,
   LinearProjectSummary,
   LinearTeamSummary,
-} from '@lobechat/types';
-import { isLinearNoProject } from '@lobechat/types';
+} from '@northcx/types';
+import { isLinearNoProject } from '@northcx/types';
 
 import { linearGraphql } from './client';
 

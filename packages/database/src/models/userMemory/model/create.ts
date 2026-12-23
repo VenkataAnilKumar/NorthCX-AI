@@ -6,8 +6,8 @@ import type {
   UserMemoryContextInsert,
   UserMemoryPreference,
   UserMemoryPreferenceInsert,
-} from '@lobechat/types';
-import { ActivityTypeEnum } from '@lobechat/types';
+} from '@northcx/types';
+import { ActivityTypeEnum } from '@northcx/types';
 
 import {
   userMemories,

@@ -1,4 +1,4 @@
-import { isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
+import { isFullAccessApiKey } from '@northcx/const/apiKeyScope';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';

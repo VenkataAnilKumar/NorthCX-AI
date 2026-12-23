@@ -1,7 +1,7 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { createStaticStyles, cssVar } from '@lobehub/ui';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { useMemo } from 'react';
 
 import BaseUserAvatar, {

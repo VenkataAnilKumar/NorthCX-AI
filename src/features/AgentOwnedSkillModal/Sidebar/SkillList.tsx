@@ -1,8 +1,8 @@
 'use client';
 
-import { DEFAULT_USER_AVATAR_URL } from '@lobechat/const';
 import { Avatar, Empty, Flexbox, Text } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { DEFAULT_USER_AVATAR_URL } from '@northcx/const';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';

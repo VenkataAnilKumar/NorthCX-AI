@@ -49,7 +49,7 @@ vi.mock('../../linkTokenStore', () => ({
   settleLinkCode: mocks.settleLinkCode,
 }));
 
-vi.mock('@lobechat/agent-address-linq', async (importOriginal) => {
+vi.mock('@northcx/agent-address-linq', async (importOriginal) => {
   const actual: Record<string, unknown> = await importOriginal();
   return {
     ...actual,

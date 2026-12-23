@@ -1,7 +1,7 @@
 'use client';
 
-import { normalizeInterestsForStorage } from '@lobechat/const';
 import { Block, Button, cssVar, Flexbox, Icon, Input, Text } from '@lobehub/ui';
+import { normalizeInterestsForStorage } from '@northcx/const';
 import { BriefcaseIcon, Undo2Icon } from 'lucide-react';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

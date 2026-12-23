@@ -1,6 +1,6 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import type { AuthorizationServerMetadata } from '@modelcontextprotocol/client';
 import { registerClient, RegistrationRejectedError } from '@modelcontextprotocol/client';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -26,7 +26,7 @@ vi.mock('@modelcontextprotocol/client', async (importOriginal) => ({
 }));
 // These tests stub the global fetch; the SSRF boundary itself is covered by
 // oauth.network.test.ts over real sockets.
-vi.mock('@lobechat/ssrf-safe-fetch', async (importOriginal) => ({
+vi.mock('@northcx/ssrf-safe-fetch', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   ssrfSafeFetch: (url: string, init?: RequestInit) => fetch(url, init),
 }));

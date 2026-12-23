@@ -1,4 +1,4 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
 import {
   GOAL_BATCH_ASSAY_TITLE,
   GOAL_BATCH_BREAK_OPTION,
@@ -8,9 +8,9 @@ import {
   PATTERN_BREAK_PAUSE_REASON,
   ROLLOUT_CANARY_SIZE_DEFAULT,
   ROLLOUT_MAX_CANARY_SIZE,
-} from '@lobechat/const/goal';
-import type { GoalGraphSnapshot, GoalTickResult } from '@lobechat/types';
-import { isBatchTemplate } from '@lobechat/utils/goalGraph';
+} from '@northcx/const/goal';
+import type { GoalGraphSnapshot, GoalTickResult } from '@northcx/types';
+import { isBatchTemplate } from '@northcx/utils/goalGraph';
 
 import { type ExpertiseCarrier, ExpertiseModel } from '@/database/models/expertise';
 import { GoalGraphModel } from '@/database/models/goalGraph';

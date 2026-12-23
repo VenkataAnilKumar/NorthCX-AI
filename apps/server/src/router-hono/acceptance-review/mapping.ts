@@ -1,4 +1,4 @@
-import type { AcceptanceCommentItem, AcceptanceReviewComment } from '@lobechat/types';
+import type { AcceptanceCommentItem, AcceptanceReviewComment } from '@northcx/types';
 
 const MAX_THREADS = 200;
 

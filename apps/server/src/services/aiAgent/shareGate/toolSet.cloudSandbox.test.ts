@@ -2,7 +2,7 @@ import {
   CloudSandboxIdentifier,
   shareVisitorSystemPrompt,
   systemPrompt as cloudSandboxSystemPrompt,
-} from '@lobechat/builtin-tool-cloud-sandbox';
+} from '@northcx/builtin-tool-cloud-sandbox';
 import { describe, expect, it } from 'vitest';
 
 import { applyShareGateToToolSet } from '.';

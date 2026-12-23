@@ -1,6 +1,6 @@
-import type { TaskRecentRun } from '@lobechat/types';
 import { Flexbox, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskRecentRun } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 

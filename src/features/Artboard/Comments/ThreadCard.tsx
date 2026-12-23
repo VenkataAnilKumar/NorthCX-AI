@@ -1,6 +1,6 @@
-import type { ArtboardCommentThreadView } from '@lobechat/types';
 import { ActionIcon, Tag, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ArtboardCommentThreadView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon, RotateCcwIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';

@@ -1,6 +1,6 @@
-# @lobehub/sdk examples
+# @northcx/sdk examples
 
-Runnable with Bun from `packages/sdk` (the `@lobehub/sdk` import resolves to `src/` through `tsconfig.json`):
+Runnable with Bun from `packages/sdk` (the `@northcx/sdk` import resolves to `src/` through `tsconfig.json`):
 
 ```bash
 export LOBEHUB_API_KEY=sk-lh-...

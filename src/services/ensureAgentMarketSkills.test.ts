@@ -1,5 +1,5 @@
-import { getConnectorCatalog } from '@lobechat/const';
 import { toast } from '@lobehub/ui';
+import { getConnectorCatalog } from '@northcx/const';
 import type * as I18nextModule from 'i18next';
 import { beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 

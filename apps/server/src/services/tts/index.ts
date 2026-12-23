@@ -1,7 +1,7 @@
-import type { ModelRuntime } from '@lobechat/model-runtime';
-import { countTextToSpeechCharacters } from '@lobechat/model-runtime';
-import type { ModelUsage } from '@lobechat/types';
-import { AgentRuntimeErrorType, RequestTrigger } from '@lobechat/types';
+import type { ModelRuntime } from '@northcx/model-runtime';
+import { countTextToSpeechCharacters } from '@northcx/model-runtime';
+import type { ModelUsage } from '@northcx/types';
+import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import type { AITTSModelCard, TTSAudioFormat } from 'model-bank';
 import { LOBE_DEFAULT_MODEL_LIST, TTS_AUDIO_MIME_TYPES, validateTTSParams } from 'model-bank';
 import { ModelProvider } from 'model-bank/modelProvider';

@@ -7,7 +7,7 @@ import {
   removeLocalBaseTag,
   replaceHrefToken,
   workspaceHtmlArtifactIdentifierForFile,
-} from '@lobechat/html-artifact';
+} from '@northcx/html-artifact';
 import { sha256 } from 'js-sha256';
 import path from 'path-browserify-esm';
 

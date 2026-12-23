@@ -1,4 +1,4 @@
-import { getFeishuCliConnectionState } from '@lobechat/const';
+import { getFeishuCliConnectionState } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

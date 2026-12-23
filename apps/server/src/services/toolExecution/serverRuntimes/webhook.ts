@@ -1,5 +1,5 @@
-import { WebhookIdentifier } from '@lobechat/builtin-tool-webhook';
-import { WebhookExecutionRuntime } from '@lobechat/builtin-tool-webhook/executionRuntime';
+import { WebhookIdentifier } from '@northcx/builtin-tool-webhook';
+import { WebhookExecutionRuntime } from '@northcx/builtin-tool-webhook/executionRuntime';
 
 import { channelOriginOfRun } from '@/business/server/channel/runDelivery';
 import { InboundWebhookManager } from '@/server/services/inboundWebhook/manage';

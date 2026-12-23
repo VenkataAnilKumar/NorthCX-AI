@@ -2,7 +2,7 @@ import type {
   TopicPullRequestLinkSource,
   TopicPullRequestWork,
   WorkVersionMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, inArray, isNotNull, lte, or, sql } from 'drizzle-orm';
 
 import { topics } from '../../schemas/topic';

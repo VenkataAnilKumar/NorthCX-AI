@@ -1,6 +1,6 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
 import type { ItemType } from '@lobehub/ui';
 import { confirmModal, Icon, toast } from '@lobehub/ui';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 import { FolderCogIcon, FolderPenIcon, Trash } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,10 +1,9 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { HotkeyGroupEnum } from '@lobechat/const/hotkeys';
+import { isDesktop } from '@northcx/const';
 
 import { DESKTOP_HOTKEYS_REGISTRATION } from '@/const/desktopGlobalShortcuts';
-import { HOTKEYS_REGISTRATION } from '@/const/hotkeys';
+import { HotkeyGroupEnum, HOTKEYS_REGISTRATION } from '@/const/hotkeys';
 
 import SkeletonBar from '../../Bar';
 import { SettingsFormSkeleton } from '../Section';

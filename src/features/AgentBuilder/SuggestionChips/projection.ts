@@ -1,4 +1,4 @@
-import type { BuilderSuggestionItem, BuilderSuggestionMode } from '@lobechat/prompts';
+import type { BuilderSuggestionItem, BuilderSuggestionMode } from '@northcx/prompts';
 
 import type { AppLocalStorage } from '@/libs/replica';
 import { cacheScope, defineReplica } from '@/libs/replica';

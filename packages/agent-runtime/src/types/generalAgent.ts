@@ -4,7 +4,7 @@ import {
   type GlobalInterventionAuditConfig,
   type MessageToolCall,
   type RuntimeAdditionalContextFragment,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   CompressionBudget,

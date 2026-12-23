@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { WebhookDeliveryIdentifier } from '@lobechat/builtin-tool-webhook';
-import { RequestTrigger } from '@lobechat/types';
+import { WebhookDeliveryIdentifier } from '@northcx/builtin-tool-webhook';
+import { RequestTrigger } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { webhookRouteDigest } from '@/server/services/inboundWebhook/routeGrant';

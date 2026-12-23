@@ -1,4 +1,4 @@
-import type { ProjectFileIndexResult } from '@lobechat/electron-client-ipc';
+import type { ProjectFileIndexResult } from '@northcx/electron-client-ipc';
 import { describe, expect, it } from 'vitest';
 
 import { REPLICA_INDEX_KEY, type ReplicaRow, type ReplicaStorage } from '@/libs/replica';

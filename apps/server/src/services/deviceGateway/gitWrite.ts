@@ -13,8 +13,8 @@ import type {
   DeviceGitSyncResult,
   OwnedWorktreeCleanupResult,
   OwnedWorktreeRestoreResult,
-} from '@lobechat/types';
-import { OWNED_WORKTREE_RPC_UNSUPPORTED } from '@lobechat/types';
+} from '@northcx/types';
+import { OWNED_WORKTREE_RPC_UNSUPPORTED } from '@northcx/types';
 import debug from 'debug';
 
 import { gitPullRequestDetail } from './gitRead';

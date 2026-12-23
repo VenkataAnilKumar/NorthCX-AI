@@ -1,7 +1,7 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Accordion, Block, Flexbox, Grid, Text, useTheme } from '@lobehub/ui';
 import { ChatList } from '@lobehub/ui/chat';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_NAME } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

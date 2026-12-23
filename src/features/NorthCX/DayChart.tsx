@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXDay } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXDay } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type KeyboardEvent, memo, useState } from 'react';
 

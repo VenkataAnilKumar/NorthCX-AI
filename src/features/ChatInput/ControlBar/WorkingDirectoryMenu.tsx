@@ -1,9 +1,9 @@
 'use client';
 
-import type { WorkingDirEntry } from '@lobechat/types';
-import { getWorkingDirSourcePath } from '@lobechat/types';
 import { ActionIcon, Button, Flexbox, Icon, Input, Popover, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { WorkingDirEntry } from '@northcx/types';
+import { getWorkingDirSourcePath } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   CheckIcon,

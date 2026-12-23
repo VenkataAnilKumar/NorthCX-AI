@@ -1,10 +1,10 @@
-import type { ComposioAppType, LobehubSkillProviderType } from '@lobechat/const';
+import type { ComposioAppType, LobehubSkillProviderType } from '@northcx/const';
 import {
   getConnectorCatalog,
   getLobehubSkillProviderById,
   RECOMMENDED_SKILLS,
   RecommendedSkillType,
-} from '@lobechat/const';
+} from '@northcx/const';
 import type { TFunction } from 'i18next';
 
 export type IntegrationItem =

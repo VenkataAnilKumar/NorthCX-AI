@@ -1,4 +1,4 @@
-import { PROJECT_CREATOR_TRANSFER_FIRST, PROJECT_PRIVATE_TRANSFER } from '@lobechat/types';
+import { PROJECT_CREATOR_TRANSFER_FIRST, PROJECT_PRIVATE_TRANSFER } from '@northcx/types';
 import { TRPCClientError } from '@trpc/client';
 
 import { useClientDataSWR } from '@/libs/swr';

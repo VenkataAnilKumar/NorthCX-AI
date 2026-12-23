@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   type EvalMemoryFixture,
   type EvalMemoryReference,
   type EvalMemorySnapshot,
   ThreadType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, eq, sql } from 'drizzle-orm';
 
 import {

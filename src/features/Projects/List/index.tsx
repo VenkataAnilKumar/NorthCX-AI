@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import {
   ActionIcon,
@@ -20,6 +19,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import dayjs from 'dayjs';
 import {
   ArrowDownIcon,

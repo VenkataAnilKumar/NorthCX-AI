@@ -1,7 +1,7 @@
 'use client';
 
-import type { VerifyCheckDispute, VerifyDisputeVote } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { VerifyCheckDispute, VerifyDisputeVote } from '@northcx/types';
 import { ChevronRight, Scale } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

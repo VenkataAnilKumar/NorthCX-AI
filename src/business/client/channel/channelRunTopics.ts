@@ -1,4 +1,4 @@
-import type { ChannelRunTopic, ChannelRunTopicDetail } from '@lobechat/types';
+import type { ChannelRunTopic, ChannelRunTopicDetail } from '@northcx/types';
 
 /** The Agent's Channel run topics the caller may read. The default has none. */
 export const fetchChannelRunTopics = async (_agentId: string): Promise<ChannelRunTopic[]> => [];

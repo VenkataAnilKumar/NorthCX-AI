@@ -1,4 +1,4 @@
-import { normalizeBuiltinToolIdentifier } from '@lobechat/types';
+import { normalizeBuiltinToolIdentifier } from '@northcx/types';
 import debug from 'debug';
 
 import type { OpenAIChatMessage } from '@/types/index';
@@ -100,10 +100,10 @@ import type { MessagesEngineParams, MessagesEngineResult } from './types';
 
 const log = debug('context-engine:MessagesEngine');
 
-/** `AttachmentsIdentifier` from `@lobechat/builtin-tool-attachments`, inlined to avoid a package cycle */
+/** `AttachmentsIdentifier` from `@northcx/builtin-tool-attachments`, inlined to avoid a package cycle */
 const ATTACHMENTS_TOOL_ID = 'lobe-attachments';
 const AGENT_DOCUMENTS_TOOL_ID = 'lobe-agent-documents';
-/** `SkillsIdentifier` from `@lobechat/builtin-tool-skills`, inlined for the same reason */
+/** `SkillsIdentifier` from `@northcx/builtin-tool-skills`, inlined for the same reason */
 const SKILLS_TOOL_ID = 'builtin-skills';
 
 /**

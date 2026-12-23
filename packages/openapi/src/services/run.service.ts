@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { AgentOperationStatus, ChatToolPayload } from '@lobechat/types';
-import { isAgentOperationSettled, RequestTrigger } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { AgentOperationStatus, ChatToolPayload } from '@northcx/types';
+import { isAgentOperationSettled, RequestTrigger } from '@northcx/types';
 import { and, desc, eq, isNull, lte } from 'drizzle-orm';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

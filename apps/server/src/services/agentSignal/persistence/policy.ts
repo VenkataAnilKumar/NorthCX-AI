@@ -1,8 +1,8 @@
 import {
   AGENT_SIGNAL_SOURCE_TYPES,
   type AgentSignalSourceType,
-} from '@lobechat/agent-signal/source';
-import type { SignalPersistencePolicy } from '@lobechat/types';
+} from '@northcx/agent-signal/source';
+import type { SignalPersistencePolicy } from '@northcx/types';
 
 /**
  * Persistence policy of every AgentSignal source type.

@@ -1,6 +1,6 @@
-import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, Icon, ScrollArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceGitLinkedPullRequest } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { GlobeIcon, TriangleAlertIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';

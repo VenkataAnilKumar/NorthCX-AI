@@ -1,4 +1,4 @@
-import { manifestBaseIdentifier } from '@lobechat/types';
+import { manifestBaseIdentifier } from '@northcx/types';
 
 import type { OperationInitSlots } from '@/server/services/agentRuntime/AgentRuntimeService/operationInitSlots';
 

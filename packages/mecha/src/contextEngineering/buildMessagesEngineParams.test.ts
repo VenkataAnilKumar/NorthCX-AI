@@ -1,4 +1,4 @@
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import { describe, expect, it } from 'vitest';
 
 import { buildMessagesEngineParams } from './buildMessagesEngineParams';

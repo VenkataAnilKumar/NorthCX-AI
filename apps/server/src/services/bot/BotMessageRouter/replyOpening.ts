@@ -1,4 +1,4 @@
-import type { BotWakeKind, SignalDecisionVerdict } from '@lobechat/types';
+import type { BotWakeKind, SignalDecisionVerdict } from '@northcx/types';
 import debug from 'debug';
 
 import { describeLine } from '@/server/services/conversationWake/conversation';

@@ -1,4 +1,4 @@
-import { getGroupMemberAnchorIndex } from '@lobechat/types';
+import { getGroupMemberAnchorIndex } from '@northcx/types';
 
 import { buildHelperMaps } from './indexing';
 import { buildIdTree } from './structuring';

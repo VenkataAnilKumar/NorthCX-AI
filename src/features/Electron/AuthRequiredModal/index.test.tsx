@@ -36,7 +36,7 @@ const electronStore = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   useWatchBroadcast: (event: string, handler: (payload?: { reason?: string }) => void) => {
     broadcastHandlers.set(event, handler);
   },

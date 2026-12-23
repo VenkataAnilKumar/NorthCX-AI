@@ -1,4 +1,4 @@
-import type { AcceptanceStatus } from '@lobechat/types';
+import type { AcceptanceStatus } from '@northcx/types';
 
 import type { AcceptanceListItem } from '@/services/verify';
 

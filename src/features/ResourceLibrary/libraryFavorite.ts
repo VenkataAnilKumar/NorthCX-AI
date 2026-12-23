@@ -1,4 +1,4 @@
-import type { KnowledgeBaseItem } from '@lobechat/types';
+import type { KnowledgeBaseItem } from '@northcx/types';
 
 import type { FavoriteTarget } from '@/features/Favorites';
 

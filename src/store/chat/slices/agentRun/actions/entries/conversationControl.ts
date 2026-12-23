@@ -1,13 +1,13 @@
 // Disable the auto sort key eslint rule to make the code more logic and readable
-import { type AgentRuntimeContext } from '@lobechat/agent-runtime';
-import { MESSAGE_CANCEL_FLAT } from '@lobechat/const';
+import { toast } from '@lobehub/ui';
+import { type AgentRuntimeContext } from '@northcx/agent-runtime';
+import { MESSAGE_CANCEL_FLAT } from '@northcx/const';
 import {
   type ChatTopicStatus,
   type ConversationContext,
   type MessageMetadata,
   type UIChatMessage,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import { t } from 'i18next';
 
 import { type ChatInputEditor } from '@/features/ChatInput';

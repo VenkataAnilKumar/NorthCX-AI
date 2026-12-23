@@ -1,4 +1,4 @@
-import type { CodexCollaborationMode } from '@lobechat/types';
+import type { CodexCollaborationMode } from '@northcx/types';
 
 import { sendHeteroControl } from './heteroControl';
 import { type HeteroStopTaskResult, toHeteroStopTaskResult } from './heteroStopTask';

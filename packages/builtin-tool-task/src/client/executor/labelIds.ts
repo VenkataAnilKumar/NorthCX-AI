@@ -1,4 +1,4 @@
-import { invertTaskLabelChange } from '@lobechat/types';
+import { invertTaskLabelChange } from '@northcx/types';
 
 import { taskService } from '@/services/task';
 import { taskLabelService } from '@/services/taskLabel';

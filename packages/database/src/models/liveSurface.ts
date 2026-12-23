@@ -3,7 +3,7 @@ import type {
   LiveSurfaceRun,
   LiveSurfaceSandboxSpec,
   LiveSurfaceSnapshot,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import {
@@ -152,7 +152,10 @@ export class LiveSurfaceModel {
     return row ? toLiveSurfaceRun(row) : null;
   }
 
-  async getSnapshot(surfaceId: string, runLimit = DEFAULT_LIST_RUNS_LIMIT): Promise<LiveSurfaceSnapshot | null> {
+  async getSnapshot(
+    surfaceId: string,
+    runLimit = DEFAULT_LIST_RUNS_LIMIT,
+  ): Promise<LiveSurfaceSnapshot | null> {
     const surface = await this.findById(surfaceId);
     if (!surface) return null;
 

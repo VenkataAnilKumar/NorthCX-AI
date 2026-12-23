@@ -1,7 +1,7 @@
 'use client';
 
-import { AsyncTaskStatus } from '@lobechat/types';
 import { Alert, Flexbox, Icon, Progress, Text } from '@lobehub/ui';
+import { AsyncTaskStatus } from '@northcx/types';
 import { Loader2Icon, TriangleAlertIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

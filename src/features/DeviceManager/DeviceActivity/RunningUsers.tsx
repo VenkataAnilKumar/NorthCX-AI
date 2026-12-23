@@ -1,7 +1,7 @@
 'use client';
 
-import type { DeviceEnroller } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
+import type { DeviceEnroller } from '@northcx/types';
 import { TriangleAlertIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

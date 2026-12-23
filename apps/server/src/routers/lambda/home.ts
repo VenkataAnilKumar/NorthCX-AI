@@ -1,4 +1,4 @@
-import type { SidebarAgentItem, SidebarAgentListResponse, SidebarGroup } from '@lobechat/types';
+import type { SidebarAgentItem, SidebarAgentListResponse, SidebarGroup } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 import { z } from 'zod';

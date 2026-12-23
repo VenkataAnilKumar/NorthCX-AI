@@ -1,4 +1,4 @@
-import { DEFAULT_BOT_DEBOUNCE_MS } from '@lobechat/const';
+import { DEFAULT_BOT_DEBOUNCE_MS } from '@northcx/const';
 import { Chat } from 'chat';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,9 +1,9 @@
-import { isValidDirectoryName, isWindowsDevicePath } from '@lobechat/utils/directoryName';
 import { toast } from '@lobehub/ui';
+import { isValidDirectoryName, isWindowsDevicePath } from '@northcx/utils/directoryName';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export { isValidDirectoryName as isValidFolderName } from '@lobechat/utils/directoryName';
+export { isValidDirectoryName as isValidFolderName } from '@northcx/utils/directoryName';
 
 const ERROR_MESSAGE_KEYS = {
   // The name is taken on the device.

@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   updateBotRuntimeStatus: vi.fn(),
 }));
 
-vi.mock('@lobechat/chat-adapter-dingtalk', async (importOriginal) => {
+vi.mock('@northcx/chat-adapter-dingtalk', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -49,7 +49,7 @@ vi.mock('@/server/services/gateway/runtimeStatus', () => ({
   updateBotRuntimeStatus: mocks.updateBotRuntimeStatus,
 }));
 
-const { DingTalkApiError } = await import('@lobechat/chat-adapter-dingtalk');
+const { DingTalkApiError } = await import('@northcx/chat-adapter-dingtalk');
 const { classifyDingTalkCredentialError, DingTalkClientFactory, dingtalkExtractFiles } =
   await import('./client');
 

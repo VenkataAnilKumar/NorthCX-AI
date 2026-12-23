@@ -1,4 +1,4 @@
-import { type AuvRunCommandParams } from '@lobechat/builtin-tool-auv';
+import { type AuvRunCommandParams } from '@northcx/builtin-tool-auv';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

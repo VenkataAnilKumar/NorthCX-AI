@@ -1,4 +1,4 @@
-import type { BuiltinStreaming } from '@lobechat/types';
+import type { BuiltinStreaming } from '@northcx/types';
 
 import { AgentBuilderApiName } from '../../types';
 import { UpdatePromptStreaming } from './UpdatePrompt';

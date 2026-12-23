@@ -1,5 +1,5 @@
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
-import { settleShellBackgroundTask } from '@lobechat/tool-runtime';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
+import { settleShellBackgroundTask } from '@northcx/tool-runtime';
 import { useEffect, useRef, useState } from 'react';
 
 import type { BackgroundTaskItem } from './backgroundTaskList';

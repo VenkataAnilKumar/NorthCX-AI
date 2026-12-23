@@ -7,7 +7,7 @@
 
 /**
  * Tool identifier a device lists in `supportedTools` when it can run Computer
- * Use. Mirrors `AuvIdentifier` in `@lobechat/builtin-tool-auv`, which device
+ * Use. Mirrors `AuvIdentifier` in `@northcx/builtin-tool-auv`, which device
  * runtimes do not import because it carries the React inspector.
  */
 export const COMPUTER_USE_IDENTIFIER = 'lobe-computer-use';

@@ -1,4 +1,4 @@
-import { errorNameFrom } from '@lobechat/utils';
+import { errorNameFrom } from '@northcx/utils';
 import type { PublicServeOptions, WorkflowContext } from '@upstash/workflow';
 
 import { getServerDB } from '@/database/server';

@@ -1,4 +1,4 @@
-import { TRASH_LIST_PAGE_SIZE, TRASH_RETENTION_MS } from '@lobechat/const';
+import { TRASH_LIST_PAGE_SIZE, TRASH_RETENTION_MS } from '@northcx/const';
 import type {
   TrashCountByType,
   TrashItem,
@@ -7,7 +7,7 @@ import type {
   TrashListResult,
   TrashResourceType,
   TrashRootFilter,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import {
   and,

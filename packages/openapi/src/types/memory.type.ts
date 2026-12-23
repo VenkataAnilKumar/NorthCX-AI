@@ -4,7 +4,7 @@ import type {
   UserMemoryIdentityWithoutVectors,
   UserMemoryPreferenceWithoutVectors,
   UserPersonaDocumentHistory,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import { dateTimeSchema, jsonObjectSchema } from './common.type';

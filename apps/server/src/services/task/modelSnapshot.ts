@@ -1,4 +1,4 @@
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
 
 /**
  * Fills only missing Task model/provider fields from the assignee's snapshot.

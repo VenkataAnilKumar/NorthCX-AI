@@ -1,5 +1,3 @@
-import type { LocalHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import { HETEROGENEOUS_AGENT_CONFIGS } from '@lobechat/heterogeneous-agents';
 import {
   Amp,
   Antigravity,
@@ -16,6 +14,8 @@ import {
   Qoder,
   Trae,
 } from '@lobehub/icons';
+import type { LocalHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import { HETEROGENEOUS_AGENT_CONFIGS } from '@northcx/heterogeneous-agents';
 
 import { DroidIcon } from '@/features/HeterogeneousAgent/clientConfig';
 

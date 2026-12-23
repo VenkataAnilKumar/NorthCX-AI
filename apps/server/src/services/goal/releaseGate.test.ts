@@ -1,4 +1,4 @@
-import type { GoalGraphSnapshot } from '@lobechat/types';
+import type { GoalGraphSnapshot } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { planUnitBrief } from './batchPlanSkill';

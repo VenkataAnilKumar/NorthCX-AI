@@ -3,8 +3,8 @@ import { timingSafeEqual } from 'node:crypto';
 import {
   buildMappedBusinessModelFields,
   resolveBusinessModelMapping,
-} from '@lobechat/business-model-runtime';
-import { ModelRuntime, type VideoGenerationUsage } from '@lobechat/model-runtime';
+} from '@northcx/business-model-runtime';
+import { ModelRuntime, type VideoGenerationUsage } from '@northcx/model-runtime';
 import {
   AsyncTaskError,
   AsyncTaskErrorType,
@@ -12,7 +12,7 @@ import {
   FileSource,
   type VideoGenerationAsset,
   type VideoGenerationTaskMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 import type { Context } from 'hono';

@@ -5,7 +5,7 @@ import type {
   InboundWebhookState,
   InboundWebhookStatus,
   InboundWebhookVerification,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 

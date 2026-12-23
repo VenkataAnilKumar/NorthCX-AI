@@ -1,9 +1,9 @@
 'use client';
 
-import { type BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type TFunction } from 'i18next';
 import { memo } from 'react';

@@ -1,8 +1,8 @@
 /**
  * @vitest-environment happy-dom
  */
-import { GOAL_REPORT_TASK_TITLE } from '@lobechat/const/goal';
-import type { GoalReportMetadata, GoalReportState } from '@lobechat/types';
+import { GOAL_REPORT_TASK_TITLE } from '@northcx/const/goal';
+import type { GoalReportMetadata, GoalReportState } from '@northcx/types';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata, HeteroPermissionMode } from '@lobechat/types';
-import { DEFAULT_HETERO_PERMISSION_MODE, isHeteroPermissionMode } from '@lobechat/types';
+import type { ChatTopicMetadata, HeteroPermissionMode } from '@northcx/types';
+import { DEFAULT_HETERO_PERMISSION_MODE, isHeteroPermissionMode } from '@northcx/types';
 
 /**
  * The Claude Code permission mode a dispatched run starts in; undefined for

@@ -1,6 +1,5 @@
 'use client';
 
-import type { WidgetLevelFilter } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -11,6 +10,7 @@ import {
   TextArea,
   useModalContext,
 } from '@lobehub/ui';
+import type { WidgetLevelFilter } from '@northcx/types';
 import { t as translate } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

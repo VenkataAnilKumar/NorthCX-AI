@@ -1,5 +1,5 @@
-import { DEFAULT_AGENT_CONFIG, INBOX_SESSION_ID } from '@lobechat/const';
-import type { LobeAgentConfig } from '@lobechat/types';
+import { DEFAULT_AGENT_CONFIG, INBOX_SESSION_ID } from '@northcx/const';
+import type { LobeAgentConfig } from '@northcx/types';
 import { and, desc, eq, exists, inArray, not, notExists, or } from 'drizzle-orm';
 import type { PartialDeep } from 'type-fest';
 

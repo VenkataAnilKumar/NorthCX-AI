@@ -1,6 +1,5 @@
 'use client';
 
-import type { SkillListItem } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import {
   ActionIcon,
@@ -15,6 +14,7 @@ import {
   toast,
   Tooltip,
 } from '@lobehub/ui';
+import type { SkillListItem } from '@northcx/types';
 import { GitBranch, GitCommitHorizontal, RefreshCw } from 'lucide-react';
 import { memo, type MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';

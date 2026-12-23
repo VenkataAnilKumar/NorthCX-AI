@@ -1,4 +1,4 @@
-import type { SkillVersionOrigin } from '@lobechat/types';
+import type { SkillVersionOrigin } from '@northcx/types';
 
 import type { AgentDocument } from '@/database/models/agentDocuments';
 

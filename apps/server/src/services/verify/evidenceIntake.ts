@@ -1,4 +1,4 @@
-import type { VerifyEvidenceCapturedBy, VerifyEvidenceType } from '@lobechat/types';
+import type { VerifyEvidenceCapturedBy, VerifyEvidenceType } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { FileModel } from '@/database/models/file';

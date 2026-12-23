@@ -1,5 +1,5 @@
-import { type LobeToolCustomPlugin } from '@lobechat/types';
-import { isDeviceOnlyMcpEndpoint } from '@lobechat/utils/mcpEndpoint';
+import { type LobeToolCustomPlugin } from '@northcx/types';
+import { isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
 
 // The form keeps values of unmounted conditional fields, so switching transport or auth type
 // would otherwise persist the abandoned branch (e.g. a bearer token after choosing "none").

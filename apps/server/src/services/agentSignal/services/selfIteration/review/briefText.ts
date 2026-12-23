@@ -2,7 +2,7 @@ import {
   formatSelfReviewBriefSummary,
   formatSelfReviewBriefTitle,
   type SelfReviewBriefDetails,
-} from '@lobechat/agent-signal/brief';
+} from '@northcx/agent-signal/brief';
 
 const COPY: Record<string, string> = {
   'brief.agentSignal.selfReview.applied.heading': 'Updated',

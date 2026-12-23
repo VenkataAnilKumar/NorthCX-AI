@@ -1,4 +1,4 @@
-import type { AiProviderRuntimeConfig } from '@lobechat/types';
+import type { AiProviderRuntimeConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

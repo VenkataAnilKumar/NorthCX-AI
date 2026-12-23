@@ -1,9 +1,9 @@
 'use client';
 
-import { inspectorTextStyles, shinyTextStyles } from '@lobechat/shared-tool-ui/styles';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { createStaticStyles, cssVar, cx } from '@lobehub/ui';
+import { inspectorTextStyles, shinyTextStyles } from '@northcx/shared-tool-ui/styles';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { Check, X } from 'lucide-react';
 import { memo } from 'react';
 

@@ -8,7 +8,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import { type LobeTool } from '@lobechat/types';
+import { type LobeTool } from '@northcx/types';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

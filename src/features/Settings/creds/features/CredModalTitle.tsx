@@ -1,8 +1,8 @@
 'use client';
 
-import { type CredType, type UserCredSummary } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type CredType, type UserCredSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 

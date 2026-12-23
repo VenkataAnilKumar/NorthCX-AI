@@ -31,7 +31,7 @@ const WechatUploadMediaType = vi.hoisted(() => ({
   VOICE: 2,
 }));
 
-vi.mock('@lobechat/chat-adapter-wechat', () => ({
+vi.mock('@northcx/chat-adapter-wechat', () => ({
   getWechatTextSendCount: (text: string) => Math.max(1, Math.ceil(text.length / 2000)),
   MessageItemType,
   WechatUploadMediaType,

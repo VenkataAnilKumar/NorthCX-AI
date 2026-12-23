@@ -1,4 +1,4 @@
-import { REALTIME_USER_TOPICS } from '@lobechat/const';
+import { REALTIME_USER_TOPICS } from '@northcx/const';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { liveRefreshInterval, useRealtimeStatus, useRealtimeTopic } from '@/libs/realtime';

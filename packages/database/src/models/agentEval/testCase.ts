@@ -1,4 +1,4 @@
-import type { EvalTestCaseContent } from '@lobechat/types';
+import type { EvalTestCaseContent } from '@northcx/types';
 import { and, count, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
 
 import { agentEvalTestCases, type NewAgentEvalTestCase } from '../../schemas';

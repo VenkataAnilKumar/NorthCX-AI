@@ -1,4 +1,4 @@
-import type { GoalTickOutcome, GoalTickResult } from '@lobechat/types';
+import type { GoalTickOutcome, GoalTickResult } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({

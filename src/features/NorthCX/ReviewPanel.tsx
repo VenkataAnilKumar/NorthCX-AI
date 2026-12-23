@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXOpinion, NorthCXReview, NorthCXReviewInput } from '@lobechat/types';
 import { Button, CheckboxGroup, Flexbox, RadioGroup, TextArea } from '@lobehub/ui';
+import type { NorthCXOpinion, NorthCXReview, NorthCXReviewInput } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FormEvent, memo, useState } from 'react';
 

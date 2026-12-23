@@ -1,8 +1,8 @@
 'use client';
 
-import { goalClarificationIslandKey } from '@lobechat/const/goal';
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import { toast } from '@lobehub/ui';
+import { goalClarificationIslandKey } from '@northcx/const/goal';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import { memo } from 'react';

@@ -1,11 +1,11 @@
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import {
   ActivatorExecutionRuntime,
   type ActivatorRuntimeService,
   type ToolManifestInfo,
-} from '@lobechat/builtin-tool-activator/executionRuntime';
-import { type SkillsExecutionRuntime } from '@lobechat/builtin-tool-skills/executionRuntime';
-import { describeLockedDevicePicker } from '@lobechat/types';
+} from '@northcx/builtin-tool-activator/executionRuntime';
+import { type SkillsExecutionRuntime } from '@northcx/builtin-tool-skills/executionRuntime';
+import { describeLockedDevicePicker } from '@northcx/types';
 
 import {
   emitToolOutcomeSafely,

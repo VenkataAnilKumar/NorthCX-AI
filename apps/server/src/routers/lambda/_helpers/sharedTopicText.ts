@@ -2,8 +2,8 @@ import {
   parse,
   partitionAssistantGroupBlocks,
   splitAssistantGroupFinalAnswer,
-} from '@lobechat/conversation-flow';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/conversation-flow';
+import type { UIChatMessage } from '@northcx/types';
 
 /** Match the conversation's selected branches, exporting authored answers only. */
 export const sharedTopicText = (messages: UIChatMessage[]): string => {

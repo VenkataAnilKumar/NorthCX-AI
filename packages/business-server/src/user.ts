@@ -1,5 +1,5 @@
-import type { ReferralStatusString } from '@lobechat/types';
-import { Plans } from '@lobechat/types';
+import type { ReferralStatusString } from '@northcx/types';
+import { Plans } from '@northcx/types';
 
 export interface OnUserActivityForBusinessParams {
   currentTime: Date;

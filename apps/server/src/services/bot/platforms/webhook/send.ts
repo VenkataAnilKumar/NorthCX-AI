@@ -1,4 +1,4 @@
-import { isSSRFBlockedError, ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { isSSRFBlockedError, ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 
 import { BOT_WEBHOOK_CALLBACK_POLICY, BOT_WEBHOOK_HEADERS } from './protocol';
 import { signWebhookPayload } from './signature';

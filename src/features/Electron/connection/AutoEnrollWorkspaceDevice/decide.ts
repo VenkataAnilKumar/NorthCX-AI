@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 
 import { isTrpcErrorCode } from '@/utils/trpcError';
 

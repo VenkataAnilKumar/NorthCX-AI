@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { useEffect, useLayoutEffect, useState } from 'react';
 
 import {

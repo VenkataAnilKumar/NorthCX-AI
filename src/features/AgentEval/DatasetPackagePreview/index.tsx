@@ -1,11 +1,11 @@
 'use client';
 
+import { Accordion, Flexbox, Input, Tag, Text } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type {
   AgentEvalDatasetPackageBindings,
   AgentEvalDatasetPackagePreview,
-} from '@lobechat/types';
-import { Accordion, Flexbox, Input, Tag, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';

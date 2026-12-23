@@ -1,16 +1,16 @@
-import type { AgentRuntimeContext } from '@lobechat/agent-runtime';
-import { AgentRuntime, GeneralChatAgent } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext } from '@northcx/agent-runtime';
+import { AgentRuntime, GeneralChatAgent } from '@northcx/agent-runtime';
 import {
   AgentBuilderApiName,
   AgentBuilderIdentifier,
   AgentBuilderManifest,
-} from '@lobechat/builtin-tool-agent-builder';
+} from '@northcx/builtin-tool-agent-builder';
 import {
   AgentManagementApiName,
   AgentManagementIdentifier,
   AgentManagementManifest,
-} from '@lobechat/builtin-tool-agent-management';
-import type { ChatToolPayload, UserInterventionConfig } from '@lobechat/types';
+} from '@northcx/builtin-tool-agent-management';
+import type { ChatToolPayload, UserInterventionConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 /**

@@ -2,18 +2,18 @@ import {
   AGENT_SHARE_DOCUMENT_API_NAMES,
   AgentDocumentsApiName,
   AgentDocumentsIdentifier,
-} from '@lobechat/builtin-tool-agent-documents';
+} from '@northcx/builtin-tool-agent-documents';
 import {
   KnowledgeBaseApiName,
   KnowledgeBaseIdentifier,
-} from '@lobechat/builtin-tool-knowledge-base';
-import { MEMORY_WRITE_API_NAMES, MemoryIdentifier } from '@lobechat/builtin-tool-memory';
+} from '@northcx/builtin-tool-knowledge-base';
+import { MEMORY_WRITE_API_NAMES, MemoryIdentifier } from '@northcx/builtin-tool-memory';
 import {
   AGENT_SHARE_SKILL_API_NAMES,
   SkillsIdentifier,
   SkillsManifest,
-} from '@lobechat/builtin-tool-skills';
-import { hasShareToolGrant, resolveShareToolGrants } from '@lobechat/const';
+} from '@northcx/builtin-tool-skills';
+import { hasShareToolGrant, resolveShareToolGrants } from '@northcx/const';
 
 import { hasShareSkillAuthorization } from './grants';
 import type { ShareDataToolPermissions } from './types';

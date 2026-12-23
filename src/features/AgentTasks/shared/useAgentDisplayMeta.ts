@@ -1,5 +1,5 @@
-import { agentDisplayName } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { AgentEvalExperimentDetail } from '@lobechat/types';
 import { Block, createStaticStyles, Empty, Flexbox } from '@lobehub/ui';
+import type { AgentEvalExperimentDetail } from '@northcx/types';
 import { FlaskConical } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

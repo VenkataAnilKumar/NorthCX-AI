@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
+import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UserModel } from '@/database/models/user';

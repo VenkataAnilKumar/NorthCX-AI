@@ -1,4 +1,4 @@
-import { ThreadStatus, type UIChatMessage } from '@lobechat/types';
+import { ThreadStatus, type UIChatMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveMemberStatus, resolveMemberThreadId, selectMemberAnchors } from './memberAnchor';

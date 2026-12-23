@@ -1,4 +1,4 @@
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { documents, files, knowledgeBaseFiles, knowledgeBases, users } from '../../../schemas';

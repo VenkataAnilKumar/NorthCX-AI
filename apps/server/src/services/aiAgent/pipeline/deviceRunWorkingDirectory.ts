@@ -1,4 +1,4 @@
-import type { WorkingDirConfig, WorkingDirEntry } from '@lobechat/types';
+import type { WorkingDirConfig, WorkingDirEntry } from '@northcx/types';
 import debug from 'debug';
 
 import type { DeviceModel } from '@/database/models/device';

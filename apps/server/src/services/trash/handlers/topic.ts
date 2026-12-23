@@ -1,4 +1,4 @@
-import { resolveOwnedWorktrees } from '@lobechat/types';
+import { resolveOwnedWorktrees } from '@northcx/types';
 
 import { serverDBEnv } from '@/config/db';
 import { AgentModel } from '@/database/models/agent';

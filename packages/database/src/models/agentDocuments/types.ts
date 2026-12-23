@@ -1,4 +1,4 @@
-// Re-export all types from @lobechat/agent-templates for backward compatibility
+// Re-export all types from @northcx/agent-templates for backward compatibility
 
 // Runtime values (enums, consts)
 // Database-specific types that remain here
@@ -9,7 +9,7 @@ import type {
   DocumentLoadPosition as DocumentLoadPositionType,
   DocumentLoadRules,
   PolicyLoad,
-} from '@lobechat/agent-templates';
+} from '@northcx/agent-templates';
 
 export {
   AgentAccess,
@@ -18,10 +18,10 @@ export {
   DocumentLoadPosition,
   DocumentLoadRule,
   PolicyLoad,
-} from '@lobechat/agent-templates';
+} from '@northcx/agent-templates';
 
 // Type-only exports (interfaces)
-export type { AgentDocumentPolicy, DocumentLoadRules } from '@lobechat/agent-templates';
+export type { AgentDocumentPolicy, DocumentLoadRules } from '@northcx/agent-templates';
 
 export type AgentDocumentSourceType = 'file' | 'web' | 'api' | 'topic' | 'agent' | 'agent-signal';
 export type AgentDocumentListSourceType = 'all' | 'file' | 'web';

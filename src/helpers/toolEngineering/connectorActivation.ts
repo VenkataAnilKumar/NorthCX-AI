@@ -1,17 +1,17 @@
-import { getUserDisabledToolIds } from '@lobechat/builtin-tools';
-import { CLI_CONNECTORS, isOptInCustomPlugin, isOptInMcpConnector } from '@lobechat/const';
+import { getUserDisabledToolIds } from '@northcx/builtin-tools';
+import { CLI_CONNECTORS, isOptInCustomPlugin, isOptInMcpConnector } from '@northcx/const';
 import {
   applyConnectorActivation,
   type ConnectorActivation,
   hasConnectorActivator,
   resolveConnectorActivation,
-} from '@lobechat/mecha';
+} from '@northcx/mecha';
 import {
   type AgentPluginEntry,
   getActivePluginIds,
   getOptedInPluginIds,
   resolveToolMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getAgentStoreState } from '@/store/agent';
 import { getToolStoreState } from '@/store/tool';

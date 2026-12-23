@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { OperationClassificationResult } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { OperationClassificationResult } from '@northcx/types';
 
 export interface AnalyzeOperationParams {
   db: LobeChatDatabase;

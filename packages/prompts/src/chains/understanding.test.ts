@@ -1,4 +1,4 @@
-import type { UnderstandingAnalysis } from '@lobechat/types';
+import type { UnderstandingAnalysis } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

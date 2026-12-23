@@ -1,6 +1,6 @@
-import type { TaskStatus } from '@lobechat/types';
 import { ContextMenuTrigger, Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskStatus } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { LockIcon, TriangleAlert } from 'lucide-react';
 import type { KeyboardEvent } from 'react';

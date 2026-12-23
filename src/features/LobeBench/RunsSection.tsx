@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentEvalRunListItem } from '@lobechat/types';
 import { Flexbox, Select, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentEvalRunListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

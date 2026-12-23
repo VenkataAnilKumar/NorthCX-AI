@@ -1,4 +1,4 @@
-import type { WorkspaceUserPreference } from '@lobechat/types';
+import type { WorkspaceUserPreference } from '@northcx/types';
 
 import type { ReplicaState } from '@/libs/replica';
 

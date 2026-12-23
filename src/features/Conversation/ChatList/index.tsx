@@ -1,7 +1,7 @@
 'use client';
 
-import type { UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import type { UIChatMessage } from '@northcx/types';
 import type { ReactNode } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 

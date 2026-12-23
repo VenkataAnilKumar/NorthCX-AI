@@ -1,4 +1,4 @@
-import { LayersEnum, MemorySourceType } from '@lobechat/types';
+import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createStepRunner } from '@/server/workflows/testing/stepContext';
@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   triggerProcessTopic: vi.fn(),
 }));
 
-vi.mock('@lobechat/observability-otel/modules/upstash-workflow', () => ({
+vi.mock('@northcx/observability-otel/modules/upstash-workflow', () => ({
   buildUpstashWorkflowMetricAttributes: vi.fn(function () {
     return {};
   }),

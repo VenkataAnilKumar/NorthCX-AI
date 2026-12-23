@@ -1,4 +1,4 @@
-# @lobechat/openapi
+# @northcx/openapi
 
 LobeHub's public REST API (`/api/v1`), built with Hono + zod. `openapi.yml` is generated from the routes — run `bun run --cwd packages/openapi generate:openapi`, never edit it by hand. The SDK in `packages/sdk` is generated from that file.
 

@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXAgentSpec } from '@lobechat/types';
 import { Button, Flexbox, TextArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXAgentSpec } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FormEvent, memo, useState } from 'react';
 

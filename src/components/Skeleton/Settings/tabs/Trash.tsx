@@ -1,8 +1,8 @@
 'use client';
 
-import { TRASH_RETENTION_DAYS } from '@lobechat/const';
 import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { TRASH_RETENTION_DAYS } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';

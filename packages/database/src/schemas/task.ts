@@ -3,7 +3,7 @@ import type {
   BriefMetadata,
   TaskActivityLogPayload,
   TaskActivityLogType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { isNotNull, isNull, sql } from 'drizzle-orm';
 import {
   foreignKey,

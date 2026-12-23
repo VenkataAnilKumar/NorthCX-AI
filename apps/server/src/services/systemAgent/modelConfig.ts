@@ -1,5 +1,5 @@
-import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@lobechat/const';
-import type { SystemAgentItem, UserSystemAgentConfigKey } from '@lobechat/types';
+import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@northcx/const';
+import type { SystemAgentItem, UserSystemAgentConfigKey } from '@northcx/types';
 
 interface ResolveSystemAgentModelConfigParams {
   override?: Partial<Pick<SystemAgentItem, 'model' | 'provider'>>;

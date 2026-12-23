@@ -1,4 +1,4 @@
-import { isConnectorLinkParam } from '@lobechat/mecha';
+import { isConnectorLinkParam } from '@northcx/mecha';
 import isEqual from 'fast-deep-equal';
 
 import { mcpAppAgentIdSelector } from '@/features/MCPApp/viewAgent';

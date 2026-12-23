@@ -1,5 +1,5 @@
-import type { AgentInterventionRenderQuestion } from '@lobechat/agent-gateway-client';
-import { isRecord } from '@lobechat/utils/object';
+import type { AgentInterventionRenderQuestion } from '@northcx/agent-gateway-client';
+import { isRecord } from '@northcx/utils/object';
 
 import type { InterventionAnswer } from '../../askUser/AskUserBridge';
 

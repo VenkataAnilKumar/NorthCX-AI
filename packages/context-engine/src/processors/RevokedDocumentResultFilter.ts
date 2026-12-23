@@ -15,8 +15,8 @@ const log = debug('context-engine:processor:RevokedDocumentResultFilter');
 
 /**
  * Wire-format identifiers of the tools whose results carry a document body.
- * Literal copies of `KnowledgeBaseIdentifier` (@lobechat/builtin-tool-knowledge-base)
- * and `AgentDocumentsIdentifier` (@lobechat/builtin-tool-agent-documents): they are
+ * Literal copies of `KnowledgeBaseIdentifier` (@northcx/builtin-tool-knowledge-base)
+ * and `AgentDocumentsIdentifier` (@northcx/builtin-tool-agent-documents): they are
  * persisted in message rows and not importable here without tool-package deps.
  */
 const KNOWLEDGE_BASE_IDENTIFIER = 'lobe-knowledge-base';

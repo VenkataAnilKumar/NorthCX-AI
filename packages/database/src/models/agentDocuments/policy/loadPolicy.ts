@@ -1,4 +1,4 @@
-import { testLoadRuleRegexp } from '@lobechat/agent-templates';
+import { testLoadRuleRegexp } from '@northcx/agent-templates';
 
 import { DocumentLoadRule } from '../types';
 

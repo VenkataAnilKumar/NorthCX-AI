@@ -2,14 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ isAvailable: vi.fn() }));
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   BRANDING_PROVIDER: 'lobehub',
 }));
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   isLobeHubModelAvailable: mocks.isAvailable,
 }));
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   resolveBusinessModelMapping: async (_provider: string, model: string) => ({
     resolvedModelId: model,

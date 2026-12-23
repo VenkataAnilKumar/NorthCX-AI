@@ -3,9 +3,9 @@ import type {
   UserMemoryContextInsert,
   UserMemoryIdentityInsert,
   UserMemoryPreferenceInsert,
-} from '@lobechat/types';
+} from '@northcx/types';
 // @vitest-environment node
-import { LayersEnum, RelationshipEnum, UserMemoryContextObjectType } from '@lobechat/types';
+import { LayersEnum, RelationshipEnum, UserMemoryContextObjectType } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

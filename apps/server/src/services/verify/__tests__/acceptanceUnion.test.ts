@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { VerifyCheckItem } from '@lobechat/types';
+import type { VerifyCheckItem } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { VerifyCheckResultItem, VerifyRunItem } from '@/database/schemas/verify';

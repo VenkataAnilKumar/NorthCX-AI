@@ -1,9 +1,9 @@
 /** CLI stream → tool persistence, turn chaining and final snapshot regression tests. */
 
-import type * as LobeChatConst from '@lobechat/const';
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
-import type { ChatTopicMetadata, HeterogeneousProviderConfig } from '@lobechat/types';
-import { ThreadStatus } from '@lobechat/types';
+import type * as LobeChatConst from '@northcx/const';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
+import type { ChatTopicMetadata, HeterogeneousProviderConfig } from '@northcx/types';
+import { ThreadStatus } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAiInfraStore } from '@/store/aiInfra';
@@ -127,7 +127,7 @@ vi.mock('../transports/gateway/gatewayEventHandler', () => ({
 // `vi.hoisted` so the flag exists when the hoisted `vi.mock` factory runs at
 // module-evaluation time (which happens during collection, before any test).
 const desktopFlag = vi.hoisted(() => ({ value: false }));
-vi.mock('@lobechat/const', async (importOriginal) => {
+vi.mock('@northcx/const', async (importOriginal) => {
   const actual = await importOriginal<typeof LobeChatConst>();
   return {
     ...actual,

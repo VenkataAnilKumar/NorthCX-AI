@@ -2,8 +2,8 @@ import type {
   LobehubSkillProviderType,
   TaskTemplateConnectorReference,
   TaskTemplateConnectorSource,
-} from '@lobechat/const';
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@lobechat/const';
+} from '@northcx/const';
+import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
 
 export interface ConnectorProviderMeta {
   icon: LobehubSkillProviderType['icon'];

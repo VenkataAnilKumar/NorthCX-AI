@@ -1,4 +1,4 @@
-import type { WeComRawMessage, WeComThreadId } from '@lobechat/chat-adapter-wecom';
+import type { WeComRawMessage, WeComThreadId } from '@northcx/chat-adapter-wecom';
 import {
   collectWeComMedia,
   createWeComAdapter,
@@ -7,7 +7,7 @@ import {
   registerWeComConnection,
   unregisterWeComConnection,
   WeComLongConnection,
-} from '@lobechat/chat-adapter-wecom';
+} from '@northcx/chat-adapter-wecom';
 import type { Message } from 'chat';
 import debug from 'debug';
 

@@ -6,7 +6,7 @@ import { useUserStore } from '@/store/user';
 
 import { useSandboxNetworkToggle } from './useSandboxNetworkToggle';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   isDesktop: true,
 }));

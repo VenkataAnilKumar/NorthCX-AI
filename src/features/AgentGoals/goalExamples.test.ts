@@ -1,4 +1,4 @@
-import { GOAL_MAX_ROUNDS_RANGE } from '@lobechat/const/verify';
+import { GOAL_MAX_ROUNDS_RANGE } from '@northcx/const/verify';
 import { describe, expect, it } from 'vitest';
 
 import {

@@ -1,4 +1,4 @@
-import { isFullyTransparentColor } from '@lobechat/utils/colorUtils';
+import { isFullyTransparentColor } from '@northcx/utils/colorUtils';
 
 export interface AttachedArtworkReferences {
   referenceImageUrl?: string;

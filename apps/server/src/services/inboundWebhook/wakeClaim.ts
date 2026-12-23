@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import type { SignalItem } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { SignalItem } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { and, asc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 
 import type { InboundWebhookView } from '@/database/models/inboundWebhook';

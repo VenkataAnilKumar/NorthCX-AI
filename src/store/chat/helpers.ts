@@ -1,4 +1,4 @@
-import { type OpenAIChatMessage, type UIChatMessage } from '@lobechat/types';
+import { type OpenAIChatMessage, type UIChatMessage } from '@northcx/types';
 
 import { encodeAsync } from '@/utils/tokenizer';
 

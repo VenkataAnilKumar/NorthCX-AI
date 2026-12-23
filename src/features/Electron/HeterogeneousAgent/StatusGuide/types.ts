@@ -1,6 +1,6 @@
-import type { HeterogeneousAgentSessionError } from '@lobechat/electron-client-ipc';
-import type { LocalHeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
-import { LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/heterogeneous-agents';
+import type { HeterogeneousAgentSessionError } from '@northcx/electron-client-ipc';
+import type { LocalHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
+import { LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 import type { ComponentType, ReactNode } from 'react';
 
 export type HeterogeneousAgentStatusGuideVariant = 'compact' | 'embedded' | 'inline';

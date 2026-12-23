@@ -1,7 +1,7 @@
 'use client';
 
-import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@lobechat/const';
 import { Block, Button, Flexbox, Tag, Text, toast } from '@lobehub/ui';
+import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@northcx/const';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

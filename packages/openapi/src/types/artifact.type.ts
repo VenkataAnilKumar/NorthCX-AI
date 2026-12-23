@@ -1,4 +1,4 @@
-import { WORKSPACE_HTML_ARTIFACT_MAX_FILES } from '@lobechat/html-artifact';
+import { WORKSPACE_HTML_ARTIFACT_MAX_FILES } from '@northcx/html-artifact';
 import { z } from 'zod';
 
 import { dateTimeSchema } from './common.type';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { MessageSubAgentCallback } from '@lobechat/types';
 import { Button, Flexbox, Tag } from '@lobehub/ui';
+import type { MessageSubAgentCallback } from '@northcx/types';
 import { ListTree } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,6 +1,6 @@
-import { isDesktop } from '@lobechat/const';
-import { recordUpstashWorkflowEvent } from '@lobechat/observability-otel/modules/upstash-workflow';
-import { errorNameFrom } from '@lobechat/utils';
+import { isDesktop } from '@northcx/const';
+import { recordUpstashWorkflowEvent } from '@northcx/observability-otel/modules/upstash-workflow';
+import { errorNameFrom } from '@northcx/utils';
 import { Client, type PublishRequest, type PublishResponse, Receiver } from '@upstash/qstash';
 import { Client as WorkflowClient, type TriggerOptions } from '@upstash/workflow';
 import debug from 'debug';

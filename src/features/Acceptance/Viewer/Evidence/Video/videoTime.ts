@@ -1,4 +1,4 @@
-import type { VerifyEvidenceChapter } from '@lobechat/types';
+import type { VerifyEvidenceChapter } from '@northcx/types';
 
 /**
  * Frame rate assumed for stepping. Recordings are assembled at a fixed rate
@@ -7,7 +7,7 @@ import type { VerifyEvidenceChapter } from '@lobechat/types';
  */
 export const VIDEO_FPS = 30;
 
-export { formatVideoTimestamp as formatVideoTime } from '@lobechat/const/verify';
+export { formatVideoTimestamp as formatVideoTime } from '@northcx/const/verify';
 
 /**
  * Whether a note disputes this exact claim. Two claims can share a frame and a

@@ -1,4 +1,4 @@
-import type { TopicPullRequestLinkMeta, TopicPullRequestsMeta } from '@lobechat/types';
+import type { TopicPullRequestLinkMeta, TopicPullRequestsMeta } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import type { TopicModel } from '@/database/models/topic';
@@ -9,7 +9,7 @@ const MAX_DISMISSED = 100;
 /** Concurrent writers each retry against the row they lost to. */
 const MAX_WRITE_ATTEMPTS = 3;
 
-export { parsePullRequestUrl } from '@lobechat/utils/githubPullRequest';
+export { parsePullRequestUrl } from '@northcx/utils/githubPullRequest';
 
 const sameIdentifier = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 

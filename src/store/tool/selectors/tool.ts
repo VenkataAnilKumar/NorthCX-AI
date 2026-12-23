@@ -1,14 +1,10 @@
-import { getBuiltinRenderDisplayControl } from '@lobechat/builtin-tools/displayControls';
-import {
-  getComposioAppByIdentifier,
-  getLobehubSkillProviderById,
-  isDesktop,
-} from '@lobechat/const';
+import { getBuiltinRenderDisplayControl } from '@northcx/builtin-tools/displayControls';
+import { getComposioAppByIdentifier, getLobehubSkillProviderById, isDesktop } from '@northcx/const';
 import {
   manifestBaseIdentifier,
   type RenderDisplayControl,
   type ToolManifest,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   isInstalledPluginAvailableInCurrentEnv,

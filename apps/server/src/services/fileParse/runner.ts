@@ -3,8 +3,8 @@ import { access, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { MAX_UPLOAD_FILE_COUNT } from '@lobechat/const';
-import { FileParseBudgetError, UnsupportedFileTypeError } from '@lobechat/file-loaders';
+import { MAX_UPLOAD_FILE_COUNT } from '@northcx/const';
+import { FileParseBudgetError, UnsupportedFileTypeError } from '@northcx/file-loaders';
 
 import { FileParseError } from './errors';
 import type { FileParseJob, FileParseWorkerMessage, SerializedWorkerError } from './protocol';

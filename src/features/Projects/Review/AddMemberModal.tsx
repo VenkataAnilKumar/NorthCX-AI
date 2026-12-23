@@ -1,4 +1,3 @@
-import { PROJECT_MEMBER_ROLES, type ProjectMemberRole } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -11,6 +10,7 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { PROJECT_MEMBER_ROLES, type ProjectMemberRole } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t } from 'i18next';
 import { CheckIcon, SearchXIcon, UsersIcon } from 'lucide-react';

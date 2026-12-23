@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
@@ -10,9 +10,9 @@ import {
   UpdateContextToolInputSchema,
   UpdateIdentityToolInputSchema,
   UpdatePreferenceToolInputSchema,
-} from '@lobechat/memory-user-memory';
-import { LayersEnum } from '@lobechat/types';
-import { errorTextFrom } from '@lobechat/utils';
+} from '@northcx/memory-user-memory';
+import { LayersEnum } from '@northcx/types';
+import { errorTextFrom } from '@northcx/utils';
 
 import {
   type IdentityEntryBasePayload,

@@ -1,4 +1,4 @@
-import { isTaskArchiveBlocked } from '@lobechat/types';
+import { isTaskArchiveBlocked } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { GoalModel } from '@/database/models/goal';

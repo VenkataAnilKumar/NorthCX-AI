@@ -1,4 +1,4 @@
-import { isRecord, toRecord } from '@lobechat/utils/object';
+import { isRecord, toRecord } from '@northcx/utils/object';
 
 import type { HeterogeneousAgentEvent, ToolCallPayload } from '../../types';
 

@@ -1,5 +1,5 @@
-import { chainSummaryGenerationTitle } from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
+import { chainSummaryGenerationTitle } from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { LOADING_FLAT } from '@/const/message';

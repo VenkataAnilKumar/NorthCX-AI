@@ -1,5 +1,5 @@
-import type { NativeContextMenuItemTemplate, SFSymbol } from '@lobechat/electron-client-ipc';
 import type { MenuInfo } from '@lobehub/ui';
+import type { NativeContextMenuItemTemplate, SFSymbol } from '@northcx/electron-client-ipc';
 
 import { isSubmenuShaped } from './canGoNative';
 import type { NativeContextMenuItem } from './types';

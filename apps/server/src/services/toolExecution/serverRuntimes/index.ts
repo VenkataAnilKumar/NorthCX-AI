@@ -7,9 +7,9 @@
  * - Per-request runtimes (e.g., CloudSandbox - needs topicId, userId)
  */
 
-import { LegacyDashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
-import { LegacyGoalIdentifier } from '@lobechat/builtin-tool-goal';
-import { LegacySkillsIdentifier } from '@lobechat/builtin-tool-skills';
+import { LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { LegacyGoalIdentifier } from '@northcx/builtin-tool-goal';
+import { LegacySkillsIdentifier } from '@northcx/builtin-tool-skills';
 
 import { businessServerRuntimes } from '@/business/server/tool-runtimes';
 

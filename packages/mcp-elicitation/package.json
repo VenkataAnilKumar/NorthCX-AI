@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/mcp-elicitation",
+  "name": "@northcx/mcp-elicitation",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@cfworker/json-schema": "^4.1.1",
-    "@lobechat/utils": "workspace:*",
-    "@modelcontextprotocol/client": "~2.4.0"
+    "@modelcontextprotocol/client": "~2.4.0",
+    "@northcx/utils": "workspace:*"
   }
 }

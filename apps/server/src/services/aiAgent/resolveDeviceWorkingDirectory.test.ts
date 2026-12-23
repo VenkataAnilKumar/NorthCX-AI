@@ -1,4 +1,4 @@
-import { deriveWorktreePath } from '@lobechat/types';
+import { deriveWorktreePath } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

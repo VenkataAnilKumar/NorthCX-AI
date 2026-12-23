@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-task",
+  "name": "@northcx/builtin-tool-task",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,12 +9,12 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/utils": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/utils": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

@@ -1,13 +1,13 @@
 import {
   AgentManagementManifest,
   resolveAgentManagementManifest,
-} from '@lobechat/builtin-tool-agent-management';
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { builtinTools } from '@lobechat/builtin-tools';
-import { type LobeToolManifest, ToolResolver } from '@lobechat/context-engine';
+} from '@northcx/builtin-tool-agent-management';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { builtinTools } from '@northcx/builtin-tools';
+import { type LobeToolManifest, ToolResolver } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import {

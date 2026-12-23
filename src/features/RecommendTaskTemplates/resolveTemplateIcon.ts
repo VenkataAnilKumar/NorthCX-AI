@@ -4,7 +4,7 @@ import type {
   TaskTemplate,
   TaskTemplateConnectorReference,
   TaskTemplateIcon,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { type LucideIcon, Sparkles } from 'lucide-react';
 
 import { getProviderMeta } from './providerMeta';

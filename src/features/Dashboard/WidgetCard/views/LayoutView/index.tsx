@@ -1,7 +1,7 @@
 'use client';
 
-import type { WidgetLayoutNode, WidgetLayoutValue, WidgetOutput } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { WidgetLayoutNode, WidgetLayoutValue, WidgetOutput } from '@northcx/types';
 import { memo } from 'react';
 
 import LayoutNode from './LayoutNode';

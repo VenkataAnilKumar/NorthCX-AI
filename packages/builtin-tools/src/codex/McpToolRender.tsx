@@ -1,10 +1,10 @@
 'use client';
 
-import { LINEAR_TOOL_NAMES } from '@lobechat/shared-tool-ui/inspectors';
-import { GitHubRender, LinearRender } from '@lobechat/shared-tool-ui/renders';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox, Highlighter, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { LINEAR_TOOL_NAMES } from '@northcx/shared-tool-ui/inspectors';
+import { GitHubRender, LinearRender } from '@northcx/shared-tool-ui/renders';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { ComponentType } from 'react';
 import { memo } from 'react';

@@ -1,5 +1,5 @@
-import type { ExecAgentResult } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+import type { ExecAgentResult } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import { deriveAgentInterventionContinuationOperationId } from '@/business/server/agent-run/agentInterventionIdentity';

@@ -1,4 +1,4 @@
-import { type EvalRunChatConfig } from '@lobechat/types';
+import { type EvalRunChatConfig } from '@northcx/types';
 import { z } from 'zod';
 
 import { CONTENDER_SETTING_KEYS } from '@/features/LobeBench/lobeBench';

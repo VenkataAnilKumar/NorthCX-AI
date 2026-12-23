@@ -1,14 +1,14 @@
-import { isCollaborativeBuiltinAgentRow } from '@lobechat/builtin-agents';
+import { isCollaborativeBuiltinAgentRow } from '@northcx/builtin-agents';
 import type {
   AgentItem,
   AgentModelOverride,
   HeterogeneousProviderConfig,
   LobeAgentAgencyConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   applyMemberModelOverrideToHeterogeneousProvider,
   resolveEffectiveMemberModelOverride,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getRuntimeCanManageAgent } from '@/helpers/agentManagementAccess';
 import { getAgentStoreState } from '@/store/agent';
@@ -29,7 +29,7 @@ interface CallerHeterogeneousProviderSources {
  * shared Agent config, with the caller's own model choice applied when they are
  * a member of a public Workspace Agent in member-selection mode.
  *
- * Mirrors the server (`@lobechat/mecha` `resolveAgentConfig`), which decides
+ * Mirrors the server (`@northcx/mecha` `resolveAgentConfig`), which decides
  * manager vs member as author-or-admin too.
  */
 export const resolveCallerHeterogeneousProvider = ({

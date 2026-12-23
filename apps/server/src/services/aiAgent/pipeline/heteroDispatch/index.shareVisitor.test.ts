@@ -4,8 +4,8 @@ import {
   persistentTerminalPrompt,
   remoteViewerFilePrompt,
   shareVisitorContextPrompt,
-} from '@lobechat/heterogeneous-agents';
-import { ChatErrorType, DENY_TOOL_PERMISSIONS_RUNTIME } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import { ChatErrorType, DENY_TOOL_PERMISSIONS_RUNTIME } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ExecRunContext } from '../../types';

@@ -1,4 +1,4 @@
-import type { SearchMemoryParams } from '@lobechat/types';
+import type { SearchMemoryParams } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { UserMemoryQueryContext } from './context';

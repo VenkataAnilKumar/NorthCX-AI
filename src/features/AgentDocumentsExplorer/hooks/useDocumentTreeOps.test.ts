@@ -1,5 +1,5 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
-import { FileSource } from '@lobechat/types';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
+import { FileSource } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

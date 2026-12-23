@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { CUSTOM_DOCUMENT_FILE_TYPE, RESOURCE_CONTENT_PREVIEW_SOURCE_LENGTH } from '@lobechat/const';
-import { FilesTabs, SortType } from '@lobechat/types';
+import { CUSTOM_DOCUMENT_FILE_TYPE, RESOURCE_CONTENT_PREVIEW_SOURCE_LENGTH } from '@northcx/const';
+import { FilesTabs, SortType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 

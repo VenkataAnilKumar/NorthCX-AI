@@ -1,10 +1,10 @@
 'use client';
 
-import { ORG_NAME, UTM_SOURCE } from '@lobechat/business-const';
 import { type FlexboxProps } from '@lobehub/ui';
 import { Flexbox } from '@lobehub/ui';
 import { LobeHub } from '@lobehub/ui/brand';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ORG_NAME, UTM_SOURCE } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 

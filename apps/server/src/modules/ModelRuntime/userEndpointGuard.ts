@@ -3,9 +3,9 @@ import http from 'node:http';
 import https from 'node:https';
 import net from 'node:net';
 
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { AgentRuntimeError } from '@lobechat/model-runtime';
-import type { SSRFOptions } from '@lobechat/ssrf-safe-fetch';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { AgentRuntimeError } from '@northcx/model-runtime';
+import type { SSRFOptions } from '@northcx/ssrf-safe-fetch';
 import {
   createSsrfSafeFetch,
   findSSRFBlockedError,
@@ -14,8 +14,8 @@ import {
   SSRF_DOCS_URL,
   SSRFBlockedError,
   ssrfSafeAgent,
-} from '@lobechat/ssrf-safe-fetch';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+} from '@northcx/ssrf-safe-fetch';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import debug from 'debug';
 
 const log = debug('model-runtime:user-endpoint-guard');

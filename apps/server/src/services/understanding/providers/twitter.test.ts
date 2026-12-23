@@ -1,5 +1,5 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
-import type { TwitterPost, TwitterProfile } from '@lobechat/connector-data/twitter';
+import { ConnectorDataError } from '@northcx/connector-data';
+import type { TwitterPost, TwitterProfile } from '@northcx/connector-data/twitter';
 import { describe, expect, it, vi } from 'vitest';
 
 import { twitterUnderstandingProvider } from './twitter';

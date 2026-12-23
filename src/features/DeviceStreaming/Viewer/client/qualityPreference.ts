@@ -1,4 +1,4 @@
-import type { StreamQuality } from '@lobechat/electron-client-ipc/streaming';
+import type { StreamQuality } from '@northcx/electron-client-ipc/streaming';
 
 const KEY_PREFIX = 'lobehub:streaming:quality:';
 

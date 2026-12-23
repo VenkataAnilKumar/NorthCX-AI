@@ -3,7 +3,7 @@ import type {
   ClaudeCodeQuotaSnapshot,
   QuotaAccountIdentity,
   QuotaLimitReading,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 /**
  * Keeps the server's record of which Claude Code accounts this device is

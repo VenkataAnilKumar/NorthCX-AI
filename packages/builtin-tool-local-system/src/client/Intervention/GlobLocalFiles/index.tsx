@@ -1,7 +1,6 @@
-import { type GlobFilesParams } from '@lobechat/electron-client-ipc';
-import { type BuiltinInterventionProps } from '@lobechat/types';
-import { Flexbox, Highlighter } from '@lobehub/ui';
-import { Text } from '@lobehub/ui';
+import { Flexbox, Highlighter, Text } from '@lobehub/ui';
+import { type GlobFilesParams } from '@northcx/electron-client-ipc';
+import { type BuiltinInterventionProps } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

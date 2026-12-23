@@ -1,4 +1,4 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { type LobeDefaultAiModelListItem, ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -16,12 +16,12 @@ import {
 import { parseAgentConfig } from './parseDefaultAgent';
 import { parseFilesConfig } from './parseFilesConfig';
 
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<typeof BusinessConst>()),
   ENABLE_BUSINESS_FEATURES: true,
 }));
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({ loadModels: vi.fn() }));
+vi.mock('@northcx/business-model-bank/model-config', () => ({ loadModels: vi.fn() }));
 
 vi.mock('@/envs/app', async (importOriginal) => ({
   ...(await importOriginal<typeof AppEnv>()),

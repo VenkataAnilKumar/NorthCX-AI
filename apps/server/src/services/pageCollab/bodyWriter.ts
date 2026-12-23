@@ -1,9 +1,9 @@
+import type { HeadlessEditor, HeadlessLiteXMLOperation } from '@lobehub/editor/headless';
 import {
   alignLiteXMLBlocks,
   diffLiteXMLBlocks,
   type ModifyOperation,
-} from '@lobechat/editor-runtime';
-import type { HeadlessEditor, HeadlessLiteXMLOperation } from '@lobehub/editor/headless';
+} from '@northcx/editor-runtime';
 import { TRPCError } from '@trpc/server';
 import * as Y from 'yjs';
 

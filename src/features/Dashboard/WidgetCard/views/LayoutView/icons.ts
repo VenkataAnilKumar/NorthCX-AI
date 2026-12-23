@@ -1,4 +1,4 @@
-import type { WidgetLayoutIconName } from '@lobechat/types';
+import type { WidgetLayoutIconName } from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 import {
   ActivityIcon,

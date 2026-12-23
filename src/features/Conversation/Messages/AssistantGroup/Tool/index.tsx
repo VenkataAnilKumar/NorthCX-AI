@@ -1,6 +1,6 @@
-import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
-import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
 import { Accordion, Divider, Flexbox, Skeleton } from '@lobehub/ui';
+import { getBuiltinRender } from '@northcx/builtin-tools/renders';
+import { getBuiltinStreaming } from '@northcx/builtin-tools/streamings';
 import { memo, useState } from 'react';
 
 import SafeBoundary from '@/components/ErrorBoundary';

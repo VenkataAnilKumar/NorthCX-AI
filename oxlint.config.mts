@@ -77,7 +77,7 @@ const shellRouterRestrictedPaths = [
   },
 ];
 
-// Runtime boundary of @lobechat/heterogeneous-agents: browser code may import
+// Runtime boundary of @northcx/heterogeneous-agents: browser code may import
 // values only from the entries listed in browser-entries.json; every other
 // subpath is Node-only (spawn, rpc, quota-sampler, ...). New entries are
 // Node-only until listed there, and the package's runtimeBoundary test keeps
@@ -95,8 +95,8 @@ const runtimeRestrictedImportPatterns = [
   {
     allowTypeImports: true,
     message:
-      'This @lobechat/heterogeneous-agents entry is Node-only. Browser code may import values only from the entries in packages/heterogeneous-agents/browser-entries.json; type imports are fine.',
-    regex: `^@lobechat/heterogeneous-agents/(?!(?:${heteroBrowserSubpaths.join('|')})$)`,
+      'This @northcx/heterogeneous-agents entry is Node-only. Browser code may import values only from the entries in packages/heterogeneous-agents/browser-entries.json; type imports are fine.',
+    regex: `^@northcx/heterogeneous-agents/(?!(?:${heteroBrowserSubpaths.join('|')})$)`,
   },
 ];
 
@@ -150,7 +150,7 @@ const browserRuntimeRestrictedImportPatterns = [
     allowTypeImports: true,
     message:
       'Database models, repositories and clients are server-only. Read through a TRPC service; schemas and type imports are fine.',
-    regex: '^(@/database|@lobechat/database)/(models|repositories|server|core)(/|$)',
+    regex: '^(@/database|@northcx/database)/(models|repositories|server|core)(/|$)',
   },
 ];
 
@@ -203,9 +203,9 @@ const serverI18nRestrictedImportPatterns = [
     group: [
       '@/locales/*',
       '!@/locales/resources',
-      '@lobechat/locales',
-      '@lobechat/locales/*',
-      '!@lobechat/locales/resources',
+      '@northcx/locales',
+      '@northcx/locales/*',
+      '!@northcx/locales/resources',
       '@/libs/i18n',
       '@/libs/i18n/*',
       '**/locales/*/*.json',
@@ -509,7 +509,7 @@ export default defineConfig(
         {
           message:
             'The builtin tool client barrel exports the whole render registry. Import the dedicated subpath (e.g. "/client/displayControls") or resolve renders lazily.',
-          regex: '^@lobechat/builtin-tool-[^/]+/client(?:$|/index$)',
+          regex: '^@northcx/builtin-tool-[^/]+/client(?:$|/index$)',
         },
       ],
     }),

@@ -1,15 +1,15 @@
-import { AttachmentsManifest } from '@lobechat/builtin-tool-attachments';
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { DashboardManifest } from '@lobechat/builtin-tool-dashboard';
-import { WebhookManifest } from '@lobechat/builtin-tool-webhook';
-import type * as ConstModule from '@lobechat/const';
-import { type ToolManifest } from '@lobechat/types';
+import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { DashboardManifest } from '@northcx/builtin-tool-dashboard';
+import { WebhookManifest } from '@northcx/builtin-tool-webhook';
+import type * as ConstModule from '@northcx/const';
+import { type ToolManifest } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createAgentToolsEngine, createToolsEngine, getEnabledTools } from './index';
 
 const desktopEnv = vi.hoisted(() => ({ enabled: false }));
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof ConstModule>()),
   get isDesktop() {
     return desktopEnv.enabled;

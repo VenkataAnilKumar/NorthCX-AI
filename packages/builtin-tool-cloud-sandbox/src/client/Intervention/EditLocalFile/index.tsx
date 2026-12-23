@@ -1,8 +1,7 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
-import { Flexbox, Highlighter } from '@lobehub/ui';
-import { Text } from '@lobehub/ui';
+import { Flexbox, Highlighter, Text } from '@lobehub/ui';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { memo } from 'react';
 
 interface EditLocalFileParams {

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import {
   getMcpAppEntrypoints,
   resolveMcpUiResourceMeta,
   resolveMcpUiToolMeta,
-} from '@lobechat/const/mcpApp';
-import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+} from '@northcx/const/mcpApp';
 
 import { resolveDisplayMode } from '../../../src/features/MCPApp/displayMode';
 import { createMcpAppsFixtureServer } from './server.mts';

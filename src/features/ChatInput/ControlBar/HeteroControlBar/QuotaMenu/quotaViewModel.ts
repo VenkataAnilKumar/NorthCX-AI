@@ -1,9 +1,9 @@
 import type {
   ClaudeCodeAccountIdentity,
   ClaudeCodeQuotaSnapshot,
-} from '@lobechat/electron-client-ipc';
-import type { QuotaDisplayReading } from '@lobechat/heterogeneous-agents/quota';
-import { buildClaudeQuotaWindows } from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/electron-client-ipc';
+import type { QuotaDisplayReading } from '@northcx/heterogeneous-agents/quota';
+import { buildClaudeQuotaWindows } from '@northcx/heterogeneous-agents/quota';
 
 /**
  * Minimal shape of a persisted quota reading as returned by

@@ -1,4 +1,4 @@
-import { readEvidenceChapters } from '@lobechat/const/verify';
+import { readEvidenceChapters } from '@northcx/const/verify';
 import { useState } from 'react';
 
 import { isRejectable } from '../Evidence/evidence';

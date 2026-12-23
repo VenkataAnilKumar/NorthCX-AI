@@ -1,9 +1,9 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Avatar, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Users } from 'lucide-react';
 import { memo } from 'react';

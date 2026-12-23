@@ -1,4 +1,4 @@
-import { DEFAULT_AVATAR } from '@lobechat/const';
+import { DEFAULT_AVATAR } from '@northcx/const';
 import { isValidElement, type ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
 

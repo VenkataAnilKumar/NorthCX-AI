@@ -1,5 +1,5 @@
-import type { ConversationContext, UploadFileItem } from '@lobechat/types';
-import { generateEntityId } from '@lobechat/utils';
+import type { ConversationContext, UploadFileItem } from '@northcx/types';
+import { generateEntityId } from '@northcx/utils';
 
 import { getOptimisticMessageMedia } from '@/store/chat/slices/agentRun/actions/entries/conversationLifecycle/optimisticMessageMedia';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';

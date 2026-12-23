@@ -1,4 +1,4 @@
-import { normalizeTaskListFilter } from '@lobechat/types';
+import { normalizeTaskListFilter } from '@northcx/types';
 import type { LoaderFunctionArgs } from 'react-router';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

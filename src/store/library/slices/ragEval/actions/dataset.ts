@@ -1,4 +1,4 @@
-import { type CreateNewEvalDatasets } from '@lobechat/types';
+import { type CreateNewEvalDatasets } from '@northcx/types';
 
 import { mutate } from '@/libs/swr';
 import { ragEvalKeys } from '@/libs/swr/keys';

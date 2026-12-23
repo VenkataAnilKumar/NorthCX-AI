@@ -43,8 +43,8 @@ Electron desktop shell, and a CLI (`lh`). Repo layout that matters for testing:
 `apps/desktop/src/main`. Those two apps keep their own `node_modules` with their
 own links into `packages/`; a root install does not refresh them. Symptom of a
 stale standalone install: a recently added workspace package fails to resolve —
-`Rolldown failed to resolve import "@lobechat/<pkg>"` (Electron) or
-`Cannot find module '@lobechat/<pkg>'` (CLI).
+`Rolldown failed to resolve import "@northcx/<pkg>"` (Electron) or
+`Cannot find module '@northcx/<pkg>'` (CLI).
 
 ## 2. Environment
 

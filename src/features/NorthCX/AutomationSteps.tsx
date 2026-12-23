@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXAutomationStep } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXAutomationStep } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 

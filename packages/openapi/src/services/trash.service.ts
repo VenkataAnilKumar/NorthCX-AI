@@ -1,5 +1,5 @@
-import type { TrashItem, TrashProjectFilter } from '@lobechat/types';
-import { TRASH_RESOURCE_TYPES } from '@lobechat/types';
+import type { TrashItem, TrashProjectFilter } from '@northcx/types';
+import { TRASH_RESOURCE_TYPES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { LobeChatDatabase } from '@/database/type';

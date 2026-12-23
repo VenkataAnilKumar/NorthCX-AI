@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FileSource, LIBRARY_HIDDEN_FILE_SOURCES } from '@lobechat/types';
+import { FileSource, LIBRARY_HIDDEN_FILE_SOURCES } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

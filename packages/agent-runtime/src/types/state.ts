@@ -13,7 +13,7 @@ import type {
   ToolExecutor,
   ToolSource,
   UserMemoryConfig,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';
 import type {
   AgentRunInitRequest,
   AgentShareVisitorContext,
@@ -33,7 +33,7 @@ import type {
   SecurityBlacklistConfig,
   SerializedAgentHook,
   UserInterventionConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { AgentInstructionRequestHumanApprove, AgentRuntimeContext } from './instruction';
 import type { Cost, CostLimit, Usage } from './usage';

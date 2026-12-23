@@ -1,7 +1,7 @@
-import { INBOX_SESSION_ID, LOBE_CHAT_OBSERVATION_ID, LOBE_CHAT_TRACE_ID } from '@lobechat/const';
-import { type ChatStreamCallbacks, type ChatStreamPayload } from '@lobechat/model-runtime';
-import { type TracePayload } from '@lobechat/types';
-import { TraceTagMap } from '@lobechat/types';
+import { INBOX_SESSION_ID, LOBE_CHAT_OBSERVATION_ID, LOBE_CHAT_TRACE_ID } from '@northcx/const';
+import { type ChatStreamCallbacks, type ChatStreamPayload } from '@northcx/model-runtime';
+import { type TracePayload } from '@northcx/types';
+import { TraceTagMap } from '@northcx/types';
 
 import { TraceClient } from '@/libs/traces';
 import { after } from '@/server/utils/scheduleAfterResponse';

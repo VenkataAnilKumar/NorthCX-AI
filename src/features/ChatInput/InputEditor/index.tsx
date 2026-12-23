@@ -1,17 +1,17 @@
-import { isDesktop, TRACING_SCENARIOS } from '@lobechat/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
-import {
-  chainInputCompletion,
-  INPUT_COMPLETION_PROMPT_VERSION,
-  INPUT_COMPLETION_SCHEMA_NAME,
-} from '@lobechat/prompts';
-import { RequestTrigger } from '@lobechat/types';
-import { isCommandPressed } from '@lobechat/utils';
 import type { IEditor, ISlashMenuOption, ISlashSectionOption } from '@lobehub/editor';
 import { INSERT_MENTION_COMMAND, ReactAutoCompletePlugin } from '@lobehub/editor';
 import { Editor, useEditorState } from '@lobehub/editor/react';
 // oxlint-disable-next-line stylex-migration/no-emotion-styles -- Lexical editor paragraphs take no className
 import { createStaticStyles, cx } from '@lobehub/ui';
+import { isDesktop, TRACING_SCENARIOS } from '@northcx/const';
+import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
+import {
+  chainInputCompletion,
+  INPUT_COMPLETION_PROMPT_VERSION,
+  INPUT_COMPLETION_SCHEMA_NAME,
+} from '@northcx/prompts';
+import { RequestTrigger } from '@northcx/types';
+import { isCommandPressed } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import Fuse from 'fuse.js';
 import { KEY_ESCAPE_COMMAND } from 'lexical';

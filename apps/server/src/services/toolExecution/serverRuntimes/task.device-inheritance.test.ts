@@ -39,7 +39,7 @@ vi.mock('@/database/models/workspaceMember', () => ({
   }),
 }));
 
-vi.mock('@lobechat/const/rbac', () => ({
+vi.mock('@northcx/const/rbac', () => ({
   canWorkspaceRoleBeTaskAssignee: (role?: string | null) => !!role && role !== 'viewer',
 }));
 

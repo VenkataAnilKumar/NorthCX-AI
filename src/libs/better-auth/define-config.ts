@@ -1,7 +1,7 @@
 import { expo } from '@better-auth/expo';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { createNanoId, idGenerator, serverDB } from '@lobechat/database';
-import * as schema from '@lobechat/database/schemas';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { createNanoId, idGenerator, serverDB } from '@northcx/database';
+import * as schema from '@northcx/database/schemas';
 import bcrypt from 'bcryptjs';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { verifyPassword as defaultVerifyPassword } from 'better-auth/crypto';

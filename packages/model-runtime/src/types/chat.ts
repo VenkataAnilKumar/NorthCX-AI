@@ -5,7 +5,7 @@ import type {
   ModelUsage,
   ResolveToolActivationContext,
   ToolActivationPlan,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type OpenAI from 'openai';
 
 import type { ComputeChatCostOptions } from '../core/usageConverters/utils/computeChatCost';

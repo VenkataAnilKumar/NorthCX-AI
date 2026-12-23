@@ -1,5 +1,5 @@
-import { ROLLOUT_MAX_CANARY_SIZE } from '@lobechat/const/goal';
-import type { GoalGraphSnapshot, GoalItem, GoalRolloutVariantAxis } from '@lobechat/types';
+import { ROLLOUT_MAX_CANARY_SIZE } from '@northcx/const/goal';
+import type { GoalGraphSnapshot, GoalItem, GoalRolloutVariantAxis } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

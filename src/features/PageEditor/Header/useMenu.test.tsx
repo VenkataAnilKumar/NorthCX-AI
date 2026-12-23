@@ -36,7 +36,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   CUSTOM_DOCUMENT_FILE_TYPE: 'custom/document',
   HTML_DOCUMENT_FILE_TYPE: 'custom/html',
   isDesktop: false,

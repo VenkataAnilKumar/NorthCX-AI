@@ -1,7 +1,5 @@
 'use client';
 
-import type { ComposioAppType, LobehubSkillProviderType } from '@lobechat/const';
-import { getCliConnectorById, resolveConnectorCatalogItem } from '@lobechat/const';
 import {
   ActionIcon,
   Avatar,
@@ -15,6 +13,8 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
+import type { ComposioAppType, LobehubSkillProviderType } from '@northcx/const';
+import { getCliConnectorById, resolveConnectorCatalogItem } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 import { AlertCircle, Loader2, Square, SquareCheckBig, SquareMinus, X } from 'lucide-react';
 import React, { memo, useMemo } from 'react';

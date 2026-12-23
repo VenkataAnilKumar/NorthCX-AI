@@ -1,4 +1,4 @@
-import { ToolCallIdTooLongError } from '@lobechat/utils/toolCallIdIssue';
+import { ToolCallIdTooLongError } from '@northcx/utils/toolCallIdIssue';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';
 

@@ -1,4 +1,4 @@
-import type { TrayNavigationSnapshot } from '@lobechat/electron-client-ipc';
+import type { TrayNavigationSnapshot } from '@northcx/electron-client-ipc';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

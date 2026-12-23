@@ -1,6 +1,6 @@
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { ChatTopicStatus } from '@lobechat/types';
 import type { DropdownItem } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
+import type { ChatTopicStatus } from '@northcx/types';
 import { MessageSquareShare } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

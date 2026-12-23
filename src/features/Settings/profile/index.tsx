@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
+import { isDesktop } from '@northcx/const';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 

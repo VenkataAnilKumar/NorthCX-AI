@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { ToolResolver } from '@lobechat/context-engine';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { ToolResolver } from '@northcx/context-engine';
+import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ConnectorModel } from '@/database/models/connector';

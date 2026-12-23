@@ -1,4 +1,4 @@
-import { isRecord, pickTrimmedString, safeParseJSON } from '@lobechat/utils';
+import { isRecord, pickTrimmedString, safeParseJSON } from '@northcx/utils';
 
 import type { CreateSelfReviewProposalInput } from '../tools/shared';
 

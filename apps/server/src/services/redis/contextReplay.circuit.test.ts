@@ -2,8 +2,8 @@ import {
   contextReplayMessageIds,
   MessagesEngine,
   withContextReplays,
-} from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as RedisModule from '@/server/modules/Redis';

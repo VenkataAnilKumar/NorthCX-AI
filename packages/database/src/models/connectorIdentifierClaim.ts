@@ -1,4 +1,4 @@
-import type { ConnectorVisibility } from '@lobechat/types';
+import type { ConnectorVisibility } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 

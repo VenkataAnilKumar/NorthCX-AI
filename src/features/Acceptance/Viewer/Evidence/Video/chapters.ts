@@ -1,5 +1,5 @@
-import type { VerifyEvidenceChapter, VerifyEvidenceChapterKind } from '@lobechat/types';
 import type { VideoMarker, VideoSection } from '@lobehub/ui';
+import type { VerifyEvidenceChapter, VerifyEvidenceChapterKind } from '@northcx/types';
 
 import { claimsOf, stepsOf } from './videoTime';
 

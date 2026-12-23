@@ -1,8 +1,8 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { ActionIcon, Button, confirmModal, Flexbox, Select, Tag, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { DeviceListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { PlusIcon, XIcon } from 'lucide-react';

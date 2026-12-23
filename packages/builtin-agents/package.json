@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-agents",
+  "name": "@northcx/builtin-agents",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -16,19 +16,19 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@lobechat/builtin-tool-agent-builder": "workspace:*",
-    "@lobechat/builtin-tool-agent-documents": "workspace:*",
-    "@lobechat/builtin-tool-agent-management": "workspace:*",
-    "@lobechat/builtin-tool-group-agent-builder": "workspace:*",
-    "@lobechat/builtin-tool-group-management": "workspace:*",
-    "@lobechat/builtin-tool-notebook": "workspace:*",
-    "@lobechat/builtin-tool-task": "workspace:*",
-    "@lobechat/builtin-tool-user-interaction": "workspace:*",
-    "@lobechat/builtin-tool-verify": "workspace:*",
-    "@lobechat/business-const": "workspace:*",
-    "@lobechat/const": "workspace:*"
+    "@northcx/builtin-tool-agent-builder": "workspace:*",
+    "@northcx/builtin-tool-agent-documents": "workspace:*",
+    "@northcx/builtin-tool-agent-management": "workspace:*",
+    "@northcx/builtin-tool-group-agent-builder": "workspace:*",
+    "@northcx/builtin-tool-group-management": "workspace:*",
+    "@northcx/builtin-tool-notebook": "workspace:*",
+    "@northcx/builtin-tool-task": "workspace:*",
+    "@northcx/builtin-tool-user-interaction": "workspace:*",
+    "@northcx/builtin-tool-verify": "workspace:*",
+    "@northcx/business-const": "workspace:*",
+    "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

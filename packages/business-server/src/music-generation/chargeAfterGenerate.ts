@@ -1,4 +1,4 @@
-import type { SpendOrigin } from '@lobechat/types';
+import type { SpendOrigin } from '@northcx/types';
 
 interface ChargeParams {
   /** Inputs of the model's `pricing.units` (`song` × songs, `second` × duration). */

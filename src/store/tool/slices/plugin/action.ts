@@ -1,6 +1,6 @@
 import { type Schema, type ValidationResult } from '@cfworker/json-schema';
-import { type LobeTool } from '@lobechat/types';
 import { type ReadResourceResult } from '@modelcontextprotocol/client';
+import { type LobeTool } from '@northcx/types';
 import { type SWRResponse } from 'swr';
 
 import { createReplicaSlice, type ReplicaLens, type ReplicaSyncResult } from '@/libs/replica';

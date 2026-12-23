@@ -1,4 +1,4 @@
-import { pluginPrompts } from '@lobechat/prompts';
+import { pluginPrompts } from '@northcx/prompts';
 import { describe, expect, it } from 'vitest';
 
 import type { LobeToolManifest } from '../../engine/tools/types';

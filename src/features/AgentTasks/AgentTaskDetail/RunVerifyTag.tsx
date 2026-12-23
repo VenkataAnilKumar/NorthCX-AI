@@ -1,7 +1,7 @@
 'use client';
 
-import type { TaskRunVerifySummary } from '@lobechat/types';
 import { cssVar, Icon, Tag } from '@lobehub/ui';
+import type { TaskRunVerifySummary } from '@northcx/types';
 import {
   CircleCheck,
   CircleDashed,

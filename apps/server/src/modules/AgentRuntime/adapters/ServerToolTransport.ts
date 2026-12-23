@@ -6,25 +6,25 @@ import type {
   ToolRunExecution,
   ToolTransport,
   ToolWorkRegistration,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   executeToolWithRetry,
   previewAgentFileDiscovery,
   selectOperationToolSet,
   selectUserInterventionConfig,
-} from '@lobechat/agent-runtime';
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { isSkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import { getToolCredentialKeys } from '@lobechat/mecha';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
+} from '@northcx/agent-runtime';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { isSkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { getToolCredentialKeys } from '@northcx/mecha';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   buildExecuteToolAttributes,
   buildExecuteToolResultAttributes,
   executeToolSpanName,
   tracer as agentRuntimeTracer,
-} from '@lobechat/observability-otel/modules/agent-runtime';
-import type { ChatToolPayload } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/agent-runtime';
+import type { ChatToolPayload } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { AgentOperationModel } from '@/database/models/agentOperation';

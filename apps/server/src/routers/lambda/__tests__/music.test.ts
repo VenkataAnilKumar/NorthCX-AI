@@ -51,7 +51,7 @@ vi.mock('@/business/server/music-generation/chargeBeforeGenerate', () => ({
 vi.mock('@/business/server/music-generation/chargeAfterGenerate', () => ({
   chargeAfterGenerate: vi.fn(),
 }));
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   resolveBusinessModelMapping: vi.fn(async (_provider: string, model: string) => ({
     resolvedModelId: model,

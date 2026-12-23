@@ -1,7 +1,7 @@
-import { ICON_DISPLAY_SIZE, ICON_SIZE } from '@lobechat/const/iconSize';
-import { formatSize } from '@lobechat/utils/format';
 import { ActionIcon, Button, Center, Flexbox, Icon, Progress, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_DISPLAY_SIZE, ICON_SIZE } from '@northcx/const/iconSize';
+import { formatSize } from '@northcx/utils/format';
 import * as stylex from '@stylexjs/stylex';
 import { FileUpIcon, MonitorXIcon, XIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

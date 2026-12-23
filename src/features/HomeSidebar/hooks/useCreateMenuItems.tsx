@@ -1,7 +1,7 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
 import type { ItemType } from '@lobehub/ui';
 import { Icon, toast } from '@lobehub/ui';
 import { GroupBotSquareIcon } from '@lobehub/ui/icons';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 import {
   BotIcon,
   FileTextIcon,

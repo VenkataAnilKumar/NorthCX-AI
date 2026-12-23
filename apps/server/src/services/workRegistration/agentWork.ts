@@ -1,8 +1,8 @@
-import { LegacySkillsIdentifier, SkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import { WorkIdentifier } from '@lobechat/builtin-tool-work';
-import { CLOUD_SANDBOX_IDENTIFIER } from '@lobechat/builtin-tools/fileEditScan';
-import type { AgentWorkRunContext, CollectionWorkItem, WorkAccessScope } from '@lobechat/types';
-import { COLLECTION_WORK_MAX_ITEMS, FileSource } from '@lobechat/types';
+import { LegacySkillsIdentifier, SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { WorkIdentifier } from '@northcx/builtin-tool-work';
+import { CLOUD_SANDBOX_IDENTIFIER } from '@northcx/builtin-tools/fileEditScan';
+import type { AgentWorkRunContext, CollectionWorkItem, WorkAccessScope } from '@northcx/types';
+import { COLLECTION_WORK_MAX_ITEMS, FileSource } from '@northcx/types';
 import { and, eq, inArray, or, sql } from 'drizzle-orm';
 
 import { FileModel } from '@/database/models/file';

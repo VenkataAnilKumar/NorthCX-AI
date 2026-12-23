@@ -1,11 +1,11 @@
-import { planAttachmentPreviews, ToolNameResolver } from '@lobechat/context-engine';
+import { planAttachmentPreviews, ToolNameResolver } from '@northcx/context-engine';
 import {
   type ChatToolPayload,
   describeLockedDevicePicker,
   type ExtendedHumanInterventionConfig,
   type HumanInterventionConfig,
   type HumanInterventionPolicy,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { createDefaultGlobalAudits, DEFAULT_SECURITY_BLACKLIST } from '../audit';
 import { InterventionChecker } from '../core';

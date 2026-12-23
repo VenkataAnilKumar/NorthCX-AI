@@ -4,10 +4,10 @@
  * Handles all agent builder tool calls for configuring and customizing agents.
  * Delegates to AgentManagerRuntime for actual implementation.
  */
-import { AgentManagerRuntime } from '@lobechat/agent-manager-runtime';
-import type { BuiltinToolContext, BuiltinToolResult, ToolAfterCallContext } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
-import { pickNonEmptyString, toRecord } from '@lobechat/utils/object';
+import { AgentManagerRuntime } from '@northcx/agent-manager-runtime';
+import type { BuiltinToolContext, BuiltinToolResult, ToolAfterCallContext } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
+import { pickNonEmptyString, toRecord } from '@northcx/utils/object';
 
 import { agentService } from '@/services/agent';
 import { discoverService } from '@/services/discover';

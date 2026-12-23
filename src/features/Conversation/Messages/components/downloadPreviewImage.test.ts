@@ -4,7 +4,7 @@ import { downloadPreviewImage } from './downloadPreviewImage';
 
 const downloadFile = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/utils/client', () => ({ downloadFile }));
+vi.mock('@northcx/utils/client', () => ({ downloadFile }));
 
 describe('downloadPreviewImage', () => {
   beforeEach(() => {

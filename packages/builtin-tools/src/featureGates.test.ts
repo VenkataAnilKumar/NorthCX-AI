@@ -1,6 +1,6 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { DashboardIdentifier, LegacyDashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
-import { WebhookIdentifier } from '@lobechat/builtin-tool-webhook';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { DashboardIdentifier, LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { WebhookIdentifier } from '@northcx/builtin-tool-webhook';
 import { describe, expect, it } from 'vitest';
 
 import { getFeatureDisabledToolIds, isToolEnabledByFeatureFlags } from './featureGates';

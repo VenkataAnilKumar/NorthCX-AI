@@ -1,4 +1,4 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 import { useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 

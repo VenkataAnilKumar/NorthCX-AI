@@ -1,4 +1,4 @@
-import type { BuiltinRestrictedManifestResolver } from '@lobechat/types';
+import type { BuiltinRestrictedManifestResolver } from '@northcx/types';
 
 import { SkillsManifest } from './manifest';
 import { sharedSkillGuidelines } from './systemRole';

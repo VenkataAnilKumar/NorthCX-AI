@@ -1,7 +1,7 @@
 'use client';
 
-import type { WidgetManifest, WidgetOutput, WidgetView } from '@lobechat/types';
 import { Button, createStaticStyles, cssVar, Flexbox, Tag, Text } from '@lobehub/ui';
+import type { WidgetManifest, WidgetOutput, WidgetView } from '@northcx/types';
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

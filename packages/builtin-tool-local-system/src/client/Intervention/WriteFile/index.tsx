@@ -1,7 +1,6 @@
-import type { WriteLocalFileParams } from '@lobechat/electron-client-ipc';
-import type { BuiltinInterventionProps } from '@lobechat/types';
-import { Flexbox, Highlighter, Icon } from '@lobehub/ui';
-import { Text } from '@lobehub/ui';
+import { Flexbox, Highlighter, Icon, Text } from '@lobehub/ui';
+import type { WriteLocalFileParams } from '@northcx/electron-client-ipc';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { ChevronRight } from 'lucide-react';
 import path from 'path-browserify-esm';
 import { memo, useMemo } from 'react';

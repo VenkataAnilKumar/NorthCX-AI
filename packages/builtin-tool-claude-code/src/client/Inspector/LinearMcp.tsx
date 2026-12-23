@@ -1,7 +1,7 @@
 'use client';
 
-import { LinearInspector } from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspector } from '@lobechat/types';
+import { LinearInspector } from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspector } from '@northcx/types';
 
 import { isLinearMcpApiName, LINEAR_MCP_PREFIX, LINEAR_MCP_TOOL_NAMES } from './linearMcpLabels';
 

@@ -1,9 +1,9 @@
-import { A2uiApiName, A2uiIdentifier } from '@lobechat/builtin-tool-a2ui';
+import { A2uiApiName, A2uiIdentifier } from '@northcx/builtin-tool-a2ui';
 import {
   ImageGenerationApiName,
   ImageGenerationIdentifier,
-} from '@lobechat/builtin-tool-image-generation';
-import type { ChatToolPayloadWithResult } from '@lobechat/types';
+} from '@northcx/builtin-tool-image-generation';
+import type { ChatToolPayloadWithResult } from '@northcx/types';
 
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
 

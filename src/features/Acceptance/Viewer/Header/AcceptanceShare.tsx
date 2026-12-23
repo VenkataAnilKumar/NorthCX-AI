@@ -1,6 +1,6 @@
-import type { AcceptanceVisibility } from '@lobechat/const/verify';
 import type { DropdownItem } from '@lobehub/ui';
 import { Button, confirmModal, DropdownMenu, Icon, toast } from '@lobehub/ui';
+import type { AcceptanceVisibility } from '@northcx/const/verify';
 import { Check, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

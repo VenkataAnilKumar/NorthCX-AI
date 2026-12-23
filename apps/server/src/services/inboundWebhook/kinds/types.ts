@@ -5,7 +5,7 @@ import type {
   RequestTrigger,
   SignalItem,
   UserInterventionConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   InboundWebhookModel,

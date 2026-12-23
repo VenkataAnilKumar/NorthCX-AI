@@ -1,5 +1,5 @@
-import type { HeterogeneousProviderConfig, HeteroSelectorCapability } from '@lobechat/types';
-import { getHeteroSelectorCapability } from '@lobechat/types';
+import type { HeterogeneousProviderConfig, HeteroSelectorCapability } from '@northcx/types';
+import { getHeteroSelectorCapability } from '@northcx/types';
 
 import type {
   ModelCapability,

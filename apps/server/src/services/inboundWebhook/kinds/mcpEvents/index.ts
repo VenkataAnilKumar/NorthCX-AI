@@ -1,4 +1,4 @@
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { TopicModel } from '@/database/models/topic';

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { BUILTIN_AGENTS } from '@lobechat/builtin-agents';
-import { DEFAULT_AGENT_CONFIG, DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@lobechat/const';
+import { BUILTIN_AGENTS } from '@northcx/builtin-agents';
+import { DEFAULT_AGENT_CONFIG, DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getPersonalAgentDefaults } from '@/business/server/agentDefaults';

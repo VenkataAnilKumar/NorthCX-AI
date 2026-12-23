@@ -1,6 +1,5 @@
-import type { BuiltinRenderProps, SearchQuery, UniformSearchResponse } from '@lobechat/types';
-import { Flexbox, Highlighter } from '@lobehub/ui';
-import { Alert } from '@lobehub/ui';
+import { Alert, Flexbox, Highlighter } from '@lobehub/ui';
+import type { BuiltinRenderProps, SearchQuery, UniformSearchResponse } from '@northcx/types';
 import { memo, useState } from 'react';
 
 import ConfigForm from './ConfigForm';

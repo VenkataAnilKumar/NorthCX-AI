@@ -4,7 +4,7 @@ import type {
   GatewayMuxStatus,
   MuxDocCapacity,
   MuxDocServerMessage,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import * as Y from 'yjs';
 
 type Listener = (...args: any[]) => void;

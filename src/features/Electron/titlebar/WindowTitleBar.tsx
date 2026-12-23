@@ -1,8 +1,8 @@
 'use client';
 
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 

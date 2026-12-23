@@ -3,7 +3,7 @@ import type {
   EvalBenchmarkRubric,
   EvalRuleVerdict,
   EvalTestCaseContent,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { extract } from './extractors';
 import { match, type MatchContext, type MatchResult } from './matchers';

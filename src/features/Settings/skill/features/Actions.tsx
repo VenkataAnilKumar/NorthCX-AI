@@ -1,4 +1,3 @@
-import { parsePluginEntry } from '@lobechat/types';
 import {
   Button,
   confirmModal,
@@ -8,6 +7,7 @@ import {
   stopPropagation,
   toast,
 } from '@lobehub/ui';
+import { parsePluginEntry } from '@northcx/types';
 import { MoreHorizontalIcon, Trash2 } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,6 +1,6 @@
 'use client';
 
-import { getLobehubSkillProviderById } from '@lobechat/const';
+import { getLobehubSkillProviderById } from '@northcx/const';
 import { type ReactNode } from 'react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

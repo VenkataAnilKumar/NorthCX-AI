@@ -1,6 +1,6 @@
-import type { ToolCallHookEvent } from '@lobechat/agent-runtime';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { EvalConnectorSnapshots } from '@lobechat/types';
+import type { ToolCallHookEvent } from '@northcx/agent-runtime';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { EvalConnectorSnapshots } from '@northcx/types';
 import debug from 'debug';
 
 import {

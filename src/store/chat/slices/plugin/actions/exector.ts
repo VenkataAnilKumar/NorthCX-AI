@@ -1,4 +1,4 @@
-import { isWorkSkillProvider } from '@lobechat/types';
+import { isWorkSkillProvider } from '@northcx/types';
 
 import { type MCPToolCallResult } from '@/libs/mcp';
 import { useToolStore } from '@/store/tool';

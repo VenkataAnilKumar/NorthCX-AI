@@ -1,4 +1,4 @@
-import type { DocumentItem } from '@lobechat/database/schemas';
+import type { DocumentItem } from '@northcx/database/schemas';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentSourceType, type LobeDocument } from '@/types/document';

@@ -4,8 +4,8 @@ import {
   UnderstandingPreconditionError,
   UnderstandingResourceNotFoundError,
   UnderstandingSessionNotFoundError,
-} from '@lobechat/database';
-import { errorNameFrom } from '@lobechat/utils';
+} from '@northcx/database';
+import { errorNameFrom } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 
 import {

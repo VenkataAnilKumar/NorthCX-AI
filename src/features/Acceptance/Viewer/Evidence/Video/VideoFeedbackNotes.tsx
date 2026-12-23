@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
 import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 import { Flag, Repeat } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

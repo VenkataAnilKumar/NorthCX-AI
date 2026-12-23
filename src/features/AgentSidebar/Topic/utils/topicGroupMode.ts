@@ -1,5 +1,5 @@
-import type { HeterogeneousProviderConfig } from '@lobechat/types';
-import { HETEROGENEOUS_AGENT_CONFIGS } from '@lobechat/types';
+import type { HeterogeneousProviderConfig } from '@northcx/types';
+import { HETEROGENEOUS_AGENT_CONFIGS } from '@northcx/types';
 
 import type { TopicGroupMode } from '@/types/topic';
 

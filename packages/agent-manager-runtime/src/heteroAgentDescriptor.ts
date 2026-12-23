@@ -17,7 +17,7 @@ import type {
   DeviceExecutionTarget,
   HeterogeneousProviderConfig,
   LobeAgentAgencyConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 type HeteroType = HeterogeneousProviderConfig['type'];
 

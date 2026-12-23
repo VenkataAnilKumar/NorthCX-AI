@@ -1,4 +1,4 @@
-import type { AppProcessMetrics } from '@lobechat/electron-client-ipc';
+import type { AppProcessMetrics } from '@northcx/electron-client-ipc';
 import { useSyncExternalStore } from 'react';
 
 import { electronDevtoolsService } from '@/services/electron/devtools';

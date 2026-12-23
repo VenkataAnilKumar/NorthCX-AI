@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/const",
+  "name": "@northcx/const",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -25,12 +25,12 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/business-const": "workspace:*",
+    "@northcx/business-const": "workspace:*",
     "query-string": "^9.4.1",
     "url-join": "^5.0.0"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@icons-pack/react-simple-icons": "^13.15.1",

@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 
 export const isFoldedAssistantGroup = (message: any): boolean => {
   return (

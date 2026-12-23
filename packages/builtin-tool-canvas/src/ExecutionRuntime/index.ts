@@ -1,5 +1,5 @@
-import type { CanvasIssue } from '@lobechat/canvas';
-import type { BuiltinServerRuntimeOutput, WorkRegistrationIntent } from '@lobechat/types';
+import type { CanvasIssue } from '@northcx/canvas';
+import type { BuiltinServerRuntimeOutput, WorkRegistrationIntent } from '@northcx/types';
 
 import { buildCanvasGuide } from '../guide';
 import {

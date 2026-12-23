@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 
 /**
  * Whether a device row is this desktop itself. A workspace row shared as

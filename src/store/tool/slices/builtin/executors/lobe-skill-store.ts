@@ -4,9 +4,9 @@
  * Creates and exports the SkillStoreExecutor instance for registration.
  * Handles skill search and import from market/URL.
  */
-import { SkillStoreExecutionRuntime } from '@lobechat/builtin-tool-skill-store/executionRuntime';
-import { SkillStoreExecutor } from '@lobechat/builtin-tool-skill-store/executor';
-import { LIBRARY_SKILL_IMPLICIT_MODE, parsePluginEntry } from '@lobechat/types';
+import { SkillStoreExecutionRuntime } from '@northcx/builtin-tool-skill-store/executionRuntime';
+import { SkillStoreExecutor } from '@northcx/builtin-tool-skill-store/executor';
+import { LIBRARY_SKILL_IMPLICIT_MODE, parsePluginEntry } from '@northcx/types';
 
 import { marketApiService } from '@/services/marketApi';
 import { agentSkillService } from '@/services/skill';

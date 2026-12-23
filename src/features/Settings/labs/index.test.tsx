@@ -19,7 +19,7 @@ vi.hoisted(() => {
   });
 });
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

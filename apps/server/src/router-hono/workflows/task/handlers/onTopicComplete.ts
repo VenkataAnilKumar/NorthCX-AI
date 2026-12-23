@@ -1,4 +1,4 @@
-import type { TaskRunTrigger } from '@lobechat/types';
+import type { TaskRunTrigger } from '@northcx/types';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 import type { Context } from 'hono';

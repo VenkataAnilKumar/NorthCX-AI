@@ -4,7 +4,7 @@ import type {
   NorthCXConversationSummary,
   NorthCXHandoff,
   NorthCXRate,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { Actor } from '../actor';
 

@@ -9,9 +9,9 @@ import type {
   SpawnedProcess as SdkSpawnedProcess,
   SpawnOptions as SdkSpawnOptions,
 } from '@anthropic-ai/claude-agent-sdk';
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { HeteroPermissionMode } from '@lobechat/types';
-import { spawnManaged } from '@lobechat/utils/managedProcess';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { HeteroPermissionMode } from '@northcx/types';
+import { spawnManaged } from '@northcx/utils/managedProcess';
 
 import type { AskUserBridge } from '../../askUser/AskUserBridge';
 import {

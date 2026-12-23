@@ -1,9 +1,9 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { DeviceListItem, ManagedDevicePhase } from '@lobechat/types';
-import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { DeviceListItem, ManagedDevicePhase } from '@northcx/types';
+import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';

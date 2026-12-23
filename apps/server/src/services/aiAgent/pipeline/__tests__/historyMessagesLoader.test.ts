@@ -1,4 +1,4 @@
-import { extractActivatedToolIdsFromMessages } from '@lobechat/agent-runtime';
+import { extractActivatedToolIdsFromMessages } from '@northcx/agent-runtime';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createHistoryMessagesLoader } from '../operationPrep';

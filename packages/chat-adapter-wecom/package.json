@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/chat-adapter-wecom",
+  "name": "@northcx/chat-adapter-wecom",
   "version": "0.1.0",
   "description": "WeCom (企业微信) AI bot long-connection adapter for chat SDK",
   "type": "module",

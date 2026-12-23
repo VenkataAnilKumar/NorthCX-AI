@@ -1,4 +1,4 @@
-import type { LobeToolManifest, OperationToolSet, ToolSource } from '@lobechat/context-engine';
+import type { LobeToolManifest, OperationToolSet, ToolSource } from '@northcx/context-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import { SelfFeedbackIntentExecutionRuntime } from './ExecutionRuntime';

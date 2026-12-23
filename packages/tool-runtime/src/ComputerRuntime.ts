@@ -12,8 +12,8 @@ import {
   formatRenameResult,
   formatSandboxRecreation,
   formatWriteResult,
-} from '@lobechat/prompts/fileSystem';
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+} from '@northcx/prompts/fileSystem';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import type {
   EditFileParams,
@@ -51,7 +51,7 @@ const MAX_AGENT_GLOB_RESULTS = 1000;
  *
  * The local shell reports `output = stdout + stderr` next to both streams, so
  * persisting it stored the command's output twice in `RunCommandState`. Readers
- * take `stdout` first (`getRunCommandStdout` in `@lobechat/shared-tool-ui`) and
+ * take `stdout` first (`getRunCommandStdout` in `@northcx/shared-tool-ui`) and
  * render `stderr` on its own, so a derived `output` is dropped. One that holds
  * something else — a backend reporting no `stdout`, or a notice only `output`
  * carries — is kept.
@@ -72,7 +72,7 @@ const isDerivedCommandOutput = (result: {
  *
  * Subclasses implement `callService` to delegate to their specific backend
  * (Electron IPC, cloud sandbox API, etc.). The base class handles:
- * - Normalizing raw results into formatted content via `@lobechat/prompts`
+ * - Normalizing raw results into formatted content via `@northcx/prompts`
  * - Building consistent state objects for UI rendering
  */
 export abstract class ComputerRuntime {

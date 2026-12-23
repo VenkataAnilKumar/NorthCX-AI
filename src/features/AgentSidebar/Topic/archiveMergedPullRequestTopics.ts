@@ -1,5 +1,5 @@
-import type { DeviceGitPullRequestDetail, TopicPullRequestItem } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { DeviceGitPullRequestDetail, TopicPullRequestItem } from '@northcx/types';
 import { type TFunction } from 'i18next';
 
 import { workService } from '@/services/work';

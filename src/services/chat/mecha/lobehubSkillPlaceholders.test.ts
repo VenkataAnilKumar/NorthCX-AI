@@ -1,5 +1,5 @@
-import { builtinSkills, LobeHubIdentifier } from '@lobechat/builtin-skills';
-import { renderPlaceholderTemplate } from '@lobechat/context-engine';
+import { builtinSkills, LobeHubIdentifier } from '@northcx/builtin-skills';
+import { renderPlaceholderTemplate } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 const LobeHubSkill = builtinSkills.find((s) => s.identifier === LobeHubIdentifier);

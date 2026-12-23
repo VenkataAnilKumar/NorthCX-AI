@@ -1,4 +1,4 @@
-import { formatDuration } from '@lobechat/utils';
+import { formatDuration } from '@northcx/utils';
 import { useEffect, useState } from 'react';
 
 /** Same digit-unit shape the Task page's run cards use: `12s` · `3m 12s` · `1h 04m` · `1d 05h 04m`. */

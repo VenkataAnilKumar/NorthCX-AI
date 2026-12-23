@@ -1,4 +1,3 @@
-import type { TaskTemplate } from '@lobechat/const';
 import {
   ActionIcon,
   Block,
@@ -11,6 +10,7 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import type { TaskTemplate } from '@northcx/const';
 import { Clock, X } from 'lucide-react';
 import { memo, type MouseEvent, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

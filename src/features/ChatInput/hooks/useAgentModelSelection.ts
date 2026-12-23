@@ -1,8 +1,8 @@
 'use client';
 
-import { isCollaborativeBuiltinAgentRow } from '@lobechat/builtin-agents';
-import type { AgentModelSelectionPolicy } from '@lobechat/types';
-import { resolveAgentModelConfig, resolveAgentModelSelectionPolicy } from '@lobechat/types';
+import { isCollaborativeBuiltinAgentRow } from '@northcx/builtin-agents';
+import type { AgentModelSelectionPolicy } from '@northcx/types';
+import { resolveAgentModelConfig, resolveAgentModelSelectionPolicy } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { useBusinessModelModeConfig } from '@/business/client/hooks/useBusinessAgentMode';

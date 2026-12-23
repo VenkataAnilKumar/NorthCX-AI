@@ -1,4 +1,4 @@
-import { isHeterogeneousProviderBindingSupported } from '@lobechat/heterogeneous-agents';
+import { isHeterogeneousProviderBindingSupported } from '@northcx/heterogeneous-agents';
 import { describe, expect, it } from 'vitest';
 
 import { isApiAuthBlockedOnTarget, supportsHeterogeneousApiMode } from './apiMode';

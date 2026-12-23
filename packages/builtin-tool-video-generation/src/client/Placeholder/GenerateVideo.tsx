@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinPlaceholderProps } from '@lobechat/types';
 import { Block, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinPlaceholderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 

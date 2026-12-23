@@ -5,10 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ensureMarketSkills, ensureMarketSkillsInputSchema } from './ensure';
 import { SkillImportError } from './errors';
 
-vi.mock('@lobechat/builtin-skills/manifests', () => ({
+vi.mock('@northcx/builtin-skills/manifests', () => ({
   builtinSkillManifests: [{ identifier: 'builtin-skill' }],
 }));
-vi.mock('@lobechat/builtin-tools/identifiers', () => ({
+vi.mock('@northcx/builtin-tools/identifiers', () => ({
   builtinToolIdentifiers: ['builtin-tool'],
 }));
 

@@ -3,13 +3,13 @@ import type {
   DOCUMENT_TEMPLATES,
   DocumentLoadRules,
   DocumentTemplateSet,
-} from '@lobechat/agent-templates';
-import { DocumentLoadPosition, getDocumentTemplate, PolicyLoad } from '@lobechat/agent-templates';
-import { buildAgentSkillIdentifier, WEB_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { DOCUMENT_FOLDER_TYPE } from '@lobechat/database/schemas';
-import type { DocumentAccessScope, DocumentWriteSource } from '@lobechat/types';
-import { FileSource, ordinaryDocumentAccessScope } from '@lobechat/types';
+} from '@northcx/agent-templates';
+import { DocumentLoadPosition, getDocumentTemplate, PolicyLoad } from '@northcx/agent-templates';
+import { buildAgentSkillIdentifier, WEB_DOCUMENT_SOURCE_TYPE } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { DOCUMENT_FOLDER_TYPE } from '@northcx/database/schemas';
+import type { DocumentAccessScope, DocumentWriteSource } from '@northcx/types';
+import { FileSource, ordinaryDocumentAccessScope } from '@northcx/types';
 
 import type {
   AgentDocument,

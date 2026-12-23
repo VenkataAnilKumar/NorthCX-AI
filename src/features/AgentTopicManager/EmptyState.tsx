@@ -1,7 +1,7 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
 import { Button, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import { MessagesSquare } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

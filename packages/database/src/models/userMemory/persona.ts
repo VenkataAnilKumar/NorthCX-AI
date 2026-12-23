@@ -3,8 +3,8 @@ import type {
   UserPersonaDocumentHistory,
   UserPersonaDocumentHistoryInsert,
   UserPersonaDocumentInsert,
-} from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 import { and, desc, eq } from 'drizzle-orm';
 import isEqual from 'fast-deep-equal';
 

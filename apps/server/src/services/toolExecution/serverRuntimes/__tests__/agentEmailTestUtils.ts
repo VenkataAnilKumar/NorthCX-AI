@@ -1,5 +1,5 @@
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
-import type { AgentMailAddress, AgentMailAttachment } from '@lobechat/types';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
+import type { AgentMailAddress, AgentMailAttachment } from '@northcx/types';
 import { afterEach, beforeAll, beforeEach, vi } from 'vitest';
 
 import { agentAccounts, agentInboxMessages, agents, users } from '@/database/schemas';

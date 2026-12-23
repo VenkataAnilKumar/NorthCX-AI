@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ManagedDevicePhase } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ManagedDevicePhase } from '@northcx/types';
 
 /**
  * Managed cloud devices are devices the platform creates and runs in the

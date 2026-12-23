@@ -11,9 +11,9 @@ import {
   isCanvasTextPath,
   normalizeCanvasPath,
   validateCanvasProject,
-} from '@lobechat/canvas';
-import { checkCanvasMermaid } from '@lobechat/canvas/mermaid';
-import type { CanvasWorkVersionMetadata } from '@lobechat/types';
+} from '@northcx/canvas';
+import { checkCanvasMermaid } from '@northcx/canvas/mermaid';
+import type { CanvasWorkVersionMetadata } from '@northcx/types';
 import pMap from 'p-map';
 
 import type { CanvasStorageQuotaResult } from '@/business/server/canvasStorage';

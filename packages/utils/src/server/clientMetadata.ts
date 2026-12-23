@@ -1,4 +1,4 @@
-import { CLIENT_VERSION_HEADER } from '@lobechat/const';
+import { CLIENT_VERSION_HEADER } from '@northcx/const';
 
 export type ClientType = 'cli' | 'desktop' | 'mobile' | 'unknown' | 'web';
 /** Which product a desktop client is. Lobot ships its own version line. */

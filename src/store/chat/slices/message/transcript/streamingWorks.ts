@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 const worksKey = (message: UIChatMessage) =>
   `${message.metadata?.work?.rootOperationId ?? ''}|${(message.works ?? [])

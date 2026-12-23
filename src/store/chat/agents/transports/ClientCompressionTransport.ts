@@ -10,9 +10,9 @@ import type {
   CompressionPromptInput,
   CompressionPromptResult,
   CompressionTransport,
-} from '@lobechat/agent-runtime';
-import { resolveContextCompressionModel } from '@lobechat/const';
-import { chainCompressContext } from '@lobechat/prompts';
+} from '@northcx/agent-runtime';
+import { resolveContextCompressionModel } from '@northcx/const';
+import { chainCompressContext } from '@northcx/prompts';
 
 import { messageService } from '@/services/message';
 import type { ChatStore } from '@/store/chat/store';

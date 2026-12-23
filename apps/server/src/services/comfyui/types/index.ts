@@ -1,4 +1,4 @@
-import { type ComfyUIKeyVault } from '@lobechat/types';
+import { type ComfyUIKeyVault } from '@northcx/types';
 
 export interface ComfyUIServiceConfig {
   baseURL: string;

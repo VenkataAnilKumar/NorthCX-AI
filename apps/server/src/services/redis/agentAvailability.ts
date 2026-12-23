@@ -1,4 +1,4 @@
-import type { ManagedDevicePhase } from '@lobechat/types';
+import type { ManagedDevicePhase } from '@northcx/types';
 
 import { RedisKeys } from '@/server/modules/Redis';
 

@@ -1,11 +1,12 @@
 // Note: To make the code more logic and readable, we just disable the auto sort key eslint rule
 // DON'T REMOVE THE FIRST LINE
-import { TRACING_SCENARIOS } from '@lobechat/const';
+import { toast } from '@lobehub/ui';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   chainSummaryTitle,
   TOPIC_TITLE_JSON_SCHEMA,
   TOPIC_TITLE_PROMPT_VERSION,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import {
   type ChatTopicMetadata,
   type HeterogeneousReasoningEffort,
@@ -14,8 +15,7 @@ import {
   RequestTrigger,
   type UIChatMessage,
   type UpdateTopicMetadataInput,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
 import type { AiModelReasoningConfig } from 'model-bank';

@@ -1,10 +1,10 @@
-import { McpProtocolClient } from '@lobechat/mcp-elicitation';
 import {
   SdkError,
   SdkErrorCode,
   SdkHttpError,
   UnauthorizedError,
 } from '@modelcontextprotocol/client';
+import { McpProtocolClient } from '@northcx/mcp-elicitation';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { MCPClient } from './client';

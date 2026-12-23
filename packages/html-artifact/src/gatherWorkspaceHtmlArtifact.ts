@@ -1,4 +1,4 @@
-import { bytesToBase64 } from '@lobechat/utils';
+import { bytesToBase64 } from '@northcx/utils';
 
 import {
   type CollectedLocalResourceRef,

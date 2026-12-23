@@ -1,5 +1,5 @@
-import { PROJECT_MEMBER_ROLES, type ProjectMemberRole } from '@lobechat/types';
 import { Button, Flexbox, Select, Tag, Text } from '@lobehub/ui';
+import { PROJECT_MEMBER_ROLES, type ProjectMemberRole } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import UserAvatar from '@/components/UserAvatar';

@@ -1,4 +1,4 @@
-import { EdgeConfig as EdgeConfigReader } from '@lobechat/edge-config';
+import { EdgeConfig as EdgeConfigReader } from '@northcx/edge-config';
 
 import { redisService } from '@/server/services/redis';
 

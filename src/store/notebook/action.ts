@@ -1,7 +1,7 @@
-import { type DocumentType } from '@lobechat/builtin-tool-notebook';
-import type { AGENT_PLAN_FILE_TYPE } from '@lobechat/const';
-import { type DocumentItem } from '@lobechat/database/schemas';
-import { type NotebookDocument } from '@lobechat/types';
+import { type DocumentType } from '@northcx/builtin-tool-notebook';
+import type { AGENT_PLAN_FILE_TYPE } from '@northcx/const';
+import { type DocumentItem } from '@northcx/database/schemas';
+import { type NotebookDocument } from '@northcx/types';
 
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';
 import { invalidateDocumentMutation } from '@/services/document/invalidation';

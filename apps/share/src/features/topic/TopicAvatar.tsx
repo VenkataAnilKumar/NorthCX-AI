@@ -1,5 +1,5 @@
-import { agentDisplayName } from '@lobechat/types';
 import { Avatar } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import { memo, useMemo } from 'react';
 
 import AgentAvatar from '@/components/AgentAvatar';

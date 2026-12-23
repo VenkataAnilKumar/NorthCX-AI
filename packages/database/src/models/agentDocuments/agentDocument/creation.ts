@@ -1,4 +1,4 @@
-import { AGENT_DOCUMENT_FILE_TYPE, AGENT_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
+import { AGENT_DOCUMENT_FILE_TYPE, AGENT_DOCUMENT_SOURCE_TYPE } from '@northcx/const';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import {

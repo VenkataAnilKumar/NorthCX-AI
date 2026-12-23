@@ -1,5 +1,5 @@
-import type { AgentOperationStatus, AgentSenderMetadata } from '@lobechat/types';
-import { isAgentOperationInFlight } from '@lobechat/types';
+import type { AgentOperationStatus, AgentSenderMetadata } from '@northcx/types';
+import { isAgentOperationInFlight } from '@northcx/types';
 import debug from 'debug';
 
 const log = debug('lobe-server:ai-agent-source-attribution');

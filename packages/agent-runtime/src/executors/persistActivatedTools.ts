@@ -1,4 +1,4 @@
-import type { ChatToolPayload } from '@lobechat/types';
+import type { ChatToolPayload } from '@northcx/types';
 
 import type { ToolRunResult } from '../transport';
 import type { AgentState } from '../types';
@@ -12,7 +12,7 @@ export interface ActivationResultEntry {
   toolCallId: string;
 }
 
-/** Literal copy of `SkillsIdentifier` (@lobechat/builtin-tool-skills). */
+/** Literal copy of `SkillsIdentifier` (@northcx/builtin-tool-skills). */
 const SKILLS_IDENTIFIER = 'builtin-skills';
 const SKILL_STORE_IDENTIFIER = 'lobe-skill-store';
 const ACTIVATOR_IDENTIFIER = 'lobe-activator';

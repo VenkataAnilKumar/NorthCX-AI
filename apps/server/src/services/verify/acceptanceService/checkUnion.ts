@@ -1,4 +1,4 @@
-import type { AcceptanceCheckRow as SharedAcceptanceCheckRow } from '@lobechat/utils/verify/acceptanceCheckUnion';
+import type { AcceptanceCheckRow as SharedAcceptanceCheckRow } from '@northcx/utils/verify/acceptanceCheckUnion';
 
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
 
@@ -7,10 +7,10 @@ import type { VerifyCheckResultItem } from '@/database/schemas/verify';
 export type {
   AcceptanceCheckHistoryEntry,
   AcceptanceTimelineEntry,
-} from '@lobechat/utils/verify/acceptanceCheckUnion';
+} from '@northcx/utils/verify/acceptanceCheckUnion';
 export {
   buildAcceptanceCheckUnion,
   tallyCheckUnion,
-} from '@lobechat/utils/verify/acceptanceCheckUnion';
+} from '@northcx/utils/verify/acceptanceCheckUnion';
 
 export type AcceptanceCheckRow = SharedAcceptanceCheckRow<VerifyCheckResultItem>;

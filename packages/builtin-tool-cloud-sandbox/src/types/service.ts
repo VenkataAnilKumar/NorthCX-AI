@@ -1,4 +1,4 @@
-import type { ServiceResult } from '@lobechat/tool-runtime';
+import type { ServiceResult } from '@northcx/tool-runtime';
 
 // ==================== Sandbox Service Interface ====================
 

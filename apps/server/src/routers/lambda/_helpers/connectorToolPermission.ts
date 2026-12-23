@@ -1,4 +1,4 @@
-import { humanInterventionMayResolveTo } from '@lobechat/const/plugin';
+import { humanInterventionMayResolveTo } from '@northcx/const/plugin';
 
 import { ConnectorToolPermission } from '@/database/schemas';
 

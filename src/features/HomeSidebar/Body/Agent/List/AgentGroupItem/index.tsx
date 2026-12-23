@@ -1,6 +1,6 @@
-import { GROUP_CHAT_URL } from '@lobechat/const';
-import { type SidebarAgentItem } from '@lobechat/types';
 import { ActionIcon, cssVar, Flexbox, Spin, Tag } from '@lobehub/ui';
+import { GROUP_CHAT_URL } from '@northcx/const';
+import { type SidebarAgentItem } from '@northcx/types';
 import { PinIcon } from 'lucide-react';
 import { type CSSProperties, type DragEvent } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';

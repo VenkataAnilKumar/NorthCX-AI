@@ -1,7 +1,5 @@
 'use client';
 
-import type { TaskExecutionConfig, TaskIntentAnalysis, TaskLabelRef } from '@lobechat/types';
-import { readTaskExecutionConfig, toTaskExecutionConfigPatch } from '@lobechat/types';
 import { useEditor } from '@lobehub/editor/react';
 import {
   ActionIcon,
@@ -14,6 +12,8 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import type { TaskExecutionConfig, TaskIntentAnalysis, TaskLabelRef } from '@northcx/types';
+import { readTaskExecutionConfig, toTaskExecutionConfigPatch } from '@northcx/types';
 import { $getRoot } from 'lexical';
 import { ChevronDown, ChevronUp, ClockIcon, Paperclip, TagIcon, XIcon } from 'lucide-react';
 import { type KeyboardEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';

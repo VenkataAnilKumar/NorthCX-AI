@@ -1,4 +1,4 @@
-import { isDesktopOidcClient, LOBOT_MOBILE_CLIENT_ID } from '@lobechat/const';
+import { isDesktopOidcClient, LOBOT_MOBILE_CLIENT_ID } from '@northcx/const';
 
 /**
  * Built-in apps whose consent page submits itself: each receives its code on a redirect only that

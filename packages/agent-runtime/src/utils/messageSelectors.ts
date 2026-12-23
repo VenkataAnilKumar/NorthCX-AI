@@ -1,12 +1,12 @@
-import type { StepActivatedSkill, StepContextTodos, UIChatMessage } from '@lobechat/types';
+import type { StepActivatedSkill, StepContextTodos, UIChatMessage } from '@northcx/types';
 
 import { isNonEmptyString, isPlainRecord } from './object';
 
 /**
  * Wire-format tool identifiers that carry skill activations in their
  * pluginState. Literal copies of `SkillsIdentifier` / `LegacySkillsIdentifier`
- * (@lobechat/builtin-tool-skills) and `LobeActivatorIdentifier`
- * (@lobechat/builtin-tool-activator) — persisted in DB message rows, and not
+ * (@northcx/builtin-tool-skills) and `LobeActivatorIdentifier`
+ * (@northcx/builtin-tool-activator) — persisted in DB message rows, and not
  * importable here without adding tool-package deps to the runtime core. Rows
  * written before the skills tool's rename carry `lobe-skills`.
  */
@@ -18,7 +18,7 @@ const ACTIVATOR_IDENTIFIER = 'lobe-activator';
 
 /**
  * Literal copies of `LobeAgentIdentifier` and its todo-mutating API names
- * (@lobechat/builtin-tool-lobe-agent), frozen for the same reason as above.
+ * (@northcx/builtin-tool-lobe-agent), frozen for the same reason as above.
  */
 const LOBE_AGENT_IDENTIFIER = 'lobe-agent';
 const TODO_MUTATION_APIS = new Set(['clearTodos', 'createTodos', 'updateTodos']);

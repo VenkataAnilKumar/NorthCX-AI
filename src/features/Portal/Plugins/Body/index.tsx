@@ -1,6 +1,6 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { getBuiltinPortal } from '@lobechat/builtin-tools/portals';
 import { Flexbox } from '@lobehub/ui';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { getBuiltinPortal } from '@northcx/builtin-tools/portals';
 import isEqual from 'fast-deep-equal';
 
 import { useChatStore } from '@/store/chat';

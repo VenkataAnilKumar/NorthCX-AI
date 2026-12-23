@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { ExecAgentResult } from '@lobechat/types';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { ExecAgentResult } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

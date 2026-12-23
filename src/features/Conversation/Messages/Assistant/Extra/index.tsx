@@ -1,7 +1,7 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { isExternalAgentType } from '@lobechat/heterogeneous-agents';
-import { type ModelPerformance, type ModelUsage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
+import { LOADING_FLAT } from '@northcx/const';
+import { isExternalAgentType } from '@northcx/heterogeneous-agents';
+import { type ModelPerformance, type ModelUsage } from '@northcx/types';
 import { memo } from 'react';
 
 import { useUserStore } from '@/store/user';

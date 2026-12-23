@@ -1,4 +1,4 @@
-import { type UserCredSummary } from '@lobechat/types';
+import { type UserCredSummary } from '@northcx/types';
 
 import { type ContextCredSummary } from '@/helpers/claudeCodeTokenCred';
 import { mutate, useClientDataSWR } from '@/libs/swr';

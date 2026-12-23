@@ -1,4 +1,4 @@
-import { DashboardIdentifier, LegacyDashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
+import { DashboardIdentifier, LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

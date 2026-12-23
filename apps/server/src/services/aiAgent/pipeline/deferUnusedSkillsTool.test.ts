@@ -3,16 +3,16 @@ import {
   getSystemPromptForShareVisitor as getActivatorSystemPromptForShareVisitor,
   LobeActivatorIdentifier,
   LobeActivatorManifest,
-} from '@lobechat/builtin-tool-activator';
+} from '@northcx/builtin-tool-activator';
 import {
   LegacySkillsIdentifier,
   resolveSkillsManifest,
   SkillsApiName,
   SkillsIdentifier,
   SkillsManifest,
-} from '@lobechat/builtin-tool-skills';
-import { generateToolsFromManifest, type LobeToolManifest } from '@lobechat/context-engine';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/builtin-tool-skills';
+import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import type { UIChatMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { deferUnusedSkillsTool, type DeferUnusedSkillsToolParams } from './deferUnusedSkillsTool';

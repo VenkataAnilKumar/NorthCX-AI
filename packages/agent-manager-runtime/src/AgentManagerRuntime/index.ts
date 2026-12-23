@@ -18,14 +18,14 @@ import {
   marketToolsResultsPrompt,
   modelsResultsPrompt,
   searchAgentsResultsPrompt,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import {
   type BuiltinToolResult,
   type DiscoverAssistantDetail,
   parsePluginEntry,
   setBuiltinPluginMode,
   upsertConnectorEnabled,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getAgentStoreState } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors/selectors';

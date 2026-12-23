@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { SkillToolResultWorkInput } from '@lobechat/types';
+import type { SkillToolResultWorkInput } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { WORK_DESCRIPTION_PREVIEW_LENGTH } from '../internal';

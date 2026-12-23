@@ -1,10 +1,10 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { RenameLocalFileParams } from '@lobechat/electron-client-ipc';
-import { FileKindIcon } from '@lobechat/shared-tool-ui/components';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { RenameLocalFileParams } from '@northcx/electron-client-ipc';
+import { FileKindIcon } from '@northcx/shared-tool-ui/components';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import path from 'path-browserify-esm';
 import { memo } from 'react';

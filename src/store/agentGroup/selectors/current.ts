@@ -1,4 +1,4 @@
-import { type AgentGroupDetail } from '@lobechat/types';
+import { type AgentGroupDetail } from '@northcx/types';
 
 import { type ChatGroupState } from '../initialState';
 

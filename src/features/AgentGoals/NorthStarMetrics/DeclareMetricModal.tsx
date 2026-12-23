@@ -1,6 +1,5 @@
 'use client';
 
-import type { GoalMetricComparison, GoalMetricCriterion } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -11,6 +10,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { GoalMetricComparison, GoalMetricCriterion } from '@northcx/types';
 import { t } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

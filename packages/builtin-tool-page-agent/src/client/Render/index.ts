@@ -1,5 +1,5 @@
-import { RunCommandRender } from '@lobechat/shared-tool-ui/renders';
-import type { BuiltinRender } from '@lobechat/types';
+import { RunCommandRender } from '@northcx/shared-tool-ui/renders';
+import type { BuiltinRender } from '@northcx/types';
 
 import { DocumentApiName } from '../../types';
 import ModifyNodesRender from './ModifyNodes';

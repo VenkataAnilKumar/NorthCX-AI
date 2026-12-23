@@ -1,8 +1,8 @@
 'use client';
 
-import type { InboundWebhookItem } from '@lobechat/types';
 import { createModal, Flexbox, type ModalInstance, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { InboundWebhookItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';

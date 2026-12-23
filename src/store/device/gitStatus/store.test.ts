@@ -35,7 +35,7 @@ import {
 } from './projection';
 import { initialGitStatusState, useGitStatusStore } from './store';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

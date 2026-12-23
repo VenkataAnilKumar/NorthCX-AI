@@ -1,5 +1,5 @@
-import { REALTIME_USER_TOPICS } from '@lobechat/const';
-import { NEWS_BRIEF_TYPES } from '@lobechat/types';
+import { REALTIME_USER_TOPICS } from '@northcx/const';
+import { NEWS_BRIEF_TYPES } from '@northcx/types';
 import dayjs from 'dayjs';
 
 import { useRealtimeTopic } from '@/libs/realtime';

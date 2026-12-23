@@ -1,4 +1,4 @@
-import type { VerifyCodingScope } from '@lobechat/types';
+import type { VerifyCodingScope } from '@northcx/types';
 
 import type { AcceptanceBundle } from '@/services/verify';
 

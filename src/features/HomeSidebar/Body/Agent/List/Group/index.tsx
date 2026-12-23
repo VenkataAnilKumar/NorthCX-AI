@@ -1,5 +1,5 @@
-import { type SidebarGroup } from '@lobechat/types';
 import { AccordionRoot } from '@lobehub/ui';
+import { type SidebarGroup } from '@northcx/types';
 import React, { memo } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

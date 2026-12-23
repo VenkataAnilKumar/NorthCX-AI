@@ -1,5 +1,5 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { getLlmCallCount } from '@lobechat/agent-runtime';
+import type { AgentState } from '@northcx/agent-runtime';
+import { getLlmCallCount } from '@northcx/agent-runtime';
 import debug from 'debug';
 
 import { emitAgentSignalSourceEvent } from '@/server/services/agentSignal';

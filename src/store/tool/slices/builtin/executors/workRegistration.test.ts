@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { takeWorkIntent } from '@/utils/clientWorkIntentStash';
 
-vi.mock('@lobechat/builtin-tools', () => ({
+vi.mock('@northcx/builtin-tools', () => ({
   builtinTools: [
     {
       identifier: 'lobe-task',

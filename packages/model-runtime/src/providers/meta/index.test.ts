@@ -7,7 +7,7 @@ import { testProvider } from '../../providerTestUtils';
 import type { OnFinishData } from '../../types';
 import { LobeMetaAI } from './index';
 
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

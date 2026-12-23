@@ -1,4 +1,4 @@
-import { promptExpertise } from '@lobechat/prompts';
+import { promptExpertise } from '@northcx/prompts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

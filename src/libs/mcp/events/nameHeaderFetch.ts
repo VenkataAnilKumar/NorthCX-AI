@@ -1,5 +1,5 @@
-import { toRecord } from '@lobechat/utils/object';
 import type { FetchLike } from '@modelcontextprotocol/client';
+import { toRecord } from '@northcx/utils/object';
 
 /** Match SEP-2243's sentinel encoding, including a literal sentinel-looking ASCII name. */
 export const encodeMcpEventName = (name: string) =>

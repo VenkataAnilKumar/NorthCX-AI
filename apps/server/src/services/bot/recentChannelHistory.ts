@@ -1,4 +1,4 @@
-import type { RecentChannelHistory, RecentChannelTopic } from '@lobechat/prompts';
+import type { RecentChannelHistory, RecentChannelTopic } from '@northcx/prompts';
 
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';

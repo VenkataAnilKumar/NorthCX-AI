@@ -1,4 +1,4 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
+import { INBOX_SESSION_ID } from '@northcx/const';
 import { and, eq, exists, inArray, isNull, or, type SQL } from 'drizzle-orm';
 
 import { agents, type TopicItem, topics } from '../../schemas';

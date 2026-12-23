@@ -180,9 +180,9 @@ export interface SharedAgentData {
 /**
  * One tool the creator granted to share visitors.
  *
- * Lives in `@lobechat/types` (rather than next to the other agent-share
- * helpers in `@lobechat/const`) because both `@lobechat/const` and
- * `@lobechat/types`' own `AgentShareVisitorContext` need it, and `const`
+ * Lives in `@northcx/types` (rather than next to the other agent-share
+ * helpers in `@northcx/const`) because both `@northcx/const` and
+ * `@northcx/types`' own `AgentShareVisitorContext` need it, and `const`
  * already depends on `types` — the reverse direction would be a cycle.
  */
 export interface AgentShareToolGrant {

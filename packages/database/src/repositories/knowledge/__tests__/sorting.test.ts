@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { SortType } from '@lobechat/types';
+import { SortType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 

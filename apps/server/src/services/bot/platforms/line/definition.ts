@@ -1,4 +1,4 @@
-import { channelDocUrl } from '@lobechat/const';
+import { channelDocUrl } from '@northcx/const';
 
 import type { PlatformDefinition } from '../types';
 import { LineClientFactory } from './client';

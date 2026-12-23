@@ -1,6 +1,6 @@
-import type { MessagePatchData } from '@lobechat/agent-gateway-client';
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { UIChatMessage } from '@lobechat/types';
+import type { MessagePatchData } from '@northcx/agent-gateway-client';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { UIChatMessage } from '@northcx/types';
 
 import { timeCpu } from '@/server/utils/agentLoopObservation';
 

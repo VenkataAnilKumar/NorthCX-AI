@@ -1,4 +1,4 @@
-import type { ToolManifest } from '@lobechat/types';
+import type { ToolManifest } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { lambdaClient } from '@/libs/trpc/client';

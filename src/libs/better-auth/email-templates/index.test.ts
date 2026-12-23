@@ -1,4 +1,4 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -90,7 +90,7 @@ describe('email templates', () => {
 
 describe('email templates under custom branding', () => {
   afterEach(() => {
-    vi.doUnmock('@lobechat/business-const');
+    vi.doUnmock('@northcx/business-const');
     vi.resetModules();
   });
 
@@ -100,7 +100,7 @@ describe('email templates under custom branding', () => {
   // anywhere in what is mailed.
   it('mail no upstream brand name in the subject, HTML or plain text', async () => {
     vi.resetModules();
-    vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+    vi.doMock('@northcx/business-const', async (importOriginal) => ({
       ...(await importOriginal<typeof BusinessConst>()),
       BRANDING_NAME: 'Acme',
       COPYRIGHT_FULL: '© Acme Inc. All rights reserved.',
@@ -108,7 +108,7 @@ describe('email templates under custom branding', () => {
     }));
     // Under vitest 5 a `doMock` only lands once the test file itself imports
     // something, so pull the mocked module in before the templates.
-    await import('@lobechat/business-const');
+    await import('@northcx/business-const');
     const T = await import('./index');
 
     const rendered = [

@@ -1,9 +1,9 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { fromNow } from '@lobechat/utils/time';
 import { Block, Flexbox, Highlighter, Icon, Markdown, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinRenderProps } from '@northcx/types';
+import { fromNow } from '@northcx/utils/time';
 import * as stylex from '@stylexjs/stylex';
 import { ExternalLink, Link2 } from 'lucide-react';
 import type { ReactNode } from 'react';

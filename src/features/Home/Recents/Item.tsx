@@ -1,5 +1,5 @@
-import type { RecentItem } from '@lobechat/types';
 import { ActionIcon, DropdownMenu, Flexbox, Tooltip } from '@lobehub/ui';
+import type { RecentItem } from '@northcx/types';
 import { MoreHorizontalIcon } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,6 +1,6 @@
-import { getToolCredentialKeys } from '@lobechat/mecha';
-import { type ChatToolPayload, type RuntimeStepContext } from '@lobechat/types';
-import { checkToolArguments } from '@lobechat/utils';
+import { getToolCredentialKeys } from '@northcx/mecha';
+import { type ChatToolPayload, type RuntimeStepContext } from '@northcx/types';
+import { checkToolArguments } from '@northcx/utils';
 
 import { messageService } from '@/services/message';
 import { type ChatStore } from '@/store/chat/store';

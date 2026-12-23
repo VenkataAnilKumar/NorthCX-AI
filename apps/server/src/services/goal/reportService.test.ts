@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { GOAL_REPORT_TASK_TITLE } from '@lobechat/const/goal';
-import type { GoalReportMetadata } from '@lobechat/types';
+import { GOAL_REPORT_TASK_TITLE } from '@northcx/const/goal';
+import type { GoalReportMetadata } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

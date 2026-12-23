@@ -34,4 +34,4 @@ export { DeviceTunnelHost } from './tunnel';
 export * from './types';
 export { createWebSocketProxyAgent, resolveWebSocketProxyUrl } from './wsProxyAgent';
 export type { TunnelUpstreamFactory, TunnelUpstreamSocket } from './wsTunnel';
-export type { DeviceMetricSample } from '@lobechat/types';
+export type { DeviceMetricSample } from '@northcx/types';

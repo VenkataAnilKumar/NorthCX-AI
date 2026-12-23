@@ -1,11 +1,11 @@
-import type { SkillChangeType } from '@lobechat/builtin-tool-skills';
+import type { SkillChangeType } from '@northcx/builtin-tool-skills';
 import {
   type AgentSkillDetail,
   type AgentSkillSummary,
   type AgentSkillWriteResult,
   type SkillAuthoringService,
   withLearningLog,
-} from '@lobechat/builtin-tool-skills/executionRuntime';
+} from '@northcx/builtin-tool-skills/executionRuntime';
 
 import type { RegistrySkill } from '@/database/models/agentSkillRegistry';
 

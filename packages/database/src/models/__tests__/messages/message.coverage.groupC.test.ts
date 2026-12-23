@@ -1,4 +1,4 @@
-import { MessageGroupType, ThreadStatus, ThreadType } from '@lobechat/types';
+import { MessageGroupType, ThreadStatus, ThreadType } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

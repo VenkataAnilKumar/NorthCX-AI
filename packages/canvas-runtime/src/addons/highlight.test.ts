@@ -1,4 +1,4 @@
-import { CANVAS_CODE_LANGUAGES } from '@lobechat/canvas';
+import { CANVAS_CODE_LANGUAGES } from '@northcx/canvas';
 import { isSupportedLanguage } from '@pierre/highlights';
 import { describe, expect, it } from 'vitest';
 

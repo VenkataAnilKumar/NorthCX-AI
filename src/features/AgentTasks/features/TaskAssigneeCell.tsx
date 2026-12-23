@@ -1,5 +1,5 @@
-import type { TaskStatus } from '@lobechat/types';
 import { Flexbox, Tooltip } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

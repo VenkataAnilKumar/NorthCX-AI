@@ -1,4 +1,4 @@
-import { toRecord } from '@lobechat/utils/object';
+import { toRecord } from '@northcx/utils/object';
 import { htmlToText } from 'html-to-text';
 import { z } from 'zod';
 

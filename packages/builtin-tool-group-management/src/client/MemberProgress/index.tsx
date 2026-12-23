@@ -1,7 +1,7 @@
 'use client';
 
-import type { UIChatMessage } from '@lobechat/types';
 import { Flexbox, Markdown } from '@lobehub/ui';
+import type { UIChatMessage } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, type ReactNode } from 'react';
 

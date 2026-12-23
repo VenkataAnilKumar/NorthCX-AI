@@ -1,6 +1,6 @@
 'use client';
 
-import { COMPOSIO_APP_TYPES, getLobehubSkillProviderById } from '@lobechat/const';
+import { COMPOSIO_APP_TYPES, getLobehubSkillProviderById } from '@northcx/const';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { isAuthorizedForScope } from '@/features/Settings/skill/features/connectorRowState';

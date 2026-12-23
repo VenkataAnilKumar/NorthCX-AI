@@ -31,7 +31,7 @@ const mocks = vi.hoisted(() => ({
   workspaceId: null as string | null,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   get isDesktop() {
     return mocks.isDesktop;

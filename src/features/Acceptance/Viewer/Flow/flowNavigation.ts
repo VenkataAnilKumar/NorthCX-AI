@@ -1,4 +1,4 @@
-import { isDraftVerifyRun } from '@lobechat/const/verify';
+import { isDraftVerifyRun } from '@northcx/const/verify';
 
 import type { verifyService } from '@/services/verify';
 

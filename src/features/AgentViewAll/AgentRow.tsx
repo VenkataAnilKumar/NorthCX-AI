@@ -1,8 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_URL, DEFAULT_USER_AVATAR_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import type { SidebarAgentItem } from '@lobechat/types';
-import { agentDisplayName, agentSecondaryDisplayName } from '@lobechat/types';
 import {
   ActionIcon,
   Avatar,
@@ -15,6 +12,9 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import { AGENT_CHAT_URL, DEFAULT_USER_AVATAR_URL, GROUP_CHAT_URL } from '@northcx/const';
+import type { SidebarAgentItem } from '@northcx/types';
+import { agentDisplayName, agentSecondaryDisplayName } from '@northcx/types';
 import dayjs from 'dayjs';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { memo, type MouseEvent, useCallback, useRef, useState } from 'react';

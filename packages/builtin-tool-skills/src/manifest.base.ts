@@ -1,4 +1,4 @@
-import type { LobeChatPluginApi } from '@lobechat/types';
+import type { LobeChatPluginApi } from '@northcx/types';
 
 import { SKILL_CHANGE_TYPES, SkillsApiName } from './types';
 

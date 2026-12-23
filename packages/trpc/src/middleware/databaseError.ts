@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { findToolCallIdTooLongError } from '@lobechat/utils/toolCallIdIssue';
+import { findToolCallIdTooLongError } from '@northcx/utils/toolCallIdIssue';
 import { TRPCError } from '@trpc/server';
 
 import { trpc } from '../lambda/init';

@@ -1,8 +1,5 @@
 'use client';
 
-import { getHeterogeneousTypeLabel } from '@lobechat/heterogeneous-agents';
-import type { ListHeterogeneousAgentModelsParams } from '@lobechat/types';
-import { HETEROGENEOUS_AGENT_DEFAULT_SELECTION } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -29,6 +26,9 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { getHeterogeneousTypeLabel } from '@northcx/heterogeneous-agents';
+import type { ListHeterogeneousAgentModelsParams } from '@northcx/types';
+import { HETEROGENEOUS_AGENT_DEFAULT_SELECTION } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   CheckIcon,

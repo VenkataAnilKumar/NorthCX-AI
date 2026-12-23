@@ -1,4 +1,4 @@
-import type { RuntimeProcessorResult } from '@lobechat/agent-signal';
+import type { RuntimeProcessorResult } from '@northcx/agent-signal';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

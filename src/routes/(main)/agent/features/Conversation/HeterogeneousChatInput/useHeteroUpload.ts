@@ -1,11 +1,11 @@
 'use client';
 
+import { toast } from '@lobehub/ui';
 import {
   getHeterogeneousTypeLabel,
   heteroAgentSupportsImageInput,
-} from '@lobechat/heterogeneous-agents';
-import { validateVideoFileSize } from '@lobechat/utils/client';
-import { toast } from '@lobehub/ui';
+} from '@northcx/heterogeneous-agents';
+import { validateVideoFileSize } from '@northcx/utils/client';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

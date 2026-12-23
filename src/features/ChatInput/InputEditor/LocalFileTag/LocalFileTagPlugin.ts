@@ -1,11 +1,11 @@
 import { $wrapNodeInElement } from '@lexical/utils';
-import type { LocalFileStats } from '@lobechat/electron-client-ipc';
-import { escapeXmlAttr } from '@lobechat/prompts';
 import {
   type getKernelFromEditor,
   ILitexmlService,
   IMarkdownShortCutService,
 } from '@lobehub/editor';
+import type { LocalFileStats } from '@northcx/electron-client-ipc';
+import { escapeXmlAttr } from '@northcx/prompts';
 import {
   $createParagraphNode,
   $createTextNode,

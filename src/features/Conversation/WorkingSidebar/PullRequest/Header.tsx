@@ -1,4 +1,3 @@
-import type { DeviceGitPullRequestAction, DeviceGitPullRequestDetail } from '@lobechat/types';
 import {
   ActionIcon,
   copyToClipboard,
@@ -7,6 +6,7 @@ import {
   Icon,
   toast,
 } from '@lobehub/ui';
+import type { DeviceGitPullRequestAction, DeviceGitPullRequestDetail } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowRightIcon,

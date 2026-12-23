@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 
 /**
  * The online devices an external agent can be bound to. A personal agent may use any of the

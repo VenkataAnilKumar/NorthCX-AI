@@ -1,6 +1,6 @@
-import type { ArtboardBoardView } from '@lobechat/types';
 import { Tag } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ArtboardBoardView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

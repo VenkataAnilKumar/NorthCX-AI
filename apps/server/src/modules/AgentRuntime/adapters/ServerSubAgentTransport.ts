@@ -1,9 +1,9 @@
-import type { SubAgentTransport } from '@lobechat/agent-runtime';
+import type { SubAgentTransport } from '@northcx/agent-runtime';
 import type {
   ExecSubAgentParams,
   ExecSubAgentResult,
   ExecVirtualSubAgentParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { RuntimeExecutorContext } from '../context';
 

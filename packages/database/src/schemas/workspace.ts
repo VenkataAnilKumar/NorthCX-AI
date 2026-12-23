@@ -1,4 +1,4 @@
-import type { WorkspaceMemberConfig, WorkspaceUserPreference } from '@lobechat/types';
+import type { WorkspaceMemberConfig, WorkspaceUserPreference } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,

@@ -1,6 +1,6 @@
-import { isSSRFBlockedError, ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
-import { inferImageMimeTypeFromBytes } from '@lobechat/utils/imageMimeType';
-import { readBlobWithLimit } from '@lobechat/utils/imageToBase64';
+import { isSSRFBlockedError, ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
+import { inferImageMimeTypeFromBytes } from '@northcx/utils/imageMimeType';
+import { readBlobWithLimit } from '@northcx/utils/imageToBase64';
 import { TRPCError } from '@trpc/server';
 
 export const MAX_REMOTE_IMAGE_BYTES = 20 * 1024 * 1024;

@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { createSource } from '@lobechat/agent-signal';
-import type { SourceAgentSelfReflectionRequested } from '@lobechat/agent-signal/source';
-import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
+import { createSource } from '@northcx/agent-signal';
+import type { SourceAgentSelfReflectionRequested } from '@northcx/agent-signal/source';
+import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createDefaultAgentSignalPolicies } from '../../../../policies';

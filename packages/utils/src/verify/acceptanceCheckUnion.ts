@@ -1,11 +1,11 @@
-import { isCheckWaivedByDispute, normalizeVerifySurface } from '@lobechat/const/verify';
+import { isCheckWaivedByDispute, normalizeVerifySurface } from '@northcx/const/verify';
 import type {
   AcceptanceCheckGroup,
   VerifyAgentPlanConfig,
   VerifyCheckItem,
   VerifyCheckTally,
   VerifySurface,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * The fields of a result row the union reads. The server passes its Drizzle

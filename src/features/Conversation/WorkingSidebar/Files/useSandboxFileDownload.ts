@@ -1,6 +1,6 @@
-import type { ProjectFileIndexEntry } from '@lobechat/electron-client-ipc';
-import { downloadFile } from '@lobechat/utils/client';
 import { toast } from '@lobehub/ui';
+import type { ProjectFileIndexEntry } from '@northcx/electron-client-ipc';
+import { downloadFile } from '@northcx/utils/client';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

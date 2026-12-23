@@ -1,5 +1,5 @@
-import type { UploadFileItem } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+import type { UploadFileItem } from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 
 /** Persist Home's external upload tray using the task editor's attachment format. */
 export const appendTaskAttachments = (

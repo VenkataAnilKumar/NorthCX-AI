@@ -1,5 +1,5 @@
-import type { HeterogeneousProviderConfig, HeteroSelection } from '@lobechat/types';
-import { applyHeteroSelection } from '@lobechat/types';
+import type { HeterogeneousProviderConfig, HeteroSelection } from '@northcx/types';
+import { applyHeteroSelection } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { useAgentStore } from '@/store/agent';

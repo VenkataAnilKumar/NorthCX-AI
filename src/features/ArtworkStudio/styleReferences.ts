@@ -1,5 +1,5 @@
-import { imageUrl } from '@lobechat/const';
-import { AGENT_ARTWORK_STYLES, type AgentArtworkStyle } from '@lobechat/prompts';
+import { imageUrl } from '@northcx/const';
+import { AGENT_ARTWORK_STYLES, type AgentArtworkStyle } from '@northcx/prompts';
 
 /** Styles a person can pick. `lobe` is left out: it draws LobeHub's own mascot. */
 export const ARTWORK_STYLE_OPTIONS: AgentArtworkStyle[] = AGENT_ARTWORK_STYLES.filter(

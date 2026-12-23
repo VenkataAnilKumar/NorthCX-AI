@@ -1,4 +1,4 @@
-import type { HeterogeneousAgentScanMap } from '@lobechat/heterogeneous-agents';
+import type { HeterogeneousAgentScanMap } from '@northcx/heterogeneous-agents';
 
 import type { getBoundDevicePresence } from './boundDevicePresence';
 

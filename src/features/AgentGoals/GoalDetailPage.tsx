@@ -1,7 +1,7 @@
 'use client';
 
-import { getGoalOriginalInput } from '@lobechat/utils/goalOriginalInput';
 import { Button, createStaticStyles, Flexbox, Tag, Text, toast } from '@lobehub/ui';
+import { getGoalOriginalInput } from '@northcx/utils/goalOriginalInput';
 import { ArchiveIcon, ArchiveRestoreIcon, PauseIcon, PlayIcon } from 'lucide-react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

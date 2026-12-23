@@ -1,4 +1,4 @@
-import type { TaskStatus } from '@lobechat/types';
+import type { TaskStatus } from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';

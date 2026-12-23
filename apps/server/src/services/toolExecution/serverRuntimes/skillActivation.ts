@@ -1,13 +1,13 @@
-import { builtinSkills } from '@lobechat/builtin-skills';
-import { agentScopedBuiltinSkills } from '@lobechat/builtin-skills/agentScoped';
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import { builtinSkills } from '@northcx/builtin-skills';
+import { agentScopedBuiltinSkills } from '@northcx/builtin-skills/agentScoped';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   type DeviceFileAccess,
   type ProjectSkillRuntimeItem,
   SkillsExecutionRuntime,
-} from '@lobechat/builtin-tool-skills/executionRuntime';
-import { resolveShareAllowedSkillIds } from '@lobechat/const';
-import type { BuiltinSkill } from '@lobechat/types';
+} from '@northcx/builtin-tool-skills/executionRuntime';
+import { resolveShareAllowedSkillIds } from '@northcx/const';
+import type { BuiltinSkill } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentSkillModel } from '@/database/models/agentSkill';

@@ -1,7 +1,5 @@
 'use client';
 
-import { getLobehubSkillProviderById, hasCallableMcpEndpoint } from '@lobechat/const';
-import { agentDisplayName, type ConnectorVisibility } from '@lobechat/types';
 import {
   Avatar,
   Button,
@@ -13,6 +11,8 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { getLobehubSkillProviderById, hasCallableMcpEndpoint } from '@northcx/const';
+import { agentDisplayName, type ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { KeyRound, SquareArrowOutUpRight, Trash2, Unplug, Wrench } from 'lucide-react';

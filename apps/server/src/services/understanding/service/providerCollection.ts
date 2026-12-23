@@ -2,18 +2,18 @@ import {
   ConnectorDataError,
   getConnectorErrorMessage,
   isConnectorErrorRetryable,
-} from '@lobechat/connector-data';
+} from '@northcx/connector-data';
 import {
   getUnderstandingSourceFingerprint,
   StaleUnderstandingRevisionError,
   StaleUnderstandingSessionError,
   UnderstandingResourceNotFoundError,
-} from '@lobechat/database';
+} from '@northcx/database';
 import {
   observeOnboardingUnderstandingOperation,
   observeOnboardingUnderstandingProviderCollection,
-} from '@lobechat/observability-otel/modules/onboarding-understanding';
-import type { CollectionDiagnostics } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/onboarding-understanding';
+import type { CollectionDiagnostics } from '@northcx/types';
 
 import { MAX_SOURCE_BRIEF_LENGTH } from '../sourceStore';
 import { UnderstandingProviderContextUnavailableError } from './errors';

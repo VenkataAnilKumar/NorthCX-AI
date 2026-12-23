@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   writeStreamEvent: vi.fn(),
 }));
 
-vi.mock('@lobechat/utils/server', () => ({
+vi.mock('@northcx/utils/server', () => ({
   createSSEHeaders: () => ({ 'Content-Type': 'text/event-stream' }),
   createSSEWriter: () => ({
     writeConnection: mocks.writeConnection,

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { HETERO_CALLER_SCOPES } from '@lobechat/const/apiKeyScope';
+import { HETERO_CALLER_SCOPES } from '@northcx/const/apiKeyScope';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createCallerFactory } from '@/libs/trpc/lambda';

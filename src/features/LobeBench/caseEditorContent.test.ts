@@ -1,4 +1,4 @@
-import type { EvalCaseEnvironment, ImportedMessage } from '@lobechat/types';
+import type { EvalCaseEnvironment, ImportedMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildCaseContent } from './caseEditorContent';

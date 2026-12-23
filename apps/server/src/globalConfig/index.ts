@@ -1,5 +1,5 @@
-import { ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { parseToolNameMaxLength } from '@lobechat/const/plugin';
+import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { parseToolNameMaxLength } from '@northcx/const/plugin';
 import { ModelProvider } from 'model-bank';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';

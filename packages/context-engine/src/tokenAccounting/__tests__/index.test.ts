@@ -1,5 +1,5 @@
-import { FILE_INLINE_MAX_CHARS, filesPrompts } from '@lobechat/prompts';
-import type { ChatFileItem, UIChatMessage } from '@lobechat/types';
+import { FILE_INLINE_MAX_CHARS, filesPrompts } from '@northcx/prompts';
+import type { ChatFileItem, UIChatMessage } from '@northcx/types';
 import { estimateTokenCount } from 'tokenx';
 import { describe, expect, it } from 'vitest';
 

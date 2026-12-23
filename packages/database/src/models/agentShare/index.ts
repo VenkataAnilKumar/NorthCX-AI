@@ -4,14 +4,14 @@ import {
   AGENT_SHARE_DEFAULT_MONTHLY_SPEND_LIMIT,
   AGENT_SHARE_SLUG_PATTERN,
   RESERVED_AGENT_SHARE_SLUGS,
-} from '@lobechat/const';
+} from '@northcx/const';
 import type {
   AgentShareAuthorizationNotice,
   AgentShareAuthorizationObserver,
   AgentShareGrantItem,
   AgentShareGrantSource,
   AgentShareVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, desc, eq, exists, inArray, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
 

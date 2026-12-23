@@ -1,16 +1,12 @@
 /**
  * Agent Runtime Hooks — external lifecycle hook system
  *
- * Hook event types are defined in @lobechat/agent-runtime (shared).
+ * Hook event types are defined in @northcx/agent-runtime (shared).
  * Hook registration, webhook delivery, and serialization types are server-specific.
  */
 
-import type { AgentHookEvent, AgentHookType, AnyHookEvent } from '@lobechat/agent-runtime';
-import type {
-  AgentHookMatcher,
-  AgentHookWebhookConfig,
-  SerializedAgentHook,
-} from '@lobechat/types';
+import type { AgentHookEvent, AgentHookType, AnyHookEvent } from '@northcx/agent-runtime';
+import type { AgentHookMatcher, AgentHookWebhookConfig, SerializedAgentHook } from '@northcx/types';
 
 export type {
   AfterCallAgentHookEvent,
@@ -29,7 +25,7 @@ export type {
   StopByHumanInterventionHookEvent,
   ToolCallErrorHookEvent,
   ToolCallHookEvent,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 
 // ── Server-side Hook Types ───────────────────────────────
 

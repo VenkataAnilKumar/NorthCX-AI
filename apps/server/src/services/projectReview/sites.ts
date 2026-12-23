@@ -1,4 +1,4 @@
-import { siteOriginMatches } from '@lobechat/utils/siteOrigin';
+import { siteOriginMatches } from '@northcx/utils/siteOrigin';
 
 import { ProjectSiteModel } from '@/database/models/projectReview';
 import type { LobeChatDatabase } from '@/database/type';

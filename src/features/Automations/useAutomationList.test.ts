@@ -1,4 +1,4 @@
-import type { InboundWebhookItem } from '@lobechat/types';
+import type { InboundWebhookItem } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

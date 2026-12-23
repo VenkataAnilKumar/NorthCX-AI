@@ -8,7 +8,7 @@ import type {
   BrowserSidebarResult,
   BrowserSidebarSessionParams,
   BrowserSidebarState,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

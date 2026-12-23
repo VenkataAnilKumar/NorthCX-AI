@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/agent-gateway-client",
+  "name": "@northcx/agent-gateway-client",
   "version": "1.0.0",
   "private": true,
   "description": "Browser-compatible WebSocket client for the LobeHub Agent Gateway",

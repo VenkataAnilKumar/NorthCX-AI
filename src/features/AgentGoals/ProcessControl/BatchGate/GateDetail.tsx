@@ -1,5 +1,5 @@
-import { GOAL_BATCH_RELEASE_OPTION } from '@lobechat/const/goal';
 import { createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import { GOAL_BATCH_RELEASE_OPTION } from '@northcx/const/goal';
 import dayjs from 'dayjs';
 import { CircleCheck, CircleDashed, CircleX, GraduationCap } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

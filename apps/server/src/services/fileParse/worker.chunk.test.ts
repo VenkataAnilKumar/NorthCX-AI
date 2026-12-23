@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { isFileParseBudgetError } from '@lobechat/file-loaders';
-import { buildTestZip } from '@lobechat/file-loaders/src/loaders/excel/testUtils';
+import { isFileParseBudgetError } from '@northcx/file-loaders';
+import { buildTestZip } from '@northcx/file-loaders/src/loaders/excel/testUtils';
 import { Workbook } from 'exceljs';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

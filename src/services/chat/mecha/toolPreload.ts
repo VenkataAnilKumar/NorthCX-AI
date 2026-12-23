@@ -1,4 +1,4 @@
-import type { RuntimeSelectedTool } from '@lobechat/types';
+import type { RuntimeSelectedTool } from '@northcx/types';
 
 import { getToolStoreState } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';

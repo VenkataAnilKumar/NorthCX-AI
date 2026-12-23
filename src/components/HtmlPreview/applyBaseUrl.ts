@@ -1,4 +1,4 @@
-import { findAttribute, findOpeningTag } from '@lobechat/html-artifact';
+import { findAttribute, findOpeningTag } from '@northcx/html-artifact';
 
 const escapeHtmlAttribute = (value: string): string =>
   value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');

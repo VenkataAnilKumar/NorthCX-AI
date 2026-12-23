@@ -1,5 +1,5 @@
-import { createMediaFileRef } from '@lobechat/const/mediaRef';
-import type { ChatAudioItem, ChatFileItem, ChatImageItem, ChatVideoItem } from '@lobechat/types';
+import { createMediaFileRef } from '@northcx/const/mediaRef';
+import type { ChatAudioItem, ChatFileItem, ChatImageItem, ChatVideoItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { FILE_INLINE_MAX_CHARS, FILE_PREVIEW_CHARS } from './file';

@@ -1,4 +1,4 @@
-import type { ConversationMode, LobeAgentChatConfig } from '@lobechat/types';
+import type { ConversationMode, LobeAgentChatConfig } from '@northcx/types';
 
 import type { TopicModel } from '@/database/models/topic';
 import type { LobeChatDatabase } from '@/database/type';

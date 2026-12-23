@@ -1,4 +1,4 @@
-import { type MatchContext } from '@lobechat/eval-rubric';
+import { type MatchContext } from '@northcx/eval-rubric';
 
 const JUDGE_SCHEMA_NAME = 'eval_judge_score';
 

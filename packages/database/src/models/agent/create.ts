@@ -1,6 +1,6 @@
-import { getAgentPersistConfig } from '@lobechat/builtin-agents';
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { isPlatformAgentSlug } from '@lobechat/types';
+import { getAgentPersistConfig } from '@northcx/builtin-agents';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { isPlatformAgentSlug } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 import pMap from 'p-map';
 

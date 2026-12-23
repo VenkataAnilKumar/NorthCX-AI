@@ -3,7 +3,7 @@ import { readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
-import { getGitWorkingTreeFiles } from '@lobechat/local-file-shell/git';
+import { getGitWorkingTreeFiles } from '@northcx/local-file-shell/git';
 import fg from 'fast-glob';
 
 import { projectFileSearchManager } from './projectFileSearchManager';

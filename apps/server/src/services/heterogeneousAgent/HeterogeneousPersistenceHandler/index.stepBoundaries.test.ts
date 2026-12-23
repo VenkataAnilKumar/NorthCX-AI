@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ThreadStatus } from '@lobechat/types';
+import { ThreadStatus } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { __resetOperationStatesForTesting } from '.';

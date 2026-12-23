@@ -1,4 +1,4 @@
-import { ARTBOARD_DEFAULT_PAGE_NAME, type ArtboardPhase } from '@lobechat/types';
+import { ARTBOARD_DEFAULT_PAGE_NAME, type ArtboardPhase } from '@northcx/types';
 import { and, desc, eq, exists, inArray, isNull, or, sql } from 'drizzle-orm';
 
 import { artboardBoards, artboardComments, artboardPages, artboards } from '../../schemas/artboard';

@@ -1,4 +1,4 @@
-import type { LobeAgentConfig } from '@lobechat/types';
+import type { LobeAgentConfig } from '@northcx/types';
 
 export type PersonalAgentDefaults = Partial<Pick<LobeAgentConfig, 'model' | 'provider'>>;
 

@@ -1,4 +1,4 @@
-import { taskTitleSlug } from '@lobechat/utils/taskSlug';
+import { taskTitleSlug } from '@northcx/utils/taskSlug';
 import { useCallback } from 'react';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';

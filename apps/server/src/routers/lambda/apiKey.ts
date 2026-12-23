@@ -2,7 +2,7 @@ import {
   explicitScopesBeyondIssuer,
   isValidApiKeyScope,
   normalizeApiKeyScopes,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

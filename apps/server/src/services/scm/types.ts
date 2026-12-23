@@ -6,7 +6,7 @@ import type {
   ScmInstallationRepository,
   ScmInstallationSnapshot,
   ScmProvider,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** A provider user as it appears on an event. */
 export interface ScmActor {

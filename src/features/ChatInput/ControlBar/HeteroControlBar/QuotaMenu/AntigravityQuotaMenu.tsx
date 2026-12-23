@@ -1,11 +1,11 @@
 'use client';
 
+import { Flexbox, Text } from '@lobehub/ui';
 import type {
   AntigravityQuotaBucket,
   AntigravityQuotaParams,
   AntigravityQuotaSnapshot,
-} from '@lobechat/heterogeneous-agents/quota';
-import { Flexbox, Text } from '@lobehub/ui';
+} from '@northcx/heterogeneous-agents/quota';
 import type { TFunction } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

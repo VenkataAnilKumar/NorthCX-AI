@@ -2,7 +2,7 @@ import {
   DOCUMENT_CHAR_LIMIT_EXCEEDED,
   type DocumentCharLimitErrorData,
   type DocumentWriteSource,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { checkDocumentCharLimit } from '@/business/server/document/writeLimit';

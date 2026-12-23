@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinPlaceholderProps } from '@lobechat/types';
 import { ScrollShadow } from '@lobehub/ui';
+import type { BuiltinPlaceholderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import { useIsMobile } from '@/hooks/useIsMobile';

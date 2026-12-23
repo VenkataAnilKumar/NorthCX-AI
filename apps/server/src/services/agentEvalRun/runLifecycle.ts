@@ -1,4 +1,4 @@
-import type { EvalRunConfig, EvalRunMetrics, EvalRunTopicResult } from '@lobechat/types';
+import type { EvalRunConfig, EvalRunMetrics, EvalRunTopicResult } from '@northcx/types';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { AgentRuntimeService } from '@/server/services/agentRuntime/AgentRuntimeService';

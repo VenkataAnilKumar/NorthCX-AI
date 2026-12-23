@@ -1,4 +1,4 @@
-import type { EnvironmentVisibility } from '@lobechat/types';
+import type { EnvironmentVisibility } from '@northcx/types';
 
 import { type ReplicaSyncResult } from '@/libs/replica';
 import {

@@ -1,6 +1,5 @@
 'use client';
 
-import type { BuiltinInterventionProps } from '@lobechat/types';
 import {
   ReactCodeblockPlugin,
   ReactCodePlugin,
@@ -21,6 +20,7 @@ import {
   InputNumber,
   Text,
 } from '@lobehub/ui';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

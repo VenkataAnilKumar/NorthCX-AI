@@ -7,7 +7,7 @@ const env = vi.hoisted(() => ({
   currentDeviceId: 'dev-here' as string | undefined,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<any>()),
   isDesktop: true,
 }));

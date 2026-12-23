@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import { FileParseBudgetError } from '@lobechat/file-loaders';
+import { FileParseBudgetError } from '@northcx/file-loaders';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { knowledgeEnv } from '@/envs/knowledge';

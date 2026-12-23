@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import type { ToolRunResult } from '@lobechat/agent-runtime';
+import type { ToolRunResult } from '@northcx/agent-runtime';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HookDispatcher, hookDispatcher } from '../HookDispatcher';

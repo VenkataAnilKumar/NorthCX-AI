@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cx, Icon, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CornerDownRight } from 'lucide-react';
 import { memo } from 'react';

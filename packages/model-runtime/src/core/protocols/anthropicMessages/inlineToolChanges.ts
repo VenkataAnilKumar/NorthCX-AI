@@ -1,6 +1,6 @@
 import type Anthropic from '@anthropic-ai/sdk';
-import type { ToolActivationContext } from '@lobechat/types';
-import { stableJsonDigest } from '@lobechat/utils';
+import type { ToolActivationContext } from '@northcx/types';
+import { stableJsonDigest } from '@northcx/utils';
 import debug from 'debug';
 
 import { supportsClaudeInlineToolChanges } from '../../../providers/anthropic/modelId';

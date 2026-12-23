@@ -1,7 +1,7 @@
 'use client';
 
-import type { TaskIntentAnalysis } from '@lobechat/types';
 import { Button, createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { TaskIntentAnalysis } from '@northcx/types';
 import { ArrowLeft, Sparkles, Target } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

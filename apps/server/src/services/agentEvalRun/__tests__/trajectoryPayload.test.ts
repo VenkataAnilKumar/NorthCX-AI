@@ -1,4 +1,4 @@
-import type { EvalCaseEnvironment } from '@lobechat/types';
+import type { EvalCaseEnvironment } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

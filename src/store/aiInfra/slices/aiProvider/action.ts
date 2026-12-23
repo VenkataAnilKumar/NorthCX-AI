@@ -1,6 +1,6 @@
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime/getModelPropertyWithFallback';
-import { resolveImageSinglePrice } from '@lobechat/model-runtime/resolveImageSinglePrice';
-import { resolveVideoSinglePrice } from '@lobechat/model-runtime/resolveVideoSinglePrice';
+import { getModelPropertyWithFallback } from '@northcx/model-runtime/getModelPropertyWithFallback';
+import { resolveImageSinglePrice } from '@northcx/model-runtime/resolveImageSinglePrice';
+import { resolveVideoSinglePrice } from '@northcx/model-runtime/resolveVideoSinglePrice';
 import { uniqBy } from 'es-toolkit/compat';
 import type {
   AiFullModelCard,

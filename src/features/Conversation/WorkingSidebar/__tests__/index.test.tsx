@@ -1,4 +1,4 @@
-import type { DeviceGitPullRequestDetail } from '@lobechat/types';
+import type { DeviceGitPullRequestDetail } from '@northcx/types';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 

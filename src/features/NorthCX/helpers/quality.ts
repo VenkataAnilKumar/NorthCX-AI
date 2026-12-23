@@ -1,4 +1,4 @@
-import type { NorthCXRule } from '@lobechat/types';
+import type { NorthCXRule } from '@northcx/types';
 
 import { humanize } from './format';
 

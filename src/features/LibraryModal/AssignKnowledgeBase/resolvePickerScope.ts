@@ -22,7 +22,7 @@ export interface PickerScope {
  * showing a hint that asks the user to "publish to workspace" when no workspace
  * exists, and narrowing the fetch to rows that merely happen to carry the
  * default value. Pair it with `workspaceId`, the same predicate
- * `isPublicWorkspaceAgent` uses in `@lobechat/types`.
+ * `isPublicWorkspaceAgent` uses in `@northcx/types`.
  */
 export const resolvePickerScope = ({
   agentVisibility,

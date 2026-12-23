@@ -1,4 +1,4 @@
-import type { ILobeAgentRuntimeErrorType, ToolIntervention } from '@lobechat/types';
+import type { ILobeAgentRuntimeErrorType, ToolIntervention } from '@northcx/types';
 
 /**
  * A card still `pending` under a turn the platform abandoned (watchdog, dead

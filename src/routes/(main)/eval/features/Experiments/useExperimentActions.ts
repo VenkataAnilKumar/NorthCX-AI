@@ -1,6 +1,6 @@
 'use client';
 
-import type { AgentEvalDatasetListItem, AgentEvalExperimentDetail } from '@lobechat/types';
+import type { AgentEvalDatasetListItem, AgentEvalExperimentDetail } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { createRunCreateModal } from '@/routes/(main)/eval/bench/[benchmarkId]/features/RunCreateModal';

@@ -1,8 +1,8 @@
 import {
   type HeterogeneousAgentSessionError,
   HeterogeneousAgentSessionErrorCode,
-} from '@lobechat/electron-client-ipc';
-import type { UIChatMessage } from '@lobechat/types';
+} from '@northcx/electron-client-ipc';
+import type { UIChatMessage } from '@northcx/types';
 
 /**
  * Heterogeneous CLI-agent session errors that render the

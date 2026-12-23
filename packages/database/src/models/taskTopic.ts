@@ -2,14 +2,14 @@ import {
   DEVICE_OFFLINE_RUN_STATUS,
   QUOTA_LIMITED_RUN_STATUS,
   TRANSIENT_FAILED_RUN_STATUS,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   BriefDecision,
   TaskCalendarRun,
   TaskRecentRun,
   TaskTopicHandoff,
-} from '@lobechat/types';
-import { TASK_RUN_SKIPPED_STATUS } from '@lobechat/types';
+} from '@northcx/types';
+import { TASK_RUN_SKIPPED_STATUS } from '@northcx/types';
 import { and, asc, count, desc, eq, gte, inArray, lt, lte, ne, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 

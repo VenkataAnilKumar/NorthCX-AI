@@ -1,4 +1,4 @@
-import type { RubricType } from '@lobechat/types';
+import type { RubricType } from '@northcx/types';
 
 import { LOBE_BENCH_KIND } from '@/features/LobeBench/lobeBench';
 import { type LobeBenchCase, ownEnvironmentOf } from '@/features/LobeBench/useLobeBench';

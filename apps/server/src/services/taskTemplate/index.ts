@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { TaskTemplate, TaskTemplateConnector } from '@lobechat/const';
+import type { TaskTemplate, TaskTemplateConnector } from '@northcx/const';
 import {
   getComposioAppByIdentifier,
   getLobehubConnectorProviderById,
@@ -9,8 +9,8 @@ import {
   TASK_TEMPLATE_ICONS,
   TASK_TEMPLATE_RECOMMEND_COUNT,
   TASK_TEMPLATE_RECOMMEND_MAX_COUNT,
-} from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
 import { z } from 'zod';
 
 import { UserModel } from '@/database/models/user';

@@ -1,4 +1,4 @@
-import { diagnoseTopic, type TopicDiagnosis } from '@lobechat/conversation-flow';
+import { diagnoseTopic, type TopicDiagnosis } from '@northcx/conversation-flow';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 

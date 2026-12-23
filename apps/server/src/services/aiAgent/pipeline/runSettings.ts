@@ -2,8 +2,8 @@ import {
   onDemandBuiltinToolIds,
   resolveUninstalledBuiltinTools,
   type UninstalledBuiltinToolsScope,
-} from '@lobechat/builtin-tools';
-import { legacyBuiltinSkillIds } from '@lobechat/mecha/builtinSkillGate';
+} from '@northcx/builtin-tools';
+import { legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
 import debug from 'debug';
 
 import type { AgentConfigWithId } from '@/server/services/agent';

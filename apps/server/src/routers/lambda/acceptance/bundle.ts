@@ -1,4 +1,4 @@
-import type { AcceptanceAttachment } from '@lobechat/types';
+import type { AcceptanceAttachment } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 import pMap from 'p-map';

@@ -1,8 +1,8 @@
-import { resolveConnectorLinkParam } from '@lobechat/mecha';
-import type { SendMessageParams } from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
-import { isRecord } from '@lobechat/utils/object';
 import type { AppBridge } from '@modelcontextprotocol/ext-apps/app-bridge';
+import { resolveConnectorLinkParam } from '@northcx/mecha';
+import type { SendMessageParams } from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
+import { isRecord } from '@northcx/utils/object';
 import type { TFunction } from 'i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

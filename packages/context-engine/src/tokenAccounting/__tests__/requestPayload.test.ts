@@ -1,6 +1,6 @@
 // cspell:ignore tokenx
-import { filesPrompts } from '@lobechat/prompts';
-import type { ChatFileItem } from '@lobechat/types';
+import { filesPrompts } from '@northcx/prompts';
+import type { ChatFileItem } from '@northcx/types';
 import { estimateTokenCount } from 'tokenx';
 import { describe, expect, it, vi } from 'vitest';
 

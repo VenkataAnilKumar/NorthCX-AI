@@ -1,4 +1,4 @@
-import { DEVICE_TERMINAL_METADATA_KEY, type DeviceListItem } from '@lobechat/types';
+import { DEVICE_TERMINAL_METADATA_KEY, type DeviceListItem } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
@@ -15,7 +15,7 @@ const { deviceStore, env } = vi.hoisted(() => ({
   env: { currentDeviceId: undefined as string | undefined, isDesktop: false },
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get isDesktop() {
     return env.isDesktop;

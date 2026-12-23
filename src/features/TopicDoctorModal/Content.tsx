@@ -1,6 +1,5 @@
 'use client';
 
-import type { TopicIssue } from '@lobechat/conversation-flow';
 import {
   Button,
   createStaticStyles,
@@ -12,6 +11,7 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import type { TopicIssue } from '@northcx/conversation-flow';
 import { CircleAlert, CircleCheck, EyeOff, Stethoscope } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

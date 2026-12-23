@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-calculator",
+  "name": "@northcx/builtin-tool-calculator",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -11,13 +11,13 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/prompts": "workspace:*",
+    "@northcx/prompts": "workspace:*",
     "@thi.ng/base-n": "^2.7.71",
     "mathjs": "^15.2.0",
     "nerdamer-prime": "^1.4.0"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

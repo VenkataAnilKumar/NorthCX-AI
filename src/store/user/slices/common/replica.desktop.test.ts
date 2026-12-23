@@ -4,7 +4,7 @@
  * On desktop the user bootstrap persists (credential sections of `settings`
  * stripped), so the next launch opens the app from it while the request runs.
  */
-import type { UserInitializationState } from '@lobechat/types';
+import type { UserInitializationState } from '@northcx/types';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement } from 'react';
@@ -19,7 +19,7 @@ import { type GlobalServerConfig } from '@/types/serverConfig';
 import { initialCommonState } from './initialState';
 import { createUserStateResource, USER_STATE_KEY } from './projection';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   isDesktop: true,
 }));

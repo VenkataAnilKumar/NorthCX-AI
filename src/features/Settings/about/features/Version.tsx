@@ -1,11 +1,7 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import {
-  getElectronIpc,
-  type UpdaterState,
-  useWatchBroadcast,
-} from '@lobechat/electron-client-ipc';
 import { Block, Button, Flexbox, Tag, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { getElectronIpc, type UpdaterState, useWatchBroadcast } from '@northcx/electron-client-ipc';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import { API_KEY_SCOPES, normalizeApiKeyScopes } from '@lobechat/const';
+import { API_KEY_SCOPES, normalizeApiKeyScopes } from '@northcx/const';
 import { z } from 'zod';
 
 import { dateTimeSchema } from './common.type';

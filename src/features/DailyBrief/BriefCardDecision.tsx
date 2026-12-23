@@ -1,13 +1,9 @@
-import { isDesktop } from '@lobechat/const';
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
-import type {
-  BriefDecisionMetadata,
-  BriefDecisionRef,
-  BriefDecisionRefType,
-} from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isDesktop } from '@northcx/const';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
+import type { BriefDecisionMetadata, BriefDecisionRef, BriefDecisionRefType } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { LucideIcon } from 'lucide-react';
 import {

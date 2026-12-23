@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { memo } from 'react';
 
 import OllamaSetupGuide from '@/components/OllamaSetupGuide';

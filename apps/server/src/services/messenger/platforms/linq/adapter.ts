@@ -3,8 +3,8 @@ import type {
   LinqInboundMessage,
   LinqMessagePart,
   LinqWebhookEvent,
-} from '@lobechat/agent-address-linq';
-import { markdownToPlainText } from '@lobechat/agent-address-linq';
+} from '@northcx/agent-address-linq';
+import { markdownToPlainText } from '@northcx/agent-address-linq';
 import type {
   Adapter,
   AdapterPostableMessage,

@@ -1,4 +1,4 @@
-import type { AgentInterventionSanitizedRequest } from '@lobechat/types';
+import type { AgentInterventionSanitizedRequest } from '@northcx/types';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import { type AgentInterventionItem, agentInterventions, agentOperations } from '../../schemas';

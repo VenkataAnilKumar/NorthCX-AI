@@ -5,7 +5,7 @@ import { localFileService } from '@/services/electron/localFileService';
 
 import { skillsExecutor } from '../lobe-skills.desktop';
 
-vi.mock('@lobechat/builtin-skills', () => ({ builtinSkills: [] }));
+vi.mock('@northcx/builtin-skills', () => ({ builtinSkills: [] }));
 vi.mock('@/helpers/skillFilters', () => ({ filterBuiltinSkills: () => [] }));
 vi.mock('@/services/skill', () => ({ agentSkillService: {} }));
 vi.mock('@/services/electron/desktopSkillRuntime', () => ({

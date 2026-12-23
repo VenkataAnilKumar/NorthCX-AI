@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType } from '@lobechat/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/model-runtime';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

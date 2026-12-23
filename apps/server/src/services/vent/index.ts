@@ -1,18 +1,14 @@
 import { createHash } from 'node:crypto';
 
-import type {
-  VentLedger,
-  VentParams,
-  VentRejectionReason,
-} from '@lobechat/builtin-tool-lobe-agent';
+import type { VentLedger, VentParams, VentRejectionReason } from '@northcx/builtin-tool-lobe-agent';
 import {
   createMemoryVentLedger,
   getVentFingerprint,
   getVentScope,
   validateVentParams,
-} from '@lobechat/builtin-tool-lobe-agent';
+} from '@northcx/builtin-tool-lobe-agent';
 
-export { formatVentResultContent } from '@lobechat/builtin-tool-lobe-agent';
+export { formatVentResultContent } from '@northcx/builtin-tool-lobe-agent';
 
 /** Input used by the vent service to record one report. */
 export interface VentRecordInput {

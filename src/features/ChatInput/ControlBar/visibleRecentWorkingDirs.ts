@@ -1,5 +1,5 @@
-import type { WorkingDirEntry } from '@lobechat/types';
-import { isCentralWorktreePath } from '@lobechat/types';
+import type { WorkingDirEntry } from '@northcx/types';
+import { isCentralWorktreePath } from '@northcx/types';
 
 /**
  * The recent directories the picker lists. Worktrees under the central root

@@ -1,7 +1,7 @@
-import { getActiveUserMessageIds, parse } from '@lobechat/conversation-flow';
-import type { ChatToolPayload, CompressedToolSelection, UIChatMessage } from '@lobechat/types';
-import { MessageGroupType } from '@lobechat/types';
-import { isNonEmptyString } from '@lobechat/utils/object';
+import { getActiveUserMessageIds, parse } from '@northcx/conversation-flow';
+import type { ChatToolPayload, CompressedToolSelection, UIChatMessage } from '@northcx/types';
+import { MessageGroupType } from '@northcx/types';
+import { isNonEmptyString } from '@northcx/utils/object';
 import type { SQL } from 'drizzle-orm';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 
@@ -24,7 +24,7 @@ export const MAX_COMPRESSED_GROUP_MEMBERS = 300;
 /**
  * Tool calls whose `pluginState` later runs read back from history to restore
  * activated skills and tools (see `extractActivatedSkillsFromMessages` /
- * `extractActivatedToolIdsFromMessages` in `@lobechat/agent-runtime`): the
+ * `extractActivatedToolIdsFromMessages` in `@northcx/agent-runtime`): the
  * activation APIs of these identifiers only — their command / script /
  * resource calls carry no restored state and can be large. Literal copies —
  * the tool packages are not database dependencies. The skills tool is listed

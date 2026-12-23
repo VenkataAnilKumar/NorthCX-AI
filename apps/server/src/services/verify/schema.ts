@@ -6,7 +6,7 @@ import {
   VERIFY_ON_FAIL_ACTIONS,
   VERIFY_VERDICTS,
   VERIFY_VERIFIER_TYPES,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import { z } from 'zod';
 
 // ============================================

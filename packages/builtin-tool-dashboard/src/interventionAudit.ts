@@ -2,7 +2,7 @@ import type {
   DynamicInterventionResolver,
   WidgetDryRunGrant,
   WidgetManifest,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Registry key of the `dryRunWidget` approval audit (see `dynamicInterventionAudits`). */
 export const DASHBOARD_DRY_RUN_AUDIT = 'dashboardDryRunAudit';

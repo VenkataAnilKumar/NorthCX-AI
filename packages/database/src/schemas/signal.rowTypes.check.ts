@@ -1,4 +1,4 @@
-import type { SignalItem, SignalItemInsert } from '@lobechat/types';
+import type { SignalItem, SignalItemInsert } from '@northcx/types';
 
 import type { signals } from './signal';
 

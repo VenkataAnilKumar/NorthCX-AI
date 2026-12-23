@@ -1,5 +1,5 @@
-import { type IThreadType, type UIChatMessage } from '@lobechat/types';
-import { ThreadType } from '@lobechat/types';
+import { type IThreadType, type UIChatMessage } from '@northcx/types';
+import { ThreadType } from '@northcx/types';
 
 /**
  * Generate parent messages for thread display

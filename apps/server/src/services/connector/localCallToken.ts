@@ -1,5 +1,5 @@
-import { needsConnectorReauthorization } from '@lobechat/types';
-import { connectorMcpEndpoint, isDeviceOnlyMcpEndpoint } from '@lobechat/utils/mcpEndpoint';
+import { needsConnectorReauthorization } from '@northcx/types';
+import { connectorMcpEndpoint, isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
 import { TRPCError } from '@trpc/server';
 
 import type { ConnectorModel, DecryptedConnector } from '@/database/models/connector';

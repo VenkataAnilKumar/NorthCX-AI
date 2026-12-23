@@ -1,5 +1,5 @@
-import type { ReadFileState } from '@lobechat/tool-runtime';
-import type { RenderDisplayControl } from '@lobechat/types';
+import type { ReadFileState } from '@northcx/tool-runtime';
+import type { RenderDisplayControl } from '@northcx/types';
 
 import { LocalSystemApiName } from '../types';
 

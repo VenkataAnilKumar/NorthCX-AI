@@ -1,5 +1,5 @@
-import type { Cost, Usage } from '@lobechat/agent-runtime';
-import type { WorkVersionCumulativeUsage } from '@lobechat/types';
+import type { Cost, Usage } from '@northcx/agent-runtime';
+import type { WorkVersionCumulativeUsage } from '@northcx/types';
 
 const finiteNumberOrNull = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null;

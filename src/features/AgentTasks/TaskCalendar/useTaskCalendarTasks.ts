@@ -1,4 +1,4 @@
-import { normalizeTaskListFilter, type TaskListFilter } from '@lobechat/types';
+import { normalizeTaskListFilter, type TaskListFilter } from '@northcx/types';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { taskService } from '@/services/task';

@@ -1,4 +1,4 @@
-import type { AskUserDraft } from '@lobechat/shared-tool-ui/ask-user';
+import type { AskUserDraft } from '@northcx/shared-tool-ui/ask-user';
 
 const KEY_PREFIX = 'lobechat:clarification:draft:v1:';
 

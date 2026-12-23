@@ -1,4 +1,4 @@
-import type { ChatToolPayloadWithResult, ModelReasoning, UIChatMessage } from '@lobechat/types';
+import type { ChatToolPayloadWithResult, ModelReasoning, UIChatMessage } from '@northcx/types';
 
 export interface StoredToolPayload {
   content: string;

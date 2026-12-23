@@ -1,8 +1,8 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { Checkbox, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useHover } from 'ahooks';
 import { X } from 'lucide-react';

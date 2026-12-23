@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { projectToolViewModels } from '@lobechat/tool-view-model';
-import { MessageGroupType } from '@lobechat/types';
+import { projectToolViewModels } from '@northcx/tool-view-model';
+import { MessageGroupType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

@@ -1,6 +1,6 @@
-import type { LinqWebhookDedupeStore } from '@lobechat/agent-address-linq';
-import { createInMemoryLinqWebhookDedupeStore } from '@lobechat/agent-address-linq';
-import type { EmailMessageDetail, EmailWebhookEvent } from '@lobechat/agent-address-mail';
+import type { LinqWebhookDedupeStore } from '@northcx/agent-address-linq';
+import { createInMemoryLinqWebhookDedupeStore } from '@northcx/agent-address-linq';
+import type { EmailMessageDetail, EmailWebhookEvent } from '@northcx/agent-address-mail';
 import {
   checkInboundEmail,
   LobeMailApiClient,
@@ -10,7 +10,7 @@ import {
   parseRawHeaders,
   stripQuotedReply,
   verifyAgentMailSignature,
-} from '@lobechat/agent-address-mail';
+} from '@northcx/agent-address-mail';
 import type {
   AgentAccountInboundEvent,
   AgentAccountInboundMessage,
@@ -20,7 +20,7 @@ import type {
   AgentAccountProvisionInput,
   AgentAccountProvisionResult,
   AgentAccountRef,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AgentAccountError } from '../errors';
 
@@ -88,7 +88,7 @@ const messageIdOf = (detail: { id?: string } | null | undefined): string => deta
  *
  * Thin by design — every byte of protocol work (REST, signature over the raw
  * body, quoted-history stripping, loop protection) already lives in
- * `@lobechat/agent-address-mail`. This layer only translates the provider
+ * `@northcx/agent-address-mail`. This layer only translates the provider
  * contract into those calls and declares what a mail account can do.
  */
 export const createAgentMailProvider = (

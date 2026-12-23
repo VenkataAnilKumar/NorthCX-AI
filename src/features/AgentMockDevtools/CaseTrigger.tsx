@@ -1,4 +1,3 @@
-import type { MockCase } from '@lobechat/agent-mock';
 import {
   createStaticStyles,
   cssVar,
@@ -8,6 +7,7 @@ import {
   Text,
   usePopoverContext,
 } from '@lobehub/ui';
+import type { MockCase } from '@northcx/agent-mock';
 import { ChevronDown } from 'lucide-react';
 import { memo, type ReactNode, useMemo, useState } from 'react';
 

@@ -1,5 +1,5 @@
-import type { GoalReportState } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { GoalReportState } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { GoalGraphView } from '../goalGraphViewModel';

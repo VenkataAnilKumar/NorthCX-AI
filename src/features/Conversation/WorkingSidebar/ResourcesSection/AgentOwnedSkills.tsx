@@ -1,4 +1,4 @@
-import { EMPTY_ARRAY } from '@lobechat/const';
+import { EMPTY_ARRAY } from '@northcx/const';
 import type React from 'react';
 import { useCallback, useMemo } from 'react';
 

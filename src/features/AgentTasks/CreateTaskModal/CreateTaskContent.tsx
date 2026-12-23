@@ -1,7 +1,5 @@
 'use client';
 
-import type { TaskExecutionConfig, TaskLabelRef } from '@lobechat/types';
-import { toTaskExecutionConfigPatch } from '@lobechat/types';
 import { useEditor } from '@lobehub/editor/react';
 import {
   ActionIcon,
@@ -14,6 +12,8 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { TaskExecutionConfig, TaskLabelRef } from '@northcx/types';
+import { toTaskExecutionConfigPatch } from '@northcx/types';
 import { Minimize2, Paperclip, TagIcon, X } from 'lucide-react';
 import { type KeyboardEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

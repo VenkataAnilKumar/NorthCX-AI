@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata, ThreadMetadata, TopicVisibility } from '@lobechat/types';
+import type { ChatTopicMetadata, ThreadMetadata, TopicVisibility } from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import {
   bigint,

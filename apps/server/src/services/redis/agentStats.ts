@@ -1,4 +1,4 @@
-import type { AgentProfileStats } from '@lobechat/types';
+import type { AgentProfileStats } from '@northcx/types';
 
 import { RedisKeys } from '@/server/modules/Redis';
 

@@ -3,8 +3,8 @@ import type {
   LobeAgentAgencyConfig,
   TaskExecutionConfig,
   WorkingDirConfig,
-} from '@lobechat/types';
-import { readTaskExecutionConfig } from '@lobechat/types';
+} from '@northcx/types';
+import { readTaskExecutionConfig } from '@northcx/types';
 
 /**
  * What a task's own execution selection contributes to ONE run.

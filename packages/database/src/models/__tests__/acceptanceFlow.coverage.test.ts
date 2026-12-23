@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { AcceptanceFlowDefinition, VerifyCheckDefinition } from '@lobechat/types';
+import type { AcceptanceFlowDefinition, VerifyCheckDefinition } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

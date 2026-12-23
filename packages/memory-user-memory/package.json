@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/memory-user-memory",
+  "name": "@northcx/memory-user-memory",
   "version": "1.0.0",
   "private": true,
   "sideEffects": false,
@@ -16,10 +16,10 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/context-engine": "workspace:*",
-    "@lobechat/model-runtime": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/types": "workspace:*",
+    "@northcx/context-engine": "workspace:*",
+    "@northcx/model-runtime": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/types": "workspace:*",
     "dayjs": "^1.11.21",
     "dotenv": "^17.4.2",
     "ora": "^9.4.1",

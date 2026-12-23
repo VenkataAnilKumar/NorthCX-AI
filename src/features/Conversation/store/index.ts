@@ -1,6 +1,6 @@
 'use client';
 
-import { type StoreApiWithSelector } from '@lobechat/types';
+import { type StoreApiWithSelector } from '@northcx/types';
 import {
   createContext as createReactContext,
   createElement,

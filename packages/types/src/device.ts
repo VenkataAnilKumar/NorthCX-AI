@@ -907,7 +907,7 @@ export interface DeviceTrashProjectFilesResult {
 /**
  * A single project skill (`.agents/skills` / `.claude/skills`) discovered on a
  * remote device, returned by the `listProjectSkills` device RPC. Mirrors the
- * desktop `ProjectSkillItem` (`@lobechat/electron-client-ipc`).
+ * desktop `ProjectSkillItem` (`@northcx/electron-client-ipc`).
  */
 export interface DeviceProjectSkillItem {
   description?: string;
@@ -990,7 +990,7 @@ export interface DeviceListeningPortsResult {
 
 // ─── Remote app update ───
 
-/** Mirrors `@lobechat/device-control`'s `AppUpdateStage`. */
+/** Mirrors `@northcx/device-control`'s `AppUpdateStage`. */
 export type DeviceAppUpdateStage =
   'checking' | 'downloaded' | 'downloading' | 'error' | 'idle' | 'latest' | 'unsupported';
 
@@ -1025,7 +1025,7 @@ export type DeviceAppRestartResult =
 
 // ─── Interactive terminal (PTY) ───
 //
-// Server-side mirror of `@lobechat/device-control`'s terminal types. An
+// Server-side mirror of `@northcx/device-control`'s terminal types. An
 // interactive shell over a request/response RPC is a session plus a cursor:
 // the device holds the PTY's output, the caller drains it. Runnable bytes are
 // base64 in both directions — PTY output is not valid UTF-8 at every chunk

@@ -45,7 +45,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [],
 }));
 

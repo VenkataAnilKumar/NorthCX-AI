@@ -1,4 +1,4 @@
-import type { PushApp } from '@lobechat/types';
+import type { PushApp } from '@northcx/types';
 
 /**
  * Push notification channel contract.

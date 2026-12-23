@@ -6,7 +6,7 @@ import type {
   AgentRunClaudeOAuthSecret,
   AgentRunCredential,
   AgentRunOpenAIRelaySecret,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { seedClaudeProfile, seedCodexProfile } from './profile';
 import { AGENT_CREDENTIAL_RUN_DIR_ENV } from './runLease';

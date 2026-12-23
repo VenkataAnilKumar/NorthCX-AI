@@ -1,4 +1,4 @@
-import { API_KEY_FULL_ACCESS_SCOPE } from '@lobechat/const';
+import { API_KEY_FULL_ACCESS_SCOPE } from '@northcx/const';
 import { Hono } from 'hono';
 
 import { example } from '../common/examples';

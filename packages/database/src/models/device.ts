@@ -1,5 +1,5 @@
-import type { DeviceFixedAgentBindingItem, WorkingDirEntry } from '@lobechat/types';
-import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+import type { DeviceFixedAgentBindingItem, WorkingDirEntry } from '@northcx/types';
+import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import { and, desc, eq, inArray, isNotNull, isNull, lt, ne, or, sql } from 'drizzle-orm';
 

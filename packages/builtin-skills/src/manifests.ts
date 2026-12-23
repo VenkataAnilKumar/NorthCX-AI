@@ -1,4 +1,4 @@
-import type { BuiltinSkillManifest } from '@lobechat/types';
+import type { BuiltinSkillManifest } from '@northcx/types';
 
 import { AgentBrowserManifest } from './agent-browser/manifest';
 import { ArtifactsManifest } from './artifacts/manifest';

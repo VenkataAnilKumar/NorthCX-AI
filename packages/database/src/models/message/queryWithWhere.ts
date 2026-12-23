@@ -5,12 +5,12 @@ import type {
   ModelUsage,
   UIChatMessage,
   WorkSummaryItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   getDurationMs,
   logTimingSink as logTiming,
   runTimedSinkStage as runTimedStage,
-} from '@lobechat/utils';
+} from '@northcx/utils';
 import type { SQL } from 'drizzle-orm';
 import { and, count, desc, eq, isNull, lt, or } from 'drizzle-orm';
 

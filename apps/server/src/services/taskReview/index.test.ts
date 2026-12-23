@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ModelRuntime } from '@lobechat/model-runtime';
+import type { ModelRuntime } from '@northcx/model-runtime';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/type';

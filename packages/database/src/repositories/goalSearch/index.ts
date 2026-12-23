@@ -1,4 +1,4 @@
-import type { GoalStatus } from '@lobechat/const/goal';
+import type { GoalStatus } from '@northcx/const/goal';
 import { and, asc, desc, inArray, lte, or, sql } from 'drizzle-orm';
 
 import { goals } from '../../schemas/goal';

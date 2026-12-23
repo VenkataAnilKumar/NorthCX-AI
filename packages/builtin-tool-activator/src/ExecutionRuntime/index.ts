@@ -1,4 +1,4 @@
-import type { BuiltinServerRuntimeOutput } from '@lobechat/types';
+import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 import { Md5 } from 'ts-md5';
 
 import type {
@@ -365,10 +365,8 @@ export class ActivatorExecutionRuntime {
         parts.push('Usage instructions for the activated items are in the system prompt.');
       }
 
-      if (activatedSkillResults.length > 0) {
-        for (const skillResult of activatedSkillResults) {
-          parts.push(skillResult.content);
-        }
+      for (const skillResult of activatedSkillResults) {
+        parts.push(skillResult.content);
       }
 
       if (alreadyActiveList.length > 0) {

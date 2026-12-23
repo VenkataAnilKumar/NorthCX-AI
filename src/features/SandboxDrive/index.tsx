@@ -1,7 +1,7 @@
 'use client';
 
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
 import { Button, Center, Flexbox, Icon, Spin, Tabs, Text } from '@lobehub/ui';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import { ChartPieIcon, LockIcon, UsersIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

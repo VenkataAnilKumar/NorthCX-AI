@@ -1,5 +1,5 @@
-import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@lobechat/const';
-import { type ConversationContext } from '@lobechat/types';
+import { CLIENT_VERSION_HEADER, CURRENT_VERSION } from '@northcx/const';
+import { type ConversationContext } from '@northcx/types';
 import superjson, { type SuperJSONResult } from 'superjson';
 
 import {

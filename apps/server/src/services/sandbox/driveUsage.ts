@@ -2,8 +2,8 @@ import {
   deriveSandboxStorageKey,
   type SandboxDrive,
   type SandboxStorageClaim,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import type { LobeChatDatabase } from '@northcx/database';
 import { and, eq, isNull } from 'drizzle-orm';
 import pMap from 'p-map';
 

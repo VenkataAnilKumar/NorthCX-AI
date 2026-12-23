@@ -4,7 +4,7 @@ import type {
   UserMemoryContextWithoutVectors,
   UserMemoryIdentityWithoutVectors,
   UserMemoryPreferenceWithoutVectors,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { AnyColumn } from 'drizzle-orm';
 
 export interface Bm25MatchFieldGroup {

@@ -1,8 +1,8 @@
 'use client';
 
-import { isManagedCloudDevice, isWakeableManagedDevice } from '@lobechat/types';
 import { Flexbox, Icon, Popover, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isManagedCloudDevice, isWakeableManagedDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   ChevronDownIcon,

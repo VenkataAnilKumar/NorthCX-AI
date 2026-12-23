@@ -3,10 +3,10 @@ import { platform } from 'node:os';
 import { PassThrough, pipeline as pipeStreams } from 'node:stream';
 import { finished } from 'node:stream/promises';
 
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import type { CodexCollaborationMode, HeteroPermissionMode } from '@lobechat/types';
-import { isHeteroPermissionMode } from '@lobechat/types';
-import { spawnManaged } from '@lobechat/utils/managedProcess';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import type { CodexCollaborationMode, HeteroPermissionMode } from '@northcx/types';
+import { isHeteroPermissionMode } from '@northcx/types';
+import { spawnManaged } from '@northcx/utils/managedProcess';
 
 import { ClaudeCodeAdapter } from '../adapters/claudeCode/adapter';
 import {

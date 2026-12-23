@@ -1,7 +1,7 @@
-import { getLlmCallCount } from '@lobechat/agent-runtime';
-import { parse } from '@lobechat/conversation-flow';
-import type { TaskCurrentActivity, TaskStatusResult } from '@lobechat/types';
-import { ThreadStatus } from '@lobechat/types';
+import { getLlmCallCount } from '@northcx/agent-runtime';
+import { parse } from '@northcx/conversation-flow';
+import type { TaskCurrentActivity, TaskStatusResult } from '@northcx/types';
+import { ThreadStatus } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

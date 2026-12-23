@@ -1,4 +1,4 @@
-import type { DocumentCommentThreadPage } from '@lobechat/types';
+import type { DocumentCommentThreadPage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { partitionThreadPage } from '@/store/documentComment';

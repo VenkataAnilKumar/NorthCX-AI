@@ -1,4 +1,4 @@
-import type { GoalAdvanceTrigger } from '@lobechat/agent-tracing';
+import type { GoalAdvanceTrigger } from '@northcx/agent-tracing';
 import debug from 'debug';
 import type { Context } from 'hono';
 

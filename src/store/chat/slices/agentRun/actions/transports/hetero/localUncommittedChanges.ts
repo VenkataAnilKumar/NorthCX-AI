@@ -1,4 +1,4 @@
-import type { WorkingDirConfig } from '@lobechat/types';
+import type { WorkingDirConfig } from '@northcx/types';
 
 import {
   readUncommittedChanges,

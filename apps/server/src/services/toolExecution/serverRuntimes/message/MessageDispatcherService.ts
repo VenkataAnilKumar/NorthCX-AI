@@ -37,7 +37,7 @@ import type {
   SendMessageState,
   UnpinMessageParams,
   UnpinMessageState,
-} from '@lobechat/builtin-tool-message/executionRuntime';
+} from '@northcx/builtin-tool-message/executionRuntime';
 
 /** Drop the routing keys so platform services only ever see their own params. */
 const stripRoute = <T extends MessageSendRoute>(params: T): Omit<T, keyof MessageSendRoute> => {

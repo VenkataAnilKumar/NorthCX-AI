@@ -1,4 +1,4 @@
-import { MAX_RESOURCE_COLLABORATORS_PER_ADD } from '@lobechat/const';
+import { MAX_RESOURCE_COLLABORATORS_PER_ADD } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { z } from 'zod';

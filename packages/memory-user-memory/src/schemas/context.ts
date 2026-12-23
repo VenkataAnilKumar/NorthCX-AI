@@ -2,7 +2,7 @@ import {
   ContextStatusEnum,
   UserMemoryContextObjectType,
   UserMemoryContextSubjectType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { z } from 'zod';
 
 import { dropNullFields, MemoryTypeSchema, nullablePatchSchema } from './common';

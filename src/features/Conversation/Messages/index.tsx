@@ -1,11 +1,11 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import {
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- the antd textarea inside a message has no slot
   createStaticStyles,
   Flexbox,
 } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { type MouseEvent, type ReactNode } from 'react';

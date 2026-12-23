@@ -1,6 +1,5 @@
 'use client';
 
-import type { EvalRunChatConfig, LobeAgentChatConfig } from '@lobechat/types';
 import {
   Button,
   createModal,
@@ -11,6 +10,7 @@ import {
   Text,
   useModalContext,
 } from '@lobehub/ui';
+import type { EvalRunChatConfig, LobeAgentChatConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { t as translate } from 'i18next';
 import { memo, useMemo, useState } from 'react';

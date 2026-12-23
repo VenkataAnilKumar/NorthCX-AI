@@ -1,6 +1,6 @@
 import { createCipheriv, randomBytes } from 'node:crypto';
 
-import { getWeComConnection } from '@lobechat/chat-adapter-wecom';
+import { getWeComConnection } from '@northcx/chat-adapter-wecom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /** Stand-in for the WeCom long-connection server, installed as the `ws` WebSocket. */

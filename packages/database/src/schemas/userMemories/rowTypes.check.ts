@@ -1,5 +1,5 @@
 /**
- * Compile-time check that the row and insert types declared in `@lobechat/types`
+ * Compile-time check that the row and insert types declared in `@northcx/types`
  * (`packages/types/src/userMemory/rows.ts`) are identical to these tables. The rest of the code
  * base imports those declared types; this file is the only place that infers from the schema.
  * A mismatch fails `type-check`.
@@ -33,7 +33,7 @@ import type {
   UserPersonaDocumentHistory,
   UserPersonaDocumentHistoryInsert,
   UserPersonaDocumentInsert,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   userMemories,

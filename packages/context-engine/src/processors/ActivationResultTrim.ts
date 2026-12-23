@@ -18,8 +18,8 @@ const log = debug('context-engine:processor:ActivationResultTrimProcessor');
 
 /**
  * Wire-format tool identifiers of the activation tools. Literal copies of
- * `LobeActivatorIdentifier` (@lobechat/builtin-tool-activator) and
- * `SkillsIdentifier` / `LegacySkillsIdentifier` (@lobechat/builtin-tool-skills)
+ * `LobeActivatorIdentifier` (@northcx/builtin-tool-activator) and
+ * `SkillsIdentifier` / `LegacySkillsIdentifier` (@northcx/builtin-tool-skills)
  * — persisted in DB message rows, and not importable here without adding
  * tool-package deps to context-engine (same rationale as agent-runtime's
  * messageSelectors). Rows written before the skills tool's rename carry

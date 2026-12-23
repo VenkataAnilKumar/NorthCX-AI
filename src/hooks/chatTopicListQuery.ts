@@ -1,4 +1,4 @@
-import type { TopicQuerySortBy } from '@lobechat/types';
+import type { TopicQuerySortBy } from '@northcx/types';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import {

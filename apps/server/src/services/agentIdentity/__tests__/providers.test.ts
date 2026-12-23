@@ -1,4 +1,4 @@
-import { computeAgentMailSignature } from '@lobechat/agent-address-mail';
+import { computeAgentMailSignature } from '@northcx/agent-address-mail';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { claimWebhookEvent, releaseWebhookEvent } = vi.hoisted(() => ({

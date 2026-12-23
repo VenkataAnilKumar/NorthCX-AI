@@ -1,6 +1,5 @@
 'use client';
 
-import { layoutRepositorySources, repositoryFolderName } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import {
   ActionIcon,
@@ -13,6 +12,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import { layoutRepositorySources, repositoryFolderName } from '@northcx/types';
 import {
   ChevronDownIcon,
   ChevronRightIcon,

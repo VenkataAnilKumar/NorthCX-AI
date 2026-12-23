@@ -1,4 +1,4 @@
-import { HETERO_RESTART_CONTINUE_PROMPT } from '@lobechat/const';
+import { HETERO_RESTART_CONTINUE_PROMPT } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { recoverInterruptedHeteroRuns } from './recoverInterruptedRuns';

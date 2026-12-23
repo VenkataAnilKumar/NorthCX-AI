@@ -1,6 +1,6 @@
 'use client';
 
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 
 // Import the manager directly, not the `@/features/Electron/TabHost` barrel,

@@ -4,7 +4,7 @@ import type {
   AcceptanceReviewMarkResult,
   AcceptanceReviewMarkVerdict,
   AcceptanceReviewPhase,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { acceptances, tasks, verifyEvidence } from '@/database/schemas';

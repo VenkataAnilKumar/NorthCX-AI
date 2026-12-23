@@ -1,5 +1,5 @@
-import { omitToolWorkRegistration } from '@lobechat/agent-runtime';
-import { projectToolViewModels } from '@lobechat/tool-view-model';
+import { omitToolWorkRegistration } from '@northcx/agent-runtime';
+import { projectToolViewModels } from '@northcx/tool-view-model';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

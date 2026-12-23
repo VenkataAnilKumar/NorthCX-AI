@@ -1,4 +1,4 @@
-import type { SpendOrigin } from '@lobechat/types';
+import type { SpendOrigin } from '@northcx/types';
 
 import type { NewGeneration, NewGenerationBatch } from '@/database/schemas';
 import type { CreateMusicServicePayload } from '@/server/routers/lambda/music';

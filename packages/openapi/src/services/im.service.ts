@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata, ExecGroupAgentResult } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { ChatTopicMetadata, ExecGroupAgentResult } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, asc, desc, eq, inArray, isNull, lte, type SQL, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';

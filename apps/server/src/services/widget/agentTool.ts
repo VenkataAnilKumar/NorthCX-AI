@@ -2,9 +2,9 @@ import type {
   WidgetRunRecord,
   WidgetVersionContent,
   WidgetVersionRecord,
-} from '@lobechat/builtin-tool-dashboard';
-import type { DashboardToolService } from '@lobechat/builtin-tool-dashboard/executionRuntime';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/builtin-tool-dashboard';
+import type { DashboardToolService } from '@northcx/builtin-tool-dashboard/executionRuntime';
+import type { LobeChatDatabase } from '@northcx/database';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 

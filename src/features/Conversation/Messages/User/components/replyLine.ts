@@ -1,4 +1,4 @@
-import type { ContextSelection, MessageContextSelection } from '@lobechat/types';
+import type { ContextSelection, MessageContextSelection } from '@northcx/types';
 
 import { cleanSpeakerTag } from '@/store/chat/utils/cleanSpeakerTag';
 import { splitReferencedMessage } from '@/store/chat/utils/parseReferencedMessage';

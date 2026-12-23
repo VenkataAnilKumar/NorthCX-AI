@@ -1,4 +1,4 @@
-import { evaluate } from '@lobechat/eval-rubric';
+import { evaluate } from '@northcx/eval-rubric';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createEvalRunDeps } from '../deps';

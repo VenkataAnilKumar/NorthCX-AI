@@ -1,4 +1,4 @@
-import { type RedisConfig } from '@lobechat/types';
+import { type RedisConfig } from '@northcx/types';
 import { createEnv } from '@t3-oss/env-core';
 import { z } from 'zod';
 

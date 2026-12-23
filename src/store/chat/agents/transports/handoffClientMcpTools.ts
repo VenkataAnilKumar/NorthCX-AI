@@ -1,7 +1,7 @@
-import type { AgentInstruction, AgentRuntimeHost } from '@lobechat/agent-runtime';
-import { isDesktop } from '@lobechat/const';
-import type { ChatToolPayload } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+import type { AgentInstruction, AgentRuntimeHost } from '@northcx/agent-runtime';
+import { isDesktop } from '@northcx/const';
+import type { ChatToolPayload } from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { createWorkspaceLambdaClient } from '@/libs/trpc/client';

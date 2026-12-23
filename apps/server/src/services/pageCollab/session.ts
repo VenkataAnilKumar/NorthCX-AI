@@ -1,5 +1,5 @@
-import type { DocumentWriteSource } from '@lobechat/types';
 import type { HeadlessEditor } from '@lobehub/editor/headless';
+import type { DocumentWriteSource } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import type { DocumentHistorySaveSource } from '@/server/services/document/types';

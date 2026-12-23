@@ -2,9 +2,9 @@ import {
   DASHBOARD_DESCRIPTION_MAX_LENGTH,
   DASHBOARD_TITLE_MAX_LENGTH,
   DashboardApiName,
-} from '@lobechat/builtin-tool-dashboard';
-import { DashboardExecutionRuntime } from '@lobechat/builtin-tool-dashboard/executionRuntime';
-import { DASHBOARD_VISIBILITIES } from '@lobechat/types';
+} from '@northcx/builtin-tool-dashboard';
+import { DashboardExecutionRuntime } from '@northcx/builtin-tool-dashboard/executionRuntime';
+import { DASHBOARD_VISIBILITIES } from '@northcx/types';
 import { z } from 'zod';
 
 import {

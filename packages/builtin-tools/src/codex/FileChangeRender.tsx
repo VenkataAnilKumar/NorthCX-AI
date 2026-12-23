@@ -1,15 +1,15 @@
 'use client';
 
+import { Flexbox, PatchDiff, Text } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   FilePathDisplay,
   getFileLanguage,
   getFileName,
   KindDot,
   LineStats,
-} from '@lobechat/shared-tool-ui/components';
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { Flexbox, PatchDiff, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/shared-tool-ui/components';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

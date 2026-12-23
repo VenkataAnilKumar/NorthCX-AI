@@ -1,5 +1,5 @@
-import { botWakeFlushCounter } from '@lobechat/observability-otel/modules/bot-wake';
-import { BOT_STAND_DOWN_MINUTES } from '@lobechat/types';
+import { botWakeFlushCounter } from '@northcx/observability-otel/modules/bot-wake';
+import { BOT_STAND_DOWN_MINUTES } from '@northcx/types';
 import debug from 'debug';
 
 import { appEnv } from '@/envs/app';

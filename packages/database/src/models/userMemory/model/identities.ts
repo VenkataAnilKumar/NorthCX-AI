@@ -2,8 +2,8 @@ import type {
   UserMemoryIdentityInsert,
   UserMemoryIdentityWithoutVectors,
   UserMemoryInsert,
-} from '@lobechat/types';
-import { IdentityTypeEnum, RelationshipEnum } from '@lobechat/types';
+} from '@northcx/types';
+import { IdentityTypeEnum, RelationshipEnum } from '@northcx/types';
 import { and, desc, eq } from 'drizzle-orm';
 
 import { merge } from '@/utils/merge';

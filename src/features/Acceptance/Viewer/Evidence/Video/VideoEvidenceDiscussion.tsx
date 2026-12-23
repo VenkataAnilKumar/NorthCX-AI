@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceReviewAnnotation, VerifyEvidenceChapter } from '@lobechat/types';
 import { Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceReviewAnnotation, VerifyEvidenceChapter } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckCircle2, ChevronRight, MessageSquare } from 'lucide-react';
 import type { ReactNode } from 'react';

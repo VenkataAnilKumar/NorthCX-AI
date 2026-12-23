@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { resolveSubAgentModel } from './llm';
 
-// A build that swaps `@lobechat/business-const` (the cloud one) serves a different
+// A build that swaps `@northcx/business-const` (the cloud one) serves a different
 // provider whose catalog does not carry the self-hosted default model id.
-vi.mock('@lobechat/business-const', () => ({
+vi.mock('@northcx/business-const', () => ({
   DEFAULT_MINI_MODEL: 'swapped-mini-model',
   DEFAULT_MODEL: 'swapped-default-model',
   DEFAULT_PROVIDER: 'swapped-provider',

@@ -1,5 +1,5 @@
-import type { DeviceScope } from '@lobechat/types';
 import { cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { DeviceScope } from '@northcx/types';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 

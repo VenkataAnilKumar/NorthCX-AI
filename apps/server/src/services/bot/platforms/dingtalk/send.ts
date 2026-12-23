@@ -1,9 +1,9 @@
-import type { DingTalkApiClient, DingTalkOutboundMessage } from '@lobechat/chat-adapter-dingtalk';
+import type { DingTalkApiClient, DingTalkOutboundMessage } from '@northcx/chat-adapter-dingtalk';
 import {
   DingTalkFormatConverter,
   MAX_MSG_PARAM_TEXT_BYTES,
   truncateUtf8,
-} from '@lobechat/chat-adapter-dingtalk';
+} from '@northcx/chat-adapter-dingtalk';
 import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';

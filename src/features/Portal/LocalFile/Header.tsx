@@ -1,7 +1,7 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { ActionIcon } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { FolderOpen } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

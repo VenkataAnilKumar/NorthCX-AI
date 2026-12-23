@@ -1,9 +1,9 @@
-import type { WorkingDirConfig } from '@lobechat/types';
+import type { WorkingDirConfig } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { resolveSendRunCwd } from './runCwd';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

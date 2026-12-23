@@ -1,4 +1,4 @@
-import type { TrashCountByType, TrashItem } from '@lobechat/types';
+import type { TrashCountByType, TrashItem } from '@northcx/types';
 
 import { forgetThreadRemovals } from '@/business/client/channel/storeHooks';
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

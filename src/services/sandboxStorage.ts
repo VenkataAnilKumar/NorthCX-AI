@@ -1,5 +1,5 @@
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
-import { markDefaultInstances } from '@lobechat/utils/environmentInstance';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
+import { markDefaultInstances } from '@northcx/utils/environmentInstance';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

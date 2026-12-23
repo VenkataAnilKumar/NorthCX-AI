@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
+import type { A2uiOperation, A2uiSurfaceRecord } from '@lobehub/a2ui';
 import type {
   LiveSurface,
   LiveSurfaceRun,
   LiveSurfaceRunError,
   LiveSurfaceSandboxInput,
   LiveSurfaceSandboxSpec,
-} from '@lobechat/types';
-import type { A2uiOperation, A2uiSurfaceRecord } from '@lobehub/a2ui';
+} from '@northcx/types';
 import type Ajv from 'ajv';
 
 export const MAX_LIVE_SURFACE_DATA_BYTES = 64 * 1024;
@@ -37,13 +37,16 @@ export const canonicalizeJson = (value: unknown): string => {
   return `{${entries.join(',')}}`;
 };
 
-const sha256Hex = (input: string): string => createHash('sha256').update(input, 'utf8').digest('hex');
+const sha256Hex = (input: string): string =>
+  createHash('sha256').update(input, 'utf8').digest('hex');
 
 export const computeDataHash = (dataModel: Record<string, unknown>): string =>
   sha256Hex(canonicalizeJson(dataModel));
 
-export const computeScriptHash = (files: Record<string, string>, command: readonly string[]): string =>
-  sha256Hex(canonicalizeJson({ command, files }));
+export const computeScriptHash = (
+  files: Record<string, string>,
+  command: readonly string[],
+): string => sha256Hex(canonicalizeJson({ command, files }));
 
 export const sanitizeRelativeScriptPath = (rawPath: string): string => {
   const trimmed = rawPath.trim();
@@ -132,7 +135,9 @@ export const validateSkeletonOperations = (operations: unknown): A2uiOperation[]
 let ajvPromise: Promise<Ajv> | undefined;
 
 const getAjv = () =>
-  (ajvPromise ??= import('ajv').then(({ default: Ajv }) => new Ajv({ allErrors: true, strict: false })));
+  (ajvPromise ??= import('ajv').then(
+    ({ default: Ajv }) => new Ajv({ allErrors: true, strict: false }),
+  ));
 
 const loadValidateSurface = () =>
   import('@lobehub/a2ui/validate').then((mod) => mod.validateSurface);

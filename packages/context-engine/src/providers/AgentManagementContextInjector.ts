@@ -1,5 +1,5 @@
-import { escapeXml } from '@lobechat/prompts';
-import { agentIdentityLabel, type RuntimeMentionedAgent } from '@lobechat/types';
+import { escapeXml } from '@northcx/prompts';
+import { agentIdentityLabel, type RuntimeMentionedAgent } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseFirstUserContentProvider } from '../base/BaseFirstUserContentProvider';

@@ -1,6 +1,5 @@
 'use client';
 
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import {
   ActionIcon,
   copyToClipboard,
@@ -12,6 +11,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import { Download, Link2, MoreHorizontal } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import type { WorkRegistrationIntent } from '@lobechat/types';
+import type { WorkRegistrationIntent } from '@northcx/types';
 import debug from 'debug';
 import type { Redis } from 'ioredis';
 

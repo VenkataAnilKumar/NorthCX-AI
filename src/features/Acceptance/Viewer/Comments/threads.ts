@@ -3,7 +3,7 @@ import type {
   AcceptanceCommentItem,
   AcceptanceCommentList,
   AcceptanceCommentThread,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Group a flat, oldest-first comment list into threads. A reply whose root is

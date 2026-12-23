@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LobeVertexAI } from '@lobechat/model-runtime/vertexai';
+import { LobeVertexAI } from '@northcx/model-runtime/vertexai';
 import { ModelProvider } from 'model-bank';
 import { afterEach, expect, it, vi } from 'vitest';
 

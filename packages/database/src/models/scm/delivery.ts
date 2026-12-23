@@ -1,8 +1,4 @@
-import type {
-  ScmClaimDeliveryParams,
-  ScmProvider,
-  ScmWebhookDeliveryStatus,
-} from '@lobechat/types';
+import type { ScmClaimDeliveryParams, ScmProvider, ScmWebhookDeliveryStatus } from '@northcx/types';
 import { and, eq, lt, or } from 'drizzle-orm';
 
 import type { ScmWebhookDeliveryItem } from '../../schemas';

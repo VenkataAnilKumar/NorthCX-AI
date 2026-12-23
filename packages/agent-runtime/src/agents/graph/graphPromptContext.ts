@@ -2,7 +2,7 @@ import type {
   AgentGraphNode,
   RuntimeAdditionalContextFragment,
   RuntimeAdditionalContextValue,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 type GraphPromptTrigger =
   | { type: 'after_compression' }

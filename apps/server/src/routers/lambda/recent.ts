@@ -1,5 +1,5 @@
-import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { ChatTopicMetadata, RecentItem } from '@lobechat/types';
+import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@northcx/const';
+import type { ChatTopicMetadata, RecentItem } from '@northcx/types';
 import { z } from 'zod';
 
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';

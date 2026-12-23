@@ -1,4 +1,4 @@
-import type { ListHeterogeneousAgentModelsParams } from '@lobechat/types';
+import type { ListHeterogeneousAgentModelsParams } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { isDesktop } from '@/const/version';

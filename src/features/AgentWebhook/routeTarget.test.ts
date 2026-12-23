@@ -1,4 +1,4 @@
-import type { InboundWebhookRouteItem } from '@lobechat/types';
+import type { InboundWebhookRouteItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

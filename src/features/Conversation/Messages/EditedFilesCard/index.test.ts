@@ -1,4 +1,4 @@
-import { getFilePathDisplayInfo } from '@lobechat/shared-tool-ui/components';
+import { getFilePathDisplayInfo } from '@northcx/shared-tool-ui/components';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

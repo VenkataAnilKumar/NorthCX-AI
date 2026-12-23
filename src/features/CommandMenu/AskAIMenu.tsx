@@ -1,6 +1,6 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { GroupBotSquareIcon } from '@lobehub/ui/icons';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { Command } from 'cmdk';
 import { Bot, Image } from 'lucide-react';
 import { memo } from 'react';

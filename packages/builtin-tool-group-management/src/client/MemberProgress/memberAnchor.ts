@@ -1,4 +1,4 @@
-import { getGroupMemberAnchorIndex, ThreadStatus, type UIChatMessage } from '@lobechat/types';
+import { getGroupMemberAnchorIndex, ThreadStatus, type UIChatMessage } from '@northcx/types';
 
 interface MemberAnchorState {
   status?: string;

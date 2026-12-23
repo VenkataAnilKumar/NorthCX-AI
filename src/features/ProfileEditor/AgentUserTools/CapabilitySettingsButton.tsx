@@ -1,8 +1,8 @@
 'use client';
 
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
 import { ActionIcon, Center, Popover } from '@lobehub/ui';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import * as stylex from '@stylexjs/stylex';
 import { Settings2Icon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

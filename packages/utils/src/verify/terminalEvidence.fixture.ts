@@ -1,4 +1,4 @@
-import type { VerifyTerminalEvidenceMetadata } from '@lobechat/types';
+import type { VerifyTerminalEvidenceMetadata } from '@northcx/types';
 
 export const HASH = 'a'.repeat(64);
 

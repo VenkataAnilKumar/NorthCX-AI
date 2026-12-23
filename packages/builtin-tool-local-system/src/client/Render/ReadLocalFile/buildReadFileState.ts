@@ -1,4 +1,4 @@
-import type { ReadFileState } from '@lobechat/tool-runtime';
+import type { ReadFileState } from '@northcx/tool-runtime';
 import path from 'path-browserify-esm';
 
 export interface ReadFileArgs {

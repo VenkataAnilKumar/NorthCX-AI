@@ -2,7 +2,7 @@ import {
   type ArgumentMatcher,
   type ChatToolPayload,
   type GlobalInterventionAuditConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { type AgentRuntimeContext, type AgentState } from '../../types';

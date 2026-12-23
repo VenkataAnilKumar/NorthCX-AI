@@ -1,11 +1,11 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import type {
   CliConnectorType,
   ConnectorCatalogItem,
   ConnectorCategory,
   OfficialMcpServerType,
-} from '@lobechat/const';
-import { CONNECTOR_CATEGORIES, getConnectorCategory } from '@lobechat/const';
+} from '@northcx/const';
+import { CONNECTOR_CATEGORIES, getConnectorCategory } from '@northcx/const';
 import qs from 'query-string';
 
 import type { MessengerPlatformItem } from '@/store/messenger/projection';

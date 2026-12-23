@@ -6,15 +6,15 @@ import type {
   RuntimeMessageRef,
   RuntimeToolMessage,
   UpdateToolMessageInput,
-} from '@lobechat/agent-runtime';
-import { omitToolWorkRegistration } from '@lobechat/agent-runtime';
-import { parse } from '@lobechat/conversation-flow';
+} from '@northcx/agent-runtime';
+import { omitToolWorkRegistration } from '@northcx/agent-runtime';
+import { parse } from '@northcx/conversation-flow';
 import type {
   ContextReplaySnapshot,
   CreateMessageParams,
   UIChatMessage,
   UpdateMessageParams,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { type MessageModel } from '@/database/models/message';
 import { redisService } from '@/server/services/redis';

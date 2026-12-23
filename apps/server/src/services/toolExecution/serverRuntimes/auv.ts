@@ -1,6 +1,6 @@
-import { AuvApiName, AuvIdentifier } from '@lobechat/builtin-tool-auv';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { DeviceClient } from '@lobechat/types';
+import { AuvApiName, AuvIdentifier } from '@northcx/builtin-tool-auv';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { DeviceClient } from '@northcx/types';
 
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { executeAuthorizedDeviceToolCall } from '@/server/services/deviceGateway/authorizedToolCall';

@@ -280,7 +280,7 @@ export interface SendMessageResult {
 }
 
 /**
- * AskUserQuestion data model now lives in `@lobechat/shared-tool-ui/ask-user`
+ * AskUserQuestion data model now lives in `@northcx/shared-tool-ui/ask-user`
  * and is consumed identically by the builtin `user-interaction` / `lobe-agent`
  * surfaces. Re-exported here so CC's existing import sites keep resolving.
  */
@@ -288,7 +288,7 @@ export type {
   AskUserQuestionArgs,
   AskUserQuestionItem,
   AskUserQuestionOption,
-} from '@lobechat/shared-tool-ui/ask-user';
+} from '@northcx/shared-tool-ui/ask-user';
 
 /**
  * Arguments for CC's built-in `WebSearch` tool. CC issues a web search via

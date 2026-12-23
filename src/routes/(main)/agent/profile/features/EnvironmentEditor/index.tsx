@@ -1,14 +1,14 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
+import { Alert, Flexbox, Text } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import {
   HETEROGENEOUS_TYPE_LABELS,
   isExternalAgentType,
   isHeterogeneousProviderBindingSupported,
   isServerDefaultHeterogeneousAgentType,
-} from '@lobechat/heterogeneous-agents';
-import { type HeterogeneousApiConfig, type HeterogeneousAuthMode } from '@lobechat/types';
-import { Alert, Flexbox, Text } from '@lobehub/ui';
+} from '@northcx/heterogeneous-agents';
+import { type HeterogeneousApiConfig, type HeterogeneousAuthMode } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';

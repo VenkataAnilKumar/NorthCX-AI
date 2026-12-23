@@ -1,4 +1,4 @@
-import { getCachedTextInputUnitRate } from '@lobechat/utils';
+import { getCachedTextInputUnitRate } from '@northcx/utils';
 import type { TFunction } from 'i18next';
 import type { LucideIcon } from 'lucide-react';
 import {

@@ -32,7 +32,7 @@ const mockGlobalConfigDependencies = (
   enableBusinessFeatures: boolean,
   options: MockGlobalConfigOptions = {},
 ) => {
-  vi.doMock('@lobechat/business-const', () => ({
+  vi.doMock('@northcx/business-const', () => ({
     ENABLE_BUSINESS_FEATURES: enableBusinessFeatures,
   }));
 

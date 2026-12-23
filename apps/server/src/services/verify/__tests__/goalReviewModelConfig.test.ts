@@ -36,7 +36,7 @@ vi.mock('@/server/globalConfig', () => ({
 }));
 vi.mock('@/server/modules/ModelRuntime', () => ({ initModelRuntimeFromDB: mocks.init }));
 vi.mock('@/server/services/goal/modelConfig', () => ({ resolveGoalModelConfig: mocks.goal }));
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   DEFAULT_ACCEPTANCE_DISPUTE_PANEL: [
     { model: 'claude', provider: 'anthropic' },

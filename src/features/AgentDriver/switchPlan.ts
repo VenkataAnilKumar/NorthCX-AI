@@ -1,5 +1,5 @@
-import { usesHeterogeneousAgentSystemRole } from '@lobechat/heterogeneous-agents';
-import type { LobeAgentConfig } from '@lobechat/types';
+import { usesHeterogeneousAgentSystemRole } from '@northcx/heterogeneous-agents';
+import type { LobeAgentConfig } from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
 /**

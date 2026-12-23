@@ -1,4 +1,4 @@
-import { createLobeHub, type LobeHubOptions } from '@lobehub/sdk';
+import { createLobeHub, type LobeHubOptions } from '@northcx/sdk';
 
 /** Shared setup: `LOBEHUB_API_KEY` (required), `LOBEHUB_BASE_URL` (optional). */
 export const options = (): LobeHubOptions => {

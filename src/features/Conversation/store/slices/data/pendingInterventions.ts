@@ -6,7 +6,7 @@ import {
   readHeterogeneousInterventionDeadline,
   type ToolIntervention,
   type UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { PendingMcpElicitation } from '@/services/mcpElicitation';
 

@@ -6,7 +6,7 @@
  * commands even when the user had selected Git Bash.
  *
  * Matching is by the human-readable shell names produced by `getShellInfo()`
- * in `@lobechat/local-file-shell` ("Git Bash", "PowerShell 7+ (pwsh)",
+ * in `@northcx/local-file-shell` ("Git Bash", "PowerShell 7+ (pwsh)",
  * "Windows PowerShell 5.1", "cmd.exe", "/bin/sh") — that display name is what
  * both the renderer context and the device system-info report carry. Keep the
  * two in sync when adding a shell.

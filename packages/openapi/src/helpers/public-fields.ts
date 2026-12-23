@@ -1,4 +1,4 @@
-import { parsePluginEntry } from '@lobechat/types';
+import { parsePluginEntry } from '@northcx/types';
 
 import type {
   AgentEvalDatasetItem,

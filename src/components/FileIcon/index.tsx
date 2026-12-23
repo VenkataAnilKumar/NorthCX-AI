@@ -1,5 +1,5 @@
-import { FileKindIcon } from '@lobechat/shared-tool-ui/components';
 import { FileTypeIcon } from '@lobehub/ui';
+import { FileKindIcon } from '@northcx/shared-tool-ui/components';
 import React, { memo } from 'react';
 
 import { mimeTypeMap } from './config';

@@ -1,10 +1,10 @@
-import type { ChannelRunTopic, GroupedTopic, ShareVisitorConversation } from '@lobechat/types';
+import type { ChannelRunTopic, GroupedTopic, ShareVisitorConversation } from '@northcx/types';
 import {
   getTimeGroupId,
   getTopicWorkingDirectoryEffectivePath,
   getTopicWorkingDirectorySourcePath,
   sortTimeGroups,
-} from '@lobechat/utils/client/topic';
+} from '@northcx/utils/client/topic';
 import dayjs from 'dayjs';
 
 import { TopicTrigger } from '@/const/topic';

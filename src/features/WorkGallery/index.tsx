@@ -1,7 +1,7 @@
 'use client';
 
-import type { WorkSummaryItem } from '@lobechat/types';
 import { Button, Center, createStaticStyles, cssVar, cx, Empty, Flexbox } from '@lobehub/ui';
+import type { WorkSummaryItem } from '@northcx/types';
 import { PackageOpenIcon, TriangleAlertIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

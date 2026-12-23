@@ -1,4 +1,4 @@
-import type { DashboardItemLayout } from '@lobechat/types';
+import type { DashboardItemLayout } from '@northcx/types';
 
 import {
   type AddDashboardItemInput,

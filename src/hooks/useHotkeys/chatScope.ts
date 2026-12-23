@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import { HotkeyEnum, HotkeyScopeEnum } from '@lobechat/const/hotkeys';
+import { isDesktop } from '@northcx/const';
+import { HotkeyEnum, HotkeyScopeEnum } from '@northcx/const/hotkeys';
 import { useEffect } from 'react';
 import { useHotkeysContext } from 'react-hotkeys-hook';
 

@@ -4,7 +4,7 @@ import {
   type BriefMetadata,
   type BriefType,
   type TaskStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export interface AgentAvatarInfo {
   avatar: string | null;

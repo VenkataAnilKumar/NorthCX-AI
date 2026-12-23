@@ -1,4 +1,4 @@
-import type { ModelTokensUsage } from '@lobechat/types';
+import type { ModelTokensUsage } from '@northcx/types';
 import type { Pricing } from 'model-bank';
 import aihubmixChatModels from 'model-bank/aihubmix';
 import anthropicChatModels from 'model-bank/anthropic';

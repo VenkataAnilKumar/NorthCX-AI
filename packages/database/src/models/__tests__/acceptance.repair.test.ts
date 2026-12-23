@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { AcceptanceRepairRequest } from '@lobechat/types';
+import type { AcceptanceRepairRequest } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

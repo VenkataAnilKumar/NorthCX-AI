@@ -1,8 +1,8 @@
-import { CloudSandboxIdentifier } from '@lobechat/builtin-tool-cloud-sandbox';
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
-import { LegacySkillsIdentifier, SkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import type { IBuiltinToolExecutor, ToolHookContext } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
+import { LegacySkillsIdentifier, SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import type { IBuiltinToolExecutor, ToolHookContext } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { invalidateDocumentMutation } from '@/services/document/invalidation';
 import { useChatStore } from '@/store/chat';

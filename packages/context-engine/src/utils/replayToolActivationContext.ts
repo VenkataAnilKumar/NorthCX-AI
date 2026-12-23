@@ -1,4 +1,4 @@
-import type { ToolActivationContext, ToolActivationPlan } from '@lobechat/types';
+import type { ToolActivationContext, ToolActivationPlan } from '@northcx/types';
 
 /** Instructions already live in immutable replay events; adapters only project declarations. */
 export const replayToolActivationContext = (

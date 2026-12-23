@@ -24,7 +24,7 @@ vi.mock('@/server/modules/AgentRuntime/llmRelay/oneShot', () => ({
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { aiModels, aiProviders, apiKeys, users, workspaceMembers, workspaces } =
   await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { and, eq } = await import('drizzle-orm');
 const { errorInitFromException, renderApiError } = await import('../common/errors');
 const { userAuthMiddleware } = await import('../middleware/auth');

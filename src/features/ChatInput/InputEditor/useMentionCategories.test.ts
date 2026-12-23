@@ -1,4 +1,4 @@
-import type { SidebarAgentItem } from '@lobechat/types';
+import type { SidebarAgentItem } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

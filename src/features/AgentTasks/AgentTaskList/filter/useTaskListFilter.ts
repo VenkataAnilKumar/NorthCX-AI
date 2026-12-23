@@ -1,4 +1,4 @@
-import type { TaskListFilter } from '@lobechat/types';
+import type { TaskListFilter } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { useGlobalStore } from '@/store/global';

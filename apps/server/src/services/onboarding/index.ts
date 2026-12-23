@@ -1,8 +1,8 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { CURRENT_ONBOARDING_VERSION } from '@lobechat/const';
-import { OnboardingUnderstandingRepository } from '@lobechat/database';
-import type { UserAgentOnboarding, UserOnboarding } from '@lobechat/types';
-import { MAX_ONBOARDING_STEPS, RequestTrigger } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { CURRENT_ONBOARDING_VERSION } from '@northcx/const';
+import { OnboardingUnderstandingRepository } from '@northcx/database';
+import type { UserAgentOnboarding, UserOnboarding } from '@northcx/types';
+import { MAX_ONBOARDING_STEPS, RequestTrigger } from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';

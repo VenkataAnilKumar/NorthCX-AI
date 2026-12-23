@@ -1,4 +1,4 @@
-import { ARTBOARD_VIEWER_MAJOR, type ArtboardItem } from '@lobechat/types';
+import { ARTBOARD_VIEWER_MAJOR, type ArtboardItem } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 

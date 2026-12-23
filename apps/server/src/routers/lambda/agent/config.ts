@@ -1,11 +1,11 @@
-import { DEFAULT_AGENT_CONFIG, INBOX_SESSION_ID } from '@lobechat/const';
+import { DEFAULT_AGENT_CONFIG, INBOX_SESSION_ID } from '@northcx/const';
 import {
   AGENT_PERMISSION_POLICY_KEYS,
   AgentPluginModeSchema,
   isSharedExecutionTargetAgent,
   SHARED_EXECUTION_TARGETS,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

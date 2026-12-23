@@ -3,8 +3,8 @@ import type {
   VerifyVisualizationDataset,
   VerifyVisualizationManifest,
   VerifyVisualizationView,
-} from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 
 const VIEW_TYPES = new Set([
   'bar-chart',

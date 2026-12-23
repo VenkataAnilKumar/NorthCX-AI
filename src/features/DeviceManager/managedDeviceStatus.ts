@@ -1,6 +1,6 @@
-import type { DeviceListItem } from '@lobechat/types';
-import { isManagedCloudDevice } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
+import { isManagedCloudDevice } from '@northcx/types';
 
 /**
  * What a managed cloud device is doing when its connection alone does not say

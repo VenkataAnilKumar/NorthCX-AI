@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/device-control",
+  "name": "@northcx/device-control",
   "version": "1.0.0",
   "private": true,
   "sideEffects": false,
@@ -31,11 +31,11 @@
     "test:coverage": "bunx vitest run --coverage"
   },
   "dependencies": {
-    "@lobechat/heterogeneous-agents": "workspace:*",
-    "@lobechat/html-artifact": "workspace:*",
-    "@lobechat/local-file-shell": "workspace:*",
-    "@lobechat/types": "workspace:*",
-    "@lobechat/utils": "workspace:*",
+    "@northcx/heterogeneous-agents": "workspace:*",
+    "@northcx/html-artifact": "workspace:*",
+    "@northcx/local-file-shell": "workspace:*",
+    "@northcx/types": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "fast-glob": "^3.3.3",
     "fflate": "^0.8.3",
     "gray-matter": "^4.0.3"

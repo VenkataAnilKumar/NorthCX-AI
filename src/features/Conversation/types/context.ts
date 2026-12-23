@@ -1,4 +1,4 @@
-import { type ConversationContext as BaseConversationContext } from '@lobechat/types';
+import { type ConversationContext as BaseConversationContext } from '@northcx/types';
 
 /**
  * Extended Conversation Context

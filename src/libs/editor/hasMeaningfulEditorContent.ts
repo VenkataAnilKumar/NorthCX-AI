@@ -1,4 +1,4 @@
-import { isObjectLike } from '@lobechat/utils';
+import { isObjectLike } from '@northcx/utils';
 
 export const hasMeaningfulEditorContent = (editorData: unknown): boolean => {
   if (!isObjectLike(editorData)) return false;

@@ -1,4 +1,4 @@
-import type { WorkspaceAuditLogItem } from '@lobechat/database/schemas';
+import type { WorkspaceAuditLogItem } from '@northcx/database/schemas';
 import { z } from 'zod';
 
 import {

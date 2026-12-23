@@ -1,5 +1,5 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { resolveWorkRegistration } from '@lobechat/builtin-tools/workRegistration';
+import { builtinTools } from '@northcx/builtin-tools';
+import { resolveWorkRegistration } from '@northcx/builtin-tools/workRegistration';
 
 import { stashWorkIntent } from '@/utils/clientWorkIntentStash';
 

@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { asyncToolResumeCounter } from '@lobechat/observability-otel/modules/agent-runtime';
-import { type ChatToolPayload } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { asyncToolResumeCounter } from '@northcx/observability-otel/modules/agent-runtime';
+import { type ChatToolPayload } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

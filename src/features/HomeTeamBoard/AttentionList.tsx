@@ -1,6 +1,6 @@
-import type { AgentRunBoardAttentionItem } from '@lobechat/types';
 import { ActionIcon, Flexbox, Icon, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AgentRunBoardAttentionItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { PanelRightCloseIcon, PanelRightOpenIcon } from 'lucide-react';
 import type { ReactNode } from 'react';

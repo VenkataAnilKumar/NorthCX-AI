@@ -2,7 +2,7 @@ import type {
   OnboardingGenerationProgressEvent,
   OnboardingTaskRecommendationPollingResult,
   OnboardingUnderstandingPollingResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getServerDB } from '@/database/server';
 import { getRedisConfig } from '@/envs/redis';

@@ -3,8 +3,8 @@ import {
   HotkeyGroupEnum,
   HOTKEYS_REGISTRATION,
   HotkeyScopeEnum,
-} from '@lobechat/const/hotkeys';
-import type { HotkeyId } from '@lobechat/types';
+} from '@northcx/const/hotkeys';
+import type { HotkeyId } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
   useHotkeyById: vi.fn(),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

@@ -1,5 +1,5 @@
-import { COMPOSIO_APP_TYPES, LOBEHUB_SKILL_PROVIDERS } from '@lobechat/const';
-import { type UserCredSummary } from '@lobechat/types';
+import { COMPOSIO_APP_TYPES, LOBEHUB_SKILL_PROVIDERS } from '@northcx/const';
+import { type UserCredSummary } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { credSiteIcon } from './CredIcon';

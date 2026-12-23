@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { ChatErrorType } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
+import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

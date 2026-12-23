@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName, isTaskArchiveBlocked } from '@lobechat/types';
 import {
   confirmModal,
   copyToClipboard,
@@ -10,6 +9,7 @@ import {
   Tag,
   toast,
 } from '@lobehub/ui';
+import { agentDisplayName, isTaskArchiveBlocked } from '@northcx/types';
 import { Command } from 'cmdk';
 import {
   ArchiveIcon,

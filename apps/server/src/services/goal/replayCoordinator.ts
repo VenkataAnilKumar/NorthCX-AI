@@ -5,9 +5,9 @@ import type {
   GoalGraphState,
   GoalReplayResult,
   GoalTrajectory,
-} from '@lobechat/agent-tracing';
-import { replayGoalTrajectory } from '@lobechat/agent-tracing';
-import type { GoalGraphSnapshot, TaskItem } from '@lobechat/types';
+} from '@northcx/agent-tracing';
+import { replayGoalTrajectory } from '@northcx/agent-tracing';
+import type { GoalGraphSnapshot, TaskItem } from '@northcx/types';
 
 import { decideNextMove, selectFrontier } from './decideNextMove';
 

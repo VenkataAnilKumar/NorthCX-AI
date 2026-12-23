@@ -1,5 +1,5 @@
-import type { BuiltinToolContext, BuiltinToolResult } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+import type { BuiltinToolContext, BuiltinToolResult } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import { cloudSandboxService } from '@/services/cloudSandbox';
 import { useUserStore } from '@/store/user';

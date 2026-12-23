@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { resolveInvocationToolIds } from '@lobechat/mecha';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { resolveInvocationToolIds } from '@northcx/mecha';
 import { describe, expect, it } from 'vitest';
 
 import { INBOX_RUN_PLUGIN_IDS } from '@/server/services/agentIdentity/inboxRun';

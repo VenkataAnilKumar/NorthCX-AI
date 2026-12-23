@@ -1,5 +1,5 @@
-import type { UnknownRecord } from '@lobechat/utils/object';
-import { isRecord } from '@lobechat/utils/object';
+import type { UnknownRecord } from '@northcx/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 export const CHAT_INPUT_HISTORY_STORAGE_KEY = 'lobechat:chat-input-history:v2';
 

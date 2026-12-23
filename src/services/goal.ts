@@ -1,4 +1,4 @@
-import { GOAL_GRAPH_CAPABILITY, type GoalStatus } from '@lobechat/const/goal';
+import { GOAL_GRAPH_CAPABILITY, type GoalStatus } from '@northcx/const/goal';
 import type {
   GoalCreateConfig,
   GoalGraphSnapshot,
@@ -7,7 +7,7 @@ import type {
   GoalSubscriptionFreshnessPolicy,
   GoalSubscriptionWakeCondition,
   GoalTickResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient, withLlmRelay } from '@/libs/trpc/client';
 import { oneShotRelay } from '@/services/llmRelay';

@@ -1,4 +1,4 @@
-import type { AgentSenderMetadata } from '@lobechat/types';
+import type { AgentSenderMetadata } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseProcessor } from '../base/BaseProcessor';

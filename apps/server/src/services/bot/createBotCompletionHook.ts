@@ -1,4 +1,4 @@
-import type { ChatTopicBotContext } from '@lobechat/types';
+import type { ChatTopicBotContext } from '@northcx/types';
 
 import type { NotificationWebhook } from '@/server/services/agentRuntime/hooks/types';
 

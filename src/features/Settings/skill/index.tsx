@@ -1,7 +1,7 @@
 'use client';
 
-import type { ConnectorVisibility } from '@lobechat/types';
 import { ActionIcon, Flexbox } from '@lobehub/ui';
+import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronLeft } from 'lucide-react';

@@ -1,4 +1,4 @@
-import type { SendMessageParams } from '@lobechat/types';
+import type { SendMessageParams } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { sendAppMessage } from './sendAppMessage';

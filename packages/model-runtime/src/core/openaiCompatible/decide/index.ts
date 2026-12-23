@@ -1,5 +1,5 @@
-import type { ModelUsage } from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import type { ModelUsage } from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import createDebug from 'debug';
 import { DECISION_MODEL_SUFFIX } from 'model-bank';
 import type OpenAI from 'openai';

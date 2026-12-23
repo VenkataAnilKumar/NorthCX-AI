@@ -1,4 +1,4 @@
-import { getMcpServerFingerprint } from '@lobechat/const/mcpApp';
+import { getMcpServerFingerprint } from '@northcx/const/mcpApp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ConnectorToolPermission } from '@/database/schemas';

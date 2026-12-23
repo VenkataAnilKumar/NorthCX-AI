@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { DEFAULT_INBOX_AVATAR, INBOX_SESSION_ID } from '@lobechat/const';
-import { CHAT_GROUP_SESSION_ID_PREFIX } from '@lobechat/types';
+import { DEFAULT_INBOX_AVATAR, INBOX_SESSION_ID } from '@northcx/const';
+import { CHAT_GROUP_SESSION_ID_PREFIX } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

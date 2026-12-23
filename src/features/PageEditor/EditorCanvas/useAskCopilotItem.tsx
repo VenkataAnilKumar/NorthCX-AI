@@ -1,13 +1,13 @@
 'use client';
 
-import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
-import { getSelectedBlocksLiteXML } from '@lobechat/editor-runtime';
-import { nanoid } from '@lobechat/utils';
 import { type IEditor } from '@lobehub/editor';
 import { HIDE_TOOLBAR_COMMAND } from '@lobehub/editor';
 import { type ChatInputActionsProps } from '@lobehub/editor/react';
 import { Avatar, Block } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { DEFAULT_INBOX_AVATAR } from '@northcx/const';
+import { getSelectedBlocksLiteXML } from '@northcx/editor-runtime';
+import { nanoid } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -6,7 +6,7 @@ import type {
   ChatErrorBudgetContext,
   ChatErrorDispatchContext,
   ChatErrorHeterogeneousContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { MessengerPlatform } from '@/config/messenger';

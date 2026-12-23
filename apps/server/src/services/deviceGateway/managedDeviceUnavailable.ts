@@ -1,4 +1,4 @@
-import { ChatErrorType, type ErrorType } from '@lobechat/types';
+import { ChatErrorType, type ErrorType } from '@northcx/types';
 import debug from 'debug';
 
 import { managedDeviceProvider } from '@/business/server/managedDevice';

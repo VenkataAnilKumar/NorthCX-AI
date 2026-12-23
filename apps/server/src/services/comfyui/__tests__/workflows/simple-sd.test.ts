@@ -11,7 +11,7 @@ import { setupAllMocks } from '@/server/services/comfyui/__tests__/setup/unified
 import { buildSimpleSDWorkflow } from '@/server/services/comfyui/workflows/simple-sd';
 
 // Setup basic mocks
-vi.mock('@lobechat/utils', () => ({
+vi.mock('@northcx/utils', () => ({
   generateUniqueSeeds: vi.fn(function () {
     return { seed: 123456, noiseSeed: 654321 };
   }),
@@ -486,7 +486,7 @@ describe('buildSimpleSDWorkflow - Universal SD Support', () => {
     });
 
     it('should handle seed generation', async () => {
-      const { generateUniqueSeeds } = await import('@lobechat/utils');
+      const { generateUniqueSeeds } = await import('@northcx/utils');
       const params = {
         cfg: 7.5,
         height: 1024,

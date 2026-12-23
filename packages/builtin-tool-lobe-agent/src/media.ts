@@ -1,6 +1,6 @@
-import { createMediaFileRef, createMediaLocalRef } from '@lobechat/const/mediaRef';
-import type { ChatAudioItem, ChatImageItem, ChatVideoItem } from '@lobechat/types';
-import { isLocalOrPrivateUrl } from '@lobechat/utils/url';
+import { createMediaFileRef, createMediaLocalRef } from '@northcx/const/mediaRef';
+import type { ChatAudioItem, ChatImageItem, ChatVideoItem } from '@northcx/types';
+import { isLocalOrPrivateUrl } from '@northcx/utils/url';
 
 export interface MediaFileItem {
   description: string;

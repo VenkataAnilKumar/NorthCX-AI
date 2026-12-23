@@ -10,7 +10,7 @@ import type {
   DeviceCliRestartParams,
   DeviceCliUpdateState,
   DeviceCliUpdateStateResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { DeviceClientGetter } from './types';

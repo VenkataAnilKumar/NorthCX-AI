@@ -1,4 +1,4 @@
-import type { WidgetLevelFilter } from '@lobechat/types';
+import type { WidgetLevelFilter } from '@northcx/types';
 
 import { dashboardLevelKey } from './initialState';
 import type { DashboardStore } from './store';

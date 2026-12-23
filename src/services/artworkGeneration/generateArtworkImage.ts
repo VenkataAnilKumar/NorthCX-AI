@@ -1,4 +1,4 @@
-import type { AgentArtworkComposition, AgentArtworkKind } from '@lobechat/prompts';
+import type { AgentArtworkComposition, AgentArtworkKind } from '@northcx/prompts';
 
 import { generationService } from '@/services/generation';
 import { generationTopicService } from '@/services/generationTopic';

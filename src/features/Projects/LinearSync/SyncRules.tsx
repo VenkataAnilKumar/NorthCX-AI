@@ -1,6 +1,5 @@
 'use client';
 
-import type { LinearConnectionView, LinearSyncJobView, LinearSyncRuleView } from '@lobechat/types';
 import {
   ActionIcon,
   confirmModal,
@@ -12,6 +11,7 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { LinearConnectionView, LinearSyncJobView, LinearSyncRuleView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { RefreshCwIcon, Trash2Icon } from 'lucide-react';
 import { memo, useState } from 'react';

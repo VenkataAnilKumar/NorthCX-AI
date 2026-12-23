@@ -1,6 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
 import {
   Block,
   confirmModal,
@@ -12,6 +11,7 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
 import {
   Clock3Icon,
   Copy,

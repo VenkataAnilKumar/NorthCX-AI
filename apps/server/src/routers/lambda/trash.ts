@@ -1,5 +1,5 @@
-import type { TrashProjectFilter, TrashRootFilter, TrashVisibility } from '@lobechat/types';
-import { TRASH_RESOURCE_TYPES, TRASH_VISIBILITIES } from '@lobechat/types';
+import type { TrashProjectFilter, TrashRootFilter, TrashVisibility } from '@northcx/types';
+import { TRASH_RESOURCE_TYPES, TRASH_VISIBILITIES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,5 +1,5 @@
-import type { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { type AgentSignalOperationMarker, RequestTrigger, ThreadType } from '@lobechat/types';
+import type { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { type AgentSignalOperationMarker, RequestTrigger, ThreadType } from '@northcx/types';
 
 import { ThreadModel } from '@/database/models/thread';
 import type { LobeChatDatabase } from '@/database/type';

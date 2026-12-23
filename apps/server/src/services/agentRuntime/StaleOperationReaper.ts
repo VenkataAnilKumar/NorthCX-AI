@@ -1,9 +1,9 @@
-import type { AgentRuntimeContext, AgentState } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext, AgentState } from '@northcx/agent-runtime';
 import {
   isExternalAgentType,
   isLocalHeterogeneousType,
   isLocalRuntimeHeterogeneousType,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import debug from 'debug';
 import { and, asc, eq, gte, isNotNull, isNull, lt, notInArray, or, sql } from 'drizzle-orm';
 import urlJoin from 'url-join';

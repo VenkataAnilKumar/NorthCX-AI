@@ -1,6 +1,6 @@
-import { createProjectCoordinatorAgentConfig } from '@lobechat/builtin-agents';
 import { Flexbox, Segmented, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { createProjectCoordinatorAgentConfig } from '@northcx/builtin-agents';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

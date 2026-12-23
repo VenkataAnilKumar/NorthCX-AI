@@ -1,11 +1,11 @@
 'use client';
 
+import { useTheme } from '@lobehub/ui';
 import type {
   ScreenCaptureAgentOption,
   ScreenCaptureModelOption,
   ScreenCaptureOverlayTheme,
-} from '@lobechat/electron-client-ipc';
-import { useTheme } from '@lobehub/ui';
+} from '@northcx/electron-client-ipc';
 import isEqual from 'fast-deep-equal';
 import { memo, useEffect, useMemo, useRef } from 'react';
 

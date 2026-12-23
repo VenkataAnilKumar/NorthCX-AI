@@ -1,4 +1,4 @@
-import * as packModule from '@lobechat/html-artifact';
+import * as packModule from '@northcx/html-artifact';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

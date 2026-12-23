@@ -1,14 +1,14 @@
 import {
   HETEROGENEOUS_PROVIDER_BINDING_LOCAL_ONLY_ERROR,
   isExternalAgentType,
-} from '@lobechat/heterogeneous-agents';
-import type { ExecAgentResult } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import type { ExecAgentResult } from '@northcx/types';
 import {
   ChatErrorType,
   HETEROGENEOUS_AGENT_DEFAULT_SELECTION,
   resolveHeterogeneousRuntimeConfig,
-} from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import { signUserJWT } from '@/libs/trpc/utils/internalJwt';

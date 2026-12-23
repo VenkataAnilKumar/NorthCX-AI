@@ -1,4 +1,4 @@
-import { getLobehubSkillProviderById } from '@lobechat/const';
+import { getLobehubSkillProviderById } from '@northcx/const';
 
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';

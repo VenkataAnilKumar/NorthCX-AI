@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
 import { confirmModal, Switch } from '@lobehub/ui';
 import { type FormFieldProps, type FormValues } from '@lobehub/ui/form';
+import { isDesktop } from '@northcx/const';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

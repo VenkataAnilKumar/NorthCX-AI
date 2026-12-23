@@ -1,5 +1,3 @@
-import type { TaskStatus } from '@lobechat/types';
-import { isTaskArchiveBlocked } from '@lobechat/types';
 import {
   confirmModal,
   type ContextMenuItem,
@@ -9,6 +7,8 @@ import {
   type MenuInfo,
   toast,
 } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
+import { isTaskArchiveBlocked } from '@northcx/types';
 import {
   ArchiveIcon,
   ArchiveRestoreIcon,

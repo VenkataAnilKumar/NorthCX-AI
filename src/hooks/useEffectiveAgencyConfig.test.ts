@@ -15,7 +15,7 @@ const constState = vi.hoisted(() => ({
   sandbox: 'unconfigured' as 'market' | 'onlyboxes' | 'unconfigured',
   trustedClient: true,
 }));
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get isDesktop() {
     return constState.isDesktop;

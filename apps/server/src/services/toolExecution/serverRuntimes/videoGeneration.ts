@@ -1,6 +1,6 @@
-import type { VideoGenerationModelSummary } from '@lobechat/builtin-tool-video-generation';
-import { VideoGenerationIdentifier } from '@lobechat/builtin-tool-video-generation';
-import { VideoGenerationExecutionRuntime } from '@lobechat/builtin-tool-video-generation/executionRuntime';
+import type { VideoGenerationModelSummary } from '@northcx/builtin-tool-video-generation';
+import { VideoGenerationIdentifier } from '@northcx/builtin-tool-video-generation';
+import { VideoGenerationExecutionRuntime } from '@northcx/builtin-tool-video-generation/executionRuntime';
 import type { AiProviderModelListItem, VideoModelParamsSchema } from 'model-bank';
 
 import { aiModelRouter } from '@/server/routers/lambda/aiModel';

@@ -3,7 +3,7 @@ import {
   API_KEY_PREFIX,
   MAX_API_KEY_PREFIX_BYTES,
   validateApiKeyFormat,
-} from '@lobechat/utils/apiKey';
+} from '@northcx/utils/apiKey';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

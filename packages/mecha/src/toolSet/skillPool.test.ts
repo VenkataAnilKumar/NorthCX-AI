@@ -1,5 +1,5 @@
-import { AgentBrowserIdentifier } from '@lobechat/builtin-skills/manifests';
-import type { SkillMeta } from '@lobechat/context-engine';
+import { AgentBrowserIdentifier } from '@northcx/builtin-skills/manifests';
+import type { SkillMeta } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import { assembleSkillPool, isBuiltinSkillEnabled } from './skillPool';

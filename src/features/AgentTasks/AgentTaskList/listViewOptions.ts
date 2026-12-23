@@ -3,8 +3,8 @@ import {
   TASK_COMPLETED_WINDOWS,
   TASK_STATUSES,
   type TaskCompletedWindow,
-} from '@lobechat/builtin-tool-task';
-import type { TaskStatus } from '@lobechat/types';
+} from '@northcx/builtin-tool-task';
+import type { TaskStatus } from '@northcx/types';
 import { t } from 'i18next';
 
 import { projectListItemSelector, useProjectStore } from '@/store/project';

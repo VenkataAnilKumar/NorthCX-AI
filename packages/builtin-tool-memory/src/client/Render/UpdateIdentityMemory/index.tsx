@@ -1,8 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { Flexbox } from '@lobehub/ui';
-import { Tag, Text } from '@lobehub/ui';
+import { Flexbox, Tag, Text } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import type { UpdateIdentityMemoryParams, UpdateIdentityMemoryState } from '../../../types';

@@ -1,4 +1,4 @@
-import type { MusicGenerationAsset } from '@lobechat/types';
+import type { MusicGenerationAsset } from '@northcx/types';
 
 import type { Generation, GenerationBatch } from '@/types/generation';
 

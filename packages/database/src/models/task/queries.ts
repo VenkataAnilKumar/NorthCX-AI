@@ -1,4 +1,4 @@
-import type { TaskItem, TaskSubtaskProgress } from '@lobechat/types';
+import type { TaskItem, TaskSubtaskProgress } from '@northcx/types';
 import {
   and,
   desc,

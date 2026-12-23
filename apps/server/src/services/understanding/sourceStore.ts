@@ -5,7 +5,7 @@ import {
   CollectionDiagnosticsSchema,
   MAX_COLLECTION_COUNT,
   MAX_PROVIDER_ID_LENGTH,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type Redis from 'ioredis';
 import { z } from 'zod';
 

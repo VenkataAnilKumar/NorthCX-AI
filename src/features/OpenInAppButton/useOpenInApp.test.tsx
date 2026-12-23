@@ -14,7 +14,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await import('~base-ui-stubs')).baseUiStubs,
 }));
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   isDesktop: true,
 }));
 

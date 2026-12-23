@@ -1,4 +1,4 @@
-import { ERROR_CODE_SPECS, formatErrorRef } from '@lobechat/model-runtime/errors';
+import { ERROR_CODE_SPECS, formatErrorRef } from '@northcx/model-runtime/errors';
 import { describe, expect, it } from 'vitest';
 
 import type { RenderStepParams } from '../replyTemplate';

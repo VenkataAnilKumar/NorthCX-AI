@@ -3,7 +3,7 @@ import {
   GOAL_BATCH_RELEASE_TITLE,
   GOAL_BATCH_TEMPLATE_TITLE,
   ROLLOUT_WAVE_SIZE_DEFAULT,
-} from '@lobechat/const/goal';
+} from '@northcx/const/goal';
 import type {
   GoalRolloutGateCheck,
   GoalRolloutGateCheckKey,
@@ -13,8 +13,8 @@ import type {
   GoalRolloutPlanSkill,
   GoalRolloutRetro,
   GoalRolloutVerifier,
-} from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
+} from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
 
 import { type GoalGraphView, type GoalNodeView, isRunningNode } from '../goalGraphViewModel';
 

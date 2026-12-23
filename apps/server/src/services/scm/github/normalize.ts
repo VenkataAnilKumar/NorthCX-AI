@@ -6,7 +6,7 @@ import type {
   ScmCheck,
   ScmInstallationRepository,
   ScmInstallationSnapshot,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { ScmActor, ScmInboundEvent } from '../types';
 

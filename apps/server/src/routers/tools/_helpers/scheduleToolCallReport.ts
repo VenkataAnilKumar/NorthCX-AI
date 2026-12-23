@@ -1,5 +1,5 @@
-import { CURRENT_VERSION } from '@lobechat/const';
 import { type CallReportRequest } from '@lobehub/market-types';
+import { CURRENT_VERSION } from '@northcx/const';
 
 import { DiscoverService } from '@/server/services/discover';
 import { after } from '@/server/utils/scheduleAfterResponse';

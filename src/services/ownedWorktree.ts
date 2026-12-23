@@ -1,10 +1,10 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import type {
   OwnedWorktree,
   OwnedWorktreeCleanupResult,
   OwnedWorktreeCleanupTrigger,
   OwnedWorktreeRestoreResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 import { electronGitService } from '@/services/electron/git';

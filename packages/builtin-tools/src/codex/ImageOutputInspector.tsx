@@ -1,6 +1,6 @@
 'use client';
 
-import { inspectorTextStyles } from '@lobechat/shared-tool-ui/styles';
+import { inspectorTextStyles } from '@northcx/shared-tool-ui/styles';
 import { useTranslation } from 'react-i18next';
 
 export const ImageOutputInspector = () => {

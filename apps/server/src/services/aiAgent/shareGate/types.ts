@@ -1,5 +1,5 @@
-import type { LobeToolManifest, ToolExecutor, ToolSource } from '@lobechat/context-engine';
-import type { AgentShareToolGrant } from '@lobechat/types';
+import type { LobeToolManifest, ToolExecutor, ToolSource } from '@northcx/context-engine';
+import type { AgentShareToolGrant } from '@northcx/types';
 
 import type { AgentShareConfig } from '@/database/schemas';
 

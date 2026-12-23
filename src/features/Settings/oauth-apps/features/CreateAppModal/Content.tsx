@@ -1,9 +1,9 @@
 'use client';
 
-import { type OAuthAppType } from '@lobechat/types';
 import { Button, Flexbox, Icon, Input, Text, TextArea, useModalContext } from '@lobehub/ui';
 import { Form, useForm, useWatch } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type OAuthAppType } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon, GlobeIcon, type LucideIcon, TerminalIcon } from 'lucide-react';
 import { type FC, useState } from 'react';

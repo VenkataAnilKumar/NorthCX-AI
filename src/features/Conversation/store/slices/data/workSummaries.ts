@@ -1,5 +1,5 @@
-import { getOperationFinalRootId } from '@lobechat/conversation-flow';
-import type { UIChatMessage, WorkSummaryItem } from '@lobechat/types';
+import { getOperationFinalRootId } from '@northcx/conversation-flow';
+import type { UIChatMessage, WorkSummaryItem } from '@northcx/types';
 
 const toTime = (value: unknown): number => {
   if (!value) return 0;

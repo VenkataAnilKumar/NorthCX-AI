@@ -1,4 +1,4 @@
-import type { InboundWebhookDeliveryTargets } from '@lobechat/types';
+import type { InboundWebhookDeliveryTargets } from '@northcx/types';
 import { createReplica } from 'local-replica/react';
 
 import { useChannelsEnabled } from '@/hooks/useChannelsEnabled';

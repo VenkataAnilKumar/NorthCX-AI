@@ -14,7 +14,7 @@ import type {
   LocalRuntimeHeterogeneousAgentType,
   RemoteHeterogeneousAgentDescriptor,
   RemoteHeterogeneousAgentType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   CUSTOM_EXTERNAL_AGENT_TYPE,
   EXTERNAL_AGENT_CONFIGS,
@@ -25,7 +25,7 @@ import {
   LOCAL_HETEROGENEOUS_AGENT_TYPES,
   LOCAL_RUNTIME_HETEROGENEOUS_AGENT_CONFIGS,
   REMOTE_HETEROGENEOUS_AGENT_CONFIGS,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { ampDefinition } from './adapters/amp/definition';
 import { claudeCodeDefinition } from './adapters/claudeCode/definition';

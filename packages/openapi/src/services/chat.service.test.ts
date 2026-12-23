@@ -11,7 +11,7 @@ const { chatMock, initModelRuntimeWithUserPayloadMock } = vi.hoisted(() => ({
 }));
 
 vi.mock('@/const/rbac', () => ({ ALL_SCOPE: 'all' }));
-vi.mock('@lobechat/database', () => ({
+vi.mock('@northcx/database', () => ({
   buildWorkspacePayload: vi.fn(),
   buildWorkspaceWhere: vi.fn(),
 }));
@@ -36,7 +36,7 @@ vi.mock('@/utils/rbac', () => ({ getScopePermissions: () => [] }));
 // Values a caller could not have supplied by accident, so the assertions below
 // prove the service reads these constants rather than literals of its own.
 //
-// Mocked on `@lobechat/business-const`, which is where they are declared —
+// Mocked on `@northcx/business-const`, which is where they are declared —
 // mocking them onto `@/const/settings` instead made these tests pass while the
 // build failed on `Export DEFAULT_PROVIDER doesn't exist in target module`:
 // that barrel re-exports `DEFAULT_MODEL` only, and a factory mock happily
@@ -44,7 +44,7 @@ vi.mock('@/utils/rbac', () => ({ getScopePermissions: () => [] }));
 const DEFAULT_MODEL = 'default-model-from-const';
 const DEFAULT_PROVIDER = 'default-provider-from-const';
 
-vi.mock('@lobechat/business-const', () => ({
+vi.mock('@northcx/business-const', () => ({
   DEFAULT_MODEL: 'default-model-from-const',
   DEFAULT_PROVIDER: 'default-provider-from-const',
 }));
@@ -52,8 +52,8 @@ vi.mock('@/const/settings', () => ({
   DEFAULT_AGENT_CHAT_CONFIG: {},
   DEFAULT_SYSTEM_AGENT_CONFIG: {},
 }));
-vi.mock('@lobechat/model-runtime', () => ({ mergeModelRuntimeHooks: vi.fn() }));
-vi.mock('@lobechat/types', () => ({ RequestTrigger: { Api: 'api' } }));
+vi.mock('@northcx/model-runtime', () => ({ mergeModelRuntimeHooks: vi.fn() }));
+vi.mock('@northcx/types', () => ({ RequestTrigger: { Api: 'api' } }));
 vi.mock('@/business/server/model-runtime', () => ({ getBusinessModelRuntimeHooks: vi.fn() }));
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: { initWithEnvKey: vi.fn() },

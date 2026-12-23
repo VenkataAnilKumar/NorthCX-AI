@@ -1,4 +1,4 @@
-import type { ArtboardPublishSnapshot } from '@lobechat/types';
+import type { ArtboardPublishSnapshot } from '@northcx/types';
 
 import { artboardActions } from '@/features/Artboard/store';
 

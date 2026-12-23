@@ -1,5 +1,5 @@
-import type { ContextSelection, MessageMetadata } from '@lobechat/types';
-import { COMPOSER_USER_MESSAGE_METADATA_KEYS } from '@lobechat/types';
+import type { ContextSelection, MessageMetadata } from '@northcx/types';
+import { COMPOSER_USER_MESSAGE_METADATA_KEYS } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

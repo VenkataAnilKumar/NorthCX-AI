@@ -1,4 +1,4 @@
-import type { LinearIssueStateType } from '@lobechat/types';
+import type { LinearIssueStateType } from '@northcx/types';
 
 interface IssueFilterKeyParams {
   connectionId: string;

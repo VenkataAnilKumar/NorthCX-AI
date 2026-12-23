@@ -1,4 +1,4 @@
-import { TaskApiName, TaskIdentifier } from '@lobechat/builtin-tool-task';
+import { TaskApiName, TaskIdentifier } from '@northcx/builtin-tool-task';
 import type {
   ListedWorkType,
   RegisterCanvasWorkParams,
@@ -14,7 +14,7 @@ import type {
   WorkVersionEventMap,
   WorkVersionItem,
   WorkVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { revalidateReplica } from '@/libs/replica';
 import { mutate } from '@/libs/swr';

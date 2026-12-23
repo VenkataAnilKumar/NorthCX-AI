@@ -1,5 +1,5 @@
-import type { DeviceGitSyncResult } from '@lobechat/types';
-import { DEVICE_GIT_OUTDATED } from '@lobechat/types';
+import type { DeviceGitSyncResult } from '@northcx/types';
+import { DEVICE_GIT_OUTDATED } from '@northcx/types';
 import type { TFunction } from 'i18next';
 
 import { getPathName } from '../worktreeHelpers';

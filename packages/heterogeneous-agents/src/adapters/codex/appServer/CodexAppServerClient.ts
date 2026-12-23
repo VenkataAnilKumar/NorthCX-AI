@@ -1,8 +1,8 @@
 import type { ChildProcess } from 'node:child_process';
 import path from 'node:path';
 
-import { spawnManaged } from '@lobechat/utils/managedProcess';
-import { isRecord, pickString } from '@lobechat/utils/object';
+import { spawnManaged } from '@northcx/utils/managedProcess';
+import { isRecord, pickString } from '@northcx/utils/object';
 
 import { resolveCliSpawnPlan } from '../../../spawn/cliSpawn';
 import { getCodexProcessEnv } from './environment';

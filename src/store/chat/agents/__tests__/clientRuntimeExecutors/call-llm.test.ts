@@ -1,5 +1,5 @@
-import { AgentRuntime, type AgentState } from '@lobechat/agent-runtime';
-import type { UIChatMessage } from '@lobechat/types';
+import { AgentRuntime, type AgentState } from '@northcx/agent-runtime';
+import type { UIChatMessage } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_AGENT_CHAT_CONFIG, DEFAULT_AGENT_CONFIG } from '@/const/settings';

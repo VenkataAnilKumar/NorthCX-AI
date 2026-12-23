@@ -1,10 +1,10 @@
-import { type LobeToolManifest, type PluginEnableChecker } from '@lobechat/context-engine';
+import { type LobeToolManifest, type PluginEnableChecker } from '@northcx/context-engine';
 import {
   type BuiltinToolResolveContext,
   type LobeAgentAgencyConfig,
   type LobeBuiltinTool,
   type LobeTool,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { ModelAbilities } from 'model-bank';
 
 import type { ExecutionPlan } from '@/helpers/executionTarget';
@@ -33,7 +33,7 @@ export interface ServerAgentToolsEngineConfig {
   /**
    * Override the list of builtin tools fed into the engine's
    * `manifestSchemas`. Defaults to the full `builtinTools` array from
-   * `@lobechat/builtin-tools`. Callers gating device tools per-turn pass
+   * `@northcx/builtin-tools`. Callers gating device tools per-turn pass
    * `buildAllowedBuiltinTools(...)` here so an external bot sender cannot
    * resolve `lobe-remote-device` via the activator ().
    */

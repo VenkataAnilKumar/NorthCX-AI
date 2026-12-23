@@ -1,4 +1,4 @@
-import { getOptedInPluginIds } from '@lobechat/types';
+import { getOptedInPluginIds } from '@northcx/types';
 
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 

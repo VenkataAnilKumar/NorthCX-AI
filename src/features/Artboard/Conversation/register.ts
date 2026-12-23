@@ -1,6 +1,6 @@
-import { ArtboardApiName } from '@lobechat/builtin-tool-artboard';
-import { registerBuiltinRenders } from '@lobechat/builtin-tools/renders';
-import type { BuiltinRender } from '@lobechat/types';
+import { ArtboardApiName } from '@northcx/builtin-tool-artboard';
+import { registerBuiltinRenders } from '@northcx/builtin-tools/renders';
+import type { BuiltinRender } from '@northcx/types';
 
 import { registerViewTool } from '@/features/Conversation/Messages/AssistantGroup/toolRenderRules';
 

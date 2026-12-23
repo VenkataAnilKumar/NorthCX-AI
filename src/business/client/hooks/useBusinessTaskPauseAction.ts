@@ -1,4 +1,4 @@
-import type { TaskAutomationPauseCause } from '@lobechat/types';
+import type { TaskAutomationPauseCause } from '@northcx/types';
 import type { ReactNode } from 'react';
 
 /**

@@ -1,6 +1,5 @@
 'use client';
 
-import { type UserCredSummary } from '@lobechat/types';
 import {
   ActionIcon,
   Alert,
@@ -12,6 +11,7 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type UserCredSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useQuery } from '@tanstack/react-query';
 import { Eye, EyeOff, type LucideIcon } from 'lucide-react';

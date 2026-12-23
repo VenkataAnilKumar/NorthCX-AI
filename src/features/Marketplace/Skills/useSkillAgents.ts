@@ -1,10 +1,10 @@
+import { toast } from '@lobehub/ui';
 import {
   type AgentPluginEntry,
   type AgentPluginMode,
   getPluginMode,
   type SidebarAgentItem,
-} from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';

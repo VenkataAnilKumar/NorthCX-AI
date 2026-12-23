@@ -1,6 +1,6 @@
-import { GOAL_BRIEF_TRIGGER, GOAL_CLARIFICATION_OPTION } from '@lobechat/const/goal';
-import type { BriefAction, BriefGoalMetadata, GoalDecisionOption, GoalItem } from '@lobechat/types';
-import { coordinatorGateReason } from '@lobechat/utils/goalCopy';
+import { GOAL_BRIEF_TRIGGER, GOAL_CLARIFICATION_OPTION } from '@northcx/const/goal';
+import type { BriefAction, BriefGoalMetadata, GoalDecisionOption, GoalItem } from '@northcx/types';
+import { coordinatorGateReason } from '@northcx/utils/goalCopy';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
 import { BriefModel } from '@/database/models/brief';

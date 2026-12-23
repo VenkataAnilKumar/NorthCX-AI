@@ -1,4 +1,4 @@
-import { parsePluginEntry } from '@lobechat/types';
+import { parsePluginEntry } from '@northcx/types';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useBusinessModelPricing } from '@/business/client/hooks/useBusinessModelPricing';

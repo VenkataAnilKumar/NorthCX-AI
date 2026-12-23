@@ -1,4 +1,4 @@
-import type { GatewayHttpClient } from '@lobechat/device-gateway-client';
+import type { GatewayHttpClient } from '@northcx/device-gateway-client';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

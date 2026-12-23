@@ -1,6 +1,6 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { Block, Button, createStaticStyles, cssVar, cx, Flexbox, Icon, Text } from '@lobehub/ui';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { Target } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

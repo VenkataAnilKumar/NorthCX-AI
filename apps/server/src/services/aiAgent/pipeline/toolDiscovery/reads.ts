@@ -1,13 +1,13 @@
-import type { DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
+import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
 import {
   hasCallableMcpEndpoint,
   isMarketplaceInstallRunnable,
   isOptInMcpConnector,
-} from '@lobechat/const';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import { FILE_PREVIEW_CHARS, isOversizedFileContent } from '@lobechat/prompts';
-import type { FrozenCredentialFacts } from '@lobechat/types';
-import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@lobechat/types';
+} from '@northcx/const';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import { FILE_PREVIEW_CHARS, isOversizedFileContent } from '@northcx/prompts';
+import type { FrozenCredentialFacts } from '@northcx/types';
+import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

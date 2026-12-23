@@ -1,7 +1,7 @@
 import {
   STREAM_VIEWER_PORT_CHANNEL,
   type StreamQuality,
-} from '@lobechat/electron-client-ipc/streaming';
+} from '@northcx/electron-client-ipc/streaming';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ViewerClient } from './ViewerClient';

@@ -1,5 +1,3 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { imageUrl } from '@lobechat/const';
 import {
   Center,
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- AiHeatmaps legend/footer and every descendant's scrollbar get no className
@@ -11,6 +9,8 @@ import {
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { imageUrl } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

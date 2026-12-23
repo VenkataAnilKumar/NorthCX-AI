@@ -1,10 +1,10 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { type ChatModelCard } from '@lobechat/types';
 import { type IconAvatarProps } from '@lobehub/icons';
 import { LobeHub } from '@lobehub/icons';
 import { type FlexboxProps } from '@lobehub/ui';
 import { Avatar, Flexbox, Icon, Tag, Text, Tooltip, useResponsive } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { type ChatModelCard } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   AudioLines,

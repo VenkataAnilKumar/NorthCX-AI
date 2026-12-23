@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { agentShareWorkAccessScope, type ScmUpsertChangeRequestParams } from '@lobechat/types';
+import { agentShareWorkAccessScope, type ScmUpsertChangeRequestParams } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

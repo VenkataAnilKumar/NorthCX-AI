@@ -1,7 +1,7 @@
-import type { TaskTemplate, TaskTemplateConnectorSource } from '@lobechat/const';
-import { TASK_TEMPLATE_RECOMMEND_COUNT } from '@lobechat/const';
-import { createNanoId } from '@lobechat/utils';
 import { toast } from '@lobehub/ui';
+import type { TaskTemplate, TaskTemplateConnectorSource } from '@northcx/const';
+import { TASK_TEMPLATE_RECOMMEND_COUNT } from '@northcx/const';
+import { createNanoId } from '@northcx/utils';
 import { useSessionStorageState } from 'ahooks';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

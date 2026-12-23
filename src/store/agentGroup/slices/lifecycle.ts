@@ -1,5 +1,5 @@
-import { GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import { type NewChatGroup } from '@lobechat/types';
+import { GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@northcx/const';
+import { type NewChatGroup } from '@northcx/types';
 
 import { chatGroupService } from '@/services/chatGroup';
 import { useChatStore } from '@/store/chat';

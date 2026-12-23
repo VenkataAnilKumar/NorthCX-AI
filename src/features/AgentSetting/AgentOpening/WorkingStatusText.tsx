@@ -1,7 +1,7 @@
 'use client';
 
-import { WORKING_STATUS_TEXT_MAX_LENGTH } from '@lobechat/types';
 import { Input } from '@lobehub/ui';
+import { WORKING_STATUS_TEXT_MAX_LENGTH } from '@northcx/types';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

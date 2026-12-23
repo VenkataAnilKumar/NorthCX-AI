@@ -3,7 +3,7 @@ import {
   type OnboardingUnderstandingMessageMetadata,
   type OnboardingUnderstandingSession,
   type UnderstandingAnalysis,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { vi } from 'vitest';
 
 import type { StoredUnderstandingProviderContext } from '../sourceStore';

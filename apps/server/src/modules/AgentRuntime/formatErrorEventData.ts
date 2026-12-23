@@ -1,5 +1,5 @@
-import { ModelEmptyError, ModelRefusalError } from '@lobechat/model-runtime';
-import { pickNonEmptyString, toRecord } from '@lobechat/utils/object';
+import { ModelEmptyError, ModelRefusalError } from '@northcx/model-runtime';
+import { pickNonEmptyString, toRecord } from '@northcx/utils/object';
 
 import { formatErrorForState } from './formatErrorForState';
 import { formatPgError, pgErrorType, unwrapPgError } from './pgError';

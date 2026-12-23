@@ -1,4 +1,4 @@
-import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
+import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
 import type {
   DeclareSelfFeedbackIntentInput,
   DeclareSelfFeedbackIntentPayload,
@@ -6,11 +6,11 @@ import type {
   SelfFeedbackIntentAction,
   SelfFeedbackIntentKind,
   SelfFeedbackIntentStrength,
-} from '@lobechat/builtin-tool-self-iteration';
+} from '@northcx/builtin-tool-self-iteration';
 import {
   SELF_FEEDBACK_INTENT_ACTIONS,
   SELF_FEEDBACK_INTENT_KINDS,
-} from '@lobechat/builtin-tool-self-iteration';
+} from '@northcx/builtin-tool-self-iteration';
 
 import type { AgentSignalSourceEventInput } from '@/server/services/agentSignal/emitter';
 import { redisService } from '@/server/services/redis';
@@ -25,7 +25,7 @@ export type {
   SelfFeedbackIntentAction,
   SelfFeedbackIntentKind,
   SelfFeedbackIntentStrength,
-} from '@lobechat/builtin-tool-self-iteration';
+} from '@northcx/builtin-tool-self-iteration';
 
 type MaybePromise<TValue> = TValue | Promise<TValue>;
 

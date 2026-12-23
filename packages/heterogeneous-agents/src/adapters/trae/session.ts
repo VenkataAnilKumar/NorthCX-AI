@@ -1,4 +1,4 @@
-import type { HeterogeneousAgentModel } from '@lobechat/types';
+import type { HeterogeneousAgentModel } from '@northcx/types';
 
 import type { AcpAgentSessionOptions } from '../../core/acp/agentSession';
 import {

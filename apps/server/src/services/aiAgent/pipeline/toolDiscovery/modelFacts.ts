@@ -1,4 +1,4 @@
-import { readFrozenModelFacts } from '@lobechat/mecha';
+import { readFrozenModelFacts } from '@northcx/mecha';
 import debug from 'debug';
 import type { ModelAbilities } from 'model-bank';
 

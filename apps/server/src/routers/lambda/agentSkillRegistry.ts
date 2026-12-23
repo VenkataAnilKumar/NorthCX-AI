@@ -1,5 +1,5 @@
-import { SKILL_CHANGE_TYPES } from '@lobechat/builtin-tool-skills';
-import type { SkillVersionOrigin } from '@lobechat/types';
+import { SKILL_CHANGE_TYPES } from '@northcx/builtin-tool-skills';
+import type { SkillVersionOrigin } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,7 +1,7 @@
-import { DEFAULT_AGENT_CONFIG } from '@lobechat/const';
-import { type AgentPluginEntry, type LobeAgentConfig, resolveToolMode } from '@lobechat/types';
-import { cleanObject, merge } from '@lobechat/utils';
-import { isRecord } from '@lobechat/utils/object';
+import { DEFAULT_AGENT_CONFIG } from '@northcx/const';
+import { type AgentPluginEntry, type LobeAgentConfig, resolveToolMode } from '@northcx/types';
+import { cleanObject, merge } from '@northcx/utils';
+import { isRecord } from '@northcx/utils/object';
 import type { PartialDeep } from 'type-fest';
 
 import type { NewAgent } from '../schemas';

@@ -1,6 +1,6 @@
 'use client';
 
-import type { FollowUpChip } from '@lobechat/types';
+import type { FollowUpChip } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Reply } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';

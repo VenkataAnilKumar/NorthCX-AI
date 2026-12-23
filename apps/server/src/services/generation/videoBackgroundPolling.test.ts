@@ -1,4 +1,4 @@
-import { resolveBusinessModelMapping } from '@lobechat/business-model-runtime';
+import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { chargeAfterGenerate } from '@/business/server/video-generation/chargeAfterGenerate';
@@ -28,7 +28,7 @@ vi.mock('@/business/server/video-generation/chargeAfterGenerate', () => ({
 vi.mock('@/business/server/video-generation/notifyVideoCompleted', () => ({
   notifyVideoCompleted: vi.fn(),
 }));
-vi.mock('@lobechat/business-model-runtime', async (importOriginal) => ({
+vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...((await importOriginal()) as any),
   buildMappedBusinessModelFields: vi.fn(() => ({})),
   resolveBusinessModelMapping: vi.fn(async (_provider: string, model: string) => ({

@@ -1,4 +1,4 @@
-import { AsyncTaskStatus } from '@lobechat/types';
+import { AsyncTaskStatus } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { VideoGenerationRuntimeService } from './index';

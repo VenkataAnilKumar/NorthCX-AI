@@ -1,7 +1,7 @@
 import nodePath from 'node:path';
 
-import type { EnvironmentConfiguration } from '@lobechat/types';
-import { getWorkingDirSourcePath } from '@lobechat/types';
+import type { EnvironmentConfiguration } from '@northcx/types';
+import { getWorkingDirSourcePath } from '@northcx/types';
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 
 import {

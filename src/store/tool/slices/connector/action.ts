@@ -1,10 +1,10 @@
-import { isDesktop } from '@lobechat/const';
-import type { LobeToolCustomPlugin } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { LobeToolCustomPlugin } from '@northcx/types';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
   isDeviceOnlyMcpEndpoint,
-} from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/utils/mcpEndpoint';
 import type { SWRResponse } from 'swr';
 
 import type { ConnectorToolPermission } from '@/database/schemas';

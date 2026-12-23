@@ -1,4 +1,4 @@
-import { TASK_STATUSES } from '@lobechat/builtin-tool-task';
+import { TASK_STATUSES } from '@northcx/builtin-tool-task';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

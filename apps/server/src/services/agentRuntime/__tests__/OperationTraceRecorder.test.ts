@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { resolveContextEngineSteps } from '@lobechat/agent-tracing';
+import { resolveContextEngineSteps } from '@northcx/agent-tracing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OperationTraceRecorder } from '../OperationTraceRecorder';

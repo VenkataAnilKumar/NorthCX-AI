@@ -1,4 +1,4 @@
-import { toRecord } from '@lobechat/utils/object';
+import { toRecord } from '@northcx/utils/object';
 
 import { ConnectorDataError } from '../errors';
 import { createRecoverableMemo } from '../memo';

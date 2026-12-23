@@ -1,11 +1,3 @@
-import { AGENT_CHAT_TOPIC_URL, DEFAULT_INBOX_AVATAR } from '@lobechat/const';
-import type { ChatTopicMetadata, ChatTopicStatus } from '@lobechat/types';
-import { formatElapsedClockTime } from '@lobechat/utils';
-import {
-  getTopicMetadataWorkingDirectoryEffectivePath,
-  getTopicMetadataWorkingDirectorySourcePath,
-  isTopicRunningOnServer,
-} from '@lobechat/utils/client/topic';
 import {
   createStaticStyles,
   cssVar,
@@ -19,6 +11,14 @@ import {
   Tooltip,
   useTheme,
 } from '@lobehub/ui';
+import { AGENT_CHAT_TOPIC_URL, DEFAULT_INBOX_AVATAR } from '@northcx/const';
+import type { ChatTopicMetadata, ChatTopicStatus } from '@northcx/types';
+import { formatElapsedClockTime } from '@northcx/utils';
+import {
+  getTopicMetadataWorkingDirectoryEffectivePath,
+  getTopicMetadataWorkingDirectorySourcePath,
+  isTopicRunningOnServer,
+} from '@northcx/utils/client/topic';
 import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
 import { MessageSquareDashed, TargetIcon, WebhookIcon } from 'lucide-react';
@@ -551,7 +551,7 @@ const TopicItemRow = memo<TopicItemRowProps>(
         );
       }
       // Unread is the third `pending` attention state (see `resolveStatusBucket`
-      // in `@lobechat/utils/client/topic`), so it ranks with its two siblings
+      // in `@northcx/utils/client/topic`), so it ranks with its two siblings
       // above — and above the PR marker, which shares this single icon slot.
       if (hasUnread) return <UnreadDot />;
       // Persisted execution state is the topic's primary status. Keep every

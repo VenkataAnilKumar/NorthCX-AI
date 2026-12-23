@@ -1,5 +1,5 @@
-import { formatSize } from '@lobechat/utils/format';
 import { createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import { formatSize } from '@northcx/utils/format';
 import dayjs from 'dayjs';
 import { LockIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

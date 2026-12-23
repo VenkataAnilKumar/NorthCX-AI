@@ -1,4 +1,4 @@
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import { TRPCError } from '@trpc/server';
 
 import type { EnvironmentInstanceModel } from '@/database/models/environmentInstance';

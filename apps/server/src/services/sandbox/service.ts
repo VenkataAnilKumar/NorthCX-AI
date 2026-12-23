@@ -5,8 +5,8 @@ import {
   type SandboxCallToolResult,
   type SandboxExportFileResult,
   selectSandboxInitFiles,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import { getLocalImageMimeType, MAX_IMAGE_READ_BYTES } from '@lobechat/local-file-shell/read-image';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import { getLocalImageMimeType, MAX_IMAGE_READ_BYTES } from '@northcx/local-file-shell/read-image';
 import debug from 'debug';
 import { sha256 } from 'js-sha256';
 

@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { BuiltinSkill } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { BuiltinSkill } from '@northcx/types';
 
 /**
  * Skills that only a business deployment offers, e.g. ones that teach a

@@ -1,4 +1,4 @@
-import type { MessengerOversizeImageStrategy } from '@lobechat/const';
+import type { MessengerOversizeImageStrategy } from '@northcx/const';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';

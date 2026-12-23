@@ -6,7 +6,7 @@ import { type AgentStoreState, initialState } from '@/store/agent/initialState';
 import { agentByIdSelectors } from './agentByIdSelectors';
 
 // getAgentWorkingDirectoryById is desktop-only; force the desktop branch on.
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal()),
   isDesktop: true,
 }));

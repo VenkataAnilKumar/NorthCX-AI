@@ -1,4 +1,4 @@
-import { AGENT_DOCUMENT_CATEGORY, CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { AGENT_DOCUMENT_CATEGORY, CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
 import type { RefObject } from 'react';
 import { Activity, useRef } from 'react';

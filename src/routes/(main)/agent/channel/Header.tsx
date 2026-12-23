@@ -1,6 +1,5 @@
 'use client';
 
-import { exportJSONFile } from '@lobechat/utils/client';
 import type { DropdownItem } from '@lobehub/ui';
 import {
   ActionIcon,
@@ -12,6 +11,7 @@ import {
   Tag,
   toast,
 } from '@lobehub/ui';
+import { exportJSONFile } from '@northcx/utils/client';
 import {
   BookOpen,
   Download,

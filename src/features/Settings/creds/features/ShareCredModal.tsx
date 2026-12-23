@@ -1,8 +1,8 @@
 'use client';
 
-import { type UserCredSummary } from '@lobechat/types';
 import { Button, createModal, Flexbox, Icon, Select, Tag, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type UserCredSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t } from 'i18next';
 import { Lock, Users } from 'lucide-react';

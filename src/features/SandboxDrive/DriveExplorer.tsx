@@ -1,6 +1,5 @@
 'use client';
 
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
 import {
   ActionIcon,
   Button,
@@ -13,6 +12,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import * as stylex from '@stylexjs/stylex';
 import {
   DownloadIcon,

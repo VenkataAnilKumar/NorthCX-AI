@@ -2,9 +2,9 @@ import {
   AGENT_DOCUMENT_FILE_TYPE,
   CUSTOM_DOCUMENT_FILE_TYPE,
   MARKDOWN_DOCUMENT_FILE_TYPES,
-} from '@lobechat/const';
-import type { DocumentAccessScope } from '@lobechat/types';
-import { ordinaryDocumentAccessScope } from '@lobechat/types';
+} from '@northcx/const';
+import type { DocumentAccessScope } from '@northcx/types';
+import { ordinaryDocumentAccessScope } from '@northcx/types';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 
 import type { DocumentItem, NewTopicDocument } from '../schemas';

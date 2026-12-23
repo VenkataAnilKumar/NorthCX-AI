@@ -4,7 +4,7 @@ import type {
   MemoryContextStoryList,
   MemoryContextStorySummary,
   UserMemoryDossierStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, desc, eq, inArray, isNotNull, isNull, type SQL, sql } from 'drizzle-orm';
 
 import {

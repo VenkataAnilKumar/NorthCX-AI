@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import type { MemorySourceType } from '@lobechat/types';
-import { MemorySourceType as MemorySourceTypeEnum } from '@lobechat/types';
+import { type MemorySourceType, MemorySourceType as MemorySourceTypeEnum } from '@northcx/types';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import utc from 'dayjs/plugin/utc';
@@ -142,7 +141,7 @@ export const buildIngestPayload = (
       );
     }
 
-    console.log(
+    console.info(
       `[locomo converter] processing sample ${sample.sample_id} session ${session.id} (on ${session.dateTime ?? 'unknown dateTime'}) with ${session.turns.length} turns`,
     );
 

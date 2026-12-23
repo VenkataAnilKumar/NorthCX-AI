@@ -1,4 +1,4 @@
-import { getRuntimeErrorI18nKey } from '@lobechat/model-runtime/errors';
+import { getRuntimeErrorI18nKey } from '@northcx/model-runtime/errors';
 
 /**
  * Loose `t` shape that accepts any key / vars — the type-safe key inference in
@@ -11,7 +11,7 @@ type LooseT = (key: string, vars?: Record<string, unknown>) => string;
  * `modelRuntime` namespace (one key per `AgentRuntimeErrorType`) and the legacy
  * `error.response.<X>` map. The routing rule itself lives in
  * `getRuntimeErrorI18nKey` so it stays in sync with the non-React
- * `getMessageError` in `@lobechat/fetch-sse`.
+ * `getMessageError` in `@northcx/fetch-sse`.
  *
  * The caller should pre-load both namespaces:
  * `useTranslation(['error', 'modelRuntime'])`.

@@ -1,6 +1,6 @@
-import type { AgentEvent, BlobStore } from '@lobechat/agent-runtime';
-import { ToolNameResolver } from '@lobechat/context-engine';
-import type { ChatMethodOptions, ModelRuntime } from '@lobechat/model-runtime';
+import type { AgentEvent, BlobStore } from '@northcx/agent-runtime';
+import { ToolNameResolver } from '@northcx/context-engine';
+import type { ChatMethodOptions, ModelRuntime } from '@northcx/model-runtime';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { runWithInvocationDeadline } from '@/server/utils/invocationDeadline';
@@ -21,7 +21,7 @@ const attachTraceIdLater = async (error: { _responseBody?: unknown }) => {
   error._responseBody = { traceId: 'trace-1' };
 };
 
-vi.mock('@lobechat/model-runtime', async () => {
+vi.mock('@northcx/model-runtime', async () => {
   const { isEmptyModelCompletion, ModelEmptyError } =
     await import('../../../../../../packages/model-runtime/src/errors/modelEmptyCompletion');
   const { isModelRefusalFinishReason, ModelRefusalError } =
@@ -572,7 +572,7 @@ describe('ServerCallLlmAttempt', () => {
     await expect(rejected.execute()).rejects.toThrow('upstream request failed');
     expect(rejectedHook).not.toHaveBeenCalled();
 
-    const { ModelEmptyError } = await import('@lobechat/model-runtime');
+    const { ModelEmptyError } = await import('@northcx/model-runtime');
     const emptyError = new ModelEmptyError();
     const {
       attempt: empty,

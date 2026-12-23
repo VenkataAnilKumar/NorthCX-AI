@@ -1,4 +1,4 @@
-import { parseWidgetOutput, WIDGET_OUTPUT_LIMITS } from '@lobechat/widget-spec';
+import { parseWidgetOutput, WIDGET_OUTPUT_LIMITS } from '@northcx/widget-spec';
 import { describe, expect, it } from 'vitest';
 
 const json = (value: unknown) => JSON.stringify(value);

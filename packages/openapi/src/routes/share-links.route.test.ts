@@ -70,7 +70,7 @@ vi.mock('@/business/server/lambda-routers/agentShare', async () => {
   };
 });
 
-vi.mock('@lobechat/business-const', async (importOriginal) => {
+vi.mock('@northcx/business-const', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -88,7 +88,7 @@ vi.mock('@/server/featureFlags', async (importOriginal) => ({
 const { getTestDB } = await import('@/database/core/getTestDB');
 const { agentShares, agents, apiKeys, topicShares, topics, users, workspaceMembers, workspaces } =
   await import('@/database/schemas');
-const { hashApiKey } = await import('@lobechat/utils/server');
+const { hashApiKey } = await import('@northcx/utils/server');
 const { HTTPException } = await import('hono/http-exception');
 const { errorInitFromException, renderApiError } = await import('../common/errors');
 const { userAuthMiddleware } = await import('../middleware/auth');

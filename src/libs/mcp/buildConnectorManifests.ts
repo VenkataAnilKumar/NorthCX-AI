@@ -1,6 +1,6 @@
-import { buildConnectorManifest, resolveConnectorLinkParam } from '@lobechat/mecha';
-import { needsConnectorReauthorization, type ToolManifest } from '@lobechat/types';
-import { connectorConnectVia, connectorDeviceBinding } from '@lobechat/utils/mcpEndpoint';
+import { buildConnectorManifest, resolveConnectorLinkParam } from '@northcx/mecha';
+import { needsConnectorReauthorization, type ToolManifest } from '@northcx/types';
+import { connectorConnectVia, connectorDeviceBinding } from '@northcx/utils/mcpEndpoint';
 
 import type { DecryptedConnector } from '@/database/models/connector';
 import type { UserConnectorToolItem } from '@/database/schemas';

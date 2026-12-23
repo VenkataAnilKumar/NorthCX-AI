@@ -1,7 +1,7 @@
 'use client';
 
-import type { VerifyEvidenceChapter } from '@lobechat/types';
 import { useVideoState, type VideoPlayer, type VideoState } from '@lobehub/ui';
+import type { VerifyEvidenceChapter } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useLayoutEffect, useRef } from 'react';

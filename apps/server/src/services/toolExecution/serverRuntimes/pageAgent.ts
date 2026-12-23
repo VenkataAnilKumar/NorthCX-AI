@@ -1,9 +1,9 @@
-import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
+import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import {
   PageAgentExecutionRuntime,
   type PageAgentRuntimeService,
-} from '@lobechat/builtin-tool-page-agent/executionRuntime';
-import { EditorRuntime } from '@lobechat/editor-runtime';
+} from '@northcx/builtin-tool-page-agent/executionRuntime';
+import { EditorRuntime } from '@northcx/editor-runtime';
 
 import { withHeadlessEditorLock } from '@/server/services/agentDocuments/headlessEditor';
 import {

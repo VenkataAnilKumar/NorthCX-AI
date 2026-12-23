@@ -1,5 +1,5 @@
-import { filterEnabledCredentials } from '@lobechat/types';
 import { Icon, Text } from '@lobehub/ui';
+import { filterEnabledCredentials } from '@northcx/types';
 import { KeyRoundIcon, PlusIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

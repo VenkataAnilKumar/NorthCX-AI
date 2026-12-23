@@ -1,4 +1,4 @@
-import type { WorkListBaseItem } from '@lobechat/types';
+import type { WorkListBaseItem } from '@northcx/types';
 
 export type WorkCardActionsTarget = Pick<
   WorkListBaseItem,

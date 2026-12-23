@@ -1,4 +1,4 @@
-import type { GoalConfig, ProviderConfig, UserSystemAgentConfig } from '@lobechat/types';
+import type { GoalConfig, ProviderConfig, UserSystemAgentConfig } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { UserModel } from '@/database/models/user';

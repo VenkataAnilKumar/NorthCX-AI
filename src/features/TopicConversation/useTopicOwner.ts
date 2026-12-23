@@ -1,6 +1,6 @@
 'use client';
 
-import type { RecentItem } from '@lobechat/types';
+import type { RecentItem } from '@northcx/types';
 import { useEffect, useRef } from 'react';
 
 import { useChatStore } from '@/store/chat';

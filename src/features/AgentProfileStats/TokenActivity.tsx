@@ -1,8 +1,8 @@
 'use client';
 
-import type { AgentProfileStatsDay } from '@lobechat/types';
 import { Heatmaps } from '@lobehub/charts';
 import { Block, cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { AgentProfileStatsDay } from '@northcx/types';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

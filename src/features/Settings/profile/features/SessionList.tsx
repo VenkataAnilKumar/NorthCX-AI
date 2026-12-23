@@ -1,7 +1,7 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Button, confirmModal, Divider, Flexbox, Icon, Tag, Text, toast } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { MonitorIcon, SmartphoneIcon, TabletIcon } from 'lucide-react';

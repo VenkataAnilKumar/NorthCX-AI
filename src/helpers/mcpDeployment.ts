@@ -1,4 +1,4 @@
-import { shouldConnectViaDevice } from '@lobechat/utils/mcpEndpoint';
+import { shouldConnectViaDevice } from '@northcx/utils/mcpEndpoint';
 
 /** The parts of a Market deployment option the install decision reads. */
 export interface McpDeploymentOptionLike {

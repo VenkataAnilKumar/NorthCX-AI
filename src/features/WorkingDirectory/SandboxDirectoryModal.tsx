@@ -1,6 +1,5 @@
 'use client';
 
-import type { SandboxDrive } from '@lobechat/builtin-tool-cloud-sandbox';
 import {
   Center,
   createModal,
@@ -11,6 +10,7 @@ import {
   Spin,
   useModalContext,
 } from '@lobehub/ui';
+import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
 import { t } from 'i18next';
 import { LockIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';

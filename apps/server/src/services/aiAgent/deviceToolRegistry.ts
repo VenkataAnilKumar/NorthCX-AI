@@ -19,7 +19,7 @@
  *      because the manifest was still resolvable in the engine even when
  *      the rule-layer gate denied it).
  */
-import { builtinTools } from '@lobechat/builtin-tools';
+import { builtinTools } from '@northcx/builtin-tools';
 import {
   DEVICE_TOOL_IDENTIFIERS,
   DEVICE_TOOL_MANIFESTS,
@@ -27,9 +27,9 @@ import {
   filterAllowedBuiltinTools,
   isDeviceToolIdentifier,
   REMOTE_DEVICE_TOOL_IDENTIFIERS,
-} from '@lobechat/mecha';
+} from '@northcx/mecha';
 
-// The registry and the walls live in `@lobechat/mecha` so both hosts agree
+// The registry and the walls live in `@northcx/mecha` so both hosts agree
 // on which builtin tools are device tools; re-exported for the server callers.
 export {
   DEVICE_TOOL_IDENTIFIERS,

@@ -1,8 +1,8 @@
 'use client';
 
-import type { WidgetLayoutIconName, WidgetLayoutNode } from '@lobechat/types';
-import { WIDGET_LAYOUT_LIMITS } from '@lobechat/types';
 import { Icon } from '@lobehub/ui';
+import type { WidgetLayoutIconName, WidgetLayoutNode } from '@northcx/types';
+import { WIDGET_LAYOUT_LIMITS } from '@northcx/types';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import * as stylex from '@stylexjs/stylex';
 import { type CSSProperties, Fragment, type ReactNode, useId } from 'react';

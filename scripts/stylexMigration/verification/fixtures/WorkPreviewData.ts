@@ -1,4 +1,4 @@
-import type { WorkSummaryItem } from '@lobechat/types';
+import type { WorkSummaryItem } from '@northcx/types';
 
 const timestamp = new Date('2026-01-01T00:00:00Z');
 const common = {

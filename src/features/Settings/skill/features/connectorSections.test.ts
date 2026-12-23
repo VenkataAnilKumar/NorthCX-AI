@@ -1,4 +1,4 @@
-import { getConnectorCatalog, RecommendedSkillType } from '@lobechat/const';
+import { getConnectorCatalog, RecommendedSkillType } from '@northcx/const';
 import { createInstance } from 'i18next';
 import { describe, expect, it } from 'vitest';
 

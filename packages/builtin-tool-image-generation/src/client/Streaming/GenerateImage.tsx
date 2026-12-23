@@ -1,6 +1,6 @@
 'use client';
 
-import type { BuiltinStreamingProps } from '@lobechat/types';
+import type { BuiltinStreamingProps } from '@northcx/types';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

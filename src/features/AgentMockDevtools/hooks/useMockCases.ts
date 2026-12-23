@@ -1,5 +1,5 @@
-import type { MockCase } from '@lobechat/agent-mock';
-import { BUILTIN_CASES, snapshotToMockCase } from '@lobechat/agent-mock';
+import type { MockCase } from '@northcx/agent-mock';
+import { BUILTIN_CASES, snapshotToMockCase } from '@northcx/agent-mock';
 import useSWR from 'swr';
 
 interface SnapshotIndex {

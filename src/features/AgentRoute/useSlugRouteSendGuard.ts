@@ -1,5 +1,5 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import { toast } from '@lobehub/ui';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import { t } from 'i18next';
 import { useMemo, useRef } from 'react';
 import { useParams } from 'react-router';

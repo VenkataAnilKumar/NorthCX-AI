@@ -1,11 +1,11 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import LobeBase from './lobebase';
 
 const loadProviderIds = async (enableBusinessFeatures: boolean) => {
   vi.resetModules();
-  vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+  vi.doMock('@northcx/business-const', async (importOriginal) => ({
     ...(await importOriginal<typeof BusinessConst>()),
     ENABLE_BUSINESS_FEATURES: enableBusinessFeatures,
   }));
@@ -16,7 +16,7 @@ const loadProviderIds = async (enableBusinessFeatures: boolean) => {
 
 describe('LobeBase provider', () => {
   afterEach(() => {
-    vi.doUnmock('@lobechat/business-const');
+    vi.doUnmock('@northcx/business-const');
   });
 
   it('is not offered in the self-hosted provider list', async () => {
@@ -39,7 +39,7 @@ describe('LobeBase provider', () => {
   it('follows a business-mode switch made after the module loaded', async () => {
     let enableBusinessFeatures = true;
     vi.resetModules();
-    vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+    vi.doMock('@northcx/business-const', async (importOriginal) => ({
       ...(await importOriginal<typeof BusinessConst>()),
       get ENABLE_BUSINESS_FEATURES() {
         return enableBusinessFeatures;

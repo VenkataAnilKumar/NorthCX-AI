@@ -1,8 +1,8 @@
-import { AUTH_REQUIRED_HEADER } from '@lobechat/desktop-bridge';
-import { getErrorCodeSpec } from '@lobechat/model-runtime/errors/specs';
-import type { ILobeAgentRuntimeErrorType } from '@lobechat/model-runtime/types/error';
-import type { ErrorResponse, ErrorType } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import { AUTH_REQUIRED_HEADER } from '@northcx/desktop-bridge';
+import { getErrorCodeSpec } from '@northcx/model-runtime/errors/specs';
+import type { ILobeAgentRuntimeErrorType } from '@northcx/model-runtime/types/error';
+import type { ErrorResponse, ErrorType } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 
 /**
  * Error types that indicate a real authentication failure.

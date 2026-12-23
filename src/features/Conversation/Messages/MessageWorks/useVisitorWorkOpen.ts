@@ -1,4 +1,4 @@
-import type { WorkSummaryItem } from '@lobechat/types';
+import type { WorkSummaryItem } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { openCollectionModal } from '@/features/CollectionModal/loader';

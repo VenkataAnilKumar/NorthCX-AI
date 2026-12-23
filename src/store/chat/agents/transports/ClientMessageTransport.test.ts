@@ -1,4 +1,4 @@
-import type { CreateMessageParams } from '@lobechat/types';
+import type { CreateMessageParams } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageService } from '@/services/message';

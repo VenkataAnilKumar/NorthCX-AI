@@ -4,7 +4,7 @@ import {
   type ArtboardPublishSnapshot,
   type CanvasPublishBundle,
   type CanvasPublishFile,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export interface ArtboardPublishFile {
   bytes: Uint8Array;

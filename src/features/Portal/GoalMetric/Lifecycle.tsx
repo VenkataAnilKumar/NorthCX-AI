@@ -1,7 +1,7 @@
-import type { GoalEventType, GoalGraphEvent, GoalNodeKind } from '@lobechat/types';
 import { cssVar as cssVarValue, Empty, Flexbox, Icon, Text } from '@lobehub/ui';
 import { GithubIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { GoalEventType, GoalGraphEvent, GoalNodeKind } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import {

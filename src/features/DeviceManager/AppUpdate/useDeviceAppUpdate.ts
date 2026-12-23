@@ -1,5 +1,5 @@
-import type { DeviceAppUpdateStateResult } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import type { DeviceAppUpdateStateResult } from '@northcx/types';
 import { useEffect, useState } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

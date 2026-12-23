@@ -1,23 +1,23 @@
 // Disable the auto sort key eslint rule to make the code more logic and readable
-import { createCallAgentManifest } from '@lobechat/builtin-tool-agent-management';
-import { GoalIdentifier, isGoalPrompt } from '@lobechat/builtin-tool-goal';
-import { isDesktop, isHeterogeneousAgentModelId, LOADING_FLAT } from '@lobechat/const';
-import { collectHeteroAttachedFiles } from '@lobechat/heterogeneous-agents';
+import { toast } from '@lobehub/ui';
+import { createCallAgentManifest } from '@northcx/builtin-tool-agent-management';
+import { GoalIdentifier, isGoalPrompt } from '@northcx/builtin-tool-goal';
+import { isDesktop, isHeterogeneousAgentModelId, LOADING_FLAT } from '@northcx/const';
+import { collectHeteroAttachedFiles } from '@northcx/heterogeneous-agents';
 import type {
   ChatTopicMetadata,
   ConversationContext,
   MessageMetadata,
   SendMessageParams,
   SendMessageServerResponse,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   applicableAgentDeviceOverride,
   applyTopicModelToHeterogeneousProvider,
   resolveAgentAgencyConfig,
   toComposerUserMessage,
-} from '@lobechat/types';
-import { generateEntityId, nanoid } from '@lobechat/utils';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
+import { generateEntityId, nanoid } from '@northcx/utils';
 import { t } from 'i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

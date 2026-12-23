@@ -1,7 +1,7 @@
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { CustomPluginParams, ResolvedConnectorRef } from '@lobechat/types';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { CustomPluginParams, ResolvedConnectorRef } from '@northcx/types';
 import debug from 'debug';
 
 import {

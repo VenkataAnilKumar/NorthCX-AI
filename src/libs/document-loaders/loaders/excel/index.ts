@@ -1,4 +1,4 @@
-import { preflightXlsxZip } from '@lobechat/file-loaders/src/xlsxBudget';
+import { preflightXlsxZip } from '@northcx/file-loaders/src/xlsxBudget';
 import type { CellValue } from 'exceljs';
 
 import type { DocumentChunk } from '../../types';

@@ -1,4 +1,3 @@
-import type { TaskDetailWorkspaceNode } from '@lobechat/types';
 import {
   ActionIcon,
   Block,
@@ -13,6 +12,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TaskDetailWorkspaceNode } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FileLock2Icon, FileTextIcon, MoreHorizontal, Package, Trash } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';

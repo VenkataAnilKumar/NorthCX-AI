@@ -9,7 +9,7 @@ Prevent regressions of #16601 / GHSA-53h9-fmjf-frwr: user-provided skill and ima
 
 Report a server-side HTTP request only when this file shows a user-controlled destination (request input, imported manifest, webhook URL, uploaded metadata, or a helper explicitly accepting an external URL) reaching raw fetch, axios, got, or node HTTP APIs without an SSRF-safe transport. Follow local aliases. A URL parser, https-only check, hostname blacklist, or DNS preflight followed by ordinary fetch is not equivalent to connect-time IP checks and redirect-hop validation.
 
-Anchor on the network request. Name the untrusted source and unsafe sink. Suggest the existing ssrfSafeFetch from @lobechat/ssrf-safe-fetch (or an equivalent transport that validates resolved addresses at connection time and every redirect). Never suggest a home-grown hostname regex as the fix.
+Anchor on the network request. Name the untrusted source and unsafe sink. Suggest the existing ssrfSafeFetch from @northcx/ssrf-safe-fetch (or an equivalent transport that validates resolved addresses at connection time and every redirect). Never suggest a home-grown hostname regex as the fix.
 
 Do not report:
 - ssrfSafeFetch, a locally visible wrapper around it, or a transport with equivalent visible protections;

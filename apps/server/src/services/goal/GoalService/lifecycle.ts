@@ -1,4 +1,4 @@
-import type { GoalGraphSnapshot, GoalItem, GoalStatus, TaskItem } from '@lobechat/types';
+import type { GoalGraphSnapshot, GoalItem, GoalStatus, TaskItem } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';

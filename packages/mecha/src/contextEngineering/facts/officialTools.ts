@@ -1,6 +1,6 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { type ConnectorCatalogItem, getConnectorCatalog } from '@lobechat/const';
-import type { AvailablePluginInfo, OfficialToolItem } from '@lobechat/context-engine';
+import { builtinTools } from '@northcx/builtin-tools';
+import { type ConnectorCatalogItem, getConnectorCatalog } from '@northcx/const';
+import type { AvailablePluginInfo, OfficialToolItem } from '@northcx/context-engine';
 
 import type { ContextFactRequest } from './types';
 

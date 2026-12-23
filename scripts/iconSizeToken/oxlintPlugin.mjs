@@ -1,5 +1,5 @@
 const MESSAGE =
-  'Icon size must not be a hard-coded number. Next to a text label, omit size so the icon inherits the label font-size (1em; lucide components take size="1em"). Otherwise use ICON_SIZE / ICON_DISPLAY_SIZE from @lobechat/const/iconSize.';
+  'Icon size must not be a hard-coded number. Next to a text label, omit size so the icon inherits the label font-size (1em; lucide components take size="1em"). Otherwise use ICON_SIZE / ICON_DISPLAY_SIZE from @northcx/const/iconSize.';
 
 const isNumericLiteral = (node) =>
   node?.type === 'Literal' &&

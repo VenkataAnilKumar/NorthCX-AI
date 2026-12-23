@@ -1,6 +1,6 @@
-import { WORKTREE_BRANCH_PREFIX } from '@lobechat/const';
-import type { WorkingDirConfig } from '@lobechat/types';
-import { deriveWorktreePath } from '@lobechat/types';
+import { WORKTREE_BRANCH_PREFIX } from '@northcx/const';
+import type { WorkingDirConfig } from '@northcx/types';
+import { deriveWorktreePath } from '@northcx/types';
 
 import { deviceGateway } from '@/server/services/deviceGateway';
 

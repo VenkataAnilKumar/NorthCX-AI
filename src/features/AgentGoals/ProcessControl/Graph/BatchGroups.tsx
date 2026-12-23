@@ -1,6 +1,5 @@
 'use client';
 
-import type { GoalRolloutPlanSkill, GoalRolloutRetro, GoalRolloutVerifier } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -11,6 +10,7 @@ import {
   Icon,
   Tooltip,
 } from '@lobehub/ui';
+import type { GoalRolloutPlanSkill, GoalRolloutRetro, GoalRolloutVerifier } from '@northcx/types';
 import { Handle, type NodeProps, Position } from '@xyflow/react';
 import {
   Check,

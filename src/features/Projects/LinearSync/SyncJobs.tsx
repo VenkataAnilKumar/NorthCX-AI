@@ -1,8 +1,8 @@
 'use client';
 
-import type { LinearSyncJobView, LinearSyncRuleView } from '@lobechat/types';
 import { Button, Flexbox, Icon, Spin, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { LinearSyncJobView, LinearSyncRuleView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CircleAlertIcon, CircleCheckIcon, CircleStopIcon } from 'lucide-react';
 import { memo, useState } from 'react';

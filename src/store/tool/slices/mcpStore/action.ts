@@ -1,6 +1,6 @@
-import { CURRENT_VERSION, hasCallableMcpEndpoint, isDesktop } from '@lobechat/const';
-import { type ToolManifest } from '@lobechat/types';
 import { type PluginItem } from '@lobehub/market-sdk';
+import { CURRENT_VERSION, hasCallableMcpEndpoint, isDesktop } from '@northcx/const';
+import { type ToolManifest } from '@northcx/types';
 import { type TRPCClientError } from '@trpc/client';
 import debug from 'debug';
 import { omit } from 'es-toolkit/compat';

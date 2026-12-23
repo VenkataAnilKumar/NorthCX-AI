@@ -1,9 +1,5 @@
-import type {
-  QQApiClient,
-  QQPassiveSlot,
-  QQPassiveThreadType,
-} from '@lobechat/chat-adapter-qq';
-import { QQ_PASSIVE_LIMITS } from '@lobechat/chat-adapter-qq';
+import type { QQApiClient, QQPassiveSlot, QQPassiveThreadType } from '@northcx/chat-adapter-qq';
+import { QQ_PASSIVE_LIMITS } from '@northcx/chat-adapter-qq';
 import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';
@@ -43,10 +39,7 @@ export const deferQQReply = async (
   if (!content.trim()) return;
 
   log('passive window closed for %s, deferring reply (%d chars)', platformThreadId, content.length);
-  await redisService.qqPassive.savePending(
-    passiveKeyOf(applicationId, platformThreadId),
-    content,
-  );
+  await redisService.qqPassive.savePending(passiveKeyOf(applicationId, platformThreadId), content);
 };
 
 /** Text send that carries the reserved slot's `msg_id` / `msg_seq`. */

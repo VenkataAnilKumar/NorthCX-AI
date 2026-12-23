@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type * as SSRFSafeFetchModule from '@lobechat/ssrf-safe-fetch';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import type * as SSRFSafeFetchModule from '@northcx/ssrf-safe-fetch';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import type OpenAI from 'openai';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -11,11 +11,11 @@ import { createOpenAICompatibleImage } from './createImage';
 
 // Mock the console to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('@lobechat/ssrf-safe-fetch', async (importOriginal) => {
+vi.mock('@northcx/ssrf-safe-fetch', async (importOriginal) => {
   const mod = await importOriginal<typeof SSRFSafeFetchModule>();
   return { ...mod, ssrfSafeFetch: vi.fn() };
 });

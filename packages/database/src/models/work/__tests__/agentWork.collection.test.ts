@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { AgentWorkRunContext, CollectionWorkItem } from '@lobechat/types';
-import { COLLECTION_WORK_MAX_ITEMS } from '@lobechat/types';
+import type { AgentWorkRunContext, CollectionWorkItem } from '@northcx/types';
+import { COLLECTION_WORK_MAX_ITEMS } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

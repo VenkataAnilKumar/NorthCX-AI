@@ -2,7 +2,7 @@ import type {
   AgentStreamEvent,
   StreamChunkData,
   ToolStateChunkData,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 
 const GATEWAY_STREAM_UPDATE_INTERVAL_MS = 300;
 

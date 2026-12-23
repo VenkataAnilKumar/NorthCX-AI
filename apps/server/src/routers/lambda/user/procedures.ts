@@ -1,4 +1,4 @@
-import { errorCauseFrom } from '@lobechat/utils';
+import { errorCauseFrom } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 
 import { MessageModel } from '@/database/models/message';

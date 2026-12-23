@@ -1,4 +1,4 @@
-import { trace } from '@lobechat/observability-otel/api';
+import { trace } from '@northcx/observability-otel/api';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

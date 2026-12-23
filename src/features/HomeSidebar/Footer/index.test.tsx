@@ -1,4 +1,4 @@
-import type * as LobechatConst from '@lobechat/const';
+import type * as LobechatConst from '@northcx/const';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -59,7 +59,7 @@ const renderFooter = async ({
     settings: { general: {} },
   };
 
-  vi.doMock('@lobechat/const', async (importOriginal) => {
+  vi.doMock('@northcx/const', async (importOriginal) => {
     const actual = (await importOriginal()) as typeof LobechatConst;
 
     return {
@@ -156,7 +156,7 @@ const renderFooter = async ({
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.doUnmock('@lobechat/const');
+  vi.doUnmock('@northcx/const');
   vi.doUnmock('@/libs/analytics/client');
   vi.doUnmock('@/components/ChangelogModal');
   vi.doUnmock('@/components/FeedbackModal');

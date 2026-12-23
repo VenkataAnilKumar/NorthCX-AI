@@ -1,4 +1,4 @@
-import type { AcceptanceReview, AcceptanceReviewMark } from '@lobechat/types';
+import type { AcceptanceReview, AcceptanceReviewMark } from '@northcx/types';
 import { and, count, eq, sql } from 'drizzle-orm';
 import pMap from 'p-map';
 

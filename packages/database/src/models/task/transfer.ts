@@ -1,5 +1,5 @@
-import type { NewTask } from '@lobechat/types';
-import { withoutTaskExecutionSelection } from '@lobechat/types';
+import type { NewTask } from '@northcx/types';
+import { withoutTaskExecutionSelection } from '@northcx/types';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import {

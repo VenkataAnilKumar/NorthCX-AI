@@ -1,8 +1,8 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import { getFixedAgentWorkingDirectory, hasFixedWorkingDirectoryPolicy } from '@lobechat/types';
 import { Icon, Tooltip } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import { getFixedAgentWorkingDirectory, hasFixedWorkingDirectoryPolicy } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { LockIcon } from 'lucide-react';
 import { memo } from 'react';

@@ -1,4 +1,4 @@
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -119,8 +119,8 @@ vi.mock('@/database/server', () => ({
 const mocks = vi.hoisted(() => ({
   businessConst: { ENABLE_BUSINESS_FEATURES: true },
 }));
-vi.mock('@lobechat/business-const', async () => {
-  const actual = await vi.importActual<typeof BusinessConst>('@lobechat/business-const');
+vi.mock('@northcx/business-const', async () => {
+  const actual = await vi.importActual<typeof BusinessConst>('@northcx/business-const');
   return {
     ...actual,
     // `packages/utils/src/apiKey.ts` reads this dynamically (`import * as

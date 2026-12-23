@@ -5,8 +5,8 @@ import type {
   AgentAccountPersistedKind,
   AgentAccountSettings,
   AgentAccountStatus,
-} from '@lobechat/types';
-import { AGENT_ACCOUNT_KINDS } from '@lobechat/types';
+} from '@northcx/types';
+import { AGENT_ACCOUNT_KINDS } from '@northcx/types';
 import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 
 import type { AgentAccountItem, NewAgentAccount } from '../schemas';

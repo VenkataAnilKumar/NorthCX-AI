@@ -1,6 +1,6 @@
 'use client';
 
-import { GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@lobechat/const';
+import { GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@northcx/const';
 import { memo, useLayoutEffect, useRef } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router';
 

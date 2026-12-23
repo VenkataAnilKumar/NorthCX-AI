@@ -1,5 +1,5 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
-import type { GitHubConnectorClient, GitHubUserProfile } from '@lobechat/connector-data/github';
+import { ConnectorDataError } from '@northcx/connector-data';
+import type { GitHubConnectorClient, GitHubUserProfile } from '@northcx/connector-data/github';
 import { describe, expect, it, vi } from 'vitest';
 
 import { githubUnderstandingProvider } from './github';

@@ -1,7 +1,7 @@
 'use client';
 
-import type { NorthCXKnowledgeDocument } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, SearchBar } from '@lobehub/ui';
+import type { NorthCXKnowledgeDocument } from '@northcx/types';
 import { BookOpenIcon, ClockAlertIcon, FileTextIcon, GlobeIcon, PlusIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';

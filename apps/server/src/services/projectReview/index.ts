@@ -3,8 +3,8 @@ import {
   PROJECT_MEMBER_ROLES,
   PROJECT_PRIVATE_TRANSFER,
   type ProjectMemberRole,
-} from '@lobechat/types';
-import { normalizeSiteOrigin } from '@lobechat/utils/siteOrigin';
+} from '@northcx/types';
+import { normalizeSiteOrigin } from '@northcx/utils/siteOrigin';
 import { TRPCError } from '@trpc/server';
 import { and, asc, eq, inArray, isNull, ne } from 'drizzle-orm';
 

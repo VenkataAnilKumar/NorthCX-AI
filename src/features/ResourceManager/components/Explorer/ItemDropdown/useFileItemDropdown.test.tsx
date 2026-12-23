@@ -1,4 +1,4 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { fireEvent, render, renderHook, waitFor } from '@testing-library/react';
 import { Component } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,12 +1,12 @@
-import { ConnectorDataError } from '@lobechat/connector-data';
+import { ConnectorDataError } from '@northcx/connector-data';
 import type {
   GitHubContribution,
   GitHubPullRequest,
   GitHubRepository,
   GitHubUserProfile,
-} from '@lobechat/connector-data/github';
-import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@lobechat/prompts';
-import type { CollectionError, OnboardingTaskSource } from '@lobechat/types';
+} from '@northcx/connector-data/github';
+import { DEFAULT_ONBOARDING_TASK_RECOMMENDATION_PROMPT_CONFIG } from '@northcx/prompts';
+import type { CollectionError, OnboardingTaskSource } from '@northcx/types';
 
 import type { GitHubTaskRecommendationProviderConfig } from '../config';
 import type { TaskRecommendationProvider } from '../types';

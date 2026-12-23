@@ -1,4 +1,4 @@
-import { acceptanceVisibilities } from '@lobechat/const/verify';
+import { acceptanceVisibilities } from '@northcx/const/verify';
 import { TRPCError } from '@trpc/server';
 import { inArray } from 'drizzle-orm';
 import pMap from 'p-map';

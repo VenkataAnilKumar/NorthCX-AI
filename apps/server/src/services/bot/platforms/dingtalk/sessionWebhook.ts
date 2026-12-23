@@ -1,8 +1,8 @@
-import type { DingTalkAdapter, DingTalkRawMessage } from '@lobechat/chat-adapter-dingtalk';
+import type { DingTalkAdapter, DingTalkRawMessage } from '@northcx/chat-adapter-dingtalk';
 import {
   DINGTALK_CONVERSATION_TYPE,
   verifyCallbackSignature,
-} from '@lobechat/chat-adapter-dingtalk';
+} from '@northcx/chat-adapter-dingtalk';
 import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';

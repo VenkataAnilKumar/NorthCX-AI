@@ -1,7 +1,7 @@
 // @vitest-environment node
-import type { LobeRuntimeAI } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType, ModelRuntime } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import type { LobeRuntimeAI } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType, ModelRuntime } from '@northcx/model-runtime';
+import { ChatErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';

@@ -6,7 +6,7 @@ import {
   showsBuiltinStreamingWhilePending,
 } from './displayControls';
 
-vi.mock('@lobechat/builtin-tool-claude-code/client', () => ({
+vi.mock('@northcx/builtin-tool-claude-code/client', () => ({
   ClaudeCodeIdentifier: 'claude-code',
   // Stand-in for the real resolver: only `Read` on an uploaded image expands.
   resolveClaudeCodeRenderDisplayControl: (apiName: string, pluginState?: any) =>

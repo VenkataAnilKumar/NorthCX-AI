@@ -4,7 +4,7 @@ import type {
   AcceptanceReviewAnnotation,
   ReviewProposalOutcome,
   VerifyCheckDecisionDetail,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

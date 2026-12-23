@@ -1,4 +1,4 @@
-import type { ChannelRunTopicRequester } from '@lobechat/types';
+import type { ChannelRunTopicRequester } from '@northcx/types';
 
 import AgentAvatar from '@/components/AgentAvatar';
 import UserAvatar from '@/components/UserAvatar';

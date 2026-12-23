@@ -1,34 +1,34 @@
+import { type PluginManifest } from '@lobehub/market-sdk';
+import { type CallReportRequest } from '@lobehub/market-types';
+import { type ReadResourceResult } from '@modelcontextprotocol/client';
 import {
   CURRENT_VERSION,
   hasCallableMcpEndpoint,
   isDesktop,
   isMarketplaceInstallRunnable,
   keepsDesktopStdioExecution,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   getMcpServerFingerprint,
   isSyncedMcpToolVisibleTo,
   type McpServerAddress,
-} from '@lobechat/const/mcpApp';
-import type { McpElicitationCall } from '@lobechat/mcp-elicitation/types';
-import { resolveConnectorLinkParam } from '@lobechat/mecha';
+} from '@northcx/const/mcpApp';
+import type { McpElicitationCall } from '@northcx/mcp-elicitation/types';
+import { resolveConnectorLinkParam } from '@northcx/mecha';
 import {
   type ChatToolPayload,
   type CheckMcpInstallResult,
   type CustomPluginMetadata,
-} from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
+} from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
   isDeviceOnlyMcpEndpoint,
   type McpConnectVia,
-} from '@lobechat/utils/mcpEndpoint';
-import { deserializeMcpIpcPayload, serializeMcpIpcPayload } from '@lobechat/utils/mcpIpcPayload';
-import { toRecord } from '@lobechat/utils/object';
-import { type PluginManifest } from '@lobehub/market-sdk';
-import { type CallReportRequest } from '@lobehub/market-types';
-import { type ReadResourceResult } from '@modelcontextprotocol/client';
+} from '@northcx/utils/mcpEndpoint';
+import { deserializeMcpIpcPayload, serializeMcpIpcPayload } from '@northcx/utils/mcpIpcPayload';
+import { toRecord } from '@northcx/utils/object';
 import { omit } from 'es-toolkit/compat';
 
 import { runsOnAnotherDevice } from '@/helpers/mcpDeviceBinding';

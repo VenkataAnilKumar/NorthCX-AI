@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { InboundWebhookChannelDelivery, InboundWebhookDeliveryTargets } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { InboundWebhookChannelDelivery, InboundWebhookDeliveryTargets } from '@northcx/types';
 
 import type { ChannelDeliveryScope } from './runDelivery';
 

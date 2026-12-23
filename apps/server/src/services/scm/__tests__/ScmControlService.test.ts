@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { ScmActorAssociation } from '@lobechat/types';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { ScmActorAssociation } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

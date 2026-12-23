@@ -1,8 +1,8 @@
-import { builtinTools } from '@lobechat/builtin-tools';
-import { getComposioAppByIdentifier, hasCallableMcpEndpoint } from '@lobechat/const';
-import { isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import type { ConnectorVisibility } from '@lobechat/types';
-import { CONNECTOR_VISIBILITIES, upsertPluginMode } from '@lobechat/types';
+import { builtinTools } from '@northcx/builtin-tools';
+import { getComposioAppByIdentifier, hasCallableMcpEndpoint } from '@northcx/const';
+import { isFullAccessApiKey } from '@northcx/const/apiKeyScope';
+import type { ConnectorVisibility } from '@northcx/types';
+import { CONNECTOR_VISIBILITIES, upsertPluginMode } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 import { z } from 'zod';
@@ -952,7 +952,7 @@ const connectorCoreRouter = router({
 
   /**
    * Bootstrap a connector entry for a builtin tool (lobe-creds, lobe-local-system, etc.)
-   * by reading its manifest from @lobechat/builtin-tools.
+   * by reading its manifest from @northcx/builtin-tools.
    * Idempotent — safe to call on every open of the detail panel.
    */
   syncBuiltinTool: connectorProcedure

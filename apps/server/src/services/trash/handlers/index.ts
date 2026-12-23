@@ -1,4 +1,4 @@
-import type { TrashResourceType } from '@lobechat/types';
+import type { TrashResourceType } from '@northcx/types';
 
 import { businessTrashHandlers } from '@/business/server/trash-handlers';
 

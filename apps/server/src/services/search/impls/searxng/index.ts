@@ -1,5 +1,5 @@
-import { type UniformSearchResponse } from '@lobechat/types';
-import { SEARCH_SEARXNG_NOT_CONFIG } from '@lobechat/types';
+import { type UniformSearchResponse } from '@northcx/types';
+import { SEARCH_SEARXNG_NOT_CONFIG } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { toolsEnv } from '@/envs/tools';

@@ -1,5 +1,5 @@
-import type { UploadFileItem } from '@lobechat/types';
 import { extractMediaFromEditorState } from '@lobehub/editor';
+import type { UploadFileItem } from '@northcx/types';
 import type { SerializedEditorState } from 'lexical';
 import { describe, expect, it } from 'vitest';
 

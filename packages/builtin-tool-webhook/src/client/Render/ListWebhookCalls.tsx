@@ -1,8 +1,8 @@
 'use client';
 
-import type { BuiltinRenderProps, InboundWebhookDeliveryItem } from '@lobechat/types';
 import { Flexbox, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BuiltinRenderProps, InboundWebhookDeliveryItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';

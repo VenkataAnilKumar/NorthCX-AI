@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // serverDatabase middleware calls getServerDB(); stub it (the model mocks

@@ -1,5 +1,5 @@
-import { buildGoalOverviewPrompt } from '@lobechat/prompts';
-import type { InitialGoalOverviewContext } from '@lobechat/types';
+import { buildGoalOverviewPrompt } from '@northcx/prompts';
+import type { InitialGoalOverviewContext } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import type { PipelineContext } from '../../types';

@@ -1,10 +1,10 @@
-import type { DeviceMetricSeries, DeviceScope } from '@lobechat/types';
+import type { DeviceMetricSeries, DeviceScope } from '@northcx/types';
 import {
   bucketDeviceMetrics,
   DEVICE_METRIC_RETENTION_MS,
   DEVICE_METRIC_SAMPLE_INTERVAL_MS,
   DEVICE_METRIC_VIEW_WINDOW_MS,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,4 +1,4 @@
-import { GoalSupervisorIdentifier } from '@lobechat/builtin-tool-goal';
+import { GoalSupervisorIdentifier } from '@northcx/builtin-tool-goal';
 
 import { GoalSupervisorTools } from '@/server/services/goal/supervisor/tools';
 

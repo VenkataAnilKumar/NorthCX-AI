@@ -1,4 +1,4 @@
-import type { ShareVisitorTopicGroup } from '@lobechat/types';
+import type { ShareVisitorTopicGroup } from '@northcx/types';
 
 /** The most recently active visitor topic across all visitors, which the visitors page opens on. */
 export const getLatestVisitorTopicId = (groups: ShareVisitorTopicGroup[]): string | undefined => {

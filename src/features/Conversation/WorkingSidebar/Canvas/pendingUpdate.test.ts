@@ -1,4 +1,4 @@
-import { CanvasApiName, CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
+import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
 import { describe, expect, it } from 'vitest';
 
 import { getCanvasUpdateStatus } from './pendingUpdate';

@@ -28,7 +28,7 @@ const {
   mockSlackAuthTest: vi.fn(),
 }));
 
-vi.mock('@lobechat/chat-adapter-wechat', () => ({
+vi.mock('@northcx/chat-adapter-wechat', () => ({
   fetchQrCode: vi.fn(),
   getWechatTextSendCount: () => 1,
   pollQrStatus: vi.fn(),

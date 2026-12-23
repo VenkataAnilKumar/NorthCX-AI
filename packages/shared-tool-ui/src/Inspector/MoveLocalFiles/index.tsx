@@ -1,8 +1,8 @@
 'use client';
 
-import type { MoveFilesState } from '@lobechat/tool-runtime';
-import type { BuiltinInspectorProps } from '@lobechat/types';
 import { cssVar, cx, Icon, Text } from '@lobehub/ui';
+import type { MoveFilesState } from '@northcx/tool-runtime';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { Check, X } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

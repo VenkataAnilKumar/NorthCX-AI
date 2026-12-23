@@ -1,5 +1,5 @@
-import { mcpTransportCallId } from '@lobechat/mcp-elicitation/transport';
-import type { ChatToolPayload } from '@lobechat/types';
+import { mcpTransportCallId } from '@northcx/mcp-elicitation/transport';
+import type { ChatToolPayload } from '@northcx/types';
 import debug from 'debug';
 
 import type { ToolExecutionResultResponse } from '@/server/services/toolExecution/types';

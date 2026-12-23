@@ -1,4 +1,4 @@
-import type { ToolAfterCallContext } from '@lobechat/types';
+import type { ToolAfterCallContext } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { NotebookApiName } from '../types';

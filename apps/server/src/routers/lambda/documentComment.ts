@@ -2,8 +2,8 @@ import type {
   DocumentCommentAnchorList,
   DocumentCommentDetail,
   DocumentCommentItem as DocumentCommentDTO,
-} from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { z } from 'zod';

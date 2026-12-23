@@ -1,5 +1,5 @@
-import { formatSpeakerMessage } from '@lobechat/prompts';
-import type { BotSenderMetadata } from '@lobechat/types';
+import { formatSpeakerMessage } from '@northcx/prompts';
+import type { BotSenderMetadata } from '@northcx/types';
 
 import { SOURCE_MESSAGES_FIELD } from './mergeMessages';
 

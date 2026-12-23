@@ -1,5 +1,5 @@
-import type { AgentSkillErrorCode } from '@lobechat/builtin-tool-skills';
-import type { SkillAuthoringService } from '@lobechat/builtin-tool-skills/executionRuntime';
+import type { AgentSkillErrorCode } from '@northcx/builtin-tool-skills';
+import type { SkillAuthoringService } from '@northcx/builtin-tool-skills/executionRuntime';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

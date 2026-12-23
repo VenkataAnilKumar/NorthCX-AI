@@ -1,4 +1,4 @@
-import type { UploadFileItem } from '@lobechat/types';
+import type { UploadFileItem } from '@northcx/types';
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

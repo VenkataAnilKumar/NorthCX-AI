@@ -2,8 +2,8 @@ import {
   LocalSystemApiName,
   LocalSystemIdentifier,
   LocalSystemManifest,
-} from '@lobechat/builtin-tool-local-system';
-import { withShellBackgroundTask } from '@lobechat/tool-runtime';
+} from '@northcx/builtin-tool-local-system';
+import { withShellBackgroundTask } from '@northcx/tool-runtime';
 
 import { executeAuthorizedDeviceToolCall } from '@/server/services/deviceGateway/authorizedToolCall';
 import {

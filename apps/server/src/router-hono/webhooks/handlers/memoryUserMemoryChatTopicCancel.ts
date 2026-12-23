@@ -5,7 +5,7 @@ import {
   AsyncTaskType,
   type HourlyUserMemoryExtractionMetadata,
   type UserMemoryExtractionMetadata,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { Client as WorkflowClient } from '@upstash/workflow';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { Context } from 'hono';

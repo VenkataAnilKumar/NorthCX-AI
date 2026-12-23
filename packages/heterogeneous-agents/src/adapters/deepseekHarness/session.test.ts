@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import { describe, expect, it, vi } from 'vitest';
 
 import { DSH_ACP_PROFILE_ARGS, listDshAcpModels, spawnDshAcpSession } from './session';

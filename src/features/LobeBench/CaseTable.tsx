@@ -1,6 +1,5 @@
 'use client';
 
-import type { EvalCaseEnvironment } from '@lobechat/types';
 import {
   Block,
   Button,
@@ -16,6 +15,7 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { EvalCaseEnvironment } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { TFunction } from 'i18next';
 import { memo, useMemo, useState } from 'react';

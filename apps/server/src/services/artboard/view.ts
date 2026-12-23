@@ -5,7 +5,7 @@ import type {
   ArtboardCommentView,
   ArtboardContent,
   ArtboardItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { ArtboardCommentRow, ArtboardRow } from '@/database/models/artboard';
 import type { ArtboardCommentThread } from '@/database/models/artboard/comment';

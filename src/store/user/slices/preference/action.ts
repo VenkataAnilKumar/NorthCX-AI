@@ -1,4 +1,4 @@
-import { applyFavoriteModel, type FavoriteModel } from '@lobechat/types';
+import { applyFavoriteModel, type FavoriteModel } from '@northcx/types';
 
 import { userService } from '@/services/user';
 import { type StoreSetter } from '@/store/types';

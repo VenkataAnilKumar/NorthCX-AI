@@ -1,7 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListItem, DeviceWorkspaceShare } from '@lobechat/types';
 import {
   ActionIcon,
   confirmModal,
@@ -14,6 +12,8 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListItem, DeviceWorkspaceShare } from '@northcx/types';
 import dayjs from 'dayjs';
 import {
   ActivityIcon,

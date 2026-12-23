@@ -1,4 +1,4 @@
-import type { DynamicInterventionResolver } from '@lobechat/types';
+import type { DynamicInterventionResolver } from '@northcx/types';
 
 import type { SendMessageArgs } from './types';
 

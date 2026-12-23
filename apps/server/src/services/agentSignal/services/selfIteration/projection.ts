@@ -1,5 +1,5 @@
-import type { ChatToolPayload } from '@lobechat/types';
-import { pickTrimmedString, toRecord } from '@lobechat/utils';
+import type { ChatToolPayload } from '@northcx/types';
+import { pickTrimmedString, toRecord } from '@northcx/utils';
 
 import type {
   SelfReviewIdea,

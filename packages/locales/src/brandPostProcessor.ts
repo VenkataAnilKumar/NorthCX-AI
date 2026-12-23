@@ -1,6 +1,6 @@
-// Imported via @lobechat/const (already a dependency) rather than
-// @lobechat/business-const, which this package does not depend on.
-import { BRANDING_NAME, DEFAULT_INBOX_TITLE, LOBE_CHAT_CLOUD } from '@lobechat/const';
+// Imported via @northcx/const (already a dependency) rather than
+// @northcx/business-const, which this package does not depend on.
+import { BRANDING_NAME, DEFAULT_INBOX_TITLE, LOBE_CHAT_CLOUD } from '@northcx/const';
 import type { i18n as I18n, InitOptions, PostProcessorModule } from 'i18next';
 
 /**

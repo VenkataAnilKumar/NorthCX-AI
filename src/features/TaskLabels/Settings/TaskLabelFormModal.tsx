@@ -1,10 +1,4 @@
 import {
-  DEFAULT_TASK_LABEL_COLOR,
-  TASK_LABEL_COLORS,
-  TASK_LABEL_NAME_MAX_LENGTH,
-  type TaskLabelWithUsage,
-} from '@lobechat/types';
-import {
   Button,
   createModal,
   Flexbox,
@@ -14,6 +8,12 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import {
+  DEFAULT_TASK_LABEL_COLOR,
+  TASK_LABEL_COLORS,
+  TASK_LABEL_NAME_MAX_LENGTH,
+  type TaskLabelWithUsage,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t as translate } from 'i18next';
 import { memo, useState } from 'react';

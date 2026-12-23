@@ -1,15 +1,15 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const/branding';
+import { BRANDING_PROVIDER } from '@northcx/business-const/branding';
 import {
   isDeepSeekThinkingEligibleModel,
   isDeepSeekV4FamilyModel,
-} from '@lobechat/model-runtime/providers/deepseek/modelId';
-import { isKimiAlwaysPreserveThinkingModel } from '@lobechat/model-runtime/providers/moonshot/modelId';
+} from '@northcx/model-runtime/providers/deepseek/modelId';
+import { isKimiAlwaysPreserveThinkingModel } from '@northcx/model-runtime/providers/moonshot/modelId';
 import {
   applyModelExtendParams,
   resolveEffectiveReasoningChatConfig,
-} from '@lobechat/model-runtime/utils/modelExtendParams';
-import type { LobeAgentChatConfig } from '@lobechat/types';
-import { normalizeAgentChatConfigMode } from '@lobechat/types';
+} from '@northcx/model-runtime/utils/modelExtendParams';
+import type { LobeAgentChatConfig } from '@northcx/types';
+import { normalizeAgentChatConfigMode } from '@northcx/types';
 import debug from 'debug';
 import {
   type AiModelChatConfig,

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mcpInvocationKey, mcpTransportCallId } from '@lobechat/mcp-elicitation/transport';
+import { mcpInvocationKey, mcpTransportCallId } from '@northcx/mcp-elicitation/transport';
 import { expect, it, vi } from 'vitest';
 
 import { dispatchClientTool } from '@/server/modules/AgentRuntime/dispatchClientTool';

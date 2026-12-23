@@ -1,5 +1,5 @@
-import type { LinearSyncJobMetadata } from '@lobechat/types';
-import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
+import type { LinearSyncJobMetadata } from '@northcx/types';
+import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import { asyncTasks } from '../../schemas';

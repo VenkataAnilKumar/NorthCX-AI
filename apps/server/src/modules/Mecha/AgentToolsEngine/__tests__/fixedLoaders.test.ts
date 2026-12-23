@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { getUserDisabledToolIds } from '@lobechat/builtin-tools';
+import { getUserDisabledToolIds } from '@northcx/builtin-tools';
 import { expect, it } from 'vitest';
 
 import { createServerAgentToolsEngine } from '../index';

@@ -1,5 +1,5 @@
-import type { LiveSurface, LiveSurfaceRun, LiveSurfaceSandboxSpec } from '@lobechat/types';
 import { A2UI_CATALOG_ID, A2UI_VERSION } from '@lobehub/a2ui/constants';
+import type { LiveSurface, LiveSurfaceRun, LiveSurfaceSandboxSpec } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

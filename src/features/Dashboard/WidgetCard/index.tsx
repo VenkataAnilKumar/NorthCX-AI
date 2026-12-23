@@ -1,6 +1,5 @@
 'use client';
 
-import type { WidgetView } from '@lobechat/types';
 import {
   Center,
   createStaticStyles,
@@ -12,6 +11,7 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import type { WidgetView } from '@northcx/types';
 import dayjs from 'dayjs';
 import { CircleDashedIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

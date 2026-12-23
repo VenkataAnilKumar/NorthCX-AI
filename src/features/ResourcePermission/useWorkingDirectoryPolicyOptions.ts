@@ -1,6 +1,6 @@
 'use client';
 
-import type { AgentModelSelectionPolicy } from '@lobechat/types';
+import type { AgentModelSelectionPolicy } from '@northcx/types';
 import { LockIcon, UsersIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,11 +1,11 @@
-import type { FileAccessScope, QueryFileListParams } from '@lobechat/types';
+import type { FileAccessScope, QueryFileListParams } from '@northcx/types';
 import {
   FileSource,
   FilesTabs,
   getAgentShareFileProvenance,
   ordinaryFileAccessScope,
   SortType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   asc,

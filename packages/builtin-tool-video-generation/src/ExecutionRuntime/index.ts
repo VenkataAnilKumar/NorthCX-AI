@@ -2,7 +2,7 @@ import {
   type AsyncTaskError,
   AsyncTaskStatus,
   type BuiltinServerRuntimeOutput,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { RuntimeVideoGenParams, VideoModelParamsSchema } from 'model-bank';
 import { extractVideoDefaultValues } from 'model-bank';
 

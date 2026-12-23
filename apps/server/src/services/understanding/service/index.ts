@@ -1,14 +1,14 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import {
   getUnderstandingSourceFingerprint,
   OnboardingUnderstandingRepository,
   UnderstandingPreconditionError,
   UnderstandingResourceNotFoundError,
   UnderstandingSessionNotFoundError,
-} from '@lobechat/database';
-import { observeOnboardingUnderstandingOperation } from '@lobechat/observability-otel/modules/onboarding-understanding';
+} from '@northcx/database';
+import { observeOnboardingUnderstandingOperation } from '@northcx/observability-otel/modules/onboarding-understanding';
 import type {
   ConfirmOnboardingUnderstandingInput,
   OnboardingUnderstandingMessageMetadata,
@@ -16,8 +16,8 @@ import type {
   OnboardingUnderstandingSession,
   RetryOnboardingUnderstandingProviderInput,
   ReviseOnboardingUnderstandingInput,
-} from '@lobechat/types';
-import { projectOnboardingUnderstandingSessionStatus } from '@lobechat/types';
+} from '@northcx/types';
+import { projectOnboardingUnderstandingSessionStatus } from '@northcx/types';
 import pMap from 'p-map';
 
 import { AgentModel } from '@/database/models/agent';

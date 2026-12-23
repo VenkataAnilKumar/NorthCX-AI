@@ -1,1 +1,1 @@
-export { safeMatterOptions } from '@lobechat/utils/safeMatterOptions';
+export { safeMatterOptions } from '@northcx/utils/safeMatterOptions';

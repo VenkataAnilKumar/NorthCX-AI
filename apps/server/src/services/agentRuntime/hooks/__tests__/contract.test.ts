@@ -1,4 +1,4 @@
-import type { SerializedAgentHook } from '@lobechat/types';
+import type { SerializedAgentHook } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HookDispatcher } from '../HookDispatcher';

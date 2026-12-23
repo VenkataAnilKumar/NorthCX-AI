@@ -1,9 +1,9 @@
-import { getAgentRuntimeConfig } from '@lobechat/builtin-agents';
-import { builtinTools } from '@lobechat/builtin-tools';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import { assertToolDispatchPolicy } from '@lobechat/mecha';
-import type { ContextReplayExecutionBinding } from '@lobechat/types';
-import { getOptedInPluginIds, resolveAgentAgencyConfig } from '@lobechat/types';
+import { getAgentRuntimeConfig } from '@northcx/builtin-agents';
+import { builtinTools } from '@northcx/builtin-tools';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import { assertToolDispatchPolicy } from '@northcx/mecha';
+import type { ContextReplayExecutionBinding } from '@northcx/types';
+import { getOptedInPluginIds, resolveAgentAgencyConfig } from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';

@@ -1,19 +1,19 @@
-import type { DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
+import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
 import type {
   AgentGroupConfig,
   LobeToolManifest,
   ToolExecutor,
   ToolsEngine,
   ToolSource,
-} from '@lobechat/context-engine';
-import type { LobeChatDatabase } from '@lobechat/database';
+} from '@northcx/context-engine';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   ChatTopicBotContext,
   EvalConnectorSnapshots,
   FrozenCredentialFacts,
   FrozenModelFacts,
   RequestTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { ModelAbilities } from 'model-bank';
 
 import type { loadModels } from '@/business/client/model-bank/loadModels';

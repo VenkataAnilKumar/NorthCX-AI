@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
 import { confirmModal, css, cx, type DropdownItem, Icon, toast, Upload } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
 import { Archive, HardDriveDownload, Hash, Import, LucideCheck, Timer, Trash } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

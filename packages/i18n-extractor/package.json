@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/i18n-extractor",
+  "name": "@northcx/i18n-extractor",
   "version": "1.0.0",
   "private": true,
   "description": "Static extraction of the translation keys reachable from TypeScript entry points",

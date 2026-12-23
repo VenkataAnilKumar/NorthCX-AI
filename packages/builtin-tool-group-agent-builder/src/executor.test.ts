@@ -1,4 +1,4 @@
-import type { BuiltinToolContext } from '@lobechat/types';
+import type { BuiltinToolContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { groupAgentBuilderExecutor } from './executor';
@@ -71,7 +71,7 @@ vi.mock('@/services/chatGroup', () => ({
   chatGroupService: { getGroupDetail: mockGetGroupDetail },
 }));
 
-vi.mock('@lobechat/agent-manager-runtime', () => ({
+vi.mock('@northcx/agent-manager-runtime', () => ({
   AgentManagerRuntime: vi.fn(function () {
     return { installPlugin: mockInstallPlugin, updateAgentConfig: mockUpdateAgentConfig };
   }),

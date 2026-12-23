@@ -1,11 +1,11 @@
+import type { A2uiOperation, A2uiPresentation } from '@lobehub/a2ui';
 import type {
   LiveSurfaceRunError,
   LiveSurfaceRunLogs,
   LiveSurfaceRunStatus,
   LiveSurfaceRunTrigger,
   LiveSurfaceSandboxSpec,
-} from '@lobechat/types';
-import type { A2uiOperation, A2uiPresentation } from '@lobehub/a2ui';
+} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { boolean, index, integer, jsonb, pgTable, text } from 'drizzle-orm/pg-core';
 

@@ -35,7 +35,7 @@ const sanitizeString = (value: string): string =>
  * operation. Operating on decoded values can never reach an escape sequence,
  * so the literal text is left untouched.
  *
- * Mirrors `stripNulDeep` in `@lobechat/heterogeneous-agents`, plus the
+ * Mirrors `stripNulDeep` in `@northcx/heterogeneous-agents`, plus the
  * corrupted-Unicode recovery above.
  */
 export const sanitizeNullBytes = <T>(val: T): T => {

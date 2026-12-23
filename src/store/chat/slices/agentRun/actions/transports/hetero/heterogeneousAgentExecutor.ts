@@ -1,6 +1,7 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { stripGoalCommand } from '@lobechat/builtin-tool-goal';
-import type { HeterogeneousAgentSessionError } from '@lobechat/electron-client-ipc';
+import { toast } from '@lobehub/ui';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { stripGoalCommand } from '@northcx/builtin-tool-goal';
+import type { HeterogeneousAgentSessionError } from '@northcx/electron-client-ipc';
 import {
   appendAttachedFilesToPrompt,
   buildSubagentRunSnapshot,
@@ -17,7 +18,7 @@ import {
   type SubagentIntent,
   type SubagentRunSnapshot,
   usesHeterogeneousSessionInitialModel,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import type {
   ChatMessageError,
   ChatToolPayload,
@@ -31,7 +32,7 @@ import type {
   PageSelection,
   UIChatMessage,
   WorkingDirConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   buildHeteroSpawnArgs,
   HETEROGENEOUS_AGENT_DEFAULT_SELECTION,
@@ -39,9 +40,8 @@ import {
   stampServerDefaultHeterogeneousReport,
   ThreadStatus,
   ThreadType,
-} from '@lobechat/types';
-import { createNanoId } from '@lobechat/utils';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
+import { createNanoId } from '@northcx/utils';
 import { t } from 'i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
@@ -208,7 +208,7 @@ const toStreamRetryMetadata = (
 /**
  * Subscribe to Electron IPC broadcasts. As of phase 0, the main
  * process runs JSONL framing + adapter conversion + `toStreamEvent` itself
- * (`AgentStreamPipeline` from `@lobechat/heterogeneous-agents/spawn`), so the
+ * (`AgentStreamPipeline` from `@northcx/heterogeneous-agents/spawn`), so the
  * renderer receives ready-made `AgentStreamEvent`s with no per-event adapter
  * step. Returns unsubscribe function.
  */
@@ -546,7 +546,7 @@ export const executeHeterogeneousAgent = async (
   const terminalToolMessageIds = new Set<string>();
   /**
    * Shared main-agent run coordinator state — the pure reducer in
-   * `@lobechat/heterogeneous-agents`. Owns the main turn/step state machine
+   * `@northcx/heterogeneous-agents`. Owns the main turn/step state machine
    * (content accumulation, the `asst → tool → asst` parent chain incl. the
    * `lastToolMsgIdEver` toolless-step rescue) AND the nested subagent runs
    * (delegated to `reduceSubagentRuns`). The renderer interpreters

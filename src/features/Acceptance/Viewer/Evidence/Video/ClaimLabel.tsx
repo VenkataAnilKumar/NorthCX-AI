@@ -1,6 +1,6 @@
 'use client';
 
-import type { VerifyEvidenceChapterKind } from '@lobechat/types';
+import type { VerifyEvidenceChapterKind } from '@northcx/types';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,4 +1,4 @@
-import type { EvalMemoryReference } from '@lobechat/types';
+import type { EvalMemoryReference } from '@northcx/types';
 import { and, eq, isNull, type SQL } from 'drizzle-orm';
 
 import { agentEvalMemories } from '@/database/schemas';

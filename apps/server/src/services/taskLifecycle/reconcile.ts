@@ -1,5 +1,5 @@
-import { ABANDONED_OPERATION_ERROR_PREFIX, LEASE_EXPIRED_ERROR } from '@lobechat/const/goal';
-import { extractErrorMessage } from '@lobechat/model-runtime/errors';
+import { ABANDONED_OPERATION_ERROR_PREFIX, LEASE_EXPIRED_ERROR } from '@northcx/const/goal';
+import { extractErrorMessage } from '@northcx/model-runtime/errors';
 import debug from 'debug';
 
 import type { OrphanedRunningTopic } from '@/database/models/task';

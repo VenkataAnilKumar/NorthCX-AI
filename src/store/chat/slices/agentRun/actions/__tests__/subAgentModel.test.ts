@@ -1,9 +1,9 @@
-import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@lobechat/business-const';
+import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
 import {
   getSubAgentChatConfigOverride,
   resolveSubAgentChatConfig,
   resolveSubAgentModel,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as agentConfigResolver from '@/services/chat/mecha/agentConfigResolver';

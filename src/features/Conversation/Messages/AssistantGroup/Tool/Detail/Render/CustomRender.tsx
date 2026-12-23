@@ -1,7 +1,7 @@
-import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
-import { type ChatPluginPayload } from '@lobechat/types';
-import { safeParseJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
+import { getBuiltinRender } from '@northcx/builtin-tools/renders';
+import { type ChatPluginPayload } from '@northcx/types';
+import { safeParseJSON } from '@northcx/utils';
 import { memo } from 'react';
 
 interface CustomRenderProps {

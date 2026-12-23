@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { buildSentAt } from '@lobechat/prompts';
-import { channelRunMetadata, RequestTrigger } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import { buildSentAt } from '@northcx/prompts';
+import { channelRunMetadata, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase, Transaction } from '@lobechat/database';
+import type { LobeChatDatabase, Transaction } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FileService } from './index';

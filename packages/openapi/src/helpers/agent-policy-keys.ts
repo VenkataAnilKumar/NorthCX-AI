@@ -1,4 +1,4 @@
-import { AGENT_PERMISSION_POLICY_KEYS } from '@lobechat/types';
+import { AGENT_PERMISSION_POLICY_KEYS } from '@northcx/types';
 
 /**
  * Keep the member permission policies of an agent's `agencyConfig` when the

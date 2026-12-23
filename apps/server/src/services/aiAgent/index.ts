@@ -1,8 +1,8 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import type { SandboxStorageClaim } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { AgentState } from '@northcx/agent-runtime';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import type { LobeChatDatabase } from '@northcx/database';
 import type {
   AgentRunInitRequest,
   AgentSenderMetadata,
@@ -17,12 +17,8 @@ import type {
   FollowUpBehavior,
   ScheduleAgentRunParams,
   ScheduleAgentRunResult,
-} from '@lobechat/types';
-import {
-  agentShareFileAccessScope,
-  ordinaryFileAccessScope,
-  RequestTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
+import { agentShareFileAccessScope, ordinaryFileAccessScope, RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';

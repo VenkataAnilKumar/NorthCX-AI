@@ -6,7 +6,7 @@ import {
   type TopicCredentialAllowances,
   type TopicCredentialRequest,
   type TopicCredentialRequestResult,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import pMap from 'p-map';
 

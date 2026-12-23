@@ -1,8 +1,8 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
-import { isWakeableManagedDevice } from '@lobechat/types';
 import { Icon } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
+import { isWakeableManagedDevice } from '@northcx/types';
 import { Building2Icon, CloudIcon, LockKeyholeIcon, MonitorSmartphoneIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 

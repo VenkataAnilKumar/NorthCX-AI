@@ -1,6 +1,6 @@
 'use client';
 
-import type { FavoriteItem, TaskStatus } from '@lobechat/types';
+import type { FavoriteItem, TaskStatus } from '@northcx/types';
 import { memo } from 'react';
 
 import TaskStatusIcon from '@/features/AgentTasks/features/TaskStatusIcon';

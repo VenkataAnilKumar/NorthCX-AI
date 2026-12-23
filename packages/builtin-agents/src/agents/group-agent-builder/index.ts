@@ -1,5 +1,5 @@
-import { GroupAgentBuilderIdentifier } from '@lobechat/builtin-tool-group-agent-builder';
-import { DEFAULT_AGENT_BUILDER_AVATAR } from '@lobechat/const';
+import { GroupAgentBuilderIdentifier } from '@northcx/builtin-tool-group-agent-builder';
+import { DEFAULT_AGENT_BUILDER_AVATAR } from '@northcx/const';
 
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';

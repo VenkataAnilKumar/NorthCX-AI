@@ -1,18 +1,18 @@
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { getConnectorCatalog } from '@lobechat/const';
+import type { ItemType } from '@lobehub/ui';
+import { Avatar, confirmModal, Icon, Popover, Tag, Tooltip } from '@lobehub/ui';
+import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { getConnectorCatalog } from '@northcx/const';
 import {
   parsePluginEntry,
   resolveToolMode,
   setBuiltinPluginMode,
   upsertConnectorEnabled,
   upsertPluginMode,
-} from '@lobechat/types';
-import type { ItemType } from '@lobehub/ui';
-import { Avatar, confirmModal, Icon, Popover, Tag, Tooltip } from '@lobehub/ui';
-import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import {

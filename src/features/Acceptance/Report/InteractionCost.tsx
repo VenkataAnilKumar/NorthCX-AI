@@ -1,7 +1,7 @@
 'use client';
 
-import type { VerifyInteractionCost } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { VerifyInteractionCost } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

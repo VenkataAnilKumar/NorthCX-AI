@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FileSource } from '@lobechat/types';
+import { FileSource } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
@@ -287,7 +287,7 @@ describe('VerifyEvidenceModel.listByRun', () => {
 
     const rows = await model.listByRun(verifyRunId);
     expect(rows).toHaveLength(2);
-    expect([...rows.map((r) => r.content)].sort()).toEqual(['first', 'second']);
+    expect(rows.map((r) => r.content).sort()).toEqual(['first', 'second']);
     expect(rows.every((r) => r.checkItemId === 'item-1')).toBe(true);
 
     const otherModel = new VerifyEvidenceModel(serverDB, 'someone-else');

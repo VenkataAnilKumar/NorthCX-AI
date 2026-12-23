@@ -1,5 +1,5 @@
-import { deserializeParts } from '@lobechat/utils';
 import { type MarkdownProps } from '@lobehub/ui';
+import { deserializeParts } from '@northcx/utils';
 import { memo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';

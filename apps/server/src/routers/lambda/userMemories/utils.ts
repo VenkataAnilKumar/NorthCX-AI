@@ -1,6 +1,6 @@
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
-import { type LobeChatDatabase } from '@lobechat/database';
+import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
+import { type LobeChatDatabase } from '@northcx/database';
 
 import { FtsSearchCandidateError } from '@/database/repositories/ftsSearch';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';

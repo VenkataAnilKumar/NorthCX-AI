@@ -1,4 +1,4 @@
-import { buildAgentDocumentUrl } from '@lobechat/builtin-tool-agent-documents';
+import { buildAgentDocumentUrl } from '@northcx/builtin-tool-agent-documents';
 
 import { WorkModel } from '@/database/models/work';
 import { WorkspaceModel } from '@/database/models/workspace';

@@ -1,4 +1,4 @@
-import type { AgentRunBoardData } from '@lobechat/types';
+import type { AgentRunBoardData } from '@northcx/types';
 
 import { buildHourCells } from './layout';
 

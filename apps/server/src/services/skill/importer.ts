@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-import { type LobeChatDatabase } from '@lobechat/database';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import { type LobeChatDatabase } from '@northcx/database';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import {
   type CreateSkillInput,
   type GitHubSkillBatchInput,
@@ -16,8 +16,8 @@ import {
   type SkillImportResult,
   type SkillItem,
   type SkillManifest,
-} from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import { AgentSkillModel } from '@/database/models/agentSkill';

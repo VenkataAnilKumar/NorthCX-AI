@@ -1,4 +1,4 @@
-import { buildAgentSkillIdentifier } from '@lobechat/const';
+import { buildAgentSkillIdentifier } from '@northcx/const';
 
 import { defineReplica } from '@/libs/replica';
 import type { agentDocumentService } from '@/services/agentDocument';

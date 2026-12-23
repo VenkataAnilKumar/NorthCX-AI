@@ -1,4 +1,4 @@
-import type { WorkingDirConfig } from '@lobechat/types';
+import type { WorkingDirConfig } from '@northcx/types';
 
 /**
  * Output lines that say a command CREATED the branch it moved to:

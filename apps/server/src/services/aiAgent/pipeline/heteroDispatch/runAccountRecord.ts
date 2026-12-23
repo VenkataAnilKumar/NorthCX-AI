@@ -1,10 +1,10 @@
-import type { LobeChatDatabase } from '@lobechat/database';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   RUN_ACCOUNT_METADATA_KEY,
   type RunAccountRecord,
   type RunAccountSkip,
   type RunAccountSkipReason,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

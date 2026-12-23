@@ -1,5 +1,5 @@
-import type { StreamQuality } from '@lobechat/electron-client-ipc/streaming';
 import type { DropdownItem } from '@lobehub/ui';
+import type { StreamQuality } from '@northcx/electron-client-ipc/streaming';
 import { useTranslation } from 'react-i18next';
 
 import { BITRATES, RESOLUTIONS } from './client/qualityPreference';

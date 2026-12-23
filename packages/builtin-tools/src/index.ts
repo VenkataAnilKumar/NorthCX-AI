@@ -1,74 +1,74 @@
-import { A2uiManifest } from '@lobechat/builtin-tool-a2ui';
-import { AcceptanceEvidenceManifest } from '@lobechat/builtin-tool-acceptance-evidence';
-import { LobeActivatorManifest } from '@lobechat/builtin-tool-activator';
-import { AgentBuilderManifest } from '@lobechat/builtin-tool-agent-builder';
+import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
+import { AcceptanceEvidenceManifest } from '@northcx/builtin-tool-acceptance-evidence';
+import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { AgentBuilderManifest } from '@northcx/builtin-tool-agent-builder';
 import {
   AgentDocumentsManifest,
   resolveAgentDocumentsRestrictedManifest,
-} from '@lobechat/builtin-tool-agent-documents';
-import { AgentEmailManifest } from '@lobechat/builtin-tool-agent-email';
+} from '@northcx/builtin-tool-agent-documents';
+import { AgentEmailManifest } from '@northcx/builtin-tool-agent-email';
 import {
   AgentManagementManifest,
   resolveAgentManagementManifest,
-} from '@lobechat/builtin-tool-agent-management';
+} from '@northcx/builtin-tool-agent-management';
 import {
   agentSignalFeedbackIntentManifest,
   agentSignalReflectionManifest,
   agentSignalReviewManifest,
   agentSignalSkillCuratorManifest,
   agentSignalSkillManagementManifest,
-} from '@lobechat/builtin-tool-agent-signal';
-import { ArtboardManifest } from '@lobechat/builtin-tool-artboard';
-import { AttachmentsManifest } from '@lobechat/builtin-tool-attachments';
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { BriefManifest } from '@lobechat/builtin-tool-brief';
-import { BrowserManifest } from '@lobechat/builtin-tool-browser';
-import { CalculatorManifest } from '@lobechat/builtin-tool-calculator/manifest';
-import { CanvasManifest } from '@lobechat/builtin-tool-canvas';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { CredsManifest, resolveCredsRestrictedManifest } from '@lobechat/builtin-tool-creds';
-import { DashboardManifest } from '@lobechat/builtin-tool-dashboard';
+} from '@northcx/builtin-tool-agent-signal';
+import { ArtboardManifest } from '@northcx/builtin-tool-artboard';
+import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { BriefManifest } from '@northcx/builtin-tool-brief';
+import { BrowserManifest } from '@northcx/builtin-tool-browser';
+import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
+import { CanvasManifest } from '@northcx/builtin-tool-canvas';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { CredsManifest, resolveCredsRestrictedManifest } from '@northcx/builtin-tool-creds';
+import { DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import {
   GoalManifest,
   GoalReportManifest,
   GoalSupervisorManifest,
-} from '@lobechat/builtin-tool-goal';
-import { GroupAgentBuilderManifest } from '@lobechat/builtin-tool-group-agent-builder';
-import { GroupManagementManifest } from '@lobechat/builtin-tool-group-management';
-import { ImageGenerationManifest } from '@lobechat/builtin-tool-image-generation';
-import { KnowledgeBaseManifest } from '@lobechat/builtin-tool-knowledge-base';
-import { LobeAgentManifest, resolveLobeAgentManifest } from '@lobechat/builtin-tool-lobe-agent';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { McpEventsManifest } from '@lobechat/builtin-tool-mcp-events';
-import { MemoryManifest, resolveMemoryRestrictedManifest } from '@lobechat/builtin-tool-memory';
-import { MessageManifest, resolveMessageManifest } from '@lobechat/builtin-tool-message';
-import { PageAgentManifest } from '@lobechat/builtin-tool-page-agent';
-import { ProjectManifest } from '@lobechat/builtin-tool-project';
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
-import { selfFeedbackIntentManifest } from '@lobechat/builtin-tool-self-iteration';
-import { SkillMaintainerManifest } from '@lobechat/builtin-tool-skill-maintainer';
-import { SkillStoreManifest } from '@lobechat/builtin-tool-skill-store';
+} from '@northcx/builtin-tool-goal';
+import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
+import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
+import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
+import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
+import { LobeAgentManifest, resolveLobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
+import { MemoryManifest, resolveMemoryRestrictedManifest } from '@northcx/builtin-tool-memory';
+import { MessageManifest, resolveMessageManifest } from '@northcx/builtin-tool-message';
+import { PageAgentManifest } from '@northcx/builtin-tool-page-agent';
+import { ProjectManifest } from '@northcx/builtin-tool-project';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
+import { selfFeedbackIntentManifest } from '@northcx/builtin-tool-self-iteration';
+import { SkillMaintainerManifest } from '@northcx/builtin-tool-skill-maintainer';
+import { SkillStoreManifest } from '@northcx/builtin-tool-skill-store';
 import {
   resolveSkillsManifest,
   resolveSkillsRestrictedManifest,
   SkillsManifest,
-} from '@lobechat/builtin-tool-skills';
-import { TaskManifest } from '@lobechat/builtin-tool-task';
-import { UserInteractionManifest } from '@lobechat/builtin-tool-user-interaction';
-import { VerifyToolManifest } from '@lobechat/builtin-tool-verify';
-import { VideoGenerationManifest } from '@lobechat/builtin-tool-video-generation';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { WebhookDeliveryManifest, WebhookManifest } from '@lobechat/builtin-tool-webhook';
-import { WorkManifest } from '@lobechat/builtin-tool-work';
-import { businessBuiltinTools } from '@lobechat/business-builtin-tools';
-import { isDesktop, RECOMMENDED_SKILLS, RecommendedSkillType } from '@lobechat/const';
+} from '@northcx/builtin-tool-skills';
+import { TaskManifest } from '@northcx/builtin-tool-task';
+import { UserInteractionManifest } from '@northcx/builtin-tool-user-interaction';
+import { VerifyToolManifest } from '@northcx/builtin-tool-verify';
+import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { WebhookDeliveryManifest, WebhookManifest } from '@northcx/builtin-tool-webhook';
+import { WorkManifest } from '@northcx/builtin-tool-work';
+import { businessBuiltinTools } from '@northcx/business-builtin-tools';
+import { isDesktop, RECOMMENDED_SKILLS, RecommendedSkillType } from '@northcx/const';
 import {
   type AgentPluginEntry,
   getDisabledPluginIds,
   type LobeAgentChatConfig,
   type LobeBuiltinTool,
   resolveToolMode,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { resolveCloudSandboxInPageScope } from './pageScope';
 
@@ -98,7 +98,7 @@ export const defaultToolIds = [
  * on demand, and Skills loads skill instructions, writes the agent's own
  * skills and carries the sandbox shell. A run with no skill to offer keeps
  * only that shell and the authoring APIs until a skill arrives
- * (`planSkillsToolDeferral` in `@lobechat/mecha`).
+ * (`planSkillsToolDeferral` in `@northcx/mecha`).
  */
 export const alwaysOnToolIds = [LobeActivatorManifest.identifier, SkillsManifest.identifier];
 
@@ -199,7 +199,7 @@ export const runtimeManagedToolIds = [
  * select (and the UI silently confirm) a grant the server gate can never
  * honor.
  *
- * Exported from `@lobechat/builtin-tools` — not `apps/server` — specifically
+ * Exported from `@northcx/builtin-tools` — not `apps/server` — specifically
  * so the client settings UI can import the exact same Set the server gate
  * enforces, instead of hand-copying identifiers that could drift. This
  * package is already the shared boundary for cross-cutting builtin-tool

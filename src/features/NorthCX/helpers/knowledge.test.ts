@@ -1,4 +1,4 @@
-import type { NorthCXCrawl } from '@lobechat/types';
+import type { NorthCXCrawl } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { crawlSummary, idFrom, isWebPage, pathsFrom, repeatLabel, reviewedAt } from './knowledge';

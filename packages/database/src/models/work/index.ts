@@ -21,7 +21,7 @@ import {
   type WorkSkillProvider,
   type WorkType,
   type WorkVisibility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '../../type';

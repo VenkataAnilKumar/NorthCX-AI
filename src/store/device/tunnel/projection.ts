@@ -1,4 +1,4 @@
-import type { DeviceListeningPortsResult } from '@lobechat/types';
+import type { DeviceListeningPortsResult } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 

@@ -1,12 +1,12 @@
-import { ACTIVATE_TOOLS_AUDIT, activateToolsAudit } from '@lobechat/builtin-tool-activator';
+import { ACTIVATE_TOOLS_AUDIT, activateToolsAudit } from '@northcx/builtin-tool-activator';
 import {
   AGENT_EMAIL_OUTBOUND_AUDIT,
   agentEmailOutboundAudit,
-} from '@lobechat/builtin-tool-agent-email';
-import { CLOUD_SANDBOX_DELETE_AUDIT, deleteFilesAudit } from '@lobechat/builtin-tool-cloud-sandbox';
-import { createDryRunAudit, DASHBOARD_DRY_RUN_AUDIT } from '@lobechat/builtin-tool-dashboard';
-import { pathScopeAudit } from '@lobechat/builtin-tool-local-system';
-import { type DynamicInterventionResolver } from '@lobechat/types';
+} from '@northcx/builtin-tool-agent-email';
+import { CLOUD_SANDBOX_DELETE_AUDIT, deleteFilesAudit } from '@northcx/builtin-tool-cloud-sandbox';
+import { createDryRunAudit, DASHBOARD_DRY_RUN_AUDIT } from '@northcx/builtin-tool-dashboard';
+import { pathScopeAudit } from '@northcx/builtin-tool-local-system';
+import { type DynamicInterventionResolver } from '@northcx/types';
 
 export const dynamicInterventionAudits: Record<string, DynamicInterventionResolver> = {
   // Without a version loader this asks the user for every dry run; hosts that

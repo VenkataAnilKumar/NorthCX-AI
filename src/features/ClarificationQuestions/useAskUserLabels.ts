@@ -1,4 +1,4 @@
-import type { AskUserQuestionLabels } from '@lobechat/shared-tool-ui/ask-user';
+import type { AskUserQuestionLabels } from '@northcx/shared-tool-ui/ask-user';
 import { useTranslation } from 'react-i18next';
 
 /**

@@ -1,4 +1,4 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import type * as ReactModule from 'react';
 import { lazy } from 'react';

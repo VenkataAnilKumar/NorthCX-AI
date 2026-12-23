@@ -1,22 +1,22 @@
-import { builtinSkills } from '@lobechat/builtin-skills';
+import { builtinSkills } from '@northcx/builtin-skills';
 import {
   resolveUninstalledBuiltinTools,
   type UninstalledBuiltinToolsScope,
-} from '@lobechat/builtin-tools';
-import { assembleSkillPool } from '@lobechat/mecha';
+} from '@northcx/builtin-tools';
+import { assembleSkillPool } from '@northcx/mecha';
 import {
   getImplicitBuiltinSkillIds,
   getLegacyDisabledBuiltinSkillIds,
   legacyBuiltinSkillIds,
   type SkillDiscoveryChatConfig,
-} from '@lobechat/mecha/builtinSkillGate';
+} from '@northcx/mecha/builtinSkillGate';
 import {
   type AgentPluginEntry,
   getActivePluginIds,
   getAutoPluginIds,
   getBuiltinOverrides,
   getDisabledPluginIds,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { AgentSkillModel } from '@/database/models/agentSkill';

@@ -1,8 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
-import { Highlighter, Markdown } from '@lobehub/ui';
-import { Skeleton } from '@lobehub/ui';
+import { Highlighter, Markdown, Skeleton } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import path from 'path-browserify-esm';
 import { memo } from 'react';
 

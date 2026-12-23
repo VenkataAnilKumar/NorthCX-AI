@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { GOAL_COORDINATOR_ACTOR_ID } from '@lobechat/const/goal';
-import * as goalGraphUtils from '@lobechat/utils/goalGraph';
+import { GOAL_COORDINATOR_ACTOR_ID } from '@northcx/const/goal';
+import * as goalGraphUtils from '@northcx/utils/goalGraph';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';

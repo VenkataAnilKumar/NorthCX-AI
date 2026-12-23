@@ -1,4 +1,4 @@
-import type { CollectionWorkItem } from '@lobechat/types';
+import type { CollectionWorkItem } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { useWorkStore, workActions, workSelectors } from '@/store/work';

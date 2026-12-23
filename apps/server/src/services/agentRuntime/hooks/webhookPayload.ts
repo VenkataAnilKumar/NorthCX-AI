@@ -1,5 +1,5 @@
-import type { AgentHookType, ToolRunResult } from '@lobechat/agent-runtime';
-import { redactResultForEvents } from '@lobechat/agent-runtime';
+import type { AgentHookType, ToolRunResult } from '@northcx/agent-runtime';
+import { redactResultForEvents } from '@northcx/agent-runtime';
 
 import { UserModel } from '@/database/models/user';
 import { getServerDB } from '@/database/server';

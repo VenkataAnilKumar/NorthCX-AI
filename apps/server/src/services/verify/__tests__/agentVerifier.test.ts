@@ -1,6 +1,6 @@
-import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { VerifyToolIdentifier } from '@lobechat/builtin-tool-verify';
-import { RequestTrigger, type VerifyCheckItem } from '@lobechat/types';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
+import { VerifyToolIdentifier } from '@northcx/builtin-tool-verify';
+import { RequestTrigger, type VerifyCheckItem } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createVerifierAgentRunner } from '../agentVerifier';

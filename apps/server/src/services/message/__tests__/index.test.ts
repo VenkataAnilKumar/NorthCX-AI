@@ -1,6 +1,6 @@
-import { type LobeChatDatabase } from '@lobechat/database';
-import type * as ToolViewModelModule from '@lobechat/tool-view-model';
-import { projectToolViewModels } from '@lobechat/tool-view-model';
+import { type LobeChatDatabase } from '@northcx/database';
+import type * as ToolViewModelModule from '@northcx/tool-view-model';
+import { projectToolViewModels } from '@northcx/tool-view-model';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MessageModel } from '@/database/models/message';
@@ -14,7 +14,7 @@ vi.mock('@/server/services/file');
 // Spy on the real projector pipeline rather than stubbing it: the assertion
 // that matters is that the UI read path runs it at all, and that with an empty
 // registry it is still a pass-through.
-vi.mock('@lobechat/tool-view-model', async (importOriginal) => {
+vi.mock('@northcx/tool-view-model', async (importOriginal) => {
   const actual = await importOriginal<typeof ToolViewModelModule>();
   return { ...actual, projectToolViewModels: vi.fn(actual.projectToolViewModels) };
 });

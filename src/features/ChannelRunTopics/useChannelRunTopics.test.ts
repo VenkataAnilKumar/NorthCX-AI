@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { ChannelRunTopic } from '@lobechat/types';
+import type { ChannelRunTopic } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { createElement } from 'react';

@@ -1,8 +1,8 @@
 'use client';
 
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import type { ImperativeModalProps, ModalInstance } from '@lobehub/ui';
 import { Button, createModal, Flexbox, Icon, ModalFooter } from '@lobehub/ui';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import debug from 'debug';
 import { AlertCircle, LogIn } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';

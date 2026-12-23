@@ -1,4 +1,4 @@
-import type { TopicMessageSearchMatch } from '@lobechat/types';
+import type { TopicMessageSearchMatch } from '@northcx/types';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { messageService } from '@/services/message';

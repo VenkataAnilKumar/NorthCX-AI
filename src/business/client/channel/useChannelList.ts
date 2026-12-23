@@ -1,4 +1,4 @@
-import type { ChannelListItem } from '@lobechat/types';
+import type { ChannelListItem } from '@northcx/types';
 
 export interface ChannelListState {
   /** `undefined` until the first read settles. */

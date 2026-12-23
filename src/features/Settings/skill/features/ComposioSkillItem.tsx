@@ -1,6 +1,5 @@
 'use client';
 
-import { type ComposioAppType } from '@lobechat/const';
 import {
   Avatar,
   Button,
@@ -12,6 +11,7 @@ import {
   Icon,
   Tooltip,
 } from '@lobehub/ui';
+import { type ComposioAppType } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { MoreHorizontalIcon, RotateCcw, SquareArrowOutUpRight, Trash2, Unplug } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';

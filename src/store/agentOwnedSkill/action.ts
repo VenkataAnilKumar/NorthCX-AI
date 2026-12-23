@@ -1,4 +1,4 @@
-import type { SkillVisibility } from '@lobechat/types';
+import type { SkillVisibility } from '@northcx/types';
 
 import { type ReplicaSyncResult } from '@/libs/replica';
 import { mutate } from '@/libs/swr';

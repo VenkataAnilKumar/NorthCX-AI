@@ -1,7 +1,7 @@
-import { getSelfReviewBriefDetails } from '@lobechat/agent-signal/brief';
-import { SpanStatusCode } from '@lobechat/observability-otel/api';
-import { tracer } from '@lobechat/observability-otel/modules/agent-signal';
-import type { BriefArtifactDocument, BriefMetadata } from '@lobechat/types';
+import { getSelfReviewBriefDetails } from '@northcx/agent-signal/brief';
+import { SpanStatusCode } from '@northcx/observability-otel/api';
+import { tracer } from '@northcx/observability-otel/modules/agent-signal';
+import type { BriefArtifactDocument, BriefMetadata } from '@northcx/types';
 
 import { BriefModel } from '@/database/models/brief';
 import type { BriefItem, NewBrief } from '@/database/schemas';

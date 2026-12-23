@@ -4,7 +4,7 @@ import type {
   GitRemoteBranchListItem,
   GitWorkingTreeFiles,
   GitWorkingTreePatches,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 import type {
   DeviceGitAddWorktreeResult,
   DeviceGitAheadBehind,
@@ -24,8 +24,8 @@ import type {
   DeviceGitUpstreamRef,
   DeviceGitWorkingTreeStatus,
   DeviceGitWorktreeListItem,
-} from '@lobechat/types';
-import { DEVICE_GIT_OUTDATED } from '@lobechat/types';
+} from '@northcx/types';
+import { DEVICE_GIT_OUTDATED } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 import { electronGitService } from '@/services/electron/git';

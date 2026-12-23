@@ -1,15 +1,15 @@
-import { MemoryIdentifier } from '@lobechat/builtin-tool-memory';
+import { MemoryIdentifier } from '@northcx/builtin-tool-memory';
 import {
   AGENT_SHARE_DEFAULT_MAX_FILE_STORAGE,
   AGENT_SHARE_DEFAULT_MAX_MESSAGES_PER_VISITOR,
   DEFAULT_AGENT_CHAT_CONFIG,
-} from '@lobechat/const';
+} from '@northcx/const';
 import {
   getOptedInPluginIds,
   type SharedAgentData,
   type SharedAgentDeliveryStats,
   type SharedAgentUploadAbility,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import type { ModelAbilities } from 'model-bank';
 

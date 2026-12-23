@@ -1,4 +1,4 @@
-import { type SpendOrigin, type VideoGenerationRoute } from '@lobechat/types';
+import { type SpendOrigin, type VideoGenerationRoute } from '@northcx/types';
 
 interface ChargeParams {
   computePriceParams?: { duration?: number; generateAudio?: boolean; resolution?: string };

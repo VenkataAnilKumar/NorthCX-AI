@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXAction, NorthCXAgentSpec } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXAction, NorthCXAgentSpec } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 
 import { ActorTag } from './actor';

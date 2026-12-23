@@ -1,5 +1,5 @@
-import type { ArtboardBoardView } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ArtboardBoardView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 

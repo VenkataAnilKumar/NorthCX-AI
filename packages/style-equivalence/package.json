@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/style-equivalence",
+  "name": "@northcx/style-equivalence",
   "version": "0.0.1",
   "private": true,
   "description": "Style migration equivalence verifier: synthetic per-element comparison with an evidence report",

@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Alert, Block, Button, createStaticStyles, cx, Flexbox, Text } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

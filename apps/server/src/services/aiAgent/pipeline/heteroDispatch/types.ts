@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type {
   HeteroBuiltinTools,
   HeteroCallerTool,
@@ -8,7 +8,7 @@ import type {
   LobeAgentAgencyConfig,
   RequestTrigger,
   RuntimeAdditionalContextFragment,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { MessageModel } from '@/database/models/message';
 import type { TopicModel } from '@/database/models/topic';

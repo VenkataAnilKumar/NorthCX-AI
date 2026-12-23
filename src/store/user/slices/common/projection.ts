@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { UserInitializationState } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { UserInitializationState } from '@northcx/types';
 
 import { defineReplica, identityOnlyScope } from '@/libs/replica';
 

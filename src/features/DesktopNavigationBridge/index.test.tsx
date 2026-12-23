@@ -1,4 +1,4 @@
-import type { MainBroadcastParams } from '@lobechat/electron-client-ipc';
+import type { MainBroadcastParams } from '@northcx/electron-client-ipc';
 import { act, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,7 +18,7 @@ const navigateMock = vi.hoisted(() => vi.fn());
 const openDirectoryInAppMock = vi.hoisted(() => vi.fn());
 const clientReadyMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
+vi.mock('@northcx/electron-client-ipc', () => ({
   useWatchBroadcast: (event: string, handler: any) => {
     if (event === 'navigate') registeredHandler = handler;
     if (event === 'openDirectory') openDirectoryHandler = handler;

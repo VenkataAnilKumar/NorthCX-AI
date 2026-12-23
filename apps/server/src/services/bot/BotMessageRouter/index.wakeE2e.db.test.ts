@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { writeFileSync } from 'node:fs';
 
-import { agents, signalDecisions, signals, users } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { agents, signalDecisions, signals, users } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
 import { sql } from 'drizzle-orm';
 import IORedis from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,4 +1,4 @@
-import type { ScmRepositoryListItem } from '@lobechat/types';
+import type { ScmRepositoryListItem } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

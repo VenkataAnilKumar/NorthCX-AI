@@ -1,7 +1,7 @@
-import { LOADING_FLAT } from '@lobechat/const';
-import { parse, resolveAssistantGroupFinalContent } from '@lobechat/conversation-flow';
-import type { UIChatMessage } from '@lobechat/types';
-import { truncateSurrogateSafe } from '@lobechat/utils';
+import { LOADING_FLAT } from '@northcx/const';
+import { parse, resolveAssistantGroupFinalContent } from '@northcx/conversation-flow';
+import type { UIChatMessage } from '@northcx/types';
+import { truncateSurrogateSafe } from '@northcx/utils';
 import type { SQL } from 'drizzle-orm';
 import {
   and,

@@ -1,12 +1,12 @@
-import { HETEROGENEOUS_TYPE_LABELS, isExternalAgentType } from '@lobechat/heterogeneous-agents';
-import type { ModelPerformance, ModelUsage } from '@lobechat/types';
+import { Center, Flexbox, Icon, Tooltip } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HETEROGENEOUS_TYPE_LABELS, isExternalAgentType } from '@northcx/heterogeneous-agents';
+import type { ModelPerformance, ModelUsage } from '@northcx/types';
 import {
   isServerDefaultHeterogeneousReportedModel,
   unwrapServerDefaultHeterogeneousModel,
-} from '@lobechat/types';
-import { formatUsd } from '@lobechat/utils';
-import { Center, Flexbox, Icon, Tooltip } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/types';
+import { formatUsd } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { CoinsIcon } from 'lucide-react';

@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { DeviceExecutionTarget, LobeAgentAgencyConfig } from '@lobechat/types';
+import { isDesktop } from '@northcx/const';
+import type { DeviceExecutionTarget, LobeAgentAgencyConfig } from '@northcx/types';
 
 import { isApiAuthBlockedOnTarget } from '@/features/HeterogeneousAgent/apiMode';
 import { resolveExecutionTarget } from '@/helpers/executionTarget';

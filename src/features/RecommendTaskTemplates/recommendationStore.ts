@@ -1,4 +1,4 @@
-import type { TaskTemplate } from '@lobechat/const';
+import type { TaskTemplate } from '@northcx/const';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 

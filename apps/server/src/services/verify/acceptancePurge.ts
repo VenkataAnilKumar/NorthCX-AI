@@ -1,5 +1,5 @@
-import { verifyEvidenceFileIds } from '@lobechat/const/verify';
-import { FileSource } from '@lobechat/types';
+import { verifyEvidenceFileIds } from '@northcx/const/verify';
+import { FileSource } from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import { and, eq, inArray, notInArray, or, sql } from 'drizzle-orm';
 

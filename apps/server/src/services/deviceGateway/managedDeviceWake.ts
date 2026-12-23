@@ -1,12 +1,12 @@
-import { type LobeChatDatabase } from '@lobechat/database';
+import { type LobeChatDatabase } from '@northcx/database';
 import {
   type ManagedDeviceWakeFailureReason,
   type ManagedDeviceWakeRequestResult,
   type ManagedDeviceWakeSource,
   recordManagedDeviceOnlineWait,
   recordManagedDeviceWakeRequest,
-} from '@lobechat/observability-otel/modules/managed-device-wake';
-import { isManagedCloudDevice } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/managed-device-wake';
+import { isManagedCloudDevice } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

@@ -8,7 +8,7 @@ import type {
   AcceptanceCommentTime,
   AcceptanceReviewAnnotation,
   DocumentCommentJson,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, asc, count, desc, eq, gte, inArray, isNull, ne, sql } from 'drizzle-orm';
 
 import type { AcceptanceCommentRow } from '../schemas/acceptanceComment';

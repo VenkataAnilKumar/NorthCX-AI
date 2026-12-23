@@ -1,7 +1,7 @@
-import type { ScmRepositoryListItem } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { ActionIcon, Button, Flexbox, Icon, Input, Popover, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ScmRepositoryListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowRightIcon, ChevronDownIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { type ClipboardEvent, useState } from 'react';

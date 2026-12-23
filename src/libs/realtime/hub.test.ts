@@ -2,7 +2,7 @@ import {
   type GatewayMuxClient,
   type GatewayMuxStatus,
   LLM_RELAY_CHANNEL_PREFIX,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import { describe, expect, it, vi } from 'vitest';
 
 import { RealtimeHub, RUN_SETTLE_DELAY_MS } from './hub';

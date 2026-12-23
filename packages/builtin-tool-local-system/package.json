@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-local-system",
+  "name": "@northcx/builtin-tool-local-system",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -10,13 +10,13 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/electron-client-ipc": "workspace:*",
-    "@lobechat/shared-tool-ui": "workspace:*",
-    "@lobechat/tool-runtime": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/electron-client-ipc": "workspace:*",
+    "@northcx/shared-tool-ui": "workspace:*",
+    "@northcx/tool-runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

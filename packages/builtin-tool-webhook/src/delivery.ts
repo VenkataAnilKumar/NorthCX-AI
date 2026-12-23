@@ -1,4 +1,4 @@
-import type { BuiltinToolManifest } from '@lobechat/types';
+import type { BuiltinToolManifest } from '@northcx/types';
 
 export const WebhookDeliveryIdentifier = 'lobe-webhook-delivery';
 

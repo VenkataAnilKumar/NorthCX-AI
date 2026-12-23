@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 import { TRPCClientError } from '@trpc/client';
 import { describe, expect, it } from 'vitest';
 

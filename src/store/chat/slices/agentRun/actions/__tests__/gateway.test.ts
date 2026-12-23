@@ -1,8 +1,5 @@
-import type {
-  AgentStreamEvent,
-  AgentStreamSessionCompletion,
-} from '@lobechat/agent-gateway-client';
-import { type ExecAgentResult, RequestTrigger } from '@lobechat/types';
+import type { AgentStreamEvent, AgentStreamSessionCompletion } from '@northcx/agent-gateway-client';
+import { type ExecAgentResult, RequestTrigger } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ConstVersion from '@/const/version';

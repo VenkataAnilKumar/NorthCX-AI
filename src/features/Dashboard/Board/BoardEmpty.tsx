@@ -1,7 +1,7 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
 import { Button, Center, Empty, Flexbox, Icon, Tag, toast } from '@lobehub/ui';
+import { AGENT_CHAT_URL } from '@northcx/const';
 import {
   HashIcon,
   LayoutDashboardIcon,

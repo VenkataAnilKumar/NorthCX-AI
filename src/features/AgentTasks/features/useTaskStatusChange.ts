@@ -1,8 +1,8 @@
 'use client';
 
-import { UNFINISHED_TASK_STATUSES } from '@lobechat/builtin-tool-task';
-import type { TaskStatus } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
+import { UNFINISHED_TASK_STATUSES } from '@northcx/builtin-tool-task';
+import type { TaskStatus } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

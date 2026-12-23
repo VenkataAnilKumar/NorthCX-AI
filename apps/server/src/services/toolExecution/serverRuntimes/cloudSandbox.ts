@@ -1,5 +1,5 @@
-import { CloudSandboxIdentifier, type ISandboxService } from '@lobechat/builtin-tool-cloud-sandbox';
-import { CloudSandboxExecutionRuntime } from '@lobechat/builtin-tool-cloud-sandbox/executionRuntime';
+import { CloudSandboxIdentifier, type ISandboxService } from '@northcx/builtin-tool-cloud-sandbox';
+import { CloudSandboxExecutionRuntime } from '@northcx/builtin-tool-cloud-sandbox/executionRuntime';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
@@ -39,7 +39,7 @@ const SHELL_TOOL_NAMES = new Set(['execScript', 'runCommand']);
  * otherwise hand a JWT scoped to the CREATOR's own account into a shell the
  * VISITOR fully controls. `lobe-cloud-sandbox` is allowlisted for share
  * visitors specifically because this shim is skipped for them — see
- * `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS` in `@lobechat/builtin-tools`.
+ * `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS` in `@northcx/builtin-tools`.
  */
 const withLhPreprocessing = (
   service: ISandboxService,

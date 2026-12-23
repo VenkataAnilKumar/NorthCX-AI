@@ -4,8 +4,8 @@ import {
   estimateChatRequestInputTokens,
   type EstimateChatRequestInputTokensOptions,
   normalizeAudioTokensPerSecond,
-} from '@lobechat/token-estimator';
-import type { ModelTokensUsage } from '@lobechat/types';
+} from '@northcx/token-estimator';
+import type { ModelTokensUsage } from '@northcx/types';
 import type { Pricing, PricingUnitName } from 'model-bank';
 
 import type { ChatCompletionTool, OpenAIChatMessage } from '../../../types/chat';
@@ -17,7 +17,7 @@ const OUTPUT_TOKEN_CAP = 8192;
 
 /**
  * Input-token estimate of an OpenAI-compatible chat request, from
- * `@lobechat/token-estimator`.
+ * `@northcx/token-estimator`.
  */
 export type ChatInputTokenEstimate = ChatRequestInputTokenEstimate;
 

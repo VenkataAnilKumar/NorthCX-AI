@@ -2,7 +2,7 @@ import {
   readTerminalEvidenceMetadata,
   TERMINAL_ARTIFACT_KEYS,
   type TerminalArtifactKey,
-} from '@lobechat/utils/verify/terminalEvidence';
+} from '@northcx/utils/verify/terminalEvidence';
 
 import { FileModel } from '@/database/models/file';
 import type { LobeChatDatabase } from '@/database/type';

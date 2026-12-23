@@ -1,5 +1,5 @@
-import { getServerDB } from '@lobechat/database';
-import { oidcClients, users } from '@lobechat/database/schemas';
+import { getServerDB } from '@northcx/database';
+import { oidcClients, users } from '@northcx/database/schemas';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 

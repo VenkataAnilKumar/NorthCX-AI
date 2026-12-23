@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   userSkillScope: vi.fn(),
 }));
 
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [{ description: 'LobeHub', identifier: 'lobehub', name: 'LobeHub' }],
 }));
 // Constructor mocks must be `function`s: `new` on an arrow-function mock throws.

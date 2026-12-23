@@ -1,10 +1,10 @@
-import { isDesktop as defaultIsDesktop } from '@lobechat/const';
+import { isDesktop as defaultIsDesktop } from '@northcx/const';
 import {
   HETEROGENEOUS_PROVIDER_BINDING_LOCAL_ONLY_ERROR,
   HETEROGENEOUS_PROVIDER_BINDING_PERSONAL_ONLY_ERROR,
   isExternalAgentType,
-} from '@lobechat/heterogeneous-agents';
-import { type DeviceExecutionTarget, type HeterogeneousProviderConfig } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents';
+import { type DeviceExecutionTarget, type HeterogeneousProviderConfig } from '@northcx/types';
 
 import { resolveExecutionTarget } from '@/helpers/executionTarget';
 import { getElectronStoreState } from '@/store/electron';

@@ -1,4 +1,4 @@
-import type { GitHubSkillCandidate } from '@lobechat/types';
+import type { GitHubSkillCandidate } from '@northcx/types';
 
 export const canImportCandidate = ({ status }: GitHubSkillCandidate) =>
   status === 'new' || status === 'update';

@@ -1,4 +1,4 @@
-import type { MessageContextAccounting } from '@lobechat/types';
+import type { MessageContextAccounting } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AgentRuntime } from '../../core/runtime';

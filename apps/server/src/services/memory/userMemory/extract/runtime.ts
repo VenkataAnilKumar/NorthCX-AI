@@ -1,10 +1,10 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { isLobeHubModelAvailable } from '@lobechat/business-model-bank/model-config';
-import { resolveBusinessModelMapping } from '@lobechat/business-model-runtime';
-import type { MemoryExtractionLayer } from '@lobechat/memory-user-memory';
-import type { ModelRuntimeHooks } from '@lobechat/model-runtime';
-import { ModelRuntime } from '@lobechat/model-runtime';
-import type { AiProviderRuntimeState, UserServiceModelConfig } from '@lobechat/types';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
+import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
+import type { MemoryExtractionLayer } from '@northcx/memory-user-memory';
+import type { ModelRuntimeHooks } from '@northcx/model-runtime';
+import { ModelRuntime } from '@northcx/model-runtime';
+import type { AiProviderRuntimeState, UserServiceModelConfig } from '@northcx/types';
 import debug from 'debug';
 
 import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';

@@ -1,4 +1,4 @@
-import { type KnowledgeItem } from '@lobechat/types';
+import { type KnowledgeItem } from '@northcx/types';
 
 import { type AgentStore } from '../../store';
 import { agentKnowledgeListKey, type AgentKnowledgeListParams } from './projection';

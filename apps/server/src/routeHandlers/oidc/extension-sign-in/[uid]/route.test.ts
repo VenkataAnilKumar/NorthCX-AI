@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   getUserAuth: vi.fn(),
 }));
 
-vi.mock('@lobechat/utils/server', () => ({ getUserAuth: mocks.getUserAuth }));
+vi.mock('@northcx/utils/server', () => ({ getUserAuth: mocks.getUserAuth }));
 vi.mock('debug', () => ({ default: () => vi.fn() }));
 vi.mock('@/envs/auth', () => ({ authEnv: mocks.authEnv }));
 vi.mock('@/server/services/oidc', () => ({

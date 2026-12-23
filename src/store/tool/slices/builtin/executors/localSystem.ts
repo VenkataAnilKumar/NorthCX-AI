@@ -1,6 +1,6 @@
-import type { RunCommandState } from '@lobechat/builtin-tool-local-system';
-import { localSystemExecutor } from '@lobechat/builtin-tool-local-system/client/executor';
-import type { ToolAfterCallContext } from '@lobechat/types';
+import type { RunCommandState } from '@northcx/builtin-tool-local-system';
+import { localSystemExecutor } from '@northcx/builtin-tool-local-system/client/executor';
+import type { ToolAfterCallContext } from '@northcx/types';
 
 import { recordGitCommandEffects } from './worktreeDetection';
 

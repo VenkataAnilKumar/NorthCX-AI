@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { agentShareDocumentAccessScope } from '@lobechat/types';
+import { agentShareDocumentAccessScope } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';

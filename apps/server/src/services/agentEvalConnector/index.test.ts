@@ -1,4 +1,4 @@
-import type { EvalConnectorBindings } from '@lobechat/types';
+import type { EvalConnectorBindings } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -33,7 +33,7 @@ const mocked = vi.hoisted(() => ({
   },
 }));
 vi.mock('@/server/services/mcp', () => ({ mcpService: mocked }));
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mocked.fetch }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mocked.fetch }));
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: { initWithEnvKey: async () => mocked.gateKeeper },
 }));

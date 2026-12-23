@@ -1,4 +1,4 @@
-import { generateWorktreeBranchName } from '@lobechat/const';
+import { generateWorktreeBranchName } from '@northcx/const';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useFetchGitBranches } from '@/store/device';

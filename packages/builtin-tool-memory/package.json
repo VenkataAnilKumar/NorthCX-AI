@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-memory",
+  "name": "@northcx/builtin-tool-memory",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -12,12 +12,12 @@
   "main": "./src/index.ts",
   "scripts": {},
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/memory-user-memory": "workspace:*",
-    "@lobechat/prompts": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/memory-user-memory": "workspace:*",
+    "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*",
+    "@northcx/types": "workspace:*",
     "@types/json-schema": "^7.0.15"
   },
   "peerDependencies": {

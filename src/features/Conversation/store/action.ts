@@ -1,5 +1,5 @@
-import { parse } from '@lobechat/conversation-flow';
-import { type UIChatMessage } from '@lobechat/types';
+import { parse } from '@northcx/conversation-flow';
+import { type UIChatMessage } from '@northcx/types';
 import { type StateCreator } from 'zustand/vanilla';
 
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';

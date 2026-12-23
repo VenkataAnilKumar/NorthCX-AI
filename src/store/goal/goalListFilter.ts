@@ -1,4 +1,4 @@
-import { type GoalStatus, goalStatuses } from '@lobechat/const/goal';
+import { type GoalStatus, goalStatuses } from '@northcx/const/goal';
 
 import type { GoalListFilter } from './initialState';
 

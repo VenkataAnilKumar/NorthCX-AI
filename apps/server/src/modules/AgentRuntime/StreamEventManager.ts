@@ -1,6 +1,6 @@
-import { type AgentStreamEventType } from '@lobechat/agent-gateway-client';
-import { type ChatToolPayload } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import { type AgentStreamEventType } from '@northcx/agent-gateway-client';
+import { type ChatToolPayload } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import debug from 'debug';
 import { type Redis } from 'ioredis';
 
@@ -125,7 +125,7 @@ export const stripFinalStateInEventData = (data: unknown, eventType?: unknown): 
 
 /**
  * Server-side stream event shape. Wire-compatible with `AgentStreamEvent` in
- * `@lobechat/agent-gateway-client` (the type union is the single source of
+ * `@northcx/agent-gateway-client` (the type union is the single source of
  * truth) — heterogeneous CLI agents that ingest via `aiAgent.heteroIngest`
  * republish their events through this same manager unchanged.
  */

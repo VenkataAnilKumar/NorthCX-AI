@@ -1,4 +1,4 @@
-import type { LlmRelayBatch, LlmRelayDeadlines } from '@lobechat/agent-gateway-client';
+import type { LlmRelayBatch, LlmRelayDeadlines } from '@northcx/agent-gateway-client';
 import type Redis from 'ioredis';
 
 /** What the server keeps of an uploaded batch (the uploader is settled by the lease). */

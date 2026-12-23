@@ -1,4 +1,4 @@
-import type { ArtboardCommentThreadView, ArtboardRoundView } from '@lobechat/types';
+import type { ArtboardCommentThreadView, ArtboardRoundView } from '@northcx/types';
 import { t } from 'i18next';
 
 import { serializeArtboardReference } from '@/features/ChatInput/InputEditor/ReferArtboard';

@@ -1,4 +1,4 @@
-import type { ConversationMode } from '@lobechat/types';
+import type { ConversationMode } from '@northcx/types';
 
 import type { ResolveRunAgentConfigDeps } from './resolveRunAgentConfig';
 

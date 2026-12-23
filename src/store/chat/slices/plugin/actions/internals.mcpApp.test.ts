@@ -1,5 +1,5 @@
-import { type ResolvedToolSet, ToolNameResolver } from '@lobechat/context-engine';
-import { type MessageToolCall } from '@lobechat/types';
+import { type ResolvedToolSet, ToolNameResolver } from '@northcx/context-engine';
+import { type MessageToolCall } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type ChatStore } from '@/store/chat/store';
@@ -7,7 +7,7 @@ import { type ChatStore } from '@/store/chat/store';
 import { PluginInternalsActionImpl } from './internals';
 
 const gate = vi.hoisted(() => ({ enabled: true }));
-vi.mock('@lobechat/builtin-tools', () => ({ builtinTools: [] }));
+vi.mock('@northcx/builtin-tools', () => ({ builtinTools: [] }));
 vi.mock('@/store/serverConfig', () => ({
   getServerConfigStoreState: () => ({}),
   serverConfigSelectors: { enableMcpApps: () => gate.enabled },

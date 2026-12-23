@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ThreadType } from '@lobechat/types';
+import { ThreadType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type IStreamEventManager } from '@/server/modules/AgentRuntime/types';

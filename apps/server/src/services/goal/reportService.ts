@@ -1,11 +1,11 @@
-import { GoalReportApiName, GoalReportIdentifier } from '@lobechat/builtin-tool-goal/report';
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
+import { GoalReportApiName, GoalReportIdentifier } from '@northcx/builtin-tool-goal/report';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
 import {
   GOAL_ACCEPTANCE_TASK_TITLE,
   GOAL_COORDINATOR_ACTOR_ID,
   GOAL_REPORT_TASK_TITLE,
-} from '@lobechat/const/goal';
-import type { GoalGraphSnapshot, GoalReportDispatch, GoalReportTrigger } from '@lobechat/types';
+} from '@northcx/const/goal';
+import type { GoalGraphSnapshot, GoalReportDispatch, GoalReportTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { AgentModel } from '@/database/models/agent';

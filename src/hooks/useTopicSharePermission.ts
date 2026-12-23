@@ -1,4 +1,4 @@
-import { canPublishAgentTopicLink } from '@lobechat/types';
+import { canPublishAgentTopicLink } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
 import { type Permission, usePermission } from '@/hooks/usePermission';

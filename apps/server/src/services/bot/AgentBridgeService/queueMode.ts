@@ -1,5 +1,5 @@
-import type { BotPlatformContext } from '@lobechat/context-engine';
-import type { BotSenderMetadata, ChatTopicBotContext, ExecAgentResult } from '@lobechat/types';
+import type { BotPlatformContext } from '@northcx/context-engine';
+import type { BotSenderMetadata, ChatTopicBotContext, ExecAgentResult } from '@northcx/types';
 import type { Message, SentMessage, Thread } from 'chat';
 import debug from 'debug';
 

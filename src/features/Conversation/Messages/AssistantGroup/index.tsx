@@ -1,9 +1,9 @@
 'use client';
 
-import { withoutCoveredFiles } from '@lobechat/builtin-tools/operationArtifacts';
-import { findLatestWorkRootOperationId } from '@lobechat/conversation-flow';
-import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } from '@lobechat/types';
 import { Flexbox, Tag } from '@lobehub/ui';
+import { withoutCoveredFiles } from '@northcx/builtin-tools/operationArtifacts';
+import { findLatestWorkRootOperationId } from '@northcx/conversation-flow';
+import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';

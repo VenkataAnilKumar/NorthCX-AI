@@ -20,7 +20,7 @@ vi.mock('../utils/weightDType', () => ({
     return 'default';
   }),
 }));
-vi.mock('@lobechat/utils', () => ({
+vi.mock('@northcx/utils', () => ({
   generateUniqueSeeds: vi.fn(function () {
     return { seed: 123456, noiseSeed: 654321 };
   }),
@@ -317,7 +317,7 @@ describe('buildFluxKontextWorkflow - Complex Dual-Mode Architecture', () => {
     });
 
     it('should generate unique seeds for workflow', async () => {
-      const { generateUniqueSeeds } = await import('@lobechat/utils');
+      const { generateUniqueSeeds } = await import('@northcx/utils');
       const params = {
         cfg: 3.5,
         height: 1024,

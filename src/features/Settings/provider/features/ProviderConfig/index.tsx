@@ -1,8 +1,5 @@
 'use client';
 
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { AES_GCM_URL, FORM_STYLE } from '@lobechat/const';
-import { type ChatMessageError } from '@lobechat/types';
 import {
   Avatar,
   cssVar,
@@ -24,6 +21,9 @@ import {
 } from '@lobehub/ui/form';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { AES_GCM_URL, FORM_STYLE } from '@northcx/const';
+import { type ChatMessageError } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useDebounceFn } from 'ahooks';
 import { get, set } from 'es-toolkit/compat';

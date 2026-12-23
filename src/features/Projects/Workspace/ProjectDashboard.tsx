@@ -1,6 +1,5 @@
 'use client';
 
-import type { TaskStatus, WorkSummaryItem } from '@lobechat/types';
 import {
   Block,
   Button,
@@ -14,6 +13,7 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import type { TaskStatus, WorkSummaryItem } from '@northcx/types';
 import {
   BadgeCheckIcon,
   CheckCircle2Icon,

@@ -1,4 +1,4 @@
-import type { ChannelRunTopic, ShareVisitorConversation } from '@lobechat/types';
+import type { ChannelRunTopic, ShareVisitorConversation } from '@northcx/types';
 
 import type { ChatTopic } from '@/types/topic';
 

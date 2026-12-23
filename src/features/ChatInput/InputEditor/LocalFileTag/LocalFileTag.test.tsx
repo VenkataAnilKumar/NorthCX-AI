@@ -17,7 +17,7 @@ import { LocalFileTag } from './LocalFileTag';
 
 const platform = vi.hoisted(() => ({ isDesktop: false }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   get isDesktop() {
     return platform.isDesktop;

@@ -4,8 +4,8 @@ import type {
   SkillToolResultWorkInput,
   WorkDisplayField,
   WorkVersionMetadata,
-} from '@lobechat/types';
-import { parseShellCommandSegments } from '@lobechat/utils/shellCommandParsing';
+} from '@northcx/types';
+import { parseShellCommandSegments } from '@northcx/utils/shellCommandParsing';
 
 import { WORK_DESCRIPTION_PREVIEW_LENGTH } from './internal';
 import {

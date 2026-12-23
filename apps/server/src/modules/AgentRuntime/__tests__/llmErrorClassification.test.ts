@@ -1,4 +1,4 @@
-import { ModelEmptyError, ModelRefusalError } from '@lobechat/model-runtime';
+import { ModelEmptyError, ModelRefusalError } from '@northcx/model-runtime';
 import { describe, expect, it } from 'vitest';
 
 import { classifyLLMError } from '../llmErrorClassification';

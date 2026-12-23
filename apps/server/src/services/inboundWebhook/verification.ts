@@ -1,4 +1,4 @@
-import type { InboundWebhookVerification } from '@lobechat/types';
+import type { InboundWebhookVerification } from '@northcx/types';
 import { Webhook } from 'standardwebhooks';
 
 /** Verify the exact bytes before any JSON parsing. Standard Webhooks enforces its time window. */

@@ -1,6 +1,6 @@
-import { AGENT_DOCUMENT_CATEGORY } from '@lobechat/const';
 import { Center, createStaticStyles, cx, Empty, Flexbox, Icon } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { AGENT_DOCUMENT_CATEGORY } from '@northcx/const';
 import {
   FilePlusIcon,
   FileTextIcon,

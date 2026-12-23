@@ -1,6 +1,6 @@
-import type { LobeAgentAgencyConfig, LobeAgentChatConfig } from '@lobechat/types';
-import { AgentPluginModeSchema } from '@lobechat/types';
-import { AgentGraphSchema } from '@lobechat/types/agent/graph';
+import type { LobeAgentAgencyConfig, LobeAgentChatConfig } from '@northcx/types';
+import { AgentPluginModeSchema } from '@northcx/types';
+import { AgentGraphSchema } from '@northcx/types/agent/graph';
 import { z } from 'zod';
 
 import { KNOWLEDGE_BASE_VISIBILITY } from '@/database/schemas';

@@ -1,8 +1,8 @@
-import type { ChatCompletionErrorPayload } from '@lobechat/model-runtime';
-import { AgentRuntimeError } from '@lobechat/model-runtime';
-import { context as otContext } from '@lobechat/observability-otel/api';
-import type { ClientSecretPayload } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import type { ChatCompletionErrorPayload } from '@northcx/model-runtime';
+import { AgentRuntimeError } from '@northcx/model-runtime';
+import { context as otContext } from '@northcx/observability-otel/api';
+import type { ClientSecretPayload } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 
 import { auth } from '@/auth';
 import { getServerDB } from '@/database/core/db-adaptor';

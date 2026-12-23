@@ -1,10 +1,10 @@
-import type { SFSymbol } from '@lobechat/electron-client-ipc';
 import {
   type ActionIconGroupEvent,
   type ActionIconGroupItemType,
   type DropdownItem,
 } from '@lobehub/ui';
 import { toast } from '@lobehub/ui';
+import type { SFSymbol } from '@northcx/electron-client-ipc';
 import isEqual from 'fast-deep-equal';
 import { type MouseEvent, type ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';

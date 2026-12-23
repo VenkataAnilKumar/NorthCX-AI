@@ -1,8 +1,8 @@
 'use client';
 
-import { formatSize } from '@lobechat/utils/format';
 import { Button, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { formatSize } from '@northcx/utils/format';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

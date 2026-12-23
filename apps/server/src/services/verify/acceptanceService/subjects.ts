@@ -1,4 +1,4 @@
-import type { AcceptanceSubjectType } from '@lobechat/types';
+import type { AcceptanceSubjectType } from '@northcx/types';
 import debug from 'debug';
 
 import { DocumentModel } from '@/database/models/document';

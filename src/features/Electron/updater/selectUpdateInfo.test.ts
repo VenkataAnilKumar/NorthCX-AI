@@ -1,4 +1,4 @@
-import type { UpdateInfo } from '@lobechat/electron-client-ipc';
+import type { UpdateInfo } from '@northcx/electron-client-ipc';
 import { describe, expect, it } from 'vitest';
 
 import { selectUpdateInfo } from './selectUpdateInfo';

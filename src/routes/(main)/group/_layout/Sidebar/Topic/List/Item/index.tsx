@@ -1,5 +1,3 @@
-import { GROUP_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { ChatTopicStatus } from '@lobechat/types';
 import {
   createStaticStyles,
   cssVar,
@@ -11,6 +9,8 @@ import {
   Tooltip,
   useTheme,
 } from '@lobehub/ui';
+import { GROUP_CHAT_TOPIC_URL } from '@northcx/const';
+import type { ChatTopicStatus } from '@northcx/types';
 import { HashIcon, MessageSquareDashed } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';

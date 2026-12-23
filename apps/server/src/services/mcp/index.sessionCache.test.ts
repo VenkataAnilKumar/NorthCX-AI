@@ -1,4 +1,4 @@
-import type * as LobeConst from '@lobechat/const';
+import type * as LobeConst from '@northcx/const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MCPClient } from '@/libs/mcp';
@@ -9,7 +9,7 @@ const owner = { userId: 'user-1' };
 
 const environment = vi.hoisted(() => ({ isDesktop: false }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobeConst>()),
   get isDesktop() {
     return environment.isDesktop;

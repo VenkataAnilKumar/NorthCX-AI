@@ -1,5 +1,5 @@
-import { Plans } from '@lobechat/types';
 import { createStaticStyles, cssVar, cx, Tag } from '@lobehub/ui';
+import { Plans } from '@northcx/types';
 import { type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 

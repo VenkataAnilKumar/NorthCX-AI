@@ -1,4 +1,4 @@
-import type { NorthCXDay, NorthCXRate } from '@lobechat/types';
+import type { NorthCXDay, NorthCXRate } from '@northcx/types';
 
 import { humanize } from './format';
 

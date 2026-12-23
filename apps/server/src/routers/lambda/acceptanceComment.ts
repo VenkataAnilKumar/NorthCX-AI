@@ -6,8 +6,8 @@ import type {
   AcceptanceCommentItem,
   AcceptanceCommentList,
   AcceptanceCommentReaction,
-} from '@lobechat/types';
-import { acceptanceCommentTimeSchema, acceptanceReviewAnchorSchema } from '@lobechat/types';
+} from '@northcx/types';
+import { acceptanceCommentTimeSchema, acceptanceReviewAnchorSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { z } from 'zod';

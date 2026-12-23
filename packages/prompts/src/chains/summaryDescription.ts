@@ -1,4 +1,4 @@
-import type { ChatStreamPayload } from '@lobechat/types';
+import type { ChatStreamPayload } from '@northcx/types';
 
 export const chainSummaryDescription = (
   content: string,

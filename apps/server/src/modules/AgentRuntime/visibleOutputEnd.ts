@@ -1,7 +1,7 @@
 import {
   type AgentState,
   VISIBLE_OUTPUT_END_PUBLISHED_STEP_INDEX_METADATA_KEY,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 
 export { VISIBLE_OUTPUT_END_PUBLISHED_STEP_INDEX_METADATA_KEY };
 

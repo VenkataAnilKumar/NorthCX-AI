@@ -1,4 +1,4 @@
-import type * as DeviceGatewayClient from '@lobechat/device-gateway-client';
+import type * as DeviceGatewayClient from '@northcx/device-gateway-client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   revokeTunnel: vi.fn(),
 }));
 
-vi.mock('@lobechat/device-gateway-client', async (importOriginal) => ({
+vi.mock('@northcx/device-gateway-client', async (importOriginal) => ({
   ...(await importOriginal<typeof DeviceGatewayClient>()),
   GatewayHttpClient: vi.fn().mockImplementation(function () {
     return mocks;

@@ -1,7 +1,7 @@
 import {
   applyTopicModelToHeterogeneousProvider,
   getHeteroSelectorCapability,
-} from '@lobechat/types';
+} from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';

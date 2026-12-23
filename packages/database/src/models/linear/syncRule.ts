@@ -1,4 +1,4 @@
-import type { LinearSyncResult, LinearSyncRuleView } from '@lobechat/types';
+import type { LinearSyncResult, LinearSyncRuleView } from '@northcx/types';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import type { LinearSyncRuleItem, NewLinearSyncRule } from '../../schemas';

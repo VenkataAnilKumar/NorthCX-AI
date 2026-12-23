@@ -1,6 +1,6 @@
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
-import { isRecord } from '@lobechat/utils/object';
 import type { AuthorizationServerMetadata, OAuthTokens } from '@modelcontextprotocol/client';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
+import { isRecord } from '@northcx/utils/object';
 
 import type { ConnectorLinkIdentity } from '@/database/models/connectorLink';
 

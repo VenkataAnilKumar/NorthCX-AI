@@ -1,9 +1,9 @@
 'use client';
 
-import { type TaskDetail } from '@lobechat/types';
 import { type IconProps } from '@lobehub/ui';
 import { Flexbox, Icon, Tag } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type TaskDetail } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BrainCircuit, Timer, Wrench } from 'lucide-react';
 import { memo, useMemo } from 'react';

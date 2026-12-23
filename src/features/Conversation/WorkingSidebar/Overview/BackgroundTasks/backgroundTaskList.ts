@@ -1,8 +1,8 @@
 import type {
   HeteroBackgroundTask,
   HeteroBackgroundTaskStatus,
-} from '@lobechat/heterogeneous-agents';
-import type { ShellBackgroundTask } from '@lobechat/tool-runtime';
+} from '@northcx/heterogeneous-agents';
+import type { ShellBackgroundTask } from '@northcx/tool-runtime';
 
 import {
   collectShellFollowUps,

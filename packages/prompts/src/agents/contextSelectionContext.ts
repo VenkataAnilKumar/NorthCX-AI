@@ -1,5 +1,5 @@
-import { MCP_APP_CONTEXT_MAX_LENGTH } from '@lobechat/const/mcpApp';
-import type { ContextSelection } from '@lobechat/types';
+import { MCP_APP_CONTEXT_MAX_LENGTH } from '@northcx/const/mcpApp';
+import type { ContextSelection } from '@northcx/types';
 
 import { escapeXmlAttr, escapeXmlContent } from '../prompts/search/xmlEscape';
 

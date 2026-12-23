@@ -1,4 +1,4 @@
-import type { GoalGraphEvent, GoalNodeWorkVersionRelation } from '@lobechat/types';
+import type { GoalGraphEvent, GoalNodeWorkVersionRelation } from '@northcx/types';
 
 /**
  * How one goal event reads in the timeline.

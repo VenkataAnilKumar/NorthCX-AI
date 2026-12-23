@@ -1,9 +1,9 @@
-import { DEFAULT_USER_MEMORY_EMBEDDING_DIMENSIONS } from '@lobechat/const';
-import { messages, topics } from '@lobechat/database/schemas';
-import type { MemoryExtractionJob } from '@lobechat/memory-user-memory';
-import type { LLMRoleType, ModelRuntime, OpenAIChatMessage } from '@lobechat/model-runtime';
-import type { IdentityMemoryDetail } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import { DEFAULT_USER_MEMORY_EMBEDDING_DIMENSIONS } from '@northcx/const';
+import { messages, topics } from '@northcx/database/schemas';
+import type { MemoryExtractionJob } from '@northcx/memory-user-memory';
+import type { LLMRoleType, ModelRuntime, OpenAIChatMessage } from '@northcx/model-runtime';
+import type { IdentityMemoryDetail } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 
 import type { ListTopicsForMemoryExtractorCursor } from '@/database/models/topic';

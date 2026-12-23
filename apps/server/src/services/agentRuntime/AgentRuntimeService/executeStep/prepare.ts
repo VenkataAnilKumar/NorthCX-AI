@@ -6,8 +6,8 @@ import {
   isGraphAgentIntermediateResult,
   isGraphAgentOutputExtraction,
   resetToolCallRepeatGuardOnSteer,
-} from '@lobechat/agent-runtime';
-import { type ChatToolPayload } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { type ChatToolPayload } from '@northcx/types';
 import debug from 'debug';
 
 import { isDeviceCapablePlan, isDeviceLockedPlan } from '@/helpers/executionTarget';

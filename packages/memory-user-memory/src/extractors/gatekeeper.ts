@@ -1,4 +1,4 @@
-import type { GenerateObjectSchema } from '@lobechat/model-runtime';
+import type { GenerateObjectSchema } from '@northcx/model-runtime';
 
 import { gatekeeperPrompt } from '../prompts';
 import type { GatekeeperResult } from '../schemas';

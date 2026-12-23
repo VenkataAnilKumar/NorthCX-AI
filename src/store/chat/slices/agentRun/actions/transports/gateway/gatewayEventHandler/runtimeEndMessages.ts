@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 /** The part of `agent_runtime_end.data` that decides how the run's messages settle. */
 export interface RuntimeEndData {

@@ -1,8 +1,8 @@
 'use client';
 
-import type { FollowUpBehavior } from '@lobechat/types';
 import { ActionIcon, Flexbox, Icon, Image, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { FollowUpBehavior } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowUp, Info, ListEnd, Pencil, Trash2 } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';

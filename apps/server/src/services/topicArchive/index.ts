@@ -1,4 +1,4 @@
-import { isRetiredTopicStatus } from '@lobechat/types';
+import { isRetiredTopicStatus } from '@northcx/types';
 
 import { TopicModel } from '@/database/models/topic';
 import type { LobeChatDatabase } from '@/database/type';

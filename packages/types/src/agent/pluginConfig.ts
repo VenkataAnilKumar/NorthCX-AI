@@ -118,7 +118,7 @@ export const getLibrarySkillMode = (
 export const CONNECTOR_IMPLICIT_MODE = 'auto' as const;
 
 /**
- * A user-defined MCP (`isOptInMcpConnector` in `@lobechat/const`) is off
+ * A user-defined MCP (`isOptInMcpConnector` in `@northcx/const`) is off
  * without an entry: adding one to the library does not hand it to every agent.
  */
 export const OPT_IN_CONNECTOR_IMPLICIT_MODE = 'disabled' as const;

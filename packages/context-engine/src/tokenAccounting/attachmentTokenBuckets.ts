@@ -1,10 +1,10 @@
 // cspell:ignore tokenx
-import { filesPrompts } from '@lobechat/prompts';
+import { filesPrompts } from '@northcx/prompts';
 import {
   estimateAudioInputTokens,
   estimateTextTokens,
   VISUAL_INPUT_TOKEN_ESTIMATE,
-} from '@lobechat/token-estimator';
+} from '@northcx/token-estimator';
 import type {
   ChatAudioItem,
   ChatFileItem,
@@ -12,7 +12,7 @@ import type {
   ChatVideoItem,
   UIChatMessage,
   UploadFileItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getMimeType } from '../utils/mimeType';
 

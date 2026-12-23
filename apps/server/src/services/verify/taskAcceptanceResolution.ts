@@ -1,4 +1,4 @@
-import type { AcceptanceConfig, TaskVerifyConfig } from '@lobechat/types';
+import type { AcceptanceConfig, TaskVerifyConfig } from '@northcx/types';
 
 import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';

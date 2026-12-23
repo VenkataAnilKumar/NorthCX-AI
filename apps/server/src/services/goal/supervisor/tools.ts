@@ -1,4 +1,4 @@
-import type { ResolveInterruptionParams, SupervisorScopeParams } from '@lobechat/builtin-tool-goal';
+import type { ResolveInterruptionParams, SupervisorScopeParams } from '@northcx/builtin-tool-goal';
 import { z } from 'zod';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

@@ -1,6 +1,5 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import {
   Button,
   confirmModal,
@@ -10,6 +9,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { Form, type FormInstance, useWatch } from '@lobehub/ui/form';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { RotateCcw } from 'lucide-react';
 import { Fragment, memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

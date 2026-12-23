@@ -1,5 +1,5 @@
-import { generateApiKey, isApiKeyExpired, validateApiKeyFormat } from '@lobechat/utils/apiKey';
-import { getApiKeyHashes, hashApiKey } from '@lobechat/utils/server';
+import { generateApiKey, isApiKeyExpired, validateApiKeyFormat } from '@northcx/utils/apiKey';
+import { getApiKeyHashes, hashApiKey } from '@northcx/utils/server';
 import { and, desc, eq, getTableColumns, inArray } from 'drizzle-orm';
 
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

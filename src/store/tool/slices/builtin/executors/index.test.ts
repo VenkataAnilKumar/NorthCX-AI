@@ -2,13 +2,13 @@ import {
   DashboardApiName,
   DashboardIdentifier,
   LegacyDashboardIdentifier,
-} from '@lobechat/builtin-tool-dashboard';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
+} from '@northcx/builtin-tool-dashboard';
+import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
 import {
   LegacySkillsIdentifier,
   SkillsApiName,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
+} from '@northcx/builtin-tool-skills';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

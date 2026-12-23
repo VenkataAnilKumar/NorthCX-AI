@@ -1,4 +1,4 @@
-import { AUTH_FAILURE_HEADER } from '@lobechat/desktop-bridge';
+import { AUTH_FAILURE_HEADER } from '@northcx/desktop-bridge';
 
 const JOSE_CODE_TO_FAILURE: Record<string, string> = {
   ERR_JWKS_NO_MATCHING_KEY: 'jwt_signature',

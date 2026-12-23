@@ -1,4 +1,4 @@
-import { MESSENGER_PUSH_CONTENT_MAX_LENGTH } from '@lobechat/builtin-tool-message';
+import { MESSENGER_PUSH_CONTENT_MAX_LENGTH } from '@northcx/builtin-tool-message';
 import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 import { z } from 'zod';

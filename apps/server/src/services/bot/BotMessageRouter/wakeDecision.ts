@@ -1,4 +1,4 @@
-import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
+import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
 import {
   botWakeClassifierCounter,
   botWakeClassifierDurationHistogram,
@@ -6,8 +6,8 @@ import {
   botWakeFailureCounter,
   botWakeRecordDurationHistogram,
   botWakeVerdictCounter,
-} from '@lobechat/observability-otel/modules/bot-wake';
-import type { BotWakeKind, SignalDecisionVerdict } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/bot-wake';
+import type { BotWakeKind, SignalDecisionVerdict } from '@northcx/types';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

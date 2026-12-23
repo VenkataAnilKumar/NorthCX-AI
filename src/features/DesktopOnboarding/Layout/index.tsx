@@ -1,8 +1,8 @@
 'use client';
 
-import { COPYRIGHT_FULL } from '@lobechat/business-const';
-import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import { Center, css, cx, Divider, Flexbox, Text } from '@lobehub/ui';
+import { COPYRIGHT_FULL } from '@northcx/business-const';
+import { TITLE_BAR_HEIGHT } from '@northcx/desktop-bridge';
 import { type FC, type PropsWithChildren } from 'react';
 
 import SimpleTitleBar from '@/features/Electron/titlebar/SimpleTitleBar';

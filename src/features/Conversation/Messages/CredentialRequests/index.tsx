@@ -1,8 +1,8 @@
 'use client';
 
-import type { TopicCredentialRequest } from '@lobechat/types';
 import { Button, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { TopicCredentialRequest } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon, KeyRoundIcon } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';

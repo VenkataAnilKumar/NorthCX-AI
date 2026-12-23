@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata, LobeAgentAgencyConfig } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { ChatTopicMetadata, LobeAgentAgencyConfig } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { getAgentOwnDevice } from '@/helpers/agentOwnDevice';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';

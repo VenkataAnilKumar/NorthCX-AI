@@ -80,7 +80,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@northcx/const', () => ({
   COMPOSIO_APP_TYPES: [],
   hasCallableMcpEndpoint: (connector: { mcpConnectionType?: string; mcpServerUrl?: string }) =>
     Boolean(
@@ -204,7 +204,7 @@ vi.mock('@/store/tool/slices/connector', () => ({
 }));
 
 // Mock the real selector to avoid pulling its `toolAvailability` → `skillFilters`
-// → `@lobechat/const` (isDesktop) transitive imports into the unit env; mirror
+// → `@northcx/const` (isDesktop) transitive imports into the unit env; mirror
 // the real installed-plugin lookup behaviour against the mocked tool state.
 vi.mock('@/store/tool/slices/plugin/selectors', () => ({
   pluginSelectors: {

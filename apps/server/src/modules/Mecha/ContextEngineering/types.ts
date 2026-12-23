@@ -23,8 +23,8 @@ import type {
   TopicReferenceItem,
   UserMemoryData,
   WorkspaceContext,
-} from '@lobechat/context-engine';
-import type { AgentIdentityContext } from '@lobechat/prompts';
+} from '@northcx/context-engine';
+import type { AgentIdentityContext } from '@northcx/prompts';
 import type {
   AgentAccountContext,
   ContextReplayInput,
@@ -32,7 +32,7 @@ import type {
   RuntimeAdditionalContextFragment,
   RuntimeInitialContext,
   UIChatMessage,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Model capability checker functions for server-side
@@ -236,4 +236,4 @@ export {
   type KnowledgeBaseInfo,
   type TopicReferenceItem,
   type UserMemoryData,
-} from '@lobechat/context-engine';
+} from '@northcx/context-engine';

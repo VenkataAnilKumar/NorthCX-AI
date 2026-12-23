@@ -1,9 +1,9 @@
+import { A2UI_CATALOG_ID, A2UI_VERSION } from '@lobehub/a2ui/constants';
 import type {
   BuiltinServerRuntimeOutput,
   CreateLiveSurfaceResult,
   RepairLiveSurfaceScriptResult,
-} from '@lobechat/types';
-import { A2UI_CATALOG_ID, A2UI_VERSION } from '@lobehub/a2ui/constants';
+} from '@northcx/types';
 
 import type {
   CreateLiveSurfaceToolParams,

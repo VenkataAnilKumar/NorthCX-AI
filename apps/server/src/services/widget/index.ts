@@ -1,6 +1,6 @@
-import { dryRunAccessOf } from '@lobechat/builtin-tool-dashboard';
-import type { WidgetDryRunGrant } from '@lobechat/types';
-import { validateCronPattern } from '@lobechat/utils/cronEval';
+import { dryRunAccessOf } from '@northcx/builtin-tool-dashboard';
+import type { WidgetDryRunGrant } from '@northcx/types';
+import { validateCronPattern } from '@northcx/utils/cronEval';
 
 import { UserModel } from '@/database/models/user';
 import { type CreateWidgetVersionInput, WidgetModel } from '@/database/models/widget';

@@ -4,7 +4,7 @@ import type {
   PageSelection,
   SendMessageParams,
   UploadFileItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type { DraftGitSendResult } from '@/features/ChatInput/ControlBar/DraftGit/prepareSend';
 

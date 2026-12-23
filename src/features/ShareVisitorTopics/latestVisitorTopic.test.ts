@@ -1,4 +1,4 @@
-import type { ShareVisitorTopic, ShareVisitorTopicGroup } from '@lobechat/types';
+import type { ShareVisitorTopic, ShareVisitorTopicGroup } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { getLatestVisitorTopicId, isShareVisitorRoute } from './latestVisitorTopic';

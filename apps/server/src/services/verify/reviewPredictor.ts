@@ -1,13 +1,13 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainVerifyReviewPrediction,
   REVIEW_PREDICT_PROMPT_VERSION,
   REVIEW_PREDICTION_JSON_SCHEMA,
-} from '@lobechat/prompts';
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
-import { pickTrimmedString, toRecord } from '@lobechat/utils/object';
+} from '@northcx/prompts';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
+import { pickTrimmedString, toRecord } from '@northcx/utils/object';
 import debug from 'debug';
 import pMap from 'p-map';
 

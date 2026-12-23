@@ -1,7 +1,7 @@
-import type { AgentRunClientLlmWait, AgentRuntimeContext } from '@lobechat/agent-runtime';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { ChatMessageError } from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import type { AgentRunClientLlmWait, AgentRuntimeContext } from '@northcx/agent-runtime';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { ChatMessageError } from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 import type { ClientLlmUnavailableReason } from './errors';
 

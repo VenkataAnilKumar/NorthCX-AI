@@ -1,6 +1,6 @@
-import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@lobechat/connector-data';
-import type { JiraIssue } from '@lobechat/connector-data/jira';
-import type { CollectionError } from '@lobechat/types';
+import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@northcx/connector-data';
+import type { JiraIssue } from '@northcx/connector-data/jira';
+import type { CollectionError } from '@northcx/types';
 
 import type { ConnectorDataService } from '@/server/services/connectorData';
 

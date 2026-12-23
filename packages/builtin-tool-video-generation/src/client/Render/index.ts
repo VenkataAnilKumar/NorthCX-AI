@@ -1,4 +1,4 @@
-import type { BuiltinRender } from '@lobechat/types';
+import type { BuiltinRender } from '@northcx/types';
 
 import { VideoGenerationApiName } from '../../types';
 import GenerateVideoRender from './GenerateVideo';

@@ -1,17 +1,17 @@
 import { createHash } from 'node:crypto';
 
-import { MAX_READ_DOCUMENT_CONTENT_CHARS } from '@lobechat/builtin-tool-agent-documents';
-import type { LobeChatDatabase } from '@lobechat/database';
+import { MAX_READ_DOCUMENT_CONTENT_CHARS } from '@northcx/builtin-tool-agent-documents';
+import type { LobeChatDatabase } from '@northcx/database';
 import {
   appendTextWindowNotice,
   formatTextWindowNotice,
   type TextWindow,
-} from '@lobechat/prompts/textWindow';
+} from '@northcx/prompts/textWindow';
 import {
   DEFAULT_TOOL_RESULT_MAX_LENGTH,
   shouldBypassToolResultArchive,
   sliceToolResult,
-} from '@lobechat/prompts/toolResult';
+} from '@northcx/prompts/toolResult';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';
 

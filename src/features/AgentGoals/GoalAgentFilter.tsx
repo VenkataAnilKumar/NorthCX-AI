@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import {
   Block,
   Button,
@@ -12,6 +11,7 @@ import {
   Popover,
   Text,
 } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { CheckIcon, ChevronDownIcon, UsersIcon } from 'lucide-react';
 import type { KeyboardEvent } from 'react';

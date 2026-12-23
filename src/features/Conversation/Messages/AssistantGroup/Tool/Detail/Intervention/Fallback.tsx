@@ -1,12 +1,12 @@
+import { ActionIcon, Avatar, Flexbox, Icon } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   type ActivateToolsParams,
   ActivatorApiName,
   LobeActivatorIdentifier,
-} from '@lobechat/builtin-tool-activator';
-import { builtinToolIdentifiers } from '@lobechat/builtin-tools/identifiers';
-import { safeParseJSON } from '@lobechat/utils';
-import { ActionIcon, Avatar, Flexbox, Icon } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/builtin-tool-activator';
+import { builtinToolIdentifiers } from '@northcx/builtin-tools/identifiers';
+import { safeParseJSON } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronDown, ChevronRight, Edit3Icon } from 'lucide-react';

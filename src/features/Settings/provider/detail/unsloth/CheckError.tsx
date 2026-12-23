@@ -1,5 +1,5 @@
-import { BASE_PROVIDER_DOC_URL } from '@lobechat/const';
 import { Flexbox, Text } from '@lobehub/ui';
+import { BASE_PROVIDER_DOC_URL } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import type { CheckErrorRender } from '../../features/ProviderConfig/Checker';

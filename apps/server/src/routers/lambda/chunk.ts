@@ -1,4 +1,4 @@
-import { RequestTrigger, SemanticSearchSchema } from '@lobechat/types';
+import { RequestTrigger, SemanticSearchSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

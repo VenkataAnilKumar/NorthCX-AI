@@ -1,5 +1,5 @@
-import type { GoalStatus } from '@lobechat/const/goal';
-import { goalStatuses } from '@lobechat/const/goal';
+import type { GoalStatus } from '@northcx/const/goal';
+import { goalStatuses } from '@northcx/const/goal';
 
 import { goalStatusKey } from '@/features/AgentGoals/goalPresentation';
 

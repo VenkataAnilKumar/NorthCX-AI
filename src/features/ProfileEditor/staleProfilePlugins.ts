@@ -1,5 +1,5 @@
-import { getCliConnectorById } from '@lobechat/const';
-import { type AgentPluginEntry, parsePluginEntry } from '@lobechat/types';
+import { getCliConnectorById } from '@northcx/const';
+import { type AgentPluginEntry, parsePluginEntry } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { useEffect, useRef } from 'react';
 

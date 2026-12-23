@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({ advance: vi.fn(), create: vi.fn() }));
 vi.mock('@/services/goal', () => ({
   goalService: { advance: mocks.advance, create: mocks.create },
 }));
-vi.mock('@lobechat/builtin-tool-task/client/executor', () => ({
+vi.mock('@northcx/builtin-tool-task/client/executor', () => ({
   taskExecutor: { onAfterCall: vi.fn() },
 }));
 

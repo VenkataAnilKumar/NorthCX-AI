@@ -1,4 +1,4 @@
-import type { AgentShareVisitorIds } from '@lobechat/types';
+import type { AgentShareVisitorIds } from '@northcx/types';
 
 export interface HoldAgentRunFeeParams {
   /**

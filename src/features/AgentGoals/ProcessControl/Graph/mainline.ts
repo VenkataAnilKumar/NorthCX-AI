@@ -1,6 +1,6 @@
-import type { GoalGraphNode } from '@lobechat/types';
-import { experimentMembers } from '@lobechat/utils/goalGraph';
 import { cssVar } from '@lobehub/ui';
+import type { GoalGraphNode } from '@northcx/types';
+import { experimentMembers } from '@northcx/utils/goalGraph';
 
 import type { GoalGraphView } from '../goalGraphViewModel';
 

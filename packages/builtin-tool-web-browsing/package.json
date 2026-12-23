@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-web-browsing",
+  "name": "@northcx/builtin-tool-web-browsing",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,12 +9,12 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/desktop-bridge": "workspace:*",
-    "@lobechat/prompts": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/desktop-bridge": "workspace:*",
+    "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

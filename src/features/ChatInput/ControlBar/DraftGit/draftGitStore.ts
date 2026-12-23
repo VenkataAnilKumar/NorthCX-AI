@@ -1,4 +1,4 @@
-import { normalizeDirectoryPath } from '@lobechat/types';
+import { normalizeDirectoryPath } from '@northcx/types';
 import { createWithEqualityFn } from 'zustand/traditional';
 
 /**

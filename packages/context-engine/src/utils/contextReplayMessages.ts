@@ -1,4 +1,4 @@
-import type { ContextReplaySnapshot, UIChatMessage } from '@lobechat/types';
+import type { ContextReplaySnapshot, UIChatMessage } from '@northcx/types';
 
 const childKeys = [
   'children',

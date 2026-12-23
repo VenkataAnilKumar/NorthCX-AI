@@ -1,8 +1,5 @@
-import type { AgentSignalSource, BaseAction, BaseSignal } from '@lobechat/agent-signal';
-import type {
-  AgentSignalSourceType,
-  AgentSignalSourceVariant,
-} from '@lobechat/agent-signal/source';
+import type { AgentSignalSource, BaseAction, BaseSignal } from '@northcx/agent-signal';
+import type { AgentSignalSourceType, AgentSignalSourceVariant } from '@northcx/agent-signal/source';
 
 import type {
   AgentSignalPolicyActionType,

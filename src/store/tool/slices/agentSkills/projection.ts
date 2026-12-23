@@ -1,4 +1,4 @@
-import type { GitHubSkillCheck, SkillResourceTreeNode } from '@lobechat/types';
+import type { GitHubSkillCheck, SkillResourceTreeNode } from '@northcx/types';
 
 import { arrayEntity, defineReplica, type ReplicaEntityAdapter } from '@/libs/replica';
 import type { agentSkillService } from '@/services/skill';

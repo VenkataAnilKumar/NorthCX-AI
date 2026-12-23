@@ -49,8 +49,8 @@ export {
   countRequestPayloadTokens,
   tryCountRequestPayloadTokens,
 } from './tokenAccounting/requestPayload';
-export type { InputTokenRatio, InputTokenRatioAnchor } from '@lobechat/token-estimator';
-export { resolveInputTokenRatio } from '@lobechat/token-estimator';
+export type { InputTokenRatio, InputTokenRatioAnchor } from '@northcx/token-estimator';
+export { resolveInputTokenRatio } from '@northcx/token-estimator';
 // Processors
 export { isWithholdableContextSource } from './engine/messages/contextReplay/access';
 export type {

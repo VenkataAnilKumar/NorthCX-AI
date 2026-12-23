@@ -6,7 +6,7 @@ import type {
   AcceptanceReviewMarkResult,
   AcceptanceReviewPhase,
   AcceptanceReviewUserDto,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { inArray } from 'drizzle-orm';
 
 import { users } from '@/database/schemas';

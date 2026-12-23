@@ -1,4 +1,4 @@
-import { prepareCanvasProject } from '@lobechat/canvas/preview';
+import { prepareCanvasProject } from '@northcx/canvas/preview';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { canvasService } from '@/services/canvas';

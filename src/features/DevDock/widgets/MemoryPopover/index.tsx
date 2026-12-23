@@ -1,7 +1,7 @@
 'use client';
 
-import type { MemoryDump } from '@lobechat/electron-client-ipc';
 import { Button, cx, Flexbox } from '@lobehub/ui';
+import type { MemoryDump } from '@northcx/electron-client-ipc';
 import { Fragment, memo, useState } from 'react';
 
 import { isDesktop } from '@/const/version';

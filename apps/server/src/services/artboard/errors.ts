@@ -1,4 +1,4 @@
-import type { ArtboardFinalizeIssue } from '@lobechat/types';
+import type { ArtboardFinalizeIssue } from '@northcx/types';
 
 import { ArtboardRevisionConflictError } from '@/database/models/artboard';
 import { ArtboardCommentError } from '@/database/models/artboard/comment';

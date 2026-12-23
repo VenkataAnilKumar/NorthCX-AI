@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as WorkRegistrationModule from '@/server/services/workRegistration';

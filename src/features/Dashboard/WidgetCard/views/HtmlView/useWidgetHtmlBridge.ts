@@ -1,4 +1,4 @@
-import type { WidgetOutput } from '@lobechat/types';
+import type { WidgetOutput } from '@northcx/types';
 import { type RefObject, useEffect, useRef, useState } from 'react';
 
 import { isOpenableWidgetUrl, isWidgetHtmlFrameMessage, WIDGET_HTML_HOST_SOURCE } from './document';

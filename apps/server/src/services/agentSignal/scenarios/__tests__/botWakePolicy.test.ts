@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createSourceEvent } from '@lobechat/agent-signal/source';
+import { createSourceEvent } from '@northcx/agent-signal/source';
 
 import type { WakePolicy, WakeStateSnapshot } from '@/server/services/conversationWake/types';
 

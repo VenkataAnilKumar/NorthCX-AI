@@ -1,5 +1,5 @@
-import type { BuiltinToolContext, BuiltinToolResult } from '@lobechat/types';
-import { BaseExecutor } from '@lobechat/types';
+import type { BuiltinToolContext, BuiltinToolResult } from '@northcx/types';
+import { BaseExecutor } from '@northcx/types';
 
 import type { AttachmentsExecutionRuntime } from '../ExecutionRuntime';
 import type { ReadAttachmentArgs } from '../types';

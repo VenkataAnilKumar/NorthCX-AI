@@ -1,9 +1,9 @@
 import type {
   QuotaAccountIdentity,
   SubscriptionAccountRouting,
-} from '@lobechat/heterogeneous-agents/quota';
-import { pickClaudeCodeLogin } from '@lobechat/heterogeneous-agents/quota';
-import { readCodexAccountIdentity } from '@lobechat/heterogeneous-agents/quota-sampler';
+} from '@northcx/heterogeneous-agents/quota';
+import { pickClaudeCodeLogin } from '@northcx/heterogeneous-agents/quota';
+import { readCodexAccountIdentity } from '@northcx/heterogeneous-agents/quota-sampler';
 
 /**
  * Inherited env keys Codex would sign in with ahead of `auth.json`. A run the

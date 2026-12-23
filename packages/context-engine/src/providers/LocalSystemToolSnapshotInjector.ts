@@ -1,4 +1,4 @@
-import type { LocalSystemToolSnapshot } from '@lobechat/types';
+import type { LocalSystemToolSnapshot } from '@northcx/types';
 import debug from 'debug';
 
 import { BaseProcessor } from '../base/BaseProcessor';
@@ -78,8 +78,7 @@ export class LocalSystemToolSnapshotInjector extends BaseProcessor {
       if (message.role !== 'user') continue;
 
       const snapshots = message.metadata?.localSystemToolSnapshots as
-        | LocalSystemToolSnapshot[]
-        | undefined;
+        LocalSystemToolSnapshot[] | undefined;
 
       if (!snapshots?.length) continue;
 

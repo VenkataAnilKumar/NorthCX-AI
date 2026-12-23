@@ -1,9 +1,9 @@
-import { expertiseRuns, messages, topics } from '@lobechat/database/schemas';
+import { expertiseRuns, messages, topics } from '@northcx/database/schemas';
 import type {
   ExpertiseHistoryTopicItem,
   ExpertiseHistoryTopicsPage,
   ExpertiseIngestHistoryOptions,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   asc,

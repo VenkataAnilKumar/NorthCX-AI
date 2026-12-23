@@ -1,5 +1,5 @@
-import { CLIENT_LLM_WAIT_CAPABILITY, LLM_RELAY_CAPABILITY } from '@lobechat/agent-gateway-client';
-import type { ExecAgentLlmExecutor } from '@lobechat/types';
+import { CLIENT_LLM_WAIT_CAPABILITY, LLM_RELAY_CAPABILITY } from '@northcx/agent-gateway-client';
+import type { ExecAgentLlmExecutor } from '@northcx/types';
 
 import { initializeWithClientStore } from '@/services/chat/mecha/clientModelRuntime';
 import { aiProviderSelectors, getAiInfraStoreState, useAiInfraStore } from '@/store/aiInfra';

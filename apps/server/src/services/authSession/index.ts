@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { session as authSessions, users } from '@lobechat/database/schemas';
+import type { LobeChatDatabase } from '@northcx/database';
+import { session as authSessions, users } from '@northcx/database/schemas';
 import { and, desc, eq, gt } from 'drizzle-orm';
 import { UAParser } from 'ua-parser-js';
 

@@ -1,5 +1,5 @@
-import { computerUsePrompt, lobeHubIdentityPrompt } from '@lobechat/heterogeneous-agents';
-import { HETERO_CALLER_TOOLS_RUNTIME } from '@lobechat/types';
+import { computerUsePrompt, lobeHubIdentityPrompt } from '@northcx/heterogeneous-agents';
+import { HETERO_CALLER_TOOLS_RUNTIME } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { redisService } from '@/server/services/redis';

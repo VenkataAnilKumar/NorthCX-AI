@@ -1,4 +1,4 @@
-import { isOfficialCloudServer, OFFICIAL_CLOUD_URL } from '@lobechat/const';
+import { isOfficialCloudServer, OFFICIAL_CLOUD_URL } from '@northcx/const';
 
 import { type ElectronState } from '../initialState';
 

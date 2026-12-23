@@ -4,7 +4,7 @@ import {
   type BinaryStatus,
   type ClaudeAuthStatus,
   type DetectHeterogeneousAgentCommandParams,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

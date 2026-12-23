@@ -1,4 +1,4 @@
-import type { TaskIntentAnalysis } from '@lobechat/types';
+import type { TaskIntentAnalysis } from '@northcx/types';
 
 /** Answers keyed by the index of the clarification they belong to. */
 export type ClarificationAnswers = Record<number, string>;

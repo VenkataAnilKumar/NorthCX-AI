@@ -1,5 +1,5 @@
-import { stripGoalCommand, withConversationGoalPrompt } from '@lobechat/builtin-tool-goal';
-import { LOADING_FLAT } from '@lobechat/const';
+import { stripGoalCommand, withConversationGoalPrompt } from '@northcx/builtin-tool-goal';
+import { LOADING_FLAT } from '@northcx/const';
 import {
   appendAttachedFilesToPrompt,
   buildHeterogeneousSystemPrompt,
@@ -10,18 +10,18 @@ import {
   resolveClaudeCodeEntrypoint,
   shareVisitorContextPrompt,
   usesHeterogeneousAgentSystemRole,
-} from '@lobechat/heterogeneous-agents';
+} from '@northcx/heterogeneous-agents';
 import {
   CHANNEL_CLI_INSTRUCTIONS,
   formatContextSelections,
   formatPageSelections,
   formatSentAtTag,
-} from '@lobechat/prompts';
+} from '@northcx/prompts';
 import {
   applyTopicModelToHeterogeneousProvider,
   buildHeteroExecArgs,
   RequestTrigger,
-} from '@lobechat/types';
+} from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

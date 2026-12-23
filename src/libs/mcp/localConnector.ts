@@ -1,5 +1,5 @@
-import { resolveConnectorLinkParam, splitConnectorLinkArg } from '@lobechat/mecha';
-import { toRecord } from '@lobechat/utils/object';
+import { resolveConnectorLinkParam, splitConnectorLinkArg } from '@northcx/mecha';
+import { toRecord } from '@northcx/utils/object';
 
 /** Reuse the same credential/header mapping for local HTTP calls and resource reads. */
 export const localConnectorHttpParams = (connector: {

@@ -1,10 +1,10 @@
-import { A2uiManifest } from '@lobechat/builtin-tool-a2ui';
-import { A2uiExecutionRuntime } from '@lobechat/builtin-tool-a2ui/executionRuntime';
+import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
+import { A2uiExecutionRuntime } from '@northcx/builtin-tool-a2ui/executionRuntime';
 import {
   type ExecutionPlan,
   executionTargetToRuntimeMode,
   type LiveSurfaceRuntimeTarget,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { LiveSurfaceService } from '@/server/services/liveSurface';
 

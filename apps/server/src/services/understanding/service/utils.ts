@@ -1,10 +1,10 @@
-import type { CollectionDiagnostics, CollectionError } from '@lobechat/types';
+import type { CollectionDiagnostics, CollectionError } from '@northcx/types';
 import {
   MAX_COLLECTION_COUNT,
   MAX_COLLECTION_ERRORS,
   OnboardingUnderstandingMessageMetadataSchema,
-} from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 
 import type { StoredUnderstandingProviderContext } from '../sourceStore';
 import { UnderstandingProviderContextUnavailableError } from './errors';

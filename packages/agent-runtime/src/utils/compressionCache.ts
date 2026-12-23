@@ -1,5 +1,5 @@
-import { cacheEconomicsForProvider } from '@lobechat/context-engine';
-import type { MessagePromptCache } from '@lobechat/types';
+import { cacheEconomicsForProvider } from '@northcx/context-engine';
+import type { MessagePromptCache } from '@northcx/types';
 
 import type { CompressionCacheSignal } from '../types';
 

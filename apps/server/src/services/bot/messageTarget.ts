@@ -1,9 +1,9 @@
-import type { MessagePlatformType } from '@lobechat/builtin-tool-message';
-import type { MessageRuntimeService } from '@lobechat/builtin-tool-message/executionRuntime';
-import { DingTalkApiClient } from '@lobechat/chat-adapter-dingtalk';
-import { LarkApiClient } from '@lobechat/chat-adapter-feishu';
-import { QQApiClient } from '@lobechat/chat-adapter-qq';
-import { WechatApiClient } from '@lobechat/chat-adapter-wechat';
+import type { MessagePlatformType } from '@northcx/builtin-tool-message';
+import type { MessageRuntimeService } from '@northcx/builtin-tool-message/executionRuntime';
+import { DingTalkApiClient } from '@northcx/chat-adapter-dingtalk';
+import { LarkApiClient } from '@northcx/chat-adapter-feishu';
+import { QQApiClient } from '@northcx/chat-adapter-qq';
+import { WechatApiClient } from '@northcx/chat-adapter-wechat';
 import { TRPCError } from '@trpc/server';
 
 import type { MessengerPlatform } from '@/config/messenger';

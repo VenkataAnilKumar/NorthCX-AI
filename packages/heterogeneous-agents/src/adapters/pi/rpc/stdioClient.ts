@@ -2,7 +2,7 @@ import type { ChildProcess } from 'node:child_process';
 import { spawn } from 'node:child_process';
 import { StringDecoder } from 'node:string_decoder';
 
-import { spawnManaged } from '@lobechat/utils/managedProcess';
+import { spawnManaged } from '@northcx/utils/managedProcess';
 
 import { resolveCliSpawnPlan } from '../../../spawn/cliSpawn';
 

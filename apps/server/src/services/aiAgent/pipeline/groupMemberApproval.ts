@@ -1,4 +1,4 @@
-import type { ExecAgentResult, MessagePluginItem } from '@lobechat/types';
+import type { ExecAgentResult, MessagePluginItem } from '@northcx/types';
 
 import type { MessageModel } from '@/database/models/message';
 import type { ThreadModel } from '@/database/models/thread';

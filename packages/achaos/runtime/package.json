@@ -9,6 +9,6 @@
   "main": "./src/index.ts",
   "dependencies": {
     "@achaos/core": "workspace:*",
-    "@lobechat/agent-runtime": "workspace:*"
+    "@northcx/agent-runtime": "workspace:*"
   }
 }

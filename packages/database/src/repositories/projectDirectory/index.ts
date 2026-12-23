@@ -1,5 +1,5 @@
-import type { ChatTopicMetadata } from '@lobechat/types';
-import { getWorkingDirSourcePath } from '@lobechat/types';
+import type { ChatTopicMetadata } from '@northcx/types';
+import { getWorkingDirSourcePath } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, isNull, max, ne } from 'drizzle-orm';
 

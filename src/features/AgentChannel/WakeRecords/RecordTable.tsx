@@ -1,8 +1,8 @@
 'use client';
 
-import type { BotWakeDecisionItem, BotWakeUserLabel } from '@lobechat/types';
 import { ActionIcon, Flexbox, Table, type TableColumn, Text, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { BotWakeDecisionItem, BotWakeUserLabel } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { ExternalLink } from 'lucide-react';

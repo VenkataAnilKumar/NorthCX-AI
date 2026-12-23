@@ -4,8 +4,8 @@ import type {
   LobeAgentAgencyConfig,
   LobeAgentChatConfig,
   LobeAgentTTSConfig,
-} from '@lobechat/types';
-import { AgentChatConfigSchema } from '@lobechat/types';
+} from '@northcx/types';
+import { AgentChatConfigSchema } from '@northcx/types';
 import { isNotNull, isNull } from 'drizzle-orm';
 import {
   boolean,
@@ -129,7 +129,7 @@ export const agents = pgTable(
   ],
 );
 
-/** @deprecated Use CreateAgentSchema from @lobechat/types instead */
+/** @deprecated Use CreateAgentSchema from @northcx/types instead */
 export const insertAgentSchema = createInsertSchema(agents, {
   agencyConfig: z.custom<LobeAgentAgencyConfig>().nullish(),
   // Override chatConfig type to use the proper schema

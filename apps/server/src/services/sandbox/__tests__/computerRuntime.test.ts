@@ -1,6 +1,6 @@
-import { CloudSandboxExecutionRuntime } from '@lobechat/builtin-tool-cloud-sandbox/executionRuntime';
-import type { ServiceResult } from '@lobechat/tool-runtime';
-import { ComputerRuntime } from '@lobechat/tool-runtime';
+import { CloudSandboxExecutionRuntime } from '@northcx/builtin-tool-cloud-sandbox/executionRuntime';
+import type { ServiceResult } from '@northcx/tool-runtime';
+import { ComputerRuntime } from '@northcx/tool-runtime';
 import { describe, expect, it, vi } from 'vitest';
 
 class TestComputerRuntime extends ComputerRuntime {

@@ -1,5 +1,5 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { MessagePluginItem } from '@lobechat/types';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { MessagePluginItem } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { controlDeferredToolResult } from '../deferredToolResultControl';

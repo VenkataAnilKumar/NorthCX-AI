@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import { RENDERER_HANDLED_LINK_ATTR } from '@lobechat/desktop-bridge';
+import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
 import { fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -13,7 +13,7 @@ const mockConst = vi.hoisted(() => ({
   isDesktop: false,
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   get isDesktop() {
     return mockConst.isDesktop;

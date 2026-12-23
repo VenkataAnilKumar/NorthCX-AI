@@ -1,8 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import type { SidebarAgentItem } from '@lobechat/types';
-import { agentDisplayName, agentSecondaryDisplayName } from '@lobechat/types';
 import {
   Block,
   ContextMenuTrigger,
@@ -14,6 +11,9 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import { AGENT_CHAT_URL, GROUP_CHAT_URL } from '@northcx/const';
+import type { SidebarAgentItem } from '@northcx/types';
+import { agentDisplayName, agentSecondaryDisplayName } from '@northcx/types';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import { memo, type ReactNode, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

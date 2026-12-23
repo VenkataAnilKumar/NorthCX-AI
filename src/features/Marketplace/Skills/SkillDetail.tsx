@@ -1,6 +1,6 @@
-import { agentDisplayName } from '@lobechat/types';
 import { ActionIcon, Button, DropdownMenu, Flexbox, Icon, Markdown, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ExternalLink, MoreHorizontalIcon, Trash2Icon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';

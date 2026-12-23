@@ -1,6 +1,6 @@
-import { LINEAR_TOOL_NAMES, LinearInspector } from '@lobechat/shared-tool-ui/inspectors';
-import { LinearRender } from '@lobechat/shared-tool-ui/renders';
-import type { BuiltinInspector, BuiltinRender } from '@lobechat/types';
+import { LINEAR_TOOL_NAMES, LinearInspector } from '@northcx/shared-tool-ui/inspectors';
+import { LinearRender } from '@northcx/shared-tool-ui/renders';
+import type { BuiltinInspector, BuiltinRender } from '@northcx/types';
 
 // LobeHub built-in Linear skill: tool calls arrive with
 // `identifier='linear'` and bare `apiName` like 'get_issue'. The shared

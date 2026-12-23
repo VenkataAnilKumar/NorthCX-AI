@@ -1,7 +1,7 @@
 'use client';
 
-import { createWriteLocalFileInspector } from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspectorProps } from '@lobechat/types';
+import { createWriteLocalFileInspector } from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspectorProps } from '@northcx/types';
 import { memo } from 'react';
 
 import { ClaudeCodeApiName } from '../../types';

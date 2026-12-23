@@ -1,5 +1,5 @@
-import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@lobechat/const';
 import { IssuerMismatchError } from '@modelcontextprotocol/client';
+import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

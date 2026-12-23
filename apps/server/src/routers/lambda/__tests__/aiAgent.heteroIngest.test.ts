@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { randomBytes } from 'node:crypto';
 
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { type LobeChatDatabase } from '@lobechat/database';
-import { agentOperations, topics, workspaceMembers, workspaces } from '@lobechat/database/schemas';
-import { getTestDB } from '@lobechat/database/test-utils';
-import { LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/types';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { type LobeChatDatabase } from '@northcx/database';
+import { agentOperations, topics, workspaceMembers, workspaces } from '@northcx/database/schemas';
+import { getTestDB } from '@northcx/database/test-utils';
+import { LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

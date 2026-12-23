@@ -1,7 +1,7 @@
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { BarList } from '@lobehub/charts';
 import { ActionIcon } from '@lobehub/ui';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { MaximizeIcon } from 'lucide-react';
 import qs from 'query-string';
 import { memo, useState } from 'react';

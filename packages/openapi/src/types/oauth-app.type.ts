@@ -1,4 +1,4 @@
-import { MAX_OAUTH_REDIRECT_URIS } from '@lobechat/utils/oauthApp';
+import { MAX_OAUTH_REDIRECT_URIS } from '@northcx/utils/oauthApp';
 import { z } from 'zod';
 
 import { paginatedListSchema } from '../helpers/pagination';

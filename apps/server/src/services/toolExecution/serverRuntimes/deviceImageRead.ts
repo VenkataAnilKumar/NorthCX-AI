@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { getLocalImageMimeType, MAX_IMAGE_READ_BYTES } from '@lobechat/local-file-shell/read-image';
-import { FileSource } from '@lobechat/types';
+import { getLocalImageMimeType, MAX_IMAGE_READ_BYTES } from '@northcx/local-file-shell/read-image';
+import { FileSource } from '@northcx/types';
 import debug from 'debug';
 import { basename, dirname, isAbsolute } from 'pathe';
 

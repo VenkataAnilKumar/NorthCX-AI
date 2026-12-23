@@ -1,12 +1,12 @@
-import type { AgentRuntimeContext, AgentState } from '@lobechat/agent-runtime';
+import type { AgentRuntimeContext, AgentState } from '@northcx/agent-runtime';
 import {
   findCurrentTurnPendingToolMessages,
   resetToolCallRepeatGuardOnSteer,
-} from '@lobechat/agent-runtime';
-import { isGoalPrompt } from '@lobechat/builtin-tool-goal';
-import type { ConversationContext, MessageMetadata } from '@lobechat/types';
-import { COMPOSER_USER_MESSAGE_METADATA_KEYS } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+} from '@northcx/agent-runtime';
+import { isGoalPrompt } from '@northcx/builtin-tool-goal';
+import type { ConversationContext, MessageMetadata } from '@northcx/types';
+import { COMPOSER_USER_MESSAGE_METADATA_KEYS } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import debug from 'debug';
 
 import { messageService } from '@/services/message';

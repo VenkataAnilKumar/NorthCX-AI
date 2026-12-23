@@ -21,17 +21,17 @@ export const FULL_LABEL = 'trigger:full-ci';
 /** Beyond this many changed files, selecting tests is not worth the risk. */
 export const MAX_AFFECTED_FILES = 300;
 /** Has its own job (Test Database) with a real Postgres. */
-const DATABASE_PACKAGE = '@lobechat/database';
+const DATABASE_PACKAGE = '@northcx/database';
 /**
  * Packages with a `test` script that Test Packages leaves out, and why. Before
  * the package list was derived from the workspace these never ran in CI; the
  * rest of that backlog passes and runs now.
  */
 export const EXCLUDED_TEST_PACKAGES = {
-  '@lobechat/builtin-tool-agent-management':
+  '@northcx/builtin-tool-agent-management':
     'resolveManifest.test.ts expects a callAgent param list the manifest no longer has',
-  '@lobechat/canvas': 'validateCanvasProject.test.ts expects a Mermaid error one line lower',
-  '@lobechat/style-equivalence': 'its server tests need Playwright browsers and stored builds',
+  '@northcx/canvas': 'validateCanvasProject.test.ts expects a Mermaid error one line lower',
+  '@northcx/style-equivalence': 'its server tests need Playwright browsers and stored builds',
 };
 
 const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/;

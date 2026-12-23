@@ -1,4 +1,5 @@
-import { discoverUrl } from '@lobechat/const';
+import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+import { discoverUrl } from '@northcx/const';
 import {
   type AgentStatus,
   type AssistantListResponse,
@@ -7,9 +8,8 @@ import {
   type DiscoverAssistantDetail,
   type DiscoverAssistantItem,
   type IdentifiersResponse,
-} from '@lobechat/types';
-import { AssistantCategory, AssistantSorts } from '@lobechat/types';
-import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
+} from '@northcx/types';
+import { AssistantCategory, AssistantSorts } from '@northcx/types';
 
 import { normalizeLocale } from '@/locales/resources';
 

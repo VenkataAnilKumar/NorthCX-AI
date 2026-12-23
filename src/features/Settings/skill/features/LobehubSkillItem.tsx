@@ -1,6 +1,5 @@
 'use client';
 
-import { type LobehubSkillProviderType } from '@lobechat/const';
 import {
   Avatar,
   Button,
@@ -12,6 +11,7 @@ import {
   Icon,
   Tooltip,
 } from '@lobehub/ui';
+import { type LobehubSkillProviderType } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import {
   KeyRound,

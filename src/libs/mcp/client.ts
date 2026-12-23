@@ -1,20 +1,5 @@
 import { spawn } from 'node:child_process';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
-import type { McpUiToolMeta } from '@lobechat/const/mcpApp';
-import {
-  getMcpToolVisibility,
-  isMcpToolVisibleTo,
-  resolveMcpUiToolMeta,
-} from '@lobechat/const/mcpApp';
-import {
-  McpElicitationClient,
-  type McpElicitationContinuation,
-  type McpElicitationHost,
-  McpInputRequiredError,
-  McpProtocolClient,
-} from '@lobechat/mcp-elicitation';
-import { toRecord } from '@lobechat/utils/object';
 import type { Client, Progress, Transport } from '@modelcontextprotocol/client';
 import {
   InsufficientScopeError,
@@ -26,6 +11,21 @@ import {
   UnauthorizedError,
 } from '@modelcontextprotocol/client';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/client/stdio';
+import { BRANDING_NAME } from '@northcx/business-const';
+import type { McpUiToolMeta } from '@northcx/const/mcpApp';
+import {
+  getMcpToolVisibility,
+  isMcpToolVisibleTo,
+  resolveMcpUiToolMeta,
+} from '@northcx/const/mcpApp';
+import {
+  McpElicitationClient,
+  type McpElicitationContinuation,
+  type McpElicitationHost,
+  McpInputRequiredError,
+  McpProtocolClient,
+} from '@northcx/mcp-elicitation';
+import { toRecord } from '@northcx/utils/object';
 import debug from 'debug';
 
 import { getEventsCapability } from './events/capability';

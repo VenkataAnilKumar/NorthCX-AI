@@ -1,9 +1,9 @@
-import type { AgentOperationStatus } from '@lobechat/types';
+import type { AgentOperationStatus } from '@northcx/types';
 import {
   isAgentOperationInFlight,
   isAgentOperationSettled,
   TASK_RUN_SKIPPED_STATUS,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 

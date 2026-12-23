@@ -1,4 +1,4 @@
-import { isFileParseBudgetError } from '@lobechat/file-loaders';
+import { isFileParseBudgetError } from '@northcx/file-loaders';
 import { TRPCError } from '@trpc/server';
 
 import { isFileParseError, isUnsupportedFileTypeError } from './errors';

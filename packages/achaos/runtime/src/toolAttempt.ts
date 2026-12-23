@@ -1,4 +1,4 @@
-import type { ToolRunResult } from '@lobechat/agent-runtime/src/transport/tool';
+import type { ToolRunResult } from '@northcx/agent-runtime/src/transport/tool';
 
 import type { RuntimeChaosController } from './controller';
 import { delayWithAbort } from './effects';

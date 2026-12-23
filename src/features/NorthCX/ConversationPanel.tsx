@@ -1,8 +1,8 @@
 'use client';
 
-import type { NorthCXConversationSummary } from '@lobechat/types';
 import { Button, Flexbox, Input, Tag, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { NorthCXConversationSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useNavigate } from 'react-router';

@@ -1,4 +1,4 @@
-import type { HeterogeneousProviderBindingError } from '@lobechat/heterogeneous-agents';
+import type { HeterogeneousProviderBindingError } from '@northcx/heterogeneous-agents';
 
 interface ResolveProviderBindingGuardInput {
   active: boolean;

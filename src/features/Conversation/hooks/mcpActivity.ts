@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 /** A closed/completed/historical topic never owns a background MCP polling loop. */
 export function mcpActivityDeadline(

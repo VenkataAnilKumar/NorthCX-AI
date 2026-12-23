@@ -1,8 +1,8 @@
 'use client';
 
-import { HotkeyScopeEnum } from '@lobechat/const/hotkeys';
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HotkeyScopeEnum } from '@northcx/const/hotkeys';
 import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 import { HotkeysProvider } from 'react-hotkeys-hook';

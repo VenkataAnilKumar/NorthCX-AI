@@ -7,7 +7,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { TrashItem, TrashListParams, TrashProjectFilter } from '@lobechat/types';
+import type { TrashItem, TrashListParams, TrashProjectFilter } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

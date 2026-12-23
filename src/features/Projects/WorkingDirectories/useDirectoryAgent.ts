@@ -1,4 +1,4 @@
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName } from '@northcx/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

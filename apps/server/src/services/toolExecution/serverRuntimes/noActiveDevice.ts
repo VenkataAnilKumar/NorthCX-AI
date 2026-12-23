@@ -1,4 +1,4 @@
-import { RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
+import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 
 /**
  * Structured "no active device" tool result for the device-proxy server

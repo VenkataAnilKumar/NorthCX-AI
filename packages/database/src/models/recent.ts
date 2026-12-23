@@ -1,4 +1,4 @@
-import type { ChatTopicStatus, TaskStatus } from '@lobechat/types';
+import type { ChatTopicStatus, TaskStatus } from '@northcx/types';
 import { and, desc, eq, inArray, isNotNull, isNull, ne, not, or, sql } from 'drizzle-orm';
 import { type AnyPgColumn, unionAll } from 'drizzle-orm/pg-core';
 import removeMarkdown from 'remove-markdown';

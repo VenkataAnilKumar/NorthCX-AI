@@ -1,12 +1,12 @@
-import { type MessageTextChunk } from '@lobechat/fetch-sse';
+import { type MessageTextChunk } from '@northcx/fetch-sse';
 import {
   chainPickEmoji,
   chainSummaryAgentName,
   chainSummaryDescription,
   chainSummaryTags,
-} from '@lobechat/prompts';
-import { type TracePayload } from '@lobechat/types';
-import { RequestTrigger, TraceNameMap, TraceTopicType } from '@lobechat/types';
+} from '@northcx/prompts';
+import { type TracePayload } from '@northcx/types';
+import { RequestTrigger, TraceNameMap, TraceTopicType } from '@northcx/types';
 import { type PartialDeep } from 'type-fest';
 import { type StateCreator } from 'zustand/vanilla';
 

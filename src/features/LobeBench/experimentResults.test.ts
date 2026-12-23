@@ -1,4 +1,4 @@
-import type { EvalThreadResult } from '@lobechat/types';
+import type { EvalThreadResult } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

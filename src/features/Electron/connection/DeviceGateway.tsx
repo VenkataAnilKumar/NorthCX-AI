@@ -1,4 +1,3 @@
-import { type GatewayConnectionErrorCode, useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import {
   ActionIcon,
   Button,
@@ -8,6 +7,7 @@ import {
   Switch,
   Tooltip,
 } from '@lobehub/ui';
+import { type GatewayConnectionErrorCode, useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { HardDrive, SettingsIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

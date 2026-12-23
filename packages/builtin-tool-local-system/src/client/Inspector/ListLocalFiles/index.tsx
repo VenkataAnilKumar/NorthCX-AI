@@ -1,6 +1,6 @@
 'use client';
 
-import { createListLocalFilesInspector } from '@lobechat/shared-tool-ui/inspectors';
+import { createListLocalFilesInspector } from '@northcx/shared-tool-ui/inspectors';
 
 export const ListLocalFilesInspector = createListLocalFilesInspector(
   'builtins.lobe-local-system.apiName.listLocalFiles',

@@ -1,4 +1,4 @@
-import type { GoalGraphEvent } from '@lobechat/types';
+import type { GoalGraphEvent } from '@northcx/types';
 import dayjs from 'dayjs';
 
 import { type LifecyclePresentation, nodeTwinKey, presentLifecycleEvent } from './lifecycleEvent';

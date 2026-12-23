@@ -6,7 +6,7 @@
  * all suites share one set of mock functions. The bot loaders import the
  * router lazily so this module never loads it before the mocks are in place.
  */
-import type * as BusinessConst from '@lobechat/business-const';
+import type * as BusinessConst from '@northcx/business-const';
 import { vi } from 'vitest';
 
 export const mockGetBotFeatureAccessState = vi.fn();
@@ -52,9 +52,9 @@ export const slackOAuthModule = () => ({
 
 /** Mutable `ENABLE_BUSINESS_FEATURES`: workspace scopes exist only where it is on. */
 export const businessConstState = { enableBusinessFeatures: true };
-/** Factory for `vi.mock('@lobechat/business-const')`. */
+/** Factory for `vi.mock('@northcx/business-const')`. */
 export const businessConstModule = async () => {
-  const actual = await vi.importActual<typeof BusinessConst>('@lobechat/business-const');
+  const actual = await vi.importActual<typeof BusinessConst>('@northcx/business-const');
   return {
     ...actual,
     // A getter so per-test mutation is observed by the already-imported router.

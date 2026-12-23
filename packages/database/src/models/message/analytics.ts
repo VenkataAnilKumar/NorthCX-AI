@@ -1,5 +1,5 @@
-import type { DBMessageItem, ModelRankItem } from '@lobechat/types';
 import type { HeatmapsProps } from '@lobehub/charts';
+import type { DBMessageItem, ModelRankItem } from '@northcx/types';
 import dayjs from 'dayjs';
 import { and, asc, count, desc, eq, gt, isNotNull, sql } from 'drizzle-orm';
 

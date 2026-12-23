@@ -1,9 +1,6 @@
-import type {
-  RuntimeDispatchProcessorResult,
-  RuntimeProcessorResult,
-} from '@lobechat/agent-signal';
-import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
-import { RequestTrigger } from '@lobechat/types';
+import type { RuntimeDispatchProcessorResult, RuntimeProcessorResult } from '@northcx/agent-signal';
+import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
+import { RequestTrigger } from '@northcx/types';
 
 import type {
   AgentSignalProcedureMarker,

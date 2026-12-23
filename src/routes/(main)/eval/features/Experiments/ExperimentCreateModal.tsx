@@ -1,6 +1,5 @@
 'use client';
 
-import type { AgentEvalExperiment } from '@lobechat/types';
 import {
   Button,
   Input,
@@ -12,6 +11,7 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
+import type { AgentEvalExperiment } from '@northcx/types';
 import { t } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

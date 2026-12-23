@@ -1,4 +1,4 @@
-import type { UserSkillVersionDetail } from '@lobechat/types';
+import type { UserSkillVersionDetail } from '@northcx/types';
 import { z } from 'zod';
 
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';

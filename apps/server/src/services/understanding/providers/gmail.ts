@@ -2,9 +2,9 @@ import {
   ConnectorDataError,
   getConnectorErrorMessage,
   isConnectorErrorRetryable,
-} from '@lobechat/connector-data';
-import type { GmailMessage } from '@lobechat/connector-data/gmail';
-import { hasGmailReadPermission, toGmailMessagesXml } from '@lobechat/connector-data/gmail';
+} from '@northcx/connector-data';
+import type { GmailMessage } from '@northcx/connector-data/gmail';
+import { hasGmailReadPermission, toGmailMessagesXml } from '@northcx/connector-data/gmail';
 
 import type { UnderstandingProvider } from '../types';
 

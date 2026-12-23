@@ -1,4 +1,4 @@
-import { SCM_EVENT_TAG } from '@lobechat/const';
+import { SCM_EVENT_TAG } from '@northcx/const';
 
 import { isFailingCheck } from '@/database/models/scm';
 import type { ScmChangeRequestItem } from '@/database/schemas';

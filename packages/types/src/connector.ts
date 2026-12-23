@@ -41,7 +41,7 @@ export interface ConnectorMetadata {
    * (the run's device, else the newest capable personal one). A personal
    * connector binds one of its owner's personal devices, a workspace connector
    * a public device of its workspace. Never falls back: an offline bound device
-   * fails the call (`connectorDeviceBinding` in `@lobechat/utils/mcpEndpoint`).
+   * fails the call (`connectorDeviceBinding` in `@northcx/utils/mcpEndpoint`).
    */
   boundDeviceId?: string;
   /** Protocol capabilities learned when connector tools are synchronized. */
@@ -51,7 +51,7 @@ export interface ConnectorMetadata {
    * HTTP only: `device` reaches the MCP server from the user's device through
    * the device gateway, whatever its address looks like (Tailscale MagicDNS,
    * `.local`, intranet DNS). Absent means `auto`: decided by the address
-   * (`shouldConnectViaDevice` in `@lobechat/utils/mcpEndpoint`).
+   * (`shouldConnectViaDevice` in `@northcx/utils/mcpEndpoint`).
    */
   connectVia?: 'device';
   customHeaders?: Record<string, string>;

@@ -2,9 +2,9 @@ import {
   type AssistantContentBlock,
   type ModelUsage,
   type TaskCurrentActivity,
-} from '@lobechat/types';
-import { ThreadStatus } from '@lobechat/types';
-import { formatDuration as formatDurationMs, formatElapsedClockTime } from '@lobechat/utils';
+} from '@northcx/types';
+import { ThreadStatus } from '@northcx/types';
+import { formatDuration as formatDurationMs, formatElapsedClockTime } from '@northcx/utils';
 
 /**
  * Format duration in milliseconds to human-readable string

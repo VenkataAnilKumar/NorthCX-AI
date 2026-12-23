@@ -35,7 +35,7 @@ export class TaskArchiveModel {
 
   /**
    * Archive a task unless it is running or its schedule / heartbeat can still
-   * fire (mirrors `isTaskArchiveBlocked` in `@lobechat/types`). Returns null when the task is missing or blocked; an already archived
+   * fire (mirrors `isTaskArchiveBlocked` in `@northcx/types`). Returns null when the task is missing or blocked; an already archived
    * task keeps its original `archived_at`.
    *
    * `onlyStatuses` narrows it to tasks still in one of those statuses, checked

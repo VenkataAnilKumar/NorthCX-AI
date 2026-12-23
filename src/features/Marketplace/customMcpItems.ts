@@ -1,4 +1,4 @@
-import { getOfficialMcpServerById } from '@lobechat/const';
+import { getOfficialMcpServerById } from '@northcx/const';
 
 import {
   MOBILE_SELECTION_PARAM,

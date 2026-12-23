@@ -1,7 +1,7 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { ActionIcon, Block, createStaticStyles, cssVar, cx, Icon, Text } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import type { LucideIcon } from 'lucide-react';
 import { PanelRight, PanelRightClose } from 'lucide-react';
 import type { ReactNode } from 'react';

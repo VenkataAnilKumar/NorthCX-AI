@@ -1,8 +1,8 @@
 'use client';
 
-import { isManagedCloudDevice } from '@lobechat/types';
 import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isManagedCloudDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { AlertTriangleIcon, ArrowRightIcon, BoxIcon, CloudIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

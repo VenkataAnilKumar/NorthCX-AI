@@ -1,6 +1,5 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import {
   ActionIcon,
   Checkbox,
@@ -12,6 +11,7 @@ import {
   Input,
   SortableList,
 } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { CircleArrowRight, Trash2 } from 'lucide-react';
 import type { ChangeEvent, KeyboardEvent } from 'react';
 import { memo, useCallback, useEffect, useRef } from 'react';

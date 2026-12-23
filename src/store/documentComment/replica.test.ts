@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  *
- * `documentComment` is a `@lobechat/replica`-backed store. The root feeds, the
+ * `documentComment` is a `@northcx/replica`-backed store. The root feeds, the
  * reply feeds, the comment summary, the anchor list, deep-link details and the
  * like summary paint their persisted row before the network answers and are
  * confirmed (and persisted) by the response — instead of the SWR caches they
@@ -13,7 +13,7 @@ import type {
   DocumentCommentItem,
   DocumentCommentThread,
   DocumentLikeSummary,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

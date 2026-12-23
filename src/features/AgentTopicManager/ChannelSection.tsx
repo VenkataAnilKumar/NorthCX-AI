@@ -1,11 +1,11 @@
 'use client';
 
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
-import type { ChannelRunTopic } from '@lobechat/types';
-import { formatPrice, formatTokenNumber } from '@lobechat/utils/format';
 import { Block, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
+import type { ChannelRunTopic } from '@northcx/types';
+import { formatPrice, formatTokenNumber } from '@northcx/utils/format';
 import * as stylex from '@stylexjs/stylex';
 import { CircleDollarSign, Hash, Zap } from 'lucide-react';
 import { Fragment, type KeyboardEvent, memo } from 'react';

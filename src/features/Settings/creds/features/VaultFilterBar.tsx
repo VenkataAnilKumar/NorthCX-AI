@@ -1,8 +1,8 @@
 'use client';
 
-import { type UserCredSummary } from '@lobechat/types';
 import { Flexbox, SearchBar, Segmented } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { type UserCredSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FC, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

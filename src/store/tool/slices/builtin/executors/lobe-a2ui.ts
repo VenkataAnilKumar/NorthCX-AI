@@ -1,4 +1,4 @@
-import { A2uiExecutor } from '@lobechat/builtin-tool-a2ui/executor';
+import { A2uiExecutor } from '@northcx/builtin-tool-a2ui/executor';
 
 import { a2uiService } from '@/services/a2ui';
 

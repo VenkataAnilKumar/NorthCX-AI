@@ -1,4 +1,4 @@
-import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@lobechat/const';
+import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@northcx/const';
 
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 

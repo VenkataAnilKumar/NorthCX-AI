@@ -1,4 +1,4 @@
-import type { AcceptanceReview } from '@lobechat/types';
+import type { AcceptanceReview } from '@northcx/types';
 import {
   acceptanceReviewDecisionSchema,
   acceptanceReviewMarkVerdictSchema,
@@ -7,7 +7,7 @@ import {
   FileSource,
   submitAcceptanceReviewSchema,
   updateAcceptanceReviewMarkSchema,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { Context } from 'hono';
 import pMap from 'p-map';
 

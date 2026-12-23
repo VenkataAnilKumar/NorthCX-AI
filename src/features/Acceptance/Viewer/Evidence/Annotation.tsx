@@ -1,8 +1,8 @@
 'use client';
 
-import type { AcceptanceReviewAnnotation } from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { AcceptanceReviewAnnotation } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Trash2 } from 'lucide-react';
 import { memo } from 'react';

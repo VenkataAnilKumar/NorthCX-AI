@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-dashboard",
+  "name": "@northcx/builtin-tool-dashboard",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -10,11 +10,11 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/widget-spec": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/widget-spec": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

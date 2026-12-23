@@ -1,11 +1,11 @@
 'use client';
 
-import { hasCallableMcpEndpoint } from '@lobechat/const';
-import type { ConnectorVisibility } from '@lobechat/types';
 import { Button, Center, Empty } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { hasCallableMcpEndpoint } from '@northcx/const';
+import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronDownIcon, ChevronRightIcon, LockIcon, SearchX } from 'lucide-react';

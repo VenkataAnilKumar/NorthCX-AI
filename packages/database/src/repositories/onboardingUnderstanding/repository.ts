@@ -6,7 +6,7 @@ import type {
   OnboardingUnderstandingSession,
   UnderstandingPersonaProposal,
   UnderstandingProviderState,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   CollectionDiagnosticsSchema,
   CollectionDiagnosticsSummarySchema,
@@ -17,8 +17,8 @@ import {
   OnboardingUnderstandingSessionSchema,
   ThreadStatus,
   ThreadType,
-} from '@lobechat/types';
-import { isPlainRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isPlainRecord } from '@northcx/utils/object';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import {

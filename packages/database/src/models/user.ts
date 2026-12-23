@@ -1,5 +1,5 @@
-import { mergeDismissedCards } from '@lobechat/const/dismissedCards';
-import { mergeIslandDismissals } from '@lobechat/const/goal';
+import { mergeDismissedCards } from '@northcx/const/dismissedCards';
+import { mergeIslandDismissals } from '@northcx/const/goal';
 import type {
   FavoriteModel,
   HeteroPermissionMode,
@@ -13,14 +13,14 @@ import type {
   UserPreference,
   UserSettings,
   WidgetDryRunGrant,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   applyFavoriteModel,
   applyHeteroPermissionModeDir,
   applyHeteroPlanModeDir,
   applyWorktreeModeDir,
-} from '@lobechat/types';
-import { mergeNotificationSettings } from '@lobechat/utils/mergeNotificationSettings';
+} from '@northcx/types';
+import { mergeNotificationSettings } from '@northcx/utils/mergeNotificationSettings';
 import { TRPCError } from '@trpc/server';
 import dayjs from 'dayjs';
 import { and, asc, eq, gt, inArray, isNotNull, isNull, max, or, sql } from 'drizzle-orm';

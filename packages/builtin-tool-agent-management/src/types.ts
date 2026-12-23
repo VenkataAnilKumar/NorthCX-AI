@@ -1,5 +1,5 @@
-import type { HeteroAgentRuntimeDescriptor } from '@lobechat/agent-manager-runtime';
-import type { HeterogeneousProviderConfig, LobeAgentConfig, MetaData } from '@lobechat/types';
+import type { HeteroAgentRuntimeDescriptor } from '@northcx/agent-manager-runtime';
+import type { HeterogeneousProviderConfig, LobeAgentConfig, MetaData } from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
 /**
@@ -380,7 +380,7 @@ export type {
   MarketToolItem,
   SearchMarketToolsParams,
   SearchMarketToolsState,
-} from '@lobechat/agent-manager-runtime';
+} from '@northcx/agent-manager-runtime';
 
 // ==================== Install Plugin ====================
 

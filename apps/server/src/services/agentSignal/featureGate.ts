@@ -1,4 +1,4 @@
-import type { UserPreference } from '@lobechat/types';
+import type { UserPreference } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/type';

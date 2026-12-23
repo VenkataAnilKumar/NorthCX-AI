@@ -3,14 +3,14 @@ import type {
   StepCompleteData,
   StreamChunkData,
   ToolExecuteData,
-} from '@lobechat/agent-gateway-client';
+} from '@northcx/agent-gateway-client';
 import type {
   ChatMessageError,
   ChatToolPayload,
   ChatToolPayloadWithResult,
   ConversationContext,
-} from '@lobechat/types';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+} from '@northcx/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 import type { ChatStore } from '@/store/chat/store';
 

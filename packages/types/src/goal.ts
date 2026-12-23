@@ -13,7 +13,7 @@ import type { WorkResourceType, WorkType } from './work';
  * goal's status is about the whole acceptance loop — including human review
  * (`review`) and the terminal `achieved` outcome.
  *
- * Kept in sync with `goalStatuses` in `@lobechat/const/goal` (type-tested
+ * Kept in sync with `goalStatuses` in `@northcx/const/goal` (type-tested
  * there), mirroring the AcceptanceStatus convention.
  */
 export type GoalStatus =

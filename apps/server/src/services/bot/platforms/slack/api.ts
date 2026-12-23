@@ -1,4 +1,4 @@
-import { reportLargeAllocation } from '@lobechat/const/largeAllocation';
+import { reportLargeAllocation } from '@northcx/const/largeAllocation';
 import { defaultEmojiResolver } from 'chat';
 import debug from 'debug';
 

@@ -8,22 +8,22 @@ import type {
   LLMStreamPayload,
   LLMStreamResult,
   LLMTransport,
-} from '@lobechat/agent-runtime';
+} from '@northcx/agent-runtime';
 import {
   createLLMErrorClassifier,
   resolveLLMMaxAttempts,
   resolveLLMRetryBudget,
-} from '@lobechat/agent-runtime';
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
+} from '@northcx/agent-runtime';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
 import {
   createStreamExecutionError as createStreamExecutionErrorBase,
   ERROR_CODE_SPECS,
   getErrorCodeSpec,
   isEmptyModelCompletion,
   ModelEmptyError,
-} from '@lobechat/model-runtime/errors';
-import type { ChatMessageError, MessageMetadata, ModelReasoning } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+} from '@northcx/model-runtime/errors';
+import type { ChatMessageError, MessageMetadata, ModelReasoning } from '@northcx/types';
+import { ChatErrorType } from '@northcx/types';
 import { t } from 'i18next';
 
 import { chatService } from '@/services/chat';

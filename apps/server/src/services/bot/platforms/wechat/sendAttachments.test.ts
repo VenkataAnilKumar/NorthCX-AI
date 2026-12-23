@@ -28,7 +28,7 @@ vi.mock('../attachmentBudget', async (importOriginal) => ({
 
 const { PLATFORM_ATTACHMENT_BUDGETS } = await import('../attachmentBudget');
 const { sendWechatAttachments } = await import('./sendAttachments');
-const { WECHAT_RET_CODES } = await import('@lobechat/chat-adapter-wechat');
+const { WECHAT_RET_CODES } = await import('@northcx/chat-adapter-wechat');
 
 const MB = 1024 * 1024;
 

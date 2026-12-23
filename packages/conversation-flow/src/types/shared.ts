@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 
 import type { ContextNode } from './contextTree';
 import type { FlatMessage } from './flatMessageList';

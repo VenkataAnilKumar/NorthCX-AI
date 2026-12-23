@@ -1,4 +1,4 @@
-import { getMcpServerFingerprint } from '@lobechat/const/mcpApp';
+import { getMcpServerFingerprint } from '@northcx/const/mcpApp';
 import { describe, expect, it } from 'vitest';
 
 import { getMcpParamsFingerprint, relayDeviceViewState } from './deviceView';

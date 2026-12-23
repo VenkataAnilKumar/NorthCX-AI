@@ -9,9 +9,9 @@ import {
   GOAL_CLARIFICATION_OPTION,
   GOAL_MACHINE_GATE_TITLE,
   GOAL_MANAGER_QUESTION_TITLE,
-} from '@lobechat/const/goal';
-import type { GoalDecisionOption } from '@lobechat/types';
-import { coordinatorReasonCopies } from '@lobechat/utils/goalCopy';
+} from '@northcx/const/goal';
+import type { GoalDecisionOption } from '@northcx/types';
+import { coordinatorReasonCopies } from '@northcx/utils/goalCopy';
 
 import type { GoalNodeView } from './goalGraphViewModel';
 
@@ -151,4 +151,4 @@ export {
   coordinatorReasonCopies,
   coordinatorReasonCopy,
   type LocalizedCopyRef,
-} from '@lobechat/utils/goalCopy';
+} from '@northcx/utils/goalCopy';

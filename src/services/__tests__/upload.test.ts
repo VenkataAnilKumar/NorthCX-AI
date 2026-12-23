@@ -1,4 +1,4 @@
-import { MAX_UPLOAD_FILE_SIZE, UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE } from '@lobechat/const';
+import { MAX_UPLOAD_FILE_SIZE, UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE } from '@northcx/const';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fileEnv } from '@/envs/file';
@@ -18,11 +18,11 @@ const { mockHashHex, mockHashUpdate } = vi.hoisted(() => ({
   mockHashUpdate: vi.fn(),
 }));
 
-vi.mock('@lobechat/model-runtime', () => ({
+vi.mock('@northcx/model-runtime', () => ({
   parseDataUri: vi.fn(),
 }));
 
-vi.mock('@lobechat/utils', () => ({
+vi.mock('@northcx/utils', () => ({
   uuid: () => 'mock-uuid',
 }));
 
@@ -186,7 +186,7 @@ describe('UploadService', () => {
     });
 
     it('should upload base64 data successfully', async () => {
-      const { parseDataUri } = await import('@lobechat/model-runtime');
+      const { parseDataUri } = await import('@northcx/model-runtime');
       vi.mocked(parseDataUri).mockReturnValueOnce({
         base64: 'dGVzdA==', // "test" in base64
         mimeType: 'image/png',
@@ -207,7 +207,7 @@ describe('UploadService', () => {
     });
 
     it('should throw error for invalid base64 data', async () => {
-      const { parseDataUri } = await import('@lobechat/model-runtime');
+      const { parseDataUri } = await import('@northcx/model-runtime');
       vi.mocked(parseDataUri).mockReturnValueOnce({
         base64: null,
         mimeType: null,
@@ -222,7 +222,7 @@ describe('UploadService', () => {
     });
 
     it('should use custom filename when provided', async () => {
-      const { parseDataUri } = await import('@lobechat/model-runtime');
+      const { parseDataUri } = await import('@northcx/model-runtime');
       vi.mocked(parseDataUri).mockReturnValueOnce({
         base64: 'dGVzdA==',
         mimeType: 'image/png',

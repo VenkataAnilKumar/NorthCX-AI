@@ -1,4 +1,4 @@
-import type { TaskTemplateConnectorReference } from '@lobechat/const';
+import type { TaskTemplateConnectorReference } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { findNextUnconnectedSpec, getProviderMeta } from './providerMeta';

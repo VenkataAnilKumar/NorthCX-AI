@@ -3,7 +3,7 @@ import type {
   DeviceEnroller,
   DeviceRunningSummary,
   DeviceScope,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   createKeepaliveLambdaClient,
@@ -220,7 +220,7 @@ class DeviceService {
    * the rest drive it: `writeTerminal` for input, `readTerminal` to drain
    * output from a cursor, `resizeTerminal` when the panel changes size and
    * `closeTerminal` to end it. Polling rather than streaming is deliberate —
-   * see `@lobechat/device-control`'s terminal types.
+   * see `@northcx/device-control`'s terminal types.
    */
   createTerminalSession(
     input: Parameters<DeviceClient['createTerminalSession']['mutate']>[0],

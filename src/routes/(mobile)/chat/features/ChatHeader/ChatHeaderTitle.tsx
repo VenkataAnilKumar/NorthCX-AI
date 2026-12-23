@@ -1,6 +1,6 @@
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
 import { ActionIcon, cssVar, Flexbox } from '@lobehub/ui';
 import { ChatHeader } from '@lobehub/ui/mobile';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 import { ChevronDown } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

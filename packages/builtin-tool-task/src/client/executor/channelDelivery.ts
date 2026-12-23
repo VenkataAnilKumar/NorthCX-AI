@@ -1,4 +1,4 @@
-import type { BuiltinToolContext, BuiltinToolResult } from '@lobechat/types';
+import type { BuiltinToolContext, BuiltinToolResult } from '@northcx/types';
 
 import { taskService } from '@/services/task';
 

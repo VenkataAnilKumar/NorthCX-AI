@@ -1,8 +1,8 @@
 // @vitest-environment node
-import type { LLMAttemptInput } from '@lobechat/agent-runtime';
-import { ModelRuntime } from '@lobechat/model-runtime';
-import { tracer as agentRuntimeTracer } from '@lobechat/observability-otel/modules/agent-runtime';
-import { RequestTrigger } from '@lobechat/types';
+import type { LLMAttemptInput } from '@northcx/agent-runtime';
+import { ModelRuntime } from '@northcx/model-runtime';
+import { tracer as agentRuntimeTracer } from '@northcx/observability-otel/modules/agent-runtime';
+import { RequestTrigger } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -13,7 +13,7 @@ const service = vi.hoisted(() => ({
   getConnectionStatus: vi.fn(),
 }));
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   isDesktop: true,
 }));

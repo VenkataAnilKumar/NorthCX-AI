@@ -1,9 +1,9 @@
-import { reportLargeAllocation } from '@lobechat/const/largeAllocation';
+import { reportLargeAllocation } from '@northcx/const/largeAllocation';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { readBlobWithLimit, RemoteBinaryTooLargeError } from './readBlobWithLimit';
 
-vi.mock('@lobechat/const/largeAllocation', async (importOriginal) => ({
+vi.mock('@northcx/const/largeAllocation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   reportLargeAllocation: vi.fn(() => false),
 }));

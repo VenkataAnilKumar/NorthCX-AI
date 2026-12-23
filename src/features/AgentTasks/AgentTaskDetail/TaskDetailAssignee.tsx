@@ -1,5 +1,5 @@
-import type { TaskStatus } from '@lobechat/types';
 import { Block, cssVar, Text, Tooltip } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

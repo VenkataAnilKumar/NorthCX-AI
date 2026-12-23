@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-import { artboardFileContentType, normalizeArtboardFilePath } from '@lobechat/types';
+import { artboardFileContentType, normalizeArtboardFilePath } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 
 import { artboards } from '@/database/schemas';

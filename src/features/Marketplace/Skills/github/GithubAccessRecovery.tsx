@@ -1,5 +1,5 @@
-import type { TaskTemplateConnectorReference } from '@lobechat/const';
 import { Alert, Button, Flexbox, toast } from '@lobehub/ui';
+import type { TaskTemplateConnectorReference } from '@northcx/const';
 import { KeyRound, LockKeyhole } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

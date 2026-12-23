@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { formatServerDefaultHeterogeneousModel } from '@lobechat/types';
+import { formatServerDefaultHeterogeneousModel } from '@northcx/types';
 
 import type {
   HarnessRuntime,

@@ -1,9 +1,9 @@
 'use client';
 
-import type { TodoWriteArgs } from '@lobechat/builtin-tool-claude-code';
-import { ClaudeCodeApiName } from '@lobechat/builtin-tool-claude-code';
-import { ClaudeCodeRenders } from '@lobechat/builtin-tool-claude-code/client';
-import type { BuiltinRenderProps } from '@lobechat/types';
+import type { TodoWriteArgs } from '@northcx/builtin-tool-claude-code';
+import { ClaudeCodeApiName } from '@northcx/builtin-tool-claude-code';
+import { ClaudeCodeRenders } from '@northcx/builtin-tool-claude-code/client';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { type ComponentType, memo } from 'react';
 
 import { type CodexTodoListArgs, toTodoWriteArgs } from './utils';

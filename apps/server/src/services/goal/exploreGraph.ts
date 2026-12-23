@@ -1,13 +1,13 @@
-import type { GoalAdvanceEffect } from '@lobechat/agent-tracing';
-import { GOAL_ACCEPTANCE_TASK_TITLE } from '@lobechat/const/goal';
-import type { GoalGraphSnapshot, GoalTickResult } from '@lobechat/types';
+import type { GoalAdvanceEffect } from '@northcx/agent-tracing';
+import { GOAL_ACCEPTANCE_TASK_TITLE } from '@northcx/const/goal';
+import type { GoalGraphSnapshot, GoalTickResult } from '@northcx/types';
 import {
   experimentOwner,
   experimentScope,
   isProtocolRevision,
   MAX_PROTOCOL_REVISIONS,
   protocolRevisionCount,
-} from '@lobechat/utils/goalGraph';
+} from '@northcx/utils/goalGraph';
 
 import { GoalExplorationModel, goalExplorationSnapshot } from '@/database/models/goalExploration';
 import type { LobeChatDatabase } from '@/database/type';

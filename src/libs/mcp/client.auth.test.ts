@@ -1,11 +1,11 @@
-import type * as McpElicitation from '@lobechat/mcp-elicitation';
 import { SdkErrorCode, SdkHttpError } from '@modelcontextprotocol/client';
+import type * as McpElicitation from '@northcx/mcp-elicitation';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MCPClient } from './client';
 
 const connect = vi.hoisted(() => vi.fn());
-vi.mock('@lobechat/mcp-elicitation', async (importOriginal) => {
+vi.mock('@northcx/mcp-elicitation', async (importOriginal) => {
   const original = await importOriginal<typeof McpElicitation>();
   return {
     ...original,

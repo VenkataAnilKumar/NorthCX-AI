@@ -1,4 +1,4 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 
 import { type ChatGroupAgentItem } from '@/database/schemas/chatGroup';
 import { createReplicaState, type ReplicaState } from '@/libs/replica';

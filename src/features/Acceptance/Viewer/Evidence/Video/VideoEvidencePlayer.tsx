@@ -1,11 +1,5 @@
 'use client';
 
-import { isFullFrameRect } from '@lobechat/const/verify';
-import type {
-  AcceptanceCommentTime,
-  AcceptanceReviewAnnotation,
-  VerifyEvidenceChapter,
-} from '@lobechat/types';
 import {
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- needs lobe-ui slot: Video.Controls frame number
   createStaticStyles,
@@ -17,6 +11,12 @@ import {
   Video,
   type VideoPlayer,
 } from '@lobehub/ui';
+import { isFullFrameRect } from '@northcx/const/verify';
+import type {
+  AcceptanceCommentTime,
+  AcceptanceReviewAnnotation,
+  VerifyEvidenceChapter,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';

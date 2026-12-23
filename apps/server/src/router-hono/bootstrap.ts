@@ -1,4 +1,4 @@
-import { register } from '@lobechat/observability-otel/node';
+import { register } from '@northcx/observability-otel/node';
 
 import { version } from '../../../../package.json';
 import { installFetchDataCache } from '../utils/fetchDataCache';
@@ -34,7 +34,7 @@ export const bootstrapServer = async (
   if (env.DATABASE_URL) {
     runInBackground('resuming agent-transfer jobs', async () => {
       const [{ getServerDB }, { resumePendingAgentTransferJobs }] = await Promise.all([
-        import('@lobechat/database'),
+        import('@northcx/database'),
         import('@/business/server/agent-transfer/jobRunner'),
       ]);
       await resumePendingAgentTransferJobs(await getServerDB());

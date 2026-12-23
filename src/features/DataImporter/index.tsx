@@ -1,8 +1,8 @@
 'use client';
 
-import { type ErrorShape, type ImportFileUploadState } from '@lobechat/types';
-import { ImportStage } from '@lobechat/types';
 import { Button, Center, createStaticStyles, cx, toast, Upload } from '@lobehub/ui';
+import { type ErrorShape, type ImportFileUploadState } from '@northcx/types';
+import { ImportStage } from '@northcx/types';
 import { ImportIcon } from 'lucide-react';
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { type ReactNode } from 'react';

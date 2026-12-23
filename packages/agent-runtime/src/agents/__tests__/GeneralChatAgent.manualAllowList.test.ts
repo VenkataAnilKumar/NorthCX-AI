@@ -1,4 +1,4 @@
-import { type ChatToolPayload } from '@lobechat/types';
+import { type ChatToolPayload } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { type AgentRuntimeContext, type AgentState } from '../../types';

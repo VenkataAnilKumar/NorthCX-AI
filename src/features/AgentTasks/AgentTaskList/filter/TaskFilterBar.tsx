@@ -1,12 +1,6 @@
 'use client';
 
 import {
-  TASK_LIST_FILTER_DATE_WINDOWS,
-  type TaskListFilter,
-  type TaskListFilterDateField,
-  type TaskListFilterSet,
-} from '@lobechat/types';
-import {
   Button,
   cssVar as cssVarJs,
   type DropdownItem,
@@ -15,6 +9,12 @@ import {
   Icon,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import {
+  TASK_LIST_FILTER_DATE_WINDOWS,
+  type TaskListFilter,
+  type TaskListFilterDateField,
+  type TaskListFilterSet,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { TextSearchIcon, XIcon } from 'lucide-react';
 import type { KeyboardEvent, ReactNode } from 'react';

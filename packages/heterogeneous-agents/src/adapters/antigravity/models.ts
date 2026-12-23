@@ -1,6 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 
-import type { HeterogeneousAgentModel } from '@lobechat/types';
+import type { HeterogeneousAgentModel } from '@northcx/types';
 
 /** Parse the slug and display-name columns emitted by `agy models`. */
 export const parseAntigravityModelCatalog = (stdout: string): HeterogeneousAgentModel[] => {

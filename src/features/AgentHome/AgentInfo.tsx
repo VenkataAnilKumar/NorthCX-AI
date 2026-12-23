@@ -1,7 +1,7 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, Markdown, Skeleton, Text } from '@lobehub/ui';
+import { agentDisplayName } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

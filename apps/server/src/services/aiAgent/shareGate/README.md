@@ -1,6 +1,6 @@
 # Agent Share gate: builtin allowlist evidence
 
-Reviewer record for `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS` (`@lobechat/builtin-tools`). Update it whenever an identifier is added to or kept out of that allowlist.
+Reviewer record for `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS` (`@northcx/builtin-tools`). Update it whenever an identifier is added to or kept out of that allowlist.
 
 ## Denied builtins
 

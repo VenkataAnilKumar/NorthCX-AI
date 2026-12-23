@@ -1,4 +1,4 @@
-import { BrowserIdentifier, BrowserManifest } from '@lobechat/builtin-tool-browser';
+import { BrowserIdentifier, BrowserManifest } from '@northcx/builtin-tool-browser';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type ToolExecutionContext } from '../../types';

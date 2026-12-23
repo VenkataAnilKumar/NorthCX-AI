@@ -6,8 +6,8 @@ import {
   HTML_DOCUMENT_FILE_TYPE,
   MARKDOWN_MIME_TYPES,
   RESOURCE_CONTENT_PREVIEW_SOURCE_LENGTH,
-} from '@lobechat/const';
-import type { FileUploader, QueryFileListParams } from '@lobechat/types';
+} from '@northcx/const';
+import type { FileUploader, QueryFileListParams } from '@northcx/types';
 import {
   AI_GENERATED_FILE_SOURCES,
   FileSource,
@@ -15,7 +15,7 @@ import {
   LIBRARY_HIDDEN_FILE_SOURCES,
   ResourceSourceFilter,
   SortType,
-} from '@lobechat/types';
+} from '@northcx/types';
 import {
   and,
   asc,

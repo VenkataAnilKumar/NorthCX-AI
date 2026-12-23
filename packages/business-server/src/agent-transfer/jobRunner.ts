@@ -2,7 +2,7 @@ import {
   AgentTransferJobModel,
   drainAgentHistoryJob,
   type LobeChatDatabase,
-} from '@lobechat/database';
+} from '@northcx/database';
 
 /**
  * Default in-process driver for agent-transfer backfill jobs.

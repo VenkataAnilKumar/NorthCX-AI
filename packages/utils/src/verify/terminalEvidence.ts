@@ -5,7 +5,7 @@ import type {
   VerifyTerminalOutcome,
   VerifyTerminalSourceKind,
   VerifyTerminalTruncation,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /**
  * Terminal evidence: one command execution, shared by the CLI that captures it,

@@ -1,4 +1,4 @@
-import type { OfficialMcpServerType } from '@lobechat/const';
+import type { OfficialMcpServerType } from '@northcx/const';
 
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 import type { ToolStore } from '@/store/tool/store';

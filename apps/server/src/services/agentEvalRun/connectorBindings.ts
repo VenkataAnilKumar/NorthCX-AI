@@ -3,7 +3,7 @@ import type {
   EvalConnectorBindings,
   EvalConnectorSnapshots,
   EvalRunConfig,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import {
   AgentEvalConnectorService,

@@ -1,4 +1,4 @@
-import type { AgentInterventionRequestData } from '@lobechat/agent-gateway-client';
+import type { AgentInterventionRequestData } from '@northcx/agent-gateway-client';
 
 import { isEchoedErrorText } from '../errors/echo';
 import type { SubagentIntent, SubagentReduceCtx } from '../subagentCoordinator';

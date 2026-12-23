@@ -3,9 +3,9 @@ import type {
   AgentRunLlmExecutor,
   AgentRuntimeContext,
   AgentState,
-} from '@lobechat/agent-runtime';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { type ClientLlmWaitItem, type ResumeClientLlmWaitResult } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { type ClientLlmWaitItem, type ResumeClientLlmWaitResult } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

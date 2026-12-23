@@ -1,7 +1,7 @@
 'use client';
 
-import type { ExpertiseRuleDirection } from '@lobechat/types';
 import { cx, Icon, Tooltip } from '@lobehub/ui';
+import type { ExpertiseRuleDirection } from '@northcx/types';
 import { BanIcon, CircleDashedIcon, type LucideIcon, SparklesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

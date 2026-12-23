@@ -1,6 +1,6 @@
-import { hasCallableMcpEndpoint } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import { connectorIdentifierCandidates } from '@lobechat/types';
+import { hasCallableMcpEndpoint } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import { connectorIdentifierCandidates } from '@northcx/types';
 
 import { ConnectorModel, type ConnectorRunTarget } from '@/database/models/connector';
 import { ConnectorToolModel } from '@/database/models/connectorTool';

@@ -1,4 +1,4 @@
-import { PROJECT_MEMBER_ROLES } from '@lobechat/types';
+import { PROJECT_MEMBER_ROLES } from '@northcx/types';
 import { z } from 'zod';
 
 import { authedProcedure, router } from '@/libs/trpc/lambda';

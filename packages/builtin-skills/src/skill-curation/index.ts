@@ -1,4 +1,4 @@
-import type { BuiltinSkill } from '@lobechat/types';
+import type { BuiltinSkill } from '@northcx/types';
 
 import { systemPrompt } from './content';
 import { SkillCurationIdentifier, SkillCurationManifest } from './manifest';

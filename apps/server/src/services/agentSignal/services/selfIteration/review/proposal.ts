@@ -1,4 +1,4 @@
-import type { BriefAction } from '@lobechat/types';
+import type { BriefAction } from '@northcx/types';
 import { z } from 'zod';
 
 import type {

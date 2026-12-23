@@ -1,4 +1,4 @@
-import type { ShowDesktopNotificationParams } from '@lobechat/electron-client-ipc';
+import type { ShowDesktopNotificationParams } from '@northcx/electron-client-ipc';
 
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { markdownToTxt } from '@/utils/markdownToTxt';

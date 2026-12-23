@@ -1,4 +1,4 @@
-import type { RuntimeAdditionalContextFragment } from '@lobechat/types';
+import type { RuntimeAdditionalContextFragment } from '@northcx/types';
 
 import { RedisKeys } from '@/server/modules/Redis';
 

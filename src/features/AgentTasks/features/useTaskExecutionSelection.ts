@@ -1,12 +1,12 @@
 'use client';
 
-import type { TaskExecutionConfig, WorkingDirConfig } from '@lobechat/types';
+import type { TaskExecutionConfig, WorkingDirConfig } from '@northcx/types';
 import {
   applyTaskDirectorySelection,
   applyTaskReposSelection,
   applyTaskTargetSelection,
   hasTaskExecutionSelection,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { useCallback, useState } from 'react';
 
 import { type TaskRunTarget, useTaskRunTarget } from './useTaskRunTarget';

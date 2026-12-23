@@ -1,8 +1,8 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
 import { Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { BRANDING_NAME } from '@northcx/business-const';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

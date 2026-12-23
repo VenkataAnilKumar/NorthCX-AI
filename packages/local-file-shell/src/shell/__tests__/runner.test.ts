@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { srtSandboxRuntime } from '@lobechat/device-sandbox';
+import { srtSandboxRuntime } from '@northcx/device-sandbox';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ShellProcessManager } from '../process-manager';

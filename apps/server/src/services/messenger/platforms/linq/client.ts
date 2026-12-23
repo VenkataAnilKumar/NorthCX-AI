@@ -1,4 +1,4 @@
-import { LinqApiClient, markdownToPlainText } from '@lobechat/agent-address-linq';
+import { LinqApiClient, markdownToPlainText } from '@northcx/agent-address-linq';
 import debug from 'debug';
 
 import type { MessengerLinqConfig } from '@/config/messenger';

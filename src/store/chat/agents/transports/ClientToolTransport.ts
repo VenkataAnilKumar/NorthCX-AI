@@ -4,9 +4,9 @@ import type {
   ToolRunResult,
   ToolTransport,
   ToolWorkRegistration,
-} from '@lobechat/agent-runtime';
-import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
-import type { ChatToolPayload, CreateMessageParams } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import type { ChatToolPayload, CreateMessageParams } from '@northcx/types';
 
 import { didToolMutateWorkView, workService } from '@/services/work';
 import type { ChatStore } from '@/store/chat/store';

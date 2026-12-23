@@ -1,6 +1,6 @@
-import { type AgentState } from '@lobechat/agent-runtime';
-import { ThreadStatus } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+import { type AgentState } from '@northcx/agent-runtime';
+import { ThreadStatus } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import { describe, expect, it, vi } from 'vitest';
 
 import { aiAgentService } from '@/services/aiAgent';

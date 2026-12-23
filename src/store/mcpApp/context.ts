@@ -1,6 +1,6 @@
-import { MCP_APP_CONTEXT_MAX_LENGTH } from '@lobechat/const/mcpApp';
-import type { ContextSelection } from '@lobechat/types';
 import type { McpUiUpdateModelContextRequest } from '@modelcontextprotocol/ext-apps/app-bridge';
+import { MCP_APP_CONTEXT_MAX_LENGTH } from '@northcx/const/mcpApp';
+import type { ContextSelection } from '@northcx/types';
 
 import { getServerConfigStoreState, serverConfigSelectors } from '@/store/serverConfig';
 

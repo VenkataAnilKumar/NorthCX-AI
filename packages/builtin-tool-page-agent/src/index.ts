@@ -21,4 +21,4 @@ export type {
   ModifyRemoveOperation,
   ModifyUpdateOperation,
   ReplaceTextArgs,
-} from '@lobechat/editor-runtime';
+} from '@northcx/editor-runtime';

@@ -1,5 +1,5 @@
-import { GOAL_TITLE_MAX_LENGTH } from '@lobechat/const/goal';
 import { confirmModal, toast } from '@lobehub/ui';
+import { GOAL_TITLE_MAX_LENGTH } from '@northcx/const/goal';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

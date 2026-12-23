@@ -10,7 +10,7 @@ import type {
   WorkSummaryVersionPreview,
   WorkVersionEventItem,
   WorkVersionPreview,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { SQL } from 'drizzle-orm';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
@@ -190,13 +190,7 @@ export interface TaskWorkSummaryQueryRow {
  * (unlike `task`, which additionally joins the live tasks table).
  */
 export type DisplayWorkType =
-  | 'artboard'
-  | 'canvas'
-  | 'document'
-  | 'external'
-  | 'file'
-  | 'collection'
-  | 'live_report';
+  'artboard' | 'canvas' | 'document' | 'external' | 'file' | 'collection' | 'live_report';
 
 /** Version-event row for display-backed types (each mutation event). */
 export interface DisplayVersionEventRow {

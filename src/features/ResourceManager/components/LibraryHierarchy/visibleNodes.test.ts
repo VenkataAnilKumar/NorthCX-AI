@@ -1,4 +1,4 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
 import { toTreeItem } from '@/store/tree';

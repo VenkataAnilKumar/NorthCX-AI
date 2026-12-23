@@ -1,4 +1,4 @@
-import { normalizeViewPoint, type ViewerInput } from '@lobechat/electron-client-ipc/streaming';
+import { normalizeViewPoint, type ViewerInput } from '@northcx/electron-client-ipc/streaming';
 
 // A Simulator gets touches (one finger); the main display gets a mouse with every button and hover.
 const MOUSE_BUTTONS: Record<number, 'left' | 'middle' | 'right'> = {

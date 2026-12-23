@@ -1,10 +1,10 @@
-import type { MessagePlatformType } from '@lobechat/builtin-tool-message';
-import type { MessageRuntimeService } from '@lobechat/builtin-tool-message/executionRuntime';
+import type { MessagePlatformType } from '@northcx/builtin-tool-message';
+import type { MessageRuntimeService } from '@northcx/builtin-tool-message/executionRuntime';
 import {
   DEFAULT_BOT_HISTORY_LIMIT,
   MAX_BOT_HISTORY_LIMIT,
   MIN_BOT_HISTORY_LIMIT,
-} from '@lobechat/const';
+} from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

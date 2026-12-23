@@ -1,7 +1,7 @@
-import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
-import { isDesktop } from '@lobechat/const';
-import { type ChatPluginPayload } from '@lobechat/types';
 import { Flexbox, Skeleton } from '@lobehub/ui';
+import { getBuiltinRender } from '@northcx/builtin-tools/renders';
+import { isDesktop } from '@northcx/const';
+import { type ChatPluginPayload } from '@northcx/types';
 import { memo } from 'react';
 
 import { useToolResultPayload } from '@/hooks/useToolResultPayload';

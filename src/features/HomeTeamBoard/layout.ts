@@ -3,7 +3,7 @@ import type {
   AgentRunBoardLane,
   AgentRunBoardRun,
   AgentRunBoardRunStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Short runs still need a mark wide enough to see and click. */
 export const MIN_BAR_PERCENT = 0.8;

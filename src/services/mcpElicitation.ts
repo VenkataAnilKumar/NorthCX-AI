@@ -1,5 +1,5 @@
-import type { PendingMcpElicitation } from '@lobechat/types';
 import type { ElicitResult } from '@modelcontextprotocol/client';
+import type { PendingMcpElicitation } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
@@ -18,4 +18,4 @@ class McpElicitationService {
 }
 
 export const mcpElicitationService = new McpElicitationService();
-export type { PendingMcpElicitation } from '@lobechat/types';
+export type { PendingMcpElicitation } from '@northcx/types';

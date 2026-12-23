@@ -3,7 +3,7 @@ import type {
   UserMemoryContextInsert,
   UserMemoryInsert,
   UserMemoryPreferenceInsert,
-} from '@lobechat/types';
+} from '@northcx/types';
 import type { AnyColumn } from 'drizzle-orm';
 import { and, eq } from 'drizzle-orm';
 

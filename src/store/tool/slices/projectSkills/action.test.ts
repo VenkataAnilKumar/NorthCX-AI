@@ -7,8 +7,8 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { ListProjectSkillsResult, ProjectSkillItem } from '@lobechat/electron-client-ipc';
-import type { DeviceListItem } from '@lobechat/types';
+import type { ListProjectSkillsResult, ProjectSkillItem } from '@northcx/electron-client-ipc';
+import type { DeviceListItem } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';

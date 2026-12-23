@@ -3,7 +3,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
+import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FtsSearchReindexFileRepository } from '../checkpointRepository';

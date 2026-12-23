@@ -1,12 +1,12 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import {
   type ClientToolTiming,
   type ExecutionSnapshot,
   type ISnapshotStore,
   parseOperationId,
   type StepSnapshot,
-} from '@lobechat/agent-tracing';
-import { spliceGapAtLength } from '@lobechat/heterogeneous-agents/textSnapshot';
+} from '@northcx/agent-tracing';
+import { spliceGapAtLength } from '@northcx/heterogeneous-agents/textSnapshot';
 import debug from 'debug';
 
 import { buildFinalSnapshotKey } from '@/server/modules/AgentTracing';

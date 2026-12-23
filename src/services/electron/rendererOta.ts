@@ -1,4 +1,4 @@
-import type { CoreUpdateStatus } from '@lobechat/electron-client-ipc';
+import type { CoreUpdateStatus } from '@northcx/electron-client-ipc';
 
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 

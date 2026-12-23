@@ -1,4 +1,4 @@
-import type { TaskAssignableMember } from '@lobechat/prompts';
+import type { TaskAssignableMember } from '@northcx/prompts';
 
 import type { ListWorkspaceMembersParams } from './types';
 

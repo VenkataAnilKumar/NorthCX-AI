@@ -1,4 +1,6 @@
-import { classifyEditedFile, getBasename } from '@lobechat/builtin-tools/fileEditScan';
+import { Github } from '@lobehub/icons';
+import { cssVar, FileTypeIcon as FileTypeBadge } from '@lobehub/ui';
+import { classifyEditedFile, getBasename } from '@northcx/builtin-tools/fileEditScan';
 import {
   type CollectionWorkItem,
   type ExternalWorkResourceType,
@@ -9,9 +11,7 @@ import {
   type WorkSummaryItem,
   type WorkType,
   type WorkVersionMetadata,
-} from '@lobechat/types';
-import { Github } from '@lobehub/icons';
-import { cssVar, FileTypeIcon as FileTypeBadge } from '@lobehub/ui';
+} from '@northcx/types';
 import type { LucideIcon } from 'lucide-react';
 import {
   ActivityIcon,

@@ -1,4 +1,4 @@
-import { GOAL_GRAPH_CAPABILITY } from '@lobechat/const/goal';
+import { GOAL_GRAPH_CAPABILITY } from '@northcx/const/goal';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

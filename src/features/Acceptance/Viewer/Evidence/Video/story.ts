@@ -1,4 +1,4 @@
-import type { VerifyEvidenceChapter } from '@lobechat/types';
+import type { VerifyEvidenceChapter } from '@northcx/types';
 
 import { claimsOf, disputesClaim, stepsOf } from './videoTime';
 

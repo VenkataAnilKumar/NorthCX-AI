@@ -1,4 +1,4 @@
-import type { GoalItem } from '@lobechat/types';
+import type { GoalItem } from '@northcx/types';
 import debug from 'debug';
 
 /** Ends a person reached, or the coordinator's verdict of success: nothing reopens these but `resume`. */

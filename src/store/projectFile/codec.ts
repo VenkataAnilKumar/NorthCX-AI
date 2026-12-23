@@ -13,7 +13,7 @@ import type {
   GitWorkingTreeFiles,
   ProjectFileIndexEntry,
   ProjectFileIndexResult,
-} from '@lobechat/electron-client-ipc';
+} from '@northcx/electron-client-ipc';
 
 import {
   REPLICA_INDEX_KEY,

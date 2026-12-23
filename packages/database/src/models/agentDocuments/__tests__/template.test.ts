@@ -4,7 +4,7 @@ import {
   DocumentLoadPosition,
   DocumentLoadRule,
   DocumentTemplateManager,
-} from '@lobechat/agent-templates';
+} from '@northcx/agent-templates';
 import { describe, expect, it } from 'vitest';
 
 describe('DocumentTemplateManager', () => {

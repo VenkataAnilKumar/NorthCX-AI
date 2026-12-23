@@ -3,7 +3,7 @@ import type {
   ArtboardContent,
   ArtboardEdgeView,
   ArtboardItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { boardFileUrl, buildBoardModel, computeEdgePath } from './model';

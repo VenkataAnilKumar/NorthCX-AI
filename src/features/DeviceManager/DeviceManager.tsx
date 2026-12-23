@@ -1,8 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListItem, DeviceScope, DeviceVisibility } from '@lobechat/types';
-import { duplicateNameIdFragments } from '@lobechat/utils/deviceLabel';
 import {
   ActionIcon,
   Button,
@@ -16,6 +13,9 @@ import {
   Text,
   Tooltip,
 } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListItem, DeviceScope, DeviceVisibility } from '@northcx/types';
+import { duplicateNameIdFragments } from '@northcx/utils/deviceLabel';
 import {
   ChevronRightIcon,
   CloudIcon,

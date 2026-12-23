@@ -1,7 +1,7 @@
 'use client';
 
-import type { SidebarVisibility } from '@lobechat/types';
 import { type DropdownItem, Icon, toast } from '@lobehub/ui';
+import type { SidebarVisibility } from '@northcx/types';
 import { Pin, PinOff, Star, StarOff } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

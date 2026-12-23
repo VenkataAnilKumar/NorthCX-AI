@@ -1,7 +1,7 @@
 'use client';
 
-import { HotkeyScopeEnum } from '@lobechat/const/hotkeys';
 import { Flexbox } from '@lobehub/ui';
+import { HotkeyScopeEnum } from '@northcx/const/hotkeys';
 import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 import { Suspense } from 'react';

@@ -1,7 +1,7 @@
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { DeviceToolCallResult } from '@lobechat/device-gateway-client';
-import { observeCommandOutput, type ShellCommandObservation } from '@lobechat/tool-runtime';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { DeviceToolCallResult } from '@northcx/device-gateway-client';
+import { observeCommandOutput, type ShellCommandObservation } from '@northcx/tool-runtime';
 
 import { executeAuthorizedDeviceToolCall } from './authorizedToolCall';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import type { InboundWebhookItem } from '@lobechat/types';
 import { Center, Empty, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { InboundWebhookItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { ZapIcon } from 'lucide-react';
 import { memo } from 'react';

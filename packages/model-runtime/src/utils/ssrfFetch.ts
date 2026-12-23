@@ -1,4 +1,4 @@
-import type { SSRFOptions } from '@lobechat/ssrf-safe-fetch';
+import type { SSRFOptions } from '@northcx/ssrf-safe-fetch';
 
 /**
  * Fetch that applies the server-side SSRF policy to caller-supplied URLs.
@@ -8,9 +8,9 @@ import type { SSRFOptions } from '@lobechat/ssrf-safe-fetch';
  * `SSRF_ALLOW_IP_ADDRESS_LIST` for self-host overrides).
  *
  * Browser builds fall back to native `fetch`: SSRF does not apply
- * client-side, and `@lobechat/ssrf-safe-fetch` degrades to native fetch there.
+ * client-side, and `@northcx/ssrf-safe-fetch` degrades to native fetch there.
  */
 export const ssrfFetch = (url: string, init?: RequestInit, ssrfOptions?: SSRFOptions) =>
   typeof window === 'undefined'
-    ? import('@lobechat/ssrf-safe-fetch').then((m) => m.ssrfSafeFetch(url, init, ssrfOptions))
+    ? import('@northcx/ssrf-safe-fetch').then((m) => m.ssrfSafeFetch(url, init, ssrfOptions))
     : fetch(url, init);

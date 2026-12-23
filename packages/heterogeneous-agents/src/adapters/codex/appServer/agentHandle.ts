@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { PassThrough } from 'node:stream';
 
-import type { CodexCollaborationMode } from '@lobechat/types';
+import type { CodexCollaborationMode } from '@northcx/types';
 
 import type { AskUserBridge } from '../../../askUser';
 import type { AgentPromptInput } from '../../../protocol';

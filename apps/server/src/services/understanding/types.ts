@@ -1,4 +1,4 @@
-import type { CollectionDiagnostics } from '@lobechat/types';
+import type { CollectionDiagnostics } from '@northcx/types';
 
 import type { ConnectorDataService } from '@/server/services/connectorData';
 

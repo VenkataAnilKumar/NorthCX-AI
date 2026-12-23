@@ -1,5 +1,5 @@
-import type { DataExportView } from '@lobechat/types';
-import { nanoid } from '@lobechat/utils';
+import type { DataExportView } from '@northcx/types';
+import { nanoid } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 
 import { FileModel } from '@/database/models/file';

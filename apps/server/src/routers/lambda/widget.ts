@@ -1,4 +1,4 @@
-import { WIDGET_VISIBILITIES } from '@lobechat/types';
+import { WIDGET_VISIBILITIES } from '@northcx/types';
 import { z } from 'zod';
 
 import {

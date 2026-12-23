@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType, ChatErrorType, ThreadStatus } from '@lobechat/types';
+import { AgentRuntimeErrorType, ChatErrorType, ThreadStatus } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

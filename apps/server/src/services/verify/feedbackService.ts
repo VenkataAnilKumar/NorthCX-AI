@@ -1,4 +1,4 @@
-import type { VerifyCheckDecisionDetail, VerifyUserDecision, VerifyVerdict } from '@lobechat/types';
+import type { VerifyCheckDecisionDetail, VerifyUserDecision, VerifyVerdict } from '@northcx/types';
 
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import type { LobeChatDatabase } from '@/database/type';

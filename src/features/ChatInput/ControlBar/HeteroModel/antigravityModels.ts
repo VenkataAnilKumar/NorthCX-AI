@@ -1,5 +1,5 @@
-import type { HeterogeneousAgentModel } from '@lobechat/types';
-import { ANTIGRAVITY_REASONING_EFFORT_LEVELS } from '@lobechat/types';
+import type { HeterogeneousAgentModel } from '@northcx/types';
+import { ANTIGRAVITY_REASONING_EFFORT_LEVELS } from '@northcx/types';
 
 /** agy models reports each thinking tier as a separate slug and display label. */
 export const groupAntigravityModels = (

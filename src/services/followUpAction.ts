@@ -1,4 +1,4 @@
-import type { FollowUpExtractInput, FollowUpExtractResult } from '@lobechat/types';
+import type { FollowUpExtractInput, FollowUpExtractResult } from '@northcx/types';
 
 import { lambdaClient, withLlmRelay } from '@/libs/trpc/client';
 import { oneShotRelay } from '@/services/llmRelay';

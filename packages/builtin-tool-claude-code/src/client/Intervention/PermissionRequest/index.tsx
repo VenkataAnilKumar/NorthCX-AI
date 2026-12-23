@@ -1,13 +1,13 @@
 'use client';
 
+import { Button, Flexbox, Highlighter, Icon, Text, TextArea } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   CLAUDE_CODE_PERMISSION_NOTE_KEY,
   type ClaudeCodePermissionInterventionArgs,
   type ClaudeCodePermissionOptionId,
-} from '@lobechat/heterogeneous-agents/claudeCodePermission/shared';
-import type { BuiltinInterventionProps } from '@lobechat/types';
-import { Button, Flexbox, Highlighter, Icon, Text, TextArea } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+} from '@northcx/heterogeneous-agents/claudeCodePermission/shared';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CircleAlert, ClipboardList, ShieldQuestion } from 'lucide-react';
 import { memo, useState } from 'react';

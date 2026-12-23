@@ -2,8 +2,8 @@ import type {
   LobeAgentAgencyConfig,
   WorkingDirConfig,
   WorkingDirConfigValue,
-} from '@lobechat/types';
-import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@lobechat/types';
+} from '@northcx/types';
+import { getWorkingDirEffectivePath, getWorkingDirSourcePath } from '@northcx/types';
 
 interface ResolveTargetDeviceIdOptions {
   workspaceScoped?: boolean;

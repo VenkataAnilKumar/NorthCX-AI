@@ -6,11 +6,11 @@
 
 Only mock **three external dependencies**:
 
-| Dependency | Mock                       | Description                                             |
-| ---------- | -------------------------- | ------------------------------------------------------- |
-| Database   | PGLite                     | In-memory database from `@lobechat/database/test-utils` |
-| Redis      | InMemoryAgentStateManager  | Memory implementation                                   |
-| Redis      | InMemoryStreamEventManager | Memory implementation                                   |
+| Dependency | Mock                       | Description                                            |
+| ---------- | -------------------------- | ------------------------------------------------------ |
+| Database   | PGLite                     | In-memory database from `@northcx/database/test-utils` |
+| Redis      | InMemoryAgentStateManager  | Memory implementation                                  |
+| Redis      | InMemoryStreamEventManager | Memory implementation                                  |
 
 **NOT mocked:**
 
@@ -37,8 +37,8 @@ Different tests need different LLM responses. `vi.spyOn` provides:
 ### Database Setup
 
 ```typescript
-import { LobeChatDatabase } from '@lobechat/database';
-import { getTestDB } from '@lobechat/database/test-utils';
+import { LobeChatDatabase } from '@northcx/database';
+import { getTestDB } from '@northcx/database/test-utils';
 
 let testDB: LobeChatDatabase;
 

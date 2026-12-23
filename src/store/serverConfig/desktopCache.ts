@@ -1,4 +1,4 @@
-import { isRecord } from '@lobechat/utils/object';
+import { isRecord } from '@northcx/utils/object';
 
 import { AppLocalStorage } from '@/libs/replica/storage';
 import { type GlobalRuntimeConfig } from '@/types/serverConfig';

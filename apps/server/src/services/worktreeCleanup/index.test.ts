@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { getTestDB } from '@lobechat/database/test-utils';
-import type { ChatTopicMetadata, OwnedWorktreeCleanupResult } from '@lobechat/types';
+import { getTestDB } from '@northcx/database/test-utils';
+import type { ChatTopicMetadata, OwnedWorktreeCleanupResult } from '@northcx/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import type { WidgetLevelFilter } from '@lobechat/types';
 import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
+import type { WidgetLevelFilter } from '@northcx/types';
 import dayjs from 'dayjs';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

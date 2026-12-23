@@ -1,4 +1,4 @@
-import { withOtelMetricsForUpstashWorkflows } from '@lobechat/observability-otel/modules/upstash-workflow';
+import { withOtelMetricsForUpstashWorkflows } from '@northcx/observability-otel/modules/upstash-workflow';
 import { serve } from '@upstash/workflow/hono';
 import { Hono } from 'hono';
 

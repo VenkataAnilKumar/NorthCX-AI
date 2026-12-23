@@ -1,7 +1,7 @@
-import type { InputTokenRatioAnchor } from '@lobechat/context-engine';
-import { getSlicedMessages } from '@lobechat/context-engine';
-import type { FollowUpBehavior, OpenAIChatMessage, UIChatMessage } from '@lobechat/types';
-import { oppositeFollowUpBehavior } from '@lobechat/types';
+import type { InputTokenRatioAnchor } from '@northcx/context-engine';
+import { getSlicedMessages } from '@northcx/context-engine';
+import type { FollowUpBehavior, OpenAIChatMessage, UIChatMessage } from '@northcx/types';
+import { oppositeFollowUpBehavior } from '@northcx/types';
 
 import type { PlaceholderVariant } from '@/features/ChatInput/InputEditor/Placeholder';
 import type { ContextWindow, SendButtonProps } from '@/features/ChatInput/store/initialState';

@@ -1,5 +1,5 @@
-import type { ListFilesState } from '@lobechat/tool-runtime';
-import type { BuiltinRenderProps } from '@lobechat/types';
+import type { ListFilesState } from '@northcx/tool-runtime';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import SearchResult from './Result';

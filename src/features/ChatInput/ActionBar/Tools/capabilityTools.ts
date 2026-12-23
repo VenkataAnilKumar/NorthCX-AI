@@ -1,6 +1,6 @@
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { type AgentPluginMode } from '@lobechat/types';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { type AgentPluginMode } from '@northcx/types';
 
 import { type LobeAgentChatConfig } from '@/types/agent';
 

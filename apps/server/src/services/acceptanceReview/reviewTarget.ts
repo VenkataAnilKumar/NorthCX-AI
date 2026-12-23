@@ -1,4 +1,4 @@
-import { acceptanceReviewFromResource, siteReviewFromResource } from '@lobechat/const';
+import { acceptanceReviewFromResource, siteReviewFromResource } from '@northcx/const';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { findSiteForOrigin } from '@/server/services/projectReview/sites';

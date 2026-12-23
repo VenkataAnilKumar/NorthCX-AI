@@ -1,10 +1,10 @@
-import type { VerifyTerminalEvidenceMetadata } from '@lobechat/types';
-import { formatDuration } from '@lobechat/utils/timing';
+import type { VerifyTerminalEvidenceMetadata } from '@northcx/types';
+import { formatDuration } from '@northcx/utils/timing';
 import {
   readTerminalEvidenceMetadata,
   TERMINAL_ARTIFACT_KEYS,
   type TerminalArtifactKey,
-} from '@lobechat/utils/verify/terminalEvidence';
+} from '@northcx/utils/verify/terminalEvidence';
 
 import type { AsciicastLoadError } from './useAsciicast';
 

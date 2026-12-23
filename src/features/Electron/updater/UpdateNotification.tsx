@@ -1,5 +1,3 @@
-import type { UpdateInfo } from '@lobechat/electron-client-ipc';
-import { useWatchBroadcast } from '@lobechat/electron-client-ipc';
 import {
   Button as BaseButton,
   createModal,
@@ -11,6 +9,8 @@ import {
   toast,
   useModalContext,
 } from '@lobehub/ui';
+import type { UpdateInfo } from '@northcx/electron-client-ipc';
+import { useWatchBroadcast } from '@northcx/electron-client-ipc';
 import { t } from 'i18next';
 import { X } from 'lucide-react';
 import React, { memo, useEffect, useRef, useState } from 'react';

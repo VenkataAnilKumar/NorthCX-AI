@@ -1,7 +1,7 @@
 import { addClassNamesToElement } from '@lexical/utils';
-import type { LocalFileStats } from '@lobechat/electron-client-ipc';
 import { getKernelFromEditor } from '@lobehub/editor';
 import type { HeadlessRenderableNode, HeadlessRenderContext } from '@lobehub/editor/renderer';
+import type { LocalFileStats } from '@northcx/electron-client-ipc';
 import {
   $applyNodeReplacement,
   DecoratorNode,

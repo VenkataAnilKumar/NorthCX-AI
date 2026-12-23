@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { LinearSyncJobMetadata } from '@lobechat/types';
-import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
+import type { LinearSyncJobMetadata } from '@northcx/types';
+import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';

@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/edge-config",
+  "name": "@northcx/edge-config",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -10,6 +10,6 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@lobechat/business-config": "workspace:*"
+    "@northcx/business-config": "workspace:*"
   }
 }

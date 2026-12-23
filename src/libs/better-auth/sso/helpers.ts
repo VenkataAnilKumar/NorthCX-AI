@@ -1,4 +1,4 @@
-import { isTrimmedNonEmptyString } from '@lobechat/utils/object';
+import { isTrimmedNonEmptyString } from '@northcx/utils/object';
 import { type GenericOAuthConfig } from 'better-auth/plugins';
 
 export const DEFAULT_OIDC_SCOPES = ['openid', 'email', 'profile'];

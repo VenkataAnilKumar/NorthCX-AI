@@ -1,7 +1,5 @@
 'use client';
 
-import { TOPIC_MESSAGE_SEARCH_LIMIT } from '@lobechat/const';
-import type { TopicMessageSearchMatch } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -13,6 +11,8 @@ import {
   Input,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { TOPIC_MESSAGE_SEARCH_LIMIT } from '@northcx/const';
+import type { TopicMessageSearchMatch } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useDebounce } from 'ahooks';
 import dayjs from 'dayjs';

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { requiredApiKeyScopeForTrpc } from '@lobechat/const';
+import { requiredApiKeyScopeForTrpc } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

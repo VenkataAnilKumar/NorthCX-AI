@@ -2,13 +2,13 @@
 // fs-heavy machinery into the Next.js server bundle, and its dynamic
 // `process.cwd()`-rooted fs calls make Vercel's file tracing pull the whole
 // repo source tree into every serverless function (250 MB limit blowout).
-import { isPersistentSandboxMode } from '@lobechat/builtin-tool-cloud-sandbox';
+import { isPersistentSandboxMode } from '@northcx/builtin-tool-cloud-sandbox';
 import {
   buildClaudeCodeEntrypointEnv,
   buildHeteroExecStdinPayload,
   type HeteroExecImageRef,
-} from '@lobechat/heterogeneous-agents/protocol';
-import type { HeteroPermissionMode } from '@lobechat/types';
+} from '@northcx/heterogeneous-agents/protocol';
+import type { HeteroPermissionMode } from '@northcx/types';
 import debug from 'debug';
 
 import { appEnv } from '@/envs/app';

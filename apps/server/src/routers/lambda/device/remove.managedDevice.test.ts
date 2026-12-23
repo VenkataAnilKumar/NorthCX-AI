@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
+import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { registryRouter } from './registry';

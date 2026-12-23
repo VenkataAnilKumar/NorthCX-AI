@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
   validateVideoFileSize: vi.fn(() => ({ isValid: true }) as Record<string, unknown>),
 }));
 
-vi.mock('@lobechat/utils/client', () => ({
+vi.mock('@northcx/utils/client', () => ({
   validateVideoFileSize: mocks.validateVideoFileSize,
 }));
 

@@ -1,4 +1,4 @@
-import { oidcSessions } from '@lobechat/database/schemas';
+import { oidcSessions } from '@northcx/database/schemas';
 import Keygrip from 'keygrip';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

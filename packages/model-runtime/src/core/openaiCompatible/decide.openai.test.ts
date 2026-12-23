@@ -6,7 +6,7 @@ import type { DecisionPayload } from '../../types';
 import { AgentRuntimeErrorType } from '../../types/error';
 
 // Price from the real OpenAI cards so the test also covers the `:decision` card's pricing.
-vi.mock('@lobechat/business-model-bank/model-config', async () => {
+vi.mock('@northcx/business-model-bank/model-config', async () => {
   const { default: openaiModels } = await import('model-bank/openai');
   return {
     loadModels: async () => openaiModels.map((model) => ({ ...model, providerId: 'openai' })),

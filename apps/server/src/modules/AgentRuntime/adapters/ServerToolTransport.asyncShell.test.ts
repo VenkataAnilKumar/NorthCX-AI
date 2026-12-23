@@ -1,11 +1,11 @@
-import type { AgentRuntimeHost, AgentState } from '@lobechat/agent-runtime';
+import type { AgentRuntimeHost, AgentState } from '@northcx/agent-runtime';
 import {
   AgentRuntime,
   createAgentRuntimeExecutors,
   GeneralChatAgent,
-} from '@lobechat/agent-runtime';
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import type { ChatToolPayload } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import type { ChatToolPayload } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HookDispatcher } from '@/server/services/agentRuntime/hooks';

@@ -1,4 +1,4 @@
-import type { TrashItem } from '@lobechat/types';
+import type { TrashItem } from '@northcx/types';
 import type { ReactNode } from 'react';
 
 import type { TrashViewFilter } from '@/services/trash';

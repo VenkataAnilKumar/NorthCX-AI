@@ -1,4 +1,4 @@
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { AgentRuntimeErrorType } from '@northcx/types';
 
 import type { ChatCompletionErrorPayload } from '../types';
 import type { MusicPollingOptions, MusicTrack, PollMusicStatusResult } from '../types/music';

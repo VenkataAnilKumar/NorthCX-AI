@@ -1,6 +1,6 @@
-import { buildGoalRequirement } from '@lobechat/builtin-tool-goal';
-import type { GoalConfig, GoalGraphSnapshot } from '@lobechat/types';
-import { goalSeedDependencyProblem } from '@lobechat/utils/goalSeeds';
+import { buildGoalRequirement } from '@northcx/builtin-tool-goal';
+import type { GoalConfig, GoalGraphSnapshot } from '@northcx/types';
+import { goalSeedDependencyProblem } from '@northcx/utils/goalSeeds';
 import { TRPCError } from '@trpc/server';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

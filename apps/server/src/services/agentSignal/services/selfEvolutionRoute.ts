@@ -1,15 +1,15 @@
 import {
   DEFAULT_CHANNEL_ROUTING_MODEL,
   DEFAULT_CHANNEL_ROUTING_PROVIDER,
-} from '@lobechat/business-const';
-import { TRACING_SCENARIOS } from '@lobechat/const';
+} from '@northcx/business-const';
+import { TRACING_SCENARIOS } from '@northcx/const';
 import {
   chainSelfEvolutionRouteDecision,
   SELF_EVOLUTION_ROUTE_PROMPT_VERSION,
   SELF_EVOLUTION_ROUTE_TARGETS,
   type SelfEvolutionRouteTarget,
-} from '@lobechat/prompts';
-import { RequestTrigger, type SignalDecisionVerdict } from '@lobechat/types';
+} from '@northcx/prompts';
+import { RequestTrigger, type SignalDecisionVerdict } from '@northcx/types';
 import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/type';

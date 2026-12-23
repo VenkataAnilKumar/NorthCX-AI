@@ -1,7 +1,7 @@
 'use client';
 
-import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 
 import { HtmlDocumentFrame } from '@/components/HtmlPreview';

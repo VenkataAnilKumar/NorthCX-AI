@@ -1,14 +1,14 @@
 import {
   getSystemPromptForShareVisitor as getActivatorSystemPromptForShareVisitor,
   LobeActivatorIdentifier,
-} from '@lobechat/builtin-tool-activator';
+} from '@northcx/builtin-tool-activator';
 import {
   CloudSandboxIdentifier,
   shareVisitorSystemPrompt as cloudSandboxShareVisitorSystemPrompt,
-} from '@lobechat/builtin-tool-cloud-sandbox';
-import { SkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import { hasShareToolGrant, PLUGIN_SCHEMA_SEPARATOR, type ShareToolGrant } from '@lobechat/const';
-import { isDeviceOnlyMcpEndpoint } from '@lobechat/utils/mcpEndpoint';
+} from '@northcx/builtin-tool-cloud-sandbox';
+import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { hasShareToolGrant, PLUGIN_SCHEMA_SEPARATOR, type ShareToolGrant } from '@northcx/const';
+import { isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
 
 import {
   isGovernedByBuiltinAllowlist,

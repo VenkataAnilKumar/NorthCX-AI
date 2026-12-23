@@ -1,4 +1,4 @@
-import type { AgentRunCredential } from '@lobechat/types';
+import type { AgentRunCredential } from '@northcx/types';
 
 import type { ManagedDeviceScope } from './managedDevice';
 

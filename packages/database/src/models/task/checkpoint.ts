@@ -1,5 +1,5 @@
-import type { CheckpointConfig, CheckpointTaskRef, TaskItem } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+import type { CheckpointConfig, CheckpointTaskRef, TaskItem } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 /** Old writers can leave stale pairs behind when replacing only the label list. */
 export const checkpointTaskPairsMatch = (

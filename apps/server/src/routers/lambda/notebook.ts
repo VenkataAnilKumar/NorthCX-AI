@@ -1,4 +1,4 @@
-import { type NotebookDocument } from '@lobechat/types';
+import { type NotebookDocument } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

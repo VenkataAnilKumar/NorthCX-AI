@@ -2,7 +2,7 @@ import {
   findDueOccurrence,
   findUpcomingOccurrence,
   isCronOccurrence,
-} from '@lobechat/utils/cronEval';
+} from '@northcx/utils/cronEval';
 import debug from 'debug';
 import type { Context } from 'hono';
 

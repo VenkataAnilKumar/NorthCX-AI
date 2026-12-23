@@ -1,5 +1,3 @@
-import { EMPTY_ARRAY, isDesktop } from '@lobechat/const';
-import type { DeviceClaudeCodeMemoryFile } from '@lobechat/types';
 import {
   ActionIcon,
   Center,
@@ -13,6 +11,8 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { EMPTY_ARRAY, isDesktop } from '@northcx/const';
+import type { DeviceClaudeCodeMemoryFile } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import {

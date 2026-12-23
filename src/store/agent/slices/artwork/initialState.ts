@@ -1,4 +1,4 @@
-import type { AgentArtworkKind } from '@lobechat/prompts';
+import type { AgentArtworkKind } from '@northcx/prompts';
 
 export interface AgentArtworkGenerationState {
   error?: string;

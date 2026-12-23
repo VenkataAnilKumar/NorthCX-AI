@@ -1,5 +1,5 @@
-import { type InterfaceDensity } from '@lobechat/types';
 import { type AccordionStyles, type ActionIconSize } from '@lobehub/ui';
+import { type InterfaceDensity } from '@northcx/types';
 
 /**
  * A step row (a tool call, a reasoning block, a workflow fold) is one line in a

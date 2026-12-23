@@ -1,4 +1,4 @@
-import type { GoalStatus } from '@lobechat/const/goal';
+import type { GoalStatus } from '@northcx/const/goal';
 import { describe, expect, it } from 'vitest';
 
 import type { GoalListItem } from '@/store/goal/initialState';

@@ -1,7 +1,7 @@
 'use client';
 
-import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
 import { Flexbox, Markdown, Text } from '@lobehub/ui';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

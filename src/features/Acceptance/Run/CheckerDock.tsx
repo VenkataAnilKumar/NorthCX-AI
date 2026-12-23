@@ -1,6 +1,6 @@
-import type { VerifyCheckItem } from '@lobechat/types';
 import { ActionIcon, Button, Flexbox, Icon, Input, useThemeMode } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { VerifyCheckItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import {
   Check,

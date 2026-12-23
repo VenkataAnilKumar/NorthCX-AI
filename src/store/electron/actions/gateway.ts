@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { GatewayConnectionState } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { GatewayConnectionState } from '@northcx/electron-client-ipc';
 import useSWR from 'swr';
 import { type SWRResponse } from 'swr';
 

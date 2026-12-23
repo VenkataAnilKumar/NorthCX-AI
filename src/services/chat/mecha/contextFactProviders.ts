@@ -1,7 +1,7 @@
-import { AGENT_PLAN_FILE_TYPE, isDesktop } from '@lobechat/const';
-import type { AvailablePluginInfo } from '@lobechat/context-engine';
-import type { ContextFactProviders, ContextFactRequest, CredentialSummary } from '@lobechat/mecha';
-import { type AgentShareVisitorContext, getOptedInPluginIds } from '@lobechat/types';
+import { AGENT_PLAN_FILE_TYPE, isDesktop } from '@northcx/const';
+import type { AvailablePluginInfo } from '@northcx/context-engine';
+import type { ContextFactProviders, ContextFactRequest, CredentialSummary } from '@northcx/mecha';
+import { type AgentShareVisitorContext, getOptedInPluginIds } from '@northcx/types';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { lambdaClient } from '@/libs/trpc/client';
@@ -77,7 +77,7 @@ const toIsoString = (value: Date | string | null | undefined): string =>
  * How the browser fetches the facts the shared context rules ask for. Every
  * method reads the stores first and only goes to the network for what the
  * stores do not hold; which facts a turn needs is decided by
- * `gatherContextFacts` in `@lobechat/mecha`, the same way as on the server.
+ * `gatherContextFacts` in `@northcx/mecha`, the same way as on the server.
  */
 /** Matches the `.max()` of `agentDocument.listRevokedDocumentReads`. */
 const REVOKED_READS_BATCH = 500;

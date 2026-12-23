@@ -1,14 +1,14 @@
-import type { FetchEventSourceInit } from '@lobechat/utils/client/fetchEventSource/index';
-import { fetchEventSource } from '@lobechat/utils/client/fetchEventSource/index';
+import type { FetchEventSourceInit } from '@northcx/utils/client/fetchEventSource/index';
+import { fetchEventSource } from '@northcx/utils/client/fetchEventSource/index';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchSSE } from '../fetchSSE';
 
-vi.mock('@lobechat/model-runtime', () => ({
+vi.mock('@northcx/model-runtime', () => ({
   parseToolCalls: vi.fn(),
 }));
 
-vi.mock('@lobechat/utils/client/fetchEventSource/index', () => ({
+vi.mock('@northcx/utils/client/fetchEventSource/index', () => ({
   fetchEventSource: vi.fn(),
 }));
 

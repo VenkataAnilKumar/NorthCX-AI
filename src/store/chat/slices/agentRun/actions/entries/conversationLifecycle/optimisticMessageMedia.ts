@@ -1,4 +1,4 @@
-import type { ChatAudioItem, ChatFileItem, ChatImageItem, ChatVideoItem } from '@lobechat/types';
+import type { ChatAudioItem, ChatFileItem, ChatImageItem, ChatVideoItem } from '@northcx/types';
 
 import { isSizeUnknownPlaceholder } from '@/store/chat/slices/operation/types';
 import type { UploadFileItem } from '@/types/files/upload';

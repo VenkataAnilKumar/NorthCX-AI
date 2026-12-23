@@ -1,7 +1,7 @@
 'use client';
 
-import type { DeviceListItem } from '@lobechat/types';
 import { Button, Empty, Flexbox, Icon, Text } from '@lobehub/ui';
+import type { DeviceListItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import type { LucideIcon } from 'lucide-react';
 import {

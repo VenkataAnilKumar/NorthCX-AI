@@ -1,6 +1,5 @@
 'use client';
 
-import { evalCaseVersionOf } from '@lobechat/types';
 import {
   Alert,
   Block,
@@ -16,6 +15,7 @@ import {
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import { evalCaseVersionOf } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { Download, Ellipsis, Pencil, Trash2 } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';

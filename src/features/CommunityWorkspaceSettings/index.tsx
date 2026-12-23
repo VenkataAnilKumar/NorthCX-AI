@@ -1,6 +1,5 @@
 'use client';
 
-import { OFFICIAL_URL } from '@lobechat/const';
 import {
   Button,
   Center,
@@ -19,6 +18,7 @@ import {
   Upload,
 } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { OFFICIAL_URL } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowLeft,

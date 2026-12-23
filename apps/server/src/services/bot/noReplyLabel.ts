@@ -1,6 +1,6 @@
-import { botWakeNoReplyCounter } from '@lobechat/observability-otel/modules/bot-wake';
-import type { BotNoReplyResult } from '@lobechat/types';
-import { BOT_NO_REPLY_LABELS } from '@lobechat/types';
+import { botWakeNoReplyCounter } from '@northcx/observability-otel/modules/bot-wake';
+import type { BotNoReplyResult } from '@northcx/types';
+import { BOT_NO_REPLY_LABELS } from '@northcx/types';
 import debug from 'debug';
 
 import { SignalModel } from '@/database/models/signal';

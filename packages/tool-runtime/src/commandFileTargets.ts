@@ -1,4 +1,4 @@
-import { parseShellCommandSegments } from '@lobechat/utils/shellCommandParsing';
+import { parseShellCommandSegments } from '@northcx/utils/shellCommandParsing';
 
 /**
  * A path a shell command reads, writes or enters, as written in the command

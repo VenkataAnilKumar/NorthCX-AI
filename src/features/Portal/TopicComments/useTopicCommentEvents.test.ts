@@ -6,7 +6,7 @@ import { useTopicCommentEvents } from './useTopicCommentEvents';
 
 const fetchEventSource = vi.hoisted(() => vi.fn());
 const createHeaderWithAuth = vi.hoisted(() => vi.fn());
-vi.mock('@lobechat/utils/client', () => ({ fetchEventSource }));
+vi.mock('@northcx/utils/client', () => ({ fetchEventSource }));
 vi.mock('@/services/_auth', () => ({ createHeaderWithAuth }));
 vi.mock('@/business/client/trpc-headers', () => ({
   getBusinessTrpcHeaders: vi.fn().mockResolvedValue({ 'X-Workspace-Id': 'workspace-1' }),

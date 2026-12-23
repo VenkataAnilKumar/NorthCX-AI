@@ -1,4 +1,4 @@
-import type { OpenAIChatMessage } from '@lobechat/types';
+import type { OpenAIChatMessage } from '@northcx/types';
 
 export const FOLLOW_UP_PROMPT_VERSION = 'v1.0';
 

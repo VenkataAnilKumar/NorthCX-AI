@@ -1,4 +1,4 @@
-import { verifyVisibilities } from '@lobechat/const/verify';
+import { verifyVisibilities } from '@northcx/const/verify';
 import { z } from 'zod';
 
 import { router } from '@/libs/trpc/lambda';

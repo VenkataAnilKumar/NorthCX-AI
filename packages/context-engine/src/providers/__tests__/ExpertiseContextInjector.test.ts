@@ -1,5 +1,5 @@
-import type { ExpertiseContextSnapshot } from '@lobechat/types';
-import { EXPERTISE_CONTEXT_SCHEMA_VERSION } from '@lobechat/types';
+import type { ExpertiseContextSnapshot } from '@northcx/types';
+import { EXPERTISE_CONTEXT_SCHEMA_VERSION } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { MessagesEngine } from '../../engine/messages';

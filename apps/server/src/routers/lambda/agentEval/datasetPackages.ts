@@ -1,4 +1,4 @@
-import type { AgentEvalDatasetPackagePreview } from '@lobechat/types';
+import type { AgentEvalDatasetPackagePreview } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { z } from 'zod';

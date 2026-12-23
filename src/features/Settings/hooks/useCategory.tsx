@@ -1,7 +1,7 @@
-import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@lobechat/business-const';
-import { isDesktop } from '@lobechat/const';
 import { Avatar } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
+import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@northcx/business-const';
+import { isDesktop } from '@northcx/const';
 import {
   AppWindowIcon,
   BellIcon,

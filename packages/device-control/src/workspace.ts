@@ -3,9 +3,9 @@ import { access, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import * as os from 'node:os';
 import path from 'node:path';
 
-import { resolveAgainstCwd } from '@lobechat/local-file-shell/file';
-import { detectGitHubRepository, detectRepoType } from '@lobechat/local-file-shell/git';
-import { safeMatterOptions } from '@lobechat/utils/safeMatterOptions';
+import { resolveAgainstCwd } from '@northcx/local-file-shell/file';
+import { detectGitHubRepository, detectRepoType } from '@northcx/local-file-shell/git';
+import { safeMatterOptions } from '@northcx/utils/safeMatterOptions';
 import matter from 'gray-matter';
 
 import type {

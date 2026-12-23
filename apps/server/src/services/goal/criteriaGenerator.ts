@@ -1,7 +1,7 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
-import { isProgrammaticTestCheck } from '@lobechat/const/verify';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
-import type { GoalClarificationAnswer } from '@lobechat/prompts';
+import { TRACING_SCENARIOS } from '@northcx/const';
+import { isProgrammaticTestCheck } from '@northcx/const/verify';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
+import type { GoalClarificationAnswer } from '@northcx/prompts';
 import {
   chainGoalCriteriaDraft,
   chainGoalDecompose,
@@ -14,9 +14,9 @@ import {
   VERIFY_EVIDENCE_TYPES,
   VERIFY_ON_FAIL_ACTIONS,
   VERIFY_VERIFIER_TYPES,
-} from '@lobechat/prompts';
-import type { GoalConfig, RequiredEvidenceSpec, VerifyCheckItem } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { GoalConfig, RequiredEvidenceSpec, VerifyCheckItem } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 

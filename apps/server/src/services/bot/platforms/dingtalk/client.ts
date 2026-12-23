@@ -1,10 +1,10 @@
 import { createIoRedisState } from '@chat-adapter/state-ioredis';
-import type { DingTalkAdapter, DingTalkRawMessage } from '@lobechat/chat-adapter-dingtalk';
+import type { DingTalkAdapter, DingTalkRawMessage } from '@northcx/chat-adapter-dingtalk';
 import {
   createDingTalkAdapter,
   DingTalkApiClient,
   DingTalkApiError,
-} from '@lobechat/chat-adapter-dingtalk';
+} from '@northcx/chat-adapter-dingtalk';
 import type { Chat as ChatBot, Message } from 'chat';
 import { Chat, ConsoleLogger } from 'chat';
 import debug from 'debug';

@@ -1,11 +1,5 @@
 'use client';
 
-import { CHANNEL_URL } from '@lobechat/const';
-import {
-  type InboundWebhookItem,
-  type InboundWebhookRouteItem,
-  MAX_INBOUND_WEBHOOK_ROUTES,
-} from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -20,6 +14,12 @@ import {
   toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { CHANNEL_URL } from '@northcx/const';
+import {
+  type InboundWebhookItem,
+  type InboundWebhookRouteItem,
+  MAX_INBOUND_WEBHOOK_ROUTES,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { HashIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';

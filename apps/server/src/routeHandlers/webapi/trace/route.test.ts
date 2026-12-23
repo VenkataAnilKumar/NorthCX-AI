@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { TraceEventType } from '@lobechat/types';
+import { TraceEventType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { POST } from './route';

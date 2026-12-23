@@ -1,7 +1,7 @@
 'use client';
 
-import type { GoalGraphDecision } from '@lobechat/types';
 import { Button, Flexbox, Text } from '@lobehub/ui';
+import type { GoalGraphDecision } from '@northcx/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 

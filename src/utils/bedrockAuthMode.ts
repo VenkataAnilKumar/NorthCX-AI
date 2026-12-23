@@ -1,4 +1,4 @@
-import { type AWSBedrockKeyVault } from '@lobechat/types';
+import { type AWSBedrockKeyVault } from '@northcx/types';
 
 import { type UpdateAiProviderConfigParams } from '@/types/aiProvider';
 

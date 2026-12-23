@@ -1,5 +1,5 @@
-import { type ChatMessageError } from '@lobechat/types';
 import { Skeleton } from '@lobehub/ui';
+import { type ChatMessageError } from '@northcx/types';
 import { type ReactNode } from 'react';
 
 import dynamic from '@/libs/next/dynamic';

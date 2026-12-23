@@ -1,6 +1,6 @@
-import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@lobechat/connector-data';
-import type { GitHubUserContext } from '@lobechat/connector-data/github';
-import { toGitHubUserContextMarkdown } from '@lobechat/connector-data/github';
+import { getConnectorErrorMessage, isConnectorErrorRetryable } from '@northcx/connector-data';
+import type { GitHubUserContext } from '@northcx/connector-data/github';
+import { toGitHubUserContextMarkdown } from '@northcx/connector-data/github';
 
 import type { UnderstandingProvider } from '../types';
 

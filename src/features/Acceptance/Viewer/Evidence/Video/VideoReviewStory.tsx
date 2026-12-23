@@ -1,9 +1,9 @@
 'use client';
 
-import { isFullFrameRect } from '@lobechat/const/verify';
-import type { VerifyEvidenceChapter } from '@lobechat/types';
 import { Text, TextArea, useVideoState, type VideoPlayer } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { isFullFrameRect } from '@northcx/const/verify';
+import type { VerifyEvidenceChapter } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 

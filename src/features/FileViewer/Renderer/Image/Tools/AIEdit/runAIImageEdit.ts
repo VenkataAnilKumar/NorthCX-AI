@@ -1,5 +1,5 @@
-import type { AsyncTaskError, Generation } from '@lobechat/types';
-import { AsyncTaskStatus } from '@lobechat/types';
+import type { AsyncTaskError, Generation } from '@northcx/types';
+import { AsyncTaskStatus } from '@northcx/types';
 
 import {
   buildDerivedFileMetadata,

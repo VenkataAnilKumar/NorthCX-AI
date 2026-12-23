@@ -1,4 +1,4 @@
-import { type ToolIntervention } from '@lobechat/types';
+import { type ToolIntervention } from '@northcx/types';
 
 import { type OptimisticUpdateContext } from '@/store/chat/slices/message/actions/optimisticUpdate';
 import { dbMessageSelectors } from '@/store/chat/slices/message/selectors';

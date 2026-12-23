@@ -1,4 +1,4 @@
-import { AsyncTaskStatus, ContextStatusEnum, LayersEnum, TypesEnum } from '@lobechat/types';
+import { AsyncTaskStatus, ContextStatusEnum, LayersEnum, TypesEnum } from '@northcx/types';
 import { z } from 'zod';
 
 import { dateTimeSchema } from './common.type';

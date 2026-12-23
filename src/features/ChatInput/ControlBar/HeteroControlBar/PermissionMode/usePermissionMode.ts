@@ -1,10 +1,10 @@
+import { toast } from '@lobehub/ui';
 import type {
   HeteroPermissionMode,
   HeteroPermissionModeDir,
   HeteroPermissionModeFallback,
-} from '@lobechat/types';
-import { getWorktreeModeKey, readHeteroPermissionModeDir } from '@lobechat/types';
-import { toast } from '@lobehub/ui';
+} from '@northcx/types';
+import { getWorktreeModeKey, readHeteroPermissionModeDir } from '@northcx/types';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 

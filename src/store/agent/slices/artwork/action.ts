@@ -1,5 +1,5 @@
-import type { AgentArtworkPromptInput } from '@lobechat/prompts';
-import { buildAgentArtworkPrompt } from '@lobechat/prompts';
+import type { AgentArtworkPromptInput } from '@northcx/prompts';
+import { buildAgentArtworkPrompt } from '@northcx/prompts';
 
 import { generateArtworkImage } from '@/services/artworkGeneration';
 import { generationService } from '@/services/generation';

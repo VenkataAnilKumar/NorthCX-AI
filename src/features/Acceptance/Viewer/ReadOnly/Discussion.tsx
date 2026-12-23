@@ -1,5 +1,5 @@
-import type { AcceptanceCommentItem } from '@lobechat/types';
 import { Avatar, Button, Flexbox, Icon, Spin, Text } from '@lobehub/ui';
+import type { AcceptanceCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BadgeCheck, GitCommitHorizontal, Info, MessagesSquare, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

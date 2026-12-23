@@ -1,5 +1,5 @@
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { ActionIcon, DropdownMenu, Flexbox, Tooltip } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import { SlidersHorizontalIcon } from 'lucide-react';
 
 import { type QualityMenuOptions, useQualityMenu } from './useQualityMenu';

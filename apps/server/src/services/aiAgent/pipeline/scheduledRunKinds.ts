@@ -1,7 +1,7 @@
-import { HETERO_CONTINUE_PROMPT, LOADING_FLAT } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ExecAgentResult, TopicScheduledRun, TopicScheduledRunKind } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import { HETERO_CONTINUE_PROMPT, LOADING_FLAT } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ExecAgentResult, TopicScheduledRun, TopicScheduledRunKind } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';

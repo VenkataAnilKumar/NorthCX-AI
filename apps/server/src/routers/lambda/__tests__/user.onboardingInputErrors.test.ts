@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { MAX_UNDERSTANDING_FEEDBACK_LENGTH } from '@lobechat/types';
+import { MAX_UNDERSTANDING_FEEDBACK_LENGTH } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { userRouter } from '../user';
@@ -7,7 +7,7 @@ import { userRouter } from '../user';
 const mockUnderstandingService = vi.hoisted(() => ({ revise: vi.fn() }));
 const mockTaskRecommendationService = vi.hoisted(() => ({ get: vi.fn() }));
 
-vi.mock('@lobechat/database', () => {
+vi.mock('@northcx/database', () => {
   class StaleUnderstandingSessionError extends Error {}
   class StaleUnderstandingRevisionError extends Error {}
   class UnderstandingPreconditionError extends Error {}

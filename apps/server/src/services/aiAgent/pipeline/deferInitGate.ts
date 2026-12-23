@@ -1,5 +1,5 @@
-import type { AgentRunInitRequest } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import type { AgentRunInitRequest } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 

@@ -7,7 +7,7 @@ import {
   hasFilenameExtension,
   HTML_DOCUMENT_FILE_TYPE,
   MARKDOWN_DOCUMENT_FILE_TYPES,
-} from '@lobechat/const';
+} from '@northcx/const';
 
 import { getLanguageFromFilename } from './fileLanguage';
 import { isSkillMarkdownDocument } from './skillMarkdown';

@@ -1,4 +1,4 @@
-import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
+import { CUSTOM_FOLDER_FILE_TYPE } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ReplicaModule from '@/libs/replica';

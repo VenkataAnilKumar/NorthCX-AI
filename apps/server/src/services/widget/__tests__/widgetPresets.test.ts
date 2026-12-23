@@ -9,7 +9,7 @@ import {
   widgetManifestSchema,
   widgetParamEnv,
   widgetPresetSchema,
-} from '@lobechat/widget-spec';
+} from '@northcx/widget-spec';
 import { describe, expect, it } from 'vitest';
 
 describe('bundled widget presets', () => {

@@ -1,8 +1,8 @@
-import { type AgentState } from '@lobechat/agent-runtime';
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { type AgentGroupConfig, ToolNameResolver } from '@lobechat/context-engine';
-import { consumeStreamUntilDone, ModelEmptyError } from '@lobechat/model-runtime';
-import type { ChatToolPayload } from '@lobechat/types';
+import { type AgentState } from '@northcx/agent-runtime';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { type AgentGroupConfig, ToolNameResolver } from '@northcx/context-engine';
+import { consumeStreamUntilDone, ModelEmptyError } from '@northcx/model-runtime';
+import type { ChatToolPayload } from '@northcx/types';
 import type * as ModelBank from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -101,11 +101,11 @@ vi.mock('@/server/services/message', () => ({
   }),
 }));
 
-// @lobechat/model-runtime resolves to @cloud/business-model-runtime which has
+// @northcx/model-runtime resolves to @cloud/business-model-runtime which has
 // cloud-specific dependencies that are unavailable in the test environment
-vi.mock('@lobechat/model-runtime', async () => {
+vi.mock('@northcx/model-runtime', async () => {
   // Completion errors + isEmptyModelCompletion are pure (they only depend on
-  // @lobechat/types), so import the real implementations directly from source —
+  // @northcx/types), so import the real implementations directly from source —
   // bypassing this cloud-package mock — so the executor's empty-completion
   // retry path and these tests share a single class identity for instanceof.
   const { isEmptyModelCompletion, ModelEmptyError } =
@@ -5092,7 +5092,7 @@ describe('RuntimeExecutors', { timeout: 60_000 }, () => {
     it('should retry and eventually throw when LLM stream contains error events from provider', async () => {
       vi.useFakeTimers();
 
-      // Import real implementations directly from source (bypassing the @lobechat/model-runtime mock)
+      // Import real implementations directly from source (bypassing the @northcx/model-runtime mock)
       const { consumeStreamUntilDone: realConsume } =
         await import('../../../../../../packages/model-runtime/src/utils/consumeStream');
       const { createCallbacksTransformer } =

@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { allowsAgentWorkingDirectory, resolveAgentAgencyConfig } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { allowsAgentWorkingDirectory, resolveAgentAgencyConfig } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 import pMap from 'p-map';

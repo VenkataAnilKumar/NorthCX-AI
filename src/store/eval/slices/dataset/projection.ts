@@ -1,4 +1,4 @@
-import type { AgentEvalDataset, AgentEvalDatasetListItem } from '@lobechat/types';
+import type { AgentEvalDataset, AgentEvalDatasetListItem } from '@northcx/types';
 
 import { defineReplica } from '@/libs/replica';
 import type { agentEvalService } from '@/services/agentEval';

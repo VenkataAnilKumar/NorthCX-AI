@@ -1,4 +1,4 @@
-import type { DocumentCommentItem, DocumentCommentSelectionAnchor } from '@lobechat/types';
+import type { DocumentCommentItem, DocumentCommentSelectionAnchor } from '@northcx/types';
 import { useCallback, useEffect, useMemo } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';

@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { ModelCardFacts, ModelParamsProviders, UserModelRowFacts } from '@lobechat/mecha';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { ModelCardFacts, ModelParamsProviders, UserModelRowFacts } from '@northcx/mecha';
 import type { AiModelConfig, AiModelSettings, LobeDefaultAiModelListItem } from 'model-bank';
 import { getChatCardImageResolutions } from 'model-bank/aiModel';
 

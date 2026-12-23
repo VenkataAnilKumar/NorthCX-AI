@@ -1,5 +1,5 @@
-import { isHeterogeneousAgentModelId } from '@lobechat/const';
-import type { VerifyEvidenceType } from '@lobechat/types';
+import { isHeterogeneousAgentModelId } from '@northcx/const';
+import type { VerifyEvidenceType } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

@@ -3,7 +3,7 @@
  * server runtime: both create the same Goal Graph, so the wording the agent and
  * the verifier read must not drift between the two paths.
  */
-import type { GoalSchedulePolicy } from '@lobechat/types';
+import type { GoalSchedulePolicy } from '@northcx/types';
 
 export interface GoalCriterionInput {
   description?: string;

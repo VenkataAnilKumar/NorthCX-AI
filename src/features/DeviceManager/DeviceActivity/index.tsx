@@ -1,12 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_URL } from '@lobechat/const';
-import {
-  agentDisplayName,
-  type DeviceBoundAgentItem,
-  type DeviceListItem,
-  isManagedCloudDevice,
-} from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -17,6 +10,13 @@ import {
   Tag,
   Text,
 } from '@lobehub/ui';
+import { AGENT_CHAT_URL } from '@northcx/const';
+import {
+  agentDisplayName,
+  type DeviceBoundAgentItem,
+  type DeviceListItem,
+  isManagedCloudDevice,
+} from '@northcx/types';
 import { ArrowUpRightIcon, LinkIcon, LockIcon, PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

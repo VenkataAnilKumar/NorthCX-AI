@@ -1,5 +1,5 @@
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { BRANDING_PROVIDER } from '@northcx/business-const';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { shouldRecordGatewayError } from './gatewayErrorRecord';

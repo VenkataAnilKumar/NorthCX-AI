@@ -1,4 +1,4 @@
-import type { AgentState, OperationStore } from '@lobechat/agent-runtime';
+import type { AgentState, OperationStore } from '@northcx/agent-runtime';
 
 import { TopicModel } from '@/database/models/topic';
 import { type LobeChatDatabase } from '@/database/type';

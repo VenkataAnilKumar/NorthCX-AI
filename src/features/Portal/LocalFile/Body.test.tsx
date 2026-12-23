@@ -7,7 +7,7 @@ import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 
 import Body from './Body';
 
-vi.mock('@lobechat/const', async (importOriginal) => ({
+vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   isDesktop: true,
 }));

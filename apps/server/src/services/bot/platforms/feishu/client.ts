@@ -7,7 +7,7 @@ import {
   type LarkRawMessage,
   resolveLarkWebhookToken,
   toFeishuEmojiType,
-} from '@lobechat/chat-adapter-feishu';
+} from '@northcx/chat-adapter-feishu';
 import type { Chat as ChatBot, Message } from 'chat';
 import debug from 'debug';
 

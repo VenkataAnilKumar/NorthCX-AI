@@ -15,7 +15,7 @@ export interface CustomPluginMetadata {
  * localhost / private-network URL from the user's device, any other from
  * wherever the call runs); `device` always connects from the user's device, for
  * addresses only their machine reaches (Tailscale, `.local`, intranet DNS).
- * Mirrors `McpConnectVia` in `@lobechat/utils/mcpEndpoint`, the routing rule.
+ * Mirrors `McpConnectVia` in `@northcx/utils/mcpEndpoint`, the routing rule.
  */
 export type McpConnectVia = 'auto' | 'device';
 

@@ -1,9 +1,9 @@
-import type { NewTask, TaskAutomationMode, TaskAutomationSnapshot } from '@lobechat/types';
+import type { NewTask, TaskAutomationMode, TaskAutomationSnapshot } from '@northcx/types';
 import {
   clearTaskReposSelection,
   readTaskExecutionConfig,
   toTaskExecutionConfigPatch,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { isUniqueViolation } from '../../utils/uniqueViolation';
 

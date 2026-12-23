@@ -1,14 +1,14 @@
-import { extractTodosFromMessages, normalizeTodosState } from '@lobechat/agent-runtime';
-import { AgentBuilderIdentifier } from '@lobechat/builtin-tool-agent-builder';
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
-import { AgentManagementIdentifier } from '@lobechat/builtin-tool-agent-management';
+import { extractTodosFromMessages, normalizeTodosState } from '@northcx/agent-runtime';
+import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
+import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
 import {
   CloudSandboxIdentifier,
   formatSandboxStoragePromptVariables,
   formatUploadedFilesPrompt,
   isPersistentSandboxMode,
-} from '@lobechat/builtin-tool-cloud-sandbox';
+} from '@northcx/builtin-tool-cloud-sandbox';
 import {
   type ComposioServiceSummary,
   CredsIdentifier,
@@ -16,12 +16,12 @@ import {
   generateComposioServicesList,
   generateCredsList,
   resolveAvailableComposioServices,
-} from '@lobechat/builtin-tool-creds';
-import { GroupAgentBuilderIdentifier } from '@lobechat/builtin-tool-group-agent-builder';
-import { LobeAgentIdentifier } from '@lobechat/builtin-tool-lobe-agent';
-import { SkillsIdentifier } from '@lobechat/builtin-tool-skills';
-import { BRANDING_PROVIDER, DEFAULT_MODEL } from '@lobechat/business-const';
-import { COMPOSIO_APP_TYPES } from '@lobechat/const';
+} from '@northcx/builtin-tool-creds';
+import { GroupAgentBuilderIdentifier } from '@northcx/builtin-tool-group-agent-builder';
+import { LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { BRANDING_PROVIDER, DEFAULT_MODEL } from '@northcx/business-const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import {
   type AgentBuilderContext,
   type AgentManagementContext,
@@ -35,9 +35,9 @@ import {
   type RevokedDocumentReads,
   type TopicReferenceItem,
   type WorkspaceContext,
-} from '@lobechat/context-engine';
-import { credentialDiscoveryPrompt } from '@lobechat/prompts';
-import { agentDisplayName, filterEnabledCredentials } from '@lobechat/types';
+} from '@northcx/context-engine';
+import { credentialDiscoveryPrompt } from '@northcx/prompts';
+import { agentDisplayName, filterEnabledCredentials } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 

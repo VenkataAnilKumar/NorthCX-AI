@@ -1,4 +1,4 @@
-import type { GoalGraphSnapshot, GoalManagerState, GoalTickResult } from '@lobechat/types';
+import type { GoalGraphSnapshot, GoalManagerState, GoalTickResult } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';

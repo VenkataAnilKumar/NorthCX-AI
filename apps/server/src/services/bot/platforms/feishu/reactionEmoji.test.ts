@@ -1,4 +1,4 @@
-import { supportedFeishuEmojiTypes, toFeishuEmojiType } from '@lobechat/chat-adapter-feishu';
+import { supportedFeishuEmojiTypes, toFeishuEmojiType } from '@northcx/chat-adapter-feishu';
 import { describe, expect, it } from 'vitest';
 
 import { RECEIVED_REACTION_EMOJI, THINKING_REACTION_EMOJI, WORKING_REACTION_EMOJI } from '../const';

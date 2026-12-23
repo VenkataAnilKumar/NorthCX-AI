@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/builtin-tool-notebook",
+  "name": "@northcx/builtin-tool-notebook",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -9,9 +9,9 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@lobechat/prompts": "workspace:*"
+    "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {
-    "@lobechat/types": "workspace:*"
+    "@northcx/types": "workspace:*"
   }
 }

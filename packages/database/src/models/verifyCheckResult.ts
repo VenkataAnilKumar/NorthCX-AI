@@ -1,4 +1,4 @@
-import { DISPUTE_SETTLED_RUN_STATUSES } from '@lobechat/const/verify';
+import { DISPUTE_SETTLED_RUN_STATUSES } from '@northcx/const/verify';
 import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { NewVerifyCheckResult, VerifyCheckResultItem } from '../schemas/verify';

@@ -1,4 +1,4 @@
-import type { ProjectFileIndexEntry } from '@lobechat/electron-client-ipc';
+import type { ProjectFileIndexEntry } from '@northcx/electron-client-ipc';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useSingleton } from '@/hooks/useSingleton';

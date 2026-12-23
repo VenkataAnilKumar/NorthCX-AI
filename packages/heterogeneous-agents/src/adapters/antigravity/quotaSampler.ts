@@ -2,8 +2,8 @@ import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 
-import { isRecord, pickString } from '@lobechat/utils/object';
-import { safeParseJSON } from '@lobechat/utils/safeParseJSON';
+import { isRecord, pickString } from '@northcx/utils/object';
+import { safeParseJSON } from '@northcx/utils/safeParseJSON';
 
 import { isHeterogeneousAgentAuthRequired } from '../../config';
 import { resolveCliSpawnPlan } from '../../spawn/cliSpawn';

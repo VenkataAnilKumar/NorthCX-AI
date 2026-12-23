@@ -1,6 +1,6 @@
-import type { ChatAudioItem, ChatImageItem } from '@lobechat/types';
-import { readAudioDurationMs } from '@lobechat/utils';
-import { isPlainRecord } from '@lobechat/utils/object';
+import type { ChatAudioItem, ChatImageItem } from '@northcx/types';
+import { readAudioDurationMs } from '@northcx/utils';
+import { isPlainRecord } from '@northcx/utils/object';
 import { asc } from 'drizzle-orm';
 
 import { documents } from '../../schemas';

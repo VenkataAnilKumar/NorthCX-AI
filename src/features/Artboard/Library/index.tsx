@@ -1,7 +1,7 @@
 'use client';
 
-import { ARTBOARD_LIST_PATH, artboardPagePath } from '@lobechat/types';
 import { Button, cssVar, Empty, Flexbox } from '@lobehub/ui';
+import { ARTBOARD_LIST_PATH, artboardPagePath } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { FrameIcon, SearchXIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';

@@ -1,7 +1,7 @@
 'use client';
 
-import { type TopicPopupInfo } from '@lobechat/electron-client-ipc';
 import { Button, createStaticStyles, Flexbox } from '@lobehub/ui';
+import { type TopicPopupInfo } from '@northcx/electron-client-ipc';
 import { ExternalLinkIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

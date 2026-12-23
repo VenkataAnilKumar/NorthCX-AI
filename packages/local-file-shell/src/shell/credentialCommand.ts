@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 
-import type { SandboxEnvironment } from '@lobechat/device-sandbox';
+import type { SandboxEnvironment } from '@northcx/device-sandbox';
 
 import { isManagedCredentialEnv } from '../managedCredentialEnv';
 import { credentialSupervisor } from './credentialSupervisor';
@@ -70,7 +70,7 @@ export async function runCredentialCommand(
     let launch = { ...command, env };
     if (input.sandbox) {
       const { createLocalSandboxPolicy, createSandboxLaunchPlan } =
-        await import('@lobechat/device-sandbox');
+        await import('@northcx/device-sandbox');
       const plan = await createSandboxLaunchPlan({
         command,
         cwd: input.cwd,

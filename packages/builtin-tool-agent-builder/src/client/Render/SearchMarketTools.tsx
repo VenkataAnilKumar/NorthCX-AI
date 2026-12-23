@@ -1,8 +1,8 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Avatar, Button, Flexbox, Tag } from '@lobehub/ui';
+import { ICON_SIZE } from '@northcx/const/iconSize';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { CheckCircle, Download, Package, Search } from 'lucide-react';
 import { memo, useState } from 'react';
 

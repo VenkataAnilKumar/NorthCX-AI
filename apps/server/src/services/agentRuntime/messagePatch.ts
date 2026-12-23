@@ -1,6 +1,6 @@
-import type { MessagePatchData } from '@lobechat/agent-gateway-client';
-import { projectToolViewModels } from '@lobechat/tool-view-model';
-import type { UIChatMessage } from '@lobechat/types';
+import type { MessagePatchData } from '@northcx/agent-gateway-client';
+import { projectToolViewModels } from '@northcx/tool-view-model';
+import type { UIChatMessage } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 /**

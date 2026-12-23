@@ -1,4 +1,4 @@
-import type { ListProjectSkillsResult, ProjectSkillItem } from '@lobechat/electron-client-ipc';
+import type { ListProjectSkillsResult, ProjectSkillItem } from '@northcx/electron-client-ipc';
 import { useCallback, useMemo } from 'react';
 
 import { useChatStore } from '@/store/chat';

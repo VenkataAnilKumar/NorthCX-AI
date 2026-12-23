@@ -1,4 +1,4 @@
-import { verifyTextEvidenceTypes } from '@lobechat/const/verify';
+import { verifyTextEvidenceTypes } from '@northcx/const/verify';
 
 /**
  * Nonvisual evidence assembly for the review predictor.

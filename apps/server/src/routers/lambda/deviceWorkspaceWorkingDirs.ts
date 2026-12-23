@@ -1,4 +1,4 @@
-import { workingDirConfigSchema } from '@lobechat/types';
+import { workingDirConfigSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -17,7 +17,7 @@ import { fetchImageFromUrl, GenerationService } from './index';
 // stubbed to throw, so any regression back to `fetch(url)` fails loudly instead of silently
 // re-opening the SSRF hole (GHSA-53h9-fmjf-frwr / #16536).
 const { mockSsrfSafeFetch } = vi.hoisted(() => ({ mockSsrfSafeFetch: vi.fn() }));
-vi.mock('@lobechat/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
+vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
 
 global.fetch = vi.fn(function () {
   throw new Error('raw global fetch must not be used for image URLs; use ssrfSafeFetch');

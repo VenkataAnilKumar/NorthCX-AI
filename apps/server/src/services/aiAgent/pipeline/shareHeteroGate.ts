@@ -1,11 +1,11 @@
-import { isAgentShareVisitorHeteroType, isHeterogeneousAgentModelId } from '@lobechat/const';
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { DeviceClient, LobeAgentAgencyConfig, RequestTrigger } from '@lobechat/types';
+import { isAgentShareVisitorHeteroType, isHeterogeneousAgentModelId } from '@northcx/const';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { DeviceClient, LobeAgentAgencyConfig, RequestTrigger } from '@northcx/types';
 import {
   ChatErrorType,
   DENY_TOOL_PERMISSIONS_RUNTIME,
   HETERO_CALLER_TOOLS_RUNTIME,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { resolveExecutionPlan } from '@/helpers/executionTarget';

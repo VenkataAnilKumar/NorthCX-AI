@@ -2,7 +2,7 @@ import type {
   AgentEvalDatasetPackageBindings,
   AgentEvalDatasetPackageConnectionRequirement,
   EvalConnectorBinding,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export const setConnectorBinding = (
   value: AgentEvalDatasetPackageBindings,

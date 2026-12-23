@@ -1,4 +1,4 @@
-import type { NorthCXAutomationStep } from '@lobechat/types';
+import type { NorthCXAutomationStep } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

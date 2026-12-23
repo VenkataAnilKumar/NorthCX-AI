@@ -1,9 +1,9 @@
-import { readBlobWithLimit } from '@lobechat/utils/readBlobWithLimit';
+import { readBlobWithLimit } from '@northcx/utils/readBlobWithLimit';
 import { useEffect, useState } from 'react';
 
 import { toSameOriginFileProxyUrl } from '../fileProxyUrl';
 
-/** Mirrors the device-side document preview ceiling in `@lobechat/device-control`. */
+/** Mirrors the device-side document preview ceiling in `@northcx/device-control`. */
 const MAX_BINARY_PREVIEW_BYTES = 20 * 1024 * 1024;
 
 interface BlobFileState {

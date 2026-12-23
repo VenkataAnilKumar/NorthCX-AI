@@ -3,8 +3,8 @@ import type {
   TaskDetailData,
   TaskDetailSubtask,
   TaskRunVerifySummary,
-} from '@lobechat/types';
-import { TASK_RUN_SKIPPED_STATUS } from '@lobechat/types';
+} from '@northcx/types';
+import { TASK_RUN_SKIPPED_STATUS } from '@northcx/types';
 
 /**
  * Where a run that has stopped executing is waiting inside its acceptance round.

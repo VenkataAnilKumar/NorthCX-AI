@@ -1,5 +1,5 @@
-import type { TopicCommentItem } from '@lobechat/types';
 import { Flexbox, Icon, Tag, Text } from '@lobehub/ui';
+import type { TopicCommentItem } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { MessageSquareText } from 'lucide-react';
 import { memo, useCallback } from 'react';

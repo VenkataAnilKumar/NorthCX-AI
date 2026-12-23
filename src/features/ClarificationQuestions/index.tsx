@@ -1,12 +1,12 @@
 'use client';
 
+import { Alert, Flexbox } from '@lobehub/ui';
 import {
   type AskUserDraft,
   AskUserQuestionView,
   useAskUserForm,
-} from '@lobechat/shared-tool-ui/ask-user';
-import type { BuiltinInterventionProps } from '@lobechat/types';
-import { Alert, Flexbox } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/ask-user';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

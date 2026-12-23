@@ -1,14 +1,14 @@
-import { builtinTools, getUnavailableBuiltinToolIds } from '@lobechat/builtin-tools';
-import { getFeatureDisabledToolIds } from '@lobechat/builtin-tools/featureGates';
+import { builtinTools, getUnavailableBuiltinToolIds } from '@northcx/builtin-tools';
+import { getFeatureDisabledToolIds } from '@northcx/builtin-tools/featureGates';
 import {
   hasCallableMcpEndpoint,
   hasMandatoryApproval,
   humanInterventionMayResolveTo,
   isOptInMcpConnector,
-} from '@lobechat/const';
-import { isSyncedMcpToolVisibleTo } from '@lobechat/const/mcpApp';
-import type { LobeToolManifest } from '@lobechat/context-engine';
-import { getOptedInPluginIds, RequestTrigger } from '@lobechat/types';
+} from '@northcx/const';
+import { isSyncedMcpToolVisibleTo } from '@northcx/const/mcpApp';
+import type { LobeToolManifest } from '@northcx/context-engine';
+import { getOptedInPluginIds, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 

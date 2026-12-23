@@ -1,4 +1,4 @@
-import type { UIChatMessage } from '@lobechat/types';
+import type { UIChatMessage } from '@northcx/types';
 import type { AiModelReasoningEffortSettings } from 'model-bank/aiModel';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -90,25 +90,25 @@ vi.stubGlobal(
 );
 
 // Mock image processing utilities
-vi.mock('@lobechat/fetch-sse', async (importOriginal) => {
+vi.mock('@northcx/fetch-sse', async (importOriginal) => {
   const module = await importOriginal();
 
   return { ...(module as any), getMessageError: vi.fn() };
 });
-vi.mock('@lobechat/fetch-sse', async (importOriginal) => {
+vi.mock('@northcx/fetch-sse', async (importOriginal) => {
   const module = await importOriginal();
   return {
     ...(module as any),
     fetchSSE: vi.fn(),
   };
 });
-vi.mock('@lobechat/utils/url', () => ({
+vi.mock('@northcx/utils/url', () => ({
   isDesktopLocalStaticServerUrl: vi.fn(),
 }));
-vi.mock('@lobechat/utils/imageToBase64', () => ({
+vi.mock('@northcx/utils/imageToBase64', () => ({
   imageUrlToBase64: vi.fn(),
 }));
-vi.mock('@lobechat/utils/uriParser', () => ({
+vi.mock('@northcx/utils/uriParser', () => ({
   parseDataUri: vi.fn(),
 }));
 

@@ -1,7 +1,7 @@
 'use client';
 
-import type { TopicSkillCaptureState } from '@lobechat/types';
 import { Button, Flexbox } from '@lobehub/ui';
+import type { TopicSkillCaptureState } from '@northcx/types';
 import { ArrowRightIcon, SparklesIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

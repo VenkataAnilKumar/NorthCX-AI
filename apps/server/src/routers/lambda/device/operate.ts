@@ -1,4 +1,4 @@
-import { TUNNEL_TOKEN_PARAM } from '@lobechat/device-gateway-client';
+import { TUNNEL_TOKEN_PARAM } from '@northcx/device-gateway-client';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,11 +1,3 @@
-import {
-  getHeterogeneousAgentConfig,
-  HETEROGENEOUS_AGENT_CONFIGS,
-  isExternalAgentType,
-  isLocalRuntimeHeterogeneousType,
-  LOCAL_RUNTIME_HETEROGENEOUS_AGENT_CONFIGS,
-} from '@lobechat/heterogeneous-agents';
-import { getHeterogeneousAgentAvatar } from '@lobechat/heterogeneous-agents/connectAgent';
 import type { IconType } from '@lobehub/icons';
 import {
   Amp,
@@ -24,6 +16,14 @@ import {
   Qoder,
   Trae,
 } from '@lobehub/icons';
+import {
+  getHeterogeneousAgentConfig,
+  HETEROGENEOUS_AGENT_CONFIGS,
+  isExternalAgentType,
+  isLocalRuntimeHeterogeneousType,
+  LOCAL_RUNTIME_HETEROGENEOUS_AGENT_CONFIGS,
+} from '@northcx/heterogeneous-agents';
+import { getHeterogeneousAgentAvatar } from '@northcx/heterogeneous-agents/connectAgent';
 
 import { DROID_AVATAR_URL, DroidIcon } from './DroidIcon';
 import { ExternalAgentIcon } from './ExternalAgentIcon';

@@ -1,4 +1,4 @@
-import type { InboundWebhookKind } from '@lobechat/types';
+import type { InboundWebhookKind } from '@northcx/types';
 
 import { genericKind } from './generic';
 import { mcpEventsKind } from './mcpEvents';

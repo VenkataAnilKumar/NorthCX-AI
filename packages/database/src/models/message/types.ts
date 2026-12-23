@@ -7,8 +7,8 @@ import type {
   ModelUsage,
   UIChatMessage,
   WorkAccessScope,
-} from '@lobechat/types';
-import type { TimingSink } from '@lobechat/utils';
+} from '@northcx/types';
+import type { TimingSink } from '@northcx/utils';
 import type { SQL } from 'drizzle-orm';
 
 import type { MessageRowCache } from './rowCache';

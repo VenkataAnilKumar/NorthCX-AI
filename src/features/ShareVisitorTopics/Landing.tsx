@@ -1,7 +1,7 @@
 'use client';
 
-import { AGENT_SHARE_VISITOR_TOPIC_URL } from '@lobechat/const';
 import { Center, Text } from '@lobehub/ui';
+import { AGENT_SHARE_VISITOR_TOPIC_URL } from '@northcx/const';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';

@@ -1,5 +1,5 @@
-import { type ChatTopic, type ExportedTopic, type UIChatMessage } from '@lobechat/types';
-import { cleanObject } from '@lobechat/utils';
+import { type ChatTopic, type ExportedTopic, type UIChatMessage } from '@northcx/types';
+import { cleanObject } from '@northcx/utils';
 
 import { excludeLoadingPlaceholders } from '@/features/ShareModal/excludeLoadingPlaceholders';
 

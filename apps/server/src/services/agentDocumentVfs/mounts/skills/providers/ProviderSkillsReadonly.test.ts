@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { builtinSkills } from '@lobechat/builtin-skills';
+import { builtinSkills } from '@northcx/builtin-skills';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ProviderSkillsBuiltin } from './ProviderSkillsBuiltin';

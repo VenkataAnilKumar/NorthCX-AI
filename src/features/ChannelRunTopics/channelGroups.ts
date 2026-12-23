@@ -1,4 +1,4 @@
-import type { ChannelRunTopic } from '@lobechat/types';
+import type { ChannelRunTopic } from '@northcx/types';
 
 export interface ChannelRunTopicGroup {
   channel: ChannelRunTopic['channel'];

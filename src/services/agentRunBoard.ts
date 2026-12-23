@@ -1,4 +1,4 @@
-import type { AgentRunBoardScope, AgentRunBoardWindowHours } from '@lobechat/types';
+import type { AgentRunBoardScope, AgentRunBoardWindowHours } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

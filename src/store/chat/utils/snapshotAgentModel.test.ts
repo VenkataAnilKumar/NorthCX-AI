@@ -1,5 +1,5 @@
-import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_MODEL } from '@lobechat/const';
+import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { DEFAULT_MODEL } from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { stageHeteroMemberPin, useHeteroMemberPinStore } from '../heteroMemberPin';

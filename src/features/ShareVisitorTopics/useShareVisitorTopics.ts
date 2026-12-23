@@ -1,5 +1,5 @@
-import { CHANNEL_IDLE_REFRESH_MS } from '@lobechat/const';
-import type { ShareVisitorTopicGroup } from '@lobechat/types';
+import { CHANNEL_IDLE_REFRESH_MS } from '@northcx/const';
+import type { ShareVisitorTopicGroup } from '@northcx/types';
 
 import {
   fetchShareVisitorTopic,

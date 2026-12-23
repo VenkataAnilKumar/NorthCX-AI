@@ -1,6 +1,6 @@
-import type { AgentState } from '@lobechat/agent-runtime';
-import type { CallSubAgentState } from '@lobechat/builtin-tool-lobe-agent';
-import { appendSubAgentReference, isCallSubAgentCall } from '@lobechat/builtin-tool-lobe-agent';
+import type { AgentState } from '@northcx/agent-runtime';
+import type { CallSubAgentState } from '@northcx/builtin-tool-lobe-agent';
+import { appendSubAgentReference, isCallSubAgentCall } from '@northcx/builtin-tool-lobe-agent';
 import debug from 'debug';
 
 import {

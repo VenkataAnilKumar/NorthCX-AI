@@ -1,4 +1,4 @@
-import { type OAuthAppType } from '@lobechat/types';
+import { type OAuthAppType } from '@northcx/types';
 import { and, desc, eq } from 'drizzle-orm';
 
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

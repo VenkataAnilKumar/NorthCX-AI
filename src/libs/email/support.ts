@@ -1,4 +1,4 @@
-import { BRANDING_EMAIL } from '@lobechat/business-const';
+import { BRANDING_EMAIL } from '@northcx/business-const';
 
 export const EMAIL_SUPPORT_REPLY_TO = BRANDING_EMAIL.replyTo;
 

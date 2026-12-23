@@ -1,4 +1,4 @@
-import type { DeviceListItem } from '@lobechat/types';
+import type { DeviceListItem } from '@northcx/types';
 
 import { devicePoolForAgent, groupExecutionTargetDevices } from '@/features/ExecutionTargetPicker';
 

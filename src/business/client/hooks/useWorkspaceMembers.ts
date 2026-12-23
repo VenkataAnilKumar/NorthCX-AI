@@ -1,4 +1,4 @@
-import type { WorkspaceMemberItem } from '@lobechat/database/schemas';
+import type { WorkspaceMemberItem } from '@northcx/database/schemas';
 
 export interface WorkspaceMemberUserProfile {
   avatar?: string | null;

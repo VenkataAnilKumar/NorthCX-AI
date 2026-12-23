@@ -1,4 +1,4 @@
-import type * as FeishuAdapterModule from '@lobechat/chat-adapter-feishu';
+import type * as FeishuAdapterModule from '@northcx/chat-adapter-feishu';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockCreateLarkAdapter = vi.hoisted(() => vi.fn());
@@ -9,7 +9,7 @@ const mockRemoveReaction = vi.hoisted(() => vi.fn());
 const mockGetMessage = vi.hoisted(() => vi.fn());
 const mockGetUserInfo = vi.hoisted(() => vi.fn());
 
-vi.mock('@lobechat/chat-adapter-feishu', async (importOriginal) => ({
+vi.mock('@northcx/chat-adapter-feishu', async (importOriginal) => ({
   // Keep the real `decodeLarkThreadId` — the messenger decodes the threadId
   // before it ever touches the API, so stubbing it would test nothing.
   ...(await importOriginal<typeof FeishuAdapterModule>()),
@@ -193,7 +193,7 @@ describe('FeishuWebhookClient.extractFiles', () => {
   });
 
   it('caches LarkApiClient across multiple extractFiles calls (token cache hot)', async () => {
-    const { LarkApiClient } = await import('@lobechat/chat-adapter-feishu');
+    const { LarkApiClient } = await import('@northcx/chat-adapter-feishu');
     const ctorSpy = vi.mocked(LarkApiClient);
     const ctorCallCountBefore = ctorSpy.mock.calls.length;
 
@@ -250,7 +250,7 @@ describe('FeishuWebhookClient.extractFiles', () => {
 
   it('keeps post images across webhook parse + queue serialization + extractFiles', async () => {
     const actualAdapter = await vi.importActual<typeof FeishuAdapterModule>(
-      '@lobechat/chat-adapter-feishu',
+      '@northcx/chat-adapter-feishu',
     );
     const { Message } = await import('chat');
     const processMessage = vi.fn();
@@ -550,7 +550,7 @@ describe('Feishu messenger reactions', () => {
     // The suite above ends on `vi.restoreAllMocks()`, which strips the module
     // factory's constructor implementation — re-establish it here rather than
     // depending on describe ordering.
-    const { LarkApiClient } = await import('@lobechat/chat-adapter-feishu');
+    const { LarkApiClient } = await import('@northcx/chat-adapter-feishu');
     vi.mocked(LarkApiClient).mockImplementation(function () {
       return {
         addReaction: mockAddReaction,

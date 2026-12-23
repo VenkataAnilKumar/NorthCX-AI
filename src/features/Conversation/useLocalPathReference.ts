@@ -1,5 +1,5 @@
-import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
-import { isDesktop } from '@lobechat/const';
+import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
+import { isDesktop } from '@northcx/const';
 import { useCallback } from 'react';
 
 import type { DroppedLocalPath } from '@/components/DragUploadZone';

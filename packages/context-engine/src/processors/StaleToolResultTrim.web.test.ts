@@ -1,5 +1,5 @@
-import { crawlResultsPrompt, searchResultsPrompt } from '@lobechat/prompts';
-import { estimateTextTokens } from '@lobechat/token-estimator';
+import { crawlResultsPrompt, searchResultsPrompt } from '@northcx/prompts';
+import { estimateTextTokens } from '@northcx/token-estimator';
 import { describe, expect, it } from 'vitest';
 
 import type { Message, PipelineContext } from '../types';

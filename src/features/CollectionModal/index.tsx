@@ -1,7 +1,7 @@
 'use client';
 
-import type { CollectionWorkItem } from '@lobechat/types';
 import { createModal, Empty } from '@lobehub/ui';
+import type { CollectionWorkItem } from '@northcx/types';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 

@@ -1,5 +1,5 @@
-import type { SkillItem, SkillListItem, SkillVersionOrigin } from '@lobechat/types';
-import { merge } from '@lobechat/utils';
+import type { SkillItem, SkillListItem, SkillVersionOrigin } from '@northcx/types';
+import { merge } from '@northcx/utils';
 import { and, asc, desc, eq, ilike, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import isEqual from 'fast-deep-equal';
 

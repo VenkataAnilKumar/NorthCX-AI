@@ -1,9 +1,9 @@
 'use client';
 
-import { TodoPanelHeader } from '@lobechat/shared-tool-ui/components';
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Block, Checkbox, cx, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { TodoPanelHeader } from '@northcx/shared-tool-ui/components';
+import type { BuiltinRenderProps } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { CircleArrowRight } from 'lucide-react';
 import { memo, useMemo } from 'react';

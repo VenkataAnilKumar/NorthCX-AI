@@ -2,8 +2,8 @@ import {
   agentShareRunCounter,
   type AgentShareRunOutcome,
   type AgentShareRunStage,
-} from '@lobechat/observability-otel/modules/agent-share';
-import { AgentRuntimeErrorType, ChatErrorType } from '@lobechat/types';
+} from '@northcx/observability-otel/modules/agent-share';
+import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
 
 /**
  * `ChatErrorType` also carries HTTP status codes (`401`, `500`, ...), compared as strings. The

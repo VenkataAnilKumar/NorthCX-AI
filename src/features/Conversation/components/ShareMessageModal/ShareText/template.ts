@@ -1,4 +1,4 @@
-import { type UIChatMessage } from '@lobechat/types';
+import { type UIChatMessage } from '@northcx/types';
 
 import { normalizeThinkTags, processWithArtifact } from '@/features/Conversation/utils/markdown';
 import { excludeLoadingPlaceholders } from '@/features/ShareModal/excludeLoadingPlaceholders';

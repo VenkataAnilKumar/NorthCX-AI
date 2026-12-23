@@ -1,4 +1,4 @@
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@lobechat/const';
+import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
 
 import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/platforms';
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';

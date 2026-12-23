@@ -82,7 +82,7 @@ export const getToolsConfig = () => {
        * deployments whose models have no such limit. Defaults to 64.
        *
        * Deliberately kept as a raw string: `parseToolNameMaxLength`
-       * (`@lobechat/const/plugin`) owns the parse, because `ToolNameResolver`
+       * (`@northcx/const/plugin`) owns the parse, because `ToolNameResolver`
        * also reads this var straight from `process.env` on the server. Coercing
        * it here with different rules would let one env value mean two different
        * things — and would turn a typo into a thrown validation error that takes

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { AgentWorkRunContext } from '@lobechat/types';
-import { AGENT_WORK_CLI_TOOL_IDENTIFIER } from '@lobechat/types';
+import type { AgentWorkRunContext } from '@northcx/types';
+import { AGENT_WORK_CLI_TOOL_IDENTIFIER } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

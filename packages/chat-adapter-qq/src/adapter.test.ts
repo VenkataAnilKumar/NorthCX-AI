@@ -1,4 +1,4 @@
-import * as safeFetch from '@lobechat/ssrf-safe-fetch';
+import * as safeFetch from '@northcx/ssrf-safe-fetch';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createQQAdapter, QQAdapter } from './adapter';

@@ -1,4 +1,4 @@
-import { chainVerifyJudge, VERIFY_JUDGE_PROMPT_VERSION } from '@lobechat/prompts';
+import { chainVerifyJudge, VERIFY_JUDGE_PROMPT_VERSION } from '@northcx/prompts';
 import { describe, expect, it } from 'vitest';
 
 describe('buildJudgePrompt evidence injection', () => {

@@ -34,7 +34,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@lobechat/observability-otel/modules/agent-runtime', () => ({
+vi.mock('@northcx/observability-otel/modules/agent-runtime', () => ({
   tracer: {
     startActiveSpan: (name: string, fn: (span: unknown) => unknown) => fn(mocks.span(name)),
   },

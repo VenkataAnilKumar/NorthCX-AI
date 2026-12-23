@@ -9,7 +9,7 @@
  *
  * `AgentStreamEvent` itself is re-exported here so producer-side callers
  * (desktop main, CLI sandbox) only depend on this package, not on
- * `@lobechat/agent-gateway-client` (which is a browser-side WebSocket client
+ * `@northcx/agent-gateway-client` (which is a browser-side WebSocket client
  * that producers have no business pulling in).
  */
 export {
@@ -200,7 +200,7 @@ export {
 // `promisify(execFile)` at module load, which throws under a partial
 // `node:child_process` mock — and this barrel is widely imported (e.g. for
 // `resolveCliSpawnPlan`), so pulling it in would break unrelated suites at
-// import time. Import it from the dedicated `@lobechat/heterogeneous-agents/
+// import time. Import it from the dedicated `@northcx/heterogeneous-agents/
 // resolveCliCommand` subpath instead.
 export { AMP_BASE_ARGS } from '../adapters/amp/runtime';
 export {
@@ -285,4 +285,4 @@ export {
   spawnTraeAcpAgent,
 } from './spawnAgent';
 export { toStreamEvent } from './streamEvent';
-export type { AgentStreamEvent, AgentStreamEventType } from '@lobechat/agent-gateway-client';
+export type { AgentStreamEvent, AgentStreamEventType } from '@northcx/agent-gateway-client';

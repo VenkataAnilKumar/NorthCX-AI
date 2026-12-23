@@ -1,9 +1,9 @@
-import { API_KEY_FULL_ACCESS_SCOPE, isValidApiKeyScope } from '@lobechat/const';
+import { API_KEY_FULL_ACCESS_SCOPE, isValidApiKeyScope } from '@northcx/const';
 import {
   MAX_OAUTH_REDIRECT_URIS,
   normalizeRedirectUris,
   validateRedirectUri,
-} from '@lobechat/utils/oauthApp';
+} from '@northcx/utils/oauthApp';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import type { AgentInboxMessageSummary } from '@lobechat/types';
 import { confirmModal, toast } from '@lobehub/ui';
+import type { AgentInboxMessageSummary } from '@northcx/types';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 

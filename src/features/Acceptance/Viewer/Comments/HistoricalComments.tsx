@@ -1,7 +1,7 @@
 'use client';
 
-import type { AcceptanceCommentThread } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
+import type { AcceptanceCommentThread } from '@northcx/types';
 import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 

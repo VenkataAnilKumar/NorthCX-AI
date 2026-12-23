@@ -18,19 +18,19 @@ import {
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const workspace = new Map([
-  ['@lobechat/types', { dir: 'packages/types', deps: [], hasTest: true }],
-  ['@lobechat/utils', { dir: 'packages/utils', deps: ['@lobechat/types'], hasTest: true }],
+  ['@northcx/types', { dir: 'packages/types', deps: [], hasTest: true }],
+  ['@northcx/utils', { dir: 'packages/utils', deps: ['@northcx/types'], hasTest: true }],
   [
-    '@lobechat/database',
-    { dir: 'packages/database', deps: ['@lobechat/utils', '@lobechat/types'], hasTest: true },
+    '@northcx/database',
+    { dir: 'packages/database', deps: ['@northcx/utils', '@northcx/types'], hasTest: true },
   ],
-  ['@lobechat/editor', { dir: 'packages/editor', deps: [], hasTest: true }],
+  ['@northcx/editor', { dir: 'packages/editor', deps: [], hasTest: true }],
   // its vitest config resolves `@/server` into apps/server/src
-  ['@lobechat/openapi', { dir: 'packages/openapi', deps: [], hasTest: true, reachesApp: true }],
-  ['@lobehub/sdk', { dir: 'packages/sdk', deps: ['@lobechat/openapi'], hasTest: true }],
-  ['@lobechat/no-tests', { dir: 'packages/no-tests', deps: ['@lobechat/types'], hasTest: false }],
-  ['@lobechat/local-file-shell', { dir: 'packages/local-file-shell', deps: [], hasTest: true }],
-  ['@lobechat/business-const', { dir: 'packages/business/const', deps: [], hasTest: true }],
+  ['@northcx/openapi', { dir: 'packages/openapi', deps: [], hasTest: true, reachesApp: true }],
+  ['@northcx/sdk', { dir: 'packages/sdk', deps: ['@northcx/openapi'], hasTest: true }],
+  ['@northcx/no-tests', { dir: 'packages/no-tests', deps: ['@northcx/types'], hasTest: false }],
+  ['@northcx/local-file-shell', { dir: 'packages/local-file-shell', deps: [], hasTest: true }],
+  ['@northcx/business-const', { dir: 'packages/business/const', deps: [], hasTest: true }],
 ]);
 
 const pr = (...paths) => ({
@@ -98,7 +98,7 @@ test('files read from disk outside a package run in full; package data reruns th
   assert.equal(computeScope(pr('src/server/template.html')).mode, 'full');
   const openapi = computeScope(pr('packages/openapi/openapi.yml'));
   assert.equal(openapi.mode, 'affected');
-  assert.deepEqual(openapi.packageNames, ['@lobechat/openapi', '@lobehub/sdk']);
+  assert.deepEqual(openapi.packageNames, ['@northcx/openapi', '@northcx/sdk']);
   assert.deepEqual(ran(openapi), ['packages', 'e2e']);
 });
 
@@ -146,15 +146,15 @@ test('a package change selects it, its dependents and the alias consumers, and r
   assert.deepEqual(ran(types), ['app', 'server', 'packages', 'database', 'e2e']);
   // openapi aliases into other packages without declaring them (alias consumer)
   assert.deepEqual(types.packageNames, [
-    '@lobechat/openapi',
-    '@lobechat/types',
-    '@lobechat/utils',
-    '@lobehub/sdk',
+    '@northcx/openapi',
+    '@northcx/types',
+    '@northcx/utils',
+    '@northcx/sdk',
   ]);
 
   const editor = computeScope(pr('packages/editor/src/Editor.tsx'));
   assert.deepEqual(ran(editor), ['app', 'server', 'packages', 'database', 'e2e', 'renderBudget']);
-  assert.deepEqual(editor.packageNames, ['@lobechat/editor', '@lobechat/openapi', '@lobehub/sdk']);
+  assert.deepEqual(editor.packageNames, ['@northcx/editor', '@northcx/openapi', '@northcx/sdk']);
 
   const dbTest = computeScope(pr('packages/database/src/models/a.test.ts'));
   assert.deepEqual(ran(dbTest), ['database']);
@@ -162,9 +162,9 @@ test('a package change selects it, its dependents and the alias consumers, and r
 
   const nested = computeScope(pr('packages/business/const/src/index.ts'));
   assert.deepEqual(nested.packageNames, [
-    '@lobechat/business-const',
-    '@lobechat/openapi',
-    '@lobehub/sdk',
+    '@northcx/business-const',
+    '@northcx/openapi',
+    '@northcx/sdk',
   ]);
 
   assert.deepEqual(ran(computeScope(pr('packages/local-file-shell/src/a.test.ts'))), [
@@ -178,10 +178,10 @@ test('app or server source reruns the alias consumers, with their dependents', (
     pr('apps/server/src/modules/AgentRuntime/InMemoryStreamEventManager.ts'),
   );
   assert.equal(server.packages, true);
-  assert.deepEqual(server.packageNames, ['@lobechat/openapi', '@lobehub/sdk']);
+  assert.deepEqual(server.packageNames, ['@northcx/openapi', '@northcx/sdk']);
   assert.deepEqual(computeScope(pr('src/store/a.ts')).packageNames, [
-    '@lobechat/openapi',
-    '@lobehub/sdk',
+    '@northcx/openapi',
+    '@northcx/sdk',
   ]);
   // test files of the app or the server are not imported by package tests
   assert.deepEqual(computeScope(pr('apps/server/src/a.test.ts')).packageNames, []);
@@ -203,11 +203,11 @@ test('vitestConfigReachesApp spots aliases and tsconfig paths outside the packag
 });
 
 test('affectedTestPackages follows dependents transitively and drops packages without tests', () => {
-  assert.deepEqual(affectedTestPackages(workspace, new Set(['@lobechat/types'])), [
-    '@lobechat/types',
-    '@lobechat/utils',
+  assert.deepEqual(affectedTestPackages(workspace, new Set(['@northcx/types'])), [
+    '@northcx/types',
+    '@northcx/utils',
   ]);
-  assert.deepEqual(affectedTestPackages(workspace, new Set(['@lobechat/no-tests'])), []);
+  assert.deepEqual(affectedTestPackages(workspace, new Set(['@northcx/no-tests'])), []);
 });
 
 test('parseNameStatus keeps both sides of a rename', () => {
@@ -222,18 +222,13 @@ test('the real workspace: every listed package exists, the database and exclusio
   const real = readWorkspace(repoRoot);
   const names = testPackages(real);
   assert.ok(names.length > 30, `found ${names.length} test packages`);
-  assert.ok(!names.includes('@lobechat/database'));
+  assert.ok(!names.includes('@northcx/database'));
   for (const excluded of Object.keys(EXCLUDED_TEST_PACKAGES)) {
     assert.ok(real.has(excluded), `${excluded} still exists`);
     assert.ok(!names.includes(excluded));
   }
   // packages Test Packages ran before the list was derived from the workspace
-  for (const name of [
-    '@lobechat/model-runtime',
-    '@lobechat/openapi',
-    '@lobehub/sdk',
-    'model-bank',
-  ]) {
+  for (const name of ['@northcx/model-runtime', '@northcx/openapi', '@northcx/sdk', 'model-bank']) {
     assert.ok(names.includes(name), name);
   }
 });
@@ -242,11 +237,11 @@ test('the real workspace: an openapi.yml-only change reruns the SDK drift check'
   // packages/sdk/scripts/generate-sdk.test.ts fails when src/generated drifts
   // from packages/openapi/openapi.yml, so the SDK must be selected whenever the
   // spec changes. lobehub#24063 changed only the spec and passed its PR CI
-  // because @lobehub/sdk did not declare @lobechat/openapi.
+  // because @northcx/sdk did not declare @northcx/openapi.
   const scope = computeScope({
     ...pr('packages/openapi/openapi.yml'),
     workspace: readWorkspace(repoRoot),
   });
   assert.equal(scope.mode, 'affected');
-  assert.ok(scope.packageNames.includes('@lobehub/sdk'), scope.packageNames.join(', '));
+  assert.ok(scope.packageNames.includes('@northcx/sdk'), scope.packageNames.join(', '));
 });

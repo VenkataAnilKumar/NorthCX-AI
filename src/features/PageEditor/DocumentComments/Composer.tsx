@@ -1,6 +1,6 @@
-import type { DocumentCommentJson, DocumentCommentSelectionAnchor } from '@lobechat/types';
 import { ChatInput, ChatInputActionBar, SendButton, useEditor } from '@lobehub/editor/react';
 import { Avatar, Button, Flexbox, toast } from '@lobehub/ui';
+import type { DocumentCommentJson, DocumentCommentSelectionAnchor } from '@northcx/types';
 import { nanoid } from 'nanoid';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

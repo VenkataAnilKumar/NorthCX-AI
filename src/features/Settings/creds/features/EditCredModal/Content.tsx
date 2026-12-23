@@ -1,7 +1,7 @@
 'use client';
 
-import { type UserCredSummary } from '@lobechat/types';
 import { useModalContext } from '@lobehub/ui';
+import { type UserCredSummary } from '@northcx/types';
 import { type FC } from 'react';
 
 import { type CredsApi } from '../useCredsApi';

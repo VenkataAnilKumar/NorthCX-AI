@@ -1,4 +1,4 @@
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
 
 import {
   emitToolOutcomeSafely,

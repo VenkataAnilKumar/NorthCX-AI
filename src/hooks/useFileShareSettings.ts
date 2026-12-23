@@ -1,4 +1,4 @@
-import type { FileShareVisibility } from '@lobechat/types';
+import type { FileShareVisibility } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { mutate, useClientDataSWR } from '@/libs/swr';

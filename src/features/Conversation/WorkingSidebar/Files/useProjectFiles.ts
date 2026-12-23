@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { useEffect, useMemo, useRef } from 'react';
 
 import { useChatStore } from '@/store/chat';

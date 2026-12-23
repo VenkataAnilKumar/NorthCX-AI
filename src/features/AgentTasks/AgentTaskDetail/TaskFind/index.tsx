@@ -1,6 +1,6 @@
 'use client';
 
-import { HotkeyEnum, HotkeyScopeEnum } from '@lobechat/const/hotkeys';
+import { HotkeyEnum, HotkeyScopeEnum } from '@northcx/const/hotkeys';
 import { useDebounce } from 'ahooks';
 import { useCallback, useState } from 'react';
 

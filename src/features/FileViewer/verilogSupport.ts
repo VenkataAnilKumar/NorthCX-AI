@@ -15,7 +15,7 @@ export const VERILOG_FILE_MIME_TYPES = [
   // Bare tokens: uploaded files may store the extension itself as fileType
   'v',
   'sv',
-  // Mime values produced by `getMimeType` (@lobechat/utils)
+  // Mime values produced by `getMimeType` (@northcx/utils)
   'text/x-verilog',
   'text/x-systemverilog',
 ] as const;

@@ -1,5 +1,5 @@
-import type { GithubIntegrationPreference } from '@lobechat/types';
-import { isTrustedScmReviewer, RequestTrigger } from '@lobechat/types';
+import type { GithubIntegrationPreference } from '@northcx/types';
+import { isTrustedScmReviewer, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 

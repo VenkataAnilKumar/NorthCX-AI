@@ -1,5 +1,5 @@
 {
-  "name": "@lobehub/sdk",
+  "name": "@northcx/sdk",
   "version": "1.2.0",
   "private": true,
   "description": "Official TypeScript SDK for the LobeHub REST API, generated from the OpenAPI spec",
@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",
-    "@lobechat/openapi": "workspace:*",
+    "@northcx/openapi": "workspace:*",
     "tsdown": "^0.21.10",
     "typescript": "^6.0.3"
   }

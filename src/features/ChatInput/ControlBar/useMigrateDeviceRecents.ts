@@ -1,4 +1,4 @@
-import { isDesktop } from '@lobechat/const';
+import { isDesktop } from '@northcx/const';
 import { useEffect } from 'react';
 
 import { deviceSelectors, useDeviceStore } from '@/store/device';

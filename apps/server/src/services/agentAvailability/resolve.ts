@@ -2,7 +2,7 @@ import type {
   AgentAvailability,
   AgentAvailabilityStatus,
   ManagedDevicePhase,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 /** Whether an agent's quota is spent where it runs; see `AgentQuotaService.resolveAgentAvailability`. */
 export interface AvailabilityQuota {

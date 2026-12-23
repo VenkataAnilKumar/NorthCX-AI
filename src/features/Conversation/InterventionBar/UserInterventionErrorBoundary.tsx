@@ -1,8 +1,8 @@
 'use client';
 
-import { safeParseJSON } from '@lobechat/utils';
 import { Flexbox, Highlighter, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { safeParseJSON } from '@northcx/utils';
 import * as stylex from '@stylexjs/stylex';
 import { AlertTriangle } from 'lucide-react';
 import type { ErrorInfo, ReactNode } from 'react';

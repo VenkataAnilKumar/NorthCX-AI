@@ -3,7 +3,7 @@ import '@lobehub/ui/global.css';
 import '@lobehub/ui/style.css';
 import '@/styles/stylex.css';
 
-import { ARTBOARD_SNAPSHOT_ELEMENT_ID, type ArtboardPublishSnapshot } from '@lobechat/types';
+import { ARTBOARD_SNAPSHOT_ELEMENT_ID, type ArtboardPublishSnapshot } from '@northcx/types';
 import { createRoot } from 'react-dom/client';
 
 import App from './App';

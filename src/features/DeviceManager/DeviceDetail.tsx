@@ -1,8 +1,5 @@
 'use client';
 
-import { isDesktop } from '@lobechat/const';
-import type { DeviceListItem } from '@lobechat/types';
-import { isManagedCloudDevice } from '@lobechat/types';
 import {
   ActionIcon,
   Button,
@@ -19,6 +16,9 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
+import { isDesktop } from '@northcx/const';
+import type { DeviceListItem } from '@northcx/types';
+import { isManagedCloudDevice } from '@northcx/types';
 import {
   ArrowLeftIcon,
   BotIcon,

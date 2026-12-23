@@ -1,12 +1,12 @@
-import { isDesktop } from '@lobechat/const';
+import { Alert, Button, Flexbox, Input, InputNumber, Select, Switch, Text } from '@lobehub/ui';
+import type { ElicitRequestParams, ElicitResult } from '@modelcontextprotocol/client';
+import { isDesktop } from '@northcx/const';
 import {
   getMcpFormDefaults,
   getMcpFormOptions,
   validateMcpElicitationResponse,
-} from '@lobechat/mcp-elicitation/form';
-import { MCP_CONTINUATION_CONTROL } from '@lobechat/mcp-elicitation/types';
-import { Alert, Button, Flexbox, Input, InputNumber, Select, Switch, Text } from '@lobehub/ui';
-import type { ElicitRequestParams, ElicitResult } from '@modelcontextprotocol/client';
+} from '@northcx/mcp-elicitation/form';
+import { MCP_CONTINUATION_CONTROL } from '@northcx/mcp-elicitation/types';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

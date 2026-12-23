@@ -3,7 +3,7 @@ import type {
   InboundWebhookChannelRouteInput,
   InboundWebhookDeliverySelection,
   InboundWebhookKind,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 

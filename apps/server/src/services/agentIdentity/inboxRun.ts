@@ -1,4 +1,4 @@
-import { AgentEmailIdentifier } from '@lobechat/builtin-tool-agent-email';
+import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
 
 /** QStash callback that reports an inbox-woken run once it completes. */
 export const INBOX_REPORT_WEBHOOK = '/api/agent/webhooks/inbox-report';

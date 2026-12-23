@@ -1,5 +1,6 @@
 'use client';
 
+import { Flexbox, Icon, Text } from '@lobehub/ui';
 import {
   type AskUserDraft,
   type AskUserQuestionArgs,
@@ -7,9 +8,8 @@ import {
   DEFAULT_COUNTDOWN_MS,
   DRAFT_PLUGIN_STATE_KEY,
   useAskUserForm,
-} from '@lobechat/shared-tool-ui/ask-user';
-import type { BuiltinInterventionProps } from '@lobechat/types';
-import { Flexbox, Icon, Text } from '@lobehub/ui';
+} from '@northcx/shared-tool-ui/ask-user';
+import type { BuiltinInterventionProps } from '@northcx/types';
 import { CircleAlert } from 'lucide-react';
 import { type ComponentProps, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ import { useSubmissionReconcile } from '../useSubmissionReconcile';
  * CC AskUserQuestion intervention component.
  *
  * A thin host wrapper around the shared `useAskUserForm` + `AskUserQuestionView`
- * (in `@lobechat/shared-tool-ui/ask-user`). This wrapper owns the two
+ * (in `@northcx/shared-tool-ui/ask-user`). This wrapper owns the two
  * app-coupled bits the shared module intentionally does not:
  *   - draft persistence — read from / written to the tool message's
  *     `pluginState.askUserDraft` via the conversation + chat stores, so HMR,

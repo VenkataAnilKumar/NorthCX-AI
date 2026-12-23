@@ -1,7 +1,7 @@
 /**
  * Completion push recall for runs the user is waiting on.
  */
-import { RequestTrigger } from '@lobechat/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { notifyAgentRunCompleted } from '@/business/server/agent-run/notifyAgentRunCompleted';

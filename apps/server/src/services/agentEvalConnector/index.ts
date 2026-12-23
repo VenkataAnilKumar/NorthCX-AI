@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@lobechat/database';
-import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
+import type { LobeChatDatabase } from '@northcx/database';
+import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import type {
   EvalConnectorBindings,
   EvalConnectorSnapshots,
   EvalToolManifests,
   ToolManifest,
-} from '@lobechat/types';
-import { evalToolManifestSchema, parseEnvironmentConnectionId } from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { evalToolManifestSchema, parseEnvironmentConnectionId } from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 import debug from 'debug';
 import pMap from 'p-map';
 

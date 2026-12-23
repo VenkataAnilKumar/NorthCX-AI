@@ -1,6 +1,6 @@
-import type { HeterogeneousAgentSessionError } from '@lobechat/electron-client-ipc';
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
-import type { ChatTopicMetadata } from '@lobechat/types';
+import type { HeterogeneousAgentSessionError } from '@northcx/electron-client-ipc';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
+import type { ChatTopicMetadata } from '@northcx/types';
 
 import {
   getHeteroSessionBindingKeyForWorkingDirectory,

@@ -17,7 +17,7 @@ vi.mock('debug', () => ({
   default: () => vi.fn(),
 }));
 
-vi.mock('@lobechat/utils/server', () => ({
+vi.mock('@northcx/utils/server', () => ({
   getUserAuth: mocks.getUserAuth,
 }));
 

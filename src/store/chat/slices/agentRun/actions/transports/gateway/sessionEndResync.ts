@@ -1,4 +1,4 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 
 /** Why a subscription asked its handler to re-read the conversation from the DB. */
 export type SessionEndResyncReason = 'resume_gap' | 'session_complete' | 'silent_end';

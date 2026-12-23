@@ -6,7 +6,7 @@ import type {
   ExecAgentResult,
   MessageMetadata,
   RuntimeMentionedAgent,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import type {
   ClientOperationSnapshot,

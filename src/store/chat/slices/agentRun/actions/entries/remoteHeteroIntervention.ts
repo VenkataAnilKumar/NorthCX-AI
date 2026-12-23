@@ -1,4 +1,4 @@
-import type { ConversationContext } from '@lobechat/types';
+import type { ConversationContext } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 import { shareChatService } from '@/services/shareChat';

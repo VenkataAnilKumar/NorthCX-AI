@@ -7,7 +7,7 @@ import { LobeQwenAI, params } from './index';
 
 // Avoid pulling the real business model-config module (it may resolve to a
 // server-only implementation under pnpm overrides)
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 

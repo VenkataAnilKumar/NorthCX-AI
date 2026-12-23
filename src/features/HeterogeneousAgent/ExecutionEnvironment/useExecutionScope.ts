@@ -1,5 +1,5 @@
-import { isDesktop, isHeterogeneousAgentModelId } from '@lobechat/const';
-import { applicableAgentDeviceOverride } from '@lobechat/types';
+import { isDesktop, isHeterogeneousAgentModelId } from '@northcx/const';
+import { applicableAgentDeviceOverride } from '@northcx/types';
 import { useState } from 'react';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';

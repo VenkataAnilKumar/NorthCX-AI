@@ -1,9 +1,9 @@
 'use client';
 
-import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { Icon } from '@lobehub/ui';
 import { DingTalk, Discord, IMessage, Lark, QQ, Slack, Telegram, WeChat } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { ICON_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { Webhook } from 'lucide-react';
 import { type ComponentType, memo } from 'react';

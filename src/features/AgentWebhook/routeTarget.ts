@@ -3,7 +3,7 @@ import type {
   InboundWebhookDeliveryTargets,
   InboundWebhookItem,
   InboundWebhookRouteItem,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export type DeliveryTargetChannel = InboundWebhookDeliveryTargets['channels'][number];
 

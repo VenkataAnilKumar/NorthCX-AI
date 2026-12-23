@@ -1,6 +1,6 @@
-import { builtinSkillManifests } from '@lobechat/builtin-skills/manifests';
-import { builtinToolIdentifiers } from '@lobechat/builtin-tools/identifiers';
 import { MarketAPIError } from '@lobehub/market-sdk';
+import { builtinSkillManifests } from '@northcx/builtin-skills/manifests';
+import { builtinToolIdentifiers } from '@northcx/builtin-tools/identifiers';
 import debug from 'debug';
 import pMap from 'p-map';
 import { z } from 'zod';

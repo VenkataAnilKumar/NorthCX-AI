@@ -1,6 +1,6 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import { buildSentAt } from '@lobechat/prompts';
-import type { SentAtMetadata } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import { buildSentAt } from '@northcx/prompts';
+import type { SentAtMetadata } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';

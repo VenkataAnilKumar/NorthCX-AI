@@ -19,14 +19,14 @@ vi.mock('@/server/services/market', () => ({
 vi.mock('@/server/modules/AssistantStore', () => ({ AssistantStore: class {} }));
 vi.mock('@/server/modules/PluginStore', () => ({ PluginStore: class {} }));
 vi.mock('@/locales/resources', () => ({ normalizeLocale: (locale?: string) => locale || 'en' }));
-vi.mock('@lobechat/business-const', async (importOriginal) => ({
+vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   get ENABLE_BUSINESS_FEATURES() {
     return business.enabled;
   },
 }));
 // The official model catalog: one live chat model plus one beta model granted to a single user.
-vi.mock('@lobechat/business-model-bank/model-config', () => ({
+vi.mock('@northcx/business-model-bank/model-config', () => ({
   isLobeHubModelAvailable: async (
     id: string,
     type: string,

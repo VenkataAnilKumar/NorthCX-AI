@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   resolveRunWorkspaceId: vi.fn(),
 }));
 
-vi.mock('@lobechat/builtin-skills', () => ({
+vi.mock('@northcx/builtin-skills', () => ({
   builtinSkills: [
     {
       content: '# Artifacts body',

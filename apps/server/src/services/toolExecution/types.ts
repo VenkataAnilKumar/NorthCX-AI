@@ -1,6 +1,6 @@
-import { type LobeToolManifest } from '@lobechat/context-engine';
-import { type LobeChatDatabase } from '@lobechat/database';
-import type { McpElicitationContinuation } from '@lobechat/mcp-elicitation';
+import { type LobeToolManifest } from '@northcx/context-engine';
+import { type LobeChatDatabase } from '@northcx/database';
+import type { McpElicitationContinuation } from '@northcx/mcp-elicitation';
 import {
   type AgentShareVisitorContext,
   type CancelVirtualSubAgentResult,
@@ -16,7 +16,7 @@ import {
   type StepContextTodoItem,
   type UserInterventionConfig,
   type WorkRegistrationIntent,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 export interface ToolExecutionMemoryEmbeddingRuntime {
   /** Embedding model id used by the memory search runtime. */

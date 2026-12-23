@@ -2,9 +2,9 @@ import {
   type AgentState,
   hasNonPersistedMessage,
   omitToolWorkRegistration,
-} from '@lobechat/agent-runtime';
-import { parse } from '@lobechat/conversation-flow';
-import { type ChatToolPayload, type UIChatMessage } from '@lobechat/types';
+} from '@northcx/agent-runtime';
+import { parse } from '@northcx/conversation-flow';
+import { type ChatToolPayload, type UIChatMessage } from '@northcx/types';
 
 import type { MessageRowCache } from '@/database/models/message';
 import { RUNTIME_HISTORY_WINDOW } from '@/server/modules/AgentRuntime/historyWindow';
@@ -156,7 +156,7 @@ export async function queryMessagesFromDB(deps: MessagesDeps, state: AgentState)
   // MODEL, not `messageService.queryMessages`: this read feeds the LLM
   // context and must keep every tool result whole. The service read path may
   // reduce tool payloads to render-facing view models (see
-  // `@lobechat/tool-view-model`), which would silently strip the results the
+  // `@northcx/tool-view-model`), which would silently strip the results the
   // model is supposed to remember.
   const messages = await deps.messageModel.query(
     {

@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRender, BuiltinRenderProps } from '@lobechat/types';
 import { HostedSurface } from '@lobehub/a2ui/react';
+import type { BuiltinRender, BuiltinRenderProps } from '@northcx/types';
 import { memo } from 'react';
 
 import { A2uiApiName, type RenderUIParams, type RenderUIState } from '../../types';

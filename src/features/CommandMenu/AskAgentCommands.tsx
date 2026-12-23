@@ -1,6 +1,6 @@
-import { INBOX_SESSION_ID } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
 import { preventDefault } from '@lobehub/ui';
+import { INBOX_SESSION_ID } from '@northcx/const';
+import { agentDisplayName } from '@northcx/types';
 import { Command } from 'cmdk';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

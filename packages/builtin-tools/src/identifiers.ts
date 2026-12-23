@@ -1,51 +1,51 @@
-import { A2uiManifest } from '@lobechat/builtin-tool-a2ui';
-import { AcceptanceEvidenceManifest } from '@lobechat/builtin-tool-acceptance-evidence';
-import { LobeActivatorManifest } from '@lobechat/builtin-tool-activator';
-import { AgentBuilderManifest } from '@lobechat/builtin-tool-agent-builder';
-import { AgentDocumentsManifest } from '@lobechat/builtin-tool-agent-documents';
-import { AgentManagementManifest } from '@lobechat/builtin-tool-agent-management';
+import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
+import { AcceptanceEvidenceManifest } from '@northcx/builtin-tool-acceptance-evidence';
+import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { AgentBuilderManifest } from '@northcx/builtin-tool-agent-builder';
+import { AgentDocumentsManifest } from '@northcx/builtin-tool-agent-documents';
+import { AgentManagementManifest } from '@northcx/builtin-tool-agent-management';
 import {
   agentSignalFeedbackIntentManifest,
   agentSignalReflectionManifest,
   agentSignalReviewManifest,
   agentSignalSkillCuratorManifest,
   agentSignalSkillManagementManifest,
-} from '@lobechat/builtin-tool-agent-signal';
-import { ArtboardManifest } from '@lobechat/builtin-tool-artboard';
-import { AttachmentsManifest } from '@lobechat/builtin-tool-attachments';
-import { AuvManifest } from '@lobechat/builtin-tool-auv';
-import { BrowserManifest } from '@lobechat/builtin-tool-browser';
-import { CalculatorManifest } from '@lobechat/builtin-tool-calculator/manifest';
-import { CanvasManifest } from '@lobechat/builtin-tool-canvas';
-import { CloudSandboxManifest } from '@lobechat/builtin-tool-cloud-sandbox';
-import { CredsManifest } from '@lobechat/builtin-tool-creds';
-import { DashboardManifest } from '@lobechat/builtin-tool-dashboard';
+} from '@northcx/builtin-tool-agent-signal';
+import { ArtboardManifest } from '@northcx/builtin-tool-artboard';
+import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
+import { AuvManifest } from '@northcx/builtin-tool-auv';
+import { BrowserManifest } from '@northcx/builtin-tool-browser';
+import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
+import { CanvasManifest } from '@northcx/builtin-tool-canvas';
+import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
+import { CredsManifest } from '@northcx/builtin-tool-creds';
+import { DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import {
   GoalManifest,
   GoalReportManifest,
   GoalSupervisorManifest,
-} from '@lobechat/builtin-tool-goal';
-import { GroupAgentBuilderManifest } from '@lobechat/builtin-tool-group-agent-builder';
-import { GroupManagementManifest } from '@lobechat/builtin-tool-group-management';
-import { ImageGenerationManifest } from '@lobechat/builtin-tool-image-generation';
-import { KnowledgeBaseManifest } from '@lobechat/builtin-tool-knowledge-base';
-import { LobeAgentManifest } from '@lobechat/builtin-tool-lobe-agent';
-import { LocalSystemManifest } from '@lobechat/builtin-tool-local-system';
-import { McpEventsManifest } from '@lobechat/builtin-tool-mcp-events';
-import { MemoryManifest } from '@lobechat/builtin-tool-memory';
-import { NotebookManifest } from '@lobechat/builtin-tool-notebook';
-import { PageAgentManifest } from '@lobechat/builtin-tool-page-agent';
-import { ProjectManifest } from '@lobechat/builtin-tool-project';
-import { selfFeedbackIntentManifest } from '@lobechat/builtin-tool-self-iteration';
-import { SkillStoreManifest } from '@lobechat/builtin-tool-skill-store';
-import { SkillsManifest } from '@lobechat/builtin-tool-skills';
-import { UserInteractionManifest } from '@lobechat/builtin-tool-user-interaction';
-import { VerifyToolManifest } from '@lobechat/builtin-tool-verify';
-import { VideoGenerationManifest } from '@lobechat/builtin-tool-video-generation';
-import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
-import { WebhookDeliveryManifest, WebhookManifest } from '@lobechat/builtin-tool-webhook';
-import { WorkManifest } from '@lobechat/builtin-tool-work';
-import { businessBuiltinTools } from '@lobechat/business-builtin-tools';
+} from '@northcx/builtin-tool-goal';
+import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
+import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
+import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
+import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
+import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
+import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
+import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
+import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { NotebookManifest } from '@northcx/builtin-tool-notebook';
+import { PageAgentManifest } from '@northcx/builtin-tool-page-agent';
+import { ProjectManifest } from '@northcx/builtin-tool-project';
+import { selfFeedbackIntentManifest } from '@northcx/builtin-tool-self-iteration';
+import { SkillStoreManifest } from '@northcx/builtin-tool-skill-store';
+import { SkillsManifest } from '@northcx/builtin-tool-skills';
+import { UserInteractionManifest } from '@northcx/builtin-tool-user-interaction';
+import { VerifyToolManifest } from '@northcx/builtin-tool-verify';
+import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
+import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
+import { WebhookDeliveryManifest, WebhookManifest } from '@northcx/builtin-tool-webhook';
+import { WorkManifest } from '@northcx/builtin-tool-work';
+import { businessBuiltinTools } from '@northcx/business-builtin-tools';
 
 export const builtinToolIdentifiers: string[] = [
   McpEventsManifest.identifier,

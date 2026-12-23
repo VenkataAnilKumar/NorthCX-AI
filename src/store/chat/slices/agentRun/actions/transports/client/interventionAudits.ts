@@ -1,12 +1,12 @@
-import { ACTIVATE_TOOLS_AUDIT, activateToolsAudit } from '@lobechat/builtin-tool-activator';
+import { ACTIVATE_TOOLS_AUDIT, activateToolsAudit } from '@northcx/builtin-tool-activator';
 import {
   AGENT_EMAIL_OUTBOUND_AUDIT,
   agentEmailOutboundAudit,
-} from '@lobechat/builtin-tool-agent-email';
-import { CLOUD_SANDBOX_DELETE_AUDIT, deleteFilesAudit } from '@lobechat/builtin-tool-cloud-sandbox';
-import { createDryRunAudit, DASHBOARD_DRY_RUN_AUDIT } from '@lobechat/builtin-tool-dashboard';
-import { createPathScopeAudit } from '@lobechat/builtin-tool-local-system';
-import { isDesktop } from '@lobechat/const';
+} from '@northcx/builtin-tool-agent-email';
+import { CLOUD_SANDBOX_DELETE_AUDIT, deleteFilesAudit } from '@northcx/builtin-tool-cloud-sandbox';
+import { createDryRunAudit, DASHBOARD_DRY_RUN_AUDIT } from '@northcx/builtin-tool-dashboard';
+import { createPathScopeAudit } from '@northcx/builtin-tool-local-system';
+import { isDesktop } from '@northcx/const';
 
 import { dashboardService } from '@/services/dashboard';
 import { localFileService } from '@/services/electron/localFileService';

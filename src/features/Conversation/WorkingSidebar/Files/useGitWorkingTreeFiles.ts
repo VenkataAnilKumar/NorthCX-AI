@@ -1,5 +1,5 @@
-import { isDesktop } from '@lobechat/const';
-import type { GitWorkingTreeFiles } from '@lobechat/electron-client-ipc';
+import { isDesktop } from '@northcx/const';
+import type { GitWorkingTreeFiles } from '@northcx/electron-client-ipc';
 import type { GitStatusEntry } from '@pierre/trees';
 import { useMemo } from 'react';
 

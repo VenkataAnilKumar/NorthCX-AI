@@ -1,7 +1,7 @@
-import type { Agent, GeneralAgentConfig } from '@lobechat/agent-runtime';
-import { selectOperationToolSet } from '@lobechat/agent-runtime';
-import { AgentDocumentsIdentifier } from '@lobechat/builtin-tool-agent-documents';
-import type { LobeAgentConfig } from '@lobechat/types';
+import type { Agent, GeneralAgentConfig } from '@northcx/agent-runtime';
+import { selectOperationToolSet } from '@northcx/agent-runtime';
+import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
+import type { LobeAgentConfig } from '@northcx/types';
 import urlJoin from 'url-join';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';

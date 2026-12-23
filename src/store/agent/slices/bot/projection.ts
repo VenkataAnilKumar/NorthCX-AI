@@ -1,4 +1,4 @@
-import { BOT_CREDENTIAL_MASK, isMaskedBotCredential } from '@lobechat/const';
+import { BOT_CREDENTIAL_MASK, isMaskedBotCredential } from '@northcx/const';
 
 import { defineReplica } from '@/libs/replica';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';

@@ -1,7 +1,7 @@
 import type {
   AGENT_SIGNAL_CLIENT_SOURCE_TYPES,
   AgentSignalSourceEventInput,
-} from '@lobechat/agent-signal/source';
+} from '@northcx/agent-signal/source';
 
 import type { LobeChatDatabase } from '@/database/type';
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal';

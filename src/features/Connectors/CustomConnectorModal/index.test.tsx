@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { LobeToolCustomPlugin } from '@lobechat/types';
+import type { LobeToolCustomPlugin } from '@northcx/types';
 import { render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

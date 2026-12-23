@@ -2,7 +2,7 @@ import type {
   TaskTemplate,
   TaskTemplateConnector,
   TaskTemplateConnectorSource,
-} from '@lobechat/const';
+} from '@northcx/const';
 
 import type { AppLocalStorage } from '@/libs/replica';
 import { cacheScope, defineReplica, replicaKeys } from '@/libs/replica';

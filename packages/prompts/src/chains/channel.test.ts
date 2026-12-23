@@ -1,4 +1,4 @@
-import type { ChannelContextMessage, ChannelInputManifest } from '@lobechat/types';
+import type { ChannelContextMessage, ChannelInputManifest } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

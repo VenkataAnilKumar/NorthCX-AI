@@ -1,6 +1,6 @@
-import type { AgentInterventionInteractionKind } from '@lobechat/agent-gateway-client';
-import type { HeteroPermissionMode } from '@lobechat/types';
-import { isHeteroPermissionMode } from '@lobechat/types';
+import type { AgentInterventionInteractionKind } from '@northcx/agent-gateway-client';
+import type { HeteroPermissionMode } from '@northcx/types';
+import { isHeteroPermissionMode } from '@northcx/types';
 
 import type { AskUserBridge, InterventionAnswer } from '../../../askUser/AskUserBridge';
 import {

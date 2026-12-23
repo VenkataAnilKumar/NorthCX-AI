@@ -1,4 +1,4 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@northcx/business-const';
 
 export const systemPrompt = `You have access to a Message tool that provides unified messaging and bot management capabilities across multiple platforms.
 

@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/agent-manager-runtime",
+  "name": "@northcx/agent-manager-runtime",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -12,8 +12,8 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/prompts": "workspace:*",
-    "@lobechat/types": "workspace:*"
+    "@northcx/const": "workspace:*",
+    "@northcx/prompts": "workspace:*",
+    "@northcx/types": "workspace:*"
   }
 }

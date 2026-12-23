@@ -1,5 +1,5 @@
-import type { ToolExecuteData } from '@lobechat/agent-gateway-client';
-import type { WorkRegistrationIntent } from '@lobechat/types';
+import type { ToolExecuteData } from '@northcx/agent-gateway-client';
+import type { WorkRegistrationIntent } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { stashWorkIntent, takeWorkIntent } from '@/utils/clientWorkIntentStash';

@@ -1,7 +1,7 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { DashboardIdentifier, LegacyDashboardIdentifier } from '@lobechat/builtin-tool-dashboard';
-import { WebhookIdentifier } from '@lobechat/builtin-tool-webhook';
-import type { IFeatureFlagsState } from '@lobechat/types';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { DashboardIdentifier, LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { WebhookIdentifier } from '@northcx/builtin-tool-webhook';
+import type { IFeatureFlagsState } from '@northcx/types';
 
 /** Builtin tools that exist only while a runtime feature flag is on for the user. */
 export const FEATURE_GATED_TOOLS: Record<string, keyof IFeatureFlagsState> = {

@@ -1,11 +1,11 @@
-import type { ComposioAppType, LobehubSkillProviderType } from '@lobechat/const';
-import { resolveConnectorCatalogItem } from '@lobechat/const';
+import type { ComposioAppType, LobehubSkillProviderType } from '@northcx/const';
+import { resolveConnectorCatalogItem } from '@northcx/const';
 import {
   type BuiltinToolResult,
   parsePluginEntry,
   setBuiltinPluginMode,
   upsertConnectorEnabled,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { getAgentStoreState } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors/selectors';

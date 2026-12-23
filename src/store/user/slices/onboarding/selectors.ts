@@ -1,5 +1,5 @@
-import { CURRENT_ONBOARDING_VERSION } from '@lobechat/const';
-import { MAX_ONBOARDING_STEPS } from '@lobechat/types';
+import { CURRENT_ONBOARDING_VERSION } from '@northcx/const';
+import { MAX_ONBOARDING_STEPS } from '@northcx/types';
 
 import { type UserStore } from '../../store';
 

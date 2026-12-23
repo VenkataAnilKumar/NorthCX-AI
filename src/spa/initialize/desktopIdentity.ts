@@ -1,4 +1,4 @@
-import type { DesktopBootstrapIdentity } from '@lobechat/electron-client-ipc';
+import type { DesktopBootstrapIdentity } from '@northcx/electron-client-ipc';
 
 import { useUserStore } from '@/store/user';
 import { readUserDisplaySnapshot, userFromDisplaySnapshot } from '@/store/user/displaySnapshot';

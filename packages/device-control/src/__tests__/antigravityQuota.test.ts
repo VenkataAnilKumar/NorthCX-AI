@@ -1,10 +1,10 @@
-import type * as QuotaSampler from '@lobechat/heterogeneous-agents/quota-sampler';
+import type * as QuotaSampler from '@northcx/heterogeneous-agents/quota-sampler';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getAntigravityQuota } from '../antigravityQuota';
 
 const fetchQuota = vi.hoisted(() => vi.fn());
-vi.mock('@lobechat/heterogeneous-agents/quota-sampler', async (importOriginal) => ({
+vi.mock('@northcx/heterogeneous-agents/quota-sampler', async (importOriginal) => ({
   ...(await importOriginal<typeof QuotaSampler>()),
   fetchAntigravityQuota: fetchQuota,
 }));

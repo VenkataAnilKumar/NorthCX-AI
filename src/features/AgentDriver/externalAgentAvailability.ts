@@ -1,4 +1,4 @@
-import { CUSTOM_EXTERNAL_AGENT_TYPE, type ExternalAgentType } from '@lobechat/heterogeneous-agents';
+import { CUSTOM_EXTERNAL_AGENT_TYPE, type ExternalAgentType } from '@northcx/heterogeneous-agents';
 
 import { deviceService } from '@/services/device';
 

@@ -1,5 +1,5 @@
-import type { LobeChatDatabase } from '@lobechat/database';
-import type { TopicAnalysisResult } from '@lobechat/types';
+import type { LobeChatDatabase } from '@northcx/database';
+import type { TopicAnalysisResult } from '@northcx/types';
 
 export interface AnalyzeTopicParams {
   db: LobeChatDatabase;

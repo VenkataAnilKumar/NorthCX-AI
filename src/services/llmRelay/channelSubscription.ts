@@ -1,5 +1,5 @@
-import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
-import { AgentStreamClient } from '@lobechat/agent-gateway-client';
+import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
+import { AgentStreamClient } from '@northcx/agent-gateway-client';
 
 import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';
 import { aiAgentService } from '@/services/aiAgent';

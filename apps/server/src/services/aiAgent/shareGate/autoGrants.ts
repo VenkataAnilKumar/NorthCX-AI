@@ -1,9 +1,9 @@
 import {
   getShareAgentEnabledToolIds,
   type ShareAgentToolSource,
-} from '@lobechat/builtin-tools/agentShare';
-import { resolveShareToolGrants } from '@lobechat/const';
-import { type AgentPluginEntry, getActivePluginIds, getOptedInPluginIds } from '@lobechat/types';
+} from '@northcx/builtin-tools/agentShare';
+import { resolveShareToolGrants } from '@northcx/const';
+import { type AgentPluginEntry, getActivePluginIds, getOptedInPluginIds } from '@northcx/types';
 
 import type { AgentShareConfig } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/type';

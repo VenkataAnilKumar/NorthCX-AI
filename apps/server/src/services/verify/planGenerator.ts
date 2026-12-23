@@ -1,15 +1,15 @@
 import { randomUUID } from 'node:crypto';
 
-import { TRACING_SCENARIOS, VERIFY_INSTRUCTION_FILE_TYPE } from '@lobechat/const';
-import { HOLISTIC_CHECK_TITLE, isProgrammaticTestCheck } from '@lobechat/const/verify';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
+import { TRACING_SCENARIOS, VERIFY_INSTRUCTION_FILE_TYPE } from '@northcx/const';
+import { HOLISTIC_CHECK_TITLE, isProgrammaticTestCheck } from '@northcx/const/verify';
+import type { TracingOptions } from '@northcx/llm-generation-tracing';
 import {
   chainVerifyPlan,
   GENERATED_CRITERIA_JSON_SCHEMA,
   VERIFY_PLAN_PROMPT_VERSION,
-} from '@lobechat/prompts';
-import type { RequiredEvidenceSpec, VerifyCheckItem } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+} from '@northcx/prompts';
+import type { RequiredEvidenceSpec, VerifyCheckItem } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { DocumentModel } from '@/database/models/document';

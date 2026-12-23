@@ -5,7 +5,7 @@ import type {
   ConnectorLinkStatus,
   ConnectorOAuthAccounts,
   ConnectorOAuthCredentials,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import pMap from 'p-map';
 

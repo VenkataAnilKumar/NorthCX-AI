@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { CollectionWorkVersionMetadata } from '@lobechat/types';
+import type { CollectionWorkVersionMetadata } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { collectionCoverUrl } from '../collection';

@@ -1,4 +1,4 @@
-import type { FileDocument } from '@lobechat/file-loaders';
+import type { FileDocument } from '@northcx/file-loaders';
 
 import { LOAD_FAILED_ERROR_NAME } from './protocol';
 

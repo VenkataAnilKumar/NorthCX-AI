@@ -1,4 +1,4 @@
-import { CanvasApiName, CanvasIdentifier } from '@lobechat/builtin-tool-canvas';
+import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

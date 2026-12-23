@@ -1,4 +1,4 @@
-import type { AgentRuntimeHost } from '@lobechat/agent-runtime';
+import type { AgentRuntimeHost } from '@northcx/agent-runtime';
 
 import { ServerBlobStore } from './adapters/ServerBlobStore';
 import { ServerCompressionTransport } from './adapters/ServerCompressionTransport';

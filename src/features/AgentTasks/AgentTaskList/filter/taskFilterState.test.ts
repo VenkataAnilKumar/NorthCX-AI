@@ -2,7 +2,7 @@ import {
   TASK_LIST_FILTER_MAX_VALUES,
   type TaskListFilterSet,
   type TaskStatus,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {

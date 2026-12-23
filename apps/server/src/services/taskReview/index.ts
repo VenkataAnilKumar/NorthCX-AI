@@ -1,6 +1,6 @@
-import type { EvaluateResult, RubricResult } from '@lobechat/eval-rubric';
-import { evaluate } from '@lobechat/eval-rubric';
-import type { EvalBenchmarkRubric, UserSystemAgentConfig } from '@lobechat/types';
+import type { EvaluateResult, RubricResult } from '@northcx/eval-rubric';
+import { evaluate } from '@northcx/eval-rubric';
+import type { EvalBenchmarkRubric, UserSystemAgentConfig } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
@@ -71,7 +71,7 @@ export class TaskReviewService {
       workspaceId: this.workspaceId,
     });
 
-    // 3. Run evaluate() from @lobechat/eval-rubric
+    // 3. Run evaluate() from @northcx/eval-rubric
     const result: EvaluateResult = await evaluate(
       {
         actual: content,

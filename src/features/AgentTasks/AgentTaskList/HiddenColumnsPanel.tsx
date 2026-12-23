@@ -1,5 +1,5 @@
-import type { TaskStatus } from '@lobechat/types';
 import { createStaticStyles, cx, Icon, Text, Tooltip } from '@lobehub/ui';
+import type { TaskStatus } from '@northcx/types';
 import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

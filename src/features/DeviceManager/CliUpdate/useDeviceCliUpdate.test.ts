@@ -1,4 +1,4 @@
-import type { DeviceCliUpdateStateResult } from '@lobechat/types';
+import type { DeviceCliUpdateStateResult } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement } from 'react';

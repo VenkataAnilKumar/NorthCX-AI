@@ -1,4 +1,4 @@
-import { type ActivityListItem } from '@lobechat/types';
+import { type ActivityListItem } from '@northcx/types';
 import { type SWRResponse } from 'swr';
 
 import { userMemoryKeys } from '@/libs/swr/keys';

@@ -1,8 +1,8 @@
-import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@lobechat/business-const';
-import type { ChatStreamPayload } from '@lobechat/model-runtime';
-import { mergeModelRuntimeHooks } from '@lobechat/model-runtime';
-import type { LobeAgentChatConfig, LobeAgentConfig, UserSystemAgentConfig } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
+import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
+import type { ChatStreamPayload } from '@northcx/model-runtime';
+import { mergeModelRuntimeHooks } from '@northcx/model-runtime';
+import type { LobeAgentChatConfig, LobeAgentConfig, UserSystemAgentConfig } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';

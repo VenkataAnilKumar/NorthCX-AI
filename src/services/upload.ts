@@ -1,6 +1,6 @@
-import { MAX_UPLOAD_FILE_SIZE, UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE } from '@lobechat/const';
-import { parseDataUri } from '@lobechat/model-runtime/utils/uriParser';
-import { uuid } from '@lobechat/utils';
+import { MAX_UPLOAD_FILE_SIZE, UPLOAD_FILE_SIZE_LIMIT_ERROR_MESSAGE } from '@northcx/const';
+import { parseDataUri } from '@northcx/model-runtime/utils/uriParser';
+import { uuid } from '@northcx/utils';
 import dayjs from 'dayjs';
 
 import { fileEnv } from '@/envs/file';

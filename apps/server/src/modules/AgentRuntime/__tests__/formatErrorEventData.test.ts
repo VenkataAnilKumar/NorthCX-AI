@@ -1,5 +1,5 @@
-import { ModelEmptyError, ModelRefusalError } from '@lobechat/model-runtime';
-import { AgentRuntimeErrorType } from '@lobechat/types';
+import { ModelEmptyError, ModelRefusalError } from '@northcx/model-runtime';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { formatErrorEventData } from '../formatErrorEventData';

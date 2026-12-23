@@ -2,8 +2,8 @@ import type {
   ComposioAppType,
   ConnectorCatalogAvailability,
   LobehubSkillProviderType,
-} from '@lobechat/const';
-import { resolveConnectorCatalogItem } from '@lobechat/const';
+} from '@northcx/const';
+import { resolveConnectorCatalogItem } from '@northcx/const';
 
 import type { ComposioServer } from '@/store/tool/slices/composioStore';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';

@@ -1,5 +1,5 @@
 {
-  "name": "@lobechat/trpc",
+  "name": "@northcx/trpc",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -10,13 +10,13 @@
     "test:coverage": "vitest --coverage --silent='passed-only'"
   },
   "dependencies": {
-    "@lobechat/const": "workspace:*",
-    "@lobechat/database": "workspace:*",
-    "@lobechat/desktop-bridge": "workspace:*",
-    "@lobechat/env": "workspace:*",
-    "@lobechat/observability-otel": "workspace:*",
-    "@lobechat/types": "workspace:*",
-    "@lobechat/utils": "workspace:*",
+    "@northcx/const": "workspace:*",
+    "@northcx/database": "workspace:*",
+    "@northcx/desktop-bridge": "workspace:*",
+    "@northcx/env": "workspace:*",
+    "@northcx/observability-otel": "workspace:*",
+    "@northcx/types": "workspace:*",
+    "@northcx/utils": "workspace:*",
     "@trpc/client": "^11.18.0",
     "@trpc/react-query": "^11.18.0",
     "@trpc/server": "^11.18.0",

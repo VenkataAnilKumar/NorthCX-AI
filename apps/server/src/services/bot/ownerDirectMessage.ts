@@ -1,4 +1,4 @@
-import { LarkApiClient } from '@lobechat/chat-adapter-feishu';
+import { LarkApiClient } from '@northcx/chat-adapter-feishu';
 
 import { createMessageServiceForCredentials } from './messageTarget';
 import { resolveWeComOutbound } from './platforms/wecom/outbound';

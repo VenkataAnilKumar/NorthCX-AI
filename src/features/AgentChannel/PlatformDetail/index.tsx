@@ -1,6 +1,5 @@
 'use client';
 
-import { agentDisplayName } from '@lobechat/types';
 import {
   ActionIcon,
   Alert,
@@ -13,6 +12,7 @@ import {
   toast,
 } from '@lobehub/ui';
 import { useForm, useWatch } from '@lobehub/ui/form';
+import { agentDisplayName } from '@northcx/types';
 import { ExternalLink, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

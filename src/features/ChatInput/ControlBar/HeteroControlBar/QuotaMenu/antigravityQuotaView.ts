@@ -1,8 +1,8 @@
-import type { HeteroQuotaWindow } from '@lobechat/electron-client-ipc';
+import type { HeteroQuotaWindow } from '@northcx/electron-client-ipc';
 import type {
   AntigravityQuotaBucket,
   AntigravityQuotaGroup,
-} from '@lobechat/heterogeneous-agents/quota';
+} from '@northcx/heterogeneous-agents/quota';
 
 const WINDOW_MINUTES: Record<string, number> = { '5h': 300, 'weekly': 10_080 };
 

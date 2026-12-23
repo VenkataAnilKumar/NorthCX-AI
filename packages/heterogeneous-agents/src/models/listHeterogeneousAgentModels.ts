@@ -7,8 +7,8 @@ import type {
   HeterogeneousAgentModelCatalog,
   HeterogeneousAgentModelCatalogErrorCode,
   ListHeterogeneousAgentModelsParams,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import { getAntigravitySpawnEnv } from '../adapters/antigravity/launch';
 import { parseAntigravityModelCatalog } from '../adapters/antigravity/models';

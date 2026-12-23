@@ -1,4 +1,4 @@
-import type { AgentEvalDatasetPackage, AgentEvalDatasetPackageBindings } from '@lobechat/types';
+import type { AgentEvalDatasetPackage, AgentEvalDatasetPackageBindings } from '@northcx/types';
 import { and, eq, isNotNull } from 'drizzle-orm';
 
 import {

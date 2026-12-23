@@ -1,4 +1,4 @@
-import { type ConversationContext, type TraceEventPayloads } from '@lobechat/types';
+import { type ConversationContext, type TraceEventPayloads } from '@northcx/types';
 import debug from 'debug';
 import isEqual from 'fast-deep-equal';
 

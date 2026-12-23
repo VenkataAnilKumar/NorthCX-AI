@@ -1,5 +1,5 @@
-import { ArtboardIdentifier } from '@lobechat/builtin-tool-artboard';
-import { ArtboardExecutionRuntime } from '@lobechat/builtin-tool-artboard/executionRuntime';
+import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
+import { ArtboardExecutionRuntime } from '@northcx/builtin-tool-artboard/executionRuntime';
 
 import { createArtboardToolService } from '@/server/services/artboard/toolService';
 

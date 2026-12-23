@@ -1,7 +1,7 @@
 'use client';
 
-import type { BuiltinRenderProps } from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
+import type { BuiltinRenderProps } from '@northcx/types';
 import { FolderIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

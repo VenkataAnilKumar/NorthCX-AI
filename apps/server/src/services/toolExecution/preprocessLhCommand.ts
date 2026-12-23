@@ -1,4 +1,4 @@
-import { OFFICIAL_URL } from '@lobechat/const';
+import { OFFICIAL_URL } from '@northcx/const';
 import debug from 'debug';
 
 import { appEnv } from '@/envs/app';

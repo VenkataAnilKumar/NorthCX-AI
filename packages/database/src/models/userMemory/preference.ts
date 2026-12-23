@@ -1,4 +1,4 @@
-import type { UserMemoryPreference, UserMemoryPreferenceInsert } from '@lobechat/types';
+import type { UserMemoryPreference, UserMemoryPreferenceInsert } from '@northcx/types';
 import { and, desc, eq } from 'drizzle-orm';
 
 import { userMemories, userMemoriesPreferences } from '../../schemas';

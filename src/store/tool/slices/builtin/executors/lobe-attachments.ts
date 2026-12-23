@@ -1,5 +1,5 @@
-import { AttachmentsExecutionRuntime } from '@lobechat/builtin-tool-attachments/executionRuntime';
-import { AttachmentsExecutor } from '@lobechat/builtin-tool-attachments/executor';
+import { AttachmentsExecutionRuntime } from '@northcx/builtin-tool-attachments/executionRuntime';
+import { AttachmentsExecutor } from '@northcx/builtin-tool-attachments/executor';
 
 import { ragService } from '@/services/rag';
 

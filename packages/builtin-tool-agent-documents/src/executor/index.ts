@@ -3,7 +3,7 @@ import {
   type BuiltinToolContext,
   type BuiltinToolResult,
   type ToolAfterCallContext,
-} from '@lobechat/types';
+} from '@northcx/types';
 
 import { AgentDocumentsExecutionRuntime } from '../ExecutionRuntime';
 import {

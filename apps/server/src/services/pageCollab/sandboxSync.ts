@@ -1,4 +1,4 @@
-import type { ISandboxService, SandboxCallToolResult } from '@lobechat/builtin-tool-cloud-sandbox';
+import type { ISandboxService, SandboxCallToolResult } from '@northcx/builtin-tool-cloud-sandbox';
 import {
   diffLiteXMLBlocks,
   EditorRuntime,
@@ -6,7 +6,7 @@ import {
   type LiteXMLBlockDiffSummary,
   type ModifyOperation,
   parseLiteXMLBlocks,
-} from '@lobechat/editor-runtime';
+} from '@northcx/editor-runtime';
 
 import { withHeadlessEditorLock } from '@/server/services/agentDocuments/headlessEditor';
 

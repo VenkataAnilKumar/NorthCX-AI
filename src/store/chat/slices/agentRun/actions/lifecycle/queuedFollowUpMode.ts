@@ -1,4 +1,4 @@
-import type { FollowUpBehavior } from '@lobechat/types';
+import type { FollowUpBehavior } from '@northcx/types';
 
 import { isClientHeldQueuedMessage, type QueuedMessage } from '@/store/chat/slices/operation/types';
 

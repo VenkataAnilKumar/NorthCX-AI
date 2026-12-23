@@ -1,6 +1,5 @@
 'use client';
 
-import { AgentRuntimeErrorType } from '@lobechat/types';
 import {
   ActionIcon,
   Block,
@@ -19,6 +18,7 @@ import {
   TextArea,
   toast,
 } from '@lobehub/ui';
+import { AgentRuntimeErrorType } from '@northcx/types';
 import {
   ChevronRight,
   ChevronUp,

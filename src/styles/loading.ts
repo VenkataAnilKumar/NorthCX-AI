@@ -1,5 +1,5 @@
-import { shinyTextStyles as sharedShinyTextStyles } from '@lobechat/shared-tool-ui/styles';
 import { createStaticStyles, css } from '@lobehub/ui';
+import { shinyTextStyles as sharedShinyTextStyles } from '@northcx/shared-tool-ui/styles';
 
 export const dotLoading = css`
   &::after {

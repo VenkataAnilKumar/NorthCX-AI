@@ -1,5 +1,5 @@
-import { TwitterInspector } from '@lobechat/shared-tool-ui/inspectors';
-import type { BuiltinInspector } from '@lobechat/types';
+import { TwitterInspector } from '@northcx/shared-tool-ui/inspectors';
+import type { BuiltinInspector } from '@northcx/types';
 
 // LobeHub X (Twitter) skill: tool calls arrive with `identifier='twitter'`
 // and bare verb_noun apiNames (`get_tweet`, `get_user`, `post_tweet`,

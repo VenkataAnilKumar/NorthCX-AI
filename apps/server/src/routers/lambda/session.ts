@@ -1,4 +1,4 @@
-import { CreateAgentSchema } from '@lobechat/types';
+import { CreateAgentSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

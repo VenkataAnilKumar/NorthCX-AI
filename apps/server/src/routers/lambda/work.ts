@@ -5,7 +5,7 @@ import {
   type RegisterTaskWorkParams,
   WORK_SKILL_PROVIDERS,
   type WorkVersionCumulativeUsage,
-} from '@lobechat/types';
+} from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 

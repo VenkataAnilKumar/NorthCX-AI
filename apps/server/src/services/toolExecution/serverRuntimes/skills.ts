@@ -1,11 +1,11 @@
-import type { SandboxMode } from '@lobechat/builtin-tool-cloud-sandbox';
-import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
+import type { SandboxMode } from '@northcx/builtin-tool-cloud-sandbox';
+import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   type CommandResult,
   type ExecScriptActivatedSkill,
   SkillsApiName,
   SkillsIdentifier,
-} from '@lobechat/builtin-tool-skills';
+} from '@northcx/builtin-tool-skills';
 import {
   type ExportFileResult,
   getDirname,
@@ -13,10 +13,10 @@ import {
   type SkillAuthoringService,
   type SkillRuntimeService,
   SkillsExecutionRuntime,
-} from '@lobechat/builtin-tool-skills/executionRuntime';
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { type SkillItem, type SkillListItem, type SkillResourceContent } from '@lobechat/types';
-import { toRecord } from '@lobechat/utils/object';
+} from '@northcx/builtin-tool-skills/executionRuntime';
+import { BRANDING_NAME } from '@northcx/business-const';
+import { type SkillItem, type SkillListItem, type SkillResourceContent } from '@northcx/types';
+import { toRecord } from '@northcx/utils/object';
 import debug from 'debug';
 
 import { AgentSkillModel } from '@/database/models/agentSkill';

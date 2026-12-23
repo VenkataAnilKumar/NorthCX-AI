@@ -1,12 +1,12 @@
-import { isLocalHeterogeneousType } from '@lobechat/heterogeneous-agents';
-import { normalizeHeterogeneousMessageError } from '@lobechat/heterogeneous-agents/errors';
-import { normalizeChatMessageError } from '@lobechat/model-runtime/errors';
+import { isLocalHeterogeneousType } from '@northcx/heterogeneous-agents';
+import { normalizeHeterogeneousMessageError } from '@northcx/heterogeneous-agents/errors';
+import { normalizeChatMessageError } from '@northcx/model-runtime/errors';
 import type {
   ChatErrorBudgetContext,
   ChatErrorDispatchContext,
   ChatMessageError,
-} from '@lobechat/types';
-import { isRecord } from '@lobechat/utils/object';
+} from '@northcx/types';
+import { isRecord } from '@northcx/utils/object';
 
 import { formatPgError, pgErrorType, unwrapPgError } from './pgError';
 

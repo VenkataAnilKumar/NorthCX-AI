@@ -1,4 +1,4 @@
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it } from 'vitest';
 

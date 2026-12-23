@@ -1,4 +1,4 @@
-import { createSSEHeaders, createSSEWriter } from '@lobechat/utils/server';
+import { createSSEHeaders, createSSEWriter } from '@northcx/utils/server';
 import debug from 'debug';
 
 import { checkAuth } from '@/server/routeHandlers/middleware/auth';

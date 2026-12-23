@@ -1,6 +1,6 @@
-import type { ArtboardCommentView } from '@lobechat/types';
 import { Avatar, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import type { ArtboardCommentView } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { BotIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

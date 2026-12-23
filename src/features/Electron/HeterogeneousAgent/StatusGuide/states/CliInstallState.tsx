@@ -1,5 +1,5 @@
-import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
 import { Flexbox, Snippet, Text } from '@lobehub/ui';
+import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
 import { useTranslation } from 'react-i18next';
 
 import GuideActions from '../GuideActions';
