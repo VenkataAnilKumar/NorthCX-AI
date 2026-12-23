@@ -84,6 +84,7 @@ export default {
   'navigation.conversations': 'Conversations',
   'navigation.customerAgents': 'Agents',
   'navigation.customerKnowledge': 'Knowledge',
+  'navigation.customers': 'Customers',
   'navigation.goals': 'Goals',
   'navigation.topics': 'Topics',
   'navigation.unpin': 'Unpin',

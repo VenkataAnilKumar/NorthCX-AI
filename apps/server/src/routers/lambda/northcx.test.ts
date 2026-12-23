@@ -77,7 +77,10 @@ describe('northcxRouter without a usable key', () => {
     reply: (userId: string) => caller(userId).reply({ id: 'h1', text: 'Hello' }),
     resolve: (userId: string) =>
       caller(userId).resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
+    customer: (userId: string) => caller(userId).customer({ customerId: 'c-1' }),
+    customersEnabled: (userId: string) => caller(userId).customersEnabled(),
     documents: (userId: string) => caller(userId).documents({}),
+    findOrder: (userId: string) => caller(userId).findOrder({ orderNumber: '1042' }),
     importFile: (userId: string) =>
       caller(userId).importFile({ base64: '', filename: 'a.txt', sourceId: 'help' }),
     tag: (userId: string) => caller(userId).tag({ on: true, sessionId: 's1', tag: 'late' }),
@@ -297,6 +300,18 @@ describe('northcxRouter with a key', () => {
     });
   });
 
+  it('names one customer in one way', async () => {
+    await caller('ana').customer({ customerId: ' c-1 ' });
+    expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string)).toEqual({ customerId: 'c-1' });
+
+    const both = { customerId: 'c-1', sessionId: 's1' };
+    await expect(caller('ana').customer(both)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    await expect(caller('ana').customer({ customerId: ' ' })).rejects.toMatchObject({
+      code: 'BAD_REQUEST',
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
   it('hands an uploaded file on byte for byte', async () => {
     const bytes = Buffer.from([0x25, 0x50, 0x44, 0x46, 0xff, 0, 0x0a]);
 
@@ -404,6 +419,14 @@ describe('northcxRouter with a key', () => {
       () => agent.reply({ id: 'h1', text: 'Hello' }),
       () => agent.resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
       () => agent.tag({ on: true, sessionId: 's1', tag: 'late' }),
+      () => agent.customer({ customerId: 'c-1' }),
+      () => agent.findOrder({ orderNumber: '1042' }),
+      () => agent.revealCustomer({ customer: { customerId: 'c-1' }, reason: 'A good reason' }),
+      () => agent.addCustomerNote({ customer: { customerId: 'c-1' }, note: 'A note' }),
+      () => agent.deleteCustomerNote({ customer: { customerId: 'c-1' }, id: 'n1' }),
+      () =>
+        agent.removeCustomerFact({ customer: { customerId: 'c-1' }, id: 'f1', reason: 'Asked' }),
+      () => agent.setCustomersEnabled({ enabled: false }),
       () => agent.createKnowledgeSource({ id: 'help', name: 'Help' }),
       () => agent.deleteKnowledgeSource({ id: 'help' }),
       () => agent.saveDocument({ externalId: 'd1', sourceId: 'help', text: 'Hi', title: 'Hi' }),

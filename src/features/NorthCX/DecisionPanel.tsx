@@ -4,10 +4,12 @@ import { Button, Flexbox, Switch, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
+import { Link } from 'react-router';
 
 import { northcxService } from '@/services/northcx';
 
 import { ActorTag } from './actor';
+import { customerPath } from './customers';
 import { useCan } from './data';
 import { Fact, Facts } from './Facts';
 import { failureOf, formatValue, humanize, type QueueItem } from './format';
@@ -25,6 +27,7 @@ interface DecisionPanelProps {
 
 const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
   const allowed = useCan(item.kind === 'approval' ? 'approvals:decide' : 'handoffs:resolve');
+  const canOpenCustomer = useCan('customers:read');
   const [note, setNote] = useState('');
   const [returnToAgent, setReturnToAgent] = useState(true);
   const [busy, setBusy] = useState<'approve' | 'reject' | 'resolve'>();
@@ -67,7 +70,16 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
   const common = (
     <>
       <Fact name={'Agent'} value={item.agentId ? humanize(item.agentId) : 'Not given'} />
-      <Fact name={'Customer'} value={item.customerId ?? 'Not identified'} />
+      <Fact
+        name={'Customer'}
+        value={
+          item.customerId && canOpenCustomer ? (
+            <Link to={customerPath(item.sessionId)}>{item.customerId}</Link>
+          ) : (
+            (item.customerId ?? 'Not identified')
+          )
+        }
+      />
     </>
   );
 

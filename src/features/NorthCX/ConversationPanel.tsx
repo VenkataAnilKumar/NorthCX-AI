@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router';
 import { northcxService } from '@/services/northcx';
 
 import { ActorTag } from './actor';
+import { customerPath } from './customers';
 import { useCan, useConversation, useQueue } from './data';
 import { Fact, Facts } from './Facts';
 import { formatTime, humanize, outcomeOf } from './format';
@@ -121,6 +122,7 @@ const ConversationPanel = memo<ConversationPanelProps>(
     // The conversation beside this panel shows the loading and error states.
     const { data, mutate } = useConversation(sessionId);
     const navigate = useNavigate();
+    const canOpenCustomer = useCan('customers:read');
     const waiting = useQueue().items?.find((item) => item.open && item.sessionId === sessionId);
     if (!data) return null;
 
@@ -166,6 +168,11 @@ const ConversationPanel = memo<ConversationPanelProps>(
             <Fact name={'Customer’s rating'} value={`${data.rating} out of 5`} />
           )}
         </Facts>
+        {canOpenCustomer && (
+          <Button block onClick={() => navigate(customerPath(sessionId))}>
+            Open this customer
+          </Button>
+        )}
         <Tags
           sessionId={sessionId}
           tags={data.tags}

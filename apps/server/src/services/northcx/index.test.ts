@@ -153,6 +153,44 @@ describe('NorthCXService requests', () => {
     expect((await service.handoffs()).map(({ id }) => id)).toEqual(['old', 'both', 'done']);
   });
 
+  it('never puts a customer in an address, where access logs would keep it', async () => {
+    fetchMock.mockImplementation(async () => Response.json({}));
+    const customer = { customerId: 'ana@shop.test' };
+
+    await service.customer(customer);
+    await service.findOrder('A-1042');
+    await service.revealCustomer(customer, 'She asked for a copy');
+    await service.addCustomerNote(customer, 'Call in the morning');
+    await service.deleteCustomerNote(customer, 'n1');
+    await service.removeCustomerFact(customer, 'f1', 'She asked');
+
+    const requests = fetchMock.mock.calls.map((_, i) => sent(i));
+    expect(requests.map(({ url }) => new URL(url).pathname + new URL(url).search)).toEqual([
+      '/v1/customers/lookup',
+      '/v1/customers/find',
+      '/v1/customers/reveal',
+      '/v1/customers/notes',
+      '/v1/customers/notes/n1/delete',
+      '/v1/customers/facts/f1/remove',
+    ]);
+    expect(requests.map(({ init }) => [init.method, JSON.parse(init.body as string)])).toEqual([
+      ['POST', customer],
+      ['POST', { orderNumber: 'A-1042' }],
+      ['POST', { ...customer, reason: 'She asked for a copy' }],
+      ['POST', { ...customer, note: 'Call in the morning' }],
+      ['POST', customer],
+      ['POST', { ...customer, reason: 'She asked' }],
+    ]);
+  });
+
+  it('warns that an action may have gone through, but not after a lookup', async () => {
+    fetchMock.mockRejectedValue(new Error('refused'));
+
+    const warning = /may still have gone through/;
+    await expect(service.addCustomerNote({ sessionId: 's1' }, 'Hello')).rejects.toThrow(warning);
+    await expect(service.customer({ sessionId: 's1' })).rejects.not.toThrow(warning);
+  });
+
   it('lists documents with only the filters given, and says when there may be more', async () => {
     answer({ documents: [{ id: 'd1' }] });
     await expect(service.documents({ sourceId: 'help centre', stale: true })).resolves.toEqual({

@@ -78,3 +78,6 @@ export const useKnowledgeSearch = (question: string, sourceId?: string) =>
 
 export const useSearchIndex = () =>
   useClientDataSWR(['northcx', 'searchIndex'], northcxService.searchIndex);
+
+export const useCustomersEnabled = () =>
+  useClientDataSWR(['northcx', 'customersEnabled'], northcxService.customersEnabled);

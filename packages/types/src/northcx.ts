@@ -200,3 +200,71 @@ export interface NorthCXStatus {
   name?: string;
   permissions: string[];
 }
+
+/** Names a customer by the company's own identifier, or as the customer of a conversation. */
+export type NorthCXCustomerTarget = { customerId: string } | { sessionId: string };
+
+/** A conversation of one customer. Personal data in it is masked. */
+export interface NorthCXCustomerConversation {
+  agentId: string;
+  channel: string | null;
+  endedAt: number;
+  firstMessage: string;
+  handedOff: boolean;
+  lastStatus: string;
+  rating: number | null;
+  /** A colleague's verdict on the conversation, if there is one. */
+  review: string | null;
+  sessionId: string;
+  startedAt: number;
+  turns: number;
+}
+
+/** Something agents remember about a customer and may use. */
+export interface NorthCXCustomerFact {
+  addedBy: string;
+  createdAt: number;
+  id: string;
+  text: string;
+}
+
+export interface NorthCXCustomerNote {
+  author: string;
+  createdAt: number;
+  id: string;
+  note: string;
+}
+
+export interface NorthCXCustomer {
+  facts: NorthCXCustomerFact[];
+  /** Masked where it holds personal data, such as an email address. */
+  id: string;
+  idMasked: boolean;
+  notes: NorthCXCustomerNote[];
+  /** A one-way code; NorthCX's audit log uses it instead of the identifier. */
+  ref: string;
+  satisfaction: { average: number | null; handedOff: number; rated: number };
+  /** Every conversation, including those older than the timeline goes back. */
+  sessions: number;
+  timeline: NorthCXCustomerConversation[];
+  /** The timeline leaves out older conversations within its window. */
+  truncated: boolean;
+  windowDays: number;
+}
+
+/** A conversation that mentions an order number. */
+export interface NorthCXOrderMatch {
+  agentId: string;
+  /** `null` when nobody knows who the customer was. */
+  customerRef: string | null;
+  firstMessage: string;
+  sessionId: string;
+  startedAt: number;
+}
+
+export interface NorthCXOrderMatches {
+  matches: NorthCXOrderMatch[];
+  /** NorthCX could not look through every conversation. */
+  truncated: boolean;
+  windowDays: number;
+}

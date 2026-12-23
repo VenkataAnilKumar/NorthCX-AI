@@ -17,6 +17,7 @@ export enum SidebarTabKey {
   Community = 'community',
   Conversations = 'conversations',
   CustomerAgents = 'customer-agents',
+  Customers = 'customers',
   Dashboard = 'dashboard',
   Goals = 'goals',
   Home = 'home',

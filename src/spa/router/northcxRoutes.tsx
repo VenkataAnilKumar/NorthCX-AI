@@ -1,4 +1,10 @@
-import { BookOpenIcon, HeadsetIcon, InboxIcon, MessagesSquareIcon } from 'lucide-react';
+import {
+  BookOpenIcon,
+  ContactIcon,
+  HeadsetIcon,
+  InboxIcon,
+  MessagesSquareIcon,
+} from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
@@ -33,6 +39,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'conversations',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/customers'), 'NorthCX > Customers'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: ContactIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.customers',
+      }),
+    },
+    path: 'customers',
   },
   {
     element: dynamicElement(

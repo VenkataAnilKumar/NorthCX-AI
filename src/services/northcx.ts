@@ -1,4 +1,8 @@
-import type { NorthCXConversationFilter, NorthCXWebsiteSettings } from '@lobechat/types';
+import type {
+  NorthCXConversationFilter,
+  NorthCXCustomerTarget,
+  NorthCXWebsiteSettings,
+} from '@lobechat/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
@@ -18,6 +22,20 @@ class NorthCXClientService {
   tag = (sessionId: string, tag: string, on: boolean) =>
     lambdaClient.northcx.tag.mutate({ on, sessionId, tag });
   status = () => lambdaClient.northcx.status.query();
+
+  addCustomerNote = (customer: NorthCXCustomerTarget, note: string) =>
+    lambdaClient.northcx.addCustomerNote.mutate({ customer, note });
+  customer = (target: NorthCXCustomerTarget) => lambdaClient.northcx.customer.mutate(target);
+  customersEnabled = () => lambdaClient.northcx.customersEnabled.query();
+  deleteCustomerNote = (customer: NorthCXCustomerTarget, id: string) =>
+    lambdaClient.northcx.deleteCustomerNote.mutate({ customer, id });
+  findOrder = (orderNumber: string) => lambdaClient.northcx.findOrder.mutate({ orderNumber });
+  removeCustomerFact = (customer: NorthCXCustomerTarget, id: string, reason: string) =>
+    lambdaClient.northcx.removeCustomerFact.mutate({ customer, id, reason });
+  revealCustomer = (customer: NorthCXCustomerTarget, reason: string) =>
+    lambdaClient.northcx.revealCustomer.mutate({ customer, reason });
+  setCustomersEnabled = (enabled: boolean) =>
+    lambdaClient.northcx.setCustomersEnabled.mutate({ enabled });
 
   createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
     lambdaClient.northcx.createKnowledgeSource.mutate(source);

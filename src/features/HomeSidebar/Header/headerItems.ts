@@ -9,6 +9,7 @@ export const PINNED_KEYS = new Set([
   'home',
   'inbox',
   'conversations',
+  'customers',
   'tasks',
   'customer-agents',
   'knowledge',

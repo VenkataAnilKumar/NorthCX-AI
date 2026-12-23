@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  ContactIcon,
   HeadsetIcon,
   HomeIcon,
   InboxIcon,
@@ -81,6 +82,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Conversations,
           title: 'Conversations',
           url: '/conversations',
+        },
+        {
+          group: 'Work',
+          icon: ContactIcon,
+          key: SidebarTabKey.Customers,
+          title: 'Customers',
+          url: '/customers',
         },
         {
           group: 'Work',
