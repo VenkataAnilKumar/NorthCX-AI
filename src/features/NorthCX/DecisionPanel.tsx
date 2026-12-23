@@ -9,7 +9,7 @@ import { Link } from 'react-router';
 import { northcxService } from '@/services/northcx';
 
 import { ActorTag } from './actor';
-import { customerPath } from './customers';
+import { customerPath, shortRef } from './customers';
 import { useCan } from './data';
 import { Fact, Facts } from './Facts';
 import { failureOf, formatValue, humanize, type QueueItem } from './format';
@@ -73,10 +73,12 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
       <Fact
         name={'Customer'}
         value={
-          item.customerId && canOpenCustomer ? (
-            <Link to={customerPath(item.sessionId)}>{item.customerId}</Link>
+          item.customerRef && canOpenCustomer ? (
+            <Link to={customerPath(item.sessionId)}>{shortRef(item.customerRef)}</Link>
+          ) : item.customerRef ? (
+            shortRef(item.customerRef)
           ) : (
-            (item.customerId ?? 'Not identified')
+            'Not identified'
           )
         }
       />

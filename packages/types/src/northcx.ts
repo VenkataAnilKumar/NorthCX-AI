@@ -5,7 +5,8 @@ export type NorthCXApprovalState =
 export interface NorthCXApproval {
   agent_id: string | null;
   created_at: number;
-  customer_id: string | null;
+  /** A one-way short name. The customer's own identifier stays on the server. */
+  customerRef: string | null;
   decided_at: number | null;
   decided_by: string | null;
   id: string;
@@ -27,7 +28,8 @@ export interface NorthCXDecision extends NorthCXApproval {
 export interface NorthCXHandoff {
   agentId: string | null;
   createdAt: number;
-  customerId: string | null;
+  /** A one-way short name. The customer's own identifier stays on the server. */
+  customerRef: string | null;
   id: string;
   note: string | null;
   queue: string | null;

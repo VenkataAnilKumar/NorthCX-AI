@@ -35,7 +35,7 @@ describe('NorthCXService requests', () => {
   it('reads with the key, no body and no redirects', async () => {
     answer({ approvals: [{ id: 'a' }] });
 
-    await expect(service.approvals()).resolves.toEqual([{ id: 'a' }]);
+    await expect(service.approvals()).resolves.toEqual([{ customerRef: null, id: 'a' }]);
 
     const { init, url } = sent();
     expect(url).toBe('http://northcx.test:8010/v1/approvals');
@@ -134,6 +134,31 @@ describe('NorthCXService requests', () => {
   it.each(['.', '..'])('refuses the id %s, which would name another route', async (id) => {
     expect((await failure(service.decide(id, true))).status).toBe(404);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('never passes on the identifier of a customer who is waiting', async () => {
+    const approval = { customer_id: 'ana@shop.test', id: 'a1' };
+    const handoff = { customerId: 'ana@shop.test', id: 'h1' };
+    fetchMock.mockImplementation(async (url) => {
+      const path = String(url);
+      if (path.endsWith('/approvals')) return Response.json({ approvals: [approval] });
+      if (path.endsWith('/decision')) return Response.json(approval);
+      if (path.endsWith('/resolve')) return Response.json(handoff);
+      return Response.json({ handoffs: [handoff] });
+    });
+
+    const results = [
+      ...(await service.approvals()),
+      ...(await service.handoffs()),
+      await service.decide('a1', true),
+      await service.resolve('h1', 'Called them', false),
+    ];
+
+    // The name NorthCX itself gives this customer, so that Inbox, Customers and the audit log agree.
+    expect(results.map(({ customerRef }) => customerRef)).toEqual(
+      Array.from({ length: 4 }).fill('cust_293e908238b6ff50'),
+    );
+    expect(JSON.stringify(results)).not.toContain('ana@');
   });
 
   it('keeps old open hand-offs that the newest page leaves out, each once', async () => {

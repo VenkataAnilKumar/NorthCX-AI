@@ -288,7 +288,12 @@ describe('northcxRouter with a key', () => {
   );
 
   it('passes a rejection and its reason on, and returns what NorthCX decided', async () => {
-    const decided = { id: 'a1', resume: { reply: 'Sorry' }, state: 'rejected' };
+    const decided = {
+      customerRef: null,
+      id: 'a1',
+      resume: { reply: 'Sorry' },
+      state: 'rejected',
+    };
     answers.set('/v1/approvals/a1/decision', () => Response.json(decided));
 
     await expect(

@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import type {
   NorthCXAgent,
   NorthCXApproval,
@@ -45,6 +47,24 @@ export class NorthCXError extends Error {
 const MAX_CONVERSATIONS = 200;
 /** The most documents NorthCX lists at once. */
 const MAX_DOCUMENTS = 1000;
+
+type FromNorthCX<T> = Omit<T, 'customerRef'> & {
+  customer_id?: string | null;
+  customerId?: string | null;
+};
+
+/**
+ * NorthCX sends approvals and hand-offs with the customer's own identifier, which may be an email
+ * address. The browser gets the same one-way name that Customers and the audit log use.
+ */
+const hideCustomer = <T extends { customerRef: string | null }>(item: FromNorthCX<T>) => {
+  const { customer_id, customerId, ...rest } = item;
+  const id = customer_id ?? customerId;
+  const customerRef = id
+    ? `cust_${createHash('sha256').update(id).digest('hex').slice(0, 16)}`
+    : null;
+  return { ...rest, customerRef } as unknown as T;
+};
 
 const documentPath = (sourceId: string, externalId: string) =>
   `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/documents/${encodeURIComponent(externalId)}`;
@@ -127,10 +147,14 @@ export class NorthCXService {
   me = () => this.request<{ name: string; openMode: boolean; permissions: string[] }>('/v1/me');
 
   approvals = async () =>
-    (await this.request<{ approvals: NorthCXApproval[] }>('/v1/approvals')).approvals;
+    (
+      await this.request<{ approvals: FromNorthCX<NorthCXApproval>[] }>('/v1/approvals')
+    ).approvals.map(hideCustomer<NorthCXApproval>);
 
   private listHandoffs = async (query = '') =>
-    (await this.request<{ handoffs: NorthCXHandoff[] }>(`/v1/handoffs${query}`)).handoffs;
+    (
+      await this.request<{ handoffs: FromNorthCX<NorthCXHandoff>[] }>(`/v1/handoffs${query}`)
+    ).handoffs.map(hideCustomer<NorthCXHandoff>);
 
   /** NorthCX lists the newest first, so old open ones are asked for apart from recent finished ones. */
   handoffs = async () => {
@@ -208,21 +232,22 @@ export class NorthCXService {
       { method: on ? 'PUT' : 'DELETE' },
     );
 
-  decide = (id: string, approved: boolean, note?: string) =>
-    this.request<NorthCXDecision>(
-      `/v1/approvals/${encodeURIComponent(id)}/decision`,
-      { approved, note },
-      { timeout: DECISION_TIMEOUT_MS },
+  decide = async (id: string, approved: boolean, note?: string) =>
+    hideCustomer<NorthCXDecision>(
+      await this.request(
+        `/v1/approvals/${encodeURIComponent(id)}/decision`,
+        { approved, note },
+        { timeout: DECISION_TIMEOUT_MS },
+      ),
     );
 
   reply = (id: string, text: string) =>
     this.request<{ sent: boolean }>(`/v1/handoffs/${encodeURIComponent(id)}/reply`, { text });
 
-  resolve = (id: string, note: string, returnToAgent: boolean) =>
-    this.request<NorthCXHandoff>(`/v1/handoffs/${encodeURIComponent(id)}/resolve`, {
-      note,
-      returnToAgent,
-    });
+  resolve = async (id: string, note: string, returnToAgent: boolean) =>
+    hideCustomer<NorthCXHandoff>(
+      await this.request(`/v1/handoffs/${encodeURIComponent(id)}/resolve`, { note, returnToAgent }),
+    );
 
   knowledgeSources = async () =>
     (await this.request<{ sources: NorthCXKnowledgeSource[] }>('/v1/knowledge/sources')).sources;

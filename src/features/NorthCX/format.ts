@@ -91,7 +91,7 @@ export const failureOf = ({ result, state }: Pick<NorthCXApproval, 'result' | 's
 interface QueueItemBase {
   agentId: string | null;
   at: number;
-  customerId: string | null;
+  customerRef: string | null;
   /** The action's own values, for example `Order 1042 · Amount 150`. */
   detail?: string;
   id: string;
@@ -116,7 +116,7 @@ export const buildQueue = (
       agentId: approval.agent_id,
       approval,
       at: approval.created_at,
-      customerId: approval.customer_id,
+      customerRef: approval.customerRef,
       detail: Object.entries(approval.input)
         .slice(0, 3)
         .map(([name, value]) => `${humanize(name)} ${formatValue(value)}`)
@@ -131,7 +131,7 @@ export const buildQueue = (
     ...handoffs.map((handoff) => ({
       agentId: handoff.agentId,
       at: handoff.createdAt,
-      customerId: handoff.customerId,
+      customerRef: handoff.customerRef,
       handoff,
       id: handoff.id,
       kind: 'handoff' as const,
