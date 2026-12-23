@@ -1,8 +1,13 @@
 import { createHash } from 'node:crypto';
 
 import type {
+  NorthCXAction,
   NorthCXAgent,
+  NorthCXAgentSpec,
+  NorthCXAgentVersion,
+  NorthCXAgentVersionDetail,
   NorthCXApproval,
+  NorthCXChecklist,
   NorthCXCoachingNote,
   NorthCXConversation,
   NorthCXConversationFilter,
@@ -17,11 +22,13 @@ import type {
   NorthCXKnowledgeDocument,
   NorthCXKnowledgeDocumentText,
   NorthCXKnowledgeSource,
+  NorthCXLiveAgent,
   NorthCXOpinion,
   NorthCXOrderMatches,
   NorthCXOverview,
   NorthCXPassage,
   NorthCXQualityResults,
+  NorthCXReleaseOutcome,
   NorthCXReviewInput,
   NorthCXReviewItem,
   NorthCXSaveStatus,
@@ -31,10 +38,12 @@ import type {
   NorthCXTest,
   NorthCXTestDefinition,
   NorthCXTestDraft,
-  NorthCXTestMode,
+  NorthCXTestRequest,
   NorthCXTestRun,
   NorthCXTestRunSummary,
   NorthCXTests,
+  NorthCXTryAnswer,
+  NorthCXTryTurn,
   NorthCXWebsites,
   NorthCXWebsiteSettings,
 } from '@lobechat/types';
@@ -89,6 +98,8 @@ const hideCustomer = <T extends { customerRef: string | null }>(item: FromNorthC
 };
 
 const daysAgo = (days: number) => String(Math.floor(Date.now() / 1000) - days * 86_400);
+
+const agentPath = (id: string) => `/v1/agents/${encodeURIComponent(id)}`;
 
 const testPath = (name: string) => `/v1/simulations/scenarios/${encodeURIComponent(name)}`;
 
@@ -338,7 +349,7 @@ export class NorthCXService {
     );
 
   tests = async (): Promise<NorthCXTests> => {
-    const [{ managedAvailable, modes, scenarios }, { gates }, runs] = await Promise.all([
+    const [{ managedAvailable, modes, scenarios }, agents, runs] = await Promise.all([
       this.request<{
         managedAvailable: boolean;
         modes: NorthCXTests['modes'];
@@ -350,37 +361,44 @@ export class NorthCXService {
           required: boolean;
         }[];
       }>('/v1/simulations/scenarios'),
-      this.request<{ gates: (NorthCXTests['checks'][number] & { agentDigest: string | null })[] }>(
-        '/v1/simulations/gate',
-      ),
+      this.agents(),
       this.testRuns(RECENT_RUNS).then((recent) =>
         Promise.all(recent.map(({ id }) => this.testRun(id))),
       ),
     ]);
-    const versions = new Map(gates.map(({ agent, agentDigest }) => [agent, agentDigest]));
+    const live = new Map(agents.map(({ digest, id }) => [id, digest]));
 
     return {
       canSave: managedAvailable,
-      checks: gates.map(({ agent, covered, reasons, required, satisfied }) => ({
-        agent,
-        covered,
-        reasons,
-        required,
-        satisfied,
-      })),
+      checks: await Promise.all(agents.map((agent) => this.releaseCheck(agent))),
       modes,
       tests: scenarios.map(({ agent, description, digest, name, required }) => {
-        for (const { createdAt, id, mode, results } of runs) {
-          const result = results.find((item) => item.name === name);
-          if (!result) continue;
-          const upToDate =
-            result.scenario_digest === digest && result.agent_digest === versions.get(agent);
-          const latest = { at: createdAt, mode, passed: result.passed, runId: id, upToDate };
-          return { agent, description, latest, name, required };
-        }
-        return { agent, description, name, required };
+        const results = runs.flatMap(({ createdAt, id, mode, results }) =>
+          results
+            .filter((result) => result.name === name)
+            .map(({ agent_digest, passed, scenario_digest }) => ({
+              at: createdAt,
+              mode,
+              passed,
+              runId: id,
+              upToDate: scenario_digest === digest && agent_digest === live.get(agent),
+            })),
+        );
+        // A newer run may have been for a version that is not live.
+        const latest = results.find(({ upToDate }) => upToDate) ?? results[0];
+        return { agent, description, latest, name, required };
       }),
     };
+  };
+
+  private releaseCheck = async ({ id, version }: NorthCXAgent) => {
+    const query = new URLSearchParams({ agent: id });
+    if (version !== null) query.set('version', String(version));
+    const { gates } = await this.request<{ gates: NorthCXTests['checks'] }>(
+      `/v1/simulations/gate?${query}`,
+    );
+    const { agent, covered, reasons, required, satisfied } = gates[0];
+    return { agent, covered, reasons, required, satisfied };
   };
 
   test = (name: string) => this.request<NorthCXTest>(testPath(name));
@@ -406,15 +424,68 @@ export class NorthCXService {
     this.request<NorthCXTestRun>(`/v1/simulations/runs/${encodeURIComponent(id)}`);
 
   /**
-   * Runs every test, or those whose name contains `only`. Grading by an AI needs a real model; NorthCX
-   * notes where it was left out, and does not count that test toward a release.
+   * Runs every test, or those whose name contains `only`, on the given version of an agent or else the
+   * live one. Grading by an AI needs a real model; NorthCX notes where it was left out, and does not
+   * count that test toward a release.
    */
-  runTests = (mode: NorthCXTestMode, only?: string) =>
-    this.request<NorthCXTestRunSummary>(
+  runTests = async ({ agent, mode, only, version }: NorthCXTestRequest) => {
+    const number = version ?? (await this.agents()).find(({ id }) => id === agent)?.version;
+    return this.request<NorthCXTestRunSummary>(
       '/v1/simulations/runs',
-      { mode, only, skipJudge: mode !== 'live' },
+      // Without a version, NorthCX uses the server's own file, for the tests of every agent.
+      { mode, only, skipJudge: mode !== 'live', ...(number && { agent, version: number }) },
       { timeout: TEST_RUN_TIMEOUT_MS },
     );
+  };
+
+  /** Everything this NorthCX server lets an agent do. */
+  actions = async () => (await this.request<{ tools: NorthCXAction[] }>('/v1/catalog')).tools;
+
+  liveAgent = (id: string) => this.request<NorthCXLiveAgent>(`${agentPath(id)}/live`);
+
+  agentVersions = async (id: string) =>
+    (await this.request<{ versions: NorthCXAgentVersion[] }>(`${agentPath(id)}/versions`)).versions;
+
+  agentVersion = (id: string, number: number) =>
+    this.request<NorthCXAgentVersionDetail>(`${agentPath(id)}/versions/${number}`);
+
+  /** Saves a new version. Customers do not get it until it is released. */
+  saveAgent = (spec: NorthCXAgentSpec, note?: string) =>
+    this.request<NorthCXAgentVersionDetail>(`${agentPath(spec.id)}/versions`, { note, spec });
+
+  releaseChecklist = (id: string, number: number) =>
+    this.request<NorthCXChecklist>(`${agentPath(id)}/versions/${number}/checklist`);
+
+  /** NorthCX checks again that the version may go live, whatever the checklist said. */
+  releaseAgent = async (
+    id: string,
+    version: number,
+    environment: 'production' | 'staging',
+  ): Promise<NorthCXReleaseOutcome> => {
+    const { message } = await this.request<NorthCXReleaseOutcome>(`${agentPath(id)}/releases`, {
+      environment,
+      version,
+    });
+    return { message };
+  };
+
+  /** Goes back to a version that was live before, or without one to what was live before this one. */
+  rollBackAgent = (id: string, toVersion?: number) =>
+    this.request<{ version: number | null }>(`${agentPath(id)}/rollback`, { toVersion });
+
+  /** Answers one message in a sandbox: nothing is saved, and actions are only simulated. */
+  tryAgent = async (
+    spec: NorthCXAgentSpec,
+    history: NorthCXTryTurn[],
+    message: string,
+  ): Promise<NorthCXTryAnswer> => {
+    const { reply, status, toolsCalled } = await this.request<NorthCXTryAnswer>(
+      `${agentPath(spec.id)}/try`,
+      { history, message, spec },
+      { timeout: OPINION_TIMEOUT_MS },
+    );
+    return { reply, status, toolsCalled };
+  };
 
   coachingNotes = async (sessionId?: string) =>
     (

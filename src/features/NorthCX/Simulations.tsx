@@ -161,6 +161,9 @@ const SimulationsView = memo(() => {
         ) : (
           <Runs
             modes={data.modes}
+            agents={data.checks
+              .map((check) => check.agent)
+              .sort((a, b) => Number(b === agent) - Number(a === agent))}
             onOpen={(id) => go({ run: id, show: 'runs' })}
             onRun={() => mutate()}
           />

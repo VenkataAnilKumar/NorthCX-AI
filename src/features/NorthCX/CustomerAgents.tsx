@@ -1,19 +1,21 @@
 'use client';
 
-import { Empty, Flexbox } from '@lobehub/ui';
+import { Button, Empty, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { HeadsetIcon } from 'lucide-react';
 import { memo } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import Loading from '@/components/Loading/BrandTextLoading';
 import NavHeader from '@/features/NavHeader';
 
 import { ActorTag, ActorTile } from './actor';
+import { AgentPage } from './AgentPage';
+import { AgentSetup } from './AgentSetup';
 import ConnectGate, { AccessButton } from './ConnectGate';
-import { useCustomerAgents, useOverview, useQueue } from './data';
-import { formatRate, humanize } from './format';
+import { useCan, useCustomerAgents, useOverview, useQueue } from './data';
+import { agentName, formatRate } from './format';
 import LoadError from './LoadError';
 
 const styles = stylex.create({
@@ -25,11 +27,6 @@ const styles = stylex.create({
     padding: '20px',
     backgroundColor: cssVar.colorBgContainer,
   },
-  columns: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-    gap: '28px',
-  },
   figure: { margin: 0, fontSize: '34px', fontWeight: 700, lineHeight: 1.1 },
   figureName: { margin: 0, fontSize: '14px', color: cssVar.colorTextSecondary },
   figures: {
@@ -38,18 +35,6 @@ const styles = stylex.create({
     gap: '24px',
     margin: 0,
   },
-  heading: { margin: 0, fontSize: '15px', fontWeight: 600 },
-  item: {
-    display: 'flex',
-    gap: '12px',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    paddingBlock: '10px',
-    borderBlockStartWidth: '1px',
-    borderBlockStartStyle: 'solid',
-    borderBlockStartColor: cssVar.colorBorderSecondary,
-  },
-  list: { margin: 0, padding: 0, listStyle: 'none' },
   page: {
     display: 'flex',
     flexDirection: 'column',
@@ -133,9 +118,31 @@ const Figures = memo(() => {
 });
 
 const AgentsView = memo(() => {
+  const [params, setParams] = useSearchParams();
+  const canChange = useCan('versions:create');
   const { data, error, mutate } = useCustomerAgents();
+  const go = (next: Record<string, string>) => setParams(next, { replace: true });
+  const id = params.get('id');
+  const version = Number(params.get('version'));
+
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
   if (!data) return <Loading debugId={'NorthCXAgents'} />;
+
+  if (id) {
+    const open = (number?: number, show?: string) =>
+      go({ id, ...(number && { version: String(number) }), ...(show && { show }) });
+    return (
+      <AgentPage
+        editing={params.get('show') === 'edit'}
+        id={id}
+        version={Number.isInteger(version) && version > 0 ? version : undefined}
+        onEdit={(number) => open(number, 'edit')}
+        onLeave={() => go({})}
+        onOpen={open}
+        onReleased={() => mutate()}
+      />
+    );
+  }
 
   return (
     <div {...stylex.props(styles.scroll)}>
@@ -154,49 +161,34 @@ const AgentsView = memo(() => {
               <Flexbox horizontal align={'center'} gap={12}>
                 <ActorTile actor={'agent'} icon={HeadsetIcon} />
                 <Flexbox flex={1}>
-                  <h2 {...stylex.props(styles.title)}>{humanize(agent.id)}</h2>
+                  <h2 {...stylex.props(styles.title)}>{agentName(agent.id)}</h2>
                   <span {...stylex.props(styles.text)}>
                     {agent.version ? `Version ${agent.version}` : 'From the server’s own files'}
                   </span>
                 </Flexbox>
                 <ActorTag actor={'agent'}>AI agent</ActorTag>
               </Flexbox>
-              <div {...stylex.props(styles.columns)}>
-                <Flexbox gap={10}>
-                  <h3 {...stylex.props(styles.heading)}>Instructions</h3>
-                  <p {...stylex.props(styles.text)}>{agent.instructions.trim()}</p>
-                </Flexbox>
-                <Flexbox gap={10}>
-                  <h3 {...stylex.props(styles.heading)}>What it can do</h3>
-                  <ul {...stylex.props(styles.list)}>
-                    {agent.tools.map((tool) => (
-                      <li key={tool.name} {...stylex.props(styles.item)}>
-                        <span>
-                          <strong>{humanize(tool.name)}</strong>
-                          <p {...stylex.props(styles.text)}>{tool.description}</p>
-                        </span>
-                        {tool.approval ? (
-                          <ActorTag actor={'person'}>Can need approval</ActorTag>
-                        ) : (
-                          <ActorTag actor={'agent'}>On its own</ActorTag>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </Flexbox>
-                {agent.forcedTopics.length > 0 && (
-                  <Flexbox gap={10}>
-                    <h3 {...stylex.props(styles.heading)}>Always goes to a person</h3>
-                    <Flexbox horizontal gap={8} wrap={'wrap'}>
-                      {agent.forcedTopics.map((topic) => (
-                        <ActorTag actor={'person'} key={topic}>
-                          {humanize(topic)}
-                        </ActorTag>
-                      ))}
-                    </Flexbox>
-                  </Flexbox>
+              <AgentSetup
+                instructions={agent.instructions}
+                tools={agent.tools}
+                topics={agent.forcedTopics}
+              />
+              <Flexbox horizontal gap={8}>
+                {canChange && (
+                  <Button
+                    aria-label={`Change the ${agentName(agent.id)}`}
+                    onClick={() => go({ id: agent.id, show: 'edit' })}
+                  >
+                    Change it
+                  </Button>
                 )}
-              </div>
+                <Button
+                  aria-label={`Versions of the ${agentName(agent.id)}`}
+                  onClick={() => go({ id: agent.id })}
+                >
+                  Versions
+                </Button>
+              </Flexbox>
             </Flexbox>
           </article>
         ))}

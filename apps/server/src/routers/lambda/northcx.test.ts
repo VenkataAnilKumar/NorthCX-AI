@@ -470,7 +470,16 @@ describe('northcxRouter with a key', () => {
       () => agent.updateTest({ agent: 'support', name: 't', turns: [{ say: 'Hi' }] }),
       () => agent.deleteTest({ name: 't' }),
       () => agent.draftTest({ sessionId: 's1' }),
-      () => agent.runTests({ mode: 'live' }),
+      () => agent.runTests({ agent: 'support', mode: 'live' }),
+      () => agent.saveAgent({ spec: { id: 'support', instructions: 'Hi', tools: [] } }),
+      () => agent.releaseAgent({ environment: 'production', id: 'support', version: 1 }),
+      () => agent.rollBackAgent({ id: 'support' }),
+      () =>
+        agent.tryAgent({
+          history: [],
+          message: 'Hi',
+          spec: { id: 'support', instructions: 'Hi', tools: [] },
+        }),
       () =>
         agent.saveScorecard({
           criteria: [{ check: 'no_errors', id: 'a', label: 'No error', weight: 1 }],

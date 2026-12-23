@@ -131,6 +131,15 @@ const scorecard = z.object({
   sample: z.number().min(0).max(1),
 });
 
+const version = z.number().int().min(1);
+
+/** NorthCX checks a definition strictly and says what is wrong with it, so the parts are passed on as they are. */
+const agentSpec = z.looseObject({
+  id,
+  instructions: z.string().min(1).max(50_000),
+  tools: z.array(z.string().max(200)).max(200),
+});
+
 const testName = z.string().regex(/^[\w.-]{1,120}$/);
 
 /** NorthCX checks a test strictly and says what is wrong with it, so the parts are passed on as they are. */
@@ -153,6 +162,54 @@ export const northcxRouter = router({
       }),
     )
     .mutation(({ ctx, input }) => call(() => ctx.northcx.addCoachingNote(input))),
+
+  actions: connectedProcedure.query(({ ctx }) => call(ctx.northcx.actions)),
+
+  agentVersion: connectedProcedure
+    .input(z.object({ id, version }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.agentVersion(input.id, input.version))),
+
+  agentVersions: connectedProcedure
+    .input(z.object({ id }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.agentVersions(input.id))),
+
+  liveAgent: connectedProcedure
+    .input(z.object({ id }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.liveAgent(input.id))),
+
+  releaseAgent: personProcedure
+    .input(z.object({ environment: z.enum(['production', 'staging']), id, version }))
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.releaseAgent(input.id, input.version, input.environment)),
+    ),
+
+  releaseChecklist: connectedProcedure
+    .input(z.object({ id, version }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.releaseChecklist(input.id, input.version))),
+
+  rollBackAgent: personProcedure
+    .input(z.object({ id, toVersion: version.optional() }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.rollBackAgent(input.id, input.toVersion))),
+
+  saveAgent: personProcedure
+    .input(z.object({ note: z.string().trim().max(1000).optional(), spec: agentSpec }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.saveAgent(input.spec, input.note))),
+
+  tryAgent: personProcedure
+    .input(
+      z.object({
+        history: z
+          .array(
+            z.object({ role: z.enum(['assistant', 'user']), text: z.string().min(1).max(8000) }),
+          )
+          .max(40),
+        message: z.string().trim().min(1).max(8000),
+        spec: agentSpec,
+      }),
+    )
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.tryAgent(input.spec, input.history, input.message)),
+    ),
 
   agents: connectedProcedure.query(({ ctx }) => call(ctx.northcx.agents)),
 
@@ -425,8 +482,15 @@ export const northcxRouter = router({
     ),
 
   runTests: personProcedure
-    .input(z.object({ mode: z.enum(['demo', 'live', 'scripted']), only: testName.optional() }))
-    .mutation(({ ctx, input }) => call(() => ctx.northcx.runTests(input.mode, input.only))),
+    .input(
+      z.object({
+        agent: id,
+        mode: z.enum(['demo', 'live', 'scripted']),
+        only: testName.optional(),
+        version: version.optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.runTests(input))),
 
   test: connectedProcedure
     .input(z.object({ name: testName }))

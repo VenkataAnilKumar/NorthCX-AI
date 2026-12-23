@@ -65,6 +65,24 @@ export const useQualityResults = (days: number) =>
 export const useScorecard = () =>
   useClientDataSWR(['northcx', 'scorecard'], northcxService.scorecard);
 
+export const useActions = () => useClientDataSWR(['northcx', 'actions'], northcxService.actions);
+
+export const useLiveAgent = (id: string) =>
+  useClientDataSWR(['northcx', 'liveAgent', id], () => northcxService.liveAgent(id));
+
+export const useAgentVersions = (id: string) =>
+  useClientDataSWR(['northcx', 'agentVersions', id], () => northcxService.agentVersions(id));
+
+export const useAgentVersion = (id: string, version?: number) =>
+  useClientDataSWR(version ? ['northcx', 'agentVersion', id, version] : null, () =>
+    northcxService.agentVersion(id, version!),
+  );
+
+export const useReleaseChecklist = (id: string, version: number) =>
+  useClientDataSWR(['northcx', 'releaseChecklist', id, version], () =>
+    northcxService.releaseChecklist(id, version),
+  );
+
 export const useTests = () => useClientDataSWR(['northcx', 'tests'], northcxService.tests);
 
 export const useTest = (name: string) =>

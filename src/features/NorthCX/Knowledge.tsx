@@ -4,7 +4,7 @@ import type { NorthCXKnowledgeDocument } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, SearchBar } from '@lobehub/ui';
 import { BookOpenIcon, ClockAlertIcon, FileTextIcon, GlobeIcon, PlusIcon } from 'lucide-react';
 import { memo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import Loading from '@/components/Loading/BrandTextLoading';
 import NavHeader from '@/features/NavHeader';
@@ -103,7 +103,7 @@ const KnowledgeView = memo(() => {
             !agents.some(({ tools }) => tools.some(({ name }) => name === SEARCH_TOOL)) && (
               <ListNote>
                 None of your agents can use these documents yet. An agent needs the “{SEARCH_TOOL}”
-                action in its setup.
+                action: give it one under <Link to={'/customer-agents'}>Agents</Link>.
               </ListNote>
             )}
           {shown.length === 0 ? (

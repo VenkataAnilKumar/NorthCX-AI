@@ -195,6 +195,7 @@ export const TestPanel = memo<TestPanelProps>(
                   <Hint>Also runs {also.map((test) => `“${testTitle(test)}”`).join(', ')}.</Hint>
                 )}
                 <RunTests
+                  agent={data.definition.agent}
                   initialMode={modes[0]}
                   label={'Run it'}
                   modes={modes}

@@ -79,6 +79,8 @@ export interface NorthCXConversation {
 }
 
 export interface NorthCXAgent {
+  /** Names the exact definition. */
+  digest: string;
   forcedTopics: string[];
   id: string;
   instructions: string;
@@ -398,6 +400,15 @@ export interface NorthCXTest {
 
 export type NorthCXTestMode = 'demo' | 'live' | 'scripted';
 
+export interface NorthCXTestRequest {
+  agent: string;
+  mode: NorthCXTestMode;
+  /** Only tests whose name holds this. */
+  only?: string;
+  /** Without one, the version customers get now. */
+  version?: number;
+}
+
 export interface NorthCXTestSummary {
   agent: string;
   description: string;
@@ -464,4 +475,74 @@ export interface NorthCXTestRun extends NorthCXTestRunSummary {
 export interface NorthCXTestDraft {
   scenario: NorthCXTestDefinition;
   warnings: string[];
+}
+
+/** An agent's definition. NorthCX defines the format; the app only changes the parts it has a control for. */
+export interface NorthCXAgentSpec {
+  [key: string]: unknown;
+  /** Actions whose every use waits for a person, on top of any rule the action has. */
+  approvals?: { always?: string[] };
+  audience?: 'customer' | 'staff';
+  forced_handoff?: { name: string }[];
+  id: string;
+  instructions: string;
+  tools: string[];
+}
+
+export interface NorthCXAgentVersion {
+  author: string;
+  createdAt: number;
+  /** It has been live before. */
+  everReleased: boolean;
+  live: boolean;
+  note: string | null;
+  number: number;
+}
+
+export interface NorthCXAgentVersionDetail extends NorthCXAgentVersion {
+  spec: NorthCXAgentSpec;
+}
+
+export interface NorthCXLiveAgent {
+  /** Absent while the server's own file is used and nothing was ever released. */
+  release: { by: string; createdAt: number; previousVersion: number | null } | null;
+  spec: NorthCXAgentSpec;
+  /** Null when the server's own file is what customers get. */
+  version: number | null;
+}
+
+/** Something an agent can be allowed to do. */
+export interface NorthCXAction {
+  /** The action has its own rule that can hold a use of it for a person. */
+  approval: boolean;
+  audience: 'customer' | 'staff';
+  description: string;
+  effect: 'read' | 'write';
+  name: string;
+}
+
+export interface NorthCXChecklist {
+  checks: {
+    detail: string;
+    key: string;
+    status: 'fail' | 'info' | 'pass' | 'warn';
+    title: string;
+  }[];
+  ready: boolean;
+}
+
+/** What comes of asking for a release. Some servers need a second person to agree first. */
+export interface NorthCXReleaseOutcome {
+  message?: string;
+}
+
+export interface NorthCXTryTurn {
+  role: 'assistant' | 'user';
+  text: string;
+}
+
+export interface NorthCXTryAnswer {
+  reply: string;
+  status: string;
+  toolsCalled: string[];
 }

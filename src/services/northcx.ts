@@ -1,10 +1,12 @@
 import type {
+  NorthCXAgentSpec,
   NorthCXConversationFilter,
   NorthCXCustomerTarget,
   NorthCXReviewInput,
   NorthCXScorecardInput,
   NorthCXTestDefinition,
-  NorthCXTestMode,
+  NorthCXTestRequest,
+  NorthCXTryTurn,
   NorthCXWebsiteSettings,
 } from '@lobechat/types';
 
@@ -56,11 +58,26 @@ class NorthCXClientService {
     lambdaClient.northcx.saveScorecard.mutate(scorecard);
   scorecard = () => lambdaClient.northcx.scorecard.query();
 
+  actions = () => lambdaClient.northcx.actions.query();
+  agentVersion = (id: string, version: number) =>
+    lambdaClient.northcx.agentVersion.query({ id, version });
+  agentVersions = (id: string) => lambdaClient.northcx.agentVersions.query({ id });
+  liveAgent = (id: string) => lambdaClient.northcx.liveAgent.query({ id });
+  releaseAgent = (id: string, version: number, environment: 'production' | 'staging') =>
+    lambdaClient.northcx.releaseAgent.mutate({ environment, id, version });
+  releaseChecklist = (id: string, version: number) =>
+    lambdaClient.northcx.releaseChecklist.query({ id, version });
+  rollBackAgent = (id: string, toVersion?: number) =>
+    lambdaClient.northcx.rollBackAgent.mutate({ id, toVersion });
+  saveAgent = (spec: NorthCXAgentSpec, note?: string) =>
+    lambdaClient.northcx.saveAgent.mutate({ note, spec });
+  tryAgent = (spec: NorthCXAgentSpec, history: NorthCXTryTurn[], message: string) =>
+    lambdaClient.northcx.tryAgent.mutate({ history, message, spec });
+
   createTest = (test: NorthCXTestDefinition) => lambdaClient.northcx.createTest.mutate(test);
   deleteTest = (name: string) => lambdaClient.northcx.deleteTest.mutate({ name });
   draftTest = (sessionId: string) => lambdaClient.northcx.draftTest.mutate({ sessionId });
-  runTests = (mode: NorthCXTestMode, only?: string) =>
-    lambdaClient.northcx.runTests.mutate({ mode, only });
+  runTests = (request: NorthCXTestRequest) => lambdaClient.northcx.runTests.mutate(request);
   test = (name: string) => lambdaClient.northcx.test.query({ name });
   testRun = (id: string) => lambdaClient.northcx.testRun.query({ id });
   testRuns = () => lambdaClient.northcx.testRuns.query();

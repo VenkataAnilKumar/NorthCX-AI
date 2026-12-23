@@ -352,32 +352,23 @@ describe('NorthCXService errors', () => {
     });
   });
 
-  it('matches each test with its newest result, and says when that is out of date', async () => {
-    const result = (name: string, passed: boolean, digest: string, agent = 'v2') => ({
+  it('judges tests by the live version of the agent', async () => {
+    const result = (name: string, passed: boolean, digest: string, agent = 'live') => ({
       agent_digest: agent,
       name,
       passed,
       scenario_digest: digest,
     });
+    const gate = { agent: 'support', covered: 1, reasons: [], required: 2, satisfied: false };
     const routes: Record<string, unknown> = {
-      '/v1/simulations/gate': {
-        gates: [
-          {
-            agent: 'support',
-            agentDigest: 'v2',
-            covered: 1,
-            reasons: [],
-            required: 2,
-            satisfied: false,
-          },
-        ],
-      },
+      '/v1/agents': { agents: [{ digest: 'live', id: 'support', version: 3 }] },
+      '/v1/simulations/gate?agent=support&version=3': { gates: [{ ...gate, agentDigest: 'live' }] },
       '/v1/simulations/runs?limit=10': { runs: [{ id: 'new' }, { id: 'old' }] },
       '/v1/simulations/runs/new': {
         createdAt: 20,
         id: 'new',
         mode: 'scripted',
-        results: [result('same', false, 'a')],
+        results: [result('same', false, 'a'), result('draft-run-since', false, 'e', 'draft')],
       },
       '/v1/simulations/runs/old': {
         createdAt: 10,
@@ -386,7 +377,8 @@ describe('NorthCXService errors', () => {
         results: [
           result('same', true, 'a'),
           result('edited', true, 'before'),
-          result('agent-changed', true, 'c', 'v1'),
+          result('agent-changed', true, 'c', 'earlier'),
+          result('draft-run-since', true, 'e'),
         ],
       },
       '/v1/simulations/scenarios': {
@@ -396,6 +388,7 @@ describe('NorthCXService errors', () => {
           ['same', 'a'],
           ['edited', 'after'],
           ['agent-changed', 'c'],
+          ['draft-run-since', 'e'],
           ['never-run', 'd'],
         ].map(([name, digest]) => ({
           agent: 'support',
@@ -413,26 +406,56 @@ describe('NorthCXService errors', () => {
 
     const { checks, tests } = await service.tests();
 
-    expect(checks).toEqual([
-      { agent: 'support', covered: 1, reasons: [], required: 2, satisfied: false },
-    ]);
+    expect(checks).toEqual([gate]);
     expect(
       tests.map(({ latest }) => latest && [latest.runId, latest.passed, latest.upToDate]),
-    ).toEqual([['new', false, true], ['old', true, false], ['old', true, false], undefined]);
+    ).toEqual([
+      ['new', false, true],
+      ['old', true, false],
+      ['old', true, false],
+      ['old', true, true],
+      undefined,
+    ]);
   });
 
-  it('leaves out grading by an AI unless a real model runs the tests', async () => {
-    answer({ id: 'r1' });
+  it('runs tests on the version asked for, or else the live one', async () => {
+    const version = (number: number | null) =>
+      answer({ agents: [{ digest: 'd', id: 'support', version: number }] });
+    const body = (index: number) => JSON.parse(String(sent(index).init.body));
 
-    await service.runTests('scripted', 'late-order');
-    await service.runTests('live');
-
-    expect(JSON.parse(String(sent().init.body))).toEqual({
+    version(3);
+    await service.runTests({ agent: 'support', mode: 'scripted', only: 'late-order' });
+    expect(body(1)).toEqual({
+      agent: 'support',
       mode: 'scripted',
       only: 'late-order',
       skipJudge: true,
+      version: 3,
     });
-    expect(JSON.parse(String(sent(1).init.body))).toEqual({ mode: 'live', skipJudge: false });
+
+    fetchMock.mockClear();
+    await service.runTests({ agent: 'support', mode: 'live', version: 4 });
+    expect(body(0)).toEqual({ agent: 'support', mode: 'live', skipJudge: false, version: 4 });
+
+    fetchMock.mockClear();
+    version(null);
+    await service.runTests({ agent: 'support', mode: 'live' });
+    expect(body(1)).toEqual({ mode: 'live', skipJudge: false });
+  });
+
+  it('passes on only what the app shows of a release and a try', async () => {
+    answer({ message: 'production needs a second person', requested_by: 'ana' });
+    expect(await service.releaseAgent('support', 2, 'production')).toEqual({
+      message: 'production needs a second person',
+    });
+
+    answer({ events: ['a trace'], reply: 'Hi', status: 'completed', toolsCalled: [] });
+    const spec = { id: 'support', instructions: 'Hi', tools: [] };
+    expect(await service.tryAgent(spec, [], 'Hello')).toEqual({
+      reply: 'Hi',
+      status: 'completed',
+      toolsCalled: [],
+    });
   });
 
   it('does not take a page that is not JSON for a success', async () => {

@@ -81,15 +81,19 @@ const countText = ({ counts }: NorthCXTestRunSummary) =>
   `${counts.passed} of ${counts.total} passed`;
 
 interface RunTestsProps {
+  agent: string;
   initialMode: NorthCXTestMode;
   label: string;
   modes: NorthCXTestMode[];
   onDone: (run: NorthCXTestRunSummary) => Promise<unknown> | void;
   /** Only tests whose name holds this. */
   only?: string;
+  /** Without one, the version customers get now. */
+  version?: number;
 }
 
-export const RunTests = memo<RunTestsProps>(({ initialMode, label, modes, onDone, only }) => {
+export const RunTests = memo<RunTestsProps>((props) => {
+  const { agent, initialMode, label, modes, onDone, only, version } = props;
   const [mode, setMode] = useState(initialMode);
   const [running, setRunning] = useState(false);
   const [failure, setFailure] = useState<string>();
@@ -98,7 +102,7 @@ export const RunTests = memo<RunTestsProps>(({ initialMode, label, modes, onDone
     setRunning(true);
     setFailure(undefined);
     try {
-      const finished = await northcxService.runTests(mode, only);
+      const finished = await northcxService.runTests({ agent, mode, only, version });
       const allPassed = finished.counts.failed === 0;
       toast[allPassed ? 'success' : 'warning'](`Finished: ${countText(finished)}.`);
       await onDone(finished);
@@ -131,13 +135,16 @@ export const RunTests = memo<RunTestsProps>(({ initialMode, label, modes, onDone
 });
 
 interface RunsProps {
+  /** Every agent there is, the one to offer first in front. */
+  agents: string[];
   modes: NorthCXTestMode[];
   onOpen: (runId: string) => void;
   onRun: () => Promise<unknown>;
 }
 
-export const Runs = memo<RunsProps>(({ modes, onOpen, onRun }) => {
+export const Runs = memo<RunsProps>(({ agents, modes, onOpen, onRun }) => {
   const canRun = useCan('simulations:run');
+  const [agent, setAgent] = useState(agents[0]);
   const { data, error, mutate } = useTestRuns();
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
   if (!data) return <Loading debugId={'NorthCXTestRuns'} />;
@@ -146,8 +153,17 @@ export const Runs = memo<RunsProps>(({ modes, onOpen, onRun }) => {
     <Pane>
       <Flexbox gap={12}>
         <Heading>Run every test</Heading>
+        {canRun && agents.length > 1 && (
+          <FilterSelect
+            name={'Agent to test'}
+            options={agents.map((id) => ({ label: agentName(id), value: id }))}
+            value={agent}
+            onChange={(value) => setAgent(String(value))}
+          />
+        )}
         {canRun ? (
           <RunTests
+            agent={agent}
             initialMode={'scripted'}
             label={'Run every test'}
             modes={modes}
@@ -236,15 +252,15 @@ export const ReleaseChecks = ({ checks }: Pick<NorthCXTests, 'checks'>) => (
   <Pane>
     <Hint>
       A new version of an agent can only go live once every required test has passed for exactly
-      that version, with recorded replies or your AI model. This shows the version each agent’s
-      settings file describes. NorthCX checks any other version when you release it.
+      that version, with recorded replies or your AI model. This shows the versions that are live
+      now. For another version, open the agent under Agents.
     </Hint>
     {checks.length === 0 && <Hint>There are no agents to check.</Hint>}
     {checks.map(({ agent, covered, reasons, required, satisfied }) => (
       <Flexbox gap={8} key={agent}>
         <Heading>{agentName(agent)}</Heading>
         <Verdict good={satisfied}>
-          {satisfied ? 'Ready to release' : 'Not ready to release'}
+          {satisfied ? 'Every needed test passed' : 'Some needed tests have not passed'}
         </Verdict>
         <Hint>
           {covered} of {required} required tests passed.
