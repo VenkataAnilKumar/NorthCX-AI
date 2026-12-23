@@ -1,5 +1,6 @@
 'use client';
 
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { Flexbox, highlighterThemes, mermaidThemes, Select, Tabs } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import isEqual from 'fast-deep-equal';
@@ -17,6 +18,10 @@ import { type UserGeneralConfig } from '@/types/user/settings';
 import ChatTransitionPreview from './ChatTransitionPreview';
 import HighlighterPreview from './HighlighterPreview';
 import MermaidPreview from './MermaidPreview';
+
+/** The library names its own theme after its maker; here it is the app's default. */
+const themeName = ({ displayName, id }: { displayName: string; id: string }) =>
+  id === 'lobe-theme' ? BRANDING_NAME : displayName;
 
 type ThemeKey = keyof Pick<
   UserGeneralConfig,
@@ -92,7 +97,7 @@ const Themes = memo(() => {
             <Select
               value={general.highlighterTheme}
               options={highlighterThemes.map((item) => ({
-                label: item.displayName,
+                label: themeName(item),
                 value: item.id,
               }))}
               style={{
@@ -119,7 +124,7 @@ const Themes = memo(() => {
             <Select
               value={general.mermaidTheme}
               options={mermaidThemes.map((item) => ({
-                label: item.displayName,
+                label: themeName(item),
                 value: item.id,
               }))}
               style={{
