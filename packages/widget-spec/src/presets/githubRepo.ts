@@ -8,7 +8,7 @@ if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
   process.exit(1);
 }
 
-const headers = { 'User-Agent': 'lobehub-widget' };
+const headers = { 'User-Agent': 'northcx-widget' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
 
 const res = await fetch('https://api.github.com/repos/' + repo, { headers });

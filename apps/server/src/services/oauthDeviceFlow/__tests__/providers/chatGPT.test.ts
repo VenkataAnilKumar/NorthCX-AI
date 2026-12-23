@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { CURRENT_VERSION } from '@lobechat/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ChatGPTOAuthService, extractChatGPTAccountId } from '../../providers/chatGPT';
@@ -66,7 +65,7 @@ describe('ChatGPTOAuthService', () => {
         body: JSON.stringify({ client_id: config.clientId }),
         headers: {
           'Content-Type': 'application/json',
-          'User-Agent': `LobeHub/${CURRENT_VERSION}`,
+          'User-Agent': 'LobeHub/2.3.11',
         },
         method: 'POST',
       }),

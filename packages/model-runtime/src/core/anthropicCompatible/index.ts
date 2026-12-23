@@ -156,7 +156,7 @@ export const createDefaultAnthropicClient = <T extends Record<string, any> = any
   const betaHeaders = process.env.ANTHROPIC_BETA_HEADERS;
   const baseURL = normalizeAnthropicCompatibleBaseURL(options.baseURL);
   const defaultHeaders = {
-    'User-Agent': `lobehub/${CURRENT_VERSION}`,
+    'User-Agent': `northcx/${CURRENT_VERSION}`,
     ...options.defaultHeaders,
     ...(betaHeaders ? { 'anthropic-beta': betaHeaders } : {}),
   };

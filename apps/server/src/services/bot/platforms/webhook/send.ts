@@ -52,7 +52,7 @@ export const postSignedWebhook = async ({
         body,
         headers: {
           'Content-Type': 'application/json',
-          'User-Agent': 'LobeHub-Webhooks/1.0',
+          'User-Agent': 'NorthCX-Webhooks/1.0',
           ...headers,
           [BOT_WEBHOOK_HEADERS.signature]: signWebhookPayload(secret, timestamp, body),
           [BOT_WEBHOOK_HEADERS.timestamp]: String(timestamp),

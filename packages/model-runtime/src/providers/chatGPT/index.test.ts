@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { CURRENT_VERSION } from '@lobechat/const';
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -33,10 +32,10 @@ describe('LobeChatGPTAI', () => {
     expect(headers).toEqual(
       expect.objectContaining({
         'ChatGPT-Account-Id': 'account-id',
-        'User-Agent': `LobeHub/${CURRENT_VERSION}`,
+        'User-Agent': 'LobeHub/2.3.11',
         'originator': 'lobehub',
         'session-id': expect.any(String),
-        'version': CURRENT_VERSION,
+        'version': '2.3.11',
       }),
     );
   });

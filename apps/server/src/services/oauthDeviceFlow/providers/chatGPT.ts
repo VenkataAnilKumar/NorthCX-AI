@@ -1,12 +1,13 @@
-import { CURRENT_VERSION } from '@lobechat/const';
-
 import type { OAuthDeviceFlowConfig } from '@/types/aiProvider';
 
 import { type DeviceCodeResponse, OAuthDeviceFlowService, type PollResult } from '../index';
 
 const DEVICE_CODE_TTL_SECONDS = 15 * 60;
 const POLLING_SAFETY_MARGIN_SECONDS = 3;
-const USER_AGENT = `LobeHub/${CURRENT_VERSION}`;
+// OpenAI sees this client name and version when someone signs in with ChatGPT, and may turn away one it
+// does not know. So they stay as they were, whatever this app's own version is.
+const CLIENT_VERSION = '2.3.11';
+const USER_AGENT = `LobeHub/${CLIENT_VERSION}`;
 
 interface ChatGPTDeviceState {
   deviceAuthId: string;

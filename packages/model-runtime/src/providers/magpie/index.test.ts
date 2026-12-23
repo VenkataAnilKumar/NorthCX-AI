@@ -58,7 +58,7 @@ describe('params', () => {
     expect(params.baseURL).toBe('http://127.0.0.1:3425/v1');
   });
 
-  it('names LobeHub in the User-Agent the gateway counts callers by', () => {
+  it('names NorthCX in the User-Agent the gateway counts callers by', () => {
     const client = params.customClient!.createClient!({ apiKey: 'placeholder-to-avoid-error' });
 
     expect(client).toBeInstanceOf(OpenAI);
@@ -67,7 +67,7 @@ describe('params', () => {
       (client['_options']?.defaultHeaders as Record<string, string | undefined> | undefined)?.[
         'User-Agent'
       ],
-    ).toMatch(/^lobehub\//);
+    ).toMatch(/^northcx\//);
   });
 
   it('keeps a header it was handed, rather than overwriting it', () => {

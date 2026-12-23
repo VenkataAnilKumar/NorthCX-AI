@@ -1,29 +1,18 @@
 {
-  "name": "@lobehub/lobehub",
-  "version": "2.3.11",
-  "description": "LobeHub - an open-source,comprehensive AI Agent framework that supports speech synthesis, multimodal, and extensible Function Call plugin system. Supports one-click free deployment of your private ChatGPT/LLM web application.",
-  "keywords": [
-    "framework",
-    "chatbot",
-    "chatgpt",
-    "nextjs",
-    "vercel-ai",
-    "openai",
-    "azure-openai",
-    "visual-model",
-    "tts",
-    "stt"
-  ],
-  "homepage": "https://github.com/lobehub/lobehub",
-  "bugs": {
-    "url": "https://github.com/lobehub/lobehub/issues/new/choose"
-  },
+  "name": "northcx-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Where people work alongside customer-service agents: approvals, conversations, customers, knowledge, tests and quality.",
+  "homepage": "https://github.com/VenkataAnilKumar/northcx-workspace",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lobehub/lobehub.git"
+    "url": "https://github.com/VenkataAnilKumar/northcx-workspace.git"
   },
-  "license": "MIT",
-  "author": "LobeHub <i@lobehub.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "NorthCX",
+  "contributors": [
+    "LobeHub <i@lobehub.com>"
+  ],
   "sideEffects": [
     "./src/initialize.ts",
     "./src/libs/providerIcon.ts",

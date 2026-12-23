@@ -259,12 +259,12 @@ export const params = {
     // The gateway names the caller by its key (`magpie-<app>`) or else by its
     // User-Agent. The OpenAI SDK builds one from its class name, which a
     // minified build shortens to a single letter, so magpie would count
-    // LobeHub's calls under that letter.
+    // NorthCX's calls under that letter.
     createClient: (options: any) =>
       new OpenAI({
         ...options,
         defaultHeaders: {
-          'User-Agent': `lobehub/${CURRENT_VERSION}`,
+          'User-Agent': `northcx/${CURRENT_VERSION}`,
           ...options?.defaultHeaders,
         },
       }),
