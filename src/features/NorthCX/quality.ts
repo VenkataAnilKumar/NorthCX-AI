@@ -79,7 +79,8 @@ export const draftOf = ({ check, id, label, n, phrases, weight }: NorthCXRule): 
   weight: String(weight),
 });
 
-const phrasesOf = (text: string) =>
+/** One phrase on each line. */
+export const phrasesOf = (text: string) =>
   text
     .split('\n')
     .map((line) => line.trim())

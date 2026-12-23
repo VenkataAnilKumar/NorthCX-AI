@@ -2,6 +2,7 @@ import {
   BookOpenIcon,
   ClipboardCheckIcon,
   ContactIcon,
+  FlaskConicalIcon,
   HeadsetIcon,
   HomeIcon,
   InboxIcon,
@@ -112,6 +113,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Knowledge,
           title: 'Knowledge',
           url: '/knowledge',
+        },
+        {
+          group: 'Build',
+          icon: FlaskConicalIcon,
+          key: SidebarTabKey.Simulations,
+          title: 'Simulations',
+          url: '/simulations',
         },
         {
           group: 'Improve',

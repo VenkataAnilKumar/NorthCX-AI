@@ -3,6 +3,8 @@ import type {
   NorthCXCustomerTarget,
   NorthCXReviewInput,
   NorthCXScorecardInput,
+  NorthCXTestDefinition,
+  NorthCXTestMode,
   NorthCXWebsiteSettings,
 } from '@lobechat/types';
 
@@ -53,6 +55,17 @@ class NorthCXClientService {
   saveScorecard = (scorecard: NorthCXScorecardInput) =>
     lambdaClient.northcx.saveScorecard.mutate(scorecard);
   scorecard = () => lambdaClient.northcx.scorecard.query();
+
+  createTest = (test: NorthCXTestDefinition) => lambdaClient.northcx.createTest.mutate(test);
+  deleteTest = (name: string) => lambdaClient.northcx.deleteTest.mutate({ name });
+  draftTest = (sessionId: string) => lambdaClient.northcx.draftTest.mutate({ sessionId });
+  runTests = (mode: NorthCXTestMode, only?: string) =>
+    lambdaClient.northcx.runTests.mutate({ mode, only });
+  test = (name: string) => lambdaClient.northcx.test.query({ name });
+  testRun = (id: string) => lambdaClient.northcx.testRun.query({ id });
+  testRuns = () => lambdaClient.northcx.testRuns.query();
+  tests = () => lambdaClient.northcx.tests.query();
+  updateTest = (test: NorthCXTestDefinition) => lambdaClient.northcx.updateTest.mutate(test);
 
   createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
     lambdaClient.northcx.createKnowledgeSource.mutate(source);

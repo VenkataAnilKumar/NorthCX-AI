@@ -369,3 +369,99 @@ export interface NorthCXCoachingNote {
   note: string;
   sessionId: string;
 }
+
+/** One step of a test. NorthCX defines the format; the app only reads and writes the parts it has a control for. */
+export type NorthCXTestStep = Record<string, unknown>;
+
+export interface NorthCXTestDefinition {
+  [key: string]: unknown;
+  agent: string;
+  description?: string;
+  /** Checks over the whole conversation. */
+  expect?: Record<string, unknown>;
+  /** The AI's recorded replies. Without them, only a real or demo model can run the test. */
+  model?: unknown[];
+  name: string;
+  required?: boolean;
+  turns: NorthCXTestStep[];
+}
+
+export interface NorthCXTest {
+  definition: NorthCXTestDefinition;
+  editable: boolean;
+  name: string;
+  required: boolean;
+  source: 'file' | 'managed';
+  updatedAt: number | null;
+  updatedBy: string | null;
+}
+
+export type NorthCXTestMode = 'demo' | 'live' | 'scripted';
+
+export interface NorthCXTestSummary {
+  agent: string;
+  description: string;
+  /** The newest result, if one of the latest runs holds one. */
+  latest?: {
+    at: number;
+    mode: NorthCXTestMode;
+    passed: boolean;
+    runId: string;
+    /** Neither the test nor the agent has changed since. */
+    upToDate: boolean;
+  };
+  name: string;
+  required: boolean;
+}
+
+export interface NorthCXReleaseCheck {
+  agent: string;
+  covered: number;
+  reasons: string[];
+  required: number;
+  satisfied: boolean;
+}
+
+export interface NorthCXTests {
+  canSave: boolean;
+  checks: NorthCXReleaseCheck[];
+  modes: NorthCXTestMode[];
+  tests: NorthCXTestSummary[];
+}
+
+export interface NorthCXTestFailure {
+  actual: unknown;
+  check: string;
+  expected: unknown;
+  where: string;
+}
+
+export interface NorthCXTestResult {
+  agent: string;
+  agent_digest: string | null;
+  name: string;
+  notes: string[];
+  passed: boolean;
+  required: boolean;
+  scenario_digest: string;
+  /** A test may be repeated when a real model runs it. */
+  trials: { failures: NorthCXTestFailure[]; passed: boolean }[];
+}
+
+export interface NorthCXTestRunSummary {
+  counts: { failed: number; passed: number; total: number };
+  createdAt: number;
+  id: string;
+  mode: NorthCXTestMode;
+  passed: boolean;
+}
+
+export interface NorthCXTestRun extends NorthCXTestRunSummary {
+  results: NorthCXTestResult[];
+}
+
+/** A test made from a real conversation, for a person to check before saving. */
+export interface NorthCXTestDraft {
+  scenario: NorthCXTestDefinition;
+  warnings: string[];
+}

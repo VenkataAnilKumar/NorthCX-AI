@@ -30,6 +30,7 @@ export enum SidebarTabKey {
   Quality = 'quality',
   Resource = 'resource',
   Setting = 'settings',
+  Simulations = 'simulations',
   Tasks = 'tasks',
   Video = 'video',
 }

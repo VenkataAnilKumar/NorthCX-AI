@@ -123,6 +123,7 @@ const ConversationPanel = memo<ConversationPanelProps>(
     const { data, mutate } = useConversation(sessionId);
     const navigate = useNavigate();
     const canOpenCustomer = useCan('customers:read');
+    const canMakeTest = useCan('scenarios:write');
     const waiting = useQueue().items?.find((item) => item.open && item.sessionId === sessionId);
     if (!data) return null;
 
@@ -184,6 +185,14 @@ const ConversationPanel = memo<ConversationPanelProps>(
         <Button block onClick={() => navigate(`/quality?id=${encodeURIComponent(sessionId)}`)}>
           {data.review ? 'Open the review' : 'Review this conversation'}
         </Button>
+        {canMakeTest && (
+          <Button
+            block
+            onClick={() => navigate(`/simulations?show=new&from=${encodeURIComponent(sessionId)}`)}
+          >
+            Make a test from this
+          </Button>
+        )}
         <Tags
           sessionId={sessionId}
           tags={data.tags}

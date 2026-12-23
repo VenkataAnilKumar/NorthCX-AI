@@ -65,6 +65,20 @@ export const useQualityResults = (days: number) =>
 export const useScorecard = () =>
   useClientDataSWR(['northcx', 'scorecard'], northcxService.scorecard);
 
+export const useTests = () => useClientDataSWR(['northcx', 'tests'], northcxService.tests);
+
+export const useTest = (name: string) =>
+  useClientDataSWR(['northcx', 'test', name], () => northcxService.test(name));
+
+export const useTestRuns = () => useClientDataSWR(['northcx', 'testRuns'], northcxService.testRuns);
+
+/** A finished run never changes. */
+export const useTestRun = (id: string) =>
+  useClientDataSWR(['northcx', 'testRun', id], () => northcxService.testRun(id), {
+    revalidateIfStale: false,
+    revalidateOnFocus: false,
+  });
+
 /** Without a conversation, the newest notes on any. */
 export const useCoachingNotes = (sessionId?: string) =>
   useClientDataSWR(['northcx', 'coachingNotes', sessionId], () =>

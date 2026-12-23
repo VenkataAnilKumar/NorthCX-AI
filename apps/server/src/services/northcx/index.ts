@@ -28,6 +28,13 @@ import type {
   NorthCXScorecard,
   NorthCXScorecardInput,
   NorthCXSearchIndex,
+  NorthCXTest,
+  NorthCXTestDefinition,
+  NorthCXTestDraft,
+  NorthCXTestMode,
+  NorthCXTestRun,
+  NorthCXTestRunSummary,
+  NorthCXTests,
   NorthCXWebsites,
   NorthCXWebsiteSettings,
 } from '@lobechat/types';
@@ -38,6 +45,8 @@ const TIMEOUT_MS = 30_000;
 const DECISION_TIMEOUT_MS = 120_000;
 /** An AI model that runs on the company's own machine can take a while. */
 const OPINION_TIMEOUT_MS = 120_000;
+/** NorthCX answers once every test has run. Node gives up on any answer after 300 seconds. */
+const TEST_RUN_TIMEOUT_MS = 290_000;
 /** NorthCX gives itself 25 seconds to read a PDF, after the upload. */
 const IMPORT_TIMEOUT_MS = 60_000;
 
@@ -56,6 +65,8 @@ export class NorthCXError extends Error {
 const MAX_CONVERSATIONS = 200;
 /** The most conversations NorthCX lists for review at once. */
 const MAX_REVIEWS = 200;
+/** How many of the newest runs are searched for each test's latest result. */
+const RECENT_RUNS = 10;
 /** The most documents NorthCX lists at once. */
 const MAX_DOCUMENTS = 1000;
 
@@ -78,6 +89,8 @@ const hideCustomer = <T extends { customerRef: string | null }>(item: FromNorthC
 };
 
 const daysAgo = (days: number) => String(Math.floor(Date.now() / 1000) - days * 86_400);
+
+const testPath = (name: string) => `/v1/simulations/scenarios/${encodeURIComponent(name)}`;
 
 const documentPath = (sourceId: string, externalId: string) =>
   `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/documents/${encodeURIComponent(externalId)}`;
@@ -322,6 +335,85 @@ export class NorthCXService {
       '/v1/quality/judge',
       { sessionId },
       { timeout: OPINION_TIMEOUT_MS },
+    );
+
+  tests = async (): Promise<NorthCXTests> => {
+    const [{ managedAvailable, modes, scenarios }, { gates }, runs] = await Promise.all([
+      this.request<{
+        managedAvailable: boolean;
+        modes: NorthCXTests['modes'];
+        scenarios: {
+          agent: string;
+          description: string;
+          digest: string;
+          name: string;
+          required: boolean;
+        }[];
+      }>('/v1/simulations/scenarios'),
+      this.request<{ gates: (NorthCXTests['checks'][number] & { agentDigest: string | null })[] }>(
+        '/v1/simulations/gate',
+      ),
+      this.testRuns(RECENT_RUNS).then((recent) =>
+        Promise.all(recent.map(({ id }) => this.testRun(id))),
+      ),
+    ]);
+    const versions = new Map(gates.map(({ agent, agentDigest }) => [agent, agentDigest]));
+
+    return {
+      canSave: managedAvailable,
+      checks: gates.map(({ agent, covered, reasons, required, satisfied }) => ({
+        agent,
+        covered,
+        reasons,
+        required,
+        satisfied,
+      })),
+      modes,
+      tests: scenarios.map(({ agent, description, digest, name, required }) => {
+        for (const { createdAt, id, mode, results } of runs) {
+          const result = results.find((item) => item.name === name);
+          if (!result) continue;
+          const upToDate =
+            result.scenario_digest === digest && result.agent_digest === versions.get(agent);
+          const latest = { at: createdAt, mode, passed: result.passed, runId: id, upToDate };
+          return { agent, description, latest, name, required };
+        }
+        return { agent, description, name, required };
+      }),
+    };
+  };
+
+  test = (name: string) => this.request<NorthCXTest>(testPath(name));
+
+  createTest = (scenario: NorthCXTestDefinition) =>
+    this.request<{ name: string }>('/v1/simulations/scenarios', { scenario });
+
+  updateTest = (scenario: NorthCXTestDefinition) =>
+    this.request<{ name: string }>(testPath(scenario.name), { scenario }, { method: 'PUT' });
+
+  deleteTest = (name: string) =>
+    this.request<{ deleted: boolean }>(testPath(name), undefined, { method: 'DELETE' });
+
+  /** NorthCX masks personal data in the draft, and records in the audit log that it was made. */
+  draftTest = (sessionId: string) =>
+    this.request<NorthCXTestDraft>(`/v1/sessions/${encodeURIComponent(sessionId)}/scenario-draft`);
+
+  testRuns = async (limit = 50) =>
+    (await this.request<{ runs: NorthCXTestRunSummary[] }>(`/v1/simulations/runs?limit=${limit}`))
+      .runs;
+
+  testRun = (id: string) =>
+    this.request<NorthCXTestRun>(`/v1/simulations/runs/${encodeURIComponent(id)}`);
+
+  /**
+   * Runs every test, or those whose name contains `only`. Grading by an AI needs a real model; NorthCX
+   * notes where it was left out, and does not count that test toward a release.
+   */
+  runTests = (mode: NorthCXTestMode, only?: string) =>
+    this.request<NorthCXTestRunSummary>(
+      '/v1/simulations/runs',
+      { mode, only, skipJudge: mode !== 'live' },
+      { timeout: TEST_RUN_TIMEOUT_MS },
     );
 
   coachingNotes = async (sessionId?: string) =>

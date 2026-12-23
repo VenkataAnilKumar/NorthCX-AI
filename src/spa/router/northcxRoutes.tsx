@@ -2,6 +2,7 @@ import {
   BookOpenIcon,
   ClipboardCheckIcon,
   ContactIcon,
+  FlaskConicalIcon,
   HeadsetIcon,
   InboxIcon,
   MessagesSquareIcon,
@@ -91,5 +92,17 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'quality',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/simulations'), 'NorthCX > Simulations'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: FlaskConicalIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.simulations',
+      }),
+    },
+    path: 'simulations',
   },
 ];

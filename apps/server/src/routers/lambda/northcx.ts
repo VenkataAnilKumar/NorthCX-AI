@@ -131,6 +131,15 @@ const scorecard = z.object({
   sample: z.number().min(0).max(1),
 });
 
+const testName = z.string().regex(/^[\w.-]{1,120}$/);
+
+/** NorthCX checks a test strictly and says what is wrong with it, so the parts are passed on as they are. */
+const test = z.looseObject({
+  agent: id,
+  name: testName,
+  turns: z.array(z.record(z.string(), z.unknown())).min(1).max(50),
+});
+
 /** NorthCX takes files of up to 10 MB; base64 makes that a third longer. */
 const MAX_FILE_BASE64 = Math.ceil((10 * 1024 * 1024) / 3) * 4;
 
@@ -271,6 +280,19 @@ export const northcxRouter = router({
     .input(z.object({ id }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteCoachingNote(input.id))),
 
+  createTest: personProcedure
+    .input(test)
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.createTest(input))),
+
+  deleteTest: personProcedure
+    .input(z.object({ name: testName }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteTest(input.name))),
+
+  // It writes an audit entry, so it is never repeated like a query.
+  draftTest: personProcedure
+    .input(z.object({ sessionId: id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.draftTest(input.sessionId))),
+
   deleteDocument: personProcedure
     .input(documentId)
     .mutation(({ ctx, input }) =>
@@ -401,6 +423,26 @@ export const northcxRouter = router({
     .mutation(({ ctx, input: { everyHours, sourceId, ...settings } }) =>
       call(() => ctx.northcx.scheduleWebsite(sourceId, settings, everyHours)),
     ),
+
+  runTests: personProcedure
+    .input(z.object({ mode: z.enum(['demo', 'live', 'scripted']), only: testName.optional() }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.runTests(input.mode, input.only))),
+
+  test: connectedProcedure
+    .input(z.object({ name: testName }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.test(input.name))),
+
+  testRun: connectedProcedure
+    .input(z.object({ id }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.testRun(input.id))),
+
+  testRuns: connectedProcedure.query(({ ctx }) => call(() => ctx.northcx.testRuns())),
+
+  tests: connectedProcedure.query(({ ctx }) => call(ctx.northcx.tests)),
+
+  updateTest: personProcedure
+    .input(test)
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.updateTest(input))),
 
   saveScorecard: personProcedure
     .input(scorecard)

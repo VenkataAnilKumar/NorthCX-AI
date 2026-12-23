@@ -352,6 +352,89 @@ describe('NorthCXService errors', () => {
     });
   });
 
+  it('matches each test with its newest result, and says when that is out of date', async () => {
+    const result = (name: string, passed: boolean, digest: string, agent = 'v2') => ({
+      agent_digest: agent,
+      name,
+      passed,
+      scenario_digest: digest,
+    });
+    const routes: Record<string, unknown> = {
+      '/v1/simulations/gate': {
+        gates: [
+          {
+            agent: 'support',
+            agentDigest: 'v2',
+            covered: 1,
+            reasons: [],
+            required: 2,
+            satisfied: false,
+          },
+        ],
+      },
+      '/v1/simulations/runs?limit=10': { runs: [{ id: 'new' }, { id: 'old' }] },
+      '/v1/simulations/runs/new': {
+        createdAt: 20,
+        id: 'new',
+        mode: 'scripted',
+        results: [result('same', false, 'a')],
+      },
+      '/v1/simulations/runs/old': {
+        createdAt: 10,
+        id: 'old',
+        mode: 'demo',
+        results: [
+          result('same', true, 'a'),
+          result('edited', true, 'before'),
+          result('agent-changed', true, 'c', 'v1'),
+        ],
+      },
+      '/v1/simulations/scenarios': {
+        managedAvailable: true,
+        modes: ['scripted', 'demo'],
+        scenarios: [
+          ['same', 'a'],
+          ['edited', 'after'],
+          ['agent-changed', 'c'],
+          ['never-run', 'd'],
+        ].map(([name, digest]) => ({
+          agent: 'support',
+          description: '',
+          digest,
+          name,
+          required: true,
+        })),
+      },
+    };
+    fetchMock.mockImplementation(async (url) => {
+      const { pathname, search } = new URL(String(url));
+      return new Response(JSON.stringify(routes[pathname + search]));
+    });
+
+    const { checks, tests } = await service.tests();
+
+    expect(checks).toEqual([
+      { agent: 'support', covered: 1, reasons: [], required: 2, satisfied: false },
+    ]);
+    expect(
+      tests.map(({ latest }) => latest && [latest.runId, latest.passed, latest.upToDate]),
+    ).toEqual([['new', false, true], ['old', true, false], ['old', true, false], undefined]);
+  });
+
+  it('leaves out grading by an AI unless a real model runs the tests', async () => {
+    answer({ id: 'r1' });
+
+    await service.runTests('scripted', 'late-order');
+    await service.runTests('live');
+
+    expect(JSON.parse(String(sent().init.body))).toEqual({
+      mode: 'scripted',
+      only: 'late-order',
+      skipJudge: true,
+    });
+    expect(JSON.parse(String(sent(1).init.body))).toEqual({ mode: 'live', skipJudge: false });
+  });
+
   it('does not take a page that is not JSON for a success', async () => {
     fetchMock.mockResolvedValue(new Response('<html></html>'));
 
