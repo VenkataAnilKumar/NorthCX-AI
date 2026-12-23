@@ -577,7 +577,7 @@ describe('useSignIn', () => {
     });
 
     it('should preserve a mobile app callback scheme', async () => {
-      const mobileCallbackUrl = 'com.lobehub.app:///auth/callback';
+      const mobileCallbackUrl = 'com.example.app:///auth/callback';
       mockSearchParamsGet.mockImplementation((key: string) =>
         key === 'callbackUrl' ? mobileCallbackUrl : null,
       );

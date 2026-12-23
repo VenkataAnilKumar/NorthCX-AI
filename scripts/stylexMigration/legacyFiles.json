@@ -168,7 +168,6 @@
   "src/features/AgentViewAll/LabelTags.tsx",
   "src/features/AgentViewAll/ListConfig.tsx",
   "src/features/AgentViewAll/SidebarAgentsSection.tsx",
-  "src/features/AlertBanner/CloudBanner.tsx",
   "src/features/ArtworkStudio/Content.tsx",
   "src/features/AttachmentInput/AttachmentMenu.tsx",
   "src/features/AudioPlayer/index.tsx",

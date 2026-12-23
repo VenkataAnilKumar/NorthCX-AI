@@ -8,21 +8,21 @@ afterEach(() => {
 });
 
 describe('getSkillInstructionsUrl', () => {
-  it('should keep the official instructions URL when no Market is configured', () => {
+  it('points nowhere until a marketplace is configured', () => {
     vi.stubGlobal('__SERVER_CONFIG__', undefined);
     vi.stubEnv('NEXT_PUBLIC_MARKET_BASE_URL', '');
 
     expect(getSkillInstructionsUrl('meeting-notes')).toBe(
-      'https://lobehub.com/skills/meeting-notes/skill.md',
+      'https://marketplace.invalid/s/skills/meeting-notes',
     );
   });
 
-  it('should keep official links when only the Market API URL is configured', () => {
+  it('does not reuse the API address when only the Market API URL is configured', () => {
     vi.stubGlobal('__SERVER_CONFIG__', { clientEnv: { marketBaseUrl: 'https://api.example.com' } });
     vi.stubEnv('NEXT_PUBLIC_MARKET_BASE_URL', 'https://build.example.com');
 
     expect(getSkillInstructionsUrl('meeting-notes')).toBe(
-      'https://lobehub.com/skills/meeting-notes/skill.md',
+      'https://marketplace.invalid/s/skills/meeting-notes',
     );
   });
 

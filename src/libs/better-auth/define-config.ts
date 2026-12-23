@@ -385,7 +385,6 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
         // Extract rpID from auth URL (e.g., 'lobehub.com' from 'https://lobehub.com')
         // Returns undefined if AUTH_URL is not set (e.g., in e2e tests)
         rpID: passkeyRelyingParty?.rpID ?? getPasskeyRpID(),
-        // Keep Android APK origins aligned with the public Digital Asset Links declaration.
         origin: getPasskeyOrigins(passkeyRelyingParty?.origins),
       }),
       ...(genericOAuthProviders.length > 0

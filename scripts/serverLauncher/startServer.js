@@ -8,11 +8,6 @@ const { existsSync } = require('node:fs');
 // Resolve shared module path for both local dev and Docker environments
 // Local: scripts/serverLauncher/startServer.js -> scripts/_shared/...
 // Docker: /app/startServer.js -> /app/scripts/_shared/...
-const localPath = path.join(__dirname, '..', '_shared', 'checkDeprecatedAuth.js');
-const dockerPath = '/app/scripts/_shared/checkDeprecatedAuth.js';
-const sharedModulePath = existsSync(localPath) ? localPath : dockerPath;
-
-const { checkDeprecatedAuth } = require(sharedModulePath);
 const gatewayCheckLocalPath = path.join(__dirname, '..', '_shared', 'checkGatewayConfig.js');
 const gatewayCheckDockerPath = '/app/scripts/_shared/checkGatewayConfig.js';
 const { checkGatewayConfig } = require(
@@ -250,8 +245,6 @@ const runServer = async () => {
 
 // Main execution block
 (async () => {
-  // Check for deprecated auth env vars first - fail fast if found
-  checkDeprecatedAuth({ action: 'restart' });
   // Warn loudly when an upgraded Compose stack enables Gateway Mode without its .env settings
   checkGatewayConfig();
 

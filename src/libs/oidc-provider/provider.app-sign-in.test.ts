@@ -26,7 +26,7 @@ vi.mock('@northcx/business-const', async (importOriginal) => ({
   BUSINESS_OIDC_APP_SIGN_INS: [
     {
       appName: 'Example',
-      clientIds: ['lobehub-desktop', 'lobehub-mobile'],
+      clientIds: ['lobehub-desktop'],
       signInPath: '/signin/example',
       signUpPath: '/signup/example',
     },
@@ -34,7 +34,9 @@ vi.mock('@northcx/business-const', async (importOriginal) => ({
 }));
 vi.mock('@/envs/auth', () => ({ authEnv: authEnvMock }));
 vi.mock('@/config/db', () => ({ serverDBEnv: { KEY_VAULTS_SECRET: 'test-secret-key' } }));
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'http://localhost:3010' } }));
+vi.mock('@/envs/app', () => ({
+  appEnv: { APP_URL: 'http://localhost:3010', MARKET_BASE_URL: 'https://market.example.com' },
+}));
 vi.mock('@/server/services/projectReview/sites', () => ({ findSiteForOrigin: vi.fn() }));
 vi.mock('@/database/models/user', () => ({
   UserModel: {
@@ -209,20 +211,6 @@ describe('app sign-in confirmation', () => {
     const silent = await visit(authorize(APP_CLIENT_ID, APP_REDIRECT_URI, { prompt: 'none' }));
 
     expect(new URL(silent.location!).searchParams.get('error')).toBe('login_required');
-  });
-
-  it('asks a native app to confirm the account before its own consent step', async () => {
-    const { visit } = browser();
-    const nativeRedirect = 'com.lobehub.app://auth/callback';
-    await signInOnce(visit, authorize('lobehub-mobile', nativeRedirect));
-
-    const again = await visit(authorize('lobehub-mobile', nativeRedirect));
-    const interaction = await provider.Interaction.find(uidOf(again.location));
-
-    // Native clients are asked for consent every time, and the consent page submits itself for
-    // built-in apps, so the login prompt is the one that shows the account and the switch.
-    expect(pathOf(again.location).startsWith(APP_SIGN_IN_PATH)).toBe(true);
-    expect(interaction?.prompt.name).toBe('login');
   });
 
   it('still signs clients without sign-in pages in silently the second time', async () => {

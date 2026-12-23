@@ -59,7 +59,7 @@ describe('toAbsoluteAuthCallbackUrl', () => {
 
   it.each([
     'https://app.example.com/workspace',
-    'com.lobehub.app:///auth/callback',
+    'com.example.app:///auth/callback',
     '//evil.com/callback',
     '/\\evil.com',
   ])('should preserve non-relative callback %s', (callbackUrl) => {

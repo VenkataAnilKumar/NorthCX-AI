@@ -96,7 +96,7 @@ RUN /tmp/ffmpeg -hide_banner -version > /dev/null && rm /tmp/ffmpeg
 
 COPY . .
 
-# Prebuild: env checks (checkDeprecatedAuth, checkRequiredEnvVars, printEnvInfo) then remove desktop-only code
+# Prebuild: env checks (checkRequiredEnvVars, printEnvInfo) then remove desktop-only code
 RUN pnpm exec tsx scripts/dockerPrebuild.mts
 
 RUN pnpm run build:docker

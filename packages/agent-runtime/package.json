@@ -2,7 +2,6 @@
   "name": "@northcx/agent-runtime",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://github.com/lobehub/lobehub/tree/canary/packages/agent-runtime",
   "license": "MIT",
   "main": "./src/index.ts",
   "scripts": {

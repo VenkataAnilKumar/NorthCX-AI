@@ -8,10 +8,8 @@
     "pipeline",
     "processor",
     "chat",
-    "ai",
-    "lobe"
+    "ai"
   ],
-  "homepage": "https://github.com/lobehub/lobehub/tree/canary/packages/context-engine",
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",

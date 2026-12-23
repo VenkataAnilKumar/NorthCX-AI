@@ -64,8 +64,6 @@ const GPT_MODEL_PATTERN =
  * Codex-compatible gateways namespace OpenAI models as `codex/gpt-*`. These models still use
  * the Responses contract, so capability detection must preserve that namespace separately from
  * OpenRouter's `openai/*` model IDs.
- *
- * @see https://github.com/lobehub/lobehub/issues/17831
  */
 const CODEX_MODEL_PREFIX = 'codex/';
 const OPENROUTER_OPENAI_MODEL_PREFIX = 'openai/';

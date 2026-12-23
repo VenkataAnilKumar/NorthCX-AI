@@ -18,23 +18,20 @@ const basicKeys = (result: ReturnType<typeof getOnboardingChecklist>) =>
 
 describe('getOnboardingChecklist basics', () => {
   it('asks every workspace project to bring in tasks, start a chat and invite members', () => {
-    expect(basicKeys(getOnboardingChecklist({ inWorkspace: true }, empty))).toEqual([
-      'importTasks',
-      'firstChat',
-      'inviteMembers',
-    ]);
+    expect(
+      basicKeys(getOnboardingChecklist({ canReviewSites: true, inWorkspace: true }, empty)),
+    ).toEqual(['importTasks', 'firstChat', 'inviteMembers']);
   });
 
   it('leaves out inviting members in a personal space', () => {
-    expect(basicKeys(getOnboardingChecklist({ inWorkspace: false }, empty))).toEqual([
-      'importTasks',
-      'firstChat',
-    ]);
+    expect(
+      basicKeys(getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, empty)),
+    ).toEqual(['importTasks', 'firstChat']);
   });
 
   it('ticks each basic step from its own fact and counts only the basics', () => {
     const result = getOnboardingChecklist(
-      { inWorkspace: true },
+      { canReviewSites: true, inWorkspace: true },
       { ...empty, directoryCount: 2, goalCount: 1, taskCount: 400, workspaceMemberCount: 3 },
     );
     expect(result.basics).toEqual([
@@ -47,31 +44,53 @@ describe('getOnboardingChecklist basics', () => {
   });
 
   it('counts the first chat once the project has a topic', () => {
-    const result = getOnboardingChecklist({ inWorkspace: false }, { ...empty, topicCount: 1 });
+    const result = getOnboardingChecklist(
+      { canReviewSites: true, inWorkspace: false },
+      { ...empty, topicCount: 1 },
+    );
     expect(result.basics.find((s) => s.key === 'firstChat')?.done).toBe(true);
   });
 
   it('reports loading while a basic fact is unknown, but not while a connect fact is', () => {
     const { topicCount: _, ...noTopics } = empty;
-    expect(getOnboardingChecklist({ inWorkspace: false }, noTopics).loading).toBe(true);
+    expect(
+      getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, noTopics).loading,
+    ).toBe(true);
     const { directoryCount: __, ...noDirectories } = empty;
-    expect(getOnboardingChecklist({ inWorkspace: false }, noDirectories).loading).toBe(false);
+    expect(
+      getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, noDirectories).loading,
+    ).toBe(false);
     const { workspaceMemberCount: ___, ...noMembers } = empty;
-    expect(getOnboardingChecklist({ inWorkspace: false }, noMembers).loading).toBe(false);
-    expect(getOnboardingChecklist({ inWorkspace: true }, noMembers).loading).toBe(true);
+    expect(
+      getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, noMembers).loading,
+    ).toBe(false);
+    expect(
+      getOnboardingChecklist({ canReviewSites: true, inWorkspace: true }, noMembers).loading,
+    ).toBe(true);
   });
 });
 
 describe('getOnboardingChecklist connect', () => {
   it('lists code folders first, then site, library and goal', () => {
-    expect(getOnboardingChecklist({ inWorkspace: false }, empty).connect.map((c) => c.key)).toEqual(
-      ['directory', 'site', 'knowledge', 'goal'],
+    expect(
+      getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, empty).connect.map(
+        (c) => c.key,
+      ),
+    ).toEqual(['directory', 'site', 'knowledge', 'goal']);
+  });
+
+  it('leaves out website review when no review script is set', () => {
+    const { connect } = getOnboardingChecklist(
+      { canReviewSites: false, inWorkspace: false },
+      empty,
     );
+
+    expect(connect.map((c) => c.key)).toEqual(['directory', 'knowledge', 'goal']);
   });
 
   it('carries each count and marks a connection done once it has one', () => {
     const connect = getOnboardingChecklist(
-      { inWorkspace: false },
+      { canReviewSites: true, inWorkspace: false },
       { ...empty, directoryCount: 2, knowledgeBaseCount: 1 },
     ).connect;
     expect(connect.find((c) => c.key === 'directory')).toMatchObject({ count: 2, done: true });
@@ -85,7 +104,7 @@ describe('getOnboardingChecklist connect', () => {
     ['seen', { siteCount: 1, sitesSeen: true }, true],
   ] as const)('reports the site as %s', (state, facts, done) => {
     const site = getOnboardingChecklist(
-      { inWorkspace: false },
+      { canReviewSites: true, inWorkspace: false },
       { ...empty, ...facts },
     ).connect.find((c) => c.key === 'site');
     expect(site).toMatchObject({ done, site: state });
@@ -94,7 +113,7 @@ describe('getOnboardingChecklist connect', () => {
   it('shows an unknown connection as not done', () => {
     const { directoryCount: _, ...rest } = empty;
     expect(
-      getOnboardingChecklist({ inWorkspace: false }, rest).connect.find(
+      getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, rest).connect.find(
         (c) => c.key === 'directory',
       ),
     ).toMatchObject({ count: 0, done: false });
@@ -116,9 +135,9 @@ describe('toFactCount', () => {
 });
 
 describe('getOnboardingCardVisible', () => {
-  const open = getOnboardingChecklist({ inWorkspace: false }, empty);
+  const open = getOnboardingChecklist({ canReviewSites: true, inWorkspace: false }, empty);
   const finished = getOnboardingChecklist(
-    { inWorkspace: false },
+    { canReviewSites: true, inWorkspace: false },
     { ...empty, taskCount: 3, topicCount: 1 },
   );
 

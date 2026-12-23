@@ -1,6 +1,5 @@
 import { type BetterAuthOptions } from 'better-auth/minimal';
 
-import assetLinks from '@/../public/.well-known/assetlinks.json';
 import { appEnv } from '@/envs/app';
 import { authEnv } from '@/envs/auth';
 import { getRedisConfig } from '@/envs/redis';
@@ -8,14 +7,11 @@ import { initializeRedis, isRedisEnabled } from '@/server/modules/Redis';
 import { isDev } from '@/utils/env';
 
 const APPLE_TRUSTED_ORIGIN = 'https://appleid.apple.com';
-const ANDROID_APP_NAMESPACE = 'android_app';
-const ANDROID_PASSKEY_RELATION = 'delegate_permission/common.get_login_creds';
-const MOBILE_APP_SCHEME = 'com.lobehub.app://';
 const EXPO_DEV_SCHEME = 'exp://*/*';
 
 /**
  * Normalize a URL-like string to an origin with https fallback.
- * Returns the original string if it's a custom scheme (e.g., com.lobehub.app://).
+ * Returns the original string if it's a custom scheme (e.g., myapp://).
  */
 export const normalizeOrigin = (url?: string) => {
   if (!url) return undefined;
@@ -46,34 +42,8 @@ const mergeOrigins = (...originGroups: Array<string[] | undefined>) => {
   return mergedOrigins.size > 0 ? Array.from(mergedOrigins) : undefined;
 };
 
-const fingerprintToAndroidOrigin = (fingerprint: string) => {
-  const hex = fingerprint.replaceAll(':', '');
-  if (!/^[\dA-F]{64}$/i.test(hex)) return undefined;
-
-  return `android:apk-key-hash:${Buffer.from(hex, 'hex').toString('base64url')}`;
-};
-
-const getAndroidPasskeyOrigins = () =>
-  assetLinks.flatMap(({ relation, target }) => {
-    if (
-      target.namespace !== ANDROID_APP_NAMESPACE ||
-      !relation.includes(ANDROID_PASSKEY_RELATION)
-    ) {
-      return [];
-    }
-
-    return target.sha256_cert_fingerprints
-      .map(fingerprintToAndroidOrigin)
-      .filter((origin): origin is string => Boolean(origin));
-  });
-
 /**
  * Build the exact WebAuthn origins accepted by the passkey plugin.
- *
- * Android Credential Manager derives its origin from the APK signing certificate. The public
- * Digital Asset Links file is already the source of truth for certificates authorized to use
- * LobeHub credentials, so keep Better Auth's allowlist in sync with it instead of duplicating
- * hashes in deployment configuration.
  *
  * `additionalWebOrigins` lists other sites that serve this deployment's pages.
  */
@@ -81,7 +51,7 @@ export const getPasskeyOrigins = (additionalWebOrigins?: string[]) => {
   const webOrigin = normalizeOrigin(appEnv.APP_URL);
   if (!webOrigin) return undefined;
 
-  return mergeOrigins([webOrigin], additionalWebOrigins, getAndroidPasskeyOrigins());
+  return mergeOrigins([webOrigin], additionalWebOrigins);
 };
 
 /**
@@ -99,7 +69,6 @@ export const getTrustedOrigins = (enabledSSOProviders: string[]) => {
 
   const defaults = [
     normalizeOrigin(appEnv.APP_URL),
-    MOBILE_APP_SCHEME,
     // Add expo URL in development
     ...(isDev ? [EXPO_DEV_SCHEME] : []),
   ].filter(Boolean) as string[];

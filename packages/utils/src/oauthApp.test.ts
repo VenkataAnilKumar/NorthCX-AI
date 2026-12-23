@@ -18,7 +18,7 @@ describe('validateRedirectUri', () => {
 
   it('rejects non-http schemes', () => {
     expect(validateRedirectUri('javascript:alert(1)')).toBe('insecure');
-    expect(validateRedirectUri('com.lobehub.app://auth/callback')).toBe('insecure');
+    expect(validateRedirectUri('com.example.app://auth/callback')).toBe('insecure');
   });
 
   it('rejects wildcards so matching stays exact', () => {

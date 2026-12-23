@@ -5,9 +5,9 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace NodeJS {
     interface ProcessEnv {
-      /** Override for the Agent Mail REST base. Defaults to `https://api.lobe.id`. */
+      /** Address of the Agent Mail REST API. Agent Mail is off without it. */
       AGENT_MAIL_API_BASE_URL?: string;
-      /** Agent Mail (lobe.id) API key (`am_…`), the tenant that owns agent inboxes. */
+      /** Agent Mail API key (`am_…`), the tenant that owns agent inboxes. */
       AGENT_MAIL_API_KEY?: string;
       /** Shared Agent Mail webhook secret, used when an account has no own one. */
       AGENT_MAIL_WEBHOOK_SECRET?: string;

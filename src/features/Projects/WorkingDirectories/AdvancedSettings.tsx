@@ -2,6 +2,7 @@
 // `help`/`validateStatus`, which this form uses for the slug field.
 
 import { Button, Flexbox, Form, Text, toast } from '@lobehub/ui';
+import { BRANDING_REVIEW_SCRIPT_URL } from '@northcx/business-const';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -28,7 +29,7 @@ export function AdvancedSettings({ project }: { project: Project }) {
 
   return (
     <Flexbox gap={32}>
-      <SitesSettings projectId={project.id} />
+      {BRANDING_REVIEW_SCRIPT_URL && <SitesSettings projectId={project.id} />}
       {canManage && <ManagementSettings project={project} />}
     </Flexbox>
   );

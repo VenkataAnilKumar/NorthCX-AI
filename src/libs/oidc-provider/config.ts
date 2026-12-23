@@ -14,14 +14,10 @@ import urlJoin from 'url-join';
 
 import { appEnv } from '@/envs/app';
 
-const cloudAppOrigins = ['https://app.lobehub.com', 'https://lobehub.com'];
 const appUrl = appEnv.APP_URL!;
-const desktopAppOrigins = cloudAppOrigins.includes(new URL(appUrl).origin)
-  ? cloudAppOrigins
-  : [appUrl];
 /** The consent screen's icon for the product's own clients. */
 const appIconUrl = urlJoin(appUrl, '/app-icons/icon-192x192.png');
-const marketBaseUrl = new URL(appEnv.MARKET_BASE_URL ?? 'https://market.lobehub.com').origin;
+const marketBaseUrl = appEnv.MARKET_BASE_URL && new URL(appEnv.MARKET_BASE_URL).origin;
 
 /**
  * A desktop app signs in through the shared `/oidc/callback/desktop` handoff:
@@ -37,14 +33,13 @@ const desktopClient = (
   grant_types: ['authorization_code', 'refresh_token'],
 
   post_logout_redirect_uris: [
-    // Keep the legacy subdomain working while Cloud moves to the apex domain.
-    ...desktopAppOrigins.map((origin) => urlJoin(origin, '/oauth/logout')),
+    urlJoin(appUrl, '/oauth/logout'),
     'http://localhost:3210/oauth/logout',
   ],
 
   // Desktop authorization callback - changed to web page path
   redirect_uris: [
-    ...desktopAppOrigins.map((origin) => urlJoin(origin, '/oidc/callback/desktop')),
+    urlJoin(appUrl, '/oidc/callback/desktop'),
     'http://localhost:3210/oidc/callback/desktop',
   ],
 
@@ -57,9 +52,38 @@ const desktopClient = (
   ...client,
 });
 
-/**
- * Clients the open-source distribution registers itself.
- */
+const extensionClient: ClientMetadata = {
+  application_type: 'web',
+  client_id: ACCEPTANCE_EXTENSION_CLIENT_ID,
+  client_name: `${BRANDING_NAME} Acceptance Extension`,
+  grant_types: ['authorization_code', 'refresh_token'],
+  logo_uri: appIconUrl,
+  post_logout_redirect_uris: [],
+  redirect_uris: ACCEPTANCE_EXTENSION_IDS.map((id) => `https://${id}.chromiumapp.org/oidc`),
+  response_types: ['code'],
+  scope: `openid profile offline_access ${ACCEPTANCE_EXTENSION_SCOPE}`,
+  token_endpoint_auth_method: 'none',
+};
+
+/** The marketplace service defines this client id and these paths. */
+const marketClient = (baseUrl: string): ClientMetadata => ({
+  application_type: 'web',
+  client_id: 'lobehub-market',
+  client_name: 'Marketplace',
+  grant_types: ['authorization_code', 'refresh_token'],
+  post_logout_redirect_uris: [
+    urlJoin(baseUrl, '/lobehub-oidc/logout'),
+    'http://localhost:8787/lobehub-oidc/logout',
+  ],
+  redirect_uris: [
+    urlJoin(baseUrl, '/lobehub-oidc/consent/callback'),
+    'http://localhost:8787/lobehub-oidc/consent/callback',
+  ],
+  response_types: ['code'],
+  token_endpoint_auth_method: 'none',
+});
+
+/** Clients the app registers itself. */
 const builtinClients: ClientMetadata[] = [
   desktopClient({
     client_id: LOBEHUB_DESKTOP_CLIENT_ID,
@@ -67,21 +91,6 @@ const builtinClients: ClientMetadata[] = [
     logo_uri: appIconUrl,
   }),
 
-  {
-    application_type: 'native', // Mobile uses native type
-    client_id: 'lobehub-mobile',
-    client_name: `${BRANDING_NAME} Mobile`,
-    // Supports authorization code flow and refresh token
-    grant_types: ['authorization_code', 'refresh_token'],
-    logo_uri: appIconUrl,
-    // Mobile does not need post_logout_redirect_uris as logout is typically handled within the app
-    post_logout_redirect_uris: [],
-    // Mobile uses custom URL Scheme
-    redirect_uris: ['com.lobehub.app://auth/callback'],
-    response_types: ['code'],
-    // Public client with no secret
-    token_endpoint_auth_method: 'none',
-  },
   {
     application_type: 'native',
     client_id: 'lobehub-cli',
@@ -102,35 +111,8 @@ const builtinClients: ClientMetadata[] = [
     response_types: ['code'],
     token_endpoint_auth_method: 'none',
   },
-  {
-    application_type: 'web',
-    client_id: ACCEPTANCE_EXTENSION_CLIENT_ID,
-    client_name: `${BRANDING_NAME} Acceptance Extension`,
-    grant_types: ['authorization_code', 'refresh_token'],
-    logo_uri: appIconUrl,
-    post_logout_redirect_uris: [],
-    redirect_uris: ACCEPTANCE_EXTENSION_IDS.map((id) => `https://${id}.chromiumapp.org/oidc`),
-    response_types: ['code'],
-    scope: `openid profile offline_access ${ACCEPTANCE_EXTENSION_SCOPE}`,
-    token_endpoint_auth_method: 'none',
-  },
-  {
-    application_type: 'web',
-    // LobeHub's own service receives this sign-in, so the consent screen keeps its name.
-    client_id: 'lobehub-market',
-    client_name: 'LobeHub Marketplace',
-    grant_types: ['authorization_code', 'refresh_token'],
-    post_logout_redirect_uris: [
-      urlJoin(marketBaseUrl!, '/lobehub-oidc/logout'),
-      'http://localhost:8787/lobehub-oidc/logout',
-    ],
-    redirect_uris: [
-      urlJoin(marketBaseUrl!, '/lobehub-oidc/consent/callback'),
-      'http://localhost:8787/lobehub-oidc/consent/callback',
-    ],
-    response_types: ['code'],
-    token_endpoint_auth_method: 'none',
-  },
+  ...(ACCEPTANCE_EXTENSION_IDS.length > 0 ? [extensionClient] : []),
+  ...(marketBaseUrl ? [marketClient(marketBaseUrl)] : []),
 ];
 
 /**

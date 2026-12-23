@@ -6,7 +6,6 @@ import { createTRPCApp, createTRPCHandler } from './createHandler';
 
 export const asyncTRPCHandler = createTRPCHandler({
   // Avoid interference between requests
-  // https://github.com/lobehub/lobe-chat/discussions/7442#discussioncomment-13658563
   allowBatching: false,
   createContext: createAsyncRouteContext,
   endpoint: '/trpc/async',

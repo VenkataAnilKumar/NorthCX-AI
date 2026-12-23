@@ -60,10 +60,6 @@ const headerRules = (env: Record<string, string | undefined>): HeaderRule[] => [
   { headers: IMMUTABLE_BROWSER_AND_CDN, source: /^\/favicon-32x32\.ico$/ },
   { headers: IMMUTABLE_BROWSER_AND_CDN, source: /^\/apple-touch-icon\.png$/ },
   {
-    headers: { 'Cache-Control': 'public, max-age=3600', 'Content-Type': 'application/json' },
-    source: /^\/\.well-known\/(apple-app-site-association|assetlinks\.json)$/,
-  },
-  {
     headers: { 'Content-Type': 'application/json' },
     source: /^\/\.well-known\/mcp-webhook-receiver\.json$/,
   },

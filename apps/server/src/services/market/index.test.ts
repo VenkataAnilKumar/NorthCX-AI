@@ -246,7 +246,7 @@ describe('MarketService', () => {
 
         const [url, init] = fetchMock.mock.calls[0];
         expect(String(url)).toBe(
-          'https://market.lobehub.com/api/v1/proxy/github/graphql?preview=1',
+          'https://marketplace.invalid/api/v1/proxy/github/graphql?preview=1',
         );
         expect(init).toEqual({
           body: JSON.stringify({ query: 'query { viewer { login } }' }),
@@ -981,7 +981,7 @@ describe('MarketService', () => {
       const service = new MarketService();
       const auth = {
         authorization_id: 'auth-1234567890abcdef',
-        authorize_url: 'https://market.lobehub.com/connect/github-publisher/start?code=abc',
+        authorize_url: 'https://marketplace.invalid/connect/github-publisher/start?code=abc',
         provider: 'github-publisher',
         scopes: ['read:org', 'read:user', 'user:email'],
       };

@@ -1,37 +1,28 @@
 /**
  * Docker build pre-check: required env vars + env info.
- * Run before build:docker in Dockerfile (checkDeprecatedAuth, checkRequiredEnvVars, printEnvInfo).
+ * Run before build:docker in Dockerfile (checkRequiredEnvVars, printEnvInfo).
  */
 import { execSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 
 import * as dotenv from 'dotenv';
 import dotenvExpand from 'dotenv-expand';
-
-const require = createRequire(import.meta.url);
-const { checkDeprecatedAuth } = require('./_shared/checkDeprecatedAuth.js');
 
 dotenvExpand.expand(dotenv.config());
 
 const isDesktop = process.env.NEXT_PUBLIC_IS_DESKTOP_APP === '1';
 const isServerDB = !!process.env.DATABASE_URL;
 
-const AUTH_SECRET_DOC_URL =
-  'https://lobehub.com/docs/self-hosting/environment-variables/auth#auth-secret';
-const KEY_VAULTS_SECRET_DOC_URL =
-  'https://lobehub.com/docs/self-hosting/environment-variables/basic#key-vaults-secret';
-
 function checkRequiredEnvVars(): void {
   if (isDesktop || !isServerDB) return;
 
-  const missingVars: { docUrl: string; name: string }[] = [];
+  const missingVars: string[] = [];
 
   if (!process.env.AUTH_SECRET) {
-    missingVars.push({ docUrl: AUTH_SECRET_DOC_URL, name: 'AUTH_SECRET' });
+    missingVars.push('AUTH_SECRET');
   }
 
   if (!process.env.KEY_VAULTS_SECRET) {
-    missingVars.push({ docUrl: KEY_VAULTS_SECRET_DOC_URL, name: 'KEY_VAULTS_SECRET' });
+    missingVars.push('KEY_VAULTS_SECRET');
   }
 
   if (missingVars.length > 0) {
@@ -39,14 +30,10 @@ function checkRequiredEnvVars(): void {
     console.error('❌ ERROR: Missing required environment variables!');
     console.error('═'.repeat(70));
     console.error('\nThe following environment variables are required for server database mode:\n');
-    for (const { name, docUrl } of missingVars) {
+    for (const name of missingVars) {
       console.error(`  • ${name}`);
-      console.error(`    📖 Documentation: ${docUrl}\n`);
     }
-    console.error('Please configure these environment variables and redeploy.');
-    console.error(
-      '\n💡 TIP: If you previously used NEXT_AUTH_SECRET, simply rename it to AUTH_SECRET.',
-    );
+    console.error('Set them as docs/setup.md describes, then build again.');
     console.error('═'.repeat(70) + '\n');
     process.exit(1);
   }
@@ -114,6 +101,5 @@ function printEnvInfo(): void {
   console.log('─'.repeat(50));
 }
 
-checkDeprecatedAuth();
 checkRequiredEnvVars();
 printEnvInfo();

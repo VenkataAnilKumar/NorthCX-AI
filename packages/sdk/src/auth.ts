@@ -9,7 +9,7 @@ export const DEFAULT_OAUTH_SCOPE = 'profile email offline_access';
 export interface OAuthClientOptions {
   /** Origin of the LobeHub deployment, defaults to LobeHub Cloud */
   baseURL?: string;
-  /** A registered public client, e.g. `lobehub-mobile` */
+  /** A registered public client, e.g. `example-mobile` */
   clientId: string;
   fetch?: typeof globalThis.fetch;
 }

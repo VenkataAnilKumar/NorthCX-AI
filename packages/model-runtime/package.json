@@ -2,7 +2,6 @@
   "name": "@northcx/model-runtime",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://github.com/lobehub/lobehub/tree/canary/packages/model-runtime",
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",

@@ -14,7 +14,7 @@ describe('consentViewFor', () => {
   });
 
   it('keeps submitting built-in apps that receive the code on a redirect of their own', () => {
-    expect(consentViewFor({ clientId: 'lobehub-mobile' })).toBe('auto');
+    expect(consentViewFor({ clientId: 'lobehub-market' })).toBe('auto');
     expect(consentViewFor({ clientId: 'lobot-mobile' })).toBe('auto');
     expect(consentViewFor({ clientId: 'lobehub-market' })).toBe('auto');
   });

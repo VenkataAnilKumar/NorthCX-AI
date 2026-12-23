@@ -83,11 +83,6 @@ const serverSettings: PartialDeep<UserSettings> = {
 # YOUR_ENV_VAR=<example>
 ```
 
-### 6. Update Documentation
-
-- `docs/self-hosting/environment-variables/basic.mdx` (EN)
-- `docs/self-hosting/environment-variables/basic.zh-CN.mdx` (CN)
-
 ## Example: AI\_IMAGE\_DEFAULT\_IMAGE\_NUM
 
 ```typescript

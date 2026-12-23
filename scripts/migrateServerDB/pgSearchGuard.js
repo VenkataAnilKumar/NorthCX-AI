@@ -30,8 +30,6 @@ const PG_SEARCH_BM25_INDEX_NAMES = [
   'user_memory_persona_documents_bm25_idx',
 ];
 
-const DOCS_URL = 'https://lobehub.com/docs/self-hosting/advanced/full-text-search';
-
 class PgSearchNotReadyError extends Error {
   constructor(message) {
     super(message);
@@ -89,8 +87,6 @@ Choose one and restart:
 
    psql "$DATABASE_URL" -c 'CREATE EXTENSION IF NOT EXISTS pg_search'
    psql "$DATABASE_URL" -f packages/database/migrations/0093_add_bm25_indexes_with_icu.sql
-
-Details: ${DOCS_URL}
 `;
 };
 

@@ -242,7 +242,6 @@ describe('AgentMail', () => {
     expect(await screen.findByText('identity.empty.open')).toBeInTheDocument();
     expect(screen.queryByText('menu:identity.release')).not.toBeInTheDocument();
     expect(await screen.findByText('identity.empty.title')).toBeInTheDocument();
-    expect(screen.getByText('@lobe.id')).toBeInTheDocument();
     expect(screen.queryByText('identity.inbox.title')).not.toBeInTheDocument();
     expect(screen.queryByText('identity.inbox.detail.placeholder')).not.toBeInTheDocument();
   });
@@ -420,10 +419,9 @@ describe('AddMailboxForm', () => {
     return onAdded;
   };
 
-  it('shows the fixed domain and waits for a prefix', () => {
+  it('waits for a prefix', () => {
     setup();
 
-    expect(screen.getByText('@lobe.id')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'identity.provision' })).toBeDisabled();
   });
 

@@ -16,10 +16,9 @@ import {
   Tabs,
   Text,
 } from '@lobehub/ui';
-import { BRANDING_NAME } from '@northcx/business-const';
 import { AGENT_CHAT_URL, DEFAULT_INBOX_AVATAR } from '@northcx/const';
 import { BotIcon, UserRoundIcon } from 'lucide-react';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -53,7 +52,6 @@ enum PlatformType {
   Cline = 'cline',
   Codex = 'codex',
   Cursor = 'cursor',
-  LobeHub = 'lobehub',
   VsCode = 'vscode',
 }
 
@@ -65,61 +63,24 @@ interface PlatformProps {
   mobile?: boolean;
 }
 
-const genInstallCommand = (identifier?: string, platform?: PlatformType) => {
-  const id = identifier || '<skill-identifier>';
-
-  const agentMap: Record<PlatformType, string> = {
-    [PlatformType.Claude]: 'claude-code',
-    [PlatformType.Cline]: 'cline',
-    [PlatformType.Cursor]: 'cursor',
-    [PlatformType.LobeHub]: 'lobehub',
-    [PlatformType.Codex]: 'codex',
-    [PlatformType.VsCode]: 'vscode',
-  };
-
-  switch (platform) {
-    case PlatformType.Cursor:
-    case PlatformType.Claude:
-    case PlatformType.Cline:
-    case PlatformType.VsCode: {
-      return `npx -y @lobehub/market-cli skills install ${id} --agent ${agentMap[platform]}`;
-    }
-    case PlatformType.Codex: {
-      return `npx -y @lobehub/market-cli skills install ${id} --agent ${agentMap[platform]}`;
-    }
-    default: {
-      return `# Recommended for NorthCX users:
-# Open the "${id}" skill in the marketplace and install it with one click.`;
-    }
-  }
-};
-
 const genLayout = (
   identifier: string | undefined,
   platform: PlatformType,
-  i18nText: {
-    lobehub: string;
-    resourcesHint: string;
-  },
+  resourcesHint: string,
 ) => {
   const id = identifier || '<skill-identifier>';
   const basePathMap: Record<PlatformType, string> = {
     [PlatformType.Claude]: `~/.claude/skills/${id}`,
     [PlatformType.Cline]: `~/.cline/skills/${id}`,
     [PlatformType.Cursor]: `~/.cursor/skills/${id}`,
-    [PlatformType.LobeHub]: `<managed-by-lobehub>`,
     [PlatformType.Codex]: `~/.agents/skills/${id}`,
     [PlatformType.VsCode]: `./.vscode/skills/${id}`,
   };
   const basePath = basePathMap[platform];
 
-  if (platform === PlatformType.LobeHub) {
-    return i18nText.lobehub;
-  }
-
   return `${basePath}
 ├── SKILL.md
-└── ... (${i18nText.resourcesHint})`;
+└── ... (${resourcesHint})`;
 };
 
 const Platform = memo<PlatformProps>(
@@ -160,48 +121,7 @@ const Platform = memo<PlatformProps>(
       },
     ];
 
-    const { platform, steps } = useMemo(() => {
-      switch (active) {
-        case PlatformType.LobeHub: {
-          return {
-            platform: BRANDING_NAME,
-            steps: t('skills.details.sidebar.platform.steps.lobehub'),
-          };
-        }
-        case PlatformType.Claude: {
-          return {
-            platform: 'Claude',
-            steps: t('skills.details.sidebar.platform.steps.claude'),
-          };
-        }
-        case PlatformType.Codex: {
-          return {
-            platform: 'Codex',
-            steps: t('skills.details.sidebar.platform.steps.codex'),
-          };
-        }
-        case PlatformType.Cursor: {
-          return {
-            platform: 'Cursor',
-            steps: t('skills.details.sidebar.platform.steps.cursor'),
-          };
-        }
-        case PlatformType.Cline: {
-          return {
-            platform: 'Cline',
-            steps: t('skills.details.sidebar.platform.steps.cline'),
-          };
-        }
-        case PlatformType.VsCode: {
-          return {
-            platform: 'VS Code',
-            steps: t('skills.details.sidebar.platform.steps.vscode'),
-          };
-        }
-      }
-    }, [active, t]);
-
-    const command = genInstallCommand(identifier, active);
+    const platform = options.find((item) => item.value === active)?.label;
 
     const agentPrompt = `Curl ${getSkillInstructionsUrl(identifier || '<skill-identifier>')}, then follow the instructions to set up the skills marketplace and install the skill. Once installed, read the SKILL.md file in the installed directory and follow its instructions to complete the task.`;
 
@@ -310,20 +230,10 @@ const Platform = memo<PlatformProps>(
             )}
             <Flexbox>
               {!lite && <Title>{t('skills.details.sidebar.platform.title', { platform })}</Title>}
-              <Markdown variant={'chat'}>{steps}</Markdown>
+              <Markdown variant={'chat'}>
+                {t('skills.details.sidebar.platform.steps', { platform })}
+              </Markdown>
             </Flexbox>
-            {lite && <Divider dashed />}
-            <Highlighter
-              fullFeatured
-              className={lite ? fallback.lite : undefined}
-              defaultExpand={expandCodeByDefault ?? false}
-              fileName={t('skills.details.sidebar.installCommand')}
-              language={'bash'}
-              style={{ fontSize: 12 }}
-              variant={lite ? 'borderless' : 'outlined'}
-            >
-              {command}
-            </Highlighter>
             {lite && <Divider dashed />}
             <Highlighter
               fullFeatured
@@ -334,10 +244,11 @@ const Platform = memo<PlatformProps>(
               style={{ fontSize: 12 }}
               variant={lite ? 'borderless' : 'outlined'}
             >
-              {genLayout(identifier, active, {
-                lobehub: t('skills.details.sidebar.platform.layout.lobehub'),
-                resourcesHint: t('skills.details.sidebar.platform.layout.resourcesHint'),
-              })}
+              {genLayout(
+                identifier,
+                active,
+                t('skills.details.sidebar.platform.layout.resourcesHint'),
+              )}
             </Highlighter>
             {downloadUrl && (
               <>

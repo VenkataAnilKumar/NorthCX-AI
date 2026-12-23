@@ -1,5 +1,6 @@
 // @vitest-environment node
 import type * as BusinessConst from '@northcx/business-const';
+import type * as AppConst from '@northcx/const';
 import { API_KEY_FULL_ACCESS_SCOPE, API_KEY_SCOPES } from '@northcx/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -22,6 +23,7 @@ const loadClientNames = async (branding?: { BRANDING_NAME?: string }) => {
 
 afterEach(() => {
   vi.doUnmock('@northcx/business-const');
+  vi.doUnmock('@northcx/const');
   vi.resetModules();
 });
 
@@ -30,14 +32,12 @@ describe('OIDC default clients', () => {
     const names = await loadClientNames();
 
     expect(names['lobehub-desktop']).toBe('NorthCX Desktop');
-    expect(names['lobehub-mobile']).toBe('NorthCX Mobile');
   });
 
-  it("name the deployment's own desktop and mobile apps under custom branding", async () => {
+  it("name the deployment's own desktop app under custom branding", async () => {
     const names = await loadClientNames({ BRANDING_NAME: 'Acme' });
 
     expect(names['lobehub-desktop']).toBe('Acme Desktop');
-    expect(names['lobehub-mobile']).toBe('Acme Mobile');
   });
 
   it('leave the Lobot clients to the distribution slot', async () => {
@@ -49,8 +49,19 @@ describe('OIDC default clients', () => {
     expect(ids).not.toContain('lobot-mobile');
   });
 
+  it('trust no mobile app, browser extension or marketplace until one is set up', async () => {
+    const names = await loadClientNames();
+
+    expect(Object.keys(names)).toEqual(['lobehub-desktop', 'lobehub-cli', 'lobehub-acceptance']);
+  });
+
   it('register the browser extension as a public PKCE client that can stay signed in', async () => {
     vi.resetModules();
+    vi.doMock('@northcx/const', async (importOriginal) => ({
+      ...(await importOriginal<typeof AppConst>()),
+      ACCEPTANCE_EXTENSION_IDS: ['testextension'],
+    }));
+    await import('@northcx/const');
     const { defaultClients } = await import('./config');
     const client = defaultClients.find((c) => c.client_id === 'lobehub-acceptance-extension');
 
@@ -59,9 +70,7 @@ describe('OIDC default clients', () => {
       response_types: ['code'],
       token_endpoint_auth_method: 'none',
     });
-    expect(client?.redirect_uris).toContain(
-      'https://fjgpjfdackkmgdldjiebkhkdacbibhnb.chromiumapp.org/oidc',
-    );
+    expect(client?.redirect_uris).toContain('https://testextension.chromiumapp.org/oidc');
     expect(client?.scope?.split(' ')).toEqual(
       expect.arrayContaining(['openid', 'profile', 'offline_access', 'acceptance:extension']),
     );

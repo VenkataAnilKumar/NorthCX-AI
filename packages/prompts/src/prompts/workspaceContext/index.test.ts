@@ -25,7 +25,7 @@ describe('workspaceContextPrompt', () => {
     );
     expect(result).toContain('reuse it verbatim');
     expect(result).toContain('apply only to links into this NorthCX app');
-    expect(result).toContain('never place in-app resources under the marketing site lobehub.com');
+    expect(result).toContain('never place in-app resources on any other host');
     expect(result).toContain('including the NorthCX homepage itself, are not affected');
   });
 

@@ -1,3 +1,5 @@
+import { BRANDING_REVIEW_SCRIPT_URL } from '@northcx/business-const';
+
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { useGoalStore } from '@/store/goal';
 import { goalListScopeId } from '@/store/goal/projection';
@@ -28,7 +30,10 @@ export const useOnboardingChecklist = (detail: ProjectDetail, waitingForScript: 
   const members = useFetchWorkspaceMembers();
 
   const checklist = getOnboardingChecklist(
-    { inWorkspace: Boolean(project.workspaceId) },
+    {
+      canReviewSites: Boolean(BRANDING_REVIEW_SCRIPT_URL),
+      inWorkspace: Boolean(project.workspaceId),
+    },
     toOnboardingFacts({
       directories: {
         error: directoriesRequest.error,

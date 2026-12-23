@@ -10,7 +10,7 @@ export const params = {
   constructorOptions: {
     defaultHeaders: {
       'HTTP-Referer': 'https://github.com/VenkataAnilKumar/NorthCX',
-      'X-Title': 'Lobe Chat',
+      'X-Title': 'NorthCX',
     },
   },
   debug: {

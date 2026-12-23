@@ -11,7 +11,7 @@ import {
   findSSRFBlockedError,
   LINK_LOCAL_IP_ADDRESS_LIST,
   SSRF_BLOCKED_PREFIX,
-  SSRF_DOCS_URL,
+  SSRF_HINT,
   SSRFBlockedError,
   ssrfSafeAgent,
 } from '@northcx/ssrf-safe-fetch';
@@ -126,7 +126,7 @@ const getNodeRequestHostname = (args: unknown[]) => {
 /** request-filtering-agent refuses with an "… is not allowed" message. */
 const toBlockedFromAgentError = (error: Error) =>
   error.message.includes('is not allowed') || error instanceof SSRFBlockedError
-    ? new SSRFBlockedError(`${SSRF_BLOCKED_PREFIX}: ${error.message}. See: ${SSRF_DOCS_URL}`, {
+    ? new SSRFBlockedError(`${SSRF_BLOCKED_PREFIX}: ${error.message}. ${SSRF_HINT}`, {
         cause: error,
       })
     : undefined;

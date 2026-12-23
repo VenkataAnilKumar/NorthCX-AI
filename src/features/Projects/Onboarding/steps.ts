@@ -62,7 +62,7 @@ const connection = (
 });
 
 export const getOnboardingChecklist = (
-  { inWorkspace }: { inWorkspace: boolean },
+  { canReviewSites, inWorkspace }: { canReviewSites: boolean; inWorkspace: boolean },
   facts: OnboardingFacts,
 ): OnboardingChecklist => {
   const keys: OnboardingBasicKey[] = inWorkspace
@@ -77,7 +77,9 @@ export const getOnboardingChecklist = (
     completed: basics.filter((step) => step.done).length,
     connect: [
       connection('directory', facts.directoryCount),
-      { count: facts.siteCount ?? 0, done: site === 'seen', key: 'site', site },
+      ...(canReviewSites
+        ? [{ count: facts.siteCount ?? 0, done: site === 'seen', key: 'site' as const, site }]
+        : []),
       connection('knowledge', facts.knowledgeBaseCount),
       connection('goal', facts.goalCount),
     ],

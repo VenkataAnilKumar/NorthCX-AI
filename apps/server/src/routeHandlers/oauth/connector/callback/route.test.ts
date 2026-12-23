@@ -325,36 +325,6 @@ describe('connector OAuth callback', () => {
     },
   );
 
-  it.each(['https://app.lobehub.com', 'https://lobehub.com'])(
-    'reports to an opener on either official origin when APP_URL is %s',
-    async (appUrl) => {
-      const previous = appEnv.APP_URL;
-      appEnv.APP_URL = appUrl;
-      try {
-        const body = await (await GET(makeReq())).text();
-        const openerPostMessage = vi.fn();
-        const script = new DOMParser().parseFromString(body, 'text/html').querySelector('script');
-        if (!script?.textContent) throw new Error('Missing callback status script');
-
-        runInNewContext(script.textContent, {
-          setTimeout: vi.fn(),
-          window: {
-            location: { origin: appUrl },
-            opener: { postMessage: openerPostMessage },
-            postMessage: vi.fn(),
-          },
-        });
-
-        expect(openerPostMessage.mock.calls.map(([, origin]) => origin).sort()).toEqual([
-          'https://app.lobehub.com',
-          'https://lobehub.com',
-        ]);
-      } finally {
-        appEnv.APP_URL = previous;
-      }
-    },
-  );
-
   it('reauthorizes the earliest link for a legacy OAuth state without linkTarget', async () => {
     mockListLinks.mockResolvedValue([
       { id: 'lnk_early', status: 'error' },

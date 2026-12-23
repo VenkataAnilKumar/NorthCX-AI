@@ -1,6 +1,4 @@
-import { execFileSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -11,7 +9,7 @@ const compose = parse(readFileSync(path.join(deployDirectory, 'docker-compose.ym
   services: Record<
     string,
     {
-      build?: { args?: Record<string, string>; context?: string };
+      build?: string | { args?: Record<string, string>; context?: string };
       command?: string[];
       depends_on?: Record<string, { condition: string }>;
       entrypoint?: string[];
@@ -32,10 +30,7 @@ const elasticsearchDockerfile = readFileSync(
   path.join(deployDirectory, 'elasticsearch/Dockerfile'),
   'utf8',
 );
-const setupScript = readFileSync(path.join(deployDirectory, '../setup.sh'), 'utf8');
-const envExamples = ['.env.example', '.env.zh-CN.example'].map((file) =>
-  readFileSync(path.join(deployDirectory, file), 'utf8'),
-);
+const envExample = readFileSync(path.join(deployDirectory, '.env.example'), 'utf8');
 
 const ELASTICSEARCH_PROFILES = ['elasticsearch', 'elasticsearch-reindex', 'elasticsearch-sync'];
 
@@ -112,7 +107,8 @@ describe('deploy docker-compose optional Elasticsearch', () => {
       args: { ELASTICSEARCH_VERSION: expect.stringMatching(/^\d+\.\d+\.\d+$/) },
       context: './elasticsearch',
     });
-    const version = elasticsearch.build!.args!.ELASTICSEARCH_VERSION;
+    const version = (elasticsearch.build as { args: Record<string, string> }).args
+      .ELASTICSEARCH_VERSION;
     // The local tag carries the same version so bumping it triggers a rebuild on `up`.
     expect(elasticsearch.image).toBe(`lobehub-elasticsearch-icu:${version}`);
     expect(elasticsearchDockerfile).toContain(
@@ -121,9 +117,6 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     expect(elasticsearchDockerfile).toContain(
       'RUN bin/elasticsearch-plugin install --batch analysis-icu',
     );
-    // The one-click installer must download the build context next to the Compose file.
-    expect(setupScript).toContain('"$SUB_DIR/elasticsearch/Dockerfile"');
-    expect(setupScript).toContain('"elasticsearch/Dockerfile"');
     // No runtime plugin install: the entrypoint of the official image stays untouched.
     expect(elasticsearch.command).toBeUndefined();
     expect(elasticsearch.entrypoint).toBeUndefined();
@@ -143,8 +136,8 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     expect(sync.ports).toBeUndefined();
   });
 
-  it('runs backfill and continuous sync from the official LobeHub image', () => {
-    expect(reindex.image).toBe('lobehub/lobehub');
+  it('runs backfill and continuous sync from the image this repository builds', () => {
+    expect(reindex.image).toBe('northcx-workspace');
     expect(reindex.restart).toBe('no');
     // The image ENTRYPOINT is `/bin/node`, and `docker compose run <service> <args>` replaces the
     // whole command, so the script must live in the entrypoint for `run ... --apply` to work.
@@ -162,7 +155,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
       'ES_REINDEX_STATE_DIR=/app/.elasticsearch-reindex',
     );
 
-    expect(sync.image).toBe('lobehub/lobehub');
+    expect(sync.image).toBe('northcx-workspace');
     expect(sync.restart).toBe('always');
     expect(sync.entrypoint).toEqual(['/bin/node', '/app/fts-search-elasticsearch-sync.cjs']);
     expect(sync.command).toEqual([
@@ -187,48 +180,18 @@ describe('deploy docker-compose optional Elasticsearch', () => {
         service.environment?.some((entry) => entry.startsWith('FTS_SEARCH_PROVIDER=')),
       ).toBeFalsy();
     }
-    for (const envExample of envExamples) {
-      expect(envExample).not.toMatch(/^FTS_SEARCH_PROVIDER=/m);
-    }
+    expect(envExample).not.toMatch(/^FTS_SEARCH_PROVIDER=/m);
   });
 
-  it('documents the explicit insecure in-network mode in both env examples without exposing a key', () => {
-    for (const envExample of envExamples) {
-      expect(envExample).toContain('# COMPOSE_PROFILES=elasticsearch\n');
-      expect(envExample).toContain('# COMPOSE_PROFILES=elasticsearch,elasticsearch-sync\n');
-      expect(envExample).toContain('# ES_URL=http://elasticsearch:9200\n');
-      expect(envExample).toContain('# ES_ALLOW_INSECURE_HTTP=true\n');
-      expect(envExample).toContain('# ES_INDEX_NAMESPACE=lobehub\n');
-      expect(envExample).not.toMatch(/^#?\s*ES_API_KEY=/m);
-      // Every optional line stays commented so the default deployment ignores the whole block.
-      expect(envExample).not.toMatch(/^(COMPOSE_PROFILES|ES_[A-Z_]+)=/m);
-    }
-  });
-
-  it('keeps in-network URLs on plain HTTP when setup.sh switches to HTTPS', () => {
-    const sedExpression =
-      "'/^#\\{0,1\\} \\{0,1\\}[A-Za-z0-9_]*=/{/ES_URL=/!{/DEVICE_GATEWAY_URL=/!s|http://|https://|;};}' .env";
-    expect(setupScript).toContain(sedExpression);
-    // The rewrite must only touch assignments: the warning comment that tells operators not to
-    // pair ES_API_KEY with an http:// URL has to keep saying http://.
-    for (const envExample of envExamples) {
-      const rewritten = envExample
-        .split('\n')
-        .map((line) =>
-          /^#? ?\w*=/.test(line) &&
-          !line.includes('ES_URL=') &&
-          !line.includes('DEVICE_GATEWAY_URL=')
-            ? line.replace('http://', 'https://')
-            : line,
-        )
-        .join('\n');
-      expect(rewritten).toContain('# ES_URL=http://elasticsearch:9200\n');
-      // The device gateway is reached by the server over the Compose network, never through TLS.
-      expect(rewritten).toContain('DEVICE_GATEWAY_URL=http://gateway:8788\n');
-      expect(rewritten).toContain('AGENT_GATEWAY_URL=https://localhost:8787\n');
-      expect(rewritten).toContain('http:// ');
-      expect(rewritten).not.toContain('https:// ');
-    }
+  it('documents the explicit insecure in-network mode in the env example without exposing a key', () => {
+    expect(envExample).toContain('# COMPOSE_PROFILES=elasticsearch\n');
+    expect(envExample).toContain('# COMPOSE_PROFILES=elasticsearch,elasticsearch-sync\n');
+    expect(envExample).toContain('# ES_URL=http://elasticsearch:9200\n');
+    expect(envExample).toContain('# ES_ALLOW_INSECURE_HTTP=true\n');
+    expect(envExample).toContain('# ES_INDEX_NAMESPACE=lobehub\n');
+    expect(envExample).not.toMatch(/^#?\s*ES_API_KEY=/m);
+    // Every optional line stays commented so the default deployment ignores the whole block.
+    expect(envExample).not.toMatch(/^(COMPOSE_PROFILES|ES_[A-Z_]+)=/m);
   });
 });
 
@@ -256,111 +219,9 @@ describe('deploy docker-compose first start', () => {
   });
 });
 
-describe('setup.sh one-click install', () => {
-  const awkPath = execFileSync('/bin/sh', ['-c', 'command -v awk'], { encoding: 'utf8' }).trim();
-
-  const extractFunction = (name: string) => {
-    const match = setupScript.match(new RegExp(`^${name}\\(\\) \\{\\n[\\s\\S]*?\\n\\}`, 'm'));
-    expect(match).not.toBeNull();
-    return match![0];
-  };
-
-  /** A PATH that holds only the given stubs plus awk, so no host tool can leak into the result. */
-  const createStubPath = (stubs: Record<string, string>) => {
-    const bin = mkdtempSync(path.join(tmpdir(), 'setup-sh-'));
-    for (const [name, body] of Object.entries(stubs)) {
-      const file = path.join(bin, name);
-      writeFileSync(file, `#!/bin/sh\n${body}\n`);
-      chmodSync(file, 0o755);
-    }
-    symlinkSync(awkPath, path.join(bin, 'awk'));
-    return bin;
-  };
-
-  const runInBash = (script: string, bin: string) =>
-    execFileSync('/bin/bash', ['-c', script], {
-      cwd: bin,
-      encoding: 'utf8',
-      env: { PATH: bin },
-    }).trim();
-
-  it('downloads the templates from the branch the released image is built from', () => {
-    expect(setupScript).toContain(
-      'SOURCE_URL="https://raw.githubusercontent.com/lobehub/lobehub/main"',
-    );
-  });
-
-  it('detects the host IP with hostname -I on Linux', () => {
-    const bin = createStubPath({ hostname: 'echo "10.0.0.5 172.17.0.1"' });
-
-    expect(runInBash(`${extractFunction('detect_host_ip')}\ndetect_host_ip`, bin)).toBe('10.0.0.5');
-  });
-
-  it('falls back to the default route source address when hostname -I is unsupported', () => {
-    const bin = createStubPath({
-      hostname: 'echo "hostname: illegal option -- I" >&2; exit 1',
-      ip: 'echo "1.1.1.1 via 10.0.0.1 dev eth0 src 10.0.0.9 uid 0"',
-    });
-
-    expect(runInBash(`${extractFunction('detect_host_ip')}\ndetect_host_ip`, bin)).toBe('10.0.0.9');
-  });
-
-  it('detects the host IP on macOS, where hostname -I and ip are unavailable', () => {
-    const bin = createStubPath({
-      hostname: 'echo "hostname: illegal option -- I" >&2; exit 1',
-      ipconfig: '[ "$1" = getifaddr ] && [ "$2" = en0 ] && echo 192.168.1.20',
-      route: 'echo "   interface: en0"',
-    });
-
-    expect(runInBash(`${extractFunction('detect_host_ip')}\ndetect_host_ip`, bin)).toBe(
-      '192.168.1.20',
-    );
-  });
-
-  it('downloads with curl, which macOS ships, before falling back to wget', () => {
-    const downloadFile = extractFunction('download_file');
-    const script = `${downloadFile}\ndownload_file https://example.com/file out.txt && echo "$(< out.txt)"`;
-
-    const withCurl = createStubPath({
-      curl: 'for last; do :; done; echo curl > "$last"',
-      wget: 'echo wget > "$3"',
-    });
-    expect(runInBash(script, withCurl)).toBe('curl');
-
-    const wgetOnly = createStubPath({ wget: 'echo wget > "$3"' });
-    expect(runInBash(script, wgetOnly)).toBe('wget');
-  });
-
-  it('generates a matching key pair whose public half carries no private key fields', () => {
-    const bin = createStubPath({});
-    symlinkSync(process.execPath, path.join(bin, 'node'));
-
-    const output = runInBash(
-      `${extractFunction('generate_jwks_key_pair')}\ngenerate_jwks_key_pair`,
-      bin,
-    );
-    const [privateKey, publicKey] = output.split('\n').map((line) => JSON.parse(line).keys[0]);
-
-    expect(privateKey).toMatchObject({ alg: 'RS256', kty: 'RSA' });
-    expect(privateKey.d).toBeTruthy();
-    for (const field of ['d', 'p', 'q', 'dp', 'dq', 'qi']) {
-      expect(publicKey).not.toHaveProperty(field);
-    }
-    expect(publicKey).toMatchObject({
-      alg: 'RS256',
-      kid: privateKey.kid,
-      kty: 'RSA',
-      n: privateKey.n,
-    });
-  });
-
-  it('passes only the public key to the gateway container', () => {
-    const { gateway } = compose.services;
-
-    expect(gateway.environment).toContain('JWKS_PUBLIC_KEY=${JWKS_PUBLIC_KEY:-}');
-    expect(gateway.environment?.join('\n')).not.toMatch(/\$\{JWKS_KEY\b/);
-    for (const envExample of envExamples) {
-      expect(envExample).toContain('JWKS_PUBLIC_KEY=YOUR_JWKS_PUBLIC_KEY\n');
-    }
+describe('deploy docker-compose app', () => {
+  it('builds the app from this repository instead of downloading a published image', () => {
+    expect(compose.services.lobe).toMatchObject({ build: '../..', image: 'northcx-workspace' });
+    expect(compose.services).not.toHaveProperty('gateway');
   });
 });

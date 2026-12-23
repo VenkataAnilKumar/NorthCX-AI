@@ -9,7 +9,7 @@ describe('isDesktopOidcClient', () => {
   });
 
   it('rejects other clients and missing ids', () => {
-    expect(isDesktopOidcClient('lobehub-mobile')).toBe(false);
+    expect(isDesktopOidcClient('example-mobile')).toBe(false);
     expect(isDesktopOidcClient('lobehub-cli')).toBe(false);
     expect(isDesktopOidcClient(undefined)).toBe(false);
     expect(isDesktopOidcClient('')).toBe(false);

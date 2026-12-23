@@ -9,7 +9,7 @@ import {
   blockedError,
   resolveAgentOptions,
   SSRF_BLOCKED_PREFIX,
-  SSRF_DOCS_URL,
+  SSRF_HINT,
   SSRFBlockedError,
   type SSRFOptions,
 } from './policy';
@@ -24,7 +24,7 @@ export {
   matchIPAddressList,
   resolveAgentOptions,
   SSRF_BLOCKED_PREFIX,
-  SSRF_DOCS_URL,
+  SSRF_HINT,
   SSRFBlockedError,
 } from './policy';
 
@@ -67,7 +67,7 @@ const toFetchError = (error: unknown): Error => {
 
   if (isSSRFBlock) {
     console.error('SSRF protection blocked request:', toErrorLog(error));
-    return new SSRFBlockedError(`${SSRF_BLOCKED_PREFIX}: ${errorMessage}. See: ${SSRF_DOCS_URL}`, {
+    return new SSRFBlockedError(`${SSRF_BLOCKED_PREFIX}: ${errorMessage}. ${SSRF_HINT}`, {
       cause: error,
     });
   }
@@ -149,7 +149,6 @@ const abandonedBodies = new FinalizationRegistry<ReadableStream<Uint8Array>>((bo
  * @param url - The URL to fetch
  * @param options - Standard fetch options
  * @param ssrfOptions - Optional per-call SSRF configuration overrides
- * @see https://lobehub.com/docs/self-hosting/environment-variables/basic#ssrf-allow-private-ip-address
  */
 export const ssrfSafeFetch = async (
   url: string,

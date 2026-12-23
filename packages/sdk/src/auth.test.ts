@@ -38,7 +38,7 @@ describe('createAuthorizationUrl', () => {
       }),
     );
 
-    expect(`${url.origin}${url.pathname}`).toBe('https://app.lobehub.com/oidc/auth');
+    expect(`${url.origin}${url.pathname}`).toBe('http://localhost:3210/oidc/auth');
     expect(Object.fromEntries(url.searchParams)).toEqual({
       client_id: 'toby',
       code_challenge: 'challenge',
@@ -111,7 +111,7 @@ describe('token requests', () => {
       redirectUri: 'https://app.lobehub.com/oidc/callback/toby',
     });
 
-    expect(requests[0].url).toBe('https://app.lobehub.com/oidc/token');
+    expect(requests[0].url).toBe('http://localhost:3210/oidc/token');
     expect(requests[0].headers.get('content-type')).toBe('application/x-www-form-urlencoded');
     expect(Object.fromEntries(new URLSearchParams(await requests[0].text()))).toEqual({
       client_id: 'toby',

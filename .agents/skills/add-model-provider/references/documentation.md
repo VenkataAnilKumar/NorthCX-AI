@@ -23,10 +23,7 @@ Use concise positioning and instructions. Do not include internal deployment, pr
 
 ## Environment and Deployment
 
-Update applicable entries in both:
-
-- `docs/self-hosting/environment-variables/model-provider.mdx`
-- `docs/self-hosting/environment-variables/model-provider.zh-CN.mdx`
+Update the applicable entries in `.env.example`.
 
 Document only variables the implementation consumes. For each, give required/optional status in the supported setup, purpose, safe example, and default or enablement behavior. Common API-key conventions include `ENABLED_<ID>`, `<ID>_API_KEY`, `<ID>_MODEL_LIST`, and `<ID>_PROXY_URL`, but provider-specific endpoint names and authentication methods can differ. OAuth-only providers do not acquire API-key variables merely to fill this list.
 

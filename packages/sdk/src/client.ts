@@ -38,7 +38,7 @@ export interface LobeHubOptions<ThrowOnError extends boolean = false> extends Om
   accessToken?: () => Promise<string> | string;
   /** LobeHub API Key (`sk-lh-...`) or an OIDC JWT */
   apiKey?: string;
-  /** API origin, defaults to LobeHub Cloud (`https://app.lobehub.com`) */
+  /** API origin, defaults to a local app (`http://localhost:3210`) */
   baseURL?: string;
   /**
    * Throw `LobeHubAPIError` instead of returning `{ error }`. Every method's
@@ -239,7 +239,7 @@ export type ThrowingLobeHubClient = {
             }
           : K extends 'generations'
             ? ThrowingResource<Generations> & Pick<GenerationsResource, 'wait'>
-          : ThrowingResource<LobeHubClient[K]>;
+            : ThrowingResource<LobeHubClient[K]>;
 };
 
 /**

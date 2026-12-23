@@ -10,7 +10,7 @@ export const ACCEPTANCE_EXTENSION_TOKEN_TTL_SECONDS = 60 * 60;
 
 // Pinned by the `key` in the extension manifest; the Chrome Web Store ID joins
 // once the listing exists.
-export const ACCEPTANCE_EXTENSION_IDS = ['fjgpjfdackkmgdldjiebkhkdacbibhnb'];
+export const ACCEPTANCE_EXTENSION_IDS: readonly string[] = [];
 
 /**
  * URL parameter that activates the acceptance toolbar (`@lobehub/acceptance-sdk`). A

@@ -90,13 +90,6 @@ describe('siteRules headers', () => {
     ).toBe("frame-ancestors 'none';");
   });
 
-  it('serves the passkey association files as JSON', async () => {
-    const response = await appWith().request('/.well-known/apple-app-site-association');
-
-    expect(response.headers.get('content-type')).toBe('application/json');
-    expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
-  });
-
   it('marks fingerprinted images immutable', async () => {
     const response = await appWith().request('/static/app-images/logo.png');
 

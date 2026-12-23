@@ -166,7 +166,6 @@ export class LobeOllamaAI implements LobeRuntimeAI {
     const fetchErrorMessage = e.message?.toLowerCase();
     if (fetchErrorMessage === 'fetch failed' || fetchErrorMessage === 'failed to fetch') {
       // A long-running chat request can fail even while the local Ollama service remains healthy.
-      // See https://github.com/lobehub/lobehub/issues/17316
       try {
         await this.client.list();
       } catch {

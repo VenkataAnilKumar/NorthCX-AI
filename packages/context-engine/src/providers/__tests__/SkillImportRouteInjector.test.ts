@@ -18,51 +18,6 @@ const createContext = (messages: any[] = []): PipelineContext => ({
 });
 
 describe('extractSkillImportRoutes', () => {
-  describe('marketplace URLs → importFromMarket', () => {
-    it('extracts the identifier from a skill.md URL', () => {
-      expect(
-        extractSkillImportRoutes('Read https://lobehub.com/skills/anthropics-skills-pptx/skill.md'),
-      ).toEqual([
-        {
-          identifier: 'anthropics-skills-pptx',
-          method: 'importFromMarket',
-          url: 'https://lobehub.com/skills/anthropics-skills-pptx/skill.md',
-        },
-      ]);
-    });
-
-    it('extracts the identifier from a bare skill page URL', () => {
-      expect(
-        extractSkillImportRoutes('https://lobehub.com/skills/openclaw-openclaw-github'),
-      ).toEqual([
-        {
-          identifier: 'openclaw-openclaw-github',
-          method: 'importFromMarket',
-          url: 'https://lobehub.com/skills/openclaw-openclaw-github',
-        },
-      ]);
-    });
-
-    it('handles locale-prefixed and subdomain/API URLs', () => {
-      expect(
-        extractSkillImportRoutes(
-          'https://lobehub.com/zh-CN/skills/a-b and https://market.lobehub.com/api/v1/skills/c.d/download',
-        ).map((route) => route.identifier),
-      ).toEqual(['a-b', 'c.d']);
-    });
-
-    it('ignores a skills index URL with no identifier', () => {
-      expect(extractSkillImportRoutes('https://lobehub.com/skills')).toEqual([]);
-    });
-
-    // No identifier to extract, but it is still a SKILL.md, which importSkill accepts.
-    it('falls through to importSkill when the path has no identifier to extract', () => {
-      expect(extractSkillImportRoutes('https://lobehub.com/skills/skill.md')).toEqual([
-        { method: 'importSkill', type: 'url', url: 'https://lobehub.com/skills/skill.md' },
-      ]);
-    });
-  });
-
   // importSkill accepts a SKILL.md on any host, a GitHub repo or subdirectory, and a ZIP —
   // the route must cover all of them, not only the marketplace.
   describe('non-marketplace sources → importSkill', () => {
@@ -151,7 +106,7 @@ describe('extractSkillImportRoutes', () => {
 
     it('ignores unrelated URLs even when install intent is present', () => {
       expect(
-        extractSkillImportRoutes('install deps then open https://lobehub.com/discover/assistants'),
+        extractSkillImportRoutes('install deps then open https://example.com/discover/assistants'),
       ).toEqual([]);
     });
 
@@ -161,18 +116,10 @@ describe('extractSkillImportRoutes', () => {
   });
 
   describe('collection behaviour', () => {
-    it('mixes marketplace and non-marketplace sources in one message', () => {
-      expect(
-        extractSkillImportRoutes(
-          'https://lobehub.com/skills/a-b/skill.md and https://example.com/x/SKILL.md',
-        ).map((route) => route.method),
-      ).toEqual(['importFromMarket', 'importSkill']);
-    });
-
     it('strips trailing sentence punctuation from a URL', () => {
-      expect(extractSkillImportRoutes('装一下 https://lobehub.com/skills/a-b。')[0].url).toBe(
-        'https://lobehub.com/skills/a-b',
-      );
+      expect(
+        extractSkillImportRoutes('装一下 https://example.com/skills/a-b/skill.md。')[0].url,
+      ).toBe('https://example.com/skills/a-b/skill.md');
     });
 
     // Regression for the CodeQL polynomial-ReDoS finding: stripping the trailing punctuation
@@ -190,7 +137,7 @@ describe('extractSkillImportRoutes', () => {
     it('deduplicates repeated URLs', () => {
       expect(
         extractSkillImportRoutes(
-          'https://lobehub.com/skills/x-y then https://lobehub.com/skills/x-y',
+          'https://example.com/skills/x-y/skill.md then https://example.com/skills/x-y/skill.md',
         ),
       ).toHaveLength(1);
     });
@@ -198,7 +145,7 @@ describe('extractSkillImportRoutes', () => {
     it('caps the number of extracted routes', () => {
       const text = Array.from(
         { length: 8 },
-        (_, i) => `https://lobehub.com/skills/skill-${i}`,
+        (_, i) => `https://example.com/skills/skill-${i}/skill.md`,
       ).join(' ');
 
       expect(extractSkillImportRoutes(text)).toHaveLength(5);
@@ -207,9 +154,8 @@ describe('extractSkillImportRoutes', () => {
 });
 
 describe('SkillImportRouteInjector', () => {
-  // Regression: a `lobehub.com/skills/{id}/skill.md` URL used to reach the model with no
-  // turn-local guidance, so it crawled the page and followed the marketplace CLI steps
-  // printed there instead of calling `importFromMarket`.
+  // Regression: a SKILL.md link used to reach the model with no turn-local guidance, so it
+  // crawled the page and followed the steps printed there instead of calling `importSkill`.
   it('injects the resolved call and forbids crawling when a skill URL is present', async () => {
     const injector = new SkillImportRouteInjector({ enabled: true });
 
@@ -217,7 +163,7 @@ describe('SkillImportRouteInjector', () => {
       createContext([
         {
           content:
-            'Read https://lobehub.com/skills/anthropics-skills-pptx/skill.md and install it as documented.',
+            'Read https://example.com/skills/anthropics-skills-pptx/skill.md and install it as documented.',
           role: 'user',
         },
       ]),
@@ -226,16 +172,15 @@ describe('SkillImportRouteInjector', () => {
     const content = result.messages[0].content as string;
 
     expect(content).toContain('<skill_import_route>');
-    expect(content).toContain('install="importFromMarket"');
-    expect(content).toContain('identifier="anthropics-skills-pptx"');
+    expect(content).toContain('install="importSkill" type="url"');
     expect(content).toContain('Do NOT crawl');
     expect(result.metadata.skillImportRoute).toEqual({
       injected: true,
-      urls: ['https://lobehub.com/skills/anthropics-skills-pptx/skill.md'],
+      urls: ['https://example.com/skills/anthropics-skills-pptx/skill.md'],
     });
   });
 
-  it('names importSkill and its type for a non-marketplace source', async () => {
+  it('names importSkill and its type for a GitHub source', async () => {
     const injector = new SkillImportRouteInjector({ enabled: true });
 
     const result = await injector.process(
@@ -251,33 +196,6 @@ describe('SkillImportRouteInjector', () => {
 
     expect(content).toContain('install="importSkill"');
     expect(content).toContain('type="url"');
-    expect(content).not.toContain('importFromMarket" identifier');
-  });
-
-  // The CLI is a genuine fallback for agents with no Skill Store tool, so it stays in the
-  // ladder — it just must never be the first step, which is what happened in the report.
-  it('orders the install ladder importFromMarket → importSkill → CLI', async () => {
-    const injector = new SkillImportRouteInjector({ enabled: true });
-
-    const result = await injector.process(
-      createContext([
-        {
-          content:
-            'https://lobehub.com/skills/anthropics-skills-pptx/skill.md — install as documented',
-          role: 'user',
-        },
-      ]),
-    );
-
-    const content = result.messages[0].content as string;
-    const ladder = content.slice(content.indexOf('go down this ladder'));
-
-    expect(ladder).toContain('never skip up it');
-    expect(ladder.indexOf('importFromMarket')).toBeLessThan(ladder.indexOf('importSkill'));
-    expect(ladder.indexOf('importSkill')).toBeLessThan(ladder.indexOf('market-cli'));
-    expect(ladder).toContain('last resort');
-    // The exact phrase that talked the model into the CLI in the original report.
-    expect(content).toContain('install it as documented');
   });
 
   it('appends to the last user message only', async () => {
@@ -285,15 +203,15 @@ describe('SkillImportRouteInjector', () => {
 
     const result = await injector.process(
       createContext([
-        { content: 'https://lobehub.com/skills/old-one', role: 'user' },
+        { content: 'https://example.com/skills/old-one/skill.md', role: 'user' },
         { content: 'ok', role: 'assistant' },
-        { content: 'now https://lobehub.com/skills/new-one', role: 'user' },
+        { content: 'now https://example.com/skills/new-one/skill.md', role: 'user' },
       ]),
     );
 
-    expect(result.messages[0].content).toBe('https://lobehub.com/skills/old-one');
-    expect(result.messages[2].content).toContain('identifier="new-one"');
-    expect(result.messages[2].content).not.toContain('identifier="old-one"');
+    expect(result.messages[0].content).toBe('https://example.com/skills/old-one/skill.md');
+    expect(result.messages[2].content).toContain('skills/new-one/skill.md" install');
+    expect(result.messages[2].content).not.toContain('old-one');
   });
 
   it('handles multimodal content by appending to the last text part', async () => {
@@ -304,7 +222,7 @@ describe('SkillImportRouteInjector', () => {
         {
           content: [
             { image_url: { url: 'https://example.com/a.png' }, type: 'image_url' },
-            { text: 'install https://lobehub.com/skills/a-b/skill.md', type: 'text' },
+            { text: 'install https://example.com/skills/a-b/skill.md', type: 'text' },
           ],
           role: 'user',
         },
@@ -312,7 +230,7 @@ describe('SkillImportRouteInjector', () => {
     );
 
     const parts = result.messages[0].content as any[];
-    expect(parts[1].text).toContain('identifier="a-b"');
+    expect(parts[1].text).toContain('skills/a-b/skill.md" install');
   });
 
   it('skips injection when no skill source is present', async () => {
@@ -331,12 +249,12 @@ describe('SkillImportRouteInjector', () => {
 
     const result = await injector.process(
       createContext([
-        { content: 'https://lobehub.com/skills/anthropics-skills-pptx/skill.md', role: 'user' },
+        { content: 'https://example.com/skills/anthropics-skills-pptx/skill.md', role: 'user' },
       ]),
     );
 
     expect(result.messages[0].content).toBe(
-      'https://lobehub.com/skills/anthropics-skills-pptx/skill.md',
+      'https://example.com/skills/anthropics-skills-pptx/skill.md',
     );
     expect(result.metadata.skillImportRoute).toBeUndefined();
   });
@@ -345,7 +263,7 @@ describe('SkillImportRouteInjector', () => {
     const injector = new SkillImportRouteInjector({ enabled: true });
 
     const result = await injector.process(
-      createContext([{ content: 'https://lobehub.com/skills/a-b', role: 'assistant' }]),
+      createContext([{ content: 'https://example.com/skills/a-b/skill.md', role: 'assistant' }]),
     );
 
     expect(result.metadata.skillImportRoute).toBeUndefined();

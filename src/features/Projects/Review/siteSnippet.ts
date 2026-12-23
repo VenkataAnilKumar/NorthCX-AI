@@ -1,8 +1,6 @@
+import { BRANDING_REVIEW_SCRIPT_URL } from '@northcx/business-const';
 import { normalizeSiteOrigin, type SiteOriginError } from '@northcx/utils/siteOrigin';
 
-const ACCEPTANCE_SDK_SRC =
-  'https://web-assets.lobehub.com/acceptance-sdk/assets/v1/lobehub-acceptance.js';
-const REVIEW_DEFAULT_SERVER = 'https://app.lobehub.com';
 const SITE_WAKE_PARAM = 'lh-site';
 
 const HTML_ATTRIBUTE_ESCAPES: Record<string, string> = {
@@ -17,9 +15,7 @@ const escapeAttribute = (value: string) =>
   value.replaceAll(/["&'<>]/g, (char) => HTML_ATTRIBUTE_ESCAPES[char]);
 
 export const siteSnippet = (siteId: string, server: string) =>
-  `<script src="${ACCEPTANCE_SDK_SRC}" data-site="${escapeAttribute(siteId)}"${
-    server === REVIEW_DEFAULT_SERVER ? '' : ` data-server="${escapeAttribute(server)}"`
-  }></script>`;
+  `<script src="${BRANDING_REVIEW_SCRIPT_URL}" data-site="${escapeAttribute(siteId)}" data-server="${escapeAttribute(server)}"></script>`;
 
 /**
  * Opens a site with the toolbar activated in site mode. A site only stores

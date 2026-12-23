@@ -9,9 +9,6 @@
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- startServer.js loads this file through CommonJS.
 const { createHash } = require('node:crypto');
 
-const UPGRADE_DOC_URL =
-  'https://lobehub.com/docs/self-hosting/platform/docker-compose#upgrading-an-existing-deployment';
-
 /**
  * `kid` of the JWKS key that used to ship in docker-compose/deploy/.env.example.
  * Its private half is public, so anyone can sign tokens a server using it accepts.
@@ -171,7 +168,6 @@ function checkGatewayConfig(env = process.env) {
     console.warn(`\n${issue.message}`);
   }
 
-  console.warn(`\n📖 Upgrade guide: ${UPGRADE_DOC_URL}`);
   console.warn('═'.repeat(70) + '\n');
 
   return issues;

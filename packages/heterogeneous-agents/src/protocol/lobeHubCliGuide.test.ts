@@ -1,6 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import type * as BusinessConst from '@northcx/business-const';
+import { describe, expect, it, vi } from 'vitest';
 
 import { lobeHubCliGuide } from './lobeHubCliGuide';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 describe('lobeHubCliGuide', () => {
   it('forbids replacing the installed lh and logging in', () => {
@@ -13,8 +19,8 @@ describe('lobeHubCliGuide', () => {
   });
 
   it('names a one-off latest-CLI run when the installed lh is too old', () => {
-    expect(lobeHubCliGuide).toContain('`pnpm --package @lobehub/cli@latest dlx lh …`');
-    expect(lobeHubCliGuide).toContain('`npx -y -p @lobehub/cli@latest lh …`');
+    expect(lobeHubCliGuide).toContain('`pnpm --package @example/cli@latest dlx lh …`');
+    expect(lobeHubCliGuide).toContain('`npx -y -p @example/cli@latest lh …`');
   });
 
   it('documents lh device context and automatic <device_agent_files> on lh device exec', () => {

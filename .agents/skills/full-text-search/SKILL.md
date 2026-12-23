@@ -59,12 +59,12 @@ router/service -> createFtsSearchRepo -> FtsSearchRepo -> selected backend -> ex
 
 ## Changing a Searchable Entity
 
-### Scope for pg_like
+### Scope for pg\_like
 
 `pg_like` primarily serves individual users with small datasets. Review it for correct matching,
 permissions, and usable result ordering at that scale. For richer search quality or larger datasets,
 recommend self-hosted Elasticsearch or Elastic Cloud. Do not add indexes or change the database
-schema as part of pg_like optimization. Keep repairs bounded; distinguish new implementation bugs
+schema as part of pg\_like optimization. Keep repairs bounded; distinguish new implementation bugs
 from shared provider limitations and deliberate lightweight-search trade-offs. Do not infer a
 personal-user performance problem from large shared development datasets without representative
 measurements.
@@ -203,8 +203,7 @@ declares the target and Elasticsearch records the live state, per entity:
   `unmanaged`, `in_sync`, `drift`, `upgrade_available`, `rollback_required`), promotion, and
   retirement; keep them free of Cloud-specific policy.
 
-Read `docs/self-hosting/advanced/neon-pg-search-migration.mdx` or its Chinese counterpart before
-changing the operational sequence. When database rollout or index cost affects the design, also
+When database rollout or index cost affects the design, also
 use the `db-migrations` skill and measure the relevant operation on the actual Dev database before
 adding manual or deferred release steps.
 

@@ -24,26 +24,6 @@ interface SpecDocument {
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete'];
 const SCHEMA_REF_PREFIX = '#/components/schemas/';
 const MAX_DEPTH = 12;
-const GUIDE_BASE = 'https://lobehub.com/docs/development/api';
-
-const GUIDES: [slug: string, title: string, about: string][] = [
-  ['overview', 'Overview and quick start', 'what the API covers and a first request'],
-  [
-    'authentication',
-    'Authentication and scopes',
-    'API keys, OIDC, X-Workspace-Id and the scope table',
-  ],
-  [
-    'conventions',
-    'Errors, pagination, rate limits and retries',
-    'error codes, cursors, Idempotency-Key and retry advice',
-  ],
-  ['generation', 'Text, object, image, video and audio generation', 'one-shot model calls'],
-  ['streaming', 'Streaming, runs and human approval', 'POST /responses, agent runs, approvals'],
-  ['sdks', 'SDKs and file uploads', 'TypeScript SDK usage and multipart uploads'],
-  ['versioning', 'Versioning and changelog', 'compatibility rules and the API changelog'],
-];
-
 const RULES = [
   'Authenticate every request with `Authorization: Bearer <token>`. The token is an API key (`sk-lh-...`) a person creates in Settings → API Keys, or an OIDC access token. Never invent one: ask the user for it.',
   'Most responses are an envelope `{ success: true, data, timestamp }`; read the payload from `data`. The reference below names the type of `data`.',
@@ -194,10 +174,6 @@ const header = (origin: string) => {
     '## Rules for callers',
     '',
     ...RULES.map((rule) => `- ${rule}`),
-    '',
-    '## Guides',
-    '',
-    ...GUIDES.map(([slug, title, about]) => `- [${title}](${GUIDE_BASE}/${slug}): ${about}`),
     '',
     '## Reference',
     '',

@@ -19,8 +19,6 @@ import { INSTALLED_PLUGINS_KEY } from '@/store/tool/slices/plugin/projection';
  * pruning against either would delete valid tools and persist the loss. This
  * includes custom connectors: `isConnectorsInit` already turns true on the
  * IndexedDB hydrate, before the server list arrives.
- *
- * @see https://github.com/lobehub/lobehub/issues/18856
  */
 export const selectProfileToolCatalogsSynced = (s: ToolStoreState): boolean =>
   s.installedPluginsReplica.entries[INSTALLED_PLUGINS_KEY]?.source === 'server' &&

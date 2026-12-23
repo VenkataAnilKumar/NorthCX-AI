@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import type * as BusinessConst from '@northcx/business-const';
+import { describe, expect, it, vi } from 'vitest';
 
 import { checkOrigins, originErrorFromServer, reviewLink, siteSnippet } from './siteSnippet';
 
-describe('siteSnippet', () => {
-  it('omits the server for LobeHub cloud', () => {
-    expect(siteSnippet('psite_7f3k9q2mAbCd', 'https://app.lobehub.com')).toBe(
-      '<script src="https://web-assets.lobehub.com/acceptance-sdk/assets/v1/lobehub-acceptance.js" data-site="psite_7f3k9q2mAbCd"></script>',
-    );
-  });
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_REVIEW_SCRIPT_URL: 'https://cdn.example.com/review.js',
+}));
 
-  it('names a self-hosted server', () => {
+describe('siteSnippet', () => {
+  it('names the site and its server', () => {
     expect(siteSnippet('psite_7f3k9q2mAbCd', 'http://localhost:3010')).toContain(
       'data-site="psite_7f3k9q2mAbCd" data-server="http://localhost:3010"',
     );
@@ -17,7 +17,7 @@ describe('siteSnippet', () => {
 
   it('escapes attribute values so they cannot break out of the tag', () => {
     expect(siteSnippet('a"><img src=x>', 'http://h/"&\'')).toBe(
-      '<script src="https://web-assets.lobehub.com/acceptance-sdk/assets/v1/lobehub-acceptance.js" data-site="a&quot;&gt;&lt;img src=x&gt;" data-server="http://h/&quot;&amp;&#39;"></script>',
+      '<script src="https://cdn.example.com/review.js" data-site="a&quot;&gt;&lt;img src=x&gt;" data-server="http://h/&quot;&amp;&#39;"></script>',
     );
   });
 });

@@ -9,12 +9,18 @@ import { createHash, randomBytes } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
+import type * as AppConst from '@northcx/const';
 import {
   ACCEPTANCE_EXTENSION_CLIENT_ID,
   ACCEPTANCE_EXTENSION_IDS,
   ACCEPTANCE_EXTENSION_RESOURCE,
 } from '@northcx/const';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+
+vi.mock('@northcx/const', async (importOriginal) => ({
+  ...(await importOriginal<typeof AppConst>()),
+  ACCEPTANCE_EXTENSION_IDS: ['testextension'],
+}));
 
 const USER_ID = 'user_reviewer';
 const REDIRECT_URI = `https://${ACCEPTANCE_EXTENSION_IDS[0]}.chromiumapp.org/oidc`;

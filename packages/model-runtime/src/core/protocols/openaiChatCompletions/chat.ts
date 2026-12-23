@@ -161,7 +161,6 @@ export const chatViaChatCompletions = async (
       sentAt: Date.now(),
     });
     const responsePromise = runtime.client.chat.completions.create(requestPayload, {
-      // https://github.com/lobehub/lobe-chat/pull/318
       headers: { Accept: '*/*', ...options?.requestHeaders },
       signal: options?.signal,
     });

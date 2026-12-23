@@ -278,7 +278,7 @@ else console.error(video.error?.message);
 
 ### Signing in with OAuth (native apps)
 
-Public clients registered in LobeHub's OIDC provider (`lobehub-mobile`, `toby`, …) sign in with authorization code + PKCE. Open the authorize URL in the system browser session (`ASWebAuthenticationSession`, Custom Tabs), then exchange the callback:
+Public clients registered in LobeHub's OIDC provider (`example-mobile`, `toby`, …) sign in with authorization code + PKCE. Open the authorize URL in the system browser session (`ASWebAuthenticationSession`, Custom Tabs), then exchange the callback:
 
 ```ts
 import {

@@ -114,16 +114,16 @@ describe('createMarketSDK', () => {
       expect(requestedUrls().every((url) => url.startsWith(`${PUBLIC}/`))).toBe(true);
     });
 
-    it('falls back to the official Market when MARKET_BASE_URL is unset too', async () => {
+    it('points nowhere when MARKET_BASE_URL is unset too', async () => {
       vi.stubEnv('MARKET_BASE_URL', undefined);
       vi.stubEnv('MARKET_INTERNAL_URL', undefined);
       const sdk = createMarketSDK();
 
       await sdk.plugins.getPluginList();
 
-      expect(requestedUrls()[0].startsWith('https://market.lobehub.com/api/')).toBe(true);
+      expect(requestedUrls()[0].startsWith('https://marketplace.invalid/api/')).toBe(true);
       expect(sdk.marketSkills.getDownloadUrl('a.b')).toBe(
-        'https://market.lobehub.com/api/v1/skills/a.b/download',
+        'https://marketplace.invalid/api/v1/skills/a.b/download',
       );
     });
   });

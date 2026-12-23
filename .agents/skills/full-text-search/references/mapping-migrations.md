@@ -1,8 +1,6 @@
 # Mapping migration workflow
 
 Use this reference when changing Elasticsearch field definitions or operating index generations.
-For initial provider cutover and complete environment setup, use
-`docs/self-hosting/advanced/neon-pg-search-migration.mdx` from the OSS repository root.
 
 ## Choose the operation
 

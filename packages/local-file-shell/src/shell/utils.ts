@@ -10,7 +10,7 @@ export interface OutputPreview {
   truncated: boolean;
 }
 
-// eslint-disable-next-line no-control-regex, regexp/no-obscure-range
+// eslint-disable-next-line no-control-regex
 const ANSI_ESCAPE = /\u001B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g;
 
 const stripAnsi = (str: string): string => str.replaceAll(ANSI_ESCAPE, '');
@@ -644,8 +644,7 @@ export const getShellConfig = async (command: string): Promise<{ args: string[];
     // would otherwise be re-tokenized by the Windows CRT / PowerShell's own
     // parser, which mangles quotes and backslashes in file paths. Encoding the
     // command sidesteps that tokenization entirely — the same approach used by
-    // Ansible, VS Code Remote and Codex. See:
-    // https://github.com/lobehub/lobehub/pull/14697
+    // Ansible, VS Code Remote and Codex.
     const encoded = Buffer.from(script, 'utf16le').toString('base64');
     return {
       args: ['-NoProfile', '-NonInteractive', '-EncodedCommand', encoded],

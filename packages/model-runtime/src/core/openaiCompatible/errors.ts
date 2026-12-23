@@ -27,7 +27,6 @@ export const mapOpenAICompatibleError = (
 
   let desensitizedEndpoint = runtime.baseURL;
 
-  // refs: https://github.com/lobehub/lobe-chat/issues/842
   if (runtime.baseURL !== factory.baseURL) {
     desensitizedEndpoint = desensitizeUrl(runtime.baseURL);
   }

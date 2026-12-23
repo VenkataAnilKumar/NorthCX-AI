@@ -103,7 +103,7 @@ describe('site review tokens', () => {
   });
 
   describe('from the browser extension', () => {
-    const EXTENSION_ORIGIN = 'chrome-extension://fjgpjfdackkmgdldjiebkhkdacbibhnb';
+    const EXTENSION_ORIGIN = 'chrome-extension://testextension';
     const extensionCall = (userId: string, clientId: string, origin?: string) =>
       app.request(`${BASE}/session`, {
         headers: {

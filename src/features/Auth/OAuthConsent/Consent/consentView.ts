@@ -5,7 +5,7 @@ import { isDesktopOidcClient, LOBOT_MOBILE_CLIENT_ID } from '@northcx/const';
  * app can receive (a native scheme, an app link, or its own server), so the page has nothing to
  * ask the user. Desktop apps are not among them; see `consentViewFor`.
  */
-const AUTO_CONSENT_CLIENTS = new Set(['lobehub-mobile', 'lobehub-market', LOBOT_MOBILE_CLIENT_ID]);
+const AUTO_CONSENT_CLIENTS = new Set(['lobehub-market', LOBOT_MOBILE_CLIENT_ID]);
 
 export type ConsentView =
   /** Submit the consent without asking. */

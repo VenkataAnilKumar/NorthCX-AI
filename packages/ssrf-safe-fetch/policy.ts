@@ -50,8 +50,8 @@ export const LINK_LOCAL_IP_ADDRESS_LIST: readonly string[] = Object.freeze([
 
 export const SSRF_BLOCKED_PREFIX = 'SSRF blocked';
 
-export const SSRF_DOCS_URL =
-  'https://lobehub.com/docs/self-hosting/environment-variables/basic#ssrf-allow-private-ip-address';
+/** What an administrator can change when the blocked address is one they trust. */
+export const SSRF_HINT = 'To allow a private address, add it to SSRF_ALLOW_IP_ADDRESS_LIST';
 
 /**
  * Thrown when the request (or one of its redirect hops) resolves to a private, loopback,
@@ -191,7 +191,7 @@ export const blockedError = (
   cause?: unknown,
   fields?: Pick<SSRFBlockedError, 'address' | 'hostname'>,
 ) => {
-  const error = new SSRFBlockedError(`${SSRF_BLOCKED_PREFIX}: ${detail}. See: ${SSRF_DOCS_URL}`, {
+  const error = new SSRFBlockedError(`${SSRF_BLOCKED_PREFIX}: ${detail}. ${SSRF_HINT}`, {
     cause,
   });
   if (fields?.address) error.address = fields.address;

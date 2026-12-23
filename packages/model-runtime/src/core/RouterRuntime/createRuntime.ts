@@ -1,4 +1,3 @@
-/** @see https://github.com/lobehub/lobe-chat/discussions/6563 */
 import type { ModelPricingContext } from '@northcx/types';
 import debug from 'debug';
 

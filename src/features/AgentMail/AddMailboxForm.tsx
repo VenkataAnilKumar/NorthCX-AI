@@ -46,7 +46,6 @@ const AddMailboxForm = ({ agentId, channel, onAdded, onChanged }: AddMailboxForm
         disabled={loading}
         placeholder={t('identity.prefix.required')}
         size={'large'}
-        suffix={<Text type={'secondary'}>{channel.addressSuffix}</Text>}
         value={prefix}
         variant={'filled'}
         onChange={(event) => setPrefix(event.target.value)}

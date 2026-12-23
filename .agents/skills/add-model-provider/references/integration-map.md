@@ -30,10 +30,6 @@ Provider description translations live in `locales/en-US/providers.json` and `lo
 
 Read these as evidence of different integration shapes, not as code to copy wholesale. Use the latest source and relevant official API documentation for a new provider.
 
-- [PR lobehub#17527](https://github.com/lobehub/lobehub/pull/17527), ChatGPT subscription authentication: a provider with OAuth device authorization, account metadata and Responses support. The diff also extends reasoning-signature transport and structured generation. It does not establish that all providers need OAuth, private protocol headers, or shared streaming changes. Its reported public endpoint checks are not proof of live authenticated inference.
-- [PR lobehub#13713](https://github.com/lobehub/lobehub/pull/13713), AntGroup: a conventional API-key provider using the OpenAI-compatible factory, environment bindings, separate model/provider cards and provider-specific reasoning controls. Missing runtime tests or setup documentation in an older diff do not exempt a new integration from validation or documentation.
-- [PR lobehub#19152](https://github.com/lobehub/lobehub/pull/19152), Meta: Responses-only chat and structured generation, explicit RouterRuntime registration and package export, independent provider/model branding, and deliberate list placement. Its shared error-translation and Workbench fixes are conditional regression lessons, not files every provider must modify.
-
 ## Focused Regression Lessons
 
 **Protocol selection:** `chatCompletion.useResponse` does not prove `generateObject` selects Responses. Test the actual structured-generation call and whether an explicit caller mode can select an unsupported API. Append hosted search tools without losing existing function tools; map response formats without dropping unrelated fields.

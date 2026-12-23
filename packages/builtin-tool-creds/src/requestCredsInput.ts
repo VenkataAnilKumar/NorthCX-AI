@@ -22,7 +22,6 @@ import type { RequestCredsInputParams, RequestCredsInputState } from './types';
  * (src/features/Conversation/Messages/AssistantGroup/Tool/Detail/index.tsx),
  * so a card-guided "working path" would be another dead end (Codex P2 on
  * PR #20701). The only still-actionable path is manual entry in Settings.
- * The missing form-backed approval capability is tracked in LOBE-14592.
  */
 export const buildRequestCredsInputResult = (
   args: Pick<RequestCredsInputParams, 'key' | 'name'>,

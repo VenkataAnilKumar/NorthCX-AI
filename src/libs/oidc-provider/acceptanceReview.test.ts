@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import type * as AppConst from '@northcx/const';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   accessTokenTTL,
@@ -11,6 +12,11 @@ import {
 } from './acceptanceReview';
 
 const RESOURCE = 'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
+
+vi.mock('@northcx/const', async (importOriginal) => ({
+  ...(await importOriginal<typeof AppConst>()),
+  ACCEPTANCE_EXTENSION_IDS: ['testextension'],
+}));
 
 describe('reviewResourceServer', () => {
   it('issues an eight hour JWT scoped to the one acceptance for the review client', () => {
@@ -152,10 +158,7 @@ describe('extension resource', () => {
 describe('extensionCorsDecision', () => {
   it('lets the pinned extension call the token endpoint from its own origin', () => {
     expect(
-      extensionCorsDecision(
-        'lobehub-acceptance-extension',
-        'chrome-extension://fjgpjfdackkmgdldjiebkhkdacbibhnb',
-      ),
+      extensionCorsDecision('lobehub-acceptance-extension', 'chrome-extension://testextension'),
     ).toBe(true);
   });
 
@@ -172,12 +175,7 @@ describe('extensionCorsDecision', () => {
   });
 
   it('leaves other clients to the redirect-origin rule', () => {
-    expect(
-      extensionCorsDecision(
-        'lobehub-desktop',
-        'chrome-extension://fjgpjfdackkmgdldjiebkhkdacbibhnb',
-      ),
-    ).toBeNull();
+    expect(extensionCorsDecision('lobehub-desktop', 'chrome-extension://testextension')).toBeNull();
   });
 });
 
