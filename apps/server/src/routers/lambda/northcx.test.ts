@@ -1,0 +1,356 @@
+// @vitest-environment node
+import { eq } from 'drizzle-orm';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { getTestDB } from '@/database/core/getTestDB';
+import { ConnectorModel } from '@/database/models/connector';
+import { userConnectors, users } from '@/database/schemas';
+import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
+
+import { northcxRouter } from './northcx';
+
+vi.mock('@/libs/trpc/lambda/middleware', () => ({
+  serverDatabase: async (opts: any) => opts.next({ ctx: opts.ctx }),
+}));
+
+const API = 'http://northcx.test:8010';
+const MCP = `${API}/v1/mcp`;
+const ANA = 'ncx_ana_key';
+const BEN = 'ncx_ben_key';
+
+const db = await getTestDB();
+const fetchMock = vi.fn<typeof fetch>();
+
+/** A NorthCX server that knows two people by their keys. */
+const people: Record<string, string> = { [ANA]: 'Ana', [BEN]: 'Ben' };
+const answers = new Map<string, () => Response>();
+const keyOf = (init?: RequestInit) =>
+  new Headers(init?.headers).get('authorization')!.replace('Bearer ', '');
+const northcx: typeof fetch = async (url, init) => {
+  const name = people[keyOf(init)];
+  if (!name)
+    return Response.json(
+      { error: { code: 'unauthorized', message: 'Missing or invalid API key' } },
+      { status: 401 },
+    );
+  const { pathname } = new URL(String(url));
+  if (pathname === '/v1/me')
+    return Response.json({ name, openMode: false, permissions: ['approvals:decide'] });
+  return answers.get(pathname)?.() ?? Response.json({ pathname });
+};
+
+const caller = (userId: string | null, ctx: object = {}) =>
+  northcxRouter.createCaller({ serverDB: db, userId, ...ctx } as never);
+const modelOf = async (userId: string) =>
+  new ConnectorModel(db, userId, undefined, await KeyVaultsGateKeeper.initWithEnvKey());
+const rowsOf = (userId: string) =>
+  db.select().from(userConnectors).where(eq(userConnectors.userId, userId));
+
+beforeEach(async () => {
+  vi.stubEnv('NORTHCX_API_URL', API);
+  vi.stubEnv('KEY_VAULTS_SECRET', 'Q10pwdq00KXUu9R+c8A8p4PSlIRWi7KwgUophBtkHVk=');
+  vi.stubGlobal('fetch', fetchMock);
+  fetchMock.mockImplementation(northcx);
+  await db.delete(users);
+  await db.insert(users).values([{ id: 'ana' }, { id: 'ben' }]);
+});
+
+afterEach(async () => {
+  await db.delete(users);
+  answers.clear();
+  fetchMock.mockReset();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
+
+describe('northcxRouter without a usable key', () => {
+  const calls = {
+    agents: (userId: string) => caller(userId).agents(),
+    approvals: (userId: string) => caller(userId).approvals(),
+    conversation: (userId: string) => caller(userId).conversation({ sessionId: 's1' }),
+    conversations: (userId: string) => caller(userId).conversations({}),
+    decide: (userId: string) => caller(userId).decide({ approved: true, id: 'a1' }),
+    handoffs: (userId: string) => caller(userId).handoffs(),
+    overview: (userId: string) => caller(userId).overview(),
+    reply: (userId: string) => caller(userId).reply({ id: 'h1', text: 'Hello' }),
+    resolve: (userId: string) =>
+      caller(userId).resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
+    tag: (userId: string) => caller(userId).tag({ on: true, sessionId: 's1', tag: 'late' }),
+  };
+
+  it.each(Object.entries(calls))('%s calls nothing for a person with no key', async (_, run) => {
+    await caller('ana').connect({ key: ANA });
+    fetchMock.mockClear();
+
+    await expect(run('ben')).rejects.toMatchObject({
+      code: 'PRECONDITION_FAILED',
+      message: 'Connect NorthCX first.',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses someone who is not signed in', async () => {
+    await expect(caller(null).approvals()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+  });
+
+  it('never sends a key when the connector names another address', async () => {
+    const model = await modelOf('ana');
+    const { connectorId } = await caller('ana').connect({ key: ANA });
+    await model.update(connectorId, { mcpServerUrl: 'http://elsewhere.test/v1/mcp' });
+    fetchMock.mockClear();
+
+    await expect(caller('ana').approvals()).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' });
+    await expect(caller('ana').status()).resolves.toEqual({
+      configured: true,
+      connected: false,
+      permissions: [],
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('stops using the key once the operator points the app at another server', async () => {
+    await caller('ana').connect({ key: ANA });
+    fetchMock.mockClear();
+    vi.stubEnv('NORTHCX_API_URL', 'http://other.test');
+
+    await expect(caller('ana').approvals()).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('says so when the server address is not set', async () => {
+    await caller('ana').connect({ key: ANA });
+    fetchMock.mockClear();
+    vi.stubEnv('NORTHCX_API_URL', '');
+
+    await expect(caller('ana').status()).resolves.toEqual({
+      configured: false,
+      connected: false,
+      permissions: [],
+    });
+    for (const run of [() => caller('ana').approvals(), () => caller('ana').connect({ key: ANA })])
+      await expect(run()).rejects.toMatchObject({
+        code: 'PRECONDITION_FAILED',
+        message: 'NORTHCX_API_URL is not set on this server.',
+      });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(['ftp://northcx.test', 'http://northcx.test/v1', 'http://user:pw@northcx.test'])(
+    'refuses to work with the address %s',
+    async (url) => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      vi.stubEnv('NORTHCX_API_URL', url);
+
+      await expect(caller('ana').connect({ key: ANA })).rejects.toThrow();
+      expect(fetchMock).not.toHaveBeenCalled();
+      vi.mocked(console.error).mockRestore();
+    },
+  );
+});
+
+describe('northcxRouter.connect', () => {
+  it('stores the key encrypted on a new connector and never returns it', async () => {
+    const result = await caller('ana').connect({ key: `  ${ANA}  ` });
+    const [row] = await rowsOf('ana');
+
+    expect(result).toEqual({ connectorId: row.id, name: 'Ana' });
+    expect(JSON.stringify(row)).not.toContain(ANA);
+    expect(row).toMatchObject({
+      identifier: 'northcx',
+      isEnabled: true,
+      mcpConnectionType: 'http',
+      mcpServerUrl: MCP,
+      status: 'disconnected',
+      workspaceId: null,
+    });
+    const status = await caller('ana').status();
+    expect(status).toEqual({
+      configured: true,
+      connected: true,
+      name: 'Ana',
+      permissions: ['approvals:decide'],
+    });
+    await expect((await modelOf('ana')).findById(row.id)).resolves.toMatchObject({
+      credentials: { token: ANA, type: 'bearer' },
+    });
+  });
+
+  it('updates the connector it finds instead of adding a second one', async () => {
+    const old = await (
+      await modelOf('ana')
+    ).create({
+      identifier: 'northcx',
+      mcpConnectionType: 'stdio',
+      mcpStdioConfig: { command: 'other' },
+      name: 'Mine',
+      sourceType: 'marketplace',
+      status: 'connected',
+    });
+
+    await expect(caller('ana').connect({ key: ANA })).resolves.toEqual({
+      connectorId: old.id,
+      name: 'Ana',
+    });
+    const rows = await rowsOf('ana');
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      mcpConnectionType: 'http',
+      mcpServerUrl: MCP,
+      mcpStdioConfig: null,
+      status: 'disconnected',
+    });
+  });
+
+  it('keeps one connector when two tabs connect at once', async () => {
+    const [a, b] = await Promise.all([
+      caller('ana').connect({ key: ANA }),
+      caller('ana').connect({ key: ANA }),
+    ]);
+
+    expect(a.connectorId).toBe(b.connectorId);
+    expect(await rowsOf('ana')).toHaveLength(1);
+  });
+
+  it('saves nothing when NorthCX does not know the key', async () => {
+    const error = await caller('ana')
+      .connect({ key: 'ncx_wrong' })
+      .catch((caught) => caught);
+
+    expect(error).toMatchObject({ code: 'PRECONDITION_FAILED' });
+    expect(error.message).not.toContain('ncx_wrong');
+    expect(await rowsOf('ana')).toHaveLength(0);
+  });
+
+  it('refuses text that cannot be a key before sending it', async () => {
+    await expect(caller('ana').connect({ key: 'my key €' })).rejects.toMatchObject({
+      code: 'BAD_REQUEST',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses a NorthCX server without access keys, where any text would pass', async () => {
+    fetchMock.mockResolvedValue(
+      Response.json({ name: 'anonymous', openMode: true, permissions: [] }),
+    );
+
+    await expect(caller('ana').connect({ key: 'anything' })).rejects.toMatchObject({
+      code: 'PRECONDITION_FAILED',
+    });
+    expect(await rowsOf('ana')).toHaveLength(0);
+  });
+});
+
+describe('northcxRouter with a key', () => {
+  beforeEach(async () => {
+    await caller('ana').connect({ key: ANA });
+    await caller('ben').connect({ key: BEN });
+    fetchMock.mockClear();
+  });
+
+  it("uses each person's own key, in a workspace too", async () => {
+    await caller('ana').decide({ approved: true, id: 'a1' });
+    await caller('ben', { workspaceId: 'team' }).decide({ approved: true, id: 'a2' });
+
+    expect(fetchMock.mock.calls.map(([url, init]) => [String(url), keyOf(init)])).toEqual([
+      [`${API}/v1/approvals/a1/decision`, ANA],
+      [`${API}/v1/approvals/a2/decision`, BEN],
+    ]);
+  });
+
+  it.each([undefined, '', '   '])('needs a reason to reject (%j)', async (note) => {
+    await expect(caller('ana').decide({ approved: false, id: 'a1', note })).rejects.toMatchObject({
+      code: 'BAD_REQUEST',
+      message: 'Say why you are rejecting this.',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(['Late', 'late order', '', '-late', '../x', 'a'.repeat(41)])(
+    'refuses the tag %j without asking NorthCX',
+    async (tag) => {
+      await caller('ana').connect({ key: ANA });
+      fetchMock.mockClear();
+
+      await expect(caller('ana').tag({ on: true, sessionId: 's1', tag })).rejects.toMatchObject({
+        code: 'BAD_REQUEST',
+        message: expect.stringMatching(/^A tag has up to 40 letters/),
+      });
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it('passes a rejection and its reason on, and returns what NorthCX decided', async () => {
+    const decided = { id: 'a1', resume: { reply: 'Sorry' }, state: 'rejected' };
+    answers.set('/v1/approvals/a1/decision', () => Response.json(decided));
+
+    await expect(
+      caller('ana').decide({ approved: false, id: 'a1', note: ' Too late ' }),
+    ).resolves.toEqual(decided);
+    expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string)).toEqual({
+      approved: false,
+      note: 'Too late',
+    });
+  });
+
+  it('never reports a refused key as the session of this app ending', async () => {
+    delete people[ANA];
+    try {
+      await expect(caller('ana').approvals()).rejects.toMatchObject({
+        code: 'PRECONDITION_FAILED',
+      });
+      await expect(caller('ana').status()).resolves.toEqual({
+        configured: true,
+        connected: false,
+        permissions: [],
+      });
+    } finally {
+      people[ANA] = 'Ana';
+    }
+  });
+
+  it.each([
+    [400, 'BAD_REQUEST'],
+    [403, 'FORBIDDEN'],
+    [404, 'NOT_FOUND'],
+    [409, 'CONFLICT'],
+    [429, 'TOO_MANY_REQUESTS'],
+    [502, 'INTERNAL_SERVER_ERROR'],
+    [503, 'SERVICE_UNAVAILABLE'],
+  ])('shows what NorthCX said with status %i', async (status, code) => {
+    answers.set('/v1/handoffs/h1/reply', () =>
+      Response.json({ error: { code: 'x', message: 'The reason' } }, { status }),
+    );
+
+    await expect(caller('ana').reply({ id: 'h1', text: 'Hello' })).rejects.toMatchObject({
+      code,
+      message: 'The reason',
+    });
+  });
+
+  it('shows in status that NorthCX cannot be reached, not that the key is gone', async () => {
+    fetchMock.mockRejectedValue(new TypeError('fetch failed'));
+
+    await expect(caller('ana').status()).rejects.toMatchObject({ code: 'SERVICE_UNAVAILABLE' });
+  });
+
+  it.each([
+    ['an API key', { apiKeyScopes: ['*'] }],
+    ['a command-line login', { oidcAuth: { sub: 'ana' }, oidcClientId: 'lobehub-cli' }],
+  ])('lets %s read but not act for the person', async (_, ctx) => {
+    const agent = caller('ana', ctx);
+    answers.set('/v1/approvals', () => Response.json({ approvals: [] }));
+
+    await expect(agent.approvals()).resolves.toEqual([]);
+    fetchMock.mockClear();
+
+    for (const run of [
+      () => agent.connect({ key: BEN }),
+      () => agent.decide({ approved: true, id: 'a1' }),
+      () => agent.reply({ id: 'h1', text: 'Hello' }),
+      () => agent.resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
+      () => agent.tag({ on: true, sessionId: 's1', tag: 'late' }),
+    ])
+      await expect(run()).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

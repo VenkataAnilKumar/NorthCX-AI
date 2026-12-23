@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "northcx-auth",
+  "main": "./build/worker/index.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./build/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true,
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "invocation_logs": false },
+  },
+  // Set both to the address of your own installation before deploying.
+  "vars": {
+    "AUTH_API_BASE": "https://northcx.example.com",
+    "AUTH_APP_HOME": "https://northcx.example.com",
+  },
+}

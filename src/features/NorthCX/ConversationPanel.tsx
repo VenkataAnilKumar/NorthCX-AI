@@ -1,0 +1,180 @@
+'use client';
+
+import type { NorthCXConversationSummary } from '@lobechat/types';
+import { Button, Flexbox, Input, Tag, toast } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
+import { memo, useState } from 'react';
+import { useNavigate } from 'react-router';
+
+import { northcxService } from '@/services/northcx';
+
+import { ActorTag } from './actor';
+import { useCan, useConversation, useQueue } from './data';
+import { Fact, Facts } from './Facts';
+import { formatTime, humanize, outcomeOf } from './format';
+
+const styles = stylex.create({
+  label: { fontSize: '13px', color: cssVar.colorTextSecondary },
+  title: { margin: 0, fontSize: '18px', fontWeight: 700, lineHeight: 1.3 },
+});
+
+interface TagsProps {
+  onChanged: () => Promise<unknown>;
+  onSelect: (tag: string) => void;
+  sessionId: string;
+  tags: string[];
+}
+
+const Tags = memo<TagsProps>(({ onChanged, onSelect, sessionId, tags }) => {
+  const canTag = useCan('conversations:tag');
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (!canTag && tags.length === 0) return null;
+
+  const change = async (tag: string, on: boolean) => {
+    setBusy(true);
+    try {
+      await northcxService.tag(sessionId, tag, on);
+      if (on) setText('');
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      // Refresh after a failure too: a colleague may have changed the tags first.
+      await onChanged();
+      setBusy(false);
+    }
+  };
+  // NorthCX takes lowercase tags without spaces.
+  const tag = text.trim().toLowerCase().replaceAll(/\s+/g, '-');
+
+  return (
+    <Flexbox gap={8}>
+      <span id={'conversation-tags'} {...stylex.props(styles.label)}>
+        Tags
+      </span>
+      {tags.length > 0 && (
+        <Flexbox horizontal gap={6} wrap={'wrap'}>
+          {tags.map((name) => (
+            <Tag
+              closable={canTag && !busy}
+              key={name}
+              onClose={(e) => {
+                e.preventDefault();
+                void change(name, false);
+              }}
+            >
+              <button
+                title={`Show conversations tagged ${name}`}
+                type={'button'}
+                style={{
+                  background: 'none',
+                  border: 0,
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  font: 'inherit',
+                  padding: 0,
+                }}
+                onClick={() => onSelect(name)}
+              >
+                {name}
+              </button>
+            </Tag>
+          ))}
+        </Flexbox>
+      )}
+      {canTag && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (tag) void change(tag, true);
+          }}
+        >
+          <Flexbox horizontal gap={8}>
+            <Input
+              aria-label={'New tag'}
+              maxLength={40}
+              placeholder={'late-delivery'}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
+            <Button disabled={!tag} htmlType={'submit'} loading={busy}>
+              Add tag
+            </Button>
+          </Flexbox>
+        </form>
+      )}
+    </Flexbox>
+  );
+});
+
+interface ConversationPanelProps {
+  onTagged: () => Promise<unknown>;
+  onTagSelect: (tag: string) => void;
+  sessionId: string;
+  /** Absent when the conversation was opened by its address and the list does not hold it. */
+  summary?: NorthCXConversationSummary;
+}
+
+const ConversationPanel = memo<ConversationPanelProps>(
+  ({ onTagged, onTagSelect, sessionId, summary }) => {
+    // The conversation beside this panel shows the loading and error states.
+    const { data, mutate } = useConversation(sessionId);
+    const navigate = useNavigate();
+    const waiting = useQueue().items?.find((item) => item.open && item.sessionId === sessionId);
+    if (!data) return null;
+
+    const outcome = outcomeOf(
+      summary ?? {
+        handedOff: data.handoffs.length > 0,
+        lastStatus: data.traces.at(-1)?.status ?? 'unknown',
+      },
+    );
+    const started = data.traces[0]?.startedAt;
+    const tools = [...new Set(data.traces.flatMap((trace) => trace.tools))];
+
+    return (
+      <Flexbox gap={18}>
+        <Flexbox align={'flex-start'} gap={10}>
+          <ActorTag actor={outcome.actor}>{outcome.label}</ActorTag>
+          <h2 {...stylex.props(styles.title)}>About this conversation</h2>
+        </Flexbox>
+        {waiting && (
+          <Button
+            block
+            type={'primary'}
+            onClick={() => navigate(`/inbox?item=${encodeURIComponent(waiting.id)}`)}
+          >
+            {waiting.kind === 'approval' ? 'Decide this in the Inbox' : 'Answer this in the Inbox'}
+          </Button>
+        )}
+        <Facts>
+          {started && <Fact name={'Started'} value={formatTime(started)} />}
+          {summary && <Fact name={'Last activity'} value={formatTime(summary.endedAt)} />}
+          <Fact
+            name={'Actions the agent used'}
+            value={tools.length > 0 ? tools.map(humanize).join(', ') : 'None'}
+          />
+          {data.handoffs.map((handoff) => (
+            <Fact
+              key={handoff.id}
+              name={`Passed to a person (${humanize(handoff.state).toLowerCase()})`}
+              value={handoff.reason}
+            />
+          ))}
+          {data.rating !== null && (
+            <Fact name={'Customer’s rating'} value={`${data.rating} out of 5`} />
+          )}
+        </Facts>
+        <Tags
+          sessionId={sessionId}
+          tags={data.tags}
+          onChanged={() => Promise.all([mutate(), onTagged()])}
+          onSelect={onTagSelect}
+        />
+      </Flexbox>
+    );
+  },
+);
+
+export default ConversationPanel;

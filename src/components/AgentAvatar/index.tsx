@@ -1,0 +1,101 @@
+'use client';
+
+import { type AgentAvatarState } from '@lobehub/ui';
+import { memo, type MouseEventHandler, type Ref } from 'react';
+
+import Avatar, { type AvatarProps } from '@/components/Avatar';
+
+import AgentTile from './AgentTile';
+import { pickDomProps, resolveAgentAvatar } from './resolve';
+
+export { isDefaultAgentAvatar, isGeneratedAgentAvatar } from './resolve';
+
+export interface AgentAvatarProps extends Omit<AvatarProps, 'avatar' | 'brokenFallback' | 'name'> {
+  /**
+   * Stable seed of the generated tile. Pass the agent id so a rename does not
+   * reshuffle it; falls back to the name.
+   */
+  agentId?: string | null;
+  /** Play the `state` animation of the generated tile. */
+  animated?: boolean;
+  /**
+   * Emoji, image URL or a picked tile (`agent-avatar:<shape>:<color>`). Empty (or the
+   * legacy default image) draws the tile generated from the id.
+   */
+  avatar?: string | null;
+  /** Display name: labels the avatar and seeds the tile when `agentId` is absent. */
+  name?: string | null;
+  /** Activity state shown on the generated tile. */
+  state?: AgentAvatarState;
+}
+
+/**
+ * An agent's avatar. Without an emoji or image of its own — or when the image
+ * fails to load — it draws a flat icon tile generated from the agent id, so
+ * agents read apart from people (pixel avatars) and projects (gradients).
+ */
+const AgentAvatar = memo<AgentAvatarProps>(
+  ({
+    agentId,
+    animated,
+    avatar,
+    background,
+    className,
+    name,
+    onClick,
+    ref,
+    shape = 'square',
+    size = 24,
+    state,
+    style,
+    title,
+    ...rest
+  }) => {
+    const resolved = resolveAgentAvatar({ agentId, avatar, name, title });
+
+    // Wrapped in a span so a trigger around the avatar (Popover, Tooltip) still
+    // gets its injected handlers and anchor ref, as it does on the Avatar branch.
+    const generated = (
+      <span
+        {...pickDomProps(rest)}
+        className={className}
+        ref={ref as Ref<HTMLSpanElement>}
+        style={{ display: 'inline-flex', flex: 'none', ...style }}
+        onClick={onClick as MouseEventHandler<HTMLSpanElement>}
+      >
+        <AgentTile
+          {...(resolved.kind === 'generated' ? resolved.choice : undefined)}
+          animated={animated}
+          name={resolved.label}
+          seed={resolved.seed}
+          size={size}
+          state={state}
+        />
+      </span>
+    );
+
+    if (resolved.kind === 'generated') return generated;
+
+    return (
+      <Avatar
+        emojiScaleWithBackground
+        {...rest}
+        avatar={resolved.avatar}
+        background={background}
+        brokenFallback={generated}
+        className={className}
+        name={resolved.label}
+        ref={ref}
+        shape={shape}
+        size={size}
+        style={style}
+        title={title}
+        onClick={onClick}
+      />
+    );
+  },
+);
+
+AgentAvatar.displayName = 'AgentAvatar';
+
+export default AgentAvatar;

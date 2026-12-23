@@ -1,0 +1,118 @@
+'use client';
+
+import { Center, Empty, Flexbox, Segmented } from '@lobehub/ui';
+import { CircleCheckIcon, HandIcon, InboxIcon, MessageCircleIcon } from 'lucide-react';
+import { memo, useState } from 'react';
+import { useSearchParams } from 'react-router';
+
+import Loading from '@/components/Loading/BrandTextLoading';
+import NavHeader from '@/features/NavHeader';
+
+import ConnectGate, { AccessButton } from './ConnectGate';
+import Conversation from './Conversation';
+import { useCan, useQueue } from './data';
+import DecisionPanel from './DecisionPanel';
+import { agentName, type QueueItem } from './format';
+import LoadError from './LoadError';
+import { PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
+
+type Filter = 'done' | 'open';
+
+const icon = (item: QueueItem) => {
+  if (!item.open) return CircleCheckIcon;
+  return item.kind === 'approval' ? HandIcon : MessageCircleIcon;
+};
+
+const InboxView = memo(() => {
+  const { error, items, refresh } = useQueue();
+  const [params, setParams] = useSearchParams();
+  const canReply = useCan('handoffs:resolve');
+  const [filter, setFilter] = useState<Filter>('open');
+
+  if (error && !items) return <LoadError error={error} onRetry={refresh} />;
+  if (!items) return <Loading debugId={'NorthCXInbox'} />;
+
+  const open = items.filter((item) => item.open);
+  const shown = filter === 'open' ? open : items.filter((item) => !item.open);
+  const chosen = items.find((item) => item.id === params.get('item'));
+  const selected = chosen ?? shown[0];
+  const select = (id?: string) => setParams(id ? { item: id } : {}, { replace: true });
+
+  return (
+    <SplitView
+      chosen={!!chosen}
+      itemKey={selected?.id}
+      listLabel={'Queue'}
+      panel={selected && <DecisionPanel item={selected} onDone={refresh} />}
+      panelLabel={'Decision'}
+      title={agentName(selected?.agentId)}
+      list={
+        shown.length === 0 ? (
+          <Center flex={1} padding={24}>
+            <Empty
+              icon={filter === 'open' ? CircleCheckIcon : InboxIcon}
+              title={filter === 'open' ? 'Nothing needs you' : 'Nothing finished yet'}
+              description={
+                filter === 'open'
+                  ? 'When an agent needs a decision or a customer asks for a person, it appears here.'
+                  : 'Decisions and finished conversations appear here.'
+              }
+            />
+          </Center>
+        ) : (
+          <Rows>
+            {shown.map((item) => (
+              <Row
+                actor={item.open ? 'person' : 'neutral'}
+                at={item.at}
+                icon={icon(item)}
+                key={item.id}
+                selected={item.id === selected?.id}
+                title={item.title}
+                onSelect={() => select(item.id)}
+              >
+                {item.detail && <RowMeta>{item.detail}</RowMeta>}
+                {item.reason && <RowMeta>{item.reason}</RowMeta>}
+              </Row>
+            ))}
+          </Rows>
+        )
+      }
+      tools={
+        <Segmented
+          block
+          value={filter}
+          options={[
+            { label: `Needs you (${open.length})`, value: 'open' },
+            { label: `Done (${items.length - open.length})`, value: 'done' },
+          ]}
+          onChange={(value) => {
+            setFilter(value as Filter);
+            select();
+          }}
+        />
+      }
+      onBack={() => select()}
+    >
+      {selected && (
+        <Conversation
+          sessionId={selected.sessionId}
+          replyTo={
+            canReply && selected.open && selected.kind === 'handoff' ? selected.id : undefined
+          }
+        />
+      )}
+    </SplitView>
+  );
+});
+
+const Inbox = memo(() => (
+  <Flexbox height={'100%'} width={'100%'}>
+    <NavHeader left={<PageTitle>Inbox</PageTitle>} right={<AccessButton />} />
+    <ConnectGate>
+      <InboxView />
+    </ConnectGate>
+  </Flexbox>
+));
+
+export default Inbox;

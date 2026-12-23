@@ -1,0 +1,150 @@
+/*
+ * NorthCX theme. Two colours carry meaning everywhere in the product:
+ *   teal  = the AI agent is acting
+ *   amber = a person is needed, or a person acted
+ * Petrol ink is the brand and the primary button. Success, warning and error
+ * keep their own colours and never stand for the agent or the person.
+ */
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  font-weight: 100 900;
+  font-style: normal;
+
+  font-display: swap;
+  src: url('./fonts/hanken-grotesk/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  font-weight: 100 900;
+  font-style: normal;
+
+  font-display: swap;
+  src: url('./fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+[data-theme='light'] {
+  --ncx-agent: #0b6f69;
+  --ncx-agent-bg: #e4f4f1;
+  --ncx-agent-solid: #0f8f86;
+  --ncx-person: #7c4a00;
+  --ncx-person-bg: #fff0cf;
+  --ncx-person-solid: #ffb321;
+  --ncx-rail: #0f2f33;
+  --lobe-font-family:
+    'Hanken Grotesk Variable', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
+    'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', ui-sans-serif,
+    system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --lobe-color-bg-layout: #eff3f2;
+  --lobe-color-bg-container-secondary: #f7f9f9;
+  --lobe-color-border: #cfd9d8;
+  --lobe-color-border-secondary: #e2e9e8;
+  --lobe-color-text: #13272a;
+  --lobe-color-text-heading: #13272a;
+  --lobe-color-text-secondary: #46595b;
+  --lobe-color-text-label: #46595b;
+  --lobe-color-text-tertiary: #627476;
+  --lobe-color-text-description: #627476;
+  --lobe-color-icon: #627476;
+  --lobe-color-icon-hover: #13272a;
+  --lobe-color-fill: rgb(15 47 51 / 16%);
+  --lobe-color-fill-secondary: rgb(15 47 51 / 9%);
+  --lobe-color-fill-tertiary: rgb(15 47 51 / 5.5%);
+  --lobe-color-fill-quaternary: rgb(15 47 51 / 2.5%);
+  --lobe-color-primary: #12474c;
+  --lobe-color-primary-hover: #1c6168;
+  --lobe-color-primary-active: #0c3438;
+  --lobe-color-primary-text: #12474c;
+  --lobe-color-primary-text-hover: #1c6168;
+  --lobe-color-primary-text-active: #0c3438;
+  --lobe-color-primary-bg: #eaf3f2;
+  --lobe-color-primary-bg-hover: #dcebe9;
+  --lobe-color-primary-border: #b5cfcd;
+  --lobe-color-primary-border-hover: #96bab7;
+  --lobe-color-primary-fill: rgb(18 71 76 / 18%);
+  --lobe-color-primary-fill-secondary: rgb(18 71 76 / 12%);
+  --lobe-color-primary-fill-tertiary: rgb(18 71 76 / 7%);
+  --lobe-color-primary-fill-quaternary: rgb(18 71 76 / 3%);
+  --lobe-control-item-bg-active: #eaf3f2;
+  --lobe-control-item-bg-active-hover: #dcebe9;
+}
+
+[data-theme='dark'] {
+  --ncx-agent: #7fe0d2;
+  --ncx-agent-bg: #14332f;
+  --ncx-agent-solid: #2ab3a6;
+  --ncx-person: #ffc65c;
+  --ncx-person-bg: #3a2a0a;
+  --ncx-person-solid: #ffb321;
+  --ncx-rail: #0b2225;
+  --lobe-color-bg-layout: #0a1314;
+  --lobe-color-bg-container: #111c1e;
+  --lobe-color-bg-container-secondary: #0e1819;
+  --lobe-color-bg-elevated: #18272a;
+  --lobe-color-fill: rgb(231 239 238 / 20%);
+  --lobe-color-fill-secondary: rgb(231 239 238 / 13%);
+  --lobe-color-fill-tertiary: rgb(231 239 238 / 9%);
+  --lobe-color-fill-quaternary: rgb(231 239 238 / 4%);
+  --lobe-color-border: #3d5357;
+  --lobe-color-border-secondary: #203033;
+  --lobe-color-text: #e7efee;
+  --lobe-color-text-heading: #e7efee;
+  --lobe-color-text-secondary: #b3c2c1;
+  --lobe-color-text-label: #b3c2c1;
+  --lobe-color-text-tertiary: #8fa1a1;
+  --lobe-color-text-description: #8fa1a1;
+  --lobe-color-icon: #8fa1a1;
+  --lobe-color-icon-hover: #e7efee;
+  --lobe-color-primary: #8fded3;
+  --lobe-color-primary-hover: #b0ebe2;
+  --lobe-color-primary-active: #63c4b7;
+  --lobe-color-primary-text: #8fded3;
+  --lobe-color-primary-text-hover: #b0ebe2;
+  --lobe-color-primary-text-active: #63c4b7;
+  --lobe-color-primary-bg: #15302f;
+  --lobe-color-primary-bg-hover: #1b3d3c;
+  --lobe-color-primary-border: #2b5553;
+  --lobe-color-primary-border-hover: #3a6d6a;
+  --lobe-color-primary-fill: rgb(127 224 210 / 28%);
+  --lobe-color-primary-fill-secondary: rgb(127 224 210 / 20%);
+  --lobe-color-primary-fill-tertiary: rgb(127 224 210 / 13%);
+  --lobe-color-primary-fill-quaternary: rgb(127 224 210 / 5%);
+  --lobe-control-item-bg-active: #15302f;
+  --lobe-control-item-bg-active-hover: #1b3d3c;
+}
+
+/* The navigation rail is petrol in both themes. Menus it opens render outside
+   it and keep the page's own colours. */
+.ncx-rail.ncx-rail {
+  --lobe-color-bg-layout: var(--ncx-rail);
+  --lobe-color-bg-container: #173f44;
+  --lobe-color-bg-elevated: #1b484d;
+  --lobe-color-border: rgb(255 255 255 / 20%);
+  --lobe-color-border-secondary: rgb(255 255 255 / 12%);
+  --lobe-color-text: #f3f8f7;
+  --lobe-color-text-heading: #f3f8f7;
+  --lobe-color-text-secondary: #c9d8d7;
+  --lobe-color-text-label: #c9d8d7;
+  --lobe-color-text-tertiary: #a0b6b5;
+  --lobe-color-text-quaternary: #8ea6a5;
+  --lobe-color-text-description: #a0b6b5;
+  --lobe-color-text-placeholder: #a0b6b5;
+  --lobe-color-icon: #a0b6b5;
+  --lobe-color-icon-hover: #fff;
+  --lobe-color-fill: rgb(255 255 255 / 22%);
+  --lobe-color-fill-secondary: rgb(255 255 255 / 15%);
+  --lobe-color-fill-tertiary: rgb(255 255 255 / 10%);
+  --lobe-color-fill-quaternary: rgb(255 255 255 / 5%);
+  --lobe-control-item-bg-hover: rgb(255 255 255 / 10%);
+
+  color-scheme: dark;
+  background: var(--ncx-rail) !important;
+}

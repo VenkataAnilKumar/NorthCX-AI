@@ -1,0 +1,52 @@
+import { HeadsetIcon, InboxIcon, MessagesSquareIcon } from 'lucide-react';
+import type { RouteObject } from 'react-router';
+
+import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { routeMeta } from '@/spa/router/routeMeta';
+import { dynamicElement, ErrorBoundary } from '@/utils/router';
+
+/** The NorthCX screens. Desktop and mobile mount the same tree. */
+export const northcxRoutes: RouteObject[] = [
+  {
+    element: dynamicElement(() => import('@/routes/(main)/inbox'), 'NorthCX > Inbox'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: InboxIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.inbox',
+      }),
+    },
+    path: 'inbox',
+  },
+  {
+    element: dynamicElement(
+      () => import('@/routes/(main)/conversations'),
+      'NorthCX > Conversations',
+    ),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: MessagesSquareIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.conversations',
+      }),
+    },
+    path: 'conversations',
+  },
+  {
+    element: dynamicElement(
+      () => import('@/routes/(main)/customer-agents'),
+      'NorthCX > Customer Agents',
+    ),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: HeadsetIcon,
+        Skeleton: createSurfaceSkeleton('detail'),
+        titleKey: 'navigation.customerAgents',
+      }),
+    },
+    path: 'customer-agents',
+  },
+];

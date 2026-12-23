@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "northcx-workbench",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "invocation_logs": false },
+  },
+  // Set both to the address of your own installation before deploying.
+  "vars": {
+    "WORKBENCH_API_BASE": "https://northcx.example.com",
+    "WORKBENCH_APP_HOME": "https://northcx.example.com",
+  },
+}
