@@ -54,9 +54,7 @@ the next free number of that prefix.
 - **L-S1** Prove the ingest target from effective CLI settings or an environment-distinguishing probe, never from `lh whoami` alone.
 - **L-S2** Green Vite/Vitest/lint/tsc is not boot insurance: boot the real surface and read `agent-browser console` on an ErrorBoundary.
 - **L-S3** Fetch `origin main`, record the SHA, and confirm it is an ancestor of the branch before starting the evidence environment.
-- **L-S5** Before driving CDP 9222 or a pool port, prove who owns it: Electron `Browser` string on `/json/version`, a LobeHub renderer marker, and _your_ worktree's absolute source path.
 - **L-S7** Before capturing evidence for a dependency or module-graph change, prove the served bundle carries it, or restart Vite; compare the running port with `test-env.sh`'s resolved `PORT`.
-- **L-S8** A first-boot renderer `Cannot access 'X' before initialization` is reloaded once and re-probed before it is attributed to the change.
 - **L-S9** After `migrate`, assert the tables exist; on the shared Postgres, never reset — create a per-run database and export `DATABASE_URL`.
 - **L-S14** An image property (alpha, aspect, no text) is asserted from the decoded bytes, never from the prompt that asked for it.
 - **L-S16** Every long-run health probe has connect and total timeouts; a listening socket is not health.
@@ -67,7 +65,6 @@ the next free number of that prefix.
 - **L-S22** A per-account cap that a round consumes (artifact deployments) is cleared for the account the surface actually authenticates as, and re-cleared between rounds.
 - **L-S23** A hand-built `node_modules` symlink farm runs unit tests but cannot start the dev server; clone a working checkout's `node_modules` instead of a fresh install, which this lockfile-less repo resolves against a moving registry.
 - **L-S24** Read the dev server's URL from its own log, and treat "ready" as any status but `000` — `/` answers `302` to `/signin` when signed out.
-- **L-S25** `dev:static` 的 Electron 重启会清空 `dist/renderer`（renderer Vite dev server 启动即删 outDir）；`start`/`restart` 后必须重建 renderer 再驱动，否则页面只有 Internal Server Error。
 - **L-S26** 根 `.env` 起不来时不修它：开一个没有 `.env` 的 worktree，先按 L-S23 装依赖、L-S20 取端口、L-S9 建 per-run 库，再 `setup-db` → `migrate` → `seed-user` → `dev`。
 - **L-S27** A standalone `apps/cli` install relinks the shared `packages/*` it lists into its own store; before Web evidence in that worktree, rerun `pnpm install --force` at the root and restart the dev server.
 
@@ -361,29 +358,6 @@ product version.
 **Rule:** fetch `origin main`, record the resolved SHA, and verify it is an
 ancestor of the test branch before starting the evidence environment.
 
-### L-S5 — Driving a CDP port without proving its owner
-
-`since 2026-07-30` · `holds-while: electron-dev.sh start treats any reachable CDP port as "already running", and app-probe checks a product-level marker only`
-
-**Trap**, three shapes: 9222 belongs to another Electron project; it is LobeHub
-but a sibling worktree's instance (the first `electron-dev.sh` started owns
-9222/5173, and a product marker passes for every worktree); or the pool port is
-owned by a different debugger — `wrangler`/`workerd` defaults to 9229, which is
-pool id 7, and `electron-dev.sh start <id>` skips the launch with
-`CDP already reachable`.
-
-**Rule:** before collecting evidence, require all three: an Electron `Browser`
-string on `/json/version` (a `wrangler/*` or `node` answer → pick another id),
-a LobeHub renderer marker, and _your_ worktree's absolute source path plus a
-marker unique to the change:
-
-```bash
-agent-browser --cdp 9222 eval "(async()=>{const t=await (await fetch('app://renderer/<repo-relative>.tsx')).text();return t.match(/_jsxFileName = \"[^\"]*\"/)[0]+' '+t.includes('<CHANGE_MARKER>')})()"
-```
-
-A wrong-worktree hit is someone else's session: never restart or reuse it —
-start a pool instance (`electron-dev.sh start <id>`) or switch surface.
-
 ### L-S7 — Capturing evidence through a Vite that predates the code
 
 `since 2026-08-06` · `holds-while: test-env.sh does not compare its resolved PORT with the running server, and nothing restarts Vite on a stale .vite/deps`
@@ -404,17 +378,6 @@ and `vite connected`.
 restarted server is yours to stop at teardown. On 504s from `.vite/deps`,
 `rm -rf node_modules/.vite/deps` and restart Vite alone (`bun run dev:spa` is
 its own process; reuse the same env file, leave the Next tree untouched).
-
-### L-S8 — Reading a first-boot renderer crash as a defect of the change
-
-`since 2026-08-10` · `holds-while: electron-dev.sh start reports Ready before the renderer is interactive`
-
-**Trap:** the desktop Vite renderer serves a partially initialized module graph
-on the first boot after a cold start; the app sits on the HTML shell with
-`rootChildren: 0` and a TDZ `ReferenceError` from the router config.
-
-**Rule:** reload once and re-probe before any conclusion. Only an error that
-survives the reload belongs to the code.
 
 ### L-S9 — Trusting "migration pass" on the shared acceptance Postgres
 
@@ -596,19 +559,6 @@ a separate Vite port in the Debug Proxy line); and the app answers `/` with
 **Rule:** take both URLs from the log, never from memory or a default. Probe with
 PROJECT.md's predicate as written — any code but `000` — and confirm health by
 following the redirect, not by demanding `200` at the root.
-
-### L-S25 — dev:static 重启后 dist/renderer 被清空
-
-`since 2026-09-20` · `holds-while: dev.mjs 的 renderer Vite dev server 在启动时删除 renderer outDir`
-
-**Trap:** `DESKTOP_RENDERER_STATIC=1 electron-dev.sh start|restart` 后立刻驱动页面，
-只看到 `Internal Server Error`（静态 handler 报 `ENOENT dist/renderer/apps/desktop/index.html`）。
-dev.mjs 每次启动都会拉起 renderer Vite dev server，而后者启动即清空
-`apps/desktop/dist/renderer`；静态产物是在启动序列里被删的，与是否使用静态模式无关。
-
-**Rule:** 每次 `start`/`restart` 之后、驱动之前，先 `cd apps/desktop && pnpm build:renderer`
-（约 25s）并确认 `dist/renderer/apps/desktop/index.html` 存在。同一个 dev.mjs 生命周期内
-的后续重启不会再次清空；改用 `restart` 而不是 `start` 时也按同一规则处理。
 
 ### L-E22 — 用 .md 文件充当 text 证据
 

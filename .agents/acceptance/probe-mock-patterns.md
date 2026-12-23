@@ -2166,7 +2166,7 @@ Cause not established; re-seeding and restarting the same pool id does not help.
 
 **Works:** fall back to the legacy single instance (`electron-dev.sh start`, no id),
 which runs on the golden profile in place and decrypts normally. It boots on the
-loading shell once, so reload once before probing (see L-S8). Gate on
+loading shell once, so reload once before probing. Gate on
 `app-probe.sh auth` AND `server-auth`, never on the helper's "Ready" line.
 
 #### P67 · Electron dev's BackendProxy targets the server port persisted in the login snapshot — mint a session and inject the cookie over CDP
@@ -2596,8 +2596,6 @@ stub's answer-mode off the NAME of the last `function_call` instead.
   LobeHub findings, original identifiers, commands, and failure analysis.
 - [Auth](./references/auth.md) — per-surface auth injection and recovery.
 - [Dev server](./references/dev-server.md) — local stack and restart behavior.
-- [Multi-instance Electron](./references/multi-instance.md) — pool, ports, CDP
-  sessions, and user-data isolation.
 - [Agent gateway](./references/agent-gateway.md) — closed-loop gateway probes.
 
 ## Adding a new learning

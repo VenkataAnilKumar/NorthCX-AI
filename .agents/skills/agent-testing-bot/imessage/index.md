@@ -1,5 +1,7 @@
 # iMessage Desktop bridge regression test
 
+> **This cannot run here.** The bridge lives in the desktop app, which was removed from this repository together with `electron-dev.sh`.
+
 The iMessage channel is different from the other bot platforms: there is **no
 native app to drive with osascript**. Instead the Desktop app runs a local
 **BlueBubbles bridge** — a small HTTP server in the Electron main process that

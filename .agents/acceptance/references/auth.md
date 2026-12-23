@@ -31,12 +31,11 @@ not `127.0.0.1`.
 
 ## Per-surface overview
 
-| Surface  | Mechanism                                | Persistence                                                       | Human interaction                              |
-| -------- | ---------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------- |
-| CLI      | Seeded API key or OIDC Device Code Flow  | `.records/env/agent-testing-cli.env` + `$HOME/.lobehub-dev`       | No for seed path; yes for device-code fallback |
-| Web      | Seeded better-auth login or cookie copy  | `~/.lobehub-agent-testing/web-state.json` + agent-browser session | No for seed path; copy cookie only as fallback |
-| Electron | App's own login state                    | `~/.lobehub/agent-testing/electron-login` (snapshot on `stop`)    | No — the agent drives the sign-in itself       |
-| Bot      | Native apps (Discord/WeChat/…) logged in | Each app's own session                                            | Once per app                                   |
+| Surface | Mechanism                                | Persistence                                                       | Human interaction                              |
+| ------- | ---------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------- |
+| CLI     | Seeded API key or OIDC Device Code Flow  | `.records/env/agent-testing-cli.env` + `$HOME/.lobehub-dev`       | No for seed path; yes for device-code fallback |
+| Web     | Seeded better-auth login or cookie copy  | `~/.lobehub-agent-testing/web-state.json` + agent-browser session | No for seed path; copy cookie only as fallback |
+| Bot     | Native apps (Discord/WeChat/…) logged in | Each app's own session                                            | Once per app                                   |
 
 ## CLI — Seeded API key
 
@@ -144,72 +143,6 @@ agent-browser --session lobehub-dev snapshot -i | head -20
 | Script reports `no better-auth cookies found` | User pasted the wrong value, or the cookie parser regressed               | Keep the raw `Cookie:` header as-is; run `scripts/setup-auth.test.sh` if the input looks valid |
 | Login works briefly then expires              | `better-auth.session_token` rotated (user logged out / signed in again)   | Re-copy and re-inject                                                                          |
 | Domain mismatch                               | Cookie domain must be `localhost` literally, no leading dot for local dev | —                                                                                              |
-
-## Electron
-
-The desktop app keeps its login in its user-data directory. Pool instances get a
-throwaway userData, so `electron-dev.sh` persists the login **for you**: `stop`
-snapshots it into `~/.lobehub/agent-testing/electron-login` before wiping the dir,
-and `start` seeds every new instance from that snapshot. Sign in once, not once
-per run.
-
-```bash
-EDEV=.agents/acceptance/scripts/electron-dev.sh
-$EDEV login-status        # which source seeds the next instance, and its expiry
-$EDEV save-login <id>     # snapshot a live instance without stopping it
-```
-
-The standard check (do NOT hand-roll a store eval) once Electron is up with CDP:
-
-```bash
-.agents/acceptance/scripts/app-probe.sh auth
-# → {"ok":true,"isSignedIn":true,"userId":"user_xxx"}
-```
-
-`setup-auth.sh status` runs this probe automatically when CDP 9222 is
-reachable.
-
-### When the instance comes up signed out
-
-**NEVER trigger the OAuth sign-in flow (`requestAuthorization` / opening
-`/oidc/auth` in any form).** `AuthCtr` runs it through `shell.openExternal`, so
-it **hijacks the user's default browser with a login/authorize page** — visibly,
-on their machine, possibly repeatedly. Worse, dev instances sit on per-instance
-ports (`localhost:3024`, …), so the authorize URL targets a localhost origin
-whose session/callback state is broken or already dead — the opened page can
-never complete. This recipe used to live here; it was a mistake.
-
-Login state must be **injected directly**, never acquired through a login page:
-
-1. **Restore the login snapshot** — `$EDEV login-status` to inspect
-   `~/.lobehub/agent-testing/electron-login`, and let `start` seed the instance
-   from it. A signed-out boot usually means the snapshot is stale because a
-   previous instance was killed instead of stopped (see the traps below) — a
-   `save-login <id>` from any still-live signed-in instance repairs it.
-2. **Mint the state via CLI/API** — the same philosophy as `web-seed`: create
-   the session server-side (seeded better-auth session / dev token issuance)
-   and inject it into the app's storage, with zero UI login. Prefer building on
-   `setup-auth.sh` seeding over anything that renders a sign-in page.
-3. **Neither works → report auth as ❌ Blocked and stop.** Tell the user the
-   Electron surface needs one manual sign-in (once — the snapshot then covers
-   future runs). Do not open any login page on their behalf.
-
-Three traps behind a signed-out instance:
-
-- **The refresh token rotates on every boot.** Only the instance that booted last
-  holds a usable one, so a `stop` is what keeps the snapshot alive. If an instance is
-  _killed_ instead (crash, command timeout) its rotated token dies with it —
-  `save-login <id>` before anything risky.
-- **`encryptedTokens.expiresAt` is the ACCESS token's expiry, not the refresh
-  token's.** It is `Date.now() + data.expires_in * 1000` in
-  `RemoteServerConfigCtr.saveTokens`, so it goes stale on a perfectly refreshable
-  login and must never gate whether a profile is kept. The signal that _does_ mean
-  signed out is a **missing `refreshToken`**: the app calls `clearTokens()` (deleting
-  the whole `encryptedTokens` key) when a refresh fails non-retryably
-  (`invalid_grant` \&co), and preserves it on transient failures.
-- **Even a missing token does not always mean signed out.** A better-auth cookie can
-  outlive it. `stop` / `save-login` probe the _running renderer_ for a user id, so a
-  live cookie-only session is captured too; the on-disk token alone would miss it.
 
 ## Scope
 
