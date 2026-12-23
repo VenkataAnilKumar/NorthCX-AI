@@ -1,10 +1,5 @@
 import { BRANDING_NAME } from '@lobechat/business-const';
-/**
- * The agent-browser release the desktop app downloads
- * (`apps/desktop/src/main/modules/binaries/agentBrowserBinaries.ts` `pinnedVersion`).
- * The `npx` fallback below runs this same version; `content.test.ts` fails if the
- * two drift apart.
- */
+/** The agent-browser release the `npx` fallback below runs. */
 export const AGENT_BROWSER_PINNED_VERSION = '0.31.1';
 
 const NPX_AGENT_BROWSER = `npx -y agent-browser@${AGENT_BROWSER_PINNED_VERSION}`;

@@ -1,16 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-
 import { describe, expect, it } from 'vitest';
 
 import { AGENT_BROWSER_PINNED_VERSION, systemPrompt } from './content';
 
-/**
- * The desktop app downloads agent-browser lazily and a failed download only logs
- * a warning, and gateway devices may never have it at all — the skill is still
- * offered. The instructions must not promise the CLI is there, and the `npx`
- * fallback must run the same version the desktop app pins.
- */
+/** A device may not have agent-browser, so the instructions must not promise it is there. */
 describe('agent-browser skill content', () => {
   it('does not claim agent-browser or Chrome is pre-installed', () => {
     expect(systemPrompt).not.toMatch(/pre-installed/i);
@@ -33,21 +25,5 @@ describe('agent-browser skill content', () => {
     expect(systemPrompt).toContain('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
     expect(systemPrompt).toContain('google-chrome');
     expect(systemPrompt).toMatch(/chrome\.exe/);
-  });
-
-  it('pins the same agent-browser version the desktop app downloads', () => {
-    const desktopSpec = readFileSync(
-      fileURLToPath(
-        new URL(
-          '../../../../apps/desktop/src/main/modules/binaries/agentBrowserBinaries.ts',
-          import.meta.url,
-        ),
-      ),
-      'utf8',
-    );
-    const desktopVersion = desktopSpec.match(/pinnedVersion:\s*'([^']+)'/)?.[1];
-
-    expect(desktopVersion).toBeDefined();
-    expect(AGENT_BROWSER_PINNED_VERSION).toBe(desktopVersion);
   });
 });

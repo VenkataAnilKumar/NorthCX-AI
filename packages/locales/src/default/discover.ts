@@ -437,12 +437,8 @@ export default {
 
   'mcp.details.connectionType.remote.title': 'Cloud service',
 
-  'mcp.details.localOnly.connectCli': 'Connect a computer with lh CLI',
-
-  'mcp.details.localOnly.desc':
-    'This server runs as a program on your own computer, so the web app can’t install it. Install it in the LobeHub desktop app, or connect a computer with the lh CLI and add it there as a custom connector using the config below.',
-
-  'mcp.details.localOnly.downloadDesktop': 'Download desktop app',
+  'mcp.details.localOnly.notHere':
+    'This server runs as a program on your own computer, so it can’t be installed here. Choose one that connects over HTTP.',
 
   'mcp.details.localOnly.title': 'Runs on your computer',
 

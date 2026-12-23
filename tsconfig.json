@@ -34,7 +34,6 @@
   },
   "exclude": [
     "node_modules",
-    "apps/desktop/**",
     "apps/mobile/**",
     "apps/share/**",
     "apps/workbench/**",
@@ -65,10 +64,5 @@
     "*.ts",
     "*.mts",
     "*.cts"
-  ],
-  "references": [
-    {
-      "path": "./apps/desktop"
-    }
   ]
 }

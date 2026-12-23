@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import { buildChannelToolGuide, CHANNEL_CAPABILITIES } from './channelCapabilities';
@@ -8,36 +5,7 @@ import { buildChannelToolGuide, CHANNEL_CAPABILITIES } from './channelCapabiliti
 const cliGuide = buildChannelToolGuide('cli');
 const nativeGuide = buildChannelToolGuide('native');
 
-/** Visible `lh channel ...` subcommands the CLI registers, read from its source. */
-const registeredChannelCommands = () => {
-  const source = readFileSync(
-    resolve(__dirname, '../../../../apps/cli/src/commands/channel.ts'),
-    'utf8',
-  );
-  const topLevel = [
-    ...source.matchAll(/\bchannel\s*\.command\('([\w-]+)(?:[^']*)'(?!,\s*\{\s*hidden:\s*true)/g),
-  ]
-    .map((match) => match[1])
-    .filter((name) => name !== 'thread');
-  const threadSubcommands = [
-    ...source.matchAll(/\bthread\s*\.command\('([\w-]+)(?:[^']*)'(?!,\s*\{\s*hidden:\s*true)/g),
-  ].map((match) => `thread ${match[1]}`);
-  return [...topLevel, ...threadSubcommands];
-};
-
 describe('channel capabilities', () => {
-  it('lists every `lh channel` subcommand the CLI registers', () => {
-    const covered = new Set(
-      Object.values(CHANNEL_CAPABILITIES).flatMap((capability) => capability.cliCommands ?? []),
-    );
-    const registered = registeredChannelCommands();
-    expect(registered.length).toBeGreaterThan(5);
-    for (const name of registered) {
-      expect(covered, `lh channel ${name}`).toContain(`channel ${name}`);
-      expect(cliGuide).toContain(`lh channel ${name}`);
-    }
-  });
-
   it('names every builtin tool in the native guide and none of the CLI', () => {
     for (const capability of Object.values(CHANNEL_CAPABILITIES))
       for (const api of capability.native ?? []) expect(nativeGuide).toContain(api);

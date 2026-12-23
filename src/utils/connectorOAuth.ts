@@ -45,7 +45,8 @@ export const waitForConnectorOAuth = async (
   signal?.throwIfAborted();
   if (isDesktop) {
     // Native ownership survives provider COOP headers that sever window.opener.
-    const oauth: ConnectorOAuthIpc = ensureElectronIpc().connectorOAuth;
+    const oauth: ConnectorOAuthIpc = ensureElectronIpc()
+      .connectorOAuth as unknown as ConnectorOAuthIpc;
     const requestId = crypto.randomUUID();
     const onAbort = () => {
       oauth.cancel({ requestId }).catch((error: unknown) => {

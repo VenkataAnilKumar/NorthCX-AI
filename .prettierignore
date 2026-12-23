@@ -65,9 +65,6 @@ Dockerfile*
 .next
 
 # vendored unchanged from the Agent Secret Channel reference implementation
-packages/secret-channel/src/asc/
-packages/secret-channel/test/vectors/
-packages/secret-channel/test/vectors.test.ts
 
 # generated files (regenerate with `bun generate` in packages/sdk)
 packages/sdk/src/generated/
@@ -82,8 +79,6 @@ packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/generated.ts
 .agents/skills/lobe-design/**
 .agents/skills/lobe-design-cli/**
 
-# generated files (regenerate with `bun run shell:vendor` in apps/desktop)
-apps/desktop/shell/rescue/electron-updater.cjs
 
 # generated from src/styles/densityScale.ts (regenerate with `pnpm gen:density`)
 src/styles/density.stylex.ts

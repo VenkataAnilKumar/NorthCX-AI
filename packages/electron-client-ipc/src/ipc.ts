@@ -18,8 +18,8 @@ interface StreamerCallbacks {
   }) => void;
 }
 
-export interface DesktopIpcServicesMap {}
-export type DesktopIpcServices = DesktopIpcServicesMap;
+/** What a desktop shell answers, by service and method. This repository has no such shell. */
+export type DesktopIpcServices = Record<string, Record<string, (...args: any[]) => Promise<any>>>;
 export type ElectronDesktopIpc = DesktopIpcServices | null;
 
 const createInvokeProxy = <IpcServices>(invoke: IpcInvoke): IpcServices =>
