@@ -1,4 +1,10 @@
-# PROCESS.md — how a verification run works in LobeHub
+# PROCESS.md — how a verification run works
+
+> **NorthCX rules, which win over everything below and over the `acceptance` skill:**
+>
+> - **Never send evidence to LobeHub.** Do not run a publishing `lh` command, and do not upload to `app.lobehub.com`. Reports and screenshots can show customers' details. Put the evidence in the pull request, or in the reply when there is none.
+> - **Verify on the web app.** `apps/desktop` and `apps/cli` are removed, so every step that uses Electron or `$CLI` no longer applies.
+> - These files came from LobeHub. The field notes and recipes keep its names and its `canary` branch; read `main` for `canary`.
 
 The `acceptance` skill owns the **contract**: what a check is, what counts as
 evidence, what a report and an immutable round look like. This file owns the
@@ -7,7 +13,7 @@ in this repository. [`PROJECT.md`](./PROJECT.md) owns the **commands**: ports,
 services, auth, surfaces, probes.
 
 Read all three. Where this file and the skill disagree about _how to run_, this
-file wins; about _what may be published_, the skill wins.
+file wins; about what may be published, the NorthCX rules above win.
 
 ```text
 PLAN (0–2)  →  EXECUTE (3–5)  →  FINISH (6)
@@ -115,9 +121,8 @@ regardless.
 1. **Resolve the environment first** (§2). Read ports and base URLs from the
    project's own env resolver — never a hard-coded port table. If the resolved
    values do not match a running dev server, fix the env before continuing.
-2. **Dependencies** (§2, §6). A root install does not cover `apps/desktop` or
-   `apps/cli`; install in each standalone app the run will touch. A stale
-   standalone install fails at launch with an unresolved workspace import.
+2. **Dependencies** (§2, §6). Run `pnpm install` at the repo root; it covers every app
+   that is left.
 3. **Run long-lived scripts from the repo root.** Background commands inherit the
    cwd, and every path here is repo-root-relative.
 4. **Start the environment** (§2), including every service the feature depends on
@@ -165,21 +170,20 @@ user.
 
 ### Step 3 — Pick the surface
 
-| Change scope                                   | Surface      | Why                                                 |
-| ---------------------------------------------- | ------------ | --------------------------------------------------- |
-| Backend (router / service / model / migration) | **CLI**      | Fastest loop, text-assertable, no UI flakiness      |
-| Pure frontend (components, store, styles, UX)  | **Electron** | The primary product shape; live state introspection |
-| Full-stack (new API + the UI consuming it)     | **Web**      | Network and UI observable together                  |
+| Change scope                                   | Surface      | Why                                             |
+| ---------------------------------------------- | ------------ | ----------------------------------------------- |
+| Backend (router / service / model / migration) | **Endpoint** | Call the API directly: fast and text-assertable |
+| Pure frontend (components, store, styles, UX)  | **Web**      | The only product shape here                     |
+| Full-stack (new API + the UI consuming it)     | **Web**      | Network and UI observable together              |
 
 Launch commands per surface are in `PROJECT.md` §4; the operating manual for each
 is in the skill's `surfaces/`. Escalate, don't duplicate: verify a backend change
-with the CLI first, and add a UI pass only when the change reaches the UI.
+at the endpoint first, and add a UI pass only when the change reaches the UI.
 
 Every check runs in an environment that runs the delivered branch. A
 production-hosted surface (e.g. the `_dangerous_local_dev_proxy`) serves local
 frontend code over someone else's backend and data — it is a development
-convenience, not a surface, and never replaces the local full-stack server or
-Electron.
+convenience, not a surface, and never replaces the local full-stack server.
 
 **Separate the driver from the evidence surface.** Producing the state under test
 and capturing the evidence are independent choices. Drive with the cheapest
@@ -299,124 +303,23 @@ What is specific to this repository:
   subject directory holds an `acceptance.json` marker and one subdirectory per
   immutable round. Scaffold with
   `report-init.sh --subject topic:tpc_xxx <slug> "<title>"`, which also pre-fills
-  `result.json.subject`. Reports are per-run scratch — the published round is the
-  durable copy — so they never touch the working tree.
+  `result.json.subject`. Reports are per-run scratch, so they never touch the working tree.
 
 - **Reusable per-check inputs** live in `.records/fixtures/<subject-key>/<check-id>/`
   (`check.json` + `seed/`). Execution outputs stay in the round's `assets/` and are
   never copied back into a fixture.
 
-- **Publish to production with a verified production credential, not the local
-  test profile.** Follow [Publish auth preflight](#publish-auth-preflight) below
-  for both looking up existing rounds and publishing. Do not unconditionally
-  remove API keys or assume a stored login exists.
+- **Name the environment that ran the delivery** in the report: the local
+  full-stack server, and whether it talked to a real NorthCX server or a stub.
 
-- **The publish target is not the verification surface.** `app.lobehub.com` is
-  where the acceptance is stored, not where the product was verified. Reaching
-  production to publish must never decide which environment ran the delivery; name
-  the actual verification environment (local full-stack / Electron) in the report.
-
-- **Choose the subject by business continuity**, not by what is easiest to create:
-  an explicit instruction first; else the current conversation's `topic:<id>` (the
-  default for iterative fixes and review follow-ups); else an existing `task:<id>`
-  that already owns the deliverable; else `document:<id>` when the document is the
-  subject; and only then a new Task via `lh task create`. When the run was started
-  from a conversation, ingest attaches to it on its own — pass `--subject` only to
-  override that, and never ask the user for an id the CLI already resolves. A
-  terminal Acceptance on the right Topic means a **new Acceptance on that same
-  Topic**, never a new Task invented to dodge it.
-
-- **Before a follow-up round**, read the current state rather than memory:
-  `lh acceptance view "$SUBJECT" --json`. Omit accepted checks, repair non-stale
-  rejects under their exact stable ids, and carry every `supersedes` chain forward.
-
-- **The final reply exposes only `https://app.lobehub.com/acceptance/<id>`** (add
-  `?r=<roundIndex>` for this round's snapshot). No images, local paths, or internal
-  run-page paths. Leave whitespace between the URL and any following text — CJK
-  punctuation glued to it gets swallowed into the href.
+- **Hand the evidence over in the pull request**: screenshots or recordings, and the
+  steps used. Without a pull request, give it in the reply. Check every picture for
+  customers' details first.
 
 #### Publish auth preflight
 
-1. **Inspect locally before sending credentials anywhere.** Run
-   `lh doctor --offline --json` and inspect `endpoints.resolution`,
-   `credentials.source`, and workspace scope. This identifies the effective
-   server and credential source without network requests; it does **not** prove
-   that the credential is valid or belongs to production. Do not print raw
-   environment variables, credential files, or use `set -x` around credentials.
-
-2. **Establish provenance, then choose one publish environment.** Use the known
-   login/key provisioning context, not just a variable's presence or a URL.
-   `LOBEHUB_JWT` takes precedence over `LOBEHUB_CLI_API_KEY`, which takes
-   precedence over the stored login. Changing `LOBEHUB_CLI_HOME` alone does not
-   override an environment token. Do not assume the legacy `LOBE_API_KEY` name
-   is supported by the installed CLI; the source diagnostic is authoritative.
-
-   - **Known production environment credential:** retain the production API key
-     or JWT and its intended CLI home. In particular, do not remove a production
-     API key just because no disk login exists. Once the winning credential is
-     confirmed to belong to this target, define:
-
-     ```bash
-     publish_lh() { env LOBEHUB_SERVER=https://app.lobehub.com lh "$@"; }
-     ```
-
-   - **Known local test profile:** do not merely replace its server URL; that
-     would send the test token to production. Return to the original shell or
-     process containing the known production credential. If instead a production
-     login is known to exist in the default `~/.lobehub` directory, deliberately
-     select that login by defining this alternative:
-
-     ```bash
-     publish_lh() {
-       env -u LOBEHUB_JWT -u LOBE_API_KEY -u LOBEHUB_CLI_API_KEY -u LOBEHUB_CLI_HOME \
-         -u LOBEHUB_WORKSPACE_ID LOBEHUB_SERVER=https://app.lobehub.com lh "$@"
-     }
-     ```
-
-     Clear the inherited workspace together with its credential: an environment
-     workspace ID overrides the stored login's scope and may belong to another
-     account or server. Clearing it does **not** force personal scope — the
-     selected login may have a saved workspace. Verify the intended scope below
-     before publishing; do not silently move a workspace acceptance to personal.
-
-   - **Unknown provenance or no usable production credential:** stop before any
-     authenticated request. Ask for the intended production profile/credential;
-     do not try an unknown key against different servers. Request user-run
-     `lh login --server https://app.lobehub.com` only when a login is actually
-     needed, with conflicting test tokens removed from that login environment.
-     Do not launch interactive login on the user's behalf.
-
-3. **Preflight and publish with exactly the same environment and CLI binary.**
-   Run `publish_lh doctor --offline --json` to confirm the selected source,
-   target, and personal/workspace scope against the intended acceptance target.
-   If a workspace is intended, run `publish_lh workspace list --json` with the
-   selected production credential and confirm that the exact target ID is
-   present. Only then restore that verified ID if needed: in the stored-login
-   wrapper above, add `LOBEHUB_WORKSPACE_ID=<verified-production-workspace-id>`
-   after the `-u` options and before `lh`. Repeat the offline check after any
-   wrapper change. If personal scope is intended, confirm no workspace resolves;
-   if a saved workspace still resolves, stop and select the intended profile
-   rather than publishing under that saved scope.
-
-   Neither a successful offline doctor nor `acceptance run list` proves
-   workspace membership: an unauthorized workspace header may fall back to
-   personal scope. Stop if the intended scope cannot be established. Once it is
-   verified, use a read-only authenticated request as the final gate; only
-   proceed on success:
-
-   ```bash
-   publish_lh acceptance run list --json \
-     && publish_lh acceptance run ingest "$DIR" --source agent-testing \
-       --requirement "$REQUIREMENT" --open --json
-   ```
-
-   Add `--subject` or `--acceptance` only as required by the round's intended
-   association. For a lookup-only task, stop after `list`; do not publish a new
-   round. Do not change keys, home, or workspace scope between the check and
-   publication. On failure, distinguish missing credentials from server
-   rejection, permission, or network errors; do not treat all of them as a need
-   to log in again. If the CLI lacks a required command/flag, upgrade it (or use
-   `npx @lobehub/cli@latest` in `publish_lh`) and repeat this preflight.
+There is nothing to publish to from this repository, so no credential is needed. Do
+not define `publish_lh`, and skip any recipe that calls it.
 
 ## Phase 3 — Finish
 
@@ -440,9 +343,8 @@ in a source file corrupts the next run and the next agent's mental model.
   returns nothing. When you injected into a file that already had uncommitted
   changes, `git checkout --` is the WRONG revert — it wipes the branch's edits too;
   snapshot the file first and restore from the snapshot.
-- **Keep the report and its evidence** until the round is published. It lives in
-  the temp report root, never in the working tree; the published round is the
-  durable copy.
+- **Keep the report and its evidence** until they are handed over. They live in
+  the temp report root, never in the working tree.
 - **Stop the resource guard last**, after the browsers and dev servers above:
   `bash .agents/acceptance/scripts/acceptance-guard.sh stop`. Read its verdict with
   `... status --json` and put the peak tier in the round report. A run that reached

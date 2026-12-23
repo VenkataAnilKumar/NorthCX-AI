@@ -1,11 +1,13 @@
 ---
 name: version-release
-description: 'Version release workflow — release process and GitHub Release notes.'
+description: "LobeHub's release workflow, kept for reference. It does not work in this repository."
 disable-model-invocation: true
 argument-hint: '[minor|patch] [version?]'
 ---
 
 # Version Release Workflow
+
+> **Do not follow this here.** It describes how LobeHub releases. This repository has no `canary` branch and none of the workflows named below, and NorthCX has not settled a release process yet. If asked for a release, say so and ask what it should do.
 
 This skill is a router. The detailed steps live in `references/`.
 

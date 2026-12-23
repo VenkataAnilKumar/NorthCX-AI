@@ -52,7 +52,7 @@ command_name=${1:-}
 [[ -n "$command_name" ]] || { usage; exit 2; }
 shift
 
-base_ref=origin/canary
+base_ref=origin/main
 fetch_remote=false
 use_gh=false
 stale_days=0
@@ -293,7 +293,7 @@ pr_info() {
 is_protected_branch() {
   local branch=$1
   local base_short=${base_ref#*/}
-  [[ "$branch" == main || "$branch" == canary || "$branch" == "$base_ref" || "$branch" == "$base_short" ]]
+  [[ "$branch" == main || "$branch" == "$base_ref" || "$branch" == "$base_short" ]]
 }
 
 # classify <branch> <worktree> <dirty> <age> <unpushed> <pr_state> <tip_eq> <pr_head>

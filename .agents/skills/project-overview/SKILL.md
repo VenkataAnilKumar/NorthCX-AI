@@ -12,14 +12,12 @@ user-invocable: false
 
 ## Project Description
 
-Open-source, modern-design AI Agent Workspace: **LobeHub** (previously LobeChat).
-This repo is the **open-source root** (`github.com/lobehub/lobehub`, package `@lobehub/lobehub`).
+**NorthCX Workspace** (package `northcx-workspace`): where people work alongside customer-service agents. It is a private product based on **LobeHub** 2.3.11, and internal names such as `@lobechat/*` are kept.
+Code that NorthCX adds is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`.
 
 **Supported platforms:**
 
-- Web desktop/mobile
-- Desktop (Electron) — `apps/desktop`
-- Mobile app (React Native) — **separate repo, already launched** (not in this monorepo)
+- Web desktop/mobile. The desktop app and the command-line tool were removed; some code for running inside a desktop shell remains.
 
 **Logo emoji:** 🤯
 
@@ -54,8 +52,6 @@ git submodules.
 ```
 (repo root)
 ├── apps/
-│   ├── cli/                  # LobeHub CLI
-│   ├── desktop/              # Electron desktop app
 │   └── server/               # Next.js-backed server (`@/server/*` alias)
 │       └── src/
 │           ├── router-hono/  # Hono endpoint routers and standalone runtime
