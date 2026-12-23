@@ -53,7 +53,7 @@ the next free number of that prefix.
 
 - **L-S1** Prove the ingest target from effective CLI settings or an environment-distinguishing probe, never from `lh whoami` alone.
 - **L-S2** Green Vite/Vitest/lint/tsc is not boot insurance: boot the real surface and read `agent-browser console` on an ErrorBoundary.
-- **L-S3** Fetch `origin canary`, record the SHA, and confirm it is an ancestor of the branch before starting the evidence environment.
+- **L-S3** Fetch `origin main`, record the SHA, and confirm it is an ancestor of the branch before starting the evidence environment.
 - **L-S5** Before driving CDP 9222 or a pool port, prove who owns it: Electron `Browser` string on `/json/version`, a LobeHub renderer marker, and _your_ worktree's absolute source path.
 - **L-S7** Before capturing evidence for a dependency or module-graph change, prove the served bundle carries it, or restart Vite; compare the running port with `test-env.sh`'s resolved `PORT`.
 - **L-S8** A first-boot renderer `Cannot access 'X' before initialization` is reloaded once and re-probed before it is attributed to the change.
@@ -351,14 +351,14 @@ console` (the ErrorBoundary page shows no stack) before diagnosing. Keep
 cross-module constants in the folder's leaf module; router-host component tests
 cover the real outer-router composition.
 
-### L-S3 — Verifying against an unfetched canary ref
+### L-S3 — Verifying against an unfetched main ref
 
-`since 2026-07-30` · `holds-while: PROCESS.md Step 2 does not fetch canary itself`
+`since 2026-07-30` · `holds-while: PROCESS.md Step 2 does not fetch main itself`
 
-**Trap:** rebasing onto a stale local `canary` and screenshotting the retired
+**Trap:** rebasing onto a stale local `main` and screenshotting the retired
 product version.
 
-**Rule:** fetch `origin canary`, record the resolved SHA, and verify it is an
+**Rule:** fetch `origin main`, record the resolved SHA, and verify it is an
 ancestor of the test branch before starting the evidence environment.
 
 ### L-S5 — Driving a CDP port without proving its owner

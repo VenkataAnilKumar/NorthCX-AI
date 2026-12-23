@@ -1,4 +1,6 @@
-# PROJECT.md — acceptance adapter for LobeHub
+# PROJECT.md — acceptance commands
+
+> **In NorthCX, only the web app applies.** `apps/desktop` and `apps/cli` are removed, so skip the CLI and Electron parts below, and never publish to LobeHub ([PROCESS.md](./PROCESS.md) has the rules). To set the app up, start from [docs/setup.md](../../docs/setup.md); NorthCX screens also need a NorthCX server and an access key.
 
 This file is the **commands** layer of LobeHub's acceptance setup: every
 LobeHub-specific command, port, service, surface, and probe. The `acceptance`
@@ -11,10 +13,8 @@ Its two siblings:
 - `.agents/skills/acceptance/` — the portable skill: what a check, evidence,
   report, and round are. This is a committed, generated snapshot of
   [`lobehub/acceptance`](https://github.com/lobehub/acceptance), the only maintenance
-  source. Update it from the repository's current default branch with
-  `bun apps/cli/src/index.ts acceptance update --json`, then review and commit the
-  downloaded files. The JSON records the exact source commit; publishing a tag
-  or release is not required. Do not hand-edit this installed copy.
+  source. The tool that updated it is no longer in this repository. Do not
+  hand-edit this installed copy.
   `.claude/skills` shares `.agents/skills`.
 
 Project helpers (`report-init.sh`, `record-gif.sh`, `capture-app-window.sh`, …)

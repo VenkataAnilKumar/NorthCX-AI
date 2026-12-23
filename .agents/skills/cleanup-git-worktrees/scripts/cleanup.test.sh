@@ -11,7 +11,7 @@ export GIT_AUTHOR_NAME=Test GIT_AUTHOR_EMAIL=test@example.org
 export GIT_COMMITTER_NAME=Test GIT_COMMITTER_EMAIL=test@example.org
 export GIT_AUTHOR_DATE=2025-01-01T00:00:00Z GIT_COMMITTER_DATE=2025-01-01T00:00:00Z
 
-git init -q -b canary "$tmp/repo"
+git init -q -b main "$tmp/repo"
 cd "$tmp/repo"
 printf 'base\n' >file
 cp file 中文.txt
@@ -19,7 +19,7 @@ cp file 'literal[1]'
 cp file $'line\nbreak'
 git add .
 git commit -qm base
-git update-ref refs/remotes/origin/canary HEAD
+git update-ref refs/remotes/origin/main HEAD
 
 for branch in quoted special staged ordinary rename scratch stale topic busy pushed; do
   git worktree add -q -b "$branch" "$tmp/$branch"
@@ -37,7 +37,7 @@ touch "$tmp/scratch/example.probe.test.ts"
 # The branch is behind, but this unstaged edit really does match the base.
 printf 'new base\n' >file
 git commit -qam advance
-git update-ref refs/remotes/origin/canary HEAD
+git update-ref refs/remotes/origin/main HEAD
 cp file "$tmp/stale/file"
 cp file "$tmp/staged/file"
 
@@ -52,8 +52,8 @@ git branch unknown topic
 git -C "$tmp/pushed" commit --allow-empty -qm 'also on remote'
 git update-ref refs/remotes/origin/pushed refs/heads/pushed
 # Tags must not shadow either a checked-out branch or a branch without a tree.
-git tag pushed canary
-git tag unknown canary
+git tag pushed main
+git tag unknown main
 mkdir "$tmp/bin"
 PR_HEAD=$(git rev-parse exact)
 export PR_HEAD
@@ -109,7 +109,7 @@ if [[ $(awk -F '\t' '$1=="DRY-RUN" {print $2}' <<<"$dry_run") != scratch ]] ||
 fi
 
 # Shadow the base separately so it cannot mask the staged and unstaged cases.
-git tag origin/canary refs/heads/topic
+git tag origin/main refs/heads/topic
 if ! bash "$script" clean --branch topic 2>&1 | grep $'^REFUSED\ttopic\t' >/dev/null; then
   echo 'FAIL a tag shadowed the base ref' >&2
   failures=$((failures + 1))
