@@ -31,6 +31,8 @@ pnpm run type-check
 bunx vitest run --silent=passed-only src/features/NorthCX apps/server/src/services/northcx apps/server/src/routers/lambda/northcx.test.ts
 ```
 
+GitHub runs both on every pull request and on `main` (`.github/workflows/checks.yml`).
+
 ## Design
 
 One rule: colour shows who is acting. Teal is an AI agent, amber is a person, or something waiting for one. Neither colour is used for anything else in NorthCX screens. The colours are in `src/styles/northcx.css`, and the font is Hanken Grotesk (SIL Open Font License, `src/styles/fonts/hanken-grotesk/OFL.txt`).
