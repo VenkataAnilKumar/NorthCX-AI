@@ -126,7 +126,7 @@ async def test_the_background_job_reports_interrupted_actions_in_the_audit_log(m
             return [Approval("t", "s", "issue_refund", {"amount": 240}, "over limit", id="a1", result={"started": True})]
 
     class Bare:
-        exports = inbox = None
+        exports = inbox = mailbox = None
         outbox = type("O", (), {"notifier": None})()
 
     jobs = {}

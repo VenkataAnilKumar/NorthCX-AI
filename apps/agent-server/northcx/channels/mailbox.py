@@ -238,10 +238,10 @@ class Mailbox:
         await self.vault.put(DEFAULT_TENANT, SECRET, password, by)
         cfg |= {"enabled": True if before is None else before["enabled"], "savedBy": by, "savedAt": time.time()}
         state = await self.state()
-        await self.settings.put(SETTINGS, cfg, by)
         if moved or state.get("validity") != validity:
             state = self._from_now(validity, following)
         await self.settings.put(STATE, {**state, "problem": None, "notice": None}, by)
+        await self.settings.put(SETTINGS, cfg, by)  # last: from here on the mailbox is read
         return cfg
 
     @staticmethod
