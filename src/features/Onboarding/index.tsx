@@ -9,7 +9,6 @@ import ClassicOnboardingPage from '@/features/Onboarding/Classic';
 import OnboardingContainer from '@/features/Onboarding/Layout';
 import ResponseLanguageStep from '@/features/Onboarding/steps/ResponseLanguageStep';
 import WelcomeStep from '@/features/Onboarding/steps/WelcomeStep';
-import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
 import { useSingleton } from '@/hooks/useSingleton';
 import {
   trackOnboardingStepCompleted,
@@ -32,8 +31,6 @@ const OnboardingPage = memo(() => {
   const step: 1 | 2 = searchParams.get('step') === '2' ? 2 : 1;
   const hasStepParam = searchParams.has('step');
   const viewedStepKeys = useSingleton(() => new Set<string>());
-
-  useOnboardingAgentTemplates(isUserStateInit && (!commonStepsCompleted || hasStepParam));
 
   // This component only mounts on top-level entries to `/onboarding` (fresh
   // signup landings and `?step` re-entries from the classic back button), so

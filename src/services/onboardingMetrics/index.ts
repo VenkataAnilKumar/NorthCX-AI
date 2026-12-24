@@ -2,8 +2,6 @@ import { analyticsClient } from '@/libs/analytics/client';
 
 export const ONBOARDING_METRICS_EVENTS = {
   COMPLETED: 'onboarding_completed',
-  MARKETPLACE_PICKED: 'onboarding_marketplace_picked',
-  MARKETPLACE_SHOWN: 'onboarding_marketplace_shown',
   PROFILE_CONFIRMED: 'onboarding_profile_confirmed',
   PROFILE_VIEWED: 'onboarding_profile_viewed',
   STARTED: 'onboarding_started',
@@ -16,8 +14,6 @@ export const ONBOARDING_METRICS_EVENTS = {
 
 export const ONBOARDING_METRICS_SPM = {
   COMPLETED: 'onboarding.completed',
-  MARKETPLACE_PICKED: 'onboarding.marketplace.picked',
-  MARKETPLACE_SHOWN: 'onboarding.marketplace.shown',
   PROFILE_CONFIRMED: 'onboarding.profile.confirmed',
   PROFILE_VIEWED: 'onboarding.profile.viewed',
   STARTED: 'onboarding.started',
@@ -51,7 +47,6 @@ const emit = (name: string, properties: Record<string, unknown>): void => {
 export type OnboardingFlow = 'agent' | 'classic' | 'common' | 'web';
 
 export type OnboardingStep =
-  | 'agentpicker'
   | 'chief_agent'
   | 'connect_apps'
   | 'conversation'
@@ -207,30 +202,5 @@ export const trackOnboardingProfileConfirmed = (payload: OnboardingProfilePayloa
   emit(ONBOARDING_METRICS_EVENTS.PROFILE_CONFIRMED, {
     ...payload,
     spm: ONBOARDING_METRICS_SPM.PROFILE_CONFIRMED,
-  });
-};
-
-export interface MarketplaceShownPayload {
-  categoryHints: string[];
-  requestId: string;
-}
-
-export const trackOnboardingMarketplaceShown = (payload: MarketplaceShownPayload): void => {
-  emit(ONBOARDING_METRICS_EVENTS.MARKETPLACE_SHOWN, {
-    ...payload,
-    spm: ONBOARDING_METRICS_SPM.MARKETPLACE_SHOWN,
-  });
-};
-
-export interface MarketplacePickedPayload {
-  categoryHints: string[];
-  requestId: string;
-  selectedTemplateIds: string[];
-}
-
-export const trackOnboardingMarketplacePicked = (payload: MarketplacePickedPayload): void => {
-  emit(ONBOARDING_METRICS_EVENTS.MARKETPLACE_PICKED, {
-    ...payload,
-    spm: ONBOARDING_METRICS_SPM.MARKETPLACE_PICKED,
   });
 };

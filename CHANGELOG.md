@@ -42,6 +42,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 - An approved action cut off because the agent server stopped stayed "Executing" and nobody was told. After 10 minutes it now returns to the Inbox as "Needs checking". A person looks whether it happened and says so, the customer is told, and the action is never run a second time.
 - Without file storage set up, nobody's saved settings loaded: the app fell back to its defaults each time. Now only the features that use files need it.
+- The welcome steps for a new account ended on a list of assistants from an outside store that never loaded. They now end one step earlier.
 - The agent server's backup file could be read by every user of the computer. Now only the person who made it can read it. Backups made earlier keep their old permission: run `chmod 600` on them.
 - Deleting a customer or a conversation left some records in the database: the codes sent to check who someone is, which hold the customer's reference, and the delivery records of traces and handoffs. Copies left by an earlier deletion are not removed by this change.
 - A customer's export left out their ratings, calls and the files they sent.

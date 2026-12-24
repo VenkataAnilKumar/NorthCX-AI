@@ -68,12 +68,6 @@ export class OnboardingActionImpl {
     void this.setOnboardingStep(currentStep + 1);
   };
 
-  goToPreviousStep = (): void => {
-    const currentStep = onboardingSelectors.currentStep(this.#get());
-    if (currentStep <= 1) return;
-    void this.setOnboardingStep(currentStep - 1);
-  };
-
   resetOnboarding = async (): Promise<void> => {
     this.#set({ localOnboardingStep: 1 }, false, 'resetOnboarding/optimistic');
 

@@ -5,8 +5,6 @@ import {
   ONBOARDING_METRICS_SPM,
   setOnboardingAnalyticsClient,
   trackOnboardingCompleted,
-  trackOnboardingMarketplacePicked,
-  trackOnboardingMarketplaceShown,
   trackOnboardingProfileConfirmed,
   trackOnboardingProfileViewed,
   trackOnboardingStarted,
@@ -32,42 +30,6 @@ describe('onboardingMetrics', () => {
     track.mockReset();
     analyticsMocks.track.mockReset();
     setOnboardingAnalyticsClient({ track });
-  });
-
-  it('fires onboarding_marketplace_shown with categoryHints and requestId', () => {
-    trackOnboardingMarketplaceShown({
-      categoryHints: ['engineering', 'design-creative'],
-      requestId: 'req-a',
-    });
-
-    expect(track).toHaveBeenCalledTimes(1);
-    expect(track).toHaveBeenCalledWith({
-      name: ONBOARDING_METRICS_EVENTS.MARKETPLACE_SHOWN,
-      properties: {
-        categoryHints: ['engineering', 'design-creative'],
-        requestId: 'req-a',
-        spm: ONBOARDING_METRICS_SPM.MARKETPLACE_SHOWN,
-      },
-    });
-  });
-
-  it('fires onboarding_marketplace_picked with categoryHints, requestId and selectedTemplateIds', () => {
-    trackOnboardingMarketplacePicked({
-      categoryHints: ['engineering'],
-      requestId: 'req-b',
-      selectedTemplateIds: ['pair-programmer', 'code-reviewer'],
-    });
-
-    expect(track).toHaveBeenCalledTimes(1);
-    expect(track).toHaveBeenCalledWith({
-      name: ONBOARDING_METRICS_EVENTS.MARKETPLACE_PICKED,
-      properties: {
-        categoryHints: ['engineering'],
-        requestId: 'req-b',
-        selectedTemplateIds: ['pair-programmer', 'code-reviewer'],
-        spm: ONBOARDING_METRICS_SPM.MARKETPLACE_PICKED,
-      },
-    });
   });
 
   it('fires onboarding_step_viewed with flow, step and stepIndex', () => {
@@ -240,7 +202,7 @@ describe('onboardingMetrics', () => {
   it('is a no-op when no analytics client is configured', () => {
     setOnboardingAnalyticsClient(null);
     expect(() =>
-      trackOnboardingMarketplaceShown({ categoryHints: ['engineering'], requestId: 'req-c' }),
+      trackOnboardingStepViewed({ flow: 'classic', step: 'fullname', stepIndex: 1 }),
     ).not.toThrow();
   });
 
@@ -253,11 +215,7 @@ describe('onboardingMetrics', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     expect(() =>
-      trackOnboardingMarketplacePicked({
-        categoryHints: ['engineering'],
-        requestId: 'req-d',
-        selectedTemplateIds: ['pair-programmer'],
-      }),
+      trackOnboardingStepViewed({ flow: 'classic', step: 'fullname', stepIndex: 1 }),
     ).not.toThrow();
 
     error.mockRestore();
