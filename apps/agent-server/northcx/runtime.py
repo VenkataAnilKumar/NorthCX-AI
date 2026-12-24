@@ -95,6 +95,7 @@ class Runtime:
         self.monitor = monitor or Monitor()
         self.ledger = ledger or UsageLedger()
         self.vault: Any = None  # northcx.vault.Vault: each tenant's sealed secrets
+        self.mailbox: Any = None  # northcx.channels.mailbox.Mailbox: the email channel an admin sets up in the app; None when the settings file sets email
         self.tenant_llm: Any = None  # northcx.vault.TenantLLM when tenants may have their own model provider
         self.pilot_actions: Any = None  # northcx.pilot_actions.PilotActionService: what the Pilot proposed and the person has yet to confirm
         self.decision_teams: Any = None  # northcx.decision_teams: which team answered a hand-off or approval

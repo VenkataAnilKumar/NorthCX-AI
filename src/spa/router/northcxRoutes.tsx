@@ -7,6 +7,7 @@ import {
   HeadsetIcon,
   InboxIcon,
   MessagesSquareIcon,
+  PlugIcon,
   ScrollTextIcon,
   UsersIcon,
   WorkflowIcon,
@@ -120,6 +121,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'people',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/connections'), 'NorthCX > Connections'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: PlugIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.connections',
+      }),
+    },
+    path: 'connections',
   },
   {
     element: dynamicElement(() => import('@/routes/(main)/audit-log'), 'NorthCX > Audit log'),

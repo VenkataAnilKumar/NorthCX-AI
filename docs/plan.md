@@ -131,7 +131,7 @@ Tried: with one field per tab renamed on the server, the type check failed in th
 
 Each feature below gets a short plan of its own first: who it is for, what each screen does, and what cannot be tested without a real account.
 
-**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file. Its six steps are in [their own plan](./plan-connections.md).
+**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file. Its six steps are in [their own plan](./plan-connections.md). Steps 1 and 2 are done: the **Connections** page, encrypted passwords, and email.
 
 **4.3 Alerts, AI costs and spending limits.**
 

@@ -120,7 +120,7 @@ describe('useNavLayout', () => {
     mocks.permissions = ['audit:read'];
     expect(shown()).toEqual(['audit-log']);
     mocks.permissions = ['audit:read', 'keys:manage'];
-    expect(shown()).toEqual(['people', 'audit-log']);
+    expect(shown()).toEqual(['people', 'connections', 'audit-log']);
   });
 
   it('hides the Marketplace when the market is off', async () => {

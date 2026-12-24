@@ -4061,7 +4061,7 @@
     "/v1/channels": {
       "get": {
         "summary": "Channels Status",
-        "description": "Which customer channels this server has switched on, and where each one receives messages. Never any credential.",
+        "description": "The customer channels: which are on, who set them up, which agent answers and when the last message arrived. Never any credential.",
         "operationId": "channels_status_v1_channels_get",
         "responses": {
           "200": {
@@ -4069,13 +4069,146 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/ChannelList",
                   "title": "Response Channels Status V1 Channels Get"
                 }
               }
             }
           }
         },
-        "x-required-permission": "agents:read",
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
+    "/v1/channels/email": {
+      "get": {
+        "summary": "Email Settings",
+        "description": "How email is set up in the app, and how reading the mailbox goes. Never the password.",
+        "operationId": "email_settings_v1_channels_email_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChannelSettings",
+                  "title": "Response Email Settings V1 Channels Email Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      },
+      "put": {
+        "summary": "Save Email",
+        "description": "Sign in to both mail servers and, if that works, save the settings and start answering mail that arrives from now on.",
+        "operationId": "save_email_v1_channels_email_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailChannelBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChannelSettings",
+                  "title": "Response Save Email V1 Channels Email Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      },
+      "delete": {
+        "summary": "Remove Email",
+        "description": "Stop answering email and delete the settings and the password. Conversations stay.",
+        "operationId": "remove_email_v1_channels_email_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted",
+                  "title": "Response Remove Email V1 Channels Email Delete"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
+    "/v1/channels/email/enabled": {
+      "post": {
+        "summary": "Switch Email",
+        "description": "Switch email off, which is immediate, or on again. Mail that arrived while it was off is not answered.",
+        "operationId": "switch_email_v1_channels_email_enabled_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnabledBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChannelSettings",
+                  "title": "Response Switch Email V1 Channels Email Enabled Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
         "tags": [
           "channels"
         ]
@@ -4099,6 +4232,50 @@
           }
         },
         "x-required-permission": "channel:inbound",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
+    "/v1/channels/email/test": {
+      "post": {
+        "summary": "Test Email",
+        "description": "Send a short message to an address, to see that it arrives.",
+        "operationId": "test_email_v1_channels_email_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailTestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailTestSent",
+                  "title": "Response Test Email V1 Channels Email Test Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
         "tags": [
           "channels"
         ]
@@ -15891,6 +16068,119 @@
         "title": "CatalogTool",
         "description": "Something an agent can be allowed to do."
       },
+      "Channel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "web",
+              "email",
+              "sms",
+              "whatsapp",
+              "telegram",
+              "voice"
+            ],
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "app",
+              "settings"
+            ],
+            "title": "Source",
+            "description": "Where it is set up: in the app, or in the server's settings file, which the app cannot change."
+          },
+          "agents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agents"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "inbound": {
+            "type": "string",
+            "title": "Inbound"
+          },
+          "lastReceivedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastreceivedat"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "configured",
+          "enabled",
+          "source",
+          "agents",
+          "address",
+          "inbound",
+          "lastReceivedAt",
+          "problem"
+        ],
+        "title": "Channel"
+      },
+      "ChannelList": {
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "type": "array",
+            "title": "Channels"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "channels"
+        ],
+        "title": "ChannelList"
+      },
       "ChatBody": {
         "properties": {
           "sessionId": {
@@ -17529,6 +17819,234 @@
           "text"
         ],
         "title": "DocumentBody"
+      },
+      "EmailChannelBody": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Address"
+          },
+          "fromName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Fromname",
+            "default": ""
+          },
+          "agent": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Agent"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 254,
+            "minLength": 1,
+            "title": "Username"
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password",
+            "description": "Leave out to keep the stored one."
+          },
+          "imapHost": {
+            "type": "string",
+            "maxLength": 253,
+            "title": "Imaphost"
+          },
+          "imapPort": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Imapport",
+            "default": 993
+          },
+          "smtpHost": {
+            "type": "string",
+            "maxLength": 253,
+            "title": "Smtphost"
+          },
+          "smtpPort": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Smtpport",
+            "default": 587
+          }
+        },
+        "type": "object",
+        "required": [
+          "address",
+          "agent",
+          "username",
+          "imapHost",
+          "smtpHost"
+        ],
+        "title": "EmailChannelBody"
+      },
+      "EmailChannelSettings": {
+        "properties": {
+          "canStore": {
+            "type": "boolean",
+            "title": "Canstore",
+            "description": "False until the server has a master key: passwords cannot be stored without one."
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checkedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkedat",
+            "description": "When the mailbox was last looked at."
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          },
+          "waiting": {
+            "type": "integer",
+            "title": "Waiting",
+            "description": "Messages that could not be answered yet and are tried again."
+          },
+          "skipped": {
+            "type": "integer",
+            "title": "Skipped",
+            "description": "Messages that were not answered: too large, unreadable, or tried for a day."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "canStore",
+          "settings",
+          "checkedAt",
+          "problem",
+          "waiting",
+          "skipped"
+        ],
+        "title": "EmailChannelSettings"
+      },
+      "EmailSettings": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "fromName": {
+            "type": "string",
+            "title": "Fromname"
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "imapHost": {
+            "type": "string",
+            "title": "Imaphost"
+          },
+          "imapPort": {
+            "type": "integer",
+            "title": "Imapport"
+          },
+          "smtpHost": {
+            "type": "string",
+            "title": "Smtphost"
+          },
+          "smtpPort": {
+            "type": "integer",
+            "title": "Smtpport"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "savedBy": {
+            "type": "string",
+            "title": "Savedby"
+          },
+          "savedAt": {
+            "type": "number",
+            "title": "Savedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "address",
+          "fromName",
+          "agent",
+          "username",
+          "imapHost",
+          "imapPort",
+          "smtpHost",
+          "smtpPort",
+          "enabled",
+          "savedBy",
+          "savedAt"
+        ],
+        "title": "EmailSettings"
+      },
+      "EmailTestBody": {
+        "properties": {
+          "to": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to"
+        ],
+        "title": "EmailTestBody"
+      },
+      "EmailTestSent": {
+        "properties": {
+          "sent": {
+            "type": "boolean",
+            "title": "Sent"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sent"
+        ],
+        "title": "EmailTestSent"
       },
       "Enabled": {
         "properties": {

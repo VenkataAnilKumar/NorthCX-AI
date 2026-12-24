@@ -138,6 +138,22 @@ class EventTestBody(BaseModel):
     type: str = Field(max_length=60)
 
 
+class EmailChannelBody(BaseModel):
+    address: str = Field(max_length=254)
+    fromName: str = Field(default="", max_length=80)
+    agent: str = Field(min_length=1, max_length=80)
+    username: str = Field(min_length=1, max_length=254)
+    password: str | None = Field(default=None, max_length=500, description="Leave out to keep the stored one.")
+    imapHost: str = Field(max_length=253)
+    imapPort: int = Field(default=993, ge=1, le=65535)
+    smtpHost: str = Field(max_length=253)
+    smtpPort: int = Field(default=587, ge=1, le=65535)
+
+
+class EmailTestBody(BaseModel):
+    to: str = Field(max_length=254)
+
+
 class ConnectionBody(BaseModel):
     name: str = Field(max_length=24)
     url: str = Field(max_length=500)

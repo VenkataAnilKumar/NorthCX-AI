@@ -1,10 +1,10 @@
 # Plan for step 4.2: Connections and channels
 
-An admin connects a shop, email, WhatsApp and SMS inside the app. Today this needs someone to edit the settings file on the server and restart it.
+An admin connects a shop, email, WhatsApp and SMS inside the app. When this plan was written, it needed someone to edit the settings file on the server and restart it.
 
 Part of the [main plan](./plan.md). Each step below is merged on its own.
 
-## What exists today
+## What existed before
 
 | Part                              | On the agent server                                                                          | In the app |
 | --------------------------------- | -------------------------------------------------------------------------------------------- | ---------- |
@@ -46,6 +46,8 @@ One new menu item, **Connections**, next to People, with two lists.
 7. Only admins see and change connections. Each change is in the audit log: who, what, when, never the secret.
 
 ## Steps
+
+Steps 1 and 2 are done. They were built together, because a store for passwords is of no use without a form that saves one. Email was tested with a test mail server; a mail provider such as Gmail has not been tried yet.
 
 | Step | What                                     | Done when                                                                                                                                           |
 | ---- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -362,6 +362,24 @@ export interface CatalogTool {
   source: string;
 }
 
+export interface Channel {
+  address: string | null;
+  agents: string[];
+  configured: boolean;
+  enabled: boolean;
+  id: 'email' | 'sms' | 'telegram' | 'voice' | 'web' | 'whatsapp';
+  inbound: string;
+  label: string;
+  lastReceivedAt: number | null;
+  problem: string | null;
+  /** Where it is set up: in the app, or in the server's settings file, which the app cannot change. */
+  source: 'app' | 'settings';
+}
+
+export interface ChannelList {
+  channels: Channel[];
+}
+
 export interface Checklist {
   agent: string;
   changes: Record<string, unknown>;
@@ -641,6 +659,54 @@ export interface DocumentBody {
   text: string;
   title: string;
   url?: string | null;
+}
+
+export interface EmailChannelBody {
+  address: string;
+  agent: string;
+  fromName?: string;
+  imapHost: string;
+  imapPort?: number;
+  /** Leave out to keep the stored one. */
+  password?: string | null;
+  smtpHost: string;
+  smtpPort?: number;
+  username: string;
+}
+
+export interface EmailChannelSettings {
+  /** False until the server has a master key: passwords cannot be stored without one. */
+  canStore: boolean;
+  /** When the mailbox was last looked at. */
+  checkedAt: number | null;
+  problem: string | null;
+  settings: EmailSettings | null;
+  /** Messages that were not answered: too large, unreadable, or tried for a day. */
+  skipped: number;
+  /** Messages that could not be answered yet and are tried again. */
+  waiting: number;
+}
+
+export interface EmailSettings {
+  address: string;
+  agent: string;
+  enabled: boolean;
+  fromName: string;
+  imapHost: string;
+  imapPort: number;
+  savedAt: number;
+  savedBy: string;
+  smtpHost: string;
+  smtpPort: number;
+  username: string;
+}
+
+export interface EmailTestBody {
+  to: string;
+}
+
+export interface EmailTestSent {
+  sent: boolean;
 }
 
 export interface Enabled {
