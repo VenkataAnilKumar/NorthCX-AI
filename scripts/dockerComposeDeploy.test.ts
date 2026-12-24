@@ -78,6 +78,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     const profiled = Object.entries(compose.services).filter(([, service]) => service.profiles);
     expect(profiled.map(([name]) => name).sort()).toEqual([
       'elasticsearch',
+      'files', // copies uploaded files out and back in, only when asked
       'fts-search-reindex',
       'fts-search-sync',
     ]);
