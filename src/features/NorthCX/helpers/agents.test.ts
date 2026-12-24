@@ -182,3 +182,17 @@ describe('requests for a second person', () => {
     expect(requestsOn([], 2)).toEqual({ refused: undefined, waiting: [] });
   });
 });
+
+it('does not call settings changed when only their order differs', () => {
+  const before = { ...spec, input_guardrails: [{ config: { mask_pii: true }, name: 'pii' }] };
+  // Read back, so that nothing sorts the keys here.
+  const reordered = JSON.parse('[{"name":"pii","config":{"mask_pii":true}}]');
+
+  const changes = changesBetween(before, { ...spec, input_guardrails: reordered });
+
+  expect(changes.other).toEqual([]);
+  expect(isUnchanged(changes)).toBe(true);
+  expect(changesBetween(before, { ...spec, input_guardrails: [] }).other).toEqual([
+    'input_guardrails',
+  ]);
+});

@@ -7,6 +7,7 @@ import type {
   NorthCXTryTurn,
 } from '@northcx/types';
 import { diffWordsWithSpace } from 'diff';
+import isEqual from 'fast-deep-equal';
 
 import { testTitle } from './simulations';
 
@@ -62,7 +63,8 @@ const SHOWN = new Set(['approvals', 'instructions', 'tools']);
 /** What differs between two definitions of one agent. */
 export const changesBetween = (before: NorthCXAgentSpec, after: NorthCXAgentSpec) => {
   const always = { after: agentDraft(after).always, before: agentDraft(before).always };
-  const same = (key: string) => JSON.stringify(before[key]) === JSON.stringify(after[key]);
+  // Not by their text: the database gives the same settings back in another order.
+  const same = (key: string) => isEqual(before[key], after[key]);
   return {
     added: after.tools.filter((name) => !before.tools.includes(name)),
     /** Every use of these now waits for a person. */
