@@ -15,7 +15,13 @@ const styles = stylex.create({
     fontWeight: 400,
     textAlign: 'start',
   },
-  head: { fontSize: '13px', color: cssVar.colorTextSecondary },
+  // The page lets words break anywhere; a short column would split its heading.
+  head: {
+    overflowWrap: 'normal',
+    fontSize: '13px',
+    color: cssVar.colorTextSecondary,
+    wordBreak: 'normal',
+  },
   number: { fontVariantNumeric: 'tabular-nums', textAlign: 'end' },
   table: { width: '100%', borderCollapse: 'collapse' },
 });
