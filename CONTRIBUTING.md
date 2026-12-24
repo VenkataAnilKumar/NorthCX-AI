@@ -1,4 +1,4 @@
-# Change NorthCX Workspace
+# Change NorthCX-AI
 
 This is a private product. Changes go into this repository.
 

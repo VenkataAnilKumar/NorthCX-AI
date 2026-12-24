@@ -1,4 +1,4 @@
-# Set up NorthCX Workspace
+# Set up NorthCX-AI
 
 The app was developed and checked with the versions below. Others may work but were not tried.
 

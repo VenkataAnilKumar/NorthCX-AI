@@ -1,4 +1,4 @@
-# NorthCX Workspace: guide for Claude Code
+# NorthCX-AI: guide for Claude Code
 
 Read `README.md` for what the app is and `AGENTS.md` for how the code is laid out.
 

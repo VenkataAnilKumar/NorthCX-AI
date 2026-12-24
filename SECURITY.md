@@ -1,6 +1,6 @@
 # Security
 
-NorthCX Workspace is a private product. Only the newest code on `main` gets security fixes.
+NorthCX-AI is a private product. Only the newest code on `main` gets security fixes.
 
 ## Report a problem
 

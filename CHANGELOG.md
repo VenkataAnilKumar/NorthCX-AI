@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in NorthCX Workspace, newest first. For what came before, see "Based on" in the [README](./README.md).
+What changed in NorthCX-AI, newest first. It is built on other people's code: see "Licence" in the [README](./README.md).
 
 ## 0.1.0 (not released yet)
 
@@ -16,6 +16,7 @@ What changed in NorthCX Workspace, newest first. For what came before, see "Base
 - **Quality:** reviews, results, a scorecard and coaching notes.
 - **Analytics:** figures next to the period before, why conversations went to a person, and questions agents could not answer.
 - The NorthCX name, logo, colours and font.
+- A README with recorded demos.
 
 ### Changed
 

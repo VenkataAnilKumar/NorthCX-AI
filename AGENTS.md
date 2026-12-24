@@ -1,4 +1,4 @@
-# NorthCX Workspace development guidelines
+# NorthCX-AI development guidelines
 
 Guidelines for using AI coding agents in this repository.
 

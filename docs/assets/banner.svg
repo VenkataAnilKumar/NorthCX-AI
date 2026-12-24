@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+  <title id="t">NorthCX-AI. AI does the work. You make the call.</title>
+  <desc id="d">A customer asks for a refund of 240. The agent stops, because the limit is 100. A person approves it, and the customer hears back.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a2e"/><stop offset="1" stop-color="#15494c"/></linearGradient>
+    <clipPath id="c"><rect width="1200" height="440" rx="24"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Hanken Grotesk', Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .s { animation: s1 12s infinite both; }
+    .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; transform: translateY(16px); } 4%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 14% { opacity: 0; transform: translateY(16px); } 18%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 30% { opacity: 0; transform: translateY(16px); } 34%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 58% { opacity: 0; transform: translateY(16px); } 62%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    .press { animation: press 12s infinite both; transform-origin: 1015px 280px; }
+    @keyframes press { 0%, 47% { transform: none; } 49% { transform: scale(.93); } 52%, 100% { transform: none; } }
+    .ok { animation: ok 12s infinite both; }
+    @keyframes ok { 0%, 52% { opacity: 0; } 54%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    .ask { animation: ask 12s infinite both; }
+    @keyframes ask { 0%, 50% { opacity: 1; } 52%, 100% { opacity: 0; } }
+    .needle { animation: turn 12s ease-in-out infinite both; }
+    @keyframes turn { 0%, 28% { transform: rotate(38deg); } 34% { transform: rotate(78deg); } 40% { transform: rotate(64deg); } 48% { transform: rotate(70deg); } 60%, 100% { transform: rotate(38deg); } }
+    @media (prefers-reduced-motion: reduce) { .s, .press, .ok, .ask, .needle { animation: none; } .ask { opacity: 0; } .needle { transform: rotate(38deg); } }
+  </style>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="440" fill="url(#g)"/>
+    <g transform="translate(60 52)"><rect width="56" height="56" rx="14" fill="#0b2226"/><g transform="translate(28 28) scale(.112)"><g class="needle"><path d="M0-178 66 0H-66Z" fill="#ffb321"/><path d="M0 178 66 0H-66Z" fill="#7fe0d2"/><circle r="21" fill="#0b2226"/></g></g></g>
+    <text x="134" y="91" font-size="32" font-weight="700" fill="#f4faf9">NorthCX-AI</text>
+    <text x="58" y="216" font-size="64" font-weight="700" letter-spacing="-1.8" fill="#f4faf9">AI does the work.</text>
+    <text x="58" y="288" font-size="64" font-weight="700" letter-spacing="-1.8" fill="#f4faf9">You make the call.</text>
+    <text x="60" y="346" font-size="23" fill="#bed6d2">Customer-service agents that stop and ask</text>
+    <text x="60" y="376" font-size="23" fill="#bed6d2">when something is risky.</text>
+    <g font-size="20">
+      <g class="s"><rect x="780" y="34" width="372" height="66" rx="18" fill="#f4faf9"/><text x="804" y="61" font-size="15" font-weight="700" fill="#4d6766">Customer</text><text x="804" y="85" fill="#10302f">It leaks. Refund 240 for order 2077</text></g>
+      <g class="s s2"><rect x="700" y="114" width="372" height="66" rx="18" fill="#0f766e"/><text x="724" y="141" font-size="15" font-weight="700" fill="#c9f3ec">AI agent</text><text x="724" y="165" fill="#fff">I've sent this to a teammate</text></g>
+      <g class="s s3"><rect x="780" y="194" width="372" height="126" rx="18" fill="#ffb321"/><text x="804" y="222" font-size="15" font-weight="700" fill="#4a3200">Your team</text><text x="804" y="247" font-weight="700" fill="#241900">Refund 240? The limit is 100</text>
+        <g class="press"><rect x="804" y="262" width="324" height="42" rx="11" fill="#10302f"/><text class="ask" x="966" y="290" text-anchor="middle" font-weight="700" fill="#fff">Approve</text><text class="ok" x="966" y="290" text-anchor="middle" font-weight="700" fill="#fff">Approved: photo checked</text></g></g>
+      <g class="s s4"><rect x="700" y="334" width="372" height="66" rx="18" fill="#0f766e"/><text x="724" y="361" font-size="15" font-weight="700" fill="#c9f3ec">AI agent</text><text x="724" y="385" fill="#fff">Your refund of 240 was approved</text></g>
+    </g>
+  </g>
+</svg>
