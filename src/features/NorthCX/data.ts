@@ -112,6 +112,14 @@ export const useReleaseChecklist = (id: string, version: number) =>
     northcxService.releaseChecklist(id, version),
   );
 
+/** Without an agent, those of every agent that still wait. */
+export const useReleaseRequests = (agent?: string) =>
+  useClientDataSWR(
+    ['northcx', 'releaseRequests', agent],
+    () => northcxService.releaseRequests(agent),
+    { refreshInterval: 15_000 },
+  );
+
 export const useTests = () => useClientDataSWR(['northcx', 'tests'], northcxService.tests);
 
 export const useTest = (name: string) =>

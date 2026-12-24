@@ -253,6 +253,22 @@ export const northcxRouter = router({
       call(() => ctx.northcx.releaseAgent(input.id, input.version, input.environment)),
     ),
 
+  decideRelease: personProcedure
+    .input(
+      z.object({
+        decision: z.enum(['approve', 'cancel', 'reject']),
+        id,
+        note: z.string().trim().max(300).optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.decideRelease(input.id, input.decision, input.note)),
+    ),
+
+  releaseRequests: connectedProcedure
+    .input(z.object({ agent: id.optional() }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.releaseRequests(input.agent))),
+
   releaseChecklist: connectedProcedure
     .input(z.object({ id, version }))
     .query(({ ctx, input }) => call(() => ctx.northcx.releaseChecklist(input.id, input.version))),

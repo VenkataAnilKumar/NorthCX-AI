@@ -8,6 +8,7 @@ import { Field, FormError } from './Form';
 interface ReasonFormProps {
   action: string;
   danger?: boolean;
+  hint?: string;
   label: string;
   /** NorthCX refuses a shorter reason. */
   minLength: number;
@@ -18,7 +19,15 @@ interface ReasonFormProps {
 
 /** Asks why, before something that NorthCX records with a reason. */
 export const ReasonForm = memo<ReasonFormProps>(
-  ({ action, danger, label, minLength, onCancel, onSubmit }) => {
+  ({
+    action,
+    danger,
+    label,
+    minLength,
+    hint = `At least ${minLength} characters. NorthCX keeps it in the audit log with your name.`,
+    onCancel,
+    onSubmit,
+  }) => {
     const [reason, setReason] = useState('');
     const [busy, setBusy] = useState(false);
     const [failure, setFailure] = useState<string>();
@@ -37,10 +46,7 @@ export const ReasonForm = memo<ReasonFormProps>(
 
     return (
       <Flexbox as={'form'} gap={8} onSubmit={submit}>
-        <Field
-          hint={`At least ${minLength} characters. NorthCX keeps it in the audit log with your name.`}
-          label={label}
-        >
+        <Field hint={hint} label={label}>
           <TextArea
             autoFocus
             autoSize={{ maxRows: 5, minRows: 2 }}

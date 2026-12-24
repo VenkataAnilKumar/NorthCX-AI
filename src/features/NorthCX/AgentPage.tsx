@@ -2,7 +2,7 @@
 
 import { Button, Flexbox } from '@lobehub/ui';
 import type { NorthCXAction, NorthCXAgentSpec, NorthCXLiveAgent } from '@northcx/types';
-import { FileTextIcon, GitCommitVerticalIcon, HeadsetIcon } from 'lucide-react';
+import { FileTextIcon, GitCommitVerticalIcon, HandIcon, HeadsetIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 
 import Loading from '@/components/Loading/BrandTextLoading';
@@ -11,9 +11,16 @@ import { AgentEditor } from './AgentEditor';
 import { LivePanel, ReleasePanel, versionName } from './AgentRelease';
 import { AgentChanges, AgentSetup, setupTools } from './AgentSetup';
 import { AgentTry } from './AgentTry';
-import { useActions, useAgentVersion, useAgentVersions, useCan, useLiveAgent } from './data';
+import {
+  useActions,
+  useAgentVersion,
+  useAgentVersions,
+  useCan,
+  useLiveAgent,
+  useReleaseRequests,
+} from './data';
 import { Heading, Hint, Pane } from './Form';
-import { agentDraft, specOf } from './helpers/agents';
+import { agentDraft, requestsOn, specOf } from './helpers/agents';
 import { agentName, formatTime } from './helpers/format';
 import LoadError from './LoadError';
 import { Row, RowMeta, Rows, SplitView } from './SplitView';
@@ -117,6 +124,7 @@ const LoadedAgent = memo<LoadedAgentProps>(
   }) => {
     const canChange = useCan('versions:create');
     const canTry = useCan('simulations:run') && spec.audience !== 'staff';
+    const requests = useReleaseRequests(id).data?.requests ?? [];
     const [draft, setDraft] = useState(() => agentDraft(spec));
     const number = version ?? live.version;
     const summary = versions.find((item) => item.number === number);
@@ -135,26 +143,32 @@ const LoadedAgent = memo<LoadedAgentProps>(
         title={form ? `Change the ${agentName(id)}` : versionName(number)}
         list={
           <Rows>
-            {versions.map((item) => (
-              <Row
-                actor={item.number === live.version ? 'agent' : 'neutral'}
-                at={item.createdAt}
-                icon={item.number === live.version ? HeadsetIcon : GitCommitVerticalIcon}
-                key={item.number}
-                selected={item.number === number}
-                title={versionName(item.number)}
-                onSelect={() => onOpen(item.number)}
-              >
-                <RowMeta>
-                  {item.number === live.version
-                    ? 'Live now'
-                    : item.everReleased
-                      ? 'Was live before'
-                      : 'Never live'}
-                  {item.note && ` · ${item.note}`}
-                </RowMeta>
-              </Row>
-            ))}
+            {versions.map((item) => {
+              const current = item.number === live.version;
+              const waits = !current && requestsOn(requests, item.number).waiting.length > 0;
+              return (
+                <Row
+                  actor={current ? 'agent' : waits ? 'person' : 'neutral'}
+                  at={item.createdAt}
+                  icon={current ? HeadsetIcon : waits ? HandIcon : GitCommitVerticalIcon}
+                  key={item.number}
+                  selected={item.number === number}
+                  title={versionName(item.number)}
+                  onSelect={() => onOpen(item.number)}
+                >
+                  <RowMeta>
+                    {current
+                      ? 'Live now'
+                      : waits
+                        ? 'Waiting for approval'
+                        : item.everReleased
+                          ? 'Was live before'
+                          : 'Never live'}
+                    {item.note && ` · ${item.note}`}
+                  </RowMeta>
+                </Row>
+              );
+            })}
             {live.version === null && (
               <Row
                 actor={'agent'}

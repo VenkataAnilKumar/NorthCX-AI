@@ -563,10 +563,35 @@ export interface NorthCXChecklist {
   ready: boolean;
 }
 
-/** What comes of asking for a release. Some servers need a second person to agree first. */
+/** What comes of asking for a release. */
 export interface NorthCXReleaseOutcome {
-  message?: string;
+  /** Nothing is released yet: a second person has to approve it first. */
+  waiting: boolean;
 }
+
+/** A release that one person asked for and a second person decides on. */
+export interface NorthCXReleaseRequest {
+  agent: string;
+  createdAt: number;
+  /** Why it was turned down, or why it could not be released once approved. */
+  decisionNote: string | null;
+  environment: 'dev' | 'production' | 'staging';
+  id: string;
+  /** This person asked for it, so somebody else has to approve it. */
+  mine: boolean;
+  /** Null when this person may not see whose key asked. */
+  requestedBy: string | null;
+  status: 'approved' | 'cancelled' | 'failed' | 'pending' | 'rejected';
+  version: number;
+}
+
+export interface NorthCXReleaseRequests {
+  requests: NorthCXReleaseRequest[];
+  /** Environments where NorthCX wants a second person to approve a release. */
+  secondPerson: string[];
+}
+
+export type NorthCXReleaseDecision = 'approve' | 'cancel' | 'reject';
 
 export interface NorthCXTryTurn {
   role: 'assistant' | 'user';

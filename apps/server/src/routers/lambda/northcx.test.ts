@@ -495,6 +495,7 @@ describe('northcxRouter with a key', () => {
       () => agent.answerAutomationRun({ approve: true, id: 'run-1' }),
       () => agent.switchAutomations({ enabled: true }),
       () => agent.releaseAgent({ environment: 'production', id: 'support', version: 1 }),
+      () => agent.decideRelease({ decision: 'approve', id: 'r1' }),
       () => agent.rollBackAgent({ id: 'support' }),
       () =>
         agent.tryAgent({

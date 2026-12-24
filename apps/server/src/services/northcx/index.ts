@@ -37,7 +37,10 @@ import type {
   NorthCXOverview,
   NorthCXPassage,
   NorthCXQualityResults,
+  NorthCXReleaseDecision,
   NorthCXReleaseOutcome,
+  NorthCXReleaseRequest,
+  NorthCXReleaseRequests,
   NorthCXReviewInput,
   NorthCXReviewItem,
   NorthCXSaveStatus,
@@ -105,6 +108,21 @@ const hideCustomer = <T extends { customerRef: string | null }>(item: FromNorthC
     : null;
   return { ...rest, customerRef } as unknown as T;
 };
+
+interface Me {
+  /** The only agents this key is for, if it is limited to some. */
+  agents: string[] | null;
+  keyId: string | null;
+  name: string;
+  openMode: boolean;
+  permissions: string[];
+}
+
+const SIGNED_IN = 'sso: ';
+
+/** How NorthCX writes down who asked for a release: a person who signs in by name, anyone else by key. */
+const principalOf = ({ keyId, name }: Me) =>
+  keyId ? (name.startsWith(SIGNED_IN) ? name : `key:${keyId}`) : 'open';
 
 const DAY = 86_400;
 
@@ -196,7 +214,7 @@ export class NorthCXService {
     return data as T;
   }
 
-  me = () => this.request<{ name: string; openMode: boolean; permissions: string[] }>('/v1/me');
+  me = () => this.request<Me>('/v1/me');
 
   approvals = async () =>
     (
@@ -496,11 +514,65 @@ export class NorthCXService {
     version: number,
     environment: 'production' | 'staging',
   ): Promise<NorthCXReleaseOutcome> => {
-    const { message } = await this.request<NorthCXReleaseOutcome>(`${agentPath(id)}/releases`, {
+    const { status } = await this.request<{ status?: string }>(`${agentPath(id)}/releases`, {
       environment,
       version,
     });
-    return { message };
+    return { waiting: status === 'pending' };
+  };
+
+  /** Releases that need a second person, newest first: all of one agent's, or without one those still waiting. */
+  releaseRequests = async (agent?: string): Promise<NorthCXReleaseRequests> => {
+    const me = await this.me();
+    // NorthCX does not show this list to a key that is limited to some agents.
+    if (me.agents) return { requests: [], secondPerson: [] };
+
+    const query = new URLSearchParams(agent ? { agent } : { status: 'pending' });
+    const { requests, required } = await this.request<{
+      requests: (Omit<NorthCXReleaseRequest, 'mine' | 'requestedBy' | 'version'> & {
+        kind: string;
+        requestedBy: string;
+        version: number | null;
+      })[];
+      required: string[];
+    }>(`/v1/release-requests?${query}`);
+    const names =
+      requests.length > 0 && me.permissions.includes('keys:manage')
+        ? await this.keyNames()
+        : new Map<string, string>();
+    const principal = principalOf(me);
+
+    return {
+      requests: requests.flatMap(({ kind, requestedBy, version, ...request }) =>
+        // The other kind moves whatever is in staging. These screens release a version by its number.
+        kind === 'publish' && version !== null
+          ? {
+              agent: request.agent,
+              createdAt: request.createdAt,
+              decisionNote: request.decisionNote,
+              environment: request.environment,
+              id: request.id,
+              mine: requestedBy === principal,
+              requestedBy: requestedBy.startsWith(SIGNED_IN)
+                ? requestedBy.slice(SIGNED_IN.length)
+                : (names.get(requestedBy) ?? null),
+              status: request.status,
+              version,
+            }
+          : [],
+      ),
+      secondPerson: required,
+    };
+  };
+
+  private keyNames = async () => {
+    const { keys } = await this.request<{ keys: { id: string; name: string }[] }>('/v1/keys');
+    return new Map(keys.map(({ id, name }) => [`key:${id}`, name]));
+  };
+
+  /** NorthCX refuses an approval by the person who asked, and checks the version again before it goes live. */
+  decideRelease = async (id: string, decision: NorthCXReleaseDecision, note?: string) => {
+    await this.request(`/v1/release-requests/${encodeURIComponent(id)}/${decision}`, { note });
   };
 
   /** Goes back to a version that was live before, or without one to what was live before this one. */

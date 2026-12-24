@@ -1,4 +1,4 @@
-import type { NorthCXAction, NorthCXAgentSpec } from '@northcx/types';
+import type { NorthCXAction, NorthCXAgentSpec, NorthCXReleaseRequest } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -8,6 +8,7 @@ import {
   historyOf,
   isUnchanged,
   releaseChecks,
+  requestsOn,
   specOf,
   toggleAction,
 } from './agents';
@@ -146,4 +147,38 @@ it('leaves unanswered messages out of what was said', () => {
     { role: 'user', text: 'Hi' },
     { role: 'assistant', text: 'Hello' },
   ]);
+});
+
+describe('requests for a second person', () => {
+  const request = (over: Partial<NorthCXReleaseRequest>): NorthCXReleaseRequest => ({
+    agent: 'support',
+    createdAt: 1,
+    decisionNote: null,
+    environment: 'production',
+    id: 'r1',
+    mine: false,
+    requestedBy: null,
+    status: 'pending',
+    version: 2,
+    ...over,
+  });
+
+  it('shows what waits on this version only', () => {
+    const { refused, waiting } = requestsOn(
+      [request({ id: 'other', version: 3 }), request({ environment: 'staging' })],
+      2,
+    );
+    expect(waiting.map(({ id }) => id)).toEqual(['r1']);
+    expect(refused).toBeUndefined();
+  });
+
+  it('shows a refusal until someone asks again', () => {
+    const no = request({ decisionNote: 'Wrong greeting', id: 'old', status: 'rejected' });
+    expect(requestsOn([no], 2)).toEqual({ refused: no, waiting: [] });
+    expect(requestsOn([request({ id: 'new' }), no], 2).refused).toBeUndefined();
+  });
+
+  it('has nothing to show when nobody asked', () => {
+    expect(requestsOn([], 2)).toEqual({ refused: undefined, waiting: [] });
+  });
 });

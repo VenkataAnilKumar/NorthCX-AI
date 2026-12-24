@@ -10,12 +10,13 @@ import { Link } from 'react-router';
 import Loading from '@/components/Loading/BrandTextLoading';
 import { northcxService } from '@/services/northcx';
 
-import { useCan, useReleaseChecklist, useTests } from './data';
+import { useCan, useReleaseChecklist, useReleaseRequests, useTests } from './data';
 import { Fact, Facts } from './Facts';
 import { Heading, Hint } from './Form';
-import { releaseChecks } from './helpers/agents';
+import { releaseChecks, requestsOn } from './helpers/agents';
 import { agentName, formatTime } from './helpers/format';
 import LoadError from './LoadError';
+import { ReleaseRequest } from './ReleaseRequest';
 import { RunTests, Verdict } from './SimulationRuns';
 
 const styles = stylex.create({
@@ -137,14 +138,41 @@ export const ReleasePanel = memo<ReleasePanelProps>(({ id, onReleased, version }
   const canTest = useCan('simulations:run');
   const { data, error, mutate } = useReleaseChecklist(id, version.number);
   const { data: tests, mutate: refreshTests } = useTests();
+  const requests = useReleaseRequests(id);
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
-  if (!data) return <Loading debugId={'NorthCXReleaseChecklist'} />;
+  if (requests.error && !requests.data)
+    return <LoadError error={requests.error} onRetry={() => requests.mutate()} />;
+  if (!data || !requests.data) return <Loading debugId={'NorthCXReleaseChecklist'} />;
 
   const checks = releaseChecks(data);
   const failing = new Set(checks.filter(({ status }) => status === 'fail').map(({ key }) => key));
   const name = versionName(version.number);
 
-  const release = (environment: 'production' | 'staging') =>
+  const { refused, waiting } = requestsOn(requests.data.requests, version.number);
+  const waitsFor = (environment: string) =>
+    waiting.some((request) => request.environment === environment);
+  const needsSecond = (environment: string) => !!requests.data?.secondPerson.includes(environment);
+  const refresh = () => Promise.all([mutate(), requests.mutate(), onReleased()]);
+
+  const release = async (environment: 'production' | 'staging') => {
+    const { waiting: asked } = await northcxService.releaseAgent(id, version.number, environment);
+    await refresh();
+    return asked
+      ? 'Sent for approval.'
+      : `${name} is ${environment === 'staging' ? 'in staging' : 'live'}.`;
+  };
+
+  const ask = (environment: 'production' | 'staging') =>
+    confirmRelease(
+      environment === 'staging'
+        ? `Ask to put ${name.toLowerCase()} in staging?`
+        : `Ask to make ${name.toLowerCase()} live?`,
+      'Someone else who may make versions live has to approve it. Nothing changes before that.',
+      'Ask for approval',
+      () => release(environment),
+    );
+
+  const confirm = (environment: 'production' | 'staging') =>
     confirmRelease(
       environment === 'staging'
         ? `Put ${name.toLowerCase()} in staging?`
@@ -153,13 +181,11 @@ export const ReleasePanel = memo<ReleasePanelProps>(({ id, onReleased, version }
         ? 'Staging is for your own team to try. Customers do not get it.'
         : `Customers of the ${agentName(id)} get it right away. You can go back to what is live now.`,
       environment === 'staging' ? 'Put it in staging' : 'Make it live',
-      async () => {
-        const { message } = await northcxService.releaseAgent(id, version.number, environment);
-        await Promise.all([mutate(), onReleased()]);
-        // A server can insist that a second person agrees; NorthCX then says who has to do what.
-        return message ?? `${name} is ${environment === 'staging' ? 'in staging' : 'live'}.`;
-      },
+      () => release(environment),
     );
+
+  const start = (environment: 'production' | 'staging') =>
+    (needsSecond(environment) ? ask : confirm)(environment);
 
   const goBack = () =>
     confirmRelease(
@@ -176,11 +202,31 @@ export const ReleasePanel = memo<ReleasePanelProps>(({ id, onReleased, version }
   return (
     <Flexbox gap={20}>
       <Flexbox gap={8}>
-        <Verdict good={data.ready || undefined}>
-          {data.ready ? 'Ready to go live' : 'Not live yet'}
+        <Verdict good={(data.ready && !waitsFor('production')) || undefined}>
+          {waitsFor('production')
+            ? 'Waiting for approval'
+            : data.ready
+              ? 'Ready to go live'
+              : 'Not live yet'}
         </Verdict>
         <Hint>Customers do not get this version.</Hint>
+        {refused && (
+          <Hint>
+            {refused.status === 'failed'
+              ? 'It was approved, but could not be released'
+              : 'It was not approved'}
+            {refused.decisionNote ? `: ${refused.decisionNote}` : '.'}
+          </Hint>
+        )}
       </Flexbox>
+      {waiting.map((request) => (
+        <ReleaseRequest
+          key={request.id}
+          ready={request.environment === 'staging' ? !failing.has('scenarios') : data.ready}
+          request={request}
+          onDecided={refresh}
+        />
+      ))}
       <Flexbox gap={12}>
         <Heading>Before it can go live</Heading>
         <ul {...stylex.props(styles.checks)}>
@@ -217,14 +263,14 @@ export const ReleasePanel = memo<ReleasePanelProps>(({ id, onReleased, version }
       )}
       {runId && <Link to={`/simulations?show=runs&run=${runId}`}>See the test results</Link>}
       <Flexbox horizontal gap={8} wrap={'wrap'}>
-        {canRelease && (
-          <Button disabled={!data.ready} type={'primary'} onClick={() => release('production')}>
-            Make it live
+        {canRelease && !waitsFor('production') && (
+          <Button disabled={!data.ready} type={'primary'} onClick={() => start('production')}>
+            {needsSecond('production') ? 'Ask to make it live' : 'Make it live'}
           </Button>
         )}
-        {canChange && failing.has('staged') && (
-          <Button disabled={failing.has('scenarios')} onClick={() => release('staging')}>
-            Put it in staging
+        {canChange && failing.has('staged') && !waitsFor('staging') && (
+          <Button disabled={failing.has('scenarios')} onClick={() => start('staging')}>
+            {needsSecond('staging') ? 'Ask to put it in staging' : 'Put it in staging'}
           </Button>
         )}
         {canGoBack && version.everReleased && (

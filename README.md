@@ -54,6 +54,7 @@ It works on a computer and a phone, in light and dark. Colour shows who is actin
 
 - **Risky actions wait.** Nothing happens until a person decides, and an approved action runs once.
 - **Automations need a second person.** Whoever writes one cannot approve it, and an automation never writes to a customer.
+- **A release can need a second person.** Turn this on, and whoever asks to make an agent version live cannot approve it: see [the setup guide](./docs/setup.md#ask-a-second-person-before-a-release).
 - **Customer details stay hidden.** Showing a customer's reference needs a written reason.
 - **Everyone uses their own key.** The key's role decides what they can do, and decisions are recorded under their name. The key is stored encrypted and never sent back to the browser.
 

@@ -4,6 +4,7 @@ import type {
   NorthCXAutomationDefinition,
   NorthCXConversationFilter,
   NorthCXCustomerTarget,
+  NorthCXReleaseDecision,
   NorthCXReviewInput,
   NorthCXScorecardInput,
   NorthCXTestDefinition,
@@ -88,6 +89,9 @@ class NorthCXClientService {
     lambdaClient.northcx.agentVersion.query({ id, version });
   agentVersions = (id: string) => lambdaClient.northcx.agentVersions.query({ id });
   liveAgent = (id: string) => lambdaClient.northcx.liveAgent.query({ id });
+  decideRelease = (id: string, decision: NorthCXReleaseDecision, note?: string) =>
+    lambdaClient.northcx.decideRelease.mutate({ decision, id, note });
+  releaseRequests = (agent?: string) => lambdaClient.northcx.releaseRequests.query({ agent });
   releaseAgent = (id: string, version: number, environment: 'production' | 'staging') =>
     lambdaClient.northcx.releaseAgent.mutate({ environment, id, version });
   releaseChecklist = (id: string, version: number) =>

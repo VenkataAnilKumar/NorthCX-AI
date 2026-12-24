@@ -14,7 +14,7 @@ import { ActorTag, ActorTile } from './actor';
 import { AgentPage } from './AgentPage';
 import { AgentSetup } from './AgentSetup';
 import ConnectGate, { AccessButton } from './ConnectGate';
-import { useCan, useCustomerAgents, useOverview, useQueue } from './data';
+import { useCan, useCustomerAgents, useOverview, useQueue, useReleaseRequests } from './data';
 import { Figure, Figures } from './Figure';
 import { agentName, formatRate } from './helpers/format';
 import LoadError from './LoadError';
@@ -89,6 +89,7 @@ const AgentsView = memo(() => {
   const [params, setParams] = useSearchParams();
   const canChange = useCan('versions:create');
   const { data, error, mutate } = useCustomerAgents();
+  const requests = useReleaseRequests();
   const go = (next: Record<string, string>) => setParams(next, { replace: true });
   const id = params.get('id');
   const version = Number(params.get('version'));
@@ -123,6 +124,9 @@ const AgentsView = memo(() => {
             title={'No customer agents yet'}
           />
         )}
+        {requests.error && !requests.data && (
+          <LoadError error={requests.error} onRetry={() => requests.mutate()} />
+        )}
         {data.map((agent) => (
           <article key={agent.id} {...stylex.props(styles.agent)}>
             <Flexbox gap={20}>
@@ -136,6 +140,22 @@ const AgentsView = memo(() => {
                 </Flexbox>
                 <ActorTag actor={'agent'}>AI agent</ActorTag>
               </Flexbox>
+              {[
+                ...new Set(
+                  requests.data?.requests
+                    .filter(
+                      (request) => request.agent === agent.id && request.version !== agent.version,
+                    )
+                    .map((request) => request.version),
+                ),
+              ].map((number) => (
+                <Flexbox horizontal align={'center'} gap={12} key={number} wrap={'wrap'}>
+                  <ActorTag actor={'person'}>{`Version ${number} waits for approval`}</ActorTag>
+                  <Button size={'small'} onClick={() => go({ id: agent.id, version: `${number}` })}>
+                    Look at it
+                  </Button>
+                </Flexbox>
+              ))}
               <AgentSetup
                 instructions={agent.instructions}
                 tools={agent.tools}

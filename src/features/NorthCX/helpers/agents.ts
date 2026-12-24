@@ -2,6 +2,7 @@ import type {
   NorthCXAction,
   NorthCXAgentSpec,
   NorthCXChecklist,
+  NorthCXReleaseRequest,
   NorthCXTryAnswer,
   NorthCXTryTurn,
 } from '@northcx/types';
@@ -129,6 +130,17 @@ export const releaseChecks = ({ checks }: NorthCXChecklist) =>
             : check.detail,
       title: CHECKS[check.key] ?? check.title,
     }));
+
+/** What waits for a second person on one version, and why the last request came to nothing, if it did. */
+export const requestsOn = (requests: NorthCXReleaseRequest[], version: number) => {
+  const [latest, ...older] = requests.filter(
+    (request) => request.version === version && request.environment !== 'dev',
+  );
+  return {
+    refused: latest?.status === 'rejected' || latest?.status === 'failed' ? latest : undefined,
+    waiting: [latest, ...older].filter((request) => request?.status === 'pending'),
+  };
+};
 
 export interface Exchange {
   answer: NorthCXTryAnswer;

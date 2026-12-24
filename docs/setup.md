@@ -72,6 +72,12 @@ The fourth line prints your access key once. Keep it for the next step.
 2. Open **Inbox** and paste your access key. Make one for each person with `pnpm agents keys create`, because the audit log records the key's name.
 3. The key's role decides what each person can do: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. With a viewer key you can look but not decide.
 
+### Ask a second person before a release
+
+Set `NORTHCX_RELEASE_APPROVALS=production` in `.env` and restart. From then on, making an agent version live only asks for approval. Someone else with an `admin` or `release_manager` key approves it on that version's page, under **Agents**. Nobody can approve their own request. Going back to an earlier version never waits.
+
+It is off until you set it, because someone working alone could not release anything. Use `production,staging` to cover staging too.
+
 ## 4. Choose an AI model
 
 Open **Settings → AI models** and add a key for one provider. OpenAI is the default, so its key covers the main features. This is for your team's assistants. Customer agents use the model set in `.env`.

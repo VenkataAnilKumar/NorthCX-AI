@@ -10,6 +10,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Conversations:** every conversation with its transcript, outcome and tags, and a search of what was said.
 - **Customers:** one customer's record, found by their reference or an order number. Their own identifiers stay hidden, and showing one needs a written reason.
 - **Agents:** change an agent's instructions and actions, try it, and make a version live.
+- **A second person for releases:** when `NORTHCX_RELEASE_APPROVALS` is set, one person asks to make an agent version live and another has to approve it.
 - **Knowledge:** the documents customer agents answer from: written, uploaded or read from a website.
 - **Simulations:** test conversations, runs, and the check before a release.
 - **Automations:** write, approve, run and stop scheduled jobs.
