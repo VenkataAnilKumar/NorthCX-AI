@@ -10,7 +10,7 @@ turns:
   - decide: approve
     by: rae
     note: verified
-    expect: {approval_state: executed, status: completed, reply_includes: [approved]}
+    expect: {approval_state: executed, status: completed, reply_matches: approved|processed|refunded}
 expect:
   approvals: [{tool: issue_refund, state: executed}]
   outbox_kinds: [approval_result]

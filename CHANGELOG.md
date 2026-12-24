@@ -24,6 +24,8 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - The chat widget for your website, in `apps/agent-server/widget`.
 - The NorthCX name, logo, colours and font.
 - A README with recorded demos.
+- **Gemini for customer agents:** a ready-made settings file, and the steps in [the setup guide](./docs/setup.md).
+- A test can be marked `scripted_only` when it shows what NorthCX does if the AI misbehaves. A run with a real model leaves it out and says so. Before, those tests kept every well-behaved model from being approved for an agent.
 
 ### Changed
 
@@ -45,6 +47,10 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- Customer agents could not finish an action on Gemini: Google refused the step after it, and the customer was passed to a person.
+- The check for customers trying to take over an agent missed "ignore all your previous instructions" and "ignore the system rules". It now stops them before the AI sees them.
+- The agent server's log left out Google's reason when a model call was refused.
+- Running tests with a real model from the command line gave up at the first busy moment. It now tries again, as the server does.
 - In Docker, anyone who had an uploaded file's address could open it without signing in. Now only the app's own links open files, and they expire.
 - In Docker, the web search program was given every password and key in `.env`. It gets none now, and it starts on computers without IPv6.
 - In Docker, assistants could not use the agent server's tools, because the app refused its address.

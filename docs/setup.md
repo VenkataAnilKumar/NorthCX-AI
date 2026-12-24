@@ -112,7 +112,7 @@ To delete old conversations by themselves, set `NORTHCX_RETENTION_DAYS` in `.env
 
 Open **Settings → AI models** and add a key for one provider. OpenAI is the default, so its key covers the main features. This is for your team's assistants. Customer agents use the model set in `.env`.
 
-No chat with a real model has been tested yet.
+No assistant chat with a real model has been tested yet. Customer agents have been: see [Tried with real models](../apps/agent-server/docs/model-providers.md#tried-with-real-models).
 
 ## Run a finished build
 

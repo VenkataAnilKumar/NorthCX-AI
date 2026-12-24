@@ -95,12 +95,12 @@ The [setup guide](./docs/setup.md) explains each setting, the access keys and ch
 
 Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is in it.
 
-| Checked in the finished app                                    | Not tried yet                                                           |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Every page opens, and the nine tabs above were clicked through | A chat with a real AI model                                             |
-| The main pages in dark mode and at phone size                  | A real phone                                                            |
-| The refund, hand-off and release shown in the demos            | File uploads to real storage                                            |
-| Moving saved test data to the new names                        | Daily use by a real service team, or a security test by an outside firm |
+| Checked in the finished app                                                              | Not tried yet                                                              |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Every page opens, and the nine tabs above were clicked through                           | An assistant chat with a real AI model, and customer agents on a paid plan |
+| The main pages in dark mode and at phone size                                            | A real phone                                                               |
+| The refund, hand-off and release shown in the demos, and a refund on a real Gemini model | File uploads to real storage                                               |
+| Moving saved test data to the new names                                                  | Daily use by a real service team, or a security test by an outside firm    |
 
 ## Change it
 

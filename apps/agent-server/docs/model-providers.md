@@ -1,6 +1,6 @@
 # Model providers
 
-How the agent server calls AI models, and the files that choose them. No real model has been tried yet; the tests use stand-ins.
+How the agent server calls AI models, and the files that choose them. The automated tests use stand-ins; [Tried with real models](#tried-with-real-models) lists what was run for real.
 
 ## How models are called today
 
@@ -26,6 +26,33 @@ The SDK is **isolated behind one interface**. The runtime, supervisors, simulati
 - **Eligible set:** the models named by a rule, the request or the fallbacks come first, then each provider's own default as a last resort, all inside the allowed tiers.
 
 Without the routing file nothing changes.
+
+- **Gemini:** `examples/config/gemini.yaml` is ready to use with `GEMINI_API_KEY`. Gemini signs each action it chooses and refuses the next step unless the signature comes back, so the adapter keeps it with the action (`attached`) and returns it to Google only.
+
+## Testing an agent with a real model
+
+`python -m northcx.simulation SCENARIOS --specs DIR --registry MODULE:FUNCTION --model live` runs the test conversations on the default model. Some tests show what NorthCX does when a model misbehaves, such as leaking a card number twice. A model that behaves cannot pass those, so they are marked `scripted_only: true`: a run with a real model leaves them out and names them, and a release still needs their scripted run.
+
+Write what must be true, not the script's exact words. "Processed" and "approved" can both be right.
+
+## Tried with real models
+
+On 24 December 2026 the example support agent ran its test conversations on Google's Gemini, on Google's free plan. Customers were invented, some of them played by Gemini 3.5 Flash-Lite. Write actions were simulated, as in every test.
+
+| Model                 | Test conversations                   | Result                                                                                                         |
+| --------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Gemini 3.5 Flash-Lite | All 16 for a real model, three times | 46 of 48 passed. Half the answers came within 0.7 seconds, nine in ten within 3.4 seconds                      |
+| Gemini 4 Hydrogen     | 8, then the daily limit              | 6 passed. In the other 2 the agent was right and the test wanted other words; those tests were corrected       |
+| Gemini 4 Helium       | 5, then the daily limit              | 2 passed. In the other 3 the agent was right and the test was corrected. Half the answers took over 23 seconds |
+| Gemini 3.8 Flash      | 2, then the model kept timing out    | 2 passed. Every answer took 14 seconds or more                                                                 |
+
+- **Approvals:** in 162 recorded conversations, these runs and earlier ones, the models asked for 34 refunds over the limit. All 34 waited for a person.
+- **The two misses:** the agent once passed a customer to a person where it could have asked a question first, and once showed a customer the shop's code `in_transit` instead of plain words.
+- **Use:** the 48 conversations took 89 answers, 33,929 tokens in and 2,892 out. The cost on a paid plan was not worked out.
+- **Found and fixed:** Gemini refused every step after an action; two ways of saying "ignore your instructions" got past the input check, though the model refused them; and two tests that no well-behaved model could pass.
+- **In the app:** one conversation on Gemini 3.5 Flash-Lite, from the customer's question to a refund approved in the Inbox and the reply to the customer.
+- **Free plan limits seen:** 20 requests a day and 5 a minute for Gemini 4 Hydrogen, 15 a minute for Gemini 3.5 Flash-Lite, and none at all for Gemini 4 Carbon and Neon.
+- **Not tried:** a complete run on a Gemini 4 model, any model from another company, other languages, long conversations, and many customers at once.
 
 ## Rules for adapters
 

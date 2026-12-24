@@ -7,7 +7,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done        |
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done        |
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done        |
-| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
+| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | 4.1 done    |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
 | 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started |
 | 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started |
@@ -127,7 +127,7 @@ Tried: with one field per tab renamed on the server, the type check failed in th
 
 ## Phase 4. A real AI model, then the missing features
 
-**4.1 Test with a real model.** Every reply so far came from keyword rules. Run the example agent's test conversations with a real model and record how often it answers correctly, uses the right action, and stops for approval when it must. Any action that runs without the approval it needs stops the plan until it is fixed. If there is no key yet, 4.2 goes ahead and this step stays open.
+**4.1 Test with a real model (done).** The example agent's test conversations ran on Google's Gemini. No action ran without the approval it needed. The results, the faults found and what is still open are in [Tried with real models](../apps/agent-server/docs/model-providers.md#tried-with-real-models). Still to do once there is a paid Google project: a complete run on a Gemini 4 model, because the free plan allows 20 requests a day.
 
 Each feature below gets a short plan of its own first: who it is for, what each screen does, and what cannot be tested without a real account.
 
@@ -206,7 +206,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | What                                              | Needed for                                                                          |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | GitHub billing fixed                              | Automatic checks on every change. Until then they are run by hand before each merge |
-| An AI provider and key                            | Testing agents with a real model, which has not been done. Step 4.1                 |
+| A paid Google project for the Gemini key          | A complete run on a Gemini 4 model, and any real customer                           |
 | Test accounts for a shop, email, WhatsApp and SMS | Proving 4.2 works outside a test                                                    |
 | A yes to deleting tables, and a decision on 6.8   | Finishing phase 6                                                                   |
 
@@ -214,4 +214,4 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 
 - **LobeHub's fixes.** The more is removed, the more of their later fixes, including security fixes, have to be copied by hand.
 - **The licence does not change.** The app is still built on LobeHub's code, so the repository stays private and the copyright notices stay.
-- **Not tested yet:** a real AI model, real shop and messaging accounts, and the Docker setup on another computer.
+- **Not tested yet:** a real AI model under load or on a paid plan, real shop and messaging accounts, and the Docker setup on another computer.
