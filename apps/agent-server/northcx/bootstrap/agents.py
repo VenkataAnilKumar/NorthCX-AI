@@ -20,11 +20,12 @@ def build_agents(c: SimpleNamespace) -> None:
     demo = c.demo
     examples_dir = c.examples_dir
     knowledge_repo = c.knowledge_repo
-    llm = c.llm
     registry = c.registry
     releases_repo = c.releases_repo
     rollout_repo = c.rollout_repo
     runtime = c.runtime
+    checks = runtime.counted("safety checks", by_agent=True, stops=False)      # the model behind an agent's safety checks
+    llm = runtime.counted("simulations")
     scenario_repo = c.scenario_repo
     secrets = c.secrets
     sim_runs = c.sim_runs
@@ -59,7 +60,7 @@ def build_agents(c: SimpleNamespace) -> None:
         specs = {s.id: reg.pin_skills(s, overwrite=True) for s in load_specs(specs_dir)}  # spec files follow the skill files; the digest includes them
         baseline = {}
         for i, s in specs.items():  # agents defined by spec files; they serve until a version is released
-            baseline[i] = reg.build(s, BuildContext(llm=llm))
+            baseline[i] = reg.build(s, BuildContext(llm=checks))
             baseline[i].digest = s.digest()
         scenarios = load_scenarios(scenarios_dir) if Path(scenarios_dir).exists() else []
     except (SpecError, ScenarioError, SkillError, ConnectorError, TemplateError) as e:
@@ -83,7 +84,7 @@ def build_agents(c: SimpleNamespace) -> None:
         print(f"Releases to {', '.join(sorted(held))} need a second person's approval.")
 
     def build_live(spec):
-        agent = reg.build_live(spec, BuildContext(llm=llm))
+        agent = reg.build_live(spec, BuildContext(llm=checks))
         agent.digest = spec.digest()
         return agent
 

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatAgo, formatRate, formatValue, humanize, idFrom, seconds } from './format';
+import {
+  amountOf,
+  formatAgo,
+  formatMoney,
+  formatRate,
+  formatValue,
+  humanize,
+  idFrom,
+  seconds,
+} from './format';
 
 describe('NorthCX formatting', () => {
   it('turns tool and field names into words', () => {
@@ -43,4 +52,13 @@ describe('idFrom', () => {
 
 it('writes times briefly', () => {
   expect([0, 0.04, 1.26, 12.6].map(seconds)).toEqual(['0.0 s', 'under 0.1 s', '1.3 s', '13 s']);
+});
+
+it('reads an amount as people type it', () => {
+  expect(amountOf(' ')).toBeNull();
+  expect(amountOf('20')).toBe(20);
+  expect(amountOf('19,90')).toBe(19.9);
+  for (const wrong of ['0', '-5', '1.005', '1,000.00', 'ten', '1e3'])
+    expect(amountOf(wrong)).toBeUndefined();
+  expect(formatMoney('25.00', 'EUR')).toBe('€25.00');
 });

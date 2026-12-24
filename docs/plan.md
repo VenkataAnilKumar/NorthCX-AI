@@ -52,7 +52,7 @@ northcx-ai/
     web/                 the app people open (moved from src/ in phase 7)
       src/northcx/
         inbox/ conversations/ customers/ agents/ knowledge/ simulations/
-        automations/ quality/ analytics/ people/ audit/ connections/
+        automations/ quality/ analytics/ costs/ people/ connections/ audit-log/
         shared/          the only door to the rest of the app
     server/              the app's server
       src/northcx/       the same folder names
@@ -133,7 +133,18 @@ Each feature below gets a short plan of its own first: who it is for, what each 
 
 **4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file. Its six steps are in [their own plan](./plan-connections.md). Steps 1 to 5 are done: the **Connections** page with encrypted passwords, email, a WooCommerce shop, other systems that have an MCP address, and SMS and WhatsApp. The last two have been tested only with stand-ins.
 
-**4.3 Alerts, AI costs and spending limits.**
+**4.3 Alerts, AI costs and spending limits.** Two parts, each merged on its own.
+
+_Part 1, AI costs and limits (done)._ For whoever pays the AI provider. **AI costs** shows what was spent today and in a period, by day, agent, model and other use. An admin enters what each model costs and sets a daily limit in money or tokens. When a limit is reached, new messages go to a person. Four faults were in the way:
+
+- Only the agents' own answers were counted, not safety checks, summaries, suggested replies, drafting or simulations.
+- The day's count was kept in memory, so a restart gave the whole limit back.
+- Prices could only be written in a settings file.
+- With a master key set, which **Connections** needs, the server believed it had no AI provider and refused every spending limit.
+
+Not tried: a day's cost next to a real provider's bill.
+
+_Part 2, alerts._ For whoever looks after the agents. A page shows what needs attention now and what did lately, such as many failed answers or a limit that is nearly used. An admin changes when each alert is sent and who gets it by email. Done when an alert is raised by real figures in a test copy, arrives in a real mailbox once, and says when it is over.
 
 **4.4 Automations started by another system.** Today the editor says these can only be changed on the agent server.
 

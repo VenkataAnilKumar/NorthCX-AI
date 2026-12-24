@@ -45,6 +45,7 @@ NorthCX-AI is the app where your team works alongside customer-service agents. T
 - **Analytics:** compare figures with the period before.
 - **People and keys:** give each person an access key with a role, and remove it when they leave.
 - **Connections:** connect the mailbox customers write to, a phone number for texts or WhatsApp, a WooCommerce shop and other systems that have an MCP address, choose the agent that answers, and switch each of them off. SMS and WhatsApp have not been tried with a real account.
+- **AI costs:** see what the AI models used and cost, enter their prices, and set a daily limit. When it is reached, new messages go to a person.
 - **Audit log:** see who did what, and check that nobody has changed the log.
 
 Your team also gets its own AI assistants, tasks and files.

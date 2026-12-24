@@ -1,9 +1,5 @@
-import type { NorthCXDay } from '@northcx/types';
-
 import type { Change } from '@/northcx/shared/Figure';
 import { humanize } from '@/northcx/shared/format';
-
-export const PERIODS = [7, 30, 90];
 
 /** Why conversations reached a person, by NorthCX's own names. */
 const REASONS: Record<string, string> = {
@@ -53,25 +49,6 @@ export const points = (size: number) => {
   const rounded = Math.round(size * 100);
   return `${rounded} ${rounded === 1 ? 'point' : 'points'}`;
 };
-
-/** The top of an axis: the next round number that splits into even halves. */
-export const axisTop = (largest: number) => {
-  if (largest <= 2) return 2;
-  const power = 10 ** Math.floor(Math.log10(largest));
-  const top = [1, 1.2, 1.6, 2, 4, 6, 8, 10]
-    .map((step) => Math.round(step * power))
-    .find((value) => value >= largest)!;
-  return top % 2 === 0 ? top : top * 2;
-};
-
-/** NorthCX counts days in UTC. */
-export const dayName = ({ start }: Pick<NorthCXDay, 'start'>, style: 'long' | 'short' = 'short') =>
-  new Date(start * 1000).toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    timeZone: 'UTC',
-    ...(style === 'long' && { weekday: 'long' }),
-  });
 
 /** The largest first, as rows. */
 export const ranked = (counts: Record<string, number>) =>

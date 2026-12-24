@@ -6,6 +6,7 @@ import { auditLogRoutes } from './audit-log/routes';
 import { automationsRoutes } from './automations/routes';
 import { channelRoutes, shopRoutes, systemRoutes } from './connections/routes';
 import { conversationsRoutes } from './conversations/routes';
+import { costsRoutes } from './costs/routes';
 import { customersRoutes } from './customers/routes';
 import { inboxRoutes } from './inbox/routes';
 import { knowledgeRoutes } from './knowledge/routes';
@@ -26,6 +27,7 @@ export const northcxRouter = router({
   ...shopRoutes,
   ...systemRoutes,
   ...analyticsRoutes,
+  ...costsRoutes,
   ...auditLogRoutes,
   ...qualityRoutes,
   ...simulationsRoutes,

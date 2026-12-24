@@ -7,6 +7,7 @@ from typing import Any
 from fastapi import FastAPI
 
 from northcx.api.deps import AppDeps
+from northcx.providers.registry import registry_of
 
 log = logging.getLogger("northcx.system")
 OK, FAILING, NOT_SET_UP = "ok", "failing", "not_set_up"
@@ -46,7 +47,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         return check("Database schema", FAILING, f"At revision {have}; this version expects {want}.", "Restart the server so the migrations run, or restore a backup made by this version.")
 
     def providers() -> dict[str, str]:
-        registry = getattr(runtime.llm, "inner", None)
+        registry = registry_of(runtime.llm)
         names = list(getattr(registry, "names", []) or [])
         if not names:
             return check("Models", NOT_SET_UP, "No model providers are set up (the offline demo model is in use, or none).", "Set ANTHROPIC_API_KEY or a providers file (NORTHCX_PROVIDERS_FILE); see the local models guide.")

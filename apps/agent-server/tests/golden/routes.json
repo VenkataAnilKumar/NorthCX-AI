@@ -14,6 +14,7 @@
   "DELETE /v1/knowledge/sources/x/documents/a/b": "/v1/knowledge/sources/{source_id}/documents/{external_id:path} -> kb_delete_document",
   "DELETE /v1/memories": "/v1/memories -> memories_forget_all",
   "DELETE /v1/memories/x": "/v1/memories/{memory_id} -> memories_forget",
+  "DELETE /v1/models/prices": "/v1/models/prices -> remove_model_price",
   "DELETE /v1/privacy/customers/a/b": "/v1/privacy/customers/{customer_id:path} -> privacy_erase_customer",
   "DELETE /v1/privacy/sessions/a/b": "/v1/privacy/sessions/{session_id:path} -> privacy_erase_session",
   "DELETE /v1/quality/coaching/x": "/v1/quality/coaching/{note_id} -> delete_coaching",
@@ -100,6 +101,7 @@
   "GET /v1/me": "/v1/me -> me",
   "GET /v1/memories": "/v1/memories -> memories_list",
   "GET /v1/models/overview": "/v1/models/overview -> models_overview",
+  "GET /v1/models/prices": "/v1/models/prices -> model_prices",
   "GET /v1/monitor/findings": "/v1/monitor/findings -> monitor_findings",
   "GET /v1/monitor/summary": "/v1/monitor/summary -> monitor_summary",
   "GET /v1/org-policies": "/v1/org-policies -> list_policies",
@@ -301,6 +303,7 @@
   "PUT /v1/groups/x": "/v1/groups/{group_id} -> update_group",
   "PUT /v1/knowledge/sources/x": "/v1/knowledge/sources/{source_id} -> kb_update_source",
   "PUT /v1/knowledge/sources/x/documents/a/b": "/v1/knowledge/sources/{source_id}/documents/{external_id:path} -> kb_put_document",
+  "PUT /v1/models/prices": "/v1/models/prices -> set_model_price",
   "PUT /v1/org-policies/x": "/v1/org-policies/{policy_id} -> edit_policy",
   "PUT /v1/org-templates/x": "/v1/org-templates/{template_id} -> revise",
   "PUT /v1/quality/rubric": "/v1/quality/rubric -> put_rubric",
@@ -386,6 +389,11 @@
    "DELETE",
    "/v1/memories/{memory_id}",
    "memories_forget"
+  ],
+  [
+   "DELETE",
+   "/v1/models/prices",
+   "remove_model_price"
   ],
   [
    "DELETE",
@@ -816,6 +824,11 @@
    "GET",
    "/v1/models/overview",
    "models_overview"
+  ],
+  [
+   "GET",
+   "/v1/models/prices",
+   "model_prices"
   ],
   [
    "GET",
@@ -1821,6 +1834,11 @@
    "PUT",
    "/v1/knowledge/sources/{source_id}/documents/{external_id:path}",
    "kb_put_document"
+  ],
+  [
+   "PUT",
+   "/v1/models/prices",
+   "set_model_price"
   ],
   [
    "PUT",

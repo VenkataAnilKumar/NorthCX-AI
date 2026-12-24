@@ -144,5 +144,7 @@ class OpenAICompatibleLLM:
                            **({ATTACHED: {"host": self._host, "content": call["extra_content"]}} if call.get("extra_content") else {})})
         stop = "tool_use" if any(b["type"] == "tool_use" for b in blocks) else _FINISH.get(choice.get("finish_reason") or "stop", "end_turn")
         u = data.get("usage") or {}
-        usage = {"input_tokens": int(u.get("prompt_tokens") or 0), "output_tokens": int(u.get("completion_tokens") or 0)} if u else {}
+        read, written = int(u.get("prompt_tokens") or 0), int(u.get("completion_tokens") or 0)
+        written = max(written, int(u.get("total_tokens") or 0) - read)      # some services count a model's thinking in the total only, and charge for it
+        usage = {"input_tokens": read, "output_tokens": written} if u else {}
         return LLMResponse(content=blocks, stop_reason=stop, usage=usage, model=data.get("model") or model)

@@ -2,6 +2,7 @@ import {
   BookOpenIcon,
   ChartColumnIcon,
   ClipboardCheckIcon,
+  CoinsIcon,
   ContactIcon,
   FlaskConicalIcon,
   HeadsetIcon,
@@ -133,6 +134,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'connections',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/costs'), 'NorthCX > AI costs'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: CoinsIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.costs',
+      }),
+    },
+    path: 'costs',
   },
   {
     element: dynamicElement(() => import('@/routes/(main)/audit-log'), 'NorthCX > Audit log'),

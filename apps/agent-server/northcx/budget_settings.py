@@ -11,7 +11,6 @@ from typing import Any, Protocol
 
 from .tenancy import current_tenant
 
-KEY = "budget"
 CACHE_SECONDS = 5.0
 
 
@@ -57,7 +56,10 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-class BudgetSettings:
+class TenantSetting:
+    """One named setting of the current tenant, read at most every few seconds."""
+    KEY = ""
+
     def __init__(self, repo: SettingsRepo | None = None):
         self.repo = repo or InMemorySettings()
         self._cache: dict[str, tuple[float, dict[str, Any] | None]] = {}
@@ -68,22 +70,29 @@ class BudgetSettings:
         if hit and time.monotonic() - hit[0] < CACHE_SECONDS:
             return hit[1]
         try:
-            value = await self.repo.get(KEY)
-        except Exception:  # noqa: BLE001 - the environment defaults still apply if the setting cannot be read
+            value = await self.repo.get(self.KEY)
+        except Exception:  # noqa: BLE001 - the last known value, or the environment's defaults, still apply if the setting cannot be read
             return hit[1] if hit else None
         self._cache[tenant] = (time.monotonic(), value)
         return value
 
-    async def put(self, data: dict[str, Any], by: str) -> dict[str, Any]:
-        clean = validate(data)
-        await self.repo.put(KEY, clean, by)
+    async def write(self, data: dict[str, Any], by: str) -> None:
+        await self.repo.put(self.KEY, data, by)
         self._cache.pop(current_tenant(), None)
-        return clean
 
     async def clear(self) -> bool:
-        gone = await self.repo.delete(KEY)
+        gone = await self.repo.delete(self.KEY)
         self._cache.pop(current_tenant(), None)
         return gone
+
+
+class BudgetSettings(TenantSetting):
+    KEY = "budget"
+
+    async def put(self, data: dict[str, Any], by: str) -> dict[str, Any]:
+        clean = validate(data)
+        await self.write(clean, by)
+        return clean
 
     async def effective(self, default_tokens: int | None, default_money: float | None, default_currency: str) -> tuple[int | None, float | None, str]:
         """(token limit, money limit, currency) for this tenant: its own settings where set, else the environment's."""

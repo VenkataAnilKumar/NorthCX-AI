@@ -40,7 +40,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return _err(400, "bad_request", " ".join(preview["problems"][:5]))
         spec = AgentSpec.model_validate(body.spec)
         try:
-            agent = svc.registry.build(spec, BuildContext(llm=runtime.llm))
+            agent = svc.registry.build(spec, BuildContext(llm=runtime.counted("safety checks", by_agent=True, stops=False)))
         except SpecError as e:
             return _err(400, "bad_request", str(e))
         if agent.audience == "staff":

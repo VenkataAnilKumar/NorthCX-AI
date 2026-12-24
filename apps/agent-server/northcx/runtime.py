@@ -29,6 +29,7 @@ from .language import choose as choose_language, conversation_language, instruct
 from .trace_export import ExportService
 from .routing import DEFAULT_ROUTER, Route, Router
 from .memory import MemoryService, render_block
+from .model_prices import ModelPrices
 from .privacy import InMemoryPrivacy
 from .reliability import UsageLedger
 from .guardrails import GuardrailContext, InputResult
@@ -39,6 +40,7 @@ from .store import MemoryStore
 from .trace import Trace, TraceRepo
 from .safety.pii import PIIDetection
 from .safety.tool_output import ToolOutputInjection
+from .spending import SPENDER, CountedLLM, charge
 from .types import LLM, MODEL_CONTEXT, LLMRequest, Message, text_of
 
 HANDOFF = "handoff_to_human"
@@ -107,7 +109,9 @@ class Runtime:
         self.org_templates: Any = None  # northcx.org_templates.OrgTemplateService: this organization's own Hub entries
         self.mcp: Any = None  # northcx.mcp_connections.McpConnections: the operator's connections to MCP servers
         self.org_policies: Any = None  # northcx.org_policies.OrgPolicyService: locked organization policies applied to every customer agent
-        self.pricing: Any = None  # (provider, model) -> Price | None; with a money budget every answer is costed from the operator's prices
+        self.pricing: Any = None  # (provider, model) -> Price | None: the prices in the operator's providers file
+        self.budget_settings: Any = None  # northcx.budget_settings.BudgetSettings: limits an admin sets in the app; None where they cannot be changed
+        self.model_prices = ModelPrices()  # prices an admin enters in the app; they win over the file
         self.shared_limiter: Any = None  # set when limits are shared between server processes
         self.compactor = compactor
         self.context = context
@@ -128,14 +132,23 @@ class Runtime:
         if agent.audience == "staff" and actor is None:
             raise ValueError("a staff agent works for a signed-in person: pass the actor")
         token = MODEL_CONTEXT.set(None)  # the turn sets what the model chooser may know; it never outlives the turn
+        team = None
+        if actor is not None:  # staff usage is counted by team (the first of the person's groups, alphabetically, so it is counted once)
+            team = sorted(actor.groups)[0] if getattr(actor, "groups", ()) else "(no team)"
+        spender = SPENDER.set((agent.id, team))
         try:
-            return await self._run(agent, session_id, message, customer_id, trusted, progress, channel, environment, attachments, actor)
+            return await self._run(agent, session_id, message, customer_id, trusted, progress, channel, environment, attachments, actor, team)
         finally:
+            SPENDER.reset(spender)
             MODEL_CONTEXT.reset(token)
+
+    def counted(self, use: str, by_agent: bool = False, stops: bool = True) -> CountedLLM:
+        """The model for a call that is not an agent's own answer, counted and limited like every other (spending.py)."""
+        return CountedLLM(self, use, by_agent, stops)
 
     async def _run(self, agent: Agent, session_id: str, message: str, customer_id: str | None = None,
                    trusted: bool = False, progress: Callable[[dict[str, Any]], Any] | None = None,
-                  channel: str | None = None, environment: str = "production", attachments: list[Any] | None = None, actor: Any = None) -> RunResult:
+                  channel: str | None = None, environment: str = "production", attachments: list[Any] | None = None, actor: Any = None, team: str | None = None) -> RunResult:
         """`trusted=True` is for messages the platform itself writes (for example an approval outcome); they skip
         the customer input checks and are traced as `system` events."""
         trace = Trace(agent.id, session_id, agent_version=agent.version, environment=environment)
@@ -316,7 +329,7 @@ class Runtime:
         done_writes: dict[str, Any] = {}
         for step in range(agent.max_steps):
             if await self.ledger.over_budget():
-                tok_limit, money, cur = await self.ledger.limits() if hasattr(self.ledger, "limits") else (self.ledger.daily_limit, getattr(self.ledger, "money_limit", None), self.ledger.currency)
+                tok_limit, money, cur = await self.ledger.limits()
                 trace.add("budget", scope="daily", used=await self.ledger.spent(), limit=tok_limit,
                           **({"money_used": await self.ledger.money_spent(), "money_limit": money, "currency": cur} if money is not None else {}))
                 return await finish(FALLBACK, "escalated", "budget_exceeded", "The daily model budget is used up")
@@ -332,28 +345,12 @@ class Runtime:
                 if rewrite_from >= 0:
                     del messages[rewrite_from:]
                 return await finish(FALLBACK, "escalated", "model_error", "The model call failed")
-            tokens = sum(int(v) for v in res.usage.values()) if res.usage else 0
-            used += tokens
-            cost, unpriced = 0.0, False
-            if self.pricing is not None and res.usage:
-                _, money_limit, cur = await self.ledger.limits() if hasattr(self.ledger, "limits") else (None, getattr(self.ledger, "money_limit", None), self.ledger.currency)
-                price = self.pricing(res.provider, res.model)
-                if price is not None and price.currency == cur:
-                    cost = price.cost(int(res.usage.get("input_tokens", 0)), int(res.usage.get("output_tokens", 0)))
-                elif money_limit is not None:
-                    unpriced = True  # a spending limit is in force and this answer has no price in its currency: counted as zero, and said so in the trace
-            team = None
-            if actor is not None:  # staff usage is counted by team (the first of the person's groups, alphabetically, so it is counted once)
-                team = sorted(actor.groups)[0] if getattr(actor, "groups", ()) else "(no team)"
-            model_name = (f"{res.provider}:{res.model}" if res.provider and res.model else res.model) or None
-            try:
-                await self.ledger.charge(agent.id, tokens, cost, model=model_name, team=team)
-            except TypeError:  # a ledger written before usage was counted by model and team
-                await self.ledger.charge(agent.id, tokens, cost)
+            spent = await charge(self, res, agent.id, team)
+            used += spent.tokens
             if res.decision is not None:
                 trace.add("model_choice", step=step, **res.decision)
             trace.add("llm", step=step, stop_reason=res.stop_reason,
-                      **({"tokens": tokens} if tokens else {}), **({"cost": round(cost, 6), "currency": cur if self.pricing is not None and res.usage else self.ledger.currency} if cost else {}), **({"unpriced": True} if unpriced else {}), **({"model": res.model} if res.model else {}),
+                      **({"tokens": spent.tokens} if spent.tokens else {}), **({"cost": round(spent.cost, 6), "currency": spent.currency} if spent.cost else {}), **({"unpriced": True} if spent.unpriced else {}), **({"model": res.model} if res.model else {}),
                       **({"fallback": True} if res.fallback else {}))
             messages.append({"role": "assistant", "content": res.content})
             uses = [b for b in res.content if b.get("type") == "tool_use"]
@@ -470,6 +467,7 @@ class Runtime:
                 transfers += 1
                 source = agent.id
                 agent = target
+                SPENDER.set((agent.id, team))
                 trace.agent_id = target.id
                 await self.routes.set(session_id, target.id)
                 system = (agent.instructions + style_block + language_block + facts_block + memory_block + handover_note(source, why)

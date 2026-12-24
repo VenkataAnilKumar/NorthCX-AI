@@ -34,6 +34,7 @@ class LLMResponse:
     model: str | None = None  # the model that actually answered
     fallback: bool = False  # answered by a fallback model
     provider: str | None = None  # which provider answered, when several are configured
+    asked: str | None = None  # the model that provider was asked for; `model` can be a longer name for the same one
     decision: dict[str, Any] | None = None  # why this model was chosen (rule, tier, models skipped), when a selector is in use
 
 

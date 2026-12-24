@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { axisTop, changeOf, points, ranked, reasonLabel } from './utils';
+import { changeOf, points, ranked, reasonLabel } from './utils';
 
 describe('changeOf', () => {
   it('says how far a figure moved, and whether that is good', () => {
@@ -28,21 +28,6 @@ describe('changeOf', () => {
     expect(changeOf(0.8, null, { days: 7 })).toBeUndefined();
     expect(changeOf(null, 0.8, { days: 7 })).toBeUndefined();
   });
-});
-
-it.each([
-  [0, 2],
-  [2, 2],
-  [3, 4],
-  [5, 6],
-  [9, 10],
-  [11, 12],
-  [130, 160],
-  [45, 60],
-  [100, 100],
-  [950, 1000],
-])('ends an axis for %i at %i', (largest, top) => {
-  expect(axisTop(largest)).toBe(top);
 });
 
 it('puts the largest count first', () => {

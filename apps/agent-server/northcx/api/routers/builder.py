@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 import yaml
 
 from northcx.access import Identity
-from northcx.api.common import _err
+from northcx.api.common import _err, model_failed
 from northcx.api.deps import AppDeps
 from northcx.api.models import BuilderBody, ImproveBody, JourneyDraftBody, JourneyScenariosBody, RefineBody, ScenarioDraftBody
 from northcx.api.responses import AgentImprovement, JourneyDraft, JourneyScenarios
@@ -47,12 +47,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         if not (await access.limiter.hit(f"builder:{who.key_id or 'open'}", 5))[0]:
             return too_many(60, "agent drafts")
         try:
-            out = await draft_agent(runtime.llm, svc.registry, body.agent_id, body.goal, [s.model_dump() for s in body.sources])
+            out = await draft_agent(runtime.counted("drafting"), svc.registry, body.agent_id, body.goal, [s.model_dump() for s in body.sources])
         except BuildError as e:
             return _err(422, "unusable_draft", str(e))
-        except Exception:
-            log.exception("agent draft failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "agent draft")
         await record(request, "builder.draft", body.agent_id, sources=len(body.sources), warnings=len(out["warnings"]))
         return out
 
@@ -70,12 +69,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         except SpecError as e:
             return _err(400, "bad_request", str(e)[:400])
         try:
-            out = await draft_scenarios(runtime.llm, svc.registry, spec, body.examples)
+            out = await draft_scenarios(runtime.counted("drafting"), svc.registry, spec, body.examples)
         except ValueError as e:
             return _err(422, "unusable_draft", str(e))
-        except Exception:
-            log.exception("scenario draft failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "scenario draft")
         await record(request, "builder.scenarios", spec.id, checked=len(out["checked"]), needLiveModel=len(out["needLiveModel"]))
         return out
 
@@ -89,12 +87,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         if not (await access.limiter.hit(f"builder:{who.key_id or 'open'}", 5))[0]:
             return too_many(60, "agent drafts")
         try:
-            out = await refine_agent(runtime.llm, svc.registry, body.current, body.instruction)
+            out = await refine_agent(runtime.counted("drafting"), svc.registry, body.current, body.instruction)
         except BuildError as e:
             return _err(422, "unusable_draft", str(e))
-        except Exception:
-            log.exception("agent refine failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "agent refine")
         await record(request, "builder.refine", out["spec"]["id"], changes=len(out["changes"]), warnings=len(out["warnings"]))
         return out
 
@@ -117,12 +114,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         live_yaml = yaml.safe_dump({"id": agent_id, **live_spec.model_dump(mode="json", exclude_defaults=True)}, sort_keys=False, allow_unicode=True)
         findings = await investigate(d.insight, d.review_repo, agent_id, body.days)
         try:
-            out = await propose(runtime.llm, svc.registry, live_yaml, findings, body.focus)
+            out = await propose(runtime.counted("drafting"), svc.registry, live_yaml, findings, body.focus)
         except BuildError as e:
             return _err(422, "unusable_draft", str(e))
-        except Exception:
-            log.exception("agent improvement failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "agent improvement")
         new_spec = parse_spec(out["specYaml"])
         tests = await run_pair(d.simulations, live_spec, new_spec) if d.simulations is not None else {"verdict": "scenarios are not configured", "safe": False}
         result: dict[str, Any] = {"findings": findings, "proposal": {"specYaml": out["specYaml"], "changes": out["changes"], "warnings": out["warnings"]}, "tests": tests, "draftVersion": None,
@@ -178,10 +174,9 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return _err(404, "not_found", "Unknown agent")
         tools = [(t.name, t.description) for t in agent.tools]
         try:
-            res = await runtime.llm.complete(LLMRequest(system=JOURNEY_SYSTEM, messages=[{"role": "user", "content": draft_prompt(body.description, tools)}], max_tokens=1500))
-        except Exception:
-            log.exception("journey draft failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+            res = await runtime.counted("drafting").complete(LLMRequest(system=JOURNEY_SYSTEM, messages=[{"role": "user", "content": draft_prompt(body.description, tools)}], max_tokens=1500))
+        except Exception as e:
+            return model_failed(e, "journey draft")
         try:
             journey, warnings = parse_draft(text_of(res.content), {n for n, _ in tools})
         except DraftError as e:

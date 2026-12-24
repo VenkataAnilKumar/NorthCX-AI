@@ -28,6 +28,20 @@ export type NorthCXConversationSummary = AgentServer.ConversationSummary;
 
 export type NorthCXConversation = AgentServer.Transcript;
 
+export type NorthCXModelPrice = AgentServer.ModelPrice;
+
+/** What the AI models used and cost, the daily limits, and what each model costs. */
+export type NorthCXCosts = AgentServer.Usage & { prices: AgentServer.ModelPriceList };
+
+export type NorthCXPriceInput = AgentServer.ModelPriceBody;
+
+export interface NorthCXLimitsInput {
+  currency: string;
+  /** Null for no limit. */
+  dailyMoneyLimit: number | null;
+  dailyTokenLimit: number | null;
+}
+
 export type NorthCXAgent = AgentServer.AgentSummary;
 
 export type NorthCXKnowledgeSource = AgentServer.KnowledgeSource;

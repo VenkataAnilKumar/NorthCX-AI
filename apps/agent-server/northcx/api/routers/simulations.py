@@ -14,11 +14,13 @@ from northcx.api.deps import AppDeps
 from northcx.api.models import QualifyBody, ScenarioBody, SimRunBody
 from northcx.api.responses import GateList, Qualification, QualificationList, ScenarioCheck, ScenarioDeleted, ScenarioDetail, ScenarioDraft, ScenarioList, ScenarioSaved, SimulationRun, SimulationRunDetail, SimulationRunList
 from northcx.privacy import customer_ref
+from northcx.providers.registry import registry_of
 from northcx.regression import scenario_from_traces
 from northcx.simulation import Busy, SimulationService
 from northcx.simulation.managed import parse_definition
 from northcx.simulation.scenario import ScenarioError
 from northcx.spec import AgentSpec
+from northcx.spending import LimitReached
 
 
 def register(app: FastAPI, d: AppDeps) -> None:
@@ -179,7 +181,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         if body.model:
             if spec is None or body.mode != "live":
                 return _err(400, "bad_request", "'model' needs 'agent', 'version' and mode 'live': a candidate model is tried against one saved version with a real model")
-            providers = getattr(runtime.llm, "inner", None)
+            providers = registry_of(runtime.llm)
             qualify = getattr(providers, "qualify", None)
             try:
                 named = qualify(body.model) if qualify else body.model
@@ -187,6 +189,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 return _err(400, "bad_request", str(e))
             meta = {**(meta or {}), "model": named, "agent_digest": spec.digest()}  # the digest of the definition as released, which is what a conversation is served with
             spec = spec.model_copy(update={"model": named})
+        if body.mode == "live" and await runtime.ledger.over_budget():
+            return _err(402, "budget", str(LimitReached()))
         try:
             run = await sim.run(body.mode, body.only, body.skip_judge, source="api", meta=meta, spec=spec)
         except Busy as e:
