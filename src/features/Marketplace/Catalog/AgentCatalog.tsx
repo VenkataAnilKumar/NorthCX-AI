@@ -8,7 +8,6 @@ import { useSearchParams } from 'react-router';
 
 import AsyncError from '@/components/AsyncError';
 import { buildAssistantListQuery } from '@/features/CommunityAgentList/assistantListQuery';
-import { CATEGORY_LABEL_KEYS } from '@/features/Onboarding/steps/AgentPickerStep/categoryLabels';
 import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
 import { useQuery } from '@/hooks/useQuery';
 import Pagination from '@/routes/(main)/community/(list)/features/Pagination';
@@ -36,6 +35,7 @@ import {
 import PlatformAgentSection from '../Agents/PlatformAgentSection';
 import { MARKETPLACE_AGENT_PATH } from '../paths';
 import { useSeenOnce } from './CatalogSection';
+import { CATEGORY_LABEL_KEYS } from './categoryLabels';
 import DiscoverCatalogHeader from './DiscoverCatalogHeader';
 import {
   buildCatalogListUrl,

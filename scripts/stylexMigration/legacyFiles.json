@@ -361,7 +361,6 @@
   "src/features/NavPanel/switcher/SwitcherMenu.tsx",
   "src/features/NavPanel/switcher/SwitcherRow.tsx",
   "src/features/Onboarding/Layout/style.ts",
-  "src/features/Onboarding/steps/AgentPickerStep/style.ts",
   "src/features/OpenInAppButton/index.tsx",
   "src/features/PluginDevModal/MCPManifestForm/CollapsibleSection.tsx",
   "src/features/PluginDevModal/MCPManifestForm/MCPTypeSelect.tsx",
