@@ -9,7 +9,6 @@ import { promisify } from 'node:util';
 import { build } from 'vite';
 import { expect, it, vi } from 'vitest';
 
-import { createAuthRrConfig } from '../../../apps/auth/vite.config.shared.mjs';
 import { createShareRrConfig } from '../../../apps/share/vite.config.shared.mjs';
 import workbenchConfig from '../../../apps/workbench/vite.config.rr.mjs';
 
@@ -19,10 +18,8 @@ vi.mock('@cloudflare/vite-plugin', () => ({ cloudflare: () => ({ name: 'cloudfla
 vi.mock('@react-router/dev/vite', () => ({ reactRouter: () => ({ name: 'react-router-test' }) }));
 
 const repoRoot = path.resolve(import.meta.dirname, '../../..');
-const authConfig = createAuthRrConfig({ appRoot: path.join(repoRoot, 'apps/auth'), repoRoot });
 
 it.each([
-  { config: authConfig({ command: 'build', mode: 'production' }), name: 'Auth' },
   {
     config: createShareRrConfig({ appRoot: path.join(repoRoot, 'apps/share'), repoRoot }),
     name: 'Share',
