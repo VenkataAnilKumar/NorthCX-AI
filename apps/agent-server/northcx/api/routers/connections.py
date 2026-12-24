@@ -10,7 +10,8 @@ from fastapi.responses import JSONResponse
 from northcx.api.common import _err
 from northcx.api.connection_responses import SystemCheck, SystemConnection, SystemConnectionList, SystemReview
 from northcx.api.deps import AppDeps
-from northcx.api.models import ApproveBody, ConnectionBody, ConnectionUpdateBody
+from northcx.api.models import ApproveBody
+from northcx.api.setup_models import ConnectionBody, ConnectionUpdateBody
 from northcx.api.staff_responses import Deleted
 from northcx.catalog import AgentUnavailable
 from northcx.mcp_connections import McpConnection, McpConnectionError, McpConnections

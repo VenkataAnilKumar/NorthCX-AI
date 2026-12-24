@@ -10,7 +10,7 @@ from northcx.alerts import AlertConfigError, rule_view
 from northcx.api.alert_responses import AlertEmails, AlertEvent, AlertRuleState, AlertStatus
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
-from northcx.api.models import AlertEmailsBody, AlertRuleBody
+from northcx.api.setup_models import AlertEmailsBody, AlertRuleBody
 
 
 # What the page shows when the settings file switches alerts off.

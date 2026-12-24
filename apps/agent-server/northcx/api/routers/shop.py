@@ -8,7 +8,8 @@ from fastapi.responses import JSONResponse
 
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
-from northcx.api.models import EnabledBody, RefundLimitBody, ShopBody
+from northcx.api.models import EnabledBody
+from northcx.api.setup_models import RefundLimitBody, ShopBody
 from northcx.api.shop_responses import ShopConnection
 from northcx.api.staff_responses import Deleted
 from northcx.catalog import AgentUnavailable

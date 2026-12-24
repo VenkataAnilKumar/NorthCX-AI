@@ -10,7 +10,8 @@ from fastapi.responses import JSONResponse
 from northcx.api.common import _err
 from northcx.api.channel_responses import ChannelList, EmailChannelSettings, EmailTestSent
 from northcx.api.deps import AppDeps
-from northcx.api.models import EmailChannelBody, EmailTestBody, EnabledBody
+from northcx.api.models import EnabledBody
+from northcx.api.setup_models import EmailChannelBody, EmailTestBody
 from northcx.api.staff_responses import Deleted
 from northcx.channels.email import ADDRESS_RE, SmtpError
 from northcx.channels.mailbox import Mailbox, MailboxError
