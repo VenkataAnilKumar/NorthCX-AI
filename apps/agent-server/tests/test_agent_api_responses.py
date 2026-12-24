@@ -13,24 +13,18 @@ from northcx.trace import TraceStore
 
 
 def declared(app):
-    """(method, path) -> response model for every route that declares one (under its first 2xx code)."""
-    out = {}
-    for r in app.routes:
-        for code, spec in sorted((getattr(r, "responses", None) or {}).items()):
-            if isinstance(code, int) and 200 <= code < 300 and "model" in spec:
-                for m in r.methods:
-                    out[(m, r.path)] = (code, spec["model"])
-                break
-    return out
+    """(method, path, code) -> response model, for every 2xx answer a route declares."""
+    return {(m, r.path, code): spec["model"] for r in app.routes for code, spec in (getattr(r, "responses", None) or {}).items()
+            if isinstance(code, int) and 200 <= code < 300 and "model" in spec for m in r.methods}
 
 
 def make_caller(client, models, seen):
     def call(method, path, template=None, **kw):
         r = client.request(method, path, **kw)
-        code, model = models[(method, template or path)]
-        assert r.status_code == code, (method, path, r.status_code, r.text)
-        model.model_validate(r.json())  # raises if a field the model promises is missing or has another type
-        seen.add((method, template or path))
+        answer = (method, template or path, r.status_code)
+        assert answer in models, (method, path, r.status_code, r.text)
+        models[answer].model_validate(r.json())  # raises if a field the model promises is missing or has another type
+        seen.add(answer)
         return r.json()
     return call
 
@@ -56,6 +50,10 @@ def conversation_flow(call):
         call("GET", f"/v1/sessions/s1/{leaf}", f"/v1/sessions/{{session_id}}/{leaf}")
     call("PUT", "/v1/sessions/s1/tags/vip", "/v1/sessions/{session_id}/tags/{tag}")
     call("DELETE", "/v1/sessions/s1/tags/vip", "/v1/sessions/{session_id}/tags/{tag}")
+    assert call("GET", "/v1/conversations/search")["conversations"][0]["sessionId"] == "s1"
+    call("GET", "/v1/insights/overview")
+    call("GET", "/v1/me")
+    call("GET", "/v1/keys")
 
 
 def interrupted_action(models, seen):
@@ -97,12 +95,47 @@ def release_flow(call):
     call("POST", f"{A}/rollouts/{rollout['id']}/promote", "/v1/agents/{agent_id}/rollouts/{rollout_id}/promote")
     call("POST", "/v1/sessions/s1/feedback", "/v1/sessions/{session_id}/feedback", json={"rating": 5})
     call("PUT", "/v1/sessions/s1/review", "/v1/sessions/{session_id}/review", json={"verdict": "correct"})
+    reviewed = call("GET", "/v1/sessions/s1/transcript", "/v1/sessions/{session_id}/transcript")
+    assert reviewed["review"]["verdict"] == "correct" and reviewed["rating"] == 5
+    assert call("GET", "/v1/conversations/search")["conversations"][0]["rating"] == 5
+    call("GET", "/v1/insights/overview")
+    call("GET", f"{A}/live", "/v1/agents/{agent_id}/live")  # now with a release behind it
+    call("GET", "/v1/catalog")
+    call("GET", "/v1/release-requests")
+    call("DELETE", "/v1/privacy/sessions/s1", "/v1/privacy/sessions/{session_id:path}")
+
+
+def held_releases(models, seen):
+    """A release that needs a second person, decided in each of the three ways."""
+    from tests.test_release_approvals import world
+    client, _, key = world()
+    ann, ben = (make_caller(HeaderClient(client, key(name)), models, seen) for name in ("ann", "ben"))
+    publish = ("POST", "/v1/agents/support/releases", "/v1/agents/{agent_id}/releases")
+    for who, decision in ((ann, "cancel"), (ben, "reject"), (ben, "approve")):
+        held = ann(*publish, json={"version": 1})
+        assert held["status"] == "pending"
+        assert ann("GET", "/v1/release-requests")["requests"]
+        who("POST", f"/v1/release-requests/{held['id']}/{decision}", f"/v1/release-requests/{{request_id}}/{decision}", json={"note": "no"})
+    client.post("/v1/agents/support/releases", headers=key("cat"), json={"version": 1, "environment": "staging"})
+    ann("POST", "/v1/agents/support/promote", "/v1/agents/{agent_id}/promote", json={"to": "production"})
+
+
+class HeaderClient:
+    """One client seen as one person."""
+    def __init__(self, client, headers):
+        self.client, self.headers = client, headers
+
+    def request(self, method, path, **kw):
+        return self.client.request(method, path, headers=self.headers, **kw)
 
 
 def configured_service_flows(models, seen):
     """The routes that answer only when a service or a model is configured, driven through the harnesses of the tests that already cover them."""
     import httpx
-    from tests import test_collab, test_events, test_improve, test_journeys, test_qualification, test_scenario_editor
+    from tests import test_collab, test_events, test_improve, test_journeys, test_qualification, test_scenario_editor, test_try
+
+    client, *_ = test_try.setup([tool_call("lookup_order", {"order_id": "1042"}, "a"), text("Order 1042 was delivered.")])
+    make_caller(HeaderClient(client, test_try.H()), models, seen)("POST", "/v1/agents/support/try", "/v1/agents/{agent_id}/try", json={"spec": test_try.SPEC, "message": "where is order 1042?"})
 
     client, _, _, _ = test_scenario_editor.api()
     client.headers.update(test_scenario_editor.H)
@@ -157,6 +190,7 @@ def test_every_typed_route_answers_with_its_declared_shape():
     client.post("/v1/agents/support/chat", json={"sessionId": "s1", "message": "hi"})  # a conversation for the review and draft routes
     release_flow(make_caller(client, models, seen))
     interrupted_action(models, seen)
+    held_releases(models, seen)
     configured_service_flows(models, seen)
     assert seen == set(models), f"routes with a response model that this test did not call: {sorted(set(models) - seen)}"
 
@@ -166,18 +200,19 @@ def test_a_model_does_not_drop_fields_a_route_adds():
     assert json.loads(Handoff.model_validate({**HANDOFF, "newField": 1}).model_dump_json())["newField"] == 1
 
 
-HANDOFF = {"id": "h", "sessionId": "s", "traceId": "t", "agentId": "a", "customerId": None, "trigger": "x", "reason": None, "topics": [], "state": "open", "createdAt": 1.0,
+HANDOFF = {"id": "h", "sessionId": "s", "traceId": "t", "agentId": "a", "customerId": None, "trigger": "x", "reason": "asked", "topics": [], "state": "open", "createdAt": 1.0,
            "resolvedBy": None, "resolvedAt": None, "note": None, "summary": None, "queue": "general", "afterHours": False}
 
 
 def test_the_conversation_routes_answer_with_their_declared_shape_on_postgres(engine):
     """The same check against Postgres-backed stores, where a stored value can come back as another type than in memory. Skipped without a database."""
-    from northcx.db import PgApprovalStore, PgHandoffs, PgMemoryStore, PgOutbox, PgTraceStore
+    from northcx.db import PgApprovalStore, PgHandoffs, PgInsightsSource, PgMemoryStore, PgOutbox, PgTraceStore
+    from northcx.insights import InsightsService
     from northcx.outbox import Outbox
     script = [tool_call("issue_refund", {"order_id": "A-1042", "amount": 500, "reason": "late"}, "t1"),
               tool_call("handoff_to_human", {"reason": "asked"}, "t2"), text("passed")]
     rt = Runtime(ScriptedLLM(script), PgMemoryStore(engine), PgTraceStore(engine), PgApprovalStore(engine), Outbox(PgOutbox(engine)), PgHandoffs(engine))
-    app = create_app(rt, rt.traces, {"support": support_agent()})
+    app = create_app(rt, rt.traces, {"support": support_agent()}, insights=InsightsService(PgInsightsSource(engine)))
     models, seen = declared(app), set()
     conversation_flow(make_caller(TestClient(app), models, seen))
     assert seen and seen <= set(models)

@@ -81,6 +81,31 @@ def test_removing_retyping_or_making_optional_a_response_field_is_breaking():
     assert changed(lambda ops: ops.__setitem__(CHAT, {**ops[CHAT], "responses": {}})) == [f"{CHAT}: response 200 removed"]
 
 
+def answers(old, new, request=False):
+    op = lambda schema: {"operations": {"X": {"permission": "p", "parameters": [], "request": {"required": True, "schema": schema} if request else None,  # noqa: E731
+                                              "responses": {} if request else {"200": schema}}}}
+    return gen.breaking_changes(op(old), op(new))
+
+
+def test_describing_an_answer_more_exactly_is_allowed():
+    anything, null = {"type": "object", "additionalProperties": True}, {"type": "null"}
+    exact = {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}
+    assert answers({}, {"type": "integer"}) == []
+    assert answers({"anyOf": [anything, null]}, {"anyOf": [exact, null]}) == []
+    assert answers({"type": "array", "items": {}}, {"type": "array", "items": exact}) == []
+    assert answers({"anyOf": [{"type": "string"}, null]}, {"type": "string"}) == []
+    assert answers({"type": "string"}, {"anyOf": [{"type": "string"}, null]}) == ["X: response 200: type changed"]  # but not the other way round
+
+
+def test_a_change_inside_a_value_that_may_be_null_is_still_caught():
+    null = {"type": "null"}
+    old = {"anyOf": [{"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}, null]}
+    assert answers(old, {"anyOf": [{"type": "object", "properties": {}}, null]})
+    assert answers(old, {"anyOf": [{"type": "string"}, null]}) == ["X: response 200: type changed"]
+    assert answers({"anyOf": [{"type": "string"}, null]}, {"type": "integer"}) == ["X: response 200: type changed"]
+    assert answers({}, {"type": "integer"}, request=True) == ["X: request: type changed"]  # a request that took anything must go on taking it
+
+
 def test_adding_a_response_field_or_a_newly_typed_response_is_allowed():
     def add(ops):
         ops[CHAT]["responses"]["200"]["properties"]["language"] = {"type": "string"}

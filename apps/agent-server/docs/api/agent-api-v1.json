@@ -132,7 +132,23 @@
                     "type": "integer"
                   },
                   "tools": {
-                    "items": {},
+                    "items": {
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "approval": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "description",
+                        "approval"
+                      ]
+                    },
                     "type": "array"
                   },
                   "guardrails": {
@@ -283,7 +299,98 @@
                 }
               ]
             },
-            "release": {},
+            "release": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "agentId": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "versionId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "previousVersion": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "by": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "gate": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "createdAt": {
+                      "type": "number"
+                    },
+                    "toBaseline": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "agentId",
+                    "environment",
+                    "action",
+                    "version",
+                    "versionId",
+                    "previousVersion",
+                    "by",
+                    "note",
+                    "gate",
+                    "createdAt",
+                    "toBaseline"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "spec": {
               "additionalProperties": true,
               "type": "object"
@@ -1035,7 +1142,13 @@
                     "type": "string"
                   },
                   "status": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "fail",
+                      "info",
+                      "pass",
+                      "warn"
+                    ]
                   },
                   "detail": {
                     "type": "string"
@@ -1137,7 +1250,17 @@
                     ]
                   },
                   "state": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "approved",
+                      "rejected",
+                      "expired",
+                      "executing",
+                      "executed",
+                      "failed",
+                      "interrupted"
+                    ]
                   },
                   "created_at": {
                     "type": "number"
@@ -1404,14 +1527,7 @@
                     "type": "string"
                   },
                   "reason": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "type": "string"
                   },
                   "topics": {
                     "items": {
@@ -1546,14 +1662,7 @@
               "type": "string"
             },
             "reason": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string"
             },
             "topics": {
               "items": {
@@ -1894,8 +2003,20 @@
             },
             "transcript": {
               "items": {
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true,
-                "type": "object"
+                "type": "object",
+                "required": [
+                  "from",
+                  "text"
+                ]
               },
               "type": "array"
             },
@@ -1907,24 +2028,142 @@
             },
             "traces": {
               "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "tools": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "startedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "agentVersion": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "environment": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true,
-                "type": "object"
+                "type": "object",
+                "required": [
+                  "id",
+                  "status",
+                  "tools",
+                  "startedAt",
+                  "agentVersion",
+                  "environment"
+                ]
               },
               "type": "array"
             },
             "handoffs": {
               "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "trigger": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "queue": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true,
-                "type": "object"
+                "type": "object",
+                "required": [
+                  "id",
+                  "trigger",
+                  "state",
+                  "queue",
+                  "reason"
+                ]
               },
               "type": "array"
             },
-            "rating": {},
+            "rating": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "review": {
               "anyOf": [
                 {
+                  "properties": {
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "correct",
+                        "wrong"
+                      ]
+                    },
+                    "handoff": {
+                      "type": "string",
+                      "enum": [
+                        "needed",
+                        "unneeded",
+                        "not_applicable"
+                      ]
+                    },
+                    "failures": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "reviewer": {
+                      "type": "string"
+                    },
+                    "reviewedAt": {
+                      "type": "number"
+                    }
+                  },
                   "additionalProperties": true,
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "verdict",
+                    "handoff",
+                    "failures",
+                    "note",
+                    "reviewer",
+                    "reviewedAt"
+                  ]
                 },
                 {
                   "type": "null"
@@ -3275,6 +3514,112 @@
             "createdAt",
             "toBaseline"
           ]
+        },
+        "202": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agent": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "publish",
+                "promote"
+              ]
+            },
+            "environment": {
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requestedBy": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "cancelled",
+                "failed"
+              ]
+            },
+            "decidedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionNote": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "decidedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agent",
+            "kind",
+            "environment",
+            "version",
+            "requestedBy",
+            "note",
+            "status",
+            "decidedBy",
+            "decisionNote",
+            "createdAt",
+            "decidedAt",
+            "message"
+          ]
         }
       }
     },
@@ -3504,6 +3849,112 @@
             "gate",
             "createdAt",
             "toBaseline"
+          ]
+        },
+        "202": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agent": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "publish",
+                "promote"
+              ]
+            },
+            "environment": {
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requestedBy": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "cancelled",
+                "failed"
+              ]
+            },
+            "decidedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionNote": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "decidedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agent",
+            "kind",
+            "environment",
+            "version",
+            "requestedBy",
+            "note",
+            "status",
+            "decidedBy",
+            "decisionNote",
+            "createdAt",
+            "decidedAt",
+            "message"
           ]
         }
       }
@@ -4110,7 +4561,73 @@
           ]
         }
       },
-      "responses": {}
+      "responses": {
+        "200": {
+          "properties": {
+            "agent": {
+              "type": "string"
+            },
+            "sandbox": {
+              "type": "boolean"
+            },
+            "message": {
+              "type": "string"
+            },
+            "reply": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "toolsCalled": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "events": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "testYaml": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "testWarnings": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "agent",
+            "sandbox",
+            "message",
+            "reply",
+            "status",
+            "toolsCalled",
+            "events",
+            "testYaml",
+            "testWarnings",
+            "note"
+          ]
+        }
+      }
     },
     "POST /v1/agents/{agent_id}/versions": {
       "permission": "versions:create",
@@ -4485,7 +5002,17 @@
               ]
             },
             "state": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "expired",
+                "executing",
+                "executed",
+                "failed",
+                "interrupted"
+              ]
             },
             "created_at": {
               "type": "number"
@@ -4666,7 +5193,17 @@
               ]
             },
             "state": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "expired",
+                "executing",
+                "executed",
+                "failed",
+                "interrupted"
+              ]
             },
             "created_at": {
               "type": "number"
@@ -4969,14 +5506,7 @@
               "type": "string"
             },
             "reason": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string"
             },
             "topics": {
               "items": {

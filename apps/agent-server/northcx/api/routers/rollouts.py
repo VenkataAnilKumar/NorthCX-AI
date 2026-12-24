@@ -7,10 +7,10 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from northcx.api.agent_responses import Rollout, RolloutComparison, RolloutList
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import PercentBody, PromoteBody, RolloutBody
-from northcx.api.responses import Rollout, RolloutComparison, RolloutList
 from northcx.rollout import CANDIDATE, compare as compare_arms, CONTROL, rollout_json, RolloutService
 from northcx.versions import Conflict, GateBlocked, NotFound
 

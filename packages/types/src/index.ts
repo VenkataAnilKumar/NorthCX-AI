@@ -12,6 +12,7 @@ export * from './agentOperation';
 export * from './agentQuota';
 export * from './agentRunAccount';
 export * from './agentRunBoard';
+export type * as AgentServer from './agentServer';
 export * from './aiChat';
 export * from './aiProvider';
 export * from './apiKey';

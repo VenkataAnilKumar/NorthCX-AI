@@ -1,4 +1,4 @@
-import type { NorthCXAgent } from '@northcx/types';
+import type { AgentServer } from '@northcx/types';
 import { safeParseJSON } from '@northcx/utils';
 
 const TIMEOUT_MS = 30_000;
@@ -12,15 +12,6 @@ export class NorthCXError extends Error {
     super(message, options);
     this.name = 'NorthCXError';
   }
-}
-
-export interface Me {
-  /** The only agents this key is for, if it is limited to some. */
-  agents: string[] | null;
-  keyId: string | null;
-  name: string;
-  openMode: boolean;
-  permissions: string[];
 }
 
 export const DAY = 86_400;
@@ -105,8 +96,8 @@ export class NorthCXClient {
     return data as T;
   }
 
-  me = () => this.request<Me>('/v1/me');
+  me = () => this.request<AgentServer.Me>('/v1/me');
 
   /** Every agent customers can reach. Several tabs list them. */
-  agents = async () => (await this.request<{ agents: NorthCXAgent[] }>('/v1/agents')).agents;
+  agents = async () => (await this.request<AgentServer.AgentList>('/v1/agents')).agents;
 }

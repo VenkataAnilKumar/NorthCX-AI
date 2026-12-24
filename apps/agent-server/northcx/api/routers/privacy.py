@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from northcx.api.common import who_is
 from northcx.api.deps import AppDeps
 from northcx.api.models import PrivacyRequestBody, RetentionBody
+from northcx.api.responses import ConversationErased
 from northcx.privacy import customer_ref
 
 
@@ -49,7 +50,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def privacy_erase_customer(customer_id: str, request: Request) -> Any:
         return await erase(customer_id, request)
 
-    @app.delete("/v1/privacy/sessions/{session_id:path}")
+    @app.delete("/v1/privacy/sessions/{session_id:path}", responses={200: {"model": ConversationErased}})
     async def privacy_erase_session(session_id: str, request: Request) -> Any:
         r = await privacy.erase_session(session_id)
         await record(request, "privacy.erase.session", customer_ref(session_id), removed=r)
