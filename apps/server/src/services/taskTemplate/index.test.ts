@@ -54,6 +54,7 @@ describe('TaskTemplateService.listDailyRecommend', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv('MARKET_BASE_URL', 'https://market.example');
     mockAppEnv.MARKET_TRUSTED_CLIENT_ID = 'client-id';
     mockAppEnv.MARKET_TRUSTED_CLIENT_SECRET = 'secret';
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(function () {});
@@ -65,6 +66,7 @@ describe('TaskTemplateService.listDailyRecommend', () => {
 
   afterEach(() => {
     consoleErrorSpy.mockRestore();
+    vi.unstubAllEnvs();
   });
 
   it('returns Market recommendation items', async () => {
@@ -73,6 +75,16 @@ describe('TaskTemplateService.listDailyRecommend', () => {
     const result = await service.listDailyRecommend(['coding']);
 
     expect(result).toEqual([template]);
+  });
+
+  it('suggests nothing, and asks nobody, when there is no marketplace', async () => {
+    vi.stubEnv('MARKET_BASE_URL', '');
+    vi.stubEnv('MARKET_INTERNAL_URL', '');
+    const service = new TaskTemplateService('user-1');
+
+    await expect(service.listDailyRecommend(['coding'])).resolves.toEqual([]);
+    expect(mockGetTaskTemplateRecommendations).not.toHaveBeenCalled();
+    expect(consoleErrorSpy).not.toHaveBeenCalled();
   });
 
   it('returns an empty list when Market returns no recommendation items', async () => {

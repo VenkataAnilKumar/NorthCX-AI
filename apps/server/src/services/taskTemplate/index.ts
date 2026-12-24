@@ -17,6 +17,7 @@ import { UserModel } from '@/database/models/user';
 import { appEnv } from '@/envs/app';
 import { isTrustedClientEnabled } from '@/libs/trusted-client';
 import { MarketService } from '@/server/services/market';
+import { isMarketConfigured } from '@/server/services/market/baseUrl';
 
 const clampRecommendationCount = (count?: number) =>
   Math.min(Math.max(1, count ?? TASK_TEMPLATE_RECOMMEND_COUNT), TASK_TEMPLATE_RECOMMEND_MAX_COUNT);
@@ -149,6 +150,9 @@ export class TaskTemplateService {
       refreshSeed?: string;
     } = {},
   ): Promise<TaskTemplate[]> {
+    // The templates come from the marketplace, so without one there are none to suggest.
+    if (!isMarketConfigured()) return [];
+
     try {
       const marketService = await this.getMarketService();
       const result = await marketService.market.taskTemplates.getTaskTemplateRecommendations({

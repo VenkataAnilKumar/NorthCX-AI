@@ -18,6 +18,10 @@ export const DEFAULT_MARKET_BASE_URL = 'https://marketplace.invalid';
 export const getMarketPublicBaseUrl = (): string =>
   process.env.MARKET_BASE_URL || DEFAULT_MARKET_BASE_URL;
 
+/** Whether this deployment has a marketplace to ask. */
+export const isMarketConfigured = (): boolean =>
+  !!(process.env.MARKET_BASE_URL || process.env.MARKET_INTERNAL_URL?.trim());
+
 /**
  * Market origin for server-to-server API requests.
  *
