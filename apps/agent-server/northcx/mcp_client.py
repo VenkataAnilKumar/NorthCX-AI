@@ -41,7 +41,8 @@ class McpToolInfo:
     read_only_hint: bool | None = None  # the server's claim, which counts only on a connection the operator trusts
 
 
-async def _refuse_redirect(response: httpx2.Response) -> None:
+async def _look_at(response: httpx2.Response, last: dict[str, httpx2.Response]) -> None:
+    last["response"] = response
     if response.is_redirect:
         raise McpError("The server answered with a redirect, which is not followed. Use the server's final address in the connection.")
 
@@ -83,8 +84,9 @@ class McpClient:
                 headers["authorization"] = f"Bearer {secrets.get(self.secret)}"
             except KeyError:
                 raise McpError(f"The credential '{self.secret}' for '{self.name}' is not configured. Set it in the secrets before using this connection.") from None
+        last: dict[str, httpx2.Response] = {}
         http = httpx2.AsyncClient(transport=self._transport, timeout=httpx2.Timeout(self.timeout), headers=headers, follow_redirects=False,
-                                  event_hooks={"response": [_refuse_redirect]})
+                                  event_hooks={"response": [lambda r: _look_at(r, last)]})
         try:
             with anyio.fail_after(self.timeout):
                 async with http, Client(streamable_http_client(self.url, http_client=http), mode=self.mode, read_timeout_seconds=self.timeout) as client:
@@ -92,9 +94,9 @@ class McpClient:
         except McpError:
             raise
         except Exception as e:  # an SDK or transport failure becomes a message for the reader; cancellation is not an Exception and passes through
-            raise McpError(self._explain(_leaf(e))) from None
+            raise McpError(self._explain(_leaf(e), last.get("response"))) from None
 
-    def _explain(self, e: BaseException) -> str:
+    def _explain(self, e: BaseException, last: httpx2.Response | None) -> str:
         if isinstance(e, McpError):
             return str(e)
         if isinstance(e, (TimeoutError, httpx2.TimeoutException)):
@@ -102,7 +104,11 @@ class McpClient:
         if isinstance(e, (httpx2.ConnectError, httpx2.NetworkError)):
             return f"The {self.name} system could not be reached. Try again, or hand this to a person."
         if isinstance(e, MCPError):
-            return f"The {self.name} system refused the request. Check the connection's credential and permissions."
+            if last is not None and last.status_code in (401, 403):
+                return f"The {self.name} system asks for an access token, or did not accept the one it got. An admin should check it."
+            if last is not None and (last.status_code >= 400 or not last.headers.get("content-type", "").startswith(("application/json", "text/event-stream"))):
+                return f"The {self.name} system does not answer as an MCP service at this address. An admin should check the address."
+            return f"The {self.name} system refused the request."
         return f"The {self.name} system returned an answer that could not be used. Try again, or hand this to a person."
 
     async def list_tools(self, secrets: SecretStore = NO_SECRETS) -> list[McpToolInfo]:

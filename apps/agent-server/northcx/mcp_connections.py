@@ -18,7 +18,7 @@ import logging
 import re
 import secrets as _secrets
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
@@ -74,16 +74,17 @@ class InMemoryMcpConnections:
         self._items: dict[str, McpConnection] = {}
 
     async def save(self, c: McpConnection) -> None:
-        self._items[c.id] = c
+        self._items[c.id] = replace(c)
 
     async def get(self, connection_id: str) -> McpConnection | None:
-        return self._items.get(connection_id)
+        c = self._items.get(connection_id)
+        return replace(c) if c else None
 
     async def get_by_name(self, name: str) -> McpConnection | None:
-        return next((c for c in self._items.values() if c.name == name), None)
+        return next((replace(c) for c in self._items.values() if c.name == name), None)
 
     async def list(self) -> list[McpConnection]:
-        return sorted(self._items.values(), key=lambda c: c.name)
+        return sorted((replace(c) for c in self._items.values()), key=lambda c: c.name)
 
     async def delete(self, connection_id: str) -> bool:
         return self._items.pop(connection_id, None) is not None

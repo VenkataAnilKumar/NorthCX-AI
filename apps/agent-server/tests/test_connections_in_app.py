@@ -1,4 +1,5 @@
 """What an admin does with another system in the app: enter its address and access token, and allow actions. And what stops an action the system changes later."""
+import httpx2
 import pytest
 
 import northcx.mcp_connections as mc
@@ -65,10 +66,29 @@ async def test_a_wrong_token_saves_nothing_and_a_new_one_is_tried_before_it_repl
     async with FakeMcp().running() as fake:
         svc = service(fake)
         e = await refused(svc.create("stock", HOST, None, False, "ana", token="wrong"))
-        assert e.status == 400 and "credential" in str(e) and await svc.list() == [] and await svc.vault.names("default") == []
+        assert e.status == 400 and "access token" in str(e) and await svc.list() == [] and await svc.vault.names("default") == []
         c = await svc.create("stock", HOST, None, False, "ana", token=SECRET)
         await refused(svc.update(c.id, "ben", token="wrong"))
         assert (await svc.token_saved(c))["updatedBy"] == "ana" and len((await svc.review(c.id))["tools"]) > 1
+
+
+async def test_a_refused_change_leaves_the_connection_as_it_was():
+    async with FakeMcp().running() as fake:
+        svc, fake.token = service(fake), ""
+        c = await svc.create("stock", HOST, None, False, "ana")
+        fake.token = SECRET
+        await refused(svc.update(c.id, "ben", token="wrong", trusted=True))
+        now = await svc.get(c.id)
+        assert now.secret is None and not now.trusted and now.updated_by == "ana"
+
+
+@pytest.mark.parametrize("status, content_type, body, said", [
+    (404, "text/html", b"<h1>Not here</h1>", "check the address"), (200, "text/html", b"<h1>Welcome</h1>", "check the address"), (403, "application/json", b"{}", "access token")])
+async def test_a_wrong_address_and_a_refused_token_are_told_apart(status, content_type, body, said):
+    async with FakeMcp().running() as fake:
+        svc = service(fake)
+        svc.transport = httpx2.MockTransport(lambda request: httpx2.Response(status, headers={"content-type": content_type}, content=body))
+        assert said in str(await refused(svc.create("stock", HOST, None, False, "ana")))
 
 
 async def test_without_a_master_key_no_token_can_be_entered_but_a_system_without_one_can():

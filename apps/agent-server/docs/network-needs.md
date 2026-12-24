@@ -47,11 +47,11 @@ Rules that hold for every destination below: https only (http is accepted for `l
 
 Reachable are the hosts the operator names here and the addresses an admin saves in the app; an agent or a tool cannot add one.
 
-| Destination                        | Setting                                        |
-| ---------------------------------- | ---------------------------------------------- |
-| Shop (WooCommerce)                 | The address saved in the app under Connections |
-| Business systems (YAML connectors) | `NORTHCX_CONNECTOR_HOSTS`                      |
-| MCP servers                        | The address saved in the app under Connections |
+| Destination                        | Setting                                                                |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| Shop (WooCommerce)                 | The address saved in the app under Connections                         |
+| Business systems (YAML connectors) | `NORTHCX_CONNECTOR_HOSTS`                                              |
+| MCP servers                        | The address saved in the app under Connections, or `NORTHCX_MCP_HOSTS` |
 
 ## Not in the residency report
 
