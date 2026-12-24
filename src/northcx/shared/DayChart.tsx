@@ -1,11 +1,10 @@
 'use client';
 
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import type { NorthCXDay } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type KeyboardEvent, memo, useState } from 'react';
 
-import { axisTop, dayName } from './utils';
+import { dayName } from './days';
 
 const HEIGHT = 180;
 
@@ -13,7 +12,7 @@ const styles = stylex.create({
   at: (percent: number) => ({ insetBlockEnd: `${percent}%` }),
   axis: {
     position: 'relative',
-    width: '40px',
+    minWidth: '40px',
     height: `${HEIGHT}px`,
     fontSize: '12px',
     fontVariantNumeric: 'tabular-nums',
@@ -80,13 +79,20 @@ const styles = stylex.create({
   tipRight: { insetInlineStart: 'calc(100% + 6px)' },
 });
 
-const count = (day: NorthCXDay) =>
-  `${day.conversations} ${day.conversations === 1 ? 'conversation' : 'conversations'}`;
+interface DayChartProps {
+  /** Every day of the period, oldest first. `start` is in seconds; `text` says the value in words. */
+  days: { start: number; text: string; value: number }[];
+  /** What a number on the axis looks like. */
+  format?: (value: number) => string;
+  name: string;
+  /** The top of the axis for the largest value. */
+  topOf: (largest: number) => number;
+}
 
-/** Conversations each day. The arrow keys move through the days, as the pointer does. */
-export const DayChart = memo<{ days: NorthCXDay[] }>(({ days }) => {
+/** One bar for each day. The arrow keys move through the days, as the pointer does. */
+export const DayChart = memo<DayChartProps>(({ days, format, name, topOf }) => {
   const [active, setActive] = useState<number>();
-  const top = axisTop(Math.max(0, ...days.map((day) => day.conversations)));
+  const top = topOf(Math.max(0, ...days.map((day) => day.value)));
   const shown = active === undefined ? undefined : days[active];
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -101,16 +107,16 @@ export const DayChart = memo<{ days: NorthCXDay[] }>(({ days }) => {
       <div aria-hidden {...stylex.props(styles.axis)}>
         {[0, top / 2, top].map((value) => (
           <span key={value} {...stylex.props(styles.tick, styles.at((value / top) * 100))}>
-            {value.toLocaleString()}
+            {format ? format(value) : value.toLocaleString()}
           </span>
         ))}
       </div>
       <div
-        aria-label={'Conversations each day'}
+        aria-label={name}
         aria-valuemax={days.length}
         aria-valuemin={1}
         aria-valuenow={(active ?? days.length - 1) + 1}
-        aria-valuetext={shown && `${dayName(shown, 'long')}: ${count(shown)}`}
+        aria-valuetext={shown && `${dayName(shown.start, 'long')}: ${shown.text}`}
         role={'slider'}
         tabIndex={0}
         onBlur={() => setActive(undefined)}
@@ -127,7 +133,7 @@ export const DayChart = memo<{ days: NorthCXDay[] }>(({ days }) => {
             <div
               {...stylex.props(
                 styles.bar,
-                styles.tall((day.conversations / top) * 100),
+                styles.tall((day.value / top) * 100),
                 shown && i !== active && styles.dim,
               )}
             />
@@ -139,17 +145,17 @@ export const DayChart = memo<{ days: NorthCXDay[] }>(({ days }) => {
                   i < days.length / 2 ? styles.tipRight : styles.tipLeft,
                 )}
               >
-                <strong>{count(day)}</strong>
+                <strong>{day.text}</strong>
                 <br />
-                {dayName(day, 'long')}
+                {dayName(day.start, 'long')}
               </div>
             )}
           </div>
         ))}
       </div>
       <div aria-hidden {...stylex.props(styles.days)}>
-        <span>{dayName(days[0])}</span>
-        <span>{dayName(days.at(-1)!)}</span>
+        <span>{dayName(days[0].start)}</span>
+        <span>{dayName(days.at(-1)!.start)}</span>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import {
   BookOpenIcon,
   ChartColumnIcon,
   ClipboardCheckIcon,
+  CoinsIcon,
   ContactIcon,
   FlaskConicalIcon,
   HeadsetIcon,
@@ -63,6 +64,7 @@ export const useNavLayout = (): NavLayout => {
   const enableProjects = useUserStore(labPreferSelectors.enableProjects);
   const canManageKeys = useCan('keys:manage');
   const canReadAudit = useCan('audit:read');
+  const canReadFigures = useCan('insights:read');
 
   const topNavItems = useMemo(
     () =>
@@ -168,6 +170,14 @@ export const useNavLayout = (): NavLayout => {
         },
         {
           group: 'Manage',
+          hidden: !canReadFigures,
+          icon: CoinsIcon,
+          key: SidebarTabKey.Costs,
+          title: 'AI costs',
+          url: '/costs',
+        },
+        {
+          group: 'Manage',
           hidden: !canReadAudit,
           icon: ScrollTextIcon,
           key: SidebarTabKey.AuditLog,
@@ -190,7 +200,7 @@ export const useNavLayout = (): NavLayout => {
           url: '/resource',
         },
       ] as NavItem[],
-    [t, toggleCommandMenu, enableProjects, canManageKeys, canReadAudit],
+    [t, toggleCommandMenu, enableProjects, canManageKeys, canReadAudit, canReadFigures],
   );
 
   const bottomMenuItems = useMemo(

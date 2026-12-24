@@ -51,3 +51,13 @@ export const seconds = (value: number) =>
   value > 0 && value < 0.1 ? 'under 0.1 s' : `${value.toFixed(value < 10 ? 1 : 0)} s`;
 
 export const outOf = ({ denominator, numerator }: NorthCXRate) => `${numerator} of ${denominator}`;
+
+/** An amount someone typed: null when empty, undefined when it is not an amount. */
+export const amountOf = (text: string) => {
+  const typed = text.trim().replace(',', '.');
+  if (!typed) return null;
+  return /^\d+(\.\d{1,2})?$/.test(typed) && Number(typed) > 0 ? Number(typed) : undefined;
+};
+
+export const formatMoney = (amount: number | string, currency: string) =>
+  new Intl.NumberFormat('en-US', { currency, style: 'currency' }).format(Number(amount));

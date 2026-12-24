@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 
 from northcx.access import Identity
 from northcx.analytics_qa import ask as ask_insights
-from northcx.api.common import _err
+from northcx.api.common import _err, model_failed
 from northcx.api.deps import AppDeps
 from northcx.api.models import AskBody, FeedbackBody, ReviewBody
 from northcx.api.responses import ConversationList, Overview, Saved, SessionTags, TagAdded, TagRemoved, Transcript
@@ -59,10 +59,9 @@ def register(app: FastAPI, d: AppDeps) -> None:
         if not (await access.limiter.hit(f"insights-ask:{who.key_id or 'open'}", 15))[0]:
             return too_many(60, "questions")
         try:
-            out = await ask_insights(runtime.llm, insight, body.question, [a.id for a in await provider.all()], body.environment, tags=tag_repo, can_list=who.can("traces:read"))
-        except Exception:
-            log.exception("insights question failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+            out = await ask_insights(runtime.counted("questions about figures"), insight, body.question, [a.id for a in await provider.all()], body.environment, tags=tag_repo, can_list=who.can("traces:read"))
+        except Exception as e:
+            return model_failed(e, "insights question")
         await record(request, "insights.ask", "insights", answerable=out["answerable"], metric=(out.get("plan") or {}).get("metric"))
         return out
 

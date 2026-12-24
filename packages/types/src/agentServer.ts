@@ -646,6 +646,13 @@ export interface CustomerSettingsBody {
   enabled: boolean;
 }
 
+export interface DailyLimits {
+  dailyMoneyLimit: number | null;
+  dailyTokenLimit: number | null;
+  /** False when they come from the server's settings file, or when there are none. */
+  setInApp: boolean;
+}
+
 export interface DayFigures {
   conversations: number;
   errors: number;
@@ -912,6 +919,15 @@ export interface Latency {
   samples: number;
 }
 
+export interface LimitsCleared {
+  cleared: boolean;
+}
+
+export interface LimitsSaved {
+  saved: boolean;
+  setHere: Record<string, number | number | string>;
+}
+
 export interface LiveAgent {
   agentId: string;
   digest: string | null;
@@ -962,6 +978,29 @@ export interface ModelOpinion {
   rubricVersion: number;
   sessionId: string;
   verdict: 'good' | 'poor';
+}
+
+export interface ModelPrice {
+  /** Whether its price is in the currency of the limits. Without that its use counts as zero. */
+  counts: boolean;
+  /** Whether this server is set up to call it. False for one that was only used in the last 30 days. */
+  inUse: boolean;
+  /** As provider:model. */
+  model: string;
+  price: PricePerMillion | null;
+  /** Entered in the app, or in the server's providers file. */
+  source: 'app' | 'file' | null;
+}
+
+export interface ModelPriceBody {
+  inputPerMillion: number;
+  model: string;
+  outputPerMillion: number;
+}
+
+export interface ModelPriceList {
+  currency: string;
+  models: ModelPrice[];
 }
 
 export interface NewAccessKey {
@@ -1069,6 +1108,12 @@ export interface PhoneSettings {
   verifyToken: string | null;
   /** Where the service has to send messages: the admin enters it there. */
   webhook: string;
+}
+
+export interface PricePerMillion {
+  currency: string;
+  inputPerMillion: number;
+  outputPerMillion: number;
 }
 
 export interface PrivacyRequestBody {
@@ -1682,6 +1727,53 @@ export interface TryTurn {
 export interface UnansweredSearch {
   count: number;
   query: string;
+}
+
+export interface Usage {
+  byAgent: UsedByAgent[];
+  byModel: UsedFor[];
+  /** Staff use, by team. */
+  byTeam: UsedFor[];
+  /** Everything that was not an agent's conversation, such as drafting, reply suggestions and live simulations. */
+  byUse: UsedFor[];
+  currency: string;
+  days: number;
+  limits: DailyLimits;
+  rows: UsedOnDay[];
+  /** Since midnight UTC, which is what the daily limits count. */
+  today: Used;
+  totals: Used;
+}
+
+export interface Used {
+  /** In `currency`. A model without a price in it counts as zero. */
+  cost: number;
+  tokens: number;
+}
+
+export interface UsedByAgent {
+  agent: string;
+  /** In `currency`. A model without a price in it counts as zero. */
+  cost: number;
+  tokens: number;
+}
+
+export interface UsedFor {
+  /** In `currency`. A model without a price in it counts as zero. */
+  cost: number;
+  name: string;
+  tokens: number;
+}
+
+export interface UsedOnDay {
+  /** None when the model was used for something other than an agent's conversation; `use` then says what. */
+  agent: string | null;
+  /** In `currency`. A model without a price in it counts as zero. */
+  cost: number;
+  /** A UTC day, as YYYY-MM-DD. */
+  day: string;
+  tokens: number;
+  use: string | null;
 }
 
 export interface Version {

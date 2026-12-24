@@ -150,16 +150,6 @@ export const shopInputOf = (
   return { address: address.trim() };
 };
 
-/** An amount someone typed: null when empty, undefined when it is not an amount. */
-export const amountOf = (text: string) => {
-  const typed = text.trim().replace(',', '.');
-  if (!typed) return null;
-  return /^\d+(\.\d{1,2})?$/.test(typed) && Number(typed) > 0 ? Number(typed) : undefined;
-};
-
-export const formatMoney = (amount: string, currency: string) =>
-  new Intl.NumberFormat('en-US', { currency, style: 'currency' }).format(Number(amount));
-
 /** The line under a system's name. */
 export const systemStanding = ({
   actions,

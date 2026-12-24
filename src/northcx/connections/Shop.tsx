@@ -7,7 +7,7 @@ import { type FormEvent, memo, useState } from 'react';
 import { Loading } from '@/northcx/shared/app';
 import { Fact, Facts } from '@/northcx/shared/Facts';
 import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from '@/northcx/shared/Form';
-import { formatTime, humanize } from '@/northcx/shared/format';
+import { amountOf, formatMoney, formatTime, humanize } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
 import { keyName, madeBy } from '@/northcx/shared/roles';
 
@@ -15,7 +15,7 @@ import { api } from './api';
 import { useShop } from './data';
 import { NoMasterKey } from './NoMasterKey';
 import { useAction } from './useAction';
-import { amountOf, formatMoney, sameAddress, shopInputOf, usedBy } from './utils';
+import { sameAddress, shopInputOf, usedBy } from './utils';
 
 interface ChangedProps {
   onChanged: () => Promise<unknown>;

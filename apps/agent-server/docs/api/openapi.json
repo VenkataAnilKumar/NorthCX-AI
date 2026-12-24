@@ -3791,7 +3791,7 @@
     "/v1/budgets": {
       "put": {
         "summary": "Set Budgets",
-        "description": "Set this tenant's daily token limit, daily spending limit and currency. A spending limit needs a price, in that currency, for every provider's default model.",
+        "description": "Set the daily token limit, the daily spending limit and the currency. A spending limit needs a price, in that currency, for every model this server may call.",
         "operationId": "set_budgets_v1_budgets_put",
         "requestBody": {
           "content": {
@@ -3811,6 +3811,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/LimitsSaved",
                   "title": "Response Set Budgets V1 Budgets Put"
                 }
               }
@@ -3834,7 +3835,7 @@
       },
       "delete": {
         "summary": "Clear Budgets",
-        "description": "Go back to the environment's budget settings for this tenant.",
+        "description": "Go back to the limits in the server's settings file, or to none.",
         "operationId": "clear_budgets_v1_budgets_delete",
         "responses": {
           "200": {
@@ -3842,6 +3843,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/LimitsCleared",
                   "title": "Response Clear Budgets V1 Budgets Delete"
                 }
               }
@@ -7969,6 +7971,115 @@
         ]
       }
     },
+    "/v1/models/prices": {
+      "get": {
+        "summary": "Model Prices",
+        "description": "What each model costs for a million tokens: the ones this server is set up to call, and any others used in the last 30 days.",
+        "operationId": "model_prices_v1_models_prices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Model Prices V1 Models Prices Get",
+                  "$ref": "#/components/schemas/ModelPriceList"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "insights:read",
+        "tags": [
+          "models"
+        ]
+      },
+      "put": {
+        "summary": "Set Model Price",
+        "description": "Enter what a model costs, in the currency of the limits. It applies from the next answer; costs already counted do not change.",
+        "operationId": "set_model_price_v1_models_prices_put",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelPriceBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Set Model Price V1 Models Prices Put",
+                  "$ref": "#/components/schemas/ModelPrice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "models"
+        ]
+      },
+      "delete": {
+        "summary": "Remove Model Price",
+        "description": "Remove a price entered in the app; the one in the providers file, if any, applies again. Refused while a spending limit depends on it.",
+        "operationId": "remove_model_price_v1_models_prices_delete",
+        "parameters": [
+          {
+            "name": "model",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Remove Model Price V1 Models Prices Delete",
+                  "$ref": "#/components/schemas/LimitsCleared"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "models"
+        ]
+      }
+    },
     "/v1/monitor/findings": {
       "get": {
         "summary": "Monitor Findings",
@@ -12067,7 +12178,7 @@
     "/v1/usage": {
       "get": {
         "summary": "Usage",
-        "description": "Tokens and money per agent per day for the caller's tenant, with totals. Money counts only answers from models that have a price in the budget currency.",
+        "description": "Tokens and money per day, by agent, by model and by what else the models were used for, with today's count against the daily limits.\nMoney counts only answers from models that have a price in the currency of the limits.",
         "operationId": "usage_v1_usage_get",
         "parameters": [
           {
@@ -12087,7 +12198,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Usage V1 Usage Get"
+                  "title": "Response Usage V1 Usage Get",
+                  "$ref": "#/components/schemas/Usage"
                 }
               }
             }
@@ -18118,6 +18230,45 @@
         ],
         "title": "CustomerSettingsBody"
       },
+      "DailyLimits": {
+        "properties": {
+          "dailyTokenLimit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailytokenlimit"
+          },
+          "dailyMoneyLimit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailymoneylimit"
+          },
+          "setInApp": {
+            "type": "boolean",
+            "title": "Setinapp",
+            "description": "False when they come from the server's settings file, or when there are none."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "dailyTokenLimit",
+          "dailyMoneyLimit",
+          "setInApp"
+        ],
+        "title": "DailyLimits"
+      },
       "DayFigures": {
         "properties": {
           "start": {
@@ -20106,6 +20257,52 @@
         ],
         "title": "LibrarySuggestBody"
       },
+      "LimitsCleared": {
+        "properties": {
+          "cleared": {
+            "type": "boolean",
+            "title": "Cleared"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "cleared"
+        ],
+        "title": "LimitsCleared"
+      },
+      "LimitsSaved": {
+        "properties": {
+          "saved": {
+            "type": "boolean",
+            "title": "Saved"
+          },
+          "setHere": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Sethere"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "saved",
+          "setHere"
+        ],
+        "title": "LimitsSaved"
+      },
       "LiveAgent": {
         "properties": {
           "agentId": {
@@ -20394,6 +20591,108 @@
         ],
         "title": "ModelOpinion",
         "description": "What the AI model thinks of a conversation."
+      },
+      "ModelPrice": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "As provider:model."
+          },
+          "inUse": {
+            "type": "boolean",
+            "title": "Inuse",
+            "description": "Whether this server is set up to call it. False for one that was only used in the last 30 days."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PricePerMillion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "app",
+                  "file"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "Entered in the app, or in the server's providers file."
+          },
+          "counts": {
+            "type": "boolean",
+            "title": "Counts",
+            "description": "Whether its price is in the currency of the limits. Without that its use counts as zero."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "model",
+          "inUse",
+          "price",
+          "source",
+          "counts"
+        ],
+        "title": "ModelPrice"
+      },
+      "ModelPriceBody": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Model"
+          },
+          "inputPerMillion": {
+            "type": "number",
+            "title": "Inputpermillion"
+          },
+          "outputPerMillion": {
+            "type": "number",
+            "title": "Outputpermillion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "inputPerMillion",
+          "outputPerMillion"
+        ],
+        "title": "ModelPriceBody"
+      },
+      "ModelPriceList": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelPrice"
+            },
+            "type": "array",
+            "title": "Models"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "currency",
+          "models"
+        ],
+        "title": "ModelPriceList"
       },
       "NewAccessKey": {
         "properties": {
@@ -21271,6 +21570,30 @@
           "steps"
         ],
         "title": "PlanBody"
+      },
+      "PricePerMillion": {
+        "properties": {
+          "inputPerMillion": {
+            "type": "number",
+            "title": "Inputpermillion"
+          },
+          "outputPerMillion": {
+            "type": "number",
+            "title": "Outputpermillion"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "inputPerMillion",
+          "outputPerMillion",
+          "currency"
+        ],
+        "title": "PricePerMillion"
       },
       "PrivacyRequestBody": {
         "properties": {
@@ -25580,6 +25903,201 @@
           "count"
         ],
         "title": "UnansweredSearch"
+      },
+      "Usage": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/UsedOnDay"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "byAgent": {
+            "items": {
+              "$ref": "#/components/schemas/UsedByAgent"
+            },
+            "type": "array",
+            "title": "Byagent"
+          },
+          "byUse": {
+            "items": {
+              "$ref": "#/components/schemas/UsedFor"
+            },
+            "type": "array",
+            "title": "Byuse",
+            "description": "Everything that was not an agent's conversation, such as drafting, reply suggestions and live simulations."
+          },
+          "byModel": {
+            "items": {
+              "$ref": "#/components/schemas/UsedFor"
+            },
+            "type": "array",
+            "title": "Bymodel"
+          },
+          "byTeam": {
+            "items": {
+              "$ref": "#/components/schemas/UsedFor"
+            },
+            "type": "array",
+            "title": "Byteam",
+            "description": "Staff use, by team."
+          },
+          "totals": {
+            "$ref": "#/components/schemas/Used"
+          },
+          "today": {
+            "$ref": "#/components/schemas/Used",
+            "description": "Since midnight UTC, which is what the daily limits count."
+          },
+          "limits": {
+            "$ref": "#/components/schemas/DailyLimits"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "days",
+          "currency",
+          "rows",
+          "byAgent",
+          "byUse",
+          "byModel",
+          "byTeam",
+          "totals",
+          "today",
+          "limits"
+        ],
+        "title": "Usage"
+      },
+      "Used": {
+        "properties": {
+          "tokens": {
+            "type": "integer",
+            "title": "Tokens"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "description": "In `currency`. A model without a price in it counts as zero."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tokens",
+          "cost"
+        ],
+        "title": "Used"
+      },
+      "UsedByAgent": {
+        "properties": {
+          "tokens": {
+            "type": "integer",
+            "title": "Tokens"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "description": "In `currency`. A model without a price in it counts as zero."
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tokens",
+          "cost",
+          "agent"
+        ],
+        "title": "UsedByAgent"
+      },
+      "UsedFor": {
+        "properties": {
+          "tokens": {
+            "type": "integer",
+            "title": "Tokens"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "description": "In `currency`. A model without a price in it counts as zero."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tokens",
+          "cost",
+          "name"
+        ],
+        "title": "UsedFor"
+      },
+      "UsedOnDay": {
+        "properties": {
+          "tokens": {
+            "type": "integer",
+            "title": "Tokens"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "description": "In `currency`. A model without a price in it counts as zero."
+          },
+          "day": {
+            "type": "string",
+            "title": "Day",
+            "description": "A UTC day, as YYYY-MM-DD."
+          },
+          "agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent",
+            "description": "None when the model was used for something other than an agent's conversation; `use` then says what."
+          },
+          "use": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Use"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tokens",
+          "cost",
+          "day",
+          "agent",
+          "use"
+        ],
+        "title": "UsedOnDay"
       },
       "ValidationError": {
         "properties": {

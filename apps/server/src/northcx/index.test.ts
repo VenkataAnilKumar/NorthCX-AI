@@ -13,6 +13,7 @@ import { auditLogRoutes } from './audit-log/routes';
 import { automationsRoutes } from './automations/routes';
 import { channelRoutes, shopRoutes, systemRoutes } from './connections/routes';
 import { conversationsRoutes } from './conversations/routes';
+import { costsRoutes } from './costs/routes';
 import { customersRoutes } from './customers/routes';
 import { inboxRoutes } from './inbox/routes';
 import { northcxRouter } from './index';
@@ -71,6 +72,7 @@ it('gives every tab its own route names', () => {
     systemRoutes,
     connectionRoutes,
     conversationsRoutes,
+    costsRoutes,
     customersRoutes,
     inboxRoutes,
     knowledgeRoutes,

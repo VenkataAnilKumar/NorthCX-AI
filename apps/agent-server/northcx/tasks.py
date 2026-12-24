@@ -102,7 +102,7 @@ class TaskService:
         return self.ws.runtime
 
     async def _ask(self, system: str, user: str, max_tokens: int = 700) -> str:
-        res = await self.runtime.llm.complete(LLMRequest(system=system, messages=[{"role": "user", "content": user}], model=self.model, max_tokens=max_tokens))
+        res = await self.runtime.counted("tasks").complete(LLMRequest(system=system, messages=[{"role": "user", "content": user}], model=self.model, max_tokens=max_tokens))
         return text_of(res.content)
 
     async def own(self, task_id: str, owner: str) -> Task:

@@ -580,6 +580,12 @@ class KeyBody(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class ModelPriceBody(BaseModel):
+    model: str = Field(min_length=1, max_length=200)  # as provider:model
+    inputPerMillion: float
+    outputPerMillion: float
+
+
 class ExpireBody(BaseModel):
     older_than_seconds: float = Field(alias="olderThanSeconds", ge=0)
     model_config = {"populate_by_name": True}

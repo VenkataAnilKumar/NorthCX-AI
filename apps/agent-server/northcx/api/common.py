@@ -1,16 +1,20 @@
 """Small helpers shared by every router."""
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from fastapi.responses import JSONResponse
 
+from northcx.spending import LimitReached
+
 if TYPE_CHECKING:
     from northcx.api.models import CustomerLookupBody
     from northcx.privacy import PrivacyService
 
+log = logging.getLogger("northcx.api")
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"  # the browser SDK files served at /sdk
 SDK_FILES = {n: STATIC_DIR / n for n in ("northcx-widget.js", "northcx-client.js")}
 
@@ -28,6 +32,14 @@ def _pieces(reply: str, size: int = 40) -> list[str]:
 
 def _err(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"error": {"code": code, "message": message}}, status_code=status)
+
+
+def model_failed(e: Exception, what: str) -> JSONResponse:
+    """The answer when a call to the AI model did not work: the daily limit is used up, or the model could not be reached."""
+    if isinstance(e, LimitReached):
+        return _err(402, "budget", str(e))
+    log.error("%s failed", what, exc_info=e)
+    return _err(502, "model_unavailable", "The model could not be reached; try again")
 
 
 async def who_is(privacy: PrivacyService, body: CustomerLookupBody) -> str | JSONResponse:

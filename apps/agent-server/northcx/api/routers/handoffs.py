@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 
 from northcx.access import Identity
-from northcx.api.common import _err
+from northcx.api.common import _err, model_failed
 from northcx.api.deps import AppDeps
 from northcx.api.models import ReplyBody, ResolveBody
 from northcx.api.responses import Handoff, HandoffAssist, HandoffDetail, HandoffInbox, HandoffList, HandoffReply
@@ -112,9 +112,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
             out = runtime.secrets.redact(await runtime.assist.suggest(runtime.secrets.redact(h.package)))
         except AssistError as e:
             return _err(422, "unusable_suggestions", str(e))
-        except Exception:
-            log.exception("assist failed")
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "reply suggestion")
         await runtime.handoffs.set_package_field(h.id, "assist", out)
         await record(request, "handoff.assist", handoff_id)
         return {"assist": out}

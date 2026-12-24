@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from northcx.access import Identity
-from northcx.api.common import _err
+from northcx.api.common import _err, model_failed
 from northcx.api.deps import AppDeps
 from northcx.api.models import AutomationBody, AutomationDecisionBody, AutomationDraftBody, AutomationRunBody, AutomationSettingsBody, OrgPolicyDecisionBody
 from northcx.api.staff_responses import (Automation, AutomationCatalog, AutomationDetail, AutomationList, AutomationPaused, AutomationRun,
@@ -228,7 +228,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
 
     async def judge_text(criterion: str, conversation: str) -> bool | None:
         from northcx.simulation.judge import Judge
-        v = await Judge(runtime.llm).evaluate_text(criterion, conversation)
+        v = await Judge(runtime.counted("automations")).evaluate_text(criterion, conversation)
         return None if v.error else v.passed
 
     svc.hooks.sample_conversations, svc.hooks.judge_text = sample_conversations, judge_text
@@ -442,14 +442,12 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def draft_routine(body: AutomationDraftBody, request: Request) -> Any:
         """Describe a routine in words and get a checked draft with a dry run. Nothing is saved. Costs a model call, so it respects the daily budget."""
         from northcx.automation_builder import draft
-        if await over_budget():
-            return _err(402, "budget", "The daily budget is used up")
         try:
-            out = await draft(svc, runtime.llm, body.description)
+            out = await draft(svc, runtime.counted("drafting"), body.description)
         except AutomationError as e:
             return fail(e)
-        except Exception:
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "automation draft")
         if out["definition"] is not None:
             out["yaml"] = yaml.safe_dump(out["definition"], sort_keys=False, allow_unicode=True, width=100)
         await record(request, "automation.draft", "builder", chars=len(body.description), valid=out["definition"] is not None)

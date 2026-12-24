@@ -6,6 +6,7 @@ keeps model names that contain a colon (`llama3:8b`) intact."""
 from __future__ import annotations
 
 import dataclasses
+from typing import Any
 
 from northcx.providers.base import Capabilities, ModelInfo, Price, Provider, ProviderError
 from northcx.types import LLMRequest, LLMResponse
@@ -78,6 +79,7 @@ class ProviderRegistry:
         res = await provider.complete(dataclasses.replace(req, model=bare))
         if res.provider is None:
             res.provider = provider.name
+        res.asked = bare or provider.default_model
         return res
 
 
@@ -86,3 +88,10 @@ def require_tools(registry: ProviderRegistry, model: str | None, needs_tools: bo
     if needs_tools and not registry.capabilities_for(model).tools:
         info = registry.info(model)
         raise ProviderError(f"model '{info.provider}:{info.model}' cannot call tools, but this agent has tools")
+
+
+def registry_of(llm: Any) -> ProviderRegistry | None:
+    """The providers behind the runtime's model, however many wrappers (retries, an organization's own provider) stand in front. None: the offline demo model."""
+    while llm is not None and not isinstance(llm, ProviderRegistry):
+        llm = vars(llm).get("inner")
+    return llm

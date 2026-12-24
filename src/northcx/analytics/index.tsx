@@ -1,53 +1,29 @@
 'use client';
 
 import { Flexbox } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type { NorthCXAnalytics } from '@northcx/types';
-import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { Loading, NavHeader } from '@/northcx/shared/app';
 import ConnectGate, { AccessButton } from '@/northcx/shared/ConnectGate';
 import { useCustomerAgents } from '@/northcx/shared/data';
+import { DayChart } from '@/northcx/shared/DayChart';
+import { axisTop, dayName, PERIODS } from '@/northcx/shared/days';
 import { Figure, Figures } from '@/northcx/shared/Figure';
 import { FilterSelect } from '@/northcx/shared/FilterSelect';
 import { Heading, Hint } from '@/northcx/shared/Form';
-import { agentName, formatRate, humanize, outOf, seconds } from '@/northcx/shared/format';
+import { agentName, countOf, formatRate, humanize, outOf, seconds } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
 import { PageTitle } from '@/northcx/shared/SplitView';
 import { Table } from '@/northcx/shared/Table';
+import { AsTable, Columns, WidePage } from '@/northcx/shared/WidePage';
 
 import { useAnalytics } from './data';
-import { DayChart } from './DayChart';
-import { changeOf, dayName, PERIODS, points, ranked, reasonLabel } from './utils';
+import { changeOf, points, ranked, reasonLabel } from './utils';
 
 const ALL = 'all';
 const DEFAULT_PERIOD = 30;
-
-const styles = stylex.create({
-  columns: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
-    gap: '36px',
-  },
-  filters: { display: 'flex', gap: '8px', maxWidth: '460px' },
-  page: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '36px',
-    boxSizing: 'border-box',
-    width: '100%',
-    maxWidth: '1080px',
-    marginInline: 'auto',
-    paddingBlockStart: '16px',
-    paddingBlockEnd: '48px',
-    paddingInline: '24px',
-  },
-  scroll: { flex: '1', overflowY: 'auto', minHeight: 0 },
-  summary: { cursor: 'pointer', fontSize: '14px', color: cssVar.colorTextSecondary },
-  updating: { opacity: 0.55 },
-});
 
 const Main = ({
   period: days,
@@ -139,9 +115,16 @@ const Main = ({
 const Days = ({ days }: Pick<NorthCXAnalytics, 'days'>) => (
   <Flexbox gap={14}>
     <Heading>Conversations each day</Heading>
-    <DayChart days={days} />
-    <details>
-      <summary {...stylex.props(styles.summary)}>Show as a table</summary>
+    <DayChart
+      name={'Conversations each day'}
+      topOf={axisTop}
+      days={days.map(({ conversations, start }) => ({
+        start,
+        text: countOf(conversations, 'conversation'),
+        value: conversations,
+      }))}
+    />
+    <AsTable>
       <Table
         columns={['Day', 'Conversations', 'Answers that failed']}
         name={'Conversations each day, as a table'}
@@ -149,11 +132,11 @@ const Days = ({ days }: Pick<NorthCXAnalytics, 'days'>) => (
           .filter((day) => day.turns > 0)
           .map((day) => ({
             key: String(day.start),
-            values: [dayName(day, 'long'), day.conversations, day.errors],
+            values: [dayName(day.start, 'long'), day.conversations, day.errors],
           }))}
       />
       <Hint>Days with no conversations are left out. Days start at midnight UTC.</Hint>
-    </details>
+    </AsTable>
   </Flexbox>
 );
 
@@ -191,7 +174,7 @@ const Gaps = ({ gaps }: Pick<NorthCXAnalytics, 'gaps'>) => (
     {gaps.unansweredSearches.length + gaps.messagesBeforeHandoff.length === 0 ? (
       <Hint>Nothing was recorded in this period.</Hint>
     ) : (
-      <div {...stylex.props(styles.columns)}>
+      <Columns>
         {gaps.unansweredSearches.length > 0 && (
           <Flexbox gap={10}>
             <Hint>
@@ -223,7 +206,7 @@ const Gaps = ({ gaps }: Pick<NorthCXAnalytics, 'gaps'>) => (
             />
           </Flexbox>
         )}
-      </div>
+      </Columns>
     )}
   </Flexbox>
 );
@@ -237,7 +220,7 @@ const Figured = memo<NorthCXAnalytics & { agentId?: string; period: number }>(
       <>
         <Main period={period} previous={data.previous} summary={data.summary} />
         <Days days={data.days} />
-        <div {...stylex.props(styles.columns)}>
+        <Columns>
           <Flexbox gap={10}>
             <Counts
               columns={['Reason', 'Times']}
@@ -282,7 +265,7 @@ const Figured = memo<NorthCXAnalytics & { agentId?: string; period: number }>(
               ]}
             />
           </Flexbox>
-        </div>
+        </Columns>
         <Gaps gaps={data.gaps} />
       </>
     );
@@ -309,9 +292,10 @@ const AnalyticsView = memo(() => {
     );
 
   return (
-    <div {...stylex.props(styles.scroll)}>
-      <div {...stylex.props(styles.page)}>
-        <div {...stylex.props(styles.filters)}>
+    <WidePage
+      updating={isLoading && !!data}
+      filters={
+        <>
           <FilterSelect
             name={'Period'}
             options={PERIODS.map((days) => ({ label: `Last ${days} days`, value: String(days) }))}
@@ -327,18 +311,17 @@ const AnalyticsView = memo(() => {
             ]}
             onChange={(value) => set('agent', value === ALL ? undefined : String(value))}
           />
-        </div>
-        {error && !isLoading ? (
-          <LoadError error={error} onRetry={() => mutate()} />
-        ) : data ? (
-          <Flexbox aria-busy={isLoading} gap={36} {...stylex.props(isLoading && styles.updating)}>
-            <Figured agentId={agentId} period={period} {...data} />
-          </Flexbox>
-        ) : (
-          <Loading debugId={'NorthCXAnalytics'} />
-        )}
-      </div>
-    </div>
+        </>
+      }
+    >
+      {error && !isLoading ? (
+        <LoadError error={error} onRetry={() => mutate()} />
+      ) : data ? (
+        <Figured agentId={agentId} period={period} {...data} />
+      ) : (
+        <Loading debugId={'NorthCXAnalytics'} />
+      )}
+    </WidePage>
   );
 });
 

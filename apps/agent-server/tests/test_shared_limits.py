@@ -1,5 +1,6 @@
 """WP0.4: several server processes share one rate limit, abuse burst count and daily token budget through Postgres."""
 import asyncio
+import json
 import logging
 import os
 import subprocess
@@ -129,10 +130,10 @@ def free_port() -> int:
         return sock.getsockname()[1]
 
 
-def _start(port: int, db_url: str) -> subprocess.Popen:
+def _start(port: int, db_url: str, **extra: str) -> subprocess.Popen:
     env = {k: v for k, v in os.environ.items() if not k.startswith("NORTHCX_")}
     env.update({"NORTHCX_DEMO": "1", "NORTHCX_API_KEY": "k" * 32, "PORT": str(port), "PYTHONPATH": str(BACKEND),
-                "NORTHCX_DATABASE_URL": db_url, "NORTHCX_LIMITS_BACKEND": "postgres", "NORTHCX_RATE_LIMIT_PER_MINUTE": "10"})
+                "NORTHCX_DATABASE_URL": db_url, **extra})
     return subprocess.Popen([sys.executable, "-m", "northcx"], env=env, cwd=BACKEND, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
@@ -155,9 +156,24 @@ def _status(port: int) -> int:
         return e.code
 
 
+async def test_a_restarted_server_goes_on_from_the_days_count(db_url, engine):
+    """With no setting about limits: the count was kept in memory, so a restart gave the whole daily limit back."""
+    await PgUsageLedger(engine).charge("support", 4321)        # what a server counted before it was stopped
+    port = free_port()
+    proc = _start(port, db_url.replace("+asyncpg", ""))
+    try:
+        await asyncio.to_thread(_wait, port, proc)
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/usage", headers={"authorization": "Bearer " + "k" * 32})
+        out = await asyncio.to_thread(lambda: json.loads(urllib.request.urlopen(req, timeout=5).read()))
+    finally:
+        proc.terminate()
+        await asyncio.to_thread(proc.wait, 10)
+    assert out["today"]["tokens"] == 4321 and out["byAgent"][0]["agent"] == "support"
+
+
 def test_two_real_server_processes_enforce_one_limit(db_url, engine):
     ports = [free_port(), free_port()]
-    procs = [_start(p, db_url.replace("+asyncpg", "")) for p in ports]
+    procs = [_start(p, db_url.replace("+asyncpg", ""), NORTHCX_LIMITS_BACKEND="postgres", NORTHCX_RATE_LIMIT_PER_MINUTE="10") for p in ports]
     try:
         for port, proc in zip(ports, procs):
             _wait(port, proc)

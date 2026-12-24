@@ -38,7 +38,7 @@ def build_runtime(c: SimpleNamespace) -> None:
         sys.exit("NORTHCX_LIMITS_BACKEND=postgres needs NORTHCX_DATABASE_URL: the counters live in the database")
     c.limits_backend = limits_backend
     if role != "all" and limits_backend != "postgres":
-        print("NOTE: with separate API and worker processes also set NORTHCX_LIMITS_BACKEND=postgres, or each process keeps its own rate limits and token budget.")
+        print("NOTE: with separate API and worker processes also set NORTHCX_LIMITS_BACKEND=postgres, or each process keeps its own rate limits.")
     c.role = role
     c.leases = PgLeases(c.engine) if c.db_url else None
     if role != "all":
@@ -100,11 +100,11 @@ def build_runtime(c: SimpleNamespace) -> None:
     notifier = CompositeNotifier(*filter(None, (notifier, mailbox, sms_setup, whatsapp_setup)))
     runtime = Runtime(llm, store, traces, approvals, Outbox(outbox_repo, notifier), handoffs, secrets, monitor=Monitor(monitor_repo), privacy=privacy_backend, router=router, inbox=inbox, exports=exports, context=context_source,
                       memories=memory_repo if os.environ.get("NORTHCX_MEMORY", "1") != "0" else None,
-                      compactor=(Compactor(llm, int(os.environ["NORTHCX_SUMMARIZE_AFTER_TOKENS"]), model=os.environ.get("NORTHCX_SUMMARY_MODEL") or None)
-                                 if os.environ.get("NORTHCX_SUMMARIZE_AFTER_TOKENS") else None),
-                      ledger=(PgUsageLedger if limits_backend == "postgres" else UsageLedger)(*(([engine] if limits_backend == "postgres" else [])
+                      ledger=(PgUsageLedger if c.db_url else UsageLedger)(*(([engine] if c.db_url else [])      # in the database whenever there is one: a restart must not reset the day's count
                               + [int(os.environ["NORTHCX_DAILY_TOKEN_BUDGET"]) if os.environ.get("NORTHCX_DAILY_TOKEN_BUDGET") else None,
                                  money_limit, currency])))
+    if os.environ.get("NORTHCX_SUMMARIZE_AFTER_TOKENS"):
+        runtime.compactor = Compactor(runtime.counted("summaries", by_agent=True), int(os.environ["NORTHCX_SUMMARIZE_AFTER_TOKENS"]), model=os.environ.get("NORTHCX_SUMMARY_MODEL") or None)
     if c.db_url:  # drafts waiting for a person (shadow mode) must survive a restart
         from northcx.db import PgShadowDrafts
         runtime.shadow = PgShadowDrafts(c.engine)
@@ -167,7 +167,9 @@ def build_runtime(c: SimpleNamespace) -> None:
     runtime.org_templates = OrgTemplateService(PgOrgTemplates(c.engine) if c.db_url else None, set(load_templates(LIBRARY)))
     from northcx.budget_settings import BudgetSettings
     from northcx.db import PgSettings
+    from northcx.model_prices import ModelPrices
     runtime.budget_settings = runtime.ledger.settings = BudgetSettings(PgSettings(c.engine) if c.db_url else None)
+    runtime.model_prices = ModelPrices(runtime.budget_settings.repo)
     if c.providers is not None:  # every answer is costed from the operator's own prices (the usage pages need it, and a limit can be set from the Admin app at any time)
         runtime.pricing = c.providers.price_for
     if db_url:
@@ -202,7 +204,7 @@ def build_runtime(c: SimpleNamespace) -> None:
     if assist_mode not in ("off", "on-demand", "auto"):
         sys.exit("NORTHCX_ASSIST must be off, on-demand or auto")
     if assist_mode != "off":
-        runtime.assist = AssistService(llm, os.environ.get("NORTHCX_ASSIST_MODEL") or None)
+        runtime.assist = AssistService(runtime.counted("reply suggestions"), os.environ.get("NORTHCX_ASSIST_MODEL") or None)
         runtime.assist_auto = assist_mode == "auto"
     c.runtime = runtime
     c.verify_service = verify_service

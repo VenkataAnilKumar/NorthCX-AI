@@ -23,6 +23,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **A WooCommerce shop:** an admin connects it under **Connections**. Agents can then look up a customer's own order and ask for a refund. The server checks that the order is theirs, and a person approves each refund unless an admin allows a total per order.
 - **Other systems:** an admin connects any system that has an MCP address under **Connections** and ticks the actions agents may use. A person approves each use, unless the admin lets the actions that only look things up run on their own. An action the system changes later stops until it is allowed again. Before, this needed the API and the settings file, and a later change was noticed only when someone checked.
 - **SMS and WhatsApp:** an admin connects a Twilio number or a WhatsApp business number under **Connections**. The page shows what to enter at Twilio or Meta. Before, this needed the settings file. Tested with stand-ins, not yet with a real account.
+- **AI costs:** what the AI models used and cost, by day, agent, model and other use. An admin enters the price of each model and sets a daily limit in money or tokens. Before, prices needed a settings file.
 - **Audit log:** who did what and when, filtered by person or action, and a check that nobody has changed it.
 - **The agent server is part of this repository,** in `apps/agent-server`. It runs the customer agents, approvals and audit log, and came from the NorthCX repository. `pnpm dev` and `pnpm start` run it beside the app with the same `.env`.
 - The chat widget for your website, in `apps/agent-server/widget`.
@@ -53,6 +54,10 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- The daily AI limits counted only the agents' own answers. They now also count safety checks, summaries, suggested replies, drafting, research tasks and simulations with the real model, so an existing limit is reached sooner.
+- A restart of the agent server gave the whole daily AI limit back, because the count was kept in memory. It is now kept in the database whenever there is one.
+- With `NORTHCX_MASTER_KEY` set, the agent server reported that no AI provider was set up and refused every spending limit.
+- A model that answers under a longer name than the one in the settings was counted as free. So was the thinking of models whose service reports it only in the total.
 - A password, PIN or card security code that a customer types in a chat is now hidden before it is saved or sent to the AI, like card numbers already were. It has to follow the word: "my password is Blue42". A password that is an ordinary word, such as "my password is sunshine", is still not caught.
 - Customer agents are now told to ask for a missing detail, such as an order number, before passing the customer to a person, and never to show a customer a code such as "in_transit".
 - Customer agents could not finish an action on Gemini: Google refused the step after it, and the customer was passed to a person.

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from examples.support_agent import support_agent
 from northcx.access import AccessControl
 from northcx.automations import AutomationService
-from northcx.budget_settings import InMemorySettings
+from northcx.budget_settings import BudgetSettings, InMemorySettings
 from northcx.channels.email import InMemoryEmailRepo
 from northcx.channels.mailbox import Mailbox
 from northcx.crawl_schedule import CrawlScheduler, InMemorySchedules
@@ -19,6 +19,7 @@ from northcx.customers import CustomerService, InMemoryNotes
 from northcx.knowledge import InMemoryKnowledge
 from northcx.llm import ScriptedLLM, text, tool_call
 from northcx.memory import InMemoryMemories
+from northcx.model_prices import ModelPrices
 from northcx.runtime import Runtime
 from northcx.server import create_app
 from northcx.store import InMemoryStore
@@ -49,6 +50,7 @@ def in_memory():
     rt.automations, rt.customers = AutomationService(), CustomerService(InMemoryNotes())
     rt.mailbox = Mailbox(InMemorySettings(), Vault(InMemorySecrets(), "m" * 40), InMemoryEmailRepo(), set(), None, FakeServer(), lookup)
     rt.shop, _ = test_shop.make()
+    rt.budget_settings = rt.ledger.settings = BudgetSettings()
     return rt, crawling(InMemoryKnowledge())
 
 
@@ -63,6 +65,8 @@ def on_postgres(engine):
     rt.coaching, rt.judgements, rt.rubrics = db.PgCoaching(engine), db.PgJudgements(engine), RubricService(settings)
     rt.mailbox = Mailbox(settings, Vault(db.PgSecrets(engine), "m" * 40), db.PgEmailRepo(engine), set(), None, FakeServer(), lookup)
     rt.shop, _ = test_shop.make()
+    rt.ledger, rt.budget_settings, rt.model_prices = db.PgUsageLedger(engine), BudgetSettings(settings), ModelPrices(settings)
+    rt.ledger.settings = rt.budget_settings
     rt.shop.settings, rt.shop.vault = settings, rt.mailbox.vault
     return rt, {**crawling(db.PgKnowledge(engine), db.PgCrawlJobs(engine), db.PgSchedules(engine)), "insights": InsightsService(db.PgInsightsSource(engine)),
                 "feedback": db.PgFeedback(engine), "reviews": db.PgReviews(engine), "tags": db.PgTags(engine), "audit": db.PgAudit(engine)}
@@ -88,6 +92,8 @@ def staff_flows(rt, stores, models, seen):
         quality(call)
         customers(call)
         automations(call, person("ann", "release_manager"), person("ben", "release_manager"), person("rev", "reviewer"))
+        client.portal.call(used, rt)
+        costs(call)
         people(call)
         channels(call, rt.mailbox, client.portal)
         shop(call)
@@ -186,6 +192,22 @@ def people(call):
     call("POST", f"/v1/keys/{key['id']}/revoke", "/v1/keys/{key_id}/revoke")
     assert call("GET", "/v1/audit")["entries"] and call("GET", "/v1/audit/names")["actors"]
     assert call("GET", "/v1/audit/verify")["ok"] is True
+
+
+async def used(rt):
+    await rt.ledger.charge("support", 1500, 0.25, model="pub:big", team="Billing")
+    await rt.ledger.charge("use:drafting", 700, model="pub:big")
+
+
+def costs(call):
+    out = call("GET", "/v1/usage")
+    assert (out["byAgent"][0]["cost"], out["byUse"][0]["name"], out["byTeam"][0]["name"], out["today"]["tokens"]) == (0.25, "drafting", "Billing", 2200)
+    assert call("GET", "/v1/models/prices")["models"][0]["price"] is None
+    assert call("PUT", "/v1/models/prices", json={"model": "pub:big", "inputPerMillion": 2, "outputPerMillion": 8})["source"] == "app"
+    call("DELETE", "/v1/models/prices", params={"model": "pub:big"})
+    call("PUT", "/v1/budgets", json={"dailyTokenLimit": 50000})
+    assert call("GET", "/v1/usage")["limits"] == {"dailyTokenLimit": 50000, "dailyMoneyLimit": None, "setInApp": True}
+    call("DELETE", "/v1/budgets")
 
 
 def shop(call):

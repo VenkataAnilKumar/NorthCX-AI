@@ -192,6 +192,15 @@ Open **Settings → AI models** and add a key for one provider. OpenAI is the de
 
 No assistant chat with a real model has been tested yet. Customer agents have been: see [Tried with real models](../apps/agent-server/docs/model-providers.md#tried-with-real-models).
 
+### Limit what customer agents may spend
+
+1. Open **AI costs** with an `admin` key. Under **What each model costs**, enter the price of a million tokens read and written from your provider's price list. Enter 0 for a model on your own computer.
+2. Under **Daily limits**, enter the most to spend in a day, the most tokens, or both. A limit in money needs a price for every model the server may call, and the page names the ones without.
+
+At the limit, agents stop asking the AI and new messages go to a person, until midnight UTC. The answer that crosses the limit is still finished. Safety checks on that answer still run, so the day can end a little above the limit.
+
+These figures are NorthCX's own count, and your provider's bill is what you pay. They cover customer agents and what the agent server does, not your team's assistants under **Settings → AI models**. Set a limit at your provider too, if it offers one.
+
 ## Run a finished build
 
 ```bash

@@ -119,6 +119,8 @@ describe('useNavLayout', () => {
     expect(shown()).toEqual([]);
     mocks.permissions = ['audit:read'];
     expect(shown()).toEqual(['audit-log']);
+    mocks.permissions = ['insights:read'];
+    expect(shown()).toEqual(['costs']);
     mocks.permissions = ['audit:read', 'keys:manage'];
     expect(shown()).toEqual(['people', 'connections', 'audit-log']);
   });

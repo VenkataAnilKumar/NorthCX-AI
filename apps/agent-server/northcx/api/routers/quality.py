@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from northcx.api.common import _err
+from northcx.api.common import _err, model_failed
 from northcx.api.deps import AppDeps
 from northcx.api.models import CoachingBody, JudgeBody, RubricBody
 from northcx.api.staff_responses import Calibration, CoachingEntry, CoachingList, Deleted, ModelOpinion, Rubric, RubricReset, Scorecards
@@ -119,19 +119,16 @@ def register(app: FastAPI, d: AppDeps) -> None:
         from northcx.types import LLMRequest, text_of
         if not await traces.summaries(body.session_id, 1):
             return _err(404, "not_found", "Unknown conversation")
-        led = getattr(runtime, "ledger", None)
-        if led is not None and await led.over_budget():
-            return _err(402, "budget", "The daily budget is used up")
         lines = "\n".join(f"{m['from']}: {mask(m['text'], 600)}" for m in transcript(await runtime.store.load_messages(body.session_id))[:60])
         if not lines.strip():
             return _err(409, "conflict", "That conversation has nothing to judge")
         try:
-            res = await runtime.llm.complete(LLMRequest(system=JUDGE_SYSTEM, messages=[{"role": "user", "content": lines}], model=None, max_tokens=300))
+            res = await runtime.counted("quality checks").complete(LLMRequest(system=JUDGE_SYSTEM, messages=[{"role": "user", "content": lines}], model=None, max_tokens=300))
             verdict = parse_judgement(text_of(res.content))
         except QAError as e:
             return _err(502, "model_unusable", str(e))
-        except Exception:
-            return _err(502, "model_unavailable", "The model could not be reached; try again")
+        except Exception as e:
+            return model_failed(e, "quality check")
         rubric = await rubrics.get()
         j = Judgement(body.session_id, verdict["verdict"], verdict["reason"], rubric["version"], request.state.identity.name)
         await judgements.put(j)
