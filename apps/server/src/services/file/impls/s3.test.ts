@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FileModel } from '@/database/models/file';
+import { FileS3 } from '@/server/modules/S3';
 
 import { S3StaticFileImpl } from './s3';
 
@@ -462,5 +463,15 @@ describe('S3StaticFileImpl', () => {
       );
       expect(fileService['s3'].uploadMedia).toHaveBeenCalledWith(testKey, testBuffer);
     });
+  });
+
+  it('needs no storage settings until a file is used', async () => {
+    vi.mocked(FileS3).mockImplementationOnce(function () {
+      throw new Error('S3 environment variables are not set completely');
+    });
+
+    const service = new S3StaticFileImpl({} as any);
+
+    await expect(service.deleteFile('a.txt')).rejects.toThrow('S3 environment variables');
   });
 });

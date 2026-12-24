@@ -36,12 +36,17 @@ const getPresignedPreviewCacheTtlSeconds = (expiresInSeconds: number) =>
  * S3-based file service implementation
  */
 export class S3StaticFileImpl implements FileServiceImpl {
-  private readonly s3: FileS3;
+  private client?: FileS3;
   private readonly db: NorthCXDatabase;
 
   constructor(db: NorthCXDatabase) {
     this.db = db;
-    this.s3 = new FileS3();
+  }
+
+  /** Opened on first use: without storage settings only the calls that need a file fail. */
+  private get s3() {
+    this.client ??= new FileS3();
+    return this.client;
   }
 
   async deleteFile(key: string) {
