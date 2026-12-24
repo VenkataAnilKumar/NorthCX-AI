@@ -209,18 +209,6 @@ describe('SkillSlice (replica)', () => {
       expect(await syncCalls('skillDetail')).toHaveLength(0);
     });
 
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchSkillDetail({ identifier: 'github.acme.a' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
-
     it('evicts a hydrated detail when revalidation answers NOT_FOUND', async () => {
       const key = skillDetailQueryKey({ identifier: 'github.acme.a', locale: 'en-US' });
       // The persisted detail the detail route would keep painting: it only

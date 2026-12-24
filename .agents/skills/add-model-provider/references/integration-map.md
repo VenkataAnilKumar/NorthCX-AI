@@ -24,7 +24,7 @@ Use this map to locate the current code. Verify paths and consumers before editi
 
 Provider-specific `*_MODEL_LIST` and `*_PROXY_URL` may be consumed dynamically. Trace the configuration path before adding redundant schema entries or documenting an unsupported variable. The deprecated `NORTHCX_DEFAULT_MODEL_LIST` is not a substitute for the modern model map; inspect actual consumers before changing it.
 
-Provider description translations live in `locales/en-US/providers.json` and `locales/zh-CN/providers.json` as flat `<provider-id>.description` keys. `packages/locales/src/default/providers.ts` derives defaults from the cards and is not a per-provider manual registry. Verify these translations even if the precedent PR omitted them.
+Provider descriptions come from the provider cards: `packages/locales/src/default/providers.ts` derives them and is not a per-provider manual registry.
 
 ## Contrasting Examples
 

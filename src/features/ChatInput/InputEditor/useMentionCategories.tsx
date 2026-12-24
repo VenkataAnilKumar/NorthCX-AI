@@ -19,7 +19,7 @@ import { assistantListQueryKey } from '@/store/discover/slices/assistant/project
 import { normalizeSkillListParams } from '@/store/discover/slices/skill/action';
 import { skillListQueryKey } from '@/store/discover/slices/skill/projection';
 import { useGlobalStore } from '@/store/global';
-import { globalGeneralSelectors, systemStatusSelectors } from '@/store/global/selectors';
+import { systemStatusSelectors } from '@/store/global/selectors';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useToolStore } from '@/store/tool';
@@ -97,10 +97,6 @@ const useMarketMentionScope = () => {
  */
 export const useMentionSourceSync = (enabled: boolean) => {
   const { agentsEnabled, skillsEnabled } = useMarketMentionScope();
-  // The market lists are keyed by UI language, read when the sync runs. The
-  // editor re-renders on a language switch through `useTranslation`; this
-  // leaf must subscribe itself or keep syncing the old language's lists.
-  useGlobalStore(globalGeneralSelectors.currentLanguage);
 
   // The installed-skill list is otherwise only fetched by skill settings pages;
   // without it here, a Market skill installed from this menu (or anywhere

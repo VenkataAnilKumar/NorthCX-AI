@@ -17,8 +17,6 @@ import {
   DEFAULT_RESOURCE_MANAGER_COLUMN_WIDTHS,
 } from '@/store/global/initialState';
 import type { StoreSetter } from '@/store/types';
-import type { LocaleMode } from '@/types/locale';
-import { switchLang } from '@/utils/client/switchLang';
 import { merge } from '@/utils/merge';
 import { setNamespace } from '@/utils/storeDebug';
 
@@ -139,27 +137,6 @@ export class GlobalGeneralActionImpl {
       const top = (window.screen.height - height) / 2;
       const features = `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes,status=yes`;
       window.open(browserUrl, `group_${groupId}_topic_${topicId}`, features);
-    }
-  };
-
-  switchLocale = (
-    locale: LocaleMode,
-    { skipBroadcast }: { skipBroadcast?: boolean } = {},
-  ): void => {
-    this.#get().updateSystemStatus({ language: locale });
-
-    switchLang(locale);
-
-    if (isDesktop && !skipBroadcast) {
-      (async () => {
-        try {
-          const { ensureElectronIpc } = await import('@/utils/electron/ipc');
-
-          await ensureElectronIpc().system.updateLocale(locale);
-        } catch (error) {
-          console.error('Failed to update locale in main process:', error);
-        }
-      })();
     }
   };
 

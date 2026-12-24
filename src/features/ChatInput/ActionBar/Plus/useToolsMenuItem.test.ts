@@ -6,8 +6,6 @@ import { initialState } from '@/store/global/initialState';
 
 import { useToolsMenuItem } from './useToolsMenuItem';
 
-vi.mock('@/utils/client/switchLang', () => ({ switchLang: vi.fn() }));
-
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useTranslation: () => ({ t: (key: string) => key }),

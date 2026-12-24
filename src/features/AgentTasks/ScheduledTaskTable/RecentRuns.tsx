@@ -58,7 +58,7 @@ interface RecentRunsProps {
  * going well" without opening the task.
  */
 export const RecentRuns = ({ now, runs }: RecentRunsProps) => {
-  const { t, i18n } = useTranslation('chat');
+  const { t } = useTranslation('chat');
 
   if (!runs || runs.length === 0) {
     return (
@@ -68,7 +68,6 @@ export const RecentRuns = ({ now, runs }: RecentRunsProps) => {
     );
   }
 
-  const locale = i18n.language;
   const dateTimeFormat = t('taskSchedule.nextRun.format');
   const chronological = runs.toReversed();
   const latest = runs[0];
@@ -94,7 +93,6 @@ export const RecentRuns = ({ now, runs }: RecentRunsProps) => {
                 seq: run.seq,
                 time: formatRunMoment(run.completedAt ?? run.createdAt, {
                   dateTimeFormat,
-                  locale,
                   now,
                 }),
               })}
@@ -111,7 +109,7 @@ export const RecentRuns = ({ now, runs }: RecentRunsProps) => {
         })}
       </Flexbox>
       <Text ellipsis fontSize={12} style={{ minWidth: 0 }} type={'secondary'}>
-        {formatRelativeToNow(latest.completedAt ?? latest.createdAt, now, locale)}
+        {formatRelativeToNow(latest.completedAt ?? latest.createdAt, now)}
       </Text>
     </Flexbox>
   );

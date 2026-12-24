@@ -37,14 +37,12 @@ export const truncateDescription = (text: string | null | undefined, max = 200) 
 
 interface BuildPageMetaOptions {
   description: string;
-  locale?: string;
   title: string;
   type?: 'article' | 'website';
 }
 
 export const buildPageMeta = ({
   description,
-  locale = 'en-US',
   title,
   type = 'website',
 }: BuildPageMetaOptions): MetaDescriptor[] => [
@@ -57,7 +55,7 @@ export const buildPageMeta = ({
   { content: description, property: 'og:description' },
   { content: type, property: 'og:type' },
   { content: BRANDING_NAME, property: 'og:site_name' },
-  { content: locale.replace('-', '_'), property: 'og:locale' },
+  { content: 'en_US', property: 'og:locale' },
   { content: OG_IMAGE_URL, property: 'og:image' },
   { content: title, property: 'og:image:alt' },
   { content: 'summary_large_image', name: 'twitter:card' },

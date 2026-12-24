@@ -232,7 +232,7 @@ Source of truth: `packages/locales/src/default/plugin.ts`. Keys follow `builtins
 | `builtins.<identifier>.inspector.<…>` | Extra Inspector strings ("no results", chips, counters)      |
 | `builtins.<identifier>.<feature>.<…>` | Render / Intervention strings, free-form per tool            |
 
-Also write the `locales/en-US/plugin.json` and `locales/zh-CN/plugin.json` entries by hand; the other locales fall back to English until someone runs `bun run i18n`. (See the **i18n** skill for the full workflow.)
+See the **i18n** skill for how texts are written.
 
 ---
 

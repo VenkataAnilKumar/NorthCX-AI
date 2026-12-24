@@ -4,7 +4,6 @@ import path from 'node:path';
 import { Hono } from 'hono';
 
 import { auth } from '@/auth';
-import { NORTHCX_LOCALE_COOKIE } from '@/const/locale';
 import {
   hasMicroAppShell,
   renderAuthShell,
@@ -67,19 +66,18 @@ const VERIFY_RUN_PAGE = /^\/verify\/.*$/;
 const renderShell = (route: PageRoute, request: Request, isPublic: boolean) => {
   switch (route.app) {
     case 'auth': {
-      return renderAuthShell({ locale: route.locale, pathname: route.pathname });
+      return renderAuthShell({ pathname: route.pathname });
     }
     case 'share': {
-      return renderShareShell({ locale: route.locale });
+      return renderShareShell();
     }
     case 'workbench': {
-      return renderWorkbenchShell({ locale: route.locale });
+      return renderWorkbenchShell();
     }
     default: {
       return renderMainShell({
         bootstrap: isPublic || request.method !== 'GET' ? undefined : loadSpaBootstrap(request),
         isMobile: route.isMobile,
-        locale: route.locale,
       });
     }
   }
@@ -153,12 +151,6 @@ app.on(['GET', 'HEAD'], '*', async (c) => {
   }
 
   const response = await renderShell(route, c.req.raw, isPublic);
-  if (route.persistLocale) {
-    response.headers.append(
-      'set-cookie',
-      `${NORTHCX_LOCALE_COOKIE}=${route.persistLocale}; Path=/; Max-Age=${60 * 60 * 24 * 90}; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`,
-    );
-  }
 
   return compressResponse(c.req.raw, response);
 });

@@ -42,7 +42,7 @@ const styles = stylex.create({
 const EMPTY_VERSIONS: WorkVersionItem[] = [];
 
 const VersionList = memo<{ workId: string }>(({ workId }) => {
-  const { i18n, t } = useTranslation(['chat', 'common']);
+  const { t } = useTranslation(['chat', 'common']);
   const params = useMemo(() => ({ workId }), [workId]);
   const { error, isHydrated } = workActions.useFetchWorkVersions(params, {
     revalidateOnFocus: false,
@@ -88,7 +88,6 @@ const VersionList = memo<{ workId: string }>(({ workId }) => {
         const time = formatTaskItemDate(version.createdAt, {
           formatOtherYear: t('time.formatOtherYear', { ns: 'common' }),
           formatThisYear: t('time.formatThisYear', { ns: 'common' }),
-          locale: i18n.language,
         });
 
         return (

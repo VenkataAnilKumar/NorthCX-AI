@@ -4,7 +4,6 @@ import { useLoaderData } from 'react-router';
 import { SWRConfig, unstable_serialize } from 'swr';
 
 import { shareKeys } from '@/libs/swr/keys';
-import { resolveRequestLocale } from '@/locales/requestLocale';
 
 import {
   readSharedTopicFirstPage,
@@ -19,7 +18,6 @@ import { createServerLambdaClient } from '../lib/serverTrpc';
 
 export const loader = async ({ context, params, request }: LoaderFunctionArgs) => {
   const shareId = params.id!;
-  const locale = resolveRequestLocale(request);
   const apiBase = context.get(cloudflareContext).env.SHARE_API_BASE as string | undefined;
   const client = createServerLambdaClient(request, apiBase);
 
@@ -39,8 +37,7 @@ export const loader = async ({ context, params, request }: LoaderFunctionArgs) =
     firstPage,
     messageReadMode,
     byline: topic ? buildTopicByline(topic) : undefined,
-    description: shareMetaDescription(await loadShareT(locale), 'topicDescription'),
-    locale,
+    description: shareMetaDescription(await loadShareT(), 'topicDescription'),
     shareId,
     topic,
   };
@@ -66,7 +63,6 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     description: [truncateDescription(loaderData?.byline), loaderData?.description]
       .filter(Boolean)
       .join(' · '),
-    locale: loaderData?.locale,
     title: title ? `${title} · ${BRANDING_NAME}` : BRANDING_NAME,
     type: 'article',
   });

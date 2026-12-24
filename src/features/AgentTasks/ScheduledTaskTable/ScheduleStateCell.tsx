@@ -17,8 +17,7 @@ const FLEX_MIN_WIDTH_0 = { minWidth: 0 };
  * its place. The reason is the cell's text; the tooltip only adds what to do.
  */
 export const ScheduleStateCell = ({ now, state }: ScheduleStateCellProps) => {
-  const { t, i18n } = useTranslation('chat');
-  const locale = i18n.language;
+  const { t } = useTranslation('chat');
 
   if (state.health === 'scheduled') {
     if (!state.nextRunAt) {
@@ -33,12 +32,11 @@ export const ScheduleStateCell = ({ now, state }: ScheduleStateCellProps) => {
         <Text style={{ flex: 'none' }} weight={500}>
           {formatRunMoment(state.nextRunAt, {
             dateTimeFormat: t('taskSchedule.nextRun.format'),
-            locale,
             now,
           })}
         </Text>
         <Text ellipsis fontSize={12} style={FLEX_MIN_WIDTH_0} type={'secondary'}>
-          {formatRelativeToNow(state.nextRunAt, now, locale)}
+          {formatRelativeToNow(state.nextRunAt, now)}
         </Text>
       </Flexbox>
     );
@@ -49,7 +47,7 @@ export const ScheduleStateCell = ({ now, state }: ScheduleStateCellProps) => {
       <Text ellipsis>
         {state.runningSince
           ? t('taskList.scheduled.state.running', {
-              duration: formatElapsed(state.runningSince, now, locale),
+              duration: formatElapsed(state.runningSince, now),
             })
           : t('taskList.scheduled.state.runningNoDuration')}
       </Text>
@@ -72,7 +70,7 @@ export const ScheduleStateCell = ({ now, state }: ScheduleStateCellProps) => {
       hint: t('taskList.scheduled.state.overrun.hint'),
       text: state.runningSince
         ? t('taskList.scheduled.state.overrun', {
-            duration: formatElapsed(state.runningSince, now, locale),
+            duration: formatElapsed(state.runningSince, now),
           })
         : t('taskList.scheduled.state.runningNoDuration'),
     },

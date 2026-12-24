@@ -1,9 +1,7 @@
 import urlJoin from 'url-join';
 
-import { DEFAULT_LANG, isLocaleNotSupport } from '@/const/locale';
+import { DEFAULT_LANG } from '@/const/locale';
 import { appEnv } from '@/envs/app';
-import { type Locales } from '@/locales/resources';
-import { normalizeLocale } from '@/locales/resources';
 import { EdgeConfig } from '@/server/services/edgeConfig';
 import { CacheRevalidate, CacheTag } from '@/types/discover';
 
@@ -15,37 +13,15 @@ export class AssistantStore {
     this.baseUrl = baseUrl || appEnv.AGENTS_INDEX_URL;
   }
 
-  private getAgentIndexUrl = (baseUrl: string, lang: Locales = DEFAULT_LANG) => {
-    if (isLocaleNotSupport(lang)) return baseUrl;
-
-    return urlJoin(baseUrl, `index.${normalizeLocale(lang)}.json`);
-  };
-
-  private getAgentUrl = (baseUrl: string, identifier: string, lang: Locales = DEFAULT_LANG) => {
-    if (isLocaleNotSupport(lang)) return urlJoin(baseUrl, `${identifier}.json`);
-
-    return urlJoin(baseUrl, `${identifier}.${normalizeLocale(lang)}.json`);
-  };
-
-  getAgentIndex = async (locale: Locales = DEFAULT_LANG): Promise<any[]> => {
+  getAgentIndex = async (): Promise<any[]> => {
     if (!this.baseUrl) return [];
 
     let res: Response;
     try {
-      res = await fetch(this.getAgentIndexUrl(this.baseUrl, locale as any), {
+      res = await fetch(urlJoin(this.baseUrl, `index.${DEFAULT_LANG}.json`), {
         cache: 'force-cache',
         next: { revalidate: CacheRevalidate.List, tags: [CacheTag.Discover, CacheTag.Assistants] },
       });
-
-      if (res.status === 404) {
-        res = await fetch(this.getAgentIndexUrl(this.baseUrl, DEFAULT_LANG), {
-          cache: 'force-cache',
-          next: {
-            revalidate: CacheRevalidate.List,
-            tags: [CacheTag.Discover, CacheTag.Assistants],
-          },
-        });
-      }
 
       if (!res.ok) {
         console.warn('fetch agent index error:', await res.text());
@@ -88,25 +64,16 @@ export class AssistantStore {
     }
   };
 
-  getAgent = async (identifier: string, lang: Locales = DEFAULT_LANG): Promise<any> => {
+  getAgent = async (identifier: string): Promise<any> => {
     if (!this.baseUrl) return;
 
-    let res = await fetch(this.getAgentUrl(this.baseUrl, identifier, lang), {
+    const res = await fetch(urlJoin(this.baseUrl, `${identifier}.${DEFAULT_LANG}.json`), {
       cache: 'force-cache',
       next: {
         revalidate: CacheRevalidate.Details,
         tags: [CacheTag.Discover, CacheTag.Assistants],
       },
     });
-    if (!res.ok) {
-      res = await fetch(this.getAgentUrl(this.baseUrl, identifier, DEFAULT_LANG), {
-        cache: 'force-cache',
-        next: {
-          revalidate: CacheRevalidate.Details,
-          tags: [CacheTag.Discover, CacheTag.Assistants],
-        },
-      });
-    }
     if (!res.ok) return;
     const data = await res.json();
     return data;

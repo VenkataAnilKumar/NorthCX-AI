@@ -1,18 +1,18 @@
 import { createInstance } from 'i18next';
 import { describe, expect, it } from 'vitest';
 
-import enUS from '../../../../locales/en-US/plugin.json';
-import zhCN from '../../../../locales/zh-CN/plugin.json';
+import enUS from '@/locales/default/plugin';
+
 import { getMcpManifestSummary } from './mcpManifestSummary';
 
 const i18n = createInstance();
 await i18n.init({
   fallbackLng: 'en-US',
-  resources: { 'en-US': { plugin: enUS }, 'zh-CN': { plugin: zhCN } },
+  resources: { 'en-US': { plugin: enUS } },
 });
 
-const summary = (manifest: Parameters<typeof getMcpManifestSummary>[0], locale = 'en-US') =>
-  getMcpManifestSummary(manifest, i18n.getFixedT(locale, 'plugin'), locale);
+const summary = (manifest: Parameters<typeof getMcpManifestSummary>[0]) =>
+  getMcpManifestSummary(manifest, i18n.getFixedT('en-US', 'plugin'), 'en-US');
 
 describe('MCP preview capability summary', () => {
   it.each([undefined, []])('omits missing or empty capabilities (%s)', (empty) => {
@@ -37,13 +37,5 @@ describe('MCP preview capability summary', () => {
   it('does not require tools when the server only provides prompts or resources', () => {
     expect(summary({ api: [], prompts: [{}] })).toBe('1 prompt');
     expect(summary({ api: [], resources: [{}] })).toBe('1 resource');
-  });
-
-  it('translates counts and the empty state into Chinese', () => {
-    expect(summary({ api: [{}, {}, {}] }, 'zh-CN')).toBe('3 个工具');
-    expect(summary({ api: [{}], prompts: [{}], resources: [{}] }, 'zh-CN')).toBe(
-      '1 个提示词、1 个资源和1 个工具',
-    );
-    expect(summary({ api: [] }, 'zh-CN')).toBe('没有工具、提示词或资源');
   });
 });

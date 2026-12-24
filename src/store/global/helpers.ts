@@ -1,6 +1,5 @@
-import { useGlobalStore } from '@/store/global/index';
 import { globalGeneralSelectors } from '@/store/global/selectors';
 
-const getCurrentLanguage = () => globalGeneralSelectors.currentLanguage(useGlobalStore.getState());
+const getCurrentLanguage = () => globalGeneralSelectors.currentLanguage();
 
 export const globalHelpers = { getCurrentLanguage };

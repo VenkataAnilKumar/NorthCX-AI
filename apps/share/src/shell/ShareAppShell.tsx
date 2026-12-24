@@ -11,7 +11,6 @@ import ShareLocale from './ShareLocale';
 import ShareTheme from './ShareTheme';
 
 interface ShareAppShellProps extends PropsWithChildren {
-  locale?: string;
   resources?: ShareResources;
   serverConfig?: SPAServerConfig | null;
 }
@@ -26,12 +25,8 @@ const ShareAppShell = memo<ShareAppShellProps>((props) => {
         : window.__SERVER_CONFIG__
       : (props.serverConfig ?? undefined);
 
-  const locale =
-    props.locale ??
-    (typeof document === 'undefined' ? 'en-US' : document.documentElement.lang || 'en-US');
-
   return (
-    <ShareLocale defaultLang={locale} resources={resources}>
+    <ShareLocale resources={resources}>
       <ShareTheme>
         <ServerConfigStoreProvider
           featureFlags={serverConfig?.featureFlags}

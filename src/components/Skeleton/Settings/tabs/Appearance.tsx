@@ -1,6 +1,5 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
 
 import SkeletonBar from '../../Bar';
@@ -11,14 +10,7 @@ import type { SettingsTabSkeleton } from './types';
 /** The idle auto-save hint ("loaded the latest version") on the right of a group head. */
 const SAVE_HINT = <SkeletonBar height={20} width={102} />;
 
-/** A `Select` at 50% of the 335px control column, right-aligned as the loaded one. */
-const HALF_SELECT = (
-  <Flexbox horizontal justify={'flex-end'} width={'100%'}>
-    <SkeletonBar height={32} width={'50%'} />
-  </Flexbox>
-);
-
-/** General: theme picker, language, motion and density. */
+/** General: theme picker, motion and density. */
 export const CommonSectionSkeleton = () => {
   const text = useSkeletonText('setting');
 
@@ -33,7 +25,6 @@ export const CommonSectionSkeleton = () => {
               label: text('settingCommon.themeMode.title', 32, 14),
               minWidth: undefined,
             },
-            { control: HALF_SELECT, label: text('settingCommon.lang.title', 32, 14) },
             {
               control: { height: 38, radius: 8, width: 230 },
               label: text('settingAppearance.animationMode.title', 64, 14),

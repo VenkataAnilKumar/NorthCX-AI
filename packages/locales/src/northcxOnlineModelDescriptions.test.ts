@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import enUSModels from '../../../locales/en-US/models.json';
-import zhCNModels from '../../../locales/zh-CN/models.json';
+import models from './default/models';
 import { northcxHubOnlineModelDescriptions } from './northcxOnlineModelDescriptions';
 
-const enUSDescriptions = enUSModels as Record<string, string>;
-const zhCNDescriptions = zhCNModels as Record<string, string>;
+const descriptions = models as Record<string, string>;
 
 const addedDescriptionKeys = [
   'northcx.deepseek-v4-flash-vision-exp.description',
@@ -22,9 +20,8 @@ const addedDescriptionKeys = [
 ] as const;
 
 describe('NorthCX online model descriptions', () => {
-  it.each(addedDescriptionKeys)('ships English and Chinese translations for %s', (key) => {
-    expect(enUSDescriptions[key]).toBe(northcxHubOnlineModelDescriptions[key]);
-    expect(zhCNDescriptions[key]).toMatch(/[\u3400-\u9FFF]/u);
+  it.each(addedDescriptionKeys)('ships the text of %s', (key) => {
+    expect(descriptions[key]).toBe(northcxHubOnlineModelDescriptions[key]);
   });
 
   it.each([
@@ -33,8 +30,7 @@ describe('NorthCX online model descriptions', () => {
       'gemini-3.1-flash-image:image.description',
       'gemini-3.1-flash-image-preview:image.description',
     ],
-  ])('ships the stable Google translation for %s', (stableKey, previewKey) => {
-    expect(enUSDescriptions[stableKey]).toBe(enUSDescriptions[previewKey]);
-    expect(zhCNDescriptions[stableKey]).toBe(zhCNDescriptions[previewKey]);
+  ])('ships the stable Google text for %s', (stableKey, previewKey) => {
+    expect(descriptions[stableKey]).toBe(descriptions[previewKey]);
   });
 });

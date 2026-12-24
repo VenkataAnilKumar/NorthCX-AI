@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html dir="ltr" lang="en-US">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -177,20 +177,6 @@
         if (resolvedTheme === 'dark' || resolvedTheme === 'light') {
           document.documentElement.setAttribute('data-theme', resolvedTheme);
         }
-
-        var hl = new URLSearchParams(location.search).get('hl');
-        var m = document.cookie.match(/(?:^|;\s*)NORTHCX_LOCALE=([^;]*)/);
-        var cookie = m ? decodeURIComponent(m[1]) : '';
-        var locale = hl || cookie || navigator.language || 'en-US';
-        if (locale === 'auto') locale = navigator.language || 'en-US';
-        if (hl && !cookie) {
-          document.cookie =
-            'NORTHCX_LOCALE=' + encodeURIComponent(hl) + ';path=/;max-age=7776000;SameSite=Lax';
-        }
-        document.documentElement.lang = locale;
-        var rtl = ['ar', 'arc', 'dv', 'fa', 'ha', 'he', 'khw', 'ks', 'ku', 'ps', 'ur', 'yi'];
-        document.documentElement.dir =
-          rtl.indexOf(locale.split('-')[0].toLowerCase()) >= 0 ? 'rtl' : 'ltr';
       })();
     </script>
     <script id="boot-shell-scope">

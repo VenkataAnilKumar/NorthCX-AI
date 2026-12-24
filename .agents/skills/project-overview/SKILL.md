@@ -55,7 +55,6 @@ git submodules.
 │           ├── router-hono/  # Hono endpoint routers and standalone runtime
 │           └── ...           # featureFlags, globalConfig, modules, routers, services, utils, workflows
 ├── docs/                     # setup guide
-├── locales/                  # en-US, zh-CN, ...
 ├── packages/                 # ~80 @northcx/* workspace packages — `ls` for the full set. Key ones:
 │   ├── agent-runtime/        # Agent runtime core
 │   ├── agent-signal/         # Agent Signal pipeline
@@ -66,7 +65,7 @@ git submodules.
 │   ├── database/             # src/{models,schemas,repositories}
 │   ├── model-bank/           # Model definitions & provider cards
 │   ├── model-runtime/        # src/{core,providers}
-│   ├── locales/              # i18n source of truth: packages/locales/src/default/
+│   ├── locales/              # Screen texts (English): packages/locales/src/default/
 │   ├── env/                  # env schemas (@/envs/* → packages/env/src/*)
 │   ├── app-config/
 │   ├── business/             # Product name, links and provider defaults

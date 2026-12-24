@@ -7,7 +7,6 @@ import {
   Flag,
   Gauge,
   GraduationCap,
-  Languages,
   Layers3,
   LayoutGrid,
   MemoryStick,
@@ -18,17 +17,12 @@ import {
 } from 'lucide-react';
 
 import FlagOverrideBadge from '@/features/DevFeatureFlagPanel/Badge';
-import { localeOptions } from '@/locales/resources';
-import { useGlobalStore } from '@/store/global';
-import { globalGeneralSelectors } from '@/store/global/selectors';
-import type { LocaleMode } from '@/types/locale';
 
 import { triggerResetOnboarding } from './actions';
 import { type DevDockItem, registerDevDockItems } from './registry';
 import { useDevDockStore } from './store';
 
 const subscribeDevDock = (listener: () => void) => useDevDockStore.subscribe(listener);
-const subscribeGlobal = (listener: () => void) => useGlobalStore.subscribe(listener);
 
 export const registerBuiltinDevDockItems = () => {
   const items: DevDockItem[] = [
@@ -158,24 +152,6 @@ export const registerBuiltinDevDockItems = () => {
       label: 'Reset Onboarding',
       onTrigger: triggerResetOnboarding,
       type: 'action',
-    },
-    {
-      getOptions: () => [
-        { label: 'auto · Follow system', value: 'auto' },
-        // Dev tool — the locale code is what you actually want to read here, the
-        // native name is only there to tell the CJK variants apart at a glance.
-        ...localeOptions.map((item) => ({
-          label: `${item.value} · ${item.label}`,
-          value: item.value,
-        })),
-      ],
-      getValue: () => globalGeneralSelectors.language(useGlobalStore.getState()),
-      icon: Languages,
-      id: 'locale',
-      label: 'Locale',
-      onSelect: (value) => useGlobalStore.getState().switchLocale(value as LocaleMode),
-      subscribe: subscribeGlobal,
-      type: 'select',
     },
   ];
 

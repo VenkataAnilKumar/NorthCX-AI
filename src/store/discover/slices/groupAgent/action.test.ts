@@ -237,18 +237,6 @@ describe('GroupAgentSlice (replica)', () => {
 
       expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(3);
     });
-
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchGroupAgentDetail({ identifier: 'writing-team' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
   });
 
   describe('useFetchGroupAgentCategories', () => {

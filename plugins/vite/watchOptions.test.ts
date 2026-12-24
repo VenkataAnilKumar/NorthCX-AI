@@ -37,7 +37,6 @@ describe('viteWatchOptions', () => {
     '/repo/northcx/src/routes/(main)/chat/index.tsx',
     '/repo/packages/types/src/index.ts',
     '/repo/northcx/packages/locales/src/default/common.ts',
-    '/repo/locales/en-US/common.json',
     '/repo/public/logo.svg',
     '/repo/northcx/public/logo.svg',
     '/repo/apps',

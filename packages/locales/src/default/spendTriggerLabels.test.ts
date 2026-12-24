@@ -1,8 +1,6 @@
 import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
-import enUSSpend from '../../../../locales/en-US/spend.json';
-import zhCNSpend from '../../../../locales/zh-CN/spend.json';
 import spend from './spend';
 
 const missingTriggerLabels = (resources: Record<string, string>) =>
@@ -11,12 +9,7 @@ const missingTriggerLabels = (resources: Record<string, string>) =>
   );
 
 describe('spend trigger labels', () => {
-  it('labels every request trigger in the default resources', () => {
+  it('labels every request trigger', () => {
     expect(missingTriggerLabels(spend)).toEqual([]);
-  });
-
-  it('labels every request trigger in en-US and zh-CN', () => {
-    expect(missingTriggerLabels(enUSSpend)).toEqual([]);
-    expect(missingTriggerLabels(zhCNSpend)).toEqual([]);
   });
 });

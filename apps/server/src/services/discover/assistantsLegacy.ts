@@ -12,8 +12,6 @@ import { AssistantSorts } from '@northcx/types';
 import dayjs from 'dayjs';
 import { cloneDeep, countBy, merge } from 'es-toolkit/compat';
 
-import { normalizeLocale } from '@/locales/resources';
-
 import type { DiscoverService } from './index';
 import { log } from './utils';
 
@@ -21,11 +19,8 @@ export const isLegacySource = (source?: AssistantMarketSource) => source === 'le
 
 export const legacyGetAssistantListRaw = async (
   service: DiscoverService,
-  locale?: string,
 ): Promise<DiscoverAssistantItem[]> => {
-  log('legacyGetAssistantListRaw: locale=%s', locale);
-  const normalizedLocale = normalizeLocale(locale);
-  const list = await service.assistantStore.getAgentIndex(normalizedLocale);
+  const list = await service.assistantStore.getAgentIndex();
   if (!list || !Array.isArray(list)) {
     log('legacyGetAssistantListRaw: no valid list found, returning empty array');
     return [];
@@ -40,8 +35,8 @@ export const legacyGetAssistantCategories = async (
   params: CategoryListQuery = {},
 ): Promise<CategoryItem[]> => {
   log('legacyGetAssistantCategories: params=%O', params);
-  const { q, locale } = params;
-  let list = await legacyGetAssistantListRaw(service, locale);
+  const { q } = params;
+  let list = await legacyGetAssistantListRaw(service);
   if (q) {
     const originalCount = list.length;
     list = list.filter((item) => {
@@ -80,8 +75,7 @@ export const legacyGetAssistantDetail = async (
 ): Promise<DiscoverAssistantDetail | undefined> => {
   log('legacyGetAssistantDetail: params=%O', params);
   const { locale, identifier } = params;
-  const normalizedLocale = normalizeLocale(locale);
-  const data = await service.assistantStore.getAgent(identifier, normalizedLocale);
+  const data = await service.assistantStore.getAgent(identifier);
   if (!data) {
     log('legacyGetAssistantDetail: assistant not found for identifier=%s', identifier);
     return;
@@ -125,7 +119,6 @@ export const legacyGetAssistantList = async (
 ): Promise<AssistantListResponse> => {
   log('legacyGetAssistantList: params=%O', params);
   const {
-    locale,
     category,
     order = 'desc',
     page = 1,
@@ -148,7 +141,7 @@ export const legacyGetAssistantList = async (
     };
   }
 
-  let list = await legacyGetAssistantListRaw(service, locale);
+  let list = await legacyGetAssistantListRaw(service);
   const originalCount = list.length;
 
   if (category) {

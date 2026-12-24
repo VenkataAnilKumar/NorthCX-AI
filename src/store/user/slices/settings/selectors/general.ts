@@ -5,7 +5,7 @@ import {
 } from '@northcx/types';
 
 import { DEFAULT_LANG } from '@/const/locale';
-import { type Locales, normalizeLocale } from '@/locales/resources';
+import { normalizeReplyLanguage, type ReplyLanguage } from '@/locales/replyLanguages';
 import { getSystemLanguage } from '@/utils/client/systemLanguage';
 import { isOnServerSide } from '@/utils/env';
 
@@ -22,13 +22,13 @@ const mermaidTheme = (s: UserStore) => generalConfig(s).mermaidTheme;
 const transitionMode = (s: UserStore) => generalConfig(s).transitionMode;
 const animationMode = (s: UserStore) => generalConfig(s).animationMode;
 const responseLanguage = (s: UserStore) => generalConfig(s).responseLanguage;
-const currentResponseLanguage = (s: UserStore): Locales => {
-  const locale = responseLanguage(s);
+const currentResponseLanguage = (s: UserStore): ReplyLanguage => {
+  const language = responseLanguage(s);
 
-  if (locale) return normalizeLocale(locale);
+  if (language) return normalizeReplyLanguage(language);
   if (isOnServerSide) return DEFAULT_LANG;
 
-  return normalizeLocale(getSystemLanguage());
+  return normalizeReplyLanguage(getSystemLanguage());
 };
 const telemetry = (s: UserStore) => generalConfig(s).telemetry;
 const timezone = (s: UserStore) => generalConfig(s).timezone;

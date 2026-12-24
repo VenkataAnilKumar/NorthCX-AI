@@ -1,10 +1,10 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import errorTexts from '@/locales/default/error';
 import { AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
 import { type Generation, type GenerationBatch } from '@/types/generation';
 
-import zhCNError from '../../../../../../../../locales/zh-CN/error.json';
 import { ErrorState } from './ErrorState';
 
 vi.mock('./styles', () => ({
@@ -16,14 +16,14 @@ vi.mock('./styles', () => ({
 
 vi.mock('react-i18next', () => ({
   useTranslation: (namespace: string | string[]) => ({
-    i18n: { language: 'zh-CN', resolvedLanguage: 'zh-CN' },
+    i18n: { language: 'en-US', resolvedLanguage: 'en-US' },
     t: (key: string, options?: { group?: string; time?: string }) => {
       const namespaces = Array.isArray(namespace) ? namespace : [namespace];
       if (
         namespaces.includes('error') &&
         /^response\.ProviderImageContentModeration(?:Group)?Cooldown/.test(key)
       ) {
-        const value = zhCNError[key as keyof typeof zhCNError];
+        const value = errorTexts[key as keyof typeof errorTexts];
         return (
           value
             ?.replace('{{group}}', options?.group ?? '')
@@ -58,9 +58,18 @@ describe('ErrorState', () => {
   };
 
   it.each([
-    [undefined, '因多次触发内容安全限制，图片生成已暂时暂停。请调整提示词，稍后重试。'],
-    ['invalid', '因多次触发内容安全限制，图片生成已暂时暂停。请调整提示词，稍后重试。'],
-    ['2026-09-07T10:00:00Z', '此次生成因内容安全限制暂停，本次等待期已结束。请调整提示词后重试。'],
+    [
+      undefined,
+      'Image generation is temporarily paused due to repeated safety rejections. Try again later with safer prompts.',
+    ],
+    [
+      'invalid',
+      'Image generation is temporarily paused due to repeated safety rejections. Try again later with safer prompts.',
+    ],
+    [
+      '2026-09-07T10:00:00Z',
+      'This generation was paused due to content safety restrictions. Its waiting period has ended. Revise your prompt and try again.',
+    ],
   ])('handles historical retry time %s', (retryAt, expected) => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-09-08T10:00:00Z'));
@@ -87,7 +96,7 @@ describe('ErrorState', () => {
       />,
     );
     expect(screen.getByText(expected!)).toBeTruthy();
-    expect(screen.queryByText(/预计于/)).toBeNull();
+    expect(screen.queryByText(/expected to resume at/)).toBeNull();
   });
 
   it('shows the retry time and updates when the recorded waiting period ends', () => {
@@ -120,7 +129,7 @@ describe('ErrorState', () => {
         onDelete={vi.fn()}
       />,
     );
-    const time = new Intl.DateTimeFormat('zh-CN', {
+    const time = new Intl.DateTimeFormat('en-US', {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
@@ -129,14 +138,16 @@ describe('ErrorState', () => {
     }).format(new Date(retryAt));
     expect(
       screen.getByText(
-        `因多次触发内容安全限制，图片生成已暂时暂停，预计于 ${time} 恢复。请调整提示词后重试。`,
+        `Image generation is temporarily paused due to repeated safety rejections and is expected to resume at ${time}. Revise your prompt before retrying.`,
       ),
     ).toBeTruthy();
     act(() => vi.advanceTimersByTime(60_000));
     expect(
-      screen.getByText('此次生成因内容安全限制暂停，本次等待期已结束。请调整提示词后重试。'),
+      screen.getByText(
+        'This generation was paused due to content safety restrictions. Its waiting period has ended. Revise your prompt and try again.',
+      ),
     ).toBeTruthy();
-    expect(screen.queryByText(/预计于/)).toBeNull();
+    expect(screen.queryByText(/expected to resume at/)).toBeNull();
   });
 
   it('names the paused model family so the user can switch to another image model', () => {
@@ -169,7 +180,7 @@ describe('ErrorState', () => {
         onDelete={vi.fn()}
       />,
     );
-    const time = new Intl.DateTimeFormat('zh-CN', {
+    const time = new Intl.DateTimeFormat('en-US', {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
@@ -178,7 +189,7 @@ describe('ErrorState', () => {
     }).format(new Date(retryAt));
     expect(
       screen.getByText(
-        `因多次触发内容安全限制，Gemini 生图模型已暂停，预计于 ${time} 恢复。可以调整提示词，或先换其他生图模型。`,
+        `Gemini image models are paused due to repeated safety rejections and are expected to resume at ${time}. Revise your prompt, or switch to another image model for now.`,
       ),
     ).toBeTruthy();
   });
@@ -209,7 +220,9 @@ describe('ErrorState', () => {
     );
 
     expect(
-      screen.getByText('因多次触发内容安全限制，图片生成已暂时暂停。请调整提示词，稍后重试。'),
+      screen.getByText(
+        'Image generation is temporarily paused due to repeated safety rejections. Try again later with safer prompts.',
+      ),
     ).toBeTruthy();
     expect(screen.queryByText(detail)).toBeNull();
   });

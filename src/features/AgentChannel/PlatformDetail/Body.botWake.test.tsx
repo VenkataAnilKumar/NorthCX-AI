@@ -11,7 +11,6 @@ import { sharedSchema as feishuSchema } from '@/server/services/bot/platforms/fe
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 import { flattenBotWakeSettings } from '@/server/services/conversationWake/config';
 
-import agentZh from '../../../../locales/zh-CN/agent.json';
 import agentEn from '../../../../packages/locales/src/default/agent';
 import Body, { type ModuleControls } from './Body';
 import { getChannelFormValues, mergeSettingsWithDefaults } from './formState';
@@ -115,7 +114,6 @@ const Harness = ({
 };
 
 const en = agentEn as Record<string, string>;
-const zh = agentZh as Record<string, string>;
 
 describe('channel settings form: bot-wake options', () => {
   it('shows the switch on, with the options open, for a bot that never touched it', () => {
@@ -243,16 +241,6 @@ describe('channel settings form: bot-wake options', () => {
     expect(screen.getByText(en['channel.botWakeScope'])).toBeInTheDocument();
     expect(screen.getByText(en['channel.botWakeCollectSeconds'])).toBeInTheDocument();
     expect(screen.getByText(en['channel.botWakeCooldownSeconds'])).toBeInTheDocument();
-  });
-
-  it('reads in Chinese for a Chinese user', () => {
-    state.copy = zh;
-
-    render(<Harness settings={{ botWakeDisabled: false }} />);
-
-    expect(screen.getByText('插话频率')).toBeInTheDocument();
-    expect(screen.getByText('自定义说明')).toBeInTheDocument();
-    expect(screen.queryByText('channel.botWakeScope')).not.toBeInTheDocument();
   });
 
   it('offers no "Rules" or "Addressed-to-bot check" mode to pick: they always enforce', () => {
@@ -423,22 +411,22 @@ describe('channel settings form: bot-wake options', () => {
 
 describe('channel settings form: reply placement', () => {
   it('lists where to reply as choices that each say what they do, like who may DM it', () => {
-    state.copy = zh;
+    state.copy = en;
 
     render(<Harness activeTab="reply" />);
 
-    const placement = screen.getByRole('radiogroup', { name: zh['channel.replyPlacement'] });
+    const placement = screen.getByRole('radiogroup', { name: en['channel.replyPlacement'] });
     // Both consequences are readable without opening a dropdown.
-    expect(placement).toHaveTextContent(zh['channel.replyPlacementAgentHint']);
-    expect(placement).toHaveTextContent(zh['channel.replyPlacementThreadHint']);
-    expect(placement).toHaveTextContent(zh['channel.access.recommended']);
-    expect(screen.queryByRole('combobox', { name: zh['channel.replyPlacement'] })).toBeNull();
+    expect(placement).toHaveTextContent(en['channel.replyPlacementAgentHint']);
+    expect(placement).toHaveTextContent(en['channel.replyPlacementThreadHint']);
+    expect(placement).toHaveTextContent(en['channel.access.recommended']);
+    expect(screen.queryByRole('combobox', { name: en['channel.replyPlacement'] })).toBeNull();
 
     const agent = screen.getByRole('radio', {
-      name: new RegExp(zh['channel.replyPlacementAgent']),
+      name: new RegExp(en['channel.replyPlacementAgent']),
     });
     const thread = screen.getByRole('radio', {
-      name: new RegExp(zh['channel.replyPlacementThread']),
+      name: new RegExp(en['channel.replyPlacementThread']),
     });
     expect(agent).toHaveAttribute('aria-checked', 'true');
 

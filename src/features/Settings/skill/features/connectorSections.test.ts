@@ -2,7 +2,8 @@ import { getConnectorCatalog, RecommendedSkillType } from '@northcx/const';
 import { createInstance } from 'i18next';
 import { describe, expect, it } from 'vitest';
 
-import zhSetting from '../../../../../locales/zh-CN/setting.json';
+import setting from '@/locales/default/setting';
+
 import {
   buildIntegrationItems,
   countConnectorTabItems,
@@ -96,30 +97,25 @@ describe('matchesIntegrationKeyword', () => {
   const catalog = getConnectorCatalog({ composio: true, northcx: true });
 
   it.each([
-    ['电子邮件', ['gmail']],
-    ['版本控制', ['github']],
     ['free email service', ['gmail']],
     ['version control', ['github']],
     ['  GMAIL  ', ['gmail']],
     ['google-calendar', ['google-calendar']],
-    ['不存在的连接器', []],
-  ])(
-    'searches localized descriptions, original descriptions and names: %s',
-    async (keyword, ids) => {
-      const i18n = createInstance();
-      await i18n.init({ lng: 'zh-CN', resources: { 'zh-CN': { setting: zhSetting } } });
+    ['no such connector', []],
+  ])('searches descriptions and names: %s', async (keyword, ids) => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { setting } } });
 
-      const matches = catalog.filter((item) =>
-        matchesIntegrationKeyword(item, keyword, i18n.getFixedT('zh-CN', 'setting')),
-      );
+    const matches = catalog.filter((item) =>
+      matchesIntegrationKeyword(item, keyword, i18n.getFixedT('en-US', 'setting')),
+    );
 
-      expect(
-        matches.map((item) =>
-          item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
-        ),
-      ).toEqual(ids);
-    },
-  );
+    expect(
+      matches.map((item) =>
+        item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
+      ),
+    ).toEqual(ids);
+  });
 
   it('keeps catalog descriptions searchable when translations are unavailable', async () => {
     const i18n = createInstance();

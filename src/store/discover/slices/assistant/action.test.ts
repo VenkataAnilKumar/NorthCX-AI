@@ -230,18 +230,6 @@ describe('AssistantSlice (replica)', () => {
       expect(assistantSelectors.assistantDetail(key)(useStore.getState())).toBeUndefined();
       expect(useStore.getState().assistantDetailMap[key]).toBeUndefined();
     });
-
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchAssistantDetail({ identifier: 'northcx' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
   });
 
   describe('useFetchAssistantCategories', () => {

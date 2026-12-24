@@ -11,23 +11,19 @@ import { ConfigProvider, FontLoader, setLobeTheme } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import * as m from 'motion/react-m';
 import { type ReactNode } from 'react';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo } from 'react';
 
 import Link from '@/components/Link';
+import { DEFAULT_LANG } from '@/const/locale';
 import { NORTHCX_THEME_NEUTRAL_COLOR, NORTHCX_THEME_PRIMARY_COLOR } from '@/const/theme';
-import { getUILocaleAndResources } from '@/libs/getUILocaleAndResources';
-import type { UILocaleResources } from '@/libs/getUILocaleAndResources.utils';
-import { resolveUILocale } from '@/libs/getUILocaleAndResources.utils';
 import Image from '@/libs/next/Image';
-import { useGlobalStore } from '@/store/global';
-import { systemStatusSelectors } from '@/store/global/selectors';
+import { uiResources } from '@/libs/uiResources';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { resolveEffectiveDensity } from '@/styles/density';
 import { compactDensityTheme } from '@/styles/densityTheme';
 import { sx } from '@/styles/sx';
 import { setCookie } from '@/utils/client/cookie';
-import { resolveLang } from '@/utils/client/switchLang';
 
 import { resolveFontFamilyOverride } from './fontFamilyOverride';
 import { createPictureCdn } from './pictureCdn';
@@ -63,7 +59,6 @@ const AppTheme = memo<AppThemeProps>(
     customFontURL,
     customFontFamily,
   }) => {
-    const language = useGlobalStore(systemStatusSelectors.language);
     const [primaryColor, neutralColor, fontAntialiasing, interfaceDensity] = useUserStore((s) => [
       userGeneralSettingsSelectors.primaryColor(s),
       userGeneralSettingsSelectors.neutralColor(s),
@@ -78,33 +73,11 @@ const AppTheme = memo<AppThemeProps>(
       () =>
         resolveFontFamilyOverride({
           customFontFamily,
-          locale: resolveLang(language),
           userFontFamily,
           userFontFamilyCode,
         }),
-      [customFontFamily, language, userFontFamily, userFontFamilyCode],
+      [customFontFamily, userFontFamily, userFontFamilyCode],
     );
-    const [uiResources, setUIResources] = useState<UILocaleResources>();
-    const [uiLocale, setUILocale] = useState(() => resolveUILocale(language).uiLocale);
-
-    useEffect(() => {
-      let mounted = true;
-      setUILocale(resolveUILocale(language).uiLocale);
-      getUILocaleAndResources(language)
-        .then(({ locale, resources }) => {
-          if (mounted) {
-            setUILocale(locale);
-            setUIResources(resources);
-          }
-        })
-        .catch((error) => {
-          console.error('Failed to load UI locale resources:', error);
-        });
-      return () => {
-        mounted = false;
-      };
-    }, [language]);
-
     useEffect(() => {
       setCookie(NORTHCX_THEME_PRIMARY_COLOR, primaryColor);
     }, [primaryColor]);
@@ -148,7 +121,7 @@ const AppTheme = memo<AppThemeProps>(
       <ConfigProvider
         // The library's own fonts come from a public mirror; `northcx.css` brings ours.
         enableCustomFonts={false}
-        locale={uiLocale}
+        locale={DEFAULT_LANG}
         motion={m}
         resources={uiResources}
         config={{

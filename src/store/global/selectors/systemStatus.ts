@@ -706,7 +706,6 @@ const showImagePanel = (s: GlobalState) => s.status.showImagePanel;
 const showImageTopicPanel = (s: GlobalState) => s.status.showImageTopicPanel;
 const hidePWAInstaller = (s: GlobalState) => s.status.hidePWAInstaller;
 const isShowCredit = (s: GlobalState) => s.status.isShowCredit;
-const language = (s: GlobalState) => s.status.language || 'auto';
 const modelDetailPanelExpandedKeys = (s: GlobalState): ModelDetailPanelExpandedKey[] => {
   const collapsedKeys = s.status.modelDetailPanelCollapsedKeys ?? [];
 
@@ -835,7 +834,6 @@ export const systemStatusSelectors = {
   isNotificationRead,
   isShowCredit,
   isStatusInit,
-  language,
   leftPanelWidth,
   mobileShowPortal,
   mobileShowTopic,

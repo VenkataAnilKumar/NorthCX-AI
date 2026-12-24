@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { normalizeAssistantListParams } from '@/store/discover/slices/assistant/action';
@@ -12,7 +12,6 @@ import { useMentionCategories, useMentionSourceSync } from './useMentionCategori
 
 const mocks = vi.hoisted(() => ({
   canInstall: true,
-  globalStore: undefined as undefined | { getState: () => unknown; setState: (s: object) => void },
   discoverState: {
     assistantListMap: {} as Record<string, unknown>,
     skillListMap: {} as Record<string, unknown>,
@@ -47,19 +46,14 @@ vi.mock('@/store/agentOwnedSkill', () => ({
 vi.mock('@/store/home', () => ({ useHomeStore: () => [] }));
 vi.mock('@/store/global', async () => {
   const { create } = await import('zustand');
-  // A real store, so a language switch reaches subscribers without a rerender.
-  const useGlobalStore = create(() => ({ language: 'en-US' }));
-  mocks.globalStore = useGlobalStore;
-  return { useGlobalStore };
+  return { useGlobalStore: create(() => ({})) };
 });
 vi.mock('@/store/global/selectors', () => ({
-  globalGeneralSelectors: { currentLanguage: (s: { language: string }) => s.language },
   systemStatusSelectors: { topicPageSize: () => 20 },
 }));
 vi.mock('@/store/global/helpers', () => ({
   globalHelpers: {
-    getCurrentLanguage: () =>
-      (mocks.globalStore?.getState() as { language: string } | undefined)?.language ?? 'en-US',
+    getCurrentLanguage: () => 'en-US',
   },
 }));
 vi.mock('@/store/chat', () => ({ useChatStore: () => [] }));
@@ -93,7 +87,6 @@ describe('mention sources', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.canInstall = true;
-    mocks.globalStore?.setState({ language: 'en-US' });
     mocks.discoverState.assistantListMap = {
       [agentKey]: { items: [{ identifier: 'market-agent', title: 'Market Agent' }] },
     };
@@ -175,22 +168,5 @@ describe('mention sources', () => {
     expect(mocks.discoverState.useFetchSkillList).toHaveBeenCalledWith(expect.anything(), {
       enabled: false,
     });
-  });
-});
-
-describe('useMentionSourceSync language', () => {
-  it('re-syncs the market lists when the UI language changes', () => {
-    // Regression: the sync leaf has no props and no language subscription of
-    // its own, so a language switch kept syncing the old language's lists.
-    const languages: string[] = [];
-    mocks.discoverState.useFetchAssistantList.mockImplementation(() => {
-      languages.push((mocks.globalStore!.getState() as { language: string }).language);
-      return {};
-    });
-    renderHook(() => useMentionSourceSync(true));
-
-    act(() => mocks.globalStore!.setState({ language: 'zh-CN' }));
-
-    expect(languages.at(-1)).toBe('zh-CN');
   });
 });

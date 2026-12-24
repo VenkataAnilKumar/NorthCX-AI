@@ -149,82 +149,6 @@ function cleanDefaultLocaleFiles(unusedKeys: UnusedKey[], dryRun: boolean = true
 }
 
 /**
- * Clean unused keys from JSON locale files
- */
-function cleanLocaleJsonFiles(unusedKeys: UnusedKey[], dryRun: boolean = true) {
-  const localesPath = path.join(process.cwd(), 'locales');
-  const locales = fs
-    .readdirSync(localesPath)
-    .filter((f) => fs.statSync(path.join(localesPath, f)).isDirectory());
-
-  consola.info(`Processing ${locales.length} locale directories...`);
-  consola.info('');
-
-  // Get ignored namespace names from IGNORED_FILES (remove .ts extension)
-  const ignoredNamespaces = new Set(IGNORED_FILES.map((f) => f.replace('.ts', '')));
-
-  // Group by namespace
-  const byNamespace = new Map<string, string[]>();
-  for (const key of unusedKeys) {
-    // Skip ignored namespaces (from IGNORED_FILES)
-    if (ignoredNamespaces.has(key.namespace)) {
-      continue;
-    }
-
-    if (!byNamespace.has(key.namespace)) {
-      byNamespace.set(key.namespace, []);
-    }
-    byNamespace.get(key.namespace)!.push(key.key);
-  }
-
-  let totalRemoved = 0;
-
-  for (const locale of locales) {
-    consola.info(colors.cyan(`Locale: ${locale}`));
-
-    for (const [namespace, keys] of byNamespace.entries()) {
-      const filePath = path.join(localesPath, locale, `${namespace}.json`);
-
-      if (!fs.existsSync(filePath)) {
-        continue;
-      }
-
-      try {
-        const content = fs.readFileSync(filePath, 'utf8');
-        const translations = JSON.parse(content);
-
-        let removedCount = 0;
-
-        // Remove each unused key
-        for (const key of keys) {
-          if (removeKeyFromObject(translations, key)) {
-            removedCount++;
-            totalRemoved++;
-          }
-        }
-
-        if (removedCount > 0) {
-          consola.info(
-            `  ${colors.gray(namespace.padEnd(20))} → ${colors.red(removedCount + ' keys removed')}`,
-          );
-
-          if (!dryRun) {
-            // Write back to file with pretty formatting
-            fs.writeFileSync(filePath, JSON.stringify(translations, null, 2) + '\n', 'utf8');
-          }
-        }
-      } catch (error) {
-        consola.error(`Failed to process ${locale}/${namespace}:`, error);
-      }
-    }
-
-    consola.info('');
-  }
-
-  return totalRemoved;
-}
-
-/**
  * Check if a key needs quotes in TypeScript object notation
  */
 function needsQuotes(key: string): boolean {
@@ -268,7 +192,7 @@ async function main() {
   if (!fs.existsSync(reportPath)) {
     consola.error(
       `Report file not found: ${reportPath}\n` +
-        'Please run "bun run workflow:i18n-analyze" first to generate the report.',
+        'Please run "bun run i18n:unused" first to generate the report.',
     );
     throw new Error('Report file not found');
   }
@@ -299,7 +223,7 @@ async function main() {
 
   if (dryRun) {
     consola.warn('Running in DRY RUN mode - no files will be modified');
-    consola.info('To actually clean the files, run: bun run workflow:i18n-clean --no-dry-run');
+    consola.info('To actually clean the files, run: bun run i18n:unused-clean --no-dry-run');
     consola.info('');
   } else {
     consola.warn('⚠️  WARNING: This will modify your locale files!');
@@ -307,36 +231,26 @@ async function main() {
     consola.info('');
   }
 
-  // Clean default locale files (TypeScript)
-  consola.box('Step 1: Cleaning default locale files (TypeScript)');
   const removedFromDefault = cleanDefaultLocaleFiles(report.unusedKeys, dryRun);
-  consola.info('');
-
-  // Clean locale JSON files
-  consola.box('Step 2: Cleaning locale JSON files');
-  const removedFromJson = cleanLocaleJsonFiles(report.unusedKeys, dryRun);
   consola.info('');
 
   // Summary
   consola.box('Summary');
   consola.info(`Keys marked for removal: ${colors.red(report.unusedKeys.length.toString())}`);
-  consola.info(
-    `Total operations: ${colors.yellow((removedFromDefault + removedFromJson).toString())}`,
-  );
+  consola.info(`Keys removed: ${colors.yellow(removedFromDefault.toString())}`);
 
   if (dryRun) {
     consola.info('');
     consola.warn('This was a DRY RUN - no files were modified');
     consola.info('To actually clean the files, run:');
-    consola.info(colors.cyan('  bun run workflow:i18n-clean --no-dry-run'));
+    consola.info(colors.cyan('  bun run i18n:unused-clean --no-dry-run'));
   } else {
     consola.success('✓ Cleanup completed!');
     consola.info('');
     consola.info('Next steps:');
     consola.info('  1. Review the changes with git diff');
-    consola.info('  2. Run "bun run i18n" to regenerate all locale files');
-    consola.info('  3. Test your application');
-    consola.info('  4. Commit the changes');
+    consola.info('  2. Test your application');
+    consola.info('  3. Commit the changes');
   }
 }
 

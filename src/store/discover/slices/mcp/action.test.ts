@@ -190,18 +190,6 @@ describe('MCPSlice (replica)', () => {
       expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(2);
     });
 
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchMcpDetail({ identifier: 'mcp-1' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
-
     it('does not register a sync — and reports no loading — without an identifier', async () => {
       const { result } = renderHook(() =>
         useStore.getState().useFetchMcpDetail({ identifier: undefined }),

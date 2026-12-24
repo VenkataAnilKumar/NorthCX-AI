@@ -9,16 +9,9 @@ const resolve = (path: string, init: Record<string, string> = {}) =>
   resolvePageRoute(new URL(`http://localhost:3210${path}`), new Headers(init));
 
 describe('resolvePageRoute', () => {
-  it('routes auth pages to the auth SPA with the requested locale', () => {
-    expect(resolve('/signin?hl=ja-JP')).toMatchObject({ app: 'auth', locale: 'ja-JP' });
+  it('routes auth pages to the auth SPA', () => {
+    expect(resolve('/signin').app).toBe('auth');
   });
-
-  it.each(['/signin?hl=../../api/dev/x', '/signin?hl=..%2F..%2Fapi%2Fdev%2Fx'])(
-    'falls back to en-US for a traversal locale %s',
-    (path) => {
-      expect(resolve(path)).toMatchObject({ app: 'auth', locale: 'en-US' });
-    },
-  );
 
   it('does not treat workspace slugs beginning with an auth route as auth pages', () => {
     expect(resolve('/oauth-preview-e2e-20260716/settings/oauth-apps').app).toBe('main');
@@ -57,39 +50,14 @@ describe('resolvePageRoute', () => {
     },
   );
 
-  it('prefers hl over the cookie over Accept-Language', () => {
-    expect(resolve('/', { 'accept-language': 'de-DE' }).locale).toBe('de-DE');
-    expect(
-      resolve('/', { 'accept-language': 'de-DE', 'cookie': 'NORTHCX_LOCALE=fr-FR' }).locale,
-    ).toBe('fr-FR');
-    expect(resolve('/?hl=ko-KR', { cookie: 'NORTHCX_LOCALE=fr-FR' }).locale).toBe('ko-KR');
-  });
-
-  it('asks to persist hl only when the browser has no locale cookie yet', () => {
-    expect(resolve('/?hl=ko-KR').persistLocale).toBe('ko-KR');
-    expect(resolve('/?hl=ko-KR', { cookie: 'NORTHCX_LOCALE=fr-FR' }).persistLocale).toBeUndefined();
-    expect(resolve('/?hl=../../x').persistLocale).toBe('en-US');
-  });
-
   it('takes the variant the gateway resolved and strips its prefix', () => {
-    expect(resolve('/spa/zh-CN__1/agent/agt_1/docs', { 'accept-language': 'de-DE' })).toEqual({
+    expect(resolve('/spa/en-US__1/agent/agt_1/docs')).toEqual({
       app: 'main',
       gatewayResolved: true,
       isMobile: true,
-      locale: 'zh-CN',
       pathname: '/agent/agt_1/docs',
     });
-    expect(resolve('/spa/zh-CN__0')).toMatchObject({ app: 'main', pathname: '/' });
-  });
-
-  it('ignores a locale cookie that is not valid percent-encoding', () => {
-    expect(
-      resolve('/', { 'accept-language': 'de-DE', 'cookie': 'NORTHCX_LOCALE=%E0%A4%A' }).locale,
-    ).toBe('de-DE');
-  });
-
-  it('never trusts an invalid locale inside a gateway prefix', () => {
-    expect(resolve('/spa/..%2Fapi__0/agent').locale).toBe('en-US');
+    expect(resolve('/spa/en-US__0')).toMatchObject({ app: 'main', pathname: '/' });
   });
 
   it.each(['/share/t/topic-1', '/acceptance/acc-1', '/u/someone', '/u'])(

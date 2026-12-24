@@ -7,7 +7,6 @@ import {
   HOME_LEGACY_CUSTOMIZE_DEFAULTS,
   migrateHomeCustomization,
 } from '@/features/Home/CustomizeModal/config';
-import { type LocaleMode } from '@/types/locale';
 import { SessionDefaultGroup } from '@/types/session';
 import { type TopicGroupMode } from '@/types/topic';
 import { AsyncLocalStorage } from '@/utils/localStorage';
@@ -412,7 +411,6 @@ export interface SystemStatus {
   islandDismissalsUploaded?: boolean;
   isShowCredit?: boolean;
   knowledgeBaseModalViewMode?: 'list' | 'masonry';
-  language?: LocaleMode;
   /**
    * Remember user's last selected image generation model
    */

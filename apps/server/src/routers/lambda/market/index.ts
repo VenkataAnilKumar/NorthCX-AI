@@ -281,26 +281,18 @@ export const marketRouter = router({
       }
     }),
 
-  getLegacyPluginList: marketProcedure
-    .input(
-      z
-        .object({
-          locale: z.string().optional(),
-        })
-        .optional(),
-    )
-    .query(async ({ input, ctx }) => {
-      log('getLegacyPluginList input: %O', input);
-      try {
-        return await ctx.discoverService.getLegacyPluginList(input);
-      } catch (error) {
-        log('Error fetching legacy plugin list: %O', error);
-        throw new TRPCError({
-          code: 'INTERNAL_SERVER_ERROR',
-          message: 'Failed to fetch plugin list',
-        });
-      }
-    }),
+  getLegacyPluginList: marketProcedure.query(async ({ ctx }) => {
+    log('getLegacyPluginList');
+    try {
+      return await ctx.discoverService.getLegacyPluginList();
+    } catch (error) {
+      log('Error fetching legacy plugin list: %O', error);
+      throw new TRPCError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Failed to fetch plugin list',
+      });
+    }
+  }),
 
   // ============================== MCP Market ==============================
   getMcpCategories: marketProcedure

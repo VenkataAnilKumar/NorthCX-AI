@@ -17,7 +17,6 @@ vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://cx.example.com' } }))
 const templates = [
   getExistingAccountEmailTemplate({
     emailVerified: true,
-    locale: 'en-US',
     signInUrl: 'https://example.com/signin',
   }),
   getChangeEmailVerificationTemplate({
@@ -114,7 +113,6 @@ describe('email templates under custom branding', () => {
     const rendered = [
       T.getExistingAccountEmailTemplate({
         emailVerified: false,
-        locale: 'en-US',
         signInUrl: 'https://x.test',
       }),
       T.getChangeEmailVerificationTemplate({ expiresInSeconds: 3600, url: 'https://x.test' }),

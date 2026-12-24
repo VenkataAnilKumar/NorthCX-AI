@@ -41,50 +41,6 @@ const MODEL_RUNTIME_CLIENT_MODULES = [
   '/utils/uriParser.ts',
 ];
 
-/** antd locale filename → app locale */
-const ANTD_LOCALE: Record<string, string> = {
-  ar_EG: 'ar',
-  bg_BG: 'bg-BG',
-  de_DE: 'de-DE',
-  en_US: 'en-US',
-  es_ES: 'es-ES',
-  fa_IR: 'fa-IR',
-  fr_FR: 'fr-FR',
-  it_IT: 'it-IT',
-  ja_JP: 'ja-JP',
-  ko_KR: 'ko-KR',
-  nl_NL: 'nl-NL',
-  pl_PL: 'pl-PL',
-  pt_BR: 'pt-BR',
-  ru_RU: 'ru-RU',
-  tr_TR: 'tr-TR',
-  vi_VN: 'vi-VN',
-  zh_CN: 'zh-CN',
-  zh_TW: 'zh-TW',
-};
-
-/** dayjs locale filename → app locale */
-const DAYJS_LOCALE: Record<string, string> = {
-  'ar': 'ar',
-  'bg': 'bg-BG',
-  'de': 'de-DE',
-  'en': 'en-US',
-  'es': 'es-ES',
-  'fa': 'fa-IR',
-  'fr': 'fr-FR',
-  'it': 'it-IT',
-  'ja': 'ja-JP',
-  'ko': 'ko-KR',
-  'nl': 'nl-NL',
-  'pl': 'pl-PL',
-  'pt-br': 'pt-BR',
-  'ru': 'ru-RU',
-  'tr': 'tr-TR',
-  'vi': 'vi-VN',
-  'zh-cn': 'zh-CN',
-  'zh-tw': 'zh-TW',
-};
-
 const isNodePackage = (id: string, packageName: string) => {
   const normalized = id.replaceAll('\\', '/');
 
@@ -126,20 +82,10 @@ function sharedManualChunks(id: string): string | undefined {
     return 'i18n-src';
   }
 
-  // runtime helpers (resources/create/utils) in packages/locales/src must not
+  // Runtime helpers (resources, create, replyLanguages) in packages/locales/src must not
   // share a chunk with the default locale data, or every consumer would
   // statically pull the whole default bundle
   if (id.includes('/locales/src/')) return;
-
-  // i18n locale JSON/TS files
-  const localeMatch = id.match(/\/locales\/([^/]+)\/([^/.]+)/);
-  if (localeMatch) {
-    const [, locale, ns] = localeMatch;
-    if (APP_SHELL_NS.has(ns)) return `i18n-${locale}-app-shell`;
-    if (AUTH_NS.has(ns) || HEAVY_NS.has(ns)) return `i18n-${locale}-${ns}`;
-    if (locale === 'default') return 'i18n-default';
-    return `i18n-${locale}`;
-  }
 
   // These small contracts are used by the eager app shell and the deferred
   // composer. Without an explicit boundary, Rolldown captures them inside the
@@ -168,37 +114,6 @@ function sharedManualChunks(id: string): string | undefined {
   }
 
   if (!id.includes('node_modules')) return;
-
-  // UI/date locale modules are loaded during shell initialization. They must
-  // not share the coarse i18n-{locale} data chunk, or loading antd/dayjs pulls
-  // every deferred namespace for that locale into the bootstrap graph.
-  const antdMatch = id.match(/antd\/es\/locale\/([^/.]+)\.js/);
-  if (antdMatch) {
-    const locale = ANTD_LOCALE[antdMatch[1]];
-    if (locale) return `i18n-${locale}-ui-runtime`;
-  }
-
-  // The antd locale above imports per-component locales (calendar, date-picker,
-  // time-picker, rc pagination/picker) and is itself re-exported by the
-  // `antd/locale/*` entry. Lazy groups capture only matched modules, so left
-  // unmatched these land in an entry-set chunk that imports the ui-runtime chunk
-  // while ui-runtime imports it back. That cycle breaks rolldown's lazy init
-  // ("r is not a function") and every non-English locale silently falls back to
-  // English. en_US stays out: antd components import it statically as their
-  // default locale, so it belongs with the antd vendor graph.
-  const antdPartMatch = id.match(
-    /[\\/](?:antd|@rc-component[\\/][^\\/]+)[\\/](?:[^\\/]+[\\/])*locale[\\/]([A-Za-z]{2}_[A-Z]{2})\.js$/,
-  );
-  if (antdPartMatch && antdPartMatch[1] !== 'en_US') {
-    const locale = ANTD_LOCALE[antdPartMatch[1]];
-    if (locale) return `i18n-${locale}-ui-runtime`;
-  }
-
-  const dayjsMatch = id.match(/dayjs\/locale\/([^/.]+)\.js/);
-  if (dayjsMatch) {
-    const locale = DAYJS_LOCALE[dayjsMatch[1]];
-    if (locale) return `i18n-${locale}-ui-runtime`;
-  }
 
   if (
     isNodePackage(id, 'react') ||
@@ -610,24 +525,6 @@ export const sharedOptimizeDeps = {
     'i18next',
     'react-i18next',
     'dayjs',
-    'dayjs/locale/ar',
-    'dayjs/locale/bg',
-    'dayjs/locale/de',
-    'dayjs/locale/en',
-    'dayjs/locale/es',
-    'dayjs/locale/fa',
-    'dayjs/locale/fr',
-    'dayjs/locale/it',
-    'dayjs/locale/ja',
-    'dayjs/locale/ko',
-    'dayjs/locale/nl',
-    'dayjs/locale/pl',
-    'dayjs/locale/pt-br',
-    'dayjs/locale/ru',
-    'dayjs/locale/tr',
-    'dayjs/locale/vi',
-    'dayjs/locale/zh-cn',
-    'dayjs/locale/zh-tw',
 
     'ahooks',
     'motion/react',

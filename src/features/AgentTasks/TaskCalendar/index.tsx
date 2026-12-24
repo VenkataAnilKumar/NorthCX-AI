@@ -8,7 +8,6 @@ import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
-import { normalizeDayjsLocale } from '@/utils/dayjsLocale';
 
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
 import { CalendarEntryCard, CalendarGroupRow } from './CalendarEntryCard';
@@ -153,8 +152,7 @@ const DayRowsList = ({ renderRow, rows, title }: DayRowsListProps) => {
 };
 
 const DayCell = memo<DayCellProps>(({ day, rows, inMonth, isToday, onCreate, routeScope }) => {
-  const { t, i18n } = useTranslation('chat');
-  const locale = normalizeDayjsLocale(i18n.language);
+  const { t } = useTranslation('chat');
   const visible = rows.slice(0, VISIBLE_ROWS_PER_DAY);
   const hidden = rows.length - visible.length;
   const renderRow = (row: CalendarDayRow) =>
@@ -199,7 +197,7 @@ const DayCell = memo<DayCellProps>(({ day, rows, inMonth, isToday, onCreate, rou
             <DayRowsList
               renderRow={renderRow}
               rows={rows}
-              title={day.locale(locale).format(t('taskList.calendar.dayFormat'))}
+              title={day.format(t('taskList.calendar.dayFormat'))}
             />
           }
         >
@@ -241,7 +239,6 @@ export interface TaskCalendarProps {
 const TaskCalendar = memo<TaskCalendarProps>(
   ({ agentId, canCreate, filter, onCreateScheduled, projectId, routeScope }) => {
     const { t, i18n } = useTranslation('chat');
-    const locale = normalizeDayjsLocale(i18n.language);
     // "Now" for today's highlight, the timezone label and where planned runs
     // begin. It advances each minute, so a calendar left open stays current.
     const [now, setNow] = useState(() => new Date());
@@ -274,7 +271,7 @@ const TaskCalendar = memo<TaskCalendarProps>(
     }, [now, range, tasks]);
 
     const todayKey = dayKey(now);
-    const weekdays = grid.weeks[0].map((day) => day.locale(locale).format('ddd'));
+    const weekdays = grid.weeks[0].map((day) => day.format('ddd'));
     const isEmptySchedule = !filter && !!data && tasks.length === 0;
 
     return (
@@ -294,7 +291,7 @@ const TaskCalendar = memo<TaskCalendarProps>(
               onClick={() => setMonth((current) => current.add(1, 'month'))}
             />
             <span aria-level={2} role={'heading'} {...stylex.props(styles.month)}>
-              {month.locale(locale).format(t('taskList.calendar.monthFormat'))}
+              {month.format(t('taskList.calendar.monthFormat'))}
             </span>
             <Button size={'small'} onClick={() => setMonth(dayjs(now).startOf('month'))}>
               {t('taskList.calendar.today')}

@@ -6,7 +6,6 @@ import { createReplicaState } from '@/libs/replica';
 import { setScopedMutate } from '@/libs/swr';
 import * as cacheScopeModule from '@/libs/swr/useCacheScope';
 import { agentService } from '@/services/agent';
-import { useGlobalStore } from '@/store/global';
 import { useUserStore } from '@/store/user';
 
 import { useAgentStore } from '../../store';
@@ -112,23 +111,17 @@ describe('AgentSlice Actions', () => {
       expect(result.current.availableAgentsStale).toBe(true);
     });
 
-    it('should seed a personal name matching the user language', async () => {
+    it('should seed a personal name in English', async () => {
       vi.mocked(agentService.createAgent).mockResolvedValue({ agentId: 'agent-2' });
-      const status = useGlobalStore.getState().status;
-      useGlobalStore.setState({ status: { ...status, language: 'zh-CN' } });
       const { result } = renderHook(() => useAgentStore());
 
-      try {
-        await act(async () => {
-          await result.current.createAgent({ config: { title: '健康助手' } });
-        });
+      await act(async () => {
+        await result.current.createAgent({ config: { title: 'Health assistant' } });
+      });
 
-        const config = vi.mocked(agentService.createAgent).mock.calls[0][0].config!;
-        expect(config.title).toBe('健康助手');
-        expect(config.name).toMatch(/^\p{Script=Han}+$/u);
-      } finally {
-        useGlobalStore.setState({ status });
-      }
+      const config = vi.mocked(agentService.createAgent).mock.calls[0][0].config!;
+      expect(config.title).toBe('Health assistant');
+      expect(config.name).toMatch(/^\p{Script=Latin}+$/u);
     });
 
     it('uses the product title as a personal heterogeneous agent name', async () => {
@@ -162,12 +155,10 @@ describe('AgentSlice Actions', () => {
       vi.mocked(agentService.createAgent).mockResolvedValue({ agentId: 'agent-2' });
       vi.spyOn(activeWorkspaceModule, 'getActiveWorkspaceId').mockReturnValue('workspace-1');
       const userState = useUserStore.getState();
-      const status = useGlobalStore.getState().status;
       useUserStore.setState({
         isSignedIn: true,
         user: { fullName: 'Max', id: 'user-1' } as any,
       });
-      useGlobalStore.setState({ status: { ...status, language: 'zh-CN' } });
       const { result } = renderHook(() => useAgentStore());
 
       try {
@@ -185,7 +176,6 @@ describe('AgentSlice Actions', () => {
         );
       } finally {
         useUserStore.setState({ isSignedIn: userState.isSignedIn, user: userState.user });
-        useGlobalStore.setState({ status });
       }
     });
 

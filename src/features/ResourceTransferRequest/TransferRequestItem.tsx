@@ -95,8 +95,7 @@ export interface TransferRequestItemProps {
  */
 const TransferRequestItem = memo<TransferRequestItemProps>(
   ({ currentUserId, onSettled, request }) => {
-    const { i18n, t } = useTranslation(['agent', 'error']);
-    const dateLocale = i18n.resolvedLanguage || i18n.language;
+    const { t } = useTranslation(['agent', 'error']);
     const navigate = useWorkspaceAwareNavigate();
     // Stays true after a successful action until the refreshed list unmounts
     // this item — a failed refresh must not re-enable a duplicate submission.
@@ -270,7 +269,7 @@ const TransferRequestItem = memo<TransferRequestItemProps>(
         )}
         <Flexbox horizontal align="center" gap={8} justify="space-between">
           <Text fontSize={12} style={{ marginInlineStart: 44 }} type="secondary">
-            {formatNotificationRelativeTime(request.createdAt, dateLocale)}
+            {formatNotificationRelativeTime(request.createdAt)}
           </Text>
           <Flexbox horizontal gap={8}>
             {isRecipient ? (

@@ -10,7 +10,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { schema as discordSchema } from '@/server/services/bot/platforms/discord/schema';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 
-import agentZh from '../../../../locales/zh-CN/agent.json';
 import agentEn from '../../../../packages/locales/src/default/agent';
 import Body, { type ModuleControls } from './Body';
 import { getChannelFormValues, mergeSettingsWithDefaults } from './formState';
@@ -97,7 +96,6 @@ const Harness = ({
 };
 
 const en = agentEn as Record<string, string>;
-const zh = agentZh as Record<string, string>;
 
 const controls = (overrides: Partial<ModuleControls> = {}): ModuleControls => ({
   dirty: [],
@@ -109,17 +107,17 @@ const controls = (overrides: Partial<ModuleControls> = {}): ModuleControls => ({
 
 describe('channel settings form: access tab', () => {
   it('splits access into owner identity, conversation and device blocks, each with a Save', () => {
-    state.copy = zh;
+    state.copy = en;
 
     render(<Harness moduleControls={controls()} />);
 
     const titles = [
-      zh['channel.access.section.identity'],
-      zh['channel.access.section.conversation'],
-      zh['channel.access.section.device'],
+      en['channel.access.section.identity'],
+      en['channel.access.section.conversation'],
+      en['channel.access.section.device'],
     ];
     for (const title of titles) expect(screen.getByText(title)).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: zh['channel.module.save'] })).toHaveLength(3);
+    expect(screen.getAllByRole('button', { name: en['channel.module.save'] })).toHaveLength(3);
   });
 
   it('keeps devices to the owner by default and hides the authorized list', () => {
@@ -180,7 +178,7 @@ describe('channel settings form: access tab', () => {
   });
 
   it('limits devices to listed channels and saves the choice with the device block', () => {
-    state.copy = zh;
+    state.copy = en;
     const onSave = vi.fn();
 
     render(
@@ -195,22 +193,22 @@ describe('channel settings form: access tab', () => {
     );
 
     const scope = screen.getByRole('radiogroup', {
-      name: zh['channel.access.device.channel.label'],
+      name: en['channel.access.device.channel.label'],
     });
     expect(
       within(scope).getByRole('radio', {
-        name: new RegExp(zh['channel.access.device.channel.allowlist']),
+        name: new RegExp(en['channel.access.device.channel.allowlist']),
       }),
     ).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText(zh['channel.access.device.channel.list'])).toBeVisible();
+    expect(screen.getByText(en['channel.access.device.channel.list'])).toBeVisible();
     // The list's add button derives its copy from the field label: a missing key shows raw.
     expect(
-      screen.getByRole('button', { name: zh['channel.deviceChannelAllowFromAdd'] }),
+      screen.getByRole('button', { name: en['channel.deviceChannelAllowFromAdd'] }),
     ).toBeVisible();
     expect(screen.getByDisplayValue('dev-channel')).toBeInTheDocument();
 
     const enabled = screen
-      .getAllByRole('button', { name: zh['channel.module.save'] })
+      .getAllByRole('button', { name: en['channel.module.save'] })
       .filter((button) => !(button as HTMLButtonElement).disabled);
     expect(enabled).toHaveLength(1);
     fireEvent.click(enabled[0]);
@@ -218,7 +216,7 @@ describe('channel settings form: access tab', () => {
   });
 
   it('grants everyone in the listed channels, with a risk warning and no channel limit choice', () => {
-    state.copy = zh;
+    state.copy = en;
 
     render(
       <Harness
@@ -230,18 +228,18 @@ describe('channel settings form: access tab', () => {
       />,
     );
 
-    const who = screen.getByRole('radiogroup', { name: zh['channel.access.device.label'] });
+    const who = screen.getByRole('radiogroup', { name: en['channel.access.device.label'] });
     expect(
       within(who).getByRole('radio', {
-        name: new RegExp(zh['channel.access.device.channelMembers']),
+        name: new RegExp(en['channel.access.device.channelMembers']),
       }),
     ).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText(zh['channel.access.device.channelMembersRisk'])).toBeVisible();
+    expect(screen.getByText(en['channel.access.device.channelMembersRisk'])).toBeVisible();
     // The list grants here, so "where devices can be used" would contradict it.
     expect(
-      screen.queryByRole('radiogroup', { name: zh['channel.access.device.channel.label'] }),
+      screen.queryByRole('radiogroup', { name: en['channel.access.device.channel.label'] }),
     ).not.toBeInTheDocument();
-    expect(screen.getByText(zh['channel.access.device.grant.listHint'])).toBeVisible();
+    expect(screen.getByText(en['channel.access.device.grant.listHint'])).toBeVisible();
     expect(screen.getByDisplayValue('dev-channel')).toBeInTheDocument();
   });
 

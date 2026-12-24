@@ -100,7 +100,6 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
       (isDesktop ? readCachedRuntimeConfig(useUserStore.getState().user?.id) : undefined),
   );
 
-  const locale = document.documentElement.lang || 'en-US';
   const isMobile =
     (serverConfig?.isMobile ?? typeof __MOBILE__ !== 'undefined') ? __MOBILE__ : false;
 
@@ -146,7 +145,7 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
   );
 
   return (
-    <Locale defaultLang={locale}>
+    <Locale>
       <AppTheme>
         <ServerConfigStoreProvider
           featureFlags={serverConfig?.featureFlags}

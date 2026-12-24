@@ -188,18 +188,6 @@ describe('PluginSlice (replica)', () => {
       expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(2);
     });
 
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchPluginDetail({ identifier: 'plugin-1', withManifest: false }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
-
     it('drops a cached detail once the market reports the plugin gone', async () => {
       const { discoverService } = await import('@/services/discover');
 
@@ -251,18 +239,6 @@ describe('PluginSlice (replica)', () => {
         locale: 'en-US',
         q: 'weather',
       });
-    });
-
-    it('keys the categories by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchPluginCategories({ q: 'weather' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
     });
 
     it('skips the request when disabled', async () => {

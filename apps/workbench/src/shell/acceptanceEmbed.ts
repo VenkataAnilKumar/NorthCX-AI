@@ -1,7 +1,3 @@
-import { isRtlLang } from 'rtl-detect';
-
-import { type Locales, locales } from '../../../../packages/locales/src/resources';
-
 export type AcceptanceEmbedTheme = 'dark' | 'light';
 
 export interface AcceptanceEmbedConfig {
@@ -10,7 +6,6 @@ export interface AcceptanceEmbedConfig {
 }
 
 export interface AcceptanceConfigureMessage {
-  locale: Locales;
   theme: AcceptanceEmbedTheme;
   type: 'northcx:acceptance:configure';
 }
@@ -48,30 +43,8 @@ export const parseAcceptanceConfigureMessage = (
   if (!trustedOrigin || event.source !== parentWindow || event.origin !== trustedOrigin) return;
   if (!event.data || typeof event.data !== 'object' || Array.isArray(event.data)) return;
 
-  const { locale, theme, type } = event.data as Record<string, unknown>;
-  if (
-    type !== 'northcx:acceptance:configure' ||
-    (theme !== 'dark' && theme !== 'light') ||
-    typeof locale !== 'string'
-  )
-    return;
+  const { theme, type } = event.data as Record<string, unknown>;
+  if (type !== 'northcx:acceptance:configure' || (theme !== 'dark' && theme !== 'light')) return;
 
-  const supportedLocale = locales.find(
-    (supported) =>
-      supported.toLowerCase() === locale.toLowerCase() ||
-      supported.toLowerCase().startsWith(`${locale.toLowerCase()}-`),
-  );
-  if (!supportedLocale) return;
-
-  return { locale: supportedLocale, theme, type };
-};
-
-export const applyAcceptanceConfiguration = (
-  config: AcceptanceConfigureMessage,
-  element: Pick<HTMLElement, 'dir' | 'lang'>,
-  update: (config: Pick<AcceptanceConfigureMessage, 'locale' | 'theme'>) => void,
-) => {
-  element.lang = config.locale;
-  element.dir = isRtlLang(config.locale) ? 'rtl' : 'ltr';
-  update(config);
+  return { theme, type };
 };

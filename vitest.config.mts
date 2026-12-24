@@ -27,7 +27,6 @@ const alias = {
   '@northcx/business-model-bank': resolve(__dirname, './packages/business/model-bank/src/index.ts'),
   '@emoji-mart/data': resolve(__dirname, './tests/mocks/emojiMartData.mjs'),
   '@emoji-mart/react': resolve(__dirname, './tests/mocks/emojiMartReact.mjs'),
-  '@/utils/client/switchLang': resolve(__dirname, './src/utils/client/switchLang'),
   '@/const/locale': resolve(__dirname, './src/const/locale'),
   // TODO: after refactor the errorResponse, we can remove it
   '@/utils/errorResponse': resolve(__dirname, './src/utils/errorResponse'),

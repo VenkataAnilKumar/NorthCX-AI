@@ -139,7 +139,7 @@ describe('sharedModulePreload', () => {
           'assets/vendor-icons.js',
           'vendor/vendor-react.js',
           'i18n/i18n-default.js',
-          'assets/i18n-en-US.js',
+          'assets/i18n-src.js',
           'devtools/devtools-abc.js',
           '/_spa/devtools/DevDock-abc.js',
           'assets/devtools-legacy.js',
@@ -152,11 +152,7 @@ describe('sharedModulePreload', () => {
 });
 
 describe('sharedManualChunks', () => {
-  it('isolates synchronously bundled and heavy namespaces from deferred locale data', () => {
-    expect(__testing.sharedManualChunks('/repo/locales/zh-CN/auth.json')).toBe('i18n-zh-CN-auth');
-    expect(__testing.sharedManualChunks('/repo/locales/zh-CN/common.json')).toBe(
-      'i18n-zh-CN-common',
-    );
+  it('isolates synchronously bundled and heavy namespaces from the other texts', () => {
     expect(__testing.sharedManualChunks('/repo/packages/locales/src/default/oauth.ts')).toBe(
       'i18n-default-oauth',
     );
@@ -172,51 +168,6 @@ describe('sharedManualChunks', () => {
     expect(__testing.sharedManualChunks('/repo/packages/locales/src/default/models.ts')).toBe(
       'i18n-default-models',
     );
-    expect(__testing.sharedManualChunks('/repo/locales/zh-CN/chat.json')).toBe(
-      'i18n-zh-CN-app-shell',
-    );
-    expect(__testing.sharedManualChunks('/repo/locales/zh-CN/home.json')).toBe(
-      'i18n-zh-CN-app-shell',
-    );
-    expect(__testing.sharedManualChunks('/repo/locales/zh-CN/models.json')).toBe(
-      'i18n-zh-CN-models',
-    );
-    expect(__testing.sharedManualChunks('/repo/locales/zh-CN/setting.json')).toBe('i18n-zh-CN');
-  });
-
-  it('keeps UI and date locale runtimes outside deferred namespace data', () => {
-    expect(__testing.sharedManualChunks('/repo/node_modules/antd/es/locale/zh_CN.js')).toBe(
-      'i18n-zh-CN-ui-runtime',
-    );
-    expect(__testing.sharedManualChunks('/repo/node_modules/dayjs/locale/zh-cn.js')).toBe(
-      'i18n-zh-CN-ui-runtime',
-    );
-  });
-
-  it('keeps the whole antd locale graph in the ui-runtime chunk so it cannot form a cycle', () => {
-    const pnpm = '/repo/node_modules/.pnpm/antd@6.3.5/node_modules';
-    for (const id of [
-      `${pnpm}/antd/locale/zh_CN.js`,
-      `${pnpm}/antd/es/calendar/locale/zh_CN.js`,
-      `${pnpm}/antd/es/date-picker/locale/zh_CN.js`,
-      `${pnpm}/antd/es/time-picker/locale/zh_CN.js`,
-      '/repo/node_modules/@rc-component/pagination/es/locale/zh_CN.js',
-      '/repo/node_modules/@rc-component/picker/es/locale/zh_CN.js',
-    ]) {
-      expect(__testing.sharedManualChunks(id)).toBe('i18n-zh-CN-ui-runtime');
-    }
-    expect(
-      __testing.sharedManualChunks('/repo/node_modules/@rc-component/picker/es/locale/ar_EG.js'),
-    ).toBe('i18n-ar-ui-runtime');
-  });
-
-  it('leaves antd default en_US component locales with the antd vendor graph', () => {
-    expect(
-      __testing.sharedManualChunks('/repo/node_modules/antd/es/date-picker/locale/en_US.js'),
-    ).toBe(undefined);
-    expect(
-      __testing.sharedManualChunks('/repo/node_modules/@rc-component/picker/es/locale/common.js'),
-    ).toBe(undefined);
   });
 
   it('keeps locale runtime helpers out of the default locale chunk', () => {

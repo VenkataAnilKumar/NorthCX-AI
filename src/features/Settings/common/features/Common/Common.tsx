@@ -1,6 +1,6 @@
 'use client';
 
-import { Flexbox, Icon, ImageSelect, Select, Tabs } from '@lobehub/ui';
+import { Icon, ImageSelect, Tabs } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import isEqual from 'fast-deep-equal';
 import { Ban, Gauge, Monitor, Moon, Rows3, Rows4, Sun, Waves } from 'lucide-react';
@@ -15,23 +15,18 @@ import { imageUrl } from '@/const/url';
 import { isDesktop } from '@/const/version';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';
-import { localeOptions } from '@/locales/resources';
 import { useGlobalStore } from '@/store/global';
-import { systemStatusSelectors } from '@/store/global/selectors';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
-import { type LocaleMode } from '@/types/locale';
 import { type UserGeneralConfig } from '@/types/user/settings';
-import { preloadLang } from '@/utils/client/preloadLang';
 
 const Common = memo(() => {
   const { t } = useTranslation('setting');
 
   const general = useUserStore((s) => settingsSelectors.currentSettings(s).general, isEqual);
   const { theme, setTheme } = useNextThemesTheme();
-  const language = useGlobalStore(systemStatusSelectors.language);
   const [setSettings, isUserStateInit] = useUserStore((s) => [s.setSettings, s.isUserStateInit]);
-  const [switchLocale, isStatusInit] = useGlobalStore((s) => [s.switchLocale, s.isStatusInit]);
+  const isStatusInit = useGlobalStore((s) => s.isStatusInit);
   const { status: saveStatus, lastSavedAt, save, retry } = useSaveState();
   const form = useForm({
     initialValues: general,
@@ -41,10 +36,6 @@ const Common = memo(() => {
 
   // Use the theme value from next-themes, default to 'system'
   const currentTheme = theme || 'system';
-
-  const handleLangChange = (value: LocaleMode) => {
-    switchLocale(value);
-  };
 
   if (!(isStatusInit && isUserStateInit)) return <CommonSectionSkeleton />;
 
@@ -86,41 +77,6 @@ const Common = memo(() => {
           </SettingsSearchAnchor>
         ),
         minWidth: undefined,
-      },
-      {
-        children: (
-          <Flexbox horizontal justify={'flex-end'}>
-            <Select
-              defaultValue={language}
-              optionRender={(option) => (
-                <span
-                  style={{
-                    flex: 1,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}
-                  onMouseEnter={() => preloadLang(option.value as LocaleMode)}
-                >
-                  {option.label}
-                </span>
-              )}
-              options={[
-                { label: t('settingCommon.lang.autoMode'), value: 'auto' },
-                ...localeOptions,
-              ]}
-              style={{
-                width: '50%',
-              }}
-              onChange={handleLangChange}
-            />
-          </Flexbox>
-        ),
-        label: (
-          <SettingsSearchAnchor id={'appearance-language'}>
-            {t('settingCommon.lang.title')}
-          </SettingsSearchAnchor>
-        ),
       },
       {
         children: (

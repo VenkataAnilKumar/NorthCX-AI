@@ -31,7 +31,6 @@ import { agentService, AVAILABLE_AGENTS_CONTEXT_QUERY_LIMIT } from '@/services/a
 import { resolveAgentDocumentsContext } from '@/services/agentDocument';
 import { aiAgentService } from '@/services/aiAgent';
 import { refreshAgentDeviceBindings } from '@/store/device/agentDeviceBinding';
-import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
 // Projection module only (no store import), so this does not cycle through the home store.
 import { agentListResource } from '@/store/home/slices/agentList/projection';
@@ -314,15 +313,14 @@ export class AgentSliceActionImpl {
 
   createAgent = async (params: CreateAgentParams): Promise<CreateAgentResult> => {
     // Seed a default name so a new agent has an identity before the Agent
-    // Builder conversation produces one; the builder may replace it later. It is
-    // drawn here, not in the create endpoint, because the language (`auto` follows
-    // the browser) resolves on the client. A caller's own name (market) is kept.
+    // Builder conversation produces one; the builder may replace it later.
+    // A caller's own name (market) is kept.
     //
     // A heterogeneous agent never draws a random personal name. In personal or
     // workspace-private scope its name is the product title; a shared workspace
     // agent adds the creator so members can distinguish identical tools.
     const heteroProvider = params.config?.agencyConfig?.heterogeneousProvider;
-    const locale = globalGeneralSelectors.currentLanguage(useGlobalStore.getState());
+    const locale = globalGeneralSelectors.currentLanguage();
     const config = {
       ...params.config,
       name:

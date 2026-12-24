@@ -47,8 +47,8 @@ Keep changes to shared factories or error handlers conditional on an observed ga
   - Keep router/aggregator services together: services exposing models from multiple upstream providers through a unified API, such as OpenRouter and AIHubMix. Using the internal `RouterRuntime` abstraction alone does not place a provider in this group.
   - Group continuity takes precedence over strictly sorting every individual provider by popularity. Use community popularity to position groups and standalone providers, and to order providers within each group. Preserve an explicit user-specified position and existing user-customized ordering.
   - Insert a new provider into its appropriate group without reordering unrelated providers. A requested broader ordering cleanup can move the affected peers together.
-- Follow [Provider documentation](references/documentation.md) for bilingual usage/setup instructions, environment references, existing Docker configuration, safe examples, and screenshots. Keep the public provider identity and actual credential/endpoint requirements consistent across UI and docs.
-- Add `<provider-id>.description` to `locales/en-US/providers.json` and `locales/zh-CN/providers.json` for the provider's description. The default namespace in `packages/locales/src/default/providers.ts` is derived from provider cards; do not duplicate the description there. Follow repository conventions for other new copy and verify fallback behavior. Avoid running a repository-wide translation job for a few provider keys.
+- Follow [Provider documentation](references/documentation.md) for usage/setup instructions, environment references, existing Docker configuration, safe examples, and screenshots. Keep the public provider identity and actual credential/endpoint requirements consistent across UI and docs.
+- Write the provider's description on its provider card; `packages/locales/src/default/providers.ts` derives the text from the cards. Do not add it there by hand.
 
 ## Validate the User Path
 

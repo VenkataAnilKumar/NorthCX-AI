@@ -372,8 +372,7 @@ describe('DiscoverService delegation and market proxies', () => {
         { identifier: 'p1', lastModified: '2024-01-01' },
         { identifier: 'p2', lastModified: '2024-01-02' },
       ]);
-      await expect(service.getLegacyPluginList({ locale: 'de' })).resolves.toHaveLength(2);
-      expect(getPluginList).toHaveBeenLastCalledWith('de');
+      await expect(service.getLegacyPluginList()).resolves.toHaveLength(2);
     });
 
     it('lists provider and model identifiers', async () => {

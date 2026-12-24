@@ -7,17 +7,12 @@ import WorkbenchLocale from './WorkbenchLocale';
 import WorkbenchTheme from './WorkbenchTheme';
 
 interface WorkbenchShellProps extends PropsWithChildren {
-  locale?: string;
   resources?: Record<string, unknown>;
 }
 
-const WorkbenchShell = memo<WorkbenchShellProps>(({ children, resources, locale: localeProp }) => {
-  const locale =
-    localeProp ??
-    (typeof document === 'undefined' ? 'en-US' : document.documentElement.lang || 'en-US');
-
+const WorkbenchShell = memo<WorkbenchShellProps>(({ children, resources }) => {
   return (
-    <WorkbenchLocale defaultLang={locale} resources={resources}>
+    <WorkbenchLocale resources={resources}>
       <WorkbenchTheme>
         <TooltipGroup layoutAnimation={false}>{children}</TooltipGroup>
         <ModalHost />

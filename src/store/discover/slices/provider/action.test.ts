@@ -172,18 +172,6 @@ describe('ProviderSlice (replica)', () => {
 
       expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(2);
     });
-
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchProviderDetail({ identifier: 'openai' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
   });
 
   describe('useFetchProviderIdentifiers', () => {

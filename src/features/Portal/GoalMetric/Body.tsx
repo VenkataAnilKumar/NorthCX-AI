@@ -137,13 +137,12 @@ TaskDuration.displayName = 'GoalMetricTaskDuration';
  * holds the column so the avatars stay aligned.
  */
 const TaskStartDate = memo<{ view: GoalNodeView }>(({ view }) => {
-  const { t, i18n } = useTranslation('common');
+  const { t } = useTranslation('common');
   const span = taskRowSpan(view);
   const date = span
     ? formatTaskItemDate(span.startedAt, {
         formatOtherYear: t('time.formatOtherYear'),
         formatThisYear: t('time.formatThisYear'),
-        locale: i18n.language,
       })
     : '';
 
