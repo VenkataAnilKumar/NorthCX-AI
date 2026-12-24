@@ -6,7 +6,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
 | 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Not started |
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Not started |
-| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Not started |
+| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.1 done    |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
 | 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started |
@@ -110,7 +110,7 @@ Nothing people see changes in this phase, and no NorthCX test is removed or weak
 
 ## Phase 3. Safe base
 
-**3.1 Approved actions cut off by a crash.** An approved action is marked `executing` while it runs. If the agent server stops at that moment, it stays that way and nobody is told. The same can happen just before it starts, while it is marked `approved`.
+**3.1 Approved actions cut off by a crash (done).** An approved action is marked `executing` while it runs. If the agent server stops at that moment, it stays that way and nobody is told. The same can happen just before it starts, while it is marked `approved`.
 
 - The agent server finds actions stuck in either state for longer than any action may take.
 - They return to the Inbox as "Needs checking", because the action may or may not have happened.

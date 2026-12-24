@@ -239,6 +239,12 @@ class DecisionBody(BaseModel):
     note: str | None = Field(default=None, max_length=1000)
 
 
+class SettleBody(BaseModel):
+    happened: bool
+    by: str | None = Field(default=None, max_length=200)  # only used when the server has no authentication configured
+    note: str = Field(max_length=1000, pattern=r"\S")
+
+
 class ResolveBody(BaseModel):
     by: str | None = Field(default=None, max_length=200)
     note: str | None = Field(default=None, max_length=1000)

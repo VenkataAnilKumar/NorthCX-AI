@@ -2533,6 +2533,61 @@
         ]
       }
     },
+    "/v1/approvals/{approval_id}/settle": {
+      "post": {
+        "summary": "Settle",
+        "description": "Record whether an `interrupted` action happened. The server stopped while it ran, so a person has looked in the other\nsystem. The action is not run; the agent tells the customer what was found.",
+        "operationId": "settle_v1_approvals__approval_id__settle_post",
+        "parameters": [
+          {
+            "name": "approval_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Approval Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Settle V1 Approvals  Approval Id  Settle Post",
+                  "$ref": "#/components/schemas/ApprovalDecision"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "approvals:decide",
+        "tags": [
+          "approvals"
+        ]
+      }
+    },
     "/v1/attachments/{attachment_id}": {
       "get": {
         "summary": "Download Attachment",
@@ -17617,6 +17672,38 @@
           "tags"
         ],
         "title": "SessionTags"
+      },
+      "SettleBody": {
+        "properties": {
+          "happened": {
+            "type": "boolean",
+            "title": "Happened"
+          },
+          "by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "pattern": "\\S",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "happened",
+          "note"
+        ],
+        "title": "SettleBody"
       },
       "ShadowDecisionBody": {
         "properties": {

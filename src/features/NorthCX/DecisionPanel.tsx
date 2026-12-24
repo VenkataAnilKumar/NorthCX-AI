@@ -12,7 +12,14 @@ import { ActorTag } from './actor';
 import { useCan } from './data';
 import { Fact, Facts } from './Facts';
 import { customerPath, shortRef } from './helpers/customers';
-import { failureOf, formatValue, humanize, type QueueItem } from './helpers/format';
+import {
+  checkOf,
+  failureOf,
+  formatValue,
+  humanize,
+  interruptionOf,
+  type QueueItem,
+} from './helpers/format';
 
 const styles = stylex.create({
   label: { fontSize: '13px', color: cssVar.colorTextSecondary },
@@ -30,7 +37,7 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
   const canOpenCustomer = useCan('customers:read');
   const [note, setNote] = useState('');
   const [returnToAgent, setReturnToAgent] = useState(true);
-  const [busy, setBusy] = useState<'approve' | 'reject' | 'resolve'>();
+  const [busy, setBusy] = useState<'approve' | 'happened' | 'notHappened' | 'reject' | 'resolve'>();
 
   const run = async (action: NonNullable<typeof busy>, call: () => Promise<string>) => {
     setBusy(action);
@@ -61,6 +68,16 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
         : 'Rejected. The customer has been told.';
     });
 
+  const settle = (happened: boolean) =>
+    run(happened ? 'happened' : 'notHappened', async () => {
+      const done = await northcxService.settle(item.id, happened, note.trim());
+      if (done.resume.error)
+        throw new Error(
+          `What you found is recorded, but the agent could not tell the customer: ${done.resume.error}`,
+        );
+      return 'Recorded. The customer has been told.';
+    });
+
   const viewOnly = item.open && !allowed && (
     <p {...stylex.props(styles.text)}>
       Your access key can look but not act on this. Ask your NorthCX admin for a key that can.
@@ -87,28 +104,70 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
 
   if (item.kind === 'approval') {
     const { approval } = item;
+    const interruption = interruptionOf(approval);
+    const check = checkOf(approval);
     return (
       <Flexbox gap={18}>
         <Flexbox align={'flex-start'} gap={10}>
           <ActorTag actor={item.open ? 'person' : 'neutral'}>
-            {item.open ? 'Waiting for a decision' : humanize(approval.state)}
+            {interruption
+              ? 'Needs checking'
+              : item.open
+                ? 'Waiting for a decision'
+                : humanize(approval.state)}
           </ActorTag>
           <h2 {...stylex.props(styles.title)}>{humanize(approval.tool)}</h2>
+          {interruption && <p {...stylex.props(styles.text)}>{interruption}</p>}
         </Flexbox>
         <Facts>
           {Object.entries(approval.input).map(([name, value]) => (
             <Fact key={name} name={humanize(name)} value={formatValue(value)} />
           ))}
-          <Fact name={'Why it waits'} value={approval.reason} />
+          <Fact
+            name={interruption ? 'Why it needed approval' : 'Why it waits'}
+            value={approval.reason}
+          />
           {common}
-          {!item.open && approval.decided_by && (
-            <Fact name={'Decided by'} value={approval.decided_by} />
-          )}
+          {approval.decided_by && <Fact name={'Decided by'} value={approval.decided_by} />}
           {failureOf(approval) && <Fact name={'What went wrong'} value={failureOf(approval)!} />}
-          {!item.open && approval.note && <Fact name={'Note'} value={approval.note} />}
+          {approval.note && <Fact name={'Note'} value={approval.note} />}
+          {check && <Fact name={'Checked by'} value={check.by} />}
+          {check && <Fact name={'What they found'} value={check.note} />}
         </Facts>
         {viewOnly}
-        {item.open && allowed && (
+        {interruption && allowed && (
+          <Flexbox gap={12}>
+            <label htmlFor={'check-note'} {...stylex.props(styles.label)}>
+              Look in the system this action changes. What did you find?
+            </label>
+            <TextArea
+              autoSize={{ maxRows: 6, minRows: 2 }}
+              id={'check-note'}
+              maxLength={1000}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+            <Button
+              disabled={!!busy || !note.trim()}
+              loading={busy === 'happened'}
+              onClick={() => settle(true)}
+            >
+              It happened
+            </Button>
+            <Button
+              disabled={!!busy || !note.trim()}
+              loading={busy === 'notHappened'}
+              onClick={() => settle(false)}
+            >
+              It did not happen
+            </Button>
+            <p {...stylex.props(styles.text)}>
+              The action is not run again. The customer is told what you found, and it goes in the
+              audit log with your name.
+            </p>
+          </Flexbox>
+        )}
+        {item.open && !interruption && allowed && (
           <Flexbox gap={12}>
             <label htmlFor={'decision-note'} {...stylex.props(styles.label)}>
               Note for the audit log. Needed when you reject.

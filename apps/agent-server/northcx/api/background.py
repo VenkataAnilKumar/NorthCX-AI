@@ -53,6 +53,13 @@ def start_background(role: str, leases: Leases | None, *, runtime: Any, traces: 
     if approval_ttl_seconds:  # periodically expire stale approvals and hand those conversations to a person
         tasks.append(_every(max(1.0, min(60.0, approval_ttl_seconds / 2)), "approvals",
                             lambda: flow.expire_stale(agents, approval_ttl_seconds), leases, message="approval expiry pass failed", tenants=tenants))
+
+    async def flag_interrupted() -> None:
+        for a in await flow.flag_interrupted():
+            await audit.append(AuditEntry(actor="system", role="system", key_id=None, action="approval.interrupt", target=a.id,
+                                          outcome="success", detail={"tool": a.tool, "started": a.result["started"]}))
+
+    tasks.append(_every(60, "interrupted-actions", flag_interrupted, leases, message="check for interrupted actions failed", tenants=tenants))
     if shadow_ttl_seconds:  # drafts nobody reviews expire and the conversation goes to a person
         from northcx.shadow import ShadowFlow
         shadow_flow = ShadowFlow(runtime)

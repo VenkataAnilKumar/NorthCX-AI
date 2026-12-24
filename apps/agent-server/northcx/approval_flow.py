@@ -1,10 +1,12 @@
 """Deciding approvals and continuing the conversation.
 
 Guarantees: a decision is recorded once; an approved action executes at most once (the claim step is atomic);
-the customer hears the outcome through the outbox; stale approvals expire and escalate to a human."""
+the customer hears the outcome through the outbox; stale approvals expire and escalate to a human; an action cut off
+because the server stopped is never run again: a person looks whether it happened and says so."""
 from __future__ import annotations
 
 import json
+import logging
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -17,6 +19,8 @@ from .catalog import AgentUnavailable, as_provider
 from .runtime import FALLBACK, Runtime, RunResult
 from .trace import Trace
 
+log = logging.getLogger("northcx.approvals")
+INTERRUPTED_AFTER_SECONDS = 600.0  # longer than an action should take; one that is only slow and finishes later still reports its real result
 EXPIRED_REPLY = "A teammate wasn't able to confirm your request in time. I'm connecting you with a person who can help."
 
 
@@ -63,12 +67,16 @@ class ApprovalFlow:
             why = f" Reason given: {note}." if note else ""
             message = (f"[system] A teammate declined your pending action '{a.tool}'.{why} "
                        "Explain this to the customer kindly and offer an alternative or a handoff to a person.")
+        return await self._continue(agent, a, message, environment)
+
+    async def _continue(self, agent: Agent, a: Approval, message: str, environment: str) -> Resolution:
+        """Tell the agent how its action ended, and send the customer what it says."""
         try:
             run = await self.rt.run(agent, a.session_id, message, a.customer_id, trusted=True, environment=environment)
         except Exception as e:  # the decision and any execution stand; report that the follow-up failed
             return Resolution(a, error=f"follow-up run failed: {e}")
         await self.rt.outbox.publish(a.session_id, "approval_result", {
-            "approvalId": a.id, "tool": a.tool, "approved": approved, "state": a.state,
+            "approvalId": a.id, "tool": a.tool, "approved": a.state != "rejected", "state": a.state,
             "reply": run.reply, "status": run.status, "traceId": run.trace_id})
         return Resolution(a, run)
 
@@ -81,8 +89,13 @@ class ApprovalFlow:
         trace = (await self.rt.traces.get(claimed.trace_id) if claimed.trace_id else None) or Trace(agent.id, claimed.session_id, agent_version=agent.version)
 
         async def done(ok: bool, payload: dict[str, Any], outcome: str = "") -> dict[str, Any]:
-            await self.rt.approvals.complete(claimed.id, ok, payload)
-            trace.add("approval_execution", approval=claimed.id, tool=claimed.tool, outcome=outcome or ("executed" if ok else "failed"))
+            outcome = outcome or ("executed" if ok else "failed")
+            try:
+                await self.rt.approvals.complete(claimed.id, ok, payload)
+            except ValueError:  # it took so long that a person has already recorded how it ended; their record stands and the trace has both
+                log.error("approval %s for %s ended (%s) after a person had recorded its outcome", claimed.id, claimed.tool, outcome)
+                outcome = f"{outcome}_after_check"
+            trace.add("approval_execution", approval=claimed.id, tool=claimed.tool, outcome=outcome)
             for e in trace.events:
                 e.data = self.rt.secrets.redact(e.data)
             await self.rt.traces.save(trace)
@@ -133,6 +146,37 @@ class ApprovalFlow:
         if held is not None:
             channel = next((e.data.get("channel") for e in held.events if e.type in ("user", "system") and e.data.get("channel")), None)
         return facts, channel
+
+    async def flag_interrupted(self, older_than_seconds: float = INTERRUPTED_AFTER_SECONDS, now: float | None = None) -> list[Approval]:
+        """Find approved actions that never finished, because the server stopped in between, and leave each for a person to check."""
+        cutoff = (now if now is not None else time.time()) - older_than_seconds
+        found = []
+        for state in ("approved", "executing"):
+            for a in await self.rt.approvals.list(state):
+                if a.decided_at is not None and a.decided_at <= cutoff and (flagged := await self.rt.approvals.interrupt(a.id)) is not None:
+                    found.append(flagged)
+        return found
+
+    async def settle(self, agents: Any, approval_id: str, happened: bool, by: str, note: str) -> Resolution:
+        """Record what a person found out about an interrupted action, and tell the customer. The action is not run.
+
+        Raises KeyError for an unknown approval and ValueError if it is not waiting to be checked."""
+        found = {"checkedBy": by, "checkNote": note}
+        if not happened:
+            found["error"] = "The server stopped before this action finished, and a person found that it did not happen."
+        a = await self.rt.approvals.settle(approval_id, happened, found)
+        environment = await self.environment_of(a.trace_id)
+        try:
+            agent = await as_provider(agents).get(a.agent_id, environment, a.session_id)
+        except AgentUnavailable as e:
+            return Resolution(a, error=str(e))
+        if agent is None:
+            return Resolution(a, error=f"agent '{a.agent_id}' is not available")
+        outcome = {"result" if happened else "error": note}
+        what = "It did go through." if happened else "It did not go through."
+        return await self._continue(agent, a, f"[system] Your approved action '{a.tool}' was interrupted, and a teammate has checked it. {what} "
+                                    f"Outcome: {json.dumps(outcome)}. Do not repeat the action. Tell the customer what happened, plainly and briefly, "
+                                    "and offer a person if they still need help.", environment)
 
     async def expire_stale(self, agents: Any, ttl_seconds: float, now: float | None = None) -> list[Approval]:
         """Expire approvals pending longer than the TTL and hand each conversation to a person."""

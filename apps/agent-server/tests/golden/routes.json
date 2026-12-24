@@ -177,6 +177,7 @@
   "POST /v1/alerts/test": "/v1/alerts/test -> alert_test",
   "POST /v1/approvals/expire": "/v1/approvals/expire -> expire",
   "POST /v1/approvals/x/decision": "/v1/approvals/{approval_id}/decision -> decide",
+  "POST /v1/approvals/x/settle": "/v1/approvals/{approval_id}/settle -> settle",
   "POST /v1/automation-runs/x/decision": "/v1/automation-runs/{run_id}/decision -> decide_run",
   "POST /v1/automations": "/v1/automations -> create",
   "POST /v1/automations/convert": "/v1/automations/convert -> convert",
@@ -1182,6 +1183,11 @@
    "POST",
    "/v1/approvals/{approval_id}/decision",
    "decide"
+  ],
+  [
+   "POST",
+   "/v1/approvals/{approval_id}/settle",
+   "settle"
   ],
   [
    "POST",

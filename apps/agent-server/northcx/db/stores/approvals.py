@@ -43,11 +43,12 @@ class PgApprovalStore(_Base):
         async with self._ro() as s:
             return [self._to_approval(r) for r in (await s.execute(q)).scalars().all()]
 
-    async def _transition(self, approval_id: str, from_state: str, values: dict[str, Any]) -> tuple[ApprovalRow | None, str]:
-        """Atomically move one approval out of `from_state`. Returns (updated row, its state); the row is None when the
+    async def _transition(self, approval_id: str, from_states: str | tuple[str, ...], values: dict[str, Any]) -> tuple[ApprovalRow | None, str]:
+        """Atomically move one approval out of `from_states`. Returns (updated row, its state); the row is None when the
         approval was in another state (that state is returned). Raises KeyError if it does not exist."""
+        allowed = (from_states,) if isinstance(from_states, str) else from_states
         async with self._sm.begin() as s:
-            row = (await s.execute(update(ApprovalRow).where(ApprovalRow.id == approval_id, ApprovalRow.state == from_state)
+            row = (await s.execute(update(ApprovalRow).where(ApprovalRow.id == approval_id, ApprovalRow.state.in_(allowed))
                                    .values(**values).returning(ApprovalRow))).scalar_one_or_none()
             if row is not None:
                 return row, values["state"]
@@ -70,7 +71,7 @@ class PgApprovalStore(_Base):
         return self._to_approval(row)
 
     async def complete(self, approval_id: str, ok: bool, result: Any) -> Approval:
-        row, current = await self._transition(approval_id, "executing", dict(
+        row, current = await self._transition(approval_id, ("executing", "interrupted"), dict(
             state="executed" if ok else "failed", result=_jsonable(result)))
         if row is None:
             raise ValueError(f"Approval {approval_id} is {current}, not executing")
@@ -79,6 +80,20 @@ class PgApprovalStore(_Base):
     async def expire(self, approval_id: str) -> Approval | None:
         row, _ = await self._transition(approval_id, "pending", dict(state="expired", decided_at=time.time()))
         return self._to_approval(row) if row else None
+
+    async def interrupt(self, approval_id: str) -> Approval | None:
+        for state in ("approved", "executing"):  # one at a time, so the row says which it was; a row only moves forward
+            row, _ = await self._transition(approval_id, state, dict(state="interrupted", result={"started": state == "executing"}))
+            if row is not None:
+                return self._to_approval(row)
+        return None
+
+    async def settle(self, approval_id: str, happened: bool, result: Any) -> Approval:
+        row, current = await self._transition(approval_id, "interrupted", dict(
+            state="executed" if happened else "failed", result=_jsonable(result)))
+        if row is None:
+            raise ValueError(f"Approval {approval_id} is {current}, not waiting to be checked")
+        return self._to_approval(row)
 
 
 class PgHandoffs(_Base):

@@ -364,6 +364,16 @@ export class NorthCXService {
       ),
     );
 
+  /** Says whether an interrupted action happened. NorthCX does not run it again. */
+  settle = async (id: string, happened: boolean, note: string) =>
+    hideCustomer<NorthCXDecision>(
+      await this.request(
+        `/v1/approvals/${encodeURIComponent(id)}/settle`,
+        { happened, note },
+        { timeout: DECISION_TIMEOUT_MS },
+      ),
+    );
+
   reply = (id: string, text: string) =>
     this.request<{ sent: boolean }>(`/v1/handoffs/${encodeURIComponent(id)}/reply`, { text });
 

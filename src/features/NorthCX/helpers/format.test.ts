@@ -3,12 +3,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
   buildQueue,
+  checkOf,
   failureOf,
   filterFrom,
   formatAgo,
   formatRate,
   formatValue,
   humanize,
+  interruptionOf,
   outcomeOf,
 } from './format';
 
@@ -47,6 +49,34 @@ describe('NorthCX formatting', () => {
     expect(failureOf({ result: { error: 'Too much' }, state: 'failed' })).toBe('Too much');
     expect(failureOf({ result: null, state: 'failed' })).toBeUndefined();
     expect(failureOf({ result: { error: 'Too much' }, state: 'executed' })).toBeUndefined();
+  });
+
+  it('says what is known about an action that was cut off, and what a person found', () => {
+    expect(interruptionOf({ result: { started: true }, state: 'interrupted' })).toContain(
+      'may or may not have happened',
+    );
+    expect(interruptionOf({ result: { started: false }, state: 'interrupted' })).toContain(
+      'before it started',
+    );
+    expect(interruptionOf({ result: { started: true }, state: 'executing' })).toBeUndefined();
+    expect(checkOf({ result: { checkedBy: 'Ana', checkNote: 'Paid' } })).toEqual({
+      by: 'Ana',
+      note: 'Paid',
+    });
+    expect(checkOf({ result: { result: { refunded: 5 } } })).toBeUndefined();
+  });
+
+  it('keeps an action that was cut off in the queue until someone has checked it', () => {
+    const [first, second] = buildQueue(
+      [approval('cut', 5, 'interrupted'), approval('run', 9, 'executing')],
+      [],
+    );
+    expect([first.id, first.open, first.reason]).toEqual([
+      'cut',
+      true,
+      'Cut off: check whether it happened',
+    ]);
+    expect([second.id, second.open]).toEqual(['run', false]);
   });
 
   it('reads times as seconds', () => {

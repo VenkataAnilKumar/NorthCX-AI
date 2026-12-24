@@ -10,6 +10,8 @@ export const ACTIONS: Record<string, string> = {
   'alert.test': 'Sent a test alert',
   'approval.decide': 'Decided on an action that waited for a person',
   'approval.expire': 'Closed approvals nobody had answered',
+  'approval.interrupt': 'Found an approved action that was cut off',
+  'approval.settle': 'Checked an action that was cut off',
   'attachment.download': 'Opened a file from a customer',
   'attachment.refused': 'Refused a file from a customer',
   'attachment.upload': 'Received a file from a customer',

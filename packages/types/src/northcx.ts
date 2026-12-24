@@ -1,6 +1,16 @@
-/** An approved action goes on to `executing`, then `executed` or `failed`. */
+/**
+ * An approved action goes on to `executing`, then `executed` or `failed`. It becomes `interrupted`
+ * when the server stopped before it finished: nobody knows whether it happened until a person looks.
+ */
 export type NorthCXApprovalState =
-  'approved' | 'executed' | 'executing' | 'expired' | 'failed' | 'pending' | 'rejected';
+  | 'approved'
+  | 'executed'
+  | 'executing'
+  | 'expired'
+  | 'failed'
+  | 'interrupted'
+  | 'pending'
+  | 'rejected';
 
 export interface NorthCXApproval {
   agent_id: string | null;

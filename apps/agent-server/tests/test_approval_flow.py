@@ -315,3 +315,105 @@ async def test_an_action_held_in_a_staging_conversation_is_resolved_against_the_
     res = await flow.resolve(Provider(), aid, True, "rae")
     assert seen == ["staging"] and res.run is not None
     assert res.run.trace.environment == "staging"
+
+
+# ---- an approved action cut off because the server stopped ----
+
+async def cut_off(env_, monkeypatch, *, started=True, extra=None):
+    """Approve a refund and stop the server: while the payment provider is working (it did pay), or just before it is called."""
+    llm, rt, agent, flow, agents, aid, calls = await held(env_, extra=extra)
+    if started:
+        entered = asyncio.Event()
+
+        async def hang(tool, data, ctx):
+            calls.keys.append(ctx.idempotency_key)
+            entered.set()
+            await asyncio.Event().wait()
+
+        monkeypatch.setattr(rt, "execute_tool", hang)
+        running = asyncio.create_task(flow.resolve(agents, aid, True, "rae", "looks fine"))
+        await asyncio.wait_for(entered.wait(), 10)
+        running.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await running
+        monkeypatch.undo()
+    else:
+        await rt.approvals.decide(aid, True, "rae")
+    return llm, rt, flow, agents, aid, calls
+
+
+@pytest.mark.parametrize("started", [True, False])
+async def test_an_action_cut_off_by_a_stopped_server_waits_for_a_person_and_never_runs_again(env, monkeypatch, started):
+    llm, rt, flow, agents, aid, calls = await cut_off(env, monkeypatch, started=started, extra=[text("Your refund was paid.")])
+    assert await flow.flag_interrupted() == []  # it may still be running
+    later = (await rt.approvals.get(aid)).decided_at + 601
+    assert [a.id for a in await flow.flag_interrupted(now=later)] == [aid]
+    assert await flow.flag_interrupted(now=later) == []  # reported once
+    a = await rt.approvals.get(aid)
+    assert (a.state, a.decided_by, a.result) == ("interrupted", "rae", {"started": started})
+    with pytest.raises(ValueError):
+        await flow.resolve(agents, aid, True, "rae")
+    with pytest.raises(ValueError):
+        await rt.approvals.claim_execution(aid)
+
+    res = await flow.settle(agents, aid, True, "ana", "Paid at 10:42 in the shop")
+    a = await rt.approvals.get(aid)
+    assert (a.state, a.decided_by, a.note) == ("executed", "rae", "looks fine" if started else None)
+    assert a.result == {"checkedBy": "ana", "checkNote": "Paid at 10:42 in the shop"}
+    assert calls.keys == ([aid] if started else [])  # at most once, and never by the check
+    assert res.error is None and res.run.reply == "Your refund was paid."
+    sent = str(llm.requests[-1].messages)
+    assert "It did go through" in sent and "Paid at 10:42" in sent
+    told = await rt.outbox.list("s")
+    assert [(m.kind, m.payload["reply"], m.payload["approved"]) for m in told] == [("approval_result", "Your refund was paid.", True)]
+    with pytest.raises(ValueError):
+        await flow.settle(agents, aid, False, "ben", "changed my mind")
+
+
+async def test_an_interrupted_action_that_did_not_happen_is_recorded_as_failed(env, monkeypatch):
+    llm, rt, flow, agents, aid, calls = await cut_off(env, monkeypatch, extra=[text("Sorry, it did not go through.")])
+    await flow.flag_interrupted(0)
+    await flow.settle(agents, aid, False, "ana", "No refund on the order")
+    a = await rt.approvals.get(aid)
+    assert a.state == "failed" and "did not happen" in a.result["error"] and a.result["checkedBy"] == "ana"
+    assert "It did not go through" in str(llm.requests[-1].messages) and calls.keys == [aid]
+
+
+async def test_only_an_interrupted_action_can_be_checked(env):
+    _, rt, _, flow, agents, aid, _ = await held(env)
+    with pytest.raises(ValueError):
+        await flow.settle(agents, aid, True, "ana", "done")
+    assert await flow.flag_interrupted(0) == [] and (await rt.approvals.get(aid)).state == "pending"
+    with pytest.raises(KeyError):
+        await flow.settle(agents, "missing", True, "ana", "done")
+
+
+async def test_a_slow_action_that_still_finishes_reports_its_real_result(env, monkeypatch):
+    _, rt, _, flow, agents, aid, _ = await held(env)
+    real = rt.execute_tool
+
+    async def slow(tool, data, ctx):
+        await flow.flag_interrupted(0)
+        assert (await rt.approvals.get(aid)).state == "interrupted"
+        return await real(tool, data, ctx)
+
+    monkeypatch.setattr(rt, "execute_tool", slow)
+    res = await flow.resolve(agents, aid, True, "rae")
+    assert (await rt.approvals.get(aid)).result == {"result": {"refunded": 500.0}} and res.run.status == "completed"
+
+
+async def test_an_action_that_ends_after_it_was_checked_keeps_the_persons_record(env, monkeypatch):
+    _, rt, _, flow, agents, aid, _ = await held(env, extra=[text("It did not go through."), text("It has now been paid.")])
+    real = rt.execute_tool
+
+    async def very_slow(tool, data, ctx):
+        await flow.flag_interrupted(0)
+        await flow.settle(agents, aid, False, "ana", "Not in the shop yet")
+        return await real(tool, data, ctx)
+
+    monkeypatch.setattr(rt, "execute_tool", very_slow)
+    await flow.resolve(agents, aid, True, "rae")
+    a = await rt.approvals.get(aid)
+    assert a.state == "failed" and a.result["checkedBy"] == "ana"
+    trace = await rt.traces.get(a.trace_id)
+    assert [e.data["outcome"] for e in trace.events if e.type == "approval_execution"] == ["executed_after_check"]

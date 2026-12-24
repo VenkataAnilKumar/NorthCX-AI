@@ -1,4 +1,4 @@
-"""Routes for held actions: list, decide and expire approvals."""
+"""Routes for held actions: list, decide, expire and check approvals."""
 from __future__ import annotations
 
 from typing import Any
@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.decision_teams import note_team
-from northcx.api.models import DecisionBody, ExpireBody
+from northcx.api.models import DecisionBody, ExpireBody, SettleBody
 from northcx.api.responses import ApprovalDecision, ApprovalExpiry, ApprovalList
 
 
@@ -36,6 +36,24 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await note_team(runtime, request, "approval", approval_id)
         await record(request, "approval.decide", approval_id, tool=res.approval.tool, approved=body.approved,
                      state=res.approval.state, note=bool(body.note), follow_up=res.run.status if res.run else "none")
+        return with_resume(res)
+
+    @app.post("/v1/approvals/{approval_id}/settle", responses={200: {"model": ApprovalDecision}})
+    async def settle(approval_id: str, body: SettleBody, request: Request) -> Any:
+        """Record whether an `interrupted` action happened. The server stopped while it ran, so a person has looked in the other
+        system. The action is not run; the agent tells the customer what was found."""
+        try:
+            res = await flow.settle(agents, approval_id, body.happened, actor(request, body.by), body.note.strip())
+        except KeyError:
+            return _err(404, "not_found", "Unknown approval")
+        except ValueError as e:
+            return _err(409, "conflict", str(e))
+        await note_team(runtime, request, "approval", approval_id)
+        await record(request, "approval.settle", approval_id, tool=res.approval.tool, happened=body.happened,
+                     follow_up=res.run.status if res.run else "none")
+        return with_resume(res)
+
+    def with_resume(res: Any) -> dict[str, Any]:
         out = dict(res.approval.__dict__)
         out["resume"] = ({"reply": res.run.reply, "status": res.run.status, "traceId": res.run.trace_id}
                          if res.run else {"error": res.error})
