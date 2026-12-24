@@ -1,6 +1,9 @@
 """The email channel an admin sets up in the app: saving, the sealed password, reading the mailbox, answering, and the routes."""
 import asyncio
+import imaplib
 import json
+import smtplib
+import ssl
 import time
 
 import pytest
@@ -11,7 +14,7 @@ from northcx.access import AccessControl
 from northcx.audit import InMemoryAudit
 from northcx.budget_settings import InMemorySettings
 from northcx.channels.email import EmailChannel, EmailConfig, InMemoryEmailRepo
-from northcx.channels.mailbox import KEEP_TRYING, MAX_WAITING, SECRET, STATE, Mailbox, MailboxError, MailServer
+from northcx.channels.mailbox import KEEP_TRYING, MAX_WAITING, SECRET, STATE, Mailbox, MailboxError, MailServer, _explain
 from northcx.llm import ScriptedLLM, text
 from northcx.outbox import Outbox
 from northcx.residency import build_report, parse_policy, with_flows
@@ -157,6 +160,14 @@ async def test_a_strict_residency_file_refuses_a_server_elsewhere():
     policy = parse_policy("region: eu\nallowed_regions: [eu]\nstrict: true\nhosts:\n- {match: imap.shop.example, region: eu}\n- {match: smtp.shop.example, region: us}\n")
     box, _, _ = world(policy=policy)
     assert "data location rules" in str(await refused(box.save(FORM, PASSWORD, "ana")))
+
+
+def test_each_way_a_mail_server_can_fail_says_what_to_check():
+    said = {k: str(_explain("imap.shop.example", 993, e)) for k, e in {
+        "password": smtplib.SMTPAuthenticationError(535, b"no"), "certificate": ssl.SSLCertVerificationError("mismatch"), "safe": ssl.SSLError("wrong version"),
+        "answer": TimeoutError(), "accept": imaplib.IMAP4.abort("gone")}.items()}
+    assert "app password" in said["password"] and "certificate" in said["certificate"] and "safe connection" in said["safe"]
+    assert "did not answer" in said["answer"] and "did not accept" in said["accept"]
 
 
 # ---- answering ----

@@ -51,6 +51,8 @@ class _Refused(imaplib.IMAP4.error):
 def _explain(host: str, port: int, e: Exception) -> MailboxError:
     if isinstance(e, (smtplib.SMTPAuthenticationError, _Refused)):
         return MailboxError(400, f"{host} refused the user name or password. Check both. If the account uses two-step sign-in, make an app password and use that.")
+    if isinstance(e, ssl.SSLCertVerificationError):
+        return MailboxError(400, f"The certificate of {host} is for another name, has ended or is not trusted. Use the server name your mail provider gives.")
     if isinstance(e, ssl.SSLError):
         return MailboxError(400, f"{host} did not offer a safe connection on port {port}. Check the server name and the port.")
     if isinstance(e, (TimeoutError, ConnectionError, OSError)) and not isinstance(e, smtplib.SMTPException):
