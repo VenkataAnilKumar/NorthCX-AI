@@ -53,7 +53,7 @@ GEMINI_API_KEY=your key from Google AI Studio
 NORTHCX_PROVIDERS_FILE=examples/config/gemini.yaml
 ```
 
-[That file](../apps/agent-server/examples/config/gemini.yaml) names the model. Google's free plan allows only a few requests a minute, and each customer message takes two or three. Once the limit is reached, customers are passed to a person. Use a paid Google project for real customers.
+[That file](../apps/agent-server/examples/config/gemini.yaml) names the model. Google's free plan allows only a few requests a minute and a fixed number a day, and each customer message takes two or three. Once the limit is reached, customers are passed to a person. Use a paid Google project for real customers.
 
 To try the product without a model, set `NORTHCX_DEMO=1` in place of `ANTHROPIC_API_KEY`. Replies then come from keyword rules, not an AI.
 

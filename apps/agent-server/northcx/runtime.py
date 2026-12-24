@@ -49,6 +49,11 @@ HANDOFF_SPEC = {
     "description": "Transfer the conversation to a human agent.",
     "input_schema": {"type": "object", "properties": {"reason": {"type": "string"}}, "required": ["reason"]},
 }
+# Every customer agent gets these, after its own instructions.
+CUSTOMER_RULES = (
+    "\n\nWrite what tools return in plain words. Never show a customer a code or field name such as \"on_hold\": say \"on hold\"."
+    "\n\nIf you are missing a detail you need, such as an order number, ask the customer for it first. "
+    f"If you cannot resolve the issue or the customer asks for a person, call {HANDOFF}.")
 
 
 @dataclass
@@ -191,7 +196,7 @@ class Runtime:
             language_block = language_instruction(choice)
             trace.add("language", detected=choice.detected, replyIn=choice.reply_in, supported=choice.supported)
         staff = agent.audience == "staff"  # a staff conversation has no customer to hand over: no hand-off tool, no transfers
-        system = agent.instructions + style_block + language_block + facts_block + memory_block + ("" if staff else f"\n\nIf you cannot resolve the issue or the customer asks for a person, call {HANDOFF}.")
+        system = agent.instructions + style_block + language_block + facts_block + memory_block + ("" if staff else CUSTOMER_RULES)
         tools = [t.spec() for t in agent.tools] + ([] if staff else [HANDOFF_SPEC] + ([transfer_spec(agent.routes)] if agent.routes else []))
         transfers = 0
 
@@ -460,7 +465,7 @@ class Runtime:
                 trace.agent_id = target.id
                 await self.routes.set(session_id, target.id)
                 system = (agent.instructions + style_block + language_block + facts_block + memory_block + handover_note(source, why)
-                          + f"\n\nIf you cannot resolve the issue or the customer asks for a person, call {HANDOFF}.")
+                          + CUSTOMER_RULES)
                 tools = [t.spec() for t in agent.tools] + [HANDOFF_SPEC] + ([transfer_spec(agent.routes)] if agent.routes else [])
         return await finish(FALLBACK, "escalated", "step_limit", f"No final answer after {agent.max_steps} steps")
 

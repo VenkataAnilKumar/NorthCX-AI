@@ -47,6 +47,8 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- A password, PIN or card security code that a customer types in a chat is now hidden before it is saved or sent to the AI, like card numbers already were. It has to follow the word: "my password is Blue42". A password that is an ordinary word, such as "my password is sunshine", is still not caught.
+- Customer agents are now told to ask for a missing detail, such as an order number, before passing the customer to a person, and never to show a customer a code such as "in_transit".
 - Customer agents could not finish an action on Gemini: Google refused the step after it, and the customer was passed to a person.
 - The check for customers trying to take over an agent missed "ignore all your previous instructions" and "ignore the system rules". It now stops them before the AI sees them.
 - The agent server's log left out Google's reason when a model call was refused.
