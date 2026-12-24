@@ -1,6 +1,6 @@
 'use client';
 
-import { cx, Divider, Flexbox } from '@lobehub/ui';
+import { cx, Flexbox } from '@lobehub/ui';
 import { BRANDING_NAME } from '@northcx/business-const';
 import { type FC, type PropsWithChildren } from 'react';
 import { useLocation } from 'react-router';
@@ -11,7 +11,6 @@ import { useIsDark } from '@/hooks/useIsDark';
 import { findAppSignInForAuthPage } from '@/utils/oidcAppSignIn';
 
 import AuthFooterLinks from './AuthFooterLinks';
-import AuthLangButton from './AuthLangButton';
 import AuthThemeButton from './AuthThemeButton';
 import { styles } from './style';
 
@@ -56,8 +55,6 @@ const AuthContainer: FC<PropsWithChildren> = ({ children }) => {
         </Flexbox>
         <Flexbox horizontal align={'center'} justify={'space-between'} padding={16} width={'100%'}>
           <Flexbox horizontal align={'center'}>
-            <AuthLangButton />
-            <Divider orientation={'vertical'} style={{ height: 24, marginInline: 8 }} />
             <AuthThemeButton size={18} />
           </Flexbox>
           <AuthFooterLinks />

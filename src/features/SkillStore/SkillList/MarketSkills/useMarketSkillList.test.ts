@@ -74,25 +74,6 @@ describe('useMarketSkillList', () => {
     expect(result.current.page).toBe(1);
   });
 
-  it('starts again from the first page when the UI language changes', async () => {
-    vi.mocked(discoverService.getSkillList).mockImplementation(
-      async (params) => response(`${ui.locale}-${params?.page}`, params?.page, 2) as any,
-    );
-    const { result, rerender } = renderHook(() => useMarketSkillList('meeting'), {
-      wrapper: wrapper(),
-    });
-    await waitFor(() => expect(result.current.items).toHaveLength(1));
-    act(() => result.current.loadMore());
-    await waitFor(() => expect(result.current.items).toHaveLength(2));
-
-    ui.locale = 'zh-CN';
-    rerender();
-    await waitFor(() =>
-      expect(result.current.items.map((item) => item.identifier)).toEqual(['zh-CN-1']),
-    );
-    expect(result.current.page).toBe(1);
-  });
-
   it('keeps loaded items after a next-page failure and recovers through retry', async () => {
     let fail = true;
     vi.mocked(discoverService.getSkillList).mockImplementation(async (params) => {

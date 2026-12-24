@@ -6,7 +6,6 @@ import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
 
 import {
   type AcceptanceEmbedTheme,
-  applyAcceptanceConfiguration,
   getReferrerOrigin,
   parseAcceptanceConfigureMessage,
 } from './acceptanceEmbed';
@@ -14,7 +13,6 @@ import WorkbenchShell from './WorkbenchShell';
 
 interface AcceptanceEmbedShellProps extends PropsWithChildren {
   embed: boolean;
-  initialLocale?: string;
   initialTheme?: AcceptanceEmbedTheme;
   resources?: Record<string, unknown>;
 }
@@ -22,14 +20,11 @@ interface AcceptanceEmbedShellProps extends PropsWithChildren {
 const AcceptanceEmbedShell = ({
   children,
   embed,
-  initialLocale = 'en-US',
   initialTheme,
   resources,
 }: AcceptanceEmbedShellProps) => {
-  const [locale, setLocale] = useState(initialLocale);
   const [theme, setTheme] = useState(initialTheme);
 
-  useEffect(() => setLocale(initialLocale), [initialLocale]);
   useEffect(() => setTheme(initialTheme), [initialTheme]);
 
   useEffect(() => {
@@ -40,12 +35,7 @@ const AcceptanceEmbedShell = ({
 
     const handleMessage = (event: MessageEvent) => {
       const config = parseAcceptanceConfigureMessage(event, window.parent, trustedOrigin);
-      if (!config) return;
-
-      applyAcceptanceConfiguration(config, document.documentElement, (nextConfig) => {
-        setLocale(nextConfig.locale);
-        setTheme(nextConfig.theme);
-      });
+      if (config) setTheme(config.theme);
     };
 
     window.addEventListener('message', handleMessage);
@@ -56,9 +46,7 @@ const AcceptanceEmbedShell = ({
 
   return (
     <NextThemeProvider forcedTheme={embed ? theme : undefined}>
-      <WorkbenchShell locale={locale} resources={resources}>
-        {children}
-      </WorkbenchShell>
+      <WorkbenchShell resources={resources}>{children}</WorkbenchShell>
     </NextThemeProvider>
   );
 };

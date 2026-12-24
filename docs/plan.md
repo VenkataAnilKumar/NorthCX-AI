@@ -4,7 +4,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 
 | Phase | What it gives                                                          | Steps      | Status      |
 | ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
-| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Not started |
+| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Started     |
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Not started |
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.2 left    |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
@@ -80,7 +80,7 @@ The branch `before-cleanup` holds the code from before phase 1. To bring somethi
 
 **1.1 Code-style experiments (done).** Remove `packages/alint`, `packages/style-equivalence`, the rules beside other packages, and the one-off migration tools in `scripts/stylexMigration`. Keep the small rule there that stops new code from using the old styling method: every lint run uses it.
 
-**1.2 The API for other programs.** Remove `packages/openapi`, `packages/sdk`, the `/api/v1` route, and the settings and screens that only served it. These stop working:
+**1.2 The API for other programs (done).** Remove `packages/openapi`, `packages/sdk`, the `/api/v1` route, and the settings and screens that only served it. These stop working:
 
 - programs that call the app's assistants with an API key;
 - assistants hosted elsewhere that read their inbox from this app;
@@ -88,7 +88,7 @@ The branch `before-cleanup` holds the code from before phase 1. To bring somethi
 
 The agent server has its own API and is not affected. The NorthCX tabs, the website chat and the customer channels do not use `/api/v1`. The database tables stay.
 
-**1.3 Languages.** Remove the 17 translations of the screens, and the screen language picker. People who had chosen another language see English.
+**1.3 Languages (done).** Remove the 17 translations of the screens, the second copy of the English texts, and the screen language picker. People who had chosen another language see English.
 
 The same list of languages also feeds two things that stay: the language an assistant replies in, and translating a message. They get a list of their own first. Replies to customers are not affected: the agent server decides their language. Done when an assistant can still be set to reply in French.
 
@@ -96,7 +96,7 @@ The same list of languages also feeds two things that stay: the language an assi
 
 Hide them in the settings search and the workspace settings too. Done when a new account and an existing one, with its own saved menu, both show none of them, and a saved key can still be changed.
 
-**1.5 The second sign-in app.** `apps/auth` is a separate copy of the sign-in pages for another way of hosting. The build and the app server do not use it: the pages people see come from the main app. Remove it after checking that sign-in, sign-up and password reset work without it.
+**1.5 The second sign-in app (done).** `apps/auth` is a separate copy of the sign-in pages for another way of hosting. The build and the app server do not use it: the pages people see come from the main app. Remove it after checking that sign-in, sign-up and password reset work without it.
 
 ## Phase 2. Structure
 

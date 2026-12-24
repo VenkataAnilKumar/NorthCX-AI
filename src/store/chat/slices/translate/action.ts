@@ -3,7 +3,7 @@ import { type ChatTranslate, type TracePayload } from '@northcx/types';
 import { RequestTrigger, TraceNameMap } from '@northcx/types';
 import { merge } from '@northcx/utils';
 
-import { supportLocales } from '@/locales/resources';
+import { isReplyLanguage } from '@/locales/replyLanguages';
 import { chatService } from '@/services/chat';
 import { messageService } from '@/services/message';
 import { dbMessageSelectors } from '@/store/chat/selectors';
@@ -22,7 +22,7 @@ const parseDetectedLocale = (output?: string) => {
     .split(/\s+/)[0]
     ?.replaceAll(/^[{"'`]+|[}"'`.,]+$/g, '');
 
-  return token && supportLocales.includes(token) ? token : undefined;
+  return token && isReplyLanguage(token) ? token : undefined;
 };
 
 /**

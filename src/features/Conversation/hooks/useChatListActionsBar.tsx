@@ -18,7 +18,7 @@ import {
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { localeOptions } from '@/locales/resources';
+import { replyLanguageOptions } from '@/locales/replyLanguages';
 
 type ActionBarItem = ActionIconGroupItemType & { sfSymbol?: SFSymbol };
 
@@ -131,7 +131,7 @@ export const useChatListActionsBar = ({
         sfSymbol: 'square.and.arrow.up',
       },
       translate: {
-        children: localeOptions.map((i) => ({
+        children: replyLanguageOptions.map((i) => ({
           key: i.value,
           label: t(`lang.${i.value}`),
         })),

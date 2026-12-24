@@ -73,9 +73,6 @@ export class ElectronAppActionImpl {
         onSuccess: (result) => {
           this.#set({ appState: result, isAppStateInit: true }, false, 'initElectronAppState');
 
-          // Locale is intentionally NOT applied here anymore: the SPA boot flow
-          // (SPAGlobalProvider's Locale) owns UI language now, and a second
-          // switchLang from this once-dead init path would race it.
           syncAppStateToAgentContext(result);
         },
       },

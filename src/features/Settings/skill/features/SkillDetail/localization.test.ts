@@ -2,8 +2,8 @@ import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { type TFunction } from 'i18next';
 import { describe, expect, it, vi } from 'vitest';
 
-import enUS from '../../../../../../locales/en-US/setting.json';
-import zhCN from '../../../../../../locales/zh-CN/setting.json';
+import enUS from '@/locales/default/setting';
+
 import { getLocalizedBuiltinSkillDetail, getNoPermissionsTitle } from './localization';
 
 const createTranslator = (translations: Record<string, string> = {}) =>
@@ -13,10 +13,7 @@ const createTranslator = (translations: Record<string, string> = {}) =>
   ) as unknown as TFunction<'setting'>;
 
 describe('SkillDetail localization helpers', () => {
-  it.each([
-    [enUS, 'Computer use'],
-    [zhCN, '使用电脑'],
-  ] as const)(
+  it.each([[enUS, 'Computer use']] as const)(
     'localizes the Computer Use skill from shipped translations',
     (translations, title) => {
       const result = getLocalizedBuiltinSkillDetail(

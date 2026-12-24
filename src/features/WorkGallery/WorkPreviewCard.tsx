@@ -190,7 +190,7 @@ const workTypeKey = (item: WorkSummaryItem) => {
  * has no "resource deleted" state.
  */
 const WorkPreviewCard = memo<WorkPreviewCardProps>(({ item, onOpen, storage }) => {
-  const { t, i18n } = useTranslation(['chat', 'common', 'file']);
+  const { t } = useTranslation(['chat', 'common', 'file']);
   const agent = useAgentDisplayMeta(item.originAgentId);
   const descriptor = getWorkTypeDescriptor(item);
   const title =
@@ -209,7 +209,6 @@ const WorkPreviewCard = memo<WorkPreviewCardProps>(({ item, onOpen, storage }) =
   const eventAt = formatTaskItemDate(eventDate, {
     formatOtherYear: t('time.formatOtherYear', { ns: 'common' }),
     formatThisYear: t('time.formatThisYear', { ns: 'common' }),
-    locale: i18n.language,
   });
   const eventTime = t(item.event.changeType === 'created' ? 'work.createdAt' : 'work.updatedAt', {
     date: eventAt,

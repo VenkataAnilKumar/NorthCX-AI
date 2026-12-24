@@ -82,14 +82,13 @@ const NotificationItem = memo<NotificationItemProps>(
     onMarkAsRead,
     onArchive,
   }) => {
-    const { i18n, t } = useTranslation('notification');
+    const { t } = useTranslation('notification');
     const compact = useInterfaceDensity() === 'compact';
     const avatarSize = compact ? 24 : 32;
     const { close } = useModalContext();
     const navigate = useWorkspaceAwareNavigate();
     const appOrigin = useAppOrigin();
     const TypeIcon = TYPE_ICON_MAP[type] || BellIcon;
-    const dateLocale = i18n.resolvedLanguage || i18n.language;
     const preview = useMemo(() => toNotificationPreview(content), [content]);
     const actor = metadata?.actor;
     const agent = useNotificationAgentMeta(actionUrl, metadata);
@@ -209,7 +208,7 @@ const NotificationItem = memo<NotificationItemProps>(
                   </Text>
                 )}
                 <Text fontSize={12} style={{ flexShrink: 0 }} type="secondary">
-                  {formatNotificationRelativeTime(createdAt, dateLocale)}
+                  {formatNotificationRelativeTime(createdAt)}
                 </Text>
                 {context && (
                   <>

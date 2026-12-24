@@ -48,14 +48,7 @@ export interface SettingsSearchItem {
   visible?: (ctx: SettingsSearchContext) => boolean;
 }
 
-/**
- * Canonical English keywords per tab, indexed in every locale. The localized
- * strings from TAB_SEARCH_KEYWORDS_KEYS are translations that usually replace
- * the English terms (zh-CN: `用量,消耗,配额…`), which made English queries like
- * `usage` or `skill` miss on non-English UIs. English is the lingua franca for
- * technical terms — it must always stay searchable; localized keywords enrich
- * on top of this floor.
- */
+/** Extra words that find a tab, on top of its TAB_SEARCH_KEYWORDS_KEYS text. */
 // Keyed by `SettingsSearchTab` values. Typed as `string`: the two tab enums
 // share values ('about', 'skill', …), which TypeScript rejects as record keys.
 export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
@@ -326,12 +319,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     anchor: 'appearance-theme-mode',
     keywords: ['theme', 'dark', 'light', 'mode'],
     labelKey: 'settingCommon.themeMode.title',
-    tab: SettingsTabs.Appearance,
-  },
-  {
-    anchor: 'appearance-language',
-    keywords: ['language', 'locale', 'i18n'],
-    labelKey: 'settingCommon.lang.title',
     tab: SettingsTabs.Appearance,
   },
   {

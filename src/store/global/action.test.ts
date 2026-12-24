@@ -10,10 +10,6 @@ import { useGlobalStore } from '@/store/global/index';
 import { createInitialSystemStatus, initialState } from '@/store/global/initialState';
 import { withSWR } from '~test-utils';
 
-vi.mock('@/utils/client/switchLang', () => ({
-  switchLang: vi.fn(),
-}));
-
 vi.mock('swr', async (importOriginal) => {
   const modules = await importOriginal();
   return {

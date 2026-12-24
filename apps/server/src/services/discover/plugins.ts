@@ -13,20 +13,13 @@ import { PluginSorts } from '@northcx/types';
 import dayjs from 'dayjs';
 import { cloneDeep, countBy, isString, merge } from 'es-toolkit/compat';
 
-import { normalizeLocale } from '@/locales/resources';
-
 import type { DiscoverService } from './index';
 import { isMarketNotFound, log } from './utils';
 
 // ============================== Plugin Market ==============================
 
-export const listPluginItems = async (
-  service: DiscoverService,
-  locale?: string,
-): Promise<DiscoverPluginItem[]> => {
-  log('_getPluginList: locale=%s', locale);
-  const normalizedLocale = normalizeLocale(locale);
-  const list = await service.pluginStore.getPluginList(normalizedLocale);
+export const listPluginItems = async (service: DiscoverService): Promise<DiscoverPluginItem[]> => {
+  const list = await service.pluginStore.getPluginList();
   if (!list || !Array.isArray(list)) {
     log('_getPluginList: no valid list found, returning empty array');
     return [];
@@ -36,13 +29,8 @@ export const listPluginItems = async (
   return result;
 };
 
-export const getLegacyPluginList = async (
-  service: DiscoverService,
-  { locale }: { locale?: string } = {},
-): Promise<any> => {
-  log('getLegacyPluginList: locale=%s', locale);
-  const normalizedLocale = normalizeLocale(locale);
-  const result = await service.pluginStore.getPluginList(normalizedLocale);
+export const getLegacyPluginList = async (service: DiscoverService): Promise<any> => {
+  const result = await service.pluginStore.getPluginList();
   log('getLegacyPluginList: returning plugin list');
   return result;
 };
@@ -52,8 +40,8 @@ export const getPluginCategories = async (
   params: CategoryListQuery = {},
 ): Promise<CategoryItem[]> => {
   log('getPluginCategories: params=%O', params);
-  const { q, locale } = params;
-  let list = await listPluginItems(service, locale);
+  const { q } = params;
+  let list = await listPluginItems(service);
   if (q) {
     const originalCount = list.length;
     list = list.filter((item) => {
@@ -94,7 +82,7 @@ export const getPluginDetail = async (
   const { locale, identifier, withManifest } = params;
 
   // Step 1: Try to find in legacy plugin list
-  const all = await listPluginItems(service, locale);
+  const all = await listPluginItems(service);
   const raw = all.find((item) => item.identifier === identifier);
   if (raw) {
     log('getPluginDetail: found plugin in legacy list for identifier=%s', identifier);
@@ -245,7 +233,6 @@ export const getPluginList = async (
 ): Promise<PluginListResponse> => {
   log('getPluginList: params=%O', params);
   const {
-    locale,
     category,
     order = 'desc',
     page = 1,
@@ -254,7 +241,7 @@ export const getPluginList = async (
     sort = PluginSorts.CreatedAt,
   } = params;
 
-  let list = await listPluginItems(service, locale);
+  let list = await listPluginItems(service);
   const originalCount = list.length;
 
   if (category) {

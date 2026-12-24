@@ -3,7 +3,6 @@
   "apps/share/src/entry.tsx",
   "apps/workbench/app/root.tsx",
   "apps/workbench/src/entry.tsx",
-  "apps/workbench/src/localReport/entry.tsx",
   "packages/artboard-viewer/src/index.tsx",
   "packages/canvas-runtime/src/index.tsx",
   "src/initialize.ts",

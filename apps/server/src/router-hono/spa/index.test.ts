@@ -18,7 +18,7 @@ vi.mock('./bootstrap', () => ({ loadSpaBootstrap: vi.fn(async () => 'user-bootst
 vi.mock('@/libs/spaHtml/shells', () => {
   const shell =
     (name: string) =>
-    async ({ bootstrap, ...options }: { bootstrap?: Promise<unknown> }) =>
+    async ({ bootstrap, ...options }: { bootstrap?: Promise<unknown> } = {}) =>
       new Response(
         JSON.stringify({ name, ...options, ...(bootstrap && { bootstrap: await bootstrap }) }),
         { headers: { 'content-type': 'text/html' } },
@@ -82,15 +82,12 @@ describe('SPA entry', () => {
   it('renders the main shell for a signed-in visitor with the resolved variant', async () => {
     signedIn();
 
-    const response = await app.request('/agent/agt_1', {
-      headers: { 'accept-language': 'zh-CN' },
-    });
+    const response = await app.request('/agent/agt_1');
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
       bootstrap: 'user-bootstrap',
       isMobile: false,
-      locale: 'zh-CN',
       name: 'main',
     });
   });
@@ -114,13 +111,12 @@ describe('SPA entry', () => {
   });
 
   it('trusts the variant and session gate of a gateway-rewritten request', async () => {
-    const response = await app.request('/spa/ja-JP__1/agent/agt_1');
+    const response = await app.request('/spa/en-US__1/agent/agt_1');
 
     expect(auth.api.getSession).not.toHaveBeenCalled();
     expect(await response.json()).toEqual({
       bootstrap: 'user-bootstrap',
       isMobile: true,
-      locale: 'ja-JP',
       name: 'main',
     });
   });
@@ -202,12 +198,15 @@ describe('SPA entry', () => {
     expect(anything.status).toBe(302);
   });
 
-  it('remembers an explicit hl for a browser without a locale cookie', async () => {
+  it('serves English whatever language the address, cookie or browser asks for', async () => {
     signedIn();
 
-    const response = await app.request('/agent?hl=ko-KR');
+    const response = await app.request('/agent?hl=ar', {
+      headers: { 'accept-language': 'ar', 'cookie': 'NORTHCX_LOCALE=ar' },
+    });
 
-    expect(response.headers.get('set-cookie')).toMatch(/^NORTHCX_LOCALE=ko-KR; Path=\//);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('set-cookie')).toBeNull();
   });
 });
 

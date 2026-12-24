@@ -5,7 +5,6 @@ import * as activeWorkspaceSlugModule from '@/business/client/hooks/useActiveWor
 import type * as VersionConstants from '@/const/version';
 import { useGlobalStore } from '@/store/global';
 import { initialState } from '@/store/global/initialState';
-import { switchLang } from '@/utils/client/switchLang';
 import { withSWR } from '~test-utils';
 
 const versionContext = vi.hoisted(() => ({ desktop: false, webVersion: '2.2.14' }));
@@ -22,10 +21,6 @@ vi.mock('@/const/appVersion', () => ({
   get WEB_APP_VERSION() {
     return versionContext.webVersion;
   },
-}));
-
-vi.mock('@/utils/client/switchLang', () => ({
-  switchLang: vi.fn(),
 }));
 
 vi.mock('@/services/global', () => ({
@@ -120,32 +115,6 @@ describe('generalActionSlice', () => {
       });
 
       expect(result.current.status.expandSessionGroupKeys).toEqual(['test1', 'test2']);
-    });
-  });
-
-  describe('switchLocale', () => {
-    it('should update language in system status and call switchLang', () => {
-      const { result } = renderHook(() => useGlobalStore());
-      const locale = 'zh-CN';
-
-      act(() => {
-        useGlobalStore.setState({ isStatusInit: true });
-        result.current.switchLocale(locale);
-      });
-
-      expect(result.current.status.language).toBe(locale);
-      expect(switchLang).toHaveBeenCalledWith(locale);
-    });
-
-    it('should not update language if status is not initialized', () => {
-      const { result } = renderHook(() => useGlobalStore());
-      const locale = 'zh-CN';
-
-      act(() => {
-        result.current.switchLocale(locale);
-      });
-
-      expect(result.current.status.language).toBeUndefined();
     });
   });
 

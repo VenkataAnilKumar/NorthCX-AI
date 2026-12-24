@@ -6,7 +6,7 @@ import { Undo2Icon } from 'lucide-react';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { localeOptions } from '@/locales/resources';
+import { replyLanguageOptions } from '@/locales/replyLanguages';
 import { useUserStore } from '@/store/user';
 
 import NorthCXMessage from '../components/NorthCXMessage';
@@ -79,7 +79,7 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
           )}
           options={[
             { label: t('settingCommon.responseLanguage.auto', { ns: 'setting' }), value: 'auto' },
-            ...localeOptions,
+            ...replyLanguageOptions,
           ]}
           style={{
             fontSize: 20,

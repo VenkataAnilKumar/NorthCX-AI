@@ -3,12 +3,11 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { agentService } from '@/services/agent';
-import { useGlobalStore } from '@/store/global';
 import { useHomeStore } from '@/store/home';
 
 import { useAgentStore } from '../../store';
 
-const { randomAgentName } = vi.hoisted(() => ({ randomAgentName: vi.fn(() => '小满') }));
+const { randomAgentName } = vi.hoisted(() => ({ randomAgentName: vi.fn(() => 'Cleo') }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof ConstModule>()),
@@ -31,24 +30,18 @@ describe('createAgent default name', () => {
 
   it('draws a name that skips the ones already in the sidebar', async () => {
     vi.mocked(agentService.createAgent).mockResolvedValue({ agentId: 'agent-new' });
-    const status = useGlobalStore.getState().status;
-    useGlobalStore.setState({ status: { ...status, language: 'zh-CN' } });
     useHomeStore.setState({
-      pinnedAgents: [sidebarAgent('a1', '小禾')],
-      ungroupedAgents: [sidebarAgent('a2', '知夏'), sidebarAgent('a3', null)],
+      pinnedAgents: [sidebarAgent('a1', 'Ada')],
+      ungroupedAgents: [sidebarAgent('a2', 'Ben'), sidebarAgent('a3', null)],
     });
     const { result } = renderHook(() => useAgentStore());
 
-    try {
-      await act(async () => {
-        await result.current.createAgent({ config: { title: '健康助手' } });
-      });
+    await act(async () => {
+      await result.current.createAgent({ config: { title: 'Health assistant' } });
+    });
 
-      expect(randomAgentName).toHaveBeenCalledExactlyOnceWith('zh-CN', ['小禾', '知夏']);
-      expect(vi.mocked(agentService.createAgent).mock.calls[0][0].config?.name).toBe('小满');
-    } finally {
-      useGlobalStore.setState({ status });
-    }
+    expect(randomAgentName).toHaveBeenCalledExactlyOnceWith('en-US', ['Ada', 'Ben']);
+    expect(vi.mocked(agentService.createAgent).mock.calls[0][0].config?.name).toBe('Cleo');
   });
 
   it('keeps a name the caller already carries without drawing one', async () => {

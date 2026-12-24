@@ -4,10 +4,7 @@ Use this workflow for a new integration or a documentation-only update. Derive i
 
 ## Usage Guide
 
-Create or update the corresponding pair:
-
-- `docs/usage/providers/<provider>.mdx`
-- `docs/usage/providers/<provider>.zh-CN.mdx`
+Create or update `docs/usage/providers/<provider>.mdx`.
 
 Use a nearby provider with the same authentication method as the structural example. `docs/usage/providers/fal.mdx` demonstrates the MDX frontmatter, `Image`, and `Steps` components; its image-generation workflow is not a chat-provider template.
 

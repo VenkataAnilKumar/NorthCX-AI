@@ -18,20 +18,14 @@ describe('PluginStore', () => {
   it('is empty and calls nobody when no index is set', async () => {
     const fetchSpy = mockIndex();
 
-    expect(await new PluginStore().getPluginList('en-US')).toEqual([]);
+    expect(await new PluginStore().getPluginList()).toEqual([]);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it.each([
-    [undefined, 'index.en-US.json'],
-    ['en-US', 'index.en-US.json'],
-    ['fr-FR', 'index.fr-FR.json'],
-  ])('reads the index for %s', async (locale, file) => {
+  it('reads the index', async () => {
     const fetchSpy = mockIndex();
 
-    expect(await new PluginStore(baseURL).getPluginList(locale)).toEqual([
-      { identifier: 'weather' },
-    ]);
-    expect(fetchSpy).toHaveBeenCalledWith(`${baseURL}/${file}`, expect.anything());
+    expect(await new PluginStore(baseURL).getPluginList()).toEqual([{ identifier: 'weather' }]);
+    expect(fetchSpy).toHaveBeenCalledWith(`${baseURL}/index.en-US.json`, expect.anything());
   });
 });

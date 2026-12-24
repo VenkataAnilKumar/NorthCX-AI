@@ -12,7 +12,6 @@ import { gatewayConnectionService } from '@/services/electron/gatewayConnection'
 import { useAgentStore } from '@/store/agent';
 import { useElectronStore } from '@/store/electron';
 import { useFileStore } from '@/store/file';
-import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
@@ -50,7 +49,7 @@ const drawInitialAvatar = () => {
 };
 
 const drawInitialName = () => {
-  const locale = globalGeneralSelectors.currentLanguage(useGlobalStore.getState());
+  const locale = globalGeneralSelectors.currentLanguage();
   const takenNames = homeAgentListSelectors
     .allAgents(useHomeStore.getState())
     .map((agent) => agent.name)

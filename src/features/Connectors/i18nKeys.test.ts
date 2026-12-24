@@ -5,8 +5,6 @@ import { describe, expect, it } from 'vitest';
 
 import tool from '@/locales/default/tool';
 
-import zhCN from '../../../locales/zh-CN/tool.json';
-
 const collectSourceFiles = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(dir, entry.name);
@@ -17,7 +15,7 @@ const collectSourceFiles = (dir: string): string[] =>
 
 /**
  * Connector UI calls `t('connector.*', 'English default')` in the `tool` namespace. The inline
- * default hides a missing locale key, so non-English users silently see English text.
+ * default hides a missing locale key, so a change to the text in the locale file silently does nothing.
  */
 const collectConnectorKeys = () => {
   const keys = new Set<string>();
@@ -41,9 +39,5 @@ describe('Connectors i18n keys', () => {
 
   it('defines every connector key in the default tool locale', () => {
     expect(keys.filter((key) => !isDefined(key, tool))).toEqual([]);
-  });
-
-  it('ships every connector key in the zh-CN tool locale', () => {
-    expect(keys.filter((key) => !isDefined(key, zhCN))).toEqual([]);
   });
 });

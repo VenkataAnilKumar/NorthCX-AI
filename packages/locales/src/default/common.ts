@@ -96,7 +96,6 @@ export default {
 
   'cmdk.keywords.about': 'about version info',
 
-
   'cmdk.keywords.appearance': 'common appearance theme display',
 
   'cmdk.keywords.billing': 'billing payment invoice transaction',
@@ -391,7 +390,6 @@ export default {
   'installPWA': 'Install browser app',
   'labs': 'Labs',
   'lang.ar': 'Arabic',
-  'lang.auto': 'Follow system language settings',
   'lang.bg-BG': 'Bulgarian',
   'lang.bn': 'Bengali',
   'lang.cs-CZ': 'Czech',

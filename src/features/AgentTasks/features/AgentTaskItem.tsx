@@ -53,7 +53,7 @@ const toTaskStatus = (status: string): TaskStatus =>
 const AgentTaskItem = memo<TaskItemProps>((props) => {
   const { cardPadding, fontSize: rowFontSize, listRowHeight } = useDensityTokens();
   const { className, hideProject, task, routeScope = 'agent', variant = 'default' } = props;
-  const { t, i18n } = useTranslation('common');
+  const { t } = useTranslation('common');
   const { t: tChat } = useTranslation('chat');
   const fetchTaskDetail = useTaskStore((s) => s.fetchTaskDetail);
   const taskDetail = useTaskStore((s) => s.taskDetailMap[task.id]);
@@ -68,7 +68,6 @@ const AgentTaskItem = memo<TaskItemProps>((props) => {
   const time = formatTaskItemDate(task.updatedAt || task.createdAt, {
     formatOtherYear: t('time.formatOtherYear'),
     formatThisYear: t('time.formatThisYear'),
-    locale: i18n.language,
   });
   const status = toTaskStatus(task.status);
   const hasName = Boolean(task.name?.trim());

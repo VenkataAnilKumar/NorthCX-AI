@@ -3,7 +3,6 @@ import resourcesToBackend from 'i18next-resources-to-backend';
 import { initReactI18next } from 'react-i18next';
 
 import { DEFAULT_LANG } from '@/const/locale';
-import { normalizeLocale } from '@/locales/resources';
 import { unwrapESMModule } from '@/utils/esm/unwrapESMModule';
 import { loadI18nNamespaceModule } from '@/utils/i18n/loadI18nNamespaceModule';
 
@@ -14,23 +13,12 @@ export type ShareResources = Record<string, Record<string, string>>;
 // the case where the client can never fetch the dictionary to correct itself.
 export const shareNamespaces = ['chat', 'error', 'pageShare'] as const;
 
-export const loadShareNamespace = async (lng: string, ns: string) => {
-  const locale = normalizeLocale(lng);
+export const loadShareNamespace = async (ns: string) =>
+  unwrapESMModule(await loadI18nNamespaceModule(ns));
 
-  return unwrapESMModule(
-    await loadI18nNamespaceModule({
-      defaultLang: DEFAULT_LANG,
-      lng: locale,
-      normalizeLocale,
-      ns,
-    }),
-  );
-};
-
-export const loadShareResources = async (lang?: string) => {
-  const locale = normalizeLocale(lang);
+export const loadShareResources = async () => {
   const entries = await Promise.all(
-    shareNamespaces.map(async (ns) => [ns, await loadShareNamespace(locale, ns)] as const),
+    shareNamespaces.map(async (ns) => [ns, await loadShareNamespace(ns)] as const),
   );
 
   return Object.fromEntries(entries) as ShareResources;
@@ -43,31 +31,28 @@ const translationOptions = {
 } as const;
 
 // Loader-side copy: a bare instance, so react-i18next's global instance stays the one rendering.
-export const createShareT = (lang: string | undefined, resources: ShareResources) => {
-  const locale = normalizeLocale(lang);
+export const createShareT = (resources: ShareResources) => {
   const instance = i18next.createInstance();
 
   void instance.init({
     ...translationOptions,
     initAsync: false,
-    lng: locale,
-    resources: { [locale]: resources },
+    lng: DEFAULT_LANG,
+    resources: { [DEFAULT_LANG]: resources },
   });
 
-  return instance.getFixedT(locale, 'chat');
+  return instance.getFixedT(DEFAULT_LANG, 'chat');
 };
 
-export const loadShareT = async (lang?: string) =>
-  createShareT(lang, await loadShareResources(lang));
+export const loadShareT = async () => createShareT(await loadShareResources());
 
-export const createShareI18n = (lang?: string, bundledResources?: ShareResources) => {
-  const locale = normalizeLocale(lang);
-  const resources = bundledResources ? { [locale]: bundledResources } : undefined;
+export const createShareI18n = (bundledResources?: ShareResources) => {
+  const resources = bundledResources ? { [DEFAULT_LANG]: bundledResources } : undefined;
 
   const instance = i18next
     .createInstance()
     .use(initReactI18next)
-    .use(resourcesToBackend(loadShareNamespace));
+    .use(resourcesToBackend((_lng: string, ns: string) => loadShareNamespace(ns)));
 
   return {
     init: (params: { initAsync?: boolean } = {}) =>
@@ -76,7 +61,7 @@ export const createShareI18n = (lang?: string, bundledResources?: ShareResources
         defaultNS: 'chat',
         fallbackLng: DEFAULT_LANG,
         initAsync: params.initAsync ?? true,
-        lng: locale,
+        lng: DEFAULT_LANG,
         ns: [],
         partialBundledLanguages: true,
         react: {

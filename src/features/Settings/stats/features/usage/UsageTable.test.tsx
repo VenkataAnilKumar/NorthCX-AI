@@ -12,7 +12,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import spend from '@/locales/default/spend';
 
-import zhSpend from '../../../../../../locales/zh-CN/spend.json';
 import UsageTable from './UsageTable';
 
 vi.unmock('react-i18next');
@@ -92,15 +91,9 @@ const renderTable = () =>
   );
 
 describe('UsageTable', () => {
-  it.each([
-    ['en-US', 'Voice transcription'],
-    ['zh-CN', '语音转写'],
-  ])('renders the speech-recognition icon and label in %s', async (lng, label) => {
+  it('renders the speech-recognition icon and label', async () => {
     const i18n = createInstance();
-    await i18n.init({
-      lng,
-      resources: { 'en-US': { spend }, 'zh-CN': { spend: zhSpend } },
-    });
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { spend } } });
     render(
       <I18nextProvider i18n={i18n}>
         <TooltipGroup popupContainer={document.body}>
@@ -115,7 +108,7 @@ describe('UsageTable', () => {
     expect(cell.querySelector('svg.lucide-mic')).toBeInTheDocument();
     expect(cell.querySelector('svg.lucide-circle-dot-dashed')).not.toBeInTheDocument();
     await userEvent.hover(cell.querySelector('svg')!);
-    expect(await screen.findByText(label)).toBeInTheDocument();
+    expect(await screen.findByText('Voice transcription')).toBeInTheDocument();
   });
 
   it('moves to the next page when only the page changes', async () => {

@@ -207,18 +207,6 @@ describe('ModelSlice (replica)', () => {
       expect(useStore.getState().modelDetailMap[key]).toBeUndefined();
       expect(result.current.isLoading).toBe(false);
     });
-
-    it('keys the detail by the locale, so a language switch refetches', () => {
-      const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchModelDetail({ identifier: 'gpt-4' }),
-      );
-      const first = result.current.queryKey;
-
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
-      rerender();
-
-      expect(result.current.queryKey).not.toBe(first);
-    });
   });
 
   describe('useFetchModelCategories', () => {

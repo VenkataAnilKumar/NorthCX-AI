@@ -4,8 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { type ActionDropdownMenuItems } from '../components/ActionDropdown';
 import { useLauncherPlusMenuItems, useMainPlusMenuItems } from './index';
 
-vi.mock('@/utils/client/switchLang', () => ({ switchLang: vi.fn() }));
-
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useTranslation: () => ({ t: (key: string) => key }),

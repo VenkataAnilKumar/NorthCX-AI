@@ -17,7 +17,7 @@ Is the process around this change healthy? These are objective state checks — 
 - CI green; preview/deployment build succeeded — a red or pending-forever check is a finding with the failing job named
 - PR targets the right branch (`main` in this repo); follow the repository's migration workflow for schema changes
 - Commit messages follow repo convention (a plain sentence, in the owner's name, no Claude lines)
-- Locale files: new keys shipped with en-US + zh-CN per the i18n workflow; other locales filled only by `bun run i18n`
+- Screen texts: new keys in `packages/locales/src/default/`, in English, per the i18n skill
 
 ## Rule sources
 

@@ -1,7 +1,6 @@
 import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@northcx/business-const';
 
 import { translation } from '@/libs/i18n/serverTranslation';
-import { normalizeLocale } from '@/locales/resources';
 import { findAppSignInPage } from '@/utils/oidcAppSignIn';
 
 interface AuthSeoEntry {
@@ -10,8 +9,8 @@ interface AuthSeoEntry {
   title: string;
 }
 
-export async function buildAuthSeoEntry(locale: string, pathname: string): Promise<AuthSeoEntry> {
-  const { t } = await translation('auth', normalizeLocale(locale));
+export async function buildAuthSeoEntry(pathname: string): Promise<AuthSeoEntry> {
+  const { t } = await translation('auth');
   const normalizedPath =
     pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 
@@ -49,9 +48,8 @@ export async function buildAuthSeoEntry(locale: string, pathname: string): Promi
   }
 }
 
-export async function buildSeoMeta(locale: string, pathname: string): Promise<string> {
-  const lng = normalizeLocale(locale);
-  const { title, description } = await buildAuthSeoEntry(lng, pathname);
+export async function buildSeoMeta(pathname: string): Promise<string> {
+  const { title, description } = await buildAuthSeoEntry(pathname);
 
   const metas = [`<title>${title}</title>`, `<meta name="description" content="${description}" />`];
 

@@ -201,13 +201,13 @@ const serverI18nRestrictedImportPatterns = [
   {
     group: [
       '@/locales/*',
+      '!@/locales/replyLanguages',
       '!@/locales/resources',
       '@northcx/locales',
       '@northcx/locales/*',
       '!@northcx/locales/resources',
       '@/libs/i18n',
       '@/libs/i18n/*',
-      '**/locales/*/*.json',
     ],
     message: serverI18nMessage,
   },
@@ -415,7 +415,6 @@ export default defineConfig(
       // AI coding tools directories
       '.claude',
       '.serena',
-      '.i18nrc.js',
       // vendored code (copied from @microsoft/fetch-event-source)
       'packages/utils/src/client/fetchEventSource/parse.ts',
       // generated files (regenerate with `codex app-server generate-ts`)

@@ -601,7 +601,7 @@ describe('mcpStore actions', () => {
     });
 
     it('sends the search term as the query `q`', async () => {
-      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('zh-CN');
+      vi.spyOn(globalHelpers, 'getCurrentLanguage').mockReturnValue('en-US');
       vi.spyOn(discoverService, 'getMCPPluginList').mockResolvedValue({
         items: [],
         categories: [],
@@ -615,7 +615,7 @@ describe('mcpStore actions', () => {
 
       await waitFor(() => {
         expect(discoverService.getMCPPluginList).toHaveBeenCalledWith(
-          expect.objectContaining({ locale: 'zh-CN', page: 1, pageSize: 15, q: 'test' }),
+          expect.objectContaining({ locale: 'en-US', page: 1, pageSize: 15, q: 'test' }),
         );
       });
     });

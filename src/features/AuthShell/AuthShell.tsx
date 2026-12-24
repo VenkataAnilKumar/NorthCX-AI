@@ -15,10 +15,9 @@ import AuthThemeLite from './AuthThemeLite';
 
 const AuthShell = memo<PropsWithChildren>(({ children }) => {
   const serverConfig = window.__SERVER_CONFIG__ as unknown as AuthSPAServerConfig | undefined;
-  const locale = document.documentElement.lang || 'en-US';
 
   return (
-    <AuthLocale defaultLang={locale}>
+    <AuthLocale>
       <AuthThemeLite globalCDN={serverConfig?.globalCDN}>
         <AuthServerConfigProvider
           enableOIDC={serverConfig?.enableOIDC}

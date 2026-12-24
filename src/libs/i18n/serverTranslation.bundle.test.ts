@@ -9,8 +9,7 @@ import { build } from 'vite';
 import { afterAll, describe, expect, it } from 'vitest';
 
 import { honoServerPlugins } from '../../../apps/server/viteNodeServer.config';
-import zhAuth from '../../../locales/zh-CN/auth.json';
-import zhMetadata from '../../../locales/zh-CN/metadata.json';
+import auth from '../../../packages/locales/src/default/auth';
 
 const serverRoot = path.resolve(import.meta.dirname, '../../../apps/server');
 const outDir = mkdtempSync(path.join(tmpdir(), 'server-translation-'));
@@ -19,11 +18,11 @@ afterAll(() => rmSync(outDir, { force: true, recursive: true }));
 
 // Vitest resolves path aliases in dynamic imports that the server bundle leaves as is, so the
 // module is built the way the server build does and then run by plain Node.
-const runBundled = (ns: string, locale: string, key: string) => {
+const runBundled = (ns: string, key: string) => {
   const bundle = pathToFileURL(path.join(outDir, 'serverTranslation.mjs')).href;
   const script = [
     `const { translation } = await import(${JSON.stringify(bundle)});`,
-    `const { t } = await translation(${JSON.stringify(ns)}, ${JSON.stringify(locale)});`,
+    `const { t } = await translation(${JSON.stringify(ns)});`,
     `process.stdout.write(t(${JSON.stringify(key)}, { appName: 'NorthCX' }));`,
   ].join('\n');
 
@@ -34,7 +33,7 @@ const runBundled = (ns: string, locale: string, key: string) => {
 };
 
 describe('server translation in the server bundle', () => {
-  it('reads the requested locale for the SPA HTML metadata', async () => {
+  it('reads the texts for the SPA HTML metadata', async () => {
     await build({
       build: {
         emptyOutDir: true,
@@ -56,13 +55,10 @@ describe('server translation in the server bundle', () => {
       ssr: { noExternal: true },
     });
 
-    expect(runBundled('metadata', 'zh-CN', 'chat.title')).toBe(
-      zhMetadata['chat.title'].replace('{{appName}}', 'NorthCX'),
+    expect(runBundled('auth', 'betterAuth.signin.emailStep.title')).toBe(
+      auth['betterAuth.signin.emailStep.title'],
     );
-    expect(runBundled('auth', 'zh-CN', 'betterAuth.signin.emailStep.title')).toBe(
-      zhAuth['betterAuth.signin.emailStep.title'],
-    );
-    expect(runBundled('metadata', 'en-US', 'chat.title')).toBe(
+    expect(runBundled('metadata', 'chat.title')).toBe(
       'NorthCX · Customer service agents your team supervises',
     );
   }, 180_000);

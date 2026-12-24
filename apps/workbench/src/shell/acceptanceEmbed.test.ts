@@ -1,7 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import {
-  applyAcceptanceConfiguration,
   getReferrerOrigin,
   parseAcceptanceConfigureMessage,
   parseAcceptanceEmbedConfig,
@@ -48,7 +47,7 @@ describe('acceptance embed URL contract', () => {
 describe('acceptance embed message validation', () => {
   const parentWindow = {} as Window;
   const validMessage = {
-    data: { locale: 'de-DE', theme: 'dark', type: 'northcx:acceptance:configure' },
+    data: { theme: 'dark', type: 'northcx:acceptance:configure' },
     origin: 'https://parent.example',
     source: parentWindow,
   } as Pick<MessageEvent, 'data' | 'origin' | 'source'>;
@@ -56,7 +55,7 @@ describe('acceptance embed message validation', () => {
   it('accepts a complete configuration from the exact trusted parent', () => {
     expect(
       parseAcceptanceConfigureMessage(validMessage, parentWindow, 'https://parent.example'),
-    ).toEqual({ locale: 'de-DE', theme: 'dark', type: 'northcx:acceptance:configure' });
+    ).toEqual({ theme: 'dark', type: 'northcx:acceptance:configure' });
   });
 
   it('rejects untrusted origins, sources, and invalid values', () => {
@@ -77,13 +76,6 @@ describe('acceptance embed message validation', () => {
     ).toBeUndefined();
     expect(
       parseAcceptanceConfigureMessage(
-        { ...validMessage, data: { ...validMessage.data, locale: 'xx-YY' } },
-        parentWindow,
-        'https://parent.example',
-      ),
-    ).toBeUndefined();
-    expect(
-      parseAcceptanceConfigureMessage(
         { ...validMessage, data: { ...validMessage.data, theme: 'system' } },
         parentWindow,
         'https://parent.example',
@@ -97,24 +89,5 @@ describe('acceptance embed message validation', () => {
     expect(getReferrerOrigin('not a URL')).toBeUndefined();
     expect(getReferrerOrigin('data:text/html,hello')).toBeUndefined();
     expect(getReferrerOrigin('file:///private/page.html')).toBeUndefined();
-  });
-
-  it('updates language, direction, and forced appearance without changing preferences', () => {
-    localStorage.setItem('theme', 'light');
-    const update = vi.fn();
-
-    applyAcceptanceConfiguration(
-      { locale: 'ar', theme: 'dark', type: 'northcx:acceptance:configure' },
-      document.documentElement,
-      update,
-    );
-
-    expect(document.documentElement).toMatchObject({ dir: 'rtl', lang: 'ar' });
-    expect(update).toHaveBeenCalledWith({
-      locale: 'ar',
-      theme: 'dark',
-      type: 'northcx:acceptance:configure',
-    });
-    expect(localStorage.getItem('theme')).toBe('light');
   });
 });

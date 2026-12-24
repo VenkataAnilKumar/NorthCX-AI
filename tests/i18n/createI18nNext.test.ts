@@ -8,7 +8,7 @@ describe('createI18nNext', () => {
   });
 
   it('dynamically loads missing namespaces after preloading bundled defaults', async () => {
-    const i18n = createI18nNext('en-US');
+    const i18n = createI18nNext();
 
     await i18n.init({ initAsync: false });
     expect(i18n.instance.hasResourceBundle('en-US', 'setting')).toBe(false);

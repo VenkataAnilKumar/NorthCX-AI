@@ -1,5 +1,5 @@
 import { DEFAULT_LANG } from '@/const/locale';
-import { type Locales, normalizeLocale } from '@/locales/resources';
+import { normalizeReplyLanguage, type ReplyLanguage } from '@/locales/replyLanguages';
 
 import type { FieldSchema, ValidationResult } from './types';
 
@@ -90,8 +90,7 @@ export function makeUserIdField(platform?: string): FieldSchema {
 
 /**
  * Locale used for **system-generated** bot reply text (errors, stopped notices,
- * DM rejection). Aliased to the project-wide `Locales` so adding a new IM
- * platform language doesn't drift from the rest of the codebase. Agent
+ * DM rejection). Agent
  * conversation content is produced by the LLM and follows the user's language
  * naturally — this only governs the small set of static strings the bot
  * itself emits.
@@ -101,7 +100,7 @@ export function makeUserIdField(platform?: string): FieldSchema {
  * English. Languages without an entry in the system-string dictionary
  * gracefully fall back to `DEFAULT_LANG` ('en-US') at render time.
  */
-export type BotReplyLocale = Locales;
+export type BotReplyLocale = ReplyLanguage;
 
 const PLATFORM_REPLY_LOCALES: Record<string, BotReplyLocale> = {
   dingtalk: 'zh-CN',
@@ -124,7 +123,7 @@ export function getBotReplyLocale(platform: string | undefined): BotReplyLocale 
 }
 
 /**
- * Coerce a platform-reported locale string to one of the project `Locales`.
+ * Coerce a platform-reported locale string to one of the reply languages.
  *
  * Different IM platforms emit different shapes for the same tag:
  * - Telegram: lowercase BCP 47 (`pt-br`, `zh-hans`)
@@ -132,7 +131,7 @@ export function getBotReplyLocale(platform: string | undefined): BotReplyLocale 
  * - Feishu / Lark: underscored (`zh_CN`)
  *
  * We re-format to `lang-REGION` and then defer to the project's
- * `normalizeLocale` so the resulting value sits inside `Locales`. Returns
+ * `normalizeReplyLanguage` so the resulting value is one of them. Returns
  * `undefined` for falsy input so the caller can fall back to a platform
  * default; non-empty strings always produce a value (English when nothing
  * else matches).
@@ -145,7 +144,7 @@ export function normalizeBotReplyLocale(
   const lang = parts[0].toLowerCase();
 
   // BCP 47 script subtags for Chinese (Telegram emits `zh-hans` / `zh-hant`,
-  // some web platforms emit `zh-Hans-CN` / `zh-Hant-TW`). `normalizeLocale`
+  // some web platforms emit `zh-Hans-CN` / `zh-Hant-TW`). `normalizeReplyLanguage`
   // only knows region tags, so a `zh-HANS` shape silently falls back to
   // en-US — map scripts to the closest regional locale before delegating.
   if (lang === 'zh' && parts.length >= 2) {
@@ -155,7 +154,7 @@ export function normalizeBotReplyLocale(
   }
 
   const formatted = parts.length === 1 ? lang : `${lang}-${parts[1].toUpperCase()}`;
-  return normalizeLocale(formatted);
+  return normalizeReplyLanguage(formatted);
 }
 
 // ---------- Access policies (DM + Group) ----------

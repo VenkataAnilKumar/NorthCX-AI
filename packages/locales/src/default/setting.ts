@@ -2005,8 +2005,6 @@ export default {
   'settingChatAppearance.transitionMode.options.none.value': 'None',
   'settingChatAppearance.transitionMode.options.smooth': 'Smooth',
   'settingChatAppearance.transitionMode.title': 'Transition animation',
-  'settingCommon.lang.autoMode': 'Follow system',
-  'settingCommon.lang.title': 'Language',
   'settingCommon.liteMode.desc': 'Simplify the interface and hide advanced features',
   'settingCommon.liteMode.title': 'Lite mode',
   'settingCommon.responseLanguage.auto': 'Automatic',
@@ -2180,7 +2178,7 @@ export default {
   'settingsSearch.tabKeywords.about': 'about, version, changelog, feedback, help',
   'settingsSearch.tabKeywords.advanced': 'advanced, developer, diagnostics, debug, logs',
   'settingsSearch.tabKeywords.appearance':
-    'appearance, theme, dark mode, light mode, font, language, color, background',
+    'appearance, theme, dark mode, light mode, font, color, background',
   'settingsSearch.tabKeywords.billing': 'billing, payment, invoice, card, transaction',
   'settingsSearch.tabKeywords.connector': 'connectors, integrations, mcp',
   'settingsSearch.tabKeywords.conversation':

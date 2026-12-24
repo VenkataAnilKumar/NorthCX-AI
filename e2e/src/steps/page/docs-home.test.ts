@@ -2,8 +2,7 @@ import type { Browser, Page } from 'playwright';
 import { chromium } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import enUS from '../../../../locales/en-US/file.json';
-import zhCN from '../../../../locales/zh-CN/file.json';
+import texts from '../../../../packages/locales/src/default/file';
 import type { CustomWorld } from '../../support/world';
 import { dismissDocsMergeNotice } from './docs-home';
 
@@ -27,16 +26,13 @@ afterAll(async () => {
 });
 
 describe('dismissDocsMergeNotice', () => {
-  it.each([
-    ['en-US', enUS],
-    ['zh-CN', zhCN],
-  ] as const)('dismisses the %s notice so the create action is reachable', async (_, locale) => {
+  it('dismisses the notice so the create action is reachable', async () => {
     await page.setContent(`
       <button id="create" onclick="this.textContent = 'Created'">Create page</button>
       <dialog open style="position: fixed; inset: 0; width: 100vw; height: 100vh">
-        <h2>${locale['docs.mergeNotice.title']}</h2>
+        <h2>${texts['docs.mergeNotice.title']}</h2>
         <button onclick="this.closest('dialog').remove()">
-          ${locale['docs.mergeNotice.confirm']}
+          ${texts['docs.mergeNotice.confirm']}
         </button>
       </dialog>
     `);

@@ -4,7 +4,6 @@ import { useLoaderData } from 'react-router';
 import { SWRConfig, unstable_serialize } from 'swr';
 
 import { shareKeys } from '@/libs/swr/keys';
-import { resolveRequestLocale } from '@/locales/requestLocale';
 
 import SharedFileView from '../../src/features/file/SharedFileView';
 import { loadShareT } from '../../src/shell/createShareI18n';
@@ -14,7 +13,6 @@ import { createServerLambdaClient } from '../lib/serverTrpc';
 
 export const loader = async ({ context, params, request }: LoaderFunctionArgs) => {
   const shareId = params.id!;
-  const locale = resolveRequestLocale(request);
   const apiBase = context.get(cloudflareContext).env.SHARE_API_BASE as string | undefined;
 
   const sharedFile = await createServerLambdaClient(request, apiBase)
@@ -25,8 +23,7 @@ export const loader = async ({ context, params, request }: LoaderFunctionArgs) =
     });
 
   return {
-    description: shareMetaDescription(await loadShareT(locale), 'fileDescription'),
-    locale,
+    description: shareMetaDescription(await loadShareT(), 'fileDescription'),
     shareId,
     sharedFile,
   };
@@ -37,7 +34,6 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
 
   return buildPageMeta({
     description: loaderData?.description ?? '',
-    locale: loaderData?.locale,
     title: name ? `${name} · ${BRANDING_NAME}` : BRANDING_NAME,
     type: 'website',
   });

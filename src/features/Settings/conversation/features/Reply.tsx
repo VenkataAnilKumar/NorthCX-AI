@@ -11,7 +11,7 @@ import { ReplySectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conver
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';
-import { localeOptions } from '@/locales/resources';
+import { replyLanguageOptions } from '@/locales/replyLanguages';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
 import { type UserGeneralConfig } from '@/types/user/settings';
@@ -37,7 +37,7 @@ const Reply = memo(() => {
               value={general.responseLanguage || 'auto'}
               options={[
                 { label: t('settingCommon.responseLanguage.auto'), value: 'auto' },
-                ...localeOptions,
+                ...replyLanguageOptions,
               ]}
               style={{
                 width: '50%',

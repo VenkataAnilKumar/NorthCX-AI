@@ -2,6 +2,7 @@ import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@northcx/business-const';
 import { OG_URL } from '@northcx/const';
 
 import { getServerFeatureFlagsValue } from '@/config/featureFlags';
+import { DEFAULT_LANG } from '@/const/locale';
 import { appEnv } from '@/envs/app';
 import { authEnv } from '@/envs/auth';
 import { translation } from '@/libs/i18n/serverTranslation';
@@ -25,8 +26,8 @@ const requireTemplate = (template: string | undefined, name: string) => {
   return template;
 };
 
-const brandCardMeta = async (locale: string, ogType: 'article' | 'website') => {
-  const { t } = await translation('metadata', locale);
+const brandCardMeta = async (ogType: 'article' | 'website') => {
+  const { t } = await translation('metadata');
   const title = t('chat.title', { appName: BRANDING_NAME });
   const description = t('chat.description', { appName: BRANDING_NAME });
   // Link previews are fetched by other servers, which do not resolve a relative image path.
@@ -41,7 +42,7 @@ const brandCardMeta = async (locale: string, ogType: 'article' | 'website') => {
       `<meta property="og:url" content="${appEnv.APP_URL}" />`,
       `<meta property="og:image" content="${image}" />`,
       `<meta property="og:site_name" content="${BRANDING_NAME}" />`,
-      `<meta property="og:locale" content="${locale}" />`,
+      `<meta property="og:locale" content="${DEFAULT_LANG}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
       `<meta name="twitter:title" content="${title}" />`,
       `<meta name="twitter:description" content="${description}" />`,
@@ -54,12 +55,10 @@ const brandCardMeta = async (locale: string, ogType: 'article' | 'website') => {
 export const renderMainShell = async ({
   bootstrap,
   isMobile,
-  locale,
 }: {
   /** See `renderSpaHtml`: resolves to `undefined` when there is none, never rejects. */
   bootstrap?: Promise<SPABootstrap | undefined>;
   isMobile: boolean;
-  locale: string;
 }): Promise<Response> => {
   const template = isDev()
     ? await fetchViteDevTemplate()
@@ -69,7 +68,7 @@ export const renderMainShell = async ({
           : requireTemplate(templates.desktopHtmlTemplate, 'desktopHtmlTemplate'),
       );
 
-  const { description, metas, title } = await brandCardMeta(locale, 'website');
+  const { description, metas, title } = await brandCardMeta('website');
   const seoMeta = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -84,13 +83,7 @@ export const renderMainShell = async ({
   return renderSpaHtml(template, { bootstrap, seoMeta, serverConfig });
 };
 
-export const renderAuthShell = async ({
-  locale,
-  pathname,
-}: {
-  locale: string;
-  pathname: string;
-}): Promise<Response> => {
+export const renderAuthShell = async ({ pathname }: { pathname: string }): Promise<Response> => {
   const template = isDev()
     ? await fetchViteDevTemplate('/index.auth.html')
     : requireTemplate(
@@ -107,7 +100,7 @@ export const renderAuthShell = async ({
   };
 
   return renderSpaHtml(template, {
-    seoMeta: await buildAuthSeoMeta(locale, pathname),
+    seoMeta: await buildAuthSeoMeta(pathname),
     serverConfig,
   });
 };
@@ -125,13 +118,13 @@ export const hasMicroAppShell = async (app: 'share' | 'workbench'): Promise<bool
 
 // Share is developed against its own Vite server (`dev:spa:share`); asking the main one for a
 // shell it does not own returns the main SPA through its HTML fallback, with a 200.
-export const renderShareShell = async ({ locale }: { locale: string }): Promise<Response> => {
+export const renderShareShell = async (): Promise<Response> => {
   const shareHtmlTemplate = requireTemplate(
     (await import('./templates/shareHtmlTemplate')).shareHtmlTemplate,
     'shareHtmlTemplate',
   );
 
-  const { description, metas, title } = await brandCardMeta(locale, 'article');
+  const { description, metas, title } = await brandCardMeta('article');
   const seoMeta = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -148,7 +141,7 @@ export const renderShareShell = async ({ locale }: { locale: string }): Promise<
   return withShareNoIndexHeader(renderSpaHtml(shareHtmlTemplate, { seoMeta, serverConfig }));
 };
 
-export const renderWorkbenchShell = async ({ locale }: { locale: string }): Promise<Response> => {
+export const renderWorkbenchShell = async (): Promise<Response> => {
   const template = isDev()
     ? await fetchViteDevTemplate('/index.workbench.html')
     : requireTemplate(
@@ -159,7 +152,7 @@ export const renderWorkbenchShell = async ({ locale }: { locale: string }): Prom
   const seoMeta = [
     `<title>${BRANDING_NAME}</title>`,
     '<meta name="robots" content="noindex, nofollow" />',
-    `<meta property="og:locale" content="${locale}" />`,
+    `<meta property="og:locale" content="${DEFAULT_LANG}" />`,
   ].join('\n    ');
 
   const serverConfig: SPAServerConfig = {

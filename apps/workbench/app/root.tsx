@@ -12,11 +12,10 @@ import {
   useRouteError,
   useRouteLoaderData,
 } from 'react-router';
-import { isRtlLang } from 'rtl-detect';
 
 import ErrorCapture, { type ErrorType } from '@/components/Error';
+import { DEFAULT_LANG } from '@/const/locale';
 import { AppOriginContext } from '@/hooks/appOriginContext';
-import { resolveRequestLocale } from '@/locales/requestLocale';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
 
 import { parseAcceptanceEmbedConfig } from '../src/shell/acceptanceEmbed';
@@ -27,15 +26,12 @@ import { buildPageMeta, workbenchMetaDescription } from './lib/seo';
 
 export const loader = async ({ context, request }: LoaderFunctionArgs) => {
   const appHome = context.get(cloudflareContext).env.WORKBENCH_APP_HOME as string | undefined;
-  const locale = resolveRequestLocale(request);
-  const resources = await loadWorkbenchResources(locale);
+  const resources = await loadWorkbenchResources();
   const embedConfig = parseAcceptanceEmbedConfig(request.url);
 
   return {
     appOrigin: new URL(appHome || request.url).origin,
-    dir: isRtlLang(locale) ? 'rtl' : 'ltr',
     embedConfig,
-    locale,
     resources,
   };
 };
@@ -43,7 +39,6 @@ export const loader = async ({ context, request }: LoaderFunctionArgs) => {
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
   buildPageMeta({
     description: workbenchMetaDescription(loaderData?.resources),
-    locale: loaderData?.locale,
     title: BRANDING_NAME,
   });
 
@@ -59,8 +54,8 @@ export const Layout = ({ children }: PropsWithChildren) => {
     <html
       suppressHydrationWarning
       data-theme={data?.embedConfig.theme}
-      dir={data?.dir ?? 'ltr'}
-      lang={data?.locale ?? 'en-US'}
+      dir="ltr"
+      lang={DEFAULT_LANG}
       // Override global.css's scroll containment so an embedded report yields to its host page.
       style={data?.embedConfig.embed ? { overscrollBehaviorY: 'auto' } : undefined}
     >
@@ -86,7 +81,6 @@ export default function Root() {
   return (
     <AcceptanceEmbedShell
       embed={data?.embedConfig.embed ?? false}
-      initialLocale={data?.locale}
       initialTheme={data?.embedConfig.theme}
       resources={data?.resources}
     >
@@ -107,7 +101,7 @@ export const ErrorBoundary = () => {
   // The boundary replaces Root, so it must rebuild the provider shell itself
   // (theme + i18n) for the shared error page to render properly.
   return (
-    <AcceptanceEmbedShell embed={false} initialLocale={data?.locale} resources={data?.resources}>
+    <AcceptanceEmbedShell embed={false} resources={data?.resources}>
       <ErrorCapture error={error} />
     </AcceptanceEmbedShell>
   );

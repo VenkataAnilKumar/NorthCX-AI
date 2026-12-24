@@ -111,7 +111,7 @@ Before opening the PR:
 - [ ] Streaming added for APIs that emit incremental output (run command, write file, code execution).
 - [ ] Intervention added if `humanIntervention` is set in the manifest.
 - [ ] All registry files updated (see [architecture.md → Registry wiring](references/architecture.md#registry-wiring)).
-- [ ] i18n keys in `packages/locales/src/default/plugin.ts` plus dev seeds in `en-US`/`zh-CN`.
+- [ ] i18n keys in `packages/locales/src/default/plugin.ts`.
 - [ ] `bunx vitest run --silent='passed-only' 'packages/builtin-tool-<name>'` passes.
 - [ ] `bun run type-check` passes.
 

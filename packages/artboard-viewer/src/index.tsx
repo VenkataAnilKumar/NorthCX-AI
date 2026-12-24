@@ -24,7 +24,7 @@ const boot = async () => {
   const root = document.getElementById('root');
   if (!data || !root) return;
   followSystemTheme();
-  await initViewerI18n(navigator.language);
+  await initViewerI18n();
   const snapshot = JSON.parse(data) as ArtboardPublishSnapshot;
   initViewerStore(snapshot);
   createRoot(root).render(<App snapshot={snapshot} />);

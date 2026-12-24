@@ -82,9 +82,8 @@ Tests, lint and type-check do not show that a screen works. After a change peopl
 ### i18n
 
 - Add keys to a namespace file under `packages/locales/src/default/` (e.g. `agent.ts`, `auth.ts`)
-- Ship en-US and zh-CN by hand in the same PR: author the English source in `packages/locales/src/default/*.ts`, mirror it to `locales/en-US/`, and hand-translate `locales/zh-CN/`.
-- Other languages fall back to English for a missing key. Never leave a translated file with an old meaning: change it or remove the key.
-- `bun run i18n` translates missing keys with a model. It needs `OPENAI_API_KEY`; review what it writes.
+- The screens are in English only; that file is the only copy of the text.
+- The languages an assistant can reply in, and a message can be translated to, are `packages/locales/src/replyLanguages.ts`.
 
 ### Code Style
 
