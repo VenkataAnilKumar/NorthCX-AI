@@ -24,10 +24,24 @@ const REDIRECT_MAP: Record<string, string> = {
   [SettingsTabs.Image]: SettingsTabs.ServiceModel,
 };
 
+/** Plan and payment pages. They are blank where the deployment sells no plans. */
+const BUSINESS_TABS = new Set<string>([
+  SettingsTabs.Billing,
+  SettingsTabs.CodingPlans,
+  SettingsTabs.Credits,
+  SettingsTabs.Plans,
+  SettingsTabs.Referral,
+  SettingsTabs.Usage,
+]);
+
 /** Where an address that has no page of its own goes; undefined when the tab has one. */
-const redirectOf = (tab?: string): string | undefined => {
+const redirectOf = (
+  tab: string | undefined,
+  { hasPlans }: { hasPlans: boolean },
+): string | undefined => {
   if (!tab) return undefined;
   if (REDIRECT_MAP[tab]) return `/settings/${REDIRECT_MAP[tab]}`;
+  if (!hasPlans && BUSINESS_TABS.has(tab)) return '/settings';
   // A page NorthCX does not have, such as a saved link to one that was removed.
   return tab in componentMap ? undefined : '/settings';
 };
@@ -39,6 +53,7 @@ interface SettingsContentProps {
 
 const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
+  const serverConfigInit = useServerConfigStore((s) => s.serverConfigInit);
   const navigate = useWorkspaceAwareNavigate();
   const codingPlansTab = useCodingPlansTab();
   // The optional business tab is titled by its slot; the rest by static copy.
@@ -48,7 +63,10 @@ const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
 
   useSettingsAnchorScroll();
 
-  const redirectTo = redirectOf(activeTab);
+  const redirectTo = redirectOf(activeTab, {
+    // Until the server config lands, nobody knows whether there are plans.
+    hasPlans: enableBusinessFeatures || !serverConfigInit,
+  });
 
   useEffect(() => {
     if (redirectTo) {

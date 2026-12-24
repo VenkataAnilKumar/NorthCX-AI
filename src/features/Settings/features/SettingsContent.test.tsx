@@ -1,7 +1,8 @@
 import { render } from '@testing-library/react';
+import { type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ServerConfigStoreProvider } from '@/store/serverConfig/Provider';
+import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 
 import SettingsContent from './SettingsContent';
 
@@ -13,11 +14,28 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 vi.mock('@/features/SettingsSearch/anchor', () => ({ useSettingsAnchorScroll: vi.fn() }));
 vi.mock('@/features/NavHeader', () => ({ default: () => null }));
 vi.mock('./tabTitles', () => ({ useSettingsTabTitle: () => 'Title' }));
-vi.mock('./componentMap', () => ({ componentMap: { about: () => <p>about page</p> } }));
+vi.mock('./componentMap', () => ({
+  componentMap: { about: () => <p>about page</p>, usage: () => <p>usage page</p> },
+}));
 
-const open = (activeTab: string, mobile = false) =>
+const open = (
+  activeTab: string,
+  mobile = false,
+  { enableBusinessFeatures = false, serverConfigInit = true } = {},
+) =>
   render(<SettingsContent activeTab={activeTab} mobile={mobile} />, {
-    wrapper: ServerConfigStoreProvider,
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <Provider
+        createStore={() =>
+          initServerConfigStore({
+            serverConfig: { aiProvider: {}, enableBusinessFeatures, telemetry: {} },
+            serverConfigInit,
+          })
+        }
+      >
+        {children}
+      </Provider>
+    ),
   });
 
 describe('SettingsContent', () => {
@@ -41,5 +59,25 @@ describe('SettingsContent', () => {
     open('common');
 
     expect(navigate).toHaveBeenCalledWith('/settings/appearance', { escape: true, replace: true });
+  });
+
+  it.each([false, true])(
+    'sends a plan page to settings where no plans are sold (mobile: %s)',
+    (mobile) => {
+      const { container } = open('usage', mobile);
+
+      expect(container.textContent).toBe('');
+      expect(navigate).toHaveBeenCalledWith('/settings', { escape: true, replace: true });
+    },
+  );
+
+  it('opens a plan page where plans are sold, or before that is known', () => {
+    expect(
+      open('usage', true, { enableBusinessFeatures: true }).getByText('usage page'),
+    ).toBeTruthy();
+    expect(
+      open('usage', true, { serverConfigInit: false }).getAllByText('usage page'),
+    ).toBeTruthy();
+    expect(navigate).not.toHaveBeenCalled();
   });
 });

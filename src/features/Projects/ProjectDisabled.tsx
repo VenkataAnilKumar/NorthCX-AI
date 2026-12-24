@@ -18,7 +18,7 @@ const ProjectDisabled = () => {
         <Text fontSize={18} weight={600}>
           {t('disabled.title')}
         </Text>
-        <Button onClick={() => navigate('/settings/labs')}>{t('disabled.action')}</Button>
+        <Button onClick={() => navigate('/')}>{t('disabled.action')}</Button>
       </Flexbox>
     </Center>
   );

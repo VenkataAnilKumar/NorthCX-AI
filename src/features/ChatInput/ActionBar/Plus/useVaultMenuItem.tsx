@@ -13,6 +13,7 @@ import {
 } from '@/features/Settings/creds/features/useCredsApi';
 import { usePermission } from '@/hooks/usePermission';
 import { refreshScopedCreds, useCredsForContext } from '@/hooks/useScopedCreds';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import { INSERT_ACTION_TAG_COMMAND } from '../../InputEditor/ActionTag/command';
 import { useChatInputStore } from '../../store';
@@ -27,16 +28,20 @@ import SubmenuChevron from '../components/SubmenuChevron';
 export const useVaultMenuItem = (
   close: () => void,
   disabledKeys?: string[],
-): ActionDropdownMenuItems[number] => {
+): ActionDropdownMenuItems[number] | undefined => {
   const { t } = useTranslation('chat');
   const editor = useChatInputStore((s) => s.editor);
   const workspaceId = useActiveWorkspaceId();
   const isViewer = useIsWorkspaceViewer();
   const { allowed: canManagePersonal } = usePermission('manage_provider_key');
+  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
   // The hook runs only while the menu is open, so the list is fetched on demand.
   const { data, error, isLoading } = useCredsForContext();
 
   return useMemo(() => {
+    // Credentials are stored in the marketplace; without one there is no vault to open.
+    if (!marketplaceConfigured) return undefined;
+
     const canCreate = workspaceId ? !isViewer : canManagePersonal;
 
     const credentialItems: ActionDropdownMenuItems = filterEnabledCredentials(
@@ -119,6 +124,7 @@ export const useVaultMenuItem = (
     error,
     isLoading,
     isViewer,
+    marketplaceConfigured,
     t,
     workspaceId,
   ]);

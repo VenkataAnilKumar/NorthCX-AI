@@ -12,6 +12,7 @@ const creds = vi.hoisted(() => ({
   },
 }));
 const createModal = vi.hoisted(() => vi.fn());
+const config = vi.hoisted(() => ({ marketplaceConfigured: true }));
 const editor = vi.hoisted(() => ({ dispatchCommand: vi.fn(), focus: vi.fn() }));
 
 vi.mock('react-i18next', async (importOriginal) => ({
@@ -36,6 +37,10 @@ vi.mock('@/features/Settings/creds/features/useCredsApi', () => ({
   personalCredsApi: { scope: 'personal' },
   workspaceCredsApi: { scope: 'workspace' },
 }));
+vi.mock('@/store/serverConfig', () => ({
+  serverConfigSelectors: { marketplaceConfigured: (s: typeof config) => s.marketplaceConfigured },
+  useServerConfigStore: (selector: (s: typeof config) => unknown) => selector(config),
+}));
 vi.mock('../../store', () => ({
   useChatInputStore: (selector: (state: { editor: typeof editor }) => unknown) =>
     selector({ editor }),
@@ -48,7 +53,14 @@ const childKeys = (item: any) =>
 describe('useVaultMenuItem', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    config.marketplaceConfigured = true;
     creds.value = { data: [], error: undefined, isLoading: false };
+  });
+
+  it('is left out where no marketplace is set up to store credentials', () => {
+    config.marketplaceConfigured = false;
+
+    expect(renderHook(() => useVaultMenuItem(vi.fn())).result.current).toBeUndefined();
   });
 
   it('lists the saved credentials, then a way to create one', () => {

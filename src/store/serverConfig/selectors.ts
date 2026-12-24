@@ -37,6 +37,8 @@ export const serverConfigSelectors = {
     s.featureFlags.enableAgentKnowledgeSpace === true,
   enableMarketTrustedClient: (s: ServerConfigStore) =>
     s.serverConfig.enableMarketTrustedClient || false,
+  /** The vault keeps its credentials in the marketplace, so it needs one. */
+  marketplaceConfigured: (s: ServerConfigStore) => s.serverConfig.marketplaceConfigured === true,
   enableWorkspacePageCollab: (s: ServerConfigStore) =>
     s.serverConfig.enableWorkspacePageCollab || false,
   enableUploadFileToServer: (s: ServerConfigStore) => s.serverConfig.enableUploadFileToServer,

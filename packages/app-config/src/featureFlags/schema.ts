@@ -251,7 +251,7 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // gate, so setting this env-side does not enable the feature there.
   agent_share: false,
 
-  ai_image: true,
+  ai_image: false,
 
   // Asks GitHub for NorthCX's latest release, which is not a release of this app.
   welcome_suggest: true,
@@ -373,7 +373,6 @@ export const mapFeatureFlagsEnvToState = (
 
     showOpenAIApiKey: evaluateFeatureFlag(config.openai_api_key, userId, 'openai_api_key'),
     showOpenAIProxyUrl: evaluateFeatureFlag(config.openai_proxy_url, userId, 'openai_proxy_url'),
-
 
     showAiImage: evaluateFeatureFlag(config.ai_image, userId, 'ai_image'),
 

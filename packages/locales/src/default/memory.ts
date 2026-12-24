@@ -220,10 +220,9 @@ export default {
   'rules.group.scope': '· applies to {{scopes}}',
   'rules.group.submitCreate': 'Create',
   'rules.group.submitRename': 'Save',
-  'rules.labOff.description':
-    'Turn on Self-evolving under Settings → Labs to see your rules and what each assistant has learned.',
-  'rules.labOff.open': 'Open Labs',
-  'rules.labOff.title': 'Self-evolving is still in the lab',
+  'rules.off.action': 'Back to home',
+  'rules.off.description': 'Assistants do not write their own rules in this app.',
+  'rules.off.title': 'Learned rules are turned off',
   'rules.merge.banner':
     'Click the rule to merge into — "{{title}}" will be archived and its sources and counts move over.',
   'rules.merge.cancel': 'Cancel',

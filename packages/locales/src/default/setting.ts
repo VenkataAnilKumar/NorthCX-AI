@@ -1288,7 +1288,6 @@ export default {
   'group.connection': 'Connections',
   'group.data': 'Data & developer',
   'group.profile': 'Account',
-  'group.resource': 'Advanced',
   'group.subscription': 'Plans & billing',
   'group.systemDeveloper': 'System & developer',
   'groupTab.chat': 'Chat',
@@ -2184,11 +2183,9 @@ export default {
   'settingsSearch.tabKeywords.conversation':
     'conversation, chat, reply language, send key, enter to send, voice message, follow-up suggestions, input suggestions, autocomplete, font size, code highlight, mermaid',
   'settingsSearch.tabKeywords.credits': 'usage, balance, top up, recharge, buy top-up pack',
-  'settingsSearch.tabKeywords.creds': 'credentials, secrets, oauth',
-  'settingsSearch.tabKeywords.devices': 'devices, sessions, logged in devices',
+  'settingsSearch.tabKeywords.creds': 'vault, credentials, secrets, passwords, oauth',
   'settingsSearch.tabKeywords.hotkey': 'hotkey, shortcut, keyboard',
   'settingsSearch.tabKeywords.labels': 'labels, tags, grouping',
-  'settingsSearch.tabKeywords.labs': 'labs, experiment, beta, preview, developer',
   'settingsSearch.tabKeywords.memory': 'memory, memories, personalization',
   'settingsSearch.tabKeywords.messenger':
     'messenger, chat platform, bot, telegram, slack, discord, wechat',
@@ -2203,7 +2200,7 @@ export default {
   'settingsSearch.tabKeywords.proxy': 'proxy, network, connection, proxy settings',
   'settingsSearch.tabKeywords.referral': 'referral, invite, rewards, bonus',
   'settingsSearch.tabKeywords.serviceModel':
-    'service model, model assignment, topic naming, translation, image, image generation, embedding, prompt rewrite, suggestion, search, search model',
+    'service model, model assignment, topic naming, translation, embedding, prompt rewrite, suggestion, search, search model',
   'settingsSearch.tabKeywords.skill': 'skills, plugins, tools',
   'settingsSearch.tabKeywords.stats': 'analytics, statistics, stats',
   'settingsSearch.tabKeywords.storage':
@@ -5302,9 +5299,6 @@ When I am ___, I need ___
   'tools.tabs.installed': 'Enabled',
   'tools.title': 'Skills',
   'tab.environments': 'Environments',
-  'tab.environmentsAndCreds': 'Environments & vault',
-  'environmentsAndCreds.tabs.environments': 'Environments',
-  'environmentsAndCreds.tabs.vault': 'Vault',
   'creds.writeOnly.tooltip':
     'Shared with the workspace: its values are no longer shown in settings and can only be replaced.',
   'creds.writeOnly.editHint':

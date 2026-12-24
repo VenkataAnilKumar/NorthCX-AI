@@ -71,7 +71,6 @@ export default {
   'cmdk.aiModeEmptyState': 'Type your question above to start chatting with AI',
   'cmdk.aiModeHint': 'Press Enter to ask',
   'cmdk.aiModePlaceholder': 'Ask AI anything...',
-  'cmdk.aiPainting': 'AI image',
   'cmdk.askAI': 'Ask assistant',
   'cmdk.askAIHeading': 'Use the following features for {{query}}',
   'cmdk.askAIHeadingEmpty': 'Choose an AI feature',
@@ -111,8 +110,6 @@ export default {
   'cmdk.keywords.funds': 'funds balance usage money',
 
   'cmdk.keywords.hotkey': 'hotkey shortcut keyboard',
-
-  'cmdk.keywords.image': 'image picture photo',
 
   'cmdk.keywords.memory': 'identities contexts preferences',
 
@@ -621,7 +618,6 @@ export default {
   'tab.discover': 'Discover',
   'tab.eval': 'Eval Lab',
   'tab.files': 'Files',
-  'tab.generation': 'Generation',
   'tab.goals': 'Goals',
   'tab.home': 'Home',
   'tab.knowledgeBase': 'Knowledge base',

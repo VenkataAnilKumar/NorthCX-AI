@@ -241,6 +241,8 @@ export interface GlobalServerConfig {
    * with its service token + Redis). The one-shot relay is used only then.
    */
   llmRelayAvailable?: boolean;
+  /** Whether a marketplace address is set. The vault stores its credentials there. */
+  marketplaceConfigured?: boolean;
   memory?: GlobalMemoryConfig;
   multimodalUnderstanding?: MultimodalUnderstandingConfig;
   oAuthSSOProviders?: string[];

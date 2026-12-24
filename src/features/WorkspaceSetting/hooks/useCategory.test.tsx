@@ -128,10 +128,7 @@ describe('workspace settings useCategory', () => {
       (group) => group.key === WorkspaceSettingsGroupKey.System,
     );
 
-    expect(systemGroup?.items.map((item) => item.key)).toEqual([
-      WorkspaceSettingsTabs.Labs,
-      WorkspaceSettingsTabs.About,
-    ]);
+    expect(systemGroup?.items.map((item) => item.key)).toEqual([WorkspaceSettingsTabs.About]);
     expect(result.current.at(-1)?.key).toBe(WorkspaceSettingsGroupKey.System);
 
     // Account tabs form their own set; Trash stays with the workspace.
@@ -145,15 +142,9 @@ describe('workspace settings useCategory', () => {
     ).toEqual([WorkspaceSettingsTabs.Trash]);
   });
 
-  it('groups devices, subscription accounts and environments & credentials under Runtime', () => {
+  it('leaves out what NorthCX does not offer and keeps the other groups in order', () => {
     const { result } = renderHook(() => useWorkspaceSettingCategory(), { wrapper });
     const keys = result.current.map((group) => group.key);
-    const resourceGroup = result.current.find(
-      (group) => group.key === WorkspaceSettingsGroupKey.Resource,
-    );
-    const generalGroup = result.current.find(
-      (group) => group.key === WorkspaceSettingsGroupKey.General,
-    );
 
     expect(keys.indexOf(WorkspaceSettingsGroupKey.Subscription)).toBe(
       keys.indexOf(WorkspaceSettingsGroupKey.General) + 1,
@@ -162,23 +153,16 @@ describe('workspace settings useCategory', () => {
       wrapper: wrapperWithMcpEvents,
     });
     const orderedKeys = withConnection.current.map((group) => group.key);
-    // Runtime sits under the Agent group that uses it (after Memory), before Connection.
-    expect(orderedKeys.indexOf(WorkspaceSettingsGroupKey.Resource)).toBe(
+    expect(orderedKeys.indexOf(WorkspaceSettingsGroupKey.Connection)).toBe(
       orderedKeys.indexOf(WorkspaceSettingsGroupKey.Memory) + 1,
     );
-    expect(orderedKeys.indexOf(WorkspaceSettingsGroupKey.Connection)).toBe(
-      orderedKeys.indexOf(WorkspaceSettingsGroupKey.Resource) + 1,
-    );
-    expect(resourceGroup?.items.map((item) => item.key)).toEqual([
+    for (const hidden of [
       WorkspaceSettingsTabs.Devices,
-      WorkspaceSettingsTabs.SubscriptionAccounts,
-      // Credentials share the Environments page rather than an entry of their own.
       WorkspaceSettingsTabs.Environments,
-    ]);
-    expect(generalGroup?.items.map((item) => item.key)).not.toContain(
-      WorkspaceSettingsTabs.Devices,
-    );
-
+      WorkspaceSettingsTabs.Labs,
+      WorkspaceSettingsTabs.SubscriptionAccounts,
+    ])
+      expect(getItemKeys()).not.toContain(hidden);
 
     const itemKeys = result.current.flatMap((group) => group.items.map((item) => item.key));
 
@@ -204,13 +188,26 @@ describe('workspace settings useCategory', () => {
     );
   });
 
-  // Accounts are shared capacity every agent routes onto, so managing them is
-  // an admin task like the other workspace infrastructure.
-  it('hides Subscription Accounts below Admin', () => {
-    mocks.canManageWorkspace = false;
+  it('lists the vault where a marketplace is set up to store it', () => {
+    const { result } = renderHook(() => useWorkspaceSettingCategory(), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <Provider
+          createStore={() =>
+            initServerConfigStore({
+              serverConfig: { aiProvider: {}, marketplaceConfigured: true, telemetry: {} },
+            })
+          }
+        >
+          {children}
+        </Provider>
+      ),
+    });
 
-    expect(getItemKeys()).not.toContain(WorkspaceSettingsTabs.SubscriptionAccounts);
-    expect(getItemKeys()).toContain(WorkspaceSettingsTabs.Devices);
+    expect(
+      result.current
+        .find((group) => group.key === WorkspaceSettingsGroupKey.Connection)
+        ?.items.map((item) => item.key),
+    ).toContain(WorkspaceSettingsTabs.Creds);
   });
 
   it('shows OAuth Apps when the Labs preference is enabled', () => {
@@ -235,7 +232,7 @@ describe('workspace settings useCategory', () => {
     );
   });
 
-  it('keeps viewers on Labs in the account System group (Diagnostics is desktop-only)', () => {
+  it('shows viewers About in the account System group (Diagnostics is desktop-only)', () => {
     mocks.canCreateContent = false;
     mocks.canManageWorkspace = false;
 
@@ -244,10 +241,7 @@ describe('workspace settings useCategory', () => {
       (group) => group.key === WorkspaceSettingsGroupKey.System,
     );
 
-    expect(systemGroup?.items.map((item) => item.key)).toEqual([
-      WorkspaceSettingsTabs.Labs,
-      WorkspaceSettingsTabs.About,
-    ]);
+    expect(systemGroup?.items.map((item) => item.key)).toEqual([WorkspaceSettingsTabs.About]);
   });
 
   it('adds OAuth Apps to the viewer System group when the Labs preference is enabled', () => {
@@ -267,7 +261,6 @@ describe('workspace settings useCategory', () => {
 
     expect(systemGroup?.items.map((item) => item.key)).toEqual([
       WorkspaceSettingsTabs.OAuthApps,
-      WorkspaceSettingsTabs.Labs,
       WorkspaceSettingsTabs.About,
     ]);
   });
@@ -303,9 +296,6 @@ describe('workspace settings useCategory', () => {
       WorkspaceSettingsTabs.Budget,
       WorkspaceSettingsTabs.Billing,
     ]);
-    expect(groupKeys(WorkspaceSettingsGroupKey.Resource)).not.toContain(
-      WorkspaceSettingsTabs.CodingPlans,
-    );
 
     // A member without billing rights still sees it next to Plans.
     mocks.canViewBilling = false;

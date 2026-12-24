@@ -1,4 +1,3 @@
-import { LAB_FEATURES } from '@/features/Settings/labs/features';
 import { SettingsTabs } from '@/store/global/initialState';
 import type { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 
@@ -91,30 +90,10 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
   ],
   [SettingsTabs.Webhooks]: ['webhooks', 'webhook url', 'callback', 'http trigger'],
   [SettingsTabs.Credits]: ['credits', 'balance', 'top up', 'recharge', 'buy credits'],
-  [SettingsTabs.Creds]: ['credentials', 'secrets', 'oauth'],
-  [SettingsTabs.Devices]: ['devices', 'sessions', 'logged in devices'],
+  [SettingsTabs.Creds]: ['vault', 'credentials', 'secrets', 'passwords', 'oauth'],
   [SettingsTabs.Hotkey]: ['hotkey', 'shortcut', 'keyboard'],
-  [SettingsTabs.Labs]: ['labs', 'experiment', 'beta', 'preview', 'developer'],
   [SettingsTabs.Mcp]: ['mcp', 'mcp servers', 'connectors', 'integrations', 'plugins', 'tools'],
   [SettingsTabs.Memory]: ['memory', 'memories', 'personalization'],
-  [SettingsTabs.SubscriptionAccounts]: [
-    'subscription accounts',
-    'claude code',
-    'codex',
-    'kimi code',
-    'quota',
-    'load balancing',
-  ],
-  [SettingsTabs.Environments]: [
-    'sandbox',
-    'environments',
-    'credentials',
-    'secrets',
-    'vault',
-    'instances',
-    'setup script',
-    'repository',
-  ],
   [SettingsTabs.Notification]: [
     'notification',
     'email',
@@ -159,8 +138,6 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
     'model assignment',
     'topic naming',
     'translation',
-    'image',
-    'image generation',
     'embedding',
     'prompt rewrite',
     'suggestion',
@@ -212,10 +189,8 @@ export const TAB_SEARCH_KEYWORDS_KEYS: Partial<Record<string, string>> = {
   [SettingsTabs.Conversation]: 'settingsSearch.tabKeywords.conversation',
   [SettingsTabs.Credits]: 'settingsSearch.tabKeywords.credits',
   [SettingsTabs.Creds]: 'settingsSearch.tabKeywords.creds',
-  [SettingsTabs.Devices]: 'settingsSearch.tabKeywords.devices',
   [SettingsTabs.Labels]: 'settingsSearch.tabKeywords.labels',
   [SettingsTabs.Hotkey]: 'settingsSearch.tabKeywords.hotkey',
-  [SettingsTabs.Labs]: 'settingsSearch.tabKeywords.labs',
   [SettingsTabs.Mcp]: 'settingsSearch.tabKeywords.connector',
   [SettingsTabs.Memory]: 'settingsSearch.tabKeywords.memory',
   [SettingsTabs.Notification]: 'settingsSearch.tabKeywords.notification',
@@ -557,23 +532,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     tab: SettingsTabs.About,
     visible: (ctx) => ctx.isDesktop,
   },
-  // Labs — derived from the LAB_FEATURES catalog the page renders, so a new
-  // lab flag becomes searchable without a second registration. Anchors use
-  // `labs-${flag}`, matching the SettingsSearchAnchor wrap on each toggle.
-  ...LAB_FEATURES.map(
-    ({ desktopOnly, flag, i18nKey, searchKeywords, workspaceOnly }): SettingsSearchItem => ({
-      anchor: `labs-${flag}`,
-      descKey: `features.${i18nKey}.desc`,
-      keywords: searchKeywords,
-      labelKey: `features.${i18nKey}.title`,
-      ns: 'labs',
-      tab: SettingsTabs.Labs,
-      ...(desktopOnly ? { visible: (ctx: SettingsSearchContext) => ctx.isDesktop } : {}),
-      ...(workspaceOnly
-        ? { visible: (ctx: SettingsSearchContext) => ctx.enableBusinessFeatures }
-        : {}),
-    }),
-  ),
   // Service Model
   {
     anchor: 'service-model-assignments',

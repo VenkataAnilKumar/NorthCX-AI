@@ -21,6 +21,7 @@ import { mobileHeaderSticky } from '@/styles/mobileHeader';
 const TAB_TITLE_KEY: Partial<Record<SettingsTabs, string>> = {
   [SettingsTabs.Billing]: 'subscription:tab.billing',
   [SettingsTabs.Credits]: 'subscription:tab.credits',
+  [SettingsTabs.Creds]: 'setting:tab.creds',
   [SettingsTabs.Labs]: 'labs:title',
   [SettingsTabs.Plans]: 'subscription:tab.plans',
   [SettingsTabs.Profile]: 'auth:profile.title',
@@ -35,7 +36,6 @@ const WORKSPACE_TAB_TITLE_KEY: Record<string, string> = {
   'audit-log': 'setting:workspaceSetting.tab.auditLog',
   'budget': 'subscription:tab.budget',
   'connector': 'setting:workspaceSetting.tab.connector',
-  'credential': 'setting:tab.creds',
   'general': 'setting:workspaceSetting.tab.general',
   'labels': 'setting:workspaceSetting.tab.labels',
   'members': 'setting:workspaceSetting.tab.members',

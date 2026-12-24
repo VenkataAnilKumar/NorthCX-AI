@@ -66,12 +66,7 @@
       document.head.append(refreshScript);
 
       // --- 4. 注入 __SERVER_CONFIG__（从线上 SPA route 获取）---
-      var locale =
-        decodeURIComponent(
-          (document.cookie.match(/(?:^|;\s*)NORTHCX_LOCALE=([^;]*)/) || [])[1] || '',
-        ) || 'en-US';
-
-      var configReady = fetch('/spa/' + locale + '/chat')
+      var configReady = fetch('/spa/en-US/chat')
         .then(function (res) {
           return res.text();
         })

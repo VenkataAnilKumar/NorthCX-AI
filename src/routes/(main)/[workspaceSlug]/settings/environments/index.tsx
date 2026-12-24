@@ -7,17 +7,13 @@ import { useParams } from 'react-router';
 import { MAX_WIDTH } from '@/const/layoutTokens';
 import EnvironmentManager from '@/features/EnvironmentManager';
 import EnvironmentDetailPage from '@/features/EnvironmentManager/EnvironmentDetailPage';
-import PageTabs from '@/features/EnvironmentsAndCreds/PageTabs';
-import { usePageTab } from '@/features/EnvironmentsAndCreds/usePageTab';
-import WorkspaceVault from '@/features/EnvironmentsAndCreds/WorkspaceVault';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 /**
- * Environments & Vault, workspace: the environments and the credentials the
- * caller can use here, in two tabs (`?tab=vault` opens the vault). Each lists
- * what members have published together with the caller's own private items,
- * marked with a lock; each tab's header filter narrows it to everything, the
- * shared ones or the caller's private ones.
+ * Workspace environments: what members have published together with the
+ * caller's own private items, marked with a lock. The header filter narrows the
+ * list to everything, the shared ones or the caller's private ones. No menu
+ * lists this page; it opens by its address.
  *
  * New items start private, so creating one cannot quietly publish it; its row
  * menu publishes it.
@@ -25,7 +21,6 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 const WorkspaceEnvironmentsSetting = memo(() => {
   const { sub: environmentId } = useParams<{ sub?: string }>();
   const navigate = useWorkspaceAwareNavigate();
-  const [tab, setTab] = usePageTab();
 
   if (environmentId)
     return (
@@ -38,19 +33,12 @@ const WorkspaceEnvironmentsSetting = memo(() => {
       </Flexbox>
     );
 
-  const tabs = <PageTabs value={tab} onChange={setTab} />;
-
   return (
     <Flexbox style={{ maxWidth: MAX_WIDTH, width: '100%' }}>
-      {tab === 'vault' ? (
-        <WorkspaceVault headerLeading={tabs} />
-      ) : (
-        <EnvironmentManager
-          createVisibility={'private'}
-          headerLeading={tabs}
-          onOpenEnvironment={(id) => navigate(`/settings/environments/${encodeURIComponent(id)}`)}
-        />
-      )}
+      <EnvironmentManager
+        createVisibility={'private'}
+        onOpenEnvironment={(id) => navigate(`/settings/environments/${encodeURIComponent(id)}`)}
+      />
     </Flexbox>
   );
 });

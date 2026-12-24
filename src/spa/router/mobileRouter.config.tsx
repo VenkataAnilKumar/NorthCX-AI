@@ -8,7 +8,6 @@ import {
   BusinessMobileRoutesWithoutMainLayout,
 } from '@/business/client/BusinessMobileRoutes';
 import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
-import { delayed } from '@/components/Skeleton/Delayed';
 import { MarketplaceCatalogSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { acceptanceRouteMeta } from '@/features/Acceptance/routeMeta';
@@ -54,8 +53,6 @@ const settingsTabSubElement = dynamicElement(
 );
 
 // Skills and connectors moved to the Marketplace; their old tabs are redirects.
-// Credentials keep their own mobile page: mobile has no environments page to
-// share, while desktop redirects `/settings/credential` to it.
 const TABS_WITHOUT_SETTINGS_PAGE = new Set<string>([
   SettingsTabs.Connector,
   SettingsTabs.Provider,
@@ -346,12 +343,8 @@ export const mobileRoutes: RouteObject[] = [
       {
         children: [
           {
-            element: dynamicElement(
-              () => import('@/routes/(mobile)/settings'),
-              'Mobile > Settings',
-              { preloadId: 'mobile-settings' },
-            ),
-            handle: { meta: routeMeta({ icon: Settings, titleKey: 'navigation.settings' }) },
+            // The list of settings on a phone.
+            element: redirectElement('/me/settings'),
             index: true,
           },
           // Provider routes with nested structure

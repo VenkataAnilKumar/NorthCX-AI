@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { LAB_FEATURES } from '@/features/Settings/labs/features';
 import { SettingsTabs } from '@/store/global/initialState';
 
 import {
@@ -59,41 +58,16 @@ describe('settings search index', () => {
     expect(item.visible?.({ ...webContext, isMobile: true }) ?? true).toBe(false);
   });
 
-  it('derives one search item per lab feature in catalog order', () => {
-    const labsItems = SETTINGS_SEARCH_ITEMS.filter((item) => item.tab === SettingsTabs.Labs);
-
-    expect(labsItems.map((item) => item.anchor)).toEqual(
-      LAB_FEATURES.map(({ flag }) => `labs-${flag}`),
-    );
-  });
-
-  it('hides desktop-only lab features from web search results', () => {
-    const labsItems = SETTINGS_SEARCH_ITEMS.filter((item) => item.tab === SettingsTabs.Labs);
-
-    for (const feature of LAB_FEATURES) {
-      const item = labsItems.find(({ anchor }) => anchor === `labs-${feature.flag}`)!;
-      expect(item.visible?.(webContext) ?? true).toBe(!feature.desktopOnly);
-    }
-  });
-
-  it('offers Codex App Server in web settings search for connected-device runs', () => {
-    const item = SETTINGS_SEARCH_ITEMS.find(
-      (entry) => entry.anchor === 'labs-enableCodexAppServer',
-    );
-
-    expect(item).toBeDefined();
-    expect(item!.visible?.(webContext) ?? true).toBe(true);
-  });
-
-  it('shows workspace lab features exactly where business features are enabled', () => {
-    const labsItems = SETTINGS_SEARCH_ITEMS.filter((item) => item.tab === SettingsTabs.Labs);
-    const workspaceItems = LAB_FEATURES.filter((feature) => feature.workspaceOnly).map(({ flag }) =>
-      labsItems.find(({ anchor }) => anchor === `labs-${flag}`)!,
-    );
-
-    for (const item of workspaceItems) {
-      expect(item.visible?.(webContext)).toBe(true);
-      expect(item.visible?.({ ...webContext, enableBusinessFeatures: false })).toBe(false);
+  it('finds nothing for the pages the menus leave out', () => {
+    for (const tab of [
+      SettingsTabs.Devices,
+      SettingsTabs.Environments,
+      SettingsTabs.Labs,
+      SettingsTabs.SubscriptionAccounts,
+    ]) {
+      expect(TAB_SEARCH_EN_KEYWORDS[tab]).toBeUndefined();
+      expect(TAB_SEARCH_KEYWORDS_KEYS[tab]).toBeUndefined();
+      expect(SETTINGS_SEARCH_ITEMS.some((item) => item.tab === tab)).toBe(false);
     }
   });
 
@@ -107,10 +81,8 @@ describe('settings search index', () => {
     expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.ServiceModel]).not.toContain('tts settings');
   });
 
-  it('keeps an English floor for labs and oauth apps tabs', () => {
-    expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.Labs]).toContain('experiment');
+  it('keeps an English floor for the oauth apps tab', () => {
     expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.OAuthApps]).toContain('oauth');
-    expect(TAB_SEARCH_KEYWORDS_KEYS[SettingsTabs.Labs]).toBe('settingsSearch.tabKeywords.labs');
     expect(TAB_SEARCH_KEYWORDS_KEYS[SettingsTabs.OAuthApps]).toBe(
       'settingsSearch.tabKeywords.oauthApps',
     );

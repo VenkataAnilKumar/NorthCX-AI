@@ -62,6 +62,7 @@ export const useCategory = (): CategoryGroup[] => {
   const { t } = useTranslation(['setting', 'auth', 'discover', 'subscription']);
   const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
+  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
   const codingPlansTab = useCodingPlansTab();
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
 
@@ -142,8 +143,9 @@ export const useCategory = (): CategoryGroup[] => {
         label: t('discover:tab.mcp'),
         onClick: () => navigate(MARKETPLACE_INSTALLED_MCP_PATH),
       },
-      makeItem({ icon: KeyRound, key: SettingsTabs.Creds, label: t('setting:tab.creds') }),
-    ];
+      marketplaceConfigured &&
+        makeItem({ icon: KeyRound, key: SettingsTabs.Creds, label: t('setting:tab.creds') }),
+    ].filter((item): item is CategoryItem => Boolean(item));
 
     const system: CategoryItem[] = [
       makeItem({ icon: Database, key: SettingsTabs.Storage, label: t('setting:tab.storage') }),
@@ -174,6 +176,7 @@ export const useCategory = (): CategoryGroup[] => {
     hideDocs,
     showProvider,
     enableOAuthApps,
+    marketplaceConfigured,
     navigate,
   ]);
 };

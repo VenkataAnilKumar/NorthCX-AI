@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { MemoryRulesBodySkeleton } from '@/components/Skeleton/MemoryRules';
 import NavHeader from '@/features/NavHeader';
-import { SelfLearningLabOff, useSelfLearningSurface } from '@/features/SelfLearning/SurfaceGate';
+import { SelfLearningOff, useSelfLearningSurface } from '@/features/SelfLearning/SurfaceGate';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import {
   expertiseService,
@@ -351,8 +351,8 @@ const MemoryRules = () => {
     return (
       <Flexbox height={'100%'} width={'100%'}>
         <NavHeader />
-        {/* The Labs preference arrives with the user state; wait for it instead of flashing Labs. */}
-        {ready && <SelfLearningLabOff />}
+        {/* The preference arrives with the user state; wait for it instead of flashing the notice. */}
+        {ready && <SelfLearningOff />}
       </Flexbox>
     );
   }

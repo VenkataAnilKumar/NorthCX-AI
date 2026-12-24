@@ -17,7 +17,6 @@ const ITEM_TABS: ReadonlySet<SettingsSearchTab> = new Set<SettingsSearchTab>([
   SettingsTabs.Appearance,
   SettingsTabs.Conversation,
   SettingsTabs.Hotkey,
-  SettingsTabs.Labs,
   SettingsTabs.Profile,
   SettingsTabs.Provider,
   SettingsTabs.ServiceModel,
