@@ -1,8 +1,4 @@
 [
-  "packages/alint/fixtures/ui-content-width/bad-full-width-settings.tsx",
-  "packages/alint/fixtures/ui-no-decorative-chrome/bad-boxed-section.tsx",
-  "packages/alint/fixtures/ui-restrained-color/bad-colored-type-and-link.tsx",
-  "packages/alint/fixtures/ui-restrained-color/good-status-and-gray-meta.tsx",
   "packages/builtin-tool-agent-documents/src/client/Inspector/_styles.ts",
   "packages/builtin-tool-agent-documents/src/client/shared/styles.ts",
   "packages/builtin-tool-agent-management/src/client/Inspector/CallAgent/index.tsx",

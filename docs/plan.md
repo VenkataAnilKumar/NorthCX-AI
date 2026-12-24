@@ -78,7 +78,7 @@ The branch `before-cleanup` holds the code from before phase 1. To bring somethi
 
 ## Phase 1. Cleanup
 
-**1.1 Code-style experiments.** Remove `packages/alint`, `packages/style-equivalence`, the rules beside other packages, and the one-off migration tools in `scripts/stylexMigration`. Keep the small rule there that stops new code from using the old styling method: every lint run uses it.
+**1.1 Code-style experiments (done).** Remove `packages/alint`, `packages/style-equivalence`, the rules beside other packages, and the one-off migration tools in `scripts/stylexMigration`. Keep the small rule there that stops new code from using the old styling method: every lint run uses it.
 
 **1.2 The API for other programs.** Remove `packages/openapi`, `packages/sdk`, the `/api/v1` route, and the settings and screens that only served it. These stop working:
 

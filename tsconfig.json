@@ -41,9 +41,7 @@
     "temp",
     ".temp",
     "e2e/**",
-    "knip.ts",
-    "packages/alint/fixtures/**",
-    "packages/*/alint/fixtures/**"
+    "knip.ts"
   ],
   "include": [
     "src/**/*.d.ts",

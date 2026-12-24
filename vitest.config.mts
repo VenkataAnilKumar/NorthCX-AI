@@ -63,9 +63,6 @@ const exclude = [
   '**/apps/mobile/**',
   '**/packages/**',
   '**/e2e/**',
-  // Opt-in local verification tooling, not app/server CI unit tests.
-  // Run with `bun run stylex:verify:test` instead.
-  '**/scripts/stylexMigration/verification/**',
 ];
 
 export default defineConfig({

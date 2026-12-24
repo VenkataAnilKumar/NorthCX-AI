@@ -17,7 +17,7 @@ const pluginEntry = {
 /**
  * StyleX migration guard. New code may not import the emotion-backed style APIs
  * from @lobehub/ui; files that still do are listed in legacyFiles.json, which only
- * shrinks (`bun run stylex:migration --prune-legacy`).
+ * shrinks (`bun run stylex:prune`).
  */
 export const stylexMigrationOverrides = [
   {
