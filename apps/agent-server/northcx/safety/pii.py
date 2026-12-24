@@ -6,10 +6,11 @@ from typing import Mapping
 
 from ..guardrails import InputGuardrail, InputResult, _luhn
 
+EMAIL = re.compile(r"\b[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
 _CARD_RUN = re.compile(r"\b\d(?:[ -]?\d){12,18}\b")
 _BUILTIN = {
     "SSN": ("enable_ssn_check", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
-    "Email": ("enable_email_check", re.compile(r"\b[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")),
+    "Email": ("enable_email_check", EMAIL),
     # A phone number needs structure (separators or a leading +) so plain ten-digit order numbers are not flagged.
     "Phone": ("enable_phone_check", re.compile(r"(?:\+\d{1,3}[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")),
 }

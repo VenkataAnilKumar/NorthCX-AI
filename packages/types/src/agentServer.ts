@@ -736,6 +736,8 @@ export interface Gate {
   agent: string;
   agentDigest: string | null;
   covered: number;
+  /** Scenarios about an action this version does not have. They are not needed for its release. */
+  notApplicable: string[];
   reasons: string[];
   required: number;
   runIds: string[];
@@ -1031,6 +1033,11 @@ export interface Rate {
   numerator: number;
   /** Null when there is nothing to divide by. */
   value: number | null;
+}
+
+export interface RefundLimitBody {
+  /** In the shop's currency, per order. Null: every refund waits for a person. */
+  amount: number | null;
 }
 
 export interface Release {
@@ -1351,6 +1358,44 @@ export interface SettleBody {
   note: string;
 }
 
+export interface ShopAction {
+  /** The live agents that have it. */
+  agents: string[];
+  description: string;
+  effect: 'read' | 'write';
+  name: string;
+}
+
+export interface ShopBody {
+  address: string;
+  /** The consumer key. Leave both parts out to keep the stored ones. */
+  key?: string | null;
+  /** The consumer secret. */
+  secret?: string | null;
+}
+
+export interface ShopConnection {
+  actions: ShopAction[];
+  /** False until the server has a master key: keys cannot be stored without one. */
+  canStore: boolean;
+  /** Why the shop could not be used the last time an agent tried. */
+  problem: string | null;
+  settings: ShopSettings | null;
+}
+
+export interface ShopSettings {
+  address: string;
+  /** False when the key may only read: orders can be looked up, refunds cannot be made. */
+  canRefund: boolean;
+  currency: string;
+  enabled: boolean;
+  kind: string;
+  /** Up to how much per order an agent refunds without a person, in the shop's currency. None: every refund waits for a person. */
+  refundLimit: string | null;
+  savedAt: number;
+  savedBy: string;
+}
+
 export interface SimRunBody {
   agent?: string | null;
   mode?: string;
@@ -1407,6 +1452,8 @@ export interface SimulationRunDetail {
   id: string;
   meta: Record<string, unknown>;
   mode: 'demo' | 'live' | 'scripted';
+  /** Scenarios left out because they are about an action the tested version does not have. */
+  notApplicable: string[];
   /** Scenarios left out because they need the scripted model. */
   notRun: string[];
   passed: boolean;

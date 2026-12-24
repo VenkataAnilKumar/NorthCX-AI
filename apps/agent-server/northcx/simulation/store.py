@@ -26,6 +26,11 @@ class SimRun:
         """Scenarios left out because they need the scripted model."""
         return self.meta.get("not_run", [])
 
+    @property
+    def not_applicable(self) -> list[str]:
+        """Scenarios left out because they are about an action the tested version does not have."""
+        return self.meta.get("not_applicable", [])
+
 
 class SimRunRepo(Protocol):
     async def add(self, run: SimRun) -> SimRun: ...

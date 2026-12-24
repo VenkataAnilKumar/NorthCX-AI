@@ -48,7 +48,7 @@ def build_security(c: SimpleNamespace) -> None:
               "working when the server restarts and are not valid across several servers.")
     shared_limiter = PgLimiter(engine) if c.limits_backend == "postgres" else None
     if shared_limiter is not None:
-        runtime.shared_limiter = shared_limiter
+        runtime.shared_limiter = runtime.shop.limiter = shared_limiter
         print("Rate limits and the daily token budget are shared through the database (every server process counts against one limit).")
     access = AccessControl(keys_repo, api_key, limits, limiter=shared_limiter, signer=TokenSigner(token_secret))
     import asyncio

@@ -1,5 +1,6 @@
 """The release gate: has this exact agent version passed every required scenario?
 
+A scenario that expects an action this version was not given does not apply to it; the caller leaves those out.
 A pass only counts when it was recorded for the same agent digest and the same scenario definition, with a model that
 exercises the agent (scripted or live; the offline demo model proves nothing), and with no check skipped."""
 from __future__ import annotations
@@ -21,6 +22,7 @@ class GateStatus:
     covered: int
     reasons: list[str] = field(default_factory=list)
     run_ids: list[str] = field(default_factory=list)
+    not_applicable: list[str] = field(default_factory=list)  # scenarios about an action this version does not have
 
 
 def evaluate_gate(agent_id: str, agent_digest: str | None, scenarios: list[Scenario], runs: list[SimRun],

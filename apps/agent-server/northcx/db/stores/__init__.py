@@ -18,6 +18,7 @@ from .hub import PgInstalls
 from .settings import PgSettings
 from .mcp_connections import PgMcpConnections
 from .shadow import PgShadowDrafts
+from .known_emails import PgKnownEmails
 from .org_policies import PgOrgPolicies
 from .org_templates import PgOrgTemplates
 from .coaching import PgCoaching
@@ -33,4 +34,4 @@ from .release_requests import PgReleaseRequests
 from .shared_state import PgAlertState, PgCrawlJobs
 from .limits import PgLimiter, PgUsageLedger
 
-__all__ = ["PgApprovalStore", "PgAttachments", "PgAudit", "PgCalls", "PgEmailRepo", "PgExports", "PgFeedback", "PgHandoffs", "PgIdempotency", "PgAlertState", "PgCrawlJobs", "PgInbox", "PgLeases", "PgLimiter", "PgUsageLedger", "PgInsightsSource", "PgKeys", "PgKnowledge", "PgMemories", "PgMemoryStore", "PgMonitor", "PgOutbox", "PgPrivacy", "PgReleases", "PgReviews", "PgRollouts", "PgScenarios", "PgSchedules", "PgSessionRoutes", "PgSimRuns", "PgSmsRepo", "PgTags", "PgTraceStore", "PgVerify", "PgVersions"]
+__all__ = ["PgApprovalStore", "PgAttachments", "PgAudit", "PgCalls", "PgEmailRepo", "PgExports", "PgFeedback", "PgHandoffs", "PgIdempotency", "PgKnownEmails", "PgAlertState", "PgCrawlJobs", "PgInbox", "PgLeases", "PgLimiter", "PgUsageLedger", "PgInsightsSource", "PgKeys", "PgKnowledge", "PgMemories", "PgMemoryStore", "PgMonitor", "PgOutbox", "PgPrivacy", "PgReleases", "PgReviews", "PgRollouts", "PgScenarios", "PgSchedules", "PgSessionRoutes", "PgSimRuns", "PgSmsRepo", "PgTags", "PgTraceStore", "PgVerify", "PgVersions"]

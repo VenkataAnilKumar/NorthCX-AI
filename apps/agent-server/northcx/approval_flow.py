@@ -116,7 +116,8 @@ class ApprovalFlow:
         try:
             out, simulated = await self.rt.execute_tool(tool, data, ToolContext(
                 claimed.session_id, claimed.customer_id, self.rt.store, idempotency_key=claimed.id,
-                dry_run=self.rt.dry_run, secrets=self.rt.secrets, facts=dict(facts)))
+                dry_run=self.rt.dry_run, secrets=self.rt.secrets, facts=dict(facts),
+                emails=await self.rt.emails.of(claimed.session_id), approved=True))
         except Exception as e:
             return await done(False, {"error": await self.rt.screened_error(agent, tool, e, trace)})
         out = self.rt.secrets.redact(json.loads(json.dumps(out, default=str)))

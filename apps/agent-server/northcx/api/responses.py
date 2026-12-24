@@ -428,6 +428,7 @@ class Gate(Response):
     covered: int
     reasons: list[str]
     runIds: list[str]
+    notApplicable: list[str] = Field(description="Scenarios about an action this version does not have. They are not needed for its release.")
 
 
 class GateList(Response):
@@ -485,6 +486,7 @@ class SimulationResult(Response):
 class SimulationRunDetail(SimulationRun):
     results: list[SimulationResult]
     notRun: list[str] = Field(description="Scenarios left out because they need the scripted model.")
+    notApplicable: list[str] = Field(description="Scenarios left out because they are about an action the tested version does not have.")
 
 
 class SimulationRunList(Response):

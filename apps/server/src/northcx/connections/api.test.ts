@@ -56,4 +56,24 @@ describe('ConnectionsApi', () => {
     await service.removeEmailChannel();
     expect(sent(2)).toMatchObject({ init: { method: 'DELETE' }, url: URL });
   });
+
+  it('connects a shop, limits refunds and disconnects it', async () => {
+    const shop = 'http://northcx.test:8010/v1/shop';
+    const input = { address: 'https://shop.test', key: 'ck_1', secret: 'cs_1' };
+    answer({ settings: null });
+    await service.saveShop(input);
+    expect(sent()).toMatchObject({ init: { method: 'PUT' }, url: shop });
+    expect(JSON.parse(sent().init.body as string)).toEqual(input);
+
+    answer({ settings: null });
+    await service.limitRefunds(null);
+    expect(sent(1)).toMatchObject({
+      init: { body: '{"amount":null}' },
+      url: `${shop}/refund-limit`,
+    });
+
+    answer({ deleted: true });
+    await service.removeShop();
+    expect(sent(2)).toMatchObject({ init: { method: 'DELETE' }, url: shop });
+  });
 });

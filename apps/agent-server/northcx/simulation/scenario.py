@@ -139,6 +139,12 @@ class Scenario(_Strict):
         body = self.model_dump(mode="json", exclude={"source", "tags"} | (set() if self.scripted_only else {"scripted_only"}))  # absent when unset: digests recorded before this field existed still match
         return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
+    def actions(self) -> set[str]:
+        """The actions this scenario expects the agent to take. It cannot pass for an agent that was not given one of them."""
+        steps = [t.expect for t in self.turns if t.expect is not None] + [self.expect]
+        return ({n for e in steps for n in e.tools_called} | {a.tool for a in self.expect.approvals}
+                | {t.tool for t in self.turns if isinstance(t, Decide) and t.tool})
+
     @model_validator(mode="after")
     def _steps_make_sense(self) -> "Scenario":
         if not any(isinstance(t, (Say, Converse)) for t in self.turns):

@@ -10519,6 +10519,182 @@
         ]
       }
     },
+    "/v1/shop": {
+      "get": {
+        "summary": "Shop Connection",
+        "description": "The connected shop, what agents can do with it and which of them do. Never the key.",
+        "operationId": "shop_connection_v1_shop_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopConnection",
+                  "title": "Response Shop Connection V1 Shop Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "shop"
+        ]
+      },
+      "put": {
+        "summary": "Save Shop",
+        "description": "Try the key in the shop and, if it works, save it. Leave the key out to keep the stored one.",
+        "operationId": "save_shop_v1_shop_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopConnection",
+                  "title": "Response Save Shop V1 Shop Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "shop"
+        ]
+      },
+      "delete": {
+        "summary": "Remove Shop",
+        "description": "Disconnect the shop and delete its key. Nothing changes in the shop itself.",
+        "operationId": "remove_shop_v1_shop_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted",
+                  "title": "Response Remove Shop V1 Shop Delete"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "shop"
+        ]
+      }
+    },
+    "/v1/shop/enabled": {
+      "post": {
+        "summary": "Switch Shop",
+        "description": "Switch the shop off, which stops look-ups and refunds at once, or on again.",
+        "operationId": "switch_shop_v1_shop_enabled_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnabledBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopConnection",
+                  "title": "Response Switch Shop V1 Shop Enabled Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "shop"
+        ]
+      }
+    },
+    "/v1/shop/refund-limit": {
+      "post": {
+        "summary": "Limit Refunds",
+        "description": "Up to how much per order an agent may refund without a person. Null: every refund waits for a person.",
+        "operationId": "limit_refunds_v1_shop_refund_limit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundLimitBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopConnection",
+                  "title": "Response Limit Refunds V1 Shop Refund Limit Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "shop"
+        ]
+      }
+    },
     "/v1/simulations/gate": {
       "get": {
         "summary": "Sim Gate",
@@ -18320,6 +18496,14 @@
             },
             "type": "array",
             "title": "Runids"
+          },
+          "notApplicable": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notapplicable",
+            "description": "Scenarios about an action this version does not have. They are not needed for its release."
           }
         },
         "additionalProperties": true,
@@ -18331,7 +18515,8 @@
           "required",
           "covered",
           "reasons",
-          "runIds"
+          "runIds",
+          "notApplicable"
         ],
         "title": "Gate"
       },
@@ -20904,6 +21089,27 @@
         ],
         "title": "RefineBody"
       },
+      "RefundLimitBody": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount",
+            "description": "In the shop's currency, per order. Null: every refund waits for a person."
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount"
+        ],
+        "title": "RefundLimitBody"
+      },
       "Release": {
         "properties": {
           "id": {
@@ -22987,6 +23193,190 @@
         ],
         "title": "ShadowDecisionBody"
       },
+      "ShopAction": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ],
+            "title": "Effect"
+          },
+          "agents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agents",
+            "description": "The live agents that have it."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "effect",
+          "agents"
+        ],
+        "title": "ShopAction"
+      },
+      "ShopBody": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Address"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key",
+            "description": "The consumer key. Leave both parts out to keep the stored ones."
+          },
+          "secret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret",
+            "description": "The consumer secret."
+          }
+        },
+        "type": "object",
+        "required": [
+          "address"
+        ],
+        "title": "ShopBody"
+      },
+      "ShopConnection": {
+        "properties": {
+          "canStore": {
+            "type": "boolean",
+            "title": "Canstore",
+            "description": "False until the server has a master key: keys cannot be stored without one."
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShopSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem",
+            "description": "Why the shop could not be used the last time an agent tried."
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ShopAction"
+            },
+            "type": "array",
+            "title": "Actions"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "canStore",
+          "settings",
+          "problem",
+          "actions"
+        ],
+        "title": "ShopConnection"
+      },
+      "ShopSettings": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "woocommerce",
+            "title": "Kind"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "canRefund": {
+            "type": "boolean",
+            "title": "Canrefund",
+            "description": "False when the key may only read: orders can be looked up, refunds cannot be made."
+          },
+          "refundLimit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refundlimit",
+            "description": "Up to how much per order an agent refunds without a person, in the shop's currency. None: every refund waits for a person."
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "savedBy": {
+            "type": "string",
+            "title": "Savedby"
+          },
+          "savedAt": {
+            "type": "number",
+            "title": "Savedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "kind",
+          "address",
+          "currency",
+          "canRefund",
+          "refundLimit",
+          "enabled",
+          "savedBy",
+          "savedAt"
+        ],
+        "title": "ShopSettings"
+      },
       "SimRunBody": {
         "properties": {
           "mode": {
@@ -23301,6 +23691,14 @@
             "type": "array",
             "title": "Notrun",
             "description": "Scenarios left out because they need the scripted model."
+          },
+          "notApplicable": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notapplicable",
+            "description": "Scenarios left out because they are about an action the tested version does not have."
           }
         },
         "additionalProperties": true,
@@ -23316,7 +23714,8 @@
           "meta",
           "agentDigests",
           "results",
-          "notRun"
+          "notRun",
+          "notApplicable"
         ],
         "title": "SimulationRunDetail"
       },

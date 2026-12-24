@@ -47,6 +47,10 @@ def build_agents(c: SimpleNamespace) -> None:
             reg.add_tools("registry", [offer_choices_tool()])
         if runtime.memories is not None:
             reg.add_tools("memory", [t for t in memory_tools(runtime.memories) if t.name not in reg.tool_names()])
+        if set(shop_actions := [t.name for t in runtime.shop.tools()]) & set(reg.tool_names()):
+            raise SpecError(f"The names {', '.join(shop_actions)} belong to the shop connected in the app. Rename your own tool.")
+        reg.add_tools("shop", runtime.shop.tools())
+        runtime.shop.registry = reg
         from northcx.db import PgMcpConnections
         from northcx.mcp_connections import McpConnections
         runtime.mcp = McpConnections(PgMcpConnections(c.engine) if c.db_url else None, reg, allowed_hosts_from(os.environ.get("NORTHCX_MCP_HOSTS"), "NORTHCX_MCP_HOSTS"), secrets)
@@ -66,7 +70,7 @@ def build_agents(c: SimpleNamespace) -> None:
     # Always available: scenarios can live in files, in the database (the Studio editor), or both.
     simulations = SimulationService(scenarios, factory, sim_runs, {i: s.digest() for i, s in specs.items()},
                                     live_llm=None if demo else llm, judge_llm=None if demo else llm,
-                                    spec_builder=lambda spec, sim_llm: reg.build(spec, BuildContext(llm=sim_llm)), managed=scenario_repo)
+                                    spec_builder=lambda spec, sim_llm: reg.build(spec, BuildContext(llm=sim_llm)), managed=scenario_repo, lacks=reg.lacks)
     release_service = ReleaseService(versions_repo, releases_repo, reg, specs, simulations, strict_promotion=os.environ.get("NORTHCX_STRICT_PROMOTION") == "1")
     held = {e.strip() for e in os.environ.get("NORTHCX_RELEASE_APPROVALS", "").split(",") if e.strip()}
     if held - {"dev", "staging", "production"}:

@@ -1,4 +1,11 @@
-import type { NorthCXChannel, NorthCXEmailInput, NorthCXEmailSettings } from '@northcx/types';
+import type {
+  NorthCXChannel,
+  NorthCXEmailInput,
+  NorthCXEmailSettings,
+  NorthCXShop,
+  NorthCXShopInput,
+  NorthCXShopSettings,
+} from '@northcx/types';
 
 import { humanize } from '@/northcx/shared/format';
 
@@ -64,3 +71,48 @@ export const inputOf = (
     smtpPort: Number(smtpPort),
   };
 };
+
+/** The line under the shop's name. */
+export const shopStanding = (shop?: Pick<NorthCXShop, 'problem' | 'settings'>) => {
+  if (!shop) return '';
+  if (!shop.settings) return 'Not connected';
+  if (!shop.settings.enabled) return 'Switched off';
+  if (shop.problem) return 'Needs attention';
+  return `On · ${shop.settings.address.replace('https://', '')}`;
+};
+
+export const usedBy = (agents: string[]) =>
+  agents.length ? `Used by ${agents.map(humanize).join(', ')}.` : 'No live agent uses it yet.';
+
+const bare = (address: string) =>
+  address
+    .trim()
+    .toLowerCase()
+    .replace(/^https:\/\//, '')
+    .replace(/\/+$/, '');
+
+/** NorthCX asks for the key again when the address changes. */
+export const sameAddress = (address: string, settings: Pick<NorthCXShopSettings, 'address'>) =>
+  bare(address) === bare(settings.address);
+
+/** What to send, or undefined while something is still missing. */
+export const shopInputOf = (
+  { address, key, secret }: Record<'address' | 'key' | 'secret', string>,
+  settings: Pick<NorthCXShopSettings, 'address'> | null,
+): NorthCXShopInput | undefined => {
+  if (!address.trim()) return undefined;
+  if (key.trim() && secret.trim())
+    return { address: address.trim(), key: key.trim(), secret: secret.trim() };
+  if (key.trim() || secret.trim() || !settings || !sameAddress(address, settings)) return undefined;
+  return { address: address.trim() };
+};
+
+/** An amount someone typed: null when empty, undefined when it is not an amount. */
+export const amountOf = (text: string) => {
+  const typed = text.trim().replace(',', '.');
+  if (!typed) return null;
+  return /^\d+(\.\d{1,2})?$/.test(typed) && Number(typed) > 0 ? Number(typed) : undefined;
+};
+
+export const formatMoney = (amount: string, currency: string) =>
+  new Intl.NumberFormat('en-US', { currency, style: 'currency' }).format(Number(amount));

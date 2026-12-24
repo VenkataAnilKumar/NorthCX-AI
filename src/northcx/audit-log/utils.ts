@@ -93,6 +93,11 @@ export const ACTIONS: Record<string, string> = {
   'scenario.delete': 'Deleted a test',
   'scenario.draft': 'Drafted a test from a conversation',
   'scenario.update': 'Changed a test',
+  'shop.disable': 'Switched the shop off',
+  'shop.enable': 'Switched the shop on',
+  'shop.refund_limit': 'Changed which refunds need a person',
+  'shop.remove': 'Disconnected the shop',
+  'shop.save': 'Connected the shop',
   'simulation.run': 'Ran tests',
   'version.create': 'Saved a version of an agent',
 };

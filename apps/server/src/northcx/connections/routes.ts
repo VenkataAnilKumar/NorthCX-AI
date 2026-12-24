@@ -40,3 +40,27 @@ export const channelRoutes = {
 
   removeEmailChannel: personProcedure.mutation(({ ctx }) => call(ctx.northcx.removeEmailChannel)),
 };
+
+export const shopRoutes = {
+  shop: connectedProcedure.query(({ ctx }) => call(ctx.northcx.shop)),
+
+  saveShop: personProcedure
+    .input(
+      z.object({
+        address: z.string().trim().min(1).max(300),
+        key: z.string().trim().min(1).max(200).optional(),
+        secret: z.string().trim().min(1).max(200).optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.saveShop(input))),
+
+  switchShop: personProcedure
+    .input(z.object({ enabled: z.boolean() }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.switchShop(input.enabled))),
+
+  limitRefunds: personProcedure
+    .input(z.object({ amount: z.number().positive().max(1_000_000).nullable() }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.limitRefunds(input.amount))),
+
+  removeShop: personProcedure.mutation(({ ctx }) => call(ctx.northcx.removeShop)),
+};

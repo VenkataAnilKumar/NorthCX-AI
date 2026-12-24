@@ -22,6 +22,7 @@ from .inbox import InboxDispatcher
 from .transfers import MAX_TRANSFERS_PER_TURN, TRANSFER, InMemorySessionRoutes, handover_note, transfer_spec
 from .choices import OFFER_CHOICES, history_note
 ALWAYS_APPROVE_REASON = "Your team set this action to always need a person's approval"
+from .known_emails import EmailMemory, KnownEmails
 from .shadow import InMemoryShadowDrafts, REASON as SHADOW_REASON
 from .journeys import progress as journey_progress, used_tools as journey_tools
 from .language import choose as choose_language, conversation_language, instruction as language_instruction
@@ -96,6 +97,7 @@ class Runtime:
         self.ledger = ledger or UsageLedger()
         self.vault: Any = None  # northcx.vault.Vault: each tenant's sealed secrets
         self.mailbox: Any = None  # northcx.channels.mailbox.Mailbox: the email channel an admin sets up in the app; None when the settings file sets email
+        self.shop: Any = None  # northcx.shop.Shop: the shop an admin connects in the app
         self.tenant_llm: Any = None  # northcx.vault.TenantLLM when tenants may have their own model provider
         self.pilot_actions: Any = None  # northcx.pilot_actions.PilotActionService: what the Pilot proposed and the person has yet to confirm
         self.decision_teams: Any = None  # northcx.decision_teams: which team answered a hand-off or approval
@@ -114,6 +116,7 @@ class Runtime:
         self.privacy = privacy if privacy is not None else InMemoryPrivacy(self)
         self.dry_run = dry_run  # simulations: tools marked as writes are not executed
         self.events: Any = None  # status events (events.py), when configured
+        self.emails = EmailMemory()  # which addresses a customer wrote, as fingerprints (known_emails.py)
         self.shadow: Any = InMemoryShadowDrafts()  # drafts waiting for a person (shadow.py)
         self.verification: Any = None  # one-time-code identity checks (verification.py), when configured
 
@@ -166,7 +169,7 @@ class Runtime:
                 selector.is_sensitive_text(_flat(m["content"])) for m in messages + [{"role": "user", "content": message}] if m["role"] == "user") or bool(PIIDetection().mask(message)[1])
             MODEL_CONTEXT.set({"agent": agent.id, "agent_digest": agent.digest, "evaluation": self.dry_run, "channel": channel, "sensitive": sensitive, "needs_tools": bool(agent.tools),
                                "effect": "write" if any(t.effect == "write" for t in agent.tools) else "read"})
-        ctx = ToolContext(session_id, customer_id, self.store, dry_run=self.dry_run, secrets=self.secrets, facts=dict(facts), actor=actor)
+        ctx = ToolContext(session_id, customer_id, self.store, dry_run=self.dry_run, secrets=self.secrets, facts=dict(facts), emails=await self.known_emails(agent, session_id, "" if trusted else message), actor=actor)
         pending: list[dict[str, Any]] = []
         offered: list[str] = []  # options the agent offered this turn (the last call wins)
         shadowing = agent.shadow and agent.audience != "staff" and not self.dry_run  # a person sends every reply; simulations answer as the agent will live
@@ -417,7 +420,11 @@ class Runtime:
                 if blocked:
                     results.append(self._err(use, f"Blocked by policy: {blocked}"))
                     continue
-                reason = tool.requires_approval(data) if tool.requires_approval else None
+                try:
+                    reason = await tool.review(data, ctx) if tool.review else tool.requires_approval(data) if tool.requires_approval else None
+                except Exception as e:
+                    results.append(self._err(use, f"Tool error: {await self._tool_failed(agent, tool, e, trace)}"))
+                    continue
                 if reason is None and tool.name in agent.always_approve:
                     reason = ALWAYS_APPROVE_REASON  # the team's own setting
                 if reason is None and shadowing and tool.effect != "read":
@@ -454,9 +461,7 @@ class Runtime:
                         ctx.facts["identity_verified"] = "yes"
                     results.append({"type": "tool_result", "tool_use_id": use["id"], "content": json.dumps(out)})
                 except Exception as e:
-                    msg = await self.screened_error(agent, tool, e, trace)
-                    trace.add("error", tool=use["name"], error=msg)
-                    results.append(self._err(use, f"Tool error: {msg}"))
+                    results.append(self._err(use, f"Tool error: {await self._tool_failed(agent, tool, e, trace)}"))
             messages.append({"role": "user", "content": results})
             if pending_transfer is not None:  # carry on in this same turn as the specialist
                 target, why = pending_transfer
@@ -469,6 +474,11 @@ class Runtime:
                           + CUSTOMER_RULES)
                 tools = [t.spec() for t in agent.tools] + [HANDOFF_SPEC] + ([transfer_spec(agent.routes)] if agent.routes else [])
         return await finish(FALLBACK, "escalated", "step_limit", f"No final answer after {agent.max_steps} steps")
+
+    async def _tool_failed(self, agent: Agent, tool: Any, error: Exception, trace: Trace) -> str:
+        msg = await self.screened_error(agent, tool, error, trace)
+        trace.add("error", tool=tool.name, error=msg)
+        return msg
 
     async def screened_error(self, agent: Agent, tool: Any, error: Exception, trace: Trace) -> str:
         """The error text the model may read: secrets removed, and for a tool whose output is untrusted, checked like a result."""
@@ -619,6 +629,14 @@ class Runtime:
         feed = getattr(self, "events", None)
         if feed is not None and trace.environment == "production" and not self.dry_run:
             await feed.emit(type_, data, session_id)
+
+    async def known_emails(self, agent: Agent, session_id: str, text: str) -> KnownEmails:
+        """Notes the addresses in `text`, before masking, and returns those of the conversation. Only for an agent that can check an order with them, or that
+        passes customers on to others."""
+        if agent.audience == "staff" or not (agent.routes or any(t.needs_emails for t in agent.tools)):
+            return KnownEmails()
+        await self.emails.note(session_id, text)
+        return await self.emails.of(session_id)
 
     async def execute_tool(self, tool: Any, data: Any, ctx: ToolContext) -> tuple[Any, bool]:
         """Run a tool, or in dry-run mode simulate it if it is a write. Returns (result, was_simulated)."""

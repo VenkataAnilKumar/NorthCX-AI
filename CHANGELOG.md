@@ -20,12 +20,14 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - How to back up both databases, the uploaded files and the secrets, and restore them: see "Back up and restore" in [the setup guide](./docs/setup.md).
 - **People and keys:** an admin adds an access key for each person, with a role and an end date, and removes one in the app. Before, this needed the command line.
 - **Connections:** an admin connects the mailbox customers write to, and an agent answers there in the same thread. The password is stored encrypted. The page also lists the other channels that are on. Before, email needed the settings file and a mail system that passed each message on.
+- **A WooCommerce shop:** an admin connects it under **Connections**. Agents can then look up a customer's own order and ask for a refund. The server checks that the order is theirs, and a person approves each refund unless an admin allows a total per order.
 - **Audit log:** who did what and when, filtered by person or action, and a check that nobody has changed it.
 - **The agent server is part of this repository,** in `apps/agent-server`. It runs the customer agents, approvals and audit log, and came from the NorthCX repository. `pnpm dev` and `pnpm start` run it beside the app with the same `.env`.
 - The chat widget for your website, in `apps/agent-server/widget`.
 - The NorthCX name, logo, colours and font.
 - A README with recorded demos.
 - **Gemini for customer agents:** a ready-made settings file, and the steps in [the setup guide](./docs/setup.md).
+- An action can be taken off an agent in the app. Tests that expect an action the version does not have are left out and named, in the run and in the check before a release. Before, those tests blocked every release without that action.
 - A test can be marked `scripted_only` when it shows what NorthCX does if the AI misbehaves. A run with a real model leaves it out and says so. Before, those tests kept every well-behaved model from being approved for an agent.
 
 ### Changed

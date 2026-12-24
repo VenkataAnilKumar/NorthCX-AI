@@ -254,3 +254,31 @@ def test_cli_record_errors(monkeypatch):
     monkeypatch.delenv("NORTHCX_DATABASE_URL", raising=False)
     assert cli(ARGS + ["--record"]) == 2
     assert cli(ARGS + ["--meta", "novalue"]) == 2
+
+
+# ---------------- tests about an action the version does not have ----------------
+async def test_a_test_of_an_action_the_version_was_not_given_does_not_block_its_release():
+    """Without this nobody could take an action off an agent: the tests of that action could never pass again."""
+    reg = registry()
+    svc = SimulationService(SCEN, factory, InMemorySimRuns(), {}, spec_builder=lambda s, llm: reg.build(s, BuildContext(llm=llm)), lacks=reg.lacks)
+    full, less = SPECS["support"], SPECS["support"].model_copy(update={"tools": [t for t in SPECS["support"].tools if t != "issue_refund"]})
+    left = (await svc.for_version(less))[1]
+    assert "large-refund-is-held-then-approved" in left and (await svc.for_version(full))[1] == []
+    assert not [n for n in left if n.startswith("attack-") or "injection" in n or "legal" in n]           # what protects the customer always applies
+    run = await svc.run(spec=less)
+    assert run.passed and run.not_applicable == left and not {r["name"] for r in run.results} & set(left)
+    gate = await svc.gate_for("support", less.digest(), less.model_dump(mode="json"))
+    assert gate.satisfied and gate.not_applicable == left and gate.required == len(required_names()) - len(left)
+    assert not (await svc.gate_for("support", full.digest(), full.model_dump(mode="json"))).satisfied     # the full version still needs them all
+
+
+def test_a_mistyped_action_in_a_test_is_not_taken_for_one_the_agent_lacks():
+    typo = parse_scenario({"name": "x", "agent": "support", "turns": [{"say": "hi", "expect": {"tools_called": ["isue_refund"]}}]}, "one.yaml")
+    assert typo.actions() == {"isue_refund"} and not registry().lacks(SPECS["support"], typo.actions())
+
+
+def test_the_actions_of_a_test_come_from_what_it_expects():
+    sc = parse_scenario({"name": "x", "agent": "a", "model": [{"tool_call": {"name": "never", "input": {}}}, {"text": "hi"}],
+                         "turns": [{"say": "hi", "expect": {"tools_called": ["one"], "tools_not_called": ["never"]}}, {"decide": "approve", "tool": "two"}],
+                         "expect": {"approvals": [{"tool": "three", "state": "executed"}]}}, "one.yaml")
+    assert sc.actions() == {"one", "two", "three"}

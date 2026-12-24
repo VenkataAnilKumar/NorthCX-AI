@@ -66,8 +66,9 @@ def register(app: FastAPI, d: AppDeps) -> None:
     @app.get("/v1/residency")
     async def residency_report() -> Any:
         """Where this deployment keeps data and where it sends it, checked against the residency file (evidence for a data-processing agreement)."""
-        if residency and runtime.mailbox is not None:
-            return with_flows(residency, await runtime.mailbox.flows(), runtime.mailbox.policy)
+        if residency:
+            connected = [x for x in (runtime.mailbox, runtime.shop) if x is not None]
+            return with_flows(residency, [f for x in connected for f in await x.flows()], runtime.shop.policy)
         return residency or {"configured": False, "flows": [], "compliant": False, "problems": [], "note": "Residency is not reported by this server."}
 
     @app.get("/v1/trace-export")

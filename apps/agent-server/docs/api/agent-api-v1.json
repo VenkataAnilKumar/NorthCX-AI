@@ -2274,6 +2274,12 @@
                       "type": "string"
                     },
                     "type": "array"
+                  },
+                  "notApplicable": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
                   }
                 },
                 "additionalProperties": true,
@@ -2285,7 +2291,8 @@
                   "required",
                   "covered",
                   "reasons",
-                  "runIds"
+                  "runIds",
+                  "notApplicable"
                 ]
               },
               "type": "array"
@@ -2603,6 +2610,12 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "notApplicable": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           },
           "additionalProperties": true,
@@ -2618,7 +2631,8 @@
             "meta",
             "agentDigests",
             "results",
-            "notRun"
+            "notRun",
+            "notApplicable"
           ]
         }
       }

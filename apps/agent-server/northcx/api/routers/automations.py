@@ -145,8 +145,9 @@ def register(app: FastAPI, d: AppDeps) -> None:
         out: dict[str, dict[str, Any]] = {}
         for name in reg.tool_names():
             t = reg.get(name)
-            allowed = t.audience != "staff" or service_identity.can(t.permission)
-            out[name] = {"effect": t.effect, "allowed": allowed, "why": f"it needs the {t.permission} permission, which routines do not have", "model": t.input_model}
+            allowed = not t.needs_emails and (t.audience != "staff" or service_identity.can(t.permission))
+            why = "it works only in a conversation with the customer" if t.needs_emails else f"it needs the {t.permission} permission, which routines do not have"
+            out[name] = {"effect": t.effect, "allowed": allowed, "why": why, "model": t.input_model}
         return out
 
     def tool_approval(name: str, args: dict[str, Any]) -> str | None:

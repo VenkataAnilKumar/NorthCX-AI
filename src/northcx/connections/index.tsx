@@ -11,6 +11,7 @@ import {
   PhoneIcon,
   PlugIcon,
   SendIcon,
+  StoreIcon,
 } from 'lucide-react';
 import { memo } from 'react';
 import { useSearchParams } from 'react-router';
@@ -22,11 +23,20 @@ import { Fact, Facts } from '@/northcx/shared/Facts';
 import { Hint, Pane } from '@/northcx/shared/Form';
 import { formatTime, humanize } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
-import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from '@/northcx/shared/SplitView';
+import {
+  ListHeading,
+  ListNote,
+  PageTitle,
+  Row,
+  RowMeta,
+  Rows,
+  SplitView,
+} from '@/northcx/shared/SplitView';
 
-import { useChannels } from './data';
+import { useChannels, useShop } from './data';
 import { EmailChannel } from './EmailChannel';
-import { channelStanding, shownChannels } from './utils';
+import { Shop } from './Shop';
+import { channelStanding, shopStanding, shownChannels } from './utils';
 
 const ICONS: Record<NorthCXChannel['id'], LucideIcon> = {
   email: MailIcon,
@@ -36,6 +46,8 @@ const ICONS: Record<NorthCXChannel['id'], LucideIcon> = {
   web: GlobeIcon,
   whatsapp: MessageCircleIcon,
 };
+
+const SHOP = 'shop';
 
 /** A channel this page cannot change. */
 const FixedChannel = memo<{ channel: NorthCXChannel }>(
@@ -64,25 +76,29 @@ const FixedChannel = memo<{ channel: NorthCXChannel }>(
 const ConnectionsView = memo(() => {
   const [params, setParams] = useSearchParams();
   const { data, error, mutate } = useChannels();
+  const { data: shop } = useShop();
 
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
   if (!data) return <Loading debugId={'NorthCXConnections'} />;
 
   const items = shownChannels(data);
   const chosen = params.get('id');
-  const selected = items.find(({ id }) => id === chosen) ?? items[0];
+  const channel = items.find(({ id }) => id === chosen) ?? items[0];
+  const isShop = chosen === SHOP;
+  const open = (id: string) => setParams({ id }, { replace: true });
 
   return (
     <SplitView
       chosen={!!chosen}
-      itemKey={selected.id}
-      listLabel={'Channels'}
-      panelLabel={'About this channel'}
-      title={selected.label}
-      tools={<ListNote>Where customers can write to you.</ListNote>}
+      itemKey={isShop ? SHOP : channel.id}
+      listLabel={'Connections'}
+      panelLabel={'About this connection'}
+      title={isShop ? 'Shop' : channel.label}
+      tools={<ListNote>Where customers write to you, and what agents can use.</ListNote>}
       list={
         <>
           {error && <ListNote alert>This list could not be updated: {error.message}</ListNote>}
+          <ListHeading>Channels</ListHeading>
           <Rows>
             {items.map((item) => (
               <Row
@@ -90,22 +106,36 @@ const ConnectionsView = memo(() => {
                 at={item.lastReceivedAt ?? undefined}
                 icon={ICONS[item.id]}
                 key={item.id}
-                selected={item.id === selected.id}
+                selected={!isShop && item.id === channel.id}
                 title={item.label}
-                onSelect={() => setParams({ id: item.id }, { replace: true })}
+                onSelect={() => open(item.id)}
               >
                 <RowMeta>{channelStanding(item)}</RowMeta>
               </Row>
             ))}
           </Rows>
+          <ListHeading>Systems</ListHeading>
+          <Rows>
+            <Row
+              actor={'neutral'}
+              icon={StoreIcon}
+              selected={isShop}
+              title={'Shop'}
+              onSelect={() => open(SHOP)}
+            >
+              <RowMeta>{shopStanding(shop)}</RowMeta>
+            </Row>
+          </Rows>
         </>
       }
       onBack={() => setParams({}, { replace: true })}
     >
-      {selected.id === 'email' && selected.source === 'app' ? (
+      {isShop ? (
+        <Shop />
+      ) : channel.id === 'email' && channel.source === 'app' ? (
         <EmailChannel onListChanged={() => mutate()} />
       ) : (
-        <FixedChannel channel={selected} />
+        <FixedChannel channel={channel} />
       )}
     </SplitView>
   );

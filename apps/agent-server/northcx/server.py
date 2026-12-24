@@ -15,7 +15,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
 from .access import AccessControl, OPEN_IDENTITY
+from .budget_settings import InMemorySettings
 from .channels.email import EmailChannel
+from .shop import Shop
 from .tokens import TokenSigner, derive_secret
 from .approval_flow import ApprovalFlow
 from .channels.sms import SmsChannel
@@ -45,6 +47,7 @@ from .runtime import Runtime
 from .simulation import SimulationService
 from .versions import ReleaseService
 from .trace import TraceRepo
+from .vault import Vault
 from .api.common import _err, _pieces  # noqa: F401  (re-exported: a test imports it from here)
 from .api.deps import AppDeps
 from .api.routers import templates as _templates_router
@@ -53,6 +56,7 @@ from .api.routers import privacy as _privacy_router
 from .api.routers import tokens as _tokens_router
 from .api.routers import sso as _sso_router
 from .api.routers import channels as _channels_router
+from .api.routers import shop as _shop_router
 from .api.routers import email as _email_router
 from .api.routers import sms as _sms_router
 from .api.routers import whatsapp as _whatsapp_router
@@ -285,6 +289,10 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("DELETE", r"/v1/workspace/spaces/[^/]+/files/[^/]+", "workspace:use"),
     ("DELETE", r"/v1/workspace/spaces/[^/]+", "workspace:use"),
     ("GET", r"/v1/channels", "keys:manage"),
+    ("GET", r"/v1/shop", "keys:manage"),
+    ("PUT", r"/v1/shop", "keys:manage"),
+    ("POST", r"/v1/shop/(enabled|refund-limit)", "keys:manage"),
+    ("DELETE", r"/v1/shop", "keys:manage"),
     ("GET", r"/v1/channels/email", "keys:manage"),
     ("PUT", r"/v1/channels/email", "keys:manage"),
     ("POST", r"/v1/channels/email/(enabled|test)", "keys:manage"),
@@ -435,16 +443,18 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     agents = provider  # everything below resolves agents through the provider
     if runtime.mailbox is not None:
         runtime.mailbox.runtime, runtime.mailbox.agents = runtime, agents
+    if runtime.shop is None:
+        runtime.shop = Shop(InMemorySettings(), Vault(), set())
     flow = ApprovalFlow(runtime)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         stop = start_background(role, leases, tenants=access.tenants, runtime=runtime, traces=traces, flow=flow, agents=agents, approval_ttl_seconds=approval_ttl_seconds, shadow_ttl_seconds=shadow_ttl_seconds,
                                 alerts=alerts, privacy=privacy, audit=audit, retention_days=retention_days, kb=kb, crawl_scheduler=crawl_scheduler, automations=getattr(runtime, "automations", None))
-        mcp_task = asyncio.create_task(runtime.mcp.keep_current()) if getattr(runtime, "mcp", None) is not None else None  # registers the approved MCP tools, then keeps them current
+        current = [asyncio.create_task(x.keep_current()) for x in (runtime.mcp, runtime.shop) if x is not None]  # registers the approved MCP tools, then keeps them and the shop's current
         yield
-        if mcp_task is not None:
-            mcp_task.cancel()
+        for task in current:
+            task.cancel()
         await stop()
 
     # The interactive API docs are off: they would describe the API to anyone who can reach the server.
@@ -525,6 +535,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     _whatsapp_router.register(app, deps)
     _telegram_router.register(app, deps)
     _channels_router.register(app, deps)
+    _shop_router.register(app, deps)
     _identity_router.register(app, deps)
     _insights_router.register(app, deps)
     _observability_router.register(app, deps)

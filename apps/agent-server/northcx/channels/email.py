@@ -421,6 +421,7 @@ class EmailChannel:
             text = f"Subject: {mail.subject}\n\n{mail.text}" if new else mail.text
             if mail.attachments:
                 text += f"\n\n[The email had {len(mail.attachments)} attachment(s) that were not read.]"
+            await self.rt.known_emails(agent, session.session_id, mail.sender)  # the answer goes to this address and to no other
             run = await self.rt.run(agent, session.session_id, text, session.customer_id, channel="email")
             await self.rt.outbox.publish(session.session_id, "email_reply", {
                 "reply": run.reply, "status": run.status, "traceId": run.trace_id, "handoffId": run.handoff_id, "choices": run.choices,

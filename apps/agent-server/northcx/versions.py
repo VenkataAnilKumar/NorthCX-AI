@@ -260,7 +260,7 @@ class ReleaseService:
     async def gate_for(self, version: AgentVersion):
         if self.simulations is None:
             return None
-        return await self.simulations.gate_for(version.agent_id, version.digest)
+        return await self.simulations.gate_for(version.agent_id, version.digest, version.spec)
 
     async def _no_rollout(self, agent_id: str, environment: str) -> None:
         if self.rollouts is not None and await self.rollouts.active(agent_id, environment) is not None:
@@ -286,7 +286,7 @@ class ReleaseService:
                     raise GateBlocked(["simulations are not configured, so the release gate cannot be checked"])
                 if not gate.satisfied:
                     raise GateBlocked(gate.reasons)
-                gate_info = {"satisfied": True, "covered": gate.covered, "required": gate.required, "runIds": gate.run_ids}
+                gate_info = {"satisfied": True, "covered": gate.covered, "required": gate.required, "runIds": gate.run_ids, **({"notApplicable": gate.not_applicable} if gate.not_applicable else {})}
             if environment == PRODUCTION and self.strict_promotion:
                 staged = any(r.number == v.number for r in await self.releases.list(agent_id, "staging", 1000))
                 if not staged:
@@ -323,7 +323,8 @@ class ReleaseService:
             if gate is None:
                 add("scenarios", "Required scenarios pass", "fail", "Simulations are not configured, so the release gate cannot be checked")
             elif gate.satisfied:
-                add("scenarios", "Required scenarios pass", "pass", f"{gate.covered} of {gate.required} required scenarios passed on this exact version")
+                add("scenarios", "Required scenarios pass", "pass", f"{gate.covered} of {gate.required} required scenarios passed on this exact version"
+                    + (f". Left out, because this version does not have the action they test: {', '.join(gate.not_applicable)}" if gate.not_applicable else ""))
             else:
                 add("scenarios", "Required scenarios pass", "fail", "; ".join(gate.reasons[:5]))
         if environment == PRODUCTION:
