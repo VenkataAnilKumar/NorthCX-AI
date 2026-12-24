@@ -3,14 +3,12 @@ import urlJoin from 'url-join';
 
 export const OG_URL = '/og/og.webp?v=1';
 
-export const GITHUB = 'https://github.com/VenkataAnilKumar/NorthCX';
-/** This app's own code. */
-export const WORKSPACE_GITHUB = 'https://github.com/VenkataAnilKumar/NorthCX-AI';
+export const GITHUB = 'https://github.com/VenkataAnilKumar/NorthCX-AI';
 export const GITHUB_ISSUES = urlJoin(GITHUB, 'issues/new/choose');
 
-export const LICENSE_URL = urlJoin(WORKSPACE_GITHUB, 'blob/main/LICENSE');
+export const LICENSE_URL = urlJoin(GITHUB, 'blob/main/LICENSE');
 /** How to install and update this app. */
-export const SETUP_GUIDE = urlJoin(WORKSPACE_GITHUB, 'blob/main/docs/setup.md');
+export const SETUP_GUIDE = urlJoin(GITHUB, 'blob/main/docs/setup.md');
 
 export const FEEDBACK = urlJoin(GITHUB, 'issues/new');
 /** True once this deployment has its own terms and privacy pages; until then nobody is asked to accept any. */

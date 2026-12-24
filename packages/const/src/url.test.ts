@@ -4,9 +4,9 @@ import { CHANNEL_URL, FEEDBACK, GITHUB, GITHUB_ISSUES } from './url';
 
 describe('GitHub links', () => {
   it('point to the NorthCX repository', () => {
-    expect(GITHUB).toBe('https://github.com/VenkataAnilKumar/NorthCX');
-    expect(GITHUB_ISSUES).toBe('https://github.com/VenkataAnilKumar/NorthCX/issues/new/choose');
-    expect(FEEDBACK).toBe('https://github.com/VenkataAnilKumar/NorthCX/issues/new');
+    expect(GITHUB).toBe('https://github.com/VenkataAnilKumar/NorthCX-AI');
+    expect(GITHUB_ISSUES).toBe('https://github.com/VenkataAnilKumar/NorthCX-AI/issues/new/choose');
+    expect(FEEDBACK).toBe('https://github.com/VenkataAnilKumar/NorthCX-AI/issues/new');
   });
 });
 

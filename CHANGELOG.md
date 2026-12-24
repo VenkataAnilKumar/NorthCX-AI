@@ -27,6 +27,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 ### Changed
 
 - The agent server listens on this computer only. Set `NORTHCX_HOST=0.0.0.0` to let other computers reach it. The container image already does.
+- The GitHub and feedback links in the app open this repository. Before, they opened the older NorthCX one.
 - `pnpm start` reads `.env` by itself.
 - The team's helpers are called assistants. "Agent" means the one that talks to customers.
 - Websites are marked with a globe. Before, an outside service was asked for each site's icon.

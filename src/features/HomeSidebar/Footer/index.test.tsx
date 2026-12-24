@@ -201,7 +201,7 @@ describe('Footer help menu tracking', () => {
 
     expect(await screen.findByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
-      'https://github.com/VenkataAnilKumar/NorthCX',
+      'https://github.com/VenkataAnilKumar/NorthCX-AI',
     );
     for (const name of ['Docs', 'Changelog', 'Get App'])
       expect(screen.queryByText(name)).toBeNull();
