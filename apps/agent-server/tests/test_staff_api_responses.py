@@ -27,6 +27,7 @@ from northcx.vault import InMemorySecrets, Vault
 from tests.test_agent_api_responses import HeaderClient, declared, make_caller
 from tests.test_automations import KEY, PERSON
 from tests.test_ingest_crawl import HOST, html, public, site
+from tests import test_shop
 from tests.test_mailbox import FORM, PASSWORD, FakeServer, lookup
 
 CUSTOMER = "jane@example.com"
@@ -47,6 +48,7 @@ def in_memory():
     rt = Runtime(script(), InMemoryStore(), TraceStore(), memories=InMemoryMemories())
     rt.automations, rt.customers = AutomationService(), CustomerService(InMemoryNotes())
     rt.mailbox = Mailbox(InMemorySettings(), Vault(InMemorySecrets(), "m" * 40), InMemoryEmailRepo(), set(), None, FakeServer(), lookup)
+    rt.shop, _ = test_shop.make()
     return rt, crawling(InMemoryKnowledge())
 
 
@@ -60,6 +62,8 @@ def on_postgres(engine):
     rt.automations, rt.customers = AutomationService(db.PgAutomations(engine), settings), CustomerService(db.PgCustomerNotes(engine), settings)
     rt.coaching, rt.judgements, rt.rubrics = db.PgCoaching(engine), db.PgJudgements(engine), RubricService(settings)
     rt.mailbox = Mailbox(settings, Vault(db.PgSecrets(engine), "m" * 40), db.PgEmailRepo(engine), set(), None, FakeServer(), lookup)
+    rt.shop, _ = test_shop.make()
+    rt.shop.settings, rt.shop.vault = settings, rt.mailbox.vault
     return rt, {**crawling(db.PgKnowledge(engine), db.PgCrawlJobs(engine), db.PgSchedules(engine)), "insights": InsightsService(db.PgInsightsSource(engine)),
                 "feedback": db.PgFeedback(engine), "reviews": db.PgReviews(engine), "tags": db.PgTags(engine), "audit": db.PgAudit(engine)}
 
@@ -86,6 +90,7 @@ def staff_flows(rt, stores, models, seen):
         automations(call, person("ann", "release_manager"), person("ben", "release_manager"), person("rev", "reviewer"))
         people(call)
         channels(call, rt.mailbox, client.portal)
+        shop(call)
         assert call("POST", "/v1/privacy/erase", json={"customerId": CUSTOMER, "reason": "asked us to"})["sessions"] == 1
 
 
@@ -181,6 +186,15 @@ def people(call):
     call("POST", f"/v1/keys/{key['id']}/revoke", "/v1/keys/{key_id}/revoke")
     assert call("GET", "/v1/audit")["entries"] and call("GET", "/v1/audit/names")["actors"]
     assert call("GET", "/v1/audit/verify")["ok"] is True
+
+
+def shop(call):
+    saved = call("PUT", "/v1/shop", json={"address": test_shop.SHOP, "key": test_shop.CK, "secret": test_shop.CS})
+    assert saved["settings"]["canRefund"] and len(saved["actions"]) == 2
+    assert call("POST", "/v1/shop/refund-limit", json={"amount": 25})["settings"]["refundLimit"] == "25.00"
+    assert call("POST", "/v1/shop/enabled", json={"enabled": False})["settings"]["enabled"] is False
+    assert call("GET", "/v1/shop")["problem"] is None
+    call("DELETE", "/v1/shop")
 
 
 def channels(call, mailbox, portal):

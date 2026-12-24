@@ -48,6 +48,15 @@ const styles = stylex.create({
     padding: '8px',
     listStyle: 'none',
   },
+  listHeading: {
+    margin: 0,
+    paddingBlockStart: '16px',
+    paddingBlockEnd: '4px',
+    paddingInline: '20px',
+    color: cssVar.colorTextSecondary,
+    fontSize: '12px',
+    fontWeight: 600,
+  },
   note: {
     margin: 0,
     paddingBlock: '12px',
@@ -170,6 +179,11 @@ export const RowMeta = ({ children }: { children: ReactNode }) => (
 
 export const Rows = ({ children }: { children: ReactNode }) => (
   <ul {...stylex.props(styles.list)}>{children}</ul>
+);
+
+/** The name of a part of the list, when it has more than one. */
+export const ListHeading = ({ children }: { children: ReactNode }) => (
+  <h2 {...stylex.props(styles.listHeading)}>{children}</h2>
 );
 
 /** Text under the list, such as what it leaves out. */

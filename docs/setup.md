@@ -102,6 +102,22 @@ Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Emai
 
 It has been tested with a test mail server, not yet with a mail provider such as Gmail.
 
+### Connect a WooCommerce shop
+
+Set `NORTHCX_MASTER_KEY` in `.env` if you have not yet, and restart.
+
+1. In WordPress, open **WooCommerce → Settings → Advanced → REST API** and add a key. Choose **Read/Write** if agents may make refunds, or **Read** if they only look orders up.
+2. In NorthCX, open **Connections → Shop** with an `admin` key and enter the shop's address and both parts of the key. NorthCX tries the key in the shop before it saves anything.
+3. Open your agent under **Agents**, add **Find shop order** and, if you want, **Refund shop order**, and make the new version live. Take the example actions **Lookup order** and **Issue refund** out: they work on made-up orders.
+
+- **Whose order it is:** a customer must write the order number and the email address on the order. The server compares them, not the AI, and a wrong pair gets the same answer as an order that does not exist. Of the addresses someone writes in a conversation, only the last three count, and tries are limited.
+- **Refunds:** every refund waits in the **Inbox** until a person approves it. An admin can allow a total per order that agents refund on their own. The money goes back the way the customer paid. If the payment method cannot do that, the refund is not made and the agent says so.
+- **Stock:** a refund made here does not put items back in stock.
+- **Order numbers changed by a plugin** are found only if WooCommerce's own order search finds them.
+- **A shop inside your own network:** name it in `NORTHCX_PRIVATE_HOSTS`.
+
+It has been tested with a real WooCommerce 11.4 shop and a stand-in for the payment company, not yet with a real payment or a real AI model.
+
 ### Ask a second person before a release
 
 Set `NORTHCX_RELEASE_APPROVALS=production` in `.env` and restart. From then on, making an agent version live only asks for approval. Someone else with an `admin` or `release_manager` key approves it on that version's page, under **Agents**. Nobody can approve their own request. Going back to an earlier version never waits.

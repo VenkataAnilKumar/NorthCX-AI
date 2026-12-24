@@ -77,10 +77,10 @@ class InMemoryMcpConnections:
 
 
 def visible_catalog(catalog: dict[str, Any]) -> dict[str, Any]:
-    """The tool catalogue as the current tenant may see it: the operator's MCP tools are not listed to any other tenant."""
+    """The tool catalogue as the current tenant may see it: the operator's MCP tools and shop are not listed to any other tenant."""
     if TENANT.get() == DEFAULT_TENANT:
         return catalog
-    return {**catalog, "tools": [t for t in catalog["tools"] if t["source"] != "mcp"]}
+    return {**catalog, "tools": [t for t in catalog["tools"] if t["source"] not in ("mcp", "shop")]}
 
 
 def _infos(c: McpConnection) -> list[McpToolInfo]:

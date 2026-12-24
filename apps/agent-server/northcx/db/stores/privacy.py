@@ -64,6 +64,7 @@ class PgPrivacy(_Base):
                 "outbox": await q("select id, kind, payload, created_at from outbox where session_id = :s_ order by id"),
                 "approvals": await q("select * from approvals where session_id = :s_ order by created_at"),
                 "shadow_drafts": await q("select * from shadow_drafts where session_id = :s_ order by created_at"),
+                "known_emails": await q("select fingerprint, written_at from known_emails where session_id = :s_ order by written_at"),
                 "handoffs": await q("select * from handoffs where session_id = :s_ order by created_at"),
                 "findings": await q("select * from monitor_findings where session_id = :s_ order by created_at"),
                 "feedback": next(iter(await q('select rating, comment, created_at as "createdAt" from conversation_feedback where session_id = :s_')), None),
@@ -93,6 +94,7 @@ class PgPrivacy(_Base):
             }
             out["calls"] = (await s.execute(text("delete from voice_calls where session_id = :s"), p)).rowcount
             out["verification"] = (await s.execute(text("delete from verification_codes where session_id = :s"), p)).rowcount
+            out["knownEmails"] = (await s.execute(text("delete from known_emails where session_id = :s"), p)).rowcount
             out["attachments"] = (await s.execute(text("delete from attachments where session_id = :s"), p)).rowcount
             out["routes"] = (await s.execute(text("delete from session_routes where session_id = :s"), p)).rowcount
             out["rolloutAssignments"] = (await s.execute(text("delete from rollout_assignments where session_id = :s"), p)).rowcount

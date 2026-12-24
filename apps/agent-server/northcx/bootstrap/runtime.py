@@ -5,6 +5,8 @@ from northcx.tokens import derive_secret
 from northcx.budget_settings import InMemorySettings
 from northcx.channels.email import SmtpSender
 from northcx.channels.mailbox import Mailbox
+from northcx.known_emails import EmailMemory
+from northcx.shop import Shop
 from northcx.notify import CompositeNotifier
 from northcx.summarize import Compactor
 from northcx.api.background import ROLES
@@ -87,10 +89,11 @@ def build_runtime(c: SimpleNamespace) -> None:
     tenant_llm = None
     if vault.enabled and c.db_url:                  # a tenant that has its own model provider is served by it; everyone else by the platform's
         llm = tenant_llm = TenantLLM(llm, vault, _PgSettings(c.engine))
+    settings = _PgSettings(c.engine) if c.db_url else InMemorySettings()
+    private_hosts = {h.strip().lower() for h in os.environ.get("NORTHCX_PRIVATE_HOSTS", "").split(",") if h.strip()}
     mailbox = None
     if c.email_config is None:                      # email from the settings file wins; without it, an admin can set email up in the app
-        mailbox = Mailbox(_PgSettings(c.engine) if c.db_url else InMemorySettings(), vault, c.email_repo,
-                          {h.strip().lower() for h in os.environ.get("NORTHCX_PRIVATE_HOSTS", "").split(",") if h.strip()})
+        mailbox = Mailbox(settings, vault, c.email_repo, private_hosts)
         notifier = CompositeNotifier(*filter(None, (notifier, mailbox)))
     runtime = Runtime(llm, store, traces, approvals, Outbox(outbox_repo, notifier), handoffs, secrets, monitor=Monitor(monitor_repo), privacy=privacy_backend, router=router, inbox=inbox, exports=exports, context=context_source,
                       memories=memory_repo if os.environ.get("NORTHCX_MEMORY", "1") != "0" else None,
@@ -126,8 +129,10 @@ def build_runtime(c: SimpleNamespace) -> None:
     from northcx.db import PgOrgPolicies, PgOrgTemplates
     from northcx.org_policies import OrgPolicyService
     runtime.org_policies = OrgPolicyService(PgOrgPolicies(c.engine) if c.db_url else None)
-    from northcx.db import PgCoaching, PgCustomerNotes, PgSettings
+    from northcx.db import PgCoaching, PgCustomerNotes, PgKnownEmails, PgSettings
     runtime.vault, runtime.tenant_llm, runtime.mailbox = vault, tenant_llm, mailbox
+    runtime.shop = Shop(settings, vault, private_hosts)
+    runtime.emails = EmailMemory(PgKnownEmails(c.engine) if c.db_url else None, _env("NORTHCX_MASTER_KEY"))
     from northcx.customers import CustomerService
     from northcx.tenant_limits import TenantLimits
     runtime.tenant_limits = TenantLimits(PgSettings(c.engine) if c.db_url else None, {

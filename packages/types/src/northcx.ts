@@ -93,6 +93,17 @@ export interface NorthCXNewAccessKey {
 
 export type NorthCXChannel = AgentServer.Channel;
 
+export type NorthCXShop = AgentServer.ShopConnection;
+
+export type NorthCXShopSettings = AgentServer.ShopSettings;
+
+export interface NorthCXShopInput {
+  address: string;
+  /** Both parts left out, NorthCX keeps the ones it has. */
+  key?: string;
+  secret?: string;
+}
+
 export type NorthCXEmailChannel = AgentServer.EmailChannelSettings;
 
 export type NorthCXEmailSettings = AgentServer.EmailSettings;

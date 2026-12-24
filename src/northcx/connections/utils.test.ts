@@ -1,7 +1,18 @@
 import type { NorthCXChannel, NorthCXEmailSettings } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
-import { channelStanding, draftOf, inputOf, needsPassword, shownChannels } from './utils';
+import {
+  amountOf,
+  channelStanding,
+  draftOf,
+  formatMoney,
+  inputOf,
+  needsPassword,
+  shopInputOf,
+  shopStanding,
+  shownChannels,
+  usedBy,
+} from './utils';
 
 const channel = (change: Partial<NorthCXChannel>): NorthCXChannel => ({
   address: null,
@@ -84,5 +95,58 @@ describe('the email form', () => {
     expect(inputOf({ ...draftOf(SAVED), imapPort: 'abc' }, SAVED)).toBeUndefined();
     expect(inputOf({ ...draftOf(SAVED), address: ' ' }, SAVED)).toBeUndefined();
     expect(inputOf({ ...draftOf(SAVED), fromName: '' }, SAVED)?.fromName).toBe('');
+  });
+});
+
+describe('the shop', () => {
+  const settings = {
+    address: 'https://shop.test',
+    canRefund: true,
+    currency: 'EUR',
+    enabled: true,
+    kind: 'woocommerce',
+    refundLimit: null,
+    savedAt: 1,
+    savedBy: 'Ana',
+  };
+
+  it('says in the list how it is doing', () => {
+    expect(shopStanding()).toBe('');
+    expect(shopStanding({ problem: null, settings: null })).toBe('Not connected');
+    expect(shopStanding({ problem: 'x', settings: { ...settings, enabled: false } })).toBe(
+      'Switched off',
+    );
+    expect(shopStanding({ problem: 'x', settings })).toBe('Needs attention');
+    expect(shopStanding({ problem: null, settings })).toBe('On · shop.test');
+    expect(usedBy(['support'])).toBe('Used by Support.');
+    expect(usedBy([])).toBe('No live agent uses it yet.');
+  });
+
+  it('asks for the whole key, and again when the address changes', () => {
+    const key = { key: ' ck_1 ', secret: 'cs_1' };
+    const none = { key: '', secret: '' };
+    expect(shopInputOf({ address: 'shop.test', ...key }, null)).toEqual({
+      address: 'shop.test',
+      key: 'ck_1',
+      secret: 'cs_1',
+    });
+    expect(shopInputOf({ address: 'shop.test', ...none }, null)).toBeUndefined();
+    expect(shopInputOf({ address: '', ...key }, null)).toBeUndefined();
+    expect(shopInputOf({ address: 'HTTPS://Shop.test/', ...none }, settings)).toEqual({
+      address: 'HTTPS://Shop.test/',
+    });
+    expect(shopInputOf({ address: 'other.test', ...none }, settings)).toBeUndefined();
+    expect(shopInputOf({ address: 'shop.test', key: 'ck_1', secret: '' }, settings)).toBe(
+      undefined,
+    );
+  });
+
+  it('reads an amount as people type it', () => {
+    expect(amountOf(' ')).toBeNull();
+    expect(amountOf('20')).toBe(20);
+    expect(amountOf('19,90')).toBe(19.9);
+    for (const wrong of ['0', '-5', '1.005', '1,000.00', 'ten', '1e3'])
+      expect(amountOf(wrong)).toBeUndefined();
+    expect(formatMoney('25.00', 'EUR')).toBe('€25.00');
   });
 });

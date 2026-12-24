@@ -150,6 +150,16 @@ class EmailChannelBody(BaseModel):
     smtpPort: int = Field(default=587, ge=1, le=65535)
 
 
+class ShopBody(BaseModel):
+    address: str = Field(min_length=1, max_length=300)
+    key: str | None = Field(default=None, max_length=200, description="The consumer key. Leave both parts out to keep the stored ones.")
+    secret: str | None = Field(default=None, max_length=200, description="The consumer secret.")
+
+
+class RefundLimitBody(BaseModel):
+    amount: float | None = Field(description="In the shop's currency, per order. Null: every refund waits for a person.")
+
+
 class EmailTestBody(BaseModel):
     to: str = Field(max_length=254)
 

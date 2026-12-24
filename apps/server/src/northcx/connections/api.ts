@@ -3,11 +3,14 @@ import type {
   NorthCXChannel,
   NorthCXEmailChannel,
   NorthCXEmailInput,
+  NorthCXShop,
+  NorthCXShopInput,
 } from '@northcx/types';
 
 import { NorthCXClient } from '@/server/northcx/shared/client';
 
 const EMAIL = '/v1/channels/email';
+const SHOP = '/v1/shop';
 /** It waits for one or two mail servers, 15 seconds at most for each step. */
 const MAIL = { timeout: 60_000 };
 
@@ -35,5 +38,23 @@ export class ConnectionsApi extends NorthCXClient {
 
   removeEmailChannel = async () => {
     await this.request(EMAIL, undefined, { method: 'DELETE' });
+  };
+
+  shop = () => this.request<NorthCXShop>(SHOP);
+
+  /** NorthCX tries the key in the shop first and saves nothing if that fails. */
+  saveShop = (input: NorthCXShopInput) =>
+    this.request<NorthCXShop>(SHOP, input, { method: 'PUT', timeout: 90_000 });
+
+  switchShop = (enabled: boolean) =>
+    this.request<NorthCXShop>(`${SHOP}/enabled`, { enabled } satisfies AgentServer.EnabledBody);
+
+  limitRefunds = (amount: number | null) =>
+    this.request<NorthCXShop>(`${SHOP}/refund-limit`, {
+      amount,
+    } satisfies AgentServer.RefundLimitBody);
+
+  removeShop = async () => {
+    await this.request(SHOP, undefined, { method: 'DELETE' });
   };
 }

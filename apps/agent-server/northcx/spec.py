@@ -215,7 +215,7 @@ class BuildContext:
         self.llm = llm
 
 
-TOOL_SOURCES = ("registry", "connectors", "mcp", "verification", "knowledge", "memory", "staff")  # where a tool can come from; shown on each tool
+TOOL_SOURCES = ("registry", "connectors", "mcp", "verification", "knowledge", "memory", "staff", "shop")  # where a tool can come from; shown on each tool
 
 
 class Registry:
@@ -225,6 +225,7 @@ class Registry:
         self._input_guardrails: dict[str, InputFactory] = {}
         self._output_guardrails: dict[str, OutputFactory] = {}
         self._skills: dict[str, Skill] = {}
+        self.hidden: set[str] = set()  # tools that cannot work yet, such as a shop's before one is connected: an editor does not offer them
         self._catalog: dict[str, tuple[Tool, list[str], str]] = {}  # per tool: its input names and fingerprint, worked out once (building a schema is slow)
 
     def tool(self, tool: Tool) -> Tool:
@@ -305,6 +306,8 @@ class Registry:
             examples.setdefault(name, cfg)
         tools = []
         for n in self.tool_names():
+            if n in self.hidden:
+                continue
             t = self._tools[n]
             cached = self._catalog.get(n)
             if cached is None or cached[0] is not t:

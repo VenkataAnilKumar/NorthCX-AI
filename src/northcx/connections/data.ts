@@ -8,3 +8,5 @@ export const useChannels = () => useClientDataSWR(['northcx', 'channels'], api.c
 
 export const useEmailChannel = () =>
   useClientDataSWR(['northcx', 'emailChannel'], api.emailChannel, REFRESH);
+
+export const useShop = () => useClientDataSWR(['northcx', 'shop'], api.shop, REFRESH);

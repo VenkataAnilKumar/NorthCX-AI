@@ -846,6 +846,15 @@ class McpConnectionRow(TenantScoped, Base):
     updated_at: Mapped[float] = mapped_column(Float, nullable=False)
 
 
+class KnownEmailRow(TenantScoped, Base):
+    """A fingerprint of an email address the customer wrote in a conversation (northcx/known_emails.py)."""
+    __tablename__ = "known_emails"
+    tenant_id: Mapped[str] = tenant_col(pk=True)
+    session_id: Mapped[str] = mapped_column(String(200), primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(64), primary_key=True)
+    written_at: Mapped[float] = mapped_column(Float, nullable=False)
+
+
 class ShadowDraftRow(TenantScoped, Base):
     """A reply the agent wrote in shadow mode, waiting for a person (northcx/shadow.py)."""
     __tablename__ = "shadow_drafts"

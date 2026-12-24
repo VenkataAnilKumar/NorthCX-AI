@@ -17,6 +17,7 @@
   "DELETE /v1/quality/coaching/x": "/v1/quality/coaching/{note_id} -> delete_coaching",
   "DELETE /v1/quality/rubric": "/v1/quality/rubric -> reset_rubric",
   "DELETE /v1/sessions/x/tags/x": "/v1/sessions/{session_id}/tags/{tag} -> remove_tag",
+  "DELETE /v1/shop": "/v1/shop -> remove_shop",
   "DELETE /v1/simulations/scenarios/x": "/v1/simulations/scenarios/{name} -> delete_scenario",
   "DELETE /v1/workspace/library-items/x": "/v1/workspace/library-items/{item_id} -> delete_item",
   "DELETE /v1/workspace/memory": "/v1/workspace/memory -> erase_memory",
@@ -119,6 +120,7 @@
   "GET /v1/sessions/x/turns": "/v1/sessions/{session_id}/turns -> session_turns",
   "GET /v1/shadow/drafts": "/v1/shadow/drafts -> list_drafts",
   "GET /v1/shadow/summary": "/v1/shadow/summary -> summary",
+  "GET /v1/shop": "/v1/shop -> shop_connection",
   "GET /v1/simulations/gate": "/v1/simulations/gate -> sim_gate",
   "GET /v1/simulations/runs": "/v1/simulations/runs -> sim_runs",
   "GET /v1/simulations/runs/x": "/v1/simulations/runs/{run_id} -> sim_run_detail",
@@ -252,6 +254,8 @@
   "POST /v1/sessions/x/feedback": "/v1/sessions/{session_id}/feedback -> post_feedback",
   "POST /v1/sessions/x/rerun": "/v1/sessions/{session_id}/rerun -> rerun_turn",
   "POST /v1/shadow/drafts/x/decision": "/v1/shadow/drafts/{draft_id}/decision -> decide",
+  "POST /v1/shop/enabled": "/v1/shop/enabled -> switch_shop",
+  "POST /v1/shop/refund-limit": "/v1/shop/refund-limit -> limit_refunds",
   "POST /v1/simulations/runs": "/v1/simulations/runs -> sim_run",
   "POST /v1/simulations/scenarios": "/v1/simulations/scenarios -> create_scenario",
   "POST /v1/simulations/scenarios/validate": "/v1/simulations/scenarios/validate -> validate_scenario",
@@ -295,6 +299,7 @@
   "PUT /v1/sessions/x/attachments": "/v1/sessions/{session_id}/attachments -> upload_attachment",
   "PUT /v1/sessions/x/review": "/v1/sessions/{session_id}/review -> put_review",
   "PUT /v1/sessions/x/tags/x": "/v1/sessions/{session_id}/tags/{tag} -> add_tag",
+  "PUT /v1/shop": "/v1/shop -> save_shop",
   "PUT /v1/simulations/scenarios/x": "/v1/simulations/scenarios/{name} -> update_scenario",
   "PUT /v1/workspace/library-items/x": "/v1/workspace/library-items/{item_id} -> edit_item",
   "PUT /v1/workspace/memory/x": "/v1/workspace/memory/{note_id} -> edit_memory",
@@ -388,6 +393,11 @@
    "DELETE",
    "/v1/sessions/{session_id}/tags/{tag}",
    "remove_tag"
+  ],
+  [
+   "DELETE",
+   "/v1/shop",
+   "remove_shop"
   ],
   [
    "DELETE",
@@ -898,6 +908,11 @@
    "GET",
    "/v1/shadow/summary",
    "summary"
+  ],
+  [
+   "GET",
+   "/v1/shop",
+   "shop_connection"
   ],
   [
    "GET",
@@ -1566,6 +1581,16 @@
   ],
   [
    "POST",
+   "/v1/shop/enabled",
+   "switch_shop"
+  ],
+  [
+   "POST",
+   "/v1/shop/refund-limit",
+   "limit_refunds"
+  ],
+  [
+   "POST",
    "/v1/simulations/runs",
    "sim_run"
   ],
@@ -1778,6 +1803,11 @@
    "PUT",
    "/v1/sessions/{session_id}/tags/{tag}",
    "add_tag"
+  ],
+  [
+   "PUT",
+   "/v1/shop",
+   "save_shop"
   ],
   [
    "PUT",

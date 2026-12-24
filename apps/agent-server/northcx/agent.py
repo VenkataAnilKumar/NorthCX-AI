@@ -10,6 +10,7 @@ from pydantic import BaseModel
 
 from .guardrails import Guardrail, InputGuardrail, OutputGuardrail
 from .handoffs import ForcedTopic
+from .known_emails import KnownEmails
 from .secrets import NO_SECRETS, SecretStore
 
 
@@ -22,6 +23,8 @@ class ToolContext:
     dry_run: bool = False  # true when the platform is testing: write tools are not executed (see Tool.effect)
     secrets: SecretStore = field(default=NO_SECRETS, repr=False)
     facts: dict[str, str] = field(default_factory=dict)  # what the company's systems and the platform report about this customer, for this turn (read only)
+    emails: KnownEmails = field(default_factory=KnownEmails)  # the addresses the customer wrote in this conversation; only `has(address)` can be asked
+    approved: bool = False  # a person approved exactly this call
     actor: Any = None  # the signed-in person a staff conversation acts for (an access.Identity); None in customer conversations
 
     def secret(self, name: str) -> str:
@@ -38,6 +41,9 @@ class Tool:
     input_model: type[BaseModel]
     run: Callable[..., Any] | Callable[..., Awaitable[Any]]
     requires_approval: Callable[[BaseModel], str | None] | None = None
+    # Looks at the call with the conversation at hand and decides in place of `requires_approval`: it raises to refuse the call, returns a reason to hold it
+    # for a person, or None to let it run. Callers without a conversation, such as automations, keep using `requires_approval`.
+    review: Callable[[BaseModel, ToolContext], Awaitable[str | None]] | None = None
     # "read" tools have no side effects and always run. "write" tools (the default, the safe assumption) are replaced by
     # `dry_run_result` (or a generic placeholder) when the platform is testing, so simulations never change real systems.
     effect: str = "write"
@@ -48,6 +54,7 @@ class Tool:
     permission: str | None = None
     # Where the tool was registered from (see `Registry.add_tools`); shown in the catalogue and on each tool_call trace event.
     source: str = "registry"
+    needs_emails: bool = False  # the tool asks `ToolContext.emails`, so the server notes which addresses the customer writes
     # True for a tool whose results and error text come from a system NorthCX does not control (an MCP server): the runtime then screens them for
     # instructions to the model even when the agent configured no output guardrail.
     untrusted_output: bool = False

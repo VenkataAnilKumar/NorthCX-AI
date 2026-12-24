@@ -14,6 +14,7 @@ import { keyName, madeBy } from '@/northcx/shared/roles';
 
 import { api } from './api';
 import { useEmailChannel } from './data';
+import { NoMasterKey } from './NoMasterKey';
 import { draftOf, type EmailDraft, inputOf, needsPassword } from './utils';
 
 const WIDE = { width: '100%' };
@@ -283,13 +284,7 @@ export const EmailChannel = memo<{ onListChanged: () => Promise<unknown> }>(({ o
       {canStore ? (
         <EmailForm key={settings ? 'saved' : 'new'} settings={settings} onChanged={onChanged} />
       ) : (
-        <>
-          <Heading>Passwords cannot be stored yet</Heading>
-          <Hint>
-            Whoever runs the server adds NORTHCX_MASTER_KEY to its settings and restarts it. The
-            setup guide says how to make one. Then you can set up email here.
-          </Hint>
-        </>
+        <NoMasterKey what={'set up email'} />
       )}
       {canStore && settings && <SendTest />}
     </Pane>
