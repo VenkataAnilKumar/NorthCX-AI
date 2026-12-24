@@ -17,6 +17,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Automations:** write, approve, run and stop scheduled jobs.
 - **Quality:** reviews, results, a scorecard and coaching notes.
 - **Analytics:** figures next to the period before, why conversations went to a person, and questions agents could not answer.
+- How to back up both databases, the uploaded files and the secrets, and restore them: see "Back up and restore" in [the setup guide](./docs/setup.md).
 - **People and keys:** an admin adds an access key for each person, with a role and an end date, and removes one in the app. Before, this needed the command line.
 - **Audit log:** who did what and when, filtered by person or action, and a check that nobody has changed it.
 - **The agent server is part of this repository,** in `apps/agent-server`. It runs the customer agents, approvals and audit log, and came from the NorthCX repository. `pnpm dev` and `pnpm start` run it beside the app with the same `.env`.
@@ -40,6 +41,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 ### Fixed
 
 - An approved action cut off because the agent server stopped stayed "Executing" and nobody was told. After 10 minutes it now returns to the Inbox as "Needs checking". A person looks whether it happened and says so, the customer is told, and the action is never run a second time.
+- The agent server's backup file could be read by every user of the computer. Now only the person who made it can read it. Backups made earlier keep their old permission: run `chmod 600` on them.
 - Deleting a customer or a conversation left some records in the database: the codes sent to check who someone is, which hold the customer's reference, and the delivery records of traces and handoffs. Copies left by an earlier deletion are not removed by this change.
 - A customer's export left out their ratings, calls and the files they sent.
 

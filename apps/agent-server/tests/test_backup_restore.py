@@ -113,6 +113,7 @@ def test_a_backup_is_a_snapshot_with_a_checksum_per_table_and_is_never_overwritt
     seed(src)
     out = tmp_path / "a.backup"
     backup(src, out)
+    assert out.stat().st_mode & 0o777 == 0o600  # personal data: nobody else on the computer may read it
     m = read_manifest(out)
     assert m["format"] == 1 and all(len(t["sha256"]) == 64 for t in m["tables"].values())
     with tarfile.open(out) as tar:

@@ -6,7 +6,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
 | 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Not started |
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Not started |
-| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.1 done    |
+| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.2 left    |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
 | 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started |
@@ -127,7 +127,7 @@ Done when a test stops the server during a refund, starts it again, and finds on
 
 Done when renaming a field those three tabs use fails the type check.
 
-**3.3 Backups.** The agent server has a backup and restore command. The app's own database has nothing written down. Describe one backup for both databases, the uploaded files and the secrets that unlock saved keys. Done when a backup restored on an empty machine opens with the same conversations, audit log and sign-ins.
+**3.3 Backups (done, except uploaded files and Docker, which were not tried).** The agent server has a backup and restore command. The app's own database has nothing written down. Describe one backup for both databases, the uploaded files and the secrets that unlock saved keys. Done when a backup restored on an empty machine opens with the same conversations, audit log and sign-ins.
 
 ## Phase 4. A real AI model, then the missing features
 

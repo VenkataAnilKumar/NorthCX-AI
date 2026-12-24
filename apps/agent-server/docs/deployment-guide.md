@@ -82,7 +82,7 @@ The image ships the example support agent. To run yours, build an image `FROM` i
 ## Operating it
 
 - **Upgrades:** start the new version. Migrations apply on start and only move forward; take a database backup first. Rolling the images back across a migration needs the matching database backup.
-- **Backup and restore (one file, the whole database):**
+- **Backup and restore (one file, the agent server's whole database; for the app's database and the rest, see [Back up and restore](../../../docs/setup.md#back-up-and-restore)):**
   ```bash
   mkdir -p backups
   python -m northcx backup --out backups/northcx-$(date +%F).backup

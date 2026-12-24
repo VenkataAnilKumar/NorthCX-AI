@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import os
 import tarfile
 import tempfile
 import time
@@ -110,7 +111,9 @@ async def _backup(url: str, out: Path) -> dict[str, Any]:
             (tmpdir / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True))
             out.parent.mkdir(parents=True, exist_ok=True)
             partial = out.with_name(out.name + ".partial")
-            with tarfile.open(partial, "w") as tar:
+            partial.unlink(missing_ok=True)
+            fd = os.open(partial, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)                  # it holds personal data: only the person who made it may read it
+            with open(fd, "wb") as file, tarfile.open(fileobj=file, mode="w") as tar:
                 tar.add(tmpdir / "manifest.json", arcname="manifest.json")
                 for name in tables:
                     tar.add(tmpdir / f"{name}.bin", arcname=f"tables/{name}.bin")
