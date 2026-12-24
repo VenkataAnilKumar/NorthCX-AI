@@ -44,6 +44,8 @@ pnpm db:migrate
 pnpm dev
 ```
 
+`pnpm-lock.yaml` fixes the version of every package. When you add or change a package, commit that file too, or the check on GitHub fails. To move to newer versions on purpose, run `pnpm update --recursive`.
+
 ## 3. Connect NorthCX
 
 1. Sign up in the app. Everyone has their own account.
