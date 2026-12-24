@@ -18,16 +18,8 @@ vi.mock('@/auth', () => ({
   auth: { api: { getSession: vi.fn() } },
 }));
 
-vi.mock('@/business/server/workspaceApiKey', () => ({
-  canUseWorkspaceApiKeys: vi.fn(),
-}));
-
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
-}));
-
-vi.mock('@/database/models/apiKey', () => ({
-  ApiKeyModel: vi.fn(),
 }));
 
 vi.mock('@/database/models/workspace', () => ({

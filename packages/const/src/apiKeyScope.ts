@@ -1,18 +1,12 @@
 /**
- * API Key Scopes
+ * Scopes of a run's token
  *
- * A scope describes what a signed API key is allowed to do. The effective
- * permission of a request is always the intersection of the issuer's own
- * permissions (RBAC / workspace role) and the key's scopes — scopes can only
- * narrow, never widen.
+ * A coding agent that runs on someone's computer calls back with a token of its own. Its scopes say
+ * what that token may do; they can only narrow what the person who started the run may do, never
+ * widen it. NorthCX issues no API keys, so `apiKey` in the names below is history.
  *
- * Storage semantics on `api_keys.scopes`:
- * - `NULL`  → full access (every key issued before scopes existed)
- * - `['*']` → full access, explicitly chosen at creation time
- * - list    → restricted key; each entry must be a member of `API_KEY_SCOPES`
- *
- * Scopes are immutable after creation (same as GitHub tokens): re-issue the
- * key to change its powers.
+ * - `['*']` → everything the person may do
+ * - list    → restricted; each entry must be a member of `API_KEY_SCOPES`
  */
 
 export const API_KEY_FULL_ACCESS_SCOPE = '*';
@@ -20,8 +14,6 @@ export const API_KEY_FULL_ACCESS_SCOPE = '*';
 /**
  * The selectable scope catalog. `model:invoke` is its own tier because it is
  * the one that burns money (chat/completions, image, video, music, asr).
- * On the public REST API, text / JSON / image / video generation, speech and
- * transcription spend credits under `generation:write` instead.
  *
  * Deliberately absent (a restricted key can never obtain them):
  * - `api_key:*` — keys must not mint keys (self-provisioning)
@@ -281,23 +273,6 @@ export const isValidApiKeyScope = (scope: string): scope is ApiKeyScope =>
   API_KEY_SCOPE_SET.has(scope);
 
 /**
- * An agent inbox key: what a hosted External Agent (one that runs on its own platform, with no
- * machine of ours to run on) holds to take the runs queued for it and post their replies, as that
- * one agent. Its only scope is `agent-inbox:<agentId>`, which `isValidApiKeyScope` rejects, so it
- * is minted only by `agent.createInboxKey`. Both API key entry points accept it on the agent
- * inbox endpoints alone (`/api/v1/agent/inbox`); tRPC refuses it outright.
- */
-export const AGENT_INBOX_SCOPE_PREFIX = 'agent-inbox:';
-
-export const agentInboxScope = (agentId: string) => `${AGENT_INBOX_SCOPE_PREFIX}${agentId}`;
-
-/** The agent an inbox key speaks for, or `undefined` for every other key. */
-export const resolveAgentInboxAgentId = (scopes?: string[] | null): string | undefined => {
-  const scope = scopes?.find((s) => s.startsWith(AGENT_INBOX_SCOPE_PREFIX));
-  return scope ? scope.slice(AGENT_INBOX_SCOPE_PREFIX.length) || undefined : undefined;
-};
-
-/**
  * The explicit scopes in `requested` that the issuing API key does not hold
  * itself. A key — even a full-access one — must not mint or widen a key past
  * those: full access never carried them, so handing one out would be an
@@ -479,11 +454,8 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   aiChat: { any: 'model:invoke' },
   aiModel: rw('model:read', 'model:write'),
   aiProvider: rw('model:read', 'model:write'),
-  // keys must not mint or manage keys
-  apiKey: 'blocked',
   asr: { any: 'model:invoke' },
-  // `auth.getScope` only reports which scope the presented credential runs
-  // under, so any key — however narrow — can tell where its calls land
+  // pairing codes check for themselves that a person signed in through a browser
   auth: 'open',
   // `artboard:*` is internal, so restricted keys stay out; a device run's caller
   // token drives artboards through `lh artboard`, publishing included (the

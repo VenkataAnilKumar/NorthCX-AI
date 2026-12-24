@@ -2408,7 +2408,6 @@ export default {
   'tab.tools': 'Tools & connectors',
   'tab.integration': 'Channels',
   'tab.automations': 'Automations',
-  'tab.inbox': 'Inbox',
   'tab.mail': 'Mail',
   'tab.webhook': 'Webhook',
   'tab.profile': 'Assistant profile',

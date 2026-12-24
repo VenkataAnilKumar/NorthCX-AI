@@ -1,8 +1,6 @@
 import { AUTH_FAILURE_HEADER } from '@northcx/desktop-bridge';
-import { API_KEY_PREFIX } from '@northcx/utils/apiKey';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ApiKeyModel } from '@/database/models/apiKey';
 import { createRouteRequest } from '@/server/utils/routeRequest';
 
 import { createContextInner, createLambdaContext } from './context';
@@ -10,18 +8,14 @@ import { createContextInner, createLambdaContext } from './context';
 const {
   mockAssertOIDCUserActive,
   mockExtractTraceContext,
-  mockFindByKey,
   mockGetSession,
   mockIsOIDCUserInactiveError,
-  mockUpdateLastUsed,
   mockValidateOIDCJWT,
 } = vi.hoisted(() => ({
   mockAssertOIDCUserActive: vi.fn(),
   mockExtractTraceContext: vi.fn(),
-  mockFindByKey: vi.fn(),
   mockGetSession: vi.fn(),
   mockIsOIDCUserInactiveError: vi.fn(),
-  mockUpdateLastUsed: vi.fn(),
   mockValidateOIDCJWT: vi.fn(),
 }));
 
@@ -35,19 +29,6 @@ vi.mock('@/auth', () => ({
 
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
-}));
-
-vi.mock('@/database/models/apiKey', () => ({
-  ApiKeyModel: Object.assign(
-    vi.fn(function (_db: unknown, userId: string) {
-      return {
-        updateLastUsed: userId ? mockUpdateLastUsed : vi.fn(),
-      };
-    }),
-    {
-      findByKey: mockFindByKey,
-    },
-  ),
 }));
 
 vi.mock('@/envs/auth', () => ({
@@ -73,16 +54,6 @@ vi.mock('@/libs/oidc-provider/access-control', () => ({
     tokenData.purpose || typeof tokenData.iat !== 'number' ? undefined : tokenData.iat,
 }));
 
-vi.mock('@/utils/apiKey', async (importOriginal) => {
-  const actual = await importOriginal<Record<string, any>>();
-  return {
-    ...actual,
-    isApiKeyExpired: vi.fn().mockReturnValue(false),
-  };
-});
-
-const mockCanUseWorkspaceApiKeys = vi.hoisted(() => vi.fn(async () => true));
-
 const mockGetRequestClientGeo = vi.hoisted(() => vi.fn());
 vi.mock('@/utils/requestClientGeo', () => ({ getRequestClientGeo: mockGetRequestClientGeo }));
 
@@ -94,16 +65,6 @@ vi.mock('@/utils/requestClientIP', async (importOriginal) => {
   mockGetRequestClientIP.mockImplementation(actual.getRequestClientIP);
   return { getRequestClientIP: mockGetRequestClientIP };
 });
-
-vi.mock('@/business/server/workspaceApiKey', () => ({
-  canUseWorkspaceApiKeys: mockCanUseWorkspaceApiKeys,
-}));
-
-const mockHasActiveWorkspaceMembership = vi.hoisted(() => vi.fn(async () => true));
-
-vi.mock('@/database/models/workspace', () => ({
-  hasActiveWorkspaceMembership: mockHasActiveWorkspaceMembership,
-}));
 
 describe('createContextInner', () => {
   it('should create context with default values when no params provided', async () => {
@@ -222,7 +183,6 @@ describe('createLambdaContext', () => {
       tokenData: { sub: 'oidc-user' },
       userId: 'oidc-user',
     });
-    mockUpdateLastUsed.mockResolvedValue(undefined);
   });
 
   it('should expose parsed web client metadata', async () => {
@@ -307,130 +267,6 @@ describe('createLambdaContext', () => {
     expect(context.clientGeo).toEqual(geo);
   });
 
-  it('should authenticate with API key and skip session fallback', async () => {
-    const apiKeyRecord = makeApiKeyRecord(null) satisfies NonNullable<
-      Awaited<ReturnType<typeof ApiKeyModel.findByKey>>
-    >;
-
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(apiKeyRecord);
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBe('api-user');
-    expect(mockGetSession).not.toHaveBeenCalled();
-    expect(mockValidateOIDCJWT).not.toHaveBeenCalled();
-  });
-
-  const makeApiKeyRecord = (workspaceId: string | null) =>
-    ({
-      accessedAt: new Date(),
-      createdAt: new Date(),
-      enabled: true,
-      expiresAt: null,
-      id: 'key-1',
-      key: 'encrypted-key',
-      keyHash: 'hashed-key',
-      lastUsedAt: null,
-      name: 'Test API Key',
-      scopes: null,
-      updatedAt: new Date(),
-      userId: 'api-user',
-      workspaceId,
-    }) satisfies NonNullable<Awaited<ReturnType<typeof ApiKeyModel.findByKey>>>;
-
-  it('should reject a personal API key that requests workspace data', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(makeApiKeyRecord(null));
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-        'X-Workspace-Id': 'ws-1',
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBeNull();
-    expect(context.workspaceId).toBeUndefined();
-    expect(mockGetSession).not.toHaveBeenCalled();
-  });
-
-  it('should reject a workspace API key replayed against another workspace', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(makeApiKeyRecord('ws-1'));
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-        'X-Workspace-Id': 'ws-2',
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBeNull();
-    expect(context.workspaceId).toBeUndefined();
-  });
-
-  it('should bind a workspace API key to its own workspace even without the header', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(makeApiKeyRecord('ws-1'));
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBe('api-user');
-    expect(context.workspaceId).toBe('ws-1');
-  });
-
-  it('should reject a workspace API key whose issuer is no longer an active member', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(makeApiKeyRecord('ws-1'));
-    mockHasActiveWorkspaceMembership.mockResolvedValueOnce(false);
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-        'X-Workspace-Id': 'ws-1',
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBeNull();
-    expect(context.workspaceId).toBeUndefined();
-    expect(mockHasActiveWorkspaceMembership).toHaveBeenCalledWith(expect.anything(), {
-      userId: 'api-user',
-      workspaceId: 'ws-1',
-    });
-  });
-
-  it('should reject a workspace API key when the workspace entitlement is gone', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(makeApiKeyRecord('ws-1'));
-    mockCanUseWorkspaceApiKeys.mockResolvedValueOnce(false);
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-        'X-Workspace-Id': 'ws-1',
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBeNull();
-    expect(context.workspaceId).toBeUndefined();
-    expect(mockCanUseWorkspaceApiKeys).toHaveBeenCalledWith('ws-1');
-  });
-
   it('should collapse a blank workspace scope instead of carrying it into every model', async () => {
     // ROOT CAUSE:
     //
@@ -444,7 +280,7 @@ describe('createLambdaContext', () => {
     //
     // Before: `ctx.workspaceId` was `''`.
     // After: it is `undefined`, which is how the context already spells
-    // "personal" (see the API-key assertions above).
+    // "personal".
     expect(
       (await createContextInner({ userId: 'user-1', workspaceId: '' })).workspaceId,
     ).toBeUndefined();
@@ -461,40 +297,19 @@ describe('createLambdaContext', () => {
     ).toBe('ws-1');
   });
 
-  it('should accept a workspace API key with a matching workspace header', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(makeApiKeyRecord('ws-1'));
+  it('takes no API key: the header signs nobody in', async () => {
+    mockGetSession.mockResolvedValueOnce(null);
 
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'X-API-Key': `${API_KEY_PREFIX}aaaaaaaaaaaaaaaa`,
-        'X-Workspace-Id': 'ws-1',
-      },
-    });
+    const context = await createLambdaContext(
+      createRouteRequest('https://example.com/trpc/lambda', {
+        headers: { 'X-API-Key': 'sk-ncx-aaaaaaaaaaaaaaaa' },
+      }),
+    );
 
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBe('api-user');
-    expect(context.workspaceId).toBe('ws-1');
+    expect(context.userId).toBeFalsy();
   });
 
-  it('should reject invalid API key without falling back to OIDC or session', async () => {
-    vi.mocked(ApiKeyModel.findByKey).mockResolvedValue(null);
-
-    const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: {
-        'Oidc-Auth': 'oidc-token',
-        'X-API-Key': `${API_KEY_PREFIX}bbbbbbbbbbbbbbbb`,
-      },
-    });
-
-    const context = await createLambdaContext(request);
-
-    expect(context.userId).toBeNull();
-    expect(mockValidateOIDCJWT).not.toHaveBeenCalled();
-    expect(mockGetSession).not.toHaveBeenCalled();
-  });
-
-  it('should use session auth when no API key header is present', async () => {
+  it('should use session auth', async () => {
     const request = createRouteRequest('https://example.com/trpc/lambda');
 
     const context = await createLambdaContext(request);

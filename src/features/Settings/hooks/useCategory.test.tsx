@@ -222,36 +222,6 @@ describe('settings useCategory', () => {
     expect(keys).not.toContain(SettingsTabs.Provider);
   });
 
-  const renderWithApiKeyFlag = (showApiKeyManage: boolean) =>
-    renderHook(() => useCategory(), {
-      wrapper: ({ children }: { children: ReactNode }) => (
-        <Provider
-          createStore={() =>
-            initServerConfigStore({
-              featureFlags: { ...mapFeatureFlagsEnvToState({}), showApiKeyManage },
-              serverConfig: { aiProvider: {}, telemetry: {} },
-            })
-          }
-        >
-          {children}
-        </Provider>
-      ),
-    }).result.current.flatMap((group) => group.items.map((item) => item.key));
-
-  it('lists API Key once when the deployment enables it', () => {
-    expect(renderWithApiKeyFlag(true).filter((key) => key === SettingsTabs.APIKey)).toHaveLength(1);
-  });
-
-  // The retired Advanced Tools switch used to reveal API Key past the
-  // deployment flag; a value still stored for it must not.
-  it('hides API Key when the deployment disables it, even with the retired switch stored', () => {
-    useUserStore.setState({
-      settings: { general: { isDevMode: true } },
-    } as unknown as Parameters<typeof useUserStore.setState>[0]);
-
-    expect(renderWithApiKeyFlag(false)).not.toContain(SettingsTabs.APIKey);
-  });
-
   // Diagnostics (route key `advanced`) holds only desktop rows; the global
   // Gateway Mode switch moved to each agent, so the web never lists it.
   it('does not list Diagnostics on the web, even when gateway mode is available', () => {

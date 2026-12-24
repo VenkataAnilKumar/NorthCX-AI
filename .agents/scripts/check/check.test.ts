@@ -221,8 +221,8 @@ describe('checkFileSizes', () => {
     'packages/locales/src/default/setting.ts': 5000,
     'packages/locales/src/create.ts': 1300,
     'src/types.d.ts': 2000,
-    'packages/sdk/src/generated/types.gen.ts': 12000,
-    'packages/sdk/src/generated/core/client.ts': 1300,
+    'packages/example/src/generated/types.gen.ts': 12000,
+    'packages/example/src/generated/core/client.ts': 1300,
     'README.md': 5000,
   };
   const base: Record<string, number | null> = {
@@ -230,8 +230,8 @@ describe('checkFileSizes', () => {
     'packages/locales/src/create.ts': null,
     'packages/locales/src/default/setting.ts': 4000,
     'src/types.d.ts': 1000,
-    'packages/sdk/src/generated/types.gen.ts': null,
-    'packages/sdk/src/generated/core/client.ts': null,
+    'packages/example/src/generated/types.gen.ts': null,
+    'packages/example/src/generated/core/client.ts': null,
     'src/Crossed.ts': 1190,
     'src/Grown.tsx': 1500,
     'src/Shrunk.ts': 1500,

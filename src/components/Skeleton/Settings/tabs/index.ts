@@ -2,7 +2,6 @@ import { SettingsTabs } from '@/store/global/initialState';
 
 import AboutSkeleton from './About';
 import AdvancedSkeleton from './Advanced';
-import APIKeySkeleton from './APIKey';
 import AppearanceSkeleton from './Appearance';
 import AutomationsSkeleton from './Automations';
 import BillingSkeleton from './Billing';
@@ -38,7 +37,6 @@ export type { SettingsTabSkeleton, SettingsTabSkeletonProps } from './types';
 export const SETTINGS_TAB_SKELETONS: Partial<Record<SettingsTabs, SettingsTabSkeleton>> = {
   [SettingsTabs.About]: AboutSkeleton,
   [SettingsTabs.Advanced]: AdvancedSkeleton,
-  [SettingsTabs.APIKey]: APIKeySkeleton,
   [SettingsTabs.Appearance]: AppearanceSkeleton,
   [SettingsTabs.Automations]: AutomationsSkeleton,
   // The same list surface.

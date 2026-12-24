@@ -8,7 +8,7 @@ describe('parseFeatureFlag', () => {
   });
 
   it('should enable a feature when prefixed with +', () => {
-    expect(parseFeatureFlag('+api_key_manage')).toEqual({ api_key_manage: true });
+    expect(parseFeatureFlag('+token_counter')).toEqual({ token_counter: true });
   });
 
   it('should disable a feature when prefixed with -', () => {
@@ -16,10 +16,10 @@ describe('parseFeatureFlag', () => {
   });
 
   it('should handle multiple flags separated by commas', () => {
-    const input = '+api_key_manage,-openai_api_key,+another_feature';
+    const input = '+token_counter,-openai_api_key,+another_feature';
 
     expect(parseFeatureFlag(input)).toEqual({
-      api_key_manage: true,
+      token_counter: true,
       openai_api_key: false,
     });
   });
@@ -49,32 +49,32 @@ describe('parseFeatureFlag', () => {
 
   it('ignores unknown flag names while keeping known ones', () => {
     expect(parseFeatureFlag('-some_removed_flag')).toEqual({});
-    expect(parseFeatureFlag('+some_removed_flag,+api_key_manage')).toEqual({
-      api_key_manage: true,
+    expect(parseFeatureFlag('+some_removed_flag,+token_counter')).toEqual({
+      token_counter: true,
     });
   });
 
   it('ignores +/- on array-only flags like dev_dock_workspaces', () => {
     expect(parseFeatureFlag('+dev_dock_workspaces')).toEqual({});
-    expect(parseFeatureFlag('-dev_dock_workspaces,+api_key_manage')).toEqual({
-      api_key_manage: true,
+    expect(parseFeatureFlag('-dev_dock_workspaces,+token_counter')).toEqual({
+      token_counter: true,
     });
   });
 
   it('should handle flags separated by Chinese commas', () => {
-    const input = '+api_key_manage，-openai_api_key';
+    const input = '+token_counter，-openai_api_key';
 
     expect(parseFeatureFlag(input)).toEqual({
-      api_key_manage: true,
+      token_counter: true,
       openai_api_key: false,
     });
   });
 
   it('should ignore whitespace around flags', () => {
-    const input = '  +api_key_manage  ,  -openai_api_key  ';
+    const input = '  +token_counter  ,  -openai_api_key  ';
 
     expect(parseFeatureFlag(input)).toEqual({
-      api_key_manage: true,
+      token_counter: true,
       openai_api_key: false,
     });
   });

@@ -8,7 +8,6 @@
 export enum WorkspaceSettingsTabs {
   About = 'about',
   Advanced = 'advanced',
-  APIKey = 'apikey',
   Appearance = 'appearance',
   AuditLog = 'audit-log',
   Automations = 'automations',

@@ -19,8 +19,6 @@ LICENSE
 # dependencies
 node_modules
 
-# generated files (regenerate with `bun generate:openapi` in packages/openapi)
-packages/openapi/openapi.yml
 apps/agent-server/docs/api
 apps/agent-server/docs/api-design.md
 apps/agent-server/northcx/static
@@ -70,9 +68,6 @@ Dockerfile*
 .next
 
 # vendored unchanged from the Agent Secret Channel reference implementation
-
-# generated files (regenerate with `bun generate` in packages/sdk)
-packages/sdk/src/generated/
 
 # generated files (regenerate with `codex app-server generate-ts`)
 packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/generated.ts

@@ -179,13 +179,6 @@ describe('workspace settings useCategory', () => {
       WorkspaceSettingsTabs.Devices,
     );
 
-    const adminGroup = result.current.find(
-      (group) => group.key === WorkspaceSettingsGroupKey.Admin,
-    );
-    const dataGroup = result.current.find((group) => group.key === WorkspaceSettingsGroupKey.Data);
-
-    expect(dataGroup?.items.map((item) => item.key)).toContain(WorkspaceSettingsTabs.APIKey);
-    expect(adminGroup?.items.map((item) => item.key)).not.toContain(WorkspaceSettingsTabs.APIKey);
 
     const itemKeys = result.current.flatMap((group) => group.items.map((item) => item.key));
 
@@ -242,21 +235,7 @@ describe('workspace settings useCategory', () => {
     );
   });
 
-  it('exposes API Key settings to members', () => {
-    mocks.canManageWorkspace = false;
-
-    const itemKeys = getItemKeys();
-    const { result } = renderHook(() => useWorkspaceSettingCategory(), { wrapper });
-
-    expect(result.current.some((group) => group.key === WorkspaceSettingsGroupKey.Admin)).toBe(
-      false,
-    );
-    expect(itemKeys).toContain(WorkspaceSettingsTabs.APIKey);
-  });
-
-  // Viewers hold no `API_KEY_*` grant, so the tab would open onto a list
-  // request that immediately 403s.
-  it('hides API Key from viewers but keeps Labs in the account System group (Diagnostics is desktop-only)', () => {
+  it('keeps viewers on Labs in the account System group (Diagnostics is desktop-only)', () => {
     mocks.canCreateContent = false;
     mocks.canManageWorkspace = false;
 

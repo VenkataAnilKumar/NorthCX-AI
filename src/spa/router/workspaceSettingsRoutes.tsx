@@ -232,19 +232,6 @@ export const workspaceSettingsContentRoute: RouteObject = {
     },
     {
       element: dynamicElement(
-        () => import('@/routes/(main)/[workspaceSlug]/settings/apikey'),
-        'Desktop > Workspace > Settings > API Key',
-      ),
-      handle: {
-        meta: createWorkspaceSettingsRouteMeta(
-          WorkspaceSettingsTabs.APIKey,
-          createSurfaceSkeleton('list'),
-        ),
-      },
-      path: 'apikey',
-    },
-    {
-      element: dynamicElement(
         () => import('@/routes/(main)/[workspaceSlug]/settings/automations'),
         'Desktop > Workspace > Settings > Automations',
       ),

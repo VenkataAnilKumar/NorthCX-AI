@@ -451,11 +451,6 @@ export const mcpAppKeys = {
   ),
 };
 
-// ---- api key (settings/apikey) -------------------------------------------
-export const apiKeyKeys = {
-  list: def('apiKey:list', () => ['apiKey:list']),
-};
-
 // ---- messenger / platform integration -----------------------------------
 export const messengerKeys = {
   myLink: def('messenger:myLink', (platform: string, tokenScopeKey: string | undefined) => [

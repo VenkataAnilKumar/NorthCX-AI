@@ -108,19 +108,6 @@ describe('getServerAiProviderConfig', () => {
     ]);
     expect(loadModels).toHaveBeenCalledTimes(1);
   });
-
-  it('preserves adaptive thinking when resolving a model from the default catalog', async () => {
-    const { resolveServerDefaultHeterogeneousModel } = await import('../modules/ModelRuntime');
-
-    await expect(
-      resolveServerDefaultHeterogeneousModel('claude-code', 'claude-sonnet-4-6'),
-    ).resolves.toEqual({
-      maxOutput: 4096,
-      model: 'claude-sonnet-4-6',
-      provider: 'northcx',
-      supportsAdaptiveThinking: true,
-    });
-  });
 });
 
 describe('getServerDefaultAgentConfig', () => {

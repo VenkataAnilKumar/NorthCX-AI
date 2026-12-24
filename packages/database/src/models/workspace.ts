@@ -1,4 +1,4 @@
-import type { WorkspaceApiKeyMemberCreation, WorkspaceConnectorMemberManage } from '@northcx/types';
+import type { WorkspaceConnectorMemberManage } from '@northcx/types';
 import { and, count, desc, eq, getTableColumns, isNull, sql } from 'drizzle-orm';
 
 import {
@@ -67,19 +67,6 @@ export const hasActiveWorkspaceMembership = async (
   params: { userId: string; workspaceId: string },
 ): Promise<boolean> => {
   return (await getActiveWorkspaceMembershipRole(db, params)) !== null;
-};
-
-export const getWorkspaceApiKeyMemberCreation = (
-  settings: unknown,
-): WorkspaceApiKeyMemberCreation => {
-  if (!settings || typeof settings !== 'object') return 'all_members';
-
-  const apiKey = (settings as { apiKey?: unknown }).apiKey;
-  if (!apiKey || typeof apiKey !== 'object') return 'all_members';
-
-  return (apiKey as { memberCreation?: unknown }).memberCreation === 'admins_only'
-    ? 'admins_only'
-    : 'all_members';
 };
 
 export const getWorkspaceConnectorMemberManage = (
@@ -198,10 +185,6 @@ export class WorkspaceModel {
     return workspace?.settings ?? {};
   };
 
-  getApiKeyMemberCreation = async (id: string): Promise<WorkspaceApiKeyMemberCreation> => {
-    return getWorkspaceApiKeyMemberCreation(await this.getSettings(id));
-  };
-
   getConnectorMemberManage = async (id: string): Promise<WorkspaceConnectorMemberManage> => {
     return getWorkspaceConnectorMemberManage(await this.getSettings(id));
   };
@@ -243,22 +226,6 @@ export class WorkspaceModel {
     return this.db
       .update(workspaces)
       .set({ settings, updatedAt: new Date() })
-      .where(eq(workspaces.id, id));
-  };
-
-  updateApiKeyMemberCreation = async (
-    id: string,
-    memberCreation: WorkspaceApiKeyMemberCreation,
-  ) => {
-    return this.db
-      .update(workspaces)
-      .set({
-        settings: sql`coalesce(${workspaces.settings}, '{}'::jsonb) || jsonb_build_object(
-          'apiKey',
-          coalesce(${workspaces.settings}->'apiKey', '{}'::jsonb) || jsonb_build_object('memberCreation', ${memberCreation}::text)
-        )`,
-        updatedAt: new Date(),
-      })
       .where(eq(workspaces.id, id));
   };
 

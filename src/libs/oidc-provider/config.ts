@@ -148,9 +148,8 @@ export const defaultClients: ClientMetadata[] = mergeBusinessClients(
 
 /**
  * API key scopes (`agent:read`, …) are OAuth scopes only when the server turns
- * on `OIDC_ENABLE_API_SCOPES`. `/api/v1/oauth-apps` accepts them under the same
- * flag, so both sides have to read it: an app whose advertised scopes are not in
- * this catalog would fail at the provider instead of at registration.
+ * on `OIDC_ENABLE_API_SCOPES`. An app whose advertised scopes are not in this
+ * catalog fails at the provider.
  *
  * Full access (`*`) is never an OAuth scope: an app names each capability.
  */

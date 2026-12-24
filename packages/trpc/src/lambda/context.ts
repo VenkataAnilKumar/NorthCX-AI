@@ -1,4 +1,4 @@
-import { resolveAgentInboxAgentId, WORK_TYPES_HEADER } from '@northcx/const';
+import { WORK_TYPES_HEADER } from '@northcx/const';
 import { type Context as OtContext } from '@northcx/observability-otel/api';
 import { type ClientSecretPayload, type SpendOrigin } from '@northcx/types';
 import type { ClientMetadata } from '@northcx/utils/server';
@@ -7,11 +7,8 @@ import { parse } from 'cookie';
 import debug from 'debug';
 
 import { auth } from '@/auth';
-import { canUseWorkspaceApiKeys } from '@/business/server/workspaceApiKey';
 import { getServerDB } from '@/database/core/db-adaptor';
-import { ApiKeyModel } from '@/database/models/apiKey';
 import type { WorkTypeOptIn } from '@/database/models/work/registry';
-import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
 import { authEnv, NORTHCX_OIDC_AUTH_HEADER } from '@/envs/auth';
 import { extractTraceContext } from '@/libs/observability/traceparent';
@@ -25,7 +22,6 @@ import {
   type LlmRelayRequest,
   readLlmRelayRequest,
 } from '@/server/modules/AgentRuntime/llmRelay/requestScope';
-import { isApiKeyExpired, validateApiKeyFormat } from '@/utils/apiKey';
 import { getRequestClientGeo, type RequestClientGeo } from '@/utils/requestClientGeo';
 import { getRequestClientIP } from '@/utils/requestClientIP';
 
@@ -35,48 +31,6 @@ import { HETERO_OPERATION_JWT_PURPOSE } from '../utils/internalJwt';
 
 // Create context logger namespace
 const log = debug('northcx-trpc:lambda:context');
-const NORTHCX_API_KEY_HEADER = 'X-API-Key';
-
-interface ValidatedApiKey {
-  scopes: string[] | null;
-  userId: string;
-  workspaceId: string | null;
-}
-
-const validateApiKey = async (apiKey: string): Promise<ValidatedApiKey | null> => {
-  if (!validateApiKeyFormat(apiKey)) return null;
-
-  try {
-    const db = await getServerDB();
-    const apiKeyRecord = await ApiKeyModel.findByKey(db, apiKey);
-
-    if (!apiKeyRecord) return null;
-    if (!apiKeyRecord.enabled) return null;
-    if (isApiKeyExpired(apiKeyRecord.expiresAt)) return null;
-    // An agent inbox key works only on the REST agent inbox, never here.
-    if (resolveAgentInboxAgentId(apiKeyRecord.scopes)) return null;
-
-    const userApiKeyModel = new ApiKeyModel(
-      db,
-      apiKeyRecord.userId,
-      apiKeyRecord.workspaceId ?? undefined,
-    );
-    void userApiKeyModel.updateLastUsed(apiKeyRecord.id).catch((error) => {
-      log('Failed to update API key last used timestamp: %O', error);
-      console.error('Failed to update API key last used timestamp:', error);
-    });
-
-    return {
-      scopes: apiKeyRecord.scopes ?? null,
-      userId: apiKeyRecord.userId,
-      workspaceId: apiKeyRecord.workspaceId ?? null,
-    };
-  } catch (error) {
-    log('API key authentication failed: %O', error);
-    console.error('API key authentication failed, trying other methods:', error);
-    return null;
-  }
-};
 
 export interface OIDCAuth {
   // Other OIDC information that might be needed (optional, as payload contains all info)
@@ -101,9 +55,8 @@ export interface AuthContext {
    */
   actingAgentId?: string | null;
   /**
-   * Set only when the request authenticated via an API key: the key's
-   * capability scopes (`null` = full-access key). `undefined` means the
-   * request used another auth method and scope enforcement does not apply.
+   * Set only for a device run's caller token (`oidcAuth`): what the run may do as the person who
+   * started it. `undefined` means no scope limit applies.
    */
   apiKeyScopes?: string[] | null;
   /**
@@ -283,93 +236,6 @@ export const createLambdaContext = async (request: Request): Promise<LambdaConte
     workTypeOptIn,
     workspaceId,
   };
-
-  const apiKeyToken = request.headers.get(NORTHCX_API_KEY_HEADER)?.trim();
-  log('X-API-Key header: %s', apiKeyToken ? 'exists' : 'not found');
-
-  if (apiKeyToken) {
-    const apiKeyAuth = await validateApiKey(apiKeyToken);
-
-    if (!apiKeyAuth) {
-      log('API key authentication failed; rejecting request without fallback auth');
-
-      return createContextInner({
-        ...commonContext,
-        traceContext,
-        userId: null,
-      });
-    }
-
-    // Bind the key to its workspace, mirroring the OpenAPI surface
-    // (`resolveWorkspaceId` in packages/openapi): a personal key must not reach
-    // workspace data, and a workspace key must not be replayed against another
-    // workspace via the caller-supplied X-Workspace-Id header.
-    if (!apiKeyAuth.workspaceId && workspaceId) {
-      log('Personal API key cannot access workspace data; rejecting request');
-
-      return createContextInner({
-        ...commonContext,
-        traceContext,
-        userId: null,
-        workspaceId: undefined,
-      });
-    }
-
-    if (apiKeyAuth.workspaceId && workspaceId && workspaceId !== apiKeyAuth.workspaceId) {
-      log('Workspace API key cannot access a different workspace; rejecting request');
-
-      return createContextInner({
-        ...commonContext,
-        traceContext,
-        userId: null,
-        workspaceId: undefined,
-      });
-    }
-
-    // Same gates as the OpenAPI workspace middleware: the issuer must remain
-    // an active member, and the workspace must retain its API-key entitlement.
-    // Current RBAC is evaluated later and intersects with the key's scopes, so
-    // a role downgrade automatically narrows even a full-access key.
-    if (apiKeyAuth.workspaceId) {
-      const db = await getServerDB();
-      const isActiveMember = await hasActiveWorkspaceMembership(db, {
-        userId: apiKeyAuth.userId,
-        workspaceId: apiKeyAuth.workspaceId,
-      });
-
-      if (!isActiveMember) {
-        log('Workspace API key issuer is no longer an active member; rejecting request');
-
-        return createContextInner({
-          ...commonContext,
-          traceContext,
-          userId: null,
-          workspaceId: undefined,
-        });
-      }
-
-      if (!(await canUseWorkspaceApiKeys(apiKeyAuth.workspaceId))) {
-        log('Workspace API key access is not available for this workspace; rejecting request');
-
-        return createContextInner({
-          ...commonContext,
-          traceContext,
-          userId: null,
-          workspaceId: undefined,
-        });
-      }
-    }
-
-    log('API key authentication successful, userId: %s', apiKeyAuth.userId);
-
-    return createContextInner({
-      ...commonContext,
-      apiKeyScopes: apiKeyAuth.scopes,
-      traceContext,
-      userId: apiKeyAuth.userId,
-      workspaceId: apiKeyAuth.workspaceId ?? undefined,
-    });
-  }
 
   let userId;
   let oidcAuth;

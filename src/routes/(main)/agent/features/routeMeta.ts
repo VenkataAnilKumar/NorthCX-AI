@@ -5,7 +5,6 @@ import {
   FileUserIcon,
   GitBranchIcon,
   GraduationCapIcon,
-  InboxIcon,
   KeyRoundIcon,
   LibraryBigIcon,
   MailIcon,
@@ -158,11 +157,6 @@ const AutomationsDynamicMeta = lazy(() =>
     default: module.AutomationsDynamicMeta,
   })),
 );
-const InboxDynamicMeta = lazy(() =>
-  import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
-    default: module.InboxDynamicMeta,
-  })),
-);
 const WebhookDynamicMeta = lazy(() =>
   import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
     default: module.WebhookDynamicMeta,
@@ -267,13 +261,6 @@ export const agentMailRouteMeta = routeMeta({
   icon: MailIcon,
   Skeleton: createSurfaceSkeleton('list'),
   titleKey: 'navigation.mail',
-});
-
-export const agentInboxRouteMeta = routeMeta({
-  DynamicMeta: InboxDynamicMeta,
-  icon: InboxIcon,
-  Skeleton: createSurfaceSkeleton('list'),
-  titleKey: 'navigation.inbox',
 });
 
 export const agentAutomationsRouteMeta = routeMeta({

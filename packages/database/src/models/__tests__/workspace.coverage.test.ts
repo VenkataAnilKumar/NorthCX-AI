@@ -7,7 +7,6 @@ import { agentHistoryJobs, users, workspaceMembers, workspaces } from '../../sch
 import type { NorthCXDatabase } from '../../type';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE } from '../agentTransferJob';
 import {
-  getWorkspaceApiKeyMemberCreation,
   getWorkspaceConnectorMemberManage,
   hasActiveWorkspaceMembership,
   WorkspaceModel,
@@ -58,18 +57,6 @@ describe('workspace helpers coverage', () => {
     );
   });
 
-  it('getWorkspaceApiKeyMemberCreation falls back to all_members for missing or malformed settings', () => {
-    expect(getWorkspaceApiKeyMemberCreation(null)).toBe('all_members');
-    expect(getWorkspaceApiKeyMemberCreation('not-an-object')).toBe('all_members');
-    expect(getWorkspaceApiKeyMemberCreation({ apiKey: 'not-an-object' })).toBe('all_members');
-    expect(getWorkspaceApiKeyMemberCreation({ apiKey: { memberCreation: 'admins_only' } })).toBe(
-      'admins_only',
-    );
-    expect(getWorkspaceApiKeyMemberCreation({ apiKey: { memberCreation: 'unknown' } })).toBe(
-      'all_members',
-    );
-  });
-
   it('getWorkspaceConnectorMemberManage falls back to all_members for missing or malformed settings', () => {
     expect(getWorkspaceConnectorMemberManage(undefined)).toBe('all_members');
     expect(getWorkspaceConnectorMemberManage(42)).toBe('all_members');
@@ -87,10 +74,8 @@ describe('WorkspaceModel coverage', () => {
   it('reads admins_only back through the stored settings', async () => {
     const model = new WorkspaceModel(serverDB, ownerId);
 
-    await model.updateApiKeyMemberCreation(workspaceId, 'admins_only');
     await model.updateConnectorMemberManage(workspaceId, 'admins_only');
 
-    expect(await model.getApiKeyMemberCreation(workspaceId)).toBe('admins_only');
     expect(await model.getConnectorMemberManage(workspaceId)).toBe('admins_only');
   });
 

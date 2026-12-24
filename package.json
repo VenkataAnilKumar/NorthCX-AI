@@ -280,7 +280,6 @@
     "@northcx/memory-user-memory": "workspace:*",
     "@northcx/model-runtime": "workspace:*",
     "@northcx/observability-otel": "workspace:*",
-    "@northcx/openapi": "workspace:*",
     "@northcx/prompts": "workspace:*",
     "@northcx/shared-tool-ui": "workspace:*",
     "@northcx/ssrf-safe-fetch": "workspace:*",

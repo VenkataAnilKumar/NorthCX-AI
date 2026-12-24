@@ -40,7 +40,6 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
   // One flag switches on everything that wakes an agent from outside: its list and its webhooks.
   const webhookSupported = useServerConfigStore(serverConfigSelectors.enableWebhook);
   const isHeterogeneous = useAgentStore(agentByIdSelectors.isAgentHeterogeneousById(agentId));
-  const isHosted = useAgentStore(agentByIdSelectors.isAgentHostedById(agentId));
   const instructionSupported = useAgentStore(
     agentByIdSelectors.isAgentSystemRoleAppliedById(agentId),
   );
@@ -65,7 +64,6 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
         deliveriesSupported,
         environmentSupported,
         graphSupported,
-        hosted: isHosted,
         instructionSupported,
         labels: {
           'automations': t('tab.automations'),
@@ -75,7 +73,6 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
           'engine': t('tab.engine'),
           'environment': t('tab.environment'),
           'graph': t('agentTab.graph', { ns: 'setting' }),
-          'inbox': t('tab.inbox'),
           'instruction': t('tab.instruction'),
           'knowledge': t('tab.knowledge'),
           'mail': t('tab.mail'),
@@ -109,7 +106,6 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
       graphSupported,
       instructionSupported,
       isHeterogeneous,
-      isHosted,
       mailSupported,
       openingSupported,
       permissionSupported,

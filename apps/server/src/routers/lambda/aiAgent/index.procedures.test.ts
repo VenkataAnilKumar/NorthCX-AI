@@ -21,18 +21,14 @@ describe('aiAgentRouter procedures', () => {
 function expected(): Array<[name: string, type: 'mutation' | 'query']> {
   return [
     ['beginLocalHeteroRunFee', 'mutation'],
-    ['beginServerDefaultHeterogeneousOperation', 'mutation'],
-    ['cancelServerDefaultHeterogeneousOperation', 'mutation'],
     ['cancelWorktreeTurn', 'mutation'],
     ['createClientGroupAgentTaskThread', 'mutation'],
     ['createClientTaskThread', 'mutation'],
-    ['describeServerDefaultHeterogeneousModel', 'mutation'],
     ['execAgent', 'mutation'],
     ['execAgents', 'mutation'],
     ['execGroupAgent', 'mutation'],
     ['execSubAgentTask', 'mutation'],
     ['finishLocalHeteroRunFee', 'mutation'],
-    ['finishServerDefaultHeterogeneousOperation', 'mutation'],
     ['getAgentInterventionReview', 'mutation'],
     ['getAgentInterventionReviewBySource', 'mutation'],
     ['getHeteroInterventionReview', 'mutation'],
