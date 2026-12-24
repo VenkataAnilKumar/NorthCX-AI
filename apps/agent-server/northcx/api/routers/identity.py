@@ -13,6 +13,7 @@ from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import KeyBody
 from northcx.api.responses import AccessKeyList, Me
+from northcx.api.staff_responses import AccessKey, AuditCheck, AuditNames, AuditPage, NewAccessKey
 
 
 def register(app: FastAPI, d: AppDeps) -> None:
@@ -76,7 +77,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def list_keys(request: Request) -> Any:
         return {"roles": {r: sorted(p) for r, p in ROLES.items()}, "keys": [key_json(k) for k in await access.keys_of(request.state.identity.tenant)]}
 
-    @app.post("/v1/keys", status_code=201)
+    @app.post("/v1/keys", status_code=201, responses={201: {"model": NewAccessKey}})
     async def create_key(body: KeyBody, request: Request) -> Any:
         try:
             key, secret = await access.issue(body.name, body.role, actor(request, None), body.expires_in_days, body.agents, body.environments, request.state.identity.tenant)
@@ -85,7 +86,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "key.create", key.prefix, name=key.name, role=key.role, expires=key.expires_at, agents=key.agents, environments=key.environments)
         return JSONResponse({**key_json(key), "key": secret}, status_code=201)  # the only time the secret is shown
 
-    @app.post("/v1/keys/{key_id}/revoke")
+    @app.post("/v1/keys/{key_id}/revoke", responses={200: {"model": AccessKey}})
     async def revoke_key(key_id: str, request: Request) -> Any:
         try:
             key = await access.revoke(key_id, actor(request, None), request.state.identity.tenant)
@@ -96,19 +97,19 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "key.revoke", key.prefix, name=key.name, role=key.role)
         return key_json(key)
 
-    @app.get("/v1/audit")
+    @app.get("/v1/audit", responses={200: {"model": AuditPage}})
     async def audit_log(request: Request, limit: int = 100, before: int | None = None, actor_name: str | None = None, action: str | None = None) -> Any:
         rows = await audit.list(max(1, min(limit, 500)), before, actor_name, action, request.state.identity.tenant)
         return {"entries": [{"id": e.id, "at": e.at, "actor": e.actor, "role": e.role, "keyId": e.key_id, "action": e.action,
                              "target": e.target, "outcome": e.outcome, "detail": e.detail} for e in rows]}
 
-    @app.get("/v1/audit/names")
+    @app.get("/v1/audit/names", responses={200: {"model": AuditNames}})
     async def audit_names(request: Request) -> Any:
         """Every actor and action the log holds, for choosing a filter."""
         actors, actions = await audit.names(request.state.identity.tenant)
         return {"actors": actors, "actions": actions}
 
-    @app.get("/v1/audit/verify")
+    @app.get("/v1/audit/verify", responses={200: {"model": AuditCheck}})
     async def audit_verify(request: Request) -> Any:
         v = await audit.verify()
         if request.state.identity.tenant != DEFAULT_TENANT:  # the chain runs through every tenant's entries, so a tenant learns only whether it holds

@@ -1,10 +1,9 @@
 import type {
-  NorthCXAutomation,
+  AgentServer,
   NorthCXAutomationAction,
   NorthCXAutomationCatalog,
   NorthCXAutomationDefinition,
   NorthCXAutomationDetail,
-  NorthCXAutomationRun,
   NorthCXAutomations,
 } from '@northcx/types';
 
@@ -18,8 +17,8 @@ const automationRunPath = (id: string) => `/v1/automation-runs/${encodeURICompon
 export class AutomationsApi extends NorthCXClient {
   automations = async (): Promise<NorthCXAutomations> => {
     const [{ automations, enabled }, { runs }] = await Promise.all([
-      this.request<{ automations: NorthCXAutomation[]; enabled: boolean }>('/v1/automations'),
-      this.request<{ runs: NorthCXAutomationRun[] }>('/v1/automation-runs?status=waiting'),
+      this.request<AgentServer.AutomationList>('/v1/automations'),
+      this.request<AgentServer.AutomationRunList>('/v1/automation-runs?status=waiting'),
     ]);
     return { automations, enabled, waiting: runs };
   };
@@ -27,7 +26,7 @@ export class AutomationsApi extends NorthCXClient {
   /** What automations can use here. NorthCX also lists what these screens do not offer. */
   automationCatalog = async (): Promise<NorthCXAutomationCatalog> => {
     const { agents, assistants, destinations, events, reports } =
-      await this.request<NorthCXAutomationCatalog>('/v1/automations-catalog');
+      await this.request<AgentServer.AutomationCatalog>('/v1/automations-catalog');
     return { agents, assistants, destinations, events, reports };
   };
 
@@ -35,36 +34,47 @@ export class AutomationsApi extends NorthCXClient {
 
   /** The newest 30 runs. */
   automationRuns = async (id: string) =>
-    (await this.request<{ runs: NorthCXAutomationRun[] }>(`${automationPath(id)}/runs`)).runs;
+    (await this.request<AgentServer.AutomationRunList>(`${automationPath(id)}/runs`)).runs;
 
-  automationRun = (id: string) => this.request<NorthCXAutomationRun>(automationRunPath(id));
+  automationRun = (id: string) => this.request<AgentServer.AutomationRun>(automationRunPath(id));
 
   /** Saves a draft. It does nothing until it is sent for approval and a second person agrees. */
   saveAutomation = async (definition: NorthCXAutomationDefinition, isNew: boolean) => {
     const { id, version } = isNew
-      ? await this.request<NorthCXAutomation>('/v1/automations', { definition })
-      : await this.request<NorthCXAutomation>(
+      ? await this.request<AgentServer.AutomationSaved>('/v1/automations', {
+          definition,
+        } satisfies AgentServer.AutomationBody)
+      : await this.request<AgentServer.AutomationSaved>(
           automationPath(definition.id),
-          { definition },
+          { definition } satisfies AgentServer.AutomationBody,
           { method: 'PUT' },
         );
     return { id, version };
   };
 
   changeAutomation = async (id: string, action: NorthCXAutomationAction, note?: string) => {
-    await this.request(`${automationPath(id)}/${action}`, { note });
+    await this.request(`${automationPath(id)}/${action}`, {
+      note,
+    } satisfies AgentServer.OrgPolicyDecisionBody);
   };
 
   /** NorthCX answers as soon as the run has started. */
   runAutomation = async (id: string) => {
-    const run = await this.request<NorthCXAutomationRun>(`${automationPath(id)}/run`, {});
+    const run = await this.request<AgentServer.AutomationRun>(`${automationPath(id)}/run`, {});
     return { id: run.id };
   };
 
   answerAutomationRun = (id: string, approve: boolean, note?: string) =>
-    this.request<NorthCXAutomationRun>(`${automationRunPath(id)}/decision`, { approve, note });
+    this.request<AgentServer.AutomationRun>(`${automationRunPath(id)}/decision`, {
+      approve,
+      note,
+    } satisfies AgentServer.AutomationDecisionBody);
 
   /** Off stops every automation, and running ones at their next step. */
   switchAutomations = (enabled: boolean) =>
-    this.request<{ enabled: boolean }>('/v1/automation-settings', { enabled }, { method: 'PUT' });
+    this.request<AgentServer.Enabled>(
+      '/v1/automation-settings',
+      { enabled } satisfies AgentServer.AutomationSettingsBody,
+      { method: 'PUT' },
+    );
 }

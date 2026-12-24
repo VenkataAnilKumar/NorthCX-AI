@@ -56,10 +56,12 @@ describe('conversationMeta', () => {
 
 describe('ratingText', () => {
   it('says how many ratings an average rests on', () => {
-    expect(ratingText({ average: 4.5, handedOff: 0, rated: 2 })).toBe(
+    expect(ratingText({ average: 4.5, counts: '', handedOff: 0, rated: 2 })).toBe(
       '4.5 out of 5, from 2 conversations',
     );
-    expect(ratingText({ average: null, handedOff: 0, rated: 0 })).toBe('No ratings yet');
+    expect(ratingText({ average: null, counts: '', handedOff: 0, rated: 0 })).toBe(
+      'No ratings yet',
+    );
   });
 });
 

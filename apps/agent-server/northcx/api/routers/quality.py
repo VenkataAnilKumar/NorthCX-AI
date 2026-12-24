@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import CoachingBody, JudgeBody, RubricBody
+from northcx.api.staff_responses import Calibration, CoachingEntry, CoachingList, Deleted, ModelOpinion, Rubric, RubricReset, Scorecards
 from northcx.insights import ratio
 from northcx.privacy import customer_ref
 from northcx.qa import CHECKS, JUDGE_SYSTEM, CoachingNote, InMemoryCoaching, InMemoryJudgements, Judgement, QAError, RubricService, calibration, parse_judgement, score
@@ -54,11 +55,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 "passRate": ratio(sum(s >= rubric["passMark"] for s in scores), len(scores)), "passMark": rubric["passMark"]}
     app.state.report_quality = quality_report
 
-    @app.get("/v1/quality/rubric")
+    @app.get("/v1/quality/rubric", responses={200: {"model": Rubric}})
     async def get_rubric() -> Any:
         return {**await rubrics.get(), "checks": {"kinds": list(CHECKS)}}
 
-    @app.put("/v1/quality/rubric")
+    @app.put("/v1/quality/rubric", responses={200: {"model": Rubric}})
     async def put_rubric(body: RubricBody, request: Request) -> Any:
         try:
             out = await rubrics.put(body.model_dump(by_alias=True), request.state.identity.name)
@@ -67,13 +68,13 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "quality.rubric", f"v{out['version']}", criteria=len(out["criteria"]), passMark=out["passMark"], sample=out["sample"])
         return out
 
-    @app.delete("/v1/quality/rubric")
+    @app.delete("/v1/quality/rubric", responses={200: {"model": RubricReset}})
     async def reset_rubric(request: Request) -> Any:
         gone = await rubrics.reset()
         await record(request, "quality.rubric_reset", "default", had_custom=gone)
         return {"reset": gone}
 
-    @app.get("/v1/quality/scorecards")
+    @app.get("/v1/quality/scorecards", responses={200: {"model": Scorecards}})
     async def scorecards(days: int = 7, agent: str | None = None) -> Any:
         """Score every conversation in the period against the rubric. Checks that did not apply to a conversation are left out of its score."""
         if not 1 <= days <= 90:
@@ -99,7 +100,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 "lowest": [{"sessionId": s, **results[s]} for s in worst], "sampleToReview": to_review, **meta,
                 "note": "Scores come from recorded facts, not from reading the conversation; they point you at conversations to read, and calibration shows how far to trust them."}
 
-    @app.get("/v1/quality/calibration")
+    @app.get("/v1/quality/calibration", responses={200: {"model": Calibration}})
     async def quality_calibration(days: int = 30) -> Any:
         if not 1 <= days <= 90:
             return _err(400, "bad_request", "days must be between 1 and 90")
@@ -110,7 +111,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 "model": {"judged": len(mine), "compared": model["compared"], "agreement": model["agreement"], "disagreements": model["disagreements"],
                           "note": "The model's verdicts are compared with reviewers' verdicts on the same conversations. Until the agreement is high on a good number of them, treat a model verdict as a pointer, not a result."}}
 
-    @app.post("/v1/quality/judge")
+    @app.post("/v1/quality/judge", responses={200: {"model": ModelOpinion}})
     async def judge(body: JudgeBody, request: Request) -> Any:
         """Ask the model for a verdict on one conversation. It reads the masked transcript only, costs a model call, and never replaces a reviewer: it is stored apart and compared with reviews in calibration."""
         from northcx.handoffs import transcript
@@ -137,11 +138,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "quality.judge", customer_ref(body.session_id), verdict=j.verdict)
         return j.to_dict()
 
-    @app.get("/v1/quality/coaching")
+    @app.get("/v1/quality/coaching", responses={200: {"model": CoachingList}})
     async def list_coaching(sessionId: str | None = None, about: str | None = None) -> Any:
         return {"notes": [n.to_dict() for n in await coaching.list(sessionId, about, 100)]}
 
-    @app.post("/v1/quality/coaching", status_code=201)
+    @app.post("/v1/quality/coaching", status_code=201, responses={201: {"model": CoachingEntry}})
     async def add_coaching(body: CoachingBody, request: Request) -> Any:
         from northcx.memory import MemoryRejected
         from northcx.workspace import screen_staff_note
@@ -156,7 +157,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "quality.coaching", n.id, about=n.about)
         return n.to_dict()
 
-    @app.delete("/v1/quality/coaching/{note_id}")
+    @app.delete("/v1/quality/coaching/{note_id}", responses={200: {"model": Deleted}})
     async def delete_coaching(note_id: str, request: Request) -> Any:
         who = request.state.identity
         mine = next((n for n in await coaching.list(None, None, 1000) if n.id == note_id), None)

@@ -117,7 +117,7 @@ declare global {
        * Generic JWKS key for signing/verifying JWTs.
        * Used for internal service authentication and other cryptographic operations.
        * Must be a JWKS JSON string containing an RS256 RSA key pair.
-       * Can be generated using `node scripts/generate-oidc-jwk.mjs`.
+       * Can be generated using `node scripts/makeSigningKey.mjs`.
        */
       JWKS_KEY?: string;
 

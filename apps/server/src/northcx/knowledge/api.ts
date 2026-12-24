@@ -1,15 +1,4 @@
-import type {
-  NorthCXCrawl,
-  NorthCXCrawlSchedule,
-  NorthCXKnowledgeDocument,
-  NorthCXKnowledgeDocumentText,
-  NorthCXKnowledgeSource,
-  NorthCXPassage,
-  NorthCXSaveStatus,
-  NorthCXSearchIndex,
-  NorthCXWebsites,
-  NorthCXWebsiteSettings,
-} from '@northcx/types';
+import type { AgentServer, NorthCXWebsites, NorthCXWebsiteSettings } from '@northcx/types';
 
 import { NorthCXClient } from '@/server/northcx/shared/client';
 
@@ -25,10 +14,13 @@ const documentPath = (sourceId: string, externalId: string) =>
 /** What the agent server offers the knowledge tab. */
 export class KnowledgeApi extends NorthCXClient {
   knowledgeSources = async () =>
-    (await this.request<{ sources: NorthCXKnowledgeSource[] }>('/v1/knowledge/sources')).sources;
+    (await this.request<AgentServer.KnowledgeSourceList>('/v1/knowledge/sources')).sources;
 
   createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
-    this.request<{ id: string }>('/v1/knowledge/sources', source);
+    this.request<AgentServer.KnowledgeSource>(
+      '/v1/knowledge/sources',
+      source satisfies AgentServer.SourceBody,
+    );
 
   /** `null` days: its documents never go out of date. */
   changeKnowledgeSource = ({
@@ -39,12 +31,16 @@ export class KnowledgeApi extends NorthCXClient {
     name: string;
     staleAfterDays: number | null;
   }) =>
-    this.request<{ id: string }>(`/v1/knowledge/sources/${encodeURIComponent(id)}`, settings, {
-      method: 'PUT',
-    });
+    this.request<AgentServer.KnowledgeSource>(
+      `/v1/knowledge/sources/${encodeURIComponent(id)}`,
+      settings satisfies AgentServer.SourceSettingsBody,
+      {
+        method: 'PUT',
+      },
+    );
 
   deleteKnowledgeSource = (id: string) =>
-    this.request<{ documents: number }>(
+    this.request<AgentServer.KnowledgeSourceDeleted>(
       `/v1/knowledge/sources/${encodeURIComponent(id)}`,
       undefined,
       { method: 'DELETE' },
@@ -54,14 +50,14 @@ export class KnowledgeApi extends NorthCXClient {
     const query = new URLSearchParams({ limit: String(MAX_DOCUMENTS) });
     if (sourceId) query.set('source', sourceId);
     if (stale) query.set('stale', 'true');
-    const { documents } = await this.request<{ documents: NorthCXKnowledgeDocument[] }>(
+    const { documents } = await this.request<AgentServer.KnowledgeDocumentList>(
       `/v1/knowledge/documents?${query}`,
     );
     return { documents, more: documents.length >= MAX_DOCUMENTS };
   };
 
   document = (sourceId: string, externalId: string) =>
-    this.request<NorthCXKnowledgeDocumentText>(documentPath(sourceId, externalId));
+    this.request<AgentServer.KnowledgeDocumentText>(documentPath(sourceId, externalId));
 
   /** A person has just been through the text, so it counts as right from now. */
   saveDocument = (
@@ -69,20 +65,20 @@ export class KnowledgeApi extends NorthCXClient {
     externalId: string,
     { text, title, url }: { text: string; title: string; url?: string },
   ) =>
-    this.request<{ status: NorthCXSaveStatus }>(
+    this.request<AgentServer.KnowledgeDocumentSaved>(
       documentPath(sourceId, externalId),
-      { sourceUpdatedAt: Date.now() / 1000, text, title, url },
+      { sourceUpdatedAt: Date.now() / 1000, text, title, url } satisfies AgentServer.DocumentBody,
       { method: 'PUT' },
     );
 
   deleteDocument = (sourceId: string, externalId: string) =>
-    this.request<{ deleted: boolean }>(documentPath(sourceId, externalId), undefined, {
+    this.request<AgentServer.Deleted>(documentPath(sourceId, externalId), undefined, {
       method: 'DELETE',
     });
 
   /** NorthCX names the document after the file, so the same file name replaces the earlier one. */
   importFile = (sourceId: string, filename: string, file: Uint8Array) =>
-    this.request<{ status: NorthCXSaveStatus }>(
+    this.request<AgentServer.KnowledgeFileImported>(
       `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/import?${new URLSearchParams({ filename })}`,
       file,
       { timeout: IMPORT_TIMEOUT_MS },
@@ -91,40 +87,39 @@ export class KnowledgeApi extends NorthCXClient {
   searchKnowledge = async (question: string, sourceId?: string) => {
     const query = new URLSearchParams({ q: question });
     if (sourceId) query.set('source', sourceId);
-    return (await this.request<{ passages: NorthCXPassage[] }>(`/v1/knowledge/search?${query}`))
+    return (await this.request<AgentServer.KnowledgePassageList>(`/v1/knowledge/search?${query}`))
       .passages;
   };
 
-  searchIndex = () => this.request<NorthCXSearchIndex>('/v1/knowledge/index');
+  searchIndex = () => this.request<AgentServer.SearchIndex>('/v1/knowledge/index');
 
   websites = async (): Promise<NorthCXWebsites> => {
     const [{ crawls, enabled }, { schedules }] = await Promise.all([
-      this.request<{ crawls: NorthCXCrawl[]; enabled: boolean }>('/v1/knowledge/crawls'),
-      this.request<{ schedules: NorthCXCrawlSchedule[] }>('/v1/knowledge/schedules'),
+      this.request<AgentServer.CrawlList>('/v1/knowledge/crawls'),
+      this.request<AgentServer.CrawlScheduleList>('/v1/knowledge/schedules'),
     ]);
     return { crawls, enabled, schedules };
   };
 
   readWebsite = (sourceId: string, settings: NorthCXWebsiteSettings) =>
-    this.request<NorthCXCrawl>(
+    this.request<AgentServer.Crawl>(
       `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/crawl`,
-      settings,
+      settings satisfies AgentServer.CrawlBody,
     );
 
   scheduleWebsite = (sourceId: string, settings: NorthCXWebsiteSettings, everyHours: number) =>
-    this.request<NorthCXCrawlSchedule>(
+    this.request<AgentServer.CrawlSchedule>(
       `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/schedule`,
-      { ...settings, everyHours },
+      { ...settings, everyHours } satisfies AgentServer.ScheduleBody,
     );
 
   enableSchedule = (id: string, enabled: boolean) =>
-    this.request<{ enabled: boolean }>(
-      `/v1/knowledge/schedules/${encodeURIComponent(id)}/enabled`,
-      { enabled },
-    );
+    this.request<AgentServer.Enabled>(`/v1/knowledge/schedules/${encodeURIComponent(id)}/enabled`, {
+      enabled,
+    } satisfies AgentServer.EnabledBody);
 
   deleteSchedule = (id: string) =>
-    this.request<{ deleted: boolean }>(
+    this.request<AgentServer.Deleted>(
       `/v1/knowledge/schedules/${encodeURIComponent(id)}`,
       undefined,
       { method: 'DELETE' },

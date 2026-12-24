@@ -12,6 +12,8 @@ from northcx.access import Identity
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import AutomationBody, AutomationDecisionBody, AutomationDraftBody, AutomationRunBody, AutomationSettingsBody, OrgPolicyDecisionBody
+from northcx.api.staff_responses import (Automation, AutomationCatalog, AutomationDetail, AutomationList, AutomationPaused, AutomationRun,
+                                         AutomationRunList, AutomationSaved, Enabled)
 from northcx.automations import AutomationError, AutomationService, Hooks, InMemoryAutomations, TRIGGER_TYPES, validate_definition
 from northcx.idempotency import request_hash, scope_hash, valid_key
 from northcx.release_requests import principal
@@ -240,11 +242,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         last = (await svc.repo.runs(a.id, 1))[:1]
         return {**a.to_dict(), "paused": st["paused"], "nextRun": st["nextRun"], "lastRun": last[0].to_dict() if last else None}
 
-    @app.get("/v1/automation-settings")
+    @app.get("/v1/automation-settings", responses={200: {"model": Enabled}})
     async def get_settings() -> Any:
         return {"enabled": await svc.enabled()}
 
-    @app.put("/v1/automation-settings")
+    @app.put("/v1/automation-settings", responses={200: {"model": Enabled}})
     async def put_settings(body: AutomationSettingsBody, request: Request) -> Any:
         """The switch for every routine in the organization. Off: nothing starts and running ones stop at their next step."""
         await svc.set_enabled(body.enabled, request.state.identity.name)
@@ -253,11 +255,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "automations.all_enabled" if body.enabled else "automations.all_stopped", "organization")
         return {"enabled": body.enabled}
 
-    @app.get("/v1/automations")
+    @app.get("/v1/automations", responses={200: {"model": AutomationList}})
     async def list_automations() -> Any:
         return {"enabled": await svc.enabled(), "automations": [await summary(a) for a in await svc.repo.list()]}
 
-    @app.get("/v1/automations/{automation_id}")
+    @app.get("/v1/automations/{automation_id}", responses={200: {"model": AutomationDetail}})
     async def get_automation(automation_id: str) -> Any:
         vs = await svc.repo.versions(automation_id)
         if not vs:
@@ -265,7 +267,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         return {**await summary(vs[0]), "definition": vs[0].data, "yaml": yaml.safe_dump(vs[0].data, sort_keys=False, allow_unicode=True, width=100),
                 "versions": [{"version": v.version, "status": v.status, "createdBy": v.created_by, "decidedBy": v.decided_by} for v in vs]}
 
-    @app.post("/v1/automations", status_code=201)
+    @app.post("/v1/automations", status_code=201, responses={201: {"model": AutomationSaved}})
     async def create(body: AutomationBody, request: Request) -> Any:
         try:
             a = await svc.create(definition(body), principal(request.state.identity))
@@ -274,7 +276,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "automation.create", a.id, version=a.version)
         return {**a.to_dict(full=True), **({"webhookSecret": svc.webhook_secret(a)} if a.nonce else {})}      # the secret is shown now and can be replaced, not read again
 
-    @app.put("/v1/automations/{automation_id}")
+    @app.put("/v1/automations/{automation_id}", responses={200: {"model": AutomationSaved}})
     async def revise(automation_id: str, body: AutomationBody, request: Request) -> Any:
         try:
             a = await svc.revise(automation_id, definition(body), principal(request.state.identity))
@@ -283,7 +285,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "automation.edit", a.id, version=a.version)
         return a.to_dict(full=True)
 
-    @app.post("/v1/automations/{automation_id}/propose")
+    @app.post("/v1/automations/{automation_id}/propose", responses={200: {"model": Automation}})
     async def propose(automation_id: str, request: Request) -> Any:
         try:
             a = await svc.propose(automation_id, principal(request.state.identity))
@@ -302,15 +304,15 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, action, a.id, version=a.version, proposedBy=a.proposed_by)
         return a.to_dict()
 
-    @app.post("/v1/automations/{automation_id}/approve")
+    @app.post("/v1/automations/{automation_id}/approve", responses={200: {"model": Automation}})
     async def approve(automation_id: str, body: OrgPolicyDecisionBody, request: Request) -> Any:
         return await decide(automation_id, request, True, body.note)
 
-    @app.post("/v1/automations/{automation_id}/reject")
+    @app.post("/v1/automations/{automation_id}/reject", responses={200: {"model": Automation}})
     async def reject(automation_id: str, body: OrgPolicyDecisionBody, request: Request) -> Any:
         return await decide(automation_id, request, False, body.note)
 
-    @app.post("/v1/automations/{automation_id}/retire")
+    @app.post("/v1/automations/{automation_id}/retire", responses={200: {"model": Automation}})
     async def retire(automation_id: str, body: OrgPolicyDecisionBody, request: Request) -> Any:
         try:
             a = await svc.retire(automation_id, principal(request.state.identity), body.note)
@@ -327,11 +329,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "automation.pause" if paused else "automation.resume", automation_id)
         return {"id": automation_id, "paused": st["paused"]}
 
-    @app.post("/v1/automations/{automation_id}/pause")
+    @app.post("/v1/automations/{automation_id}/pause", responses={200: {"model": AutomationPaused}})
     async def pause_one(automation_id: str, request: Request) -> Any:
         return await pause(automation_id, request, True)
 
-    @app.post("/v1/automations/{automation_id}/resume")
+    @app.post("/v1/automations/{automation_id}/resume", responses={200: {"model": AutomationPaused}})
     async def resume_one(automation_id: str, request: Request) -> Any:
         return await pause(automation_id, request, False)
 
@@ -359,7 +361,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, f"automation.{trigger}", automation_id, run=run.id)
         return JSONResponse(run.to_dict(), status_code=202)
 
-    @app.post("/v1/automations/{automation_id}/run")
+    @app.post("/v1/automations/{automation_id}/run", responses={202: {"model": AutomationRun}})
     async def run_now(automation_id: str, body: AutomationRunBody, request: Request) -> Any:
         return await start(automation_id, request, "manual", body.input)
 
@@ -400,7 +402,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 await d.idem.abandon(scope)
         return res
 
-    @app.get("/v1/automations-catalog")
+    @app.get("/v1/automations-catalog", responses={200: {"model": AutomationCatalog}})
     async def catalog() -> Any:
         """What a routine may name: the choices the editor offers."""
         h = svc.hooks
@@ -443,13 +445,13 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "automation.draft", "builder", chars=len(body.description), valid=out["definition"] is not None)
         return out
 
-    @app.get("/v1/automation-runs")
+    @app.get("/v1/automation-runs", responses={200: {"model": AutomationRunList}})
     async def list_runs(status: str | None = None, limit: int = 50) -> Any:
         """Recent runs of every routine; `status=waiting` is what is waiting for a person."""
         rows = await svc.repo.runs(None, 200)
         return {"runs": [r.to_dict() for r in rows if status is None or r.status == status][: max(1, min(limit, 100))]}
 
-    @app.post("/v1/automation-runs/{run_id}/decision")
+    @app.post("/v1/automation-runs/{run_id}/decision", responses={200: {"model": AutomationRun}})
     async def decide_run(run_id: str, body: AutomationDecisionBody, request: Request) -> Any:
         """Answer a routine that is waiting for a person. Needs the permission to decide approvals; not the person who started the run."""
         who = request.state.identity
@@ -468,11 +470,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "automation.decide", run_id, approved=body.approve, automation=run.automation_id)
         return run.to_dict()
 
-    @app.get("/v1/automations/{automation_id}/runs")
+    @app.get("/v1/automations/{automation_id}/runs", responses={200: {"model": AutomationRunList}})
     async def runs(automation_id: str, limit: int = 30) -> Any:
         return {"runs": [r.to_dict() for r in await svc.repo.runs(automation_id, max(1, min(limit, 100)))]}
 
-    @app.get("/v1/automation-runs/{run_id}")
+    @app.get("/v1/automation-runs/{run_id}", responses={200: {"model": AutomationRun}})
     async def get_run(run_id: str) -> Any:
         r = await svc.repo.get_run(run_id)
         return r.to_dict() if r else _err(404, "not_found", "Unknown run")

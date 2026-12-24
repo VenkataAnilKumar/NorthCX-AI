@@ -10,6 +10,7 @@ from northcx.api.common import who_is
 from northcx.api.deps import AppDeps
 from northcx.api.models import PrivacyRequestBody, RetentionBody
 from northcx.api.responses import ConversationErased
+from northcx.api.staff_responses import CustomerErased, CustomerExport
 from northcx.privacy import customer_ref
 
 
@@ -31,13 +32,13 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "privacy.erase.customer", customer_ref(customer_id), **r, **why)
         return r
 
-    @app.post("/v1/privacy/export")
+    @app.post("/v1/privacy/export", responses={200: {"model": CustomerExport}})
     async def privacy_export_request(body: PrivacyRequestBody, request: Request) -> Any:
         """The customer goes in the body, never in a URL, so that they do not end up in logs. The reason is kept in the audit log."""
         cid = await who_is(privacy, body)
         return cid if isinstance(cid, JSONResponse) else await export(cid, request, reason=body.reason.strip())
 
-    @app.post("/v1/privacy/erase")
+    @app.post("/v1/privacy/erase", responses={200: {"model": CustomerErased}})
     async def privacy_erase_request(body: PrivacyRequestBody, request: Request) -> Any:
         cid = await who_is(privacy, body)
         return cid if isinstance(cid, JSONResponse) else await erase(cid, request, reason=body.reason.strip())

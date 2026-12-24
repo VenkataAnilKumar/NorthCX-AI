@@ -10,12 +10,14 @@ The app was developed and checked with the versions below. Others may work but w
 | pnpm and Bun                           | pnpm 12      | Installs packages; the build script calls `bun`           |
 | PostgreSQL with the `vector` extension | 16           | Stores everything the app saves                           |
 | Redis                                  | 7            | Sign-in sessions and background work                      |
-| S3-compatible storage                  | Not tested   | File uploads. The app starts without it, but uploads fail |
+| S3-compatible storage                  | RustFS       | File uploads. The app starts without it, but uploads fail |
 | Python                                 | 3.13         | Runs the agent server. 3.12 is the oldest it accepts      |
 
 The build is set to use up to 8 GB of memory.
 
 NorthCX-AI is two programs in one repository: the app, and the agent server in `apps/agent-server`, which runs the customer agents, approvals and audit log. They share one `.env` and start with one command.
+
+To run everything in Docker instead, databases and file storage included, go to [Run it in Docker](#run-it-in-docker).
 
 ## 1. Settings
 
@@ -47,6 +49,12 @@ Copy `.env.example` to `.env` and set these. The example file explains the rest.
 To try the product without a model, set `NORTHCX_DEMO=1` in place of `ANTHROPIC_API_KEY`. Replies then come from keyword rules, not an AI.
 
 The agent server's other settings go in the same `.env`. [Running the agent server](../apps/agent-server/docs/deployment-guide.md) explains each one.
+
+Then add `JWKS_KEY`, which signs the server's calls to itself. Without it, assistants cannot read uploaded files:
+
+```bash
+node scripts/makeSigningKey.mjs >> .env
+```
 
 Never commit `.env`.
 
@@ -106,6 +114,31 @@ pnpm start
 
 The app listens on port 3210, so set `APP_URL` to `http://localhost:3210` first. `pnpm start` also starts the agent server, and when one of the two stops, it stops the other.
 
+## Run it in Docker
+
+This starts the app, the agent server, PostgreSQL 17, Redis, file storage and web search on one computer. You need Docker with Compose, and about 8 GB of free memory for the first build.
+
+```bash
+cd docker-compose/deploy
+cp .env.example .env
+docker run --rm -i node:24-slim node --input-type=module - < ../../scripts/makeSigningKey.mjs >> .env
+```
+
+The last line adds a signing key to `.env`. Open that file and replace every value that starts with `YOUR_`; the line above each one says how. Put in `ANTHROPIC_API_KEY`, or set `NORTHCX_DEMO=1` to try the product without a model. Set `AUTH_ALLOWED_EMAILS` too, if other people can reach the address. Then:
+
+```bash
+docker compose build
+docker compose run --rm agent-server python -m northcx.keys create --name "Your name" --role admin
+docker compose up -d --wait
+```
+
+The second line prints your access key once. Open `http://localhost:3210`, sign up, and [connect the key](#3-connect-your-access-key).
+
+- **Other computers:** set `APP_URL` and `S3_ENDPOINT` to addresses people's browsers can open, not `localhost`, and put a web server with HTTPS in front.
+- **Ports:** the databases answer only on this computer. If it already uses 5432 or 6379, change them in `docker-compose.yml`.
+- **Files are private:** the store refuses anyone without a link from the app, and those links expire.
+- **A newer version:** make a backup and get the new code. Then run `docker compose build`, `docker compose down` and `docker compose up -d --wait`. `down` stops everything and keeps your data.
+
 ## Back up and restore
 
 A full backup has four parts. The app can keep running while you make it.
@@ -127,7 +160,16 @@ mkdir -p -m 700 ~/northcx-backups
 pnpm agents backup --out "$HOME/northcx-backups/agents-$(date +%F).backup"
 ```
 
-Give the second command a full path, as here. Both files hold personal data and are not encrypted. Make them every day, keep copies on another computer, and delete old ones: they still hold customers you have deleted since.
+Give the second command a full path, as here. In Docker, use these instead, from `docker-compose/deploy`:
+
+```bash
+mkdir -p -m 700 ~/northcx-backups/files
+(umask 077 && docker compose exec -T postgresql pg_dump -U postgres --format=custom northcx > ~/northcx-backups/app-$(date +%F).dump)
+(umask 077 && docker compose exec -T postgresql pg_dump -U postgres --format=custom northcx_agents > ~/northcx-backups/agents-$(date +%F).dump)
+docker compose run --rm --user "$(id -u)" -v ~/northcx-backups/files:/backup files backup
+```
+
+The backups hold personal data and are not encrypted. Make them every day, keep copies on another computer, and delete old ones: they still hold customers you have deleted since. `files backup` only adds and updates, so files deleted in the app stay in that folder until you remove them.
 
 ### Restore
 
@@ -146,11 +188,26 @@ pnpm db:migrate
 
 Run `pg_dump` and `pg_restore` as the database user in your `.env`: add `--host=localhost --username=NAME` if that is not your own name on this computer. A database administrator has to run the `createdb` lines, with `--owner=NAME`, and the `psql` line; an ordinary database user may not add the extension. Copy the files back into the bucket, start the app, sign in, and choose **Audit log → Check the log**.
 
+In Docker, start from `docker-compose/deploy` with your saved `.env` in it, no `data` folder, and none of NorthCX's volumes (`docker volume ls` shows them). Then:
+
+```bash
+docker compose up -d --wait postgresql rustfs
+for name in northcx:app northcx_agents:agents; do
+  docker compose exec -T postgresql dropdb -U postgres --if-exists "${name%:*}"
+  docker compose exec -T postgresql createdb -U postgres --template=template0 "${name%:*}"
+  docker compose exec -T postgresql pg_restore -U postgres --exit-on-error --dbname="${name%:*}" < ~/northcx-backups/"${name#*:}"-2026-12-24.dump
+done
+docker compose run --rm --user "$(id -u)" -v ~/northcx-backups/files:/backup files restore
+docker compose up -d --wait
+```
+
+The loop deletes both databases before it fills them, so never run it on a copy you want to keep.
+
 A restored copy has the same automations and connections as the original. If you restore one only to test it, do not let both run at once, or customers could hear from both.
 
 Redis is not in the backup. A restored copy was tried with an empty one.
 
-This was tried on 24 December 2026 with small test databases on PostgreSQL 16. Every table came back with the same number of rows, and the old password and a saved access key worked. Copying uploaded files, and the Docker setup with its own PostgreSQL, have not been tried.
+Both ways were tried on 24 December 2026 with small test data: the first on PostgreSQL 16, Docker on its own PostgreSQL 17. Every table came back with the same number of rows. The old password and the saved access key worked, uploaded files opened, and the check of the audit log passed.
 
 ## Optional services
 

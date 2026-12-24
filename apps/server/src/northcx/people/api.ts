@@ -19,9 +19,9 @@ export class PeopleApi extends NorthCXClient {
   };
 
   createAccessKey = async (input: NorthCXAccessKeyInput): Promise<NorthCXNewAccessKey> => {
-    const { id, key, name } = await this.request<{ id: string; key: string; name: string }>(
+    const { id, key, name } = await this.request<AgentServer.NewAccessKey>(
       '/v1/keys',
-      input,
+      input satisfies AgentServer.KeyBody,
     );
     return { id, name, secret: key };
   };

@@ -2325,7 +2325,12 @@
                     "type": "number"
                   },
                   "mode": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "demo",
+                      "live",
+                      "scripted"
+                    ]
                   },
                   "source": {
                     "type": "string"
@@ -2334,10 +2339,28 @@
                     "type": "boolean"
                   },
                   "counts": {
-                    "additionalProperties": {
-                      "type": "integer"
+                    "properties": {
+                      "total": {
+                        "type": "integer"
+                      },
+                      "passed": {
+                        "type": "integer"
+                      },
+                      "failed": {
+                        "type": "integer"
+                      },
+                      "required_failed": {
+                        "type": "integer"
+                      }
                     },
-                    "type": "object"
+                    "additionalProperties": true,
+                    "type": "object",
+                    "required": [
+                      "total",
+                      "passed",
+                      "failed",
+                      "required_failed"
+                    ]
                   },
                   "seconds": {
                     "type": "number"
@@ -2401,7 +2424,12 @@
               "type": "number"
             },
             "mode": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "demo",
+                "live",
+                "scripted"
+              ]
             },
             "source": {
               "type": "string"
@@ -2410,10 +2438,28 @@
               "type": "boolean"
             },
             "counts": {
-              "additionalProperties": {
-                "type": "integer"
+              "properties": {
+                "total": {
+                  "type": "integer"
+                },
+                "passed": {
+                  "type": "integer"
+                },
+                "failed": {
+                  "type": "integer"
+                },
+                "required_failed": {
+                  "type": "integer"
+                }
               },
-              "type": "object"
+              "additionalProperties": true,
+              "type": "object",
+              "required": [
+                "total",
+                "passed",
+                "failed",
+                "required_failed"
+              ]
             },
             "seconds": {
               "type": "number"
@@ -2430,8 +2476,125 @@
             },
             "results": {
               "items": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "passed": {
+                    "type": "boolean"
+                  },
+                  "trials": {
+                    "items": {
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "failures": {
+                          "items": {
+                            "properties": {
+                              "where": {
+                                "type": "string"
+                              },
+                              "check": {
+                                "type": "string"
+                              },
+                              "expected": {},
+                              "actual": {}
+                            },
+                            "additionalProperties": true,
+                            "type": "object",
+                            "required": [
+                              "where",
+                              "check",
+                              "expected",
+                              "actual"
+                            ]
+                          },
+                          "type": "array"
+                        },
+                        "trace_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "judge": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": true,
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "model_calls": {
+                          "type": "integer"
+                        },
+                        "seconds": {
+                          "type": "number"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "type": "object",
+                      "required": [
+                        "passed",
+                        "failures",
+                        "trace_ids",
+                        "judge",
+                        "model_calls",
+                        "seconds"
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "pass_rate": {
+                    "type": "number"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "agent": {
+                    "type": "string"
+                  },
+                  "scenario_digest": {
+                    "type": "string"
+                  },
+                  "agent_digest": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
                 "additionalProperties": true,
-                "type": "object"
+                "type": "object",
+                "required": [
+                  "name",
+                  "required",
+                  "passed",
+                  "trials",
+                  "pass_rate",
+                  "source",
+                  "notes",
+                  "agent",
+                  "scenario_digest",
+                  "agent_digest"
+                ]
               },
               "type": "array"
             }
@@ -2462,7 +2625,12 @@
           "properties": {
             "modes": {
               "items": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "demo",
+                  "live",
+                  "scripted"
+                ]
               },
               "type": "array"
             },
@@ -2497,7 +2665,11 @@
                     "type": "string"
                   },
                   "source": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "file",
+                      "managed"
+                    ]
                   },
                   "editable": {
                     "type": "boolean"
@@ -2551,7 +2723,11 @@
               "type": "string"
             },
             "source": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "file",
+                "managed"
+              ]
             },
             "editable": {
               "type": "boolean"
@@ -5747,7 +5923,12 @@
               "type": "number"
             },
             "mode": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "demo",
+                "live",
+                "scripted"
+              ]
             },
             "source": {
               "type": "string"
@@ -5756,10 +5937,28 @@
               "type": "boolean"
             },
             "counts": {
-              "additionalProperties": {
-                "type": "integer"
+              "properties": {
+                "total": {
+                  "type": "integer"
+                },
+                "passed": {
+                  "type": "integer"
+                },
+                "failed": {
+                  "type": "integer"
+                },
+                "required_failed": {
+                  "type": "integer"
+                }
               },
-              "type": "object"
+              "additionalProperties": true,
+              "type": "object",
+              "required": [
+                "total",
+                "passed",
+                "failed",
+                "required_failed"
+              ]
             },
             "seconds": {
               "type": "number"

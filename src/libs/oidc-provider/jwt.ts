@@ -43,7 +43,6 @@ const DEVICE_GATEWAY_ONLY_PURPOSES = new Set<unknown>([
 
 /**
  * Get JWKS key string from environment
- * Uses JWKS_KEY which already has fallback to OIDC_JWKS_KEY in authEnv
  */
 const getJwksKeyString = () => {
   return authEnv.JWKS_KEY;
@@ -59,7 +58,7 @@ export const getJWKS = (): object => {
 
     if (!jwksString) {
       throw new Error(
-        'JWKS_KEY environment variable is required. Please use scripts/generate-oidc-jwk.mjs to generate JWKS.',
+        'JWKS_KEY environment variable is required. Please use scripts/makeSigningKey.mjs to generate JWKS.',
       );
     }
 

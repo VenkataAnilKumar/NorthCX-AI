@@ -1,4 +1,4 @@
-import type { NorthCXAnalytics, NorthCXDay, NorthCXOverview } from '@northcx/types';
+import type { AgentServer, NorthCXAnalytics } from '@northcx/types';
 
 import { DAY, NorthCXClient } from '@/server/northcx/shared/client';
 
@@ -14,11 +14,11 @@ export class AnalyticsApi extends NorthCXClient {
       return this.request<T>(`/v1/insights/${path}?${query}`);
     };
     const [summary, previous, { points }, gaps] = await Promise.all([
-      get<NorthCXOverview>('overview', from, now),
+      get<AgentServer.Overview>('overview', from, now),
       // Up to the same time of day, so that a day that has only begun is compared with as much.
-      get<NorthCXOverview>('overview', from - days * DAY, now - days * DAY),
-      get<{ points: NorthCXDay[] }>('timeseries', from, now),
-      get<NorthCXAnalytics['gaps']>('gaps', from, now),
+      get<AgentServer.Overview>('overview', from - days * DAY, now - days * DAY),
+      get<AgentServer.FigureSeries>('timeseries', from, now),
+      get<AgentServer.KnowledgeGaps>('gaps', from, now),
     ]);
     return { days: points, gaps, previous, summary };
   };

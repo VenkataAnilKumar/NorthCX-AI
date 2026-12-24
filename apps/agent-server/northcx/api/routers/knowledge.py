@@ -12,6 +12,9 @@ from northcx.access import Identity
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import CrawlBody, DocumentBody, EnabledBody, ScheduleBody, SourceBody, SourceSettingsBody
+from northcx.api.staff_responses import (Crawl, CrawlList, CrawlSchedule, CrawlScheduleList, Deleted, Enabled, KnowledgeDocumentList,
+                                         KnowledgeDocumentSaved, KnowledgeDocumentText, KnowledgeFileImported, KnowledgePassageList,
+                                         KnowledgeSource, KnowledgeSourceDeleted, KnowledgeSourceList, SearchIndex)
 from northcx.crawler import CrawlConfig, CrawlRefused
 from northcx.ingest import extract as extract_file, IngestError
 from northcx.knowledge import KnowledgeError, Source
@@ -27,11 +30,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
     too_many = d.too_many
 
     # ---- knowledge ----
-    @app.get("/v1/knowledge/sources")
+    @app.get("/v1/knowledge/sources", responses={200: {"model": KnowledgeSourceList}})
     async def kb_sources() -> Any:
         return {"sources": [{"id": s.id, "name": s.name, "staleAfterDays": s.stale_after_days, "createdAt": s.created_at} for s in await kb.list_sources()]}
 
-    @app.post("/v1/knowledge/sources", status_code=201)
+    @app.post("/v1/knowledge/sources", status_code=201, responses={201: {"model": KnowledgeSource}})
     async def kb_create_source(body: SourceBody, request: Request) -> Any:
         try:
             s = await kb.create_source(Source(body.id, body.name, body.stale_after_days))
@@ -40,7 +43,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "knowledge.source.create", s.id, name=s.name)
         return {"id": s.id, "name": s.name, "staleAfterDays": s.stale_after_days}
 
-    @app.put("/v1/knowledge/sources/{source_id}")
+    @app.put("/v1/knowledge/sources/{source_id}", responses={200: {"model": KnowledgeSource}})
     async def kb_update_source(source_id: str, body: SourceSettingsBody, request: Request) -> Any:
         """Change a source's name and how long its documents stay fresh. Its id and documents stay as they are."""
         old = await kb.get_source(source_id)
@@ -55,7 +58,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             await record(request, "knowledge.source.update", s.id, before=before, after=after)
         return {"id": s.id, **after, "createdAt": s.created_at}
 
-    @app.delete("/v1/knowledge/sources/{source_id}")
+    @app.delete("/v1/knowledge/sources/{source_id}", responses={200: {"model": KnowledgeSourceDeleted}})
     async def kb_delete_source(source_id: str, request: Request) -> Any:
         if await kb.get_source(source_id) is None:
             return _err(404, "not_found", "Unknown source")
@@ -65,7 +68,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             regression.trigger(f"source {source_id} deleted")
         return {"deleted": True, "documents": n}
 
-    @app.post("/v1/knowledge/sources/{source_id}/import", status_code=201)
+    @app.post("/v1/knowledge/sources/{source_id}/import", status_code=201, responses={201: {"model": KnowledgeFileImported}})
     async def kb_import(source_id: str, request: Request, filename: str = "upload", externalId: str | None = None, url: str | None = None) -> Any:
         """Add a PDF, HTML, Markdown or text file to a source (the request body is the file)."""
         if await kb.get_source(source_id) is None:
@@ -90,7 +93,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 regression.trigger(f"document {source_id}/{ext} {r.status}")
         return {"status": r.status, "kind": ex.kind, "document": r.document.to_dict()}
 
-    @app.post("/v1/knowledge/sources/{source_id}/crawl", status_code=202)
+    @app.post("/v1/knowledge/sources/{source_id}/crawl", status_code=202, responses={202: {"model": Crawl}})
     async def kb_crawl(source_id: str, body: CrawlBody, request: Request) -> Any:
         """Read a site's public pages into this source in the background. Only hosts the operator allowed can be crawled."""
         if crawler is None:
@@ -107,7 +110,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "knowledge.crawl.start", f"{source_id}", host=job.host, maxPages=cfg.max_pages, prune=cfg.prune)
         return job.to_dict()
 
-    @app.post("/v1/knowledge/sources/{source_id}/schedule", status_code=201)
+    @app.post("/v1/knowledge/sources/{source_id}/schedule", status_code=201, responses={201: {"model": CrawlSchedule}})
     async def kb_schedule(source_id: str, body: ScheduleBody, request: Request) -> Any:
         """Repeat a crawl every so many hours (at least one). It is checked exactly like a crawl started now, and again on every run."""
         if crawl_scheduler is None:
@@ -122,25 +125,25 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "knowledge.schedule.create", source_id, host=urlsplit(body.url).netloc.lower(), everyHours=body.every_hours)
         return s.to_dict()
 
-    @app.get("/v1/knowledge/schedules")
+    @app.get("/v1/knowledge/schedules", responses={200: {"model": CrawlScheduleList}})
     async def kb_schedules() -> Any:
         return {"enabled": crawl_scheduler is not None, "schedules": [s.to_dict() for s in await crawl_scheduler.repo.list()] if crawl_scheduler is not None else []}
 
-    @app.delete("/v1/knowledge/schedules/{schedule_id}")
+    @app.delete("/v1/knowledge/schedules/{schedule_id}", responses={200: {"model": Deleted}})
     async def kb_schedule_delete(schedule_id: str, request: Request) -> Any:
         if crawl_scheduler is None or not await crawl_scheduler.repo.delete(schedule_id):
             return _err(404, "not_found", "Unknown schedule")
         await record(request, "knowledge.schedule.delete", schedule_id)
         return {"deleted": True}
 
-    @app.post("/v1/knowledge/schedules/{schedule_id}/enabled")
+    @app.post("/v1/knowledge/schedules/{schedule_id}/enabled", responses={200: {"model": Enabled}})
     async def kb_schedule_enabled(schedule_id: str, body: EnabledBody, request: Request) -> Any:
         if crawl_scheduler is None or not await crawl_scheduler.repo.set_enabled(schedule_id, body.enabled, time.time()):
             return _err(404, "not_found", "Unknown schedule")
         await record(request, "knowledge.schedule.enable" if body.enabled else "knowledge.schedule.pause", schedule_id)
         return {"enabled": body.enabled}
 
-    @app.get("/v1/knowledge/crawls")
+    @app.get("/v1/knowledge/crawls", responses={200: {"model": CrawlList}})
     async def kb_crawls() -> Any:
         return {"enabled": crawler is not None, "crawls": await crawler.all_jobs() if crawler is not None else []}
 
@@ -149,7 +152,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         job = await crawler.job_status(job_id) if crawler is not None else None
         return job if job is not None else _err(404, "not_found", "Unknown crawl")
 
-    @app.get("/v1/knowledge/sources/{source_id}/documents/{external_id:path}")
+    @app.get("/v1/knowledge/sources/{source_id}/documents/{external_id:path}", responses={200: {"model": KnowledgeDocumentText}})
     async def kb_get_document(source_id: str, external_id: str) -> Any:
         found = await kb.get_document(source_id, external_id)
         if found is None:
@@ -158,7 +161,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         src = await kb.get_source(source_id)
         return {**doc.to_dict(src.stale_after_days if src else None), "text": body, "textRebuilt": rebuilt}
 
-    @app.put("/v1/knowledge/sources/{source_id}/documents/{external_id:path}")
+    @app.put("/v1/knowledge/sources/{source_id}/documents/{external_id:path}", responses={200: {"model": KnowledgeDocumentSaved}})
     async def kb_put_document(source_id: str, external_id: str, body: DocumentBody, request: Request) -> Any:
         try:
             r = await kb.upsert(source_id, external_id, body.title, body.url, body.text, body.source_updated_at)
@@ -172,7 +175,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             await record(request, "knowledge.document.review", f"{source_id}/{external_id}", reviewedAt=r.document.source_updated_at, before=r.dated_before)
         return {"status": r.status, "document": r.document.to_dict()}
 
-    @app.delete("/v1/knowledge/sources/{source_id}/documents/{external_id:path}")
+    @app.delete("/v1/knowledge/sources/{source_id}/documents/{external_id:path}", responses={200: {"model": Deleted}})
     async def kb_delete_document(source_id: str, external_id: str, request: Request) -> Any:
         if not await kb.delete(source_id, external_id):
             return _err(404, "not_found", "Unknown document")
@@ -181,18 +184,18 @@ def register(app: FastAPI, d: AppDeps) -> None:
             regression.trigger(f"document {source_id}/{external_id} deleted")
         return {"deleted": True}
 
-    @app.get("/v1/knowledge/documents")
+    @app.get("/v1/knowledge/documents", responses={200: {"model": KnowledgeDocumentList}})
     async def kb_documents(source: str | None = None, stale: bool = False, limit: int = 200) -> Any:
         rows = await kb.documents(source, stale, max(1, min(limit, 1000)))
         return {"documents": [d.to_dict(days) for d, days in rows]}
 
-    @app.get("/v1/knowledge/search")
+    @app.get("/v1/knowledge/search", responses={200: {"model": KnowledgePassageList}})
     async def kb_search(q: str, source: str | None = None, limit: int = 5) -> Any:
         found = await kb.search(q, max(1, min(limit, 20)), source)
         return {"passages": [{"documentId": p.document_id, "sourceId": p.source_id, "title": p.title, "url": p.url, "section": p.heading,
                               "text": p.text, "score": p.score, "updatedAt": p.updated_at, "stale": p.stale, "via": p.via} for p in found]}
 
-    @app.get("/v1/knowledge/index")
+    @app.get("/v1/knowledge/index", responses={200: {"model": SearchIndex}})
     async def kb_index() -> Any:
         idx = getattr(kb, "indexer", None)
         return await idx.status() if idx is not None else {"enabled": False}

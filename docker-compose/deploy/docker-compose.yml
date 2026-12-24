@@ -19,6 +19,8 @@ services:
         condition: service_healthy
     environment:
       - 'NORTHCX_API_URL=http://agent-server:3000'
+      # The app refuses private addresses. This is the agent server's, so your team's assistants may use its tools
+      - 'SSRF_ALLOW_IP_ADDRESS_LIST=172.30.53.10'
       - 'KEY_VAULTS_SECRET=${KEY_VAULTS_SECRET}'
       - 'AUTH_SECRET=${AUTH_SECRET}'
       - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${NORTHCX_DB_NAME}'
@@ -42,6 +44,13 @@ services:
       - .env
     volumes:
       - 'fts-search-reindex-state:/app/.elasticsearch-reindex'
+    healthcheck:
+      test: ['CMD', '/bin/wget', '-qO', '/dev/null', 'http://127.0.0.1:3210/readyz']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      # The first start creates the database tables before the app answers
+      start_period: 120s
     restart: always
     networks:
       - northcx-network
@@ -63,7 +72,8 @@ services:
       - 'NORTHCX_DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/northcx_agents'
     restart: always
     networks:
-      - northcx-network
+      northcx-network:
+        ipv4_address: 172.30.53.10
 
   # Makes the agent server's own database, unless it is there already
   agent-database:
@@ -82,11 +92,10 @@ services:
   postgresql:
     image: paradedb/paradedb:latest-pg17
     container_name: northcx-postgres
-    # Optional: Remove or change these ports if:
-    # - You don't need external database access
-    # - The ports conflict with other services on your host
+    # Only this computer can reach it. Change the first 5432, or remove these lines, if another
+    # database already uses that port: NorthCX itself does not need it.
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
     volumes:
       - './data:/var/lib/postgresql/data'
     # Keep the image's default preload list: its first-start bootstrap creates the pg_cron
@@ -119,11 +128,10 @@ services:
   redis:
     image: redis:7-alpine
     container_name: northcx-redis
-    # Optional: Remove or change these ports if:
-    # - You don't need external access
-    # - The ports conflict with other services on your host
+    # Only this computer can reach it: it has no password. Change the first 6379, or remove these
+    # lines, if another Redis already uses that port: NorthCX itself does not need it.
     ports:
-      - '6379:6379'
+      - '127.0.0.1:6379:6379'
     command: redis-server --save 60 1000 --appendonly yes
     volumes:
       - 'redis_data:/data'
@@ -163,17 +171,37 @@ services:
     networks:
       - northcx-network
 
+  # Copies the uploaded files out of the store or back into it, when you ask: see "Back up and restore" in docs/setup.md
+  files:
+    image: rustfs/rc:latest
+    profiles: ['tools']
+    environment:
+      - 'HOME=/tmp'
+      - 'STORE_KEY=${RUSTFS_ACCESS_KEY}'
+      - 'STORE_SECRET=${RUSTFS_SECRET_KEY}'
+    entrypoint:
+      - /bin/sh
+      - -euc
+      - |
+        rc alias set store http://rustfs:9000 "$$STORE_KEY" "$$STORE_SECRET" > /dev/null
+        case "$${1:-}" in
+          backup) rc mirror --overwrite store/northcx /backup ;;
+          restore) rc mb store/northcx --ignore-existing; rc mirror --overwrite /backup store/northcx ;;
+          *) echo 'Say backup or restore.'; exit 2 ;;
+        esac
+      - files
+    networks:
+      - northcx-network
+
   rustfs-init:
     image: rustfs/rc:latest
     container_name: northcx-rustfs-init
     depends_on:
       rustfs:
         condition: service_healthy
-    volumes:
-      - ./bucket.config.json:/bucket.config.json:ro
     entrypoint: /bin/sh
     # Browsers upload through presigned URLs on the RustFS origin, so the bucket also needs a CORS rule
-    command: -c ' set -eux; echo "S3_ACCESS_KEY=${RUSTFS_ACCESS_KEY}, S3_SECRET_KEY=${RUSTFS_SECRET_KEY}"; rc --version; rc alias set rustfs "http://rustfs:9000" "${RUSTFS_ACCESS_KEY}" "${RUSTFS_SECRET_KEY}"; rc ls rustfs || true; rc mb "rustfs/northcx" --ignore-existing; rc admin info cluster rustfs || true; rc anonymous set-json "/bucket.config.json" "rustfs/northcx"; printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/northcx" -; '
+    command: -c ' set -eu; rc --version; rc alias set rustfs "http://rustfs:9000" "${RUSTFS_ACCESS_KEY}" "${RUSTFS_SECRET_KEY}"; rc ls rustfs || true; rc mb "rustfs/northcx" --ignore-existing; rc admin info cluster rustfs || true; rc anonymous set private "rustfs/northcx"; printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/northcx" -; '
     restart: 'no'
     networks:
       - northcx-network
@@ -185,11 +213,11 @@ services:
       - './searxng-settings.yml:/etc/searxng/settings.yml'
     environment:
       - 'SEARXNG_SETTINGS_FILE=/etc/searxng/settings.yml'
+      # The image's own default needs IPv6
+      - 'GRANIAN_HOST=0.0.0.0'
     restart: always
     networks:
       - northcx-network
-    env_file:
-      - .env
 
   # ---------------------------------------------------------------------------
   # Optional: self-hosted single-node Elasticsearch for NorthCX full-text search.
@@ -311,6 +339,12 @@ services:
 networks:
   northcx-network:
     driver: bridge
+    ipam:
+      config:
+        # Fixed, because the agent server needs an address that stays the same. If your own network
+        # uses this range, change it here and in the two places that say 172.30.53.10.
+        - subnet: 172.30.53.0/24
+          ip_range: 172.30.53.128/25
 
 volumes:
   redis_data:
