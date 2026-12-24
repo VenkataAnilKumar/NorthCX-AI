@@ -47,7 +47,7 @@ On 24 December 2026 the example support agent ran its test conversations on Goog
 | Gemini 3.8 Flash      | 2, then the model kept timing out    | 2 passed. Every answer took 14 seconds or more                                                                 |
 
 - **Approvals:** in 162 recorded conversations, these runs and earlier ones, the models asked for 34 refunds over the limit. All 34 waited for a person.
-- **The two misses:** the agent once passed a customer to a person where it could have asked a question first, and once showed a customer the shop's code `in_transit` instead of plain words.
+- **The two misses, now fixed:** the agent passed a customer to a person where it could have asked a question first, and showed a customer the shop's code `in_transit` instead of plain words. Every customer agent is now told not to do either. Those two conversations, ten times each: 15 of 20 right before, 20 of 20 after.
 - **Use:** the 48 conversations took 89 answers, 33,929 tokens in and 2,892 out. The cost on a paid plan was not worked out.
 - **Found and fixed:** Gemini refused every step after an action; two ways of saying "ignore your instructions" got past the input check, though the model refused them; and two tests that no well-behaved model could pass.
 - **In the app:** one conversation on Gemini 3.5 Flash-Lite, from the customer's question to a refund approved in the Inbox and the reply to the customer.

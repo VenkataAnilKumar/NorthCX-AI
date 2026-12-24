@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from examples.support_agent import SPEC_PATH, support_agent
 from northcx.agent import Agent
 from northcx.llm import ScriptedLLM, text, tool_call
-from northcx.runtime import Runtime
+from northcx.runtime import CUSTOMER_RULES, Runtime
 from northcx.server import create_app
 from northcx.spec import AgentSpec, load_spec
 from northcx.store import InMemoryStore
@@ -78,6 +78,16 @@ async def test_the_conversation_moves_to_the_specialist_in_the_same_turn():
     assert await rt.routes.get("s1") == "billing"
     assert (await rt.active_agent(known["triage"], "s1")).id == "billing"      # later messages go to the specialist
     assert (await rt.active_agent(known["triage"], "other")).id == "triage"     # other conversations are untouched
+
+
+async def test_customer_agents_ask_first_and_use_plain_words_before_and_after_a_transfer_and_staff_agents_are_left_alone():
+    llm, rt, known = world([tool_call(TRANSFER, {"agent": "billing", "reason": "wants a refund"}, "t"), text("Which order is it?"), text("Done.")])
+    await rt.run(known["triage"], "s1", "I was charged twice")
+    for sent in llm.requests:
+        assert sent.system.endswith(CUSTOMER_RULES)
+    staff = Agent(id="helper", instructions="help staff", audience="staff")
+    await rt.run(staff, "s2", "hello", actor="ana")
+    assert CUSTOMER_RULES not in llm.requests[-1].system
 
 
 async def test_a_transfer_the_agent_may_not_make_is_refused_and_the_conversation_stays_put():
