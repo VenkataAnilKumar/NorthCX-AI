@@ -337,4 +337,5 @@ class Mailbox:
         cfg = await self.get()
         if cfg is None or not cfg["enabled"]:
             return []
-        return [flow(f"Email ({what})", "outbound", cfg[key], "Customers' messages and replies", self.policy) for what, key in (("reading", "imapHost"), ("sending", "smtpHost"))]
+        return [flow(f"Email ({what})", "outbound", cfg[key], data, self.policy) for what, key, data in (
+            ("reading", "imapHost", "Customers' messages"), ("sending", "smtpHost", "Replies to customers, and alerts to staff (no conversation text)"))]

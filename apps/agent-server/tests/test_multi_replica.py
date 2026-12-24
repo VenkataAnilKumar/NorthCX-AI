@@ -99,13 +99,13 @@ async def test_an_alert_fires_once_even_when_a_different_worker_evaluates_next(e
     assert len(await first.evaluate()) == 1  # fires
     assert await second.evaluate() == []  # the other worker sees it is already firing: no second page
     assert await first.evaluate() == []
-    await second.refresh()
-    assert [a["rule"] for a in second.status()["active"]] == ["errors"]
-    assert [e["event"] for e in second.status()["recent"]] == ["alert.fired"]  # one event, visible from either worker
+    seen = await second.status()
+    assert [a["rule"] for a in seen["active"]] == ["errors"]
+    assert [e["event"] for e in seen["recent"]] == ["alert.fired"]  # one event, visible from either worker
     ins.err = (0.0, 100)
     await second.evaluate()  # recovers, seen by the other worker
-    await first.refresh()
-    assert first.status()["active"] == [] and [e["event"] for e in first.status()["recent"]] == ["alert.cleared", "alert.fired"]
+    seen = await first.status()
+    assert seen["active"] == [] and [e["event"] for e in seen["recent"]] == ["alert.cleared", "alert.fired"]
 
 
 # ---------- crawls: visible from every process ----------

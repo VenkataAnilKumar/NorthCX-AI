@@ -64,6 +64,7 @@ from .api.routers import whatsapp as _whatsapp_router
 from .api.routers import telegram as _telegram_router
 from .api.routers import identity as _identity_router
 from .api.routers import insights as _insights_router
+from .api.routers import alerts as _alerts_router
 from .api.routers import observability as _observability_router
 from .api.routers import builder as _builder_router
 from .api.routers import simulations as _simulations_router
@@ -136,6 +137,7 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("GET", r"/v1/knowledge/crawls", "knowledge:read"),
     ("GET", r"/v1/knowledge/crawls/[^/]+", "knowledge:read"),
     ("POST", r"/v1/alerts/test", "keys:manage"),
+    ("PUT", r"/v1/alerts/(emails|rules/[^/]+)", "keys:manage"),
     ("GET", r"/v1/monitor/findings", "monitor:read"),
     ("GET", r"/v1/monitor/summary", "monitor:read"),
     ("GET", r"/v1/reviews/queue", "traces:read"),
@@ -550,6 +552,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     _shop_router.register(app, deps)
     _identity_router.register(app, deps)
     _insights_router.register(app, deps)
+    _alerts_router.register(app, deps)
     _observability_router.register(app, deps)
     _builder_router.register(app, deps)
     _simulations_router.register(app, deps)

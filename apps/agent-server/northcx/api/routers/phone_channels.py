@@ -9,7 +9,8 @@ from fastapi.responses import JSONResponse
 from northcx.api.channel_responses import PhoneChannelSettings
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
-from northcx.api.models import EnabledBody, SmsChannelBody, WhatsAppChannelBody
+from northcx.api.models import EnabledBody
+from northcx.api.setup_models import SmsChannelBody, WhatsAppChannelBody
 from northcx.api.staff_responses import Deleted
 from northcx.channels.phone import PhoneError, PhoneSetup
 

@@ -1,5 +1,6 @@
 import os
 import sys
+from northcx.alert_settings import AlertMail, AlertSettings
 from northcx.db import PgAlertState
 from northcx.alerts import AlertConfigError, AlertManager, WebhookAlerts, load_rules
 from northcx.insights import InMemoryInsightsSource, InsightsService
@@ -42,10 +43,12 @@ def build_observability(c: SimpleNamespace) -> None:
     if os.environ.get("NORTHCX_ALERTS", "on") != "off":
         try:
             alert_hook = None
+            settings = AlertSettings(runtime.budget_settings.repo)
+            mail = AlertMail(settings, runtime.mailbox, (c.email_sender, c.email_config.from_address) if c.email_config is not None else None)
             if os.environ.get("NORTHCX_ALERT_WEBHOOK_URL"):
                 alert_hook = WebhookAlerts(os.environ["NORTHCX_ALERT_WEBHOOK_URL"], env_or_file("NORTHCX_ALERT_WEBHOOK_SECRET") or "")
             alert_manager = AlertManager(insights_service, monitor_repo, load_rules(os.environ["NORTHCX_ALERT_RULES"]) if os.environ.get("NORTHCX_ALERT_RULES") else None, alert_hook,
-                                         state=PgAlertState(c.engine) if c.db_url else None)
+                                         state=PgAlertState(c.engine) if c.db_url else None, settings=settings, mail=mail, ledger=runtime.ledger)
         except (AlertConfigError, ValueError) as e:
             sys.exit(f"Configuration error: {e}")
     c.alert_manager = alert_manager

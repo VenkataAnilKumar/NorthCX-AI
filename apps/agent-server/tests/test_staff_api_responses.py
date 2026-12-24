@@ -9,6 +9,8 @@ from fastapi.testclient import TestClient
 
 from examples.support_agent import support_agent
 from northcx.access import AccessControl
+from northcx.alert_settings import AlertMail, AlertSettings
+from northcx.alerts import AlertManager
 from northcx.automations import AutomationService
 from northcx.budget_settings import BudgetSettings, InMemorySettings
 from northcx.channels.email import InMemoryEmailRepo
@@ -45,13 +47,18 @@ def crawling(kb, jobs=None, schedules=None):
     return {"knowledge": kb, "crawler": crawler, "crawl_scheduler": CrawlScheduler(crawler, schedules or InMemorySchedules())}
 
 
+def alert_manager(rt, state=None):
+    settings = AlertSettings(rt.budget_settings.repo)
+    return AlertManager(None, rt.monitor.repo, state=state, settings=settings, mail=AlertMail(settings, rt.mailbox), ledger=rt.ledger)
+
+
 def in_memory():
     rt = Runtime(script(), InMemoryStore(), TraceStore(), memories=InMemoryMemories())
     rt.automations, rt.customers = AutomationService(), CustomerService(InMemoryNotes())
     rt.mailbox = Mailbox(InMemorySettings(), Vault(InMemorySecrets(), "m" * 40), InMemoryEmailRepo(), set(), None, FakeServer(), lookup)
     rt.shop, _ = test_shop.make()
     rt.budget_settings = rt.ledger.settings = BudgetSettings()
-    return rt, crawling(InMemoryKnowledge())
+    return rt, {**crawling(InMemoryKnowledge()), "alerts": alert_manager(rt)}
 
 
 def on_postgres(engine):
@@ -69,7 +76,7 @@ def on_postgres(engine):
     rt.ledger.settings = rt.budget_settings
     rt.shop.settings, rt.shop.vault = settings, rt.mailbox.vault
     return rt, {**crawling(db.PgKnowledge(engine), db.PgCrawlJobs(engine), db.PgSchedules(engine)), "insights": InsightsService(db.PgInsightsSource(engine)),
-                "feedback": db.PgFeedback(engine), "reviews": db.PgReviews(engine), "tags": db.PgTags(engine), "audit": db.PgAudit(engine)}
+                "feedback": db.PgFeedback(engine), "reviews": db.PgReviews(engine), "tags": db.PgTags(engine), "audit": db.PgAudit(engine), "alerts": alert_manager(rt, db.PgAlertState(engine))}
 
 
 def staff_flows(rt, stores, models, seen):
@@ -94,6 +101,7 @@ def staff_flows(rt, stores, models, seen):
         automations(call, person("ann", "release_manager"), person("ben", "release_manager"), person("rev", "reviewer"))
         client.portal.call(used, rt)
         costs(call)
+        alerts(call)
         people(call)
         channels(call, rt.mailbox, client.portal)
         shop(call)
@@ -208,6 +216,13 @@ def costs(call):
     call("PUT", "/v1/budgets", json={"dailyTokenLimit": 50000})
     assert call("GET", "/v1/usage")["limits"] == {"dailyTokenLimit": 50000, "dailyMoneyLimit": None, "setInApp": True}
     call("DELETE", "/v1/budgets")
+
+
+def alerts(call):
+    assert call("GET", "/v1/alerts")["enabled"]
+    assert call("PUT", "/v1/alerts/rules/slow-replies", "/v1/alerts/rules/{name}", json={"on": True, "threshold": 20, "windowMinutes": 60, "minSamples": 5})["threshold"] == 20
+    call("PUT", "/v1/alerts/emails", json={"emails": ["me@shop.example"]})
+    assert call("POST", "/v1/alerts/test")["delivery"]["status"] == "not_configured"
 
 
 def shop(call):

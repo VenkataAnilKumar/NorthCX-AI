@@ -8,6 +8,7 @@ import { userConnectors, users } from '@/database/schemas';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { agentsRoutes } from './agents/routes';
+import { alertsRoutes } from './alerts/routes';
 import { analyticsRoutes } from './analytics/routes';
 import { auditLogRoutes } from './audit-log/routes';
 import { automationsRoutes } from './automations/routes';
@@ -64,6 +65,7 @@ const northcx: typeof fetch = async (url, init) => {
 it('gives every tab its own route names', () => {
   const groups = [
     agentsRoutes,
+    alertsRoutes,
     analyticsRoutes,
     auditLogRoutes,
     automationsRoutes,

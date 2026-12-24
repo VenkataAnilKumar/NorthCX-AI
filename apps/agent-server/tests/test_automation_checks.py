@@ -67,7 +67,7 @@ def test_a_deliberately_broken_agent_raises_an_alert_that_names_the_failing_scen
     got = findings(c)
     assert len(got) == 1 and got[0]["severity"] == "critical"
     assert "The live support agent fails its own scenarios." in got[0]["detail"] and result["failedNames"][0] in got[0]["detail"] and "Watch Support" in got[0]["detail"]
-    assert [e["rule"] for e in alerts.events] == ["routine:watch-support"]
+    assert [e["rule"] for e in alerts.local.events] == ["routine:watch-support"]
 
 
 def test_a_healthy_agent_raises_nothing():
@@ -76,7 +76,7 @@ def test_a_healthy_agent_raises_nothing():
     publish(c, ann, ben, routine("watch-support", [CHECK, WHEN_FAILED, ALERT]))
     run = loop.run_until_complete(app.state.automations.run("watch-support", "manual", "ann"))
     assert run.status == "succeeded" and json.loads(run.steps[0]["output"])["failed"] == 0
-    assert [s["id"] for s in run.steps] == ["check", "failed"] and findings(c) == [] and alerts.events == []
+    assert [s["id"] for s in run.steps] == ["check", "failed"] and findings(c) == [] and alerts.local.events == []
 
 
 def test_the_alert_is_the_fixed_wording_plus_scenario_names_and_the_check_is_recorded_as_a_routines_test_run():

@@ -86,6 +86,7 @@ export default {
   'navigation.customerKnowledge': 'Knowledge',
   'navigation.customers': 'Customers',
   'navigation.quality': 'Quality',
+  'navigation.alerts': 'Alerts',
   'navigation.analytics': 'Analytics',
   'navigation.people': 'People and keys',
   'navigation.connections': 'Connections',

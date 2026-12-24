@@ -61,19 +61,21 @@ def register(app: FastAPI, d: AppDeps) -> None:
                              "" if on else f"Optional. Set {label} up under Connections." if label in ("Email", "SMS", "WhatsApp") else f"Optional. See the channel's setting in .env.example if you want {label}."))
         return out
 
-    def alert_delivery() -> dict[str, str]:
+    async def alert_delivery() -> dict[str, str]:
         mgr = d.alerts
         if mgr is None:
             return check("Alert delivery", NOT_SET_UP, "Alerts are off.", "Set NORTHCX_ALERTS to turn them on.")
-        st = mgr.status()
-        if not st["webhook"]:
-            return check("Alert delivery", NOT_SET_UP, "Alerts are on but no alert webhook is set, so nobody is told outside the console.", "Set NORTHCX_ALERT_WEBHOOK_URL and NORTHCX_ALERT_WEBHOOK_SECRET.")
+        st = await mgr.status()
+        if st["emails"] and st["emailProblem"]:
+            return check("Alert delivery", FAILING, f"Alerts cannot be emailed. {st['emailProblem']}", "Set email up or switch it on under Connections.")
+        if not st["webhook"] and not st["emails"]:
+            return check("Alert delivery", NOT_SET_UP, "Alerts are on, but nobody is told outside the app.", "Enter who gets an email under Alerts.")
         if st["undelivered"]:
-            return check("Alert delivery", FAILING, f"{st['undelivered']} recent alert(s) could not be delivered.", "Check the webhook address and secret; POST /v1/alerts/test sends a test alert.")
-        return check("Alert delivery", OK, "No recent alert failed to reach the webhook.")
+            return check("Alert delivery", FAILING, f"{st['undelivered']} recent alert(s) could not be delivered.", "Send a test under Alerts. For the webhook, check its address and secret.")
+        return check("Alert delivery", OK, "No recent alert failed to arrive.")
 
     @app.get("/v1/system/health")
     async def system_health() -> Any:
         """Each part of the system as ok, failing or not set up, with what to do. Needs the permission to manage keys (an operator)."""
-        checks = [await database(), await migrations(), providers(), *await channels(), alert_delivery()]
+        checks = [await database(), await migrations(), providers(), *await channels(), await alert_delivery()]
         return {"status": FAILING if any(c["status"] == FAILING for c in checks) else OK, "checks": checks}

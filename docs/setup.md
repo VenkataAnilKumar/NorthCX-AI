@@ -201,6 +201,16 @@ At the limit, agents stop asking the AI and new messages go to a person, until m
 
 These figures are NorthCX's own count, and your provider's bill is what you pay. They cover customer agents and what the agent server does, not your team's assistants under **Settings → AI models**. Set a limit at your provider too, if it offers one.
 
+### Get an email when something is wrong
+
+1. Connect a mailbox under **Connections → Email** first. Alerts are sent from it.
+2. Open **Alerts** with an `admin` key and enter the addresses, one on each line. The mailbox your customers write to cannot be one of them, because an agent would answer the alert.
+3. Press **Send a test**.
+
+NorthCX looks at the figures every minute. **With few conversations a day, change the alerts first:** most need 20 answers within 15 minutes before they count. Choose the last 24 hours and a lower number. A period longer than an hour is looked at less often, a whole day every 24 minutes.
+
+When email itself stops working, or the agent server does, no alert can be sent. So let another program watch `http://localhost:3000/ready` as well.
+
 ## Run a finished build
 
 ```bash

@@ -20,11 +20,11 @@ import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from '@/northcx/
 import { formatTime, humanize } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
 import { keyName, madeBy } from '@/northcx/shared/roles';
+import { useAction } from '@/northcx/shared/useAction';
 
 import { api } from './api';
 import { usePhoneChannel } from './data';
 import { NoMasterKey } from './NoMasterKey';
-import { useAction } from './useAction';
 import { needsSecrets, type PhoneDraft, phoneDraftOf, phoneInputOf } from './utils';
 
 const WIDE = { width: '100%' };
@@ -147,8 +147,8 @@ const PhoneForm = memo<PartProps & { settings: NorthCXPhoneSettings | null }>(
           </Field>
         )}
         <Field
-          label={'Public address of this server'}
           hint={`${words.service} sends messages to it. Whoever runs the server sets it up; the setup guide says how, under “Answer texts and WhatsApp”.`}
+          label={'Public address of this server'}
         >
           <Input
             {...text('publicAddress')}

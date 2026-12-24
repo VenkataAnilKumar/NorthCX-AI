@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request
 from northcx.api.common import _err
 from northcx.api.cost_responses import LimitsCleared, LimitsSaved, ModelPrice, ModelPriceList, Usage
 from northcx.api.deps import AppDeps
-from northcx.api.models import ModelPriceBody
+from northcx.api.setup_models import ModelPriceBody
 from northcx.budget_settings import BudgetError, validate
 from northcx.model_prices import price_list, unpriced
 from northcx.providers.registry import registry_of

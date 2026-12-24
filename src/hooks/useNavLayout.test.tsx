@@ -113,14 +113,14 @@ describe('useNavLayout', () => {
     const { useNavLayout } = await import('./useNavLayout');
     const shown = () =>
       renderHook(() => useNavLayout())
-        .result.current.topNavItems.filter((item) => item.group === 'Manage' && !item.hidden)
+        .result.current.topNavItems.filter((item) => item.group && 'hidden' in item && !item.hidden)
         .map((item) => item.key);
 
     expect(shown()).toEqual([]);
     mocks.permissions = ['audit:read'];
     expect(shown()).toEqual(['audit-log']);
     mocks.permissions = ['insights:read'];
-    expect(shown()).toEqual(['costs']);
+    expect(shown()).toEqual(['alerts', 'costs']);
     mocks.permissions = ['audit:read', 'keys:manage'];
     expect(shown()).toEqual(['people', 'connections', 'audit-log']);
   });

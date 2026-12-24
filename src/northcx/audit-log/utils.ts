@@ -30,6 +30,8 @@ export const ACTIONS: Record<string, string> = {
   'automation.retire': 'Retired an automation',
   'automations.all_enabled': 'Allowed automations again',
   'automations.all_stopped': 'Stopped all automations',
+  'alert.emails': 'Changed who gets alerts by email',
+  'alert.rule': 'Changed when an alert is raised',
   'budget.clear': 'Removed the daily AI limits',
   'budget.set': 'Set the daily AI limits',
   'connection.approve': 'Chose what agents may use of a system',

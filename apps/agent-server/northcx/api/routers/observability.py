@@ -1,4 +1,4 @@
-"""Routes for alerts, monitoring, regression status, trace export, traces, status events and the residency report."""
+"""Routes for monitoring, regression status, trace export, traces, status events and the residency report."""
 from __future__ import annotations
 
 from typing import Any
@@ -15,7 +15,6 @@ from northcx.residency import with_flows
 
 def register(app: FastAPI, d: AppDeps) -> None:
     access = d.access
-    alerts = d.alerts
     events = d.events
     record = d.record
     regression = d.regression
@@ -23,13 +22,6 @@ def register(app: FastAPI, d: AppDeps) -> None:
     runtime = d.runtime
     too_many = d.too_many
     traces = d.traces
-
-    @app.get("/v1/alerts")
-    async def alert_status() -> Any:
-        """The alert rules, which are firing now, and recent alert events."""
-        if alerts is not None:
-            await alerts.refresh()
-        return alerts.status() if alerts is not None else {"enabled": False}
 
     @app.get("/v1/regression")
     async def regression_status() -> Any:
@@ -91,15 +83,6 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def get_trace(trace_id: str) -> Any:
         t = await traces.get(trace_id)
         return t.to_dict() if t else _err(404, "not_found", "Unknown trace")
-
-    @app.post("/v1/alerts/test")
-    async def alert_test(request: Request) -> Any:
-        """Sends a test alert through the real delivery path and reports whether the receiver accepted it."""
-        if alerts is None:
-            return _err(501, "not_configured", "Alerts are not configured on this server")
-        e = await alerts.send_test()
-        await record(request, "alert.test", "alerts", delivery=e["delivery"]["status"])
-        return e
 
     @app.get("/v1/monitor/findings")
     async def monitor_findings(rule: str | None = None, severity: str | None = None, agentId: str | None = None,

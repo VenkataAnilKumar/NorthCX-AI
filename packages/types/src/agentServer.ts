@@ -58,6 +58,81 @@ export interface AgentTool {
   name: string;
 }
 
+export interface AlertDelivery {
+  at?: number | null;
+  attempts: number;
+  /** What went wrong, without an address. */
+  error?: string | null;
+  status: 'failed' | 'not_configured' | 'retrying' | 'sent';
+}
+
+export interface AlertEmails {
+  emails: string[];
+}
+
+export interface AlertEmailsBody {
+  emails: string[];
+}
+
+export interface AlertEvent {
+  at: number;
+  /** The webhook in the settings file. */
+  delivery?: AlertDelivery | null;
+  detail: string;
+  /** None when nobody was emailed about it. */
+  email?: AlertDelivery | null;
+  event: 'alert.cleared' | 'alert.fired' | 'alert.test';
+  metric: string;
+  rule: string;
+  samples: number;
+  severity: string;
+  threshold: number | null;
+  title: string;
+  value: number | null;
+  windowMinutes: number;
+}
+
+export interface AlertRuleBody {
+  minSamples: number;
+  on: boolean;
+  threshold: number;
+  windowMinutes: number;
+}
+
+export interface AlertRuleState {
+  /** False for a rule in the settings file that fires below its threshold. */
+  above: boolean;
+  cooldownMinutes: number;
+  metric: string;
+  /** With fewer answers than this in the window, the rule stays quiet. */
+  minSamples: number;
+  name: string;
+  on: boolean;
+  severity: 'critical' | 'warning';
+  /** A share from 0 to 1, or seconds for p95_latency_seconds. */
+  threshold: number;
+  title: string;
+  windowMinutes: number;
+}
+
+export interface AlertStatus {
+  active: FiringAlert[];
+  /** Why no email can be sent now. */
+  emailProblem: string | null;
+  emails: string[];
+  /** False when the settings file switches alerts off; the lists are then empty. */
+  enabled: boolean;
+  /** When this server process last looked. None in a process that runs no background jobs. */
+  lastRun: number | null;
+  recent: AlertEvent[];
+  rules: AlertRuleState[];
+  /** The rules come from NORTHCX_ALERT_RULES and cannot be changed here. */
+  rulesFromFile: boolean;
+  /** How many recent alerts could not be sent. */
+  undelivered: number;
+  webhook: boolean;
+}
+
 /** Field names here are snake_case, as the route has always sent them. */
 export interface Approval {
   agent_id: string;
@@ -757,6 +832,18 @@ export interface FactRemoved {
 export interface FigureSeries {
   bucket: string;
   points: DayFigures[];
+}
+
+export interface FiringAlert {
+  advice: string;
+  detail: string;
+  last_fired: number;
+  rule: string;
+  samples: number;
+  severity: 'critical' | 'warning';
+  since: number;
+  title: string;
+  value: number;
 }
 
 export interface Gate {
