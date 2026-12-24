@@ -52,7 +52,7 @@ northcx-ai/
     web/                 the app people open (moved from src/ in phase 7)
       src/northcx/
         inbox/ conversations/ customers/ agents/ knowledge/ simulations/
-        automations/ quality/ analytics/ people/ audit/ connections/
+        automations/ quality/ analytics/ costs/ people/ connections/ audit-log/
         shared/          the only door to the rest of the app
     server/              the app's server
       src/northcx/       the same folder names

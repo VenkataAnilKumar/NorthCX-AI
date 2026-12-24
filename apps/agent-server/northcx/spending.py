@@ -19,7 +19,7 @@ class LimitReached(RuntimeError):
     """The daily token or spending limit is used up, so this call was not made."""
 
     def __init__(self) -> None:
-        super().__init__("The daily AI limit is used up. It starts again at midnight UTC, or an admin can raise it under Costs")
+        super().__init__("The daily AI limit is used up. It starts again at midnight UTC, or an admin can raise it under AI costs")
 
 
 @dataclass

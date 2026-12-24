@@ -1,4 +1,4 @@
-"""What each model costs, as an admin entered it under Costs, per tenant.
+"""What each model costs, as an admin entered it under AI costs, per tenant.
 
 NorthCX never guesses a price: providers change them, and a wrong one makes a spending limit wrong. A price entered in the app wins over the one in the
 providers file. A price keeps the currency it was entered in, and counts only while that is the currency of the limits."""
