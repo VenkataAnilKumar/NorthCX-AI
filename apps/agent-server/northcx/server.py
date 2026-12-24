@@ -339,6 +339,7 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("POST", r"/v1/keys", "keys:manage"),
     ("POST", r"/v1/keys/[^/]+/revoke", "keys:manage"),
     ("GET", r"/v1/audit", "audit:read"),
+    ("GET", r"/v1/audit/names", "audit:read"),
     ("GET", r"/v1/audit/verify", "audit:read"),
 ]
 PUBLIC_ROUTES = {("GET", "/"), ("GET", "/health"), ("GET", "/ready")}

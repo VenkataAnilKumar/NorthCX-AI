@@ -262,6 +262,37 @@ export interface NorthCXNewAccessKey {
   secret: string;
 }
 
+/** One thing someone did, or tried to. It never holds what a customer said. */
+export interface NorthCXAuditEntry {
+  action: string;
+  actor: string;
+  at: number;
+  detail: Record<string, unknown>;
+  id: number;
+  keyId: string | null;
+  outcome: string;
+  role: string;
+  target: string;
+}
+
+export interface NorthCXAuditFilter {
+  action?: string;
+  actor?: string;
+}
+
+export interface NorthCXAuditPage {
+  entries: NorthCXAuditEntry[];
+  /** There are older ones. */
+  more: boolean;
+}
+
+/** Whether every entry is as it was written. */
+export interface NorthCXAuditCheck {
+  brokenAt?: number | null;
+  checked?: number;
+  ok: boolean;
+}
+
 export interface NorthCXStatus {
   /** The operator has set NORTHCX_API_URL. */
   configured: boolean;

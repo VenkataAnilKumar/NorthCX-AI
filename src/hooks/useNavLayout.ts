@@ -8,6 +8,7 @@ import {
   HomeIcon,
   InboxIcon,
   MessagesSquareIcon,
+  ScrollTextIcon,
   SearchIcon,
   UsersIcon,
   WorkflowIcon,
@@ -60,6 +61,7 @@ export const useNavLayout = (): NavLayout => {
   const { showMarket, hideGitHub } = useServerConfigStore(featureFlagsSelectors);
   const enableProjects = useUserStore(labPreferSelectors.enableProjects);
   const canManageKeys = useCan('keys:manage');
+  const canReadAudit = useCan('audit:read');
 
   const topNavItems = useMemo(
     () =>
@@ -156,6 +158,14 @@ export const useNavLayout = (): NavLayout => {
           url: '/people',
         },
         {
+          group: 'Manage',
+          hidden: !canReadAudit,
+          icon: ScrollTextIcon,
+          key: SidebarTabKey.AuditLog,
+          title: 'Audit log',
+          url: '/audit-log',
+        },
+        {
           // Keyed `project` to match the sidebar layout id; the page is `/projects`.
           activeTab: 'projects',
           hidden: !enableProjects,
@@ -171,7 +181,7 @@ export const useNavLayout = (): NavLayout => {
           url: '/resource',
         },
       ] as NavItem[],
-    [t, toggleCommandMenu, enableProjects, canManageKeys],
+    [t, toggleCommandMenu, enableProjects, canManageKeys, canReadAudit],
   );
 
   const bottomMenuItems = useMemo(

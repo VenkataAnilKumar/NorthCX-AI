@@ -66,6 +66,7 @@ class AuditRepo(Protocol):
     async def append(self, entry: AuditEntry) -> AuditEntry: ...
     async def list(self, limit: int = 100, before_id: int | None = None, actor: str | None = None,
                    action: str | None = None, tenant_id: str | None = None) -> list[AuditEntry]: ...
+    async def names(self, tenant_id: str) -> tuple[list[str], list[str]]: ...
     async def verify(self) -> Verification: ...
 
 
@@ -88,6 +89,10 @@ class InMemoryAudit:
                 and (actor is None or e.actor == actor) and (action is None or e.action == action)
                 and (tenant_id is None or e.tenant_id == tenant_id)]
         return rows[:limit]
+
+    async def names(self, tenant_id: str) -> tuple[list[str], list[str]]:
+        rows = [e for e in self._items if e.tenant_id == tenant_id]
+        return sorted({e.actor for e in rows}), sorted({e.action for e in rows})
 
     async def verify(self) -> Verification:
         return verify_entries(list(self._items))

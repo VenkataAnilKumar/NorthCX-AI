@@ -1,0 +1,143 @@
+import type { NorthCXAuditEntry } from '@northcx/types';
+
+import { formatTime, humanize } from './format';
+import { keyName, madeBy } from './people';
+
+/** What people and systems do, in words. An action missing here still shows, under the server's own name for it. */
+export const ACTIONS: Record<string, string> = {
+  'agent.compare': 'Compared two versions of an agent',
+  'agent.try': 'Tried an agent',
+  'alert.test': 'Sent a test alert',
+  'approval.decide': 'Decided on an action that waited for a person',
+  'approval.expire': 'Closed approvals nobody had answered',
+  'attachment.download': 'Opened a file from a customer',
+  'attachment.refused': 'Refused a file from a customer',
+  'attachment.upload': 'Received a file from a customer',
+  'auth.denied': 'Tried something their key does not allow',
+  'auth.failed': 'Tried to get in without a working key',
+  'automation.approve': 'Approved an automation',
+  'automation.create': 'Added an automation',
+  'automation.decide': 'Answered an automation that waited',
+  'automation.edit': 'Changed an automation',
+  'automation.hook': 'Another system called an automation',
+  'automation.manual': 'Started an automation',
+  'automation.pause': 'Paused an automation',
+  'automation.propose': 'Sent an automation for approval',
+  'automation.reject': 'Turned an automation down',
+  'automation.resume': 'Resumed an automation',
+  'automation.retire': 'Retired an automation',
+  'automations.all_enabled': 'Allowed automations again',
+  'automations.all_stopped': 'Stopped all automations',
+  'budget.clear': 'Removed the spending limit',
+  'budget.set': 'Set a spending limit',
+  'connection.approve': 'Allowed tools of a connection',
+  'connection.create': 'Added a connection',
+  'connection.delete': 'Deleted a connection',
+  'connection.update': 'Changed a connection',
+  'conversation.review': 'Reviewed a conversation',
+  'conversation.tag': 'Tagged a conversation',
+  'conversation.untag': 'Took a tag off a conversation',
+  'customers.fact_remove': 'Made agents forget something about a customer',
+  'customers.find': 'Searched for an order number',
+  'customers.lookup': 'Looked for a customer',
+  'customers.note_add': 'Wrote a note about a customer',
+  'customers.note_delete': 'Deleted a note about a customer',
+  'customers.open': 'Opened a customer record',
+  'customers.reveal': 'Showed a customer’s reference in full',
+  'customers.settings': 'Turned Customers on or off',
+  'handoff.assist': 'Asked for a suggested reply',
+  'handoff.reply': 'Replied to a customer',
+  'handoff.resolve': 'Finished a conversation',
+  'key.create': 'Added an access key',
+  'key.revoke': 'Removed an access key',
+  'knowledge.crawl.start': 'Read a website',
+  'knowledge.document.delete': 'Deleted a document',
+  'knowledge.document.put': 'Saved a document',
+  'knowledge.document.review': 'Marked a document as still right',
+  'knowledge.import': 'Uploaded a document',
+  'knowledge.index.rebuild': 'Rebuilt the knowledge search',
+  'knowledge.schedule.create': 'Set a website to be read again regularly',
+  'knowledge.schedule.delete': 'Deleted a website schedule',
+  'knowledge.schedule.enable': 'Resumed a website schedule',
+  'knowledge.schedule.pause': 'Paused a website schedule',
+  'knowledge.source.create': 'Added a knowledge source',
+  'knowledge.source.delete': 'Deleted a knowledge source',
+  'knowledge.source.update': 'Changed a knowledge source',
+  'memory.forget': 'Made agents forget something about a customer',
+  'memory.forget_all': 'Made agents forget a customer',
+  'memory.read': 'Read what agents remember about a customer',
+  'privacy.erase.customer': 'Deleted a customer’s data',
+  'privacy.erase.session': 'Deleted a conversation',
+  'privacy.export': 'Exported a customer’s data',
+  'privacy.retention': 'Deleted old conversations',
+  'quality.coaching': 'Wrote a coaching note',
+  'quality.coaching_delete': 'Deleted a coaching note',
+  'quality.judge': 'Asked an AI for its opinion of a conversation',
+  'quality.rubric': 'Changed the scorecard',
+  'quality.rubric_reset': 'Went back to the standard scorecard',
+  'release.approve': 'Approved a release',
+  'release.cancel': 'Withdrew a release request',
+  'release.promote': 'Moved a version on',
+  'release.publish': 'Made a version live',
+  'release.reject': 'Turned a release down',
+  'release.request': 'Asked for a release',
+  'release.rollback': 'Went back to an earlier version',
+  'scenario.create': 'Added a test',
+  'scenario.delete': 'Deleted a test',
+  'scenario.draft': 'Drafted a test from a conversation',
+  'scenario.update': 'Changed a test',
+  'simulation.run': 'Ran tests',
+  'version.create': 'Saved a version of an agent',
+};
+
+export const actionName = (action: string) =>
+  ACTIONS[action] ?? humanize(action.replaceAll('.', ' '));
+
+/** What happened, for a row or a heading. */
+export const describeEntry = ({ action, detail }: Pick<NorthCXAuditEntry, 'action' | 'detail'>) =>
+  action === 'approval.decide' && typeof detail.approved === 'boolean'
+    ? detail.approved
+      ? 'Approved an action'
+      : 'Did not approve an action'
+    : actionName(action);
+
+const OUTCOMES: Record<string, string> = {
+  blocked: 'Stopped by a check',
+  denied: 'Refused',
+  not_found: 'Nothing found',
+  success: 'Done',
+};
+
+export const outcomeName = (outcome: string) => OUTCOMES[outcome] ?? humanize(outcome);
+
+export const whoDid = (actor: string) => {
+  if (actor === 'unknown') return 'Someone without a working key';
+  if (actor === 'anonymous') return 'Someone, before keys were set up';
+  const name = keyName(actor);
+  const inWords = madeBy(name);
+  return inWords === name ? name : inWords.charAt(0).toUpperCase() + inWords.slice(1);
+};
+
+/** Any later second is a time: no count or limit in the log comes near it. */
+const FIRST_TIME = 1_000_000_000;
+
+/** A detail of an entry, however deep, on one line. */
+export const readable = (value: unknown): string => {
+  if (value === null || value === undefined || value === '') return 'None';
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (typeof value === 'number' && value >= FIRST_TIME) return formatTime(value);
+  if (Array.isArray(value)) return value.map(readable).join(', ') || 'None';
+  if (typeof value === 'object')
+    return (
+      Object.entries(value)
+        .map(([name, part]) => `${words(name).toLowerCase()} ${readable(part)}`)
+        .join(', ') || 'None'
+    );
+  return String(value);
+};
+
+/** `requestedBy` and `was_required` as words. */
+export const words = (name: string) =>
+  humanize(
+    name.replaceAll(/([a-z])([A-Z])/g, (_, a: string, b: string) => `${a} ${b.toLowerCase()}`),
+  );

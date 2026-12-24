@@ -10,6 +10,10 @@ import type {
   NorthCXAgentVersionDetail,
   NorthCXAnalytics,
   NorthCXApproval,
+  NorthCXAuditCheck,
+  NorthCXAuditEntry,
+  NorthCXAuditFilter,
+  NorthCXAuditPage,
   NorthCXAutomation,
   NorthCXAutomationAction,
   NorthCXAutomationCatalog,
@@ -91,6 +95,8 @@ const MAX_CONVERSATIONS = 200;
 const MAX_REVIEWS = 200;
 /** How many of the newest runs are searched for each test's latest result. */
 const RECENT_RUNS = 10;
+/** How many audit entries are read at a time. */
+const AUDIT_PAGE = 50;
 /** The most documents NorthCX lists at once. */
 const MAX_DOCUMENTS = 1000;
 
@@ -667,6 +673,26 @@ export class NorthCXService {
   /** Off stops every automation, and running ones at their next step. */
   switchAutomations = (enabled: boolean) =>
     this.request<{ enabled: boolean }>('/v1/automation-settings', { enabled }, { method: 'PUT' });
+
+  /** Newest first. `before` continues after the last entry of the page before. */
+  auditLog = async ({
+    action,
+    actor,
+    before,
+  }: NorthCXAuditFilter & { before?: number }): Promise<NorthCXAuditPage> => {
+    const query = new URLSearchParams({ limit: String(AUDIT_PAGE) });
+    if (action) query.set('action', action);
+    if (actor) query.set('actor_name', actor);
+    if (before) query.set('before', String(before));
+    const { entries } = await this.request<{ entries: NorthCXAuditEntry[] }>(`/v1/audit?${query}`);
+    return { entries, more: entries.length >= AUDIT_PAGE };
+  };
+
+  auditNames = () => this.request<{ actions: string[]; actors: string[] }>('/v1/audit/names');
+
+  /** NorthCX goes through the whole log. */
+  checkAuditLog = () =>
+    this.request<NorthCXAuditCheck>('/v1/audit/verify', undefined, { timeout: 120_000 });
 
   coachingNotes = async (sessionId?: string) =>
     (

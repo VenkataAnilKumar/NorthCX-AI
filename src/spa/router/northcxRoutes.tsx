@@ -7,6 +7,7 @@ import {
   HeadsetIcon,
   InboxIcon,
   MessagesSquareIcon,
+  ScrollTextIcon,
   UsersIcon,
   WorkflowIcon,
 } from 'lucide-react';
@@ -119,6 +120,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'people',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/audit-log'), 'NorthCX > Audit log'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: ScrollTextIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.auditLog',
+      }),
+    },
+    path: 'audit-log',
   },
   {
     element: dynamicElement(() => import('@/routes/(main)/simulations'), 'NorthCX > Simulations'),

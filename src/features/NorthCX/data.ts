@@ -1,5 +1,10 @@
-import type { NorthCXConversationFilter } from '@northcx/types';
+import type {
+  NorthCXAuditFilter,
+  NorthCXAuditPage,
+  NorthCXConversationFilter,
+} from '@northcx/types';
 import { useMemo } from 'react';
+import useSWRInfinite from 'swr/infinite';
 
 import { useClientDataSWR } from '@/libs/swr';
 import { northcxService } from '@/services/northcx';
@@ -50,6 +55,20 @@ export const useCustomerAgents = () =>
 
 export const useAccessKeys = () =>
   useClientDataSWR(['northcx', 'accessKeys'], northcxService.accessKeys);
+
+/** The audit log, a page at a time: each page starts after the last entry of the one before. */
+export const useAuditLog = (filter: NorthCXAuditFilter) =>
+  useSWRInfinite(
+    (_, previous: NorthCXAuditPage | null) =>
+      previous && !previous.more
+        ? null
+        : (['northcx', 'auditLog', filter, previous?.entries.at(-1)?.id] as const),
+    ([, , wanted, before]) => northcxService.auditLog({ ...wanted, before }),
+    { keepPreviousData: true, revalidateOnFocus: false },
+  );
+
+export const useAuditNames = () =>
+  useClientDataSWR(['northcx', 'auditNames'], northcxService.auditNames);
 
 export const useOverview = () =>
   useClientDataSWR(['northcx', 'overview'], northcxService.overview, { refreshInterval: 60_000 });

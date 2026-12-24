@@ -101,6 +101,12 @@ def register(app: FastAPI, d: AppDeps) -> None:
         return {"entries": [{"id": e.id, "at": e.at, "actor": e.actor, "role": e.role, "keyId": e.key_id, "action": e.action,
                              "target": e.target, "outcome": e.outcome, "detail": e.detail} for e in rows]}
 
+    @app.get("/v1/audit/names")
+    async def audit_names(request: Request) -> Any:
+        """Every actor and action the log holds, for choosing a filter."""
+        actors, actions = await audit.names(request.state.identity.tenant)
+        return {"actors": actors, "actions": actions}
+
     @app.get("/v1/audit/verify")
     async def audit_verify(request: Request) -> Any:
         v = await audit.verify()

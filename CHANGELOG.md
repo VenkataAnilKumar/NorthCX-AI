@@ -17,6 +17,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Quality:** reviews, results, a scorecard and coaching notes.
 - **Analytics:** figures next to the period before, why conversations went to a person, and questions agents could not answer.
 - **People and keys:** an admin adds an access key for each person, with a role and an end date, and removes one in the app. Before, this needed the command line.
+- **Audit log:** who did what and when, filtered by person or action, and a check that nobody has changed it.
 - **The agent server is part of this repository,** in `apps/agent-server`. It runs the customer agents, approvals and audit log, and came from the NorthCX repository. `pnpm dev` and `pnpm start` run it beside the app with the same `.env`.
 - The chat widget for your website, in `apps/agent-server/widget`.
 - The NorthCX name, logo, colours and font.

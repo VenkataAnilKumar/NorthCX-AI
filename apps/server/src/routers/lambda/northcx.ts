@@ -317,6 +317,20 @@ export const northcxRouter = router({
     .input(z.object({ id }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.removeAccessKey(input.id))),
 
+  auditLog: connectedProcedure
+    .input(
+      z.object({
+        action: z.string().max(100).optional(),
+        actor: z.string().max(200).optional(),
+        before: z.number().int().min(1).optional(),
+      }),
+    )
+    .query(({ ctx, input }) => call(() => ctx.northcx.auditLog(input))),
+
+  auditNames: connectedProcedure.query(({ ctx }) => call(ctx.northcx.auditNames)),
+
+  checkAuditLog: connectedProcedure.query(({ ctx }) => call(ctx.northcx.checkAuditLog)),
+
   coachingNotes: connectedProcedure
     .input(z.object({ sessionId: id.optional() }))
     .query(({ ctx, input }) => call(() => ctx.northcx.coachingNotes(input.sessionId))),

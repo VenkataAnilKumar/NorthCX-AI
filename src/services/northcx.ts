@@ -1,6 +1,7 @@
 import type {
   NorthCXAccessKeyInput,
   NorthCXAgentSpec,
+  NorthCXAuditFilter,
   NorthCXAutomationAction,
   NorthCXAutomationDefinition,
   NorthCXConversationFilter,
@@ -39,6 +40,11 @@ class NorthCXClientService {
   createAccessKey = (input: NorthCXAccessKeyInput) =>
     lambdaClient.northcx.createAccessKey.mutate(input);
   removeAccessKey = (id: string) => lambdaClient.northcx.removeAccessKey.mutate({ id });
+
+  auditLog = (filter: NorthCXAuditFilter & { before?: number }) =>
+    lambdaClient.northcx.auditLog.query(filter);
+  auditNames = () => lambdaClient.northcx.auditNames.query();
+  checkAuditLog = () => lambdaClient.northcx.checkAuditLog.query();
 
   addCustomerNote = (customer: NorthCXCustomerTarget, note: string) =>
     lambdaClient.northcx.addCustomerNote.mutate({ customer, note });

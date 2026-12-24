@@ -353,9 +353,11 @@ def test_the_audit_api_pages_filters_and_verifies():
     assert all(e["id"] < page[1]["id"] for e in older)
     assert {e["action"] for e in c.get("/v1/audit?action=key.create", headers=a).json()["entries"]} == {"key.create"}
     assert all(e["actor"] == "admin-user" for e in c.get("/v1/audit?actor_name=admin-user", headers=a).json()["entries"])
+    assert c.get("/v1/audit/names", headers=a).json() == {"actors": ["admin-user"], "actions": ["key.create"]}
     v = c.get("/v1/audit/verify", headers=a).json()
     assert (v["ok"], v["checked"], v["brokenAt"], v["reason"]) == (True, 5, None, None) and len(v["head"]) == 64
     assert c.get("/v1/audit", headers=H(tokens["viewer"])).status_code == 403
+    assert c.get("/v1/audit/names", headers=H(tokens["viewer"])).status_code == 403
 
 
 def test_every_route_is_covered_by_the_permission_table_and_nothing_stale_remains():
@@ -458,6 +460,9 @@ async def test_audit_repository_contract(audit_repo):
     assert all(e.actor == "u1" for e in await audit_repo.list(limit=50, actor="u1"))
     assert [e.id for e in await audit_repo.list(before_id=4, limit=10)] == [3, 2, 1]
     assert (await audit_repo.list(limit=1, action="x.y"))[0].detail["nested"] == {"ü": "日本"}
+    await audit_repo.append(AuditEntry("other", "admin", "a.b", tenant_id="acme"))
+    assert await audit_repo.names("default") == (["u0", "u1", "u2"], ["x.y"])  # another organization's names stay its own
+    assert await audit_repo.names("acme") == (["other"], ["a.b"])
 
 
 async def test_the_database_refuses_to_change_the_audit_log(engine, db_url):

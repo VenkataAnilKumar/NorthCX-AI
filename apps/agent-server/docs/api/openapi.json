@@ -2669,6 +2669,29 @@
         ]
       }
     },
+    "/v1/audit/names": {
+      "get": {
+        "summary": "Audit Names",
+        "description": "Every actor and action the log holds, for choosing a filter.",
+        "operationId": "audit_names_v1_audit_names_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Audit Names V1 Audit Names Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "audit:read",
+        "tags": [
+          "audit"
+        ]
+      }
+    },
     "/v1/audit/verify": {
       "get": {
         "summary": "Audit Verify",

@@ -18,6 +18,7 @@ export const PINNED_KEYS = new Set([
   'quality',
   'analytics',
   'people',
+  'audit-log',
   'resource',
 ]);
 

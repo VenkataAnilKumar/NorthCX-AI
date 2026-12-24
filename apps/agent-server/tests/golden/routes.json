@@ -54,6 +54,7 @@
   "GET /v1/approvals": "/v1/approvals -> list_approvals",
   "GET /v1/attachments/x": "/v1/attachments/{attachment_id} -> download_attachment",
   "GET /v1/audit": "/v1/audit -> audit_log",
+  "GET /v1/audit/names": "/v1/audit/names -> audit_names",
   "GET /v1/audit/verify": "/v1/audit/verify -> audit_verify",
   "GET /v1/automation-runs": "/v1/automation-runs -> list_runs",
   "GET /v1/automation-runs/x": "/v1/automation-runs/{run_id} -> get_run",
@@ -564,6 +565,11 @@
    "GET",
    "/v1/audit",
    "audit_log"
+  ],
+  [
+   "GET",
+   "/v1/audit/names",
+   "audit_names"
   ],
   [
    "GET",

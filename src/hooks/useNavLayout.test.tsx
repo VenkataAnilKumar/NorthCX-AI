@@ -109,16 +109,18 @@ describe('useNavLayout', () => {
     expect(result.current.bottomMenuItems.map((item) => item.key)).toEqual(['community']);
   });
 
-  it('shows People and keys only to someone who may manage them', async () => {
+  it('shows each page for admins only to someone who may use it', async () => {
     const { useNavLayout } = await import('./useNavLayout');
-    const isHidden = () =>
-      renderHook(() => useNavLayout()).result.current.topNavItems.find(
-        (item) => item.key === 'people',
-      )?.hidden;
+    const shown = () =>
+      renderHook(() => useNavLayout())
+        .result.current.topNavItems.filter((item) => item.group === 'Manage' && !item.hidden)
+        .map((item) => item.key);
 
-    expect(isHidden()).toBe(true);
-    mocks.permissions = ['keys:manage'];
-    expect(isHidden()).toBe(false);
+    expect(shown()).toEqual([]);
+    mocks.permissions = ['audit:read'];
+    expect(shown()).toEqual(['audit-log']);
+    mocks.permissions = ['audit:read', 'keys:manage'];
+    expect(shown()).toEqual(['people', 'audit-log']);
   });
 
   it('hides the Marketplace when the market is off', async () => {

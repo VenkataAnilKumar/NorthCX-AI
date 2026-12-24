@@ -86,6 +86,12 @@ class PgAudit(_Base):
         async with self._ro() as s:
             return [self._to_entry(r) for r in (await s.execute(q)).scalars().all()]
 
+    async def names(self, tenant_id: str) -> tuple[list[str], list[str]]:
+        async with self._ro() as s:
+            actors, actions = [sorted((await s.execute(select(c).where(AuditRow.tenant_id == tenant_id).distinct())).scalars().all())
+                               for c in (AuditRow.actor, AuditRow.action)]
+        return actors, actions
+
     async def verify(self) -> Verification:
         async with self._ro() as s:
             rows = (await s.execute(select(AuditRow).order_by(AuditRow.id))).scalars().all()
