@@ -484,6 +484,7 @@ class SimulationResult(Response):
 
 class SimulationRunDetail(SimulationRun):
     results: list[SimulationResult]
+    notRun: list[str] = Field(description="Scenarios left out because they need the scripted model.")
 
 
 class SimulationRunList(Response):

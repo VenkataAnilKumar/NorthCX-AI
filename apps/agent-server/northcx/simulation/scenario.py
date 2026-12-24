@@ -126,6 +126,7 @@ class Scenario(_Strict):
     customer_id: str | None = None
     facts: dict[str, str] = Field(default_factory=dict)
     model: list[ModelResponse] | None = None  # scripted model responses (deterministic runs)
+    scripted_only: bool = False  # it shows what NorthCX does when the model misbehaves, so a real model that behaves cannot pass it
     turns: list[Step] = Field(min_length=1)
     expect: FinalExpect = Field(default_factory=FinalExpect)
     judge: JudgeSpec | None = None
@@ -135,13 +136,15 @@ class Scenario(_Strict):
 
     def digest(self) -> str:
         """Content hash of the scenario definition (not the file it came from)."""
-        body = self.model_dump(mode="json", exclude={"source", "tags"})
+        body = self.model_dump(mode="json", exclude={"source", "tags"} | (set() if self.scripted_only else {"scripted_only"}))  # absent when unset: digests recorded before this field existed still match
         return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
     @model_validator(mode="after")
     def _steps_make_sense(self) -> "Scenario":
         if not any(isinstance(t, (Say, Converse)) for t in self.turns):
             raise ValueError("a scenario needs at least one 'say' or 'converse' step")
+        if self.scripted_only and self.model is None:
+            raise ValueError("'scripted_only' needs the scripted answers in 'model'")
         first = self.turns[0]
         if not isinstance(first, (Say, Converse)):
             raise ValueError("the first step must be a 'say' or 'converse'")

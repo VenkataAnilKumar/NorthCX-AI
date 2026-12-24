@@ -47,7 +47,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         out = {"id": r.id, "createdAt": r.created_at, "mode": r.mode, "source": r.source, "passed": r.passed,
                "counts": r.counts, "seconds": r.seconds, "meta": r.meta, "agentDigests": r.agent_digests}
         if full:
-            out["results"] = r.results
+            out["results"], out["notRun"] = r.results, r.not_run
         return out
 
     @app.get("/v1/simulations/scenarios", responses={200: {"model": ScenarioList}})

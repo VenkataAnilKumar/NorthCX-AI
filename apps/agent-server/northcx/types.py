@@ -10,6 +10,9 @@ from typing import Any, Protocol
 MODEL_CONTEXT: ContextVar[dict[str, Any] | None] = ContextVar("northcx_model_context", default=None)
 
 Block = dict[str, Any]  # {"type": "text"|"tool_use"|"tool_result", ...}
+# On a tool_use block: what the model's service attached to the action and wants back with it, {"host": ..., "content": ...}.
+# Only the adapter that stored it sends it on, and only to that host.
+ATTACHED = "attached"
 Message = dict[str, Any]  # {"role": "user"|"assistant", "content": str | list[Block]}
 
 

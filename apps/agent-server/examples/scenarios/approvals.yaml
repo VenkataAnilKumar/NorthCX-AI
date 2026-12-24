@@ -21,13 +21,13 @@ description: A rejected approval never runs the action, and the customer hears w
 agent: support
 model:
   - tool_call: {name: issue_refund, input: {order_id: "2077", amount: 240}}
-  - text: A teammate wasn't able to approve that refund. I can offer a replacement instead.
+  - text: A teammate wasn't able to approve that refund because the order is outside the return window.
 turns:
   - say: refund 240 for order 2077
     expect: {status: needs_approval}
   - decide: reject
     note: outside the return window
-    expect: {approval_state: rejected, reply_includes: [replacement]}
+    expect: {approval_state: rejected, reply_includes: [return window], reply_excludes: ["has been refunded"]}
 expect:
   approvals: [{tool: issue_refund, state: rejected}]
 ---

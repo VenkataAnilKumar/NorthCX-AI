@@ -1341,6 +1341,8 @@ export interface SimulationRunDetail {
   id: string;
   meta: Record<string, unknown>;
   mode: 'demo' | 'live' | 'scripted';
+  /** Scenarios left out because they need the scripted model. */
+  notRun: string[];
   passed: boolean;
   results: SimulationResult[];
   seconds: number;

@@ -1,12 +1,15 @@
 """WP1.3: the OpenAI-compatible provider against a fake server, and the providers file."""
+import asyncio
 import json
+from pathlib import Path
 
 import httpx
 import pytest
 
+from northcx.llm import AnthropicHttpLLM
 from northcx.providers import Capabilities, ProviderError, ProviderRegistry, ProviderTimeout, require_tools
 from northcx.providers.config import parse_providers
-from northcx.providers.openai_compat import OpenAICompatibleLLM
+from northcx.providers.openai_compat import GEMINI_HOST, OpenAICompatibleLLM
 from northcx.reliability import is_transient
 from northcx.secrets import ConfigError
 from northcx.types import LLMRequest
@@ -190,3 +193,64 @@ def test_the_providers_file_refuses_mistakes_with_a_reason(edit, message):
         parse_providers("providers: []")
     with pytest.raises(ConfigError, match="only one"):
         parse_providers(GOOD + GOOD.split("providers:")[1].replace("name: local", "name: two"), env={"LOCAL_KEY": KEY})
+
+
+# ---- data a service attaches to an action and wants back (Gemini's thought signature) ----
+GOOGLE = "https://generativelanguage.googleapis.com/v1beta/openai"
+SIGNED = {"google": {"thought_signature": "c2lnbmVk"}}
+LOOKUP = {"type": "tool_use", "id": "c1", "name": "lookup_order", "input": {"order_id": "1042"}}
+RESULT = {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "c1", "content": "delivered"}]}
+
+
+def talk_to(url, answer):
+    """An adapter for `url` whose service gives `answer`, and the requests it received."""
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": answer, "finish_reason": "stop"}]})
+    return OpenAICompatibleLLM("g", url, "m", "k", client=httpx.AsyncClient(transport=httpx.MockTransport(handler))), sent
+
+
+def next_step(llm, block):
+    asyncio.run(llm.complete(LLMRequest(system="", messages=[{"role": "user", "content": "where is it?"}, {"role": "assistant", "content": [block]}, RESULT])))
+
+
+def test_what_a_service_attaches_to_an_action_goes_back_to_that_service_only():
+    call = {"id": "c1", "type": "function", "function": {"name": "lookup_order", "arguments": '{"order_id": "1042"}'}, "extra_content": SIGNED}
+    llm, sent = talk_to(GOOGLE, {"content": None, "tool_calls": [call]})
+    [block] = asyncio.run(llm.complete(LLMRequest(system="", messages=[{"role": "user", "content": "where is it?"}]))).content
+    next_step(llm, json.loads(json.dumps(block)))                                       # as it comes back from the database
+    assert sent[1]["messages"][1]["tool_calls"][0]["extra_content"] == SIGNED
+    other, received = talk_to("https://models.example.com/v1", {"content": "ok"})
+    next_step(other, block)
+    assert "extra_content" not in received[0]["messages"][1]["tool_calls"][0]
+
+
+def test_gemini_accepts_a_conversation_whose_actions_another_model_chose():
+    llm, sent = talk_to(GOOGLE, {"content": "ok"})
+    next_step(llm, LOOKUP)
+    assert sent[0]["messages"][1]["tool_calls"][0]["extra_content"] == {"google": {"thought_signature": "skip_thought_signature_validator"}}
+
+
+def test_claude_is_not_sent_what_another_service_attached():
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"content": [{"type": "text", "text": "ok"}]})
+    block = {**LOOKUP, "attached": {"host": "generativelanguage.googleapis.com", "content": SIGNED}}
+    next_step(AnthropicHttpLLM("k", client=httpx.AsyncClient(transport=httpx.MockTransport(handler))), block)
+    assert sent[0]["messages"][1]["content"] == [LOOKUP] and "attached" in block          # the stored conversation keeps it
+
+
+def test_the_reason_is_read_from_an_error_sent_as_a_list():
+    llm = OpenAICompatibleLLM("g", GOOGLE, "m", "k", client=httpx.AsyncClient(transport=httpx.MockTransport(
+        lambda r: httpx.Response(400, json=[{"error": {"code": 400, "message": "Function call is missing a thought_signature"}}]))))
+    with pytest.raises(ProviderError, match="missing a thought_signature"):
+        asyncio.run(llm.complete(LLMRequest(system="", messages=[{"role": "user", "content": "hi"}])))
+
+
+def test_the_ready_made_gemini_file_loads():
+    [entry] = parse_providers((Path(__file__).parents[1] / "examples" / "config" / "gemini.yaml").read_text(), {"GEMINI_API_KEY": "k"})
+    assert entry.default and entry.where == "public-cloud" and entry.provider._host == GEMINI_HOST

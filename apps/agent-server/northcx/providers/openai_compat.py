@@ -11,8 +11,12 @@ from urllib.parse import urlsplit
 import httpx
 
 from northcx.providers.base import Capabilities, Price, ProviderError, ProviderTimeout, ProviderUnreachable
-from northcx.types import LLMRequest, LLMResponse
+from northcx.types import ATTACHED, LLMRequest, LLMResponse
 
+# Gemini signs each action and refuses the next step without the signature. For an action another model chose there is none, and
+# Google documents this value to say so.
+GEMINI_HOST = "generativelanguage.googleapis.com"
+GEMINI_UNSIGNED = {"google": {"thought_signature": "skip_thought_signature_validator"}}
 _FINISH = {"stop": "end_turn", "tool_calls": "tool_use", "function_call": "tool_use", "length": "max_tokens"}
 
 
@@ -26,7 +30,15 @@ def _tool_result_text(content: Any) -> str:
     return _text_of(content) if not isinstance(content, str) else content
 
 
-def to_openai_messages(system: str, messages: list[dict[str, Any]], images: bool) -> list[dict[str, Any]]:
+def _call(b: dict[str, Any], host: str) -> dict[str, Any]:
+    call: dict[str, Any] = {"id": b["id"], "type": "function", "function": {"name": b["name"], "arguments": json.dumps(b.get("input") or {})}}
+    attached = b.get(ATTACHED) or {}
+    if attached.get("host") == host:
+        call["extra_content"] = attached["content"]
+    return call
+
+
+def to_openai_messages(system: str, messages: list[dict[str, Any]], images: bool, host: str = "") -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = [{"role": "system", "content": system}] if system else []
     for m in messages:
         role, content = m["role"], m["content"]
@@ -34,8 +46,9 @@ def to_openai_messages(system: str, messages: list[dict[str, Any]], images: bool
             out.append({"role": role, "content": content})
             continue
         if role == "assistant":
-            calls = [{"id": b["id"], "type": "function", "function": {"name": b["name"], "arguments": json.dumps(b.get("input") or {})}}
-                     for b in content if b.get("type") == "tool_use"]
+            calls = [_call(b, host) for b in content if b.get("type") == "tool_use"]
+            if calls and host == GEMINI_HOST and not any("extra_content" in c for c in calls):       # of several actions chosen at once, Gemini signs the first
+                calls[0]["extra_content"] = GEMINI_UNSIGNED
             msg: dict[str, Any] = {"role": "assistant", "content": _text_of(content)}      # an empty string, not null: the API allows either, and some local servers (llama-cpp-python) refuse null
             if calls:
                 msg["tool_calls"] = calls
@@ -82,7 +95,7 @@ class OpenAICompatibleLLM:
         self.name, self.default_model = name, default_model
         self.capabilities = capabilities or Capabilities(tools=True, parallel_tools=True, images=False)
         self.prices = dict(prices or {})
-        self._url, self._key, self._max_param = f"{base}/chat/completions", api_key, max_tokens_param
+        self._url, self._host, self._key, self._max_param = f"{base}/chat/completions", u.hostname, api_key, max_tokens_param
         self._client = client or httpx.AsyncClient(timeout=timeout, follow_redirects=False)
 
     async def complete(self, req: LLMRequest) -> LLMResponse:
@@ -91,7 +104,7 @@ class OpenAICompatibleLLM:
             raise ProviderError(f"provider '{self.name}' has no default model and none was named")
         if req.tools and not self.capabilities.tools:
             raise ProviderError(f"model '{self.name}:{model}' cannot call tools")
-        body: dict[str, Any] = {"model": model, self._max_param: req.max_tokens, "messages": to_openai_messages(req.system, req.messages, self.capabilities.images)}
+        body: dict[str, Any] = {"model": model, self._max_param: req.max_tokens, "messages": to_openai_messages(req.system, req.messages, self.capabilities.images, self._host)}
         if req.tools:
             body["tools"] = to_openai_tools(req.tools)
             body["tool_choice"] = "auto"           # the API's own default, said out loud: some local servers (llama-cpp-python) ignore the tools unless it is present
@@ -104,7 +117,8 @@ class OpenAICompatibleLLM:
             raise ProviderUnreachable(f"the model could not be reached ({type(e).__name__})") from e
         if r.status_code >= 300:
             try:
-                err = r.json().get("error")
+                answer = r.json()
+                err = (answer[0] if isinstance(answer, list) else answer).get("error")          # Google sends a list of one
                 detail = str(err.get("message", "") if isinstance(err, dict) else err or "")[:200]
             except Exception:
                 detail = ""
@@ -126,7 +140,8 @@ class OpenAICompatibleLLM:
                     raise ValueError
             except ValueError as e:
                 raise ProviderError("the model returned tool arguments that are not valid JSON") from e
-            blocks.append({"type": "tool_use", "id": call.get("id") or f"call_{len(blocks)}", "name": fn.get("name", ""), "input": args})
+            blocks.append({"type": "tool_use", "id": call.get("id") or f"call_{len(blocks)}", "name": fn.get("name", ""), "input": args,
+                           **({ATTACHED: {"host": self._host, "content": call["extra_content"]}} if call.get("extra_content") else {})})
         stop = "tool_use" if any(b["type"] == "tool_use" for b in blocks) else _FINISH.get(choice.get("finish_reason") or "stop", "end_turn")
         u = data.get("usage") or {}
         usage = {"input_tokens": int(u.get("prompt_tokens") or 0), "output_tokens": int(u.get("completion_tokens") or 0)} if u else {}

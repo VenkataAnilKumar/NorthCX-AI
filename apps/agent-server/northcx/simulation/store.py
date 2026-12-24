@@ -21,6 +21,11 @@ class SimRun:
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
     created_at: float = field(default_factory=time.time)
 
+    @property
+    def not_run(self) -> list[str]:
+        """Scenarios left out because they need the scripted model."""
+        return self.meta.get("not_run", [])
+
 
 class SimRunRepo(Protocol):
     async def add(self, run: SimRun) -> SimRun: ...
@@ -46,4 +51,4 @@ class InMemorySimRuns:
 def run_from_suite(suite: Any, source: str = "api", meta: dict[str, Any] | None = None) -> SimRun:
     d = suite.to_dict()
     return SimRun(mode=d["mode"], passed=d["passed"], counts=d["counts"], agent_digests=d["agentDigests"],
-                  results=d["results"], seconds=d["seconds"], source=source, meta=meta or {})
+                  results=d["results"], seconds=d["seconds"], source=source, meta={**(meta or {}), **({"not_run": suite.not_run} if suite.not_run else {})})
