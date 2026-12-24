@@ -7,7 +7,19 @@ import { ConnectorModel } from '@/database/models/connector';
 import { userConnectors, users } from '@/database/schemas';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
-import { northcxRouter } from './northcx';
+import { agentsRoutes } from './agents/routes';
+import { analyticsRoutes } from './analytics/routes';
+import { auditLogRoutes } from './audit-log/routes';
+import { automationsRoutes } from './automations/routes';
+import { conversationsRoutes } from './conversations/routes';
+import { customersRoutes } from './customers/routes';
+import { inboxRoutes } from './inbox/routes';
+import { northcxRouter } from './index';
+import { knowledgeRoutes } from './knowledge/routes';
+import { peopleRoutes } from './people/routes';
+import { qualityRoutes } from './quality/routes';
+import { connectionRoutes } from './shared/connection';
+import { simulationsRoutes } from './simulations/routes';
 
 vi.mock('@/libs/trpc/lambda/middleware', () => ({
   serverDatabase: async (opts: any) => opts.next({ ctx: opts.ctx }),
@@ -46,6 +58,28 @@ const northcx: typeof fetch = async (url, init) => {
     return Response.json({ name, openMode: false, permissions: ['approvals:decide'] });
   return answers.get(pathname)?.() ?? Response.json({ pathname });
 };
+
+it('gives every tab its own route names', () => {
+  const groups = [
+    agentsRoutes,
+    analyticsRoutes,
+    auditLogRoutes,
+    automationsRoutes,
+    connectionRoutes,
+    conversationsRoutes,
+    customersRoutes,
+    inboxRoutes,
+    knowledgeRoutes,
+    peopleRoutes,
+    qualityRoutes,
+    simulationsRoutes,
+  ];
+  // In one flat list, a name used twice would silently replace the other tab's route.
+  const names = groups.flatMap((routes) => Object.keys(routes));
+
+  expect(new Set(names).size).toBe(names.length);
+  expect(Object.keys(northcxRouter._def.procedures).sort()).toEqual(names.sort());
+});
 
 const caller = (userId: string | null, ctx: object = {}) =>
   northcxRouter.createCaller({ serverDB: db, userId, ...ctx } as never);

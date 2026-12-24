@@ -25,6 +25,7 @@ import { workspaceMemberRouter } from '@/business/server/lambda-routers/workspac
 import { workspaceTeamRouter } from '@/business/server/lambda-routers/workspaceTeam';
 import { workspaceUsageRouter } from '@/business/server/lambda-routers/workspaceUsage';
 import { publicProcedure, router } from '@/libs/trpc/lambda';
+import { northcxRouter } from '@/server/northcx';
 
 import { a2uiRouter } from './a2ui';
 import { acceptanceRouter } from './acceptance';
@@ -97,7 +98,6 @@ import { messageRouter } from './message';
 import { messengerRouter } from './messenger';
 import { metricRouter } from './metric';
 import { musicRouter } from './music';
-import { northcxRouter } from './northcx';
 import { notebookRouter } from './notebook';
 import { notificationRouter } from './notification';
 import { oauthAppRouter } from './oauthApp';
