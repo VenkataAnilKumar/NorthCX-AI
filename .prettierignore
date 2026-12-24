@@ -21,6 +21,10 @@ node_modules
 
 # generated files (regenerate with `bun generate:openapi` in packages/openapi)
 packages/openapi/openapi.yml
+apps/agent-server/docs/api
+apps/agent-server/docs/api-design.md
+apps/agent-server/northcx/static
+apps/agent-server/tests/golden
 *.log
 *.lock
 package-lock.json

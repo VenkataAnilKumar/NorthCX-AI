@@ -4,10 +4,9 @@ import net from 'node:net';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import dotenv from 'dotenv';
-import dotenvExpand from 'dotenv-expand';
-
+import { startAgentServer } from './agentServer.mts';
 import { buildFileParseWorker } from './buildFileParseWorker.mts';
+import { loadEnv } from './loadEnv.mts';
 
 interface DevProcessHandle {
   directPid?: number;
@@ -97,8 +96,10 @@ let serverPort = 3010;
 let serverRootUrl = `http://${SERVER_HOST}:${serverPort}/`;
 let serverProcess: ChildProcess | undefined;
 let viteProcess: ChildProcess | undefined;
+let agentsProcess: ChildProcess | undefined;
 let serverHandle: DevProcessHandle | undefined;
 let viteHandle: DevProcessHandle | undefined;
+let agentsHandle: DevProcessHandle | undefined;
 let forceKillTimer: ReturnType<typeof setTimeout> | undefined;
 let shuttingDown = false;
 
@@ -126,32 +127,6 @@ const runPackageScript = (scriptName: string) => {
   const { args, command, options } = createPackageScriptProcessConfig({ isWindows, scriptName });
 
   return spawn(command, args, options);
-};
-
-const loadEnv = () => {
-  const env = process.env.NODE_ENV || 'development';
-  const shellEnv = Object.entries(process.env).reduce<Record<string, string>>(
-    (acc, [key, value]) => {
-      if (typeof value === 'string') acc[key] = value;
-      return acc;
-    },
-    {},
-  );
-  const dotenvEnv: Record<string, string> = {};
-  const dotenvResult = dotenv.config({
-    override: true,
-    path: ['.env', `.env.${env}`, `.env.${env}.local`],
-    processEnv: dotenvEnv,
-  });
-
-  if (!dotenvResult.parsed) return;
-
-  const expanded = dotenvExpand.expand({
-    parsed: dotenvResult.parsed,
-    processEnv: { ...dotenvEnv, ...shellEnv },
-  });
-
-  Object.assign(process.env, expanded.parsed, shellEnv);
 };
 
 const createDevProcessHandle = ({
@@ -231,11 +206,13 @@ const announceServer = () => {
 const terminateChildren = () => {
   sendSignalToDevProcess(viteHandle, 'SIGTERM');
   sendSignalToDevProcess(serverHandle, 'SIGTERM');
+  sendSignalToDevProcess(agentsHandle, 'SIGTERM');
 };
 
 const forceKillChildren = () => {
   sendSignalToDevProcess(viteHandle, 'SIGKILL');
   sendSignalToDevProcess(serverHandle, 'SIGKILL');
+  sendSignalToDevProcess(agentsHandle, 'SIGKILL');
 };
 
 const clearForceKillTimer = () => {
@@ -249,7 +226,7 @@ const hasChildSettled = (child?: ChildProcess) =>
 
 const clearForceKillTimerWhenChildrenSettle = () => {
   if (!shuttingDown) return;
-  if (hasChildSettled(serverProcess) && hasChildSettled(viteProcess)) clearForceKillTimer();
+  if ([serverProcess, viteProcess, agentsProcess].every(hasChildSettled)) clearForceKillTimer();
 };
 
 const shutdownAll = (signal: NodeJS.Signals) => {
@@ -269,7 +246,7 @@ const shutdownAll = (signal: NodeJS.Signals) => {
   }, FORCE_KILL_TIMEOUT_MS);
 };
 
-const watchChildExit = (child: ChildProcess, name: 'server' | 'vite') => {
+const watchChildExit = (child: ChildProcess, name: 'agent server' | 'server' | 'vite') => {
   child.once('exit', (code, signal) => {
     if (shuttingDown) {
       clearForceKillTimerWhenChildrenSettle();
@@ -312,6 +289,12 @@ const main = async () => {
   process.on('exit', () => {
     forceKillChildren();
   });
+
+  agentsProcess = await startAgentServer();
+  if (agentsProcess) {
+    agentsHandle = createDevProcessHandle({ isWindows, pid: agentsProcess.pid });
+    watchChildExit(agentsProcess, 'agent server');
+  }
 
   serverProcess = runPackageScript('dev:server');
   serverHandle = createDevProcessHandle({ isWindows, pid: serverProcess.pid });

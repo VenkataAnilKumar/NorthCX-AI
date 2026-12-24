@@ -59,6 +59,7 @@ const exclude = [
   '**/docs/**',
   '**/locales/**',
   '**/public/**',
+  '**/apps/agent-server/**',
   '**/apps/mobile/**',
   '**/packages/**',
   '**/e2e/**',

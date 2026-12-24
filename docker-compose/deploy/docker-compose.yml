@@ -15,7 +15,10 @@ services:
         condition: service_healthy
       rustfs-init:
         condition: service_completed_successfully
+      agent-server:
+        condition: service_healthy
     environment:
+      - 'NORTHCX_API_URL=http://agent-server:3000'
       - 'KEY_VAULTS_SECRET=${KEY_VAULTS_SECRET}'
       - 'AUTH_SECRET=${AUTH_SECRET}'
       - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${NORTHCX_DB_NAME}'
@@ -40,6 +43,39 @@ services:
     volumes:
       - 'fts-search-reindex-state:/app/.elasticsearch-reindex'
     restart: always
+    networks:
+      - northcx-network
+
+  # Runs the customer agents, approvals and audit log. Make the first access key before the first start:
+  # docker compose run --rm agent-server python -m northcx.keys create --name "Your name" --role admin
+  agent-server:
+    image: northcx-agent-server
+    build: ../../apps/agent-server
+    container_name: northcx-agent-server
+    depends_on:
+      agent-database:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    environment:
+      - 'PORT=3000'
+      - 'NORTHCX_REQUIRE_AUTH=1'
+      - 'NORTHCX_DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/northcx_agents'
+    restart: always
+    networks:
+      - northcx-network
+
+  # Makes the agent server's own database, unless it is there already
+  agent-database:
+    image: paradedb/paradedb:latest-pg17
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      - 'PGPASSWORD=${POSTGRES_PASSWORD}'
+    entrypoint: ['sh', '-c']
+    command:
+      - createdb -h postgresql -U postgres northcx_agents || psql -h postgresql -U postgres -d northcx_agents -c 'select 1'
     networks:
       - northcx-network
 

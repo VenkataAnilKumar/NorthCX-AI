@@ -77,7 +77,7 @@ const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
     <Center flex={1} padding={24} width={'100%'}>
       <Flexbox as={'form'} gap={16} onSubmit={submit} {...stylex.props(styles.form)}>
         <ProductLogo size={ICON_DISPLAY_SIZE.lg} />
-        <h1 {...stylex.props(styles.title)}>Connect your NorthCX server</h1>
+        <h1 {...stylex.props(styles.title)}>Add your access key</h1>
         {data.configured ? (
           <>
             <p {...stylex.props(styles.text)}>
@@ -105,7 +105,7 @@ const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
           </>
         ) : (
           <p {...stylex.props(styles.text)}>
-            This app does not know where your NorthCX server is. Set NORTHCX_API_URL to its address,
+            This app does not know where the agent server is. Set NORTHCX_API_URL to its address,
             restart the app, then come back here.
           </p>
         )}

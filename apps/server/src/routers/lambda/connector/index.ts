@@ -578,7 +578,7 @@ const connectorCoreRouter = router({
       const visibility = await resolveVisibilityChange(ctx, target, requestedVisibility);
       const changesUrl =
         patch.mcpServerUrl !== undefined && patch.mcpServerUrl !== target.mcpServerUrl;
-      // The NorthCX access key is only for the NorthCX server: never carry it to another address.
+      // The NorthCX access key is only for the agent server: never carry it to another address.
       const credentials =
         changesUrl && target.identifier === 'northcx' && newCredentials === undefined
           ? null

@@ -40,4 +40,49 @@ jobs:
       # The same tests as "Check a change" in README.md. They also run when the type check fails.
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: >-
-          pnpm exec vitest run --silent=passed-only src/features/NorthCX apps/server/src/services/northcx apps/server/src/routers/lambda/northcx.test.ts
+          pnpm exec vitest run --silent=passed-only src/features/NorthCX apps/server/src/services/northcx apps/server/src/routers/lambda/northcx.test.ts scripts/agentServer.test.ts scripts/devStartupSequence.test.ts scripts/nodeEntryImports.test.ts
+
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        name: Chat widget
+        working-directory: apps/agent-server/widget
+        run: pnpm run typecheck && pnpm test && pnpm run build
+
+  agent-server:
+    name: Agent server tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: northcx_test
+          POSTGRES_PASSWORD: northcx
+          POSTGRES_USER: northcx
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U northcx" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The Python that comes with the runner, 3.12: the oldest version the server accepts.
+      - id: install
+        run: npm run agents:install
+
+      - run: npm run agents:test -- -q
+        env:
+          # Without a database, fail instead of skipping the tests that need one.
+          NORTHCX_REQUIRE_DB: '1'
+          NORTHCX_TEST_DATABASE_URL: postgresql+asyncpg://northcx:northcx@localhost:5432/northcx_test
+
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        name: Example agent's required test conversations
+        working-directory: apps/agent-server
+        run: >-
+          .venv/bin/python -m northcx.simulation examples/scenarios --specs examples --registry examples.support_agent:registry --skip-judge
+
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        name: Known security problems in the pinned packages
+        working-directory: apps/agent-server
+        run: pipx run pip-audit --require-hashes --disable-pip -r requirements-dev.lock

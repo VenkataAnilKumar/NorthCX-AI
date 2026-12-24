@@ -28,6 +28,9 @@
     "apps/workbench"
   ],
   "scripts": {
+    "agents": "tsx scripts/agentServer.mts",
+    "agents:install": "cd apps/agent-server && python3 -m venv .venv && .venv/bin/python -m pip install --quiet --require-hashes -r requirements-dev.lock && .venv/bin/python -m pip install --quiet --no-deps -e .",
+    "agents:test": "cd apps/agent-server && .venv/bin/python -m pytest",
     "alint": "alint",
     "alint:audit": "alint --config alint.audit.toml --format json --rule-concurrency 48 src packages",
     "alint:setup": "bun packages/alint/setup.ts",
@@ -88,7 +91,7 @@
     "reinstall": "rm -rf .next && rm -rf node_modules && rm -rf ./packages/*/node_modules && pnpm -r exec rm -rf node_modules && pnpm install",
     "self-hosting:docker": "docker build -t northcx:local .",
     "self-hosting:docker-cn": "docker build -t northcx-local --build-arg USE_CN_MIRROR=true .",
-    "start": "cross-env NODE_ENV=production PORT=3210 node apps/server/dist/standalone.js",
+    "start": "cross-env NODE_ENV=production tsx scripts/start.mts",
     "style-eq": "bun packages/style-equivalence/src/cli/index.ts",
     "style-eq:test": "cd packages/style-equivalence && vitest run --silent=passed-only",
     "stylelint": "stylelint \"src/**/*.{css,less}\" --fix --allow-empty-input",

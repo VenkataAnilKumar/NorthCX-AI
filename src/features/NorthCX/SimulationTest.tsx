@@ -224,7 +224,7 @@ export const TestPanel = memo<TestPanelProps>(
           )}
         </Facts>
         {!data.editable ? (
-          <Hint>This test comes from a file on the NorthCX server, and is changed there.</Hint>
+          <Hint>This test comes from a file on the agent server, and is changed there.</Hint>
         ) : canWrite && (canRequire || !data.required) ? (
           <Flexbox horizontal gap={8}>
             <Button onClick={onEdit}>Change it</Button>

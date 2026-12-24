@@ -121,7 +121,7 @@ const testPath = (name: string) => `/v1/simulations/scenarios/${encodeURICompone
 const documentPath = (sourceId: string, externalId: string) =>
   `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/documents/${encodeURIComponent(externalId)}`;
 
-/** Address the MCP connector of this NorthCX server has. */
+/** Address the MCP connector of this agent server has. */
 export const northcxMcpUrl = (baseUrl: string) => new URL('/v1/mcp', baseUrl).toString();
 
 /**
@@ -472,7 +472,7 @@ export class NorthCXService {
     );
   };
 
-  /** Everything this NorthCX server lets an agent do. */
+  /** Everything this agent server lets an agent do. */
   actions = async () => (await this.request<{ tools: NorthCXAction[] }>('/v1/catalog')).tools;
 
   liveAgent = (id: string) => this.request<NorthCXLiveAgent>(`${agentPath(id)}/live`);

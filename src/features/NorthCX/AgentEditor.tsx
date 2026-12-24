@@ -157,7 +157,7 @@ export const AgentEditor = memo<AgentEditorProps>(
                   </Checkbox>
                   <div {...stylex.props(styles.more)}>
                     <Hint>
-                      This NorthCX server does not have this action. Take it away to save the agent.
+                      This agent server does not have this action. Take it away to save the agent.
                     </Hint>
                   </div>
                 </li>

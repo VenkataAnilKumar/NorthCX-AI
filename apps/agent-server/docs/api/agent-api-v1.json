@@ -1,0 +1,5566 @@
+{
+  "contract": "NorthCX Agent API",
+  "version": "v1",
+  "groups": [
+    "agents",
+    "sessions",
+    "simulations",
+    "handoffs",
+    "approvals",
+    "traces",
+    "events"
+  ],
+  "operations": {
+    "DELETE /v1/sessions/{session_id}/tags/{tag}": {
+      "permission": "conversations:tag",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "tag",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "removed": {
+              "type": "boolean"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "removed",
+            "tags"
+          ]
+        }
+      }
+    },
+    "DELETE /v1/simulations/scenarios/{name}": {
+      "permission": "scenarios:write",
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "deleted": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "deleted"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents": {
+      "permission": "agents:read",
+      "parameters": [],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "agents": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "digest": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "instructions": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxSteps": {
+                    "type": "integer"
+                  },
+                  "tools": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "guardrails": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "inputGuardrails": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "outputGuardrails": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "forcedTopics": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "version",
+                  "digest",
+                  "instructions",
+                  "model",
+                  "maxSteps",
+                  "tools",
+                  "guardrails",
+                  "inputGuardrails",
+                  "outputGuardrails",
+                  "forcedTopics"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "agents"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/environments": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "agentId": {
+              "type": "string"
+            },
+            "strictPromotion": {
+              "type": "boolean"
+            },
+            "environments": {
+              "additionalProperties": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "agentId",
+            "strictPromotion",
+            "environments"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/live": {
+      "permission": "agents:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "environment",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "servedFrom": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "digest": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "release": {},
+            "spec": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "specYaml": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "agentId",
+            "environment",
+            "servedFrom",
+            "source",
+            "version",
+            "digest",
+            "release",
+            "spec",
+            "specYaml"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/qualifications": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "qualifications": {
+              "items": {
+                "properties": {
+                  "agent": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "agentDigest": {
+                    "type": "string"
+                  },
+                  "qualified": {
+                    "type": "boolean"
+                  },
+                  "required": {
+                    "additionalProperties": {
+                      "type": "integer"
+                    },
+                    "type": "object"
+                  },
+                  "other": {
+                    "additionalProperties": {
+                      "type": "integer"
+                    },
+                    "type": "object"
+                  },
+                  "runId": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "reasons": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "agent",
+                  "model",
+                  "agentDigest",
+                  "qualified",
+                  "required",
+                  "other",
+                  "runId",
+                  "createdAt",
+                  "reasons"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "qualifications"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/releases": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "environment",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "releases": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "versionId": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "previousVersion": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "by": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "gate": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "toBaseline": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "agentId",
+                  "environment",
+                  "action",
+                  "version",
+                  "versionId",
+                  "previousVersion",
+                  "by",
+                  "note",
+                  "gate",
+                  "createdAt",
+                  "toBaseline"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "releases"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/rollouts": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "rollouts": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "candidateVersion": {
+                    "type": "integer"
+                  },
+                  "controlVersion": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "percent": {
+                    "type": "integer"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "startedBy": {
+                    "type": "string"
+                  },
+                  "startedAt": {
+                    "type": "number"
+                  },
+                  "endedBy": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "endedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "agentId",
+                  "environment",
+                  "candidateVersion",
+                  "controlVersion",
+                  "percent",
+                  "state",
+                  "startedBy",
+                  "startedAt",
+                  "endedBy",
+                  "endedAt",
+                  "note"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "rollouts"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/rollouts/{rollout_id}/comparison": {
+      "permission": "insights:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "rollout_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "rollout": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "agentId": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string"
+                },
+                "candidateVersion": {
+                  "type": "integer"
+                },
+                "controlVersion": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "percent": {
+                  "type": "integer"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "startedBy": {
+                  "type": "string"
+                },
+                "startedAt": {
+                  "type": "number"
+                },
+                "endedBy": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "endedAt": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "note": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "type": "object",
+              "required": [
+                "id",
+                "agentId",
+                "environment",
+                "candidateVersion",
+                "controlVersion",
+                "percent",
+                "state",
+                "startedBy",
+                "startedAt",
+                "endedBy",
+                "endedAt",
+                "note"
+              ]
+            },
+            "arms": {
+              "additionalProperties": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "object"
+            },
+            "enoughData": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            },
+            "versions": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "rollout",
+            "arms",
+            "enoughData",
+            "note",
+            "versions"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/versions": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "versions": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "number": {
+                    "type": "integer"
+                  },
+                  "digest": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "live": {
+                    "type": "boolean"
+                  },
+                  "everReleased": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "agentId",
+                  "number",
+                  "digest",
+                  "author",
+                  "note",
+                  "createdAt",
+                  "live",
+                  "everReleased"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "versions"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/versions/{a}/diff/{b}": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "a",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "b",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "from": {
+              "type": "integer"
+            },
+            "to": {
+              "type": "integer"
+            },
+            "identical": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "identical"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/versions/{number}": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "number": {
+              "type": "integer"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "live": {
+              "type": "boolean"
+            },
+            "everReleased": {
+              "type": "boolean"
+            },
+            "spec": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "specYaml": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "number",
+            "digest",
+            "author",
+            "note",
+            "createdAt",
+            "live",
+            "everReleased",
+            "spec",
+            "specYaml"
+          ]
+        }
+      }
+    },
+    "GET /v1/agents/{agent_id}/versions/{number}/checklist": {
+      "permission": "versions:read",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "environment",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "agent": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "ready": {
+              "type": "boolean"
+            },
+            "checks": {
+              "items": {
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "key",
+                  "title",
+                  "status",
+                  "detail"
+                ]
+              },
+              "type": "array"
+            },
+            "changes": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "liveVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "agent",
+            "version",
+            "environment",
+            "ready",
+            "checks",
+            "changes",
+            "liveVersion"
+          ]
+        }
+      }
+    },
+    "GET /v1/approvals": {
+      "permission": "approvals:read",
+      "parameters": [
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "approvals": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "trace_id": {
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "type": "string"
+                  },
+                  "tool": {
+                    "type": "string"
+                  },
+                  "input": {},
+                  "reason": {
+                    "type": "string"
+                  },
+                  "agent_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "number"
+                  },
+                  "decided_by": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "decided_at": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "result": {}
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "trace_id",
+                  "session_id",
+                  "tool",
+                  "input",
+                  "reason",
+                  "agent_id",
+                  "customer_id",
+                  "state",
+                  "created_at",
+                  "decided_by",
+                  "decided_at",
+                  "note",
+                  "result"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "approvals"
+          ]
+        }
+      }
+    },
+    "GET /v1/events": {
+      "permission": "audit:read",
+      "parameters": [
+        {
+          "name": "after",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "events": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sessionId": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "data": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "delivered": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "type",
+                  "sessionId",
+                  "createdAt",
+                  "data",
+                  "delivered"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "events"
+          ]
+        }
+      }
+    },
+    "GET /v1/events/types": {
+      "permission": "audit:read",
+      "parameters": [],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "types": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "enabled",
+            "types"
+          ]
+        }
+      }
+    },
+    "GET /v1/handoffs": {
+      "permission": "handoffs:read",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "queue",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sessionId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "handoffs": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "traceId": {
+                    "type": "string"
+                  },
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "customerId": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "trigger": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "topics": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "resolvedBy": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "resolvedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "summary": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "queue": {
+                    "type": "string"
+                  },
+                  "afterHours": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "sessionId",
+                  "traceId",
+                  "agentId",
+                  "customerId",
+                  "trigger",
+                  "reason",
+                  "topics",
+                  "state",
+                  "createdAt",
+                  "resolvedBy",
+                  "resolvedAt",
+                  "note",
+                  "summary",
+                  "queue",
+                  "afterHours"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "handoffs"
+          ]
+        }
+      }
+    },
+    "GET /v1/handoffs/{handoff_id}": {
+      "permission": "handoffs:read",
+      "parameters": [
+        {
+          "name": "handoff_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "sessionId": {
+              "type": "string"
+            },
+            "traceId": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "customerId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trigger": {
+              "type": "string"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "topics": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "state": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "resolvedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resolvedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "queue": {
+              "type": "string"
+            },
+            "afterHours": {
+              "type": "boolean"
+            },
+            "package": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "sessionId",
+            "traceId",
+            "agentId",
+            "customerId",
+            "trigger",
+            "reason",
+            "topics",
+            "state",
+            "createdAt",
+            "resolvedBy",
+            "resolvedAt",
+            "note",
+            "summary",
+            "queue",
+            "afterHours",
+            "package"
+          ]
+        }
+      }
+    },
+    "GET /v1/handoffs/{handoff_id}/inbox": {
+      "permission": "handoffs:read",
+      "parameters": [
+        {
+          "name": "handoff_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "configured": {
+              "type": "boolean"
+            },
+            "deliveries": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "configured",
+            "deliveries"
+          ]
+        }
+      }
+    },
+    "GET /v1/sessions/{session_id}/attachments": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "attachments": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "mediaType": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  },
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "kind",
+                  "mediaType",
+                  "size",
+                  "sha256",
+                  "createdAt"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "attachments"
+          ]
+        }
+      }
+    },
+    "GET /v1/sessions/{session_id}/outbox": {
+      "permission": "outbox:read",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "messages": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "kind",
+                  "createdAt"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "messages"
+          ]
+        }
+      }
+    },
+    "GET /v1/sessions/{session_id}/scenario-draft": {
+      "permission": "simulations:run",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "yaml": {
+              "type": "string"
+            },
+            "scenario": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "yaml",
+            "scenario",
+            "warnings"
+          ]
+        }
+      }
+    },
+    "GET /v1/sessions/{session_id}/tags": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "sessionId": {
+              "type": "string"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "sessionId",
+            "tags"
+          ]
+        }
+      }
+    },
+    "GET /v1/sessions/{session_id}/transcript": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "sessionId": {
+              "type": "string"
+            },
+            "transcript": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "traces": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "handoffs": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "rating": {},
+            "review": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "sessionId",
+            "transcript",
+            "tags",
+            "traces",
+            "handoffs",
+            "rating",
+            "review"
+          ]
+        }
+      }
+    },
+    "GET /v1/sessions/{session_id}/turns": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {}
+    },
+    "GET /v1/simulations/gate": {
+      "permission": "simulations:read",
+      "parameters": [
+        {
+          "name": "agent",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "agent": {
+                    "type": "string"
+                  },
+                  "agentDigest": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "satisfied": {
+                    "type": "boolean"
+                  },
+                  "required": {
+                    "type": "integer"
+                  },
+                  "covered": {
+                    "type": "integer"
+                  },
+                  "reasons": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "runIds": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "agent",
+                  "agentDigest",
+                  "satisfied",
+                  "required",
+                  "covered",
+                  "reasons",
+                  "runIds"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "gates"
+          ]
+        }
+      }
+    },
+    "GET /v1/simulations/runs": {
+      "permission": "simulations:read",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "runs": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "passed": {
+                    "type": "boolean"
+                  },
+                  "counts": {
+                    "additionalProperties": {
+                      "type": "integer"
+                    },
+                    "type": "object"
+                  },
+                  "seconds": {
+                    "type": "number"
+                  },
+                  "meta": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "agentDigests": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "createdAt",
+                  "mode",
+                  "source",
+                  "passed",
+                  "counts",
+                  "seconds",
+                  "meta",
+                  "agentDigests"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "runs"
+          ]
+        }
+      }
+    },
+    "GET /v1/simulations/runs/{run_id}": {
+      "permission": "simulations:read",
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "counts": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "seconds": {
+              "type": "number"
+            },
+            "meta": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "agentDigests": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "results": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "createdAt",
+            "mode",
+            "source",
+            "passed",
+            "counts",
+            "seconds",
+            "meta",
+            "agentDigests",
+            "results"
+          ]
+        }
+      }
+    },
+    "GET /v1/simulations/scenarios": {
+      "permission": "simulations:read",
+      "parameters": [],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "modes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "managedAvailable": {
+              "type": "boolean"
+            },
+            "scenarios": {
+              "items": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "agent": {
+                    "type": "string"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "steps": {
+                    "type": "integer"
+                  },
+                  "tags": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "judge": {
+                    "type": "boolean"
+                  },
+                  "digest": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "editable": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "name",
+                  "agent",
+                  "required",
+                  "description",
+                  "steps",
+                  "tags",
+                  "judge",
+                  "digest",
+                  "source",
+                  "editable"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "modes",
+            "managedAvailable",
+            "scenarios"
+          ]
+        }
+      }
+    },
+    "GET /v1/simulations/scenarios/{name}": {
+      "permission": "simulations:read",
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "editable": {
+              "type": "boolean"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "definition": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "yaml": {
+              "type": "string"
+            },
+            "revision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "name",
+            "source",
+            "editable",
+            "required",
+            "digest",
+            "definition",
+            "yaml",
+            "revision",
+            "updatedBy",
+            "updatedAt"
+          ]
+        }
+      }
+    },
+    "GET /v1/traces": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "sessionId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "traces": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "events": {
+                    "type": "integer"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "startedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tools": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "agentVersion": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "environment": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "agentId",
+                  "sessionId",
+                  "events",
+                  "status",
+                  "startedAt",
+                  "tools",
+                  "agentVersion",
+                  "environment"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "traces"
+          ]
+        }
+      }
+    },
+    "GET /v1/traces/{trace_id}": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agent_id": {
+              "type": "string"
+            },
+            "session_id": {
+              "type": "string"
+            },
+            "events": {
+              "items": {
+                "properties": {
+                  "t": {
+                    "type": "number"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "t",
+                  "type",
+                  "data"
+                ]
+              },
+              "type": "array"
+            },
+            "agent_version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "environment": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agent_id",
+            "session_id",
+            "events",
+            "agent_version",
+            "environment"
+          ]
+        }
+      }
+    },
+    "GET /v1/traces/{trace_id}/exports": {
+      "permission": "traces:read",
+      "parameters": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "configured": {
+              "type": "boolean"
+            },
+            "deliveries": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "configured",
+            "deliveries"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/agui": {
+      "permission": "chat:send",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "threadId": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "runId": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "messages": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "role": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "content": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {},
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "role"
+                ]
+              },
+              "type": "array",
+              "maxItems": 200
+            },
+            "resume": {
+              "items": {
+                "properties": {
+                  "interruptId": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1
+                  },
+                  "approved": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "interruptId",
+                  "approved"
+                ]
+              },
+              "type": "array",
+              "maxItems": 20
+            }
+          },
+          "type": "object",
+          "required": [
+            "threadId",
+            "runId"
+          ]
+        }
+      },
+      "responses": {}
+    },
+    "POST /v1/agents/{agent_id}/chat": {
+      "permission": "chat:send",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 8000,
+              "minLength": 1
+            },
+            "customerId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "channel": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{1,19}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "environment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(dev|staging|production)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "attachments": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 5
+            }
+          },
+          "type": "object",
+          "required": [
+            "sessionId",
+            "message"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "reply": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "traceId": {
+              "type": "string"
+            },
+            "pendingApprovals": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "tool": {
+                    "type": "string"
+                  },
+                  "input": {},
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "type": "object",
+                "required": [
+                  "id",
+                  "tool",
+                  "input",
+                  "reason"
+                ]
+              },
+              "type": "array"
+            },
+            "choices": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "handoffId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "agentVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "reply",
+            "status",
+            "traceId",
+            "pendingApprovals",
+            "handoffId",
+            "agentVersion"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/chat/stream": {
+      "permission": "chat:send",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 8000,
+              "minLength": 1
+            },
+            "customerId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "channel": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{1,19}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "environment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(dev|staging|production)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "attachments": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 5
+            }
+          },
+          "type": "object",
+          "required": [
+            "sessionId",
+            "message"
+          ]
+        }
+      },
+      "responses": {}
+    },
+    "POST /v1/agents/{agent_id}/compare": {
+      "permission": "simulations:run",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "candidate": {
+              "type": "integer",
+              "minimum": 1.0
+            }
+          },
+          "type": "object",
+          "required": [
+            "candidate"
+          ]
+        }
+      },
+      "responses": {}
+    },
+    "POST /v1/agents/{agent_id}/improve": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "days": {
+              "type": "integer",
+              "maximum": 90.0,
+              "minimum": 1.0
+            },
+            "focus": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createDraft": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "findings": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "proposal": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "tests": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "draftVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "findings",
+            "proposal",
+            "tests",
+            "draftVersion",
+            "note"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/journeys/draft": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {},
+          "type": "object",
+          "required": [
+            "description"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "journey": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "yaml": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "journey",
+            "yaml",
+            "warnings",
+            "note"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/journeys/scenarios": {
+      "permission": "simulations:run",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "journey": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "type": "object",
+          "required": [
+            "journey"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "scenarios": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "yaml": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "scenarios",
+            "yaml"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/promote": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "to": {
+              "type": "string"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "to"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "versionId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "by": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gate": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "toBaseline": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "action",
+            "version",
+            "versionId",
+            "previousVersion",
+            "by",
+            "note",
+            "gate",
+            "createdAt",
+            "toBaseline"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/qualifications": {
+      "permission": "scenarios:require",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "model": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "runId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            }
+          },
+          "type": "object",
+          "required": [
+            "model",
+            "runId"
+          ]
+        }
+      },
+      "responses": {
+        "201": {
+          "properties": {
+            "agent": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "agentDigest": {
+              "type": "string"
+            },
+            "qualified": {
+              "type": "boolean"
+            },
+            "required": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "other": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "agent",
+            "model",
+            "agentDigest",
+            "qualified",
+            "required",
+            "other",
+            "runId",
+            "createdAt",
+            "reasons"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/releases": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            "environment": {
+              "type": "string"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "version"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "versionId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "by": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gate": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "toBaseline": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "action",
+            "version",
+            "versionId",
+            "previousVersion",
+            "by",
+            "note",
+            "gate",
+            "createdAt",
+            "toBaseline"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/rollback": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "environment": {
+              "type": "string"
+            },
+            "toVersion": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "versionId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "by": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gate": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "toBaseline": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "action",
+            "version",
+            "versionId",
+            "previousVersion",
+            "by",
+            "note",
+            "gate",
+            "createdAt",
+            "toBaseline"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/rollouts": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "version": {
+              "type": "integer"
+            },
+            "percent": {
+              "type": "integer"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "version",
+            "percent"
+          ]
+        }
+      },
+      "responses": {
+        "201": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "candidateVersion": {
+              "type": "integer"
+            },
+            "controlVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "percent": {
+              "type": "integer"
+            },
+            "state": {
+              "type": "string"
+            },
+            "startedBy": {
+              "type": "string"
+            },
+            "startedAt": {
+              "type": "number"
+            },
+            "endedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "candidateVersion",
+            "controlVersion",
+            "percent",
+            "state",
+            "startedBy",
+            "startedAt",
+            "endedBy",
+            "endedAt",
+            "note"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/rollouts/{rollout_id}/abort": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "rollout_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "candidateVersion": {
+              "type": "integer"
+            },
+            "controlVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "percent": {
+              "type": "integer"
+            },
+            "state": {
+              "type": "string"
+            },
+            "startedBy": {
+              "type": "string"
+            },
+            "startedAt": {
+              "type": "number"
+            },
+            "endedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "candidateVersion",
+            "controlVersion",
+            "percent",
+            "state",
+            "startedBy",
+            "startedAt",
+            "endedBy",
+            "endedAt",
+            "note"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/rollouts/{rollout_id}/promote": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "rollout_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "properties": {
+                "to": {
+                  "type": "string"
+                },
+                "by": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "note": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "type": "object",
+              "required": [
+                "to"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "candidateVersion": {
+              "type": "integer"
+            },
+            "controlVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "percent": {
+              "type": "integer"
+            },
+            "state": {
+              "type": "string"
+            },
+            "startedBy": {
+              "type": "string"
+            },
+            "startedAt": {
+              "type": "number"
+            },
+            "endedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "candidateVersion",
+            "controlVersion",
+            "percent",
+            "state",
+            "startedBy",
+            "startedAt",
+            "endedBy",
+            "endedAt",
+            "note"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/try": {
+      "permission": "simulations:run",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "spec": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 8000,
+              "minLength": 1
+            },
+            "history": {
+              "items": {
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "assistant"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 8000,
+                    "minLength": 1
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "role",
+                  "text"
+                ]
+              },
+              "type": "array",
+              "maxItems": 40
+            }
+          },
+          "type": "object",
+          "required": [
+            "spec",
+            "message"
+          ]
+        }
+      },
+      "responses": {}
+    },
+    "POST /v1/agents/{agent_id}/versions": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "spec": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "specYaml": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fromBaseline": {
+              "type": "boolean"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "201": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "number": {
+              "type": "integer"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "live": {
+              "type": "boolean"
+            },
+            "everReleased": {
+              "type": "boolean"
+            },
+            "spec": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "specYaml": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "number",
+            "digest",
+            "author",
+            "note",
+            "createdAt",
+            "live",
+            "everReleased",
+            "spec",
+            "specYaml"
+          ]
+        }
+      }
+    },
+    "POST /v1/agents/{agent_id}/versions/preview": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "spec": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "specYaml": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fromBaseline": {
+              "type": "boolean"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "valid": {
+              "type": "boolean"
+            },
+            "problems": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "digest": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unchangedSinceLatest": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diffFromLive": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "valid",
+            "problems"
+          ]
+        }
+      }
+    },
+    "POST /v1/approvals/expire": {
+      "permission": "approvals:decide",
+      "parameters": [],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "olderThanSeconds": {
+              "type": "number",
+              "minimum": 0.0
+            }
+          },
+          "type": "object",
+          "required": [
+            "olderThanSeconds"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "expired": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "expired"
+          ]
+        }
+      }
+    },
+    "POST /v1/approvals/{approval_id}/decision": {
+      "permission": "approvals:decide",
+      "parameters": [
+        {
+          "name": "approval_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "approved"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "trace_id": {
+              "type": "string"
+            },
+            "session_id": {
+              "type": "string"
+            },
+            "tool": {
+              "type": "string"
+            },
+            "input": {},
+            "reason": {
+              "type": "string"
+            },
+            "agent_id": {
+              "type": "string"
+            },
+            "customer_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "number"
+            },
+            "decided_by": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decided_at": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "result": {},
+            "resume": {
+              "properties": {
+                "reply": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "traceId": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "error": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "trace_id",
+            "session_id",
+            "tool",
+            "input",
+            "reason",
+            "agent_id",
+            "customer_id",
+            "state",
+            "created_at",
+            "decided_by",
+            "decided_at",
+            "note",
+            "result",
+            "resume"
+          ]
+        }
+      }
+    },
+    "POST /v1/events/test": {
+      "permission": "keys:manage",
+      "parameters": [],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "type": "object",
+          "required": [
+            "type"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "type",
+            "status"
+          ]
+        }
+      }
+    },
+    "POST /v1/handoffs/{handoff_id}/assist": {
+      "permission": "handoffs:resolve",
+      "parameters": [
+        {
+          "name": "handoff_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "assist": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "assist"
+          ]
+        }
+      }
+    },
+    "POST /v1/handoffs/{handoff_id}/reply": {
+      "permission": "handoffs:resolve",
+      "parameters": [
+        {
+          "name": "handoff_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "sent": {
+              "type": "boolean"
+            },
+            "messageId": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "sent",
+            "messageId"
+          ]
+        }
+      }
+    },
+    "POST /v1/handoffs/{handoff_id}/resolve": {
+      "permission": "handoffs:resolve",
+      "parameters": [
+        {
+          "name": "handoff_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "returnToAgent": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "sessionId": {
+              "type": "string"
+            },
+            "traceId": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "customerId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trigger": {
+              "type": "string"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "topics": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "state": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "resolvedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resolvedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "queue": {
+              "type": "string"
+            },
+            "afterHours": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "sessionId",
+            "traceId",
+            "agentId",
+            "customerId",
+            "trigger",
+            "reason",
+            "topics",
+            "state",
+            "createdAt",
+            "resolvedBy",
+            "resolvedAt",
+            "note",
+            "summary",
+            "queue",
+            "afterHours"
+          ]
+        }
+      }
+    },
+    "POST /v1/sessions/{session_id}/feedback": {
+      "permission": "feedback:send",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "rating": {
+              "type": "integer",
+              "maximum": 5.0,
+              "minimum": 1.0
+            },
+            "comment": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "type": "object",
+          "required": [
+            "rating"
+          ]
+        }
+      },
+      "responses": {
+        "201": {
+          "properties": {
+            "saved": {
+              "type": "boolean"
+            },
+            "replaced": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "saved",
+            "replaced"
+          ]
+        }
+      }
+    },
+    "POST /v1/sessions/{session_id}/rerun": {
+      "permission": "simulations:run",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "turn": {
+              "type": "integer",
+              "maximum": 10000.0,
+              "minimum": 1.0
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 8000,
+              "minLength": 1
+            }
+          },
+          "type": "object",
+          "required": [
+            "turn",
+            "message"
+          ]
+        }
+      },
+      "responses": {}
+    },
+    "POST /v1/simulations/runs": {
+      "permission": "simulations:run",
+      "parameters": [],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "mode": {
+              "type": "string"
+            },
+            "only": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "skipJudge": {
+              "type": "boolean"
+            },
+            "agent": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "model": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "counts": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "seconds": {
+              "type": "number"
+            },
+            "meta": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "agentDigests": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "createdAt",
+            "mode",
+            "source",
+            "passed",
+            "counts",
+            "seconds",
+            "meta",
+            "agentDigests"
+          ]
+        }
+      }
+    },
+    "POST /v1/simulations/scenarios": {
+      "permission": "scenarios:write",
+      "parameters": [],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "yaml": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "201": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "name",
+            "revision",
+            "digest",
+            "required"
+          ]
+        }
+      }
+    },
+    "POST /v1/simulations/scenarios/validate": {
+      "permission": "scenarios:write",
+      "parameters": [],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "yaml": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "valid": {
+              "type": "boolean"
+            },
+            "problems": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "valid",
+            "problems"
+          ]
+        }
+      }
+    },
+    "PUT /v1/agents/{agent_id}/rollouts/{rollout_id}/percent": {
+      "permission": "versions:create",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "rollout_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "percent": {
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "required": [
+            "percent"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "candidateVersion": {
+              "type": "integer"
+            },
+            "controlVersion": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "percent": {
+              "type": "integer"
+            },
+            "state": {
+              "type": "string"
+            },
+            "startedBy": {
+              "type": "string"
+            },
+            "startedAt": {
+              "type": "number"
+            },
+            "endedBy": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "agentId",
+            "environment",
+            "candidateVersion",
+            "controlVersion",
+            "percent",
+            "state",
+            "startedBy",
+            "startedAt",
+            "endedBy",
+            "endedAt",
+            "note"
+          ]
+        }
+      }
+    },
+    "PUT /v1/sessions/{session_id}/attachments": {
+      "permission": "chat:send",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filename",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "201": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "mediaType": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "kind",
+            "mediaType",
+            "size",
+            "sha256",
+            "createdAt"
+          ]
+        }
+      }
+    },
+    "PUT /v1/sessions/{session_id}/review": {
+      "permission": "reviews:write",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "handoff": {
+              "type": "string"
+            },
+            "failures": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 9
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "type": "object",
+          "required": [
+            "verdict"
+          ]
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "saved": {
+              "type": "boolean"
+            },
+            "replaced": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "saved",
+            "replaced"
+          ]
+        }
+      }
+    },
+    "PUT /v1/sessions/{session_id}/tags/{tag}": {
+      "permission": "conversations:tag",
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "tag",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": null,
+      "responses": {
+        "200": {
+          "properties": {
+            "sessionId": {
+              "type": "string"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "tag": {
+              "type": "string"
+            },
+            "added": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "sessionId",
+            "tags",
+            "tag",
+            "added"
+          ]
+        }
+      }
+    },
+    "PUT /v1/simulations/scenarios/{name}": {
+      "permission": "scenarios:write",
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "schema": {
+          "properties": {
+            "yaml": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "responses": {
+        "200": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "type": "object",
+          "required": [
+            "name",
+            "revision",
+            "digest",
+            "required"
+          ]
+        }
+      }
+    }
+  }
+}

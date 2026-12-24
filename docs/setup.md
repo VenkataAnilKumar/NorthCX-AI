@@ -4,35 +4,49 @@ The app was developed and checked with the versions below. Others may work but w
 
 ## What you need
 
-| Program                                | Version used  | Why                                                       |
-| -------------------------------------- | ------------- | --------------------------------------------------------- |
-| Node.js                                | 22            | Runs the app                                              |
-| pnpm and Bun                           | pnpm 12       | Installs packages; the build script calls `bun`           |
-| PostgreSQL with the `vector` extension | 16            | Stores everything the app saves                           |
-| Redis                                  | 7             | Sign-in sessions and background work                      |
-| S3-compatible storage                  | Not tested    | File uploads. The app starts without it, but uploads fail |
-| NorthCX server                         | Has `/v1/mcp` | Runs the customer agents, approvals and audit log         |
+| Program                                | Version used | Why                                                       |
+| -------------------------------------- | ------------ | --------------------------------------------------------- |
+| Node.js                                | 22           | Runs the app                                              |
+| pnpm and Bun                           | pnpm 12      | Installs packages; the build script calls `bun`           |
+| PostgreSQL with the `vector` extension | 16           | Stores everything the app saves                           |
+| Redis                                  | 7            | Sign-in sessions and background work                      |
+| S3-compatible storage                  | Not tested   | File uploads. The app starts without it, but uploads fail |
+| Python                                 | 3.13         | Runs the agent server. 3.12 is the oldest it accepts      |
 
 The build is set to use up to 8 GB of memory.
 
+NorthCX-AI is two programs in one repository: the app, and the agent server in `apps/agent-server`, which runs the customer agents, approvals and audit log. They share one `.env` and start with one command.
+
 ## 1. Settings
+
+Make two databases on your PostgreSQL server, one for the app and one for the agent server:
+
+```bash
+createdb northcx
+createdb northcx_agents
+```
 
 Copy `.env.example` to `.env` and set these. The example file explains the rest.
 
-| Setting                                                                | What to put                                                                                                   |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                                              | The address people open, for example `http://localhost:3010`                                                  |
-| `KEY_VAULTS_SECRET`                                                    | Output of `openssl rand -base64 32`. It encrypts saved keys: if you lose it, everyone must enter theirs again |
-| `AUTH_SECRET`                                                          | Output of `openssl rand -base64 32`, a different one                                                          |
-| `DATABASE_URL`                                                         | `postgres://user:password@host:5432/database`                                                                 |
-| `DATABASE_DRIVER`                                                      | `node`                                                                                                        |
-| `REDIS_URL`                                                            | `redis://localhost:6379`                                                                                      |
-| `FTS_SEARCH_PROVIDER`                                                  | `pg_like`, unless your PostgreSQL has the `pg_search` extension                                               |
-| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                  |
-| `NORTHCX_API_URL`                                                      | Address of the NorthCX server, without a path                                                                 |
-| `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                      |
+| Setting                                                                | What to put                                                                                                         |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                                                              | The address people open, for example `http://localhost:3010`                                                        |
+| `KEY_VAULTS_SECRET`                                                    | Output of `openssl rand -base64 32`. It encrypts saved keys: if you lose it, everyone must enter theirs again       |
+| `AUTH_SECRET`                                                          | Output of `openssl rand -base64 32`, a different one                                                                |
+| `DATABASE_URL`                                                         | `postgres://user:password@host:5432/database`                                                                       |
+| `DATABASE_DRIVER`                                                      | `node`                                                                                                              |
+| `REDIS_URL`                                                            | `redis://localhost:6379`                                                                                            |
+| `FTS_SEARCH_PROVIDER`                                                  | `pg_like`, unless your PostgreSQL has the `pg_search` extension                                                     |
+| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                        |
+| `NORTHCX_DATABASE_URL`                                                 | The agent server's own database, `postgresql://user:password@host:5432/northcx_agents`                              |
+| `ANTHROPIC_API_KEY`                                                    | The key for the customer agents' model. To use other or local models, set `NORTHCX_PROVIDERS_FILE` instead          |
+| `NORTHCX_TOKEN_SECRET`                                                 | Output of `openssl rand -base64 32`, another one. Without it, open website chats end when the agent server restarts |
+| `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                             |
+| `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                            |
 
-If the NorthCX server is on a private address, also put that address in `SSRF_ALLOW_IP_ADDRESS_LIST`, so assistants may use its tools.
+To try the product without a model, set `NORTHCX_DEMO=1` in place of `ANTHROPIC_API_KEY`. Replies then come from keyword rules, not an AI.
+
+The agent server's other settings go in the same `.env`. [Running the agent server](../apps/agent-server/docs/deployment-guide.md) explains each one.
 
 Never commit `.env`.
 
@@ -40,21 +54,27 @@ Never commit `.env`.
 
 ```bash
 pnpm install
+pnpm agents:install
 pnpm db:migrate
+pnpm agents keys create --name "Your name" --role admin
 pnpm dev
 ```
 
+The fourth line prints your access key once. Keep it for the next step.
+
+`pnpm dev` starts the app and the agent server. The agent server listens on `http://127.0.0.1:3000`, and only this computer can reach it. To use another port, set `NORTHCX_API_URL`. If that address is on another computer, `pnpm dev` leaves the agent server there to you.
+
 `pnpm-lock.yaml` fixes the version of every package. When you add or change a package, commit that file too, or the check on GitHub fails. To move to newer versions on purpose, run `pnpm update --recursive`.
 
-## 3. Connect NorthCX
+## 3. Connect your access key
 
 1. Sign up in the app. Everyone has their own account.
-2. Open **Inbox** and paste your NorthCX access key. A NorthCX admin makes keys on the server, one per person, because the audit log records the key's name.
-3. The key's role decides what you can do. With a viewer key you can look but not decide.
+2. Open **Inbox** and paste your access key. Make one for each person with `pnpm agents keys create`, because the audit log records the key's name.
+3. The key's role decides what each person can do: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. With a viewer key you can look but not decide.
 
 ## 4. Choose an AI model
 
-Open **Settings → AI models** and add a key for one provider. OpenAI is the default, so its key covers the main features. This is for your team's assistants. Customer agents use the model set on the NorthCX server.
+Open **Settings → AI models** and add a key for one provider. OpenAI is the default, so its key covers the main features. This is for your team's assistants. Customer agents use the model set in `.env`.
 
 No chat with a real model has been tested yet.
 
@@ -62,11 +82,10 @@ No chat with a real model has been tested yet.
 
 ```bash
 pnpm build
-set -a && . ./.env && set +a
 pnpm start
 ```
 
-It listens on port 3210, so set `APP_URL` to `http://localhost:3210` first. The second line loads `.env`: `pnpm start` does not read it by itself, and stops with a message about a default secret.
+The app listens on port 3210, so set `APP_URL` to `http://localhost:3210` first. `pnpm start` also starts the agent server, and when one of the two stops, it stops the other.
 
 ## Optional services
 
@@ -87,11 +106,22 @@ These are off until you set them. The app does not fill in an address for you.
 5. Everyone signs in again and chooses their language and display settings again.
 6. If you use the app's API, make new access keys. They now start with `sk-ncx-`, and older ones are refused.
 
+## If you ran the NorthCX server from its own repository
+
+Its code is now in `apps/agent-server`, and its data does not need to move:
+
+1. Back up its database and stop it.
+2. Copy its settings into this `.env`, with `NORTHCX_DATABASE_URL` pointing at the same database. Copy `NORTHCX_API_KEY` too if you use it.
+3. Leave `NORTHCX_API_URL` out, and start with `pnpm dev` or `pnpm start`.
+
+These steps have not been tried on a server with real data.
+
 ## When something goes wrong
 
-| What you see                                   | What to check                                         |
-| ---------------------------------------------- | ----------------------------------------------------- |
-| Every page says "Internal Server Error"        | PostgreSQL and Redis are running                      |
-| NorthCX screens cannot reach the server        | `NORTHCX_API_URL`, and that the server is running     |
-| "Your access key can look but not act on this" | Ask your NorthCX admin for a key with a role that can |
-| Uploads fail                                   | The `S3_*` settings                                   |
+| What you see                                   | What to check                                                              |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
+| Every page says "Internal Server Error"        | PostgreSQL and Redis are running                                           |
+| Screens say the agent server cannot be reached | The messages where you ran `pnpm dev`, and `NORTHCX_API_URL` if you set it |
+| "The agent server is not installed yet"        | Run `pnpm agents:install`                                                  |
+| "Your access key can look but not act on this" | Ask an admin for a key with a role that can                                |
+| Uploads fail                                   | The `S3_*` settings                                                        |

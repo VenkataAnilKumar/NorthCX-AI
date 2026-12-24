@@ -1,0 +1,1764 @@
+{
+ "dispatch": {
+  "DELETE /scim/v2/Groups/x": "/scim/v2/Groups/{group_id} -> delete_group",
+  "DELETE /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> delete_user",
+  "DELETE /v1/budgets": "/v1/budgets -> clear_budgets",
+  "DELETE /v1/connections/x": "/v1/connections/{connection_id} -> delete_connection",
+  "DELETE /v1/groups/x": "/v1/groups/{group_id} -> delete_group",
+  "DELETE /v1/groups/x/members/x": "/v1/groups/{group_id}/members/{subject} -> remove_member",
+  "DELETE /v1/knowledge/schedules/x": "/v1/knowledge/schedules/{schedule_id} -> kb_schedule_delete",
+  "DELETE /v1/knowledge/sources/x": "/v1/knowledge/sources/{source_id} -> kb_delete_source",
+  "DELETE /v1/knowledge/sources/x/documents/a/b": "/v1/knowledge/sources/{source_id}/documents/{external_id:path} -> kb_delete_document",
+  "DELETE /v1/memories": "/v1/memories -> memories_forget_all",
+  "DELETE /v1/memories/x": "/v1/memories/{memory_id} -> memories_forget",
+  "DELETE /v1/privacy/customers/a/b": "/v1/privacy/customers/{customer_id:path} -> privacy_erase_customer",
+  "DELETE /v1/privacy/sessions/a/b": "/v1/privacy/sessions/{session_id:path} -> privacy_erase_session",
+  "DELETE /v1/quality/coaching/x": "/v1/quality/coaching/{note_id} -> delete_coaching",
+  "DELETE /v1/quality/rubric": "/v1/quality/rubric -> reset_rubric",
+  "DELETE /v1/sessions/x/tags/x": "/v1/sessions/{session_id}/tags/{tag} -> remove_tag",
+  "DELETE /v1/simulations/scenarios/x": "/v1/simulations/scenarios/{name} -> delete_scenario",
+  "DELETE /v1/workspace/library-items/x": "/v1/workspace/library-items/{item_id} -> delete_item",
+  "DELETE /v1/workspace/memory": "/v1/workspace/memory -> erase_memory",
+  "DELETE /v1/workspace/memory/x": "/v1/workspace/memory/{note_id} -> forget_memory",
+  "DELETE /v1/workspace/outputs/x": "/v1/workspace/outputs/{output_id} -> delete_output",
+  "DELETE /v1/workspace/spaces/x": "/v1/workspace/spaces/{space_id} -> delete_space",
+  "DELETE /v1/workspace/spaces/x/files/x": "/v1/workspace/spaces/{space_id}/files/{file_id} -> delete_file",
+  "DELETE /v1/workspace/tasks/x": "/v1/workspace/tasks/{task_id} -> delete_task",
+  "GET /": "/ -> widget",
+  "GET /auth/sso/callback": "/auth/sso/callback -> sso_callback",
+  "GET /auth/sso/config": "/auth/sso/config -> sso_config",
+  "GET /auth/sso/login": "/auth/sso/login -> sso_login",
+  "GET /channels/whatsapp/meta": "/channels/whatsapp/meta -> whatsapp_verify",
+  "GET /health": "/health -> health",
+  "GET /ready": "/ready -> ready",
+  "GET /scim/v2/Groups": "/scim/v2/Groups -> list_groups",
+  "GET /scim/v2/Groups/x": "/scim/v2/Groups/{group_id} -> get_group",
+  "GET /scim/v2/ResourceTypes": "/scim/v2/ResourceTypes -> resource_types",
+  "GET /scim/v2/Schemas": "/scim/v2/Schemas -> schemas",
+  "GET /scim/v2/ServiceProviderConfig": "/scim/v2/ServiceProviderConfig -> spc",
+  "GET /scim/v2/Users": "/scim/v2/Users -> list_users",
+  "GET /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> get_user",
+  "GET /sdk/x": "/sdk/{name} -> sdk_file",
+  "GET /v1/agents": "/v1/agents -> list_agents",
+  "GET /v1/agents/x/environments": "/v1/agents/{agent_id}/environments -> agent_environments",
+  "GET /v1/agents/x/live": "/v1/agents/{agent_id}/live -> live",
+  "GET /v1/agents/x/qualifications": "/v1/agents/{agent_id}/qualifications -> list_qualifications",
+  "GET /v1/agents/x/releases": "/v1/agents/{agent_id}/releases -> release_history",
+  "GET /v1/agents/x/rollouts": "/v1/agents/{agent_id}/rollouts -> list_rollouts",
+  "GET /v1/agents/x/rollouts/x/comparison": "/v1/agents/{agent_id}/rollouts/{rollout_id}/comparison -> rollout_comparison",
+  "GET /v1/agents/x/versions": "/v1/agents/{agent_id}/versions -> list_versions",
+  "GET /v1/agents/x/versions/x": "/v1/agents/{agent_id}/versions/{number} -> get_version",
+  "GET /v1/agents/x/versions/x/checklist": "/v1/agents/{agent_id}/versions/{number}/checklist -> version_checklist",
+  "GET /v1/agents/x/versions/x/diff/x": "/v1/agents/{agent_id}/versions/{a}/diff/{b} -> version_diff",
+  "GET /v1/alerts": "/v1/alerts -> alert_status",
+  "GET /v1/approvals": "/v1/approvals -> list_approvals",
+  "GET /v1/attachments/x": "/v1/attachments/{attachment_id} -> download_attachment",
+  "GET /v1/audit": "/v1/audit -> audit_log",
+  "GET /v1/audit/verify": "/v1/audit/verify -> audit_verify",
+  "GET /v1/automation-runs": "/v1/automation-runs -> list_runs",
+  "GET /v1/automation-runs/x": "/v1/automation-runs/{run_id} -> get_run",
+  "GET /v1/automation-settings": "/v1/automation-settings -> get_settings",
+  "GET /v1/automations": "/v1/automations -> list_automations",
+  "GET /v1/automations-catalog": "/v1/automations-catalog -> catalog",
+  "GET /v1/automations/x": "/v1/automations/{automation_id} -> get_automation",
+  "GET /v1/automations/x/runs": "/v1/automations/{automation_id}/runs -> runs",
+  "GET /v1/catalog": "/v1/catalog -> catalog",
+  "GET /v1/channels": "/v1/channels -> channels_status",
+  "GET /v1/connections": "/v1/connections -> list_connections",
+  "GET /v1/connections/x": "/v1/connections/{connection_id} -> get_connection",
+  "GET /v1/conversations/search": "/v1/conversations/search -> conversation_search",
+  "GET /v1/customers/settings": "/v1/customers/settings -> get_settings",
+  "GET /v1/events": "/v1/events -> event_feed",
+  "GET /v1/events/types": "/v1/events/types -> event_types",
+  "GET /v1/groups": "/v1/groups -> list_groups",
+  "GET /v1/handoffs": "/v1/handoffs -> list_handoffs",
+  "GET /v1/handoffs/x": "/v1/handoffs/{handoff_id} -> get_handoff",
+  "GET /v1/handoffs/x/inbox": "/v1/handoffs/{handoff_id}/inbox -> handoff_inbox",
+  "GET /v1/hub/installs": "/v1/hub/installs -> list_installs",
+  "GET /v1/insights/failures": "/v1/insights/failures -> insights_failures",
+  "GET /v1/insights/gaps": "/v1/insights/gaps -> insights_gaps",
+  "GET /v1/insights/overview": "/v1/insights/overview -> insights_overview",
+  "GET /v1/insights/review-quality": "/v1/insights/review-quality -> review_quality",
+  "GET /v1/insights/timeseries": "/v1/insights/timeseries -> insights_series",
+  "GET /v1/keys": "/v1/keys -> list_keys",
+  "GET /v1/knowledge/crawls": "/v1/knowledge/crawls -> kb_crawls",
+  "GET /v1/knowledge/crawls/x": "/v1/knowledge/crawls/{job_id} -> kb_crawl_status",
+  "GET /v1/knowledge/documents": "/v1/knowledge/documents -> kb_documents",
+  "GET /v1/knowledge/index": "/v1/knowledge/index -> kb_index",
+  "GET /v1/knowledge/schedules": "/v1/knowledge/schedules -> kb_schedules",
+  "GET /v1/knowledge/search": "/v1/knowledge/search -> kb_search",
+  "GET /v1/knowledge/sources": "/v1/knowledge/sources -> kb_sources",
+  "GET /v1/knowledge/sources/x/documents/a/b": "/v1/knowledge/sources/{source_id}/documents/{external_id:path} -> kb_get_document",
+  "GET /v1/me": "/v1/me -> me",
+  "GET /v1/memories": "/v1/memories -> memories_list",
+  "GET /v1/models/overview": "/v1/models/overview -> models_overview",
+  "GET /v1/monitor/findings": "/v1/monitor/findings -> monitor_findings",
+  "GET /v1/monitor/summary": "/v1/monitor/summary -> monitor_summary",
+  "GET /v1/org-policies": "/v1/org-policies -> list_policies",
+  "GET /v1/org-templates": "/v1/org-templates -> list_org_templates",
+  "GET /v1/org-templates/x": "/v1/org-templates/{template_id} -> get_org_template",
+  "GET /v1/policies": "/v1/policies -> policies",
+  "GET /v1/privacy/customers/a/b/export": "/v1/privacy/customers/{customer_id:path}/export -> privacy_export",
+  "GET /v1/quality/calibration": "/v1/quality/calibration -> quality_calibration",
+  "GET /v1/quality/coaching": "/v1/quality/coaching -> list_coaching",
+  "GET /v1/quality/rubric": "/v1/quality/rubric -> get_rubric",
+  "GET /v1/quality/scorecards": "/v1/quality/scorecards -> scorecards",
+  "GET /v1/regression": "/v1/regression -> regression_status",
+  "GET /v1/release-requests": "/v1/release-requests -> list_release_requests",
+  "GET /v1/residency": "/v1/residency -> residency_report",
+  "GET /v1/reviews/queue": "/v1/reviews/queue -> review_queue",
+  "GET /v1/routing": "/v1/routing -> routing_status",
+  "GET /v1/sessions/x/attachments": "/v1/sessions/{session_id}/attachments -> list_attachments",
+  "GET /v1/sessions/x/outbox": "/v1/sessions/{session_id}/outbox -> outbox",
+  "GET /v1/sessions/x/scenario-draft": "/v1/sessions/{session_id}/scenario-draft -> scenario_draft",
+  "GET /v1/sessions/x/tags": "/v1/sessions/{session_id}/tags -> get_tags",
+  "GET /v1/sessions/x/transcript": "/v1/sessions/{session_id}/transcript -> session_transcript",
+  "GET /v1/sessions/x/turns": "/v1/sessions/{session_id}/turns -> session_turns",
+  "GET /v1/shadow/drafts": "/v1/shadow/drafts -> list_drafts",
+  "GET /v1/shadow/summary": "/v1/shadow/summary -> summary",
+  "GET /v1/simulations/gate": "/v1/simulations/gate -> sim_gate",
+  "GET /v1/simulations/runs": "/v1/simulations/runs -> sim_runs",
+  "GET /v1/simulations/runs/x": "/v1/simulations/runs/{run_id} -> sim_run_detail",
+  "GET /v1/simulations/scenarios": "/v1/simulations/scenarios -> sim_scenarios",
+  "GET /v1/simulations/scenarios/x": "/v1/simulations/scenarios/{name} -> get_scenario",
+  "GET /v1/skills": "/v1/skills -> list_skills",
+  "GET /v1/system/health": "/v1/system/health -> system_health",
+  "GET /v1/templates": "/v1/templates -> list_templates",
+  "GET /v1/templates/x": "/v1/templates/{template_id} -> get_template",
+  "GET /v1/tenant/limits": "/v1/tenant/limits -> tenant_limits",
+  "GET /v1/tenant/provider": "/v1/tenant/provider -> tenant_provider",
+  "GET /v1/trace-export": "/v1/trace-export -> trace_export_status",
+  "GET /v1/traces": "/v1/traces -> list_traces",
+  "GET /v1/traces/x": "/v1/traces/{trace_id} -> get_trace",
+  "GET /v1/traces/x/exports": "/v1/traces/{trace_id}/exports -> trace_exports",
+  "GET /v1/usage": "/v1/usage -> usage",
+  "GET /v1/voice/calls": "/v1/voice/calls -> voice_calls",
+  "GET /v1/workspace/actions": "/v1/workspace/actions -> list_actions",
+  "GET /v1/workspace/assistants": "/v1/workspace/assistants -> assistants",
+  "GET /v1/workspace/library-items": "/v1/workspace/library-items -> list_items",
+  "GET /v1/workspace/library-items/x": "/v1/workspace/library-items/{item_id} -> get_item",
+  "GET /v1/workspace/memory": "/v1/workspace/memory -> list_memory",
+  "GET /v1/workspace/outputs": "/v1/workspace/outputs -> list_outputs",
+  "GET /v1/workspace/outputs/x": "/v1/workspace/outputs/{output_id} -> get_output",
+  "GET /v1/workspace/outputs/x/export": "/v1/workspace/outputs/{output_id}/export -> export_output",
+  "GET /v1/workspace/performance": "/v1/workspace/performance -> performance",
+  "GET /v1/workspace/search": "/v1/workspace/search -> workspace_search",
+  "GET /v1/workspace/spaces": "/v1/workspace/spaces -> list_spaces",
+  "GET /v1/workspace/spaces/x": "/v1/workspace/spaces/{space_id} -> get_space",
+  "GET /v1/workspace/spaces/x/files": "/v1/workspace/spaces/{space_id}/files -> list_files",
+  "GET /v1/workspace/spaces/x/files/x": "/v1/workspace/spaces/{space_id}/files/{file_id} -> get_file",
+  "GET /v1/workspace/tasks": "/v1/workspace/tasks -> list_tasks",
+  "GET /v1/workspace/tasks/x": "/v1/workspace/tasks/{task_id} -> get_task",
+  "PATCH /scim/v2/Groups/x": "/scim/v2/Groups/{group_id} -> patch_group",
+  "PATCH /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> patch_user",
+  "POST /channels/sms/twilio": "/channels/sms/twilio -> sms_inbound",
+  "POST /channels/telegram/webhook": "/channels/telegram/webhook -> telegram_inbound",
+  "POST /channels/whatsapp/meta": "/channels/whatsapp/meta -> whatsapp_inbound",
+  "POST /scim/v2/Groups": "/scim/v2/Groups -> create_group",
+  "POST /scim/v2/Users": "/scim/v2/Users -> create_user",
+  "POST /v1/agents/x/agui": "/v1/agents/{agent_id}/agui -> agui_run",
+  "POST /v1/agents/x/chat": "/v1/agents/{agent_id}/chat -> chat",
+  "POST /v1/agents/x/chat/stream": "/v1/agents/{agent_id}/chat/stream -> chat_stream",
+  "POST /v1/agents/x/compare": "/v1/agents/{agent_id}/compare -> compare_versions",
+  "POST /v1/agents/x/improve": "/v1/agents/{agent_id}/improve -> improve_agent",
+  "POST /v1/agents/x/journeys/draft": "/v1/agents/{agent_id}/journeys/draft -> journey_draft",
+  "POST /v1/agents/x/journeys/scenarios": "/v1/agents/{agent_id}/journeys/scenarios -> journey_scenarios",
+  "POST /v1/agents/x/promote": "/v1/agents/{agent_id}/promote -> promote",
+  "POST /v1/agents/x/qualifications": "/v1/agents/{agent_id}/qualifications -> qualify_model",
+  "POST /v1/agents/x/releases": "/v1/agents/{agent_id}/releases -> publish",
+  "POST /v1/agents/x/rollback": "/v1/agents/{agent_id}/rollback -> rollback",
+  "POST /v1/agents/x/rollouts": "/v1/agents/{agent_id}/rollouts -> start_rollout",
+  "POST /v1/agents/x/rollouts/x/abort": "/v1/agents/{agent_id}/rollouts/{rollout_id}/abort -> rollout_abort",
+  "POST /v1/agents/x/rollouts/x/promote": "/v1/agents/{agent_id}/rollouts/{rollout_id}/promote -> rollout_promote",
+  "POST /v1/agents/x/try": "/v1/agents/{agent_id}/try -> try_draft",
+  "POST /v1/agents/x/versions": "/v1/agents/{agent_id}/versions -> create_version",
+  "POST /v1/agents/x/versions/preview": "/v1/agents/{agent_id}/versions/preview -> preview_version",
+  "POST /v1/alerts/test": "/v1/alerts/test -> alert_test",
+  "POST /v1/approvals/expire": "/v1/approvals/expire -> expire",
+  "POST /v1/approvals/x/decision": "/v1/approvals/{approval_id}/decision -> decide",
+  "POST /v1/automation-runs/x/decision": "/v1/automation-runs/{run_id}/decision -> decide_run",
+  "POST /v1/automations": "/v1/automations -> create",
+  "POST /v1/automations/convert": "/v1/automations/convert -> convert",
+  "POST /v1/automations/draft": "/v1/automations/draft -> draft_routine",
+  "POST /v1/automations/x/approve": "/v1/automations/{automation_id}/approve -> approve",
+  "POST /v1/automations/x/hook": "/v1/automations/{automation_id}/hook -> hook",
+  "POST /v1/automations/x/pause": "/v1/automations/{automation_id}/pause -> pause_one",
+  "POST /v1/automations/x/propose": "/v1/automations/{automation_id}/propose -> propose",
+  "POST /v1/automations/x/reject": "/v1/automations/{automation_id}/reject -> reject",
+  "POST /v1/automations/x/resume": "/v1/automations/{automation_id}/resume -> resume_one",
+  "POST /v1/automations/x/retire": "/v1/automations/{automation_id}/retire -> retire",
+  "POST /v1/automations/x/run": "/v1/automations/{automation_id}/run -> run_now",
+  "POST /v1/automations/x/secret": "/v1/automations/{automation_id}/secret -> rotate_secret",
+  "POST /v1/builder/draft": "/v1/builder/draft -> builder_draft",
+  "POST /v1/builder/refine": "/v1/builder/refine -> builder_refine",
+  "POST /v1/builder/scenarios": "/v1/builder/scenarios -> builder_scenarios",
+  "POST /v1/builder/transcribe": "/v1/builder/transcribe -> builder_transcribe",
+  "POST /v1/channels/email/inbound": "/v1/channels/email/inbound -> email_inbound",
+  "POST /v1/channels/whatsapp/templates/send": "/v1/channels/whatsapp/templates/send -> whatsapp_template",
+  "POST /v1/chat-tokens": "/v1/chat-tokens -> mint_chat_token",
+  "POST /v1/connections": "/v1/connections -> create_connection",
+  "POST /v1/connections/x/approve": "/v1/connections/{connection_id}/approve -> approve_tools",
+  "POST /v1/connections/x/check": "/v1/connections/{connection_id}/check -> check_connection",
+  "POST /v1/connections/x/review": "/v1/connections/{connection_id}/review -> review_connection",
+  "POST /v1/customers/facts/x/remove": "/v1/customers/facts/{fact_id}/remove -> remove_fact",
+  "POST /v1/customers/find": "/v1/customers/find -> find",
+  "POST /v1/customers/lookup": "/v1/customers/lookup -> lookup",
+  "POST /v1/customers/notes": "/v1/customers/notes -> add_note",
+  "POST /v1/customers/notes/x/delete": "/v1/customers/notes/{note_id}/delete -> delete_note",
+  "POST /v1/customers/reveal": "/v1/customers/reveal -> reveal",
+  "POST /v1/events/test": "/v1/events/test -> event_test",
+  "POST /v1/groups": "/v1/groups -> create_group",
+  "POST /v1/groups/x/members": "/v1/groups/{group_id}/members -> add_member",
+  "POST /v1/handoffs/x/assist": "/v1/handoffs/{handoff_id}/assist -> handoff_assist",
+  "POST /v1/handoffs/x/reply": "/v1/handoffs/{handoff_id}/reply -> handoff_reply",
+  "POST /v1/handoffs/x/resolve": "/v1/handoffs/{handoff_id}/resolve -> resolve_handoff",
+  "POST /v1/insights/ask": "/v1/insights/ask -> insights_ask",
+  "POST /v1/keys": "/v1/keys -> create_key",
+  "POST /v1/keys/x/revoke": "/v1/keys/{key_id}/revoke -> revoke_key",
+  "POST /v1/knowledge/index/rebuild": "/v1/knowledge/index/rebuild -> kb_index_rebuild",
+  "POST /v1/knowledge/schedules/x/enabled": "/v1/knowledge/schedules/{schedule_id}/enabled -> kb_schedule_enabled",
+  "POST /v1/knowledge/sources": "/v1/knowledge/sources -> kb_create_source",
+  "POST /v1/knowledge/sources/x/crawl": "/v1/knowledge/sources/{source_id}/crawl -> kb_crawl",
+  "POST /v1/knowledge/sources/x/import": "/v1/knowledge/sources/{source_id}/import -> kb_import",
+  "POST /v1/knowledge/sources/x/schedule": "/v1/knowledge/sources/{source_id}/schedule -> kb_schedule",
+  "POST /v1/mcp": "/v1/mcp -> mcp",
+  "POST /v1/me/logout": "/v1/me/logout -> logout",
+  "POST /v1/org-policies": "/v1/org-policies -> create_policy",
+  "POST /v1/org-policies/prove": "/v1/org-policies/prove -> prove_policy",
+  "POST /v1/org-policies/x/approve": "/v1/org-policies/{policy_id}/approve -> approve_policy",
+  "POST /v1/org-policies/x/propose": "/v1/org-policies/{policy_id}/propose -> propose_policy",
+  "POST /v1/org-policies/x/reject": "/v1/org-policies/{policy_id}/reject -> reject_policy",
+  "POST /v1/org-policies/x/retire": "/v1/org-policies/{policy_id}/retire -> retire_policy",
+  "POST /v1/org-templates": "/v1/org-templates -> create",
+  "POST /v1/org-templates/check": "/v1/org-templates/check -> check",
+  "POST /v1/org-templates/x/approve": "/v1/org-templates/{template_id}/approve -> approve",
+  "POST /v1/org-templates/x/propose": "/v1/org-templates/{template_id}/propose -> propose",
+  "POST /v1/org-templates/x/reject": "/v1/org-templates/{template_id}/reject -> reject",
+  "POST /v1/org-templates/x/withdraw": "/v1/org-templates/{template_id}/withdraw -> withdraw",
+  "POST /v1/privacy/retention/run": "/v1/privacy/retention/run -> privacy_retention",
+  "POST /v1/quality/coaching": "/v1/quality/coaching -> add_coaching",
+  "POST /v1/quality/judge": "/v1/quality/judge -> judge",
+  "POST /v1/release-requests/x/approve": "/v1/release-requests/{request_id}/approve -> approve_request",
+  "POST /v1/release-requests/x/cancel": "/v1/release-requests/{request_id}/cancel -> cancel_request",
+  "POST /v1/release-requests/x/reject": "/v1/release-requests/{request_id}/reject -> reject_request",
+  "POST /v1/sessions/x/feedback": "/v1/sessions/{session_id}/feedback -> post_feedback",
+  "POST /v1/sessions/x/rerun": "/v1/sessions/{session_id}/rerun -> rerun_turn",
+  "POST /v1/shadow/drafts/x/decision": "/v1/shadow/drafts/{draft_id}/decision -> decide",
+  "POST /v1/simulations/runs": "/v1/simulations/runs -> sim_run",
+  "POST /v1/simulations/scenarios": "/v1/simulations/scenarios -> create_scenario",
+  "POST /v1/simulations/scenarios/validate": "/v1/simulations/scenarios/validate -> validate_scenario",
+  "POST /v1/templates/x/create-version": "/v1/templates/{template_id}/create-version -> template_version",
+  "POST /v1/templates/x/install": "/v1/templates/{template_id}/install -> install",
+  "POST /v1/templates/x/render": "/v1/templates/{template_id}/render -> render_template",
+  "POST /v1/templates/x/requirements": "/v1/templates/{template_id}/requirements -> requirements",
+  "POST /v1/templates/x/update": "/v1/templates/{template_id}/update -> update",
+  "POST /v1/templates/x/update-preview": "/v1/templates/{template_id}/update-preview -> update_preview",
+  "POST /v1/workspace/actions/x/cancel": "/v1/workspace/actions/{action_id}/cancel -> cancel_action",
+  "POST /v1/workspace/actions/x/confirm": "/v1/workspace/actions/{action_id}/confirm -> confirm_action",
+  "POST /v1/workspace/assistants/x/chat": "/v1/workspace/assistants/{agent_id}/chat -> assistant_chat",
+  "POST /v1/workspace/chat": "/v1/workspace/chat -> workspace_chat",
+  "POST /v1/workspace/chat/stream": "/v1/workspace/chat/stream -> workspace_chat_stream",
+  "POST /v1/workspace/library-items": "/v1/workspace/library-items -> create_item",
+  "POST /v1/workspace/library-items/suggest": "/v1/workspace/library-items/suggest -> suggest",
+  "POST /v1/workspace/library-items/x/use": "/v1/workspace/library-items/{item_id}/use -> use_item",
+  "POST /v1/workspace/memory": "/v1/workspace/memory -> add_memory",
+  "POST /v1/workspace/outputs": "/v1/workspace/outputs -> create_output",
+  "POST /v1/workspace/spaces": "/v1/workspace/spaces -> create_space",
+  "POST /v1/workspace/spaces/x/files": "/v1/workspace/spaces/{space_id}/files -> add_file",
+  "POST /v1/workspace/tasks": "/v1/workspace/tasks -> create_task",
+  "POST /v1/workspace/tasks/x/answers": "/v1/workspace/tasks/{task_id}/answers -> answer_task",
+  "POST /v1/workspace/tasks/x/approve": "/v1/workspace/tasks/{task_id}/approve -> approve_task",
+  "POST /v1/workspace/tasks/x/pause": "/v1/workspace/tasks/{task_id}/pause -> pause_task",
+  "POST /v1/workspace/tasks/x/stop": "/v1/workspace/tasks/{task_id}/stop -> stop_task",
+  "PUT /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> replace_user",
+  "PUT /v1/agents/x/rollouts/x/percent": "/v1/agents/{agent_id}/rollouts/{rollout_id}/percent -> rollout_percent",
+  "PUT /v1/automation-settings": "/v1/automation-settings -> put_settings",
+  "PUT /v1/automations/x": "/v1/automations/{automation_id} -> revise",
+  "PUT /v1/budgets": "/v1/budgets -> set_budgets",
+  "PUT /v1/connections/x": "/v1/connections/{connection_id} -> update_connection",
+  "PUT /v1/customers/settings": "/v1/customers/settings -> put_settings",
+  "PUT /v1/groups/x": "/v1/groups/{group_id} -> update_group",
+  "PUT /v1/knowledge/sources/x": "/v1/knowledge/sources/{source_id} -> kb_update_source",
+  "PUT /v1/knowledge/sources/x/documents/a/b": "/v1/knowledge/sources/{source_id}/documents/{external_id:path} -> kb_put_document",
+  "PUT /v1/org-policies/x": "/v1/org-policies/{policy_id} -> edit_policy",
+  "PUT /v1/org-templates/x": "/v1/org-templates/{template_id} -> revise",
+  "PUT /v1/quality/rubric": "/v1/quality/rubric -> put_rubric",
+  "PUT /v1/sessions/x/attachments": "/v1/sessions/{session_id}/attachments -> upload_attachment",
+  "PUT /v1/sessions/x/review": "/v1/sessions/{session_id}/review -> put_review",
+  "PUT /v1/sessions/x/tags/x": "/v1/sessions/{session_id}/tags/{tag} -> add_tag",
+  "PUT /v1/simulations/scenarios/x": "/v1/simulations/scenarios/{name} -> update_scenario",
+  "PUT /v1/workspace/library-items/x": "/v1/workspace/library-items/{item_id} -> edit_item",
+  "PUT /v1/workspace/memory/x": "/v1/workspace/memory/{note_id} -> edit_memory",
+  "PUT /v1/workspace/outputs/x": "/v1/workspace/outputs/{output_id} -> edit_output",
+  "PUT /v1/workspace/spaces/x": "/v1/workspace/spaces/{space_id} -> edit_space",
+  "PUT /v1/workspace/tasks/x/plan": "/v1/workspace/tasks/{task_id}/plan -> edit_plan",
+  "WS /v1/voice/stream": "/v1/voice/stream -> voice_stream"
+ },
+ "routes": [
+  [
+   "DELETE",
+   "/scim/v2/Groups/{group_id}",
+   "delete_group"
+  ],
+  [
+   "DELETE",
+   "/scim/v2/Users/{user_id}",
+   "delete_user"
+  ],
+  [
+   "DELETE",
+   "/v1/budgets",
+   "clear_budgets"
+  ],
+  [
+   "DELETE",
+   "/v1/connections/{connection_id}",
+   "delete_connection"
+  ],
+  [
+   "DELETE",
+   "/v1/groups/{group_id}",
+   "delete_group"
+  ],
+  [
+   "DELETE",
+   "/v1/groups/{group_id}/members/{subject}",
+   "remove_member"
+  ],
+  [
+   "DELETE",
+   "/v1/knowledge/schedules/{schedule_id}",
+   "kb_schedule_delete"
+  ],
+  [
+   "DELETE",
+   "/v1/knowledge/sources/{source_id}",
+   "kb_delete_source"
+  ],
+  [
+   "DELETE",
+   "/v1/knowledge/sources/{source_id}/documents/{external_id:path}",
+   "kb_delete_document"
+  ],
+  [
+   "DELETE",
+   "/v1/memories",
+   "memories_forget_all"
+  ],
+  [
+   "DELETE",
+   "/v1/memories/{memory_id}",
+   "memories_forget"
+  ],
+  [
+   "DELETE",
+   "/v1/privacy/customers/{customer_id:path}",
+   "privacy_erase_customer"
+  ],
+  [
+   "DELETE",
+   "/v1/privacy/sessions/{session_id:path}",
+   "privacy_erase_session"
+  ],
+  [
+   "DELETE",
+   "/v1/quality/coaching/{note_id}",
+   "delete_coaching"
+  ],
+  [
+   "DELETE",
+   "/v1/quality/rubric",
+   "reset_rubric"
+  ],
+  [
+   "DELETE",
+   "/v1/sessions/{session_id}/tags/{tag}",
+   "remove_tag"
+  ],
+  [
+   "DELETE",
+   "/v1/simulations/scenarios/{name}",
+   "delete_scenario"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/library-items/{item_id}",
+   "delete_item"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/memory",
+   "erase_memory"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/memory/{note_id}",
+   "forget_memory"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/outputs/{output_id}",
+   "delete_output"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/spaces/{space_id}",
+   "delete_space"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/spaces/{space_id}/files/{file_id}",
+   "delete_file"
+  ],
+  [
+   "DELETE",
+   "/v1/workspace/tasks/{task_id}",
+   "delete_task"
+  ],
+  [
+   "GET",
+   "/",
+   "widget"
+  ],
+  [
+   "GET",
+   "/auth/sso/callback",
+   "sso_callback"
+  ],
+  [
+   "GET",
+   "/auth/sso/config",
+   "sso_config"
+  ],
+  [
+   "GET",
+   "/auth/sso/login",
+   "sso_login"
+  ],
+  [
+   "GET",
+   "/channels/whatsapp/meta",
+   "whatsapp_verify"
+  ],
+  [
+   "GET",
+   "/health",
+   "health"
+  ],
+  [
+   "GET",
+   "/ready",
+   "ready"
+  ],
+  [
+   "GET",
+   "/scim/v2/Groups",
+   "list_groups"
+  ],
+  [
+   "GET",
+   "/scim/v2/Groups/{group_id}",
+   "get_group"
+  ],
+  [
+   "GET",
+   "/scim/v2/ResourceTypes",
+   "resource_types"
+  ],
+  [
+   "GET",
+   "/scim/v2/Schemas",
+   "schemas"
+  ],
+  [
+   "GET",
+   "/scim/v2/ServiceProviderConfig",
+   "spc"
+  ],
+  [
+   "GET",
+   "/scim/v2/Users",
+   "list_users"
+  ],
+  [
+   "GET",
+   "/scim/v2/Users/{user_id}",
+   "get_user"
+  ],
+  [
+   "GET",
+   "/sdk/{name}",
+   "sdk_file"
+  ],
+  [
+   "GET",
+   "/v1/agents",
+   "list_agents"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/environments",
+   "agent_environments"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/live",
+   "live"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/qualifications",
+   "list_qualifications"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/releases",
+   "release_history"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/rollouts",
+   "list_rollouts"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/rollouts/{rollout_id}/comparison",
+   "rollout_comparison"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/versions",
+   "list_versions"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/versions/{a}/diff/{b}",
+   "version_diff"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/versions/{number}",
+   "get_version"
+  ],
+  [
+   "GET",
+   "/v1/agents/{agent_id}/versions/{number}/checklist",
+   "version_checklist"
+  ],
+  [
+   "GET",
+   "/v1/alerts",
+   "alert_status"
+  ],
+  [
+   "GET",
+   "/v1/approvals",
+   "list_approvals"
+  ],
+  [
+   "GET",
+   "/v1/attachments/{attachment_id}",
+   "download_attachment"
+  ],
+  [
+   "GET",
+   "/v1/audit",
+   "audit_log"
+  ],
+  [
+   "GET",
+   "/v1/audit/verify",
+   "audit_verify"
+  ],
+  [
+   "GET",
+   "/v1/automation-runs",
+   "list_runs"
+  ],
+  [
+   "GET",
+   "/v1/automation-runs/{run_id}",
+   "get_run"
+  ],
+  [
+   "GET",
+   "/v1/automation-settings",
+   "get_settings"
+  ],
+  [
+   "GET",
+   "/v1/automations",
+   "list_automations"
+  ],
+  [
+   "GET",
+   "/v1/automations-catalog",
+   "catalog"
+  ],
+  [
+   "GET",
+   "/v1/automations/{automation_id}",
+   "get_automation"
+  ],
+  [
+   "GET",
+   "/v1/automations/{automation_id}/runs",
+   "runs"
+  ],
+  [
+   "GET",
+   "/v1/catalog",
+   "catalog"
+  ],
+  [
+   "GET",
+   "/v1/channels",
+   "channels_status"
+  ],
+  [
+   "GET",
+   "/v1/connections",
+   "list_connections"
+  ],
+  [
+   "GET",
+   "/v1/connections/{connection_id}",
+   "get_connection"
+  ],
+  [
+   "GET",
+   "/v1/conversations/search",
+   "conversation_search"
+  ],
+  [
+   "GET",
+   "/v1/customers/settings",
+   "get_settings"
+  ],
+  [
+   "GET",
+   "/v1/events",
+   "event_feed"
+  ],
+  [
+   "GET",
+   "/v1/events/types",
+   "event_types"
+  ],
+  [
+   "GET",
+   "/v1/groups",
+   "list_groups"
+  ],
+  [
+   "GET",
+   "/v1/handoffs",
+   "list_handoffs"
+  ],
+  [
+   "GET",
+   "/v1/handoffs/{handoff_id}",
+   "get_handoff"
+  ],
+  [
+   "GET",
+   "/v1/handoffs/{handoff_id}/inbox",
+   "handoff_inbox"
+  ],
+  [
+   "GET",
+   "/v1/hub/installs",
+   "list_installs"
+  ],
+  [
+   "GET",
+   "/v1/insights/failures",
+   "insights_failures"
+  ],
+  [
+   "GET",
+   "/v1/insights/gaps",
+   "insights_gaps"
+  ],
+  [
+   "GET",
+   "/v1/insights/overview",
+   "insights_overview"
+  ],
+  [
+   "GET",
+   "/v1/insights/review-quality",
+   "review_quality"
+  ],
+  [
+   "GET",
+   "/v1/insights/timeseries",
+   "insights_series"
+  ],
+  [
+   "GET",
+   "/v1/keys",
+   "list_keys"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/crawls",
+   "kb_crawls"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/crawls/{job_id}",
+   "kb_crawl_status"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/documents",
+   "kb_documents"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/index",
+   "kb_index"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/schedules",
+   "kb_schedules"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/search",
+   "kb_search"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/sources",
+   "kb_sources"
+  ],
+  [
+   "GET",
+   "/v1/knowledge/sources/{source_id}/documents/{external_id:path}",
+   "kb_get_document"
+  ],
+  [
+   "GET",
+   "/v1/me",
+   "me"
+  ],
+  [
+   "GET",
+   "/v1/memories",
+   "memories_list"
+  ],
+  [
+   "GET",
+   "/v1/models/overview",
+   "models_overview"
+  ],
+  [
+   "GET",
+   "/v1/monitor/findings",
+   "monitor_findings"
+  ],
+  [
+   "GET",
+   "/v1/monitor/summary",
+   "monitor_summary"
+  ],
+  [
+   "GET",
+   "/v1/org-policies",
+   "list_policies"
+  ],
+  [
+   "GET",
+   "/v1/org-templates",
+   "list_org_templates"
+  ],
+  [
+   "GET",
+   "/v1/org-templates/{template_id}",
+   "get_org_template"
+  ],
+  [
+   "GET",
+   "/v1/policies",
+   "policies"
+  ],
+  [
+   "GET",
+   "/v1/privacy/customers/{customer_id:path}/export",
+   "privacy_export"
+  ],
+  [
+   "GET",
+   "/v1/quality/calibration",
+   "quality_calibration"
+  ],
+  [
+   "GET",
+   "/v1/quality/coaching",
+   "list_coaching"
+  ],
+  [
+   "GET",
+   "/v1/quality/rubric",
+   "get_rubric"
+  ],
+  [
+   "GET",
+   "/v1/quality/scorecards",
+   "scorecards"
+  ],
+  [
+   "GET",
+   "/v1/regression",
+   "regression_status"
+  ],
+  [
+   "GET",
+   "/v1/release-requests",
+   "list_release_requests"
+  ],
+  [
+   "GET",
+   "/v1/residency",
+   "residency_report"
+  ],
+  [
+   "GET",
+   "/v1/reviews/queue",
+   "review_queue"
+  ],
+  [
+   "GET",
+   "/v1/routing",
+   "routing_status"
+  ],
+  [
+   "GET",
+   "/v1/sessions/{session_id}/attachments",
+   "list_attachments"
+  ],
+  [
+   "GET",
+   "/v1/sessions/{session_id}/outbox",
+   "outbox"
+  ],
+  [
+   "GET",
+   "/v1/sessions/{session_id}/scenario-draft",
+   "scenario_draft"
+  ],
+  [
+   "GET",
+   "/v1/sessions/{session_id}/tags",
+   "get_tags"
+  ],
+  [
+   "GET",
+   "/v1/sessions/{session_id}/transcript",
+   "session_transcript"
+  ],
+  [
+   "GET",
+   "/v1/sessions/{session_id}/turns",
+   "session_turns"
+  ],
+  [
+   "GET",
+   "/v1/shadow/drafts",
+   "list_drafts"
+  ],
+  [
+   "GET",
+   "/v1/shadow/summary",
+   "summary"
+  ],
+  [
+   "GET",
+   "/v1/simulations/gate",
+   "sim_gate"
+  ],
+  [
+   "GET",
+   "/v1/simulations/runs",
+   "sim_runs"
+  ],
+  [
+   "GET",
+   "/v1/simulations/runs/{run_id}",
+   "sim_run_detail"
+  ],
+  [
+   "GET",
+   "/v1/simulations/scenarios",
+   "sim_scenarios"
+  ],
+  [
+   "GET",
+   "/v1/simulations/scenarios/{name}",
+   "get_scenario"
+  ],
+  [
+   "GET",
+   "/v1/skills",
+   "list_skills"
+  ],
+  [
+   "GET",
+   "/v1/system/health",
+   "system_health"
+  ],
+  [
+   "GET",
+   "/v1/templates",
+   "list_templates"
+  ],
+  [
+   "GET",
+   "/v1/templates/{template_id}",
+   "get_template"
+  ],
+  [
+   "GET",
+   "/v1/tenant/limits",
+   "tenant_limits"
+  ],
+  [
+   "GET",
+   "/v1/tenant/provider",
+   "tenant_provider"
+  ],
+  [
+   "GET",
+   "/v1/trace-export",
+   "trace_export_status"
+  ],
+  [
+   "GET",
+   "/v1/traces",
+   "list_traces"
+  ],
+  [
+   "GET",
+   "/v1/traces/{trace_id}",
+   "get_trace"
+  ],
+  [
+   "GET",
+   "/v1/traces/{trace_id}/exports",
+   "trace_exports"
+  ],
+  [
+   "GET",
+   "/v1/usage",
+   "usage"
+  ],
+  [
+   "GET",
+   "/v1/voice/calls",
+   "voice_calls"
+  ],
+  [
+   "GET",
+   "/v1/workspace/actions",
+   "list_actions"
+  ],
+  [
+   "GET",
+   "/v1/workspace/assistants",
+   "assistants"
+  ],
+  [
+   "GET",
+   "/v1/workspace/library-items",
+   "list_items"
+  ],
+  [
+   "GET",
+   "/v1/workspace/library-items/{item_id}",
+   "get_item"
+  ],
+  [
+   "GET",
+   "/v1/workspace/memory",
+   "list_memory"
+  ],
+  [
+   "GET",
+   "/v1/workspace/outputs",
+   "list_outputs"
+  ],
+  [
+   "GET",
+   "/v1/workspace/outputs/{output_id}",
+   "get_output"
+  ],
+  [
+   "GET",
+   "/v1/workspace/outputs/{output_id}/export",
+   "export_output"
+  ],
+  [
+   "GET",
+   "/v1/workspace/performance",
+   "performance"
+  ],
+  [
+   "GET",
+   "/v1/workspace/search",
+   "workspace_search"
+  ],
+  [
+   "GET",
+   "/v1/workspace/spaces",
+   "list_spaces"
+  ],
+  [
+   "GET",
+   "/v1/workspace/spaces/{space_id}",
+   "get_space"
+  ],
+  [
+   "GET",
+   "/v1/workspace/spaces/{space_id}/files",
+   "list_files"
+  ],
+  [
+   "GET",
+   "/v1/workspace/spaces/{space_id}/files/{file_id}",
+   "get_file"
+  ],
+  [
+   "GET",
+   "/v1/workspace/tasks",
+   "list_tasks"
+  ],
+  [
+   "GET",
+   "/v1/workspace/tasks/{task_id}",
+   "get_task"
+  ],
+  [
+   "PATCH",
+   "/scim/v2/Groups/{group_id}",
+   "patch_group"
+  ],
+  [
+   "PATCH",
+   "/scim/v2/Users/{user_id}",
+   "patch_user"
+  ],
+  [
+   "POST",
+   "/channels/sms/twilio",
+   "sms_inbound"
+  ],
+  [
+   "POST",
+   "/channels/telegram/webhook",
+   "telegram_inbound"
+  ],
+  [
+   "POST",
+   "/channels/whatsapp/meta",
+   "whatsapp_inbound"
+  ],
+  [
+   "POST",
+   "/scim/v2/Groups",
+   "create_group"
+  ],
+  [
+   "POST",
+   "/scim/v2/Users",
+   "create_user"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/agui",
+   "agui_run"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/chat",
+   "chat"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/chat/stream",
+   "chat_stream"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/compare",
+   "compare_versions"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/improve",
+   "improve_agent"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/journeys/draft",
+   "journey_draft"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/journeys/scenarios",
+   "journey_scenarios"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/promote",
+   "promote"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/qualifications",
+   "qualify_model"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/releases",
+   "publish"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/rollback",
+   "rollback"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/rollouts",
+   "start_rollout"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/rollouts/{rollout_id}/abort",
+   "rollout_abort"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/rollouts/{rollout_id}/promote",
+   "rollout_promote"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/try",
+   "try_draft"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/versions",
+   "create_version"
+  ],
+  [
+   "POST",
+   "/v1/agents/{agent_id}/versions/preview",
+   "preview_version"
+  ],
+  [
+   "POST",
+   "/v1/alerts/test",
+   "alert_test"
+  ],
+  [
+   "POST",
+   "/v1/approvals/expire",
+   "expire"
+  ],
+  [
+   "POST",
+   "/v1/approvals/{approval_id}/decision",
+   "decide"
+  ],
+  [
+   "POST",
+   "/v1/automation-runs/{run_id}/decision",
+   "decide_run"
+  ],
+  [
+   "POST",
+   "/v1/automations",
+   "create"
+  ],
+  [
+   "POST",
+   "/v1/automations/convert",
+   "convert"
+  ],
+  [
+   "POST",
+   "/v1/automations/draft",
+   "draft_routine"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/approve",
+   "approve"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/hook",
+   "hook"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/pause",
+   "pause_one"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/propose",
+   "propose"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/reject",
+   "reject"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/resume",
+   "resume_one"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/retire",
+   "retire"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/run",
+   "run_now"
+  ],
+  [
+   "POST",
+   "/v1/automations/{automation_id}/secret",
+   "rotate_secret"
+  ],
+  [
+   "POST",
+   "/v1/builder/draft",
+   "builder_draft"
+  ],
+  [
+   "POST",
+   "/v1/builder/refine",
+   "builder_refine"
+  ],
+  [
+   "POST",
+   "/v1/builder/scenarios",
+   "builder_scenarios"
+  ],
+  [
+   "POST",
+   "/v1/builder/transcribe",
+   "builder_transcribe"
+  ],
+  [
+   "POST",
+   "/v1/channels/email/inbound",
+   "email_inbound"
+  ],
+  [
+   "POST",
+   "/v1/channels/whatsapp/templates/send",
+   "whatsapp_template"
+  ],
+  [
+   "POST",
+   "/v1/chat-tokens",
+   "mint_chat_token"
+  ],
+  [
+   "POST",
+   "/v1/connections",
+   "create_connection"
+  ],
+  [
+   "POST",
+   "/v1/connections/{connection_id}/approve",
+   "approve_tools"
+  ],
+  [
+   "POST",
+   "/v1/connections/{connection_id}/check",
+   "check_connection"
+  ],
+  [
+   "POST",
+   "/v1/connections/{connection_id}/review",
+   "review_connection"
+  ],
+  [
+   "POST",
+   "/v1/customers/facts/{fact_id}/remove",
+   "remove_fact"
+  ],
+  [
+   "POST",
+   "/v1/customers/find",
+   "find"
+  ],
+  [
+   "POST",
+   "/v1/customers/lookup",
+   "lookup"
+  ],
+  [
+   "POST",
+   "/v1/customers/notes",
+   "add_note"
+  ],
+  [
+   "POST",
+   "/v1/customers/notes/{note_id}/delete",
+   "delete_note"
+  ],
+  [
+   "POST",
+   "/v1/customers/reveal",
+   "reveal"
+  ],
+  [
+   "POST",
+   "/v1/events/test",
+   "event_test"
+  ],
+  [
+   "POST",
+   "/v1/groups",
+   "create_group"
+  ],
+  [
+   "POST",
+   "/v1/groups/{group_id}/members",
+   "add_member"
+  ],
+  [
+   "POST",
+   "/v1/handoffs/{handoff_id}/assist",
+   "handoff_assist"
+  ],
+  [
+   "POST",
+   "/v1/handoffs/{handoff_id}/reply",
+   "handoff_reply"
+  ],
+  [
+   "POST",
+   "/v1/handoffs/{handoff_id}/resolve",
+   "resolve_handoff"
+  ],
+  [
+   "POST",
+   "/v1/insights/ask",
+   "insights_ask"
+  ],
+  [
+   "POST",
+   "/v1/keys",
+   "create_key"
+  ],
+  [
+   "POST",
+   "/v1/keys/{key_id}/revoke",
+   "revoke_key"
+  ],
+  [
+   "POST",
+   "/v1/knowledge/index/rebuild",
+   "kb_index_rebuild"
+  ],
+  [
+   "POST",
+   "/v1/knowledge/schedules/{schedule_id}/enabled",
+   "kb_schedule_enabled"
+  ],
+  [
+   "POST",
+   "/v1/knowledge/sources",
+   "kb_create_source"
+  ],
+  [
+   "POST",
+   "/v1/knowledge/sources/{source_id}/crawl",
+   "kb_crawl"
+  ],
+  [
+   "POST",
+   "/v1/knowledge/sources/{source_id}/import",
+   "kb_import"
+  ],
+  [
+   "POST",
+   "/v1/knowledge/sources/{source_id}/schedule",
+   "kb_schedule"
+  ],
+  [
+   "POST",
+   "/v1/mcp",
+   "mcp"
+  ],
+  [
+   "POST",
+   "/v1/me/logout",
+   "logout"
+  ],
+  [
+   "POST",
+   "/v1/org-policies",
+   "create_policy"
+  ],
+  [
+   "POST",
+   "/v1/org-policies/prove",
+   "prove_policy"
+  ],
+  [
+   "POST",
+   "/v1/org-policies/{policy_id}/approve",
+   "approve_policy"
+  ],
+  [
+   "POST",
+   "/v1/org-policies/{policy_id}/propose",
+   "propose_policy"
+  ],
+  [
+   "POST",
+   "/v1/org-policies/{policy_id}/reject",
+   "reject_policy"
+  ],
+  [
+   "POST",
+   "/v1/org-policies/{policy_id}/retire",
+   "retire_policy"
+  ],
+  [
+   "POST",
+   "/v1/org-templates",
+   "create"
+  ],
+  [
+   "POST",
+   "/v1/org-templates/check",
+   "check"
+  ],
+  [
+   "POST",
+   "/v1/org-templates/{template_id}/approve",
+   "approve"
+  ],
+  [
+   "POST",
+   "/v1/org-templates/{template_id}/propose",
+   "propose"
+  ],
+  [
+   "POST",
+   "/v1/org-templates/{template_id}/reject",
+   "reject"
+  ],
+  [
+   "POST",
+   "/v1/org-templates/{template_id}/withdraw",
+   "withdraw"
+  ],
+  [
+   "POST",
+   "/v1/privacy/retention/run",
+   "privacy_retention"
+  ],
+  [
+   "POST",
+   "/v1/quality/coaching",
+   "add_coaching"
+  ],
+  [
+   "POST",
+   "/v1/quality/judge",
+   "judge"
+  ],
+  [
+   "POST",
+   "/v1/release-requests/{request_id}/approve",
+   "approve_request"
+  ],
+  [
+   "POST",
+   "/v1/release-requests/{request_id}/cancel",
+   "cancel_request"
+  ],
+  [
+   "POST",
+   "/v1/release-requests/{request_id}/reject",
+   "reject_request"
+  ],
+  [
+   "POST",
+   "/v1/sessions/{session_id}/feedback",
+   "post_feedback"
+  ],
+  [
+   "POST",
+   "/v1/sessions/{session_id}/rerun",
+   "rerun_turn"
+  ],
+  [
+   "POST",
+   "/v1/shadow/drafts/{draft_id}/decision",
+   "decide"
+  ],
+  [
+   "POST",
+   "/v1/simulations/runs",
+   "sim_run"
+  ],
+  [
+   "POST",
+   "/v1/simulations/scenarios",
+   "create_scenario"
+  ],
+  [
+   "POST",
+   "/v1/simulations/scenarios/validate",
+   "validate_scenario"
+  ],
+  [
+   "POST",
+   "/v1/templates/{template_id}/create-version",
+   "template_version"
+  ],
+  [
+   "POST",
+   "/v1/templates/{template_id}/install",
+   "install"
+  ],
+  [
+   "POST",
+   "/v1/templates/{template_id}/render",
+   "render_template"
+  ],
+  [
+   "POST",
+   "/v1/templates/{template_id}/requirements",
+   "requirements"
+  ],
+  [
+   "POST",
+   "/v1/templates/{template_id}/update",
+   "update"
+  ],
+  [
+   "POST",
+   "/v1/templates/{template_id}/update-preview",
+   "update_preview"
+  ],
+  [
+   "POST",
+   "/v1/workspace/actions/{action_id}/cancel",
+   "cancel_action"
+  ],
+  [
+   "POST",
+   "/v1/workspace/actions/{action_id}/confirm",
+   "confirm_action"
+  ],
+  [
+   "POST",
+   "/v1/workspace/assistants/{agent_id}/chat",
+   "assistant_chat"
+  ],
+  [
+   "POST",
+   "/v1/workspace/chat",
+   "workspace_chat"
+  ],
+  [
+   "POST",
+   "/v1/workspace/chat/stream",
+   "workspace_chat_stream"
+  ],
+  [
+   "POST",
+   "/v1/workspace/library-items",
+   "create_item"
+  ],
+  [
+   "POST",
+   "/v1/workspace/library-items/suggest",
+   "suggest"
+  ],
+  [
+   "POST",
+   "/v1/workspace/library-items/{item_id}/use",
+   "use_item"
+  ],
+  [
+   "POST",
+   "/v1/workspace/memory",
+   "add_memory"
+  ],
+  [
+   "POST",
+   "/v1/workspace/outputs",
+   "create_output"
+  ],
+  [
+   "POST",
+   "/v1/workspace/spaces",
+   "create_space"
+  ],
+  [
+   "POST",
+   "/v1/workspace/spaces/{space_id}/files",
+   "add_file"
+  ],
+  [
+   "POST",
+   "/v1/workspace/tasks",
+   "create_task"
+  ],
+  [
+   "POST",
+   "/v1/workspace/tasks/{task_id}/answers",
+   "answer_task"
+  ],
+  [
+   "POST",
+   "/v1/workspace/tasks/{task_id}/approve",
+   "approve_task"
+  ],
+  [
+   "POST",
+   "/v1/workspace/tasks/{task_id}/pause",
+   "pause_task"
+  ],
+  [
+   "POST",
+   "/v1/workspace/tasks/{task_id}/stop",
+   "stop_task"
+  ],
+  [
+   "PUT",
+   "/scim/v2/Users/{user_id}",
+   "replace_user"
+  ],
+  [
+   "PUT",
+   "/v1/agents/{agent_id}/rollouts/{rollout_id}/percent",
+   "rollout_percent"
+  ],
+  [
+   "PUT",
+   "/v1/automation-settings",
+   "put_settings"
+  ],
+  [
+   "PUT",
+   "/v1/automations/{automation_id}",
+   "revise"
+  ],
+  [
+   "PUT",
+   "/v1/budgets",
+   "set_budgets"
+  ],
+  [
+   "PUT",
+   "/v1/connections/{connection_id}",
+   "update_connection"
+  ],
+  [
+   "PUT",
+   "/v1/customers/settings",
+   "put_settings"
+  ],
+  [
+   "PUT",
+   "/v1/groups/{group_id}",
+   "update_group"
+  ],
+  [
+   "PUT",
+   "/v1/knowledge/sources/{source_id}",
+   "kb_update_source"
+  ],
+  [
+   "PUT",
+   "/v1/knowledge/sources/{source_id}/documents/{external_id:path}",
+   "kb_put_document"
+  ],
+  [
+   "PUT",
+   "/v1/org-policies/{policy_id}",
+   "edit_policy"
+  ],
+  [
+   "PUT",
+   "/v1/org-templates/{template_id}",
+   "revise"
+  ],
+  [
+   "PUT",
+   "/v1/quality/rubric",
+   "put_rubric"
+  ],
+  [
+   "PUT",
+   "/v1/sessions/{session_id}/attachments",
+   "upload_attachment"
+  ],
+  [
+   "PUT",
+   "/v1/sessions/{session_id}/review",
+   "put_review"
+  ],
+  [
+   "PUT",
+   "/v1/sessions/{session_id}/tags/{tag}",
+   "add_tag"
+  ],
+  [
+   "PUT",
+   "/v1/simulations/scenarios/{name}",
+   "update_scenario"
+  ],
+  [
+   "PUT",
+   "/v1/workspace/library-items/{item_id}",
+   "edit_item"
+  ],
+  [
+   "PUT",
+   "/v1/workspace/memory/{note_id}",
+   "edit_memory"
+  ],
+  [
+   "PUT",
+   "/v1/workspace/outputs/{output_id}",
+   "edit_output"
+  ],
+  [
+   "PUT",
+   "/v1/workspace/spaces/{space_id}",
+   "edit_space"
+  ],
+  [
+   "PUT",
+   "/v1/workspace/tasks/{task_id}/plan",
+   "edit_plan"
+  ],
+  [
+   "WS",
+   "/v1/voice/stream",
+   "voice_stream"
+  ]
+ ]
+}

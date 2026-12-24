@@ -109,7 +109,7 @@ export const LivePanel = memo<LivePanelProps>(({ id, live, onReleased }) => {
         </Facts>
       ) : (
         <Hint>
-          It comes from a file on the NorthCX server. Nobody has made another version live yet.
+          It comes from a file on the agent server. Nobody has made another version live yet.
         </Hint>
       )}
       {release && canGoBack && (

@@ -63,7 +63,7 @@ export const setupTools = (spec: NorthCXAgentSpec, catalog: NorthCXAction[]): Se
     return {
       always: spec.approvals?.always?.includes(name),
       approval: action?.approval ?? false,
-      description: action?.description ?? 'This NorthCX server does not have this action.',
+      description: action?.description ?? 'This agent server does not have this action.',
       name,
     };
   });

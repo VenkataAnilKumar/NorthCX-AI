@@ -381,6 +381,8 @@ const restrictSyntax = (
 export default defineConfig(
   {
     ignores: [
+      // Built from apps/agent-server/widget.
+      'apps/agent-server/northcx/static',
       // Vendored unchanged from the Agent Secret Channel reference implementation.
       // dependencies
       'node_modules',

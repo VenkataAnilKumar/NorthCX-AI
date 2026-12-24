@@ -132,7 +132,7 @@ const Actions = memo<ActionsProps>(
     const { decisionNote, nextRun, paused, status, version, versions } = automation;
     const { actor, label } = standingOf(automation);
     const running = versions.find((other) => other.status === 'published')?.version;
-    // Its secret is only shown on the NorthCX server.
+    // Its secret is only shown on the agent server.
     const byWebhook = automation.trigger.type === 'webhook';
     const isChange = running !== undefined && running !== version;
 
@@ -268,7 +268,7 @@ const Actions = memo<ActionsProps>(
           </Flexbox>
         )}
         {byWebhook && canWrite && (
-          <Hint>Another system starts it, so it can only be changed on the NorthCX server.</Hint>
+          <Hint>Another system starts it, so it can only be changed on the agent server.</Hint>
         )}
         {!canWrite && !canRun && <Hint>Your access key can only look at automations.</Hint>}
       </Flexbox>

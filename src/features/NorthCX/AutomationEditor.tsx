@@ -94,7 +94,7 @@ const StepForm = memo<StepFormProps>(({ catalog, first, kinds, onChange, problem
     return (
       <Hint>
         {describeStep(step.original!).title}. This form keeps the step as it is; it can only be
-        changed on the NorthCX server.
+        changed on the agent server.
       </Hint>
     );
   const agent = (
@@ -526,7 +526,7 @@ export const EditAutomation = memo<EditorProps & { id: string }>(({ id, ...props
   if (data.trigger.type === 'webhook')
     return (
       <Pane>
-        <Hint>Another system starts it, so it can only be changed on the NorthCX server.</Hint>
+        <Hint>Another system starts it, so it can only be changed on the agent server.</Hint>
         <div>
           <Button onClick={props.onCancel}>Back</Button>
         </div>

@@ -15,11 +15,15 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Automations:** write, approve, run and stop scheduled jobs.
 - **Quality:** reviews, results, a scorecard and coaching notes.
 - **Analytics:** figures next to the period before, why conversations went to a person, and questions agents could not answer.
+- **The agent server is part of this repository,** in `apps/agent-server`. It runs the customer agents, approvals and audit log, and came from the NorthCX repository. `pnpm dev` and `pnpm start` run it beside the app with the same `.env`.
+- The chat widget for your website, in `apps/agent-server/widget`.
 - The NorthCX name, logo, colours and font.
 - A README with recorded demos.
 
 ### Changed
 
+- The agent server listens on this computer only. Set `NORTHCX_HOST=0.0.0.0` to let other computers reach it. The container image already does.
+- `pnpm start` reads `.env` by itself.
 - The team's helpers are called assistants. "Agent" means the one that talks to customers.
 - Websites are marked with a globe. Before, an outside service was asked for each site's icon.
 - Device settings show only when a device gateway is set up.

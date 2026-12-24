@@ -59,8 +59,8 @@ It works on a computer and a phone, in light and dark. Colour shows who is actin
 
 ```mermaid
 flowchart LR
-  C([Customer]) <--> N[NorthCX server<br/>agents, rules, audit log]
-  N -- risky action or<br/>asks for a person --> A[NorthCX-AI<br/>this app]
+  C([Customer]) <--> N[Agent server<br/>agents, rules, audit log]
+  N -- risky action or<br/>asks for a person --> A[App<br/>where your team works]
   A -- decision or reply --> N
   T([Your team]) <--> A
   classDef ai fill:#0f766e,stroke:#0f766e,color:#fff
@@ -71,20 +71,22 @@ flowchart LR
   class C,T person
 ```
 
-The NorthCX server is a separate program. It runs the customer agents and makes the final check on who may do what.
+Both are in this repository and start together. The [agent server](./apps/agent-server/README.md) runs the customer agents and makes the final check on who may do what.
 
 ## Run it
 
-You need Node.js 22, pnpm, Bun, PostgreSQL with `vector`, Redis and a NorthCX server.
+You need Node.js 22, pnpm, Bun, Python 3.12 or newer, PostgreSQL with `vector`, and Redis.
 
 ```bash
 cp .env.example .env   # then fill in the settings listed in the guide
 pnpm install
+pnpm agents:install
 pnpm db:migrate
+pnpm agents keys create --name "Your name" --role admin   # prints your access key once
 pnpm dev
 ```
 
-The [setup guide](./docs/setup.md) explains each setting, connecting NorthCX and choosing an AI model.
+The [setup guide](./docs/setup.md) explains each setting, the access keys and choosing an AI model.
 
 ## Where it stands
 
@@ -102,10 +104,11 @@ Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is i
 ```bash
 pnpm run type-check
 bunx vitest run --silent=passed-only src/features/NorthCX apps/server/src/services/northcx apps/server/src/routers/lambda/northcx.test.ts
+pnpm agents:test
 ```
 
-GitHub runs both on every pull request and on `main`. Code that NorthCX adds is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`. The colours are in `src/styles/northcx.css`, and the font is Hanken Grotesk (SIL Open Font License, `src/styles/fonts/hanken-grotesk/OFL.txt`).
+GitHub runs all three, and the chat widget's tests, on every pull request and on `main`. The agent server is in `apps/agent-server`. Code that NorthCX adds to the app is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`. The colours are in `src/styles/northcx.css`, and the font is Hanken Grotesk (SIL Open Font License, `src/styles/fonts/hanken-grotesk/OFL.txt`).
 
 ## Licence
 
-This is a private, personal product. It is built on other people's code and stays under the terms in [LICENSE](./LICENSE). Read them before you share this code, publish it or use it commercially.
+This is a private, personal product. It is built on other people's code and stays under the terms in [LICENSE](./LICENSE). The agent server has [its own](./apps/agent-server/LICENSE), Apache-2.0. Read them before you share this code, publish it or use it commercially.

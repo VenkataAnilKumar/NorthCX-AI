@@ -24,6 +24,7 @@ For the full repository map or help locating a code layer, read the `project-ove
 
 - `apps/server/src`: backend runtime, routers, and services, imported through `@/server/*`. `apps/server/src/router-hono` is the Hono app; `apps/server/src/routeHandlers` holds the file-routed handlers it mounts.
 - Server business code reaches Redis through domain methods in `apps/server/src/services/redis` (`redisService.deviceSystemInfo`, `skillTools`, `workspaceRescan`). The service aggregates domains and owns connections, keys, TTL and consistency policy. `apps/server/src/modules/Redis` is only the client/provider layer, not the business service. Add missing business methods to the service and missing transport primitives to the client. Generic cache/claim helpers stay internal to the service boundary. Oxlint prevents new direct client access; its explicit legacy migration list only shrinks.
+- `apps/agent-server`: the Python server that runs the customer agents, approvals and audit log. The app calls it over HTTP from `apps/server/src/services/northcx`. It has its own database, tests and [README](./apps/agent-server/README.md).
 - `src/libs/spaHtml`: the SPA HTML shells the server renders. Web shell helpers belong under `src/libs`, not `src/server`.
 - `src/spa`: SPA entry points and React Router configuration. `src/routes` holds thin page segments that compose `src/features`; business UI and logic belong in features by domain.
 - `src/services` and `src/store`: client API services and Zustand state. Keep fetch/cache guidance in `data-fetching-architecture` and store conventions in `zustand`.
@@ -40,8 +41,12 @@ Before changing SPA routes, read the `spa-routes` skill. Register common Web/Ele
 # SPA dev mode (frontend only, proxies API to localhost:3010)
 bun run dev:spa
 
-# Full-stack dev (Hono server + Vite SPA concurrently)
+# Full-stack dev (Hono server, Vite SPA and agent server)
 bun run dev
+
+# Only the agent server, and its tests
+pnpm agents
+pnpm agents:test
 
 # Standalone Hono backend service
 pnpm --filter @northcx/server dev

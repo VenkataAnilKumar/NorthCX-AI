@@ -52,6 +52,7 @@ venv/
 # Dependencies
 node_modules/
 *.lock
+!apps/agent-server/requirements*.lock
 package-lock.json
 bun.lockb
 .pnpm-store/
@@ -174,3 +175,8 @@ docs/ryugi/
 # alint: local provider setup (holds the API key) and result cache
 .alint/
 .alintcache
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
