@@ -209,7 +209,7 @@ class Mailbox:
             except OSError:
                 raise MailboxError(400, f"There is no server called {host}. Check the spelling.") from None
             if not addresses or any(private_address(a) for a in addresses):
-                raise MailboxError(400, f"{host} is inside a private network. If that is right, whoever runs the server adds it to NORTHCX_MAIL_PRIVATE_HOSTS.")
+                raise MailboxError(400, f"{host} is inside a private network. If that is right, whoever runs the server adds it to NORTHCX_PRIVATE_HOSTS.")
         if self.policy is not None and self.policy.strict and flow("Email", "outbound", host, "", self.policy)["status"] != "ok":
             raise MailboxError(400, f"The data location rules of this server do not allow {host}. Whoever runs the server can add it to the residency file.")
 

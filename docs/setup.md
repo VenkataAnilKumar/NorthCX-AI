@@ -97,7 +97,7 @@ Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Emai
 - It answers only mail that arrives after you connect the mailbox. It never moves, marks or deletes a message.
 - **Gmail:** the servers are `imap.gmail.com` (993) and `smtp.gmail.com` (587), and you need an app password.
 - **Not possible yet:** mailboxes that only allow "Sign in with Microsoft" or "Sign in with Google".
-- **A mail server inside your own network:** name it in `NORTHCX_MAIL_PRIVATE_HOSTS`.
+- **A mail server inside your own network:** name it in `NORTHCX_PRIVATE_HOSTS`.
 - Whoever writes is not proven to own the address, so the agent treats them as an unknown visitor.
 
 It has been tested with a test mail server, not yet with a mail provider such as Gmail.

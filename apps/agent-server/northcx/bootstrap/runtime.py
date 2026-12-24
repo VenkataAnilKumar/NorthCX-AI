@@ -90,7 +90,7 @@ def build_runtime(c: SimpleNamespace) -> None:
     mailbox = None
     if c.email_config is None:                      # email from the settings file wins; without it, an admin can set email up in the app
         mailbox = Mailbox(_PgSettings(c.engine) if c.db_url else InMemorySettings(), vault, c.email_repo,
-                          {h.strip().lower() for h in os.environ.get("NORTHCX_MAIL_PRIVATE_HOSTS", "").split(",") if h.strip()})
+                          {h.strip().lower() for h in os.environ.get("NORTHCX_PRIVATE_HOSTS", "").split(",") if h.strip()})
         notifier = CompositeNotifier(*filter(None, (notifier, mailbox)))
     runtime = Runtime(llm, store, traces, approvals, Outbox(outbox_repo, notifier), handoffs, secrets, monitor=Monitor(monitor_repo), privacy=privacy_backend, router=router, inbox=inbox, exports=exports, context=context_source,
                       memories=memory_repo if os.environ.get("NORTHCX_MEMORY", "1") != "0" else None,
