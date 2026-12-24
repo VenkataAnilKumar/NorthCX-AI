@@ -4,6 +4,8 @@
   "DELETE /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> delete_user",
   "DELETE /v1/budgets": "/v1/budgets -> clear_budgets",
   "DELETE /v1/channels/email": "/v1/channels/email -> remove_email",
+  "DELETE /v1/channels/sms": "/v1/channels/sms -> remove_sms",
+  "DELETE /v1/channels/whatsapp": "/v1/channels/whatsapp -> remove_whatsapp",
   "DELETE /v1/connections/x": "/v1/connections/{connection_id} -> delete_connection",
   "DELETE /v1/groups/x": "/v1/groups/{group_id} -> delete_group",
   "DELETE /v1/groups/x/members/x": "/v1/groups/{group_id}/members/{subject} -> remove_member",
@@ -68,6 +70,8 @@
   "GET /v1/catalog": "/v1/catalog -> catalog",
   "GET /v1/channels": "/v1/channels -> channels_status",
   "GET /v1/channels/email": "/v1/channels/email -> email_settings",
+  "GET /v1/channels/sms": "/v1/channels/sms -> sms_settings",
+  "GET /v1/channels/whatsapp": "/v1/channels/whatsapp -> whatsapp_settings",
   "GET /v1/connections": "/v1/connections -> list_connections",
   "GET /v1/connections/x": "/v1/connections/{connection_id} -> get_connection",
   "GET /v1/conversations/search": "/v1/conversations/search -> conversation_search",
@@ -202,6 +206,8 @@
   "POST /v1/channels/email/enabled": "/v1/channels/email/enabled -> switch_email",
   "POST /v1/channels/email/inbound": "/v1/channels/email/inbound -> email_inbound",
   "POST /v1/channels/email/test": "/v1/channels/email/test -> test_email",
+  "POST /v1/channels/sms/enabled": "/v1/channels/sms/enabled -> switch_sms",
+  "POST /v1/channels/whatsapp/enabled": "/v1/channels/whatsapp/enabled -> switch_whatsapp",
   "POST /v1/channels/whatsapp/templates/send": "/v1/channels/whatsapp/templates/send -> whatsapp_template",
   "POST /v1/chat-tokens": "/v1/chat-tokens -> mint_chat_token",
   "POST /v1/connections": "/v1/connections -> create_connection",
@@ -288,6 +294,8 @@
   "PUT /v1/automations/x": "/v1/automations/{automation_id} -> revise",
   "PUT /v1/budgets": "/v1/budgets -> set_budgets",
   "PUT /v1/channels/email": "/v1/channels/email -> save_email",
+  "PUT /v1/channels/sms": "/v1/channels/sms -> save_sms",
+  "PUT /v1/channels/whatsapp": "/v1/channels/whatsapp -> save_whatsapp",
   "PUT /v1/connections/x": "/v1/connections/{connection_id} -> update_connection",
   "PUT /v1/customers/settings": "/v1/customers/settings -> put_settings",
   "PUT /v1/groups/x": "/v1/groups/{group_id} -> update_group",
@@ -328,6 +336,16 @@
    "DELETE",
    "/v1/channels/email",
    "remove_email"
+  ],
+  [
+   "DELETE",
+   "/v1/channels/sms",
+   "remove_sms"
+  ],
+  [
+   "DELETE",
+   "/v1/channels/whatsapp",
+   "remove_whatsapp"
   ],
   [
    "DELETE",
@@ -648,6 +666,16 @@
    "GET",
    "/v1/channels/email",
    "email_settings"
+  ],
+  [
+   "GET",
+   "/v1/channels/sms",
+   "sms_settings"
+  ],
+  [
+   "GET",
+   "/v1/channels/whatsapp",
+   "whatsapp_settings"
   ],
   [
    "GET",
@@ -1321,6 +1349,16 @@
   ],
   [
    "POST",
+   "/v1/channels/sms/enabled",
+   "switch_sms"
+  ],
+  [
+   "POST",
+   "/v1/channels/whatsapp/enabled",
+   "switch_whatsapp"
+  ],
+  [
+   "POST",
    "/v1/channels/whatsapp/templates/send",
    "whatsapp_template"
   ],
@@ -1748,6 +1786,16 @@
    "PUT",
    "/v1/channels/email",
    "save_email"
+  ],
+  [
+   "PUT",
+   "/v1/channels/sms",
+   "save_sms"
+  ],
+  [
+   "PUT",
+   "/v1/channels/whatsapp",
+   "save_whatsapp"
   ],
   [
    "PUT",

@@ -89,3 +89,10 @@ class AppDeps:
     version_json: Callable[..., dict[str, Any]]
     voice: VoiceConfig | None
     whatsapp: WhatsAppChannel | None
+
+    async def channel_on(self, name: str) -> bool:
+        """Whether customers can use this channel (email, sms, whatsapp, telegram or voice), set up in the settings file or in the app."""
+        if getattr(self, name) is not None:
+            return True
+        in_app = {"email": self.runtime.mailbox, "sms": self.runtime.sms_setup, "whatsapp": self.runtime.whatsapp_setup}.get(name)
+        return in_app is not None and await in_app.enabled()

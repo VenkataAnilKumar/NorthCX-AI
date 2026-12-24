@@ -29,7 +29,7 @@ _CHALLENGE = re.compile(r"^[A-Za-z0-9_.~-]{1,200}$")
 
 class WhatsAppProvider:
     def __init__(self, access_token: str, app_secret: str, verify_token: str, client: httpx.AsyncClient | None = None,
-                 base_url: str = "https://graph.facebook.com/v21.0"):
+                 base_url: str = "https://graph.facebook.com/v25.0"):
         if not access_token or not app_secret or not verify_token:
             raise ValueError("WhatsApp needs NORTHCX_WHATSAPP_TOKEN, NORTHCX_WHATSAPP_APP_SECRET and NORTHCX_WHATSAPP_VERIFY_TOKEN")
         u = httpx.URL(base_url)

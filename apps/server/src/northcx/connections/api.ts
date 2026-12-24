@@ -3,6 +3,9 @@ import type {
   NorthCXChannel,
   NorthCXEmailChannel,
   NorthCXEmailInput,
+  NorthCXPhoneChannel,
+  NorthCXPhoneId,
+  NorthCXPhoneInput,
   NorthCXShop,
   NorthCXShopInput,
   NorthCXSystem,
@@ -15,6 +18,7 @@ import type {
 import { NorthCXClient } from '@/server/northcx/shared/client';
 
 const EMAIL = '/v1/channels/email';
+const phone = (id: NorthCXPhoneId) => `/v1/channels/${id}`;
 const SHOP = '/v1/shop';
 const SYSTEMS = '/v1/connections';
 /** NorthCX waits up to 30 seconds for a system to answer. */
@@ -46,6 +50,21 @@ export class ConnectionsApi extends NorthCXClient {
 
   removeEmailChannel = async () => {
     await this.request(EMAIL, undefined, { method: 'DELETE' });
+  };
+
+  phoneChannel = (id: NorthCXPhoneId) => this.request<NorthCXPhoneChannel>(phone(id));
+
+  /** NorthCX asks Twilio or Meta first and saves nothing if they refuse. */
+  savePhoneChannel = ({ id, ...input }: NorthCXPhoneInput) =>
+    this.request<NorthCXPhoneChannel>(phone(id), input, { ...ASKS_THE_SYSTEM, method: 'PUT' });
+
+  switchPhoneChannel = (id: NorthCXPhoneId, enabled: boolean) =>
+    this.request<NorthCXPhoneChannel>(`${phone(id)}/enabled`, {
+      enabled,
+    } satisfies AgentServer.EnabledBody);
+
+  removePhoneChannel = async (id: NorthCXPhoneId) => {
+    await this.request(phone(id), undefined, { method: 'DELETE' });
   };
 
   shop = () => this.request<NorthCXShop>(SHOP);

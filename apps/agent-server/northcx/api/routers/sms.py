@@ -20,13 +20,14 @@ def register(app: FastAPI, d: AppDeps) -> None:
     access = d.access
     audit = d.audit
     limits = d.limits
-    sms = d.sms
+    setup = d.runtime.sms_setup
     too_many = d.too_many
 
     # ---------------- SMS ----------------
     @app.post("/channels/sms/twilio")
     async def sms_inbound(request: Request) -> Any:
         """Public webhook for the SMS provider. It is not behind an API key: every request must carry the provider's signature."""
+        sms = d.sms or (await setup.channel() if setup else None)
         if sms is None:
             return _err(501, "not_configured", "The SMS channel is not configured")
         ip = request.client.host if request.client else "unknown"
@@ -45,6 +46,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
             if (await access.limiter.hit(f"smslog:{ip}", 6))[0]:
                 await audit.append(AuditEntry(actor="unknown", role="none", action="auth.failed", target="/channels/sms/twilio", outcome="denied", detail={"client": ip}))
             return _err(403, "forbidden", "Invalid signature")
+        if sms is not d.sms and not await setup.enabled():  # switched off in the app: nobody is answered
+            return Response(content="<Response></Response>", media_type="text/xml")
         if access.tenants is not None:  # which tenant owns the number this was sent to (WP2.6); an unbound number is ignored
             tenant = await access.tenants.inbound_tenant("sms", params.get("To", ""))
             if tenant is None:

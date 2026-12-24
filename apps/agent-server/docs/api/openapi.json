@@ -4281,6 +4281,270 @@
         ]
       }
     },
+    "/v1/channels/sms": {
+      "get": {
+        "summary": "Sms Settings",
+        "description": "How SMS is set up in the app. Never the auth token.",
+        "operationId": "sms_settings_v1_channels_sms_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneChannelSettings",
+                  "title": "Response Sms Settings V1 Channels Sms Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      },
+      "put": {
+        "summary": "Save Sms",
+        "description": "Ask Twilio whether the account has this number and, if so, save it. Leave the token out to keep the stored one.",
+        "operationId": "save_sms_v1_channels_sms_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmsChannelBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneChannelSettings",
+                  "title": "Response Save Sms V1 Channels Sms Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      },
+      "delete": {
+        "summary": "Remove Sms",
+        "description": "Stop answering texts and delete the settings and the auth token. Conversations stay.",
+        "operationId": "remove_sms_v1_channels_sms_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted",
+                  "title": "Response Remove Sms V1 Channels Sms Delete"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
+    "/v1/channels/sms/enabled": {
+      "post": {
+        "summary": "Switch Sms",
+        "description": "Switch SMS off, which is immediate, or on again. Texts that arrive while it is off are not answered.",
+        "operationId": "switch_sms_v1_channels_sms_enabled_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnabledBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneChannelSettings",
+                  "title": "Response Switch Sms V1 Channels Sms Enabled Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
+    "/v1/channels/whatsapp": {
+      "get": {
+        "summary": "Whatsapp Settings",
+        "description": "How WhatsApp is set up in the app. Never the access token or the app secret.",
+        "operationId": "whatsapp_settings_v1_channels_whatsapp_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneChannelSettings",
+                  "title": "Response Whatsapp Settings V1 Channels Whatsapp Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      },
+      "put": {
+        "summary": "Save Whatsapp",
+        "description": "Ask Meta whether the values are right and, if so, save them. Leave the secrets out to keep the stored ones.",
+        "operationId": "save_whatsapp_v1_channels_whatsapp_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatsAppChannelBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneChannelSettings",
+                  "title": "Response Save Whatsapp V1 Channels Whatsapp Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      },
+      "delete": {
+        "summary": "Remove Whatsapp",
+        "description": "Stop answering WhatsApp messages and delete the settings and the secrets. Conversations stay.",
+        "operationId": "remove_whatsapp_v1_channels_whatsapp_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted",
+                  "title": "Response Remove Whatsapp V1 Channels Whatsapp Delete"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/enabled": {
+      "post": {
+        "summary": "Switch Whatsapp",
+        "description": "Switch WhatsApp off, which is immediate, or on again. Messages that arrive while it is off are not answered.",
+        "operationId": "switch_whatsapp_v1_channels_whatsapp_enabled_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnabledBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneChannelSettings",
+                  "title": "Response Switch Whatsapp V1 Channels Whatsapp Enabled Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "channels"
+        ]
+      }
+    },
     "/v1/channels/whatsapp/templates/send": {
       "post": {
         "summary": "Whatsapp Template",
@@ -20886,6 +21150,109 @@
         ],
         "title": "Period"
       },
+      "PhoneChannelSettings": {
+        "properties": {
+          "canStore": {
+            "type": "boolean",
+            "title": "Canstore",
+            "description": "False until the server has a master key: secrets cannot be stored without one."
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhoneSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem",
+            "description": "Why the last reply could not be sent."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "canStore",
+          "settings",
+          "problem"
+        ],
+        "title": "PhoneChannelSettings"
+      },
+      "PhoneSettings": {
+        "properties": {
+          "account": {
+            "type": "string",
+            "title": "Account",
+            "description": "The Twilio Account SID, or the ID Meta gives the WhatsApp number."
+          },
+          "number": {
+            "type": "string",
+            "title": "Number"
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "publicAddress": {
+            "type": "string",
+            "title": "Publicaddress"
+          },
+          "webhook": {
+            "type": "string",
+            "title": "Webhook",
+            "description": "Where the service has to send messages: the admin enters it there."
+          },
+          "verifyToken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verifytoken",
+            "description": "WhatsApp only: the admin enters it at Meta together with the address."
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "savedBy": {
+            "type": "string",
+            "title": "Savedby"
+          },
+          "savedAt": {
+            "type": "number",
+            "title": "Savedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "account",
+          "number",
+          "agent",
+          "publicAddress",
+          "webhook",
+          "verifyToken",
+          "enabled",
+          "savedBy",
+          "savedAt"
+        ],
+        "title": "PhoneSettings"
+      },
       "PlanBody": {
         "properties": {
           "steps": {
@@ -23901,6 +24268,56 @@
         ],
         "title": "SkippedAction"
       },
+      "SmsChannelBody": {
+        "properties": {
+          "account": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Account",
+            "description": "The Twilio Account SID."
+          },
+          "number": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Number"
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token",
+            "description": "The auth token. Leave out to keep the stored one."
+          },
+          "agent": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Agent"
+          },
+          "publicAddress": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Publicaddress"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account",
+          "number",
+          "agent",
+          "publicAddress"
+        ],
+        "title": "SmsChannelBody"
+      },
       "SourceBody": {
         "properties": {
           "id": {
@@ -25502,6 +25919,62 @@
           "problems"
         ],
         "title": "VersionPreview"
+      },
+      "WhatsAppChannelBody": {
+        "properties": {
+          "account": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Account",
+            "description": "The phone number ID Meta gives the number."
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token",
+            "description": "The access token. Leave out to keep the stored one."
+          },
+          "appSecret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appsecret",
+            "description": "Leave out to keep the stored one."
+          },
+          "agent": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Agent"
+          },
+          "publicAddress": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Publicaddress"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account",
+          "agent",
+          "publicAddress"
+        ],
+        "title": "WhatsAppChannelBody"
       },
       "WorkspaceChatBody": {
         "properties": {

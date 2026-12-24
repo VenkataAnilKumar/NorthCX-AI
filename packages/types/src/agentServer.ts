@@ -1048,6 +1048,29 @@ export interface Period {
   to: number;
 }
 
+export interface PhoneChannelSettings {
+  /** False until the server has a master key: secrets cannot be stored without one. */
+  canStore: boolean;
+  /** Why the last reply could not be sent. */
+  problem: string | null;
+  settings: PhoneSettings | null;
+}
+
+export interface PhoneSettings {
+  /** The Twilio Account SID, or the ID Meta gives the WhatsApp number. */
+  account: string;
+  agent: string;
+  enabled: boolean;
+  number: string;
+  publicAddress: string;
+  savedAt: number;
+  savedBy: string;
+  /** WhatsApp only: the admin enters it at Meta together with the address. */
+  verifyToken: string | null;
+  /** Where the service has to send messages: the admin enters it there. */
+  webhook: string;
+}
+
 export interface PrivacyRequestBody {
   customerId?: string | null;
   reason: string;
@@ -1513,6 +1536,16 @@ export interface SkippedAction {
   reason: string;
 }
 
+export interface SmsChannelBody {
+  /** The Twilio Account SID. */
+  account: string;
+  agent: string;
+  number: string;
+  publicAddress: string;
+  /** The auth token. Leave out to keep the stored one. */
+  token?: string | null;
+}
+
 export interface SourceBody {
   id: string;
   name: string;
@@ -1689,4 +1722,15 @@ export interface VersionDetail {
 
 export interface VersionList {
   versions: Version[];
+}
+
+export interface WhatsAppChannelBody {
+  /** The phone number ID Meta gives the number. */
+  account: string;
+  agent: string;
+  /** Leave out to keep the stored one. */
+  appSecret?: string | null;
+  publicAddress: string;
+  /** The access token. Leave out to keep the stored one. */
+  token?: string | null;
 }

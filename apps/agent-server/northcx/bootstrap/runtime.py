@@ -5,6 +5,7 @@ from northcx.tokens import derive_secret
 from northcx.budget_settings import InMemorySettings
 from northcx.channels.email import SmtpSender
 from northcx.channels.mailbox import Mailbox
+from northcx.channels.phone import SmsSetup, WhatsAppSetup
 from northcx.known_emails import EmailMemory
 from northcx.shop import Shop
 from northcx.notify import CompositeNotifier
@@ -94,7 +95,9 @@ def build_runtime(c: SimpleNamespace) -> None:
     mailbox = None
     if c.email_config is None:                      # email from the settings file wins; without it, an admin can set email up in the app
         mailbox = Mailbox(settings, vault, c.email_repo, private_hosts)
-        notifier = CompositeNotifier(*filter(None, (notifier, mailbox)))
+    sms_setup = SmsSetup(settings, vault, c.sms_repo) if c.sms_config is None else None  # likewise for SMS and WhatsApp
+    whatsapp_setup = WhatsAppSetup(settings, vault, c.sms_repo) if c.wa_config is None else None
+    notifier = CompositeNotifier(*filter(None, (notifier, mailbox, sms_setup, whatsapp_setup)))
     runtime = Runtime(llm, store, traces, approvals, Outbox(outbox_repo, notifier), handoffs, secrets, monitor=Monitor(monitor_repo), privacy=privacy_backend, router=router, inbox=inbox, exports=exports, context=context_source,
                       memories=memory_repo if os.environ.get("NORTHCX_MEMORY", "1") != "0" else None,
                       compactor=(Compactor(llm, int(os.environ["NORTHCX_SUMMARIZE_AFTER_TOKENS"]), model=os.environ.get("NORTHCX_SUMMARY_MODEL") or None)
@@ -131,6 +134,7 @@ def build_runtime(c: SimpleNamespace) -> None:
     runtime.org_policies = OrgPolicyService(PgOrgPolicies(c.engine) if c.db_url else None)
     from northcx.db import PgCoaching, PgCustomerNotes, PgKnownEmails, PgSettings
     runtime.vault, runtime.tenant_llm, runtime.mailbox = vault, tenant_llm, mailbox
+    runtime.sms_setup, runtime.whatsapp_setup = sms_setup, whatsapp_setup
     runtime.shop = Shop(settings, vault, private_hosts)
     runtime.emails = EmailMemory(PgKnownEmails(c.engine) if c.db_url else None, _env("NORTHCX_MASTER_KEY"))
     from northcx.customers import CustomerService

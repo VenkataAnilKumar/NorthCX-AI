@@ -21,16 +21,16 @@ Rules that hold for every destination below: https only (http is accepted for `l
 
 ## Customers and staff
 
-| Destination         | Setting                                                                    | Notes                  |
-| ------------------- | -------------------------------------------------------------------------- | ---------------------- |
-| SMS                 | `NORTHCX_SMS_NUMBER`                                                       | `api.twilio.com`       |
-| Telegram            | `NORTHCX_TELEGRAM_TOKEN` (`NORTHCX_TELEGRAM_API_URL`)                      | `api.telegram.org`     |
-| WhatsApp            | `NORTHCX_WHATSAPP_PHONE_ID` (`NORTHCX_WHATSAPP_API_URL`)                   | `graph.facebook.com`   |
-| Email               | `NORTHCX_SMTP_URL`, or the mail servers saved in the app under Connections | Your mail server       |
-| Helpdesk            | `NORTHCX_CHATWOOT_URL`, `NORTHCX_INBOX_WEBHOOK_URL`                        | Hand-off packages      |
-| Single sign-on      | `NORTHCX_SSO_ISSUER`                                                       | Staff sign-in only     |
-| Customer context    | `NORTHCX_CONTEXT_URL`                                                      | Customer identifier    |
-| Attachment scanning | `NORTHCX_ATTACHMENT_SCAN_URL`                                              | Files customers upload |
+| Destination         | Setting                                                                        | Notes                  |
+| ------------------- | ------------------------------------------------------------------------------ | ---------------------- |
+| SMS                 | `NORTHCX_SMS_NUMBER`, or set up in the app                                     | `api.twilio.com`       |
+| Telegram            | `NORTHCX_TELEGRAM_TOKEN` (`NORTHCX_TELEGRAM_API_URL`)                          | `api.telegram.org`     |
+| WhatsApp            | `NORTHCX_WHATSAPP_PHONE_ID` (`NORTHCX_WHATSAPP_API_URL`), or set up in the app | `graph.facebook.com`   |
+| Email               | `NORTHCX_SMTP_URL`, or the mail servers saved in the app under Connections     | Your mail server       |
+| Helpdesk            | `NORTHCX_CHATWOOT_URL`, `NORTHCX_INBOX_WEBHOOK_URL`                            | Hand-off packages      |
+| Single sign-on      | `NORTHCX_SSO_ISSUER`                                                           | Staff sign-in only     |
+| Customer context    | `NORTHCX_CONTEXT_URL`                                                          | Customer identifier    |
+| Attachment scanning | `NORTHCX_ATTACHMENT_SCAN_URL`                                                  | Files customers upload |
 
 ## Notices and traces
 

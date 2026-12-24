@@ -27,7 +27,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
 
     async def deployment() -> tuple[set[str], dict[str, bool], int]:
         tools = set(releases.registry.tool_names()) if releases else set()
-        channels = {"web": True, "email": d.email is not None, "sms": d.sms is not None, "whatsapp": d.whatsapp is not None, "telegram": d.telegram is not None, "voice": d.voice is not None}
+        channels = {"web": True, **{c: await d.channel_on(c) for c in ("email", "sms", "whatsapp", "telegram", "voice")}}
         sources = len(await d.kb.list_sources()) if d.kb is not None else 0
         return tools, {c: channels.get(c, False) for c in CHANNEL_NAMES}, sources
 

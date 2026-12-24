@@ -49,7 +49,7 @@ def test_local_addresses_and_unset_things_are_not_flows_or_problems():
 def test_whatsapp_and_overrides_use_the_real_address():
     r = report({"NORTHCX_WHATSAPP_PHONE_ID": "123456"})
     assert by_name(r)["WhatsApp"]["host"] == "graph.facebook.com"
-    r = report({"NORTHCX_WHATSAPP_PHONE_ID": "123456", "NORTHCX_WHATSAPP_API_URL": "https://wa.eu.example.com/v21.0"})
+    r = report({"NORTHCX_WHATSAPP_PHONE_ID": "123456", "NORTHCX_WHATSAPP_API_URL": "https://wa.eu.example.com/v25.0"})
     assert by_name(r)["WhatsApp"]["status"] == "ok"
 
 

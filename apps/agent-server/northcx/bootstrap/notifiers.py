@@ -79,7 +79,7 @@ def build_notifiers(c: SimpleNamespace) -> None:
     if os.environ.get("NORTHCX_WHATSAPP_PHONE_ID"):
         try:
             wa_provider = WhatsAppProvider(env_or_file("NORTHCX_WHATSAPP_TOKEN") or "", env_or_file("NORTHCX_WHATSAPP_APP_SECRET") or "",
-                                           env_or_file("NORTHCX_WHATSAPP_VERIFY_TOKEN") or "", base_url=os.environ.get("NORTHCX_WHATSAPP_API_URL") or "https://graph.facebook.com/v21.0")
+                                           env_or_file("NORTHCX_WHATSAPP_VERIFY_TOKEN") or "", base_url=os.environ.get("NORTHCX_WHATSAPP_API_URL") or "https://graph.facebook.com/v25.0")
             ids = [x.strip() for x in os.environ["NORTHCX_WHATSAPP_PHONE_ID"].split(",") if x.strip()]
             if not ids or len(ids) > 10 or len(set(ids)) != len(ids) or not all(i.isdigit() for i in ids):
                 raise ValueError("NORTHCX_WHATSAPP_PHONE_ID is the numeric phone number id from the WhatsApp business dashboard (several, comma separated, are allowed)")

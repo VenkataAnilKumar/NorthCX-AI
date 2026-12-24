@@ -150,6 +150,22 @@ class EmailChannelBody(BaseModel):
     smtpPort: int = Field(default=587, ge=1, le=65535)
 
 
+class SmsChannelBody(BaseModel):
+    account: str = Field(min_length=1, max_length=60, description="The Twilio Account SID.")
+    number: str = Field(min_length=1, max_length=40)
+    token: str | None = Field(default=None, max_length=200, description="The auth token. Leave out to keep the stored one.")
+    agent: str = Field(min_length=1, max_length=80)
+    publicAddress: str = Field(min_length=1, max_length=300)
+
+
+class WhatsAppChannelBody(BaseModel):
+    account: str = Field(min_length=1, max_length=60, description="The phone number ID Meta gives the number.")
+    token: str | None = Field(default=None, max_length=2000, description="The access token. Leave out to keep the stored one.")
+    appSecret: str | None = Field(default=None, max_length=200, description="Leave out to keep the stored one.")
+    agent: str = Field(min_length=1, max_length=80)
+    publicAddress: str = Field(min_length=1, max_length=300)
+
+
 class ShopBody(BaseModel):
     address: str = Field(min_length=1, max_length=300)
     key: str | None = Field(default=None, max_length=200, description="The consumer key. Leave both parts out to keep the stored ones.")

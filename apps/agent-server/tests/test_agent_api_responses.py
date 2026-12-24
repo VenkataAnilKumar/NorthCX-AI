@@ -178,6 +178,18 @@ def configured_service_flows(models, seen):
     call("POST", "/v1/agents/support/journeys/scenarios", "/v1/agents/{agent_id}/journeys/scenarios", json={"journey": test_journeys.REFUND})
 
 
+def connected_phones(models, seen):
+    from tests.test_phone_setup import ACCESS, APP_SECRET, SMS, TOKEN, WHATSAPP, world
+    client, _, _, _ = world()
+    with client:
+        for path, form in (("/v1/channels/sms", {**SMS, "token": TOKEN}), ("/v1/channels/whatsapp", {**WHATSAPP, "token": ACCESS, "appSecret": APP_SECRET})):
+            for method, leaf, body in (("PUT", "", form), ("GET", "", None), ("POST", "/enabled", {"enabled": False}), ("DELETE", "", None)):
+                r = client.request(method, path + leaf, json=body)
+                answer = (method, path + leaf, r.status_code)
+                models[answer].model_validate(r.json())
+                seen.add(answer)
+
+
 async def connected_system(models, seen):
     """Another system from connecting it to disconnecting it. The stand-in for the system needs the test's own event loop, so these calls are awaited."""
     from tests.mcp_fake import URL, FakeMcp
@@ -217,6 +229,7 @@ def test_every_typed_route_answers_with_its_declared_shape():
     held_releases(models, seen)
     configured_service_flows(models, seen)
     asyncio.run(connected_system(models, seen))
+    connected_phones(models, seen)
     from tests.test_staff_api_responses import in_memory, staff_flows
     staff_flows(*in_memory(), models, seen)
     assert seen == set(models), f"routes with a response model that this test did not call: {sorted(set(models) - seen)}"

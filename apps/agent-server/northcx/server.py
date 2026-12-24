@@ -56,6 +56,7 @@ from .api.routers import privacy as _privacy_router
 from .api.routers import tokens as _tokens_router
 from .api.routers import sso as _sso_router
 from .api.routers import channels as _channels_router
+from .api.routers import phone_channels as _phone_channels_router
 from .api.routers import shop as _shop_router
 from .api.routers import email as _email_router
 from .api.routers import sms as _sms_router
@@ -297,6 +298,10 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("PUT", r"/v1/channels/email", "keys:manage"),
     ("POST", r"/v1/channels/email/(enabled|test)", "keys:manage"),
     ("DELETE", r"/v1/channels/email", "keys:manage"),
+    ("GET", r"/v1/channels/(sms|whatsapp)", "keys:manage"),
+    ("PUT", r"/v1/channels/(sms|whatsapp)", "keys:manage"),
+    ("POST", r"/v1/channels/(sms|whatsapp)/enabled", "keys:manage"),
+    ("DELETE", r"/v1/channels/(sms|whatsapp)", "keys:manage"),
     ("GET", r"/v1/tenant/limits", "agents:read"),
     ("GET", r"/v1/tenant/provider", "agents:read"),
     ("GET", r"/v1/automations", "agents:read"),
@@ -435,14 +440,16 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
         runtime.privacy.idempotency = idem
         if email is not None or runtime.mailbox is not None:
             runtime.privacy.email = (email or runtime.mailbox).repo
-        if sms is not None or whatsapp is not None or telegram is not None:
-            runtime.privacy.sms = (sms or whatsapp or telegram).repo
+        if texts := sms or whatsapp or telegram or runtime.sms_setup or runtime.whatsapp_setup:
+            runtime.privacy.sms = texts.repo
     provider = as_provider(agents)
     if runtime.agent_resolver is None:
         runtime.agent_resolver = provider.get  # lets agents pass a conversation to a specialist
     agents = provider  # everything below resolves agents through the provider
-    if runtime.mailbox is not None:
-        runtime.mailbox.runtime, runtime.mailbox.agents = runtime, agents
+    for channel in filter(None, (runtime.mailbox, runtime.sms_setup, runtime.whatsapp_setup)):  # set up in the app
+        channel.runtime, channel.agents = runtime, agents
+    if runtime.whatsapp_setup is not None:
+        runtime.whatsapp_setup.attachments, runtime.whatsapp_setup.scanner = attachment_repo, attachment_scanner
     if runtime.shop is None:
         runtime.shop = Shop(InMemorySettings(), Vault(), set())
     flow = ApprovalFlow(runtime)
@@ -535,6 +542,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     _whatsapp_router.register(app, deps)
     _telegram_router.register(app, deps)
     _channels_router.register(app, deps)
+    _phone_channels_router.register(app, deps)
     _shop_router.register(app, deps)
     _identity_router.register(app, deps)
     _insights_router.register(app, deps)
