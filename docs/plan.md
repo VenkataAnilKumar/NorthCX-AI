@@ -1,0 +1,221 @@
+# NorthCX-AI plan: cleanup, structure and architecture
+
+One plan in seven phases. Every numbered step is merged into `main` on its own, and the app works after each one.
+
+| Phase | What it gives                                                          | Steps      | Status      |
+| ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
+| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Not started |
+| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Not started |
+| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Not started |
+| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
+| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
+| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started |
+| 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started |
+| -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started |
+
+Features come before the deep cleanup because phase 1 already hides what that cleanup removes. Nobody using the product is waiting for it.
+
+## Where this ends
+
+### Architecture
+
+NorthCX-AI is one product made of separate modules, running as four programs. It is not split into many small services.
+
+```
+ Your team              Customers
+     |          website chat, email, WhatsApp, SMS
+     v                       |
+ Web app                     |
+     |                       |
+     v                       v
+ App server ---------> Agent server <---> AI models, shop systems
+ sign-in, assistants,  conversations, rules,
+ tasks, files          approvals, actions, audit log
+     |                       |
+     |                       |      Worker
+     |                       |      automations, alerts, sending, clean-up
+     v                       v        |
+ App database           Agent database (knowledge search and job queues too)
+```
+
+1. **One module per tab**, with the same name in each program.
+2. **Each server owns its data.** The app never reads the agent server's database.
+3. **Every action goes through one gate** in the agent server, which checks limits, waits for approval and records it. New connections use it too.
+4. **Any AI model can be swapped in**, cloud or local. No model name is written into the code outside settings.
+5. **When in doubt, stop.** If a check cannot run, the action does not happen.
+
+### Repository
+
+```
+northcx-ai/
+  apps/
+    web/                 the app people open (moved from src/ in phase 7)
+      src/northcx/
+        inbox/ conversations/ customers/ agents/ knowledge/ simulations/
+        automations/ quality/ analytics/ people/ audit/ connections/
+        shared/          the only door to the rest of the app
+    server/              the app's server
+      src/northcx/       the same folder names
+    agent-server/        customer agents, in Python
+      northcx/           new features get their own folder
+      widget/            website chat
+    share/               pages opened from a share link
+    workbench/           stays only if something still uses it after phase 6
+  packages/              code that two programs share
+  docs/                  guides and this plan
+  scripts/  docker-compose/
+```
+
+What does not move, and why: the agent server's existing files stay where they are, because regrouping them would change about 2,400 import lines and give people nothing. `apps/server`, `scripts` and `docker-compose` keep their names for the same reason.
+
+## Every step is done when
+
+- the type check, the NorthCX tests, the app tests for the parts it touched, the agent server tests and the build pass;
+- the real app starts, and every tab opens at desktop and phone width;
+- the affected guides and [CHANGELOG.md](../CHANGELOG.md) are up to date.
+
+The branch `before-cleanup` holds the code from before phase 1. To bring something back, run `git checkout origin/before-cleanup -- <path>`.
+
+## Phase 1. Cleanup
+
+**1.1 Code-style experiments.** Remove `packages/alint`, `packages/style-equivalence`, the rules beside other packages, and the one-off migration tools in `scripts/stylexMigration`. Keep the small rule there that stops new code from using the old styling method: every lint run uses it.
+
+**1.2 The API for other programs.** Remove `packages/openapi`, `packages/sdk`, the `/api/v1` route, and the settings and screens that only served it. These stop working:
+
+- programs that call the app's assistants with an API key;
+- assistants hosted elsewhere that read their inbox from this app;
+- coding tools that use this app's AI models through `/api/v1`.
+
+The agent server has its own API and is not affected. The NorthCX tabs, the website chat and the customer channels do not use `/api/v1`. The database tables stay.
+
+**1.3 Languages.** Remove the 17 translations of the screens, and the screen language picker. People who had chosen another language see English.
+
+The same list of languages also feeds two things that stay: the language an assistant replies in, and translating a message. They get a list of their own first. Replies to customers are not affected: the agent server decides their language. Done when an assistant can still be set to reply in French.
+
+**1.4 Menus.** Hide picture, video and music making (under More), and Devices, Subscription accounts and Labs (in Settings). "Environments & vault" becomes "Vault": it also holds the passwords and keys assistants use, so only its Environments half is hidden. Skills, Memory, Files, Tasks and Assistants stay.
+
+Hide them in the settings search and the workspace settings too. Done when a new account and an existing one, with its own saved menu, both show none of them, and a saved key can still be changed.
+
+**1.5 The second sign-in app.** `apps/auth` is a separate copy of the sign-in pages for another way of hosting. The build and the app server do not use it: the pages people see come from the main app. Remove it after checking that sign-in, sign-up and password reset work without it.
+
+## Phase 2. Structure
+
+**2.1 Web app.** The 50 screen files side by side in `src/features/NorthCX` move to `src/northcx/<tab>/`, each with its helpers and tests. What two tabs need goes to `src/northcx/shared/`.
+
+**2.2 App server.** One service file (846 lines) and one route file (697 lines) become `apps/server/src/northcx/<tab>/`.
+
+**2.3 The rules, checked by the linter.** A tab does not import from another tab. NorthCX code uses the rest of the app only through `shared`. Done when a planted import between two tabs fails the check.
+
+Nothing people see changes in this phase, and no NorthCX test is removed or weakened.
+
+## Phase 3. Safe base
+
+**3.1 Approved actions cut off by a crash.** An approved action is marked `executing` while it runs. If the agent server stops at that moment, it stays that way and nobody is told. The same can happen just before it starts, while it is marked `approved`.
+
+- The agent server finds actions stuck in either state for longer than any action may take.
+- They return to the Inbox as "Needs checking", because the action may or may not have happened.
+- A person looks in the other system and records whether it happened. The audit log keeps their name, and the customer is told.
+- The action is never run again by itself.
+
+Done when a test stops the server during a refund, starts it again, and finds one item to check, one refund at most and an audit entry.
+
+**3.2 Generated types.** The app's 776 lines of types for the agent server are written by hand. Of the 80 operations at the addresses the app calls, 60 do not describe their answers.
+
+- Set up the generator and the check that fails when its file is out of date.
+- Convert the Inbox, Conversations and Agents tabs first, because approvals and releases depend on them.
+- Convert each other tab when phase 4 or 5 next changes it, and the rest by the end of phase 5.
+
+Done when renaming a field those three tabs use fails the type check.
+
+**3.3 Backups.** The agent server has a backup and restore command. The app's own database has nothing written down. Describe one backup for both databases, the uploaded files and the secrets that unlock saved keys. Done when a backup restored on an empty machine opens with the same conversations, audit log and sign-ins.
+
+## Phase 4. A real AI model, then the missing features
+
+**4.1 Test with a real model.** Every reply so far came from keyword rules. Run the example agent's test conversations with a real model and record how often it answers correctly, uses the right action, and stops for approval when it must. Any action that runs without the approval it needs stops the plan until it is fixed. If there is no key yet, 4.2 goes ahead and this step stays open.
+
+Each feature below gets a short plan of its own first: who it is for, what each screen does, and what cannot be tested without a real account.
+
+**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file.
+
+**4.3 Alerts, AI costs and spending limits.**
+
+**4.4 Automations started by another system.** Today the editor says these can only be changed on the agent server.
+
+**4.5 Agent templates, company policies and reviewing draft replies.**
+
+## Phase 5. Architecture
+
+**5.1 Live updates.** The Inbox asks for news every 5 seconds. The agent server sends changes as they happen, and the app falls back to asking if that connection drops. Done when a new approval shows within 1 second, and still shows within 10 seconds with the live connection blocked.
+
+**5.2 One sign-in.** People sign in to the app, then paste an access key. After this, the app server vouches for the signed-in person, and an admin gives that person a role under People. Keys stay for programs. Done when the audit log names the person without a key having been pasted, and removing someone stops their access at once.
+
+**5.3 Separate worker.** Automations, alerts, sending and clean-up run in their own program in the Docker setup, so a heavy job cannot slow a conversation. The agent server already supports this with `NORTHCX_ROLE`.
+
+**5.4 One reference number** follows a request from the screen through both servers into the logs, and is shown with an error message.
+
+**5.5 Measure before scaling.** Run the existing load tool against the Docker setup, record the results in the docs, and set targets from them. No capacity figure is claimed before that.
+
+How it grows, in the order to use it, each only when a measurement shows the need:
+
+| When                                       | Do                                                                          |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| Replies slow down because a server is busy | Run more copies of the agent server behind a proxy. Its guide has the setup |
+| Jobs queue up                              | Run up to 3 workers. They already share work without repeating it           |
+| The database runs out of connections       | Put a connection pooler in front of it                                      |
+| Knowledge search is slow                   | Tune the index first, then give knowledge its own database                  |
+
+Left out on purpose: small services, Kubernetes, a separate message system and a separate search database for customer knowledge. PostgreSQL already does the last two jobs.
+
+## Ready for real customers
+
+This can come any time after phase 5; phases 6 and 7 are not needed for it. All of it has to be true:
+
+- 4.1 passed with the model that will be used.
+- The Docker setup was installed from the guide on an empty machine, and a refund approval worked there.
+- A backup was restored (3.3).
+- 5.5 measured more simultaneous conversations than the first customer is expected to have.
+- Someone outside the project tested its security.
+- GitHub's checks run and pass on `main`.
+- The licence allows the planned use. A business use needs checking first: LobeHub's licence limits it.
+
+## Phase 6. Deep cleanup
+
+One area at a time, easiest first. "Errors" is how many broken links the type check found in a trial removal: a measure of how tangled the area is.
+
+| Step | Area                                                 | Errors |
+| ---- | ---------------------------------------------------- | ------ |
+| 6.1  | Test benches for assistants                          | 160    |
+| 6.2  | Artboards and dashboards                             | 239    |
+| 6.3  | Picture, video and music making                      | 401    |
+| 6.4  | Chat-app bots for assistants                         | 461    |
+| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    |
+| 6.6  | Code projects, GitHub and Linear                     | 614    |
+| 6.7  | Marketplace, after separating it from Skills         | 644    |
+| 6.8  | Coding agents and devices                            | 2,125  |
+| 6.9  | Unused packages and database tables                  | -      |
+
+- Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
+- **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
+- **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.
+- About 37 of the 118 packages belong mostly to phases 1 and 6.
+
+## Phase 7. Final layout
+
+**7.1** Move the web app from `src/` to `apps/web/` in one change that does nothing else. About 1,000 lines of settings and scripts name the old folder. Doing it last means fewer files to move.
+
+**7.2** Update every guide to the final layout and delete this plan.
+
+## Needed from the owner
+
+| What                                              | Needed for                                                                          |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| GitHub billing fixed                              | Automatic checks on every change. Until then they are run by hand before each merge |
+| An AI provider and key                            | Testing agents with a real model, which has not been done. Step 4.1                 |
+| Test accounts for a shop, email, WhatsApp and SMS | Proving 4.2 works outside a test                                                    |
+| A yes to deleting tables, and a decision on 6.8   | Finishing phase 6                                                                   |
+
+## Risks
+
+- **LobeHub's fixes.** The more is removed, the more of their later fixes, including security fixes, have to be copied by hand.
+- **The licence does not change.** The app is still built on LobeHub's code, so the repository stays private and the copyright notices stay.
+- **Not tested yet:** a real AI model, real shop and messaging accounts, and the Docker setup.
