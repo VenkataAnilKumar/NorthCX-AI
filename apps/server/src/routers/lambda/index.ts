@@ -38,7 +38,6 @@ import { agentDocumentRouter } from './agentDocument';
 import { agentEvalRouter } from './agentEval';
 import { agentEvalExternalRouter } from './agentEvalExternal';
 import { agentGroupRouter } from './agentGroup';
-import { agentInboxRouter } from './agentInbox';
 import { agentLabelRouter } from './agentLabel';
 import { agentNotifyRouter } from './agentNotify';
 import { agentQuotaRouter } from './agentQuota';
@@ -52,7 +51,6 @@ import { aiAgentRouter } from './aiAgent';
 import { aiChatRouter } from './aiChat';
 import { aiModelRouter } from './aiModel';
 import { aiProviderRouter } from './aiProvider';
-import { apiKeyRouter } from './apiKey';
 import { artboardRouter } from './artboard';
 import { asrRouter } from './asr';
 import { authRouter } from './auth';
@@ -162,7 +160,6 @@ export const lambdaRouter = router({
   agentTrace: agentTraceRouter,
   expertise: expertiseRouter,
   agentRunBoard: agentRunBoardRouter,
-  agentInbox: agentInboxRouter,
   agentSignal: agentSignalRouter,
   agentSteerQueue: agentSteerQueueRouter,
   a2ui: a2uiRouter,
@@ -178,7 +175,6 @@ export const lambdaRouter = router({
   agentQuota: agentQuotaRouter,
   agentShare: agentShareRouter,
   aiProvider: aiProviderRouter,
-  apiKey: apiKeyRouter,
   asr: asrRouter,
   auth: authRouter,
   tts: ttsRouter,

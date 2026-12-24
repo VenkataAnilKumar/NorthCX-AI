@@ -12,7 +12,6 @@ const mocks = vi.hoisted(() => ({
   createOperationMetadata: vi.fn(),
   dispatchAgentRun: vi.fn(),
   dispatchToPlatformDevice: vi.fn(),
-  queueToExternalInbox: vi.fn(),
   finalizeHeteroDispatchError: vi.fn(),
   publishAgentRuntimeInit: vi.fn(),
   readDeviceSystemInfo: vi.fn(),
@@ -89,7 +88,6 @@ vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
 vi.mock('../finalizeHeteroDispatchError', () => ({
   finalizeHeteroDispatchError: mocks.finalizeHeteroDispatchError,
 }));
-vi.mock('./inbox', () => ({ queueToExternalInbox: mocks.queueToExternalInbox }));
 vi.mock('./expertiseContext', () => ({
   buildHeteroExpertiseContext: vi.fn(async () => 'LEARNED EXPERTISE'),
 }));
@@ -360,7 +358,6 @@ describe('dispatchHeteroAgent — caller tools', () => {
     );
 
     expect(mocks.dispatchToPlatformDevice).not.toHaveBeenCalled();
-    expect(mocks.queueToExternalInbox).not.toHaveBeenCalled();
     expect(mocks.finalizeHeteroDispatchError).toHaveBeenCalled();
   });
 

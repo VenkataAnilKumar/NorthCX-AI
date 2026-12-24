@@ -21,7 +21,6 @@ import {
   HandCoins,
   Info,
   KeyboardIcon,
-  KeyIcon,
   Map,
   MessagesSquareIcon,
   MonitorSmartphoneIcon,
@@ -121,7 +120,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
   // member-level gate the server enforces: `API_KEY_*` is granted from Member
   // up, never to Viewer. Without this the tab leads to a list request that
   // immediately 403s.
-  const { allowed: canCreateContent } = usePermission('create_content');
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
@@ -418,11 +416,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               key: WorkspaceSettingsTabs.Trash,
               label: t('tab.trash'),
             },
-            canCreateContent && {
-              icon: KeyIcon,
-              key: WorkspaceSettingsTabs.APIKey,
-              label: tAuth('tab.apikey'),
-            },
           ].filter(Boolean) as WorkspaceSettingCategoryItem[],
           key: WorkspaceSettingsGroupKey.Data,
           scope: 'space',
@@ -481,7 +474,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
       enableOAuthApps,
       canManageWorkspace,
       canViewBilling,
-      canCreateContent,
       hideDocs,
       enableWebhook,
       enableBusinessFeatures,

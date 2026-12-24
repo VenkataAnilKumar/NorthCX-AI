@@ -74,9 +74,6 @@ export const componentMap = {
   [SettingsTabs.Usage]: dynamic(() => import('@/business/client/BusinessSettingPages/Usage'), {
     loading: loading('Settings > Usage'),
   }),
-  [SettingsTabs.APIKey]: dynamic(() => import('../apikey'), {
-    loading: loading('Settings > APIKey'),
-  }),
   [SettingsTabs.OAuthApps]: dynamic(() => import('../oauth-apps'), {
     loading: loading('Settings > OAuthApps'),
   }),

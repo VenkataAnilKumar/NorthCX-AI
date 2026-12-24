@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
-import { TaskRestService } from '@northcx/openapi/src/services/task.service';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -268,30 +267,6 @@ describe('task.update projectId', () => {
     expect((await caller.list({ projectId: projectB })).data).toEqual([]);
     const all = await caller.list({});
     expect(all.data.find((row) => row.id === task.id)?.projectId).toBeNull();
-  });
-
-  it('applies the same contract through the REST patch', async () => {
-    const rest = new TaskRestService(testDB, userId, WORKSPACE);
-    const { data: task } = await caller.create({ instruction: 'REST' });
-    const patch = (projectId?: string | null) =>
-      rest.updateTask(task.id, projectId === undefined ? { name: 'Named' } : { projectId });
-
-    await patch(projectA);
-    expect(await storedProjectId(task.id)).toBe(projectA);
-    await patch(projectB);
-    expect(await storedProjectId(task.id)).toBe(projectB);
-    await patch();
-    expect(await storedProjectId(task.id)).toBe(projectB);
-
-    const foreign = await newProject(strangerId, OTHER_WORKSPACE, 'Foreign');
-    await expect(patch(foreign)).rejects.toMatchObject({
-      code: 'NOT_FOUND',
-      message: 'Project not found',
-    });
-    expect(await storedProjectId(task.id)).toBe(projectB);
-
-    await patch(null);
-    expect(await storedProjectId(task.id)).toBeNull();
   });
 
   it('survives its project being deleted (the FK clears the link)', async () => {

@@ -23,7 +23,6 @@ import { inboundWebhook } from './inboundWebhook';
 import { linear } from './linear';
 import { managedCredentialCommand, managedCredentialRun } from './managedCredentialCommand';
 import { mcpDeviceRelay } from './mcpDeviceRelay';
-import { openapi } from './openapi';
 import { pageCollab } from './pageCollab';
 import { qqPassive } from './qqPassive';
 import { sandboxContext } from './sandboxContext';
@@ -63,7 +62,6 @@ export const redisService = {
   managedCredentialCommand,
   managedCredentialRun,
   mcpDeviceRelay,
-  openapi,
   pageCollab,
   qqPassive,
   sandboxContext,

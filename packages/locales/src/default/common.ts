@@ -96,7 +96,6 @@ export default {
 
   'cmdk.keywords.about': 'about version info',
 
-  'cmdk.keywords.apikey': 'apikey api key token',
 
   'cmdk.keywords.appearance': 'common appearance theme display',
 

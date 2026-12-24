@@ -526,7 +526,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       auth_captcha: true,
       market: true,
       speech_to_text: true,
-      api_key_manage: false,
       commercial_hide_github: false,
       commercial_hide_docs: true,
     };
@@ -538,7 +537,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       showProvider: true,
       showOpenAIApiKey: true,
       showOpenAIProxyUrl: false,
-      showApiKeyManage: false,
       showAiImage: true,
       showWelcomeSuggest: true,
       enableKnowledgeBase: false,

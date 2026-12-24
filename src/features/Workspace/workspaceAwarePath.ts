@@ -35,7 +35,6 @@ export const WORKSPACE_SETTINGS_TABS: ReadonlySet<string> = new Set([
   // mirrored under the workspace alongside the account-level tabs.
   'about',
   'advanced',
-  'apikey',
   // Account-level tabs (profile / appearance / hotkey) are
   // mirrored under the workspace so members can reach them without leaving
   // the workspace.

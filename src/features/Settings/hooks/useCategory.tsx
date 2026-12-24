@@ -20,7 +20,6 @@ import {
   Gift,
   Info,
   KeyboardIcon,
-  KeyIcon,
   Map,
   MessagesSquareIcon,
   MonitorSmartphoneIcon,
@@ -91,7 +90,7 @@ export const useCategory = () => {
   const { t: tLabs } = useTranslation('labs');
   const { t: tSubscription } = useTranslation('subscription');
   const mobile = useServerConfigStore((s) => s.isMobile);
-  const { hideDocs, showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
+  const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
   const [avatar, username] = useUserStore((s) => [
     userProfileSelectors.userAvatar(s),
     userProfileSelectors.nickName(s),
@@ -288,11 +287,6 @@ export const useCategory = () => {
         key: SettingsTabs.Trash,
         label: t('tab.trash'),
       },
-      showApiKeyManage && {
-        icon: KeyIcon,
-        key: SettingsTabs.APIKey,
-        label: tAuth('tab.apikey'),
-      },
     ].filter(Boolean) as CategoryItem[];
 
     groups.push({
@@ -389,7 +383,6 @@ export const useCategory = () => {
     codingPlansTab,
     hideDocs,
     mobile,
-    showApiKeyManage,
     showProvider,
     enableOAuthApps,
     devicesAvailable,

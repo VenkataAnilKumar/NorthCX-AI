@@ -127,7 +127,6 @@ export type IFeatureFlagsState = {
   hideGitHub: boolean | undefined;
   isAgentEditable: boolean | undefined;
   showAiImage: boolean | undefined;
-  showApiKeyManage: boolean | undefined;
   showMarket: boolean | undefined;
   showOpenAIApiKey: boolean | undefined;
   showOpenAIProxyUrl: boolean | undefined;

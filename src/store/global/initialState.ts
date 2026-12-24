@@ -91,7 +91,6 @@ export enum SettingsTabs {
   Advanced = 'advanced',
   /** @deprecated Use ServiceModel instead */
   Agent = 'agent',
-  APIKey = 'apikey',
   Appearance = 'appearance',
   Automations = 'automations',
   Billing = 'billing',
@@ -143,7 +142,6 @@ export enum SettingsTabs {
  * @deprecated Use SettingsTabs instead
  */
 export enum ProfileTabs {
-  APIKey = 'apikey',
   Memory = 'memory',
   Profile = 'profile',
   Security = 'security',

@@ -8,7 +8,6 @@ export type AgentProfileTab =
   | 'engine'
   | 'environment'
   | 'graph'
-  | 'inbox'
   | 'instruction'
   | 'knowledge'
   | 'mail'
@@ -39,7 +38,7 @@ export const buildAgentProfileTabPath = (agentId: string, tab: AgentProfileTab) 
   urlJoin('/agent', agentId, tab);
 
 const AGENT_PROFILE_ROUTE =
-  /^(?:\/[^/]+)?\/agent\/[^/]+\/(profile|instruction|knowledge|engine|environment|tools|skills|credentials|opening|graph|inbox|mail(?:\/[^/]+)?|channel(?:\/[^/]+)?|automations|webhook|self-evolving(?:\/[^/]+)*|deliveries|statistics|permission|share)\/?$/;
+  /^(?:\/[^/]+)?\/agent\/[^/]+\/(profile|instruction|knowledge|engine|environment|tools|skills|credentials|opening|graph|mail(?:\/[^/]+)?|channel(?:\/[^/]+)?|automations|webhook|self-evolving(?:\/[^/]+)*|deliveries|statistics|permission|share)\/?$/;
 
 /**
  * The profile-group tab a URL belongs to, if any. Anchored on Agent subroutes,
@@ -73,7 +72,6 @@ export const buildAgentProfileTabOptions = ({
   deliveriesSupported = false,
   environmentSupported = true,
   graphSupported = false,
-  hosted = false,
   instructionSupported,
   labels,
   mailSupported,
@@ -94,11 +92,6 @@ export const buildAgentProfileTabOptions = ({
   environmentSupported?: boolean;
   /** The Graph runtime option applies to this agent on this surface (`graph`). */
   graphSupported?: boolean;
-  /**
-   * A hosted External Agent: it runs on its own platform and takes its runs from its inbox
-   * (`heterogeneousProvider.delivery: 'inbox'`). It has an inbox and nowhere of ours to run.
-   */
-  hosted?: boolean;
   /**
    * The agent's core instruction reaches the model (`instruction`): every NorthCX agent, and a
    * heterogeneous one that appends it to its own system prompt. Defaults to `!heterogeneous`.
@@ -127,22 +120,17 @@ export const buildAgentProfileTabOptions = ({
   const showInstruction =
     (canConfigure && (instructionSupported ?? !heterogeneous)) || active === 'instruction';
   // Where the agent runs and what it needs there. A NorthCX agent's tools reach a device just as a
-  // heterogeneous agent's CLI does, so nearly every agent has the page. A hosted agent runs on its
-  // own platform: there is nothing of ours to pick or configure, so it has none.
+  // heterogeneous agent's CLI does, so nearly every agent has the page.
   const showEnvironment =
-    (canConfigure && environmentSupported && !hosted) || active === 'environment';
-  // Where a hosted agent's runs wait for it, and the keys it takes them with.
-  const showInbox = (canConfigure && hosted) || active === 'inbox';
+    (canConfigure && environmentSupported) || active === 'environment';
   const showTools = (canConfigure && !heterogeneous) || active === 'tools';
   const showSkills = (canConfigure && !heterogeneous) || active === 'skills';
   const showCredentials = (canConfigure && !heterogeneous) || active === 'credentials';
   const showOpening = (canConfigure && openingSupported) || active === 'opening';
   const showGraph = (canConfigure && graphSupported) || active === 'graph';
-  // A hosted agent already lives on its own platform, with its own presence there: NorthCX reaches
-  // it through its inbox alone, so it gets no NorthCX mail address and no IM bots.
-  const showMail = (canConfigure && mailSupported && !hosted) || active === 'mail';
+  const showMail = (canConfigure && mailSupported) || active === 'mail';
   // Channels can dispatch to a bound device; cloud sandbox support is not required.
-  const showChannel = (canConfigure && !hosted) || active === 'channel';
+  const showChannel = canConfigure || active === 'channel';
   // What wakes this agent without the user, as in Settings → Automations: every member who can
   // see the agent may look, and each row says whether they may check or delete it.
   const showAutomations = automationsSupported || active === 'automations';
@@ -155,9 +143,6 @@ export const buildAgentProfileTabOptions = ({
   const showSelfLearning = selfLearningSupported || active === 'self-evolving';
   // Like Statistics, a read-only record: every member who can see the agent may look.
   const showDeliveries = deliveriesSupported || active === 'deliveries';
-  // Statistics counts the tokens NorthCX spends running the agent. A hosted agent runs on its own
-  // platform and spends none here, so the page would only ever be empty.
-  const showStatistics = !hosted || active === 'statistics';
   // The page applies the same edit gate and bounces anyone else back with a toast.
   const showPermission = (canConfigure && permissionSupported) || active === 'permission';
 
@@ -171,7 +156,6 @@ export const buildAgentProfileTabOptions = ({
     showTools ? { label: labels.tools, value: 'tools' as const } : null,
     showSkills ? { label: labels.skills, value: 'skills' as const } : null,
     showCredentials ? { label: labels.credentials, value: 'credentials' as const } : null,
-    showInbox ? { label: labels.inbox, value: 'inbox' as const } : null,
     showMail ? { label: labels.mail, value: 'mail' as const } : null,
     showChannel ? { label: labels.channel, value: 'channel' as const } : null,
     showAutomations ? { label: labels.automations, value: 'automations' as const } : null,
@@ -179,7 +163,7 @@ export const buildAgentProfileTabOptions = ({
     showGraph ? { label: labels.graph, value: 'graph' as const } : null,
     showSelfLearning ? { label: labels['self-evolving'], value: 'self-evolving' as const } : null,
     showDeliveries ? { label: labels.deliveries, value: 'deliveries' as const } : null,
-    showStatistics ? { label: labels.statistics, value: 'statistics' as const } : null,
+    { label: labels.statistics, value: 'statistics' as const },
     showPermission ? { label: labels.permission, value: 'permission' as const } : null,
     showShare ? { label: labels.share, value: 'share' as const } : null,
   ].filter((option) => !!option);
@@ -189,7 +173,7 @@ const AGENT_PROFILE_TAB_GROUPS: { key: AgentProfileTabGroupKey; tabs: AgentProfi
   { key: 'profile', tabs: ['profile'] },
   { key: 'shape', tabs: ['instruction', 'knowledge', 'opening'] },
   { key: 'setup', tabs: ['engine', 'tools', 'skills'] },
-  { key: 'connections', tabs: ['inbox', 'mail', 'channel'] },
+  { key: 'connections', tabs: ['mail', 'channel'] },
   {
     key: 'advanced',
     tabs: ['automations', 'environment', 'credentials', 'webhook', 'graph', 'deliveries'],
@@ -198,20 +182,11 @@ const AGENT_PROFILE_TAB_GROUPS: { key: AgentProfileTabGroupKey; tabs: AgentProfi
   { key: 'general', tabs: ['permission', 'share'] },
 ];
 
-/**
- * Sidebar sections for the visible tabs; a section with nothing to open is left out.
- *
- * `flat` lists every tab in one untitled section, for an agent with too few pages for headings to
- * help (a hosted agent: profile, opening, engine and its inbox).
- */
+/** Sidebar sections for the visible tabs; a section with nothing to open is left out. */
 export const groupAgentProfileTabOptions = (
   options: AgentProfileTabOption[],
-  { flat = false }: { flat?: boolean } = {},
-): AgentProfileTabGroup[] => {
-  if (flat) return options.length > 0 ? [{ key: 'general', options }] : [];
-
-  return AGENT_PROFILE_TAB_GROUPS.map(({ key, tabs }) => ({
+): AgentProfileTabGroup[] =>
+  AGENT_PROFILE_TAB_GROUPS.map(({ key, tabs }) => ({
     key,
     options: tabs.flatMap((tab) => options.filter((option) => option.value === tab)),
   })).filter((group) => group.options.length > 0);
-};

@@ -123,13 +123,6 @@ vi.mock('@northcx/business-const', async () => {
   const actual = await vi.importActual<typeof BusinessConst>('@northcx/business-const');
   return {
     ...actual,
-    // `packages/utils/src/apiKey.ts` reads this dynamically (`import * as
-    // businessConst`), pulled in transitively via the unmocked
-    // `createContextInner` -> `ApiKeyModel` chain below. `actual` here
-    // resolves to the cloud override, which omits this key entirely (see
-    // that file's own doc comment), so vitest's mock-export validation has
-    // no own property to find unless it is listed explicitly.
-    API_KEY_PREFIX: (actual as Record<string, unknown>).API_KEY_PREFIX,
     // A getter (not a static spread) so per-test mutation of
     // `mocks.businessConst.ENABLE_BUSINESS_FEATURES` is observed by every
     // subsequent read, including inside the already-imported gate helper.

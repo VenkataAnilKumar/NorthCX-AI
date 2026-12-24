@@ -24,6 +24,14 @@ const REDIRECT_MAP: Record<string, string> = {
   [SettingsTabs.Image]: SettingsTabs.ServiceModel,
 };
 
+/** Where an address that has no page of its own goes; undefined when the tab has one. */
+const redirectOf = (tab?: string): string | undefined => {
+  if (!tab) return undefined;
+  if (REDIRECT_MAP[tab]) return `/settings/${REDIRECT_MAP[tab]}`;
+  // A page NorthCX does not have, such as a saved link to one that was removed.
+  return tab in componentMap ? undefined : '/settings';
+};
+
 interface SettingsContentProps {
   activeTab?: string;
   mobile?: boolean;
@@ -40,18 +48,19 @@ const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
 
   useSettingsAnchorScroll();
 
+  const redirectTo = redirectOf(activeTab);
+
   useEffect(() => {
-    if (activeTab && REDIRECT_MAP[activeTab]) {
+    if (redirectTo) {
       // Personal-only redirect: legacy URL aliases (common, agent, tts, image,
       // chat-appearance) map to personal-settings tabs. `escape: true` keeps the
       // user in personal context even when a workspace happens to be active.
-      navigate(`/settings/${REDIRECT_MAP[activeTab]}`, { escape: true, replace: true });
+      navigate(redirectTo, { escape: true, replace: true });
     }
-  }, [activeTab, navigate]);
+  }, [redirectTo, navigate]);
 
   const renderComponent = (tab: string) => {
-    const Component = componentMap[tab as keyof typeof componentMap] || componentMap.appearance;
-    if (!Component) return null;
+    const Component = componentMap[tab as keyof typeof componentMap];
 
     // The shared navigation header (desktop) or the mobile layout header shows
     // the tab title, so no tab draws a second, in-page title.
@@ -80,7 +89,7 @@ const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
     return <Component {...componentProps} />;
   };
 
-  if (activeTab && REDIRECT_MAP[activeTab]) return null;
+  if (redirectTo) return null;
 
   if (mobile) {
     return activeTab ? renderComponent(activeTab) : renderComponent(SettingsTabs.Profile);

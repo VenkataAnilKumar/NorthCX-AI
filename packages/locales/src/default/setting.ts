@@ -2179,7 +2179,6 @@ export default {
   'settingsSearch.placeholder': 'Search settings...',
   'settingsSearch.tabKeywords.about': 'about, version, changelog, feedback, help',
   'settingsSearch.tabKeywords.advanced': 'advanced, developer, diagnostics, debug, logs',
-  'settingsSearch.tabKeywords.apikey': 'api, api key, apikey, token, secret, personal key',
   'settingsSearch.tabKeywords.appearance':
     'appearance, theme, dark mode, light mode, font, language, color, background',
   'settingsSearch.tabKeywords.billing': 'billing, payment, invoice, card, transaction',
@@ -2634,7 +2633,6 @@ When I am ___, I need ___
   'tab.addCustomSkill': 'Add',
   'tab.agent': 'Assistant',
   'tab.all': 'All',
-  'tab.apikey': 'API keys',
   'tab.appearance': 'Appearance',
   'tab.chatAppearance': 'Chat appearance',
   'tab.common': 'Appearance',

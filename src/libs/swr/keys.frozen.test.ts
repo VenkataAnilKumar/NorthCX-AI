@@ -16,7 +16,6 @@ const LEGACY_SWR_KEYS = [
   'acceptanceCollaborationKeys.conversation',
   'agentConfigKeys.search',
   'agentHomeKeys.topics',
-  'apiKeyKeys.list',
   'authKeys.oidcClientMetadata',
   'authKeys.oidcInteraction',
   'botWakeKeys.decisions',

@@ -356,12 +356,6 @@ entity whose secret has not been generated yet must be unusable server-side, not
 Changing when a server issues a secret is a contract change: keep the old behaviour as the
 default for clients that don't ask for the new one.
 
-> ❌ Settings **API Key**: `ApiKeyModel.query()` decrypts and returns the **full plaintext** on
-> every list fetch (`packages/database/src/models/apiKey.ts`), the table masks client-side only
-> with an eye-toggle that re-reveals at will, and create just closes the modal (result discarded)
-> — no one-time reveal. ✅ Hash at rest; return plaintext only from `createApiKey`; list returns
-> a masked prefix; on create, show a persistent reveal panel (full key + Copy + warning).
->
 > ❌ Settings **OAuth Apps**, pre-fix: creating a web app minted its client secret and opened a
 > "Your client secret" **modal** over the new app's page, dismissable by ✕ with no confirmation.
 > A first fix moved it to a yellow inline card at the top of the page; the owner rejected that

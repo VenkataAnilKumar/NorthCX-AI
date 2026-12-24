@@ -34,10 +34,6 @@ callers do not choose a provider, prefix, key, SET options or claim lifetime.
   written, then deleted (a day after the last append at most). Its own `agentTrace` scope, so
   its circuit never touches the run leases. Every method throws without Redis; the recorder then
   keeps that batch in the snapshot store's partial instead.
-- `openapi`: the public REST API's per-caller rate-limit windows (fixed, epoch-aligned) and
-  `Idempotency-Key` records — a five minute in-flight claim, then the first response for 24 hours,
-  per user and hashed key. Every method returns `undefined` without Redis; the REST layer then
-  admits the request (fail open).
 - `linear`: single-use OAuth state for "Connect Linear" (ten minutes, deleted on first read).
 - `managedCredentialCommand`: a command and its credential reference (never the resolved env),
   bound to one device and principal for at most 60 seconds. Atomic `GETDEL` requires Redis 6.2+;

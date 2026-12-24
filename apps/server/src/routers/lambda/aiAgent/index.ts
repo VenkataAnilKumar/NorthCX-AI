@@ -18,7 +18,6 @@ export {
 } from './execSchemas';
 export type { AgentInterventionDispatchContext } from './interventionDispatch';
 export { dispatchClaimedAgentIntervention } from './interventionDispatch';
-export { resolveServerDefaultHeterogeneousCapability } from './serverDefaultHetero';
 
 export const aiAgentRouter = mergeRouters(
   serverDefaultHeteroRouter,

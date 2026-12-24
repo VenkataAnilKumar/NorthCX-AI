@@ -1,6 +1,4 @@
 import { type GoogleGenAIOptions } from '@google/genai';
-import type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
-import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 import {
   AgentRuntimeError,
   AgentRuntimeErrorType,
@@ -9,7 +7,6 @@ import {
   type ModelRuntimeHooks,
   setInlineImageNormalizer,
 } from '@northcx/model-runtime';
-import { isResponsesAPIModel } from '@northcx/model-runtime/providers/openai/modelId';
 import { NorthCXVertexAI } from '@northcx/model-runtime/vertexai';
 import {
   type AiProviderConfig,
@@ -24,13 +21,12 @@ import {
   type GithubCopilotKeyVault,
   type OAuthDeviceFlowKeyVault,
   type OpenAICompatibleKeyVault,
-  type ServerDefaultHeterogeneousModelDescriptor,
   type SuperGrokKeyVault,
   type VertexAIKeyVault,
 } from '@northcx/types';
 import { safeParseJSON } from '@northcx/utils';
 import type { AiFullModelCard } from 'model-bank';
-import { isAiModelVisible, ModelProvider } from 'model-bank';
+import { ModelProvider } from 'model-bank';
 import { AiProviderBaseURLSchema } from 'model-bank/aiProvider';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 
@@ -51,8 +47,6 @@ import { createUserEndpointGuardedRuntime } from './userEndpointGuard';
 setInlineImageNormalizer(sharpInlineImageNormalizer);
 
 export * from './trace';
-export type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
-export { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 
 /**
  * Combined KeyVaults type for all providers
@@ -692,35 +686,6 @@ export const resolveProviderResponseApiMode = async (
   }
 };
 
-export interface ServerDefaultHeterogeneousModelReference {
-  model: string;
-}
-
-export type ServerDefaultHeterogeneousModels = Record<
-  ServerDefaultHeterogeneousAgentType,
-  ServerDefaultHeterogeneousModelReference[]
->;
-
-/**
- * Every supported CLI uses the single NorthCX relay provider. `northcx` is a
- * deployment-owned router slot, not a hosted-only upstream: official and
- * private distributions provide their own model catalog and RouterRuntime
- * behind it.
- *
- * The shared agent matrix selects either the Anthropic Messages or OpenAI
- * Responses ingress. Both translate the wire protocol in both directions
- * rather than proxying it, and every CLI addresses the relay as
- * `northcx/${catalogId}`. The operation token remains the source of truth and
- * the request must match that selection.
- *
- * Every CLI accepts the same enabled, visible chat models unless the catalog
- * explicitly marks tool calling as unsupported. Missing capability metadata
- * and custom model IDs do not disqualify a model or prove CLI compatibility.
- */
-const isServerDefaultHeterogeneousModelCandidate = (
-  model: Pick<AiFullModelCard, 'abilities' | 'visible'>,
-) => isAiModelVisible(model) && model.abilities?.functionCall !== false;
-
 const getEnabledServerChatModels = async (provider: ModelProvider) => {
   const providerConfig = await getServerAiProviderConfig(provider);
   if (!providerConfig?.enabled) return [];
@@ -750,70 +715,9 @@ const toServerModelSelection = (provider: string, modelConfig: AiFullModelCard) 
   provider,
 });
 
-/** Return visible chat models from the single deployment-owned relay provider. */
-export const getServerDefaultHeterogeneousModels = async () => {
-  const models = {} as ServerDefaultHeterogeneousModels;
-  for (const agentType of SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES) {
-    models[agentType] = [];
-  }
-
-  for (const model of await getEnabledServerChatModels(ModelProvider.NorthCX)) {
-    if (!isServerDefaultHeterogeneousModelCandidate(model)) continue;
-    for (const agentType of SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES) {
-      models[agentType].push({ model: model.id });
-    }
-  }
-
-  return models;
-};
-
 /** Resolve a user selection against the deployment-owned, enabled chat model catalog. */
 export const resolveServerModel = async (provider: string, model: string) =>
   toServerModelSelection(provider, await findEnabledServerChatModel(provider, model));
-
-const findServerDefaultHeterogeneousModel = async (model: string) => {
-  const modelConfig = await findEnabledServerChatModel(ModelProvider.NorthCX, model);
-  if (!isServerDefaultHeterogeneousModelCandidate(modelConfig)) {
-    throw new Error('The selected server model is not compatible with this heterogeneous agent');
-  }
-  return modelConfig;
-};
-
-/** Describe a compatible model so a CLI can be told about one it has no entry for. */
-export const describeServerDefaultHeterogeneousModel = async (
-  _agentType: ServerDefaultHeterogeneousAgentType,
-  model: string,
-): Promise<ServerDefaultHeterogeneousModelDescriptor> => {
-  const modelConfig = await findServerDefaultHeterogeneousModel(model);
-  return {
-    abilities: {
-      reasoning: modelConfig.abilities?.reasoning === true,
-      vision: modelConfig.abilities?.vision === true,
-    },
-    ...(modelConfig.contextWindowTokens && {
-      contextWindowTokens: modelConfig.contextWindowTokens,
-    }),
-    ...(modelConfig.displayName && { displayName: modelConfig.displayName }),
-    ...(modelConfig.maxOutput && { maxOutput: modelConfig.maxOutput }),
-    model: modelConfig.id,
-    nativeResponses: isResponsesAPIModel(modelConfig.id),
-  };
-};
-
-/** Resolve a model only when it belongs to the selected CLI's relay runtime path. */
-export const resolveServerDefaultHeterogeneousModel = async (
-  _agentType: ServerDefaultHeterogeneousAgentType,
-  model: string,
-) => {
-  const modelConfig = await findServerDefaultHeterogeneousModel(model);
-
-  return {
-    ...toServerModelSelection(ModelProvider.NorthCX, modelConfig),
-    ...(modelConfig.maxOutput !== undefined && { maxOutput: modelConfig.maxOutput }),
-    supportsAdaptiveThinking:
-      modelConfig.settings?.extendParams?.includes('enableAdaptiveThinking') === true,
-  };
-};
 
 /**
  * Initialize the deployment's single relay directly.
