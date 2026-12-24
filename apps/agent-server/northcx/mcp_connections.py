@@ -153,7 +153,7 @@ class McpConnections:
             if c is None or not c.enabled:
                 raise McpError("This connection is switched off. Ask the operator to switch it on.")
             if c.trusted != trusted or info not in _infos(c):
-                raise McpError("This tool changed since it was approved, or was withdrawn. Ask the operator to approve it again, then publish the agent again.")
+                raise McpError("This tool changed since it was approved, or was withdrawn. An admin has to allow it again.")
             if await self._now(c, info.name) != info:
                 raise McpError("The system changed this action since it was allowed, so it is stopped until an admin allows it again. Offer to pass the customer to a person.")
         return gate

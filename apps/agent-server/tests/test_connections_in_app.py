@@ -5,15 +5,17 @@ import pytest
 import northcx.mcp_connections as mc
 from northcx.agent import Agent
 from northcx.budget_settings import InMemorySettings
+from northcx.catalog import AgentUnavailable
 from northcx.llm import ScriptedLLM, text, tool_call
 from northcx.mcp_connections import McpConnectionError, McpConnections
 from northcx.residency import parse_policy
 from northcx.runtime import Runtime
 from northcx.secrets import SecretStore
-from northcx.spec import Registry
+from northcx.spec import AgentSpec, BuildContext, Registry
 from northcx.store import InMemoryStore
 from northcx.trace import TraceStore
 from northcx.vault import InMemorySecrets, Vault
+from northcx.versions import InMemoryReleases, InMemoryVersions, LiveAgents, Release, ReleaseService
 from tests.mcp_fake import SECRET, FakeMcp
 from tests.test_connections_api import world
 
@@ -202,3 +204,58 @@ async def test_the_answers_of_the_routes_never_hold_the_token_and_say_who_entere
         listed = await client.get("/v1/connections", headers=h)
         assert listed.json()["canStore"] and listed.json()["connections"][0]["problem"] is None
         assert SECRET not in listed.text + (await client.get("/v1/audit?limit=50", headers=h)).text
+
+
+async def released(registry, tool=LOOKUP):
+    """An agent that is live with one action, served the way the server does it."""
+    service = ReleaseService(InMemoryVersions(), InMemoryReleases(), registry, {}, None)
+    v = await service.create_version("shop-help", AgentSpec(id="shop-help", instructions="x", tools=[tool]), "ana")
+    await service.releases.add(Release("shop-help", "publish", "ana", v.id, v.number))
+    return LiveAgents({}, service, lambda spec: registry.build_live(spec, BuildContext()), lambda: registry.revision)
+
+
+async def told(agents, name):
+    """What the live agent hears when it uses the action: "fine", or the reason it cannot."""
+    llm = ScriptedLLM([tool_call(name, {"order_id": "A-1"}, "t1"), text("ok")])
+    await Runtime(llm, InMemoryStore(), TraceStore()).run(await agents.get("shop-help"), "s", "go", "c")
+    heard = str(llm.requests[-1].messages)
+    return heard if "Tool error" in heard else "fine"
+
+
+async def test_a_live_agent_uses_an_action_again_as_soon_as_an_admin_allows_it_again(monkeypatch):
+    monkeypatch.setattr(mc, "ASK_AGAIN", 0.0)
+    async with FakeMcp().running() as fake:
+        svc = service(fake)
+        c = await svc.create("stock", HOST, None, True, "ana", token=SECRET)
+        await allow(svc, c, LOOKUP)
+        agents = await released(svc.registry)
+        assert await told(agents, LOOKUP) == "fine"
+        fake.redescribe("orders_lookup", "Look up an order, now with its history.")
+        assert "until an admin allows it again" in await told(agents, LOOKUP)
+        await allow(svc, c, LOOKUP)
+        assert await told(agents, LOOKUP) == "fine"
+        await svc.update(c.id, "ana", trusted=False)
+        assert (await agents.get("shop-help")).tools[0].effect == "write"  # from now on a person decides
+
+
+async def test_a_live_agent_keeps_answering_when_its_system_is_switched_off_or_gone_even_after_a_restart():
+    async with FakeMcp().running() as fake:
+        svc = service(fake)
+        c = await svc.create("stock", HOST, None, True, "ana", token=SECRET)
+        await allow(svc, c, LOOKUP)
+        agents = await released(svc.registry)
+        for stop in (svc.update(c.id, "ana", enabled=False), svc.delete(c.id)):
+            await stop
+            assert "switched off or disconnected" in await told(agents, LOOKUP)
+            restarted = LiveAgents({}, agents.service, agents.build, agents.revision)
+            assert "switched off or disconnected" in await told(restarted, LOOKUP)
+        assert fake.executed == []
+
+
+async def test_an_action_that_is_missing_for_another_reason_still_stops_the_version():
+    from examples.support_agent import registry as examples
+    registry = examples()
+    agents = await released(registry, "lookup_order")
+    registry.remove_tools("registry", "lookup_order")
+    with pytest.raises(AgentUnavailable):
+        await agents.get("shop-help")

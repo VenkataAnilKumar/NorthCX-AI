@@ -395,11 +395,15 @@ class ReleaseService:
 class LiveAgents:
     """Serves each agent's live version; until something is released, the spec file's agent (the baseline) runs."""
 
-    def __init__(self, baseline: dict[str, Agent], service: ReleaseService, build: Callable[[AgentSpec], Agent]):
-        self.baseline, self.service, self.build = baseline, service, build
+    def __init__(self, baseline: dict[str, Agent], service: ReleaseService, build: Callable[[AgentSpec], Agent], revision: Callable[[], int] = lambda: 0):
+        """`revision` changes when the available tools do; an agent built before that is built again."""
+        self.baseline, self.service, self.build, self.revision = baseline, service, build, revision
         self._cache: dict[str, Agent] = {}
+        self._built_at = revision()
 
     def _load(self, version: AgentVersion) -> Agent:
+        if self._built_at != (now := self.revision()):
+            self._cache, self._built_at = {}, now
         cached = self._cache.get(version.id)
         if cached is not None:
             return cached

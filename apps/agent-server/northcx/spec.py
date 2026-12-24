@@ -8,12 +8,13 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from copy import copy
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
 
 import yaml
-from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
+from pydantic import BaseModel, Field, ValidationError, create_model, field_validator, model_validator
 
 from .agent import Agent, Tool, tool_fingerprint
 from .attachments import ACCEPTED_KINDS as ATTACHMENT_KINDS
@@ -221,6 +222,7 @@ TOOL_SOURCES = ("registry", "connectors", "mcp", "verification", "knowledge", "m
 class Registry:
     def __init__(self) -> None:
         self._tools: dict[str, Tool] = {}
+        self.revision = 0  # goes up when a tool is added or taken out, so agents built earlier are built again
         self._guardrails: dict[str, GuardrailFactory] = {}
         self._input_guardrails: dict[str, InputFactory] = {}
         self._output_guardrails: dict[str, OutputFactory] = {}
@@ -232,6 +234,7 @@ class Registry:
         if tool.name in self._tools:
             raise SpecError(f"Tool '{tool.name}' is already registered")
         self._tools[tool.name] = tool
+        self.revision += 1
         return tool
 
     def add_tools(self, source: str, tools: Iterable[Tool]) -> None:
@@ -245,12 +248,14 @@ class Registry:
                 raise SpecError(f"Tool '{t.name}' from {source} is already registered by {have.source}")
             batch[t.name] = replace(t, source=source)
         self._tools.update(batch)
+        self.revision += 1
 
     def remove_tools(self, source: str, prefix: str) -> None:
         """Take out the tools of one source whose names start with `prefix` (a connection's tools, before they are registered again)."""
         for name in [n for n, t in self._tools.items() if t.source == source and n.startswith(prefix)]:
             del self._tools[name]
             self._catalog.pop(name, None)
+            self.revision += 1
 
     def guardrail(self, name: str, factory: GuardrailFactory) -> None:
         self._guardrails[name] = factory
@@ -463,6 +468,25 @@ class Registry:
             )
         except (TypeError, ValueError) as e:  # bad guardrail configuration
             raise SpecError(f"Invalid guardrail configuration: {e}") from e
+
+    def build_live(self, spec: AgentSpec, ctx: BuildContext) -> Agent:
+        """Like `build`, but an agent that customers talk to keeps answering when a system it uses is switched off or disconnected: each action of that system is
+        replaced by one that says so."""
+        gone = [t for t in self._all_tools(spec) if CONNECTED_TOOL.match(t) and t not in self._tools]
+        if not gone:
+            return self.build(spec, ctx)
+        whole = copy(self)
+        whole._tools = {**self._tools, **{t: _switched_off(t) for t in gone}}
+        return whole.build(spec, ctx)
+
+
+CONNECTED_TOOL = re.compile(r"[a-z][a-z0-9-]*__")  # the tools of a connected system are named <connection>__<tool>
+
+
+def _switched_off(name: str) -> Tool:
+    def run(data: BaseModel, ctx: Any) -> None:
+        raise RuntimeError("This action cannot be used now, because its system is switched off or disconnected. Offer to pass the customer to a person.")
+    return Tool(name, "Cannot be used now, because its system is switched off or disconnected.", create_model("NoInput"), run, effect="read", source="mcp")
 
 
 def default_registry() -> Registry:

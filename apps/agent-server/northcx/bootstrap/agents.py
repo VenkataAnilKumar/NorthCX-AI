@@ -83,12 +83,12 @@ def build_agents(c: SimpleNamespace) -> None:
         print(f"Releases to {', '.join(sorted(held))} need a second person's approval.")
 
     def build_live(spec):
-        agent = reg.build(spec, BuildContext(llm=llm))
+        agent = reg.build_live(spec, BuildContext(llm=llm))
         agent.digest = spec.digest()
         return agent
 
     rollout_service = RolloutService(rollout_repo, release_service)
-    agents = LiveAgents(baseline, release_service, build_live)
+    agents = LiveAgents(baseline, release_service, build_live, lambda: reg.revision)
     c.agents = agents
     c.reg = reg
     c.release_service = release_service

@@ -128,6 +128,7 @@ A system can be connected if it has an MCP address. MCP is a standard way to off
 
 - **Approvals:** every action waits in the **Inbox** until a person approves it. If you trust whoever runs the system, you can let the actions that only look things up run without a person. The system itself says which ones those are.
 - **An action the system changes later** stops, and the page says so, until an admin allows it again. NorthCX asks the system for its current list before it uses an action, at most every 30 seconds.
+- **Switching a system off or disconnecting it** stops its actions at once. The agents that use it keep answering, and are told the action cannot be used.
 - **Not possible yet:** systems that ask you to sign in with a browser instead of giving you an access token.
 - **A system inside your own network:** name it in `NORTHCX_PRIVATE_HOSTS`.
 

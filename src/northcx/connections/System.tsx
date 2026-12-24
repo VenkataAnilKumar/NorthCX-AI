@@ -218,8 +218,7 @@ const Actions = memo<SystemProps>(({ onChanged, system }) => {
         </Checkbox>
         <Hint>
           The system itself says which ones those are, so switch this on only if you trust whoever
-          runs it. Everything else always waits in the Inbox. After a change, make each agent that
-          uses the system live again.
+          runs it. Everything else always waits in the Inbox.
         </Hint>
       </Flexbox>
     </>
