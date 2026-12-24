@@ -1267,22 +1267,5 @@
         </div>
       </div>
     </div>
-
-    <script>
-      // i18n detection
-      (function () {
-        var lang = navigator.language || 'en';
-        var isZh = lang.toLowerCase().startsWith('zh');
-
-        if (isZh) {
-          document.getElementById('blur-text').textContent = '升级';
-          document.getElementById('title').textContent = '浏览器版本过低';
-          document.getElementById('description').textContent =
-            '您的浏览器版本过旧，无法正常运行 NorthCX。请升级到现代浏览器以获得最佳体验。';
-
-          document.getElementById('requirements-title').textContent = '最低要求';
-        }
-      })();
-    </script>
   </body>
 </html>

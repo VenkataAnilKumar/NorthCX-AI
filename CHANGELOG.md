@@ -41,6 +41,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- On a phone, someone whose browser or earlier choice was Arabic, Hebrew or another right-to-left language still got a mirrored page after the app became English-only. The page shown to old browsers still switched to Chinese. Both are now always English.
 - On a phone, opening Settings by its address showed two headers, the vault's title was a code name, and the pages for paid plans were blank. Settings now opens its list, the vault has its name, and those pages lead back to Settings.
 - Pages for projects and learned rules, when switched off, sent people to Labs. They now lead home.
 - The first click on "Forgot password?" did nothing: an error message appeared under the pointer and moved the link.
