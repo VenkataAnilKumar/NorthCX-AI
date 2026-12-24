@@ -17,12 +17,13 @@ import smtplib
 import ssl
 import time
 import uuid
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from email import message_from_bytes, policy
 from email.message import EmailMessage, Message
 from email.utils import formataddr, getaddresses, parseaddr
 from html.parser import HTMLParser
-from typing import Any, Protocol
+from typing import Any, Iterator, Protocol
 from urllib.parse import unquote, urlparse
 
 from ..catalog import AgentUnavailable, as_provider
@@ -201,6 +202,7 @@ class EmailRepo(Protocol):
     async def has_message(self, message_id: str) -> bool: ...
     async def record_message(self, message_id: str, session_id: str, direction: str, outcome: str, peer: str) -> bool: ...
     async def recent_count(self, peer: str, direction: str, since: float) -> int: ...
+    async def last_received(self) -> float | None: ...
 
 
 class InMemoryEmailRepo:
@@ -233,6 +235,9 @@ class InMemoryEmailRepo:
     async def recent_count(self, peer: str, direction: str, since: float) -> int:
         return sum(1 for m in self.messages.values() if m["peer"] == peer and m["direction"] == direction and m["at"] >= since)
 
+    async def last_received(self) -> float | None:
+        return max((m["at"] for m in self.messages.values() if m["direction"] == "in"), default=None)
+
 
 # ---------------- sending ----------------
 class SmtpError(RuntimeError):
@@ -253,18 +258,28 @@ class SmtpSender:
     def __init__(self, url: str, timeout: float = 15.0):
         self.cfg, self.timeout = parse_smtp_url(url), timeout
 
-    def _send_blocking(self, msg: EmailMessage) -> None:
+    @contextmanager
+    def _open(self) -> Iterator[smtplib.SMTP]:
         c = self.cfg
+        if c["scheme"] == "smtps":
+            smtp: smtplib.SMTP = smtplib.SMTP_SSL(c["host"], c["port"], timeout=self.timeout, context=ssl.create_default_context())
+        else:
+            smtp = smtplib.SMTP(c["host"], c["port"], timeout=self.timeout)
+        with smtp:
+            if c["scheme"] == "smtp+starttls":
+                smtp.starttls(context=ssl.create_default_context())
+            if c["user"]:
+                smtp.login(c["user"], c["password"] or "")
+            yield smtp
+
+    def check(self) -> None:
+        """Signs in and leaves again. Raises what the mail library raises."""
+        with self._open():
+            pass
+
+    def _send_blocking(self, msg: EmailMessage) -> None:
         try:
-            if c["scheme"] == "smtps":
-                smtp: smtplib.SMTP = smtplib.SMTP_SSL(c["host"], c["port"], timeout=self.timeout, context=ssl.create_default_context())
-            else:
-                smtp = smtplib.SMTP(c["host"], c["port"], timeout=self.timeout)
-            with smtp:
-                if c["scheme"] == "smtp+starttls":
-                    smtp.starttls(context=ssl.create_default_context())
-                if c["user"]:
-                    smtp.login(c["user"], c["password"] or "")
+            with self._open() as smtp:
                 refused = smtp.send_message(msg)
                 if refused:
                     raise SmtpError(f"recipient refused: {list(refused)}")

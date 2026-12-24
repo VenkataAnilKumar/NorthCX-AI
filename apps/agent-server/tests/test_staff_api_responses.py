@@ -10,6 +10,9 @@ from fastapi.testclient import TestClient
 from examples.support_agent import support_agent
 from northcx.access import AccessControl
 from northcx.automations import AutomationService
+from northcx.budget_settings import InMemorySettings
+from northcx.channels.email import InMemoryEmailRepo
+from northcx.channels.mailbox import Mailbox
 from northcx.crawl_schedule import CrawlScheduler, InMemorySchedules
 from northcx.crawler import Crawler
 from northcx.customers import CustomerService, InMemoryNotes
@@ -20,16 +23,18 @@ from northcx.runtime import Runtime
 from northcx.server import create_app
 from northcx.store import InMemoryStore
 from northcx.trace import TraceStore
+from northcx.vault import InMemorySecrets, Vault
 from tests.test_agent_api_responses import HeaderClient, declared, make_caller
 from tests.test_automations import KEY, PERSON
 from tests.test_ingest_crawl import HOST, html, public, site
+from tests.test_mailbox import FORM, PASSWORD, FakeServer, lookup
 
 CUSTOMER = "jane@example.com"
 TIMED = {"id": "nightly", "name": "Nightly", "trigger": {"type": "schedule", "everyHours": 24}, "steps": [{"id": "figures", "kind": "report", "report": "quality", "days": 1}]}
 
 
 def script():
-    return ScriptedLLM([tool_call("handoff_to_human", {"reason": "asked"}, "t1"), text('{"verdict": "good", "reason": "Clear and honest."}')])
+    return ScriptedLLM([tool_call("handoff_to_human", {"reason": "asked"}, "t1"), text('{"verdict": "good", "reason": "Clear and honest."}'), text("It ships today.")])
 
 
 def crawling(kb, jobs=None, schedules=None):
@@ -41,6 +46,7 @@ def crawling(kb, jobs=None, schedules=None):
 def in_memory():
     rt = Runtime(script(), InMemoryStore(), TraceStore(), memories=InMemoryMemories())
     rt.automations, rt.customers = AutomationService(), CustomerService(InMemoryNotes())
+    rt.mailbox = Mailbox(InMemorySettings(), Vault(InMemorySecrets(), "m" * 40), InMemoryEmailRepo(), set(), None, FakeServer(), lookup)
     return rt, crawling(InMemoryKnowledge())
 
 
@@ -53,6 +59,7 @@ def on_postgres(engine):
     rt = Runtime(script(), db.PgMemoryStore(engine), db.PgTraceStore(engine), db.PgApprovalStore(engine), Outbox(db.PgOutbox(engine)), db.PgHandoffs(engine), memories=db.PgMemories(engine), privacy=db.PgPrivacy(engine))
     rt.automations, rt.customers = AutomationService(db.PgAutomations(engine), settings), CustomerService(db.PgCustomerNotes(engine), settings)
     rt.coaching, rt.judgements, rt.rubrics = db.PgCoaching(engine), db.PgJudgements(engine), RubricService(settings)
+    rt.mailbox = Mailbox(settings, Vault(db.PgSecrets(engine), "m" * 40), db.PgEmailRepo(engine), set(), None, FakeServer(), lookup)
     return rt, {**crawling(db.PgKnowledge(engine), db.PgCrawlJobs(engine), db.PgSchedules(engine)), "insights": InsightsService(db.PgInsightsSource(engine)),
                 "feedback": db.PgFeedback(engine), "reviews": db.PgReviews(engine), "tags": db.PgTags(engine), "audit": db.PgAudit(engine)}
 
@@ -78,6 +85,7 @@ def staff_flows(rt, stores, models, seen):
         customers(call)
         automations(call, person("ann", "release_manager"), person("ben", "release_manager"), person("rev", "reviewer"))
         people(call)
+        channels(call, rt.mailbox, client.portal)
         assert call("POST", "/v1/privacy/erase", json={"customerId": CUSTOMER, "reason": "asked us to"})["sessions"] == 1
 
 
@@ -173,6 +181,20 @@ def people(call):
     call("POST", f"/v1/keys/{key['id']}/revoke", "/v1/keys/{key_id}/revoke")
     assert call("GET", "/v1/audit")["entries"] and call("GET", "/v1/audit/names")["actors"]
     assert call("GET", "/v1/audit/verify")["ok"] is True
+
+
+def channels(call, mailbox, portal):
+    saved = call("PUT", "/v1/channels/email", json={**FORM, "password": PASSWORD})
+    assert saved["settings"]["address"] == "support@shop.example"
+    mailbox.runtime.outbox.notifier = mailbox                    # as the server does when it starts
+    mailbox.server.arrives()
+    portal.call(mailbox.tick)
+    email = next(c for c in call("GET", "/v1/channels")["channels"] if c["id"] == "email")
+    assert email["lastReceivedAt"] and mailbox.server.sent[0]["To"] == "jane@example.com"
+    call("POST", "/v1/channels/email/test", json={"to": "me@shop.example"})
+    assert call("POST", "/v1/channels/email/enabled", json={"enabled": False})["settings"]["enabled"] is False
+    assert call("GET", "/v1/channels/email")["skipped"] == 0
+    call("DELETE", "/v1/channels/email")
 
 
 def until(check):

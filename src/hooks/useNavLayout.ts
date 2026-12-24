@@ -8,6 +8,7 @@ import {
   HomeIcon,
   InboxIcon,
   MessagesSquareIcon,
+  PlugIcon,
   ScrollTextIcon,
   SearchIcon,
   UsersIcon,
@@ -156,6 +157,14 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.People,
           title: 'People and keys',
           url: '/people',
+        },
+        {
+          group: 'Manage',
+          hidden: !canManageKeys,
+          icon: PlugIcon,
+          key: SidebarTabKey.Connections,
+          title: 'Connections',
+          url: '/connections',
         },
         {
           group: 'Manage',

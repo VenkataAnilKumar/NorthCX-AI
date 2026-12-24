@@ -116,7 +116,7 @@ def host_of(value: str) -> str | None:
     return h.lower() if h else None
 
 
-def _flow(name: str, kind: str, host: str | None, data: str, policy: Policy | None) -> dict[str, Any]:
+def flow(name: str, kind: str, host: str | None, data: str, policy: Policy | None) -> dict[str, Any]:
     region = policy.region_of(host) if (policy and host) else None
     if policy is None:
         status = "unchecked"
@@ -150,7 +150,7 @@ def _provider_flows(items: list[dict[str, Any]], env: Mapping[str, str], policy:
     flows = []
     for it in items:
         host = host_of(str(it.get("baseUrl", ""))) if it.get("type") == "openai-compatible" else host_of(env.get("ANTHROPIC_BASE_URL", "")) or "api.anthropic.com"
-        flows.append(_flow(f"Language model: {it['name']}", "outbound", host, "Conversation text, tool results and knowledge passages the agent reads", policy))
+        flows.append(flow(f"Language model: {it['name']}", "outbound", host, "Conversation text, tool results and knowledge passages the agent reads", policy))
     return flows
 
 
@@ -159,7 +159,7 @@ def build_report(env: Mapping[str, str], policy: Policy | None, providers_text: 
     listed = _providers(providers_text)
     db = env.get("NORTHCX_DATABASE_URL") or env.get("DATABASE_URL")
     if db:
-        flows.append(_flow("Database", "storage", host_of(db.split("@", 1)[-1] if "@" in db else db), "Everything NorthCX stores: conversations, memories, traces, knowledge, audit log", policy))
+        flows.append(flow("Database", "storage", host_of(db.split("@", 1)[-1] if "@" in db else db), "Everything NorthCX stores: conversations, memories, traces, knowledge, audit log", policy))
     for name, var, data, default_host in FLOWS:
         value = env.get(var, "").strip()
         if var == "NORTHCX_SMTP_URL" and not value:
@@ -177,19 +177,25 @@ def build_report(env: Mapping[str, str], policy: Policy | None, providers_text: 
             host = host_of(value) if value else default_host
         if var == "NORTHCX_SMTP_URL" and value == "(file)":
             host = None
-        flows.append(_flow(name, "outbound", host, data, policy))
+        flows.append(flow(name, "outbound", host, data, policy))
     flows.extend(_provider_flows(listed, env, policy))
     for name, h in _destination_hosts(env.get("NORTHCX_AUTOMATION_DESTINATIONS", "")):
-        flows.append(_flow(f"Routine destination ({name})", "outbound", h, "Routine results: summaries and reports, signed", policy))
+        flows.append(flow(f"Routine destination ({name})", "outbound", h, "Routine results: summaries and reports, signed", policy))
     for h in [x.strip().lower() for x in env.get("NORTHCX_CONNECTOR_HOSTS", "").split(",") if x.strip()]:
-        flows.append(_flow(f"Business system ({h})", "outbound", h.split(":")[0], "Tool inputs and results for the connectors that use this host", policy))
+        flows.append(flow(f"Business system ({h})", "outbound", h.split(":")[0], "Tool inputs and results for the connectors that use this host", policy))
     for h in [x.strip().lower() for x in env.get("NORTHCX_MCP_HOSTS", "").split(",") if x.strip()]:
-        flows.append(_flow(f"MCP server ({h})", "outbound", h.split(":")[0], "Tool inputs and results for the connections that use this host", policy))
+        flows.append(flow(f"MCP server ({h})", "outbound", h.split(":")[0], "Tool inputs and results for the connections that use this host", policy))
     problems = [f for f in flows if f["status"] in ("unmapped", "not_allowed")]
     return {"configured": policy is not None, "region": policy.region if policy else None, "allowedRegions": policy.allowed if policy else [], "strict": bool(policy and policy.strict),
             "flows": flows, "compliant": policy is not None and not problems, "problems": [_describe(f, policy) for f in problems],
             "note": "This checks the addresses the server is configured with against the mapping in the residency file. It cannot see where a provider's servers physically are; "
                     "use the provider's regional endpoint and keep the mapping honest. Websites the crawler reads send no customer data and are not listed."}
+
+
+def with_flows(report: dict[str, Any], more: list[dict[str, Any]], policy: Policy | None) -> dict[str, Any]:
+    """The report with the destinations an admin set up in the app since the server started."""
+    problems = [_describe(f, policy) for f in more if f["status"] in ("unmapped", "not_allowed")]
+    return {**report, "flows": report["flows"] + more, "problems": report["problems"] + problems, "compliant": report["compliant"] and not problems}
 
 
 def _describe(f: dict[str, Any], policy: Policy | None) -> str:

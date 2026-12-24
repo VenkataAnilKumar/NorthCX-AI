@@ -52,6 +52,7 @@ from .api.routers import memory as _memory_router
 from .api.routers import privacy as _privacy_router
 from .api.routers import tokens as _tokens_router
 from .api.routers import sso as _sso_router
+from .api.routers import channels as _channels_router
 from .api.routers import email as _email_router
 from .api.routers import sms as _sms_router
 from .api.routers import whatsapp as _whatsapp_router
@@ -283,7 +284,11 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("GET", r"/v1/workspace/spaces/[^/]+/files/[^/]+", "workspace:use"),
     ("DELETE", r"/v1/workspace/spaces/[^/]+/files/[^/]+", "workspace:use"),
     ("DELETE", r"/v1/workspace/spaces/[^/]+", "workspace:use"),
-    ("GET", r"/v1/channels", "agents:read"),
+    ("GET", r"/v1/channels", "keys:manage"),
+    ("GET", r"/v1/channels/email", "keys:manage"),
+    ("PUT", r"/v1/channels/email", "keys:manage"),
+    ("POST", r"/v1/channels/email/(enabled|test)", "keys:manage"),
+    ("DELETE", r"/v1/channels/email", "keys:manage"),
     ("GET", r"/v1/tenant/limits", "agents:read"),
     ("GET", r"/v1/tenant/provider", "agents:read"),
     ("GET", r"/v1/automations", "agents:read"),
@@ -420,14 +425,16 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
             runtime.privacy.rollouts = rollouts.repo
     if isinstance(runtime.privacy, InMemoryPrivacy):  # the in-memory backend reaches the other in-memory stores through these
         runtime.privacy.idempotency = idem
-        if email is not None:
-            runtime.privacy.email = email.repo
+        if email is not None or runtime.mailbox is not None:
+            runtime.privacy.email = (email or runtime.mailbox).repo
         if sms is not None or whatsapp is not None or telegram is not None:
             runtime.privacy.sms = (sms or whatsapp or telegram).repo
     provider = as_provider(agents)
     if runtime.agent_resolver is None:
         runtime.agent_resolver = provider.get  # lets agents pass a conversation to a specialist
     agents = provider  # everything below resolves agents through the provider
+    if runtime.mailbox is not None:
+        runtime.mailbox.runtime, runtime.mailbox.agents = runtime, agents
     flow = ApprovalFlow(runtime)
 
     @asynccontextmanager
@@ -517,6 +524,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     _sms_router.register(app, deps)
     _whatsapp_router.register(app, deps)
     _telegram_router.register(app, deps)
+    _channels_router.register(app, deps)
     _identity_router.register(app, deps)
     _insights_router.register(app, deps)
     _observability_router.register(app, deps)

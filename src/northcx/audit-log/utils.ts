@@ -42,6 +42,11 @@ export const ACTIONS: Record<string, string> = {
   'customers.fact_remove': 'Made agents forget something about a customer',
   'customers.find': 'Searched for an order number',
   'customers.lookup': 'Looked for a customer',
+  'channel.disable': 'Switched a channel off',
+  'channel.enable': 'Switched a channel on',
+  'channel.remove': 'Removed a channel',
+  'channel.save': 'Set up a channel',
+  'channel.test': 'Sent a test message',
   'customers.note_add': 'Wrote a note about a customer',
   'customers.note_delete': 'Deleted a note about a customer',
   'customers.open': 'Opened a customer record',
@@ -106,6 +111,7 @@ export const describeEntry = ({ action, detail }: Pick<NorthCXAuditEntry, 'actio
 const OUTCOMES: Record<string, string> = {
   blocked: 'Stopped by a check',
   denied: 'Refused',
+  failed: 'Did not work',
   not_found: 'Nothing found',
   success: 'Done',
 };

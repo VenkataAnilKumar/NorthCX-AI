@@ -88,6 +88,7 @@ export default {
   'navigation.quality': 'Quality',
   'navigation.analytics': 'Analytics',
   'navigation.people': 'People and keys',
+  'navigation.connections': 'Connections',
   'navigation.auditLog': 'Audit log',
   'navigation.simulations': 'Simulations',
   'navigation.goals': 'Goals',

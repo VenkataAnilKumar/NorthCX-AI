@@ -91,6 +91,17 @@ export interface NorthCXNewAccessKey {
   secret: string;
 }
 
+export type NorthCXChannel = AgentServer.Channel;
+
+export type NorthCXEmailChannel = AgentServer.EmailChannelSettings;
+
+export type NorthCXEmailSettings = AgentServer.EmailSettings;
+
+export type NorthCXEmailInput = Required<Omit<AgentServer.EmailChannelBody, 'password'>> & {
+  /** Left out, NorthCX keeps the one it has. */
+  password?: string;
+};
+
 export type NorthCXAuditEntry = AgentServer.AuditEntry;
 
 export interface NorthCXAuditFilter {

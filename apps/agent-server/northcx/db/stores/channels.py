@@ -54,6 +54,10 @@ class PgSmsRepo(_Base):
             return int((await s.execute(text("select count(*) from sms_messages where peer = :p and direction = :d and created_at >= :t"),
                                         {"p": peer, "d": direction, "t": since})).scalar_one())
 
+    async def last_received(self, prefix: str) -> float | None:
+        async with self._ro() as s:
+            return (await s.execute(text("select max(created_at) from sms_messages where direction = 'in' and starts_with(session_id, :p)"), {"p": prefix})).scalar_one()
+
     async def set_opt_out(self, phone: str, opted_out: bool) -> None:
         async with self._sm.begin() as s:
             if opted_out:
@@ -116,6 +120,10 @@ class PgEmailRepo(_Base):
         async with self._ro() as s:
             return (await s.execute(select(func.count()).select_from(EmailMessageRow).where(
                 EmailMessageRow.peer == peer, EmailMessageRow.direction == direction, EmailMessageRow.created_at >= since))).scalar_one()
+
+    async def last_received(self) -> float | None:
+        async with self._ro() as s:
+            return (await s.execute(select(func.max(EmailMessageRow.created_at)).where(EmailMessageRow.direction == "in"))).scalar_one()
 
 
 class PgCalls(_Base):

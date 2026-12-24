@@ -10,6 +10,7 @@ import logging
 from typing import Any, Awaitable, Callable
 
 from northcx.audit import AuditEntry
+from northcx.channels.mailbox import EVERY
 from northcx.leases import Leases, run_leased
 from northcx.tenancy import for_each_tenant
 
@@ -91,6 +92,8 @@ def start_background(role: str, leases: Leases | None, *, runtime: Any, traces: 
     if crawl_scheduler is not None:
         crawl_scheduler.tenants = tenants
         crawl_scheduler.start()
+    if runtime.mailbox is not None:  # one company's mailbox: the first (or only) tenant's
+        tasks.append(_every(EVERY, "mailbox", runtime.mailbox.tick, leases, lease_seconds=600, message="mailbox pass failed"))
     if automations is not None:
         tasks.append(_every(30, "automations", automations.tick, leases, lease_seconds=60, tenants=tenants))
 

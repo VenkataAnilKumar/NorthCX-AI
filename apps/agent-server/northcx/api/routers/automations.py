@@ -107,15 +107,24 @@ def register(app: FastAPI, d: AppDeps) -> None:
         from email.message import EmailMessage
 
         from northcx.channels.email import SmtpError, SmtpSender
+        from northcx.channels.mailbox import MailboxError
         from northcx.secrets import env_or_file
         smtp_url, sender = env_or_file("NORTHCX_SMTP_URL"), os.environ.get("NORTHCX_EMAIL_FROM", "").strip()
-        if not smtp_url or not sender:
+        if smtp_url and sender:
+            server = SmtpSender(smtp_url)
+        elif runtime.mailbox is not None:
+            try:
+                server, cfg = await runtime.mailbox.sender()
+            except MailboxError as e:
+                raise AutomationError(501, str(e)) from e
+            sender = cfg["address"]
+        else:
             raise AutomationError(501, "Email is not set up on this server (NORTHCX_SMTP_URL and NORTHCX_EMAIL_FROM)")
         msg = EmailMessage()
         msg["From"], msg["To"], msg["Subject"] = sender, to, f"NorthCX routine {payload.get('automation', '')}"[:120]
         msg.set_content(f"{payload.get('text', '')}\n\n-- Sent by the routine '{payload.get('automation')}' after a person approved it (run {payload.get('run')}).")
         try:
-            await SmtpSender(smtp_url).send(msg)
+            await server.send(msg)
         except SmtpError as e:
             raise AutomationError(502, str(e)[:200]) from e
 

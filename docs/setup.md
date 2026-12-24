@@ -30,21 +30,22 @@ createdb northcx_agents
 
 Copy `.env.example` to `.env` and set these. The example file explains the rest.
 
-| Setting                                                                | What to put                                                                                                         |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                                              | The address people open, for example `http://localhost:3010`                                                        |
-| `KEY_VAULTS_SECRET`                                                    | Output of `openssl rand -base64 32`. It encrypts saved keys: if you lose it, everyone must enter theirs again       |
-| `AUTH_SECRET`                                                          | Output of `openssl rand -base64 32`, a different one                                                                |
-| `DATABASE_URL`                                                         | `postgres://user:password@host:5432/database`                                                                       |
-| `DATABASE_DRIVER`                                                      | `node`                                                                                                              |
-| `REDIS_URL`                                                            | `redis://localhost:6379`                                                                                            |
-| `FTS_SEARCH_PROVIDER`                                                  | `pg_like`, unless your PostgreSQL has the `pg_search` extension                                                     |
-| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                        |
-| `NORTHCX_DATABASE_URL`                                                 | The agent server's own database, `postgresql://user:password@host:5432/northcx_agents`                              |
-| `ANTHROPIC_API_KEY`                                                    | The key for the customer agents' model. To use other or local models, set `NORTHCX_PROVIDERS_FILE` instead          |
-| `NORTHCX_TOKEN_SECRET`                                                 | Output of `openssl rand -base64 32`, another one. Without it, open website chats end when the agent server restarts |
-| `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                             |
-| `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                            |
+| Setting                                                                | What to put                                                                                                                                                     |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                                                              | The address people open, for example `http://localhost:3010`                                                                                                    |
+| `KEY_VAULTS_SECRET`                                                    | Output of `openssl rand -base64 32`. It encrypts saved keys: if you lose it, everyone must enter theirs again                                                   |
+| `AUTH_SECRET`                                                          | Output of `openssl rand -base64 32`, a different one                                                                                                            |
+| `DATABASE_URL`                                                         | `postgres://user:password@host:5432/database`                                                                                                                   |
+| `DATABASE_DRIVER`                                                      | `node`                                                                                                                                                          |
+| `REDIS_URL`                                                            | `redis://localhost:6379`                                                                                                                                        |
+| `FTS_SEARCH_PROVIDER`                                                  | `pg_like`, unless your PostgreSQL has the `pg_search` extension                                                                                                 |
+| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                                                                    |
+| `NORTHCX_DATABASE_URL`                                                 | The agent server's own database, `postgresql://user:password@host:5432/northcx_agents`                                                                          |
+| `ANTHROPIC_API_KEY`                                                    | The key for the customer agents' model. To use other or local models, set `NORTHCX_PROVIDERS_FILE` instead                                                      |
+| `NORTHCX_TOKEN_SECRET`                                                 | Output of `openssl rand -base64 32`, another one. Without it, open website chats end when the agent server restarts                                             |
+| `NORTHCX_MASTER_KEY`                                                   | Output of `openssl rand -base64 32`, another one. It encrypts the passwords an admin saves under **Connections**. Without it, email cannot be set up in the app |
+| `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                                                                         |
+| `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                                                                        |
 
 To use Google's Gemini for the customer agents, set these two in place of `ANTHROPIC_API_KEY`:
 
@@ -88,6 +89,18 @@ The fourth line prints your access key once. Keep it for the next step.
 1. Sign up in the app. Everyone has their own account.
 2. Open **Inbox** and paste your access key. Then add one for each person under **People and keys**, because the audit log records the key's name. The app shows a new key once.
 3. The key's role decides what each person can do: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. With a viewer key you can look but not decide.
+
+### Answer customers' email
+
+Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Email** with an `admin` key and enter the address, the mail servers and the password. NorthCX signs in to both servers before it saves anything, then looks for new mail every 30 seconds and answers in the same thread.
+
+- It answers only mail that arrives after you connect the mailbox. It never moves, marks or deletes a message.
+- **Gmail:** the servers are `imap.gmail.com` (993) and `smtp.gmail.com` (587), and you need an app password.
+- **Not possible yet:** mailboxes that only allow "Sign in with Microsoft" or "Sign in with Google".
+- **A mail server inside your own network:** name it in `NORTHCX_MAIL_PRIVATE_HOSTS`.
+- Whoever writes is not proven to own the address, so the agent treats them as an unknown visitor.
+
+It has been tested with a test mail server, not yet with a mail provider such as Gmail.
 
 ### Ask a second person before a release
 
@@ -159,7 +172,7 @@ A full backup has four parts. The app can keep running while you make it.
 | Uploaded files              | What people uploaded in the app                                     | Copy the bucket named in `S3_BUCKET` with your storage's own tool                |
 | `.env`                      | The secrets                                                         | Copy it to a password manager or another safe place, **not** next to the backups |
 
-Without the same `KEY_VAULTS_SECRET`, everything comes back except the saved keys: everyone has to enter theirs again.
+Without the same `KEY_VAULTS_SECRET`, everything comes back except the saved keys: everyone has to enter theirs again. The same goes for `NORTHCX_MASTER_KEY` and the passwords saved under **Connections**.
 
 ### Make a backup
 
