@@ -13,7 +13,7 @@ user-invocable: false
 ## Project Description
 
 **NorthCX-AI** (package `northcx-workspace`): where people work alongside customer-service agents. It is a private product; its own packages are named `@northcx/*`.
-Code that NorthCX adds is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`.
+Each NorthCX tab has a folder in `src/northcx` and one of the same name in `apps/server/src/northcx`; `AGENTS.md` says what goes in them.
 
 **Supported platforms:**
 

@@ -297,6 +297,27 @@ const createRestrictedImportRule = ({
   },
 ];
 
+const createServerImportRule = (patterns: object[] = []) => [
+  'error',
+  {
+    ...baseRestrictedImportOptions,
+    paths: [
+      ...(baseRestrictedImportOptions.paths ?? []),
+      ...serverI18nRestrictedImportPaths,
+      ...redisAccessRestrictedImportPaths,
+    ],
+    patterns: [
+      ...(baseRestrictedImportOptions.patterns ?? []),
+      ...serverI18nRestrictedImportPatterns,
+      {
+        group: ['@/server/modules/Redis/*'],
+        message: 'Use domain methods in services/redis.',
+      },
+      ...patterns,
+    ],
+  },
+];
+
 // useRef(initial) re-evaluates `initial` on every render. Ban call/new expressions
 // so expensive work and empty Map/Set allocations don't happen as throwaway inits.
 // Use useSingleton(() => ...) for a once-created value; do not wrap it in useRef.
@@ -352,6 +373,17 @@ const electronIpcRemoveListenerRestrictedSyntax = {
     'Do not use removeListener in renderer code. Electron contextBridge does not preserve listener identity across calls; use the disposer returned by ipcRenderer.on().',
   selector: "CallExpression > MemberExpression.callee[property.name='removeListener']",
 };
+
+// One folder per NorthCX tab, in the web app and the app server alike. A tab can be read, changed
+// or removed on its own because nothing but `shared` connects it to other tabs and to the rest.
+const northcxTabPattern = (folder: string) => ({
+  message: `A NorthCX tab uses only its own folder and ${folder}/shared. Move what two tabs need to shared, and reach the rest of the app through it.`,
+  regex: String.raw`^(?:\.\./|@/(?!${folder}/shared/))`,
+});
+const northcxSharedPattern = (folder: string) => ({
+  message: 'NorthCX shared code must not depend on a tab. Pass in what differs, or move it here.',
+  regex: String.raw`^(?:\.\./|@/${folder}/(?!shared/))`,
+});
 
 const CORE = ['eslint-core'] satisfies UserOverride['jsPlugins'];
 
@@ -445,6 +477,29 @@ export default defineConfig(
   ),
   // Bundle-size restrictions target shipped code; tests may reach the barrels.
   restrictImports(['src/**/*.test.{ts,tsx}'], ['error', baseRestrictedImportOptions]),
+  ...(
+    [
+      ['src/northcx/*/**', 'src/northcx/shared/**', northcxTabPattern('northcx')],
+      ['src/northcx/shared/**', undefined, northcxSharedPattern('northcx')],
+    ] as const
+  ).flatMap(([folder, except, pattern]) => [
+    restrictImports(
+      [`${folder}/*.{ts,tsx}`],
+      createRestrictedImportRule({ patterns: [pattern] }),
+      except && [except],
+    ),
+    restrictImports(
+      [`${folder}/*.test.{ts,tsx}`],
+      [
+        'error',
+        {
+          ...baseRestrictedImportOptions,
+          patterns: [...baseRestrictedImportOptions.patterns, pattern],
+        },
+      ],
+      except && [except],
+    ),
+  ]),
   // Boot-path trees are statically reachable from the SPA entry. A heavy
   // @lobehub/ui member imported here lands in the first-screen chunk together
   // with shiki / katex / elkjs / emoji data; the CI entry-graph gate catches
@@ -757,29 +812,7 @@ export default defineConfig(
       '**/__tests__/**',
     ];
     return [
-      restrictImports(
-        files,
-        [
-          'error',
-          {
-            ...baseRestrictedImportOptions,
-            paths: [
-              ...(baseRestrictedImportOptions.paths ?? []),
-              ...serverI18nRestrictedImportPaths,
-              ...redisAccessRestrictedImportPaths,
-            ],
-            patterns: [
-              ...(baseRestrictedImportOptions.patterns ?? []),
-              ...serverI18nRestrictedImportPatterns,
-              {
-                group: ['@/server/modules/Redis/*'],
-                message: 'Use domain methods in services/redis.',
-              },
-            ],
-          },
-        ],
-        excludeFiles,
-      ),
+      restrictImports(files, createServerImportRule(), excludeFiles),
       restrictSyntax(
         files,
         [
@@ -791,6 +824,15 @@ export default defineConfig(
       ),
     ];
   })(),
+  restrictImports(
+    ['apps/server/src/northcx/*/**/*.{ts,tsx}'],
+    createServerImportRule([northcxTabPattern('server/northcx')]),
+    ['apps/server/src/northcx/shared/**'],
+  ),
+  restrictImports(
+    ['apps/server/src/northcx/shared/**/*.{ts,tsx}'],
+    createServerImportRule([northcxSharedPattern('server/northcx')]),
+  ),
   restrictSyntax(
     ['packages/electron-client-ipc/src/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
     [
