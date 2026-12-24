@@ -13,7 +13,7 @@ import {
 } from '@lobehub/ui';
 import type { EnvironmentVisibility } from '@northcx/types';
 import { ContainerIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
-import { memo, type ReactNode, useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
@@ -71,11 +71,6 @@ interface EnvironmentManagerProps {
    * pool to belong to.
    */
   createVisibility?: EnvironmentVisibility;
-  /**
-   * Put beside the actions rather than above them, so the page has one header
-   * row instead of two. Omitted, the section's own name sits there.
-   */
-  headerLeading?: ReactNode;
   /** Open one environment's page. */
   onOpenEnvironment: (id: string) => void;
   /**
@@ -87,7 +82,7 @@ interface EnvironmentManagerProps {
 }
 
 const EnvironmentManager = memo<EnvironmentManagerProps>(
-  ({ createVisibility, headerLeading, onOpenEnvironment, visibilityFilter: hostFilter }) => {
+  ({ createVisibility, onOpenEnvironment, visibilityFilter: hostFilter }) => {
     const { t } = useTranslation('setting');
     // `settled`: a list to paint — the stored one on a reload, confirmed behind
     // it. A stored empty list waits for the server.
@@ -215,19 +210,12 @@ const EnvironmentManager = memo<EnvironmentManagerProps>(
       </AsyncBoundary>
     );
 
-    /**
-     * One layout for both pages. What sits on the left of the header is the only
-     * difference: the host's own lead-in where it passes one, and the section's
-     * own name where it does not.
-     */
     return (
       <Flexbox gap={16}>
         <Flexbox horizontal align={'center'} gap={16} justify={'space-between'} wrap={'wrap'}>
-          {headerLeading ?? (
-            <Text fontSize={16} weight={600}>
-              {t('environments.mine')}
-            </Text>
-          )}
+          <Text fontSize={16} weight={600}>
+            {t('environments.mine')}
+          </Text>
           {actions}
         </Flexbox>
         {content}

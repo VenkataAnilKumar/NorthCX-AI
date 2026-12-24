@@ -32,7 +32,8 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - `pnpm start` reads `.env` by itself.
 - The team's helpers are called assistants. "Agent" means the one that talks to customers.
 - Websites are marked with a globe. Before, an outside service was asked for each site's icon.
-- Device settings show only when a device gateway is set up.
+- Pictures, video and music, Environments, Devices, Subscription accounts and Labs are no longer in the menus or in search. Experiments someone had switched on in Labs stay on.
+- The vault for assistants' passwords and keys has its own page. It is listed only when a marketplace is set up, because it stores them there.
 - Every package, setting, file and saved name now says NorthCX. Settings that began with an older name must be renamed in `.env`: see "Move an earlier copy to this version" in [the setup guide](./docs/setup.md).
 - The marketplace, the agent list and the plugin list have no default address. They stay empty until you set one.
 - Signing in to ChatGPT or Copilot now identifies the app as NorthCX. This has not been tested, and those services may refuse it.
@@ -40,6 +41,8 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- On a phone, opening Settings by its address showed two headers, the vault's title was a code name, and the pages for paid plans were blank. Settings now opens its list, the vault has its name, and those pages lead back to Settings.
+- Pages for projects and learned rules, when switched off, sent people to Labs. They now lead home.
 - The first click on "Forgot password?" did nothing: an error message appeared under the pointer and moved the link.
 - An approved action cut off because the agent server stopped stayed "Executing" and nobody was told. After 10 minutes it now returns to the Inbox as "Needs checking". A person looks whether it happened and says so, the customer is told, and the action is never run a second time.
 - Without file storage set up, nobody's saved settings loaded: the app fell back to its defaults each time. Now only the features that use files need it.

@@ -3,7 +3,7 @@
 import { Block, Empty, Flexbox, Tooltip } from '@lobehub/ui';
 import { type CredType } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
-import { memo, type ReactNode, useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsWorkspaceViewer } from '@/business/client/hooks/useIsWorkspaceViewer';
@@ -22,13 +22,8 @@ import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 
 import { vaultStyles } from './vaultStyles';
 
-interface WorkspaceVaultProps {
-  /** The page tabs, at the left of the header row. */
-  headerLeading: ReactNode;
-}
-
 /**
- * The vault tab of the workspace Environments & Vault page: every credential
+ * The workspace vault (`/:slug/settings/credential`): every credential
  * the caller can use here — the shared ones (the
  * workspace's own and members' personal credentials published here) and the
  * caller's private ones, marked with a lock. Personal credentials are shared
@@ -41,7 +36,7 @@ interface WorkspaceVaultProps {
  * Like the other workspace resource lists it shows everything by default; the
  * header filter narrows it to the shared or the caller's private credentials.
  */
-const WorkspaceVault = memo<WorkspaceVaultProps>(({ headerLeading }) => {
+const WorkspaceVault = memo(() => {
   const { t } = useTranslation('setting');
   const { isAuthenticated } = useMarketAuth();
   const isViewer = useIsWorkspaceViewer();
@@ -75,8 +70,7 @@ const WorkspaceVault = memo<WorkspaceVaultProps>(({ headerLeading }) => {
 
   return (
     <Flexbox gap={16}>
-      <Flexbox horizontal align={'center'} gap={16} justify={'space-between'} wrap={'wrap'}>
-        {headerLeading}
+      <Flexbox horizontal align={'center'} gap={16} justify={'flex-end'}>
         {isAuthenticated &&
           !orgMissing &&
           // Disabled buttons swallow hover events, so the tooltip needs the

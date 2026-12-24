@@ -367,6 +367,15 @@ describe('getServerGlobalConfig', () => {
     await expect(loadServerConfig(false)).resolves.not.toHaveProperty('oidcIssuer');
   });
 
+  it('should tell the client whether a marketplace is set up', async () => {
+    vi.stubEnv('MARKET_BASE_URL', undefined);
+    vi.stubEnv('MARKET_INTERNAL_URL', undefined);
+    await expect(loadServerConfig(false)).resolves.toHaveProperty('marketplaceConfigured', false);
+
+    vi.stubEnv('MARKET_BASE_URL', 'https://market.example.com');
+    await expect(loadServerConfig(false)).resolves.toHaveProperty('marketplaceConfigured', true);
+  });
+
   it('should only advertise Agent Mail when it has a receive path', async () => {
     vi.stubEnv('LINQ_API_KEY', undefined);
     vi.stubEnv('AGENT_MAIL_API_KEY', 'am_test');

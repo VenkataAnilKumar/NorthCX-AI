@@ -3,7 +3,7 @@
 import { Block, Flexbox, Tooltip } from '@lobehub/ui';
 import { type CredType } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
-import { memo, type ReactNode, useState } from 'react';
+import { memo, useState } from 'react';
 
 import CreateCredButton from '@/features/Settings/creds/features/CreateCredButton';
 import { createCreateCredModal } from '@/features/Settings/creds/features/CreateCredModal';
@@ -16,16 +16,11 @@ import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 
 import { vaultStyles } from './vaultStyles';
 
-interface PersonalVaultProps {
-  /** The page tabs, at the left of the header row. */
-  headerLeading: ReactNode;
-}
-
 /**
- * The vault tab of the personal Environments & Vault page: every credential
- * here is the caller's own, so the header only searches and filters by type.
+ * The personal vault (`/settings/credential`): every credential here is the
+ * caller's own, so the header only searches and filters by type.
  */
-const PersonalVault = memo<PersonalVaultProps>(({ headerLeading }) => {
+const PersonalVault = memo(() => {
   const { isAuthenticated } = useMarketAuth();
   const { allowed: canManageCredentials, reason } = usePermission('manage_provider_key');
   const [refreshKey, setRefreshKey] = useState(0);
@@ -44,8 +39,7 @@ const PersonalVault = memo<PersonalVaultProps>(({ headerLeading }) => {
 
   return (
     <Flexbox gap={16}>
-      <Flexbox horizontal align={'center'} gap={16} justify={'space-between'} wrap={'wrap'}>
-        {headerLeading}
+      <Flexbox horizontal align={'center'} gap={16} justify={'flex-end'}>
         <Tooltip title={reason}>
           <span>
             <CreateCredButton disabled={!canManageCredentials} onCreate={handleCreate} />

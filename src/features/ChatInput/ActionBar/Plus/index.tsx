@@ -285,7 +285,7 @@ const useConversationPlusMenuItems = ({
     const coreItems: ActionDropdownMenuItems = [
       ...(canConfigureResource ? toolsItems : []),
       skillsMenuItem,
-      vaultMenuItem,
+      ...(vaultMenuItem ? [vaultMenuItem] : []),
     ];
 
     // Formatting toolbar is always available; advanced params only when the

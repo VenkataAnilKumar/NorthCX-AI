@@ -17,7 +17,6 @@ import ProviderSettingsSkeleton, {
   ProviderDetailSkeleton,
 } from '@/components/Skeleton/Settings/Provider';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/const';
 import { pagePermissionRouteMeta, pageRouteMeta } from '@/features/Pages/routeMeta';
 import ResourceCategorySkeleton from '@/features/ResourceHome/Skeleton';
 import {
@@ -424,16 +423,8 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
         ],
         path: 'memory',
       },
-      // The personal vault is a tab of the Environments & Vault page; old
-      // links open that tab.
-      {
-        element: redirectElement(`/settings/environments${VAULT_TAB_SEARCH}`),
-        path: 'credential',
-      },
-      {
-        element: redirectElement(`/settings/environments${VAULT_TAB_SEARCH}`),
-        path: 'creds',
-      },
+      // Old address of the vault.
+      { element: redirectElement('/settings/credential'), path: 'creds' },
       // Skills and connectors moved to the Marketplace. Static routes keep the
       // old URLs (and their `?open=` / `?skill=` deep links) from falling into
       // `:tab`, which renders the default tab for an unknown key.

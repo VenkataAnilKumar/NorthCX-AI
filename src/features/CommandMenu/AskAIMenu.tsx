@@ -2,7 +2,7 @@ import { GroupBotSquareIcon } from '@lobehub/ui/icons';
 import { INBOX_SESSION_ID } from '@northcx/const';
 import { agentDisplayName } from '@northcx/types';
 import { Command } from 'cmdk';
-import { Bot, Image } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +23,7 @@ import { useCommandMenu } from './useCommandMenu';
 const AskAIMenu = memo(() => {
   const { t } = useTranslation(['common', 'chat', 'home']);
   const navigate = useWorkspaceAwareNavigate();
-  const { handleAskNorthCXAI, handleAIPainting, closeCommandMenu } = useCommandMenu();
+  const { handleAskNorthCXAI, closeCommandMenu } = useCommandMenu();
   const { search } = useCommandMenuContext();
   const inboxTitle = useAgentStore(agentSelectors.inboxAgentDisplayName);
   const inboxAvatar = useAgentStore(agentSelectors.inboxAgentAvatar);
@@ -86,13 +86,6 @@ const AskAIMenu = memo(() => {
           <div className={styles.itemLabel}>{t('starter.createGroup', { ns: 'home' })}</div>
         </div>
       </Command.Item>
-      <Command.Item value="ai-painting" onSelect={handleAIPainting}>
-        <Image className={styles.icon} />
-        <div className={styles.itemContent}>
-          <div className={styles.itemLabel}>{t('cmdk.aiPainting')}</div>
-        </div>
-      </Command.Item>
-
       {agents.map((agent) => (
         <CommandItem
           key={agent.id}

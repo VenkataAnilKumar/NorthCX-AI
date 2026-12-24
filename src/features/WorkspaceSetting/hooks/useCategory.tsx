@@ -11,19 +11,16 @@ import {
   ChartColumnBigIcon,
   ChartPieIcon,
   CodeXmlIcon,
-  ContainerIcon,
   CreditCard,
   Database,
   EthernetPort,
-  FlaskConical,
-  GaugeIcon,
   Gift,
   HandCoins,
   Info,
   KeyboardIcon,
+  KeyRound,
   Map,
   MessagesSquareIcon,
-  MonitorSmartphoneIcon,
   PaletteIcon,
   ScrollText,
   Sparkles,
@@ -67,7 +64,6 @@ export enum WorkspaceSettingsGroupKey {
   Data = 'data',
   General = 'general',
   Memory = 'memory',
-  Resource = 'resource',
   Subscription = 'subscription',
   System = 'system',
 }
@@ -111,7 +107,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
   const { t } = useTranslation('setting');
   const { t: tAuth } = useTranslation('auth');
   const { t: tDiscover } = useTranslation('discover');
-  const { t: tLabs } = useTranslation('labs');
   const { t: tSubscription } = useTranslation('subscription');
   const slug = useActiveWorkspaceSlug();
   const { allowed: canManageWorkspace } = usePermission('manage_settings');
@@ -122,6 +117,7 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
   // immediately 403s.
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
+  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const codingPlansTab = useCodingPlansTab();
@@ -328,36 +324,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
           scope: 'space',
           title: t('tab.memory'),
         },
-        // What the workspace's agents run on and spend: machines, coding-agent
-        // subscriptions, code environments and the drive. Each item keeps its
-        // own gate; the group only puts the shared capacity in one place.
-        {
-          items: [
-            {
-              icon: MonitorSmartphoneIcon,
-              key: WorkspaceSettingsTabs.Devices,
-              label: t('tab.devices'),
-            },
-            // The coding-agent accounts are shared capacity every agent routes
-            // onto, so taking one in or out of rotation is an admin decision.
-            canManageWorkspace && {
-              icon: GaugeIcon,
-              key: WorkspaceSettingsTabs.SubscriptionAccounts,
-              label: t('tab.subscriptionAccounts'),
-            },
-            // Environments & Vault, always there: what a run starts from and
-            // the secrets it reads, in one place. An environment is a definition,
-            // written down before anything runs it, so it needs no drive.
-            {
-              icon: ContainerIcon,
-              key: WorkspaceSettingsTabs.Environments,
-              label: t('tab.environmentsAndCreds'),
-            },
-          ].filter(Boolean) as WorkspaceSettingCategoryItem[],
-          key: WorkspaceSettingsGroupKey.Resource,
-          scope: 'space',
-          title: t('group.resource'),
-        },
         {
           items: [
             // Shortcut into Plugins > Installed MCP servers for users used to finding it in Settings.
@@ -382,6 +348,11 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               icon: WebhookIcon,
               key: WorkspaceSettingsTabs.Webhooks,
               label: t('tab.webhooks'),
+            },
+            marketplaceConfigured && {
+              icon: KeyRound,
+              key: WorkspaceSettingsTabs.Creds,
+              label: t('tab.creds'),
             },
           ].filter(Boolean) as WorkspaceSettingCategoryItem[],
           key: WorkspaceSettingsGroupKey.Connection,
@@ -422,8 +393,8 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
           title: t('group.data'),
         },
         // App preferences of the account set — low-frequency, so the sidebar
-        // starts it collapsed. Diagnostics (desktop only) and Labs are user preferences; OAuth
-        // apps keep their Labs gate.
+        // starts it collapsed. Diagnostics (desktop only) is a user preference; OAuth
+        // apps show where the account turned them on.
         {
           items: [
             isDesktop && {
@@ -448,11 +419,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               key: WorkspaceSettingsTabs.OAuthApps,
               label: tAuth('tab.oauthApps'),
             },
-            {
-              icon: FlaskConical,
-              key: WorkspaceSettingsTabs.Labs,
-              label: tLabs('title'),
-            },
             !hideDocs && {
               icon: Info,
               key: WorkspaceSettingsTabs.About,
@@ -468,7 +434,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
       t,
       tAuth,
       tDiscover,
-      tLabs,
       tSubscription,
       slug,
       enableOAuthApps,
@@ -476,6 +441,7 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
       canViewBilling,
       hideDocs,
       enableWebhook,
+      marketplaceConfigured,
       enableBusinessFeatures,
       codingPlansTab,
       avatarUrl,

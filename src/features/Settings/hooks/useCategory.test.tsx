@@ -33,7 +33,7 @@ vi.hoisted(() => {
 const createWrapper = (
   showProvider: boolean,
   enableBusinessFeatures = false,
-  deviceGatewayConfigured = true,
+  marketplaceConfigured = false,
 ) => {
   const Wrapper = ({ children }: { children: ReactNode }) => (
     <Provider
@@ -41,8 +41,10 @@ const createWrapper = (
         initServerConfigStore({
           serverConfig: {
             aiProvider: {},
-            deviceGatewayConfigured,
+            // Set up on purpose: these pages stay out of the menu even then.
+            deviceGatewayConfigured: true,
             enableBusinessFeatures,
+            marketplaceConfigured,
             telemetry: {},
           },
           featureFlags: {
@@ -94,8 +96,6 @@ describe('settings useCategory', () => {
       [SettingsGroupKey.Memory, 'account'],
       [SettingsGroupKey.Connection, 'space'],
       [SettingsGroupKey.Data, 'space'],
-      // Shown as Advanced.
-      [SettingsGroupKey.Resource, 'space'],
       // Low-frequency, so it closes the personal sidebar's one list.
       [SettingsGroupKey.System, 'account'],
     ]);
@@ -117,7 +117,7 @@ describe('settings useCategory', () => {
       groupOrder.indexOf(SettingsGroupKey.Agent) + 1,
     );
     // Diagnostics is desktop-only.
-    expect(groupKeys(SettingsGroupKey.System)).toEqual([SettingsTabs.Labs, SettingsTabs.About]);
+    expect(groupKeys(SettingsGroupKey.System)).toEqual([SettingsTabs.About]);
 
     // The personal subscription is the personal space's, like a workspace's.
     expect(groupKeys(SettingsGroupKey.Subscription)).toEqual([
@@ -149,19 +149,9 @@ describe('settings useCategory', () => {
     });
 
     // Entries that moved out of settings must not come back as settings tabs:
-    // Messenger left settings, and credentials share the Environments page.
-    for (const removed of ['messenger', 'integrations', SettingsTabs.Creds])
-      expect(allKeys).not.toContain(removed);
+    // Messenger left settings.
+    for (const removed of ['messenger', 'integrations']) expect(allKeys).not.toContain(removed);
     expect(getItemKeys()).not.toContain(SettingsTabs.Connector);
-
-    // The sandbox drives moved to Docs → Sandbox Storage; settings keep only the
-    // environment definitions.
-    const keys = groupKeys(SettingsGroupKey.Resource);
-    expect(keys).toContain(SettingsTabs.Environments);
-    // Credentials share the Environments page: one entry for what a run starts
-    // from and the secrets it reads.
-    expect(keys).not.toContain(SettingsTabs.Creds);
-    expect(keys).not.toContain('drive');
   });
 
   it('lists the business tab right after Plans, labelled by its slot, only where the slot supplies it', () => {
@@ -185,23 +175,30 @@ describe('settings useCategory', () => {
     expect(items?.find((item) => item.key === SettingsTabs.CodingPlans)?.label).toBe(
       'Business tab',
     );
-    expect(groupItems(SettingsGroupKey.Resource)?.map((item) => item.key)).toEqual([
-      SettingsTabs.Devices,
-      SettingsTabs.SubscriptionAccounts,
-      SettingsTabs.Environments,
-    ]);
   });
 
-  it('leaves out devices and their accounts where no device can connect', () => {
-    const { result } = renderHook(() => useCategory(), {
-      wrapper: createWrapper(true, false, false),
-    });
+  it('leaves out what NorthCX does not offer, even where the server could run it', () => {
+    const keys = getItemKeys();
 
-    expect(
-      result.current
-        .find((group) => group.key === SettingsGroupKey.Resource)
-        ?.items.map((item) => item.key),
-    ).toEqual([SettingsTabs.Environments]);
+    for (const hidden of [
+      SettingsTabs.Devices,
+      SettingsTabs.Environments,
+      SettingsTabs.Labs,
+      SettingsTabs.SubscriptionAccounts,
+    ])
+      expect(keys).not.toContain(hidden);
+  });
+
+  it('lists the vault only where a marketplace is set up to store it', () => {
+    const connection = (marketplaceConfigured: boolean) =>
+      renderHook(() => useCategory(), {
+        wrapper: createWrapper(true, false, marketplaceConfigured),
+      })
+        .result.current.find((group) => group.key === SettingsGroupKey.Connection)
+        ?.items.map((item) => item.key);
+
+    expect(connection(false)).toEqual([SettingsTabs.Mcp]);
+    expect(connection(true)).toEqual([SettingsTabs.Mcp, SettingsTabs.Creds]);
   });
 
   it('keeps Provider and hides Messenger and OAuth Apps by default', () => {
@@ -283,7 +280,7 @@ describe('settings useCategory automations', () => {
       ?.items.map((item) => item.key);
   };
 
-  it('keeps Connection close to Agent and Advanced after what people change often', () => {
+  it('keeps Connection close to Agent', () => {
     const Wrapper = ({ children }: { children: ReactNode }) => (
       <Provider
         createStore={() =>
@@ -304,7 +301,6 @@ describe('settings useCategory automations', () => {
     expect(keys.indexOf(SettingsGroupKey.Connection)).toBe(
       keys.indexOf(SettingsGroupKey.Memory) + 1,
     );
-    expect(keys.indexOf(SettingsGroupKey.Resource)).toBe(keys.indexOf(SettingsGroupKey.Data) + 1);
   });
 
   // Unreleased: the tab follows the `webhook` flag (NORTHCX-UX-015).

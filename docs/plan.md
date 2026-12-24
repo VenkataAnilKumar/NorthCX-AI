@@ -4,7 +4,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 
 | Phase | What it gives                                                          | Steps      | Status      |
 | ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
-| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Started     |
+| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done        |
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Not started |
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.2 left    |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
@@ -92,9 +92,9 @@ The agent server has its own API and is not affected. The NorthCX tabs, the webs
 
 The same list of languages also feeds two things that stay: the language an assistant replies in, and translating a message. They get a list of their own first. Replies to customers are not affected: the agent server decides their language. Done when an assistant can still be set to reply in French.
 
-**1.4 Menus.** Hide picture, video and music making (under More), and Devices, Subscription accounts and Labs (in Settings). "Environments & vault" becomes "Vault": it also holds the passwords and keys assistants use, so only its Environments half is hidden. Skills, Memory, Files, Tasks and Assistants stay.
+**1.4 Menus (done).** Picture, video and music making, Environments, Devices, Subscription accounts and Labs are gone from the menus, quick search and settings search, for new and existing accounts. Their pages still open by address until phase 6 removes them. Skills, Memory, Files, Tasks and Assistants stay.
 
-Hide them in the settings search and the workspace settings too. Done when a new account and an existing one, with its own saved menu, both show none of them, and a saved key can still be changed.
+The vault, which holds the passwords and keys assistants use, has its own page. It stores them in an outside marketplace, and NorthCX is not connected to one, so nothing could ever be saved there. It is listed only when `MARKET_BASE_URL` or `MARKET_INTERNAL_URL` is set.
 
 **1.5 The second sign-in app (done).** `apps/auth` is a separate copy of the sign-in pages for another way of hosting. The build and the app server do not use it: the pages people see come from the main app. Remove it after checking that sign-in, sign-up and password reset work without it.
 

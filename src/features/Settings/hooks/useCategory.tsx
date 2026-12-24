@@ -11,18 +11,15 @@ import {
   ChartColumnBigIcon,
   ChartPieIcon,
   CodeXmlIcon,
-  ContainerIcon,
   CreditCard,
   Database,
   EthernetPort,
-  FlaskConical,
-  GaugeIcon,
   Gift,
   Info,
   KeyboardIcon,
+  KeyRound,
   Map,
   MessagesSquareIcon,
-  MonitorSmartphoneIcon,
   PaletteIcon,
   Sparkles,
   Stethoscope,
@@ -60,7 +57,6 @@ export enum SettingsGroupKey {
   Connection = 'connection',
   Data = 'data',
   Memory = 'memory',
-  Resource = 'resource',
   Subscription = 'subscription',
   System = 'system',
 }
@@ -87,7 +83,6 @@ export const useCategory = () => {
   const { t } = useTranslation('setting');
   const { t: tAuth } = useTranslation('auth');
   const { t: tCommon } = useTranslation('common');
-  const { t: tLabs } = useTranslation('labs');
   const { t: tSubscription } = useTranslation('subscription');
   const mobile = useServerConfigStore((s) => s.isMobile);
   const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
@@ -98,7 +93,7 @@ export const useCategory = () => {
   const remoteServerUrl = useElectronStore(electronSyncSelectors.remoteServerUrl);
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
-  const devicesAvailable = useServerConfigStore(serverConfigSelectors.devicesAvailable);
+  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
 
   const avatarUrl = useMemo(() => {
     if (!avatar) return undefined;
@@ -258,6 +253,11 @@ export const useCategory = () => {
         key: SettingsTabs.Webhooks,
         label: t('tab.webhooks'),
       },
+      marketplaceConfigured && {
+        icon: KeyRound,
+        key: SettingsTabs.Creds,
+        label: t('tab.creds'),
+      },
     ].filter(Boolean) as CategoryItem[];
 
     // Every entry is conditional, so a self-hosted deployment may have none.
@@ -296,37 +296,6 @@ export const useCategory = () => {
       title: t('group.data'),
     });
 
-    // Resource group — where agents run: shown as Advanced, after what people change often.
-    const resourceItems: CategoryItem[] = [
-      devicesAvailable && {
-        icon: MonitorSmartphoneIcon,
-        key: SettingsTabs.Devices,
-        label: t('tab.devices'),
-      },
-      // The coding-agent subscriptions this member's devices signed in to:
-      // the capacity their agents are balanced onto.
-      devicesAvailable && {
-        icon: GaugeIcon,
-        key: SettingsTabs.SubscriptionAccounts,
-        label: t('tab.subscriptionAccounts'),
-      },
-      // Environments & Vault, always there: what a run starts from and
-      // the secrets it reads, in one place. An environment is a definition,
-      // written down before anything runs it, so it needs no drive.
-      {
-        icon: ContainerIcon,
-        key: SettingsTabs.Environments,
-        label: t('tab.environmentsAndCreds'),
-      },
-    ].filter(Boolean) as CategoryItem[];
-
-    groups.push({
-      items: resourceItems,
-      key: SettingsGroupKey.Resource,
-      scope: 'space',
-      title: t('group.resource'),
-    });
-
     // Machine and app preferences — account settings, but low-frequency, so
     // they come last (a flat sidebar reads them after the space groups) and
     // the sidebar starts them collapsed.
@@ -353,11 +322,6 @@ export const useCategory = () => {
         key: SettingsTabs.OAuthApps,
         label: tAuth('tab.oauthApps'),
       },
-      {
-        icon: FlaskConical,
-        key: SettingsTabs.Labs,
-        label: tLabs('title'),
-      },
       !hideDocs && {
         icon: Info,
         key: SettingsTabs.About,
@@ -377,7 +341,6 @@ export const useCategory = () => {
     t,
     tAuth,
     tCommon,
-    tLabs,
     tSubscription,
     enableBusinessFeatures,
     codingPlansTab,
@@ -385,7 +348,7 @@ export const useCategory = () => {
     mobile,
     showProvider,
     enableOAuthApps,
-    devicesAvailable,
+    marketplaceConfigured,
     enableWebhook,
     avatarUrl,
     username,

@@ -93,6 +93,18 @@ describe('mobile settings Header', () => {
 
     expect(within(screen.getByRole('banner')).getByText('setting:tab.memory')).toBeInTheDocument();
   });
+
+  it('titles the personal vault', () => {
+    render(
+      <MemoryRouter initialEntries={['/settings/credential']}>
+        <Routes>
+          <Route element={<Header />} path={'/settings/credential'} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(within(screen.getByRole('banner')).getByText('setting:tab.creds')).toBeInTheDocument();
+  });
 });
 
 describe('mobile settings Header back navigation inside a workspace', () => {

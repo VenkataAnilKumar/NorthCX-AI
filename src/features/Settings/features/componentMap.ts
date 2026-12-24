@@ -77,7 +77,7 @@ export const componentMap = {
   [SettingsTabs.OAuthApps]: dynamic(() => import('../oauth-apps'), {
     loading: loading('Settings > OAuthApps'),
   }),
-  [SettingsTabs.Creds]: dynamic(() => import('../creds'), {
+  [SettingsTabs.Creds]: dynamic(() => import('@/features/Vault/PersonalVault'), {
     loading: loading('Settings > Creds'),
   }),
   [SettingsTabs.Security]: dynamic(() => import('../security'), {

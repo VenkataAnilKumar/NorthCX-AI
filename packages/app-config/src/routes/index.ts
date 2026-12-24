@@ -168,36 +168,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
 export const getRouteById = (id: string): NavigationRoute | undefined =>
   NAVIGATION_ROUTES.find((r) => r.id === id);
 
-/**
- * Get navigable routes for CMDK (excludes settings which has separate handling).
- *
- * Image and video share a single "Generation" destination in the app sidebar
- * (see useNavLayout's bottomMenuItems → tab.generation → /image), so the command
- * palette mirrors that: one "Generation" entry pointing at /image, instead of
- * separate "Image" / "AI Video" entries. The merged keywords keep both image and
- * video terms searchable, and reusing tab.generation keeps the label in sync with
- * the sidebar across every locale.
- */
+/** Pages the command palette lists. Picture and video making are left out: NorthCX does not offer them. */
 export const getNavigableRoutes = (): NavigationRoute[] =>
-  NAVIGATION_ROUTES.filter((r) =>
-    ['community', 'image', 'resource', 'page', 'memory'].includes(r.id),
-  ).map((r) =>
-    r.id === 'image'
-      ? {
-          ...r,
-          cmdkKey: 'tab.generation',
-          keywords: [
-            'generation',
-            'generate',
-            'image',
-            'painting',
-            'art',
-            'draw',
-            'video',
-            'seedance',
-            'kling',
-          ],
-          keywordsKey: undefined,
-        }
-      : r,
-  );
+  NAVIGATION_ROUTES.filter((r) => ['community', 'resource', 'page', 'memory'].includes(r.id));
