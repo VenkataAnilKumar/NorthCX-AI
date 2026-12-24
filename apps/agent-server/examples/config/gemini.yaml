@@ -1,0 +1,10 @@
+# Google's Gemini for the customer agents. Put GEMINI_API_KEY in .env, and NORTHCX_PROVIDERS_FILE=examples/config/gemini.yaml
+# Google's free plan allows a few requests a minute, and refuses some models: use a paid project for real customers.
+providers:
+  - name: gemini
+    type: openai-compatible
+    baseUrl: https://generativelanguage.googleapis.com/v1beta/openai
+    apiKeyEnv: GEMINI_API_KEY
+    defaultModel: gemini-4-hydrogen
+    default: true
+    where: public-cloud

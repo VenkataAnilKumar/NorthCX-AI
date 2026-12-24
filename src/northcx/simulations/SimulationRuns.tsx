@@ -153,6 +153,13 @@ export const Run = memo<RunProps>(({ id, onBack, onOpenTest }) => {
         <Hint>
           {MODES[data.mode].label}, {formatTime(data.createdAt)}
         </Hint>
+        {data.notRun.length > 0 && (
+          <Hint>
+            Left out, because they only work with recorded replies:{' '}
+            {data.notRun.map((name) => `“${testTitle({ name })}”`).join(', ')}. A release still
+            needs them, so run them with recorded replies too.
+          </Hint>
+        )}
         <div>
           <Button size={'small'} onClick={onBack}>
             All runs

@@ -11,11 +11,16 @@ from urllib.parse import urlsplit
 import httpx
 
 from northcx.providers.base import Capabilities, Price, ProviderError, ProviderTimeout, ProviderUnreachable
-from northcx.types import LLMRequest, LLMResponse
+from northcx.types import ATTACHED, LLMRequest, LLMResponse, Message
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
 API_VERSION = "2023-06-01"
 CAPABILITIES = Capabilities(tools=True, parallel_tools=True, images=True, documents=True)
+
+
+def _messages(messages: list[Message]) -> list[Message]:
+    """The conversation without what another service attached to its actions: Claude refuses fields it does not know."""
+    return [m if isinstance(m["content"], str) else {**m, "content": [{k: v for k, v in b.items() if k != ATTACHED} for b in m["content"]]} for m in messages]
 
 
 def _usage(u: Any) -> dict[str, int]:
@@ -43,7 +48,7 @@ class AnthropicLLM:
             model=req.model or self._model,
             max_tokens=req.max_tokens,
             system=req.system,
-            messages=req.messages,
+            messages=_messages(req.messages),
         )
         if req.tools:
             kwargs["tools"] = req.tools
@@ -70,7 +75,7 @@ class AnthropicHttpLLM:
         self.prices = dict(prices or {})
 
     async def complete(self, req: LLMRequest) -> LLMResponse:
-        body: dict[str, Any] = {"model": req.model or self.default_model, "max_tokens": req.max_tokens, "system": req.system, "messages": req.messages}
+        body: dict[str, Any] = {"model": req.model or self.default_model, "max_tokens": req.max_tokens, "system": req.system, "messages": _messages(req.messages)}
         if req.tools:
             body["tools"] = req.tools
         try:

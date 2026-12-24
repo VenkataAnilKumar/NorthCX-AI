@@ -74,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.model == "live" or a.judge_model == "live":
         # The same models the server would use: the providers file (local and cloud side by side) and, if set, Claude.
         from ..providers.setup import build_providers
+        from ..reliability import ReliableLLM
         from ..secrets import ConfigError, env_or_file
 
         key = env_or_file("ANTHROPIC_API_KEY")
@@ -88,9 +89,14 @@ def main(argv: list[str] | None = None) -> int:
         except ConfigError as e:
             print(f"error: {e}", file=sys.stderr)
             return 2
+        live = ReliableLLM(live)  # retries as in the server: a busy moment at the model's service is not the agent's mistake
         judge = live if a.judge_model == "live" else None
     digests = {i: s.digest() for i, s in specs.items()}
-    suite = asyncio.run(SimulationRunner(agent_factory, SimConfig(a.model, live, judge, a.skip_judge, not a.allow_side_effects), digests).run_suite(scenarios))
+    try:
+        suite = asyncio.run(SimulationRunner(agent_factory, SimConfig(a.model, live, judge, a.skip_judge, not a.allow_side_effects), digests).run_suite(scenarios))
+    except ScenarioError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
     print(format_report(suite))
     if a.record:
         from ..db import PgSimRuns, create_engine

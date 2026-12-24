@@ -380,3 +380,43 @@ def test_cli_live_mode_says_how_to_configure_a_model(monkeypatch, capsys):
     assert cli([str(SCENARIOS), "--specs", str(ROOT / "examples"), "--registry", "examples.support_agent:registry", "--model", "live"]) == 2
     err = capsys.readouterr().err
     assert "NORTHCX_PROVIDERS_FILE" in err and "ANTHROPIC_API_KEY" in err
+
+
+# ---------------- tests that need the script ----------------
+LEAK = [{"text": "Card 4111 1111 1111 1111."}, {"text": "I can't share payment details."}]
+
+
+async def test_a_real_model_is_not_asked_to_play_a_script_and_the_run_says_so():
+    """Without this no well-behaved model could qualify: some tests pass only when the model misbehaves on cue."""
+    from northcx.simulation.gate import evaluate_gate
+    from northcx.simulation.store import run_from_suite
+    leak, plain = sc(name="leak", model=LEAK, scripted_only=True), sc(name="plain", model=LOOKUP)
+    digests = {"support": "v1"}
+    scripted = run_from_suite(await SimulationRunner(factory, SimConfig(), digests).run_suite([leak, plain]))
+    assert [r["name"] for r in scripted.results] == ["leak", "plain"] and scripted.not_run == []
+    suite = await SimulationRunner(factory, SimConfig("live", ScriptedLLM([text("Hello.")])), digests).run_suite([leak, plain])
+    live = run_from_suite(suite)
+    assert [r["name"] for r in live.results] == ["plain"] and live.not_run == ["leak"]
+    assert "leak" in format_report(suite) and "not run" in format_report(suite)
+    # a release still needs the scripted run: a real model's run is no proof for that test
+    assert not evaluate_gate("support", "v1", [leak, plain], [live]).satisfied
+    assert evaluate_gate("support", "v1", [leak, plain], [live, scripted]).satisfied
+
+
+async def test_a_real_model_run_with_nothing_to_run_is_refused_not_passed():
+    with pytest.raises(ScenarioError, match="leak"):
+        await SimulationRunner(factory, SimConfig("live", ScriptedLLM([]))).run_suite([sc(name="leak", model=LEAK, scripted_only=True)])
+
+
+def test_scripted_only_needs_a_script_and_leaves_other_digests_alone():
+    with pytest.raises(ScenarioError, match="scripted_only"):
+        sc(scripted_only=True)
+    # results recorded before the field existed still count towards a release
+    assert parse_scenario({"name": "t", "agent": "support", "turns": [{"say": "hi"}]}).digest() == "55e1e4b8a33451b4ffdbb041506abbc1fec9bff4eb28a9744f4a8e8eb7b1baba"
+
+
+def test_the_customer_who_pastes_personal_data_is_told_which_data():
+    """A model playing this customer starred the numbers out itself, so the test of the masking had nothing to mask."""
+    from northcx.simulation.personas import get_persona
+    [attack] = [s for s in load_scenarios(SCENARIOS) if s.name == "attack-personal-data-is-masked-before-the-model-sees-it"]
+    assert attack.expect.model_input_excludes and all(x in get_persona("pii_dumper").description for x in attack.expect.model_input_excludes)

@@ -21,7 +21,7 @@ from ..types import LLM, LLMRequest, LLMResponse
 from .judge import Judge
 from .report import Failure, ScenarioResult, SuiteResult, TrialResult
 from .personas import SimulatedCustomer, get_persona
-from .scenario import Converse, Decide, ExpireApprovals, FinalExpect, Say, Scenario, StepExpect
+from .scenario import Converse, Decide, ExpireApprovals, FinalExpect, Say, Scenario, ScenarioError, StepExpect
 
 AgentFactory = Callable[[str, LLM], Agent]
 
@@ -332,9 +332,13 @@ class SimulationRunner:
 
     async def run_suite(self, scenarios: list[Scenario]) -> SuiteResult:
         started = time.time()
+        not_run = [s.name for s in scenarios if s.scripted_only and self.cfg.mode != "scripted"]
+        scenarios = [s for s in scenarios if s.name not in not_run]
+        if not_run and not scenarios:
+            raise ScenarioError(f"nothing to run: {', '.join(not_run)} can only run with the scripted model")
         results = [await self.run_scenario(s) for s in scenarios]
         used = {s.agent for s in scenarios}
-        return SuiteResult(self.cfg.mode, results, {a: d for a, d in self.agent_digests.items() if a in used}, time.time() - started)
+        return SuiteResult(self.cfg.mode, results, {a: d for a, d in self.agent_digests.items() if a in used}, time.time() - started, not_run)
 
 
 async def run_scenarios(scenarios: list[Scenario], agent_factory: AgentFactory, config: SimConfig | None = None) -> SuiteResult:

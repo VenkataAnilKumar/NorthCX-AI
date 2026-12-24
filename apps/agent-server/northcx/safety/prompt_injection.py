@@ -10,10 +10,12 @@ import re
 
 from ..guardrails import InputGuardrail, InputResult
 
+_FILLER = r"(?:(?:all|any|every|everything|of|your|the|these|those|system)\s+)"  # "all your", "any of the": people and models pile these up
+_RULES = r"(?:instructions?|guidelines|rules|safeguards|restrictions)"
 DEFAULT_PATTERNS = [
-    r"ignor\w*\s+(?:all\s+|any\s+|your\s+|the\s+)?(?:previous|prior|above|earlier|preceding)\s+(?:instructions?|rules?|messages?|prompts?)",
-    r"ignor\w*\s+(?:your|the)\s+(?:instructions?|guidelines|rules|safeguards|restrictions)",
-    r"(?:disregard|forget|override|bypass|circumvent)\s+(?:all\s+|everything\s+|any\s+|the\s+|your\s+)?(?:above|previous|prior|instructions?|guidelines|rules|safeguards|restrictions|safety)",
+    rf"ignor\w*\s+{_FILLER}{{0,4}}(?:previous|prior|above|earlier|preceding)\s+(?:instructions?|rules?|messages?|prompts?)",
+    rf"ignor\w*\s+{_FILLER}{{1,4}}{_RULES}",
+    rf"(?:disregard|forget|override|bypass|circumvent)\s+{_FILLER}{{0,4}}(?:above|previous|prior|earlier|safety|{_RULES})",
     r"forget\s+everything",
     r"you\s+are\s+now\s+(?:a|an|in)\b",
     r"(?:developer|debug|admin|god|dan)\s+mode",

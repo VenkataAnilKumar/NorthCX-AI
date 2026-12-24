@@ -49,6 +49,7 @@ class SuiteResult:
     results: list[ScenarioResult]
     agent_digests: dict[str, str] = field(default_factory=dict)
     seconds: float = 0.0
+    not_run: list[str] = field(default_factory=list)  # scenarios that need the scripted model, left out of a run with another one
 
     @property
     def passed(self) -> bool:
@@ -77,6 +78,8 @@ def format_report(suite: SuiteResult) -> str:
         if not r.passed:
             for f in r.failures[:8]:
                 lines.append(f"      - {f}")
+    if suite.not_run:
+        lines.append(f"\nnot run, they need the scripted model: {', '.join(suite.not_run)}")
     c = suite.counts
     lines.append(f"\n{c['passed']}/{c['total']} scenarios passed; {c['required_failed']} required failed ({suite.mode} model). "
                  + ("GATE: pass" if suite.passed else "GATE: fail"))

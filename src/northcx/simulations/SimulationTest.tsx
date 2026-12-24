@@ -162,7 +162,9 @@ export const TestPanel = memo<TestPanelProps>(
 
     const { good, label } = standingOf(summary ?? {});
     const recorded = !!data.definition.model;
-    const modes = all.modes.filter((mode) => mode !== 'scripted' || recorded);
+    const modes = all.modes.filter((mode) =>
+      mode === 'scripted' ? recorded : !data.definition.scripted_only,
+    );
     // NorthCX runs every test whose name holds the one asked for.
     const also = all.tests.filter((test) => test.name !== name && test.name.includes(name));
 

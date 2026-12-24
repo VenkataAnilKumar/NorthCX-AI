@@ -46,6 +46,15 @@ Copy `.env.example` to `.env` and set these. The example file explains the rest.
 | `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                             |
 | `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                            |
 
+To use Google's Gemini for the customer agents, set these two in place of `ANTHROPIC_API_KEY`:
+
+```bash
+GEMINI_API_KEY=your key from Google AI Studio
+NORTHCX_PROVIDERS_FILE=examples/config/gemini.yaml
+```
+
+[That file](../apps/agent-server/examples/config/gemini.yaml) names the model. Google's free plan allows only a few requests a minute, and each customer message takes two or three. Once the limit is reached, customers are passed to a person. Use a paid Google project for real customers.
+
 To try the product without a model, set `NORTHCX_DEMO=1` in place of `ANTHROPIC_API_KEY`. Replies then come from keyword rules, not an AI.
 
 The agent server's other settings go in the same `.env`. [Running the agent server](../apps/agent-server/docs/deployment-guide.md) explains each one.
@@ -103,7 +112,7 @@ To delete old conversations by themselves, set `NORTHCX_RETENTION_DAYS` in `.env
 
 Open **Settings → AI models** and add a key for one provider. OpenAI is the default, so its key covers the main features. This is for your team's assistants. Customer agents use the model set in `.env`.
 
-No chat with a real model has been tested yet.
+No assistant chat with a real model has been tested yet. Customer agents have been: see [Tried with real models](../apps/agent-server/docs/model-providers.md#tried-with-real-models).
 
 ## Run a finished build
 

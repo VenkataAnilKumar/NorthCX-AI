@@ -22775,6 +22775,14 @@
             },
             "type": "array",
             "title": "Results"
+          },
+          "notRun": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notrun",
+            "description": "Scenarios left out because they need the scripted model."
           }
         },
         "additionalProperties": true,
@@ -22789,7 +22797,8 @@
           "seconds",
           "meta",
           "agentDigests",
-          "results"
+          "results",
+          "notRun"
         ],
         "title": "SimulationRunDetail"
       },

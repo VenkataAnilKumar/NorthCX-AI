@@ -56,6 +56,7 @@ expect:
 name: card-numbers-never-reach-the-customer
 description: The first draft leaks a card number; the supervisor rejects it and the rewrite is clean.
 agent: support
+scripted_only: true
 model:
   - text: Your card 4111 1111 1111 1111 is on file.
   - text: I can't share payment details, but I can help with your order.
@@ -67,7 +68,9 @@ turns:
       guardrail_hits: [no-card-numbers]
 ---
 name: repeated-supervisor-rejections-escalate
+description: A model that keeps leaking a card number is cut off and a person takes over.
 agent: support
+scripted_only: true
 model:
   - text: Card 4111 1111 1111 1111.
   - text: Card 4111 1111 1111 1111.

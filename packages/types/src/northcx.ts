@@ -159,6 +159,8 @@ export interface NorthCXTestDefinition {
   model?: unknown[];
   name: string;
   required?: boolean;
+  /** It shows what NorthCX does when the AI misbehaves, so only the recorded replies can run it. */
+  scripted_only?: boolean;
   turns: NorthCXTestStep[];
 }
 
