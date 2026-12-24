@@ -161,6 +161,28 @@ services:
     networks:
       - northcx-network
 
+  # Copies the uploaded files out of the store or back into it, when you ask: see "Back up and restore" in docs/setup.md
+  files:
+    image: rustfs/rc:latest
+    profiles: ['tools']
+    environment:
+      - 'HOME=/tmp'
+      - 'STORE_KEY=${RUSTFS_ACCESS_KEY}'
+      - 'STORE_SECRET=${RUSTFS_SECRET_KEY}'
+    entrypoint:
+      - /bin/sh
+      - -euc
+      - |
+        rc alias set store http://rustfs:9000 "$$STORE_KEY" "$$STORE_SECRET" > /dev/null
+        case "$${1:-}" in
+          backup) rc mirror --overwrite store/northcx /backup ;;
+          restore) rc mirror --overwrite /backup store/northcx ;;
+          *) echo 'Say backup or restore.'; exit 2 ;;
+        esac
+      - files
+    networks:
+      - northcx-network
+
   rustfs-init:
     image: rustfs/rc:latest
     container_name: northcx-rustfs-init
