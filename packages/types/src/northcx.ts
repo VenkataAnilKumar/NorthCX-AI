@@ -30,76 +30,17 @@ export type NorthCXConversation = AgentServer.Transcript;
 
 export type NorthCXAgent = AgentServer.AgentSummary;
 
-/** A group of documents, for example a help centre. */
-export interface NorthCXKnowledgeSource {
-  createdAt: number;
-  id: string;
-  name: string;
-  /** Days after which its documents count as out of date; `null` for never. */
-  staleAfterDays: number | null;
-}
+export type NorthCXKnowledgeSource = AgentServer.KnowledgeSource;
 
-export interface NorthCXKnowledgeDocument {
-  /** How many passages agents can find in it. */
-  chunks: number;
-  /** Unique within its source. */
-  externalId: string;
-  id: string;
-  ingestedAt: number;
-  sourceId: string;
-  /** When its content was last known to be right, if anyone said so. */
-  sourceUpdatedAt: number | null;
-  stale: boolean;
-  title: string;
-  url: string | null;
-}
+export type NorthCXKnowledgeDocument = AgentServer.KnowledgeDocument;
 
-export interface NorthCXKnowledgeDocumentText extends NorthCXKnowledgeDocument {
-  text: string;
-  /** Saved before NorthCX kept originals, so the text was put together from its passages. */
-  textRebuilt: boolean;
-}
+export type NorthCXSaveStatus = AgentServer.KnowledgeDocumentSaved['status'];
 
-export type NorthCXSaveStatus = 'created' | 'unchanged' | 'updated';
+export type NorthCXPassage = AgentServer.KnowledgePassage;
 
-export interface NorthCXPassage {
-  documentId: string;
-  section: string;
-  sourceId: string;
-  stale: boolean;
-  text: string;
-  title: string;
-  updatedAt: number;
-  url: string | null;
-}
+export type NorthCXCrawl = AgentServer.Crawl;
 
-/** One reading of a website into a source. */
-export interface NorthCXCrawl {
-  created: number;
-  fetched: number;
-  finishedAt: number | null;
-  host: string;
-  jobId: string;
-  message: string | null;
-  pruned: number;
-  /** Reason → number of pages. */
-  skipped: Record<string, number>;
-  sourceId: string;
-  startedAt: number;
-  state: string;
-  unchanged: number;
-  updated: number;
-}
-
-export interface NorthCXCrawlSchedule {
-  enabled: boolean;
-  everyHours: number;
-  id: string;
-  lastResult: string | null;
-  nextRun: number;
-  sourceId: string;
-  url: string;
-}
+export type NorthCXCrawlSchedule = AgentServer.CrawlSchedule;
 
 export interface NorthCXWebsites {
   crawls: NorthCXCrawl[];
@@ -117,33 +58,15 @@ export interface NorthCXWebsiteSettings {
   url: string;
 }
 
-/** Whether search also matches by meaning, or by words alone. */
-export interface NorthCXSearchIndex {
-  enabled: boolean;
-  lastError?: string | null;
-  /** Passages still being prepared. */
-  pending?: number;
-}
-
 export type NorthCXRate = AgentServer.Rate;
 
 export type NorthCXOverview = AgentServer.Overview;
 
-export interface NorthCXDay {
-  conversations: number;
-  errors: number;
-  /** Midnight UTC, in seconds since 1970. */
-  start: number;
-  turns: number;
-}
+export type NorthCXDay = AgentServer.DayFigures;
 
 export interface NorthCXAnalytics {
   days: NorthCXDay[];
-  /** What customers asked for in vain. Personal data in it is masked. */
-  gaps: {
-    messagesBeforeHandoff: { count: number; message: string }[];
-    unansweredSearches: { count: number; query: string }[];
-  };
+  gaps: AgentServer.KnowledgeGaps;
   /** The period of the same length just before. */
   previous: NorthCXOverview;
   summary: NorthCXOverview;
@@ -168,18 +91,7 @@ export interface NorthCXNewAccessKey {
   secret: string;
 }
 
-/** One thing someone did, or tried to. It never holds what a customer said. */
-export interface NorthCXAuditEntry {
-  action: string;
-  actor: string;
-  at: number;
-  detail: Record<string, unknown>;
-  id: number;
-  keyId: string | null;
-  outcome: string;
-  role: string;
-  target: string;
-}
+export type NorthCXAuditEntry = AgentServer.AuditEntry;
 
 export interface NorthCXAuditFilter {
   action?: string;
@@ -192,12 +104,7 @@ export interface NorthCXAuditPage {
   more: boolean;
 }
 
-/** Whether every entry is as it was written. */
-export interface NorthCXAuditCheck {
-  brokenAt?: number | null;
-  checked?: number;
-  ok: boolean;
-}
+export type NorthCXAuditCheck = AgentServer.AuditCheck;
 
 export interface NorthCXStatus {
   /** The operator has set NORTHCX_API_URL. */
@@ -211,164 +118,33 @@ export interface NorthCXStatus {
 /** Names a customer by the company's own identifier, or as the customer of a conversation. */
 export type NorthCXCustomerTarget = { customerId: string } | { sessionId: string };
 
-/** What was deleted with a customer. */
-export interface NorthCXErasure {
-  removed: Record<string, number>;
-  sessions: number;
-}
+export type NorthCXErasure = AgentServer.CustomerErased;
 
-/** A conversation of one customer. Personal data in it is masked. */
-export interface NorthCXCustomerConversation {
-  agentId: string;
-  channel: string | null;
-  endedAt: number;
-  firstMessage: string;
-  handedOff: boolean;
-  lastStatus: string;
-  rating: number | null;
-  /** A colleague's verdict on the conversation, if there is one. */
-  review: string | null;
-  sessionId: string;
-  startedAt: number;
-  turns: number;
-}
+export type NorthCXCustomerConversation = AgentServer.CustomerConversation;
 
-/** Something agents remember about a customer and may use. */
-export interface NorthCXCustomerFact {
-  addedBy: string;
-  createdAt: number;
-  id: string;
-  text: string;
-}
+export type NorthCXCustomer = AgentServer.Customer;
 
-export interface NorthCXCustomerNote {
-  author: string;
-  createdAt: number;
-  id: string;
-  note: string;
-}
-
-export interface NorthCXCustomer {
-  facts: NorthCXCustomerFact[];
-  /** Masked where it holds personal data, such as an email address. */
-  id: string;
-  idMasked: boolean;
-  notes: NorthCXCustomerNote[];
-  /** A one-way code; NorthCX's audit log uses it instead of the identifier. */
-  ref: string;
-  satisfaction: { average: number | null; handedOff: number; rated: number };
-  /** Every conversation, including those older than the timeline goes back. */
-  sessions: number;
-  timeline: NorthCXCustomerConversation[];
-  /** The timeline leaves out older conversations within its window. */
-  truncated: boolean;
-  windowDays: number;
-}
-
-/** A conversation that mentions an order number. */
-export interface NorthCXOrderMatch {
-  agentId: string;
-  /** `null` when nobody knows who the customer was. */
-  customerRef: string | null;
-  firstMessage: string;
-  sessionId: string;
-  startedAt: number;
-}
-
-export interface NorthCXOrderMatches {
-  matches: NorthCXOrderMatch[];
-  /** NorthCX could not look through every conversation. */
-  truncated: boolean;
-  windowDays: number;
-}
+export type NorthCXOrderMatches = AgentServer.OrderMatches;
 
 export type NorthCXReviewInput = Omit<AgentServer.ConversationReview, 'reviewedAt' | 'reviewer'>;
 
 export type NorthCXReview = AgentServer.ConversationReview;
 
-/** A conversation worth a person's look, and why. */
-export interface NorthCXReviewItem {
-  agentId: string;
-  endedAt: number;
-  firstMessage: string;
-  reasons: string[];
-  review: NorthCXReview | null;
-  sessionId: string;
-}
+export type NorthCXReviewItem = AgentServer.ReviewItem;
 
 export interface NorthCXQualityResults {
-  /** How far the automatic score agrees with people's reviews. */
-  calibration: {
-    agreement: NorthCXRate;
-    compared: number;
-    disagreements: { score: number; sessionId: string; verdict: string }[];
-    /** The same for opinions asked of the AI model. */
-    model: { agreement: NorthCXRate; compared: number; judged: number };
-  };
-  reviews: {
-    correctRate: NorthCXRate;
-    escalationCorrectness: NorthCXRate;
-    failuresByKind: Record<string, number>;
-    reviewed: number;
-  };
-  scores: {
-    averageScore: number | null;
-    byAgent: { agent: string; average: number; scored: number }[];
-    byCheck: { failed: number; id: string; label: string; passed: number }[];
-    conversations: number;
-    lowest: {
-      agentId: string;
-      criteria: { id: string; label: string; reason: string | null; result: string }[];
-      score: number;
-      sessionId: string;
-      startedAt: number;
-    }[];
-    passMark: number;
-    passRate: NorthCXRate;
-    scored: number;
-    /** There were more conversations than NorthCX scores at once. */
-    truncated: boolean;
-  };
+  calibration: AgentServer.Calibration;
+  reviews: AgentServer.ReviewQuality;
+  scores: AgentServer.Scorecards;
 }
 
-/** One rule of the scorecard, checked against what NorthCX recorded. */
-export interface NorthCXRule {
-  check: string;
-  id: string;
-  label: string;
-  /** The rating or number of messages, for the checks that need one. */
-  n?: number;
-  phrases?: string[];
-  weight: number;
-}
+export type NorthCXRule = AgentServer.RubricRule;
 
-export interface NorthCXScorecardInput {
-  criteria: NorthCXRule[];
-  passMark: number;
-  /** Share of other conversations also sent for review, 0 to 1. */
-  sample: number;
-}
+export type NorthCXScorecardInput = Pick<NorthCXScorecard, 'criteria' | 'passMark' | 'sample'>;
 
-export interface NorthCXScorecard extends NorthCXScorecardInput {
-  isDefault: boolean;
-  version: number;
-}
+export type NorthCXScorecard = AgentServer.Rubric;
 
-/** What the AI model thinks of a conversation. */
-export interface NorthCXOpinion {
-  reason: string;
-  verdict: 'good' | 'poor';
-}
-
-export interface NorthCXCoachingNote {
-  /** The person or agent the note is for. */
-  about: string;
-  author: string;
-  createdAt: number;
-  id: string;
-  note: string;
-  sessionId: string;
-}
+export type NorthCXOpinion = AgentServer.ModelOpinion;
 
 /** One step of a test. NorthCX defines the format; the app only reads and writes the parts it has a control for. */
 export type NorthCXTestStep = Record<string, unknown>;
@@ -386,17 +162,11 @@ export interface NorthCXTestDefinition {
   turns: NorthCXTestStep[];
 }
 
-export interface NorthCXTest {
+export type NorthCXTest = Omit<AgentServer.ScenarioDetail, 'definition'> & {
   definition: NorthCXTestDefinition;
-  editable: boolean;
-  name: string;
-  required: boolean;
-  source: 'file' | 'managed';
-  updatedAt: number | null;
-  updatedBy: string | null;
-}
+};
 
-export type NorthCXTestMode = 'demo' | 'live' | 'scripted';
+export type NorthCXTestMode = AgentServer.SimulationRun['mode'];
 
 export interface NorthCXTestRequest {
   agent: string;
@@ -423,13 +193,10 @@ export interface NorthCXTestSummary {
   required: boolean;
 }
 
-export interface NorthCXReleaseCheck {
-  agent: string;
-  covered: number;
-  reasons: string[];
-  required: number;
-  satisfied: boolean;
-}
+export type NorthCXReleaseCheck = Pick<
+  AgentServer.Gate,
+  'agent' | 'covered' | 'reasons' | 'required' | 'satisfied'
+>;
 
 export interface NorthCXTests {
   canSave: boolean;
@@ -438,42 +205,18 @@ export interface NorthCXTests {
   tests: NorthCXTestSummary[];
 }
 
-export interface NorthCXTestFailure {
-  actual: unknown;
-  check: string;
-  expected: unknown;
-  where: string;
-}
+export type NorthCXTestFailure = AgentServer.SimulationFailure;
 
-export interface NorthCXTestResult {
-  agent: string;
-  agent_digest: string | null;
-  name: string;
-  notes: string[];
-  passed: boolean;
-  required: boolean;
-  scenario_digest: string;
-  /** A test may be repeated when a real model runs it. */
-  trials: { failures: NorthCXTestFailure[]; passed: boolean }[];
-}
+export type NorthCXTestResult = AgentServer.SimulationResult;
 
-export interface NorthCXTestRunSummary {
-  counts: { failed: number; passed: number; total: number };
-  createdAt: number;
-  id: string;
-  mode: NorthCXTestMode;
-  passed: boolean;
-}
+export type NorthCXTestRunSummary = AgentServer.SimulationRun;
 
-export interface NorthCXTestRun extends NorthCXTestRunSummary {
-  results: NorthCXTestResult[];
-}
+export type NorthCXTestRun = AgentServer.SimulationRunDetail;
 
 /** A test made from a real conversation, for a person to check before saving. */
-export interface NorthCXTestDraft {
+export type NorthCXTestDraft = Omit<AgentServer.ScenarioDraft, 'scenario'> & {
   scenario: NorthCXTestDefinition;
-  warnings: string[];
-}
+};
 
 /** An agent's definition. NorthCX defines the format; the app only changes the parts it has a control for. */
 export interface NorthCXAgentSpec {
@@ -539,79 +282,24 @@ export interface NorthCXAutomationStep {
   kind: string;
 }
 
-export interface NorthCXAutomationTrigger {
-  event?: string;
-  everyHours?: number;
-  type: 'event' | 'manual' | 'schedule' | 'webhook';
-  /** A condition on what the trigger brings with it. */
-  when?: string;
-}
+export type NorthCXAutomationTrigger = AgentServer.AutomationTrigger;
 
-export interface NorthCXAutomationDefinition {
+export type NorthCXAutomationDefinition = {
   description?: string;
   id: string;
   limits?: { maxSeconds: number };
   name: string;
   steps: NorthCXAutomationStep[];
   trigger: NorthCXAutomationTrigger;
-}
+};
 
-export type NorthCXAutomationStatus =
-  'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+export type NorthCXAutomationRun = AgentServer.AutomationRun;
 
-export interface NorthCXAutomationRun {
-  automationId: string;
-  /** Who started it: a person's name, or what triggered it. */
-  by: string;
-  endedAt: number | null;
-  error: string | null;
-  id: string;
-  startedAt: number;
-  status: 'failed' | 'rejected' | 'running' | 'stopped' | 'succeeded' | 'timed_out' | 'waiting';
-  steps: {
-    ask?: string;
-    decidedBy?: string;
-    error?: string;
-    id: string;
-    kind: string;
-    note?: string;
-    output?: string;
-    status: string;
-    /** What a branch did: `continue`, `stop` or `skip 2`. */
-    took?: string;
-  }[];
-  trigger: string;
-  version: number;
-  /** Set while the run waits for a person to answer. */
-  waiting: {
-    approver: { group?: string; role?: string } | null;
-    ask: string;
-    /** The start of the result the person is asked about. */
-    preview: string;
-    until: number;
-  } | null;
-}
+export type NorthCXAutomation = AgentServer.AutomationSummary;
 
-/** An automation, by its newest version. An earlier version may be the one that runs. */
-export interface NorthCXAutomation {
-  /** Why the newest version was approved or not. */
-  decisionNote: string | null;
-  id: string;
-  lastRun: NorthCXAutomationRun | null;
-  name: string;
-  nextRun: number | null;
-  paused: boolean;
-  status: NorthCXAutomationStatus;
-  trigger: NorthCXAutomationTrigger;
-  updatedAt: number;
-  version: number;
-}
-
-export interface NorthCXAutomationDetail extends NorthCXAutomation {
+export type NorthCXAutomationDetail = Omit<AgentServer.AutomationDetail, 'definition'> & {
   definition: NorthCXAutomationDefinition;
-  /** Newest first. */
-  versions: { status: NorthCXAutomationStatus; version: number }[];
-}
+};
 
 export interface NorthCXAutomations {
   automations: NorthCXAutomation[];
@@ -621,14 +309,11 @@ export interface NorthCXAutomations {
   waiting: NorthCXAutomationRun[];
 }
 
-/** What an automation can use on this server. */
-export interface NorthCXAutomationCatalog {
-  agents: string[];
-  assistants: string[];
-  destinations: string[];
-  events: string[];
-  reports: string[];
-}
+/** What an automation can use on this server, as far as these screens offer it. */
+export type NorthCXAutomationCatalog = Pick<
+  AgentServer.AutomationCatalog,
+  'agents' | 'assistants' | 'destinations' | 'events' | 'reports'
+>;
 
 export type NorthCXAutomationAction =
   'approve' | 'pause' | 'propose' | 'reject' | 'resume' | 'retire';

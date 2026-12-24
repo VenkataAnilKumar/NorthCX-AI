@@ -2723,7 +2723,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Audit Log V1 Audit Get"
+                  "title": "Response Audit Log V1 Audit Get",
+                  "$ref": "#/components/schemas/AuditPage"
                 }
               }
             }
@@ -2756,6 +2757,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AuditNames",
                   "title": "Response Audit Names V1 Audit Names Get"
                 }
               }
@@ -2778,6 +2780,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AuditCheck",
                   "title": "Response Audit Verify V1 Audit Verify Get"
                 }
               }
@@ -2829,7 +2832,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response List Runs V1 Automation Runs Get"
+                  "title": "Response List Runs V1 Automation Runs Get",
+                  "$ref": "#/components/schemas/AutomationRunList"
                 }
               }
             }
@@ -2872,7 +2876,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Get Run V1 Automation Runs  Run Id  Get"
+                  "title": "Response Get Run V1 Automation Runs  Run Id  Get",
+                  "$ref": "#/components/schemas/AutomationRun"
                 }
               }
             }
@@ -2926,7 +2931,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Decide Run V1 Automation Runs  Run Id  Decision Post"
+                  "title": "Response Decide Run V1 Automation Runs  Run Id  Decision Post",
+                  "$ref": "#/components/schemas/AutomationRun"
                 }
               }
             }
@@ -2958,6 +2964,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Enabled",
                   "title": "Response Get Settings V1 Automation Settings Get"
                 }
               }
@@ -2989,6 +2996,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Enabled",
                   "title": "Response Put Settings V1 Automation Settings Put"
                 }
               }
@@ -3021,6 +3029,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AutomationList",
                   "title": "Response List Automations V1 Automations Get"
                 }
               }
@@ -3051,6 +3060,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AutomationSaved",
                   "title": "Response Create V1 Automations Post"
                 }
               }
@@ -3084,6 +3094,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AutomationCatalog",
                   "title": "Response Catalog V1 Automations Catalog Get"
                 }
               }
@@ -3203,7 +3214,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Get Automation V1 Automations  Automation Id  Get"
+                  "title": "Response Get Automation V1 Automations  Automation Id  Get",
+                  "$ref": "#/components/schemas/AutomationDetail"
                 }
               }
             }
@@ -3254,7 +3266,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Revise V1 Automations  Automation Id  Put"
+                  "title": "Response Revise V1 Automations  Automation Id  Put",
+                  "$ref": "#/components/schemas/AutomationSaved"
                 }
               }
             }
@@ -3307,7 +3320,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Approve V1 Automations  Automation Id  Approve Post"
+                  "title": "Response Approve V1 Automations  Automation Id  Approve Post",
+                  "$ref": "#/components/schemas/Automation"
                 }
               }
             }
@@ -3394,7 +3408,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Pause One V1 Automations  Automation Id  Pause Post"
+                  "title": "Response Pause One V1 Automations  Automation Id  Pause Post",
+                  "$ref": "#/components/schemas/AutomationPaused"
                 }
               }
             }
@@ -3437,7 +3452,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Propose V1 Automations  Automation Id  Propose Post"
+                  "title": "Response Propose V1 Automations  Automation Id  Propose Post",
+                  "$ref": "#/components/schemas/Automation"
                 }
               }
             }
@@ -3490,7 +3506,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Reject V1 Automations  Automation Id  Reject Post"
+                  "title": "Response Reject V1 Automations  Automation Id  Reject Post",
+                  "$ref": "#/components/schemas/Automation"
                 }
               }
             }
@@ -3533,7 +3550,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Resume One V1 Automations  Automation Id  Resume Post"
+                  "title": "Response Resume One V1 Automations  Automation Id  Resume Post",
+                  "$ref": "#/components/schemas/AutomationPaused"
                 }
               }
             }
@@ -3586,7 +3604,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Retire V1 Automations  Automation Id  Retire Post"
+                  "title": "Response Retire V1 Automations  Automation Id  Retire Post",
+                  "$ref": "#/components/schemas/Automation"
                 }
               }
             }
@@ -3644,6 +3663,16 @@
               }
             }
           },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationRun"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -3692,7 +3721,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Runs V1 Automations  Automation Id  Runs Get"
+                  "title": "Response Runs V1 Automations  Automation Id  Runs Get",
+                  "$ref": "#/components/schemas/AutomationRunList"
                 }
               }
             }
@@ -4709,7 +4739,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Remove Fact V1 Customers Facts  Fact Id  Remove Post"
+                  "title": "Response Remove Fact V1 Customers Facts  Fact Id  Remove Post",
+                  "$ref": "#/components/schemas/FactRemoved"
                 }
               }
             }
@@ -4752,6 +4783,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/OrderMatches",
                   "title": "Response Find V1 Customers Find Post"
                 }
               }
@@ -4795,6 +4827,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Customer",
                   "title": "Response Lookup V1 Customers Lookup Post"
                 }
               }
@@ -4837,6 +4870,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/CustomerNoteEntry",
                   "title": "Response Add Note V1 Customers Notes Post"
                 }
               }
@@ -4890,7 +4924,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Delete Note V1 Customers Notes  Note Id  Delete Post"
+                  "title": "Response Delete Note V1 Customers Notes  Note Id  Delete Post",
+                  "$ref": "#/components/schemas/Deleted"
                 }
               }
             }
@@ -4933,6 +4968,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/CustomerIdentifier",
                   "title": "Response Reveal V1 Customers Reveal Post"
                 }
               }
@@ -4965,6 +5001,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Enabled",
                   "title": "Response Get Settings V1 Customers Settings Get"
                 }
               }
@@ -4995,6 +5032,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Enabled",
                   "title": "Response Put Settings V1 Customers Settings Put"
                 }
               }
@@ -5964,7 +6002,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Insights Gaps V1 Insights Gaps Get"
+                  "title": "Response Insights Gaps V1 Insights Gaps Get",
+                  "$ref": "#/components/schemas/KnowledgeGaps"
                 }
               }
             }
@@ -6123,7 +6162,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Review Quality V1 Insights Review Quality Get"
+                  "title": "Response Review Quality V1 Insights Review Quality Get",
+                  "$ref": "#/components/schemas/ReviewQuality"
                 }
               }
             }
@@ -6225,7 +6265,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Insights Series V1 Insights Timeseries Get"
+                  "title": "Response Insights Series V1 Insights Timeseries Get",
+                  "$ref": "#/components/schemas/FigureSeries"
                 }
               }
             }
@@ -6288,6 +6329,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/NewAccessKey",
                   "title": "Response Create Key V1 Keys Post"
                 }
               }
@@ -6331,7 +6373,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Revoke Key V1 Keys  Key Id  Revoke Post"
+                  "title": "Response Revoke Key V1 Keys  Key Id  Revoke Post",
+                  "$ref": "#/components/schemas/AccessKey"
                 }
               }
             }
@@ -6363,6 +6406,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/CrawlList",
                   "title": "Response Kb Crawls V1 Knowledge Crawls Get"
                 }
               }
@@ -6466,7 +6510,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Documents V1 Knowledge Documents Get"
+                  "title": "Response Kb Documents V1 Knowledge Documents Get",
+                  "$ref": "#/components/schemas/KnowledgeDocumentList"
                 }
               }
             }
@@ -6498,6 +6543,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/SearchIndex",
                   "title": "Response Kb Index V1 Knowledge Index Get"
                 }
               }
@@ -6543,6 +6589,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/CrawlScheduleList",
                   "title": "Response Kb Schedules V1 Knowledge Schedules Get"
                 }
               }
@@ -6576,7 +6623,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Schedule Delete V1 Knowledge Schedules  Schedule Id  Delete"
+                  "title": "Response Kb Schedule Delete V1 Knowledge Schedules  Schedule Id  Delete",
+                  "$ref": "#/components/schemas/Deleted"
                 }
               }
             }
@@ -6629,7 +6677,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Schedule Enabled V1 Knowledge Schedules  Schedule Id  Enabled Post"
+                  "title": "Response Kb Schedule Enabled V1 Knowledge Schedules  Schedule Id  Enabled Post",
+                  "$ref": "#/components/schemas/Enabled"
                 }
               }
             }
@@ -6698,7 +6747,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Search V1 Knowledge Search Get"
+                  "title": "Response Kb Search V1 Knowledge Search Get",
+                  "$ref": "#/components/schemas/KnowledgePassageList"
                 }
               }
             }
@@ -6730,6 +6780,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/KnowledgeSourceList",
                   "title": "Response Kb Sources V1 Knowledge Sources Get"
                 }
               }
@@ -6760,6 +6811,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/KnowledgeSource",
                   "title": "Response Kb Create Source V1 Knowledge Sources Post"
                 }
               }
@@ -6814,7 +6866,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Update Source V1 Knowledge Sources  Source Id  Put"
+                  "title": "Response Kb Update Source V1 Knowledge Sources  Source Id  Put",
+                  "$ref": "#/components/schemas/KnowledgeSource"
                 }
               }
             }
@@ -6855,7 +6908,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Delete Source V1 Knowledge Sources  Source Id  Delete"
+                  "title": "Response Kb Delete Source V1 Knowledge Sources  Source Id  Delete",
+                  "$ref": "#/components/schemas/KnowledgeSourceDeleted"
                 }
               }
             }
@@ -6909,7 +6963,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Crawl V1 Knowledge Sources  Source Id  Crawl Post"
+                  "title": "Response Kb Crawl V1 Knowledge Sources  Source Id  Crawl Post",
+                  "$ref": "#/components/schemas/Crawl"
                 }
               }
             }
@@ -6961,7 +7016,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Get Document V1 Knowledge Sources  Source Id  Documents  External Id  Get"
+                  "title": "Response Kb Get Document V1 Knowledge Sources  Source Id  Documents  External Id  Get",
+                  "$ref": "#/components/schemas/KnowledgeDocumentText"
                 }
               }
             }
@@ -7021,7 +7077,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Put Document V1 Knowledge Sources  Source Id  Documents  External Id  Put"
+                  "title": "Response Kb Put Document V1 Knowledge Sources  Source Id  Documents  External Id  Put",
+                  "$ref": "#/components/schemas/KnowledgeDocumentSaved"
                 }
               }
             }
@@ -7071,7 +7128,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Delete Document V1 Knowledge Sources  Source Id  Documents  External Id  Delete"
+                  "title": "Response Kb Delete Document V1 Knowledge Sources  Source Id  Documents  External Id  Delete",
+                  "$ref": "#/components/schemas/Deleted"
                 }
               }
             }
@@ -7157,7 +7215,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Import V1 Knowledge Sources  Source Id  Import Post"
+                  "title": "Response Kb Import V1 Knowledge Sources  Source Id  Import Post",
+                  "$ref": "#/components/schemas/KnowledgeFileImported"
                 }
               }
             }
@@ -7211,7 +7270,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Kb Schedule V1 Knowledge Sources  Source Id  Schedule Post"
+                  "title": "Response Kb Schedule V1 Knowledge Sources  Source Id  Schedule Post",
+                  "$ref": "#/components/schemas/CrawlSchedule"
                 }
               }
             }
@@ -8525,6 +8585,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/CustomerErased",
                   "title": "Response Privacy Erase Request V1 Privacy Erase Post"
                 }
               }
@@ -8568,6 +8629,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/CustomerExport",
                   "title": "Response Privacy Export Request V1 Privacy Export Post"
                 }
               }
@@ -8698,7 +8760,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Quality Calibration V1 Quality Calibration Get"
+                  "title": "Response Quality Calibration V1 Quality Calibration Get",
+                  "$ref": "#/components/schemas/Calibration"
                 }
               }
             }
@@ -8764,7 +8827,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response List Coaching V1 Quality Coaching Get"
+                  "title": "Response List Coaching V1 Quality Coaching Get",
+                  "$ref": "#/components/schemas/CoachingList"
                 }
               }
             }
@@ -8804,7 +8868,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Add Coaching V1 Quality Coaching Post"
+                  "title": "Response Add Coaching V1 Quality Coaching Post",
+                  "$ref": "#/components/schemas/CoachingEntry"
                 }
               }
             }
@@ -8847,7 +8912,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Delete Coaching V1 Quality Coaching  Note Id  Delete"
+                  "title": "Response Delete Coaching V1 Quality Coaching  Note Id  Delete",
+                  "$ref": "#/components/schemas/Deleted"
                 }
               }
             }
@@ -8890,6 +8956,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/ModelOpinion",
                   "title": "Response Judge V1 Quality Judge Post"
                 }
               }
@@ -8922,6 +8989,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Rubric",
                   "title": "Response Get Rubric V1 Quality Rubric Get"
                 }
               }
@@ -8952,6 +9020,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Rubric",
                   "title": "Response Put Rubric V1 Quality Rubric Put"
                 }
               }
@@ -8982,6 +9051,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/RubricReset",
                   "title": "Response Reset Rubric V1 Quality Rubric Delete"
                 }
               }
@@ -9033,7 +9103,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Scorecards V1 Quality Scorecards Get"
+                  "title": "Response Scorecards V1 Quality Scorecards Get",
+                  "$ref": "#/components/schemas/Scorecards"
                 }
               }
             }
@@ -9431,7 +9502,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Review Queue V1 Reviews Queue Get"
+                  "title": "Response Review Queue V1 Reviews Queue Get",
+                  "$ref": "#/components/schemas/ReviewQueue"
                 }
               }
             }
@@ -13710,6 +13782,30 @@
         ],
         "title": "AgentList"
       },
+      "AgentScore": {
+        "properties": {
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "scored": {
+            "type": "integer",
+            "title": "Scored"
+          },
+          "average": {
+            "type": "number",
+            "title": "Average"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "agent",
+          "scored",
+          "average"
+        ],
+        "title": "AgentScore"
+      },
       "AgentSummary": {
         "properties": {
           "id": {
@@ -14385,6 +14481,273 @@
         ],
         "title": "Attachments"
       },
+      "AuditCheck": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "checked": {
+            "type": "integer",
+            "title": "Checked",
+            "description": "Left out, like the rest, for an organization that shares this server: the log runs through every organization's entries."
+          },
+          "brokenAt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brokenat"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "head": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Head"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "title": "AuditCheck",
+        "description": "Whether every entry is as it was written."
+      },
+      "AuditEntry": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "at": {
+            "type": "number",
+            "title": "At"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "keyId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keyid"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "actor",
+          "role",
+          "keyId",
+          "action",
+          "target",
+          "outcome",
+          "detail"
+        ],
+        "title": "AuditEntry",
+        "description": "One thing someone did, or tried to. It never holds what a customer said."
+      },
+      "AuditNames": {
+        "properties": {
+          "actors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actors"
+          },
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actions"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "actors",
+          "actions"
+        ],
+        "title": "AuditNames"
+      },
+      "AuditPage": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "entries"
+        ],
+        "title": "AuditPage"
+      },
+      "Automation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "published",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "steps": {
+            "type": "integer",
+            "title": "Steps"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "proposedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposedby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why this version was approved or not."
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "name",
+          "status",
+          "trigger",
+          "steps",
+          "createdBy",
+          "proposedBy",
+          "decidedBy",
+          "decisionNote",
+          "updatedAt"
+        ],
+        "title": "Automation",
+        "description": "One version of an automation."
+      },
+      "AutomationApprover": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "AutomationApprover"
+      },
       "AutomationBody": {
         "properties": {
           "yaml": {
@@ -14415,6 +14778,90 @@
         "type": "object",
         "title": "AutomationBody"
       },
+      "AutomationCatalog": {
+        "properties": {
+          "reports": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reports"
+          },
+          "events": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "destinations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Destinations"
+          },
+          "assistants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assistants"
+          },
+          "agents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agents"
+          },
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Kinds"
+          },
+          "tools": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Tools"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Triggers"
+          },
+          "triggerInfo": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Triggerinfo"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "reports",
+          "events",
+          "destinations",
+          "assistants",
+          "agents",
+          "kinds",
+          "tools",
+          "triggers",
+          "triggerInfo"
+        ],
+        "title": "AutomationCatalog",
+        "description": "What an automation can use on this server."
+      },
       "AutomationDecisionBody": {
         "properties": {
           "approve": {
@@ -14440,6 +14887,147 @@
         ],
         "title": "AutomationDecisionBody"
       },
+      "AutomationDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "published",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "steps": {
+            "type": "integer",
+            "title": "Steps"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "proposedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposedby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why this version was approved or not."
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "nextRun": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextrun"
+          },
+          "lastRun": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AutomationRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "definition": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Definition"
+          },
+          "yaml": {
+            "type": "string",
+            "title": "Yaml"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/AutomationVersion"
+            },
+            "type": "array",
+            "title": "Versions",
+            "description": "Newest first."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "name",
+          "status",
+          "trigger",
+          "steps",
+          "createdBy",
+          "proposedBy",
+          "decidedBy",
+          "decisionNote",
+          "updatedAt",
+          "paused",
+          "nextRun",
+          "lastRun",
+          "definition",
+          "yaml",
+          "versions"
+        ],
+        "title": "AutomationDetail"
+      },
       "AutomationDraftBody": {
         "properties": {
           "description": {
@@ -14455,6 +15043,158 @@
         ],
         "title": "AutomationDraftBody"
       },
+      "AutomationList": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "description": "Off: nothing starts, whatever each automation says."
+          },
+          "automations": {
+            "items": {
+              "$ref": "#/components/schemas/AutomationSummary"
+            },
+            "type": "array",
+            "title": "Automations"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "enabled",
+          "automations"
+        ],
+        "title": "AutomationList"
+      },
+      "AutomationPaused": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "paused"
+        ],
+        "title": "AutomationPaused"
+      },
+      "AutomationRun": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "automationId": {
+            "type": "string",
+            "title": "Automationid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "trigger": {
+            "type": "string",
+            "title": "Trigger"
+          },
+          "by": {
+            "type": "string",
+            "title": "By",
+            "description": "Who started it: a person's name, or what triggered it."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "rejected",
+              "running",
+              "stopped",
+              "succeeded",
+              "timed_out",
+              "waiting"
+            ],
+            "title": "Status"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "endedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endedat"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/AutomationRunStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "waiting": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AutomationWaiting"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set while the run waits for a person to answer."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "automationId",
+          "version",
+          "trigger",
+          "by",
+          "status",
+          "startedAt",
+          "endedAt",
+          "steps",
+          "outcome",
+          "error",
+          "waiting"
+        ],
+        "title": "AutomationRun"
+      },
       "AutomationRunBody": {
         "properties": {
           "input": {
@@ -14466,6 +15206,186 @@
         },
         "type": "object",
         "title": "AutomationRunBody"
+      },
+      "AutomationRunList": {
+        "properties": {
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/AutomationRun"
+            },
+            "type": "array",
+            "title": "Runs"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "runs"
+        ],
+        "title": "AutomationRunList"
+      },
+      "AutomationRunStep": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "endedAt": {
+            "type": "number",
+            "title": "Endedat"
+          },
+          "output": {
+            "type": "string",
+            "title": "Output"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "ask": {
+            "type": "string",
+            "title": "Ask"
+          },
+          "decidedBy": {
+            "type": "string",
+            "title": "Decidedby"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "took": {
+            "type": "string",
+            "title": "Took",
+            "description": "What a branch did: `continue`, `stop` or `skip 2`."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "startedAt"
+        ],
+        "title": "AutomationRunStep",
+        "description": "What one step did. Steps of some kinds record more than is listed here."
+      },
+      "AutomationSaved": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "published",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "steps": {
+            "type": "integer",
+            "title": "Steps"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "proposedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposedby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why this version was approved or not."
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          },
+          "definition": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Definition"
+          },
+          "webhookSecret": {
+            "type": "string",
+            "title": "Webhooksecret",
+            "description": "Shown once, for a new automation that another system starts."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "name",
+          "status",
+          "trigger",
+          "steps",
+          "createdBy",
+          "proposedBy",
+          "decidedBy",
+          "decisionNote",
+          "updatedAt",
+          "definition"
+        ],
+        "title": "AutomationSaved"
       },
       "AutomationSettingsBody": {
         "properties": {
@@ -14479,6 +15399,246 @@
           "enabled"
         ],
         "title": "AutomationSettingsBody"
+      },
+      "AutomationSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "published",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "steps": {
+            "type": "integer",
+            "title": "Steps"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "proposedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposedby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why this version was approved or not."
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "nextRun": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextrun"
+          },
+          "lastRun": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AutomationRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "name",
+          "status",
+          "trigger",
+          "steps",
+          "createdBy",
+          "proposedBy",
+          "decidedBy",
+          "decisionNote",
+          "updatedAt",
+          "paused",
+          "nextRun",
+          "lastRun"
+        ],
+        "title": "AutomationSummary",
+        "description": "An automation, by its newest version. An earlier version may be the one that runs."
+      },
+      "AutomationTrigger": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "event",
+              "manual",
+              "schedule",
+              "webhook"
+            ],
+            "title": "Type"
+          },
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "everyHours": {
+            "type": "number",
+            "title": "Everyhours"
+          },
+          "when": {
+            "type": "string",
+            "title": "When",
+            "description": "A condition on what the trigger brings with it."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "AutomationTrigger"
+      },
+      "AutomationVersion": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "published",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "version",
+          "status",
+          "createdBy",
+          "decidedBy"
+        ],
+        "title": "AutomationVersion"
+      },
+      "AutomationWaiting": {
+        "properties": {
+          "step": {
+            "type": "integer",
+            "title": "Step"
+          },
+          "ask": {
+            "type": "string",
+            "title": "Ask"
+          },
+          "preview": {
+            "type": "string",
+            "title": "Preview",
+            "description": "The start of the result the person is asked about."
+          },
+          "until": {
+            "type": "number",
+            "title": "Until"
+          },
+          "approver": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AutomationApprover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "step",
+          "ask",
+          "preview",
+          "until",
+          "approver"
+        ],
+        "title": "AutomationWaiting"
       },
       "BuilderBody": {
         "properties": {
@@ -14538,6 +15698,63 @@
           "text"
         ],
         "title": "BuilderSource"
+      },
+      "Calibration": {
+        "properties": {
+          "rubricVersion": {
+            "type": "integer",
+            "title": "Rubricversion"
+          },
+          "passMark": {
+            "type": "number",
+            "title": "Passmark"
+          },
+          "compared": {
+            "type": "integer",
+            "title": "Compared"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "scoreSaidGoodReviewerSaidWrong": {
+            "type": "integer",
+            "title": "Scoresaidgoodreviewersaidwrong"
+          },
+          "scoreSaidBadReviewerSaidCorrect": {
+            "type": "integer",
+            "title": "Scoresaidbadreviewersaidcorrect"
+          },
+          "disagreements": {
+            "items": {
+              "$ref": "#/components/schemas/Disagreement"
+            },
+            "type": "array",
+            "title": "Disagreements"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelCalibration",
+            "description": "The same for opinions asked of the AI model."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "rubricVersion",
+          "passMark",
+          "compared",
+          "agreement",
+          "scoreSaidGoodReviewerSaidWrong",
+          "scoreSaidBadReviewerSaidCorrect",
+          "disagreements",
+          "note",
+          "model"
+        ],
+        "title": "Calibration",
+        "description": "How far the automatic score agrees with people's reviews."
       },
       "Catalog": {
         "properties": {
@@ -14923,6 +16140,63 @@
         ],
         "title": "CoachingBody"
       },
+      "CoachingEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "about": {
+            "type": "string",
+            "title": "About",
+            "description": "The person or agent the note is for."
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "about",
+          "note",
+          "author",
+          "createdAt"
+        ],
+        "title": "CoachingEntry"
+      },
+      "CoachingList": {
+        "properties": {
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/CoachingEntry"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "notes"
+        ],
+        "title": "CoachingList"
+      },
       "CompareBody": {
         "properties": {
           "candidate": {
@@ -15216,6 +16490,107 @@
         "title": "ConversationSummary",
         "description": "One conversation in a list. Personal data in the two messages is masked."
       },
+      "Crawl": {
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "title": "Jobid"
+          },
+          "sourceId": {
+            "type": "string",
+            "title": "Sourceid"
+          },
+          "host": {
+            "type": "string",
+            "title": "Host"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finishedat"
+          },
+          "fetched": {
+            "type": "integer",
+            "title": "Fetched"
+          },
+          "created": {
+            "type": "integer",
+            "title": "Created"
+          },
+          "updated": {
+            "type": "integer",
+            "title": "Updated"
+          },
+          "unchanged": {
+            "type": "integer",
+            "title": "Unchanged"
+          },
+          "skipped": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Skipped",
+            "description": "Reason \u2192 number of pages."
+          },
+          "pruned": {
+            "type": "integer",
+            "title": "Pruned"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "jobId",
+          "sourceId",
+          "host",
+          "state",
+          "startedAt",
+          "finishedAt",
+          "fetched",
+          "created",
+          "updated",
+          "unchanged",
+          "skipped",
+          "pruned",
+          "errors",
+          "message"
+        ],
+        "title": "Crawl",
+        "description": "One reading of a website into a source."
+      },
       "CrawlBody": {
         "properties": {
           "url": {
@@ -15270,6 +16645,446 @@
         ],
         "title": "CrawlBody"
       },
+      "CrawlList": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "description": "The operator has listed websites that may be read."
+          },
+          "crawls": {
+            "items": {
+              "$ref": "#/components/schemas/Crawl"
+            },
+            "type": "array",
+            "title": "Crawls"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "enabled",
+          "crawls"
+        ],
+        "title": "CrawlList"
+      },
+      "CrawlSchedule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "sourceId": {
+            "type": "string",
+            "title": "Sourceid"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "maxPages": {
+            "type": "integer",
+            "title": "Maxpages"
+          },
+          "maxDepth": {
+            "type": "integer",
+            "title": "Maxdepth"
+          },
+          "prune": {
+            "type": "boolean",
+            "title": "Prune"
+          },
+          "everyHours": {
+            "type": "number",
+            "title": "Everyhours"
+          },
+          "nextRun": {
+            "type": "number",
+            "title": "Nextrun"
+          },
+          "lastRun": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastrun"
+          },
+          "lastJobId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastjobid"
+          },
+          "lastResult": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastresult"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "sourceId",
+          "url",
+          "maxPages",
+          "maxDepth",
+          "prune",
+          "everyHours",
+          "nextRun",
+          "lastRun",
+          "lastJobId",
+          "lastResult",
+          "enabled",
+          "createdBy",
+          "createdAt"
+        ],
+        "title": "CrawlSchedule"
+      },
+      "CrawlScheduleList": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "schedules": {
+            "items": {
+              "$ref": "#/components/schemas/CrawlSchedule"
+            },
+            "type": "array",
+            "title": "Schedules"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "enabled",
+          "schedules"
+        ],
+        "title": "CrawlScheduleList"
+      },
+      "Customer": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref",
+            "description": "A one-way code; the audit log uses it instead of the identifier."
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Masked where it holds personal data, such as an email address."
+          },
+          "idMasked": {
+            "type": "boolean",
+            "title": "Idmasked"
+          },
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions",
+            "description": "Every conversation, including those older than the timeline goes back."
+          },
+          "windowDays": {
+            "type": "integer",
+            "title": "Windowdays"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerConversation"
+            },
+            "type": "array",
+            "title": "Timeline"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "description": "The timeline leaves out older conversations within its window."
+          },
+          "satisfaction": {
+            "$ref": "#/components/schemas/CustomerSatisfaction"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerFact"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerNoteEntry"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "ref",
+          "id",
+          "idMasked",
+          "sessions",
+          "windowDays",
+          "timeline",
+          "truncated",
+          "satisfaction",
+          "facts",
+          "notes",
+          "note"
+        ],
+        "title": "Customer"
+      },
+      "CustomerConversation": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "endedAt": {
+            "type": "number",
+            "title": "Endedat"
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "lastStatus": {
+            "type": "string",
+            "title": "Laststatus"
+          },
+          "firstMessage": {
+            "type": "string",
+            "title": "Firstmessage"
+          },
+          "handedOff": {
+            "type": "boolean",
+            "title": "Handedoff"
+          },
+          "handoffReasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Handoffreasons"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review",
+            "description": "A colleague's verdict on the conversation, if there is one."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "agentId",
+          "channel",
+          "startedAt",
+          "endedAt",
+          "turns",
+          "lastStatus",
+          "firstMessage",
+          "handedOff",
+          "handoffReasons",
+          "rating",
+          "review"
+        ],
+        "title": "CustomerConversation",
+        "description": "A conversation of one customer. Personal data in it is masked."
+      },
+      "CustomerErased": {
+        "properties": {
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions"
+          },
+          "removed": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Removed"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessions",
+          "removed"
+        ],
+        "title": "CustomerErased",
+        "description": "What was deleted with a customer."
+      },
+      "CustomerExport": {
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "title": "Customerid"
+          },
+          "generatedAt": {
+            "type": "number",
+            "title": "Generatedat"
+          },
+          "facts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Facts"
+          },
+          "memories": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Memories"
+          },
+          "customerNotes": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerNoteEntry"
+            },
+            "type": "array",
+            "title": "Customernotes"
+          },
+          "sessions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Sessions"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "customerId",
+          "generatedAt",
+          "facts",
+          "memories",
+          "customerNotes",
+          "sessions"
+        ],
+        "title": "CustomerExport",
+        "description": "Everything held about one customer, unmasked."
+      },
+      "CustomerFact": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "sourceSession": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcesession"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          },
+          "addedBy": {
+            "type": "string",
+            "title": "Addedby"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "sourceSession",
+          "createdAt",
+          "updatedAt",
+          "addedBy"
+        ],
+        "title": "CustomerFact",
+        "description": "Something agents remember about a customer and may use."
+      },
       "CustomerFindBody": {
         "properties": {
           "orderNumber": {
@@ -15285,6 +17100,25 @@
           "orderNumber"
         ],
         "title": "CustomerFindBody"
+      },
+      "CustomerIdentifier": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "ref",
+          "id"
+        ],
+        "title": "CustomerIdentifier"
       },
       "CustomerLookupBody": {
         "properties": {
@@ -15358,6 +17192,35 @@
           "note"
         ],
         "title": "CustomerNoteBody"
+      },
+      "CustomerNoteEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "note",
+          "author",
+          "createdAt"
+        ],
+        "title": "CustomerNoteEntry"
       },
       "CustomerRemoveBody": {
         "properties": {
@@ -15441,6 +17304,42 @@
         ],
         "title": "CustomerRevealBody"
       },
+      "CustomerSatisfaction": {
+        "properties": {
+          "rated": {
+            "type": "integer",
+            "title": "Rated"
+          },
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average"
+          },
+          "handedOff": {
+            "type": "integer",
+            "title": "Handedoff"
+          },
+          "counts": {
+            "type": "string",
+            "title": "Counts"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "rated",
+          "average",
+          "handedOff",
+          "counts"
+        ],
+        "title": "CustomerSatisfaction"
+      },
       "CustomerSettingsBody": {
         "properties": {
           "enabled": {
@@ -15453,6 +17352,63 @@
           "enabled"
         ],
         "title": "CustomerSettingsBody"
+      },
+      "DayFigures": {
+        "properties": {
+          "start": {
+            "type": "number",
+            "title": "Start",
+            "description": "The start of the hour or day in UTC, in seconds since 1970."
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "conversations": {
+            "type": "integer",
+            "title": "Conversations"
+          },
+          "escalated": {
+            "type": "integer",
+            "title": "Escalated"
+          },
+          "guardrailBlocks": {
+            "type": "integer",
+            "title": "Guardrailblocks"
+          },
+          "errors": {
+            "type": "integer",
+            "title": "Errors"
+          },
+          "tokens": {
+            "type": "integer",
+            "title": "Tokens"
+          },
+          "p95Latency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95Latency"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "start",
+          "turns",
+          "conversations",
+          "escalated",
+          "guardrailBlocks",
+          "errors",
+          "tokens",
+          "p95Latency"
+        ],
+        "title": "DayFigures"
       },
       "DecisionBody": {
         "properties": {
@@ -15490,6 +17446,44 @@
           "approved"
         ],
         "title": "DecisionBody"
+      },
+      "Deleted": {
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "deleted"
+        ],
+        "title": "Deleted"
+      },
+      "Disagreement": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "score",
+          "verdict"
+        ],
+        "title": "Disagreement"
       },
       "DocumentBody": {
         "properties": {
@@ -15535,6 +17529,20 @@
           "text"
         ],
         "title": "DocumentBody"
+      },
+      "Enabled": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "Enabled"
       },
       "EnabledBody": {
         "properties": {
@@ -15695,6 +17703,20 @@
         ],
         "title": "ExpireBody"
       },
+      "FactRemoved": {
+        "properties": {
+          "removed": {
+            "type": "boolean",
+            "title": "Removed"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "removed"
+        ],
+        "title": "FactRemoved"
+      },
       "FeedbackBody": {
         "properties": {
           "rating": {
@@ -15715,6 +17737,28 @@
           "rating"
         ],
         "title": "FeedbackBody"
+      },
+      "FigureSeries": {
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "title": "Bucket"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/DayFigures"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "bucket",
+          "points"
+        ],
+        "title": "FigureSeries"
       },
       "Gate": {
         "properties": {
@@ -16494,6 +18538,414 @@
         ],
         "title": "KeyBody"
       },
+      "KnowledgeDocument": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "sourceId": {
+            "type": "string",
+            "title": "Sourceid"
+          },
+          "externalId": {
+            "type": "string",
+            "title": "Externalid",
+            "description": "Unique within its source."
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "chunks": {
+            "type": "integer",
+            "title": "Chunks",
+            "description": "How many passages agents can find in it."
+          },
+          "sourceUpdatedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceupdatedat",
+            "description": "When its content was last known to be right, if anyone said so."
+          },
+          "ingestedAt": {
+            "type": "number",
+            "title": "Ingestedat"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "sourceId",
+          "externalId",
+          "title",
+          "url",
+          "chunks",
+          "sourceUpdatedAt",
+          "ingestedAt",
+          "stale"
+        ],
+        "title": "KnowledgeDocument"
+      },
+      "KnowledgeDocumentList": {
+        "properties": {
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeDocument"
+            },
+            "type": "array",
+            "title": "Documents"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "documents"
+        ],
+        "title": "KnowledgeDocumentList"
+      },
+      "KnowledgeDocumentSaved": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "unchanged",
+              "updated"
+            ],
+            "title": "Status"
+          },
+          "document": {
+            "$ref": "#/components/schemas/KnowledgeDocument"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status",
+          "document"
+        ],
+        "title": "KnowledgeDocumentSaved"
+      },
+      "KnowledgeDocumentText": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "sourceId": {
+            "type": "string",
+            "title": "Sourceid"
+          },
+          "externalId": {
+            "type": "string",
+            "title": "Externalid",
+            "description": "Unique within its source."
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "chunks": {
+            "type": "integer",
+            "title": "Chunks",
+            "description": "How many passages agents can find in it."
+          },
+          "sourceUpdatedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceupdatedat",
+            "description": "When its content was last known to be right, if anyone said so."
+          },
+          "ingestedAt": {
+            "type": "number",
+            "title": "Ingestedat"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "textRebuilt": {
+            "type": "boolean",
+            "title": "Textrebuilt",
+            "description": "The text was put together from its passages, so its layout may differ from the original."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "sourceId",
+          "externalId",
+          "title",
+          "url",
+          "chunks",
+          "sourceUpdatedAt",
+          "ingestedAt",
+          "stale",
+          "text",
+          "textRebuilt"
+        ],
+        "title": "KnowledgeDocumentText"
+      },
+      "KnowledgeFileImported": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "unchanged",
+              "updated"
+            ],
+            "title": "Status"
+          },
+          "document": {
+            "$ref": "#/components/schemas/KnowledgeDocument"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status",
+          "document",
+          "kind"
+        ],
+        "title": "KnowledgeFileImported"
+      },
+      "KnowledgeGaps": {
+        "properties": {
+          "unansweredSearches": {
+            "items": {
+              "$ref": "#/components/schemas/UnansweredSearch"
+            },
+            "type": "array",
+            "title": "Unansweredsearches"
+          },
+          "messagesBeforeHandoff": {
+            "items": {
+              "$ref": "#/components/schemas/MessageBeforeHandoff"
+            },
+            "type": "array",
+            "title": "Messagesbeforehandoff"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "unansweredSearches",
+          "messagesBeforeHandoff"
+        ],
+        "title": "KnowledgeGaps",
+        "description": "What customers asked for in vain. Personal data in it is masked."
+      },
+      "KnowledgePassage": {
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "title": "Documentid"
+          },
+          "sourceId": {
+            "type": "string",
+            "title": "Sourceid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "via": {
+            "type": "string",
+            "enum": [
+              "both",
+              "keyword",
+              "meaning"
+            ],
+            "title": "Via"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "documentId",
+          "sourceId",
+          "title",
+          "url",
+          "section",
+          "text",
+          "score",
+          "updatedAt",
+          "stale",
+          "via"
+        ],
+        "title": "KnowledgePassage"
+      },
+      "KnowledgePassageList": {
+        "properties": {
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgePassage"
+            },
+            "type": "array",
+            "title": "Passages"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "passages"
+        ],
+        "title": "KnowledgePassageList"
+      },
+      "KnowledgeSource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "staleAfterDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Staleafterdays",
+            "description": "Documents nobody reviewed for this long are out of date. `null`: they never are."
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat",
+            "description": "Left out of the answer to creating one."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "staleAfterDays"
+        ],
+        "title": "KnowledgeSource"
+      },
+      "KnowledgeSourceDeleted": {
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "deleted",
+          "documents"
+        ],
+        "title": "KnowledgeSourceDeleted"
+      },
+      "KnowledgeSourceList": {
+        "properties": {
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sources"
+        ],
+        "title": "KnowledgeSourceList"
+      },
       "Latency": {
         "properties": {
           "p50": {
@@ -16837,6 +19289,239 @@
         ],
         "title": "MemberBody"
       },
+      "MessageBeforeHandoff": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "message",
+          "count"
+        ],
+        "title": "MessageBeforeHandoff"
+      },
+      "ModelCalibration": {
+        "properties": {
+          "judged": {
+            "type": "integer",
+            "title": "Judged"
+          },
+          "compared": {
+            "type": "integer",
+            "title": "Compared"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "disagreements": {
+            "items": {
+              "$ref": "#/components/schemas/Disagreement"
+            },
+            "type": "array",
+            "title": "Disagreements"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "judged",
+          "compared",
+          "agreement",
+          "disagreements",
+          "note"
+        ],
+        "title": "ModelCalibration"
+      },
+      "ModelOpinion": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "good",
+              "poor"
+            ],
+            "title": "Verdict"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "rubricVersion": {
+            "type": "integer",
+            "title": "Rubricversion"
+          },
+          "judgedBy": {
+            "type": "string",
+            "title": "Judgedby"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "verdict",
+          "reason",
+          "rubricVersion",
+          "judgedBy",
+          "createdAt",
+          "by"
+        ],
+        "title": "ModelOpinion",
+        "description": "What the AI model thinks of a conversation."
+      },
+      "NewAccessKey": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "revokedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revokedat"
+          },
+          "revokedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revokedby"
+          },
+          "lastUsedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastusedat"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "agents": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agents",
+            "description": "The only agents it is for, if it is limited to some."
+          },
+          "environments": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environments"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "The key to hand over. It cannot be shown a second time."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "prefix",
+          "name",
+          "role",
+          "createdBy",
+          "createdAt",
+          "expiresAt",
+          "revokedAt",
+          "revokedBy",
+          "lastUsedAt",
+          "active",
+          "agents",
+          "environments",
+          "key"
+        ],
+        "title": "NewAccessKey"
+      },
       "NoteBody": {
         "properties": {
           "note": {
@@ -16851,6 +19536,82 @@
           "note"
         ],
         "title": "NoteBody"
+      },
+      "OrderMatch": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "customerRef": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customerref",
+            "description": "`null` when nobody knows who the customer was."
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "firstMessage": {
+            "type": "string",
+            "title": "Firstmessage"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "customerRef",
+          "agentId",
+          "startedAt",
+          "firstMessage"
+        ],
+        "title": "OrderMatch",
+        "description": "A conversation that mentions an order number."
+      },
+      "OrderMatches": {
+        "properties": {
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/OrderMatch"
+            },
+            "type": "array",
+            "title": "Matches"
+          },
+          "windowDays": {
+            "type": "integer",
+            "title": "Windowdays"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "description": "There were more conversations than could be looked through."
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "matches",
+          "windowDays",
+          "truncated",
+          "note"
+        ],
+        "title": "OrderMatches"
       },
       "OrgPolicyBody": {
         "properties": {
@@ -18324,6 +21085,152 @@
         ],
         "title": "ReviewBody"
       },
+      "ReviewItem": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "endedAt": {
+            "type": "number",
+            "title": "Endedat"
+          },
+          "lastStatus": {
+            "type": "string",
+            "title": "Laststatus"
+          },
+          "firstMessage": {
+            "type": "string",
+            "title": "Firstmessage"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "weight": {
+            "type": "integer",
+            "title": "Weight"
+          },
+          "handedOff": {
+            "type": "boolean",
+            "title": "Handedoff"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConversationReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "agentId",
+          "turns",
+          "startedAt",
+          "endedAt",
+          "lastStatus",
+          "firstMessage",
+          "reasons",
+          "weight",
+          "handedOff",
+          "rating",
+          "review"
+        ],
+        "title": "ReviewItem",
+        "description": "A conversation worth a person's look, and why."
+      },
+      "ReviewQuality": {
+        "properties": {
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "reviewed": {
+            "type": "integer",
+            "title": "Reviewed"
+          },
+          "correctRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "escalationCorrectness": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "unneededEscalationRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "failuresByKind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Failuresbykind"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "period",
+          "reviewed",
+          "correctRate",
+          "escalationCorrectness",
+          "unneededEscalationRate",
+          "failuresByKind",
+          "note"
+        ],
+        "title": "ReviewQuality"
+      },
+      "ReviewQueue": {
+        "properties": {
+          "queue": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewItem"
+            },
+            "type": "array",
+            "title": "Queue"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "queue"
+        ],
+        "title": "ReviewQueue"
+      },
       "RollbackBody": {
         "properties": {
           "environment": {
@@ -18579,6 +21486,47 @@
         ],
         "title": "RolloutList"
       },
+      "Rubric": {
+        "properties": {
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/RubricRule"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "passMark": {
+            "type": "number",
+            "title": "Passmark"
+          },
+          "sample": {
+            "type": "number",
+            "title": "Sample",
+            "description": "Share of other conversations also sent for review, 0 to 1."
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "title": "Isdefault"
+          },
+          "checks": {
+            "$ref": "#/components/schemas/RubricChecks"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "criteria",
+          "passMark",
+          "sample",
+          "version",
+          "isDefault"
+        ],
+        "title": "Rubric"
+      },
       "RubricBody": {
         "properties": {
           "criteria": {
@@ -18611,6 +21559,108 @@
           "criteria"
         ],
         "title": "RubricBody"
+      },
+      "RubricChecks": {
+        "properties": {
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Kinds"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "kinds"
+        ],
+        "title": "RubricChecks"
+      },
+      "RubricReset": {
+        "properties": {
+          "reset": {
+            "type": "boolean",
+            "title": "Reset"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "reset"
+        ],
+        "title": "RubricReset"
+      },
+      "RubricRule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "weight": {
+            "type": "integer",
+            "title": "Weight"
+          },
+          "check": {
+            "type": "string",
+            "title": "Check"
+          },
+          "n": {
+            "type": "integer",
+            "title": "N",
+            "description": "The rating or number of messages, for the checks that need one."
+          },
+          "phrases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Phrases"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "weight",
+          "check"
+        ],
+        "title": "RubricRule",
+        "description": "One rule of the scorecard, checked against what was recorded."
+      },
+      "RuleScore": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "passed",
+          "failed"
+        ],
+        "title": "RuleScore"
       },
       "Satisfaction": {
         "properties": {
@@ -18743,6 +21793,10 @@
           },
           "source": {
             "type": "string",
+            "enum": [
+              "file",
+              "managed"
+            ],
             "title": "Source"
           },
           "editable": {
@@ -18871,7 +21925,12 @@
         "properties": {
           "modes": {
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "demo",
+                "live",
+                "scripted"
+              ]
             },
             "type": "array",
             "title": "Modes"
@@ -18965,6 +22024,10 @@
           },
           "source": {
             "type": "string",
+            "enum": [
+              "file",
+              "managed"
+            ],
             "title": "Source"
           },
           "editable": {
@@ -19046,6 +22109,249 @@
           "everyHours"
         ],
         "title": "ScheduleBody"
+      },
+      "Scorecards": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "rubricVersion": {
+            "type": "integer",
+            "title": "Rubricversion"
+          },
+          "passMark": {
+            "type": "number",
+            "title": "Passmark"
+          },
+          "conversations": {
+            "type": "integer",
+            "title": "Conversations"
+          },
+          "scored": {
+            "type": "integer",
+            "title": "Scored"
+          },
+          "averageScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Averagescore"
+          },
+          "passRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "byAgent": {
+            "items": {
+              "$ref": "#/components/schemas/AgentScore"
+            },
+            "type": "array",
+            "title": "Byagent"
+          },
+          "byCheck": {
+            "items": {
+              "$ref": "#/components/schemas/RuleScore"
+            },
+            "type": "array",
+            "title": "Bycheck"
+          },
+          "lowest": {
+            "items": {
+              "$ref": "#/components/schemas/ScoredConversation"
+            },
+            "type": "array",
+            "title": "Lowest"
+          },
+          "sampleToReview": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sampletoreview"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "description": "There were more conversations than are scored at once."
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "days",
+          "rubricVersion",
+          "passMark",
+          "conversations",
+          "scored",
+          "averageScore",
+          "passRate",
+          "byAgent",
+          "byCheck",
+          "lowest",
+          "sampleToReview",
+          "truncated",
+          "note"
+        ],
+        "title": "Scorecards"
+      },
+      "ScoredConversation": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/ScoredRule"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "agentId",
+          "score",
+          "criteria",
+          "turns",
+          "startedAt"
+        ],
+        "title": "ScoredConversation"
+      },
+      "ScoredRule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "weight": {
+            "type": "integer",
+            "title": "Weight"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "na",
+              "pass"
+            ],
+            "title": "Result"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "weight",
+          "result",
+          "reason"
+        ],
+        "title": "ScoredRule"
+      },
+      "SearchIndex": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "models": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Models"
+          },
+          "indexed": {
+            "type": "integer",
+            "title": "Indexed"
+          },
+          "passages": {
+            "type": "integer",
+            "title": "Passages"
+          },
+          "pending": {
+            "type": "integer",
+            "title": "Pending",
+            "description": "Passages still being prepared."
+          },
+          "lastRun": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastrun"
+          },
+          "lastError": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lasterror"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "SearchIndex",
+        "description": "Whether search also matches by meaning, or by words alone. Only `enabled` is sent when it does not."
       },
       "SessionTags": {
         "properties": {
@@ -19226,6 +22532,135 @@
         "type": "object",
         "title": "SimRunBody"
       },
+      "SimulationCounts": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          },
+          "required_failed": {
+            "type": "integer",
+            "title": "Required Failed"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "total",
+          "passed",
+          "failed",
+          "required_failed"
+        ],
+        "title": "SimulationCounts"
+      },
+      "SimulationFailure": {
+        "properties": {
+          "where": {
+            "type": "string",
+            "title": "Where"
+          },
+          "check": {
+            "type": "string",
+            "title": "Check"
+          },
+          "expected": {
+            "title": "Expected"
+          },
+          "actual": {
+            "title": "Actual"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "where",
+          "check",
+          "expected",
+          "actual"
+        ],
+        "title": "SimulationFailure"
+      },
+      "SimulationResult": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationTrial"
+            },
+            "type": "array",
+            "title": "Trials",
+            "description": "More than one when a real model runs a scenario that asks to be repeated."
+          },
+          "pass_rate": {
+            "type": "number",
+            "title": "Pass Rate"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "scenario_digest": {
+            "type": "string",
+            "title": "Scenario Digest"
+          },
+          "agent_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Digest"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "required",
+          "passed",
+          "trials",
+          "pass_rate",
+          "source",
+          "notes",
+          "agent",
+          "scenario_digest",
+          "agent_digest"
+        ],
+        "title": "SimulationResult"
+      },
       "SimulationRun": {
         "properties": {
           "id": {
@@ -19238,6 +22673,11 @@
           },
           "mode": {
             "type": "string",
+            "enum": [
+              "demo",
+              "live",
+              "scripted"
+            ],
             "title": "Mode"
           },
           "source": {
@@ -19249,11 +22689,7 @@
             "title": "Passed"
           },
           "counts": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object",
-            "title": "Counts"
+            "$ref": "#/components/schemas/SimulationCounts"
           },
           "seconds": {
             "type": "number",
@@ -19299,6 +22735,11 @@
           },
           "mode": {
             "type": "string",
+            "enum": [
+              "demo",
+              "live",
+              "scripted"
+            ],
             "title": "Mode"
           },
           "source": {
@@ -19310,11 +22751,7 @@
             "title": "Passed"
           },
           "counts": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object",
-            "title": "Counts"
+            "$ref": "#/components/schemas/SimulationCounts"
           },
           "seconds": {
             "type": "number",
@@ -19334,8 +22771,7 @@
           },
           "results": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/SimulationResult"
             },
             "type": "array",
             "title": "Results"
@@ -19373,6 +22809,59 @@
           "runs"
         ],
         "title": "SimulationRunList"
+      },
+      "SimulationTrial": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationFailure"
+            },
+            "type": "array",
+            "title": "Failures"
+          },
+          "trace_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Trace Ids"
+          },
+          "judge": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Judge"
+          },
+          "model_calls": {
+            "type": "integer",
+            "title": "Model Calls"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "passed",
+          "failures",
+          "trace_ids",
+          "judge",
+          "model_calls",
+          "seconds"
+        ],
+        "title": "SimulationTrial"
       },
       "SourceBody": {
         "properties": {
@@ -20375,6 +23864,25 @@
           "text"
         ],
         "title": "TryTurn"
+      },
+      "UnansweredSearch": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "query",
+          "count"
+        ],
+        "title": "UnansweredSearch"
       },
       "ValidationError": {
         "properties": {

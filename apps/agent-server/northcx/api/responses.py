@@ -379,6 +379,10 @@ class EventTypes(Response):
 
 
 # ---- simulations and conversation review ----
+SimulationMode = Literal["demo", "live", "scripted"]
+ScenarioSource = Literal["file", "managed"]
+
+
 class ScenarioSummary(Response):
     name: str
     agent: str
@@ -388,19 +392,19 @@ class ScenarioSummary(Response):
     tags: list[str]
     judge: bool
     digest: str
-    source: str
+    source: ScenarioSource
     editable: bool
 
 
 class ScenarioList(Response):
-    modes: list[str]
+    modes: list[SimulationMode]
     managedAvailable: bool
     scenarios: list[ScenarioSummary]
 
 
 class ScenarioDetail(Response):
     name: str
-    source: str
+    source: ScenarioSource
     editable: bool
     required: bool
     digest: str
@@ -430,20 +434,56 @@ class GateList(Response):
     gates: list[Gate]
 
 
+class SimulationCounts(Response):
+    total: int
+    passed: int
+    failed: int
+    required_failed: int
+
+
 class SimulationRun(Response):
     id: str
     createdAt: float
-    mode: str
+    mode: SimulationMode
     source: str
     passed: bool
-    counts: dict[str, int]
+    counts: SimulationCounts
     seconds: float
     meta: dict[str, Any]
     agentDigests: dict[str, str]
 
 
+class SimulationFailure(Response):
+    where: str
+    check: str
+    expected: Any
+    actual: Any
+
+
+class SimulationTrial(Response):
+    passed: bool
+    failures: list[SimulationFailure]
+    trace_ids: list[str]
+    judge: dict[str, Any] | None
+    model_calls: int
+    seconds: float
+
+
+class SimulationResult(Response):
+    name: str
+    required: bool
+    passed: bool
+    trials: list[SimulationTrial] = Field(description="More than one when a real model runs a scenario that asks to be repeated.")
+    pass_rate: float
+    source: str
+    notes: list[str]
+    agent: str
+    scenario_digest: str
+    agent_digest: str | None
+
+
 class SimulationRunDetail(SimulationRun):
-    results: list[dict[str, Any]]
+    results: list[SimulationResult]
 
 
 class SimulationRunList(Response):

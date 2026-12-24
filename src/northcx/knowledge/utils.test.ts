@@ -5,6 +5,7 @@ import { crawlSummary, isWebPage, pathsFrom, repeatLabel, reviewedAt } from './u
 
 const crawl = (extra: Partial<NorthCXCrawl> = {}): NorthCXCrawl => ({
   created: 0,
+  errors: [],
   fetched: 0,
   finishedAt: null,
   host: 'help.test',

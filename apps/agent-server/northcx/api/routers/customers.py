@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from northcx.api.common import _err, who_is
 from northcx.api.deps import AppDeps
 from northcx.api.models import CustomerFindBody, CustomerLookupBody, CustomerNoteBody, CustomerRemoveBody, CustomerRevealBody, CustomerSettingsBody
+from northcx.api.staff_responses import Customer, CustomerIdentifier, CustomerNoteEntry, Deleted, Enabled, FactRemoved, OrderMatches
 from northcx.insights import mask
 from northcx.customers import WINDOW_DAYS, CustomerNote, CustomerService, InMemoryNotes
 from northcx.memory import MemoryRejected, check_note
@@ -37,17 +38,17 @@ def register(app: FastAPI, d: AppDeps) -> None:
         facts = await runtime.memories.list(customer_id) if runtime.memories is not None else []
         return sessions, facts
 
-    @app.get("/v1/customers/settings")
+    @app.get("/v1/customers/settings", responses={200: {"model": Enabled}})
     async def get_settings() -> Any:
         return {"enabled": await svc.enabled()}
 
-    @app.put("/v1/customers/settings")
+    @app.put("/v1/customers/settings", responses={200: {"model": Enabled}})
     async def put_settings(body: CustomerSettingsBody, request: Request) -> Any:
         await svc.set_enabled(body.enabled, request.state.identity.name)
         await record(request, "customers.settings", "enabled" if body.enabled else "disabled")
         return {"enabled": body.enabled}
 
-    @app.post("/v1/customers/lookup")
+    @app.post("/v1/customers/lookup", responses={200: {"model": Customer}})
     async def lookup(body: CustomerLookupBody, request: Request) -> Any:
         """The id goes in the body, never in a URL, so it does not end up in logs."""
         if (g := await gate()) is not None:
@@ -66,7 +67,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "customers.open", out["ref"], sessions=len(sessions), facts=len(facts))
         return JSONResponse(out, headers=PRIVATE)
 
-    @app.post("/v1/customers/find")
+    @app.post("/v1/customers/find", responses={200: {"model": OrderMatches}})
     async def find(body: CustomerFindBody, request: Request) -> Any:
         """Find conversations that mention an order number, exactly, and say which customer each belongs to (by reference only). Open one with its sessionId."""
         if (g := await gate()) is not None:
@@ -86,7 +87,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         return JSONResponse({"matches": matches, "windowDays": WINDOW_DAYS, "truncated": len(turns) >= 20000, "note": "Exact matches in conversations from the last %d days. The customer identifier is not shown; open a match to see the masked record." % WINDOW_DAYS},
                             headers=PRIVATE)
 
-    @app.post("/v1/customers/reveal")
+    @app.post("/v1/customers/reveal", responses={200: {"model": CustomerIdentifier}})
     async def reveal(body: CustomerRevealBody, request: Request) -> Any:
         """Show the identifier unmasked. A reason is required and kept in the audit log."""
         if (g := await gate()) is not None:
@@ -100,7 +101,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "customers.reveal", customer_ref(cid), reason=body.reason.strip())
         return JSONResponse({"ref": customer_ref(cid), "id": cid}, headers=PRIVATE)
 
-    @app.post("/v1/customers/notes", status_code=201)
+    @app.post("/v1/customers/notes", status_code=201, responses={201: {"model": CustomerNoteEntry}})
     async def add_note(body: CustomerNoteBody, request: Request) -> Any:
         if (g := await gate()) is not None:
             return g
@@ -119,7 +120,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "customers.note_add", customer_ref(cid), note=n.id)
         return n.to_dict()
 
-    @app.post("/v1/customers/notes/{note_id}/delete")
+    @app.post("/v1/customers/notes/{note_id}/delete", responses={200: {"model": Deleted}})
     async def delete_note(note_id: str, body: CustomerLookupBody, request: Request) -> Any:
         if (g := await gate()) is not None:
             return g
@@ -136,7 +137,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "customers.note_delete", customer_ref(cid), note=note_id)
         return {"deleted": True}
 
-    @app.post("/v1/customers/facts/{fact_id}/remove")
+    @app.post("/v1/customers/facts/{fact_id}/remove", responses={200: {"model": FactRemoved}})
     async def remove_fact(fact_id: str, body: CustomerRemoveBody, request: Request) -> Any:
         """Remove a fact the agents may use, usually because the customer asked. The reason is logged."""
         if (g := await gate()) is not None:

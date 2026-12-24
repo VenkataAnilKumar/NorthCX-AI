@@ -30,6 +30,12 @@ export interface AgentList {
   agents: AgentSummary[];
 }
 
+export interface AgentScore {
+  agent: string;
+  average: number;
+  scored: number;
+}
+
 export interface AgentSummary {
   /** Names the exact definition. */
   digest: string | null;
@@ -104,6 +110,235 @@ export interface ApprovalResume {
   traceId?: string | null;
 }
 
+/** Whether every entry is as it was written. */
+export interface AuditCheck {
+  brokenAt?: number | null;
+  /** Left out, like the rest, for an organization that shares this server: the log runs through every organization's entries. */
+  checked?: number;
+  head?: string | null;
+  ok: boolean;
+  reason?: string | null;
+}
+
+/** One thing someone did, or tried to. It never holds what a customer said. */
+export interface AuditEntry {
+  action: string;
+  actor: string;
+  at: number;
+  detail: Record<string, unknown>;
+  id: number;
+  keyId: string | null;
+  outcome: string;
+  role: string;
+  target: string;
+}
+
+export interface AuditNames {
+  actions: string[];
+  actors: string[];
+}
+
+export interface AuditPage {
+  entries: AuditEntry[];
+}
+
+/** One version of an automation. */
+export interface Automation {
+  createdBy: string;
+  decidedBy: string | null;
+  /** Why this version was approved or not. */
+  decisionNote: string | null;
+  id: string;
+  name: string;
+  proposedBy: string | null;
+  status: 'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+  steps: number;
+  trigger: AutomationTrigger;
+  updatedAt: number;
+  version: number;
+}
+
+export interface AutomationApprover {
+  group?: string;
+  role?: string;
+}
+
+export interface AutomationBody {
+  definition?: Record<string, unknown> | null;
+  yaml?: string | null;
+}
+
+/** What an automation can use on this server. */
+export interface AutomationCatalog {
+  agents: string[];
+  assistants: string[];
+  destinations: string[];
+  events: string[];
+  kinds: string[];
+  reports: string[];
+  tools: Record<string, unknown>[];
+  triggerInfo: Record<string, unknown>[];
+  triggers: string[];
+}
+
+export interface AutomationDecisionBody {
+  approve: boolean;
+  note?: string | null;
+}
+
+export interface AutomationDetail {
+  createdBy: string;
+  decidedBy: string | null;
+  /** Why this version was approved or not. */
+  decisionNote: string | null;
+  definition: Record<string, unknown>;
+  id: string;
+  lastRun: AutomationRun | null;
+  name: string;
+  nextRun: number | null;
+  paused: boolean;
+  proposedBy: string | null;
+  status: 'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+  steps: number;
+  trigger: AutomationTrigger;
+  updatedAt: number;
+  version: number;
+  /** Newest first. */
+  versions: AutomationVersion[];
+  yaml: string;
+}
+
+export interface AutomationList {
+  automations: AutomationSummary[];
+  /** Off: nothing starts, whatever each automation says. */
+  enabled: boolean;
+}
+
+export interface AutomationPaused {
+  id: string;
+  paused: boolean;
+}
+
+export interface AutomationRun {
+  automationId: string;
+  /** Who started it: a person's name, or what triggered it. */
+  by: string;
+  endedAt: number | null;
+  error: string | null;
+  id: string;
+  outcome: string | null;
+  startedAt: number;
+  status: 'failed' | 'rejected' | 'running' | 'stopped' | 'succeeded' | 'timed_out' | 'waiting';
+  steps: AutomationRunStep[];
+  trigger: string;
+  version: number;
+  /** Set while the run waits for a person to answer. */
+  waiting: AutomationWaiting | null;
+}
+
+export interface AutomationRunBody {
+  input?: string;
+}
+
+export interface AutomationRunList {
+  runs: AutomationRun[];
+}
+
+/** What one step did. Steps of some kinds record more than is listed here. */
+export interface AutomationRunStep {
+  ask?: string;
+  decidedBy?: string;
+  endedAt?: number;
+  error?: string;
+  id: string;
+  kind: string;
+  note?: string;
+  output?: string;
+  startedAt: number;
+  status: string;
+  /** What a branch did: `continue`, `stop` or `skip 2`. */
+  took?: string;
+}
+
+export interface AutomationSaved {
+  createdBy: string;
+  decidedBy: string | null;
+  /** Why this version was approved or not. */
+  decisionNote: string | null;
+  definition: Record<string, unknown>;
+  id: string;
+  name: string;
+  proposedBy: string | null;
+  status: 'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+  steps: number;
+  trigger: AutomationTrigger;
+  updatedAt: number;
+  version: number;
+  /** Shown once, for a new automation that another system starts. */
+  webhookSecret?: string;
+}
+
+export interface AutomationSettingsBody {
+  enabled: boolean;
+}
+
+/** An automation, by its newest version. An earlier version may be the one that runs. */
+export interface AutomationSummary {
+  createdBy: string;
+  decidedBy: string | null;
+  /** Why this version was approved or not. */
+  decisionNote: string | null;
+  id: string;
+  lastRun: AutomationRun | null;
+  name: string;
+  nextRun: number | null;
+  paused: boolean;
+  proposedBy: string | null;
+  status: 'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+  steps: number;
+  trigger: AutomationTrigger;
+  updatedAt: number;
+  version: number;
+}
+
+export interface AutomationTrigger {
+  event?: string;
+  everyHours?: number;
+  type: 'event' | 'manual' | 'schedule' | 'webhook';
+  /** A condition on what the trigger brings with it. */
+  when?: string;
+}
+
+export interface AutomationVersion {
+  createdBy: string;
+  decidedBy: string | null;
+  status: 'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+  version: number;
+}
+
+export interface AutomationWaiting {
+  approver: AutomationApprover | null;
+  ask: string;
+  /** The start of the result the person is asked about. */
+  preview: string;
+  step: number;
+  until: number;
+}
+
+/** How far the automatic score agrees with people's reviews. */
+export interface Calibration {
+  agreement: Rate;
+  compared: number;
+  disagreements: Disagreement[];
+  /** The same for opinions asked of the AI model. */
+  model: ModelCalibration;
+  note: string;
+  passMark: number;
+  rubricVersion: number;
+  scoreSaidBadReviewerSaidCorrect: number;
+  scoreSaidGoodReviewerSaidWrong: number;
+}
+
 export interface Catalog {
   flexibility: string[];
   guardrails: Record<string, unknown>[];
@@ -142,6 +377,26 @@ export interface ChecklistItem {
   key: string;
   status: 'fail' | 'info' | 'pass' | 'warn';
   title: string;
+}
+
+export interface CoachingBody {
+  about: string;
+  note: string;
+  sessionId: string;
+}
+
+export interface CoachingEntry {
+  /** The person or agent the note is for. */
+  about: string;
+  author: string;
+  createdAt: number;
+  id: string;
+  note: string;
+  sessionId: string;
+}
+
+export interface CoachingList {
+  notes: CoachingEntry[];
 }
 
 export interface ConversationErased {
@@ -184,16 +439,245 @@ export interface ConversationSummary {
   turns: number;
 }
 
+/** One reading of a website into a source. */
+export interface Crawl {
+  created: number;
+  errors: string[];
+  fetched: number;
+  finishedAt: number | null;
+  host: string;
+  jobId: string;
+  message: string | null;
+  pruned: number;
+  /** Reason → number of pages. */
+  skipped: Record<string, number>;
+  sourceId: string;
+  startedAt: number;
+  state: string;
+  unchanged: number;
+  updated: number;
+}
+
+export interface CrawlBody {
+  delaySeconds?: number;
+  excludePaths?: string[];
+  includePaths?: string[];
+  maxDepth?: number;
+  maxPages?: number;
+  prune?: boolean;
+  url: string;
+  useSitemap?: boolean;
+}
+
+export interface CrawlList {
+  crawls: Crawl[];
+  /** The operator has listed websites that may be read. */
+  enabled: boolean;
+}
+
+export interface CrawlSchedule {
+  createdAt: number;
+  createdBy: string;
+  enabled: boolean;
+  everyHours: number;
+  id: string;
+  lastJobId: string | null;
+  lastResult: string | null;
+  lastRun: number | null;
+  maxDepth: number;
+  maxPages: number;
+  nextRun: number;
+  prune: boolean;
+  sourceId: string;
+  url: string;
+}
+
+export interface CrawlScheduleList {
+  enabled: boolean;
+  schedules: CrawlSchedule[];
+}
+
+export interface Customer {
+  facts: CustomerFact[];
+  /** Masked where it holds personal data, such as an email address. */
+  id: string;
+  idMasked: boolean;
+  note: string;
+  notes: CustomerNoteEntry[];
+  /** A one-way code; the audit log uses it instead of the identifier. */
+  ref: string;
+  satisfaction: CustomerSatisfaction;
+  /** Every conversation, including those older than the timeline goes back. */
+  sessions: number;
+  timeline: CustomerConversation[];
+  /** The timeline leaves out older conversations within its window. */
+  truncated: boolean;
+  windowDays: number;
+}
+
+/** A conversation of one customer. Personal data in it is masked. */
+export interface CustomerConversation {
+  agentId: string;
+  channel: string | null;
+  endedAt: number;
+  firstMessage: string;
+  handedOff: boolean;
+  handoffReasons: string[];
+  lastStatus: string;
+  rating: number | null;
+  /** A colleague's verdict on the conversation, if there is one. */
+  review: string | null;
+  sessionId: string;
+  startedAt: number;
+  turns: number;
+}
+
+/** What was deleted with a customer. */
+export interface CustomerErased {
+  removed: Record<string, number>;
+  sessions: number;
+}
+
+/** Everything held about one customer, unmasked. */
+export interface CustomerExport {
+  customerId: string;
+  customerNotes: CustomerNoteEntry[];
+  facts: Record<string, string>;
+  generatedAt: number;
+  memories: Record<string, unknown>[];
+  sessions: Record<string, unknown>[];
+}
+
+/** Something agents remember about a customer and may use. */
+export interface CustomerFact {
+  addedBy: string;
+  createdAt: number;
+  id: string;
+  sourceSession: string | null;
+  text: string;
+  updatedAt: number;
+}
+
+export interface CustomerFindBody {
+  orderNumber: string;
+}
+
+export interface CustomerIdentifier {
+  id: string;
+  ref: string;
+}
+
+export interface CustomerLookupBody {
+  customerId?: string | null;
+  sessionId?: string | null;
+}
+
+export interface CustomerNoteBody {
+  customerId?: string | null;
+  note: string;
+  sessionId?: string | null;
+}
+
+export interface CustomerNoteEntry {
+  author: string;
+  createdAt: number;
+  id: string;
+  note: string;
+}
+
+export interface CustomerRemoveBody {
+  customerId?: string | null;
+  reason: string;
+  sessionId?: string | null;
+}
+
+export interface CustomerRevealBody {
+  customerId?: string | null;
+  reason: string;
+  sessionId?: string | null;
+}
+
+export interface CustomerSatisfaction {
+  average: number | null;
+  counts: string;
+  handedOff: number;
+  rated: number;
+}
+
+export interface CustomerSettingsBody {
+  enabled: boolean;
+}
+
+export interface DayFigures {
+  conversations: number;
+  errors: number;
+  escalated: number;
+  guardrailBlocks: number;
+  p95Latency: number | null;
+  /** The start of the hour or day in UTC, in seconds since 1970. */
+  start: number;
+  tokens: number;
+  turns: number;
+}
+
 export interface DecisionBody {
   approved: boolean;
   by?: string | null;
   note?: string | null;
 }
 
+export interface Deleted {
+  deleted: boolean;
+}
+
+export interface Disagreement {
+  score: number;
+  sessionId: string;
+  verdict: string;
+}
+
+export interface DocumentBody {
+  sourceUpdatedAt?: number | null;
+  text: string;
+  title: string;
+  url?: string | null;
+}
+
+export interface Enabled {
+  enabled: boolean;
+}
+
+export interface EnabledBody {
+  enabled: boolean;
+}
+
 export interface EstimatedCost {
   amount: number;
   basis: string;
   perConversation: number | null;
+}
+
+export interface FactRemoved {
+  removed: boolean;
+}
+
+export interface FigureSeries {
+  bucket: string;
+  points: DayFigures[];
+}
+
+export interface Gate {
+  agent: string;
+  agentDigest: string | null;
+  covered: number;
+  reasons: string[];
+  required: number;
+  runIds: string[];
+  satisfied: boolean;
+}
+
+export interface GateList {
+  gates: Gate[];
 }
 
 export interface Handoff {
@@ -229,6 +713,107 @@ export interface HandoffList {
 export interface HandoffReply {
   messageId: number;
   sent: boolean;
+}
+
+export interface JudgeBody {
+  sessionId: string;
+}
+
+export interface KeyBody {
+  agents?: string[] | null;
+  environments?: string[] | null;
+  expiresInDays?: number | null;
+  name: string;
+  role: string;
+}
+
+export interface KnowledgeDocument {
+  /** How many passages agents can find in it. */
+  chunks: number;
+  /** Unique within its source. */
+  externalId: string;
+  id: string;
+  ingestedAt: number;
+  sourceId: string;
+  /** When its content was last known to be right, if anyone said so. */
+  sourceUpdatedAt: number | null;
+  stale: boolean;
+  title: string;
+  url: string | null;
+}
+
+export interface KnowledgeDocumentList {
+  documents: KnowledgeDocument[];
+}
+
+export interface KnowledgeDocumentSaved {
+  document: KnowledgeDocument;
+  status: 'created' | 'unchanged' | 'updated';
+}
+
+export interface KnowledgeDocumentText {
+  /** How many passages agents can find in it. */
+  chunks: number;
+  /** Unique within its source. */
+  externalId: string;
+  id: string;
+  ingestedAt: number;
+  sourceId: string;
+  /** When its content was last known to be right, if anyone said so. */
+  sourceUpdatedAt: number | null;
+  stale: boolean;
+  text: string;
+  /** The text was put together from its passages, so its layout may differ from the original. */
+  textRebuilt: boolean;
+  title: string;
+  url: string | null;
+}
+
+export interface KnowledgeFileImported {
+  document: KnowledgeDocument;
+  kind: string;
+  status: 'created' | 'unchanged' | 'updated';
+}
+
+/** What customers asked for in vain. Personal data in it is masked. */
+export interface KnowledgeGaps {
+  messagesBeforeHandoff: MessageBeforeHandoff[];
+  unansweredSearches: UnansweredSearch[];
+}
+
+export interface KnowledgePassage {
+  documentId: string;
+  score: number;
+  section: string;
+  sourceId: string;
+  stale: boolean;
+  text: string;
+  title: string;
+  updatedAt: number;
+  url: string | null;
+  via: 'both' | 'keyword' | 'meaning';
+}
+
+export interface KnowledgePassageList {
+  passages: KnowledgePassage[];
+}
+
+export interface KnowledgeSource {
+  /** Left out of the answer to creating one. */
+  createdAt?: number;
+  id: string;
+  name: string;
+  /** Documents nobody reviewed for this long are out of date. `null`: they never are. */
+  staleAfterDays: number | null;
+}
+
+export interface KnowledgeSourceDeleted {
+  deleted: boolean;
+  documents: number;
+}
+
+export interface KnowledgeSourceList {
+  sources: KnowledgeSource[];
 }
 
 /** Seconds. */
@@ -267,6 +852,71 @@ export interface Me {
   tenant: string;
 }
 
+export interface MessageBeforeHandoff {
+  count: number;
+  message: string;
+}
+
+export interface ModelCalibration {
+  agreement: Rate;
+  compared: number;
+  disagreements: Disagreement[];
+  judged: number;
+  note: string;
+}
+
+/** What the AI model thinks of a conversation. */
+export interface ModelOpinion {
+  by: string;
+  createdAt: number;
+  judgedBy: string;
+  reason: string;
+  rubricVersion: number;
+  sessionId: string;
+  verdict: 'good' | 'poor';
+}
+
+export interface NewAccessKey {
+  active: boolean;
+  /** The only agents it is for, if it is limited to some. */
+  agents: string[] | null;
+  createdAt: number;
+  createdBy: string;
+  environments: string[] | null;
+  expiresAt: number | null;
+  id: string;
+  /** The key to hand over. It cannot be shown a second time. */
+  key: string;
+  lastUsedAt: number | null;
+  name: string;
+  prefix: string;
+  revokedAt: number | null;
+  revokedBy: string | null;
+  role: string;
+}
+
+/** A conversation that mentions an order number. */
+export interface OrderMatch {
+  agentId: string;
+  /** `null` when nobody knows who the customer was. */
+  customerRef: string | null;
+  firstMessage: string;
+  sessionId: string;
+  startedAt: number;
+}
+
+export interface OrderMatches {
+  matches: OrderMatch[];
+  note: string;
+  /** There were more conversations than could be looked through. */
+  truncated: boolean;
+  windowDays: number;
+}
+
+export interface OrgPolicyDecisionBody {
+  note?: string | null;
+}
+
 export interface Overview {
   approvalRate: Rate;
   containmentRate: Rate;
@@ -295,6 +945,12 @@ export interface Overview {
 export interface Period {
   from: number;
   to: number;
+}
+
+export interface PrivacyRequestBody {
+  customerId?: string | null;
+  reason: string;
+  sessionId?: string | null;
 }
 
 export interface PublishBody {
@@ -412,11 +1068,90 @@ export interface ResolveBody {
   returnToAgent?: boolean;
 }
 
+export interface ReviewBody {
+  failures?: string[];
+  handoff?: string;
+  note?: string;
+  verdict: string;
+}
+
+/** A conversation worth a person's look, and why. */
+export interface ReviewItem {
+  agentId: string;
+  endedAt: number;
+  firstMessage: string;
+  handedOff: boolean;
+  lastStatus: string;
+  rating: number | null;
+  reasons: string[];
+  review: ConversationReview | null;
+  sessionId: string;
+  startedAt: number;
+  turns: number;
+  weight: number;
+}
+
+export interface ReviewQuality {
+  correctRate: Rate;
+  escalationCorrectness: Rate;
+  failuresByKind: Record<string, number>;
+  note: string;
+  period: Period;
+  reviewed: number;
+  unneededEscalationRate: Rate;
+}
+
+export interface ReviewQueue {
+  queue: ReviewItem[];
+}
+
 export interface RollbackBody {
   by?: string | null;
   environment?: string;
   note?: string | null;
   toVersion?: number | null;
+}
+
+export interface Rubric {
+  checks?: RubricChecks;
+  criteria: RubricRule[];
+  isDefault: boolean;
+  passMark: number;
+  /** Share of other conversations also sent for review, 0 to 1. */
+  sample: number;
+  version: number;
+}
+
+export interface RubricBody {
+  criteria: Record<string, unknown>[];
+  passMark?: number;
+  sample?: number;
+}
+
+export interface RubricChecks {
+  kinds: string[];
+}
+
+export interface RubricReset {
+  reset: boolean;
+}
+
+/** One rule of the scorecard, checked against what was recorded. */
+export interface RubricRule {
+  check: string;
+  id: string;
+  label: string;
+  /** The rating or number of messages, for the checks that need one. */
+  n?: number;
+  phrases?: string[];
+  weight: number;
+}
+
+export interface RuleScore {
+  failed: number;
+  id: string;
+  label: string;
+  passed: number;
 }
 
 export interface Satisfaction {
@@ -426,10 +1161,215 @@ export interface Satisfaction {
   responses: number;
 }
 
+export interface Saved {
+  replaced: boolean;
+  saved: boolean;
+}
+
+export interface ScenarioBody {
+  scenario?: Record<string, unknown> | null;
+  yaml?: string | null;
+}
+
+export interface ScenarioDeleted {
+  deleted: boolean;
+}
+
+export interface ScenarioDetail {
+  definition: Record<string, unknown>;
+  digest: string;
+  editable: boolean;
+  name: string;
+  required: boolean;
+  revision: number | null;
+  source: 'file' | 'managed';
+  updatedAt: number | null;
+  updatedBy: string | null;
+  yaml: string;
+}
+
+export interface ScenarioDraft {
+  scenario: Record<string, unknown>;
+  warnings: string[];
+  yaml: string;
+}
+
+export interface ScenarioList {
+  managedAvailable: boolean;
+  modes: ('demo' | 'live' | 'scripted')[];
+  scenarios: ScenarioSummary[];
+}
+
+export interface ScenarioSaved {
+  digest: string;
+  name: string;
+  required: boolean;
+  revision: number;
+}
+
+export interface ScenarioSummary {
+  agent: string;
+  description: string;
+  digest: string;
+  editable: boolean;
+  judge: boolean;
+  name: string;
+  required: boolean;
+  source: 'file' | 'managed';
+  steps: number;
+  tags: string[];
+}
+
+export interface ScheduleBody {
+  delaySeconds?: number;
+  everyHours: number;
+  excludePaths?: string[];
+  includePaths?: string[];
+  maxDepth?: number;
+  maxPages?: number;
+  prune?: boolean;
+  url: string;
+  useSitemap?: boolean;
+}
+
+export interface Scorecards {
+  averageScore: number | null;
+  byAgent: AgentScore[];
+  byCheck: RuleScore[];
+  conversations: number;
+  days: number;
+  lowest: ScoredConversation[];
+  note: string;
+  passMark: number;
+  passRate: Rate;
+  rubricVersion: number;
+  sampleToReview: string[];
+  scored: number;
+  /** There were more conversations than are scored at once. */
+  truncated: boolean;
+}
+
+export interface ScoredConversation {
+  agentId: string;
+  criteria: ScoredRule[];
+  score: number;
+  sessionId: string;
+  startedAt: number;
+  turns: number;
+}
+
+export interface ScoredRule {
+  id: string;
+  label: string;
+  reason: string | null;
+  result: 'fail' | 'na' | 'pass';
+  weight: number;
+}
+
+/** Whether search also matches by meaning, or by words alone. Only `enabled` is sent when it does not. */
+export interface SearchIndex {
+  enabled: boolean;
+  indexed?: number;
+  lastError?: string | null;
+  lastRun?: number | null;
+  model?: string;
+  models?: Record<string, unknown>[];
+  passages?: number;
+  /** Passages still being prepared. */
+  pending?: number;
+}
+
 export interface SettleBody {
   by?: string | null;
   happened: boolean;
   note: string;
+}
+
+export interface SimRunBody {
+  agent?: string | null;
+  mode?: string;
+  model?: string | null;
+  only?: string | null;
+  skipJudge?: boolean;
+  version?: number | null;
+}
+
+export interface SimulationCounts {
+  failed: number;
+  passed: number;
+  required_failed: number;
+  total: number;
+}
+
+export interface SimulationFailure {
+  actual: unknown;
+  check: string;
+  expected: unknown;
+  where: string;
+}
+
+export interface SimulationResult {
+  agent: string;
+  agent_digest: string | null;
+  name: string;
+  notes: string[];
+  pass_rate: number;
+  passed: boolean;
+  required: boolean;
+  scenario_digest: string;
+  source: string;
+  /** More than one when a real model runs a scenario that asks to be repeated. */
+  trials: SimulationTrial[];
+}
+
+export interface SimulationRun {
+  agentDigests: Record<string, string>;
+  counts: SimulationCounts;
+  createdAt: number;
+  id: string;
+  meta: Record<string, unknown>;
+  mode: 'demo' | 'live' | 'scripted';
+  passed: boolean;
+  seconds: number;
+  source: string;
+}
+
+export interface SimulationRunDetail {
+  agentDigests: Record<string, string>;
+  counts: SimulationCounts;
+  createdAt: number;
+  id: string;
+  meta: Record<string, unknown>;
+  mode: 'demo' | 'live' | 'scripted';
+  passed: boolean;
+  results: SimulationResult[];
+  seconds: number;
+  source: string;
+}
+
+export interface SimulationRunList {
+  runs: SimulationRun[];
+}
+
+export interface SimulationTrial {
+  failures: SimulationFailure[];
+  judge: Record<string, unknown> | null;
+  model_calls: number;
+  passed: boolean;
+  seconds: number;
+  trace_ids: string[];
+}
+
+export interface SourceBody {
+  id: string;
+  name: string;
+  staleAfterDays?: number | null;
+}
+
+/** Both are required: leaving out the limit must not quietly remove it. null means no limit. */
+export interface SourceSettingsBody {
+  name: string;
+  staleAfterDays: number | null;
 }
 
 export interface TagAdded {
@@ -509,6 +1449,11 @@ export interface TryBody {
 export interface TryTurn {
   role: 'assistant' | 'user';
   text: string;
+}
+
+export interface UnansweredSearch {
+  count: number;
+  query: string;
 }
 
 export interface Version {

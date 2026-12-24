@@ -1,9 +1,4 @@
-import type {
-  NorthCXAuditCheck,
-  NorthCXAuditEntry,
-  NorthCXAuditFilter,
-  NorthCXAuditPage,
-} from '@northcx/types';
+import type { AgentServer, NorthCXAuditFilter, NorthCXAuditPage } from '@northcx/types';
 
 import { NorthCXClient } from '@/server/northcx/shared/client';
 
@@ -22,13 +17,13 @@ export class AuditLogApi extends NorthCXClient {
     if (action) query.set('action', action);
     if (actor) query.set('actor_name', actor);
     if (before) query.set('before', String(before));
-    const { entries } = await this.request<{ entries: NorthCXAuditEntry[] }>(`/v1/audit?${query}`);
+    const { entries } = await this.request<AgentServer.AuditPage>(`/v1/audit?${query}`);
     return { entries, more: entries.length >= AUDIT_PAGE };
   };
 
-  auditNames = () => this.request<{ actions: string[]; actors: string[] }>('/v1/audit/names');
+  auditNames = () => this.request<AgentServer.AuditNames>('/v1/audit/names');
 
   /** NorthCX goes through the whole log. */
   checkAuditLog = () =>
-    this.request<NorthCXAuditCheck>('/v1/audit/verify', undefined, { timeout: 120_000 });
+    this.request<AgentServer.AuditCheck>('/v1/audit/verify', undefined, { timeout: 120_000 });
 }

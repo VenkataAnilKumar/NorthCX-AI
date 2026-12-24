@@ -192,6 +192,8 @@ def test_every_typed_route_answers_with_its_declared_shape():
     interrupted_action(models, seen)
     held_releases(models, seen)
     configured_service_flows(models, seen)
+    from tests.test_staff_api_responses import in_memory, staff_flows
+    staff_flows(*in_memory(), models, seen)
     assert seen == set(models), f"routes with a response model that this test did not call: {sorted(set(models) - seen)}"
 
 

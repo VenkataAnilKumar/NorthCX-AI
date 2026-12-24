@@ -1,10 +1,7 @@
 import type {
-  NorthCXCoachingNote,
-  NorthCXOpinion,
+  AgentServer,
   NorthCXQualityResults,
   NorthCXReviewInput,
-  NorthCXReviewItem,
-  NorthCXScorecard,
   NorthCXScorecardInput,
 } from '@northcx/types';
 
@@ -34,9 +31,7 @@ export class QualityApi extends NorthCXClient {
       sample: String(sample),
     });
     if (agentId) query.set('agent', agentId);
-    const { queue } = await this.request<{ queue: NorthCXReviewItem[] }>(
-      `/v1/reviews/queue?${query}`,
-    );
+    const { queue } = await this.request<AgentServer.ReviewQueue>(`/v1/reviews/queue?${query}`);
     return {
       items: reviewed ? queue.filter(({ review }) => review) : queue,
       more: queue.length >= MAX_REVIEWS,
@@ -44,51 +39,52 @@ export class QualityApi extends NorthCXClient {
   };
 
   review = (sessionId: string, review: NorthCXReviewInput) =>
-    this.request<{ saved: boolean }>(
+    this.request<AgentServer.Saved>(
       `/v1/sessions/${encodeURIComponent(sessionId)}/review`,
-      review,
+      review satisfies AgentServer.ReviewBody,
       { method: 'PUT' },
     );
 
   qualityResults = async (days: number): Promise<NorthCXQualityResults> => {
     const [reviews, scores, calibration] = await Promise.all([
-      this.request<NorthCXQualityResults['reviews']>(
-        `/v1/insights/review-quality?from=${daysAgo(days)}`,
-      ),
-      this.request<NorthCXQualityResults['scores']>(`/v1/quality/scorecards?days=${days}`),
-      this.request<NorthCXQualityResults['calibration']>(`/v1/quality/calibration?days=${days}`),
+      this.request<AgentServer.ReviewQuality>(`/v1/insights/review-quality?from=${daysAgo(days)}`),
+      this.request<AgentServer.Scorecards>(`/v1/quality/scorecards?days=${days}`),
+      this.request<AgentServer.Calibration>(`/v1/quality/calibration?days=${days}`),
     ]);
     return { calibration, reviews, scores };
   };
 
-  scorecard = () => this.request<NorthCXScorecard>('/v1/quality/rubric');
+  scorecard = () => this.request<AgentServer.Rubric>('/v1/quality/rubric');
 
   saveScorecard = (scorecard: NorthCXScorecardInput) =>
-    this.request<NorthCXScorecard>('/v1/quality/rubric', scorecard, { method: 'PUT' });
+    this.request<AgentServer.Rubric>('/v1/quality/rubric', scorecard, { method: 'PUT' });
 
   resetScorecard = () =>
-    this.request<{ reset: boolean }>('/v1/quality/rubric', undefined, { method: 'DELETE' });
+    this.request<AgentServer.RubricReset>('/v1/quality/rubric', undefined, { method: 'DELETE' });
 
   /** Asks the AI model. NorthCX sends it the conversation with personal data masked. */
   opinion = (sessionId: string) =>
-    this.request<NorthCXOpinion>('/v1/quality/judge', { sessionId }, { timeout: MODEL_TIMEOUT_MS });
+    this.request<AgentServer.ModelOpinion>(
+      '/v1/quality/judge',
+      { sessionId } satisfies AgentServer.JudgeBody,
+      { timeout: MODEL_TIMEOUT_MS },
+    );
 
   coachingNotes = async (sessionId?: string) =>
     (
-      await this.request<{ notes: NorthCXCoachingNote[] }>(
+      await this.request<AgentServer.CoachingList>(
         `/v1/quality/coaching${sessionId ? `?${new URLSearchParams({ sessionId })}` : ''}`,
       )
     ).notes;
 
   addCoachingNote = (note: { about: string; note: string; sessionId: string }) =>
-    this.request<NorthCXCoachingNote>('/v1/quality/coaching', note);
+    this.request<AgentServer.CoachingEntry>(
+      '/v1/quality/coaching',
+      note satisfies AgentServer.CoachingBody,
+    );
 
   deleteCoachingNote = (id: string) =>
-    this.request<{ deleted: boolean }>(
-      `/v1/quality/coaching/${encodeURIComponent(id)}`,
-      undefined,
-      {
-        method: 'DELETE',
-      },
-    );
+    this.request<AgentServer.Deleted>(`/v1/quality/coaching/${encodeURIComponent(id)}`, undefined, {
+      method: 'DELETE',
+    });
 }

@@ -14,6 +14,7 @@ from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import AskBody, FeedbackBody, ReviewBody
 from northcx.api.responses import ConversationList, Overview, Saved, SessionTags, TagAdded, TagRemoved, Transcript
+from northcx.api.staff_responses import FigureSeries, KnowledgeGaps, ReviewQuality, ReviewQueue
 from northcx.handoffs import transcript
 from northcx.insights import TAG
 from northcx.privacy import customer_ref
@@ -65,7 +66,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "insights.ask", "insights", answerable=out["answerable"], metric=(out.get("plan") or {}).get("metric"))
         return out
 
-    @app.get("/v1/insights/timeseries")
+    @app.get("/v1/insights/timeseries", responses={200: {"model": FigureSeries}})
     async def insights_series(from_: float | None = Query(None, alias="from"), to: float | None = None, bucket: str = "day", agent: str | None = None, environment: str = "production") -> Any:
         w = window(from_, to)
         if isinstance(w, JSONResponse):
@@ -79,7 +80,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         w = window(from_, to)
         return w if isinstance(w, JSONResponse) else {"causes": await insight.failure_analysis(w[0], w[1], agent, environment)}
 
-    @app.get("/v1/insights/gaps")
+    @app.get("/v1/insights/gaps", responses={200: {"model": KnowledgeGaps}})
     async def insights_gaps(from_: float | None = Query(None, alias="from"), to: float | None = None, agent: str | None = None, environment: str = "production") -> Any:
         w = window(from_, to)
         return w if isinstance(w, JSONResponse) else await insight.intent_gaps(w[0], w[1], agent, environment)
@@ -98,7 +99,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             await events.emit("conversation.rated", {"rating": body.rating, "replaced": not new}, session_id)
         return JSONResponse({"saved": True, "replaced": not new}, status_code=201)
 
-    @app.get("/v1/reviews/queue")
+    @app.get("/v1/reviews/queue", responses={200: {"model": ReviewQueue}})
     async def review_queue(from_: float | None = Query(None, alias="from"), to: float | None = None, agent: str | None = None, environment: str = "production",
                            includeReviewed: bool = False, sample: float = 0.05, limit: int = 50) -> Any:
         """Conversations most worth a human look: hand-offs, low ratings, failed or blocked turns, plus a small random sample."""
@@ -140,7 +141,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "conversation.review", customer_ref(session_id), verdict=verdict, handoff=handoff, failures=failures)
         return {"saved": True, "replaced": not new}
 
-    @app.get("/v1/insights/review-quality")
+    @app.get("/v1/insights/review-quality", responses={200: {"model": ReviewQuality}})
     async def review_quality(from_: float | None = Query(None, alias="from"), to: float | None = None) -> Any:
         w = window(from_, to)
         if isinstance(w, JSONResponse):
