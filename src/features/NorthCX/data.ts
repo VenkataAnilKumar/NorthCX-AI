@@ -6,7 +6,7 @@ import type {
 import { useMemo } from 'react';
 import useSWRInfinite from 'swr/infinite';
 
-import { useClientDataSWR } from '@/libs/swr';
+import { mutate, useClientDataSWR } from '@/libs/swr';
 import { northcxService } from '@/services/northcx';
 
 import { buildQueue } from './helpers/format';
@@ -16,6 +16,10 @@ const REFRESH = { refreshInterval: 5000 };
 
 export const useNorthCXStatus = () =>
   useClientDataSWR(['northcx', 'status'], northcxService.status);
+
+/** After a deletion: takes what this browser still holds from NorthCX away, and loads what is on screen again. */
+export const forgetLoaded = () =>
+  mutate((key) => Array.isArray(key) && key[0] === 'northcx' && key[1] !== 'status', undefined);
 
 /** What this person's access key lets them do. */
 export const useCan = (permission: string) =>

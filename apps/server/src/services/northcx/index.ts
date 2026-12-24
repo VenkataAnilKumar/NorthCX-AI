@@ -33,6 +33,7 @@ import type {
   NorthCXCustomerTarget,
   NorthCXDay,
   NorthCXDecision,
+  NorthCXErasure,
   NorthCXHandoff,
   NorthCXKnowledgeDocument,
   NorthCXKnowledgeDocumentText,
@@ -77,6 +78,8 @@ const OPINION_TIMEOUT_MS = 120_000;
 const TEST_RUN_TIMEOUT_MS = 290_000;
 /** NorthCX gives itself 25 seconds to read a PDF, after the upload. */
 const IMPORT_TIMEOUT_MS = 60_000;
+/** A customer can have many conversations, with files. */
+const PRIVACY_TIMEOUT_MS = 120_000;
 
 export class NorthCXError extends Error {
   constructor(
@@ -322,6 +325,28 @@ export class NorthCXService {
       ...target,
       reason,
     });
+
+  /** Everything NorthCX holds about a customer, unmasked and with the files they sent. */
+  exportCustomer = (target: NorthCXCustomerTarget, reason: string) =>
+    this.request<Record<string, unknown>>(
+      '/v1/privacy/export',
+      { ...target, reason },
+      { readOnly: true, timeout: PRIVACY_TIMEOUT_MS },
+    );
+
+  eraseCustomer = (target: NorthCXCustomerTarget, reason: string) =>
+    this.request<NorthCXErasure>(
+      '/v1/privacy/erase',
+      { ...target, reason },
+      { timeout: PRIVACY_TIMEOUT_MS },
+    );
+
+  eraseConversation = (sessionId: string) =>
+    this.request<Pick<NorthCXErasure, 'removed'>>(
+      `/v1/privacy/sessions/${encodeURIComponent(sessionId)}`,
+      undefined,
+      { method: 'DELETE' },
+    );
 
   tag = (sessionId: string, tag: string, on: boolean) =>
     this.request<{ tags: string[] }>(

@@ -52,6 +52,11 @@ class NorthCXClientService {
   customersEnabled = () => lambdaClient.northcx.customersEnabled.query();
   deleteCustomerNote = (customer: NorthCXCustomerTarget, id: string) =>
     lambdaClient.northcx.deleteCustomerNote.mutate({ customer, id });
+  eraseConversation = (id: string) => lambdaClient.northcx.eraseConversation.mutate({ id });
+  eraseCustomer = (customer: NorthCXCustomerTarget, reason: string) =>
+    lambdaClient.northcx.eraseCustomer.mutate({ customer, reason });
+  exportCustomer = (customer: NorthCXCustomerTarget, reason: string) =>
+    lambdaClient.northcx.exportCustomer.mutate({ customer, reason });
   findOrder = (orderNumber: string) => lambdaClient.northcx.findOrder.mutate({ orderNumber });
   removeCustomerFact = (customer: NorthCXCustomerTarget, id: string, reason: string) =>
     lambdaClient.northcx.removeCustomerFact.mutate({ customer, id, reason });

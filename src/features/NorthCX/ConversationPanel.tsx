@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Flexbox, Input, Tag, toast } from '@lobehub/ui';
+import { Button, confirmModal, Flexbox, Input, Tag, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import type { NorthCXConversationSummary } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router';
 import { northcxService } from '@/services/northcx';
 
 import { ActorTag } from './actor';
-import { useCan, useConversation, useQueue } from './data';
+import { forgetLoaded, useCan, useConversation, useQueue } from './data';
 import { Fact, Facts } from './Facts';
 import { customerPath } from './helpers/customers';
 import { formatTime, humanize, outcomeOf } from './helpers/format';
@@ -110,6 +110,7 @@ const Tags = memo<TagsProps>(({ onChanged, onSelect, sessionId, tags }) => {
 });
 
 interface ConversationPanelProps {
+  onErased: () => void;
   onTagged: () => Promise<unknown>;
   onTagSelect: (tag: string) => void;
   sessionId: string;
@@ -118,15 +119,36 @@ interface ConversationPanelProps {
 }
 
 const ConversationPanel = memo<ConversationPanelProps>(
-  ({ onTagged, onTagSelect, sessionId, summary }) => {
+  ({ onErased, onTagged, onTagSelect, sessionId, summary }) => {
     // The conversation beside this panel shows the loading and error states.
     const { data, mutate } = useConversation(sessionId);
     const navigate = useNavigate();
     const canOpenCustomer = useCan('customers:read');
     const canMakeTest = useCan('scenarios:write');
+    const canErase = useCan('privacy:manage');
     const waiting = useQueue().items?.find((item) => item.open && item.sessionId === sessionId);
     if (!data) return null;
 
+    const erase = () =>
+      confirmModal({
+        cancelText: 'Keep it',
+        content:
+          'This deletes its messages and files, the agent’s record of it, its review, and anything of it waiting in the Inbox. You cannot undo it. What agents remember about the customer stays: open the customer to delete that too.',
+        okButtonProps: { danger: true },
+        okText: 'Delete for good',
+        onOk: async () => {
+          try {
+            await northcxService.eraseConversation(sessionId);
+          } catch (e) {
+            toast.error((e as Error).message);
+            return;
+          }
+          onErased();
+          toast.success('The conversation is deleted.');
+          await forgetLoaded();
+        },
+        title: 'Delete this conversation?',
+      });
     const outcome = outcomeOf(
       summary ?? {
         handedOff: data.handoffs.length > 0,
@@ -199,6 +221,11 @@ const ConversationPanel = memo<ConversationPanelProps>(
           onChanged={() => Promise.all([mutate(), onTagged()])}
           onSelect={onTagSelect}
         />
+        {canErase && (
+          <Button block danger onClick={erase}>
+            Delete this conversation
+          </Button>
+        )}
       </Flexbox>
     );
   },

@@ -2,7 +2,16 @@ import { execFileSync } from 'node:child_process';
 
 import { describe, expect, it } from 'vitest';
 
-import { actionName, ACTIONS, describeEntry, outcomeName, readable, whoDid, words } from './audit';
+import {
+  actionName,
+  ACTIONS,
+  describeEntry,
+  detailText,
+  outcomeName,
+  readable,
+  whoDid,
+  words,
+} from './audit';
 
 describe('ACTIONS', () => {
   it('names only actions the agent server writes', () => {
@@ -62,6 +71,17 @@ describe('details', () => {
   it('shows a time as a time and a count as a count', () => {
     expect(readable(1_800_000_000)).toContain('2027');
     expect(readable(20_000)).toBe('20000');
+  });
+
+  it('leaves out what a deletion did not find', () => {
+    const removed = { calls: 0, customerNotes: 1, messages: 8 };
+    expect(detailText('privacy.erase.customer', 'removed', removed)).toBe(
+      'customer notes 1, messages 8',
+    );
+    expect(detailText('privacy.erase.session', 'removed', { calls: 0 })).toBe('None');
+    // Other entries use the same name for a number or a list.
+    expect(detailText('workspace.memory.erase', 'removed', 0)).toBe('0');
+    expect(detailText('connection.check', 'removed', ['find_order'])).toBe('find_order');
   });
 
   it('splits names written together', () => {

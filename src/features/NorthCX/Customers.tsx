@@ -149,7 +149,15 @@ const Lookup = memo<{ onSwitchOff?: () => void }>(({ onSwitchOff }) => {
       }
       panel={
         opened && (
-          <CustomerPanel {...opened} onChange={(customer) => setOpened({ ...opened, customer })} />
+          <CustomerPanel
+            {...opened}
+            onChange={(customer) => setOpened({ ...opened, customer })}
+            onErased={() => {
+              setFound(undefined);
+              setText('');
+              close();
+            }}
+          />
         )
       }
       tools={

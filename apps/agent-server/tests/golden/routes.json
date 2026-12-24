@@ -236,6 +236,8 @@
   "POST /v1/org-templates/x/propose": "/v1/org-templates/{template_id}/propose -> propose",
   "POST /v1/org-templates/x/reject": "/v1/org-templates/{template_id}/reject -> reject",
   "POST /v1/org-templates/x/withdraw": "/v1/org-templates/{template_id}/withdraw -> withdraw",
+  "POST /v1/privacy/erase": "/v1/privacy/erase -> privacy_erase_request",
+  "POST /v1/privacy/export": "/v1/privacy/export -> privacy_export_request",
   "POST /v1/privacy/retention/run": "/v1/privacy/retention/run -> privacy_retention",
   "POST /v1/quality/coaching": "/v1/quality/coaching -> add_coaching",
   "POST /v1/quality/judge": "/v1/quality/judge -> judge",
@@ -1475,6 +1477,16 @@
    "POST",
    "/v1/org-templates/{template_id}/withdraw",
    "withdraw"
+  ],
+  [
+   "POST",
+   "/v1/privacy/erase",
+   "privacy_erase_request"
+  ],
+  [
+   "POST",
+   "/v1/privacy/export",
+   "privacy_export_request"
   ],
   [
    "POST",

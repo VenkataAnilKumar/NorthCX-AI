@@ -4,6 +4,7 @@ import {
   conversationMeta,
   customerName,
   customerPath,
+  erasedText,
   isOrderNumber,
   ratingText,
   timelineLimit,
@@ -17,6 +18,21 @@ describe('isOrderNumber', () => {
   // The rule NorthCX itself applies: at least three characters, and no spaces or personal data.
   it.each(['', '42', '10 42', '1042-', 'ana@shop.test', 'x'.repeat(41)])('refuses %j', (text) => {
     expect(isOrderNumber(text)).toBe(false);
+  });
+});
+
+describe('erasedText', () => {
+  it('says what went, and when there was nothing left', () => {
+    expect(erasedText({ removed: { facts: 0, messages: 4 }, sessions: 1 })).toBe(
+      'Their data is deleted, with 1 conversation.',
+    );
+    // Only a note or something remembered: still a deletion.
+    expect(erasedText({ removed: { facts: 1, messages: 0 }, sessions: 0 })).toBe(
+      'Their data is deleted, with 0 conversations.',
+    );
+    expect(erasedText({ removed: { facts: 0, messages: 0 }, sessions: 0 })).toBe(
+      'NorthCX held nothing about this customer any more.',
+    );
   });
 });
 

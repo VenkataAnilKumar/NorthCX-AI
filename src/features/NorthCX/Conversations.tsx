@@ -134,6 +134,7 @@ const ConversationsView = memo(() => {
           <ConversationPanel
             sessionId={sessionId}
             summary={selected}
+            onErased={() => set('id')}
             onTagSelect={(tag) => set('tag', tag)}
             onTagged={() => mutate()}
           />

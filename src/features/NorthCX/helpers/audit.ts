@@ -136,6 +136,12 @@ export const readable = (value: unknown): string => {
   return String(value);
 };
 
+/** A detail as text. A deletion counts every kind of record, so what it did not find is left out. */
+export const detailText = (action: string, name: string, value: unknown) =>
+  action.startsWith('privacy.') && name === 'removed' && value && typeof value === 'object'
+    ? readable(Object.fromEntries(Object.entries(value).filter(([, count]) => count !== 0)))
+    : readable(value);
+
 /** `requestedBy` and `was_required` as words. */
 export const words = (name: string) =>
   humanize(

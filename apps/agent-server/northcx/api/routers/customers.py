@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from northcx.api.common import _err
+from northcx.api.common import _err, who_is
 from northcx.api.deps import AppDeps
 from northcx.api.models import CustomerFindBody, CustomerLookupBody, CustomerNoteBody, CustomerRemoveBody, CustomerRevealBody, CustomerSettingsBody
 from northcx.insights import mask
@@ -37,15 +37,6 @@ def register(app: FastAPI, d: AppDeps) -> None:
         facts = await runtime.memories.list(customer_id) if runtime.memories is not None else []
         return sessions, facts
 
-    async def who_is(body: Any) -> str | JSONResponse:
-        """The customer a request is about: the identifier given, or the customer of the conversation named."""
-        if body.customer_id and body.session_id or not (body.customer_id or body.session_id):
-            return _err(400, "bad_request", "Give either customerId or sessionId")
-        if body.customer_id:
-            return body.customer_id.strip()
-        cid = await privacy.backend.customer_for_session(body.session_id)
-        return cid if cid else _err(404, "not_found", "No customer is linked to that conversation")
-
     @app.get("/v1/customers/settings")
     async def get_settings() -> Any:
         return {"enabled": await svc.enabled()}
@@ -61,7 +52,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         """The id goes in the body, never in a URL, so it does not end up in logs."""
         if (g := await gate()) is not None:
             return g
-        cid = await who_is(body)
+        cid = await who_is(privacy, body)
         if isinstance(cid, JSONResponse):
             return cid
         sessions, facts = await known(cid)
@@ -100,7 +91,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         """Show the identifier unmasked. A reason is required and kept in the audit log."""
         if (g := await gate()) is not None:
             return g
-        cid = await who_is(body)
+        cid = await who_is(privacy, body)
         if isinstance(cid, JSONResponse):
             return cid
         sessions, facts = await known(cid)
@@ -113,7 +104,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def add_note(body: CustomerNoteBody, request: Request) -> Any:
         if (g := await gate()) is not None:
             return g
-        cid = await who_is(body)
+        cid = await who_is(privacy, body)
         if isinstance(cid, JSONResponse):
             return cid
         sessions, facts = await known(cid)
@@ -132,7 +123,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def delete_note(note_id: str, body: CustomerLookupBody, request: Request) -> Any:
         if (g := await gate()) is not None:
             return g
-        cid = await who_is(body)
+        cid = await who_is(privacy, body)
         if isinstance(cid, JSONResponse):
             return cid
         mine = next((n for n in await svc.notes.list(cid) if n.id == note_id), None)
@@ -152,7 +143,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return g
         if runtime.memories is None:
             return _err(501, "not_configured", "Memory is not enabled on this server")
-        cid = await who_is(body)
+        cid = await who_is(privacy, body)
         if isinstance(cid, JSONResponse):
             return cid
         if not await runtime.memories.forget(cid, fact_id):

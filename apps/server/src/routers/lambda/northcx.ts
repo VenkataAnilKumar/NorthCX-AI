@@ -435,6 +435,22 @@ export const northcxRouter = router({
       call(() => ctx.northcx.deleteCustomerNote(input.customer, input.id)),
     ),
 
+  exportCustomer: personProcedure
+    .input(z.object({ customer, reason: z.string().trim().min(10).max(300) }))
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.exportCustomer(input.customer, input.reason)),
+    ),
+
+  eraseCustomer: personProcedure
+    .input(z.object({ customer, reason: z.string().trim().min(10).max(300) }))
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.eraseCustomer(input.customer, input.reason)),
+    ),
+
+  eraseConversation: personProcedure
+    .input(z.object({ id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.eraseConversation(input.id))),
+
   removeCustomerFact: personProcedure
     .input(z.object({ customer, id, reason: z.string().trim().min(5).max(300) }))
     .mutation(({ ctx, input }) =>

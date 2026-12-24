@@ -470,6 +470,9 @@ describe('northcxRouter with a key', () => {
       () => agent.deleteCustomerNote({ customer: { customerId: 'c-1' }, id: 'n1' }),
       () =>
         agent.removeCustomerFact({ customer: { customerId: 'c-1' }, id: 'f1', reason: 'Asked' }),
+      () => agent.exportCustomer({ customer: { customerId: 'c-1' }, reason: 'She asked us' }),
+      () => agent.eraseCustomer({ customer: { customerId: 'c-1' }, reason: 'She asked us' }),
+      () => agent.eraseConversation({ id: 's1' }),
       () => agent.setCustomersEnabled({ enabled: false }),
       () =>
         agent.review({

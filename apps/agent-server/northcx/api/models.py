@@ -413,6 +413,10 @@ class CustomerRevealBody(CustomerLookupBody):
     reason: str = Field(min_length=10, max_length=300)
 
 
+class PrivacyRequestBody(CustomerLookupBody):
+    reason: str = Field(min_length=10, max_length=300)
+
+
 class CustomerRemoveBody(CustomerLookupBody):
     reason: str = Field(min_length=5, max_length=300)
 

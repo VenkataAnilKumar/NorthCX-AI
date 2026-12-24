@@ -94,6 +94,56 @@ async def test_erasing_a_customer_removes_every_trace_of_their_conversations(kin
     assert (await svc.erase_customer("alice"))["sessions"] == 0
 
 
+async def test_erasing_leaves_no_delivery_record_or_verification_code_behind(engine):
+    """These rows point at the conversation through a trace or a hand-off, or hold the customer's own reference."""
+    from northcx import db
+    from northcx.inbox import InboxEvent
+    from northcx.trace_export import ExportJob
+    from northcx.verification import VerifyRecord
+    rt, _ = build(("postgres", engine), [tool_call("handoff_to_human", {"reason": "wants person"}, "t1")])
+    r = await talk(rt, "s-alice", "alice", "I want a person")
+    handoff = (await rt.handoffs.list(session_id="s-alice"))[0]
+    exports, inbox, codes = db.PgExports(engine), db.PgInbox(engine), db.PgVerify(engine)
+    await exports.enqueue([ExportJob(r.trace_id, "otlp")])
+    await inbox.enqueue([InboxEvent(handoff.id, "webhook", "created")])
+    await codes.save(VerifyRecord("s-alice", "alice", "email", "hash"))
+    removed = (await PrivacyService(rt.privacy).erase_customer("alice"))["removed"]
+    assert (removed["exports"], removed["inbox"], removed["verification"]) == (1, 1, 1)
+    assert await exports.for_trace(r.trace_id) == [] and await inbox.for_handoff(handoff.id) == [] and await codes.get("s-alice") is None
+
+
+def test_every_table_about_a_conversation_or_customer_is_erased():
+    """A new table with one of these columns fails here until erasing covers it."""
+    import inspect
+
+    from northcx.db.models import Base
+    from northcx.db.stores.privacy import PgPrivacy
+    source = inspect.getsource(PgPrivacy)
+    elsewhere = {"messages": "goes with sessions", "customer_facts": "erase_facts", "customer_notes": "PrivacyService.notes"}
+    held = {t.name for t in Base.metadata.sorted_tables if {"session_id", "customer_id"} & set(t.columns.keys())}
+    assert sorted(t for t in held - set(elsewhere) if f"delete from {t} " not in source) == []
+
+
+async def test_an_export_holds_the_files_ratings_and_calls_of_a_conversation(kind):
+    from northcx import db
+    from northcx.attachments import Attachment, InMemoryAttachments
+    from northcx.insights import InMemoryFeedback
+    from northcx.voice import CallRecord, InMemoryCalls
+    rt, _ = build(kind, [text("Thanks.")])
+    await talk(rt, "s1", "alice", "here is a photo")
+    if kind[0] == "memory":
+        files, ratings, calls = rt.privacy.attachments, rt.privacy.feedback, rt.privacy.calls = InMemoryAttachments(), InMemoryFeedback(), InMemoryCalls()
+    else:
+        files, ratings, calls = db.PgAttachments(kind[1]), db.PgFeedback(kind[1]), db.PgCalls(kind[1])
+    await files.add(Attachment("s1", "box.txt", "text", "text/plain", 5, "sha", b"torn!", "customer"))
+    await ratings.add("s1", 2, "The box was torn")
+    await calls.save(CallRecord("call-1", "s1", "support", "hash"))
+    held = (await PrivacyService(rt.privacy).export_customer("alice"))["sessions"][0]
+    assert [(f["name"], f["contentBase64"]) for f in held["attachments"]] == [("box.txt", "dG9ybiE=")]
+    assert held["feedback"]["rating"] == 2 and held["feedback"]["comment"] == "The box was torn"
+    assert [c["callId"] for c in held["calls"]] == ["call-1"]
+
+
 async def test_one_conversation_can_be_erased_on_its_own(kind):
     rt, _ = build(kind, [text("a"), text("b")])
     await talk(rt, "s1", "carol", "one")
@@ -205,3 +255,34 @@ def test_api_retention_and_permissions():
         for method, path in [("GET", "/v1/privacy/customers/x/export"), ("DELETE", "/v1/privacy/customers/x"), ("DELETE", "/v1/privacy/sessions/x")]:
             assert c.request(method, path, headers=H(k)).status_code == 403, (role, path)
     assert c.get("/v1/privacy/customers/x/export").status_code == 401
+
+
+def test_a_customer_is_exported_and_erased_without_their_id_in_an_address():
+    c, ac, rt = api()
+    jane = "jane@example.com"
+    token = c.post("/v1/chat-tokens", json={"sessionId": "web-1", "customerId": jane}, headers=H()).json()["token"]
+    c.post("/v1/agents/support/chat", json={"sessionId": "web-1", "message": "hello there"}, headers=H(token))
+    ask = lambda what, body: c.post(f"/v1/privacy/{what}", json=body, headers=H())  # noqa: E731
+    why = "She asked for it by email"
+    for what in ("export", "erase"):
+        assert ask(what, {"customerId": jane}).status_code == 400 and ask(what, {"customerId": jane, "reason": "short"}).status_code == 400
+        assert ask(what, {"reason": why}).status_code == 400 and ask(what, {"customerId": jane, "sessionId": "web-1", "reason": why}).status_code == 400
+        assert ask(what, {"sessionId": "unknown", "reason": why}).status_code == 404
+    # opened through one of their conversations, as a masked customer is
+    exp = ask("export", {"sessionId": "web-1", "reason": why})
+    assert exp.status_code == 200 and exp.headers["cache-control"] == "no-store" and exp.json()["customerId"] == jane and "hello there" in exp.text
+    gone = ask("erase", {"sessionId": "web-1", "reason": why})
+    assert gone.status_code == 200 and gone.json()["sessions"] == 1 and gone.json()["removed"]["messages"] == 2
+    assert ask("export", {"customerId": jane, "reason": why}).json()["sessions"] == []
+    entries = c.get("/v1/audit?limit=20", headers=H()).json()["entries"]
+    kept = [e for e in entries if e["action"] in ("privacy.export", "privacy.erase.customer")]
+    assert len(kept) == 3 and all(why in json.dumps(e) and customer_ref(jane) in json.dumps(e) for e in kept) and "jane" not in json.dumps(entries)
+
+
+def test_only_an_administrator_may_export_or_erase():
+    c, ac, rt = api()
+    loop = asyncio.new_event_loop()
+    for role in sorted(set(ROLES) - {"admin"}):
+        key = loop.run_until_complete(ac.issue(role, role, "t"))[1]
+        for what in ("export", "erase"):
+            assert c.post(f"/v1/privacy/{what}", json={"customerId": "jane", "reason": "She asked for it"}, headers=H(key)).status_code == 403, role

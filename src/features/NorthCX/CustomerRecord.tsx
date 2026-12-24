@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router';
 
 import { northcxService } from '@/services/northcx';
 
+import { CustomerData } from './CustomerData';
 import { useCan, useNorthCXStatus } from './data';
 import { Fact, Facts } from './Facts';
 import { FormError, Heading, Hint, Pane } from './Form';
@@ -250,8 +251,9 @@ const Remembered = memo<CustomerProps>(({ customer, onChange, target }) => {
   );
 });
 
-export const CustomerPanel = memo<CustomerProps>((props) => {
-  const { customer, target } = props;
+export const CustomerPanel = memo<CustomerProps & { onErased: () => void }>((props) => {
+  const { customer, onErased, target } = props;
+  const canErase = useCan('privacy:manage');
   return (
     <Flexbox gap={18}>
       <h2 {...stylex.props(styles.title)}>About this customer</h2>
@@ -266,6 +268,7 @@ export const CustomerPanel = memo<CustomerProps>((props) => {
         <Fact name={'Name in the audit log'} value={customer.ref} />
       </Facts>
       <Remembered {...props} />
+      {canErase && <CustomerData customer={customer} target={target} onErased={onErased} />}
     </Flexbox>
   );
 });

@@ -103,6 +103,8 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("GET", r"/v1/memories", "memory:read"),
     ("DELETE", r"/v1/memories", "memory:manage"),
     ("DELETE", r"/v1/memories/[^/]+", "memory:manage"),
+    ("POST", r"/v1/privacy/export", "privacy:manage"),
+    ("POST", r"/v1/privacy/erase", "privacy:manage"),
     ("GET", r"/v1/privacy/customers/.+/export", "privacy:manage"),
     ("DELETE", r"/v1/privacy/customers/.+", "privacy:manage"),
     ("DELETE", r"/v1/privacy/sessions/.+", "privacy:manage"),

@@ -9,6 +9,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Inbox:** approvals and customers who asked for a person, in one queue.
 - **Conversations:** every conversation with its transcript, outcome and tags, and a search of what was said.
 - **Customers:** one customer's record, found by their reference or an order number. Their own identifiers stay hidden, and showing one needs a written reason.
+- **A customer's data:** an admin downloads a copy of everything NorthCX holds about a customer, or deletes it, with a written reason. One conversation can be deleted on its own.
 - **Agents:** change an agent's instructions and actions, try it, and make a version live.
 - **A second person for releases:** when `NORTHCX_RELEASE_APPROVALS` is set, one person asks to make an agent version live and another has to approve it.
 - **Knowledge:** the documents customer agents answer from: written, uploaded or read from a website.
@@ -34,6 +35,11 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - The marketplace, the agent list and the plugin list have no default address. They stay empty until you set one.
 - Signing in to ChatGPT or Copilot now identifies the app as NorthCX. This has not been tested, and those services may refuse it.
 - The Docker files build this app. They have not been tested.
+
+### Fixed
+
+- Deleting a customer or a conversation left some records in the database: the codes sent to check who someone is, which hold the customer's reference, and the delivery records of traces and handoffs. Copies left by an earlier deletion are not removed by this change.
+- A customer's export left out their ratings, calls and the files they sent.
 
 ### Migration
 

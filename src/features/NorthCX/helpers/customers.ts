@@ -1,4 +1,4 @@
-import type { NorthCXCustomer, NorthCXCustomerConversation } from '@northcx/types';
+import type { NorthCXCustomer, NorthCXCustomerConversation, NorthCXErasure } from '@northcx/types';
 
 import { humanize } from './format';
 import { countOf } from './knowledge';
@@ -40,6 +40,12 @@ export const ratingText = ({ average, rated }: NorthCXCustomer['satisfaction']) 
   average === null
     ? 'No ratings yet'
     : `${average} out of 5, from ${countOf(rated, 'conversation')}`;
+
+/** Says what went, so that whoever asked for it can be told. */
+export const erasedText = ({ removed, sessions }: NorthCXErasure) =>
+  Object.values(removed).some((count) => count > 0)
+    ? `Their data is deleted, with ${countOf(sessions, 'conversation')}.`
+    : 'NorthCX held nothing about this customer any more.';
 
 /** What the timeline leaves out, if anything. */
 export const timelineLimit = ({

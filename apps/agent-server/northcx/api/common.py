@@ -3,8 +3,13 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from fastapi.responses import JSONResponse
+
+if TYPE_CHECKING:
+    from northcx.api.models import CustomerLookupBody
+    from northcx.privacy import PrivacyService
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"  # the browser SDK files served at /sdk
 SDK_FILES = {n: STATIC_DIR / n for n in ("northcx-widget.js", "northcx-client.js")}
@@ -23,3 +28,13 @@ def _pieces(reply: str, size: int = 40) -> list[str]:
 
 def _err(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"error": {"code": code, "message": message}}, status_code=status)
+
+
+async def who_is(privacy: PrivacyService, body: CustomerLookupBody) -> str | JSONResponse:
+    """The customer a request is about: the identifier given, or the customer of the conversation named."""
+    if body.customer_id and body.session_id or not (body.customer_id or body.session_id):
+        return _err(400, "bad_request", "Give either customerId or sessionId")
+    if body.customer_id:
+        return body.customer_id.strip()
+    cid = await privacy.backend.customer_for_session(body.session_id)
+    return cid if cid else _err(404, "not_found", "No customer is linked to that conversation")

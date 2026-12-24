@@ -66,6 +66,11 @@ class PgPrivacy(_Base):
                 "shadow_drafts": await q("select * from shadow_drafts where session_id = :s_ order by created_at"),
                 "handoffs": await q("select * from handoffs where session_id = :s_ order by created_at"),
                 "findings": await q("select * from monitor_findings where session_id = :s_ order by created_at"),
+                "feedback": next(iter(await q('select rating, comment, created_at as "createdAt" from conversation_feedback where session_id = :s_')), None),
+                "attachments": await q("select name, media_type as \"mediaType\", size, created_at as \"createdAt\", replace(encode(data, 'base64'), E'\\n', '') as \"contentBase64\" "
+                                       "from attachments where session_id = :s_ order by created_at"),
+                "calls": await q('select call_id as "callId", agent_id as "agentId", started_at as "startedAt", ended_at as "endedAt", outcome, consent, recorded, languages '
+                                 "from voice_calls where session_id = :s_ order by started_at"),
                 "email": {"session": email_s[0], "messages": await q("select * from email_messages where session_id = :s_")} if email_s else None,
                 "sms": {"session": sms_s[0], "messages": await q("select * from sms_messages where session_id = :s_")} if (sms_s := await q("select * from sms_sessions where session_id = :s_")) else None,
             }
@@ -75,6 +80,8 @@ class PgPrivacy(_Base):
         async with self._sm.begin() as s:
             await s.execute(text("select pg_advisory_xact_lock(hashtext(:s))"), p)  # not while the conversation is being saved
             out = {
+                "exports": (await s.execute(text("delete from trace_exports where trace_id in (select id from traces where session_id = :s)"), p)).rowcount,  # found through the traces, so before them
+                "inbox": (await s.execute(text("delete from inbox_events where handoff_id in (select id from handoffs where session_id = :s)"), p)).rowcount,  # likewise the hand-offs
                 "messages": (await s.execute(text("select count(*) from messages where session_id = :s"), p)).scalar_one(),
                 "traces": (await s.execute(text("delete from traces where session_id = :s"), p)).rowcount,  # events cascade
                 "outbox": (await s.execute(text("delete from outbox where session_id = :s"), p)).rowcount,
@@ -85,6 +92,7 @@ class PgPrivacy(_Base):
                 "replies": (await s.execute(text("delete from idempotency_keys where session_id = :s"), p)).rowcount,
             }
             out["calls"] = (await s.execute(text("delete from voice_calls where session_id = :s"), p)).rowcount
+            out["verification"] = (await s.execute(text("delete from verification_codes where session_id = :s"), p)).rowcount
             out["attachments"] = (await s.execute(text("delete from attachments where session_id = :s"), p)).rowcount
             out["routes"] = (await s.execute(text("delete from session_routes where session_id = :s"), p)).rowcount
             out["rolloutAssignments"] = (await s.execute(text("delete from rollout_assignments where session_id = :s"), p)).rowcount
@@ -93,8 +101,6 @@ class PgPrivacy(_Base):
             out["judgements"] = (await s.execute(text("delete from qa_judgements where session_id = :s"), p)).rowcount
             out["coachingNotes"] = (await s.execute(text("delete from coaching_notes where session_id = :s"), p)).rowcount
             out["feedback"] = (await s.execute(text("delete from conversation_feedback where session_id = :s"), p)).rowcount
-            out["exports"] = (await s.execute(text("delete from trace_exports where trace_id in (select id from traces where session_id = :s)"), p)).rowcount
-            out["inbox"] = (await s.execute(text("delete from inbox_events where handoff_id in (select id from handoffs where session_id = :s)"), p)).rowcount
             out["email"] = ((await s.execute(text("delete from email_messages where session_id = :s"), p)).rowcount
                             + (await s.execute(text("delete from email_sessions where session_id = :s"), p)).rowcount)
             out["sms"] = ((await s.execute(text("delete from sms_messages where session_id = :s"), p)).rowcount

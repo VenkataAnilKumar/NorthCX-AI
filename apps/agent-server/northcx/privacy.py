@@ -2,11 +2,12 @@
 
 A *session index* records which conversations belong to which customer (and when each was last active). Export and
 erasure walk that index and then collect or remove everything stored for each conversation: messages, traces, outbox
-messages, approvals, hand-offs, monitoring findings, email threads and idempotent replies. The audit log is kept (it is
+messages, approvals, hand-offs, monitoring findings, files, ratings, calls, email threads and idempotent replies. The audit log is kept (it is
 tamper-evident by design and holds no message text); erasures are recorded in it with a one-way hash of the customer id.
 """
 from __future__ import annotations
 
+import base64
 import dataclasses
 import hashlib
 import json
@@ -89,6 +90,13 @@ class InMemoryPrivacy:
             "handoffs": [_plain(h) for h in getattr(rt.handoffs, "_items", {}).values() if h.session_id == session_id],
             "findings": [_plain(f) for f in await rt.monitor.repo.list(session_id=session_id, limit=100000)],
         }
+        rating = await self.feedback.for_session(session_id) if getattr(self, "feedback", None) is not None else None
+        out["feedback"] = {"rating": rating.rating, "comment": rating.comment, "createdAt": rating.created_at} if rating else None
+        files = await self.attachments.for_session(session_id) if getattr(self, "attachments", None) is not None else []
+        out["attachments"] = [{"name": a.name, "mediaType": a.media_type, "size": a.size, "createdAt": a.created_at, "contentBase64": base64.b64encode(a.data).decode()} for a in files]
+        calls = getattr(getattr(self, "calls", None), "items", {}).values()
+        out["calls"] = [{"callId": c.call_id, "agentId": c.agent_id, "startedAt": c.started_at, "endedAt": c.ended_at, "outcome": c.outcome, "consent": c.consent,
+                         "recorded": c.recorded, "languages": c.languages} for c in calls if c.session_id == session_id]
         if self.email is not None:
             s = self.email.sessions.get(session_id)
             out["email"] = {"session": _plain(s), "messages": [{"messageId": k, **v} for k, v in self.email.messages.items() if v["session_id"] == session_id]} if s else None

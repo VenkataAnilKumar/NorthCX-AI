@@ -78,6 +78,19 @@ Set `NORTHCX_RELEASE_APPROVALS=production` in `.env` and restart. From then on, 
 
 It is off until you set it, because someone working alone could not release anything. Use `production,staging` to cover staging too.
 
+### When a customer asks for their data, or to be forgotten
+
+Open the customer under **Customers** with an `admin` key. **Their data** has two buttons, and both need a written reason that the audit log keeps:
+
+- **Download a copy** gives one JSON file with their conversations, ratings, calls and the files they sent, what agents remember, and your team's notes. Tags, reviews and coaching notes are about your team's work, so they are not in it.
+- **Delete their data** removes all of that for good, including the tags, reviews and coaching notes.
+
+A website visitor nobody has identified has no customer record. Open the conversation under **Conversations** and delete it there.
+
+Some copies stay, and you have to deal with them yourself: your shop system, your mailbox, your database backups, any outside service you send traces to, and anything your team copied into a chat with an assistant.
+
+To delete old conversations by themselves, set `NORTHCX_RETENTION_DAYS` in `.env` to the number of days to keep a conversation after its last message.
+
 ## 4. Choose an AI model
 
 Open **Settings → AI models** and add a key for one provider. OpenAI is the default, so its key covers the main features. This is for your team's assistants. Customer agents use the model set in `.env`.

@@ -230,6 +230,8 @@ describe('NorthCXService requests', () => {
     await service.addCustomerNote(customer, 'Call in the morning');
     await service.deleteCustomerNote(customer, 'n1');
     await service.removeCustomerFact(customer, 'f1', 'She asked');
+    await service.exportCustomer(customer, 'She asked by email');
+    await service.eraseCustomer(customer, 'She asked by email');
 
     const requests = fetchMock.mock.calls.map((_, i) => sent(i));
     expect(requests.map(({ url }) => new URL(url).pathname + new URL(url).search)).toEqual([
@@ -239,6 +241,8 @@ describe('NorthCXService requests', () => {
       '/v1/customers/notes',
       '/v1/customers/notes/n1/delete',
       '/v1/customers/facts/f1/remove',
+      '/v1/privacy/export',
+      '/v1/privacy/erase',
     ]);
     expect(requests.map(({ init }) => [init.method, JSON.parse(init.body as string)])).toEqual([
       ['POST', customer],
@@ -247,7 +251,19 @@ describe('NorthCXService requests', () => {
       ['POST', { ...customer, note: 'Call in the morning' }],
       ['POST', customer],
       ['POST', { ...customer, reason: 'She asked' }],
+      ['POST', { ...customer, reason: 'She asked by email' }],
+      ['POST', { ...customer, reason: 'She asked by email' }],
     ]);
+  });
+
+  it('deletes one conversation, and no other route', async () => {
+    fetchMock.mockImplementation(async () => Response.json({ removed: { messages: 2 } }));
+
+    await service.eraseConversation('web/1');
+    expect(new URL(sent().url).pathname).toBe('/v1/privacy/sessions/web%2F1');
+    expect(sent().init.method).toBe('DELETE');
+    await expect(service.eraseConversation('..')).rejects.toMatchObject({ status: 404 });
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it('warns that an action may have gone through, but not after a lookup', async () => {

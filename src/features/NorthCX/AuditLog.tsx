@@ -15,7 +15,7 @@ import { useAuditLog, useAuditNames, useCan } from './data';
 import { Fact, Facts } from './Facts';
 import { FilterSelect } from './FilterSelect';
 import { FormError, Hint, Pane } from './Form';
-import { actionName, describeEntry, outcomeName, readable, whoDid, words } from './helpers/audit';
+import { actionName, describeEntry, detailText, outcomeName, whoDid, words } from './helpers/audit';
 import { formatTime } from './helpers/format';
 import { roleName } from './helpers/people';
 import LoadError from './LoadError';
@@ -35,7 +35,7 @@ const Entry = memo<{ entry: NorthCXAuditEntry }>(({ entry }) => (
       <Fact name={'Outcome'} value={outcomeName(entry.outcome)} />
       {entry.target && <Fact name={'On'} value={entry.target} />}
       {Object.entries(entry.detail).map(([name, value]) => (
-        <Fact key={name} name={words(name)} value={readable(value)} />
+        <Fact key={name} name={words(name)} value={detailText(entry.action, name, value)} />
       ))}
       <Fact name={'Entry'} value={`${entry.id} (${entry.action})`} />
     </Facts>

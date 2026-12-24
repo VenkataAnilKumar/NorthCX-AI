@@ -305,6 +305,12 @@ export interface NorthCXStatus {
 /** Names a customer by the company's own identifier, or as the customer of a conversation. */
 export type NorthCXCustomerTarget = { customerId: string } | { sessionId: string };
 
+/** What was deleted with a customer. */
+export interface NorthCXErasure {
+  removed: Record<string, number>;
+  sessions: number;
+}
+
 /** A conversation of one customer. Personal data in it is masked. */
 export interface NorthCXCustomerConversation {
   agentId: string;

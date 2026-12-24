@@ -8424,6 +8424,91 @@
         ]
       }
     },
+    "/v1/privacy/erase": {
+      "post": {
+        "summary": "Privacy Erase Request",
+        "operationId": "privacy_erase_request_v1_privacy_erase_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacyRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Privacy Erase Request V1 Privacy Erase Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "privacy:manage",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
+    "/v1/privacy/export": {
+      "post": {
+        "summary": "Privacy Export Request",
+        "description": "The customer goes in the body, never in a URL, so that they do not end up in logs. The reason is kept in the audit log.",
+        "operationId": "privacy_export_request_v1_privacy_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacyRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Privacy Export Request V1 Privacy Export Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "privacy:manage",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
     "/v1/privacy/retention/run": {
       "post": {
         "summary": "Privacy Retention",
@@ -16316,6 +16401,47 @@
           "steps"
         ],
         "title": "PlanBody"
+      },
+      "PrivacyRequestBody": {
+        "properties": {
+          "customerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customerid"
+          },
+          "sessionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sessionid"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 10,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "PrivacyRequestBody"
       },
       "PromoteBody": {
         "properties": {
