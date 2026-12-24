@@ -1344,6 +1344,16 @@
               }
             }
           },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseHeld"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1494,6 +1504,16 @@
                 }
               }
             }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseHeld"
+                }
+              }
+            },
+            "description": "Accepted"
           },
           "422": {
             "description": "Validation Error",
@@ -1986,7 +2006,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Try Draft V1 Agents  Agent Id  Try Post"
+                  "title": "Response Try Draft V1 Agents  Agent Id  Try Post",
+                  "$ref": "#/components/schemas/TryAnswer"
                 }
               }
             }
@@ -3994,6 +4015,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Catalog",
                   "title": "Response Catalog V1 Catalog Get"
                 }
               }
@@ -4632,7 +4654,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Conversation Search V1 Conversations Search Get"
+                  "title": "Response Conversation Search V1 Conversations Search Get",
+                  "$ref": "#/components/schemas/ConversationList"
                 }
               }
             }
@@ -6033,7 +6056,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Insights Overview V1 Insights Overview Get"
+                  "title": "Response Insights Overview V1 Insights Overview Get",
+                  "$ref": "#/components/schemas/Overview"
                 }
               }
             }
@@ -6233,6 +6257,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AccessKeyList",
                   "title": "Response List Keys V1 Keys Get"
                 }
               }
@@ -7239,6 +7264,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Me",
                   "title": "Response Me V1 Me Get"
                 }
               }
@@ -8627,7 +8653,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Privacy Erase Session V1 Privacy Sessions  Session Id  Delete"
+                  "title": "Response Privacy Erase Session V1 Privacy Sessions  Session Id  Delete",
+                  "$ref": "#/components/schemas/ConversationErased"
                 }
               }
             }
@@ -9105,7 +9132,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response List Release Requests V1 Release Requests Get"
+                  "title": "Response List Release Requests V1 Release Requests Get",
+                  "$ref": "#/components/schemas/ReleaseRequestList"
                 }
               }
             }
@@ -9158,7 +9186,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Approve Request V1 Release Requests  Request Id  Approve Post"
+                  "title": "Response Approve Request V1 Release Requests  Request Id  Approve Post",
+                  "$ref": "#/components/schemas/ReleaseApproved"
                 }
               }
             }
@@ -9201,7 +9230,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Cancel Request V1 Release Requests  Request Id  Cancel Post"
+                  "title": "Response Cancel Request V1 Release Requests  Request Id  Cancel Post",
+                  "$ref": "#/components/schemas/ReleaseRequest"
                 }
               }
             }
@@ -9254,7 +9284,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Reject Request V1 Release Requests  Request Id  Reject Post"
+                  "title": "Response Reject Request V1 Release Requests  Request Id  Reject Post",
+                  "$ref": "#/components/schemas/ReleaseRequest"
                 }
               }
             }
@@ -13466,6 +13497,158 @@
   },
   "components": {
     "schemas": {
+      "AccessKey": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "revokedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revokedat"
+          },
+          "revokedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revokedby"
+          },
+          "lastUsedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastusedat"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "agents": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agents",
+            "description": "The only agents it is for, if it is limited to some."
+          },
+          "environments": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environments"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "prefix",
+          "name",
+          "role",
+          "createdBy",
+          "createdAt",
+          "expiresAt",
+          "revokedAt",
+          "revokedBy",
+          "lastUsedAt",
+          "active",
+          "agents",
+          "environments"
+        ],
+        "title": "AccessKey",
+        "description": "Who may use NorthCX, and as what. The key itself is never in here."
+      },
+      "AccessKeyList": {
+        "properties": {
+          "roles": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Roles"
+          },
+          "keys": {
+            "items": {
+              "$ref": "#/components/schemas/AccessKey"
+            },
+            "type": "array",
+            "title": "Keys"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "roles",
+          "keys"
+        ],
+        "title": "AccessKeyList"
+      },
       "AgentImprovement": {
         "properties": {
           "findings": {
@@ -13553,7 +13736,8 @@
                 "type": "null"
               }
             ],
-            "title": "Digest"
+            "title": "Digest",
+            "description": "Names the exact definition."
           },
           "instructions": {
             "type": "string",
@@ -13575,7 +13759,9 @@
             "title": "Maxsteps"
           },
           "tools": {
-            "items": {},
+            "items": {
+              "$ref": "#/components/schemas/AgentTool"
+            },
             "type": "array",
             "title": "Tools"
           },
@@ -13624,6 +13810,31 @@
           "forcedTopics"
         ],
         "title": "AgentSummary"
+      },
+      "AgentTool": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "approval": {
+            "type": "boolean",
+            "title": "Approval",
+            "description": "The action has its own rule that can hold a use of it for a person."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "approval"
+        ],
+        "title": "AgentTool"
       },
       "AguiAnswer": {
         "properties": {
@@ -13793,7 +14004,18 @@
           },
           "state": {
             "type": "string",
-            "title": "State"
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "expired",
+              "executing",
+              "executed",
+              "failed",
+              "interrupted"
+            ],
+            "title": "State",
+            "description": "An approved action goes on to `executing`, then `executed` or `failed`. It becomes `interrupted` when the server stopped before it finished: nobody knows whether it happened until a person looks."
           },
           "created_at": {
             "type": "number",
@@ -13833,7 +14055,8 @@
             "title": "Note"
           },
           "result": {
-            "title": "Result"
+            "title": "Result",
+            "description": "What the action returned, once it ran."
           }
         },
         "additionalProperties": true,
@@ -13899,7 +14122,18 @@
           },
           "state": {
             "type": "string",
-            "title": "State"
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "expired",
+              "executing",
+              "executed",
+              "failed",
+              "interrupted"
+            ],
+            "title": "State",
+            "description": "An approved action goes on to `executing`, then `executed` or `failed`. It becomes `interrupted` when the server stopped before it finished: nobody knows whether it happened until a person looks."
           },
           "created_at": {
             "type": "number",
@@ -13939,7 +14173,8 @@
             "title": "Note"
           },
           "result": {
-            "title": "Result"
+            "title": "Result",
+            "description": "What the action returned, once it ran."
           },
           "resume": {
             "$ref": "#/components/schemas/ApprovalResume"
@@ -14049,7 +14284,8 @@
         },
         "additionalProperties": true,
         "type": "object",
-        "title": "ApprovalResume"
+        "title": "ApprovalResume",
+        "description": "How the agent carried on with the customer; `error` when it could not."
       },
       "ApproveBody": {
         "properties": {
@@ -14303,6 +14539,141 @@
         ],
         "title": "BuilderSource"
       },
+      "Catalog": {
+        "properties": {
+          "tools": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogTool"
+            },
+            "type": "array",
+            "title": "Tools"
+          },
+          "guardrails": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Guardrails"
+          },
+          "inputGuardrails": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Inputguardrails"
+          },
+          "outputGuardrails": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Outputguardrails"
+          },
+          "skills": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "flexibility": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flexibility"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tools",
+          "guardrails",
+          "inputGuardrails",
+          "outputGuardrails",
+          "skills",
+          "flexibility"
+        ],
+        "title": "Catalog"
+      },
+      "CatalogTool": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ],
+            "title": "Effect"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "staff"
+            ],
+            "title": "Audience"
+          },
+          "connection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connection"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint"
+          },
+          "approval": {
+            "type": "boolean",
+            "title": "Approval",
+            "description": "The action has its own rule that can hold a use of it for a person."
+          },
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Inputs"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "effect",
+          "source",
+          "audience",
+          "connection",
+          "fingerprint",
+          "approval",
+          "inputs"
+        ],
+        "title": "CatalogTool",
+        "description": "Something an agent can be allowed to do."
+      },
       "ChatBody": {
         "properties": {
           "sessionId": {
@@ -14500,6 +14871,12 @@
           },
           "status": {
             "type": "string",
+            "enum": [
+              "fail",
+              "info",
+              "pass",
+              "warn"
+            ],
             "title": "Status"
           },
           "detail": {
@@ -14641,6 +15018,203 @@
         },
         "type": "object",
         "title": "ConnectionUpdateBody"
+      },
+      "ConversationErased": {
+        "properties": {
+          "removed": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Removed",
+            "description": "What was deleted, by kind."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "removed"
+        ],
+        "title": "ConversationErased"
+      },
+      "ConversationList": {
+        "properties": {
+          "conversations": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationSummary"
+            },
+            "type": "array",
+            "title": "Conversations"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "conversations"
+        ],
+        "title": "ConversationList"
+      },
+      "ConversationReview": {
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "correct",
+              "wrong"
+            ],
+            "title": "Verdict"
+          },
+          "handoff": {
+            "type": "string",
+            "enum": [
+              "needed",
+              "unneeded",
+              "not_applicable"
+            ],
+            "title": "Handoff"
+          },
+          "failures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Failures",
+            "description": "What went wrong; empty when the agent was right."
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "reviewer": {
+            "type": "string",
+            "title": "Reviewer"
+          },
+          "reviewedAt": {
+            "type": "number",
+            "title": "Reviewedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "verdict",
+          "handoff",
+          "failures",
+          "note",
+          "reviewer",
+          "reviewedAt"
+        ],
+        "title": "ConversationReview",
+        "description": "A colleague's verdict on one conversation."
+      },
+      "ConversationSummary": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "startedAt": {
+            "type": "number",
+            "title": "Startedat"
+          },
+          "endedAt": {
+            "type": "number",
+            "title": "Endedat"
+          },
+          "lastStatus": {
+            "type": "string",
+            "title": "Laststatus",
+            "description": "How the agent's last turn ended."
+          },
+          "firstMessage": {
+            "type": "string",
+            "title": "Firstmessage"
+          },
+          "lastReply": {
+            "type": "string",
+            "title": "Lastreply"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "handedOff": {
+            "type": "boolean",
+            "title": "Handedoff"
+          },
+          "handoffTriggers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Handofftriggers"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "traceIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Traceids"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sessionId",
+          "agentId",
+          "environment",
+          "turns",
+          "startedAt",
+          "endedAt",
+          "lastStatus",
+          "firstMessage",
+          "lastReply",
+          "language",
+          "handedOff",
+          "handoffTriggers",
+          "rating",
+          "tags",
+          "traceIds"
+        ],
+        "title": "ConversationSummary",
+        "description": "One conversation in a list. Personal data in the two messages is masked."
       },
       "CrawlBody": {
         "properties": {
@@ -15003,6 +15577,37 @@
         ],
         "title": "Environments"
       },
+      "EstimatedCost": {
+        "properties": {
+          "amount": {
+            "type": "number",
+            "title": "Amount"
+          },
+          "perConversation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perconversation"
+          },
+          "basis": {
+            "type": "string",
+            "title": "Basis"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "amount",
+          "perConversation",
+          "basis"
+        ],
+        "title": "EstimatedCost"
+      },
       "EventFeed": {
         "properties": {
           "events": {
@@ -15318,14 +15923,7 @@
             "title": "Trigger"
           },
           "reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
             "title": "Reason"
           },
           "topics": {
@@ -15467,14 +16065,7 @@
             "title": "Trigger"
           },
           "reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
             "title": "Reason"
           },
           "topics": {
@@ -15572,6 +16163,44 @@
           "package"
         ],
         "title": "HandoffDetail"
+      },
+      "HandoffFigures": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "byTrigger": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Bytrigger"
+          },
+          "byQueue": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Byqueue"
+          },
+          "byTopic": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Bytopic"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "total",
+          "byTrigger",
+          "byQueue",
+          "byTopic"
+        ],
+        "title": "HandoffFigures"
       },
       "HandoffInbox": {
         "properties": {
@@ -15865,6 +16494,46 @@
         ],
         "title": "KeyBody"
       },
+      "Latency": {
+        "properties": {
+          "p50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50"
+          },
+          "p95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95",
+            "description": "The slowest 1 in 20 took this long or longer."
+          },
+          "samples": {
+            "type": "integer",
+            "title": "Samples"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "p50",
+          "p95",
+          "samples"
+        ],
+        "title": "Latency",
+        "description": "Seconds."
+      },
       "LibraryEditBody": {
         "properties": {
           "title": {
@@ -16024,7 +16693,15 @@
             "title": "Digest"
           },
           "release": {
-            "title": "Release"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Release"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null while the server's own file is used and nothing was ever released."
           },
           "spec": {
             "additionalProperties": true,
@@ -16050,6 +16727,100 @@
           "specYaml"
         ],
         "title": "LiveAgent"
+      },
+      "Me": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Roles"
+          },
+          "openMode": {
+            "type": "boolean",
+            "title": "Openmode",
+            "description": "The server runs without access keys, so it cannot tell who is asking."
+          },
+          "keyId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keyid"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permissions"
+          },
+          "serverVersion": {
+            "type": "string",
+            "title": "Serverversion"
+          },
+          "tenant": {
+            "type": "string",
+            "title": "Tenant"
+          },
+          "agents": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agents",
+            "description": "The only agents this key is for, if it is limited to some."
+          },
+          "environments": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environments"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "role",
+          "roles",
+          "openMode",
+          "keyId",
+          "permissions",
+          "serverVersion",
+          "tenant",
+          "agents",
+          "environments"
+        ],
+        "title": "Me"
       },
       "MemberBody": {
         "properties": {
@@ -16397,6 +17168,107 @@
         "type": "object",
         "title": "OutputEditBody"
       },
+      "Overview": {
+        "properties": {
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "conversations": {
+            "type": "integer",
+            "title": "Conversations"
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "containmentRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "resolutionFirm": {
+            "$ref": "#/components/schemas/ResolutionFirm",
+            "description": "Counts a customer who came back against the agent, where the customer is known."
+          },
+          "escalationRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "approvalRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "guardrailBlockRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "toolErrorRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "errorRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "fallbackModelRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "latencySeconds": {
+            "$ref": "#/components/schemas/Latency"
+          },
+          "tokens": {
+            "$ref": "#/components/schemas/TokenUse"
+          },
+          "handoffs": {
+            "$ref": "#/components/schemas/HandoffFigures"
+          },
+          "tools": {
+            "$ref": "#/components/schemas/ToolFigures"
+          },
+          "guardrails": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Guardrails"
+          },
+          "satisfaction": {
+            "$ref": "#/components/schemas/Satisfaction"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "description": "There were too many conversations to count them all."
+          },
+          "estimatedCost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimatedCost"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Absent unless the server knows what its AI model costs."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "period",
+          "conversations",
+          "turns",
+          "containmentRate",
+          "resolutionFirm",
+          "escalationRate",
+          "approvalRate",
+          "guardrailBlockRate",
+          "toolErrorRate",
+          "errorRate",
+          "fallbackModelRate",
+          "latencySeconds",
+          "tokens",
+          "handoffs",
+          "tools",
+          "guardrails",
+          "satisfaction",
+          "truncated"
+        ],
+        "title": "Overview"
+      },
       "PendingApproval": {
         "properties": {
           "id": {
@@ -16437,6 +17309,25 @@
           "percent"
         ],
         "title": "PercentBody"
+      },
+      "Period": {
+        "properties": {
+          "from": {
+            "type": "number",
+            "title": "From"
+          },
+          "to": {
+            "type": "number",
+            "title": "To"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "Period"
       },
       "PlanBody": {
         "properties": {
@@ -16680,6 +17571,38 @@
         ],
         "title": "QualifyBody"
       },
+      "Rate": {
+        "properties": {
+          "numerator": {
+            "type": "integer",
+            "title": "Numerator"
+          },
+          "denominator": {
+            "type": "integer",
+            "title": "Denominator"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value",
+            "description": "Null when there is nothing to divide by."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "numerator",
+          "denominator",
+          "value"
+        ],
+        "title": "Rate"
+      },
       "RefineBody": {
         "properties": {
           "current": {
@@ -16800,6 +17723,250 @@
         ],
         "title": "Release"
       },
+      "ReleaseApproved": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "promote"
+            ],
+            "title": "Kind",
+            "description": "`publish` releases a version by its number, `promote` whatever the environment before holds."
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "requestedBy": {
+            "type": "string",
+            "title": "Requestedby"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "cancelled",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why it was turned down, or why it could not be released once approved."
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          },
+          "release": {
+            "$ref": "#/components/schemas/Release"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "agent",
+          "kind",
+          "environment",
+          "version",
+          "requestedBy",
+          "note",
+          "status",
+          "decidedBy",
+          "decisionNote",
+          "createdAt",
+          "decidedAt",
+          "release"
+        ],
+        "title": "ReleaseApproved"
+      },
+      "ReleaseHeld": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "promote"
+            ],
+            "title": "Kind",
+            "description": "`publish` releases a version by its number, `promote` whatever the environment before holds."
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "requestedBy": {
+            "type": "string",
+            "title": "Requestedby"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "cancelled",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why it was turned down, or why it could not be released once approved."
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "agent",
+          "kind",
+          "environment",
+          "version",
+          "requestedBy",
+          "note",
+          "status",
+          "decidedBy",
+          "decisionNote",
+          "createdAt",
+          "decidedAt",
+          "message"
+        ],
+        "title": "ReleaseHeld",
+        "description": "The answer to a release that needs a second person: nothing is released yet."
+      },
       "ReleaseList": {
         "properties": {
           "releases": {
@@ -16816,6 +17983,150 @@
           "releases"
         ],
         "title": "ReleaseList"
+      },
+      "ReleaseRequest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "promote"
+            ],
+            "title": "Kind",
+            "description": "`publish` releases a version by its number, `promote` whatever the environment before holds."
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "requestedBy": {
+            "type": "string",
+            "title": "Requestedby"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "cancelled",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote",
+            "description": "Why it was turned down, or why it could not be released once approved."
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "agent",
+          "kind",
+          "environment",
+          "version",
+          "requestedBy",
+          "note",
+          "status",
+          "decidedBy",
+          "decisionNote",
+          "createdAt",
+          "decidedAt"
+        ],
+        "title": "ReleaseRequest",
+        "description": "A release that one person asked for and a second person decides on."
+      },
+      "ReleaseRequestList": {
+        "properties": {
+          "required": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required",
+            "description": "Environments where a second person has to approve a release."
+          },
+          "requests": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseRequest"
+            },
+            "type": "array",
+            "title": "Requests"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "required",
+          "requests"
+        ],
+        "title": "ReleaseRequestList"
       },
       "ReplyBody": {
         "properties": {
@@ -16883,6 +18194,53 @@
           "message"
         ],
         "title": "RerunBody"
+      },
+      "ResolutionFirm": {
+        "properties": {
+          "numerator": {
+            "type": "integer",
+            "title": "Numerator"
+          },
+          "denominator": {
+            "type": "integer",
+            "title": "Denominator"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value",
+            "description": "Null when there is nothing to divide by."
+          },
+          "reopened": {
+            "type": "integer",
+            "title": "Reopened"
+          },
+          "checkable": {
+            "type": "integer",
+            "title": "Checkable"
+          },
+          "windowDays": {
+            "type": "number",
+            "title": "Windowdays"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "numerator",
+          "denominator",
+          "value",
+          "reopened",
+          "checkable",
+          "windowDays"
+        ],
+        "title": "ResolutionFirm"
       },
       "ResolveBody": {
         "properties": {
@@ -17253,6 +18611,44 @@
           "criteria"
         ],
         "title": "RubricBody"
+      },
+      "Satisfaction": {
+        "properties": {
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average"
+          },
+          "responses": {
+            "type": "integer",
+            "title": "Responses"
+          },
+          "responseRate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "distribution": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Distribution"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "average",
+          "responses",
+          "responseRate",
+          "distribution"
+        ],
+        "title": "Satisfaction"
       },
       "Saved": {
         "properties": {
@@ -18431,6 +19827,62 @@
         "type": "object",
         "title": "TokenBody"
       },
+      "TokenUse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "perConversation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perconversation"
+          },
+          "modelCalls": {
+            "type": "integer",
+            "title": "Modelcalls"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "total",
+          "perConversation",
+          "modelCalls"
+        ],
+        "title": "TokenUse"
+      },
+      "ToolFigures": {
+        "properties": {
+          "used": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Used"
+          },
+          "errors": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Errors"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "used",
+          "errors"
+        ],
+        "title": "ToolFigures"
+      },
       "Trace": {
         "properties": {
           "id": {
@@ -18625,8 +20077,7 @@
           },
           "transcript": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/TranscriptLine"
             },
             "type": "array",
             "title": "Transcript"
@@ -18640,34 +20091,38 @@
           },
           "traces": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/TranscriptTurn"
             },
             "type": "array",
             "title": "Traces"
           },
           "handoffs": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/TranscriptHandoff"
             },
             "type": "array",
             "title": "Handoffs"
           },
           "rating": {
-            "title": "Rating"
-          },
-          "review": {
             "anyOf": [
               {
-                "additionalProperties": true,
-                "type": "object"
+                "type": "integer"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Review"
+            "title": "Rating"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConversationReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": true,
@@ -18682,6 +20137,191 @@
           "review"
         ],
         "title": "Transcript"
+      },
+      "TranscriptHandoff": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "trigger": {
+            "type": "string",
+            "title": "Trigger"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "queue": {
+            "type": "string",
+            "title": "Queue"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "trigger",
+          "state",
+          "queue",
+          "reason"
+        ],
+        "title": "TranscriptHandoff"
+      },
+      "TranscriptLine": {
+        "properties": {
+          "from": {
+            "type": "string",
+            "title": "From"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "from",
+          "text"
+        ],
+        "title": "TranscriptLine"
+      },
+      "TranscriptTurn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools"
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startedat"
+          },
+          "agentVersion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agentversion"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "tools",
+          "startedAt",
+          "agentVersion",
+          "environment"
+        ],
+        "title": "TranscriptTurn"
+      },
+      "TryAnswer": {
+        "properties": {
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "title": "Sandbox"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "reply": {
+            "type": "string",
+            "title": "Reply"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "toolsCalled": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Toolscalled"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "testYaml": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Testyaml"
+          },
+          "testWarnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Testwarnings"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "agent",
+          "sandbox",
+          "message",
+          "reply",
+          "status",
+          "toolsCalled",
+          "events",
+          "testYaml",
+          "testWarnings",
+          "note"
+        ],
+        "title": "TryAnswer"
       },
       "TryBody": {
         "properties": {
@@ -18819,7 +20459,8 @@
           },
           "everReleased": {
             "type": "boolean",
-            "title": "Everreleased"
+            "title": "Everreleased",
+            "description": "It has been live before."
           }
         },
         "additionalProperties": true,
@@ -18939,7 +20580,8 @@
           },
           "everReleased": {
             "type": "boolean",
-            "title": "Everreleased"
+            "title": "Everreleased",
+            "description": "It has been live before."
           },
           "spec": {
             "additionalProperties": true,

@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import RerunBody, TryBody
+from northcx.api.responses import TryAnswer
 from northcx.catalog import AgentUnavailable
 from northcx.regression import scenario_from_traces
 from northcx.rerun import customer_turns, original_reply, rerun, sandbox_run
@@ -27,7 +28,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         messages = await runtime.store.load_messages(session_id)
         return {"sessionId": session_id, "turns": [{"turn": n, "message": messages[i]["content"], "reply": original_reply(messages, i)} for n, i in enumerate(customer_turns(messages), 1)]}
 
-    @app.post("/v1/agents/{agent_id}/try")
+    @app.post("/v1/agents/{agent_id}/try", responses={200: {"model": TryAnswer}})
     async def try_draft(agent_id: str, body: TryBody, request: Request) -> Any:
         """Try an agent definition that has not been saved: answer one message (after the conversation so far) in a sandbox, with the steps,
         and a test that could be saved from the exchange. Nothing is saved, sent or run for real."""

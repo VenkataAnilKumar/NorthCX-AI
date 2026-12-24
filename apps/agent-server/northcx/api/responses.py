@@ -3,16 +3,23 @@
 The models describe a response in the API reference; they do not filter or validate what a route sends (extra fields pass through),
 so adding a field to a route never needs a change here. A field listed here is always present; `None` is allowed where the route sends null.
 tests/test_agent_api_responses.py checks the real responses against them.
+scripts/gen_app_types.py writes the web app's types from them, descriptions included.
 """
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
 class Response(BaseModel):
     model_config = ConfigDict(extra="allow")
+
+
+class Rate(Response):
+    numerator: int
+    denominator: int
+    value: float | None = Field(description="Null when there is nothing to divide by.")
 
 
 class PendingApproval(Response):
@@ -32,6 +39,9 @@ class ChatResponse(Response):
     agentVersion: int | None
 
 
+ApprovalState = Literal["pending", "approved", "rejected", "expired", "executing", "executed", "failed", "interrupted"]
+
+
 class Approval(Response):
     """Field names here are snake_case, as the route has always sent them."""
     id: str
@@ -42,12 +52,13 @@ class Approval(Response):
     reason: str
     agent_id: str
     customer_id: str | None
-    state: str
+    state: ApprovalState = Field(description="An approved action goes on to `executing`, then `executed` or `failed`. It becomes `interrupted` when the server stopped "
+                                             "before it finished: nobody knows whether it happened until a person looks.")
     created_at: float
     decided_by: str | None
     decided_at: float | None
     note: str | None
-    result: Any
+    result: Any = Field(description="What the action returned, once it ran.")
 
 
 class ApprovalList(Response):
@@ -55,6 +66,7 @@ class ApprovalList(Response):
 
 
 class ApprovalResume(Response):
+    """How the agent carried on with the customer; `error` when it could not."""
     reply: str | None = None
     status: str | None = None
     traceId: str | None = None
@@ -76,7 +88,7 @@ class Handoff(Response):
     agentId: str
     customerId: str | None
     trigger: str
-    reason: str | None
+    reason: str
     topics: list[str]
     state: str
     createdAt: float
@@ -182,14 +194,183 @@ class TagRemoved(Response):
     tags: list[str]
 
 
+class TranscriptLine(Response):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+    from_: str = Field(alias="from")  # `from` is a Python keyword
+    text: str
+
+
+class TranscriptTurn(Response):
+    id: str
+    status: str
+    tools: list[str]
+    startedAt: float | None
+    agentVersion: int | None
+    environment: str
+
+
+class TranscriptHandoff(Response):
+    id: str
+    trigger: str
+    state: str
+    queue: str
+    reason: str
+
+
+class ConversationReview(Response):
+    """A colleague's verdict on one conversation."""
+    verdict: Literal["correct", "wrong"]
+    handoff: Literal["needed", "unneeded", "not_applicable"]
+    failures: list[str] = Field(description="What went wrong; empty when the agent was right.")
+    note: str
+    reviewer: str
+    reviewedAt: float
+
+
 class Transcript(Response):
     sessionId: str
-    transcript: list[dict[str, Any]]
+    transcript: list[TranscriptLine]
     tags: list[str]
-    traces: list[dict[str, Any]]
-    handoffs: list[dict[str, Any]]
-    rating: Any
-    review: dict[str, Any] | None
+    traces: list[TranscriptTurn]
+    handoffs: list[TranscriptHandoff]
+    rating: int | None
+    review: ConversationReview | None
+
+
+class ConversationSummary(Response):
+    """One conversation in a list. Personal data in the two messages is masked."""
+    sessionId: str
+    agentId: str
+    environment: str
+    turns: int
+    startedAt: float
+    endedAt: float
+    lastStatus: str = Field(description="How the agent's last turn ended.")
+    firstMessage: str
+    lastReply: str
+    language: str | None
+    handedOff: bool
+    handoffTriggers: list[str]
+    rating: int | None
+    tags: list[str]
+    traceIds: list[str]
+
+
+class ConversationList(Response):
+    conversations: list[ConversationSummary]
+
+
+class ConversationErased(Response):
+    removed: dict[str, int] = Field(description="What was deleted, by kind.")
+
+
+# ---- figures ----
+class ResolutionFirm(Rate):
+    reopened: int
+    checkable: int
+    windowDays: float
+
+
+class Latency(Response):
+    """Seconds."""
+    p50: float | None
+    p95: float | None = Field(description="The slowest 1 in 20 took this long or longer.")
+    samples: int
+
+
+class TokenUse(Response):
+    total: int
+    perConversation: int | None
+    modelCalls: int
+
+
+class HandoffFigures(Response):
+    total: int
+    byTrigger: dict[str, int]
+    byQueue: dict[str, int]
+    byTopic: dict[str, int]
+
+
+class ToolFigures(Response):
+    used: dict[str, int]
+    errors: dict[str, int]
+
+
+class Satisfaction(Response):
+    average: float | None
+    responses: int
+    responseRate: Rate
+    distribution: dict[str, int]
+
+
+class EstimatedCost(Response):
+    amount: float
+    perConversation: float | None
+    basis: str
+
+
+class Period(Response):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+    from_: float = Field(alias="from")
+    to: float
+
+
+class Overview(Response):
+    period: Period
+    conversations: int
+    turns: int
+    containmentRate: Rate
+    resolutionFirm: ResolutionFirm = Field(description="Counts a customer who came back against the agent, where the customer is known.")
+    escalationRate: Rate
+    approvalRate: Rate
+    guardrailBlockRate: Rate
+    toolErrorRate: Rate
+    errorRate: Rate
+    fallbackModelRate: Rate
+    latencySeconds: Latency
+    tokens: TokenUse
+    handoffs: HandoffFigures
+    tools: ToolFigures
+    guardrails: dict[str, int]
+    satisfaction: Satisfaction
+    truncated: bool = Field(description="There were too many conversations to count them all.")
+    estimatedCost: EstimatedCost | None = Field(default=None, description="Absent unless the server knows what its AI model costs.")
+
+
+# ---- who is asking, and access keys ----
+class Me(Response):
+    name: str
+    role: str
+    roles: list[str]
+    openMode: bool = Field(description="The server runs without access keys, so it cannot tell who is asking.")
+    keyId: str | None
+    permissions: list[str]
+    serverVersion: str
+    tenant: str
+    agents: list[str] | None = Field(description="The only agents this key is for, if it is limited to some.")
+    environments: list[str] | None
+
+
+class AccessKey(Response):
+    """Who may use NorthCX, and as what. The key itself is never in here."""
+    id: str
+    prefix: str
+    name: str
+    role: str
+    createdBy: str
+    createdAt: float
+    expiresAt: float | None
+    revokedAt: float | None
+    revokedBy: str | None
+    lastUsedAt: float | None
+    active: bool
+    agents: list[str] | None = Field(description="The only agents it is for, if it is limited to some.")
+    environments: list[str] | None
+
+
+class AccessKeyList(Response):
+    roles: dict[str, list[str]]
+    keys: list[AccessKey]
 
 
 class EventTypes(Response):
@@ -198,14 +379,20 @@ class EventTypes(Response):
 
 
 # ---- agents, versions and releases ----
+class AgentTool(Response):
+    name: str
+    description: str
+    approval: bool = Field(description="The action has its own rule that can hold a use of it for a person.")
+
+
 class AgentSummary(Response):
     id: str
     version: int | None
-    digest: str | None
+    digest: str | None = Field(description="Names the exact definition.")
     instructions: str
     model: str | None
     maxSteps: int
-    tools: list[Any]
+    tools: list[AgentTool]
     guardrails: list[str]
     inputGuardrails: list[str]
     outputGuardrails: list[str]
@@ -225,7 +412,7 @@ class Version(Response):
     note: str | None
     createdAt: float
     live: bool
-    everReleased: bool
+    everReleased: bool = Field(description="It has been live before.")
 
 
 class VersionList(Response):
@@ -256,7 +443,7 @@ class VersionDiff(Response):
 class ChecklistItem(Response):
     key: str
     title: str
-    status: str
+    status: Literal["fail", "info", "pass", "warn"]
     detail: str
 
 
@@ -285,6 +472,36 @@ class Release(Response):
     toBaseline: bool
 
 
+class ReleaseRequest(Response):
+    """A release that one person asked for and a second person decides on."""
+    id: str
+    agent: str
+    kind: Literal["publish", "promote"] = Field(description="`publish` releases a version by its number, `promote` whatever the environment before holds.")
+    environment: str
+    version: int | None
+    requestedBy: str
+    note: str | None
+    status: Literal["pending", "approved", "rejected", "cancelled", "failed"]
+    decidedBy: str | None
+    decisionNote: str | None = Field(description="Why it was turned down, or why it could not be released once approved.")
+    createdAt: float
+    decidedAt: float | None
+
+
+class ReleaseHeld(ReleaseRequest):
+    """The answer to a release that needs a second person: nothing is released yet."""
+    message: str
+
+
+class ReleaseApproved(ReleaseRequest):
+    release: Release
+
+
+class ReleaseRequestList(Response):
+    required: list[str] = Field(description="Environments where a second person has to approve a release.")
+    requests: list[ReleaseRequest]
+
+
 class ReleaseList(Response):
     releases: list[Release]
 
@@ -302,9 +519,44 @@ class LiveAgent(Response):
     source: str
     version: int | None
     digest: str | None
-    release: Any
+    release: Release | None = Field(description="Null while the server's own file is used and nothing was ever released.")
     spec: dict[str, Any]
     specYaml: str
+
+
+class CatalogTool(Response):
+    """Something an agent can be allowed to do."""
+    name: str
+    description: str
+    effect: Literal["read", "write"]
+    source: str
+    audience: Literal["customer", "staff"]
+    connection: str | None
+    fingerprint: str
+    approval: bool = Field(description="The action has its own rule that can hold a use of it for a person.")
+    inputs: list[str]
+
+
+class Catalog(Response):
+    tools: list[CatalogTool]
+    guardrails: list[dict[str, Any]]
+    inputGuardrails: list[dict[str, Any]]
+    outputGuardrails: list[dict[str, Any]]
+    skills: list[dict[str, Any]]
+    flexibility: list[str]
+
+
+class TryAnswer(Response):
+    agent: str
+    sandbox: bool
+    message: str
+    reply: str
+    status: str
+    toolsCalled: list[str]
+    events: list[dict[str, Any]]
+    testYaml: str | None
+    testWarnings: list[str]
+    note: str
 
 
 class Rollout(Response):

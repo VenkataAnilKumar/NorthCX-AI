@@ -48,6 +48,11 @@ def test_the_generated_api_reference_is_up_to_date():
         assert (ROOT / "docs" / "api" / name).read_text() == text, f"docs/api/{name} is out of date: run python scripts/gen_api_reference.py"
 
 
+def test_the_apps_types_of_this_server_are_up_to_date():
+    gen = load("gen_app_types")
+    assert gen.OUT.read_text() == gen.current(), "packages/types/src/agentServer.ts is out of date: run pnpm agents:types"
+
+
 def test_every_route_in_the_permission_table_is_in_the_api_reference_with_the_same_permission():
     import json
     import re

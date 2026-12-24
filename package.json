@@ -31,6 +31,7 @@
     "agents": "tsx scripts/agentServer.mts",
     "agents:install": "cd apps/agent-server && python3 -m venv .venv && .venv/bin/python -m pip install --quiet --require-hashes -r requirements-dev.lock && .venv/bin/python -m pip install --quiet --no-deps -e .",
     "agents:test": "cd apps/agent-server && .venv/bin/python -m pytest",
+    "agents:types": "cd apps/agent-server && .venv/bin/python scripts/gen_api_reference.py && .venv/bin/python scripts/gen_agent_api_contract.py && .venv/bin/python scripts/gen_app_types.py",
     "build": "bun run build:spa && bun run build:spa:mobile && bun run build:spa:auth && bun run build:spa:workbench && bun run build:spa:share && bun run build:spa:copy && bun run build:server",
     "build:artboard-viewer": "pnpm --filter @northcx/artboard-viewer build",
     "build:canvas-runtime": "pnpm --filter @northcx/canvas-runtime build",

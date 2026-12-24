@@ -23,6 +23,7 @@ apps/agent-server/docs/api
 apps/agent-server/docs/api-design.md
 apps/agent-server/northcx/static
 apps/agent-server/tests/golden
+packages/types/src/agentServer.ts
 *.log
 *.lock
 package-lock.json

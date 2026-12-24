@@ -12,6 +12,7 @@ from northcx.tenancy import DEFAULT_TENANT
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import KeyBody
+from northcx.api.responses import AccessKeyList, Me
 
 
 def register(app: FastAPI, d: AppDeps) -> None:
@@ -21,7 +22,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     record = d.record
 
     # ---------------- identity, keys and audit ----------------
-    @app.get("/v1/me")
+    @app.get("/v1/me", responses={200: {"model": Me}})
     async def me(request: Request) -> Any:
         who: Identity = request.state.identity
         return {"name": who.name, "role": who.role, "openMode": who.open_mode, "keyId": who.key_id,
@@ -71,7 +72,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 "createdAt": k.created_at, "expiresAt": k.expires_at, "revokedAt": k.revoked_at, "revokedBy": k.revoked_by,
                 "lastUsedAt": k.last_used_at, "active": k.active(), "agents": k.agents, "environments": k.environments}
 
-    @app.get("/v1/keys")
+    @app.get("/v1/keys", responses={200: {"model": AccessKeyList}})
     async def list_keys(request: Request) -> Any:
         return {"roles": {r: sorted(p) for r, p in ROLES.items()}, "keys": [key_json(k) for k in await access.keys_of(request.state.identity.tenant)]}
 

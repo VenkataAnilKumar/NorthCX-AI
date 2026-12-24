@@ -79,6 +79,15 @@ def _schema_breaks(old, new, where: str, request: bool = True) -> list[str]:
     if not isinstance(old, dict) or not isinstance(new, dict):
         return []
     out = []
+    if not request and old == {}:
+        return []  # the old contract said nothing about this value, so any description of it only adds
+    if not request and "anyOf" in old and "anyOf" not in new:
+        return min((_schema_breaks(a, new, where, request) for a in old["anyOf"]), key=len)  # an answer may rule out a choice it used to leave open, such as null
+    choices = next((k for k in ("anyOf", "oneOf") if k in old and k in new and len(old[k]) == len(new[k])), None)
+    if choices:  # look inside, so that a field added to an answer that may be null counts as added
+        for a, b in zip(old[choices], new[choices]):
+            out += _schema_breaks(a, b, where, request)
+        return out
     if _kind(old) != _kind(new):
         return [f"{where}: type changed"]
     if "enum" in old and "enum" in new:

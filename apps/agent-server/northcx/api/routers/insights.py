@@ -13,7 +13,7 @@ from northcx.analytics_qa import ask as ask_insights
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import AskBody, FeedbackBody, ReviewBody
-from northcx.api.responses import Saved, SessionTags, TagAdded, TagRemoved, Transcript
+from northcx.api.responses import ConversationList, Overview, Saved, SessionTags, TagAdded, TagRemoved, Transcript
 from northcx.handoffs import transcript
 from northcx.insights import TAG
 from northcx.privacy import customer_ref
@@ -45,7 +45,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return _err(400, "bad_request", "'from' must be before 'to', and the period at most 366 days")
         return start, end
 
-    @app.get("/v1/insights/overview")
+    @app.get("/v1/insights/overview", responses={200: {"model": Overview}})
     async def insights_overview(from_: float | None = Query(None, alias="from"), to: float | None = None, agent: str | None = None, environment: str = "production") -> Any:
         w = window(from_, to)
         return w if isinstance(w, JSONResponse) else await insight.overview(w[0], w[1], agent, environment)
@@ -147,7 +147,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return w
         return {"period": {"from": w[0], "to": w[1]}, **quality(await review_repo.between(w[0], w[1]))}
 
-    @app.get("/v1/conversations/search")
+    @app.get("/v1/conversations/search", responses={200: {"model": ConversationList}})
     async def conversation_search(q: str = "", status: str | None = None, tag: str | None = None, handedOff: bool | None = None, agent: str | None = None,
                                   environment: str = "production", from_: float | None = Query(None, alias="from"), to: float | None = None, limit: int = 50,
                                   language: str | None = None) -> Any:

@@ -133,7 +133,6 @@ describe('flat tool response parser', () => {
     expect(parseToolCallHookResponse(body)).toEqual({ status: 'ignored' });
   });
   it.each([
-    ...[
       { decision: 'block' },
       { decision: 'ask' },
       { decision: 'defer' },
@@ -141,8 +140,7 @@ describe('flat tool response parser', () => {
       { decision: 1 },
       { decision: 'deny', reason: 3 },
       { decision: 'deny', reason: null },
-    ].map(response),
-  ])('rejects an explicitly invalid decision %#', (body) => {
+    ].map(response))('rejects an explicitly invalid decision %#', (body) => {
     expect(parseToolCallHookResponse(body)).toEqual({ code: 'invalid_response', status: 'error' });
   });
   it.each(['allow', 'deny'])(

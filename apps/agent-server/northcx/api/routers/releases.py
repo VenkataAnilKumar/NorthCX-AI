@@ -11,7 +11,8 @@ from northcx.access import Identity
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import CompareBody, PromoteBody, PublishBody, RequestDecisionBody, RollbackBody, VersionBody
-from northcx.api.responses import AgentList, Checklist, Environments, LiveAgent, Release, ReleaseList, VersionDetail, VersionDiff, VersionList, VersionPreview
+from northcx.api.responses import (AgentList, Catalog, Checklist, Environments, LiveAgent, Release, ReleaseApproved, ReleaseHeld, ReleaseList, ReleaseRequest, ReleaseRequestList,
+                                    VersionDetail, VersionDiff, VersionList, VersionPreview)
 from northcx.mcp_connections import visible_catalog
 from northcx.release_requests import ApprovalError, principal
 from northcx.catalog import AgentUnavailable
@@ -105,7 +106,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "version.create", f"{agent_id}@{v.number}", digest=v.digest[:12])
         return JSONResponse(version_json(v, full=True), status_code=201)
 
-    @app.get("/v1/catalog")
+    @app.get("/v1/catalog", responses={200: {"model": Catalog}})
     async def catalog() -> Any:
         """The building blocks an editor can offer: tools, guardrails, policies, skills."""
         svc = need_rel()
@@ -182,7 +183,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "release.request", target, environment=environment, requestId=r.id, kind=kind)
         return JSONResponse({**r.to_dict(), "message": f"{environment} needs a second person: ask someone else with the release permission to approve request {r.id}"}, status_code=202)
 
-    @app.get("/v1/release-requests")
+    @app.get("/v1/release-requests", responses={200: {"model": ReleaseRequestList}})
     async def list_release_requests(status: str | None = None, agent: str | None = None, limit: int = 100) -> Any:
         svc = need_rel()
         if isinstance(svc, JSONResponse):
@@ -222,15 +223,15 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "release.approve", f"{r.agent_id}@{rel.number} ({r.environment})", requestId=r.id, requestedBy=r.requested_by, gate=rel.gate)
         return {**r.to_dict(), "release": release_json(rel)}
 
-    @app.post("/v1/release-requests/{request_id}/approve")
+    @app.post("/v1/release-requests/{request_id}/approve", responses={200: {"model": ReleaseApproved}})
     async def approve_request(request_id: str, body: RequestDecisionBody, request: Request) -> Any:
         return await decide_request(request_id, request, True, body.note)
 
-    @app.post("/v1/release-requests/{request_id}/reject")
+    @app.post("/v1/release-requests/{request_id}/reject", responses={200: {"model": ReleaseRequest}})
     async def reject_request(request_id: str, body: RequestDecisionBody, request: Request) -> Any:
         return await decide_request(request_id, request, False, body.note)
 
-    @app.post("/v1/release-requests/{request_id}/cancel")
+    @app.post("/v1/release-requests/{request_id}/cancel", responses={200: {"model": ReleaseRequest}})
     async def cancel_request(request_id: str, request: Request) -> Any:
         svc = need_rel()
         if isinstance(svc, JSONResponse):
@@ -245,7 +246,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "release.cancel", f"{r.agent_id} ({r.environment})", requestId=r.id)
         return r.to_dict()
 
-    @app.post("/v1/agents/{agent_id}/releases", responses={200: {"model": Release}})
+    @app.post("/v1/agents/{agent_id}/releases", responses={200: {"model": Release}, 202: {"model": ReleaseHeld}})
     async def publish(agent_id: str, body: PublishBody, request: Request) -> Any:
         svc = need_rel()
         if isinstance(svc, JSONResponse):
@@ -266,7 +267,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "release.publish", target, previous=rel.previous_number, gate=rel.gate, note=bool(body.note), environment=body.environment)
         return release_json(rel)
 
-    @app.post("/v1/agents/{agent_id}/promote", responses={200: {"model": Release}})
+    @app.post("/v1/agents/{agent_id}/promote", responses={200: {"model": Release}, 202: {"model": ReleaseHeld}})
     async def promote(agent_id: str, body: PromoteBody, request: Request) -> Any:
         svc = need_rel()
         if isinstance(svc, JSONResponse):
