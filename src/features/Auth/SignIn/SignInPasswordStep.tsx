@@ -61,6 +61,8 @@ export const SignInPasswordStep = ({
         <Form.Field
           name="password"
           style={{ gap: 0, paddingBlock: '0 24px' }}
+          // Not on blur: the error would push "Forgot password?" from under the pointer mid-click.
+          validateOn="submit"
           validate={(value: string) =>
             value ? undefined : t('betterAuth.errors.passwordRequired')
           }

@@ -40,6 +40,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- The first click on "Forgot password?" did nothing: an error message appeared under the pointer and moved the link.
 - An approved action cut off because the agent server stopped stayed "Executing" and nobody was told. After 10 minutes it now returns to the Inbox as "Needs checking". A person looks whether it happened and says so, the customer is told, and the action is never run a second time.
 - Without file storage set up, nobody's saved settings loaded: the app fell back to its defaults each time. Now only the features that use files need it.
 - The welcome steps for a new account ended on a list of assistants from an outside store that never loaded. They now end one step earlier.
