@@ -1,20 +1,12 @@
 // @vitest-environment node
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
-import { importsPlainCss, readPlainCssImporters } from '.';
-
-const repoRoot = path.resolve(import.meta.dirname, '../..');
+import { findStalePlainCssImporters, importsPlainCss, readPlainCssImporters } from '.';
 
 describe('plainCssImporters.json', () => {
   it('lists only files that still import a plain stylesheet', () => {
-    const stale = readPlainCssImporters().filter((file) => {
-      const absolute = path.join(repoRoot, file);
-      return !existsSync(absolute) || !importsPlainCss(readFileSync(absolute, 'utf8'));
-    });
-    expect(stale).toEqual([]);
+    // Run: bun run stylex:prune
+    expect(findStalePlainCssImporters()).toEqual([]);
   });
 
   it('stays sorted so removals diff as single lines', () => {

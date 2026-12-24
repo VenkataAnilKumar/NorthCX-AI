@@ -23,7 +23,6 @@ import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import { findNewComponentTestAdvisories } from './advisories';
-import { runAlint } from './alint';
 import { collectAutofixDiffs, snapshot, writeFullDiff } from './autofix';
 import { collectFromGit, normalizeArgs } from './collect';
 import { assertCheckRoot } from './delegate';
@@ -36,16 +35,15 @@ import { pipelineFor, relatedTestCandidates, resolveMount, scenarioTestLookup } 
 import type { CheckConfig, FileDiff, LintProblem, RepoMount, TestOutcome } from './types';
 import { runTestGroups } from './vitest';
 
-const USAGE = `Usage: bun run check [files...] [--lint] [--test] [--type] [--alint] [--staged]
+const USAGE = `Usage: bun run check [files...] [--lint] [--test] [--type] [--staged]
   Selectors compose; no selector = --lint --test.
   files     explicit paths; default = all working-tree changes (staged + unstaged + untracked)
   --staged  collect staged files only (pre-commit scope); ignored with explicit files
   --lint    lint pipelines (with autofix)
   --test    related tests
-  --type    full type-check; alone, file collection is skipped
-  --alint   model-backed rules (packages/alint); opt-in, needs \`bun run alint:setup\``;
+  --type    full type-check; alone, file collection is skipped`;
 
-const KNOWN_FLAGS = new Set(['--lint', '--test', '--type', '--alint', '--staged']);
+const KNOWN_FLAGS = new Set(['--lint', '--test', '--type', '--staged']);
 
 /** Keep only candidates that exist on disk, preserving order. */
 const filterExisting = async (candidates: string[]): Promise<string[]> => {
@@ -89,15 +87,14 @@ export const runCli = async (config: CheckConfig) => {
   const wantLint = rawArgs.includes('--lint');
   const wantTest = rawArgs.includes('--test');
   const runType = rawArgs.includes('--type');
-  const wantAlint = rawArgs.includes('--alint');
-  const noSelector = !wantLint && !wantTest && !runType && !wantAlint;
+  const noSelector = !wantLint && !wantTest && !runType;
   const runLint = wantLint || noSelector;
   const runTest = wantTest || noSelector;
 
   const fileArgs = rawArgs.filter((arg) => !arg.startsWith('--'));
 
   let files: string[] = [];
-  if (runLint || runTest || wantAlint) {
+  if (runLint || runTest) {
     files = await filterExisting(
       fileArgs.length > 0
         ? normalizeArgs(fileArgs)
@@ -144,13 +141,6 @@ export const runCli = async (config: CheckConfig) => {
     diffs = await collectAutofixDiffs(before);
   }
 
-  /* ---- Model-backed rules (opt-in) ---- */
-  if (wantAlint && files.length > 0) {
-    const outcome = await runAlint(files, { changedLinesOnly: fileArgs.length === 0 });
-    problems.push(...outcome.problems);
-    fatal.push(...outcome.fatal);
-  }
-
   /* ---- Related tests ---- */
   let tests: TestOutcome | null = null;
   let testFiles: string[] = [];
@@ -185,7 +175,7 @@ export const runCli = async (config: CheckConfig) => {
     fatal,
     fileCount: files.length,
     fullDiffPath,
-    lintRan: runLint || wantAlint,
+    lintRan: runLint,
     problems,
     sizeErrors: sizeFindings.errors,
     skipped,

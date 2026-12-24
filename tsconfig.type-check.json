@@ -10,8 +10,6 @@
     ".temp",
     "e2e/**",
     "knip.ts",
-    "packages/alint/fixtures/**",
-    "packages/*/alint/fixtures/**",
     "apps/server/src/routers/lambda/aiAgent/hetero.control.integration.test.ts"
   ],
   "extends": "./tsconfig.json"

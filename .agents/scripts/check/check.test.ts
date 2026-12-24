@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { findNewComponentTestAdvisories } from './advisories';
-import { alintScopeArgs, keepSelectedFiles, parseAlintJson } from './alint';
 import { diffStat, renderDiffsForStdout } from './autofix';
 import { parseRenames } from './base';
 import { checkFileSizes, countLines } from './fileSize';
@@ -363,64 +362,5 @@ describe('compactVitestOutput', () => {
   it('falls back to filtering noise when no failed-tests section exists', () => {
     const raw = [' RUN  v3.2.4 /repo', 'Error: config not found', '   Duration  1ms'].join('\n');
     expect(compactVitestOutput(raw)).toBe('Error: config not found');
-  });
-});
-
-describe('parseAlintJson', () => {
-  it('maps alint diagnostics to root-relative lint problems', () => {
-    const stdout = JSON.stringify({
-      diagnostics: [
-        {
-          evidence: { confidence: 'high' },
-          filePath: '/repo/apps/server/src/services/x.ts',
-          loc: { start: { column: 0, line: 12 } },
-          message: 'Promise.all fans out over rows\nSuggestion: use pMap',
-          ruleId: 'northcx/pmap-over-promise-all',
-          severity: 'warn',
-        },
-      ],
-      execution: {},
-      usage: {},
-    });
-    expect(parseAlintJson(stdout, '/repo')).toEqual([
-      {
-        file: 'apps/server/src/services/x.ts',
-        line: 12,
-        message: 'Promise.all fans out over rows',
-        rule: 'northcx/pmap-over-promise-all',
-        severity: 'warning',
-      },
-    ]);
-  });
-
-  it('returns null when stdout is not alint JSON', () => {
-    expect(parseAlintJson('alint: no .alint config', '/repo')).toBeNull();
-  });
-});
-
-describe('alint scope', () => {
-  const files = ['packages/database/src/models/goalGraph.ts'];
-  const problem = (file: string) => ({
-    file,
-    line: 383,
-    message: 'transaction writes two tables',
-    rule: 'northcx/no-transactions-in-models',
-    severity: 'error' as const,
-  });
-
-  it('lints changed lines only for the default git scope, like CI', () => {
-    expect(alintScopeArgs(files, { changedLinesOnly: true })).toEqual(['--dirty']);
-  });
-
-  it('lints explicit paths whole', () => {
-    expect(alintScopeArgs(files, { changedLinesOnly: false })).toEqual(files);
-  });
-
-  it('drops dirty findings outside the selected files (e.g. --staged)', () => {
-    const problems = [problem(files[0]), problem('src/unstaged.tsx')];
-    expect(keepSelectedFiles(problems, files, { changedLinesOnly: true })).toEqual([
-      problem(files[0]),
-    ]);
-    expect(keepSelectedFiles(problems, files, { changedLinesOnly: false })).toEqual(problems);
   });
 });

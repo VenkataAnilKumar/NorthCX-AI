@@ -51,6 +51,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Removed
 
+- Code-style experiments used while the original project changed its styling: AI-written style checks, style comparison and conversion tools. The rule that keeps the old styling out of new code stays.
 - The desktop app and the command-line tool, with the screens, packages and tests only they used.
 - About 430 source files and 30 libraries that nothing used.
 - One-off scripts that moved data from much older versions: sign-in from Clerk or NextAuth, project environments, knowledge visibility, saved reasoning settings and leftover files.

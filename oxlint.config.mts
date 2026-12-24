@@ -106,8 +106,7 @@ const runtimeRestrictedImportPatterns = [
 // drags its whole graph (database drivers, env) into the bundle. Type imports
 // are erased and stay allowed. Server-side trees under src/ (Next.js shells,
 // src/libs, instrumentation, proxy) opt out with `serverSide: true`.
-// Whether a third-party package needs Node is a judgement call; the alint
-// rule `northcx/no-node-in-browser` covers that part.
+// Whether a third-party package needs Node is a judgement call for the reviewer.
 const NODE_BUILTINS = [
   'child_process',
   'cluster',
@@ -831,11 +830,7 @@ export default defineConfig(
   },
   // CLIs and debug utilities - console output is the primary interface
   {
-    files: [
-      'packages/agent-tracing/**/*',
-      'packages/style-equivalence/src/cli/**/*',
-      'packages/model-runtime/src/utils/debugStream.ts',
-    ],
+    files: ['packages/agent-tracing/**/*', 'packages/model-runtime/src/utils/debugStream.ts'],
     rules: { 'no-console': 'off' },
   },
   // Business stubs - keep `use`-prefixed APIs mirroring the cloud implementation,
@@ -852,29 +847,6 @@ export default defineConfig(
     ],
     rules: { '@eslint-react/no-unnecessary-use-prefix': 'off' },
   },
-  restrictImports(
-    ['packages/style-equivalence/**/*'],
-    [
-      'error',
-      {
-        ...baseRestrictedImportOptions,
-        patterns: [
-          ...baseRestrictedImportOptions.patterns,
-          {
-            message:
-              'style-equivalence is project-agnostic; pass northcx specifics through its config.',
-            regex: '^@/',
-          },
-          {
-            message:
-              'style-equivalence is project-agnostic; pass northcx specifics through its config.',
-            regex:
-              '^(?:\\.\\./)+(?:apps|scripts|src/(?:app|business|components|config|const|envs|features|helpers|hooks|layout|libs|locales|routes|server|services|spa|store|styles|types|utils))/',
-          },
-        ],
-      },
-    ],
-  ),
   ...(stylexMigrationOverrides as UserOverride[]),
   ...(iconSizeOverrides as UserOverride[]),
   // CommonJS files rely on `require()` by design

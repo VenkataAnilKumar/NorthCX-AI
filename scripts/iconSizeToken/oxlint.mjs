@@ -8,12 +8,7 @@ const pluginEntry = {
 export const iconSizeOverrides = [
   {
     files: ['**/*.tsx'],
-    excludeFiles: [
-      '**/*.test.tsx',
-      '**/__tests__/**',
-      '**/*.stories.tsx',
-      'packages/style-equivalence/**',
-    ],
+    excludeFiles: ['**/*.test.tsx', '**/__tests__/**', '**/*.stories.tsx'],
     jsPlugins: [pluginEntry],
     rules: {
       'icon-size/no-literal-size': 'error',

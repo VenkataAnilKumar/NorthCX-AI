@@ -172,10 +172,6 @@ docs/ryugi/
 # synthesized by plugins/vite/completionSounds.ts
 **/public/sounds/
 
-# alint: local provider setup (holds the API key) and result cache
-.alint/
-.alintcache
-
 # Python
 __pycache__/
 *.egg-info/
