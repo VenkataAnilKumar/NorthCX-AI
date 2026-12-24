@@ -131,7 +131,7 @@ Tried: with one field per tab renamed on the server, the type check failed in th
 
 Each feature below gets a short plan of its own first: who it is for, what each screen does, and what cannot be tested without a real account.
 
-**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file.
+**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file. Its six steps are in [their own plan](./plan-connections.md).
 
 **4.3 Alerts, AI costs and spending limits.**
 
@@ -171,7 +171,7 @@ This can come any time after phase 5; phases 6 and 7 are not needed for it. All 
 - A backup was restored (3.3).
 - 5.5 measured more simultaneous conversations than the first customer is expected to have.
 - Someone outside the project tested its security.
-- GitHub's checks run and pass on `main`.
+- GitHub's checks pass on `main`.
 - The licence allows the planned use. A business use needs checking first: LobeHub's licence limits it.
 
 ## Phase 6. Deep cleanup
@@ -203,15 +203,14 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 
 ## Needed from the owner
 
-| What                                              | Needed for                                                                          |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| GitHub billing fixed                              | Automatic checks on every change. Until then they are run by hand before each merge |
-| A paid Google project for the Gemini key          | A complete run on a Gemini 4 model, and any real customer                           |
-| Test accounts for a shop, email, WhatsApp and SMS | Proving 4.2 works outside a test                                                    |
-| A yes to deleting tables, and a decision on 6.8   | Finishing phase 6                                                                   |
+| What                                              | Needed for                                                |
+| ------------------------------------------------- | --------------------------------------------------------- |
+| A paid Google project for the Gemini key          | A complete run on a Gemini 4 model, and any real customer |
+| Test accounts for a shop, email, WhatsApp and SMS | Proving 4.2 works outside a test                          |
+| A yes to deleting tables, and a decision on 6.8   | Finishing phase 6                                         |
 
 ## Risks
 
 - **LobeHub's fixes.** The more is removed, the more of their later fixes, including security fixes, have to be copied by hand.
-- **The licence does not change.** The app is still built on LobeHub's code, so the repository stays private and the copyright notices stay.
+- **The licence does not change.** The app is still built on LobeHub's code, so their copyright notices stay. The repository is public, and the owner is handling the licence.
 - **Not tested yet:** a real AI model under load or on a paid plan, real shop and messaging accounts, and the Docker setup on another computer.
