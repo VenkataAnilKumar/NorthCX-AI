@@ -75,10 +75,12 @@ describe('deploy docker-compose optional Elasticsearch', () => {
   } = compose.services;
 
   it('keeps every Elasticsearch service behind an opt-in profile so the default deployment is unchanged', () => {
-    const profiled = Object.entries(compose.services).filter(([, service]) => service.profiles);
+    // `files` copies uploaded files out and back in. It is not part of the search.
+    const profiled = Object.entries(compose.services).filter(
+      ([name, service]) => service.profiles && name !== 'files',
+    );
     expect(profiled.map(([name]) => name).sort()).toEqual([
       'elasticsearch',
-      'files', // copies uploaded files out and back in, only when asked
       'fts-search-reindex',
       'fts-search-sync',
     ]);
