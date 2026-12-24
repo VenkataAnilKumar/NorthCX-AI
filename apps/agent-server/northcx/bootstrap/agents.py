@@ -53,7 +53,8 @@ def build_agents(c: SimpleNamespace) -> None:
         runtime.shop.registry = reg
         from northcx.db import PgMcpConnections
         from northcx.mcp_connections import McpConnections
-        runtime.mcp = McpConnections(PgMcpConnections(c.engine) if c.db_url else None, reg, allowed_hosts_from(os.environ.get("NORTHCX_MCP_HOSTS"), "NORTHCX_MCP_HOSTS"), secrets)
+        runtime.mcp = McpConnections(PgMcpConnections(c.engine) if c.db_url else None, reg, allowed_hosts_from(os.environ.get("NORTHCX_MCP_HOSTS"), "NORTHCX_MCP_HOSTS"), secrets,
+                                     vault=runtime.vault, settings=runtime.shop.settings, private_hosts=runtime.shop.private_hosts)
         print(f"Tool secrets available: {', '.join(secrets.names()) or 'none'}")
         specs = {s.id: reg.pin_skills(s, overwrite=True) for s in load_specs(specs_dir)}  # spec files follow the skill files; the digest includes them
         baseline = {}
@@ -82,12 +83,12 @@ def build_agents(c: SimpleNamespace) -> None:
         print(f"Releases to {', '.join(sorted(held))} need a second person's approval.")
 
     def build_live(spec):
-        agent = reg.build(spec, BuildContext(llm=llm))
+        agent = reg.build_live(spec, BuildContext(llm=llm))
         agent.digest = spec.digest()
         return agent
 
     rollout_service = RolloutService(rollout_repo, release_service)
-    agents = LiveAgents(baseline, release_service, build_live)
+    agents = LiveAgents(baseline, release_service, build_live, lambda: reg.revision)
     c.agents = agents
     c.reg = reg
     c.release_service = release_service

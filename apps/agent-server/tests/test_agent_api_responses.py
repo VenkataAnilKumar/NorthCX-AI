@@ -1,5 +1,6 @@
 """Typed responses of the Agent API (Phase 1, WP 1.6a): every route that declares a response model is called for real and its
 answer is checked against the model, so the API reference cannot describe a shape the route does not send."""
+import asyncio
 import json
 
 from fastapi.testclient import TestClient
@@ -177,6 +178,29 @@ def configured_service_flows(models, seen):
     call("POST", "/v1/agents/support/journeys/scenarios", "/v1/agents/{agent_id}/journeys/scenarios", json={"journey": test_journeys.REFUND})
 
 
+async def connected_system(models, seen):
+    """Another system from connecting it to disconnecting it. The stand-in for the system needs the test's own event loop, so these calls are awaited."""
+    from tests.mcp_fake import URL, FakeMcp
+    from tests.test_connections_api import SHOP, world
+    async with FakeMcp().running() as fake:
+        client, keys, _ = await world(fake)
+
+        async def call(method, leaf, template="/{connection_id}", **kw):
+            r = await client.request(method, f"/v1/connections{leaf}", headers=keys["admin"], **kw)
+            answer = (method, f"/v1/connections{template}", r.status_code)
+            models[answer].model_validate(r.json())
+            seen.add(answer)
+            return r.json()
+        one = "/" + (await call("POST", "", "", json={"name": "shop", "url": URL, "secret": "orders"}))["id"]
+        offered = (await call("POST", f"{one}/review", "/{connection_id}/review"))["tools"]
+        await call("POST", f"{one}/approve", "/{connection_id}/approve", json={"tools": {t["name"]: t["fingerprint"] for t in offered if t["name"] == SHOP}})
+        await call("POST", f"{one}/check", "/{connection_id}/check")
+        assert (await call("GET", one))["actions"][0]["name"] == SHOP
+        await call("PUT", one, json={"enabled": False})
+        await call("GET", "", "")
+        await call("DELETE", one)
+
+
 def test_every_typed_route_answers_with_its_declared_shape():
     from tests.test_rollout import H, api
     script = [tool_call("issue_refund", {"order_id": "A-1042", "amount": 500, "reason": "late"}, "t1"),
@@ -192,6 +216,7 @@ def test_every_typed_route_answers_with_its_declared_shape():
     interrupted_action(models, seen)
     held_releases(models, seen)
     configured_service_flows(models, seen)
+    asyncio.run(connected_system(models, seen))
     from tests.test_staff_api_responses import in_memory, staff_flows
     staff_flows(*in_memory(), models, seen)
     assert seen == set(models), f"routes with a response model that this test did not call: {sorted(set(models) - seen)}"

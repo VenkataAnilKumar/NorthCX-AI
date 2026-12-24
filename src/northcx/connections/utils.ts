@@ -5,9 +5,11 @@ import type {
   NorthCXShop,
   NorthCXShopInput,
   NorthCXShopSettings,
+  NorthCXSystem,
+  NorthCXSystemReview,
 } from '@northcx/types';
 
-import { humanize } from '@/northcx/shared/format';
+import { countOf, humanize } from '@/northcx/shared/format';
 
 /** The channels worth a row: those that are on, and email, which can be set up here. */
 export const shownChannels = (channels: NorthCXChannel[]) =>
@@ -116,3 +118,28 @@ export const amountOf = (text: string) => {
 
 export const formatMoney = (amount: string, currency: string) =>
   new Intl.NumberFormat('en-US', { currency, style: 'currency' }).format(Number(amount));
+
+/** The line under a system's name. */
+export const systemStanding = ({
+  actions,
+  enabled,
+  problem,
+}: Pick<NorthCXSystem, 'actions' | 'enabled' | 'problem'>) => {
+  if (!enabled) return 'Switched off';
+  if (problem) return 'Needs attention';
+  return actions.length > 0 ? `On · ${countOf(actions.length, 'action')}` : 'Choose its actions';
+};
+
+/** What ticking an action means. */
+export const offerNote = ({
+  access,
+  changed,
+}: Pick<NorthCXSystemReview['tools'][number], 'access' | 'changed'>) =>
+  [
+    changed && 'The system changed it since it was allowed, so it is stopped.',
+    access === 'reads'
+      ? 'Looks things up, so it runs without a person.'
+      : 'Can change something, so a person approves each use.',
+  ]
+    .filter(Boolean)
+    .join(' ');

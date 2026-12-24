@@ -118,6 +118,22 @@ Set `NORTHCX_MASTER_KEY` in `.env` if you have not yet, and restart.
 
 It has been tested with a real WooCommerce 11.4 shop and a stand-in for the payment company, not yet with a real payment or a real AI model.
 
+### Connect another system
+
+A system can be connected if it has an MCP address. MCP is a standard way to offer actions to an AI; the system's own help pages say whether it has one. If it asks for an access token, set `NORTHCX_MASTER_KEY` in `.env` first.
+
+1. Open **Connections → Connect a system** with an `admin` key and enter a name, the address and the access token. NorthCX asks the system for its actions before it saves anything.
+2. Tick the actions agents may use. None is allowed until you do.
+3. Open your agent under **Agents**, add the actions, and make the new version live.
+
+- **Approvals:** every action waits in the **Inbox** until a person approves it. If you trust whoever runs the system, you can let the actions that only look things up run without a person. The system itself says which ones those are.
+- **An action the system changes later** stops, and the page says so, until an admin allows it again. NorthCX asks the system for its current list before it uses an action, at most every 30 seconds.
+- **Switching a system off or disconnecting it** stops its actions at once. The agents that use it keep answering, and are told the action cannot be used.
+- **Not possible yet:** systems that ask you to sign in with a browser instead of giving you an access token.
+- **A system inside your own network:** name it in `NORTHCX_PRIVATE_HOSTS`.
+
+It has been tested with a test server, not yet with a real company's.
+
 ### Ask a second person before a release
 
 Set `NORTHCX_RELEASE_APPROVALS=production` in `.env` and restart. From then on, making an agent version live only asks for approval. Someone else with an `admin` or `release_manager` key approves it on that version's page, under **Agents**. Nobody can approve their own request. Going back to an earlier version never waits.

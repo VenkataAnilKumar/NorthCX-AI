@@ -14,6 +14,7 @@ import { keyName, madeBy } from '@/northcx/shared/roles';
 import { api } from './api';
 import { useShop } from './data';
 import { NoMasterKey } from './NoMasterKey';
+import { useAction } from './useAction';
 import { amountOf, formatMoney, sameAddress, shopInputOf, usedBy } from './utils';
 
 interface ChangedProps {
@@ -172,19 +173,7 @@ const RefundLimit = memo<ChangedProps & { settings: NorthCXShopSettings }>(
 
 const Standing = memo<ChangedProps & { problem: string | null; settings: NorthCXShopSettings }>(
   ({ onChanged, problem, settings: { canRefund, enabled } }) => {
-    const [busy, setBusy] = useState(false);
-    const run = async (action: () => Promise<unknown>, done: string) => {
-      setBusy(true);
-      try {
-        await action();
-        toast.success(done);
-      } catch (e) {
-        toast.error((e as Error).message);
-      } finally {
-        await onChanged().catch(() => {});
-        setBusy(false);
-      }
-    };
+    const { busy, run } = useAction(onChanged);
     const remove = () =>
       confirmModal({
         cancelText: 'Keep it',

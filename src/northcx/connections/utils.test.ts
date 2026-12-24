@@ -8,9 +8,11 @@ import {
   formatMoney,
   inputOf,
   needsPassword,
+  offerNote,
   shopInputOf,
   shopStanding,
   shownChannels,
+  systemStanding,
   usedBy,
 } from './utils';
 
@@ -149,4 +151,15 @@ describe('the shop', () => {
       expect(amountOf(wrong)).toBeUndefined();
     expect(formatMoney('25.00', 'EUR')).toBe('€25.00');
   });
+});
+
+it('says how another system is doing, and what ticking an action means', () => {
+  const action = { agents: [], description: '', effect: 'read' as const, name: 'stock__find' };
+  const system = { actions: [action], enabled: true, problem: null };
+  expect(systemStanding(system)).toBe('On · 1 action');
+  expect(systemStanding({ ...system, actions: [] })).toBe('Choose its actions');
+  expect(systemStanding({ ...system, problem: 'x' })).toBe('Needs attention');
+  expect(systemStanding({ ...system, enabled: false, problem: 'x' })).toBe('Switched off');
+  expect(offerNote({ access: 'reads', changed: false })).toContain('without a person');
+  expect(offerNote({ access: 'changes', changed: true })).toMatch(/stopped\. .*approves each use/);
 });

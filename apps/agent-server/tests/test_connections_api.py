@@ -90,8 +90,8 @@ async def test_a_connection_that_breaks_the_rules_is_refused_with_what_to_change
     async with FakeMcp().running() as fake:
         client, keys, _ = await world(fake)
         h = keys["admin"]
-        bad = await client.post("/v1/connections", headers=h, json={"name": "shop", "url": "https://evil.example.com/mcp"})
-        assert bad.status_code == 400 and "allowed list" in bad.json()["error"]["message"]
+        bad = await client.post("/v1/connections", headers=h, json={"name": "shop", "url": "https://nowhere.invalid/mcp"})
+        assert bad.status_code == 400 and "no server called" in bad.json()["error"]["message"]
         assert (await client.post("/v1/connections", headers=h, json={"name": "Shop!", "url": URL})).status_code == 400
         c = (await client.post("/v1/connections", headers=h, json={"name": "shop", "url": URL, "secret": "orders"})).json()
         assert (await client.post("/v1/connections", headers=h, json={"name": "shop", "url": URL})).status_code == 409

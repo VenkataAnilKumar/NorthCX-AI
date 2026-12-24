@@ -87,6 +87,6 @@ def build_optional(c: SimpleNamespace) -> None:
     c.residency = residency
     if c.runtime.mailbox is not None:
         c.runtime.mailbox.policy = residency_policy
-    c.runtime.shop.policy = residency_policy
+    c.runtime.shop.policy = c.runtime.mcp.policy = residency_policy
     c.transcriber = transcriber
     c.voice_cfg = voice_cfg

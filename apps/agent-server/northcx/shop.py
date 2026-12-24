@@ -10,7 +10,7 @@ import logging
 import re
 import time
 from decimal import Decimal
-from typing import Any, Awaitable, Callable
+from typing import Any, Awaitable
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, Field
@@ -18,7 +18,8 @@ from pydantic import BaseModel, Field
 from .access import RateLimiter
 from .agent import Tool, ToolContext
 from .budget_settings import SettingsRepo
-from .crawler import private_address, system_resolver
+from .crawler import system_resolver
+from .hosts import HostRefused, Resolver, check_host
 from .residency import Policy, flow
 from .tenancy import DEFAULT_TENANT, current_tenant
 from .vault import Vault, VaultError
@@ -63,7 +64,7 @@ def _address(text: str) -> str:
 
 class Shop:
     def __init__(self, settings: SettingsRepo, vault: Vault, private_hosts: set[str], policy: Policy | None = None, transport: Any = None,
-                 resolver: Callable[[str, int], Awaitable[list[str]]] = system_resolver, limiter: Any = None):
+                 resolver: Resolver = system_resolver, limiter: Any = None):
         self.settings, self.vault, self.private_hosts, self.policy = settings, vault, private_hosts, policy
         self.transport, self.resolver, self.limiter = transport, resolver, limiter or RateLimiter()
         self.registry: Any = None  # set by the server, with the agents
@@ -102,16 +103,10 @@ class Shop:
 
     async def _check_host(self, address: str) -> None:
         parts = urlsplit(address)
-        host = parts.hostname or ""
-        if host not in self.private_hosts:
-            try:
-                addresses = await self.resolver(host, parts.port or 443)
-            except OSError:
-                raise ShopError(400, f"There is no server called {host}. Check the spelling.") from None
-            if not addresses or any(private_address(a) for a in addresses):
-                raise ShopError(400, f"{host} is inside a private network. If that is right, whoever runs the server adds it to NORTHCX_PRIVATE_HOSTS.")
-        if self.policy is not None and self.policy.strict and flow("Shop", "both", host, "", self.policy)["status"] != "ok":
-            raise ShopError(400, f"The data location rules of this server do not allow {host}. Whoever runs the server can add it to the residency file.")
+        try:
+            await check_host(parts.hostname or "", parts.port or 443, name="Shop", direction="both", private_hosts=self.private_hosts, policy=self.policy, resolver=self.resolver)
+        except HostRefused as e:
+            raise ShopError(400, str(e)) from None
 
     async def save(self, address: str, key: str | None, secret: str | None, by: str) -> dict[str, Any]:
         """Tries the key first: a shop that does not answer is not saved."""
