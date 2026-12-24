@@ -10,14 +10,14 @@ Is the process around this change healthy? These are objective state checks — 
 
 ## Quick checklist
 
-- Tracked work item exists for non-trivial work (a NorthCX task managed with `lh task` for team members; GitHub issue otherwise) and its status matches reality
+- Tracked work item exists for non-trivial work (a GitHub issue) and its status matches reality
 - PR description still matches the diff — scope drift after review rounds leaves descriptions describing code that no longer exists
 - Key decisions made during implementation (trade-offs, rejected alternatives, scope cuts) recorded in the issue/PR, not only in a chat transcript
 - Decision records still match the implementation: when the implementation legitimately diverged from a decision written earlier in the issue/PR/conversation, the record is updated in the same PR — a stale decision record misleads every later reader, and reviewers without the session context can only trust what is written
 - CI green; preview/deployment build succeeded — a red or pending-forever check is a finding with the failing job named
 - PR targets the right branch (`main` in this repo); follow the repository's migration workflow for schema changes
-- Commit messages follow repo convention (gitmoji prefix)
-- Locale files: new keys shipped with en-US + zh-CN per the i18n workflow; other locales left to the auto-i18n CI
+- Commit messages follow repo convention (a plain sentence, in the owner's name, no Claude lines)
+- Locale files: new keys shipped with en-US + zh-CN per the i18n workflow; other locales filled only by `bun run i18n`
 
 ## Rule sources
 

@@ -31,16 +31,16 @@ cd packages/database && TEST_SERVER_DB=1 bunx vitest run --silent='passed-only' 
 
 ## Test Categories
 
-| Category | Location                    | Config                           |
-| -------- | --------------------------- | -------------------------------- |
-| Webapp   | `src/**/*.test.ts(x)`       | `vitest.config.mts`              |
-| Packages | `packages/*/**/*.test.ts`   | `packages/*/vitest.config.mts`   |
-| Desktop  | `apps/desktop/**/*.test.ts` | `apps/desktop/vitest.config.mts` |
+| Category | Location                  | Config                         |
+| -------- | ------------------------- | ------------------------------ |
+| Webapp   | `src/**/*.test.ts(x)`     | `vitest.config.mts`            |
+| Packages | `packages/*/**/*.test.ts` | `packages/*/vitest.config.mts` |
 
 ## Core Principles
 
 1. **Prefer `vi.spyOn` over `vi.mock`** - More targeted, easier to maintain. The root Vitest configs do not restore mocks automatically; restore spies in test cleanup with `vi.restoreAllMocks()`.
 2. **Test behavior, not implementation details**
+   - When mixing test runners, verify both the intended runner and the owning Vitest project's file discovery before pushing.
    - The root Vitest config excludes every dot directory (`**/.*/**`), so a test beside a route in `src/app/(backend)/.well-known/…` is never collected and `bun run check` reports `tests 0 passed` instead of failing. Put such a test next to the logic it covers (e.g. `src/libs/oidc-provider/*-route.test.ts`) and import the route through its `@/app/…` alias.
 3. **Regression tests for bug fixes** - Include a regression test that fails without the fix and passes with it; write the failing test first when the failure is easy to reproduce. **Skip** pure style/CSS fixes (selector, hover, mask, spacing, color) when the only practical assertion would be source-string matching on the stylesheet — that is not a regression test worth shipping.
 4. **No new component tests** - Only update existing React component tests. Complex logic should be extracted into hooks and tested there instead
@@ -76,10 +76,8 @@ exports never go missing.
 See `references/` for specific testing scenarios:
 
 - **Database Model testing**: `references/db-model-test.md`
-- **Electron IPC testing**: `references/electron-ipc-test.md`
 - **Zustand Store Action testing**: `references/zustand-store-action-test.md`
 - **Agent Runtime E2E testing**: `references/agent-runtime-e2e.md`
-- **Desktop Controller testing**: `references/desktop-controller-test.md`
 
 ## Fixing Failing Tests — Optimize or Delete?
 

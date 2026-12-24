@@ -1,6 +1,6 @@
 ---
 name: project-overview
-description: 'Use for the OSS repository map, code-layer lookup, apps/packages/src ownership and business stubs.'
+description: 'Use for the repository map, code-layer lookup and apps/packages/src ownership.'
 user-invocable: false
 ---
 
@@ -12,37 +12,32 @@ user-invocable: false
 
 ## Project Description
 
-Open-source, modern-design AI Agent Workspace: **NorthCX** (previously NorthCX).
-This repo is the **open-source root** (`github.com/northcx/northcx`, package `@example/northcx`).
+**NorthCX Workspace** (package `northcx-workspace`): where people work alongside customer-service agents. It is a private product; its own packages are named `@northcx/*`.
+Code that NorthCX adds is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`.
 
 **Supported platforms:**
 
-- Web desktop/mobile
-- Desktop (Electron) — `apps/desktop`
-- Mobile app (React Native) — **separate repo, already launched** (not in this monorepo)
-
-**Logo emoji:** 🤯
+- Web desktop/mobile. The desktop app and the command-line tool were removed; some code for running inside a desktop shell remains.
 
 ## Complete Tech Stack
 
-| Category      | Technology                                 |
-| ------------- | ------------------------------------------ |
-| Framework     | Next.js 16 + React 19                      |
-| Routing       | SPA inside Next.js with `react-router-dom` |
-| Language      | TypeScript                                 |
-| UI Components | `@lobehub/ui`                              |
-| SPA styles    | StyleX + @lobehub/ui tokens (see `react`)  |
-| Icons         | lucide-react, `@ant-design/icons`          |
-| i18n          | react-i18next                              |
-| State         | zustand                                    |
-| URL Params    | nuqs                                       |
-| Data Fetching | SWR                                        |
-| React Hooks   | aHooks                                     |
-| Date/Time     | dayjs                                      |
-| Utilities     | es-toolkit                                 |
-| API           | TRPC (type-safe)                           |
-| Database      | Neon PostgreSQL + Drizzle ORM              |
-| Testing       | Vitest                                     |
+| Category      | Technology                                  |
+| ------------- | ------------------------------------------- |
+| Framework     | React 19 pages built with Vite; Hono server |
+| Routing       | `react-router`                              |
+| Language      | TypeScript                                  |
+| UI Components | `@lobehub/ui`                               |
+| SPA styles    | StyleX + @lobehub/ui tokens (see `react`)   |
+| Icons         | lucide-react                                |
+| i18n          | react-i18next                               |
+| State         | zustand                                     |
+| Data Fetching | SWR                                         |
+| React Hooks   | aHooks                                      |
+| Date/Time     | dayjs                                       |
+| Utilities     | es-toolkit                                  |
+| API           | TRPC (type-safe)                            |
+| Database      | Neon PostgreSQL + Drizzle ORM               |
+| Testing       | Vitest                                      |
 
 > Exact versions live in the root `package.json` — check there, not here.
 
@@ -54,13 +49,12 @@ git submodules.
 ```
 (repo root)
 ├── apps/
-│   ├── cli/                  # NorthCX CLI
-│   ├── desktop/              # Electron desktop app
-│   └── server/               # Next.js-backed server (`@/server/*` alias)
+│   ├── auth/ share/ workbench/  # Separate page bundles
+│   └── server/               # Hono server (`@/server/*` alias)
 │       └── src/
 │           ├── router-hono/  # Hono endpoint routers and standalone runtime
 │           └── ...           # featureFlags, globalConfig, modules, routers, services, utils, workflows
-├── docs/                     # changelog, development, self-hosting, usage
+├── docs/                     # setup guide
 ├── locales/                  # en-US, zh-CN, ...
 ├── packages/                 # ~80 @northcx/* workspace packages — `ls` for the full set. Key ones:
 │   ├── agent-runtime/        # Agent runtime core
@@ -75,20 +69,16 @@ git submodules.
 │   ├── locales/              # i18n source of truth: packages/locales/src/default/
 │   ├── env/                  # env schemas (@/envs/* → packages/env/src/*)
 │   ├── app-config/
-│   ├── business/             # Open-source stubs (config, const, model-bank, model-runtime) — overridden by cloud
+│   ├── business/             # Product name, links and provider defaults
 │   ├── types/
 │   └── utils/
 └── src/
-    ├── app/
-    │   ├── (backend)/        # api, f, market, middleware, oidc, trpc, webapi
-    │   ├── spa/              # SPA HTML template service
-    │   └── spa-auth/         # Auth HTML shell (SSR)
     ├── routes/               # SPA page segments (thin — delegate to features/)
-    │   └── (main)/ (mobile)/ (desktop)/ (popup)/ auth/ onboarding/ share/
+    │   └── (main)/ (mobile)/ (popup)/ (stream)/ auth/ onboarding/
     ├── spa/                  # SPA entries + router config
-    │   ├── entry.{web,mobile,desktop,popup}.tsx
+    │   ├── entry.{web,mobile,popup,stream,auth}.tsx
     │   └── router/
-    ├── business/             # Open-source stubs (client/server) — cloud repo provides real impls
+    ├── business/             # Product-specific client code
     ├── features/             # Domain business components
     ├── store/                # ~30 zustand stores — `ls` for the full set
     └── ...                   # components, hooks, layout, libs, services, types, utils
@@ -104,7 +94,7 @@ git submodules.
 | Global Providers | `src/layout`                                             |
 | Zustand Stores   | `src/store`                                              |
 | Client Services  | `src/services/`                                          |
-| REST API         | `src/app/(backend)/webapi`                               |
+| HTTP endpoints   | `apps/server/src/router-hono`                            |
 | tRPC Routers     | `apps/server/src/routers/{async\|lambda\|mobile\|tools}` |
 | Server Services  | `apps/server/src/services` (can access DB)               |
 | Server Modules   | `apps/server/src/modules` (no DB access)                 |
@@ -115,7 +105,6 @@ git submodules.
 | DB Repository    | `packages/database/src/repositories`                     |
 | Third-party      | `src/libs` (analytics, oidc, etc.)                       |
 | Builtin Tools    | `packages/builtin-tool-*`, `packages/builtin-tools`      |
-| Open-source stub | `src/business/*`, `packages/business/*` (this repo)      |
 
 ## Data Flow
 
