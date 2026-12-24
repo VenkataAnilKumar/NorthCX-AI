@@ -8,7 +8,12 @@ interface GlobalStateMock {
 const mocks = vi.hoisted(() => ({
   activeWorkspaceSlug: null as string | null,
   enableDashboard: false,
+  permissions: [] as string[],
   showMarket: true,
+}));
+
+vi.mock('@/features/NorthCX/data', () => ({
+  useCan: (permission: string) => mocks.permissions.includes(permission),
 }));
 
 vi.mock('@/config/routes', () => ({
@@ -49,6 +54,7 @@ describe('useNavLayout', () => {
     mocks.activeWorkspaceSlug = null;
     mocks.showMarket = true;
     mocks.enableDashboard = false;
+    mocks.permissions = [];
   });
 
   const dashboardItem = async () => {
@@ -101,6 +107,18 @@ describe('useNavLayout', () => {
     const { result } = renderHook(() => useNavLayout());
 
     expect(result.current.bottomMenuItems.map((item) => item.key)).toEqual(['community']);
+  });
+
+  it('shows People and keys only to someone who may manage them', async () => {
+    const { useNavLayout } = await import('./useNavLayout');
+    const isHidden = () =>
+      renderHook(() => useNavLayout()).result.current.topNavItems.find(
+        (item) => item.key === 'people',
+      )?.hidden;
+
+    expect(isHidden()).toBe(true);
+    mocks.permissions = ['keys:manage'];
+    expect(isHidden()).toBe(false);
   });
 
   it('hides the Marketplace when the market is off', async () => {

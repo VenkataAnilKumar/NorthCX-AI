@@ -48,6 +48,9 @@ export const useConversations = (filter: NorthCXConversationFilter) =>
 export const useCustomerAgents = () =>
   useClientDataSWR(['northcx', 'agents'], northcxService.agents);
 
+export const useAccessKeys = () =>
+  useClientDataSWR(['northcx', 'accessKeys'], northcxService.accessKeys);
+
 export const useOverview = () =>
   useClientDataSWR(['northcx', 'overview'], northcxService.overview, { refreshInterval: 60_000 });
 

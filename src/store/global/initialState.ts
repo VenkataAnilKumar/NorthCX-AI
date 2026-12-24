@@ -29,6 +29,7 @@ export enum SidebarTabKey {
   Me = 'me',
   Memory = 'memory',
   Pages = 'pages',
+  People = 'people',
   Quality = 'quality',
   Resource = 'resource',
   Setting = 'settings',

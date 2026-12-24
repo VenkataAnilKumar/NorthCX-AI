@@ -7,6 +7,7 @@ import {
   HeadsetIcon,
   InboxIcon,
   MessagesSquareIcon,
+  UsersIcon,
   WorkflowIcon,
 } from 'lucide-react';
 import type { RouteObject } from 'react-router';
@@ -106,6 +107,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'analytics',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/people'), 'NorthCX > People'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: UsersIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.people',
+      }),
+    },
+    path: 'people',
   },
   {
     element: dynamicElement(() => import('@/routes/(main)/simulations'), 'NorthCX > Simulations'),

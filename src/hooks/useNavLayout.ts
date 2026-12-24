@@ -9,6 +9,7 @@ import {
   InboxIcon,
   MessagesSquareIcon,
   SearchIcon,
+  UsersIcon,
   WorkflowIcon,
 } from 'lucide-react';
 import { useMemo } from 'react';
@@ -16,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getRouteById } from '@/config/routes';
 import { getMarketplaceEntryPath, MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
+import { useCan } from '@/features/NorthCX/data';
 import { useGlobalStore } from '@/store/global';
 import { SidebarTabKey } from '@/store/global/initialState';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -27,7 +29,7 @@ export interface NavItem {
   activeTab?: string;
   additionalActiveTabs?: string[];
   /** Heading of the sidebar group the item belongs to. */
-  group?: 'Build' | 'Improve' | 'Work';
+  group?: 'Build' | 'Improve' | 'Manage' | 'Work';
   hidden?: boolean;
   icon: any;
   isNew?: boolean;
@@ -57,6 +59,7 @@ export const useNavLayout = (): NavLayout => {
   const toggleCommandMenu = useGlobalStore((s) => s.toggleCommandMenu);
   const { showMarket, hideGitHub } = useServerConfigStore(featureFlagsSelectors);
   const enableProjects = useUserStore(labPreferSelectors.enableProjects);
+  const canManageKeys = useCan('keys:manage');
 
   const topNavItems = useMemo(
     () =>
@@ -145,6 +148,14 @@ export const useNavLayout = (): NavLayout => {
           url: '/analytics',
         },
         {
+          group: 'Manage',
+          hidden: !canManageKeys,
+          icon: UsersIcon,
+          key: SidebarTabKey.People,
+          title: 'People and keys',
+          url: '/people',
+        },
+        {
           // Keyed `project` to match the sidebar layout id; the page is `/projects`.
           activeTab: 'projects',
           hidden: !enableProjects,
@@ -160,7 +171,7 @@ export const useNavLayout = (): NavLayout => {
           url: '/resource',
         },
       ] as NavItem[],
-    [t, toggleCommandMenu, enableProjects],
+    [t, toggleCommandMenu, enableProjects, canManageKeys],
   );
 
   const bottomMenuItems = useMemo(

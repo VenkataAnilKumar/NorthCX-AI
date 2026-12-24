@@ -229,6 +229,39 @@ export interface NorthCXAnalytics {
   summary: NorthCXOverview;
 }
 
+/** Who may use NorthCX, and as what. The key itself is never in here. */
+export interface NorthCXAccessKey {
+  active: boolean;
+  /** The only agents it is for, if it is limited to some. */
+  agents: string[] | null;
+  createdAt: number;
+  createdBy: string;
+  environments: string[] | null;
+  expiresAt: number | null;
+  id: string;
+  lastUsedAt: number | null;
+  /** The key of the person who asks. */
+  mine: boolean;
+  name: string;
+  revokedAt: number | null;
+  revokedBy: string | null;
+  role: string;
+}
+
+export interface NorthCXAccessKeyInput {
+  /** Without it the key works until someone removes it. */
+  expiresInDays?: number;
+  name: string;
+  role: string;
+}
+
+/** `secret` is the key to hand over. NorthCX cannot show it a second time. */
+export interface NorthCXNewAccessKey {
+  id: string;
+  name: string;
+  secret: string;
+}
+
 export interface NorthCXStatus {
   /** The operator has set NORTHCX_API_URL. */
   configured: boolean;

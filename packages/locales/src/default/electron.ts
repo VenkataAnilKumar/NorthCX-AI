@@ -87,6 +87,7 @@ export default {
   'navigation.customers': 'Customers',
   'navigation.quality': 'Quality',
   'navigation.analytics': 'Analytics',
+  'navigation.people': 'People and keys',
   'navigation.simulations': 'Simulations',
   'navigation.goals': 'Goals',
   'navigation.topics': 'Topics',

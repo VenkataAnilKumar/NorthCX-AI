@@ -43,6 +43,7 @@ NorthCX-AI is the app where your team works alongside customer-service agents. T
 
 - **Quality:** review conversations, keep a scorecard and write coaching notes.
 - **Analytics:** compare figures with the period before.
+- **People and keys:** give each person an access key with a role, and remove it when they leave.
 
 Your team also gets its own AI assistants, tasks and files.
 

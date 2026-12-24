@@ -1,4 +1,5 @@
 import type {
+  NorthCXAccessKeyInput,
   NorthCXAgentSpec,
   NorthCXAutomationAction,
   NorthCXAutomationDefinition,
@@ -33,6 +34,11 @@ class NorthCXClientService {
   tag = (sessionId: string, tag: string, on: boolean) =>
     lambdaClient.northcx.tag.mutate({ on, sessionId, tag });
   status = () => lambdaClient.northcx.status.query();
+
+  accessKeys = () => lambdaClient.northcx.accessKeys.query();
+  createAccessKey = (input: NorthCXAccessKeyInput) =>
+    lambdaClient.northcx.createAccessKey.mutate(input);
+  removeAccessKey = (id: string) => lambdaClient.northcx.removeAccessKey.mutate({ id });
 
   addCustomerNote = (customer: NorthCXCustomerTarget, note: string) =>
     lambdaClient.northcx.addCustomerNote.mutate({ customer, note });

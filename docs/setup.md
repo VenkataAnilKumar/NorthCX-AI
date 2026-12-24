@@ -69,7 +69,7 @@ The fourth line prints your access key once. Keep it for the next step.
 ## 3. Connect your access key
 
 1. Sign up in the app. Everyone has their own account.
-2. Open **Inbox** and paste your access key. Make one for each person with `pnpm agents keys create`, because the audit log records the key's name.
+2. Open **Inbox** and paste your access key. Then add one for each person under **People and keys**, because the audit log records the key's name. The app shows a new key once.
 3. The key's role decides what each person can do: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. With a viewer key you can look but not decide.
 
 ### Ask a second person before a release

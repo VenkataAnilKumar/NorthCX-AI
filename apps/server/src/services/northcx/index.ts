@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 
 import type {
+  NorthCXAccessKey,
+  NorthCXAccessKeyInput,
   NorthCXAction,
   NorthCXAgent,
   NorthCXAgentSpec,
@@ -32,6 +34,7 @@ import type {
   NorthCXKnowledgeDocumentText,
   NorthCXKnowledgeSource,
   NorthCXLiveAgent,
+  NorthCXNewAccessKey,
   NorthCXOpinion,
   NorthCXOrderMatches,
   NorthCXOverview,
@@ -565,9 +568,29 @@ export class NorthCXService {
     };
   };
 
-  private keyNames = async () => {
-    const { keys } = await this.request<{ keys: { id: string; name: string }[] }>('/v1/keys');
-    return new Map(keys.map(({ id, name }) => [`key:${id}`, name]));
+  private listKeys = async () =>
+    (await this.request<{ keys: Omit<NorthCXAccessKey, 'mine'>[] }>('/v1/keys')).keys;
+
+  private keyNames = async () =>
+    new Map((await this.listKeys()).map(({ id, name }) => [`key:${id}`, name]));
+
+  /** Newest first, with those that no longer work. */
+  accessKeys = async (): Promise<NorthCXAccessKey[]> => {
+    const [keys, { keyId }] = await Promise.all([this.listKeys(), this.me()]);
+    return keys.map((key) => ({ ...key, mine: key.id === keyId }));
+  };
+
+  createAccessKey = async (input: NorthCXAccessKeyInput): Promise<NorthCXNewAccessKey> => {
+    const { id, key, name } = await this.request<{ id: string; key: string; name: string }>(
+      '/v1/keys',
+      input,
+    );
+    return { id, name, secret: key };
+  };
+
+  /** It stops working at once and cannot be brought back. NorthCX refuses to remove the last admin key. */
+  removeAccessKey = async (id: string) => {
+    await this.request(`/v1/keys/${encodeURIComponent(id)}/revoke`, {});
   };
 
   /** NorthCX refuses an approval by the person who asked, and checks the version again before it goes live. */
