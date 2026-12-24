@@ -153,5 +153,5 @@ bun run type-check
 - **Never push to `main`.** A split branch cut with `git checkout -b feat/x origin/main` _tracks_ `origin/main`, so a bare `git push` targets main. Always `git push origin feat/x` with the explicit branch name.
 - **`--force-with-lease`, not `--force`** when rewriting the lower branch — it aborts if the remote moved under you.
 - **Back up before `reset --hard`.** Step 1's `backup/x-full` + the pushed remote branch mean the full commit is referenced by ≥3 refs before you rewrite anything. Verify with `git branch --contains <FULL>`.
-- **Lockfiles:** this monorepo commits no root `pnpm-lock.yaml`, so a new `workspace:*` dep needs no lockfile churn. In a repo that _does_ commit one, regenerate it on each branch after the split.
+- **Lockfiles:** this monorepo commits a root `pnpm-lock.yaml`. Run `pnpm install` on each branch after the split and commit the result; CI installs with `--frozen-lockfile` and fails when it is out of date.
 - **Don't over-split.** Two PRs (contract / callers) is usually enough. A UI page that only reads an existing endpoint can be its own later PR, but don't fragment a single layer across PRs for its own sake.

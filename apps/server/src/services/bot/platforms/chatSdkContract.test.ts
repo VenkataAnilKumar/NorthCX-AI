@@ -8,9 +8,8 @@ import { patchDiscordForwardedInteractions } from './discord/patch';
 
 /**
  * Drift guards for the `chat` / `@chat-adapter/*` contracts our bot code leans
- * on. These packages float on a caret range with no committed lockfile — that
- * is deliberate, so we stay on current library APIs — which means an upstream
- * change reaches production without passing through any commit of ours.
+ * on. These packages float on a caret range, so a lockfile update can bring in an
+ * upstream change that nobody chose or reviewed on its own.
  *
  * Two safety nets already exist and are NOT duplicated here:
  *   - `tsrs` covers every typed surface, including the five in-house adapters
