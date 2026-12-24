@@ -1,5 +1,4 @@
 [
-  "apps/auth/app/root.tsx",
   "apps/share/app/root.tsx",
   "apps/share/src/entry.tsx",
   "apps/workbench/app/root.tsx",

@@ -40,6 +40,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- The first click on "Forgot password?" did nothing: an error message appeared under the pointer and moved the link.
 - An approved action cut off because the agent server stopped stayed "Executing" and nobody was told. After 10 minutes it now returns to the Inbox as "Needs checking". A person looks whether it happened and says so, the customer is told, and the action is never run a second time.
 - Without file storage set up, nobody's saved settings loaded: the app fell back to its defaults each time. Now only the features that use files need it.
 - The welcome steps for a new account ended on a list of assistants from an outside store that never loaded. They now end one step earlier.
@@ -53,6 +54,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Removed
 
+- A second copy of the sign-in pages (`apps/auth`), made for another way of hosting. The build never used it. The sign-in pages people see are unchanged.
 - The API for other programs (`/api/v1`), with its keys, its settings pages and its generated client. Programs can no longer call assistants with a key, an assistant hosted elsewhere can no longer read an inbox here, and coding tools can no longer use this app's AI models. The agent server has its own API and is not affected.
 - Code-style experiments used while the original project changed its styling: AI-written style checks, style comparison and conversion tools. The rule that keeps the old styling out of new code stays.
 - The desktop app and the command-line tool, with the screens, packages and tests only they used.

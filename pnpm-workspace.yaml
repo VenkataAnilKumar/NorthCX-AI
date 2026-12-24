@@ -20,7 +20,6 @@ packages:
   - .
   - e2e
   - apps/agent-server/widget
-  - apps/auth
   - apps/server
   - apps/share
   - apps/workbench
