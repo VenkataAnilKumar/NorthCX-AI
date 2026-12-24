@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Where people work alongside customer-service agents: approvals, conversations, customers, knowledge, tests and quality.",
-  "homepage": "https://github.com/VenkataAnilKumar/northcx-workspace",
+  "homepage": "https://github.com/VenkataAnilKumar/NorthCX-AI",
   "repository": {
     "type": "git",
-    "url": "https://github.com/VenkataAnilKumar/northcx-workspace.git"
+    "url": "https://github.com/VenkataAnilKumar/NorthCX-AI.git"
   },
   "license": "SEE LICENSE IN LICENSE",
   "author": "NorthCX",

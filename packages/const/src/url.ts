@@ -5,7 +5,7 @@ export const OG_URL = '/og/og.webp?v=1';
 
 export const GITHUB = 'https://github.com/VenkataAnilKumar/NorthCX';
 /** This app's own code. */
-export const WORKSPACE_GITHUB = 'https://github.com/VenkataAnilKumar/northcx-workspace';
+export const WORKSPACE_GITHUB = 'https://github.com/VenkataAnilKumar/NorthCX-AI';
 export const GITHUB_ISSUES = urlJoin(GITHUB, 'issues/new/choose');
 
 export const LICENSE_URL = urlJoin(WORKSPACE_GITHUB, 'blob/main/LICENSE');
