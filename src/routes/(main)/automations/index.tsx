@@ -1,1 +1,1 @@
-export { default } from '@/features/NorthCX/Automations';
+export { default } from '@/northcx/automations';

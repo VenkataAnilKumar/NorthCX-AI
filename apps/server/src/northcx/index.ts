@@ -1,0 +1,30 @@
+import { router } from '@/libs/trpc/lambda';
+
+import { agentsRoutes } from './agents/routes';
+import { analyticsRoutes } from './analytics/routes';
+import { auditLogRoutes } from './audit-log/routes';
+import { automationsRoutes } from './automations/routes';
+import { conversationsRoutes } from './conversations/routes';
+import { customersRoutes } from './customers/routes';
+import { inboxRoutes } from './inbox/routes';
+import { knowledgeRoutes } from './knowledge/routes';
+import { peopleRoutes } from './people/routes';
+import { qualityRoutes } from './quality/routes';
+import { connectionRoutes } from './shared/connection';
+import { simulationsRoutes } from './simulations/routes';
+
+/** One flat list, so that a browser window opened before an update keeps working after it. */
+export const northcxRouter = router({
+  ...connectionRoutes,
+  ...inboxRoutes,
+  ...conversationsRoutes,
+  ...customersRoutes,
+  ...agentsRoutes,
+  ...peopleRoutes,
+  ...analyticsRoutes,
+  ...auditLogRoutes,
+  ...qualityRoutes,
+  ...simulationsRoutes,
+  ...automationsRoutes,
+  ...knowledgeRoutes,
+});

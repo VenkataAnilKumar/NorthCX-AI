@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getRouteById } from '@/config/routes';
 import { getMarketplaceEntryPath, MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
-import { useCan } from '@/features/NorthCX/data';
+import { useCan } from '@/northcx/shared/data';
 import { useGlobalStore } from '@/store/global';
 import { SidebarTabKey } from '@/store/global/initialState';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';

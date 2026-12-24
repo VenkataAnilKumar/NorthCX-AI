@@ -40,7 +40,11 @@ jobs:
       # The same tests as "Check a change" in README.md. They also run when the type check fails.
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: >-
-          pnpm exec vitest run --silent=passed-only src/features/NorthCX apps/server/src/services/northcx apps/server/src/routers/lambda/northcx.test.ts scripts/agentServer.test.ts scripts/devStartupSequence.test.ts scripts/nodeEntryImports.test.ts
+          pnpm exec vitest run --silent=passed-only src/northcx apps/server/src/northcx scripts/agentServer.test.ts scripts/devStartupSequence.test.ts scripts/nodeEntryImports.test.ts scripts/startPages.test.ts
+
+      # Also keeps the NorthCX tabs apart: see AGENTS.md.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec oxlint src/northcx apps/server/src/northcx
 
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         name: Chat widget

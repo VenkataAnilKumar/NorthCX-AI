@@ -5,7 +5,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | Phase | What it gives                                                          | Steps      | Status      |
 | ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
 | 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done        |
-| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Not started |
+| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done        |
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.2 left    |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
@@ -100,11 +100,11 @@ The vault, which holds the passwords and keys assistants use, has its own page. 
 
 ## Phase 2. Structure
 
-**2.1 Web app.** The 50 screen files side by side in `src/features/NorthCX` move to `src/northcx/<tab>/`, each with its helpers and tests. What two tabs need goes to `src/northcx/shared/`.
+**2.1 Web app (done).** The 50 screen files that sat side by side are in `src/northcx/<tab>/`, each tab with its own calls, helpers and tests. What two tabs need is in `src/northcx/shared/`.
 
-**2.2 App server.** One service file (846 lines) and one route file (697 lines) become `apps/server/src/northcx/<tab>/`.
+**2.2 App server (done).** One service file (856 lines) and one route file (703 lines) became `apps/server/src/northcx/<tab>/`. The names of the routes did not change.
 
-**2.3 The rules, checked by the linter.** A tab does not import from another tab. NorthCX code uses the rest of the app only through `shared`. Done when a planted import between two tabs fails the check.
+**2.3 The rules, checked by the linter (done).** A tab does not import from another tab. NorthCX code uses the rest of the app only through `shared`. Done when a planted import between two tabs fails the check.
 
 Nothing people see changes in this phase, and no NorthCX test is removed or weakened.
 

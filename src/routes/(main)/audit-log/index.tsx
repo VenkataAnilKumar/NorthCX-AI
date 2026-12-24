@@ -1,1 +1,1 @@
-export { default } from '@/features/NorthCX/AuditLog';
+export { default } from '@/northcx/audit-log';

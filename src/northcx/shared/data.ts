@@ -1,0 +1,48 @@
+import { useMemo } from 'react';
+
+import { sharedApi } from './api';
+import { mutate, useClientDataSWR } from './client';
+import { buildQueue } from './queue';
+
+const REFRESH = { refreshInterval: 5000 };
+
+export const useNorthCXStatus = () => useClientDataSWR(['northcx', 'status'], sharedApi.status);
+
+/** After a deletion: takes what this browser still holds from NorthCX away, and loads what is on screen again. */
+export const forgetLoaded = () =>
+  mutate((key) => Array.isArray(key) && key[0] === 'northcx' && key[1] !== 'status', undefined);
+
+/** What this person's access key lets them do. */
+export const useCan = (permission: string) =>
+  useNorthCXStatus().data?.permissions.includes(permission) ?? false;
+
+export const useQueue = () => {
+  const approvals = useClientDataSWR(['northcx', 'approvals'], sharedApi.approvals, REFRESH);
+  const handoffs = useClientDataSWR(['northcx', 'handoffs'], sharedApi.handoffs, REFRESH);
+
+  const items = useMemo(
+    () => approvals.data && handoffs.data && buildQueue(approvals.data, handoffs.data),
+    [approvals.data, handoffs.data],
+  );
+  return {
+    error: approvals.error ?? handoffs.error,
+    items,
+    refresh: () => Promise.all([approvals.mutate(), handoffs.mutate()]),
+  };
+};
+
+export const useConversation = (sessionId: string) =>
+  useClientDataSWR(
+    ['northcx', 'conversation', sessionId],
+    () => sharedApi.conversation(sessionId),
+    REFRESH,
+  );
+
+export const useCustomerAgents = () => useClientDataSWR(['northcx', 'agents'], sharedApi.agents);
+
+export const useAutomations = () =>
+  useClientDataSWR(['northcx', 'automations'], sharedApi.automations, {
+    refreshInterval: 15_000,
+  });
+
+export const useTests = () => useClientDataSWR(['northcx', 'tests'], sharedApi.tests);

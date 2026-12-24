@@ -24,7 +24,11 @@ For the full repository map or help locating a code layer, read the `project-ove
 
 - `apps/server/src`: backend runtime, routers, and services, imported through `@/server/*`. `apps/server/src/router-hono` is the Hono app; `apps/server/src/routeHandlers` holds the file-routed handlers it mounts.
 - Server business code reaches Redis through domain methods in `apps/server/src/services/redis` (`redisService.deviceSystemInfo`, `skillTools`, `workspaceRescan`). The service aggregates domains and owns connections, keys, TTL and consistency policy. `apps/server/src/modules/Redis` is only the client/provider layer, not the business service. Add missing business methods to the service and missing transport primitives to the client. Generic cache/claim helpers stay internal to the service boundary. Oxlint prevents new direct client access; its explicit legacy migration list only shrinks.
-- `apps/agent-server`: the Python server that runs the customer agents, approvals and audit log. The app calls it over HTTP from `apps/server/src/services/northcx`. It has its own database, tests and [README](./apps/agent-server/README.md).
+- `apps/agent-server`: the Python server that runs the customer agents, approvals and audit log. The app calls it over HTTP from `apps/server/src/northcx`. It has its own database, tests and [README](./apps/agent-server/README.md).
+- `src/northcx/<tab>` and `apps/server/src/northcx/<tab>`: one folder for each NorthCX tab, with the same name in both.
+  - Web: `index.tsx` is the page, `api.ts` its calls to the app server, `data.ts` its SWR hooks, `utils.ts` its wording and rules. Server: `routes.ts` is its tRPC routes, `api.ts` its calls to the agent server. Tests sit beside the code.
+  - A tab imports only its own folder and `shared`; Oxlint refuses the rest. Move what a second tab needs to `shared`, and reach the rest of the app through it (`shared/app.ts` and `shared/client.ts` on the web).
+  - For a new tab, add both folders, then its routes to `apps/server/src/northcx/index.ts` and its page to the router and the menu.
 - `src/libs/spaHtml`: the SPA HTML shells the server renders. Web shell helpers belong under `src/libs`, not `src/server`.
 - `src/spa`: SPA entry points and React Router configuration. `src/routes` holds thin page segments that compose `src/features`; business UI and logic belong in features by domain.
 - `src/services` and `src/store`: client API services and Zustand state. Keep fetch/cache guidance in `data-fetching-architecture` and store conventions in `zustand`.
