@@ -131,7 +131,7 @@ Tried: with one field per tab renamed on the server, the type check failed in th
 
 Each feature below gets a short plan of its own first: who it is for, what each screen does, and what cannot be tested without a real account.
 
-**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file. Its six steps are in [their own plan](./plan-connections.md). Steps 1 to 4 are done: the **Connections** page with encrypted passwords, email, a WooCommerce shop, and other systems that have an MCP address.
+**4.2 Connections and channels.** Shop systems, email, WhatsApp and SMS, set up in the app and not in a settings file. Its six steps are in [their own plan](./plan-connections.md). Steps 1 to 5 are done: the **Connections** page with encrypted passwords, email, a WooCommerce shop, other systems that have an MCP address, and SMS and WhatsApp. The last two have been tested only with stand-ins.
 
 **4.3 Alerts, AI costs and spending limits.**
 

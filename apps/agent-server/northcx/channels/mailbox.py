@@ -178,6 +178,10 @@ class Mailbox:
     async def get(self) -> dict[str, Any] | None:
         return await self.settings.get(SETTINGS)
 
+    async def enabled(self) -> bool:
+        cfg = await self.get()
+        return cfg is not None and cfg["enabled"]
+
     async def state(self) -> dict[str, Any]:
         return await self.settings.get(STATE) or {}
 

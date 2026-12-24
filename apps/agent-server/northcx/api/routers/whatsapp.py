@@ -26,13 +26,17 @@ def register(app: FastAPI, d: AppDeps) -> None:
     limits = d.limits
     record = d.record
     too_many = d.too_many
-    whatsapp = d.whatsapp
+    setup = d.runtime.whatsapp_setup
+
+    async def current() -> Any:
+        """The channel from the settings file, or as an admin set it up in the app."""
+        return d.whatsapp or (await setup.channel() if setup else None)
 
     # ---------------- WhatsApp ----------------
     @app.get("/channels/whatsapp/meta")
     async def whatsapp_verify(request: Request) -> Any:
         """One-time webhook check by Meta: echoes the challenge only when the shared verify token matches."""
-        q = request.query_params
+        q, whatsapp = request.query_params, await current()
         if whatsapp is None:
             return _err(501, "not_configured", "The WhatsApp channel is not configured")
         challenge = q.get("hub.challenge", "")
@@ -43,6 +47,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     @app.post("/channels/whatsapp/meta")
     async def whatsapp_inbound(request: Request) -> Any:
         """Public webhook for WhatsApp. Authenticated by the body signature, never by an API key."""
+        whatsapp = await current()
         if whatsapp is None:
             return _err(501, "not_configured", "The WhatsApp channel is not configured")
         ip = request.client.host if request.client else "unknown"
@@ -57,6 +62,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
             if (await access.limiter.hit(f"smslog:{ip}", 6))[0]:
                 await audit.append(AuditEntry(actor="unknown", role="none", action="auth.failed", target="/channels/whatsapp/meta", outcome="denied", detail={"client": ip}))
             return _err(403, "forbidden", "Invalid signature")
+        if whatsapp is not d.whatsapp and not await setup.enabled():  # switched off in the app: nobody is answered
+            return {"status": "ignored"}
         if access.tenants is not None:  # the tenant that owns the WhatsApp number each message was sent to (WP2.6)
             try:
                 tenants = {await access.tenants.inbound_tenant("whatsapp", m["to"]) for m in parse_webhook(raw)}
@@ -82,6 +89,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     @app.post("/v1/channels/whatsapp/templates/send")
     async def whatsapp_template(body: TemplateSendBody, request: Request) -> Any:
         """Send an approved WhatsApp template (for example to reach someone after the 24-hour window). Only to people who already messaged that number or are on the opt-in list."""
+        whatsapp = d.whatsapp  # the approved templates are listed in the settings file
         if whatsapp is None:
             return _err(501, "not_configured", "The WhatsApp channel is not configured")
         who: Identity = request.state.identity

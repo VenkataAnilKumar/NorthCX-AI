@@ -22,6 +22,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Connections:** an admin connects the mailbox customers write to, and an agent answers there in the same thread. The password is stored encrypted. The page also lists the other channels that are on. Before, email needed the settings file and a mail system that passed each message on.
 - **A WooCommerce shop:** an admin connects it under **Connections**. Agents can then look up a customer's own order and ask for a refund. The server checks that the order is theirs, and a person approves each refund unless an admin allows a total per order.
 - **Other systems:** an admin connects any system that has an MCP address under **Connections** and ticks the actions agents may use. A person approves each use, unless the admin lets the actions that only look things up run on their own. An action the system changes later stops until it is allowed again. Before, this needed the API and the settings file, and a later change was noticed only when someone checked.
+- **SMS and WhatsApp:** an admin connects a Twilio number or a WhatsApp business number under **Connections**. The page shows what to enter at Twilio or Meta. Before, this needed the settings file. Tested with stand-ins, not yet with a real account.
 - **Audit log:** who did what and when, filtered by person or action, and a check that nobody has changed it.
 - **The agent server is part of this repository,** in `apps/agent-server`. It runs the customer agents, approvals and audit log, and came from the NorthCX repository. `pnpm dev` and `pnpm start` run it beside the app with the same `.env`.
 - The chat widget for your website, in `apps/agent-server/widget`.
@@ -33,6 +34,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Changed
 
+- WhatsApp uses version 25 of Meta's API instead of 21, which Meta is about to retire. Installs that set `NORTHCX_WHATSAPP_API_URL` keep their own.
 - The agent server listens on this computer only. Set `NORTHCX_HOST=0.0.0.0` to let other computers reach it. The container image already does.
 - The GitHub and feedback links in the app open this repository. Before, they opened the older NorthCX one.
 - `pnpm start` reads `.env` by itself.

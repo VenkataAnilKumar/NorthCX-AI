@@ -9,6 +9,8 @@ import {
   inputOf,
   needsPassword,
   offerNote,
+  phoneDraftOf,
+  phoneInputOf,
   shopInputOf,
   shopStanding,
   shownChannels,
@@ -45,15 +47,21 @@ const SAVED: NorthCXEmailSettings = {
 };
 
 describe('shownChannels', () => {
-  it('shows what is on, and email even before it is set up', () => {
+  it('shows what is on, and what can be set up here', () => {
     const channels = [
       channel({ id: 'web' }),
       channel({ configured: false }),
       channel({ configured: false, id: 'sms' }),
       channel({ id: 'telegram' }),
+      channel({ configured: false, id: 'voice' }),
     ];
 
-    expect(shownChannels(channels).map(({ id }) => id)).toEqual(['web', 'email', 'telegram']);
+    expect(shownChannels(channels).map(({ id }) => id)).toEqual([
+      'web',
+      'email',
+      'sms',
+      'telegram',
+    ]);
   });
 });
 
@@ -64,6 +72,49 @@ describe('channelStanding', () => {
     expect(channelStanding(channel({ problem: 'The password' }))).toBe('Needs attention');
     expect(channelStanding(channel({ enabled: false, problem: 'x' }))).toBe('Switched off');
     expect(channelStanding(channel({ configured: false, enabled: false }))).toBe('Not set up');
+  });
+});
+
+describe('the SMS and WhatsApp forms', () => {
+  const saved = {
+    account: 'AC1',
+    agent: 'support',
+    enabled: true,
+    number: '+14155550100',
+    publicAddress: 'https://hooks.example.com',
+    savedAt: 1,
+    savedBy: 'ana',
+    verifyToken: null,
+    webhook: 'https://hooks.example.com/channels/sms/twilio',
+  };
+  const shared = { account: 'AC1', agent: 'support', publicAddress: saved.publicAddress };
+
+  it('keeps the saved secrets unless the account changes', () => {
+    const draft = phoneDraftOf(saved);
+
+    expect(phoneInputOf('sms', draft, saved)).toEqual({
+      ...shared,
+      id: 'sms',
+      number: saved.number,
+    });
+    expect(phoneInputOf('sms', { ...draft, account: 'AC2' }, saved)).toBeUndefined();
+    expect(phoneInputOf('sms', { ...draft, account: 'AC2', token: 't' }, saved)).toMatchObject({
+      account: 'AC2',
+      token: 't',
+    });
+  });
+
+  it('waits for the app secret for WhatsApp, and for the number for SMS', () => {
+    const draft = { ...phoneDraftOf(null), ...shared, token: 't' };
+
+    expect(phoneInputOf('sms', draft, null)).toBeUndefined();
+    expect(phoneInputOf('whatsapp', draft, null)).toBeUndefined();
+    expect(phoneInputOf('whatsapp', { ...draft, appSecret: 's' }, null)).toEqual({
+      ...shared,
+      appSecret: 's',
+      id: 'whatsapp',
+      token: 't',
+    });
   });
 });
 

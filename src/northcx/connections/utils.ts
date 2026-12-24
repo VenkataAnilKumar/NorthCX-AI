@@ -2,6 +2,9 @@ import type {
   NorthCXChannel,
   NorthCXEmailInput,
   NorthCXEmailSettings,
+  NorthCXPhoneId,
+  NorthCXPhoneInput,
+  NorthCXPhoneSettings,
   NorthCXShop,
   NorthCXShopInput,
   NorthCXShopSettings,
@@ -11,9 +14,11 @@ import type {
 
 import { countOf, humanize } from '@/northcx/shared/format';
 
-/** The channels worth a row: those that are on, and email, which can be set up here. */
+const SET_UP_HERE = new Set<NorthCXChannel['id']>(['email', 'sms', 'whatsapp']);
+
+/** The channels worth a row: those that are on, and those that can be set up here. */
 export const shownChannels = (channels: NorthCXChannel[]) =>
-  channels.filter(({ configured, id }) => configured || id === 'email');
+  channels.filter(({ configured, id }) => configured || SET_UP_HERE.has(id));
 
 /** The line under a channel's name. */
 export const channelStanding = ({
@@ -72,6 +77,42 @@ export const inputOf = (
     ...(password && { password }),
     smtpPort: Number(smtpPort),
   };
+};
+
+export type PhoneDraft = Record<
+  'account' | 'agent' | 'appSecret' | 'number' | 'publicAddress' | 'token',
+  string
+>;
+
+export const phoneDraftOf = (settings: NorthCXPhoneSettings | null): PhoneDraft => ({
+  account: settings?.account ?? '',
+  agent: settings?.agent ?? '',
+  appSecret: '',
+  number: settings?.number ?? '',
+  publicAddress: settings?.publicAddress ?? '',
+  token: '',
+});
+
+/** NorthCX asks for the secrets again when the account changes. */
+export const needsSecrets = (draft: PhoneDraft, settings: NorthCXPhoneSettings | null) =>
+  !settings || draft.account.trim() !== settings.account;
+
+/** What to send, or undefined while something is still missing. */
+export const phoneInputOf = (
+  id: NorthCXPhoneId,
+  draft: PhoneDraft,
+  settings: NorthCXPhoneSettings | null,
+): NorthCXPhoneInput | undefined => {
+  const { account, agent, appSecret, number, publicAddress, token } = draft;
+  const isSms = id === 'sms';
+  const secrets = isSms ? [token] : [token, appSecret];
+  if ([account, agent, publicAddress].some((value) => !value.trim())) return undefined;
+  if (isSms && !number.trim()) return undefined;
+  if (needsSecrets(draft, settings) && secrets.some((value) => !value.trim())) return undefined;
+  const shared = { account, agent, publicAddress, ...(token.trim() && { token }) };
+  return isSms
+    ? { ...shared, id, number }
+    : { ...shared, id, ...(appSecret.trim() && { appSecret }) };
 };
 
 /** The line under the shop's name. */

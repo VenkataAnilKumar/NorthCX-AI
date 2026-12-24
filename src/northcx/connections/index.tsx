@@ -37,6 +37,7 @@ import {
 import { useChannels, useShop, useSystems } from './data';
 import { EmailChannel } from './EmailChannel';
 import { NewSystem } from './NewSystem';
+import { PhoneChannel } from './PhoneChannel';
 import { Shop } from './Shop';
 import { System } from './System';
 import { channelStanding, shopStanding, shownChannels, systemStanding } from './utils';
@@ -182,6 +183,13 @@ const ConnectionsView = memo(() => {
         <System canStore={systems!.canStore} system={system} onChanged={() => loadSystems()} />
       ) : channel.id === 'email' && channel.source === 'app' ? (
         <EmailChannel onListChanged={() => mutate()} />
+      ) : (channel.id === 'sms' || channel.id === 'whatsapp') && channel.source === 'app' ? (
+        <PhoneChannel
+          id={channel.id}
+          key={channel.id}
+          lastReceivedAt={channel.lastReceivedAt}
+          onListChanged={() => mutate()}
+        />
       ) : (
         <FixedChannel channel={channel} />
       )}

@@ -9,6 +9,14 @@ const { connectedProcedure, personProcedure } = proceduresFor(ConnectionsApi);
 const host = z.string().trim().min(1).max(253);
 const port = z.number().int().min(1).max(65_535);
 
+const phoneId = z.enum(['sms', 'whatsapp']);
+const phoneForm = z.object({
+  account: z.string().trim().min(1).max(60),
+  agent: z.string().min(1).max(80),
+  publicAddress: z.string().trim().min(1).max(300),
+  token: z.string().trim().min(1).max(2000).optional(),
+});
+
 export const channelRoutes = {
   channels: connectedProcedure.query(({ ctx }) => call(ctx.northcx.channels)),
 
@@ -39,6 +47,32 @@ export const channelRoutes = {
     .mutation(({ ctx, input }) => call(() => ctx.northcx.testEmailChannel(input.to))),
 
   removeEmailChannel: personProcedure.mutation(({ ctx }) => call(ctx.northcx.removeEmailChannel)),
+
+  phoneChannel: connectedProcedure
+    .input(z.object({ id: phoneId }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.phoneChannel(input.id))),
+
+  savePhoneChannel: personProcedure
+    .input(
+      z.discriminatedUnion('id', [
+        phoneForm.extend({ id: z.literal('sms'), number: z.string().trim().min(1).max(40) }),
+        phoneForm.extend({
+          appSecret: z.string().trim().min(1).max(200).optional(),
+          id: z.literal('whatsapp'),
+        }),
+      ]),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.savePhoneChannel(input))),
+
+  switchPhoneChannel: personProcedure
+    .input(z.object({ enabled: z.boolean(), id: phoneId }))
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.switchPhoneChannel(input.id, input.enabled)),
+    ),
+
+  removePhoneChannel: personProcedure
+    .input(z.object({ id: phoneId }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.removePhoneChannel(input.id))),
 };
 
 export const shopRoutes = {

@@ -85,8 +85,8 @@ def build_optional(c: SimpleNamespace) -> None:
     c.crawler = crawler
     c.knowledge_repo = knowledge_repo
     c.residency = residency
-    if c.runtime.mailbox is not None:
-        c.runtime.mailbox.policy = residency_policy
+    for channel in filter(None, (c.runtime.mailbox, c.runtime.sms_setup, c.runtime.whatsapp_setup)):
+        channel.policy = residency_policy
     c.runtime.shop.policy = c.runtime.mcp.policy = residency_policy
     c.transcriber = transcriber
     c.voice_cfg = voice_cfg

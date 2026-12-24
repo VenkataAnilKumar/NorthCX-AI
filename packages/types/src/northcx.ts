@@ -132,6 +132,26 @@ export type NorthCXEmailInput = Required<Omit<AgentServer.EmailChannelBody, 'pas
   password?: string;
 };
 
+/** SMS and WhatsApp are set up alike. */
+export type NorthCXPhoneId = 'sms' | 'whatsapp';
+
+export type NorthCXPhoneChannel = AgentServer.PhoneChannelSettings;
+
+export type NorthCXPhoneSettings = AgentServer.PhoneSettings;
+
+interface PhoneInput {
+  /** The Twilio Account SID, or the ID Meta gives the number. */
+  account: string;
+  agent: string;
+  publicAddress: string;
+  /** Left out, NorthCX keeps the one it has. */
+  token?: string;
+}
+
+export type NorthCXPhoneInput =
+  | (PhoneInput & { appSecret?: string; id: 'whatsapp' })
+  | (PhoneInput & { id: 'sms'; number: string });
+
 export type NorthCXAuditEntry = AgentServer.AuditEntry;
 
 export interface NorthCXAuditFilter {

@@ -52,11 +52,12 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return check("Models", NOT_SET_UP, "No model providers are set up (the offline demo model is in use, or none).", "Set ANTHROPIC_API_KEY or a providers file (NORTHCX_PROVIDERS_FILE); see the local models guide.")
         return check("Models", OK, f"{len(names)} provider(s) set up: {', '.join(names)}. Reachability is not tested here, because that would cost a model call; the Models page and the traces show real calls.")
 
-    def channels() -> list[dict[str, str]]:
+    async def channels() -> list[dict[str, str]]:
         out = []
-        for label, obj in (("Email", d.email), ("SMS", d.sms), ("WhatsApp", d.whatsapp), ("Telegram", d.telegram), ("Voice", d.voice)):
-            out.append(check(f"Channel: {label}", OK if obj is not None else NOT_SET_UP, "Set up." if obj is not None else "Not set up.",
-                             "" if obj is not None else f"Optional. See the channel's setting in .env.example if you want {label}."))
+        for label in ("Email", "SMS", "WhatsApp", "Telegram", "Voice"):
+            on = await d.channel_on(label.lower())
+            out.append(check(f"Channel: {label}", OK if on else NOT_SET_UP, "Set up." if on else "Not set up.",
+                             "" if on else f"Optional. Set {label} up under Connections." if label in ("Email", "SMS", "WhatsApp") else f"Optional. See the channel's setting in .env.example if you want {label}."))
         return out
 
     def alert_delivery() -> dict[str, str]:
@@ -73,5 +74,5 @@ def register(app: FastAPI, d: AppDeps) -> None:
     @app.get("/v1/system/health")
     async def system_health() -> Any:
         """Each part of the system as ok, failing or not set up, with what to do. Needs the permission to manage keys (an operator)."""
-        checks = [await database(), await migrations(), providers(), *channels(), alert_delivery()]
+        checks = [await database(), await migrations(), providers(), *await channels(), alert_delivery()]
         return {"status": FAILING if any(c["status"] == FAILING for c in checks) else OK, "checks": checks}

@@ -46,7 +46,12 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 "problem": (await view(mailbox))["problem"] if mailbox and cfg and cfg["enabled"] else None,
                 "lastReceivedAt": await (d.email.repo if d.email else mailbox.repo).last_received() if own or cfg else None}
 
-    async def phone_row(channel: Any) -> dict[str, Any]:
+    async def phone_row(channel: Any, setup: Any = None) -> dict[str, Any]:
+        if channel is None and setup is not None:
+            cfg = await setup.get()
+            return {"configured": cfg is not None, "source": "app", "enabled": cfg is not None and cfg["enabled"], "agents": [cfg["agent"]] if cfg else [],
+                    "address": cfg["number"] if cfg else None, "problem": await setup.problem() if cfg and cfg["enabled"] else None,
+                    "lastReceivedAt": await setup.repo.last_received(setup.prefix) if cfg else None}
         if channel is None:
             return {"configured": False, "enabled": False}
         configs = getattr(channel, "configs", {None: channel.config})
@@ -60,8 +65,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
         return {"channels": [
             {**base, "id": "web", "label": "Website chat", "configured": True, "enabled": True, "inbound": "/v1/agents/{agent}/chat"},
             {**base, "id": "email", "label": "Email", "inbound": "/v1/channels/email/inbound", **await email_row()},
-            {**base, "id": "sms", "label": "SMS", "inbound": "/channels/sms/twilio", **await phone_row(d.sms)},
-            {**base, "id": "whatsapp", "label": "WhatsApp", "inbound": "/channels/whatsapp/meta", **await phone_row(d.whatsapp)},
+            {**base, "id": "sms", "label": "SMS", "inbound": "/channels/sms/twilio", **await phone_row(d.sms, d.runtime.sms_setup)},
+            {**base, "id": "whatsapp", "label": "WhatsApp", "inbound": "/channels/whatsapp/meta", **await phone_row(d.whatsapp, d.runtime.whatsapp_setup)},
             {**base, "id": "telegram", "label": "Telegram", "inbound": "/channels/telegram/webhook", **await phone_row(d.telegram)},
             {**base, "id": "voice", "label": "Phone calls", "inbound": "/v1/voice/stream", **voice},
         ]}

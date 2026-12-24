@@ -134,6 +134,39 @@ A system can be connected if it has an MCP address. MCP is a standard way to off
 
 It has been tested with a test server, not yet with a real company's.
 
+### Answer texts and WhatsApp
+
+For texts you need a [Twilio](https://www.twilio.com) account with a phone number that can send and receive them. For WhatsApp you need a Meta app with WhatsApp and a business number. Both also need `NORTHCX_MASTER_KEY` in `.env`, because NorthCX stores the secrets encrypted.
+
+**First, give Twilio and Meta an address to reach.** They send each message to your server, so it needs a public `https` address. Publish only the two paths they use, and keep the rest of the agent server closed. With [Caddy](https://caddyserver.com), which gets the certificate itself, this is the whole `Caddyfile`:
+
+```
+hooks.example.com {
+	@messages path /channels/sms/twilio /channels/whatsapp/meta
+	handle @messages {
+		reverse_proxy 127.0.0.1:3000
+	}
+	handle {
+		respond 404
+	}
+}
+```
+
+Use your own name in place of `hooks.example.com`, and point it at this computer. If the agent server runs in Docker, Caddy has to be in the same Docker network, and the address is `agent-server:3000`.
+
+**Then connect the number.**
+
+1. Open **Connections → SMS** or **Connections → WhatsApp** with an `admin` key and fill in the form. NorthCX asks Twilio or Meta whether the values are right before it saves anything.
+2. The page then shows the address to enter at Twilio or Meta and, for WhatsApp, a verify token. It says where to enter them.
+3. Send a message to the number from your phone. **Last message** shows that it arrived.
+
+- **Messages with a wrong signature** are refused and noted in the audit log, so nobody can pretend to be Twilio or Meta.
+- **Switched off**, new messages are not answered. A reply that was already waiting is tried again for a while.
+- **WhatsApp** lets a business answer for 24 hours after the customer's last message. NorthCX only answers customers who write first.
+- **Set in the settings file:** a number set with `NORTHCX_SMS_NUMBER` or `NORTHCX_WHATSAPP_PHONE_ID` stays there, and the app only shows it.
+
+Both have been tested with stand-ins for Twilio and Meta, not yet with a real account.
+
 ### Ask a second person before a release
 
 Set `NORTHCX_RELEASE_APPROVALS=production` in `.env` and restart. From then on, making an agent version live only asks for approval. Someone else with an `admin` or `release_manager` key approves it on that version's page, under **Agents**. Nobody can approve their own request. Going back to an earlier version never waits.

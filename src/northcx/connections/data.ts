@@ -1,3 +1,5 @@
+import type { NorthCXPhoneId } from '@northcx/types';
+
 import { useClientDataSWR } from '@/northcx/shared/client';
 
 import { api } from './api';
@@ -8,6 +10,9 @@ export const useChannels = () => useClientDataSWR(['northcx', 'channels'], api.c
 
 export const useEmailChannel = () =>
   useClientDataSWR(['northcx', 'emailChannel'], api.emailChannel, REFRESH);
+
+export const usePhoneChannel = (id: NorthCXPhoneId) =>
+  useClientDataSWR(['northcx', 'phoneChannel', id], () => api.phoneChannel(id), REFRESH);
 
 export const useShop = () => useClientDataSWR(['northcx', 'shop'], api.shop, REFRESH);
 

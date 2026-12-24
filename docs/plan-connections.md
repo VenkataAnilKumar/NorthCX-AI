@@ -26,7 +26,7 @@ Part of the [main plan](./plan.md). Each step below is merged on its own.
 
 One new menu item, **Connections**, next to People, with two lists.
 
-**Channels:** website chat, email, WhatsApp and SMS. Each row shows whether it is on, which agent answers, and when the last message arrived. Opening one shows its form, a **Send a test** button, **Switch off**, and, for WhatsApp and SMS, the address to paste into Meta or Twilio.
+**Channels:** website chat, email, WhatsApp and SMS. Each row shows whether it is on, which agent answers, and when the last message arrived. Opening one shows its form and **Switch off**. Email has a **Send a test** button. WhatsApp and SMS show the address to paste into Meta or Twilio, and when the last message arrived.
 
 **Systems:** the shop and any other system. Opening one shows its actions, each marked "Looks things up" or "Changes something", and which agents use it.
 
@@ -47,7 +47,7 @@ One new menu item, **Connections**, next to People, with two lists.
 
 ## Steps
 
-Steps 1 to 4 are done. The first two were built together, because a store for passwords is of no use without a form that saves one. Email was tested with a test mail server; a mail provider such as Gmail has not been tried yet. The shop was tested with a real WooCommerce shop on the test machine and a stand-in for the payment company. Other systems were tested with two MCP servers on the test machine, not with a real company's.
+Steps 1 to 5 are done. The first two were built together, because a store for passwords is of no use without a form that saves one. Email was tested with a test mail server; a mail provider such as Gmail has not been tried yet. The shop was tested with a real WooCommerce shop on the test machine and a stand-in for the payment company. Other systems were tested with two MCP servers on the test machine, not with a real company's. SMS and WhatsApp were tested with stand-ins for Twilio and Meta, not with a real account.
 
 | Step | What                                     | Done when                                                                                                                                           |
 | ---- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -71,7 +71,7 @@ Steps 1 to 4 are done. The first two were built together, because a store for pa
 | MCP, with a test server                               | A real company's MCP server                                               |
 | Signatures, limits and errors for SMS and WhatsApp    | A message on a real phone: a Twilio number and a WhatsApp business number |
 
-SMS and WhatsApp also need the agent server to have a public `https` address, because Twilio and Meta send messages to it. The page asks for that address. The setup guide will say how to publish only those two paths and keep the rest closed.
+SMS and WhatsApp also need the agent server to have a public `https` address, because Twilio and Meta send messages to it. The page asks for that address. [The setup guide](./setup.md) says how to publish only those two paths and keep the rest closed.
 
 A step tested only with a stand-in is marked "not tried with a real account" in the README until it has been.
 
