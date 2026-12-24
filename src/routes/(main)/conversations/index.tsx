@@ -1,1 +1,1 @@
-export { default } from '@/features/NorthCX/Conversations';
+export { default } from '@/northcx/conversations';

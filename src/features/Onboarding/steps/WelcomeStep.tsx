@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
-import { ActorTile } from '@/features/NorthCX/actor';
+import { ActorTile } from '@/northcx/shared/actor';
 
 const ROWS = [
   { actor: 'agent', icon: HeadsetIcon, key: 'answer' },

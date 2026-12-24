@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   showMarket: true,
 }));
 
-vi.mock('@/features/NorthCX/data', () => ({
+vi.mock('@/northcx/shared/data', () => ({
   useCan: (permission: string) => mocks.permissions.includes(permission),
 }));
 

@@ -1,1 +1,1 @@
-export { default } from '@/features/NorthCX/Knowledge';
+export { default } from '@/northcx/knowledge';
