@@ -95,7 +95,7 @@ def render(openapi: dict) -> str:
         answers = [r for code, r in op["responses"].items() if code.startswith("2")]
         found = refs(answers)
         if not found:
-            raise SystemExit(f"{route} does not describe its answer: give it a model in northcx/api/responses.py")
+            raise SystemExit(f"{route} does not describe its answer: give it a model in northcx/api/responses.py or agent_responses.py")
         todo += found + refs(op.get("requestBody", {}))
     names: set[str] = set()
     while todo:

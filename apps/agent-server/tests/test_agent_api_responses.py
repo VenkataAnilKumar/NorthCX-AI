@@ -200,7 +200,7 @@ def test_a_model_does_not_drop_fields_a_route_adds():
     assert json.loads(Handoff.model_validate({**HANDOFF, "newField": 1}).model_dump_json())["newField"] == 1
 
 
-HANDOFF = {"id": "h", "sessionId": "s", "traceId": "t", "agentId": "a", "customerId": None, "trigger": "x", "reason": None, "topics": [], "state": "open", "createdAt": 1.0,
+HANDOFF = {"id": "h", "sessionId": "s", "traceId": "t", "agentId": "a", "customerId": None, "trigger": "x", "reason": "asked", "topics": [], "state": "open", "createdAt": 1.0,
            "resolvedBy": None, "resolvedAt": None, "note": None, "summary": None, "queue": "general", "afterHours": False}
 
 

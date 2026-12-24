@@ -4,13 +4,14 @@ It runs the agents that talk to customers. It decides which actions wait for a p
 
 You normally start it together with the app, with `pnpm dev`: see [the setup guide](../../docs/setup.md). It reads the `.env` at the top of the repository.
 
-| From the top of the repository                          | What it does                             |
-| ------------------------------------------------------- | ---------------------------------------- |
-| `pnpm agents:install`                                   | Installs Python packages in `.venv` here |
-| `pnpm agents`                                           | Starts only this server                  |
-| `pnpm agents keys create --name "Name" --role reviewer` | Makes an access key for one person       |
-| `pnpm agents backup --out agents.backup`                | Saves its whole database to one file     |
-| `pnpm agents:test`                                      | Runs its tests                           |
+| From the top of the repository                          | What it does                                               |
+| ------------------------------------------------------- | ---------------------------------------------------------- |
+| `pnpm agents:install`                                   | Installs Python packages in `.venv` here                   |
+| `pnpm agents`                                           | Starts only this server                                    |
+| `pnpm agents keys create --name "Name" --role reviewer` | Makes an access key for one person                         |
+| `pnpm agents backup --out agents.backup`                | Saves its whole database to one file                       |
+| `pnpm agents:test`                                      | Runs its tests                                             |
+| `pnpm agents:types`                                     | Writes the API reference and the app's types from the code |
 
 Tests that need PostgreSQL are skipped unless `NORTHCX_TEST_DATABASE_URL` names an empty test database. **They wipe that database.**
 

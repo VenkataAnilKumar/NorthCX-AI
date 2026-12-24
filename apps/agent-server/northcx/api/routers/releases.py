@@ -8,11 +8,11 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from northcx.access import Identity
+from northcx.api.agent_responses import (AgentList, Catalog, Checklist, Environments, LiveAgent, Release, ReleaseApproved, ReleaseHeld, ReleaseList, ReleaseRequest, ReleaseRequestList,
+                                          VersionDetail, VersionDiff, VersionList, VersionPreview)
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import CompareBody, PromoteBody, PublishBody, RequestDecisionBody, RollbackBody, VersionBody
-from northcx.api.responses import (AgentList, Catalog, Checklist, Environments, LiveAgent, Release, ReleaseApproved, ReleaseHeld, ReleaseList, ReleaseRequest, ReleaseRequestList,
-                                    VersionDetail, VersionDiff, VersionList, VersionPreview)
 from northcx.mcp_connections import visible_catalog
 from northcx.release_requests import ApprovalError, principal
 from northcx.catalog import AgentUnavailable

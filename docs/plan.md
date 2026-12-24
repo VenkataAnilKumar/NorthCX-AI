@@ -6,7 +6,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
 | 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done        |
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done        |
-| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | 3.2 left    |
+| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done        |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Not started |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
 | 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started |
@@ -119,13 +119,11 @@ Nothing people see changes in this phase, and no NorthCX test is removed or weak
 
 Done when a test stops the server during a refund, starts it again, and finds one item to check, one refund at most and an audit entry.
 
-**3.2 Generated types.** The app's 776 lines of types for the agent server are written by hand. Of the 80 operations at the addresses the app calls, 60 do not describe their answers.
+**3.2 Generated types (done for Inbox, Conversations and Agents).** The app's types for these tabs come from the agent server's own description of its answers, in `packages/types/src/agentServer.ts`. `pnpm agents:types` writes that file, and the agent server's tests fail when it is out of date. The same tests call the routes and compare the real answers with the description. The other tabs' types are still written by hand, apart from the list of access keys and the overview figures.
 
-- Set up the generator and the check that fails when its file is out of date.
-- Convert the Inbox, Conversations and Agents tabs first, because approvals and releases depend on them.
 - Convert each other tab when phase 4 or 5 next changes it, and the rest by the end of phase 5.
 
-Done when renaming a field those three tabs use fails the type check.
+Tried: with one field per tab renamed on the server, the type check failed in the screens that use it.
 
 **3.3 Backups (done, except uploaded files and Docker, which were not tried).** The agent server has a backup and restore command. The app's own database has nothing written down. Describe one backup for both databases, the uploaded files and the secrets that unlock saved keys. Done when a backup restored on an empty machine opens with the same conversations, audit log and sign-ins.
 
