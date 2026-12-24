@@ -27,6 +27,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - The NorthCX name, logo, colours and font.
 - A README with recorded demos.
 - **Gemini for customer agents:** a ready-made settings file, and the steps in [the setup guide](./docs/setup.md).
+- An action can be taken off an agent in the app. Tests that expect an action the version does not have are left out and named, in the run and in the check before a release. Before, those tests blocked every release without that action.
 - A test can be marked `scripted_only` when it shows what NorthCX does if the AI misbehaves. A run with a real model leaves it out and says so. Before, those tests kept every well-behaved model from being approved for an agent.
 
 ### Changed

@@ -18496,6 +18496,14 @@
             },
             "type": "array",
             "title": "Runids"
+          },
+          "notApplicable": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notapplicable",
+            "description": "Scenarios about an action this version does not have. They are not needed for its release."
           }
         },
         "additionalProperties": true,
@@ -18507,7 +18515,8 @@
           "required",
           "covered",
           "reasons",
-          "runIds"
+          "runIds",
+          "notApplicable"
         ],
         "title": "Gate"
       },
@@ -23682,6 +23691,14 @@
             "type": "array",
             "title": "Notrun",
             "description": "Scenarios left out because they need the scripted model."
+          },
+          "notApplicable": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notapplicable",
+            "description": "Scenarios left out because they are about an action the tested version does not have."
           }
         },
         "additionalProperties": true,
@@ -23697,7 +23714,8 @@
           "meta",
           "agentDigests",
           "results",
-          "notRun"
+          "notRun",
+          "notApplicable"
         ],
         "title": "SimulationRunDetail"
       },

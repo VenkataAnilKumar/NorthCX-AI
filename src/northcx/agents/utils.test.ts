@@ -128,6 +128,10 @@ it.each([
     '17 of 17 required scenarios passed on this exact version',
     '17 of 17 needed tests passed on this exact version',
   ],
+  [
+    '14 of 14 required scenarios passed on this exact version. Left out, because this version does not have the action they test: big-refund, late-order',
+    '14 of 14 needed tests passed on this exact version. Left out, because this version does not have the action they test: “Big refund”, “Late order”.',
+  ],
 ])('says briefly which tests are left: %s', (detail, expected) => {
   const [check] = releaseChecks({
     checks: [{ detail, key: 'scenarios', status: 'fail', title: '' }],

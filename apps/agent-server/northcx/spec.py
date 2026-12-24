@@ -429,6 +429,10 @@ class Registry:
                                   for t, s in spec.tool_scopes.items()}))
         return out
 
+    def lacks(self, spec: AgentSpec, names: set[str]) -> bool:
+        """Whether one of these actions exists here but was not given to this agent. A name nobody knows does not count, so a mistyped one is noticed."""
+        return bool((names & set(self._tools)) - set(self._all_tools(spec)))
+
     def build(self, spec: AgentSpec, ctx: BuildContext | None = None) -> Agent:
         problems = self.validate(spec)
         if problems:

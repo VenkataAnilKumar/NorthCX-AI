@@ -47,7 +47,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         out = {"id": r.id, "createdAt": r.created_at, "mode": r.mode, "source": r.source, "passed": r.passed,
                "counts": r.counts, "seconds": r.seconds, "meta": r.meta, "agentDigests": r.agent_digests}
         if full:
-            out["results"], out["notRun"] = r.results, r.not_run
+            out["results"], out["notRun"], out["notApplicable"] = r.results, r.not_run, r.not_applicable
         return out
 
     @app.get("/v1/simulations/scenarios", responses={200: {"model": ScenarioList}})
@@ -247,9 +247,9 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 v = await releases.versions.get_number(a, version) if releases else None
                 if v is None:
                     return _err(404, "not_found", f"Agent '{a}' has no version {version}")
-                g = await sim.gate_for(a, v.digest)
+                g = await sim.gate_for(a, v.digest, v.spec)
             else:
                 g = await sim.gate(a)
             out.append({"agent": g.agent_id, "agentDigest": g.agent_digest, "satisfied": g.satisfied, "required": g.required,
-                        "covered": g.covered, "reasons": g.reasons, "runIds": g.run_ids})
+                        "covered": g.covered, "reasons": g.reasons, "runIds": g.run_ids, "notApplicable": g.not_applicable})
         return {"gates": out}

@@ -108,7 +108,7 @@ Set `NORTHCX_MASTER_KEY` in `.env` if you have not yet, and restart.
 
 1. In WordPress, open **WooCommerce → Settings → Advanced → REST API** and add a key. Choose **Read/Write** if agents may make refunds, or **Read** if they only look orders up.
 2. In NorthCX, open **Connections → Shop** with an `admin` key and enter the shop's address and both parts of the key. NorthCX tries the key in the shop before it saves anything.
-3. Open your agent under **Agents**, add **Find shop order** and, if you want, **Refund shop order**, and make the new version live. Take the example actions **Lookup order** and **Issue refund** out: they work on made-up orders.
+3. Open your agent under **Agents**, add **Find shop order** and, if you want, **Refund shop order**, and make the new version live. Take the example actions **Lookup order** and **Issue refund** out: they work on made-up orders. Their example tests are then left out by themselves; add your own under **Simulations**.
 
 - **Whose order it is:** a customer must write the order number and the email address on the order. The server compares them, not the AI, and a wrong pair gets the same answer as an order that does not exist. Of the addresses someone writes in a conversation, only the last three count, and tries are limited.
 - **Refunds:** every refund waits in the **Inbox** until a person approves it. An admin can allow a total per order that agents refund on their own. The money goes back the way the customer paid. If the payment method cannot do that, the refund is not made and the agent says so.

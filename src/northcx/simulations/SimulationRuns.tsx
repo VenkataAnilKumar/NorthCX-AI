@@ -160,6 +160,12 @@ export const Run = memo<RunProps>(({ id, onBack, onOpenTest }) => {
             needs them, so run them with recorded replies too.
           </Hint>
         )}
+        {data.notApplicable.length > 0 && (
+          <Hint>
+            Left out, because this version does not have the action they test:{' '}
+            {data.notApplicable.map((name) => `“${testTitle({ name })}”`).join(', ')}.
+          </Hint>
+        )}
         <div>
           <Button size={'small'} onClick={onBack}>
             All runs

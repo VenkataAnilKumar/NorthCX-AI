@@ -70,7 +70,7 @@ def build_agents(c: SimpleNamespace) -> None:
     # Always available: scenarios can live in files, in the database (the Studio editor), or both.
     simulations = SimulationService(scenarios, factory, sim_runs, {i: s.digest() for i, s in specs.items()},
                                     live_llm=None if demo else llm, judge_llm=None if demo else llm,
-                                    spec_builder=lambda spec, sim_llm: reg.build(spec, BuildContext(llm=sim_llm)), managed=scenario_repo)
+                                    spec_builder=lambda spec, sim_llm: reg.build(spec, BuildContext(llm=sim_llm)), managed=scenario_repo, lacks=reg.lacks)
     release_service = ReleaseService(versions_repo, releases_repo, reg, specs, simulations, strict_promotion=os.environ.get("NORTHCX_STRICT_PROMOTION") == "1")
     held = {e.strip() for e in os.environ.get("NORTHCX_RELEASE_APPROVALS", "").split(",") if e.strip()}
     if held - {"dev", "staging", "production"}:

@@ -736,6 +736,8 @@ export interface Gate {
   agent: string;
   agentDigest: string | null;
   covered: number;
+  /** Scenarios about an action this version does not have. They are not needed for its release. */
+  notApplicable: string[];
   reasons: string[];
   required: number;
   runIds: string[];
@@ -1450,6 +1452,8 @@ export interface SimulationRunDetail {
   id: string;
   meta: Record<string, unknown>;
   mode: 'demo' | 'live' | 'scripted';
+  /** Scenarios left out because they are about an action the tested version does not have. */
+  notApplicable: string[];
   /** Scenarios left out because they need the scripted model. */
   notRun: string[];
   passed: boolean;

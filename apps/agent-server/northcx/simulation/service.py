@@ -21,9 +21,11 @@ class Busy(RuntimeError):
 class SimulationService:
     def __init__(self, scenarios: list[Scenario], agent_factory: AgentFactory, runs: SimRunRepo,
                  agent_digests: dict[str, str], live_llm: LLM | None = None, judge_llm: LLM | None = None,
-                 spec_builder: Callable[[AgentSpec, LLM], Agent] | None = None, managed: ScenarioRepo | None = None):
+                 spec_builder: Callable[[AgentSpec, LLM], Agent] | None = None, managed: ScenarioRepo | None = None,
+                 lacks: Callable[[AgentSpec, set[str]], bool] | None = None):
         self.scenarios, self.agent_factory, self.runs = scenarios, agent_factory, runs
         self.managed = managed
+        self.lacks = lacks  # whether an agent was not given one of these actions
         self.spec_builder = spec_builder
         self.agent_digests, self.live_llm, self.judge_llm = agent_digests, live_llm, judge_llm
         self._lock = asyncio.Lock()
@@ -42,6 +44,12 @@ class SimulationService:
                     out.append(sc)
         return out
 
+    async def for_version(self, spec: AgentSpec) -> tuple[list[Scenario], list[str]]:
+        """The scenarios of this agent that this exact version can be judged by, and the names of those about an action it does not have."""
+        mine = [s for s in await self.all_scenarios() if s.agent == spec.id]
+        other = {s.name for s in mine if self.lacks is not None and self.lacks(spec, s.actions())}
+        return [s for s in mine if s.name not in other], sorted(other)
+
     @property
     def modes(self) -> list[str]:
         return ["scripted", "demo"] + (["live"] if self.live_llm else [])
@@ -51,7 +59,11 @@ class SimulationService:
         """Run scenarios. With `spec`, only that agent's scenarios run, against that exact spec (a version to be released)."""
         if mode not in self.modes:
             raise ValueError(f"mode '{mode}' is not available (have: {', '.join(self.modes)})")
-        chosen = [s for s in await self.all_scenarios() if (not only or only in s.name) and (spec is None or s.agent == spec.id) and (not tag or tag in s.tags)]
+        def wanted(name: str) -> bool:
+            return not only or only in name
+
+        scenarios, other = (await self.all_scenarios(), []) if spec is None else await self.for_version(spec)
+        chosen = [s for s in scenarios if wanted(s.name) and (not tag or tag in s.tags)]
         if not chosen:
             raise ValueError(f"no scenario name contains {only!r}" if only else f"no scenarios are tagged {tag!r}" if tag else "no scenarios for this agent")
         factory, digests = self.agent_factory, self.agent_digests
@@ -61,7 +73,7 @@ class SimulationService:
             build = self.spec_builder
             factory = lambda agent_id, llm: build(spec, llm)  # noqa: E731
             digests = {spec.id: spec.digest()}
-            meta = {**(meta or {}), "agent": spec.id}
+            meta = {**(meta or {}), "agent": spec.id, **({"not_applicable": left} if (left := [n for n in other if wanted(n)]) else {})}
         if self._lock.locked():
             raise Busy("a simulation run is already in progress")
         async with self._lock:
@@ -72,5 +84,9 @@ class SimulationService:
     async def gate(self, agent_id: str) -> GateStatus:
         return await self.gate_for(agent_id, self.agent_digests.get(agent_id))
 
-    async def gate_for(self, agent_id: str, digest: str | None) -> GateStatus:
-        return evaluate_gate(agent_id, digest, await self.all_scenarios(), await self.runs.list(100))
+    async def gate_for(self, agent_id: str, digest: str | None, spec: dict[str, Any] | None = None) -> GateStatus:
+        """With the version's own definition, scenarios about an action it does not have are left out and named."""
+        scenarios, other = (await self.all_scenarios(), []) if spec is None else await self.for_version(AgentSpec.model_validate(spec))
+        status = evaluate_gate(agent_id, digest, scenarios, await self.runs.list(100))
+        status.not_applicable = other
+        return status

@@ -106,7 +106,15 @@ const MAX_REASONS = 5;
 /** NorthCX gives one long sentence for each test, all in one line. This names only the tests that ran and failed. */
 const testsDetail = (detail: string) => {
   const reasons = [...detail.matchAll(/test '([^']+)' (has not been run|failed|was skipped)/g)];
-  if (reasons.length === 0) return detail.replace('required scenarios', 'needed tests');
+  if (reasons.length === 0)
+    return detail.replace('required scenarios', 'needed tests').replace(
+      /(?<=action they test: ).+$/,
+      (names) =>
+        `${names
+          .split(', ')
+          .map((name) => `“${testTitle({ name })}”`)
+          .join(', ')}.`,
+    );
   const bad = reasons.filter(([, , what]) => what !== 'has not been run');
   if (bad.length === 0) return 'Some of them have not been run on this version.';
   const names = bad.map(([, name]) => `“${testTitle({ name })}”`).join(', ');
