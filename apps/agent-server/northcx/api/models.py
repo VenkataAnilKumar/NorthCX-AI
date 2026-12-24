@@ -1,7 +1,7 @@
 """Request bodies for the HTTP API (moved out of server.py; behaviour unchanged)."""
 from __future__ import annotations
 
-from typing import Literal, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -178,6 +178,17 @@ class RefundLimitBody(BaseModel):
 
 class EmailTestBody(BaseModel):
     to: str = Field(max_length=254)
+
+
+class AlertRuleBody(BaseModel):
+    on: bool
+    threshold: float = Field(gt=0, le=3600, allow_inf_nan=False)
+    windowMinutes: int = Field(ge=1, le=1440)
+    minSamples: int = Field(ge=1, le=100_000)
+
+
+class AlertEmailsBody(BaseModel):
+    emails: list[Annotated[str, Field(max_length=254)]] = Field(max_length=20)
 
 
 class ConnectionBody(BaseModel):

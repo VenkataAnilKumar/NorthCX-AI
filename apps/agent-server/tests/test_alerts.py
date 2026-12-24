@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from examples.support_agent import support_agent
 from northcx.access import AccessControl
-from northcx.alerts import AlertConfigError, AlertManager, AlertRule, DEFAULT_RULES, METRICS, WebhookAlerts, load_rules
+from northcx.alerts import AlertConfigError, AlertManager, AlertRule, DEFAULT_RULES, LIMIT, METRICS, WebhookAlerts, load_rules
 from northcx.insights import InMemoryFeedback, InMemoryInsightsSource, InsightsService
 from northcx.llm import ScriptedLLM, text, tool_call
 from northcx.monitor import InMemoryMonitor
@@ -51,17 +51,17 @@ def manager(rules=None, clock=None, notifier=None):
 
 async def test_a_breach_fires_once_then_reminds_after_the_cooldown_and_clears_on_recovery():
     m, ins, mon, now = manager([AlertRule("errors", "error_rate", 0.1, severity="critical", cooldown_minutes=30)])
-    assert await m.evaluate() == [] and m.active == {}
+    assert await m.evaluate() == [] and m.local.active == {}
     ins.err = (0.25, 80)
-    assert [e["event"] for e in await m.evaluate()] == ["alert.fired"] and "error_rate is 0.25 (limit 0.1) over the last 15 min, 80 samples" in m.events[-1]["detail"]
+    assert [e["event"] for e in await m.evaluate()] == ["alert.fired"] and "25% of answers failed in the last 15 minutes. The limit is 10%, and 80 were counted." == m.local.events[-1]["detail"]
     now[0] += 60
-    assert await m.evaluate() == [] and len(m.events) == 1  # still firing, but not every minute
+    assert await m.evaluate() == [] and len(m.local.events) == 1  # still firing, but not every minute
     now[0] += 31 * 60
-    assert "still firing" in (await m.evaluate())[0]["detail"]
+    assert "still going on" in (await m.evaluate())[0]["detail"]
     ins.err = (0.02, 90)
     now[0] += 60
     await m.evaluate()
-    assert m.active == {} and m.events[-1]["event"] == "alert.cleared"
+    assert m.local.active == {} and m.local.events[-1]["event"] == "alert.cleared"
     found = await mon.list()
     assert sorted(f.rule for f in found) == ["alert:errors", "alert:errors", "alert_cleared:errors"] and {f.severity for f in found} == {"critical", "info"}
 
@@ -73,14 +73,14 @@ async def test_too_few_samples_never_alert_and_thresholds_can_be_lower_limits():
     ins.esc = (0.05, 50)
     assert [e["rule"] for e in await m.evaluate()] == ["quiet"]  # below the lower limit: something stopped escalating
     ins.esc = (0.8, 50)
-    assert [e["event"] for e in await m.evaluate()] == ["alert.fired"] and {a for a in m.active} == {"esc"}
+    assert [e["event"] for e in await m.evaluate()] == ["alert.fired"] and {a for a in m.local.active} == {"esc"}
 
 
 async def test_latency_alert_and_shared_windows():
     m, ins, mon, now = manager([AlertRule("slow", "p95_latency_seconds", 30), AlertRule("err", "error_rate", 0.5), AlertRule("long", "error_rate", 0.5, window_minutes=60)])
     ins.lat = (45.5, 200)
     fired = await m.evaluate()
-    assert [e["rule"] for e in fired] == ["slow"] and "45.5s (limit 30s)" in fired[0]["detail"]
+    assert [e["rule"] for e in fired] == ["slow"] and "took 45.5 seconds or longer" in fired[0]["detail"] and "limit is 30 seconds" in fired[0]["detail"]
     assert len(ins.calls) == 2 and all(c[2] == "production" for c in ins.calls)  # one load per distinct window; production only
 
 
@@ -113,7 +113,7 @@ async def test_the_webhook_is_signed_and_a_broken_one_never_stops_alerting():
 
 
 def test_rules_are_validated_and_loadable(tmp_path):
-    assert {r.metric for r in DEFAULT_RULES} <= set(METRICS) and len({r.name for r in DEFAULT_RULES}) == len(DEFAULT_RULES)
+    assert {r.metric for r in DEFAULT_RULES} == {*METRICS, LIMIT} and len({r.name for r in DEFAULT_RULES}) == len(DEFAULT_RULES)
     f = tmp_path / "r.yaml"
     f.write_text(yaml.safe_dump({"rules": [{"name": "a", "metric": "error_rate", "threshold": 0.2, "window_minutes": 30}, {"name": "b", "metric": "p95_latency_seconds", "threshold": 10, "severity": "critical"}]}))
     assert [r.window_minutes for r in load_rules(f)] == [30, 15]
@@ -153,7 +153,7 @@ def test_api_status_and_permissions():
     chan = asyncio.new_event_loop().run_until_complete(ac.issue("c", "channel", "root"))[1]
     assert c.get("/v1/alerts", headers={"authorization": f"Bearer {chan}"}).status_code == 403
     off = TestClient(create_app(Runtime(ScriptedLLM([]), InMemoryStore(), TraceStore()), TraceStore(), {"support": support_agent()}))
-    assert off.get("/v1/alerts").json() == {"enabled": False}
+    assert off.get("/v1/alerts").json()["enabled"] is False
 
 
 async def test_each_event_records_whether_it_was_delivered_and_failures_are_retried():
@@ -169,9 +169,9 @@ async def test_each_event_records_whether_it_was_delivered_and_failures_are_retr
     m, ins, mon, now = manager([AlertRule("errors", "error_rate", 0.1)], notifier=hook)
     ins.err = (0.5, 100)
     await m.evaluate()
-    assert m.events[-1]["delivery"]["status"] == "retrying"            # visible while it is being tried
+    assert m.local.events[-1]["delivery"]["status"] == "retrying"            # visible while it is being tried
     await m.settle()
-    d = m.events[-1]["delivery"]
+    d = m.local.events[-1]["delivery"]
     assert (d["status"], d["attempts"]) == ("sent", 3) and sent == ["alert.fired"] * 3 and WAITS == [1.0, 5.0]
     assert all(b"delivery" not in b for b in bodies)  # the receiver is not sent our bookkeeping
 
@@ -183,24 +183,24 @@ async def test_a_receiver_that_stays_down_ends_as_failed_without_leaking_the_add
     ins.err = (0.5, 100)
     await m.evaluate()
     await m.settle()
-    d = m.events[-1]["delivery"]
-    assert (d["status"], d["attempts"], d["error"]) == ("failed", 3, "alert webhook returned 503") and "secret-path" not in str(m.events)
-    assert m.status()["undelivered"] == 1
+    d = m.local.events[-1]["delivery"]
+    assert (d["status"], d["attempts"], d["error"]) == ("failed", 3, "alert webhook returned 503") and "secret-path" not in str(m.local.events)
+    assert (await m.status())["undelivered"] == 1
     broken = WebhookAlerts("https://hooks.example.com/x", "s", httpx.AsyncClient(transport=httpx.MockTransport(lambda r: (_ for _ in ()).throw(httpx.ConnectError("boom hooks.example.com")))))
     m2, ins2, *_ = manager([AlertRule("errors", "error_rate", 0.1)], notifier=broken)
     ins2.err = (0.5, 100)
     await m2.evaluate()
     await m2.settle()
-    assert m2.events[-1]["delivery"]["error"] == "ConnectError" and "hooks.example.com" not in str(m2.events)
+    assert m2.local.events[-1]["delivery"]["error"] == "ConnectError" and "hooks.example.com" not in str(m2.local.events)
 
 
 async def test_without_a_webhook_events_say_so():
     m, ins, mon, now = manager([AlertRule("errors", "error_rate", 0.1)])
     ins.err = (0.5, 100)
     await m.evaluate()
-    assert m.events[-1]["delivery"] == {"status": "not_configured", "attempts": 0}
+    assert m.local.events[-1]["delivery"] == {"status": "not_configured", "attempts": 0}
     t = await m.send_test()
-    assert t["event"] == "alert.test" and t["delivery"]["status"] == "not_configured" and m.events[-1] is t
+    assert t["event"] == "alert.test" and t["delivery"]["status"] == "not_configured" and m.local.events[-1] is t
 
 
 def test_the_test_alert_endpoint_reports_delivery_and_is_for_admins_only():

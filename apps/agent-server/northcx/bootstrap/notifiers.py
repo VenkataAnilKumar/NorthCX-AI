@@ -23,7 +23,7 @@ def build_notifiers(c: SimpleNamespace) -> None:
         from northcx.notify import WebhookNotifier
 
         notifier = WebhookNotifier(os.environ["NORTHCX_WEBHOOK_URL"], secret)
-    email_config = email_notifier = None
+    email_config = email_notifier = email_sender = None
     if os.environ.get("NORTHCX_EMAIL_FROM"):
         smtp_url = env_or_file("NORTHCX_SMTP_URL")
         if not smtp_url:
@@ -33,7 +33,8 @@ def build_notifiers(c: SimpleNamespace) -> None:
                                    int(os.environ.get("NORTHCX_EMAIL_MAX_REPLIES_PER_HOUR", 6)),
                                    from_name=os.environ.get("NORTHCX_EMAIL_FROM_NAME", ""))
         try:
-            email_notifier = EmailNotifier(email_repo, SmtpSender(smtp_url), email_config)
+            email_sender = SmtpSender(smtp_url)
+            email_notifier = EmailNotifier(email_repo, email_sender, email_config)
         except ValueError as e:
             sys.exit(f"Configuration error: {e}")
         from northcx.notify import CompositeNotifier
@@ -113,6 +114,7 @@ def build_notifiers(c: SimpleNamespace) -> None:
 
         notifier = CompositeNotifier(*[n for n in (notifier, TelegramNotifier(sms_repo, tg_provider, tg_config)) if n])
     c.email_config = email_config
+    c.email_sender = email_sender
     c.event_types = event_types
     c.events_webhook = ev_hook
     c.notifier = notifier

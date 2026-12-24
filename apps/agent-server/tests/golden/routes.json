@@ -292,6 +292,8 @@
   "POST /v1/workspace/tasks/x/stop": "/v1/workspace/tasks/{task_id}/stop -> stop_task",
   "PUT /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> replace_user",
   "PUT /v1/agents/x/rollouts/x/percent": "/v1/agents/{agent_id}/rollouts/{rollout_id}/percent -> rollout_percent",
+  "PUT /v1/alerts/emails": "/v1/alerts/emails -> change_emails",
+  "PUT /v1/alerts/rules/x": "/v1/alerts/rules/{name} -> change_rule",
   "PUT /v1/automation-settings": "/v1/automation-settings -> put_settings",
   "PUT /v1/automations/x": "/v1/automations/{automation_id} -> revise",
   "PUT /v1/budgets": "/v1/budgets -> set_budgets",
@@ -1779,6 +1781,16 @@
    "PUT",
    "/v1/agents/{agent_id}/rollouts/{rollout_id}/percent",
    "rollout_percent"
+  ],
+  [
+   "PUT",
+   "/v1/alerts/emails",
+   "change_emails"
+  ],
+  [
+   "PUT",
+   "/v1/alerts/rules/{name}",
+   "change_rule"
   ],
   [
    "PUT",

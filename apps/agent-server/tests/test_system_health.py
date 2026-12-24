@@ -70,7 +70,7 @@ def test_a_database_that_does_not_answer_is_failing_and_the_page_says_what_to_ch
 @pytest.mark.parametrize("webhook,failed,status", [(False, 0, "not_set_up"), (True, 0, "ok"), (True, 2, "failing")])
 def test_alert_delivery_is_not_set_up_ok_or_failing(webhook, failed, status):
     mgr = AlertManager(Insights(), InMemoryMonitor(), [], WebhookAlerts("https://alerts.example/hook", "s" * 20) if webhook else None)
-    mgr.events = [{"event": "alert.fired", "delivery": {"status": "failed"}} for _ in range(failed)]
+    mgr.local.events = [{"event": "alert.fired", "rule": "r", "delivery": {"status": "failed"}} for _ in range(failed)]
     app, _ = memory_app(alerts=mgr)
     c = by_name(health(app))["Alert delivery"]
     assert c["status"] == status and (status == "ok" or c["action"])

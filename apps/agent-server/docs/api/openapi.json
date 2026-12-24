@@ -2370,6 +2370,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AlertStatus",
                   "title": "Response Alert Status V1 Alerts Get"
                 }
               }
@@ -2382,10 +2383,109 @@
         ]
       }
     },
+    "/v1/alerts/emails": {
+      "put": {
+        "summary": "Change Emails",
+        "description": "Who gets an email when an alert starts and when it is over. An empty list stops the emails.",
+        "operationId": "change_emails_v1_alerts_emails_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertEmailsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertEmails",
+                  "title": "Response Change Emails V1 Alerts Emails Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "alerts"
+        ]
+      }
+    },
+    "/v1/alerts/rules/{name}": {
+      "put": {
+        "summary": "Change Rule",
+        "description": "Switch a rule on or off, or change when it fires. It applies from the next look at the figures.",
+        "operationId": "change_rule_v1_alerts_rules__name__put",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertRuleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Change Rule V1 Alerts Rules  Name  Put",
+                  "$ref": "#/components/schemas/AlertRuleState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "alerts"
+        ]
+      }
+    },
     "/v1/alerts/test": {
       "post": {
         "summary": "Alert Test",
-        "description": "Sends a test alert through the real delivery path and reports whether the receiver accepted it.",
+        "description": "Sends a test alert through the real delivery path and reports whether it was accepted.",
         "operationId": "alert_test_v1_alerts_test_post",
         "responses": {
           "200": {
@@ -2393,6 +2493,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/AlertEvent",
                   "title": "Response Alert Test V1 Alerts Test Post"
                 }
               }
@@ -14782,6 +14883,375 @@
         "title": "AguiRunBody",
         "description": "AG-UI's run input. `state`, `tools`, `context` and `forwardedProps` are accepted and not used."
       },
+      "AlertDelivery": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "retrying",
+              "failed",
+              "not_configured"
+            ],
+            "title": "Status"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "What went wrong, without an address."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status",
+          "attempts"
+        ],
+        "title": "AlertDelivery"
+      },
+      "AlertEmails": {
+        "properties": {
+          "emails": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Emails"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "emails"
+        ],
+        "title": "AlertEmails"
+      },
+      "AlertEmailsBody": {
+        "properties": {
+          "emails": {
+            "items": {
+              "type": "string",
+              "maxLength": 254
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Emails"
+          }
+        },
+        "type": "object",
+        "required": [
+          "emails"
+        ],
+        "title": "AlertEmailsBody"
+      },
+      "AlertEvent": {
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": [
+              "alert.fired",
+              "alert.cleared",
+              "alert.test"
+            ],
+            "title": "Event"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "samples": {
+            "type": "integer",
+            "title": "Samples"
+          },
+          "windowMinutes": {
+            "type": "integer",
+            "title": "Windowminutes"
+          },
+          "at": {
+            "type": "number",
+            "title": "At"
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AlertDelivery"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The webhook in the settings file."
+          },
+          "email": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AlertDelivery"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None when nobody was emailed about it."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "event",
+          "rule",
+          "title",
+          "detail",
+          "metric",
+          "severity",
+          "value",
+          "threshold",
+          "samples",
+          "windowMinutes",
+          "at"
+        ],
+        "title": "AlertEvent"
+      },
+      "AlertRuleBody": {
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "title": "On"
+          },
+          "threshold": {
+            "type": "number",
+            "maximum": 3600.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Threshold"
+          },
+          "windowMinutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Windowminutes"
+          },
+          "minSamples": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Minsamples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "threshold",
+          "windowMinutes",
+          "minSamples"
+        ],
+        "title": "AlertRuleBody"
+      },
+      "AlertRuleState": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold",
+            "description": "A share from 0 to 1, or seconds for p95_latency_seconds."
+          },
+          "windowMinutes": {
+            "type": "integer",
+            "title": "Windowminutes"
+          },
+          "minSamples": {
+            "type": "integer",
+            "title": "Minsamples",
+            "description": "With fewer answers than this in the window, the rule stays quiet."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "warning",
+              "critical"
+            ],
+            "title": "Severity"
+          },
+          "cooldownMinutes": {
+            "type": "integer",
+            "title": "Cooldownminutes"
+          },
+          "on": {
+            "type": "boolean",
+            "title": "On"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "metric",
+          "threshold",
+          "windowMinutes",
+          "minSamples",
+          "severity",
+          "cooldownMinutes",
+          "on"
+        ],
+        "title": "AlertRuleState"
+      },
+      "AlertStatus": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "description": "False when the settings file switches alerts off; everything else is then empty."
+          },
+          "lastRun": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastrun",
+            "description": "When this server process last looked. None in a process that runs no background jobs."
+          },
+          "webhook": {
+            "type": "boolean",
+            "title": "Webhook",
+            "default": false
+          },
+          "rulesFromFile": {
+            "type": "boolean",
+            "title": "Rulesfromfile",
+            "description": "The rules come from NORTHCX_ALERT_RULES and cannot be changed here.",
+            "default": false
+          },
+          "emails": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Emails",
+            "default": []
+          },
+          "emailProblem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emailproblem",
+            "description": "Why no email can be sent now."
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/AlertRuleState"
+            },
+            "type": "array",
+            "title": "Rules",
+            "default": []
+          },
+          "active": {
+            "items": {
+              "$ref": "#/components/schemas/FiringAlert"
+            },
+            "type": "array",
+            "title": "Active",
+            "default": []
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/AlertEvent"
+            },
+            "type": "array",
+            "title": "Recent",
+            "default": []
+          },
+          "undelivered": {
+            "type": "integer",
+            "title": "Undelivered",
+            "default": 0
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "AlertStatus"
+      },
       "AnswersBody": {
         "properties": {
           "answers": {
@@ -18903,6 +19373,64 @@
           "points"
         ],
         "title": "FigureSeries"
+      },
+      "FiringAlert": {
+        "properties": {
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "advice": {
+            "type": "string",
+            "title": "Advice"
+          },
+          "since": {
+            "type": "number",
+            "title": "Since"
+          },
+          "last_fired": {
+            "type": "number",
+            "title": "Last Fired"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "samples": {
+            "type": "integer",
+            "title": "Samples"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "warning",
+              "critical"
+            ],
+            "title": "Severity"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "rule",
+          "title",
+          "detail",
+          "advice",
+          "since",
+          "last_fired",
+          "value",
+          "samples",
+          "severity"
+        ],
+        "title": "FiringAlert"
       },
       "Gate": {
         "properties": {
