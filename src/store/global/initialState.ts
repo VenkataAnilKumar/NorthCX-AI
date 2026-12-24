@@ -12,6 +12,7 @@ import { type TopicGroupMode } from '@/types/topic';
 import { AsyncLocalStorage } from '@/utils/localStorage';
 
 export enum SidebarTabKey {
+  Alerts = 'alerts',
   Analytics = 'analytics',
   AuditLog = 'audit-log',
   Automations = 'automations',

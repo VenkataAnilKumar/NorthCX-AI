@@ -380,5 +380,5 @@ class AlertManager:
 
 
 def rule_view(r: AlertRule) -> dict[str, Any]:
-    return {"name": r.name, "title": alert_words.title(r.metric, r.threshold), "metric": r.metric, "threshold": r.threshold, "windowMinutes": r.window_minutes,
+    return {"name": r.name, "title": alert_words.title(r.metric, r.threshold), "metric": r.metric, "above": r.above, "threshold": r.threshold, "windowMinutes": r.window_minutes,
             "minSamples": r.min_samples, "severity": r.severity, "cooldownMinutes": r.cooldown_minutes, "on": r.on}

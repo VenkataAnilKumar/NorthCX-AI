@@ -144,7 +144,9 @@ _Part 1, AI costs and limits (done)._ For whoever pays the AI provider. **AI cos
 
 Not tried: a day's cost next to a real provider's bill.
 
-_Part 2, alerts._ For whoever looks after the agents. A page shows what needs attention now and what did lately, such as many failed answers or a limit that is nearly used. An admin changes when each alert is sent and who gets it by email. Done when an alert is raised by real figures in a test copy, arrives in a real mailbox once, and says when it is over.
+_Part 2, alerts (done)._ For whoever looks after the agents. **Alerts** shows what needs attention now and what did lately, such as many failed answers or a daily AI limit that is nearly used. An admin changes when each alert is raised and who gets an email. Before, alerts could only be read through the API or sent to a webhook, and rules needed a file. As they come, most need 20 answers within 15 minutes, which a small shop may never have, so the page lets an admin choose the last 24 hours and a lower number.
+
+Tested in a test copy: figures from failed conversations raised an alert, one email arrived in a mailbox on the test machine, and another said it was over. Not tried: a mailbox at a real provider.
 
 **4.4 Automations started by another system.** Today the editor says these can only be changed on the agent server.
 

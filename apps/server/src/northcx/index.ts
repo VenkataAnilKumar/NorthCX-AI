@@ -1,6 +1,7 @@
 import { router } from '@/libs/trpc/lambda';
 
 import { agentsRoutes } from './agents/routes';
+import { alertsRoutes } from './alerts/routes';
 import { analyticsRoutes } from './analytics/routes';
 import { auditLogRoutes } from './audit-log/routes';
 import { automationsRoutes } from './automations/routes';
@@ -26,6 +27,7 @@ export const northcxRouter = router({
   ...channelRoutes,
   ...shopRoutes,
   ...systemRoutes,
+  ...alertsRoutes,
   ...analyticsRoutes,
   ...costsRoutes,
   ...auditLogRoutes,

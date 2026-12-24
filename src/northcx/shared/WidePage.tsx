@@ -36,12 +36,12 @@ export const WidePage = ({
   updating = false,
 }: {
   children: ReactNode;
-  filters: ReactNode;
+  filters?: ReactNode;
   updating?: boolean;
 }) => (
   <div {...stylex.props(styles.scroll)}>
     <div {...stylex.props(styles.page)}>
-      <div {...stylex.props(styles.filters)}>{filters}</div>
+      {filters && <div {...stylex.props(styles.filters)}>{filters}</div>}
       <div aria-busy={updating} {...stylex.props(styles.content, updating && styles.updating)}>
         {children}
       </div>

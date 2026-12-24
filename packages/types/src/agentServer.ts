@@ -100,6 +100,8 @@ export interface AlertRuleBody {
 }
 
 export interface AlertRuleState {
+  /** False for a rule in the settings file that fires below its threshold. */
+  above: boolean;
   cooldownMinutes: number;
   metric: string;
   /** With fewer answers than this in the window, the rule stays quiet. */
@@ -114,20 +116,21 @@ export interface AlertRuleState {
 }
 
 export interface AlertStatus {
-  active?: FiringAlert[];
+  active: FiringAlert[];
   /** Why no email can be sent now. */
-  emailProblem?: string | null;
-  emails?: string[];
-  /** False when the settings file switches alerts off; everything else is then empty. */
+  emailProblem: string | null;
+  emails: string[];
+  /** False when the settings file switches alerts off; the lists are then empty. */
   enabled: boolean;
   /** When this server process last looked. None in a process that runs no background jobs. */
-  lastRun?: number | null;
-  recent?: AlertEvent[];
-  rules?: AlertRuleState[];
+  lastRun: number | null;
+  recent: AlertEvent[];
+  rules: AlertRuleState[];
   /** The rules come from NORTHCX_ALERT_RULES and cannot be changed here. */
-  rulesFromFile?: boolean;
-  undelivered?: number;
-  webhook?: boolean;
+  rulesFromFile: boolean;
+  /** How many recent alerts could not be sent. */
+  undelivered: number;
+  webhook: boolean;
 }
 
 /** Field names here are snake_case, as the route has always sent them. */

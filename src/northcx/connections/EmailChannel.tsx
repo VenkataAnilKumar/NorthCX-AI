@@ -11,11 +11,11 @@ import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from '@/northcx/
 import { countOf, formatTime, humanize } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
 import { keyName, madeBy } from '@/northcx/shared/roles';
+import { useAction } from '@/northcx/shared/useAction';
 
 import { api } from './api';
 import { useEmailChannel } from './data';
 import { NoMasterKey } from './NoMasterKey';
-import { useAction } from './useAction';
 import { draftOf, type EmailDraft, inputOf, needsPassword } from './utils';
 
 const WIDE = { width: '100%' };

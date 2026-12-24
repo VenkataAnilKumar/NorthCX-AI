@@ -8,9 +8,9 @@ import { Fact, Facts } from '@/northcx/shared/Facts';
 import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from '@/northcx/shared/Form';
 import { formatTime, humanize } from '@/northcx/shared/format';
 import { keyName, madeBy } from '@/northcx/shared/roles';
+import { useAction } from '@/northcx/shared/useAction';
 
 import { api } from './api';
-import { useAction } from './useAction';
 import { offerNote, usedBy } from './utils';
 
 interface SystemProps {

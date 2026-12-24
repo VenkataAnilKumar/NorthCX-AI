@@ -1,4 +1,5 @@
 import {
+  BellRingIcon,
   BookOpenIcon,
   ChartColumnIcon,
   ClipboardCheckIcon,
@@ -98,6 +99,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'quality',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/alerts'), 'NorthCX > Alerts'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: BellRingIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.alerts',
+      }),
+    },
+    path: 'alerts',
   },
   {
     element: dynamicElement(() => import('@/routes/(main)/analytics'), 'NorthCX > Analytics'),

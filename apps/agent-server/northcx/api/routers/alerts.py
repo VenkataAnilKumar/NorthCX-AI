@@ -13,6 +13,10 @@ from northcx.api.deps import AppDeps
 from northcx.api.models import AlertEmailsBody, AlertRuleBody
 
 
+# What the page shows when the settings file switches alerts off.
+OFF = {"enabled": False, "lastRun": None, "webhook": False, "rulesFromFile": False, "emails": [], "emailProblem": None, "rules": [], "active": [], "recent": [], "undelivered": 0}
+
+
 def register(app: FastAPI, d: AppDeps) -> None:
     alerts = d.alerts
     record = d.record
@@ -23,7 +27,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     @app.get("/v1/alerts", responses={200: {"model": AlertStatus}})
     async def alert_status() -> Any:
         """The alert rules, which are firing now, and recent alert events."""
-        return await alerts.status() if alerts is not None else AlertStatus(enabled=False).model_dump()
+        return await alerts.status() if alerts is not None else OFF
 
     @app.put("/v1/alerts/rules/{name}", responses={200: {"model": AlertRuleState}})
     async def change_rule(name: str, body: AlertRuleBody, request: Request) -> Any:

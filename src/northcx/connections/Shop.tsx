@@ -10,11 +10,11 @@ import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from '@/northcx/
 import { amountOf, formatMoney, formatTime, humanize } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
 import { keyName, madeBy } from '@/northcx/shared/roles';
+import { useAction } from '@/northcx/shared/useAction';
 
 import { api } from './api';
 import { useShop } from './data';
 import { NoMasterKey } from './NoMasterKey';
-import { useAction } from './useAction';
 import { sameAddress, shopInputOf, usedBy } from './utils';
 
 interface ChangedProps {

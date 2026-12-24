@@ -28,6 +28,14 @@ export type NorthCXConversationSummary = AgentServer.ConversationSummary;
 
 export type NorthCXConversation = AgentServer.Transcript;
 
+export type NorthCXAlerts = AgentServer.AlertStatus;
+
+export type NorthCXAlertEvent = AgentServer.AlertEvent;
+
+export type NorthCXAlertRule = AgentServer.AlertRuleState;
+
+export type NorthCXAlertRuleInput = AgentServer.AlertRuleBody & { name: string };
+
 export type NorthCXModelPrice = AgentServer.ModelPrice;
 
 /** What the AI models used and cost, the daily limits, and what each model costs. */

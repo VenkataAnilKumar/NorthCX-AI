@@ -12,6 +12,7 @@ class AlertRuleState(Response):
     name: str
     title: str
     metric: str
+    above: bool = Field(description="False for a rule in the settings file that fires below its threshold.")
     threshold: float = Field(description="A share from 0 to 1, or seconds for p95_latency_seconds.")
     windowMinutes: int
     minSamples: int = Field(description="With fewer answers than this in the window, the rule stays quiet.")
@@ -56,16 +57,16 @@ class AlertEvent(Response):
 
 
 class AlertStatus(Response):
-    enabled: bool = Field(description="False when the settings file switches alerts off; everything else is then empty.")
-    lastRun: float | None = Field(None, description="When this server process last looked. None in a process that runs no background jobs.")
-    webhook: bool = False
-    rulesFromFile: bool = Field(False, description="The rules come from NORTHCX_ALERT_RULES and cannot be changed here.")
-    emails: list[str] = []
-    emailProblem: str | None = Field(None, description="Why no email can be sent now.")
-    rules: list[AlertRuleState] = []
-    active: list[FiringAlert] = []
-    recent: list[AlertEvent] = []
-    undelivered: int = 0
+    enabled: bool = Field(description="False when the settings file switches alerts off; the lists are then empty.")
+    lastRun: float | None = Field(description="When this server process last looked. None in a process that runs no background jobs.")
+    webhook: bool
+    rulesFromFile: bool = Field(description="The rules come from NORTHCX_ALERT_RULES and cannot be changed here.")
+    emails: list[str]
+    emailProblem: str | None = Field(description="Why no email can be sent now.")
+    rules: list[AlertRuleState]
+    active: list[FiringAlert]
+    recent: list[AlertEvent]
+    undelivered: int = Field(description="How many recent alerts could not be sent.")
 
 
 class AlertEmails(Response):

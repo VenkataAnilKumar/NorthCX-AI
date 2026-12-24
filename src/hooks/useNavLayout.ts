@@ -1,4 +1,5 @@
 import {
+  BellRingIcon,
   BookOpenIcon,
   ChartColumnIcon,
   ClipboardCheckIcon,
@@ -151,6 +152,14 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Analytics,
           title: 'Analytics',
           url: '/analytics',
+        },
+        {
+          group: 'Improve',
+          hidden: !canReadFigures,
+          icon: BellRingIcon,
+          key: SidebarTabKey.Alerts,
+          title: 'Alerts',
+          url: '/alerts',
         },
         {
           group: 'Manage',

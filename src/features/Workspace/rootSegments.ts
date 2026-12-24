@@ -43,6 +43,7 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'project',
   'projects',
   'quality',
+  'alerts',
   'analytics',
   'simulations',
   'automations',

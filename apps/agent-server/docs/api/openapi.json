@@ -15119,6 +15119,11 @@
             "type": "string",
             "title": "Metric"
           },
+          "above": {
+            "type": "boolean",
+            "title": "Above",
+            "description": "False for a rule in the settings file that fires below its threshold."
+          },
           "threshold": {
             "type": "number",
             "title": "Threshold",
@@ -15156,6 +15161,7 @@
           "name",
           "title",
           "metric",
+          "above",
           "threshold",
           "windowMinutes",
           "minSamples",
@@ -15170,7 +15176,7 @@
           "enabled": {
             "type": "boolean",
             "title": "Enabled",
-            "description": "False when the settings file switches alerts off; everything else is then empty."
+            "description": "False when the settings file switches alerts off; the lists are then empty."
           },
           "lastRun": {
             "anyOf": [
@@ -15186,22 +15192,19 @@
           },
           "webhook": {
             "type": "boolean",
-            "title": "Webhook",
-            "default": false
+            "title": "Webhook"
           },
           "rulesFromFile": {
             "type": "boolean",
             "title": "Rulesfromfile",
-            "description": "The rules come from NORTHCX_ALERT_RULES and cannot be changed here.",
-            "default": false
+            "description": "The rules come from NORTHCX_ALERT_RULES and cannot be changed here."
           },
           "emails": {
             "items": {
               "type": "string"
             },
             "type": "array",
-            "title": "Emails",
-            "default": []
+            "title": "Emails"
           },
           "emailProblem": {
             "anyOf": [
@@ -15220,35 +15223,41 @@
               "$ref": "#/components/schemas/AlertRuleState"
             },
             "type": "array",
-            "title": "Rules",
-            "default": []
+            "title": "Rules"
           },
           "active": {
             "items": {
               "$ref": "#/components/schemas/FiringAlert"
             },
             "type": "array",
-            "title": "Active",
-            "default": []
+            "title": "Active"
           },
           "recent": {
             "items": {
               "$ref": "#/components/schemas/AlertEvent"
             },
             "type": "array",
-            "title": "Recent",
-            "default": []
+            "title": "Recent"
           },
           "undelivered": {
             "type": "integer",
             "title": "Undelivered",
-            "default": 0
+            "description": "How many recent alerts could not be sent."
           }
         },
         "additionalProperties": true,
         "type": "object",
         "required": [
-          "enabled"
+          "enabled",
+          "lastRun",
+          "webhook",
+          "rulesFromFile",
+          "emails",
+          "emailProblem",
+          "rules",
+          "active",
+          "recent",
+          "undelivered"
         ],
         "title": "AlertStatus"
       },
