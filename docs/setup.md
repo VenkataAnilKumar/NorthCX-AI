@@ -106,6 +106,52 @@ pnpm start
 
 The app listens on port 3210, so set `APP_URL` to `http://localhost:3210` first. `pnpm start` also starts the agent server, and when one of the two stops, it stops the other.
 
+## Back up and restore
+
+A full backup has four parts. The app can keep running while you make it.
+
+| Part                        | Holds                                                               | How to save it                                                                   |
+| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| The app's database          | Accounts, your team's chats with assistants, saved keys (encrypted) | `pg_dump`, below                                                                 |
+| The agent server's database | Customer conversations, approvals, agents, knowledge, the audit log | `pnpm agents backup`, below                                                      |
+| Uploaded files              | What people uploaded in the app                                     | Copy the bucket named in `S3_BUCKET` with your storage's own tool                |
+| `.env`                      | The secrets                                                         | Copy it to a password manager or another safe place, **not** next to the backups |
+
+Without the same `KEY_VAULTS_SECRET`, everything comes back except the saved keys: everyone has to enter theirs again.
+
+### Make a backup
+
+```bash
+mkdir -p -m 700 ~/northcx-backups
+(umask 077 && pg_dump --format=custom --file="$HOME/northcx-backups/app-$(date +%F).dump" northcx)
+pnpm agents backup --out "$HOME/northcx-backups/agents-$(date +%F).backup"
+```
+
+Give the second command a full path, as here. Both files hold personal data and are not encrypted. Make them every day, keep copies on another computer, and delete old ones: they still hold customers you have deleted since.
+
+### Restore
+
+Do this with empty databases and the app stopped. Put your saved `.env` in place first, then:
+
+```bash
+pnpm install
+pnpm agents:install
+createdb northcx
+createdb northcx_agents
+psql northcx -c 'create extension if not exists vector'
+pg_restore --no-owner --no-privileges --no-comments --exit-on-error --dbname=northcx ~/northcx-backups/app-2026-12-24.dump
+pnpm agents restore ~/northcx-backups/agents-2026-12-24.backup
+pnpm db:migrate
+```
+
+Run `pg_dump` and `pg_restore` as the database user in your `.env`: add `--host=localhost --username=NAME` if that is not your own name on this computer. A database administrator has to run the `createdb` lines, with `--owner=NAME`, and the `psql` line; an ordinary database user may not add the extension. Copy the files back into the bucket, start the app, sign in, and choose **Audit log → Check the log**.
+
+A restored copy has the same automations and connections as the original. If you restore one only to test it, do not let both run at once, or customers could hear from both.
+
+Redis is not in the backup. A restored copy was tried with an empty one.
+
+This was tried on 24 December 2026 with small test databases on PostgreSQL 16. Every table came back with the same number of rows, and the old password and a saved access key worked. Copying uploaded files, and the Docker setup with its own PostgreSQL, have not been tried.
+
 ## Optional services
 
 These are off until you set them. The app does not fill in an address for you.
@@ -118,7 +164,7 @@ These are off until you set them. The app does not fill in an address for you.
 
 ## Move an earlier copy to this version
 
-1. Back up the database.
+1. [Back up](#back-up-and-restore).
 2. In `.env`, rename any setting that starts with `LOBE_` or `LOBEHUB_` so it starts with `NORTHCX_`. For example, `LOBE_LINK_TOKEN_TTL_SECONDS` becomes `NORTHCX_LINK_TOKEN_TTL_SECONDS`.
 3. If you did not set `REDIS_PREFIX`, its default is now `northcx`, so what Redis held is not used again.
 4. Run `pnpm install` and `pnpm db:migrate`.
