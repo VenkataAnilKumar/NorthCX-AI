@@ -137,10 +137,11 @@ These steps have not been tried on a server with real data.
 
 ## When something goes wrong
 
-| What you see                                   | What to check                                                              |
-| ---------------------------------------------- | -------------------------------------------------------------------------- |
-| Every page says "Internal Server Error"        | PostgreSQL and Redis are running                                           |
-| Screens say the agent server cannot be reached | The messages where you ran `pnpm dev`, and `NORTHCX_API_URL` if you set it |
-| "The agent server is not installed yet"        | Run `pnpm agents:install`                                                  |
-| "Your access key can look but not act on this" | Ask an admin for a key with a role that can                                |
-| Uploads fail                                   | The `S3_*` settings                                                        |
+| What you see                                   | What to check                                                                                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every page says "Internal Server Error"        | PostgreSQL and Redis are running                                                                                                                      |
+| Screens say the agent server cannot be reached | The messages where you ran `pnpm dev`, and `NORTHCX_API_URL` if you set it                                                                            |
+| "The agent server is not installed yet"        | Run `pnpm agents:install`                                                                                                                             |
+| "Your access key can look but not act on this" | Ask an admin for a key with a role that can                                                                                                           |
+| Uploads fail                                   | The `S3_*` settings                                                                                                                                   |
+| "Needs checking" in the Inbox                  | The agent server stopped while an approved action ran. Look in the system it changes, for example your shop, and say in the Inbox whether it happened |

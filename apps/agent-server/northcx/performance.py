@@ -12,7 +12,7 @@ from typing import Any
 from .insights import percentile
 
 MIN_GROUP = 5
-APPROVED_STATES = {"approved", "executing", "executed", "failed"}   # an approved action moves on once it runs
+APPROVED_STATES = {"approved", "executing", "executed", "failed", "interrupted"}   # an approved action moves on once it runs
 DAY = 86400.0
 
 

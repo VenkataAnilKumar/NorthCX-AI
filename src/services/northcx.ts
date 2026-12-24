@@ -25,6 +25,8 @@ class NorthCXClientService {
     lambdaClient.northcx.conversations.query(filter);
   decide = (id: string, approved: boolean, note?: string) =>
     lambdaClient.northcx.decide.mutate({ approved, id, note });
+  settle = (id: string, happened: boolean, note: string) =>
+    lambdaClient.northcx.settleApproval.mutate({ happened, id, note });
   handoffs = () => lambdaClient.northcx.handoffs.query();
   analytics = (days: number, agentId?: string) =>
     lambdaClient.northcx.analytics.query({ agentId, days });

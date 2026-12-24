@@ -83,6 +83,8 @@ describe('northcxRouter without a usable key', () => {
     reply: (userId: string) => caller(userId).reply({ id: 'h1', text: 'Hello' }),
     resolve: (userId: string) =>
       caller(userId).resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
+    settleApproval: (userId: string) =>
+      caller(userId).settleApproval({ happened: true, id: 'a1', note: 'Paid' }),
     customer: (userId: string) => caller(userId).customer({ customerId: 'c-1' }),
     customersEnabled: (userId: string) => caller(userId).customersEnabled(),
     documents: (userId: string) => caller(userId).documents({}),
@@ -514,6 +516,7 @@ describe('northcxRouter with a key', () => {
           passMark: 70,
           sample: 0.1,
         }),
+      () => agent.settleApproval({ happened: true, id: 'a1', note: 'Paid' }),
       () => agent.createKnowledgeSource({ id: 'help', name: 'Help' }),
       () => agent.changeKnowledgeSource({ id: 'help', name: 'Help', staleAfterDays: null }),
       () => agent.deleteKnowledgeSource({ id: 'help' }),

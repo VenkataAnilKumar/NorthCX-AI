@@ -465,6 +465,12 @@ export const northcxRouter = router({
       return call(() => ctx.northcx.decide(input.id, input.approved, input.note));
     }),
 
+  settleApproval: personProcedure
+    .input(z.object({ happened: z.boolean(), id, note: z.string().trim().min(1).max(1000) }))
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.settle(input.id, input.happened, input.note)),
+    ),
+
   deleteCoachingNote: personProcedure
     .input(z.object({ id }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteCoachingNote(input.id))),

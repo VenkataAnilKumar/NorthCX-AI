@@ -39,6 +39,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- An approved action cut off because the agent server stopped stayed "Executing" and nobody was told. After 10 minutes it now returns to the Inbox as "Needs checking". A person looks whether it happened and says so, the customer is told, and the action is never run a second time.
 - Deleting a customer or a conversation left some records in the database: the codes sent to check who someone is, which hold the customer's reference, and the delivery records of traces and handoffs. Copies left by an earlier deletion are not removed by this change.
 - A customer's export left out their ratings, calls and the files they sent.
 

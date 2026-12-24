@@ -7,8 +7,9 @@ from typing import Any, Protocol
 
 # pending -> approved -> executing -> executed | failed
 # pending -> rejected | expired
-PENDING, APPROVED, REJECTED, EXPIRED, EXECUTING, EXECUTED, FAILED = (
-    "pending", "approved", "rejected", "expired", "executing", "executed", "failed")
+# approved | executing -> interrupted (the server stopped before the action finished) -> executed | failed, as a person found it
+PENDING, APPROVED, REJECTED, EXPIRED, EXECUTING, EXECUTED, FAILED, INTERRUPTED = (
+    "pending", "approved", "rejected", "expired", "executing", "executed", "failed", "interrupted")
 
 
 @dataclass
@@ -39,6 +40,8 @@ class ApprovalRepo(Protocol):
     async def claim_execution(self, approval_id: str) -> Approval: ...
     async def complete(self, approval_id: str, ok: bool, result: Any) -> Approval: ...
     async def expire(self, approval_id: str) -> Approval | None: ...
+    async def interrupt(self, approval_id: str) -> Approval | None: ...   # None: it finished in the meantime
+    async def settle(self, approval_id: str, happened: bool, result: Any) -> Approval: ...
 
 
 class ApprovalStore:
@@ -81,7 +84,7 @@ class ApprovalStore:
 
     async def complete(self, approval_id: str, ok: bool, result: Any) -> Approval:
         a = self._need(approval_id)
-        if a.state != EXECUTING:
+        if a.state not in (EXECUTING, INTERRUPTED):  # interrupted: it was only slow, and what it reports beats a guess
             raise ValueError(f"Approval {approval_id} is {a.state}, not executing")
         a.state, a.result = (EXECUTED if ok else FAILED), result
         return a
@@ -91,4 +94,18 @@ class ApprovalStore:
         if a.state != PENDING:
             return None
         a.state, a.decided_at = EXPIRED, time.time()
+        return a
+
+    async def interrupt(self, approval_id: str) -> Approval | None:
+        a = self._need(approval_id)
+        if a.state not in (APPROVED, EXECUTING):
+            return None
+        a.state, a.result = INTERRUPTED, {"started": a.state == EXECUTING}
+        return a
+
+    async def settle(self, approval_id: str, happened: bool, result: Any) -> Approval:
+        a = self._need(approval_id)
+        if a.state != INTERRUPTED:
+            raise ValueError(f"Approval {approval_id} is {a.state}, not waiting to be checked")
+        a.state, a.result = (EXECUTED if happened else FAILED), result
         return a

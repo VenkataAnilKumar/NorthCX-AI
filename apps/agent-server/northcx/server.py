@@ -236,6 +236,7 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("POST", r"/v1/shadow/drafts/[^/]+/decision", "shadow:review"),
     ("GET", r"/v1/shadow/summary", "shadow:review"),
     ("POST", r"/v1/approvals/[^/]+/decision", "approvals:decide"),
+    ("POST", r"/v1/approvals/[^/]+/settle", "approvals:decide"),
     ("GET", r"/v1/routing", "handoffs:read"),
     ("GET", r"/v1/handoffs", "handoffs:read"),
     ("GET", r"/v1/handoffs/[^/]+/inbox", "handoffs:read"),

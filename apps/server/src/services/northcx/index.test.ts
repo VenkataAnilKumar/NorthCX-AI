@@ -100,6 +100,11 @@ describe('NorthCXService requests', () => {
       () => service.decide('a1', false, 'Too late'),
       { approved: false, note: 'Too late' },
     ],
+    [
+      '/v1/approvals/a1/settle',
+      () => service.settle('a1', false, 'No refund on the order'),
+      { happened: false, note: 'No refund on the order' },
+    ],
     ['/v1/handoffs/h1/reply', () => service.reply('h1', 'Hello'), { text: 'Hello' }],
     [
       '/v1/handoffs/h1/resolve',

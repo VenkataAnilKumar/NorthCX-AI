@@ -58,6 +58,12 @@ def conversation_flow(call):
     call("DELETE", "/v1/sessions/s1/tags/vip", "/v1/sessions/{session_id}/tags/{tag}")
 
 
+def interrupted_action(models, seen):
+    from tests.test_interrupted_actions import SETTLE, held_and_cut_off
+    client, approval_id = held_and_cut_off()
+    make_caller(client, models, seen)("POST", f"/v1/approvals/{approval_id}/settle", "/v1/approvals/{approval_id}/settle", json=SETTLE)
+
+
 def release_flow(call):
     A = "/v1/agents/support"
     call("GET", "/v1/agents")
@@ -150,6 +156,7 @@ def test_every_typed_route_answers_with_its_declared_shape():
     client.headers.update(H)
     client.post("/v1/agents/support/chat", json={"sessionId": "s1", "message": "hi"})  # a conversation for the review and draft routes
     release_flow(make_caller(client, models, seen))
+    interrupted_action(models, seen)
     configured_service_flows(models, seen)
     assert seen == set(models), f"routes with a response model that this test did not call: {sorted(set(models) - seen)}"
 
