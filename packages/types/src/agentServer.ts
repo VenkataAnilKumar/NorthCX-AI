@@ -110,6 +110,10 @@ export interface ApprovalResume {
   traceId?: string | null;
 }
 
+export interface ApproveBody {
+  tools: Record<string, string>;
+}
+
 /** Whether every entry is as it was written. */
 export interface AuditCheck {
   brokenAt?: number | null;
@@ -415,6 +419,22 @@ export interface CoachingEntry {
 
 export interface CoachingList {
   notes: CoachingEntry[];
+}
+
+export interface ConnectionBody {
+  name: string;
+  secret?: string | null;
+  token?: string | null;
+  trusted?: boolean;
+  url: string;
+}
+
+export interface ConnectionUpdateBody {
+  clearSecret?: boolean;
+  enabled?: boolean | null;
+  secret?: string | null;
+  token?: string | null;
+  trusted?: boolean | null;
 }
 
 export interface ConversationErased {
@@ -963,6 +983,19 @@ export interface NewAccessKey {
   role: string;
 }
 
+export interface OfferedAction {
+  access: 'changes' | 'reads';
+  approved: boolean;
+  /** It was allowed, and the system has changed it since. */
+  changed: boolean;
+  description: string;
+  /** Send it back when allowing the action, so that exactly what was seen is allowed. */
+  fingerprint: string;
+  inputs: string[];
+  name: string;
+  serverName: string;
+}
+
 /** A conversation that mentions an order number. */
 export interface OrderMatch {
   agentId: string;
@@ -1475,6 +1508,11 @@ export interface SimulationTrial {
   trace_ids: string[];
 }
 
+export interface SkippedAction {
+  name: string;
+  reason: string;
+}
+
 export interface SourceBody {
   id: string;
   name: string;
@@ -1485,6 +1523,48 @@ export interface SourceBody {
 export interface SourceSettingsBody {
   name: string;
   staleAfterDays: number | null;
+}
+
+export interface SystemConnection {
+  /** The allowed actions. */
+  actions: ShopAction[];
+  approvedTools: string[];
+  createdAt: number;
+  createdBy: string;
+  enabled: boolean;
+  host: string;
+  id: string;
+  name: string;
+  /** Why the system or one of its actions could not be used the last time an agent tried. */
+  problem: string | null;
+  /** The name of the credential, never its value. */
+  secret: string | null;
+  /** When the access token was entered in the app, and by whom. None when there is none, or it comes from the settings file. */
+  token: SystemToken | null;
+  /** Whether the system is believed when it says that an action only looks things up. If not, every action waits for a person. */
+  trusted: boolean;
+  updatedAt: number;
+  updatedBy: string;
+  url: string;
+}
+
+export interface SystemConnectionList {
+  /** Hosts the settings file names. */
+  allowedHosts: string[];
+  /** False until the server has a master key: access tokens cannot be stored without one. */
+  canStore: boolean;
+  connections: SystemConnection[];
+}
+
+export interface SystemReview {
+  /** Actions that cannot be allowed, and why. */
+  skipped: SkippedAction[];
+  tools: OfferedAction[];
+}
+
+export interface SystemToken {
+  savedAt: number;
+  savedBy: string;
 }
 
 export interface TagAdded {

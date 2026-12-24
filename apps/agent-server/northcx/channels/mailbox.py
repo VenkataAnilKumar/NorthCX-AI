@@ -18,7 +18,8 @@ from urllib.parse import quote
 
 from ..budget_settings import SettingsRepo
 from ..catalog import AgentUnavailable, as_provider
-from ..crawler import private_address, system_resolver
+from ..crawler import system_resolver
+from ..hosts import HostRefused, Resolver, check_host
 from ..outbox import OutboxMessage
 from ..residency import Policy, flow
 from ..tenancy import DEFAULT_TENANT, current_tenant
@@ -167,7 +168,7 @@ def _account(cfg: dict[str, Any]) -> list[Any]:
 
 class Mailbox:
     def __init__(self, settings: SettingsRepo, vault: Vault, repo: EmailRepo, private_hosts: set[str], policy: Policy | None = None, server: MailServer | None = None,
-                 resolver: Callable[[str, int], Awaitable[list[str]]] = system_resolver):
+                 resolver: Resolver = system_resolver):
         self.settings, self.vault, self.repo, self.private_hosts, self.policy = settings, vault, repo, private_hosts, policy
         self.server, self.resolver = server or MailServer(), resolver
         self.runtime: Any = None  # set by the server, with the agents
@@ -203,15 +204,10 @@ class Mailbox:
         return password
 
     async def _check_host(self, host: str, port: int) -> None:
-        if host not in self.private_hosts:
-            try:
-                addresses = await self.resolver(host, port)
-            except OSError:
-                raise MailboxError(400, f"There is no server called {host}. Check the spelling.") from None
-            if not addresses or any(private_address(a) for a in addresses):
-                raise MailboxError(400, f"{host} is inside a private network. If that is right, whoever runs the server adds it to NORTHCX_PRIVATE_HOSTS.")
-        if self.policy is not None and self.policy.strict and flow("Email", "outbound", host, "", self.policy)["status"] != "ok":
-            raise MailboxError(400, f"The data location rules of this server do not allow {host}. Whoever runs the server can add it to the residency file.")
+        try:
+            await check_host(host, port, name="Email", direction="outbound", private_hosts=self.private_hosts, policy=self.policy, resolver=self.resolver)
+        except HostRefused as e:
+            raise MailboxError(400, str(e)) from None
 
     async def _check_agent(self, agent_id: str) -> None:
         try:

@@ -4377,6 +4377,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/SystemConnectionList",
                   "title": "Response List Connections V1 Connections Get"
                 }
               }
@@ -4390,6 +4391,7 @@
       },
       "post": {
         "summary": "Create Connection",
+        "description": "Ask the system for its actions and, if it answers, save the connection. No action is allowed yet.",
         "operationId": "create_connection_v1_connections_post",
         "requestBody": {
           "content": {
@@ -4407,6 +4409,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/SystemConnection",
                   "title": "Response Create Connection V1 Connections Post"
                 }
               }
@@ -4450,7 +4453,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Get Connection V1 Connections  Connection Id  Get"
+                  "title": "Response Get Connection V1 Connections  Connection Id  Get",
+                  "$ref": "#/components/schemas/SystemConnection"
                 }
               }
             }
@@ -4501,7 +4505,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Update Connection V1 Connections  Connection Id  Put"
+                  "title": "Response Update Connection V1 Connections  Connection Id  Put",
+                  "$ref": "#/components/schemas/SystemConnection"
                 }
               }
             }
@@ -4542,7 +4547,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Delete Connection V1 Connections  Connection Id  Delete"
+                  "title": "Response Delete Connection V1 Connections  Connection Id  Delete",
+                  "$ref": "#/components/schemas/Deleted"
                 }
               }
             }
@@ -4596,7 +4602,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Approve Tools V1 Connections  Connection Id  Approve Post"
+                  "title": "Response Approve Tools V1 Connections  Connection Id  Approve Post",
+                  "$ref": "#/components/schemas/SystemConnection"
                 }
               }
             }
@@ -4640,7 +4647,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Check Connection V1 Connections  Connection Id  Check Post"
+                  "title": "Response Check Connection V1 Connections  Connection Id  Check Post",
+                  "$ref": "#/components/schemas/SystemCheck"
                 }
               }
             }
@@ -4684,7 +4692,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Review Connection V1 Connections  Connection Id  Review Post"
+                  "title": "Response Review Connection V1 Connections  Connection Id  Review Post",
+                  "$ref": "#/components/schemas/SystemReview"
                 }
               }
             }
@@ -16701,6 +16710,19 @@
             ],
             "title": "Secret"
           },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token"
+          },
           "trusted": {
             "type": "boolean",
             "title": "Trusted",
@@ -16754,6 +16776,19 @@
             "type": "boolean",
             "title": "Clearsecret",
             "default": false
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token"
           }
         },
         "type": "object",
@@ -20239,6 +20274,64 @@
           "note"
         ],
         "title": "NoteBody"
+      },
+      "OfferedAction": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "serverName": {
+            "type": "string",
+            "title": "Servername"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Inputs"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "reads",
+              "changes"
+            ],
+            "title": "Access"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint",
+            "description": "Send it back when allowing the action, so that exactly what was seen is allowed."
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved"
+          },
+          "changed": {
+            "type": "boolean",
+            "title": "Changed",
+            "description": "It was allowed, and the system has changed it since."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "serverName",
+          "description",
+          "inputs",
+          "access",
+          "fingerprint",
+          "approved",
+          "changed"
+        ],
+        "title": "OfferedAction"
       },
       "OrderMatch": {
         "properties": {
@@ -23789,6 +23882,25 @@
         ],
         "title": "SimulationTrial"
       },
+      "SkippedAction": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "reason"
+        ],
+        "title": "SkippedAction"
+      },
       "SourceBody": {
         "properties": {
           "id": {
@@ -24027,6 +24139,248 @@
           "delivered"
         ],
         "title": "StatusEvent"
+      },
+      "SystemCheck": {
+        "properties": {
+          "reachable": {
+            "type": "boolean",
+            "title": "Reachable"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "added": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Added"
+          },
+          "changed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Changed"
+          },
+          "removed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Removed"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "reachable",
+          "message",
+          "added",
+          "changed",
+          "removed"
+        ],
+        "title": "SystemCheck"
+      },
+      "SystemConnection": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "host": {
+            "type": "string",
+            "title": "Host"
+          },
+          "trusted": {
+            "type": "boolean",
+            "title": "Trusted",
+            "description": "Whether the system is believed when it says that an action only looks things up. If not, every action waits for a person."
+          },
+          "secret": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret",
+            "description": "The name of the credential, never its value."
+          },
+          "token": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SystemToken"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the access token was entered in the app, and by whom. None when there is none, or it comes from the settings file."
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem",
+            "description": "Why the system or one of its actions could not be used the last time an agent tried."
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ShopAction"
+            },
+            "type": "array",
+            "title": "Actions",
+            "description": "The allowed actions."
+          },
+          "approvedTools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Approvedtools"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "updatedBy": {
+            "type": "string",
+            "title": "Updatedby"
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "url",
+          "host",
+          "trusted",
+          "secret",
+          "token",
+          "enabled",
+          "problem",
+          "actions",
+          "approvedTools",
+          "createdBy",
+          "createdAt",
+          "updatedBy",
+          "updatedAt"
+        ],
+        "title": "SystemConnection"
+      },
+      "SystemConnectionList": {
+        "properties": {
+          "connections": {
+            "items": {
+              "$ref": "#/components/schemas/SystemConnection"
+            },
+            "type": "array",
+            "title": "Connections"
+          },
+          "allowedHosts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowedhosts",
+            "description": "Hosts the settings file names."
+          },
+          "canStore": {
+            "type": "boolean",
+            "title": "Canstore",
+            "description": "False until the server has a master key: access tokens cannot be stored without one."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "connections",
+          "allowedHosts",
+          "canStore"
+        ],
+        "title": "SystemConnectionList"
+      },
+      "SystemReview": {
+        "properties": {
+          "tools": {
+            "items": {
+              "$ref": "#/components/schemas/OfferedAction"
+            },
+            "type": "array",
+            "title": "Tools"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/SkippedAction"
+            },
+            "type": "array",
+            "title": "Skipped",
+            "description": "Actions that cannot be allowed, and why."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tools",
+          "skipped"
+        ],
+        "title": "SystemReview"
+      },
+      "SystemToken": {
+        "properties": {
+          "savedAt": {
+            "type": "number",
+            "title": "Savedat"
+          },
+          "savedBy": {
+            "type": "string",
+            "title": "Savedby"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "savedAt",
+          "savedBy"
+        ],
+        "title": "SystemToken"
       },
       "TagAdded": {
         "properties": {

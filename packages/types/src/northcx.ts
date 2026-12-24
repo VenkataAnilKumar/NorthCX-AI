@@ -93,6 +93,25 @@ export interface NorthCXNewAccessKey {
 
 export type NorthCXChannel = AgentServer.Channel;
 
+export type NorthCXSystem = AgentServer.SystemConnection;
+
+export type NorthCXSystemList = AgentServer.SystemConnectionList;
+
+export type NorthCXSystemReview = AgentServer.SystemReview;
+
+export interface NorthCXSystemInput {
+  name: string;
+  token?: string;
+  url: string;
+}
+
+export interface NorthCXSystemChange {
+  enabled?: boolean;
+  id: string;
+  token?: string;
+  trusted?: boolean;
+}
+
 export type NorthCXShop = AgentServer.ShopConnection;
 
 export type NorthCXShopSettings = AgentServer.ShopSettings;

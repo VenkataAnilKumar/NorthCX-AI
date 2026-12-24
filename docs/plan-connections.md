@@ -47,7 +47,7 @@ One new menu item, **Connections**, next to People, with two lists.
 
 ## Steps
 
-Steps 1 to 3 are done. The first two were built together, because a store for passwords is of no use without a form that saves one. Email was tested with a test mail server; a mail provider such as Gmail has not been tried yet. The shop was tested with a real WooCommerce shop on the test machine and a stand-in for the payment company.
+Steps 1 to 4 are done. The first two were built together, because a store for passwords is of no use without a form that saves one. Email was tested with a test mail server; a mail provider such as Gmail has not been tried yet. The shop was tested with a real WooCommerce shop on the test machine and a stand-in for the payment company. Other systems were tested with two MCP servers on the test machine, not with a real company's.
 
 | Step | What                                     | Done when                                                                                                                                           |
 | ---- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |

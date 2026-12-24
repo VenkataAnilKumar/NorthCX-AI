@@ -3,7 +3,8 @@
 Every call opens its own connection, because the 2026-07-28 revision has no sessions (older servers are reached through the SDK's handshake fallback).
 The operator's rules are applied here, not by the server's good behaviour: the server's host must be on the allowlist, the address must be https (http
 only for localhost), a redirect of any kind is refused, a call times out, a result over the size cap is refused, and calls are rate limited. The
-credential is looked up by name in the secret store when the call is made and is never part of a message that is returned.
+credential is looked up by name in the secret store when the call is made, or given by `prepare`, which runs before every connection; it is never part of
+a message that is returned.
 
 Every failure is an `McpError` whose text is written for the person or agent who reads it (what failed and what to do), never a traceback or an address."""
 from __future__ import annotations
@@ -11,7 +12,7 @@ from __future__ import annotations
 import json
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Any, AsyncIterator
+from typing import Any, AsyncIterator, Awaitable, Callable
 from urllib.parse import urlsplit
 
 import anyio
@@ -53,7 +54,9 @@ def _leaf(e: BaseException) -> BaseException:
 
 class McpClient:
     def __init__(self, name: str, url: str, allowed_hosts: set[str], *, secret: str | None = None, timeout: float = 30.0, max_result_bytes: int = MAX_RESULT_BYTES,
-                 calls_per_minute: float = 60, limiter: RateLimiter | None = None, transport: httpx2.AsyncBaseTransport | None = None, mode: str = "auto"):
+                 calls_per_minute: float = 60, limiter: RateLimiter | None = None, transport: httpx2.AsyncBaseTransport | None = None, mode: str = "auto",
+                 prepare: Callable[[], Awaitable[str | None]] | None = None):
+        """`prepare` may refuse the connection by raising `McpError`, and returns the access token when it is not in the secret store."""
         parts = urlsplit(url)
         host = (parts.hostname or "").lower()
         local = host in ("localhost", "127.0.0.1", "::1")
@@ -66,12 +69,16 @@ class McpClient:
         self.name, self.url, self.secret, self.timeout, self.mode = name, url, secret, timeout, mode
         self.max_result_bytes, self.calls_per_minute = max_result_bytes, calls_per_minute
         self.limiter = limiter or RateLimiter()
-        self._transport = transport
+        self._transport, self._prepare = transport, prepare
+        self._token: str | None = None  # the last one sent, to take it out of answers
 
     @asynccontextmanager
     async def _connect(self, secrets: SecretStore) -> AsyncIterator[Client]:
         headers: dict[str, str] = {}
-        if self.secret:
+        self._token = await self._prepare() if self._prepare is not None else None
+        if self._token:
+            headers["authorization"] = f"Bearer {self._token}"
+        elif self.secret:
             try:
                 headers["authorization"] = f"Bearer {secrets.get(self.secret)}"
             except KeyError:
@@ -124,11 +131,16 @@ class McpClient:
         if result.result_type != "complete":
             raise McpError(f"The {self.name} system asked for more input, which an agent cannot give. Hand this to a person.")
         if result.is_error:
-            raise McpError(f"The {self.name} system reported a problem: {text[:MAX_ERROR_TEXT]}")
+            raise McpError(f"The {self.name} system reported a problem: {self._clean(text)[:MAX_ERROR_TEXT]}")
         out: Any = result.structured_content if result.structured_content is not None else {"text": text}
         omitted = sum(1 for b in result.content if getattr(b, "type", None) != "text")
         if omitted and isinstance(out, dict) and result.structured_content is None:
             out["omitted"] = f"{omitted} item(s) that are not text"
-        if len(json.dumps(out, default=str).encode()) > self.max_result_bytes:
+        written = json.dumps(out, default=str)
+        if len(written.encode()) > self.max_result_bytes:
             raise McpError(f"The {self.name} system's answer is larger than the {self.max_result_bytes // 1024} KB allowed, so it was not used.")
-        return out
+        return out if self._clean(written) == written else {"text": self._clean(written)}
+
+    def _clean(self, text: str) -> str:
+        """Without the access token, should the system repeat it."""
+        return text.replace(self._token, "[hidden]") if self._token else text

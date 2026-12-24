@@ -53,7 +53,8 @@ def build_agents(c: SimpleNamespace) -> None:
         runtime.shop.registry = reg
         from northcx.db import PgMcpConnections
         from northcx.mcp_connections import McpConnections
-        runtime.mcp = McpConnections(PgMcpConnections(c.engine) if c.db_url else None, reg, allowed_hosts_from(os.environ.get("NORTHCX_MCP_HOSTS"), "NORTHCX_MCP_HOSTS"), secrets)
+        runtime.mcp = McpConnections(PgMcpConnections(c.engine) if c.db_url else None, reg, allowed_hosts_from(os.environ.get("NORTHCX_MCP_HOSTS"), "NORTHCX_MCP_HOSTS"), secrets,
+                                     vault=runtime.vault, settings=runtime.shop.settings, private_hosts=runtime.shop.private_hosts)
         print(f"Tool secrets available: {', '.join(secrets.names()) or 'none'}")
         specs = {s.id: reg.pin_skills(s, overwrite=True) for s in load_specs(specs_dir)}  # spec files follow the skill files; the digest includes them
         baseline = {}

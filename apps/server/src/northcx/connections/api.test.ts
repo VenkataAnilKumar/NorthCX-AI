@@ -76,4 +76,25 @@ describe('ConnectionsApi', () => {
     await service.removeShop();
     expect(sent(2)).toMatchObject({ init: { method: 'DELETE' }, url: shop });
   });
+
+  it('connects another system and allows exactly what was seen', async () => {
+    const systems = 'http://northcx.test:8010/v1/connections';
+    answer({ id: 'a1' });
+    await service.addSystem({ name: 'stock', token: 't', url: 'https://mcp.stock.test/mcp' });
+    expect(sent()).toMatchObject({ init: { method: 'POST' }, url: systems });
+
+    answer({ id: 'a1' });
+    await service.changeSystem({ enabled: false, id: 'a1' });
+    expect(sent(1)).toMatchObject({
+      init: { body: '{"enabled":false}', method: 'PUT' },
+      url: `${systems}/a1`,
+    });
+
+    answer({ id: 'a1' });
+    await service.allowActions('a1', { stock__find: 'f1' });
+    expect(sent(2)).toMatchObject({
+      init: { body: '{"tools":{"stock__find":"f1"}}' },
+      url: `${systems}/a1/approve`,
+    });
+  });
 });

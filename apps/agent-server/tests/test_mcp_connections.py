@@ -144,10 +144,12 @@ async def test_a_connection_whose_host_is_no_longer_allowed_is_left_out_at_start
 
 
 @pytest.mark.parametrize("name, url, secret, status, fragment", [
-    ("Bad Name", URL, None, 400, "lowercase"), ("shop", "https://evil.example.com/mcp", None, 400, "allowed list"), ("shop", "http://orders.example.com/mcp", None, 400, "https"),
+    ("Bad Name", URL, None, 400, "lowercase"), ("shop", "https://inside.example.com/mcp", None, 400, "private network"), ("shop", "http://orders.example.com/mcp", None, 400, "https"),
     ("shop", URL, "missing", 400, "not configured")])
 async def test_a_connection_that_breaks_the_rules_is_refused_with_what_to_change(name, url, secret, status, fragment):
-    svc = McpConnections(None, Registry(), {"localhost", "orders.example.com"}, SECRETS)
+    async def inside(host, port):
+        return ["10.0.0.7"]
+    svc = McpConnections(None, Registry(), {"localhost", "orders.example.com"}, SECRETS, resolver=inside)
     with pytest.raises(McpConnectionError) as e:
         await svc.create(name, url, secret, False, "ann")
     assert e.value.status == status and fragment in str(e.value)

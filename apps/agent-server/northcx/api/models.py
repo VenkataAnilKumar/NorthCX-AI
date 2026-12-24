@@ -167,7 +167,8 @@ class EmailTestBody(BaseModel):
 class ConnectionBody(BaseModel):
     name: str = Field(max_length=24)
     url: str = Field(max_length=500)
-    secret: str | None = Field(default=None, max_length=40)
+    secret: str | None = Field(default=None, max_length=40)  # the name of a credential in the settings file
+    token: str | None = Field(default=None, min_length=1, max_length=4000)  # or the access token itself, which is stored encrypted
     trusted: bool = False
 
 
@@ -176,6 +177,7 @@ class ConnectionUpdateBody(BaseModel):
     enabled: bool | None = None
     secret: str | None = Field(default=None, max_length=40)  # a new credential name; send `clearSecret` to remove it
     clear_secret: bool = Field(default=False, alias="clearSecret")
+    token: str | None = Field(default=None, min_length=1, max_length=4000)  # a new access token, which is stored encrypted
     model_config = {"populate_by_name": True}
 
 

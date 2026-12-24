@@ -64,3 +64,41 @@ export const shopRoutes = {
 
   removeShop: personProcedure.mutation(({ ctx }) => call(ctx.northcx.removeShop)),
 };
+
+const systemId = z.object({ id: z.string().min(1).max(40) });
+
+export const systemRoutes = {
+  systems: connectedProcedure.query(({ ctx }) => call(ctx.northcx.systems)),
+
+  addSystem: personProcedure
+    .input(
+      z.object({
+        name: z.string().min(1).max(24),
+        token: z.string().min(1).max(4000).optional(),
+        url: z.string().min(1).max(500),
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.addSystem(input))),
+
+  changeSystem: personProcedure
+    .input(
+      systemId.extend({
+        enabled: z.boolean().optional(),
+        token: z.string().min(1).max(4000).optional(),
+        trusted: z.boolean().optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.changeSystem(input))),
+
+  reviewSystem: personProcedure
+    .input(systemId)
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.reviewSystem(input.id))),
+
+  allowActions: personProcedure
+    .input(systemId.extend({ tools: z.record(z.string().max(100), z.string().max(200)) }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.allowActions(input.id, input.tools))),
+
+  removeSystem: personProcedure
+    .input(systemId)
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.removeSystem(input.id))),
+};

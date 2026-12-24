@@ -5,12 +5,20 @@ import type {
   NorthCXEmailInput,
   NorthCXShop,
   NorthCXShopInput,
+  NorthCXSystem,
+  NorthCXSystemChange,
+  NorthCXSystemInput,
+  NorthCXSystemList,
+  NorthCXSystemReview,
 } from '@northcx/types';
 
 import { NorthCXClient } from '@/server/northcx/shared/client';
 
 const EMAIL = '/v1/channels/email';
 const SHOP = '/v1/shop';
+const SYSTEMS = '/v1/connections';
+/** NorthCX waits up to 30 seconds for a system to answer. */
+const ASKS_THE_SYSTEM = { timeout: 45_000 };
 /** It waits for one or two mail servers, 15 seconds at most for each step. */
 const MAIL = { timeout: 60_000 };
 
@@ -56,5 +64,40 @@ export class ConnectionsApi extends NorthCXClient {
 
   removeShop = async () => {
     await this.request(SHOP, undefined, { method: 'DELETE' });
+  };
+
+  systems = () => this.request<NorthCXSystemList>(SYSTEMS);
+
+  /** NorthCX asks the system for its actions first and saves nothing if that fails. */
+  addSystem = (input: NorthCXSystemInput) =>
+    this.request<NorthCXSystem>(
+      SYSTEMS,
+      input satisfies AgentServer.ConnectionBody,
+      ASKS_THE_SYSTEM,
+    );
+
+  changeSystem = ({ id, ...change }: NorthCXSystemChange) =>
+    this.request<NorthCXSystem>(
+      `${SYSTEMS}/${encodeURIComponent(id)}`,
+      change satisfies AgentServer.ConnectionUpdateBody,
+      { ...ASKS_THE_SYSTEM, method: 'PUT' },
+    );
+
+  reviewSystem = (id: string) =>
+    this.request<NorthCXSystemReview>(
+      `${SYSTEMS}/${encodeURIComponent(id)}/review`,
+      {},
+      ASKS_THE_SYSTEM,
+    );
+
+  allowActions = (id: string, tools: Record<string, string>) =>
+    this.request<NorthCXSystem>(
+      `${SYSTEMS}/${encodeURIComponent(id)}/approve`,
+      { tools } satisfies AgentServer.ApproveBody,
+      ASKS_THE_SYSTEM,
+    );
+
+  removeSystem = async (id: string) => {
+    await this.request(`${SYSTEMS}/${encodeURIComponent(id)}`, undefined, { method: 'DELETE' });
   };
 }

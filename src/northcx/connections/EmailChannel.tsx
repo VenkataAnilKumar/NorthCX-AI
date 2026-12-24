@@ -15,6 +15,7 @@ import { keyName, madeBy } from '@/northcx/shared/roles';
 import { api } from './api';
 import { useEmailChannel } from './data';
 import { NoMasterKey } from './NoMasterKey';
+import { useAction } from './useAction';
 import { draftOf, type EmailDraft, inputOf, needsPassword } from './utils';
 
 const WIDE = { width: '100%' };
@@ -198,19 +199,7 @@ const SendTest = memo(() => {
 
 const Standing = memo<ChangedProps & { data: NorthCXEmailChannel; settings: NorthCXEmailSettings }>(
   ({ data: { checkedAt, problem, skipped, waiting }, onChanged, settings: { enabled } }) => {
-    const [busy, setBusy] = useState(false);
-    const run = async (action: () => Promise<unknown>, done: string) => {
-      setBusy(true);
-      try {
-        await action();
-        toast.success(done);
-      } catch (e) {
-        toast.error((e as Error).message);
-      } finally {
-        await onChanged().catch(() => {});
-        setBusy(false);
-      }
-    };
+    const { busy, run } = useAction(onChanged);
     const remove = () =>
       confirmModal({
         cancelText: 'Keep it',
