@@ -105,11 +105,13 @@ services:
     image: searxng/searxng
     container_name: northcx-searxng
     ports:
-      - '8180:8080'
+      - '127.0.0.1:8180:8080'
     volumes:
       - './searxng-settings.yml:/etc/searxng/settings.yml'
     environment:
       - 'SEARXNG_SETTINGS_FILE=/etc/searxng/settings.yml'
+      # The image's own default needs IPv6
+      - 'GRANIAN_HOST=0.0.0.0'
     restart: always
     networks:
       - northcx-network

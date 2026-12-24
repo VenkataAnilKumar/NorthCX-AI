@@ -19,6 +19,8 @@ services:
         condition: service_healthy
     environment:
       - 'NORTHCX_API_URL=http://agent-server:3000'
+      # The app refuses private addresses. This is the agent server's, so your team's assistants may use its tools
+      - 'SSRF_ALLOW_IP_ADDRESS_LIST=172.30.53.10'
       - 'KEY_VAULTS_SECRET=${KEY_VAULTS_SECRET}'
       - 'AUTH_SECRET=${AUTH_SECRET}'
       - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${NORTHCX_DB_NAME}'
@@ -42,6 +44,13 @@ services:
       - .env
     volumes:
       - 'fts-search-reindex-state:/app/.elasticsearch-reindex'
+    healthcheck:
+      test: ['CMD', '/bin/wget', '-qO', '/dev/null', 'http://127.0.0.1:3210/readyz']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      # The first start creates the database tables before the app answers
+      start_period: 120s
     restart: always
     networks:
       - northcx-network
@@ -63,7 +72,8 @@ services:
       - 'NORTHCX_DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/northcx_agents'
     restart: always
     networks:
-      - northcx-network
+      northcx-network:
+        ipv4_address: 172.30.53.10
 
   # Makes the agent server's own database, unless it is there already
   agent-database:
@@ -176,7 +186,7 @@ services:
         rc alias set store http://rustfs:9000 "$$STORE_KEY" "$$STORE_SECRET" > /dev/null
         case "$${1:-}" in
           backup) rc mirror --overwrite store/northcx /backup ;;
-          restore) rc mirror --overwrite /backup store/northcx ;;
+          restore) rc mb store/northcx --ignore-existing; rc mirror --overwrite /backup store/northcx ;;
           *) echo 'Say backup or restore.'; exit 2 ;;
         esac
       - files
@@ -203,11 +213,11 @@ services:
       - './searxng-settings.yml:/etc/searxng/settings.yml'
     environment:
       - 'SEARXNG_SETTINGS_FILE=/etc/searxng/settings.yml'
+      # The image's own default needs IPv6
+      - 'GRANIAN_HOST=0.0.0.0'
     restart: always
     networks:
       - northcx-network
-    env_file:
-      - .env
 
   # ---------------------------------------------------------------------------
   # Optional: self-hosted single-node Elasticsearch for NorthCX full-text search.
@@ -329,6 +339,12 @@ services:
 networks:
   northcx-network:
     driver: bridge
+    ipam:
+      config:
+        # Fixed, because the agent server needs an address that stays the same. If your own network
+        # uses this range, change it here and in the two places that say 172.30.53.10.
+        - subnet: 172.30.53.0/24
+          ip_range: 172.30.53.128/25
 
 volumes:
   redis_data:

@@ -31,7 +31,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - The GitHub and feedback links in the app open this repository. Before, they opened the older NorthCX one.
 - `pnpm start` reads `.env` by itself.
 - For developers: each tab has one folder in `src/northcx` and one in `apps/server/src/northcx`, and the linter refuses imports between tabs. Nothing changes on screen.
-- For developers: the app's types for Inbox, Conversations and Agents are written from the agent server (`pnpm agents:types`), so a field renamed there fails the app's type check.
+- For developers: the app's types for every tab are written from the agent server (`pnpm agents:types`), so a field renamed there fails the app's type check.
 - The team's helpers are called assistants. "Agent" means the one that talks to customers.
 - Websites are marked with a globe. Before, an outside service was asked for each site's icon.
 - Pictures, video and music, Environments, Devices, Subscription accounts and Labs are no longer in the menus or in search. Experiments someone had switched on in Labs stay on.
@@ -39,10 +39,16 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - Every package, setting, file and saved name now says NorthCX. Settings that began with an older name must be renamed in `.env`: see "Move an earlier copy to this version" in [the setup guide](./docs/setup.md).
 - The marketplace, the agent list and the plugin list have no default address. They stay empty until you set one.
 - Signing in to ChatGPT or Copilot now identifies the app as NorthCX. This has not been tested, and those services may refuse it.
-- The Docker files build this app. They have not been tested.
+- The Docker files build and run this app, the agent server, both databases, file storage and web search: see "Run it in Docker" in [the setup guide](./docs/setup.md).
+- In Docker, the databases answer only on the computer they run on. Before, anyone on the same network could reach Redis, which has no password.
+- `JWKS_KEY` is a setting to add, with `node scripts/makeSigningKey.mjs >> .env`. Without it, assistants cannot read uploaded files.
 
 ### Fixed
 
+- In Docker, anyone who had an uploaded file's address could open it without signing in. Now only the app's own links open files, and they expire.
+- In Docker, the web search program was given every password and key in `.env`. It gets none now, and it starts on computers without IPv6.
+- In Docker, assistants could not use the agent server's tools, because the app refused its address.
+- In Docker, the storage password was printed in the log at every start.
 - On a phone, someone whose browser or earlier choice was Arabic, Hebrew or another right-to-left language still got a mirrored page after the app became English-only. The page shown to old browsers still switched to Chinese. Both are now always English.
 - On a phone, opening Settings by its address showed two headers, the vault's title was a code name, and the pages for paid plans were blank. Settings now opens its list, the vault has its name, and those pages lead back to Settings.
 - Pages for projects and learned rules, when switched off, sent people to Labs. They now lead home.

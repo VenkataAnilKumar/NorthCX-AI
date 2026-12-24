@@ -119,13 +119,11 @@ Nothing people see changes in this phase, and no NorthCX test is removed or weak
 
 Done when a test stops the server during a refund, starts it again, and finds one item to check, one refund at most and an audit entry.
 
-**3.2 Generated types (done for Inbox, Conversations and Agents).** The app's types for these tabs come from the agent server's own description of its answers, in `packages/types/src/agentServer.ts`. `pnpm agents:types` writes that file, and the agent server's tests fail when it is out of date. The same tests call the routes and compare the real answers with the description. The other tabs' types are still written by hand, apart from the list of access keys and the overview figures.
-
-- Convert each other tab when phase 4 or 5 next changes it, and the rest by the end of phase 5.
+**3.2 Generated types (done).** The app's types for every tab come from the agent server's own description of its answers, in `packages/types/src/agentServer.ts`. `pnpm agents:types` writes that file, and the agent server's tests fail when it is out of date. The same tests call the routes and compare the real answers with the description. An agent's settings, a test and an automation keep types written by hand, because people write those files themselves and the server checks them when they are saved.
 
 Tried: with one field per tab renamed on the server, the type check failed in the screens that use it.
 
-**3.3 Backups (done, except uploaded files and Docker, which were not tried).** The agent server has a backup and restore command. The app's own database has nothing written down. Describe one backup for both databases, the uploaded files and the secrets that unlock saved keys. Done when a backup restored on an empty machine opens with the same conversations, audit log and sign-ins.
+**3.3 Backups (done).** The [setup guide](./setup.md) describes one backup for both databases, the uploaded files and the secrets that unlock saved keys, with and without Docker. Tried: backups restored into empty databases and an empty file store opened with the same conversations, audit log, sign-ins and files.
 
 ## Phase 4. A real AI model, then the missing features
 
@@ -216,4 +214,4 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 
 - **LobeHub's fixes.** The more is removed, the more of their later fixes, including security fixes, have to be copied by hand.
 - **The licence does not change.** The app is still built on LobeHub's code, so the repository stays private and the copyright notices stay.
-- **Not tested yet:** a real AI model, real shop and messaging accounts, and the Docker setup.
+- **Not tested yet:** a real AI model, real shop and messaging accounts, and the Docker setup on another computer.
