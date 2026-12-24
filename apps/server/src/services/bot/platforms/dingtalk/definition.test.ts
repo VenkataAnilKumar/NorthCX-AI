@@ -19,7 +19,7 @@ describe('dingtalk platform definition', () => {
     expect(serialized).toBeDefined();
     expect(serialized).not.toHaveProperty('clientFactory');
     expect(serialized).toMatchObject({
-      documentation: { setupGuideUrl: expect.stringContaining('/channels/dingtalk') },
+      documentation: { portalUrl: 'https://open-dev.dingtalk.com/' },
       name: 'DingTalk',
     });
   });

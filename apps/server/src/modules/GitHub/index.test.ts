@@ -20,7 +20,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -29,7 +29,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'develop',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -41,7 +41,7 @@ describe('GitHub', () => {
         branch: 'feature',
         owner: 'northcx',
         path: 'new-ui/src/components',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -76,7 +76,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
       expect(result.path).toBeUndefined();
     });
@@ -120,7 +120,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -129,7 +129,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -138,7 +138,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -147,7 +147,7 @@ describe('GitHub', () => {
       expect(result).toEqual({
         branch: 'dev',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
     });
 
@@ -174,7 +174,7 @@ describe('GitHub', () => {
       const url = gh.buildRepoZipUrl({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
       expect(url).toBe('https://github.com/northcx/workspace/archive/refs/heads/main.zip');
     });
@@ -183,7 +183,7 @@ describe('GitHub', () => {
       const url = gh.buildRepoZipUrl({
         branch: 'feature/new-ui',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
       expect(url).toBe(
         'https://github.com/northcx/workspace/archive/refs/heads/feature/new-ui.zip',
@@ -199,7 +199,7 @@ describe('GitHub', () => {
         branch: 'main',
         filePath: 'README.md',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
       expect(url).toBe('https://raw.githubusercontent.com/northcx/workspace/main/README.md');
     });
@@ -209,7 +209,7 @@ describe('GitHub', () => {
         branch: 'develop',
         filePath: 'src/components/Button/index.tsx',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
       expect(url).toBe(
         'https://raw.githubusercontent.com/northcx/workspace/develop/src/components/Button/index.tsx',
@@ -239,7 +239,7 @@ describe('GitHub', () => {
       const result = await gh.downloadRepoZip({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
 
       expect(result).toBeInstanceOf(Buffer);
@@ -280,7 +280,7 @@ describe('GitHub', () => {
         gh.downloadRepoZip({
           branch: 'main',
           owner: 'northcx',
-          repo: 'northcx',
+          repo: 'workspace',
         }),
       ).rejects.toThrow(GitHubDownloadError);
     });
@@ -296,7 +296,7 @@ describe('GitHub', () => {
       await customGh.downloadRepoZip({
         branch: 'main',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
 
       expect(mockFetch).toHaveBeenCalledWith(expect.any(String), {
@@ -330,7 +330,7 @@ describe('GitHub', () => {
         branch: 'main',
         filePath: 'README.md',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
 
       expect(result).toBe(mockContent);
@@ -356,7 +356,7 @@ describe('GitHub', () => {
           branch: 'main',
           filePath: 'non-existent.md',
           owner: 'northcx',
-          repo: 'northcx',
+          repo: 'workspace',
         }),
       ).rejects.toThrow(GitHubNotFoundError);
     });
@@ -385,7 +385,7 @@ describe('GitHub', () => {
         branch: 'main',
         filePath: 'image.png',
         owner: 'northcx',
-        repo: 'northcx',
+        repo: 'workspace',
       });
 
       expect(result).toBeInstanceOf(Buffer);
@@ -394,7 +394,7 @@ describe('GitHub', () => {
 
   describe('resolveCommit', () => {
     const gh = new GitHub();
-    const info = { branch: 'main', owner: 'northcx', repo: 'northcx' };
+    const info = { branch: 'main', owner: 'northcx', repo: 'workspace' };
 
     afterEach(() => {
       vi.unstubAllGlobals();
@@ -425,9 +425,9 @@ describe('GitHub', () => {
 
   describe('downloadRefZip', () => {
     const gh = new GitHub();
-    const info = { branch: 'main', owner: 'northcx', repo: 'northcx' };
+    const info = { branch: 'main', owner: 'northcx', repo: 'workspace' };
     const commit = 'a'.repeat(40);
-    const files = { 'northcx-main/SKILL.md': strToU8('# Skill') };
+    const files = { 'workspace-main/SKILL.md': strToU8('# Skill') };
     // GitHub writes the commit into the archive comment, which closes the file.
     const withComment = (zip: Uint8Array, comment: string) => {
       const archive = Buffer.concat([zip, Buffer.from(comment, 'latin1')]);

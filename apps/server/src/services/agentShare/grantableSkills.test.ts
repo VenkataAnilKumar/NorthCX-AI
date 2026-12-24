@@ -10,7 +10,10 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@northcx/builtin-skills', () => ({
-  builtinSkills: [{ description: 'NorthCX', identifier: 'northcx', name: 'NorthCX' }],
+  builtinSkills: [
+    { description: 'Artifacts', identifier: 'northcx-artifacts', name: 'Artifacts' },
+    { description: 'NorthCX', identifier: 'northcx-app', name: 'NorthCX' },
+  ],
 }));
 // Constructor mocks must be `function`s: `new` on an arrow-function mock throws.
 vi.mock('@/database/models/agentSkill', () => ({
@@ -97,7 +100,9 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).toContain('northcx');
+      expect(skills.map((skill) => skill.identifier)).toContain('northcx-artifacts');
+      // It teaches the command-line tool, and none is published.
+      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx-app');
     });
 
     it('keeps implicit builtin skills for an owner with no settings row', async () => {
@@ -111,7 +116,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).toContain('northcx');
+      expect(skills.map((skill) => skill.identifier)).toContain('northcx-artifacts');
     });
 
     it('does not offer legacy builtin skills when the settings read fails', async () => {
@@ -125,7 +130,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx');
+      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx-artifacts');
     });
 
     it('does not auto-grant implicit builtin skills to a visitor run', async () => {
@@ -136,7 +141,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx');
+      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx-artifacts');
       expect(mocks.getUserSettings).not.toHaveBeenCalled();
     });
   });

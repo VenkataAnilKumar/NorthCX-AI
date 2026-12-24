@@ -28,7 +28,7 @@ describe('agent intervention identity', () => {
         userId: 'user-1',
         workspaceId: 'workspace-1',
       }),
-    ).toBe('4369e854-719f-5301-bfa4-1f0742eec6ac');
+    ).toBe('b0531acd-16de-56d9-b5c5-8983795ae3c1');
   });
 
   it('separates personal and workspace activity identities', () => {
@@ -49,17 +49,17 @@ describe('agent intervention identity', () => {
       workspaceId: 'workspace-1',
     };
     expect(deriveAgentInterventionContinuationOperationId(identity)).toBe(
-      'op_intervention_51a814d5e7e4ad0ecfb33c23accbe0a8',
+      'op_intervention_b15d7faae6b1b28258f66024ae0bc228',
     );
     expect(deriveAgentInterventionContinuationMessageId(identity)).toBe(
-      'msg_intervention_d923f5edbc2c59f46743dca97689eb73',
+      'msg_intervention_2fb1128f7b63cfcb67dbbad979429ec8',
     );
     expect(
       deriveAgentInterventionQueueDeduplicationId(
-        'op_intervention_51a814d5e7e4ad0ecfb33c23accbe0a8',
+        'op_intervention_b15d7faae6b1b28258f66024ae0bc228',
         0,
       ),
-    ).toBe('agent-intervention:op_intervention_51a814d5e7e4ad0ecfb33c23accbe0a8:0');
+    ).toBe('agent-intervention:op_intervention_b15d7faae6b1b28258f66024ae0bc228:0');
     expect(
       deriveAgentInterventionContinuationOperationId({ ...identity, userId: 'user-2' }),
     ).not.toBe(deriveAgentInterventionContinuationOperationId(identity));

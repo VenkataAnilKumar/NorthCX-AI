@@ -160,10 +160,10 @@ describe('project.create duplicate field codes', () => {
   });
 
   it('answers a taken identifier with the identifier code the create forms key off', async () => {
-    mocks.create.mockRejectedValue(new mocks.ProjectIdentifierTakenError('NORTHCX'));
+    mocks.create.mockRejectedValue(new mocks.ProjectIdentifierTakenError('NCX'));
 
     await expect(
-      caller('ws-1').create({ identifier: 'NORTHCX', name: 'Launch' }),
+      caller('ws-1').create({ identifier: 'NCX', name: 'Launch' }),
     ).rejects.toMatchObject({ code: 'CONFLICT', message: 'DUPLICATE_PROJECT_IDENTIFIER' });
     expect(mocks.createDefaultChannel).not.toHaveBeenCalled();
   });
