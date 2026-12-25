@@ -8,7 +8,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done                 |
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done                 |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Done, except Shopify |
-| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | 5.1 to 5.4 are done  |
+| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Done                 |
 | 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started          |
 | 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started          |
 | -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started          |
@@ -185,7 +185,7 @@ Tested in a test copy with signed calls from the command line. Not tried: a real
 
 **5.4 One reference number (done)** follows a request through both servers into their logs. A fault shows it on the screen; an error people can put right themselves does not.
 
-**5.5 Measure before scaling.** Run the existing load tool against the Docker setup, record the results in the docs, and set targets from them. No capacity figure is claimed before that.
+**5.5 Measure before scaling (done).** The load tool ran against the Docker setup. [The results and the target](../apps/agent-server/docs/deployment-guide.md#how-much-one-agent-server-handles): one agent server answers about 25 messages a second, and up to 20 a second it adds less than 0.2 seconds to 95 of 100 answers.
 
 How it grows, in the order to use it, each only when a measurement shows the need:
 

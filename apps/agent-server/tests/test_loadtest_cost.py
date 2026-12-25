@@ -41,6 +41,18 @@ def test_failures_to_connect_are_counted_not_raised():
     assert r.statuses["network"] >= 2 and r.error_rate == 1.0 and r.failures
 
 
+def test_a_refused_request_counts_as_failed_since_such_a_run_does_not_measure_speed():
+    r = loadtest.Report(loadtest.Profile())
+    r.statuses.update({201: 1, 200: 1, 429: 2})
+    r.latencies["chat"] = [0.1] * 4
+    assert r.error_rate == 0.5
+
+
+def test_against_a_server_the_report_says_whose_event_loop_it_is():
+    r = loadtest.Report(loadtest.Profile(), seconds=1.0, loop_lag_ms=[1.0, 2.0])
+    assert "of this load tool" in loadtest.format_summary(r.summary())
+
+
 def test_tokens_are_estimated_from_text_size():
     assert cost.tokens("abcd") == 1 and cost.tokens("a" * 401) == 101 and cost.tokens({"a": [1, 2]}) > 0
 

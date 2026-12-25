@@ -161,6 +161,36 @@ A connection pooler has to be in session mode: in transaction mode the tenant se
 
 Things to know. Chat turns that ask a person to approve something wait in the database, so any replica can finish them. A crawl runs in the process that was asked to start it (an API replica when you start one from the app) and reports progress to the database; if that process stops, its crawl stops and the job shows as running until its heartbeat goes stale after five minutes. Give workers the `/ready` check but no route from the load balancer. `tests/test_multi_replica.py` starts two API replicas and two workers against one database as part of the normal backend test run.
 
+## How much one agent server handles
+
+Measured on 25 December 2026 with `python -m northcx.loadtest` against the Docker setup: one `agent-server`, one `agent-worker` and PostgreSQL. All of it, and the load tool, shared one machine with 4 processor cores (Intel Xeon, 2.1 GHz) and 16 GB of memory. The demo model answered, which takes no time, so **the times are what NorthCX adds to each message. Your AI model's time comes on top.**
+
+| Customers at once | Pause between messages | Messages a second | Half of the answers within | 95 of 100 within | One core used by `agent-server` |
+| ----------------- | ---------------------- | ----------------- | -------------------------- | ---------------- | ------------------------------- |
+| 400               | 20 seconds             | 5                 | 58 ms                      | 127 ms           | 32%                             |
+| 10                | 1 second               | 7                 | 48 to 58 ms                | 84 to 91 ms      | 33 to 38%                       |
+| 20                | 1 second               | 15                | 61 to 62 ms                | 104 to 128 ms    | 56 to 61%                       |
+| 30                | 1 second               | 21                | 67 to 76 ms                | 171 to 172 ms    | 75 to 98%                       |
+| 50                | 1 second               | 26                | 456 ms                     | 1,105 ms         | 100%                            |
+
+Pauses vary around the value shown, as people's do. The rows with 10, 20 and 30 customers were run twice, the others once. In the first row each customer had one conversation of up to four messages, so fewer were writing towards the end. No request was refused or failed. CPU is one reading during the run.
+
+- **The limit is one processor core of `agent-server`,** at about 25 messages a second. PostgreSQL used about a third of a core then. A faster core helps, more cores do not. The time is spread over many small database steps, with no single slow one.
+- **Target for a release:** on a machine like this one, 20 customers with a pause of 1 second get 95 of 100 answers within 250 ms, and no request is refused or fails.
+- **When to add a second `agent-server`:** when it stays above 60% of a core at your busiest time. The Docker setup runs one. More need your own load balancer in front: see "Running several processes" above.
+
+To check the target on your own machine, use a copy without real customers, because the tool writes conversations into the database:
+
+```bash
+docker compose exec agent-server python -m northcx.keys create --name "Load test" --role channel --days 1
+docker compose exec agent-server python -m northcx.loadtest --url http://localhost:3000 --key KEY \
+  --users 20 --conversations 80 --think-ms 1000 --max-p95-ms 250 --max-error-rate 0
+```
+
+It ends with `MISSED TARGET` and exit code 1 when the target is missed.
+
+Not measured: a real AI model, several `agent-server` copies, a large database, a heavy job in the worker during conversations, many colleagues with the app open, and more than 5 minutes of load.
+
 ## Behind a reverse proxy
 
 Terminate TLS at a proxy and keep the API on a private network. Tell uvicorn which proxy to trust so per-address limits see the real client: set `FORWARDED_ALLOW_IPS` to the proxy's address (uvicorn's own setting; the default only trusts 127.0.0.1). Without it every client appears to have the proxy's address, and one noisy client can trigger limits for everyone. With several replicas set `NORTHCX_LIMITS_BACKEND=postgres` so rate limits and daily token budgets are shared (a proxy limit in front is still a good first line of defence). Requests are capped by size per endpoint (1 MB, 11 MB for uploads); set the proxy's body limit at or above 12 MB.

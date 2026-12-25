@@ -5,7 +5,7 @@
 
 Each simulated customer gets a chat token, then talks for a few turns (order questions, small talk, a request for a person), pausing between
 messages like a person. The report gives throughput, errors by status, and reply-time percentiles overall and per kind of request, plus how far
-the server's event loop fell behind (a sign it is saturated). In-process mode uses the offline demo model with an optional added delay standing
+the event loop of this program fell behind: in-process that is the server's own, with `--url` only the load tool's. In-process mode uses the offline demo model with an optional added delay standing
 in for model latency, so it measures what the PLATFORM costs per turn, not what any model costs. Against a server you run, results include your
 database, your model and your network.
 
@@ -57,7 +57,8 @@ class Report:
 
     @property
     def error_rate(self) -> float:
-        bad = sum(n for s, n in self.statuses.items() if s == "network" or (isinstance(s, int) and s >= 500))
+        """Every request here is valid, so a refusal counts too: a run the rate limit cuts short does not measure speed."""
+        bad = sum(n for s, n in self.statuses.items() if s == "network" or s >= 400)
         return bad / self.requests if self.requests else 0.0
 
     def pct(self, op: str | None, q: float) -> float | None:
@@ -166,7 +167,7 @@ def format_summary(s: dict[str, Any]) -> str:
     for op, v in s["latencyMs"].items():
         lines.append(f"{op:12} {v['p50']!s:>8} {v['p90']!s:>8} {v['p95']!s:>8} {v['p99']!s:>8} {v['max']!s:>8} {v['n']:>6}")
     if s["eventLoopLagMs"]:
-        lines.append(f"event loop lag: p95 {s['eventLoopLagMs']['p95']} ms, max {s['eventLoopLagMs']['max']} ms (over ~50 ms means the process is saturated)")
+        lines.append(f"event loop lag: p95 {s['eventLoopLagMs']['p95']} ms, max {s['eventLoopLagMs']['max']} ms ({'over ~50 ms means the server is saturated' if s['memoryMb'] else 'of this load tool; over ~50 ms means the tool is the limit, not the server'})")
     if s["memoryMb"]:
         lines.append(f"memory: {s['memoryMb']['before']} MB -> {s['memoryMb']['after']} MB")
     return "\n".join(lines)
@@ -199,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model-ms", type=float, default=0.0, help="in-process only: added delay per model call, standing in for model latency")
     ap.add_argument("--agent", default="support")
     ap.add_argument("--max-p95-ms", type=float, help="fail if the chat reply time p95 is above this")
-    ap.add_argument("--max-error-rate", type=float, default=0.01, help="fail if more than this share of requests fail with 5xx or network errors")
+    ap.add_argument("--max-error-rate", type=float, default=0.01, help="fail if more than this share of requests is refused or fails")
     ap.add_argument("--json", dest="json_out")
     a = ap.parse_args(argv)
     p = Profile(a.users, a.conversations, a.turns, a.think_ms, a.ramp_s, a.agent)
