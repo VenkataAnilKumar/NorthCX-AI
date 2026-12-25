@@ -626,7 +626,7 @@ export const execAgentThreadRun = async (
       : threadHooks;
 
   // Inherit parent op's trigger so sub-agent rows stay attributable to the
-  // original entry point (chat / bot / cli / eval / …). Lookup is best-effort
+  // original entry point (chat / bot / cli / …). Lookup is best-effort
   // — a missing parent row falls back to undefined and the column stays null.
   let inheritedTrigger: string | undefined;
   // A tab that dispatches a direct @mention passes its own client-local
@@ -660,11 +660,6 @@ export const execAgentThreadRun = async (
       ? { parentOperationId, toolMessageId: parentMessageId }
       : undefined;
 
-  // Eval inheritance (see `ExecVirtualSubAgentParams.eval`): the child keeps
-  // the attempt's prompt context, runtime and step cap, and its dialogue stays
-  // out of Agent Signal like the parent's.
-  const inheritedEval = 'eval' in params ? params.eval : undefined;
-
   const appContext: NonNullable<InternalExecAgentParams['appContext']> = {
     groupId,
     // Every run spawned here executes in an isolation thread on the SPAWNER's
@@ -674,7 +669,6 @@ export const execAgentThreadRun = async (
     isSubAgent: options.isSubAgent,
     orchestrationRole: options.orchestrationRole,
     subAgentProgress,
-    ...(inheritedEval && { suppressSignal: true }),
     threadId: thread.id,
     topicId,
   };
@@ -694,16 +688,13 @@ export const execAgentThreadRun = async (
       botContext: params.botContext,
       chatConfigOverride: options.chatConfig,
       deviceId: options.deviceId,
-      ...(inheritedEval?.context && { evalContext: inheritedEval.context }),
-      ...(inheritedEval?.runtime && { evalRuntime: inheritedEval.runtime }),
       hooks,
       ...(options.llmExecutor && { llmExecutor: options.llmExecutor }),
       localDeviceId: options.localDeviceId,
-      maxSteps: inheritedEval?.maxSteps ?? DEFAULT_SUB_AGENT_MAX_STEPS,
+      maxSteps: DEFAULT_SUB_AGENT_MAX_STEPS,
       // Explicit sub-agent model override resolved at the spawn site.
       model: options.model,
       parentOperationId: recordedParentOperationId,
-      preserveThinkingOverride: inheritedEval?.preserveThinkingOverride,
       prompt: instruction,
       provider: options.provider,
       ...(options.timeLimitMs && { timeLimitMs: options.timeLimitMs }),

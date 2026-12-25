@@ -58,7 +58,6 @@ export type MemoryLayerExtractorConfig = MemoryLayerExtractorPublicConfig &
   };
 
 export interface MemoryExtractionPrivateConfig {
-  agentBenchmarkLoCoMo: MemoryAgentConfig;
   /** Memory consolidation (contexts / dossiers); falls back to the persona writer. */
   agentConsolidation: MemoryAgentConfig;
   agentGateKeeper: MemoryAgentConfig;
@@ -79,9 +78,6 @@ export interface MemoryExtractionPrivateConfig {
   embedding: MemoryAgentConfig;
   embeddingPreferredModels?: string[];
   embeddingPreferredProviders?: string[];
-  featureFlags: {
-    enableBenchmarkLoCoMo: boolean;
-  };
   observabilityS3?: {
     accessKeyId?: string;
     bucketName?: string;
@@ -117,22 +113,6 @@ const parseGateKeeperAgent = (): MemoryAgentConfig => {
     apiKey,
     baseURL,
     language,
-    model,
-    provider,
-  };
-};
-
-const parseBenchmarkLoCoMoAgent = (fallback: MemoryAgentConfig): MemoryAgentConfig => {
-  const model = process.env.MEMORY_USER_MEMORY_BENCHMARK_LOCOMO_AGENT_MODEL || fallback.model;
-  const provider =
-    process.env.MEMORY_USER_MEMORY_BENCHMARK_LOCOMO_AGENT_PROVIDER ||
-    fallback.provider ||
-    DEFAULT_MINI_PROVIDER;
-
-  return {
-    apiKey: process.env.MEMORY_USER_MEMORY_BENCHMARK_LOCOMO_AGENT_API_KEY ?? fallback.apiKey,
-    baseURL: process.env.MEMORY_USER_MEMORY_BENCHMARK_LOCOMO_AGENT_BASE_URL ?? fallback.baseURL,
-    language: process.env.MEMORY_USER_MEMORY_BENCHMARK_LOCOMO_AGENT_LANGUAGE ?? fallback.language,
     model,
     provider,
   };
@@ -277,7 +257,6 @@ const parsePreferredList = (value?: string) =>
 
 export const parseMemoryExtractionConfig = (): MemoryExtractionPrivateConfig => {
   const agentGateKeeper = parseGateKeeperAgent();
-  const agentBenchmarkLoCoMo = parseBenchmarkLoCoMoAgent(agentGateKeeper);
   const agentLayerExtractor = parseLayerExtractorAgent(agentGateKeeper.model);
   const agentPersonaWriter = parsePersonaWriterAgent(agentGateKeeper.model);
   const agentConsolidation = parseConsolidationAgent(agentPersonaWriter);
@@ -292,9 +271,6 @@ export const parseMemoryExtractionConfig = (): MemoryExtractionPrivateConfig => 
     agentGateKeeper.apiKey || agentLayerExtractor.apiKey,
   );
   const extractorObservabilityS3 = parseExtractorAgentObservabilityS3();
-  const featureFlags = {
-    enableBenchmarkLoCoMo: process.env.MEMORY_USER_MEMORY_FEATURE_FLAG_BENCHMARK_LOCOMO === 'true',
-  };
   const concurrencyRaw = process.env.MEMORY_USER_MEMORY_CONCURRENCY;
   const concurrency =
     concurrencyRaw !== undefined
@@ -363,7 +339,6 @@ export const parseMemoryExtractionConfig = (): MemoryExtractionPrivateConfig => 
   );
 
   return {
-    agentBenchmarkLoCoMo,
     agentGateKeeper,
     agentGateKeeperPreferredModels,
     agentGateKeeperPreferredProviders,
@@ -379,7 +354,6 @@ export const parseMemoryExtractionConfig = (): MemoryExtractionPrivateConfig => 
     embedding,
     embeddingPreferredModels,
     embeddingPreferredProviders,
-    featureFlags,
     observabilityS3: extractorObservabilityS3,
     upstashWorkflowExtraHeaders,
     webhook: {

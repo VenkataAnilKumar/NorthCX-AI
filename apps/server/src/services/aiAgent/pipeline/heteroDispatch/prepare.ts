@@ -369,7 +369,6 @@ export const prepareHeteroRun = async (
           : buildHeteroExpertiseContext(deps, {
               agentId: appContext?.agentSignal?.agentId ?? agentConfig.id,
               shareGate,
-              trigger: ctx.trigger,
             }),
       ]),
     ),

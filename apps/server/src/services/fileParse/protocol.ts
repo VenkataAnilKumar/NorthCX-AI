@@ -6,20 +6,10 @@ import type { DocumentChunk } from '@/libs/document-loaders/types';
 
 export type FileParseMode = 'document' | 'file';
 
-export interface DatasetParseOptions {
-  csvDelimiter?: string;
-  filename?: string;
-  format?: 'auto' | 'csv' | 'json' | 'jsonl' | 'xlsx';
-  headerRow?: number;
-  preview?: number;
-  sheet?: number | string;
-}
-
 /** What a child process is asked to do. Local path or content plus options: no credentials, no DB. */
 export type FileParseJob =
   /** Knowledge-base chunking: file name and bytes in, `DocumentChunk[]` out. No DB, no env routing. */
   | { content: Uint8Array; filename: string; kind: 'chunk' }
-  | { content: Uint8Array | string; kind: 'dataset'; options?: DatasetParseOptions }
   | { filePath: string; kind: 'file'; mode: FileParseMode };
 
 export interface SerializedWorkerError {

@@ -1,9 +1,4 @@
-import {
-  isSkillsIdentifier,
-  LegacySkillsIdentifier,
-  SkillsIdentifier,
-} from '@northcx/builtin-tool-skills';
-import { PLUGIN_SCHEMA_SEPARATOR } from '@northcx/const';
+import { isSkillsIdentifier, SkillsIdentifier } from '@northcx/builtin-tool-skills';
 import type { NorthCXToolManifest, OperationSkillSet } from '@northcx/context-engine';
 import {
   applySkillsToolDeferral,
@@ -19,7 +14,6 @@ import type { ShareGateToolSet } from '../shareGate/types';
 export interface DeferUnusedSkillsToolParams {
   agentChatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null;
   allMessages: UIChatMessage[];
-  evalAllowedTools?: readonly string[];
   exclusivePluginIds?: readonly string[];
   isGoalTurn?: boolean;
   isShareRun?: boolean;
@@ -34,15 +28,6 @@ export interface DeferUnusedSkillsToolParams {
     enabledToolIds?: string[];
   };
 }
-
-// Eval cases saved before the rename name the tool `northcx-skills`.
-const isExplicitlyAllowedByEval = (evalAllowedTools?: readonly string[]): boolean =>
-  !!evalAllowedTools?.some((entry) =>
-    [SkillsIdentifier, LegacySkillsIdentifier].some(
-      (identifier) =>
-        entry === identifier || entry.startsWith(`${identifier}${PLUGIN_SCHEMA_SEPARATOR}`),
-    ),
-  );
 
 /**
  * Start an Agent-mode run without the skill APIs of `builtin-skills` when it has
@@ -62,7 +47,6 @@ export const deferUnusedSkillsTool = (params: DeferUnusedSkillsToolParams): bool
   const {
     agentChatConfig,
     allMessages,
-    evalAllowedTools,
     exclusivePluginIds,
     isGoalTurn = false,
     isShareRun = false,
@@ -74,7 +58,6 @@ export const deferUnusedSkillsTool = (params: DeferUnusedSkillsToolParams): bool
   if (!enabledToolIds?.includes(SkillsIdentifier)) return false;
   if (isGoalTurn) return false;
   if (exclusivePluginIds?.some(isSkillsIdentifier)) return false;
-  if (isExplicitlyAllowedByEval(evalAllowedTools)) return false;
   if (toolSet.activatableToolIds.includes(SkillsIdentifier)) return false;
   if (
     !canDeferSkillsTool({

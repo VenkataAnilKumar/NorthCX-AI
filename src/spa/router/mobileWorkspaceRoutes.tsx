@@ -333,5 +333,4 @@ export const mobileWorkspaceRoutes: RouteObject[] = [
 export const mobileUnsupportedRoutes: RouteObject[] = [
   // Multi-agent Channels currently use the desktop home sidebar and conversation layout.
   { element: redirectElement('..'), path: 'channels/*' },
-  { element: redirectElement('..'), path: 'eval/*' },
 ];

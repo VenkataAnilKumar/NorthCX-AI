@@ -17,9 +17,6 @@ import type {
   AgentRunInitRequest,
   AgentShareVisitorContext,
   ChatTopicBotContext,
-  EvalConnectorSnapshots,
-  EvalMemoryReference,
-  EvalToolForwardingConfig,
   ExpertiseContextSnapshot,
   FrozenCredentialFacts,
   NorthCXAgentChatConfig,
@@ -31,10 +28,7 @@ import type { SearchDecision } from 'model-bank';
 
 import type { MessageRowCache } from '@/database/models/message';
 import type { ExecutionPlan } from '@/helpers/executionTarget';
-import type {
-  EvalContext,
-  ServerUserMemoryConfig,
-} from '@/server/modules/Mecha/ContextEngineering/types';
+import type { ServerUserMemoryConfig } from '@/server/modules/Mecha/ContextEngineering/types';
 import type { AgentSignalOperationMarker } from '@/server/services/agentSignal/operationMarker';
 import type { DeviceAccessReason } from '@/server/services/aiAgent/deviceAccessPolicy';
 import type { WebhookRouteGrant } from '@/server/services/inboundWebhook/routeGrant';
@@ -649,10 +643,6 @@ export interface OperationCreationParams {
   discordContext?: any;
   /** Whether ContextEngine may inject the operation expertise snapshot. */
   enableExpertise?: boolean;
-  /** Evaluation prompt data consumed by Context Engine. */
-  evalContext?: EvalContext;
-  /** Evaluation execution controls consumed by Agent Runtime. */
-  evalRuntime?: EvalRuntimeContext;
   /**
    * Resolved execution plan for the run (see `resolveExecutionPlan`).
    * Forwarded into `state.plan.execution` so step-level layers (the
@@ -833,26 +823,4 @@ export interface StartExecutionResult {
   operationId: string;
   scheduled: boolean;
   success: boolean;
-}
-export interface EvalRuntimeContext {
-  /**
-   * The only tool identifiers an attempt may see or call: what the case
-   * declares (its connectors, mocked services and forwarded tools) plus the
-   * runtime's own infrastructure tools. Absent when the case does not declare
-   * an environment of its own (an Evaluation Lab run on a real Agent keeps the
-   * Agent's tools). Enforced twice: the operation's tool set is pruned to it
-   * before the first step, and a `beforeToolCall` hook refuses anything else.
-   */
-  allowedTools?: string[];
-  /**
-   * The eval attempt this run serves: one case run, or one pass@k thread of
-   * it, including the sub-agents it forks. Mocks key their session on it.
-   */
-  attemptId?: string;
-  caseId?: string;
-  /** Exact connection references plus target/tool fingerprints; no credentials. */
-  connectorSnapshots?: EvalConnectorSnapshots;
-  /** Server-created isolated Memory scope of this trial; never taken from user input. */
-  memory?: EvalMemoryReference;
-  toolForwarding?: EvalToolForwardingConfig;
 }

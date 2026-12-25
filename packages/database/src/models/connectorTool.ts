@@ -53,20 +53,7 @@ export class ConnectorToolModel {
   private userId: string;
   private db: NorthCXDatabase;
   private workspaceId?: string;
-  private evaluationDatasetId?: string;
   private readsOwnPersonalTools: boolean;
-
-  static forEvaluation(
-    db: NorthCXDatabase,
-    userId: string,
-    datasetId: string,
-    workspaceId?: string,
-  ) {
-    if (!datasetId) throw new Error('A Dataset is required for evaluation tools');
-    const model = new ConnectorToolModel(db, userId, workspaceId);
-    model.evaluationDatasetId = datasetId;
-    return model;
-  }
 
   constructor(
     db: NorthCXDatabase,
@@ -93,11 +80,7 @@ export class ConnectorToolModel {
           .where(
             and(
               eq(userConnectors.id, userConnectorTools.userConnectorId),
-              connectorAccessScope(
-                this.db,
-                { userId: this.userId, workspaceId: this.workspaceId },
-                this.evaluationDatasetId,
-              ),
+              connectorAccessScope({ userId: this.userId, workspaceId: this.workspaceId }),
             ),
           ),
       ),
@@ -109,11 +92,7 @@ export class ConnectorToolModel {
    * one's own personal tool list grants nothing the personal scope does not.
    */
   private resolvedReadScope = () => {
-    if (
-      !this.readsOwnPersonalTools ||
-      this.evaluationDatasetId ||
-      !normalizeWorkspaceId(this.workspaceId)
-    ) {
+    if (!this.readsOwnPersonalTools || !normalizeWorkspaceId(this.workspaceId)) {
       return this.ownership();
     }
     return or(
@@ -128,7 +107,7 @@ export class ConnectorToolModel {
             .where(
               and(
                 eq(userConnectors.id, userConnectorTools.userConnectorId),
-                connectorAccessScope(this.db, { userId: this.userId }),
+                connectorAccessScope({ userId: this.userId }),
               ),
             ),
         ),
@@ -182,14 +161,7 @@ export class ConnectorToolModel {
         .where(
           and(
             eq(userConnectors.id, userConnectorId),
-            connectorAccessScope(
-              tx,
-              {
-                userId: this.userId,
-                workspaceId: this.workspaceId,
-              },
-              this.evaluationDatasetId,
-            ),
+            connectorAccessScope({ userId: this.userId, workspaceId: this.workspaceId }),
           ),
         )
         .for('update');

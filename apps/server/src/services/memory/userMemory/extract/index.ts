@@ -1,7 +1,5 @@
 import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
 import type {
-  BenchmarkLocomoContextProvider,
-  BenchmarkLocomoPart,
   MemoryExtractionJob,
   MemoryExtractionLayer,
   MemoryExtractionResult,
@@ -22,7 +20,6 @@ import type {
 import type { ListTopicsForMemoryExtractorCursor } from '@/database/models/topic';
 import type { ListUsersForMemoryExtractorCursor } from '@/database/models/user';
 import type { UserMemoryHybridSearchAggregatedResult } from '@/database/models/userMemory';
-import { UserMemorySourceBenchmarkLoCoMoModel } from '@/database/models/userMemory/sources/benchmarkLoCoMo';
 import { getServerDB } from '@/database/server';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import type { MemoryAgentConfig } from '@/server/globalConfig/parseMemoryExtractionConfig';
@@ -32,7 +29,6 @@ import type { ProviderConfig } from '@/types/user/settings';
 import type { LayersEnum } from '@/types/userMemory';
 import { MemorySourceType } from '@/types/userMemory';
 
-import { extractBenchmarkSource } from './benchmark';
 import type { MemoryExtractionExecutorContext } from './context';
 import {
   countTokens,
@@ -435,7 +431,6 @@ export class MemoryExtractionExecutor {
     }[] = [];
 
     const includesChatTopic = payload.sources.includes(MemorySourceType.ChatTopic);
-    const includesBenchmark = payload.sources.includes(MemorySourceType.BenchmarkLocomo);
 
     if (includesChatTopic) {
       if (!payload.topicIds.length) {
@@ -464,42 +459,6 @@ export class MemoryExtractionExecutor {
           });
 
           results.push({ ...extracted, topicId, userId });
-        }
-      }
-    }
-
-    if (includesBenchmark) {
-      const benchmarkSourceIds =
-        payload.sourceIds && payload.sourceIds.length > 0 ? payload.sourceIds : payload.topicIds;
-      if (!benchmarkSourceIds.length) {
-        throw new Error('Direct benchmark_locomo execution requires sourceIds.');
-      }
-
-      for (const userId of payload.userIds) {
-        const sourceModel = new UserMemorySourceBenchmarkLoCoMoModel(userId);
-        for (const sourceId of benchmarkSourceIds) {
-          const parts = await sourceModel.listParts(sourceId);
-          if (!parts.length) {
-            results.push({
-              extracted: false,
-              layers: {},
-              memoryIds: [],
-              topicId: sourceId,
-              userId,
-            });
-            continue;
-          }
-
-          const extraction = await this.extractBenchmarkSource({
-            forceAll: payload.forceAll,
-            layers: payload.layers,
-            parts: parts as unknown as BenchmarkLocomoPart[],
-            source: MemorySourceType.BenchmarkLocomo,
-            sourceId,
-            userId,
-          });
-
-          results.push({ ...extraction, topicId: sourceId, userId });
         }
       }
     }
@@ -595,18 +554,5 @@ export class MemoryExtractionExecutor {
     keyVaults?: ProviderKeyVaultMap,
   ): Promise<RuntimeBundle> {
     return getRuntime(this.context, userId, memoryServiceConfig, keyVaults);
-  }
-
-  async extractBenchmarkSource(params: {
-    contextProvider?: BenchmarkLocomoContextProvider;
-    forceAll?: boolean;
-    language?: string;
-    layers?: LayersEnum[];
-    parts: BenchmarkLocomoPart[];
-    source: MemorySourceType;
-    sourceId: string;
-    userId: string;
-  }) {
-    return extractBenchmarkSource(this.context, params);
   }
 }

@@ -9,7 +9,6 @@ import {
   LucideCheck,
   MessageCircle,
   RadioTowerIcon,
-  TestTubeIcon,
   Webhook,
 } from 'lucide-react';
 import { useCallback } from 'react';
@@ -26,14 +25,13 @@ const SOURCE_ICON: Record<SidebarTopicSource, LucideIcon> = {
   bot: Bot,
   channel: Hash,
   chat: MessageCircle,
-  eval: TestTubeIcon,
   task: ListTodoIcon,
   webhook: Webhook,
 };
 
 /**
  * "Source" submenu for the agent topic filter menu: which triggers (chat,
- * channel, bot, webhook, API, task, eval) the active agent's sidebar lists.
+ * channel, bot, webhook, API, task) the active agent's sidebar lists.
  * Multi-select, stored on the agent. At least one topic-list source stays
  * picked; `channel` only appends Channel groups after the list, so it never
  * counts as that last one. `channel` is offered only while Channels are turned

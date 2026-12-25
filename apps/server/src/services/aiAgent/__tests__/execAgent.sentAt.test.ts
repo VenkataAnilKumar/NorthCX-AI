@@ -277,17 +277,4 @@ describe('AiAgentService.execAgent - when the user sent the message', () => {
       timezone: 'UTC',
     });
   });
-
-  it('stamps an eval attempt with its case clock', async () => {
-    await service.execAgent({
-      agentId: 'agent-1',
-      evalContext: { sessionDate: '2026-07-21T01:00:00Z', timezone: 'America/New_York' },
-      prompt: 'Hi',
-    });
-
-    expect(userRowMetadata().sentAt).toEqual({
-      time: '2026-07-20T21:00:00-04:00',
-      timezone: 'America/New_York',
-    });
-  });
 });

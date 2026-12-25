@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as WorkspacePermission from '@/server/services/workspacePermission';
 
 import { agentDocumentRouter } from '../../agentDocument';
-import { agentEvalExternalRouter } from '../../agentEvalExternal';
 import { agentTraceRouter } from '../../agentTrace';
 import { messageRouter } from '../../message';
 import { notebookRouter } from '../../notebook';
@@ -125,16 +124,6 @@ describe('topic-scoped reads honor topic view access', () => {
     [
       'agentTrace.listOperations',
       () => agentTraceRouter.createCaller(asMember()).listOperations({ topicId: hiddenTopicId }),
-    ],
-    [
-      'agentEvalExternal.messagesList',
-      () =>
-        agentEvalExternalRouter.createCaller(asMember()).messagesList({ topicId: hiddenTopicId }),
-    ],
-    [
-      'agentEvalExternal.threadsList',
-      () =>
-        agentEvalExternalRouter.createCaller(asMember()).threadsList({ topicId: hiddenTopicId }),
     ],
     [
       'topic.getShareInfo',

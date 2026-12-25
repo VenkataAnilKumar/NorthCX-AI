@@ -69,8 +69,6 @@ export const buildPreInitState = (
     discordContext,
     enableExpertise,
     additionalContexts,
-    evalContext,
-    evalRuntime,
     initialLlmCalls = 0,
     initialStepCount = 0,
     interventionResolution,
@@ -162,7 +160,6 @@ export const buildPreInitState = (
     }),
     // How the run executes — frozen from here on.
     plan: {
-      eval: evalRuntime,
       stream,
       workingDirectory: agentConfig?.chatConfig?.runtimeEnv?.workingDirectory,
     },
@@ -200,7 +197,6 @@ export const buildPreInitState = (
       }),
       disabledPluginIds,
       enableExpertise,
-      eval: evalContext,
       ...(runtimePrompt && { runtimePrompt }),
       ...(agentShareVisitor && shareGrantChatConfig && { shareGrantChatConfig }),
       userTimezone,

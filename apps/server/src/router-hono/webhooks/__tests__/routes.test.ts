@@ -5,7 +5,6 @@ import app from '../index';
 const memoryHandler = vi.hoisted(() => vi.fn());
 const memoryPaths = [
   '/api/webhooks/memory-extraction',
-  '/api/webhooks/memory-extraction/benchmark-locomo',
   '/api/webhooks/memory-user-memory/persona/update-writing',
   '/api/webhooks/memory-user-memory/pipelines/extract/chat-topic/cancel',
 ];
@@ -27,9 +26,6 @@ vi.mock('../handlers/linearCallback', () => ({ linearCallback: vi.fn() }));
 vi.mock('../handlers/linearInstall', () => ({ linearInstall: vi.fn() }));
 vi.mock('../handlers/logto', () => ({ logtoWebhook: vi.fn() }));
 vi.mock('../handlers/memoryExtraction', () => ({ memoryExtractionWebhook: memoryHandler }));
-vi.mock('../handlers/memoryExtractionBenchmarkLocomo', () => ({
-  memoryExtractionBenchmarkLocomo: memoryHandler,
-}));
 vi.mock('../handlers/memoryUserMemoryChatTopicCancel', () => ({
   memoryUserMemoryChatTopicCancel: memoryHandler,
 }));
@@ -114,7 +110,6 @@ describe('webhooks hono routes', () => {
       '/api/webhooks/inbound/:id',
       '/api/webhooks/logto',
       '/api/webhooks/memory-extraction',
-      '/api/webhooks/memory-extraction/benchmark-locomo',
       '/api/webhooks/memory-user-memory/consolidation',
       '/api/webhooks/memory-user-memory/persona/update-writing',
       '/api/webhooks/memory-user-memory/pipelines/extract/chat-topic/cancel',

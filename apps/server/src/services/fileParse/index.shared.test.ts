@@ -8,10 +8,10 @@ import { FILE_PARSE_WORKER_PATH_ENV } from './artifact';
 import { DEFAULT_FILE_PARSE_LIMITS } from './runner';
 
 // The process-wide runner and the structured log line, with real processes running a scenario
-// script: `content` of the dataset job selects the behaviour ("busy:<ms>" or "fail").
+// script: `content` of the chunk job selects the behaviour ("busy:<ms>" or "fail").
 const SCENARIOS = `
 const job = await new Promise(resolve => process.once('message', resolve));
-const [kind, arg] = String(job.content).split(':');
+const [kind, arg] = Buffer.from(job.content).toString().split(':');
 if (kind === 'busy') { const end = Date.now() + Number(arg); while (Date.now() < end); }
 process.send(kind === 'fail'
   ? { type: 'error', error: { name: 'Error', message: 'corrupt' } }
@@ -36,6 +36,8 @@ afterAll(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
+const bytes = (text: string) => new TextEncoder().encode(text);
+
 const loadCopy = async () => {
   vi.resetModules();
   return import('./index');
@@ -49,9 +51,9 @@ describe('shared file parse runner', () => {
     expect(copyA).not.toBe(copyB);
     expect(copyA.getSharedFileParseRunner()).toBe(copyB.getSharedFileParseRunner());
 
-    const first = copyA.parseDatasetInWorker('busy:300');
+    const first = copyA.chunkContentInWorker('job.txt', bytes('busy:300'));
     // The default limit is one running parse: a parse submitted through the other copy waits.
-    const second = copyB.parseDatasetInWorker('busy:1');
+    const second = copyB.chunkContentInWorker('job.txt', bytes('busy:1'));
     await vi.waitFor(() =>
       expect(copyB.getSharedFileParseRunner().stats()).toEqual({ active: 1, queued: 1 }),
     );
@@ -63,13 +65,13 @@ describe('shared file parse runner', () => {
 
   it('logs a refused task as waiting time only, not as a long parse', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const { parseDatasetInWorker } = await loadCopy();
+    const { chunkContentInWorker } = await loadCopy();
 
     // One running plus a full queue fill the runner; the next task is refused at once.
     const accepted = Array.from({ length: 1 + DEFAULT_FILE_PARSE_LIMITS.maxQueue }, () =>
-      parseDatasetInWorker('busy:30'),
+      chunkContentInWorker('job.txt', bytes('busy:30')),
     );
-    const refused = await parseDatasetInWorker('busy:1').catch((error) => error);
+    const refused = await chunkContentInWorker('job.txt', bytes('busy:1')).catch((error) => error);
     await Promise.all(accepted);
 
     expect(refused).toMatchObject({ code: 'QUEUE_FULL' });
@@ -79,10 +81,10 @@ describe('shared file parse runner', () => {
 
   it('separates the queue wait from the parse time of a task that started late and failed', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const { parseDatasetInWorker } = await loadCopy();
+    const { chunkContentInWorker } = await loadCopy();
 
-    const running = parseDatasetInWorker('busy:400');
-    const failing = await parseDatasetInWorker('fail').catch((error) => error);
+    const running = chunkContentInWorker('job.txt', bytes('busy:400'));
+    const failing = await chunkContentInWorker('job.txt', bytes('fail')).catch((error) => error);
     await running;
 
     expect(failing).toMatchObject({ code: 'PARSE_FAILED' });
@@ -93,11 +95,11 @@ describe('shared file parse runner', () => {
   });
 
   it('refuses an input over the parse cap before it reaches a child process', async () => {
-    const { parseDatasetInWorker, getSharedFileParseRunner } = await loadCopy();
+    const { chunkContentInWorker, getSharedFileParseRunner } = await loadCopy();
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const tooBig = new Uint8Array(64 * 1024 * 1024 + 1);
 
-    const error = await parseDatasetInWorker(tooBig, { format: 'xlsx' }).catch((e) => e);
+    const error = await chunkContentInWorker('big.xlsx', tooBig).catch((e) => e);
 
     expect(error).toMatchObject({ code: 'INPUT_TOO_LARGE' });
     expect(getSharedFileParseRunner().stats()).toEqual({ active: 0, queued: 0 });

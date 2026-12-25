@@ -580,9 +580,6 @@ importers:
       '@northcx/env':
         specifier: workspace:*
         version: link:packages/env
-      '@northcx/eval-dataset-parser':
-        specifier: workspace:*
-        version: link:packages/eval-dataset-parser
       '@northcx/eval-rubric':
         specifier: workspace:*
         version: link:packages/eval-rubric
@@ -3299,25 +3296,6 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
 
-  packages/eval-dataset-parser:
-    dependencies:
-      '@northcx/file-loaders':
-        specifier: workspace:*
-        version: link:../file-loaders
-      papaparse:
-        specifier: ^5.5.4
-        version: 5.7.2
-      xlsx:
-        specifier: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
-        version: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
-    devDependencies:
-      '@types/papaparse':
-        specifier: ^5.5.2
-        version: 5.5.3
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
   packages/eval-rubric:
     dependencies:
       '@northcx/types':
@@ -3674,15 +3652,6 @@ importers:
       '@northcx/types':
         specifier: workspace:*
         version: link:../types
-      dayjs:
-        specifier: ^1.11.21
-        version: 1.11.23
-      dotenv:
-        specifier: ^17.4.2
-        version: 17.4.2
-      ora:
-        specifier: ^9.4.1
-        version: 9.4.1
       unist-builder:
         specifier: ^4.0.0
         version: 4.0.0
@@ -3702,12 +3671,6 @@ importers:
       '@types/xast':
         specifier: ^2.0.4
         version: 2.0.4
-      picospinner:
-        specifier: ^3.0.0
-        version: 3.1.2
-      tsx:
-        specifier: ^4.22.4
-        version: 4.23.16
 
   packages/model-bank:
     dependencies:
@@ -11559,9 +11522,6 @@ packages:
   '@types/oracledb@6.5.2':
     resolution: {integrity: sha512-kK1eBS/Adeyis+3OlBDMeQQuasIDLUYXsi2T15ccNJ0iyUpQ4xDF7svFu3+bGVrI0CMBUclPciz+lsQR3JX3TQ==}
 
-  '@types/papaparse@5.5.3':
-    resolution: {integrity: sha512-sIPjMQNgLRk4ZaZHRDv89N9h3017DEVqSLqwjbkvh5Jdv+hgotdaT2U/wRSDbNCqWKOFm8pPWYPBJe3UaxV2mQ==}
-
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
 
@@ -17068,9 +17028,6 @@ packages:
     resolution: {integrity: sha512-weZKJIwwy5gjt4STGVUH9bix3BGk7wZ2ahtIypwe3e/mllsrIZIvtfLx1dPX56GcpZFOCFKmeqI1qVuB9enRzA==}
     hasBin: true
 
-  papaparse@5.7.2:
-    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
-
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
     engines: {node: '>=6'}
@@ -17282,10 +17239,6 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
-
-  picospinner@3.1.2:
-    resolution: {integrity: sha512-0Z++uU8mvB0EvCPAEUq9BGiPcSravzJ+RPdXfjYlzXffqsogisiKRQqI6ctrSSJ6n985vxrgKtQ5n4sRINcJZg==}
-    engines: {node: '>=18.0.0'}
 
   pinyin-pro@3.29.5:
     resolution: {integrity: sha512-Fk5YoRmtdHqJWqAuzYVG/NzvzeCbaG+ZEwbY6Nbps3QAIrvQQEtcm49frcyCM8i2b5najnzPDtYqrHRYTTiuwQ==}
@@ -28955,10 +28908,6 @@ snapshots:
     dependencies:
       '@types/node': 24.19.5
 
-  '@types/papaparse@5.5.3':
-    dependencies:
-      '@types/node': 24.19.5
-
   '@types/parse-json@4.0.2': {}
 
   '@types/pdf-parse@1.1.5':
@@ -35332,8 +35281,6 @@ snapshots:
 
   pangu@4.0.7: {}
 
-  papaparse@5.7.2: {}
-
   parent-module@1.0.1:
     dependencies:
       callsites: 3.1.0
@@ -35528,8 +35475,6 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
-
-  picospinner@3.1.2: {}
 
   pinyin-pro@3.29.5: {}
 

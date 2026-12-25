@@ -522,7 +522,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       ai_image: true,
       welcome_suggest: true,
       knowledge_base: false,
-      rag_eval: true,
       auth_captcha: true,
       market: true,
       speech_to_text: true,
@@ -540,7 +539,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       showAiImage: true,
       showWelcomeSuggest: true,
       enableKnowledgeBase: false,
-      enableRAGEval: true,
       enableAuthCaptcha: true,
       showMarket: true,
       enableSTT: true,
@@ -597,7 +595,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       dalle: false,
       ai_image: ['user-456'],
       knowledge_base: ['user-123', 'user-789'],
-      rag_eval: true,
     };
 
     const mappedState = mapFeatureFlagsEnvToState(config, userId);
@@ -605,7 +602,6 @@ describe('mapFeatureFlagsEnvToState', () => {
     expect(mappedState.isAgentEditable).toBe(true);
     expect(mappedState.showAiImage).toBe(false);
     expect(mappedState.enableKnowledgeBase).toBe(true);
-    expect(mappedState.enableRAGEval).toBe(true);
   });
 
   it('salts the rollout bucket with each flag key', () => {

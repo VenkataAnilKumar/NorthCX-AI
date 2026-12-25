@@ -206,7 +206,6 @@ describe('opt-in event runtime topic status without any browser', () => {
 
   it.each([
     RequestTrigger.Scm,
-    RequestTrigger.Eval,
     RequestTrigger.Api,
     RequestTrigger.Cli,
     RequestTrigger.Chat,

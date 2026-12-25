@@ -7,8 +7,7 @@ export type StatusFilter = 'all' | 'active' | 'running' | 'completed' | 'archive
  * conversations are listed as Channels rather than as topics; `share` lists visitors' direct
  * Channels with the Agent through its share link.
  */
-export type TriggerFilter =
-  'chat' | 'api' | 'task' | 'eval' | 'bot' | 'channel' | 'share' | 'webhook';
+export type TriggerFilter = 'chat' | 'api' | 'task' | 'bot' | 'channel' | 'share' | 'webhook';
 
 export type TimeRangeFilter = 'all' | 'today' | 'week' | 'month';
 

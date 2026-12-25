@@ -9,7 +9,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done                 |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Done, except Shopify |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Done                 |
-| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started          |
+| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | In progress          |
 | 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started          |
 | -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started          |
 
@@ -214,18 +214,19 @@ This can come any time after phase 5; phases 6 and 7 are not needed for it. All 
 
 One area at a time, easiest first. "Errors" is how many broken links the type check found in a trial removal: a measure of how tangled the area is.
 
-| Step | Area                                                 | Errors |
-| ---- | ---------------------------------------------------- | ------ |
-| 6.1  | Test benches for assistants                          | 160    |
-| 6.2  | Artboards and dashboards                             | 239    |
-| 6.3  | Picture, video and music making                      | 401    |
-| 6.4  | Chat-app bots for assistants                         | 461    |
-| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    |
-| 6.6  | Code projects, GitHub and Linear                     | 614    |
-| 6.7  | Marketplace, after separating it from Skills         | 644    |
-| 6.8  | Coding agents and devices                            | 2,125  |
-| 6.9  | Unused packages and database tables                  | -      |
+| Step | Area                                                 | Errors | Status |
+| ---- | ---------------------------------------------------- | ------ | ------ |
+| 6.1  | Test benches for assistants                          | 160    | Done   |
+| 6.2  | Artboards and dashboards                             | 239    |        |
+| 6.3  | Picture, video and music making                      | 401    |        |
+| 6.4  | Chat-app bots for assistants                         | 461    |        |
+| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    |        |
+| 6.6  | Code projects, GitHub and Linear                     | 614    |        |
+| 6.7  | Marketplace, after separating it from Skills         | 644    |        |
+| 6.8  | Coding agents and devices                            | 2,125  |        |
+| 6.9  | Unused packages and database tables                  | -      |        |
 
+- **What 6.1 left on purpose:** the scoring that Tasks use to check a result, the stored rows until 6.9, and the filters that keep those rows out of history, search, memory and tool lists.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
 - **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.

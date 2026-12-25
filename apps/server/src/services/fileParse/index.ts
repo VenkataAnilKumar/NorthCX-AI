@@ -10,7 +10,7 @@ import type { DocumentChunk } from '@/libs/document-loaders/types';
 
 import { resolveFileParseWorkerPath } from './artifact';
 import { FileParseError } from './errors';
-import type { DatasetParseOptions, FileParseJob, FileParseMode } from './protocol';
+import type { FileParseJob, FileParseMode } from './protocol';
 import type { FileParseRunner } from './runner';
 import { createFileParseRunner } from './runner';
 
@@ -111,23 +111,6 @@ export const parseFileInWorker = async (
     fileId: options.fileId,
     format: path.extname(filePath).slice(1).toLowerCase() || undefined,
     job: { filePath, kind: 'file', mode: options.mode },
-  });
-
-/** Parses an eval dataset (CSV/JSON/JSONL/XLSX) in a child process, under the same limits. */
-export const parseDatasetInWorker = <T>(
-  content: Uint8Array | string,
-  options?: DatasetParseOptions,
-): Promise<T> =>
-  track<T>({
-    bytes: typeof content === 'string' ? Buffer.byteLength(content) : content.byteLength,
-    format:
-      options?.format && options.format !== 'auto'
-        ? options.format
-        : path
-            .extname(options?.filename ?? '')
-            .slice(1)
-            .toLowerCase() || undefined,
-    job: { content, kind: 'dataset', options },
   });
 
 /**

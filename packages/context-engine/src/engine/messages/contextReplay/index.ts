@@ -60,7 +60,6 @@ const systemProviders = new Set([
   'ConnectorOwnershipInjector',
   'ProjectInstructionsInjector',
   'AgentIdentityInjector',
-  'EvalContextSystemInjector',
   'BotPlatformContextInjector',
   'InlineVisualsProvider',
   'ModelInfoProvider',

@@ -225,10 +225,6 @@ export class HeteroToolBridge {
         'NorthCX tools are not available in bot conversations yet',
         'FORBIDDEN',
       );
-    // An eval attempt may only touch its own isolated memory and frozen connectors, which a
-    // bridged call cannot reach; it must not fall back to the user's real ones.
-    if (operation.trigger === RequestTrigger.Eval)
-      throw new HeteroToolBridgeError('NorthCX tools are not available in eval runs', 'FORBIDDEN');
     if (!operation.agentId)
       throw new HeteroToolBridgeError('Operation has no agent to run tools for', 'FORBIDDEN');
 

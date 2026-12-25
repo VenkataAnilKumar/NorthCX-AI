@@ -21,7 +21,6 @@ export { ConnectorOwnershipInjector } from './ConnectorOwnershipInjector';
 export { ContextSelectionsInjector } from './ContextSelectionsInjector';
 export { DiscordContextProvider } from './DiscordContextProvider';
 export { DocumentReferenceContextInjector } from './DocumentReferenceContextInjector';
-export { EvalContextSystemInjector } from './EvalContextSystemInjector';
 export {
   buildExpertiseContextSnapshot,
   ExpertiseContextInjector,
@@ -127,7 +126,6 @@ export type {
   DocumentReferenceContextInjectorConfig,
   DocumentReferenceItem,
 } from './DocumentReferenceContextInjector';
-export type { EvalContext, EvalContextSystemInjectorConfig } from './EvalContextSystemInjector';
 export type {
   ExpertiseContextInjectorConfig,
   ExpertiseContextSource,

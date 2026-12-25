@@ -357,7 +357,7 @@ export const createServerContextFactProviders = ({
     },
 
     listCredentials: async ({ workspaceId: scopeWorkspaceId }) => {
-      // A bound eval connector can stand in for the builtin under the same id.
+      // A tool from another source can stand in for the builtin under the same id.
       // Neither discovery nor activation should consult the live vault for it.
       const source = selectToolSourceMap(state)[CredsIdentifier];
       if (source && source !== 'builtin') return undefined;

@@ -297,8 +297,6 @@ export const UserLabSchema = z.object({
    * enable the task delivery-acceptance (verify) config UI on the task detail
    */
   enableTaskVerify: z.boolean().optional(),
-  /** Capture a conversation turn as an eval test case (developer-facing). */
-  enableEvalCapture: z.boolean().optional(),
   /**
    * show "Report a problem" in the topic menu, which sends where the topic is
    * (its ids and the client environment) to the support team

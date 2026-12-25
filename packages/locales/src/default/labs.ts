@@ -25,9 +25,6 @@ export default {
   'features.desktopSplitView.desc':
     'Show two desktop tabs side by side, with independent navigation and a resizable divider.',
   'features.desktopSplitView.title': 'Split tab view',
-  'features.evalCapture.desc':
-    'Adds a message action that captures a conversation turn — its prior context, input and the answer it produced — as an evaluation test case.',
-  'features.evalCapture.title': 'Save a turn as an eval case',
   'features.deviceStreaming.desc':
     'View and control another of your Macs from here: its desktop, or an iOS Simulator beside the conversation. That Mac needs NorthCX Desktop signed in to the same account.',
   'features.deviceStreaming.title': 'Remote view',

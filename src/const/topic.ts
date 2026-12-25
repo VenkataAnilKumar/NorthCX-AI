@@ -54,7 +54,7 @@ export const MAIN_SIDEBAR_EXCLUDE_TRIGGERS: string[] = [
  * so picking it appends `# channel` groups after the list instead of widening
  * the list's own query.
  */
-export type SidebarTopicSource = 'chat' | 'channel' | 'bot' | 'webhook' | 'api' | 'task' | 'eval';
+export type SidebarTopicSource = 'chat' | 'channel' | 'bot' | 'webhook' | 'api' | 'task';
 
 export const SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = [
   'chat',
@@ -63,7 +63,6 @@ export const SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = [
   'webhook',
   'api',
   'task',
-  'eval',
 ];
 
 /** What the sidebar shows until the user picks other sources. */
@@ -72,12 +71,14 @@ export const DEFAULT_SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = ['chat', 'cha
 /**
  * Triggers that never show in the agent sidebar whatever sources are picked:
  * they have a home of their own (Channel UI, document panel, goal page,
- * onboarding metadata, scheduled-task page).
+ * onboarding metadata, scheduled-task page), or come from the removed test
+ * benches (`eval`), whose stored conversations nothing creates any more.
  */
 export const SIDEBAR_HIDDEN_TRIGGERS: string[] = [
   TopicTrigger.Channel,
   TopicTrigger.Cron,
   TopicTrigger.Document,
+  TopicTrigger.Eval,
   TopicTrigger.GoalSupervision,
   TopicTrigger.Onboarding,
 ];

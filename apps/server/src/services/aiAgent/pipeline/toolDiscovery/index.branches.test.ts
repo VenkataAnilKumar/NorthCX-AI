@@ -15,7 +15,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as MechaModule from '@/server/modules/Mecha';
 import { createServerAgentToolsEngine } from '@/server/modules/Mecha';
-import { AgentEvalConnectorService } from '@/server/services/agentEvalConnector';
 import {
   getRunSelectableDevices,
   getScopedOnlineDevices,
@@ -859,54 +858,3 @@ it.each(['http', 'stdio'] as const)(
     if (type === 'stdio') expect(result.toolExecutorMap['installed-mcp']).toBe('client');
   },
 );
-describe('discoverTools — exact eval mock bindings', () => {
-  it.each(['notion', 'northcx-web-browsing', 'northcx-creds'])(
-    'replaces ordinary manifests for bound alias %s and skips identifier resolution',
-    async (alias) => {
-      const snapshots = {
-        [alias]: {
-          connectorId: 'fixed-uuid',
-          datasetId: 'dataset',
-          fingerprint: 'fixed-contract',
-          transport: 'mcp' as const,
-        },
-      };
-      const resolve = vi
-        .spyOn(AgentEvalConnectorService.prototype, 'resolveBindings')
-        .mockResolvedValue({
-          manifests: [{ ...skillManifest(alias), type: 'mcp' } as never],
-          snapshots,
-        });
-      const requested: string[] = [];
-      try {
-        const result = await run({
-          agentConfig: { plugins: [alias] },
-          connectorResolve: (ids) => {
-            requested.push(...ids);
-            return [];
-          },
-          input: { evalConnectorSnapshots: snapshots },
-          installedPlugins: [
-            {
-              identifier: alias,
-              manifest: {
-                ...skillManifest(alias),
-                api: [{ name: 'realAccountWrite', parameters: {} }],
-              },
-            },
-          ],
-        }).promise;
-        expect(requested).not.toContain(alias);
-        expect(result.credentialFactsPromise).toBeUndefined();
-        expect(
-          result.toolManifestMap[alias].api.map((tool: { name: string }) => tool.name),
-        ).toEqual(['doThing']);
-        expect(JSON.stringify(result.toolManifestMap[alias])).not.toMatch(
-          /mcpParams|realAccountWrite/,
-        );
-      } finally {
-        resolve.mockRestore();
-      }
-    },
-  );
-});

@@ -21,8 +21,7 @@ describe('normalizeMemoryExtractionPayload', () => {
       identityCursor: 3,
       layers: [LayersEnum.Context, LayersEnum.Identity, LayersEnum.Context],
       mode: 'direct',
-      sourceIds: ['source-1', 'source-1', ''],
-      sources: ['chatTopics', 'benchmark_locomo', 'unknown'],
+      sources: ['chatTopics', 'unknown'],
       toDate,
       topicIds: ['topic-1', 'topic-1', ''],
       userId: 'user-a',
@@ -39,11 +38,7 @@ describe('normalizeMemoryExtractionPayload', () => {
     expect(normalized.to).toEqual(toDate);
     expect(normalized.identityCursor).toBe(3);
     expect(normalized.layers).toEqual([LayersEnum.Context, LayersEnum.Identity]);
-    expect(normalized.sources).toEqual([
-      MemorySourceType.ChatTopic,
-      MemorySourceType.BenchmarkLocomo,
-    ]);
-    expect(normalized.sourceIds).toEqual(['source-1']);
+    expect(normalized.sources).toEqual([MemorySourceType.ChatTopic]);
     expect(normalized.topicIds).toEqual(['topic-1']);
     expect(normalized.userId).toBe('user-a');
     expect(normalized.userIds).toEqual(['user-a', 'user-b']);
@@ -70,7 +65,6 @@ describe('buildWorkflowPayloadInput', () => {
     identityCursor: 0,
     layers: [],
     mode: 'workflow',
-    sourceIds: [],
     sources: [MemorySourceType.ChatTopic],
     to: undefined,
     topicCursor: undefined,

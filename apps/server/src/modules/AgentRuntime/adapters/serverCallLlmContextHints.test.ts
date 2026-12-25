@@ -601,18 +601,15 @@ describe('resolveServerCallLlmContextHints - model-instance reasoning config', (
       },
     ]);
     getModelReasoningConfigMock.mockResolvedValue({ preserveThinking: true });
-    const hintsWith = (preserveThinkingOverride?: boolean | null) =>
-      resolveServerCallLlmContextHints({
-        ctx: createCtx(),
-        world: { agent: { chatConfig: {}, preserveThinkingOverride } },
-        llmPayload,
-        model: 'gpt-4',
-        provider: 'openai',
-      });
+    const hints = await resolveServerCallLlmContextHints({
+      ctx: createCtx(),
+      world: { agent: { chatConfig: {} } },
+      llmPayload,
+      model: 'gpt-4',
+      provider: 'openai',
+    });
 
-    expect((await hintsWith()).preserveThinkingForPayload).toBe(true);
-    expect((await hintsWith(false)).preserveThinkingForPayload).toBe(false);
-    expect((await hintsWith(null)).preserveThinkingForPayload).toBeUndefined();
+    expect(hints.preserveThinkingForPayload).toBe(true);
   });
 
   it('should derive the DeepSeek V4 thinking opt-out from the instance config', async () => {

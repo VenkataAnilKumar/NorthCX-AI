@@ -33,11 +33,7 @@ afterEach(() => vi.restoreAllMocks());
 /** A file job waits as a path: it holds no bytes. */
 const fileJob = (ms = 0) =>
   ({ filePath: '/unused/report.pdf', kind: 'file', mode: 'file', ms }) as unknown as FileParseJob;
-/** A dataset job waits with its content in memory. */
-const datasetJob = (bytes: number, ms = 0) =>
-  ({ content: new Uint8Array(bytes), kind: 'dataset', ms }) as unknown as FileParseJob;
-
-/** A chunk job also waits with the whole file in memory. */
+/** A chunk job waits with the whole file in memory. */
 const chunkJob = (bytes: number, ms = 0) =>
   ({
     content: new Uint8Array(bytes),
@@ -156,31 +152,21 @@ describe('queued input byte budget', () => {
   it('refuses at once a task whose content would push the waiting bytes over the budget', async () => {
     const runner = makeRunner();
     const running = runner.run(fileJob(200));
-    const waiting = [runner.run(datasetJob(60)), runner.run(datasetJob(40))];
+    const waiting = [runner.run(chunkJob(60)), runner.run(chunkJob(40))];
     expect(runner.stats()).toEqual({ active: 1, queued: 2 });
 
     // 100 of 100 bytes are queued: even one more byte is refused, count is far from the limit.
-    const error = await rejection(runner.run(datasetJob(1)));
+    const error = await rejection(runner.run(chunkJob(1)));
     expect(error).toMatchObject({ code: 'QUEUE_FULL' });
     expect(runner.stats()).toEqual({ active: 1, queued: 2 });
 
     await Promise.all([running, ...waiting]);
   });
 
-  it('counts string content by its UTF-8 bytes', async () => {
-    const runner = makeRunner();
-    const running = runner.run(fileJob(150));
-    // 40 CJK characters are 120 bytes, over the 100-byte budget although only 40 characters long.
-    const text = { content: '数'.repeat(40), kind: 'dataset', ms: 0 } as unknown as FileParseJob;
-    const error = await rejection(runner.run(text));
-    expect(error).toMatchObject({ code: 'QUEUE_FULL' });
-    await running;
-  });
-
   it('does not count a file job, which waits as a path', async () => {
     const runner = makeRunner();
     const running = runner.run(fileJob(150));
-    const waiting = [runner.run(datasetJob(100)), runner.run(fileJob()), runner.run(fileJob())];
+    const waiting = [runner.run(chunkJob(100)), runner.run(fileJob()), runner.run(fileJob())];
     expect(runner.stats()).toEqual({ active: 1, queued: 3 });
     await Promise.all([running, ...waiting]);
   });
@@ -188,12 +174,12 @@ describe('queued input byte budget', () => {
   it('gives the budget back when a queued task starts', async () => {
     const runner = makeRunner();
     const running = runner.run(fileJob(100));
-    const queued = runner.run(datasetJob(100, 200));
-    expect(await rejection(runner.run(datasetJob(10)))).toMatchObject({ code: 'QUEUE_FULL' });
+    const queued = runner.run(chunkJob(100, 200));
+    expect(await rejection(runner.run(chunkJob(10)))).toMatchObject({ code: 'QUEUE_FULL' });
 
-    await running; // the queued dataset job now holds the slot, no longer the queue
+    await running; // the queued chunk job now holds the slot, no longer the queue
     expect(runner.stats()).toMatchObject({ active: 1, queued: 0 });
-    const next = runner.run(datasetJob(100));
+    const next = runner.run(chunkJob(100));
     expect(runner.stats()).toEqual({ active: 1, queued: 1 });
 
     await Promise.all([queued, next]);
@@ -202,12 +188,12 @@ describe('queued input byte budget', () => {
   it('gives the budget back when a queued task times out', async () => {
     const runner = makeRunner({ queueTimeoutMs: 100 });
     const running = runner.run(fileJob(400));
-    const timedOut = await rejection(runner.run(datasetJob(100)));
+    const timedOut = await rejection(runner.run(chunkJob(100)));
     expect(timedOut).toMatchObject({ code: 'QUEUE_TIMEOUT' });
     expect(runner.stats()).toEqual({ active: 1, queued: 0 });
 
     // The whole budget is free again: a 100-byte task is accepted (and later times out as well).
-    const next = rejection(runner.run(datasetJob(100)));
+    const next = rejection(runner.run(chunkJob(100)));
     expect(runner.stats()).toEqual({ active: 1, queued: 1 });
     expect(await next).toMatchObject({ code: 'QUEUE_TIMEOUT' });
     await running;
@@ -216,8 +202,8 @@ describe('queued input byte budget', () => {
   it('does not charge a refused task', async () => {
     const runner = makeRunner();
     const running = runner.run(fileJob(150));
-    expect(await rejection(runner.run(datasetJob(101)))).toMatchObject({ code: 'QUEUE_FULL' });
-    const fits = runner.run(datasetJob(100));
+    expect(await rejection(runner.run(chunkJob(101)))).toMatchObject({ code: 'QUEUE_FULL' });
+    const fits = runner.run(chunkJob(100));
     expect(runner.stats()).toEqual({ active: 1, queued: 1 });
     await Promise.all([running, fits]);
   });
@@ -235,10 +221,10 @@ describe('chunk jobs share the queue byte budget', () => {
 
     const refused = await rejection(runner.run(chunkJob(401)));
     expect(refused).toMatchObject({ code: 'QUEUE_FULL' });
-    // a rejected job holds nothing, and a dataset job competes for the very same budget
-    const fits = runner.run(datasetJob(400));
+    // a rejected job holds nothing, and a chunk job competes for the very same budget
+    const fits = runner.run(chunkJob(400));
     expect(runner.stats().queued).toBe(2);
-    expect(await rejection(runner.run(datasetJob(1)))).toMatchObject({ code: 'QUEUE_FULL' });
+    expect(await rejection(runner.run(chunkJob(1)))).toMatchObject({ code: 'QUEUE_FULL' });
 
     await Promise.all([running, waiting, fits]);
   });

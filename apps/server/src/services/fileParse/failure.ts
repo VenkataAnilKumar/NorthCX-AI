@@ -41,8 +41,8 @@ export const isDeterministicParseFailure = (error: unknown): boolean => {
 };
 
 /**
- * Budget reasons raised by `preflightXlsxZip`, which the document-view parse, the chunk job and
- * the dataset parse all run before any loader. `sheet-cells` is not here: only the SheetJS loader
+ * Budget reasons raised by `preflightXlsxZip`, which the document-view parse and the chunk job
+ * both run before any loader. `sheet-cells` is not here: only the SheetJS loader
  * enforces it, the chunk loader (ExcelJS) never does.
  */
 const SHARED_ZIP_BUDGET_REASONS = new Set([

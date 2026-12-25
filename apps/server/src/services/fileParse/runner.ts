@@ -87,10 +87,8 @@ interface Task {
 }
 
 const heldBytes = (job: FileParseJob) => {
-  // Datasets and chunk jobs carry their content; a file job waits as a path and holds nothing.
-  const content = 'content' in job ? job.content : undefined;
-  if (content === undefined) return 0;
-  return typeof content === 'string' ? Buffer.byteLength(content) : content.byteLength;
+  // A chunk job carries its content; a file job waits as a path and holds nothing.
+  return 'content' in job ? job.content.byteLength : 0;
 };
 
 const toTypedError = (error: SerializedWorkerError, job: FileParseJob): Error => {

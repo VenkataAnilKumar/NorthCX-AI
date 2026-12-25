@@ -280,7 +280,6 @@ export default {
   'management.filters.trigger.bot': 'Bot',
   'management.filters.trigger.channel': 'Channel',
   'management.filters.trigger.chat': 'Chat',
-  'management.filters.trigger.eval': 'Eval',
   'management.filters.trigger.label': 'Trigger',
   'management.filters.trigger.share': 'Share',
   'management.filters.trigger.task': 'Task',

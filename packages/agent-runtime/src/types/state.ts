@@ -5,7 +5,6 @@ import type {
   AgentGroupConfig,
   BotPlatformContext,
   DiscordContext,
-  EvalContext,
   OperationSkillSet,
   OperationToolSet,
   ProjectInstructionFile,
@@ -21,8 +20,6 @@ import type {
   ChatToolPayload,
   ChatTopicBotContext,
   ContextReplayExecutionBinding,
-  EvalConnectorSnapshots,
-  EvalToolForwardingConfig,
   ExecutionPlan,
   ExpertiseContextSnapshot,
   FrozenCredentialFacts,
@@ -128,7 +125,7 @@ export interface AgentRunOrigin {
   taskId?: string;
   threadId?: string;
   topicId?: string;
-  /** Request trigger (chat, eval, bot, …). */
+  /** Request trigger (chat, bot, …). */
   trigger?: string;
   userId?: string;
 
@@ -177,18 +174,6 @@ export interface AgentRunPrincipal {
  * `AgentState.modelRuntimeConfig`; the tool set on `operationToolSet`.
  */
 export interface AgentRunPlan {
-  /** Evaluation execution controls (tool forwarding) for eval runs. */
-  eval?: {
-    connectorSnapshots?: EvalConnectorSnapshots;
-    /** The only tool identifiers the attempt may see or call; see EvalRuntimeContext. */
-    allowedTools?: string[];
-    /** The eval attempt (case run or pass@k thread) this operation serves; inherited by sub-agents. */
-    attemptId?: string;
-    caseId?: string;
-    /** Isolated Memory scope of the eval trial (server-created). */
-    memory?: { fixtureHash: string; runId: string; threadId?: string; topicId: string };
-    toolForwarding?: EvalToolForwardingConfig;
-  };
   /** Where (and whether) the run executes, resolved once at the entry point. */
   execution?: ExecutionPlan;
   /** Operation-level skill set for the skill resolver. */
@@ -315,11 +300,6 @@ export interface RunAgentSnapshot extends Partial<NorthCXAgentConfig> {
   /** Agent-row description; surfaces in tracing spans and skill placeholders. */
   description?: string | null;
   id?: string;
-  /**
-   * This run's own choice on replaying historical reasoning, over the user's
-   * setting for the model; `null` means none is sent. Set by evals only.
-   */
-  preserveThinkingOverride?: boolean | null;
   slug?: string | null;
   /**
    * Raw callSubAgent chatConfig override, stamped alongside the merged
@@ -362,8 +342,6 @@ export interface AgentWorldSnapshot {
   disabledPluginIds?: string[];
   /** Whether the context engine may inject {@link AgentWorldSnapshot.expertise}. */
   enableExpertise?: boolean;
-  /** Evaluation prompt data for eval runs. */
-  eval?: EvalContext;
   /** Expertise snapshot resolved once when this operation started. */
   expertise?: ExpertiseContextSnapshot;
   /** Multi-agent group roster (or bot-conversation fallback). */

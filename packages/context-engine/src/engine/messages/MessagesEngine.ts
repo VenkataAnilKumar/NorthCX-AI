@@ -54,7 +54,6 @@ import {
   ContextSelectionsInjector,
   DiscordContextProvider,
   DocumentReferenceContextInjector,
-  EvalContextSystemInjector,
   ExpertiseContextInjector,
   ForceFinishSummaryInjector,
   GoalContextSyntheticInjector,
@@ -223,7 +222,6 @@ export class MessagesEngine {
       workspaceContext,
       discordContext,
       connectorOwnershipNote,
-      evalContext,
       projectInstructions,
       agentManagementContext,
       groupAgentBuilderContext,
@@ -398,8 +396,6 @@ export class MessagesEngine {
         context: agentAccountContext,
         enabled: isAgentMode,
       }),
-      // Eval context (appends envPrompt)
-      new EvalContextSystemInjector({ enabled: !!evalContext?.envPrompt, evalContext }),
       // Bot platform context (formatting instructions for non-Markdown platforms)
       new BotPlatformContextInjector({
         context: botPlatformContext,

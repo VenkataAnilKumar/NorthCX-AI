@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import type { NewUserConnector } from '../../schemas';
 import {
-  agentEvalDatasets,
   ConnectorToolPermission,
   ToolCRUDType,
   userConnectors,
@@ -65,27 +64,27 @@ const tool = (overrides: Partial<SyncToolInput>): SyncToolInput => ({
 });
 
 describe('ConnectorToolModel', () => {
-  it('isolates eval tool IDs and mutations behind their owned Dataset scope', async () => {
-    await serverDB
-      .insert(agentEvalDatasets)
-      .values({ id: 'eval-dataset', identifier: 'eval-dataset', name: 'Eval', userId });
-    const id = await insertConnector({ metadata: { agentEval: { datasetId: 'eval-dataset' } } });
-    const evaluation = ConnectorToolModel.forEvaluation(serverDB, userId, 'eval-dataset');
-    const normal = new ConnectorToolModel(serverDB, userId);
-    await evaluation.upsertMany(id, [tool({ toolName: 'private-read' })]);
-    const [row] = await evaluation.queryByConnector(id);
-    expect(await normal.findById(row.id)).toBeUndefined();
-    expect(await normal.queryByConnector(id)).toEqual([]);
-    await expect(normal.upsertMany(id, [tool({ toolName: 'injected' })])).rejects.toThrow(
+  it('leaves tools of rows stored by the removed evaluation tool alone', async () => {
+    const id = await insertConnector({ metadata: { agentEval: { datasetId: 'dataset' } } });
+    const [row] = await serverDB
+      .insert(userConnectorTools)
+      .values({
+        crudType: ToolCRUDType.read,
+        permission: ConnectorToolPermission.auto,
+        toolName: 'private-read',
+        userConnectorId: id,
+        userId,
+      })
+      .returning();
+    const model = new ConnectorToolModel(serverDB, userId);
+
+    expect(await model.findById(row.id)).toBeUndefined();
+    expect(await model.queryByConnector(id)).toEqual([]);
+    await expect(model.upsertMany(id, [tool({ toolName: 'injected' })])).rejects.toThrow(
       'Connection not available',
     );
-    await normal.deleteToolsNotIn(id, []);
-    expect(await evaluation.queryByConnector(id)).toHaveLength(1);
-    expect(
-      await ConnectorToolModel.forEvaluation(serverDB, userId, 'wrong-dataset').queryByConnector(
-        id,
-      ),
-    ).toEqual([]);
+    await model.deleteToolsNotIn(id, []);
+    expect(await serverDB.select().from(userConnectorTools)).toHaveLength(1);
   });
 
   it('publishes the complete catalog and restores local settings when a missing tool returns', async () => {
@@ -558,14 +557,6 @@ describe('ConnectorToolModel', () => {
 
       const otherModel = new ConnectorToolModel(serverDB, otherUserId);
       expect(await otherModel.findById(stored.id)).toBeUndefined();
-    });
-  });
-
-  describe('forEvaluation', () => {
-    it('requires a dataset id', () => {
-      expect(() => ConnectorToolModel.forEvaluation(serverDB, userId, '')).toThrow(
-        'A Dataset is required for evaluation tools',
-      );
     });
   });
 });

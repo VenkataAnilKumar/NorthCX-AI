@@ -33,7 +33,6 @@ export enum RequestTrigger {
   /** Context compression summary that replaces older messages in a conversation. */
   ContextCompression = 'context_compression',
   Cron = 'cron',
-  Eval = 'eval',
   /** Agent self-evolution: expertise ingestion, domain drafts and consolidation. */
   Expertise = 'expertise',
   FileEmbedding = 'file_embedding',

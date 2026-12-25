@@ -24,7 +24,6 @@ import type { AgentManagementContext } from '../../providers/AgentManagementCont
 import type { BotPlatformContext } from '../../providers/BotPlatformContextInjector';
 import type { DiscordContext } from '../../providers/DiscordContextProvider';
 import type { DocumentReferenceItem } from '../../providers/DocumentReferenceContextInjector';
-import type { EvalContext } from '../../providers/EvalContextSystemInjector';
 import type { GroupAgentBuilderContext } from '../../providers/GroupAgentBuilderContextInjector';
 import type { GroupMemberInfo } from '../../providers/GroupContextInjector';
 import type { Plan } from '../../providers/PlanInjector';
@@ -361,10 +360,8 @@ export interface MessagesEngineParams {
   workspaceContext?: WorkspaceContext;
   /** Discord context for injecting channel/guild info into system injection message */
   discordContext?: DiscordContext;
-  /** Eval context for injecting environment prompts into system message */
   /** Borrowed-connector attribution note, already rendered by the caller. */
   connectorOwnershipNote?: string;
-  evalContext?: EvalContext;
   /** A project's root instruction files (`AGENTS.md` / `CLAUDE.md`). */
   projectInstructions?: ProjectInstructionFile[];
   /** Agent Management context */
@@ -430,7 +427,6 @@ export { type AgentManagementContext } from '../../providers/AgentManagementCont
 export { type BotPlatformContext } from '../../providers/BotPlatformContextInjector';
 export { type DiscordContext } from '../../providers/DiscordContextProvider';
 export { type DocumentReferenceItem } from '../../providers/DocumentReferenceContextInjector';
-export { type EvalContext } from '../../providers/EvalContextSystemInjector';
 export { type GroupAgentBuilderContext } from '../../providers/GroupAgentBuilderContextInjector';
 export { type Plan } from '../../providers/PlanInjector';
 export { type SkillMeta } from '../../providers/SkillContextProvider';

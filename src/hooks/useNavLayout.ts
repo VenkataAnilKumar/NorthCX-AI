@@ -49,7 +49,6 @@ export interface NavLayout {
   footer: {
     hideGitHub: boolean;
     layout: 'expanded' | 'compact';
-    showEvalEntry: boolean;
     showSettingsEntry: boolean;
   };
   topNavItems: NavItem[];
@@ -240,7 +239,6 @@ export const useNavLayout = (): NavLayout => {
     () => ({
       hideGitHub: !!hideGitHub,
       layout: 'compact' as const,
-      showEvalEntry: false,
       showSettingsEntry: true,
     }),
     [hideGitHub],

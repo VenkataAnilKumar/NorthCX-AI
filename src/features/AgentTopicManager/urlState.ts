@@ -12,7 +12,6 @@ const TRIGGERS = new Set<TriggerFilter>([
   'bot',
   'channel',
   'chat',
-  'eval',
   'share',
   'task',
   'webhook',

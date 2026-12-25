@@ -84,14 +84,6 @@ const smokeCheckFileParseWorker = async (workerPath: string) => {
     if (file.type !== 'result' || !file.value.content.includes('smoke')) {
       throw new Error(`file job failed: ${JSON.stringify(file)}`);
     }
-    const dataset = await run({
-      content: 'a,b\n1,2\n',
-      kind: 'dataset',
-      options: { format: 'csv' },
-    });
-    if (dataset.type !== 'result' || dataset.value.totalCount !== 1) {
-      throw new Error(`dataset job failed: ${JSON.stringify(dataset)}`);
-    }
 
     const { Workbook } = require('exceljs') as typeof import('exceljs');
     const workbook = new Workbook();

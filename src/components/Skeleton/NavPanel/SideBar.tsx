@@ -176,8 +176,6 @@ export const NavSideBarSkeleton = ({
 export const NAV_SKELETON_SHAPES: Record<string, NavSkeletonShape> = {
   'agent': { groups: [0, 12], headerVariant: 'title', navRows: 5 },
   'discover': { navRows: 6 },
-  'eval': { bodyGap: 8, groups: [3, 3], groupTitleHeight: 27, leadingRows: 1 },
-  'evalBench': { bodyGap: 8, groups: [3, 3], groupTitleHeight: 27, leadingRows: 1 },
   'group': { groups: [3, 8], headerVariant: 'title' },
   'home': { bodyGap: 1, groups: [5, 7, 3], headerVariant: 'title', leadingRows: 2, navRows: 2 },
   'image': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },

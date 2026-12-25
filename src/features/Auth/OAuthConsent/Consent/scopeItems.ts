@@ -13,7 +13,6 @@ const ICON_FAMILIES = [
   'dashboard',
   'device',
   'document',
-  'eval',
   'file',
   'generation',
   'knowledge',

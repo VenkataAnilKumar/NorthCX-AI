@@ -51,10 +51,6 @@ import { buildConnectorManifests } from '@/libs/mcp/buildConnectorManifests';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import type { ServerAgentToolsContext } from '@/server/modules/Mecha';
 import { createServerAgentToolsEngine } from '@/server/modules/Mecha';
-import {
-  AgentEvalConnectorService,
-  getEvalConnectorDatasetId,
-} from '@/server/services/agentEvalConnector';
 import { isAgentSignalEnabledForUser } from '@/server/services/agentSignal/featureGate';
 import { resolveUnsupportedMessageApis } from '@/server/services/bot/platforms/messageCapabilities';
 import { deviceGateway } from '@/server/services/deviceGateway';
@@ -62,7 +58,6 @@ import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 import { buildPluginMcpParams } from '@/server/services/mcp/pluginParams';
 
 import { buildAllowedBuiltinTools } from '../../deviceToolRegistry';
-import { applyFrozenEvalManifests } from '../../evalGate/frozenManifests';
 import {
   filterPluginsByShareGate,
   getShareGrantActivatedPluginIds,
@@ -130,7 +125,6 @@ export const discoverTools = async (
     disableTools,
     disabledPluginIds: requestedDisabledPluginIds,
     discordContext,
-    evalConnectorSnapshots,
     exclusivePluginIds,
     externalFileTypes: rawExternalFileTypes,
     functionTools,
@@ -178,18 +172,6 @@ export const discoverTools = async (
   let hasEnabledKnowledgeBases = false;
   let operationAgentGroup: AgentGroupConfig | undefined;
   const isBotConversation = !!(botContext || discordContext);
-  const boundConnectorIds = new Set(Object.keys(evalConnectorSnapshots ?? {}));
-  const boundConnectorManifests =
-    evalConnectorSnapshots && boundConnectorIds.size
-      ? (
-          await new AgentEvalConnectorService(
-            deps.db,
-            deps.userId,
-            getEvalConnectorDatasetId(evalConnectorSnapshots),
-            deps.workspaceId,
-          ).resolveBindings(evalConnectorSnapshots, evalConnectorSnapshots)
-        ).manifests
-      : [];
 
   // Device-tool access (`canUseDevice` / `deviceAccessReason`) was resolved
   // once before the hetero early exit; the decision flows into the
@@ -271,7 +253,7 @@ export const discoverTools = async (
   // An exact toolset (verify agent, goal supervisor) names
   // its tools itself, so the agent's switches do not apply to it.
   const optedInIds = [...getOptedInPluginIds(agentConfig?.plugins), ...(ctx.autoSkillIds ?? [])];
-  const discoverByDefault = toolMode === 'agent' && !evalConnectorSnapshots;
+  const discoverByDefault = toolMode === 'agent';
   const connectorActivationRequest =
     exclusivePluginIds || isGoalTurn
       ? undefined
@@ -287,8 +269,6 @@ export const discoverTools = async (
             ...(additionalPluginIds || []),
             ...effectiveSelectedToolIds.filter((id) => id !== 'northcx-agent-management'),
             ...(shareGate ? getShareGrantActivatedPluginIds(shareGate) : []),
-            // An eval binds its connectors to the run by snapshot.
-            ...boundConnectorIds,
           ],
         };
   const connectorActivation =
@@ -333,14 +313,9 @@ export const discoverTools = async (
         // The builtins a share run always gets are never connectors; leaving
         // them out keeps an ungranted share from reading connector rows.
         candidateIds: injectedConnectorCandidateIds.filter(
-          (identifier) =>
-            !boundConnectorIds.has(identifier) &&
-            !AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS.has(identifier),
+          (identifier) => !AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS.has(identifier),
         ),
-        // Bound eval tools must not auto-discover unrelated credential-bearing
-        // connectors. This limits reads only; progressive activation remains enabled.
-        exclusivePluginIds:
-          exclusivePluginIds ?? (evalConnectorSnapshots ? agentPlugins : undefined),
+        exclusivePluginIds,
         isGoalTurn,
         // A share run reads what the share grants instead.
         disabledPluginIds,
@@ -388,7 +363,6 @@ export const discoverTools = async (
       !optInConnectorActivation || !!shareGate || optInConnectorActivation.isAllowed(identifier);
     const installedPlugins = (await toolReads.installedPlugins).filter(
       (p) =>
-        !boundConnectorIds.has(p.identifier) &&
         !disabledPluginIdSet.has(p.identifier) &&
         isConnectorOn(p.identifier) &&
         (!isOptInCustomPlugin(p, agentConfig.createdAt) || isOptInConnectorOn(p.identifier)) &&
@@ -435,7 +409,6 @@ export const discoverTools = async (
         connectorTools,
         await isMcpAppsEnabled(deps.userId),
       ),
-      ...boundConnectorManifests,
     ];
 
     scheduleConnectorRefresh(deps, {
@@ -610,10 +583,7 @@ export const discoverTools = async (
     // Share runs have a separate grant-based discovery pool and allowlist.
     if (!shareGate)
       disabledPluginIds.push(
-        ...getUnavailableBuiltinToolIds(
-          [...optedInIds, ...agentPlugins, ...boundConnectorIds],
-          agentConfig.chatConfig,
-        ),
+        ...getUnavailableBuiltinToolIds([...optedInIds, ...agentPlugins], agentConfig.chatConfig),
       );
 
     // Resolve THE device decision for this run; see `resolveDevicePlan`.
@@ -811,10 +781,8 @@ export const discoverTools = async (
     const enabled = toolsResult.enabledToolIds ?? [];
     if (
       !shareGate &&
-      !boundConnectorIds.has(CredsIdentifier) &&
       (enabled.includes(CredsIdentifier) ||
-        (!evalConnectorSnapshots &&
-          enabled.includes(NorthCXActivatorIdentifier) &&
+        (enabled.includes(NorthCXActivatorIdentifier) &&
           discovery.manifestMap[CredsIdentifier]?.type === 'builtin'))
     ) {
       credentialFactsPromise = readCredentialFacts(deps);
@@ -935,26 +903,6 @@ export const discoverTools = async (
     };
   }
 
-  if (!disableTools && boundConnectorManifests.length > 0) {
-    const frozenToolSet = {
-      activatableToolIds: [],
-      enabledToolIds: toolsResult.enabledToolIds,
-      executorMap: toolExecutorMap,
-      manifestMap: toolManifestMap,
-      sourceMap: toolSourceMap,
-      tools,
-    };
-    applyFrozenEvalManifests(
-      frozenToolSet,
-      boundConnectorManifests.filter(
-        (manifest) =>
-          (!exclusivePluginIds || exclusivePluginIds.includes(manifest.identifier)) &&
-          !requestedDisabledPluginIds.includes(manifest.identifier),
-      ),
-    );
-    tools = frozenToolSet.tools;
-  }
-
   return {
     activeDeviceId,
     activeDeviceScope,
@@ -968,7 +916,7 @@ export const discoverTools = async (
     hasAgentDocuments,
     credentialFactsPromise,
     implicitBuiltinSkillIds:
-      !disableTools && !exclusivePluginIds && !isGoalTurn && !evalConnectorSnapshots && !shareGate
+      !disableTools && !exclusivePluginIds && !isGoalTurn && !shareGate
         ? getImplicitBuiltinSkillIds(agentConfig.createdAt, agentConfig.chatConfig)
         : [],
     hasEnabledKnowledgeBases,

@@ -59,7 +59,7 @@ beforeEach(() => {
 
 describe('buildHeteroExpertiseContext', () => {
   it('renders the agent’s mounted expertise when Self-evolving is on', async () => {
-    const context = await buildHeteroExpertiseContext(deps, { agentId: 'agt-1', trigger: 'chat' });
+    const context = await buildHeteroExpertiseContext(deps, { agentId: 'agt-1' });
 
     expect(mocks.ExpertiseModel).toHaveBeenCalledWith(deps.db, 'user-1', 'ws-1');
     expect(mocks.listDomainsForAgent).toHaveBeenCalledWith('agt-1');
@@ -73,7 +73,7 @@ describe('buildHeteroExpertiseContext', () => {
   it('injects nothing while Self-evolving is off', async () => {
     mocks.getUserPreference.mockResolvedValue({ lab: {} });
 
-    const context = await buildHeteroExpertiseContext(deps, { agentId: 'agt-1', trigger: 'chat' });
+    const context = await buildHeteroExpertiseContext(deps, { agentId: 'agt-1' });
 
     expect(context).toBeUndefined();
     expect(mocks.listDomainsForAgent).not.toHaveBeenCalled();
@@ -82,28 +82,17 @@ describe('buildHeteroExpertiseContext', () => {
   it('injects nothing when the agent has no expertise mounted', async () => {
     mocks.listDomainsForAgent.mockResolvedValue([]);
 
-    await expect(
-      buildHeteroExpertiseContext(deps, { agentId: 'agt-1', trigger: 'chat' }),
-    ).resolves.toBeUndefined();
-  });
-
-  it('leaves an eval attempt without the owner’s learned expertise', async () => {
-    const context = await buildHeteroExpertiseContext(deps, { agentId: 'agt-1', trigger: 'eval' });
-
-    expect(context).toBeUndefined();
-    expect(mocks.getUserPreference).not.toHaveBeenCalled();
+    await expect(buildHeteroExpertiseContext(deps, { agentId: 'agt-1' })).resolves.toBeUndefined();
   });
 
   it('gives a share visitor the expertise only when the share allows reading memory', async () => {
     const denied = await buildHeteroExpertiseContext(deps, {
       agentId: 'agt-1',
       shareGate: { shareConfig: { allowReadMemory: false } as any },
-      trigger: 'chat',
     });
     const allowed = await buildHeteroExpertiseContext(deps, {
       agentId: 'agt-1',
       shareGate: { shareConfig: { allowReadMemory: true } as any },
-      trigger: 'chat',
     });
 
     expect(denied).toBeUndefined();
@@ -114,9 +103,7 @@ describe('buildHeteroExpertiseContext', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     mocks.listLessons.mockRejectedValue(new Error('db down'));
 
-    await expect(
-      buildHeteroExpertiseContext(deps, { agentId: 'agt-1', trigger: 'chat' }),
-    ).resolves.toBeUndefined();
+    await expect(buildHeteroExpertiseContext(deps, { agentId: 'agt-1' })).resolves.toBeUndefined();
     expect(consoleError).toHaveBeenCalled();
     consoleError.mockRestore();
   });
@@ -179,7 +166,6 @@ describe('renderExpertiseWithinBudget', () => {
 
     const context = (await buildHeteroExpertiseContext(deps, {
       agentId: 'agt-1',
-      trigger: 'chat',
     }))!;
 
     expect(bytes(context)).toBeLessThanOrEqual(HETERO_EXPERTISE_MAX_BYTES);

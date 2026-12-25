@@ -1,44 +1,23 @@
 import { RequestTrigger } from '@northcx/types';
 import { and, eq, exists, isNull, ne, notExists, notInArray, or, sql } from 'drizzle-orm';
 
-import { agentEvalDatasets, agents, topics, topicShares, userConnectors } from '../schemas';
+import { agents, topics, topicShares, userConnectors } from '../schemas';
 import type { NorthCXDatabase } from '../type';
 import { CHANNEL_TOPIC_TRIGGER } from '../utils/topicVisibility';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../utils/workspace';
 
 /**
- * Shared by connection rows and their tool rows; default access is ordinary-only.
+ * Shared by connection rows and their tool rows.
  *
  * Visibility-aware in a workspace (`buildWorkspaceWhere` reads
  * `user_connectors.visibility`): every member sees the shared rows, and only
  * the creator sees a private one. This is the management view; runtime
  * resolution uses {@link connectorRunScope}.
  */
-export const connectorAccessScope = (
-  db: NorthCXDatabase,
-  scope: { userId: string; workspaceId?: string },
-  datasetId?: string,
-) =>
-  and(
-    buildWorkspaceWhere(scope, userConnectors),
-    datasetId
-      ? and(
-          sql`${userConnectors.metadata} -> 'agentEval' ->> 'datasetId' = ${datasetId}`,
-          exists(
-            db
-              .select({ id: agentEvalDatasets.id })
-              .from(agentEvalDatasets)
-              .where(
-                and(
-                  eq(agentEvalDatasets.id, datasetId),
-                  buildWorkspaceWhere(scope, agentEvalDatasets),
-                ),
-              ),
-          ),
-        )
-      : ordinaryConnection(),
-  );
+export const connectorAccessScope = (scope: { userId: string; workspaceId?: string }) =>
+  and(buildWorkspaceWhere(scope, userConnectors), ordinaryConnection());
 
+/** Leaves out rows stored by the removed evaluation tool. */
 const ordinaryConnection = () => sql`COALESCE(${userConnectors.metadata} ->> 'agentEval', '') = ''`;
 
 /**

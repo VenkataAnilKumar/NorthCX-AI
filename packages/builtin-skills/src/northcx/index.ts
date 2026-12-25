@@ -21,7 +21,6 @@ import dashboard from './references/dashboard';
 import device from './references/device';
 import doc from './references/doc';
 import emoji from './references/emoji';
-import eval_ from './references/eval';
 import file from './references/file';
 import generate from './references/generate';
 import goal from './references/goal';
@@ -66,7 +65,6 @@ export const NorthCXSkill: BuiltinSkill = {
     'references/device': device,
     'references/doc': doc,
     'references/emoji': emoji,
-    'references/eval': eval_,
     'references/file': file,
     'references/generate': generate,
     'references/goal': goal,

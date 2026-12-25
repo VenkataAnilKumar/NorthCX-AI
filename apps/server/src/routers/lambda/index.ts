@@ -36,8 +36,6 @@ import { agentAvailabilityRouter } from './agentAvailability';
 import { agentBotProviderRouter } from './agentBotProvider';
 import { agentBotWakeRouter } from './agentBotWake';
 import { agentDocumentRouter } from './agentDocument';
-import { agentEvalRouter } from './agentEval';
-import { agentEvalExternalRouter } from './agentEvalExternal';
 import { agentGroupRouter } from './agentGroup';
 import { agentLabelRouter } from './agentLabel';
 import { agentNotifyRouter } from './agentNotify';
@@ -107,7 +105,6 @@ import { projectRouter } from './project';
 import { projectReviewRouter } from './projectReview';
 import { projectWorkingDirectoryRouter } from './projectWorkingDirectory';
 import { pushTokenRouter } from './pushToken';
-import { ragEvalRouter } from './ragEval';
 import { recentRouter } from './recent';
 import { resourcePermissionRouter } from './resourcePermission';
 import { resourceTransferRequestRouter } from './resourceTransferRequest';
@@ -149,8 +146,6 @@ export const lambdaRouter = router({
   agentNotify: agentNotifyRouter,
   botMessage: botMessageRouter,
   agentDocument: agentDocumentRouter,
-  agentEval: agentEvalRouter,
-  agentEvalExternal: agentEvalExternalRouter,
   agentLabel: agentLabelRouter,
   agentSkillRegistry: agentSkillRegistryRouter,
   agentSkills: agentSkillsRouter,
@@ -227,7 +222,6 @@ export const lambdaRouter = router({
   projectReview: projectReviewRouter,
   projectWorkingDirectory: projectWorkingDirectoryRouter,
   pushToken: pushTokenRouter,
-  ragEval: ragEvalRouter,
   recent: recentRouter,
   resourcePermission: resourcePermissionRouter,
   resourceTransferRequest: resourceTransferRequestRouter,

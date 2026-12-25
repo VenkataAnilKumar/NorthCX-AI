@@ -17,17 +17,6 @@ This package contains prompt chains and templates for the NorthCX application.
 - `chainAnswerWithContext` - Answer questions using knowledge base context
 - `chainAbstractChunkText` - Summarize text chunks
 
-## Testing
-
-Prompt evaluation tests are located in `devtools/agent-evals/scenarios/prompt-chain/` (cloud repo) and run via the agent-evals CLI.
-
-```bash
-# Run from cloud repo root
-bun run agent-evals run prompt-chain/translate
-bun run agent-evals run prompt-chain/emoji-picker
-bun run agent-evals list # See all available scenarios
-```
-
 ## Development
 
 ```bash

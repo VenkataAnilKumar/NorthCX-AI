@@ -10,7 +10,6 @@ import { linearCallback } from './handlers/linearCallback';
 import { linearInstall } from './handlers/linearInstall';
 import { logtoWebhook } from './handlers/logto';
 import { memoryExtractionWebhook } from './handlers/memoryExtraction';
-import { memoryExtractionBenchmarkLocomo } from './handlers/memoryExtractionBenchmarkLocomo';
 import { memoryUserMemoryChatTopicCancel } from './handlers/memoryUserMemoryChatTopicCancel';
 import { memoryUserMemoryConsolidation } from './handlers/memoryUserMemoryConsolidation';
 import { memoryUserMemoryPersonaUpdateWriting } from './handlers/memoryUserMemoryPersonaUpdateWriting';
@@ -29,11 +28,6 @@ app.post('/inbound/:id', inboundWebhookBodyLimit, inboundWebhook);
 
 // Memory pipeline webhooks — share the configured static-header guard.
 app.post('/memory-extraction', memoryWebhookAuth(), memoryExtractionWebhook);
-app.post(
-  '/memory-extraction/benchmark-locomo',
-  memoryWebhookAuth(),
-  memoryExtractionBenchmarkLocomo,
-);
 app.post('/memory-user-memory/consolidation', memoryWebhookAuth(), memoryUserMemoryConsolidation);
 app.post(
   '/memory-user-memory/persona/update-writing',

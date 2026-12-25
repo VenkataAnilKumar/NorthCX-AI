@@ -63,8 +63,6 @@ export interface StartOperationInput {
   disabledPluginIds?: string[];
   discordContext?: any;
   enableExpertise: boolean;
-  evalContext?: InternalExecAgentParams['evalContext'];
-  evalRuntime?: InternalExecAgentParams['evalRuntime'];
   hooks?: InternalExecAgentParams['hooks'];
   includeFinalState?: boolean;
   init: StartOperationInit;
@@ -154,8 +152,6 @@ export const startOperation = async (
     discordContext,
     enableExpertise,
     additionalContexts,
-    evalContext,
-    evalRuntime,
     runtimePrompt,
     toolChoice,
     hooks,
@@ -389,8 +385,6 @@ export const startOperation = async (
       deviceAccessPolicy: { canUseDevice, reason: deviceAccessReason },
       discordContext,
       additionalContexts,
-      evalContext,
-      evalRuntime,
       runtimePrompt,
       toolChoice,
       enableExpertise,

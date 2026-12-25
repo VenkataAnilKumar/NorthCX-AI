@@ -99,7 +99,7 @@ describe('MemoryExtractionService session affinity', () => {
     const service = createService();
     for (const sourceId of ['source-1', 'source-2']) {
       const result = await service.run(
-        createJob(sourceId, MemorySourceType.BenchmarkLocomo),
+        createJob(sourceId, MemorySourceType.ChatTopic),
         createOptions(),
       );
       expect(result?.layers).toHaveLength(4);
@@ -114,7 +114,7 @@ describe('MemoryExtractionService session affinity', () => {
 
   it('reuses an explicit task ID across repeated invocations with fresh runtimes', async () => {
     for (let i = 0; i < 2; i++) {
-      await createService().run(createJob('source-1', MemorySourceType.BenchmarkLocomo), {
+      await createService().run(createJob('source-1', MemorySourceType.ChatTopic), {
         ...createOptions(),
         taskId: 'extraction-task-1',
       });

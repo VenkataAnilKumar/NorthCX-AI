@@ -45,8 +45,6 @@ const UNTITLED_ALLOWED = [
   /\/:workspaceSlug\/settings\/provider\/:providerId$/,
   // The marketplace workspace profile is a Cloud surface; the OSS build stubs it.
   /\/marketplace\/workspace(\/settings)?$/,
-  // The eval lab is an internal tool.
-  /\/eval(\/|$)/,
   // Catch-all and standalone pages outside the main area.
   /^\/\*$/,
   /^\/onboarding$/,

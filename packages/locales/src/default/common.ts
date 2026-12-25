@@ -616,7 +616,6 @@ export default {
   'tab.dashboard': 'Dashboards',
   'tab.create': 'Create',
   'tab.discover': 'Discover',
-  'tab.eval': 'Eval Lab',
   'tab.files': 'Files',
   'tab.goals': 'Goals',
   'tab.home': 'Home',

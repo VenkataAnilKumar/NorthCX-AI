@@ -21,14 +21,11 @@ describe('resolveSlots', () => {
 
   describe('submenu groups', () => {
     it('nests the surviving children under the group action', () => {
-      const out = resolveSlots(
-        [{ children: ['copyMessageId', 'saveAsEvalCase'], key: 'advanced' }],
-        {
-          advanced: item('advanced'),
-          copyMessageId: item('copyMessageId'),
-          saveAsEvalCase: null,
-        },
-      );
+      const out = resolveSlots([{ children: ['copyMessageId', 'copy'], key: 'advanced' }], {
+        advanced: item('advanced'),
+        copyMessageId: item('copyMessageId'),
+        copy: null,
+      });
       expect(out).toEqual([{ ...item('advanced'), children: [item('copyMessageId')] }]);
     });
 
@@ -41,8 +38,8 @@ describe('resolveSlots', () => {
       expect((out[0] as MessageActionItem).children?.map((c) => c.key)).toEqual(['b', 'a']);
     });
 
-    // An "Advanced" entry that opens onto nothing is worse than no entry: both
-    // children here are gated off (dev mode / Labs), which is the common case.
+    // An "Advanced" entry that opens onto nothing is worse than no entry: the
+    // child here is off outside dev mode, which is the common case.
     it('drops the group entirely when no child survives', () => {
       const out = resolveSlots([{ children: ['copyMessageId'], key: 'advanced' }], {
         advanced: item('advanced'),

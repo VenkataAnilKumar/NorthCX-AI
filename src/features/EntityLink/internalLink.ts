@@ -24,7 +24,6 @@ const SPA_ROUTE_ROOTS = new Set([
   'community',
   'marketplace',
   'apps',
-  'eval',
   'goal',
   'group',
   'image',

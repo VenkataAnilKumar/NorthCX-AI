@@ -3,7 +3,7 @@
 import { type DropdownItem } from '@lobehub/ui';
 import { ActionIcon, DropdownMenu, Flexbox, Icon } from '@lobehub/ui';
 import { GithubIcon } from '@lobehub/ui/icons';
-import { CircleHelp, Feather, FlaskConical, Send, Settings2, SettingsIcon } from 'lucide-react';
+import { CircleHelp, Feather, Send, Settings2, SettingsIcon } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -130,16 +130,6 @@ const Footer = memo(() => {
         onClick: handleOpenFeedbackModal,
       },
     ];
-    const productGroup: FooterMenuItems =
-      footer.showEvalEntry && footer.layout === 'compact'
-        ? [
-            {
-              icon: <Icon icon={FlaskConical} />,
-              key: 'eval',
-              label: <WorkspaceLink to="/eval">Evaluation Lab</WorkspaceLink>,
-            },
-          ]
-        : [];
     const communityGroup: FooterMenuItems =
       footer.layout === 'compact' && !footer.hideGitHub
         ? [
@@ -155,13 +145,7 @@ const Footer = memo(() => {
           ]
         : [];
     // A divider only between groups that have items, never at an edge or doubled.
-    const ownItems: FooterMenuItems = [
-      settingsGroup,
-      inviteGroup,
-      helpGroup,
-      productGroup,
-      communityGroup,
-    ]
+    const ownItems: FooterMenuItems = [settingsGroup, inviteGroup, helpGroup, communityGroup]
       .filter((group) => group.length > 0)
       .flatMap((group, index) => (index === 0 ? group : [{ type: 'divider' as const }, ...group]));
 
@@ -179,7 +163,6 @@ const Footer = memo(() => {
     footer.showSettingsEntry,
     footer.layout,
     footer.hideGitHub,
-    footer.showEvalEntry,
     enableBusinessFeatures,
     enableBugReport,
     bugReportItem,
@@ -226,9 +209,6 @@ const Footer = memo(() => {
                 <ActionIcon icon={GithubIcon} size={FOOTER_ICON_SIZE} title={'GitHub'} />
               </a>
             )}
-            <WorkspaceLink to="/eval">
-              <ActionIcon icon={FlaskConical} size={FOOTER_ICON_SIZE} title="Evaluation Lab" />
-            </WorkspaceLink>
           </Flexbox>
           <ThemeButton placement={'topCenter'} size={16} />
         </Flexbox>

@@ -9,7 +9,6 @@ import {
   type ClientSecretPayload,
   type ContextReplayExecutionBinding,
   type DeviceUnavailableErrorData,
-  type EvalMemoryReference,
   type ExecSubAgentParams,
   type ExecutionPlan,
   type StepActivatedSkill,
@@ -317,8 +316,6 @@ export interface ToolExecutionContext {
    *
    * Use when the acting user is synthetic and should not read user key vaults.
    */
-  /** Server-authored isolated Memory scope of an eval trial. Never a tool argument. */
-  evalMemory?: EvalMemoryReference;
   /**
    * Legacy agent invocation callback forwarded from RuntimeExecutorContext.
    * Kept for tool runtimes that still dispatch through exec_sub_agent style
@@ -343,8 +340,6 @@ export interface ToolExecutionContext {
   grantedToolIds?: string[];
   /** Current group ID for group chat context */
   groupId?: string | null;
-  /** Eval trials must run on isolated Memory; set even when the scope is missing. */
-  isEval?: boolean;
   /** Whether this tool call is executing inside an isolated sub-agent run. */
   isSubAgent?: boolean;
   /**

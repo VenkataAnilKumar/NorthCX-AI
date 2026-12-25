@@ -19,7 +19,6 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   'apps',
   'community',
   'devtools',
-  'eval',
   'goal',
   'goals',
   'group',

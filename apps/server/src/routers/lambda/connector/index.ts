@@ -12,10 +12,7 @@ import {
   wsCompatProcedure,
 } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { AgentModel } from '@/database/models/agent';
-import {
-  EvalConnectorUpdateError,
-  withoutEvalConnectorMarker,
-} from '@/database/models/connectorEval';
+import { withoutEvalConnectorMarker } from '@/database/models/connectorMetadataGuard';
 import { WorkspaceModel } from '@/database/models/workspace';
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
 import {
@@ -661,39 +658,32 @@ const connectorCoreRouter = router({
                 : `You already have a private "${target.identifier}" connector`,
           });
       }
-      try {
-        await ctx.connectorModel.update(input.id, {
-          ...patch,
-          ...(patch.metadata === undefined ? {} : { metadata }),
-          // A new OAuth client needs a new authorization: the row stays
-          // disconnected until the callback connects it, so a client can tell
-          // a successful callback from a canceled one
-          ...(patch.oidcConfig ? { status: ConnectorStatus.disconnected } : {}),
-          // undefined → leave untouched; null → clear; object → encrypt the JSON string.
-          // When credentials are cleared, also drop the cached expiry timestamp so
-          // token-refresh logic doesn't act on a stale value for the new server.
-          ...(credentials === undefined
-            ? {}
-            : {
-                credentials: credentials ? JSON.stringify(credentials) : null,
-                ...(credentials === null ? { tokenExpiresAt: null } : {}),
-              }),
-        } as any);
-        const headersChanged =
-          patch.metadata !== undefined &&
-          JSON.stringify(metadata?.customHeaders) !==
-            JSON.stringify(target.metadata?.customHeaders);
-        if (credentials !== undefined || headersChanged) {
-          scheduleRefreshByConnector(
-            ctx.serverDB,
-            { userId: ctx.userId, workspaceId: ctx.workspaceId ?? undefined },
-            input.id,
-          );
-        }
-      } catch (error) {
-        if (error instanceof EvalConnectorUpdateError)
-          throw new TRPCError({ code: 'BAD_REQUEST', message: error.message });
-        throw error;
+      await ctx.connectorModel.update(input.id, {
+        ...patch,
+        ...(patch.metadata === undefined ? {} : { metadata }),
+        // A new OAuth client needs a new authorization: the row stays
+        // disconnected until the callback connects it, so a client can tell
+        // a successful callback from a canceled one
+        ...(patch.oidcConfig ? { status: ConnectorStatus.disconnected } : {}),
+        // undefined → leave untouched; null → clear; object → encrypt the JSON string.
+        // When credentials are cleared, also drop the cached expiry timestamp so
+        // token-refresh logic doesn't act on a stale value for the new server.
+        ...(credentials === undefined
+          ? {}
+          : {
+              credentials: credentials ? JSON.stringify(credentials) : null,
+              ...(credentials === null ? { tokenExpiresAt: null } : {}),
+            }),
+      } as any);
+      const headersChanged =
+        patch.metadata !== undefined &&
+        JSON.stringify(metadata?.customHeaders) !== JSON.stringify(target.metadata?.customHeaders);
+      if (credentials !== undefined || headersChanged) {
+        scheduleRefreshByConnector(
+          ctx.serverDB,
+          { userId: ctx.userId, workspaceId: ctx.workspaceId ?? undefined },
+          input.id,
+        );
       }
     }),
 
