@@ -46,7 +46,6 @@ const UNTITLED_ALLOWED = [
   // Catch-all and standalone pages outside the main area.
   /^\/\*$/,
   /^\/onboarding$/,
-  /^\/verify-im$/,
 ];
 
 const unexpectedUntitled = (routes: RouteObject[]) =>
