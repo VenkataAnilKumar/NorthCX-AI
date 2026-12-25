@@ -22,7 +22,9 @@ const Part = ({ children, name }: { children: string; name: string }) => (
 );
 
 const agentsOf = ({ appliesTo }: Pick<NorthCXPolicy, 'appliesTo'>) =>
-  appliesTo?.length ? appliesTo.map(agentName).join(', ') : 'Every customer agent, also new ones.';
+  appliesTo?.length
+    ? `${appliesTo.map(agentName).join(', ')}.`
+    : 'Every customer agent, also new ones.';
 
 /** What a policy says, and the examples that show it. */
 export const PolicyPage = memo<{ policy: NorthCXPolicy }>(({ policy }) => (
@@ -114,7 +116,7 @@ export const PolicyPanel = memo<PolicyPanelProps>(({ onChanged, onEdit, policy }
         {status === 'draft' && (
           <Hint>
             {proof.passed
-              ? 'It does nothing until you send it for approval and someone else approves it.'
+              ? `${inForce ? 'The change' : 'It'} does nothing until you send it for approval and someone else approves it.`
               : 'An example did not come out as it must. Change the rule or the example before you send it for approval.'}
           </Hint>
         )}
@@ -128,7 +130,7 @@ export const PolicyPanel = memo<PolicyPanelProps>(({ onChanged, onEdit, policy }
       </Flexbox>
       {inForce && status !== 'active' && (
         <Part name={'In force until a change is approved'}>
-          {`${describeRule(inForce)} For: ${agentsOf(inForce)}`}
+          {`${describeRule(inForce)} ${agentsOf(inForce)}`}
         </Part>
       )}
       <FormError>{failure}</FormError>
