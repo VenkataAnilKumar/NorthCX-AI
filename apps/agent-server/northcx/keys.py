@@ -14,6 +14,7 @@ import time
 
 from .access import ROLES, AccessControl
 from .audit import AuditEntry
+from .bootstrap.security import people_from_env
 from .db import PgAudit, PgKeys, PgTenants, create_engine, database_url_from_env, migrate
 from .tenancy import TenantService
 
@@ -40,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         engine = create_engine(url)
         try:
             access, audit = AccessControl(PgKeys(engine)), PgAudit(engine)
+            access.people = people_from_env(engine)  # an admin who signs in counts as an admin
             who = dict(actor="cli", role="admin")
             if a.cmd == "create":
                 if a.tenant != "default" and not await TenantService(PgTenants(engine)).is_active(a.tenant):

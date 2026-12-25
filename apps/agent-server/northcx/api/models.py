@@ -522,6 +522,18 @@ class KeyBody(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class SignInBody(BaseModel):
+    name: str = Field(max_length=300)
+    email: str = Field(max_length=320)
+    email_confirmed: bool = Field(alias="emailConfirmed")
+    model_config = {"populate_by_name": True}
+
+
+class PersonRoleBody(BaseModel):
+    role: str
+    name: str | None = Field(default=None, max_length=80)  # what the audit log calls them (leave out to keep it)
+
+
 class ExpireBody(BaseModel):
     older_than_seconds: float = Field(alias="olderThanSeconds", ge=0)
     model_config = {"populate_by_name": True}

@@ -82,7 +82,7 @@ const Answer = memo<AnswerProps>(({ onAnswered, run }) => {
           </Flexbox>
         </>
       ) : (
-        <Hint>Your access key cannot answer it.</Hint>
+        <Hint>Your role cannot answer it.</Hint>
       )}
     </Flexbox>
   );

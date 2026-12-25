@@ -549,6 +549,24 @@ class GroupRow(TenantScoped, Base):
     __table_args__ = (UniqueConstraint("tenant_id", "name", name="groups_name_key"), UniqueConstraint("tenant_id", "external_name", name="groups_external_name_key"))
 
 
+class PersonRow(TenantScoped, Base):
+    """Somebody who signed in to the app, and the role an admin gave them."""
+    __tablename__ = "people"
+    id: Mapped[str] = mapped_column(String(8), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(200), nullable=False)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    email: Mapped[str] = mapped_column(String(320), nullable=False)
+    email_confirmed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    role: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    asked_at: Mapped[float] = mapped_column(Float, nullable=False)
+    role_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    role_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    removed_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    removed_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    last_used_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    __table_args__ = (UniqueConstraint("tenant_id", "user_id", name="people_user_key"),)
+
+
 class ScimUserRow(TenantScoped, Base):
     """A person provisioned by SCIM: whether they may sign in (WP3.3)."""
     __tablename__ = "scim_users"

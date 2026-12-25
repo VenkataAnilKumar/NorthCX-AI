@@ -9174,6 +9174,173 @@
         ]
       }
     },
+    "/v1/people": {
+      "get": {
+        "summary": "List People",
+        "operationId": "list_people_v1_people_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/People",
+                  "title": "Response List People V1 People Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/v1/people/sign-in": {
+      "post": {
+        "summary": "Sign In",
+        "description": "For the app's server, with the pass it signed for this person: puts somebody new on the waiting list, and says whether they have a role.\n`needsFirstAdmin` is true while nobody could give them one.",
+        "operationId": "sign_in_v1_people_sign_in_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignIn",
+                  "title": "Response Sign In V1 People Sign In Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "authenticated",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/v1/people/{person_id}": {
+      "put": {
+        "summary": "Give Role",
+        "description": "Give somebody a role, or another one. It counts from their next request on, and also brings back somebody who was removed.",
+        "operationId": "give_role_v1_people__person_id__put",
+        "parameters": [
+          {
+            "name": "person_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Person Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonRoleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Give Role V1 People  Person Id  Put",
+                  "$ref": "#/components/schemas/PersonOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/v1/people/{person_id}/remove": {
+      "post": {
+        "summary": "Remove",
+        "description": "Their access ends with their next request, and their live connection within seconds. Access keys they hold are separate and keep working.",
+        "operationId": "remove_v1_people__person_id__remove_post",
+        "parameters": [
+          {
+            "name": "person_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Person Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Remove V1 People  Person Id  Remove Post",
+                  "$ref": "#/components/schemas/PersonOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "keys:manage",
+        "tags": [
+          "people"
+        ]
+      }
+    },
     "/v1/policies": {
       "get": {
         "summary": "Policies",
@@ -22483,6 +22650,28 @@
         ],
         "title": "PendingApproval"
       },
+      "People": {
+        "properties": {
+          "signIn": {
+            "type": "boolean",
+            "title": "Signin"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/PersonOut"
+            },
+            "type": "array",
+            "title": "People"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "signIn",
+          "people"
+        ],
+        "title": "People"
+      },
       "PercentBody": {
         "properties": {
           "percent": {
@@ -22514,6 +22703,147 @@
           "to"
         ],
         "title": "Period"
+      },
+      "PersonOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "emailConfirmed": {
+            "type": "boolean",
+            "title": "Emailconfirmed"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "active",
+              "removed"
+            ],
+            "title": "State"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "askedAt": {
+            "type": "number",
+            "title": "Askedat"
+          },
+          "roleBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roleby"
+          },
+          "roleAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roleat"
+          },
+          "removedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removedat"
+          },
+          "removedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removedby"
+          },
+          "lastUsedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastusedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "emailConfirmed",
+          "state",
+          "role",
+          "askedAt",
+          "roleBy",
+          "roleAt",
+          "removedAt",
+          "removedBy",
+          "lastUsedAt"
+        ],
+        "title": "PersonOut"
+      },
+      "PersonRoleBody": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "PersonRoleBody"
       },
       "PhoneChannelSettings": {
         "properties": {
@@ -25714,6 +26044,68 @@
           "savedAt"
         ],
         "title": "ShopSettings"
+      },
+      "SignIn": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "active",
+              "removed"
+            ],
+            "title": "State"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permissions"
+          },
+          "needsFirstAdmin": {
+            "type": "boolean",
+            "title": "Needsfirstadmin"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "state",
+          "name",
+          "permissions",
+          "needsFirstAdmin"
+        ],
+        "title": "SignIn"
+      },
+      "SignInBody": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "title": "Email"
+          },
+          "emailConfirmed": {
+            "type": "boolean",
+            "title": "Emailconfirmed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "emailConfirmed"
+        ],
+        "title": "SignInBody"
       },
       "SimRunBody": {
         "properties": {

@@ -73,7 +73,7 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
 
   const viewOnly = item.open && !allowed && (
     <p {...stylex.props(styles.text)}>
-      Your access key can look but not act on this. Ask your NorthCX admin for a key that can.
+      Your role can look but not act on this. Ask your NorthCX admin for one that can.
     </p>
   );
 

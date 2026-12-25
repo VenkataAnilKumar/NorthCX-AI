@@ -243,6 +243,17 @@ async def connected_system(models, seen):
         await call("DELETE", one)
 
 
+def signed_in_person(models, seen):
+    from tests.test_people import ADMIN, App, as_user
+    app = App()
+    call = make_caller(app.client, models, seen)
+    call("POST", "/v1/people/sign-in", headers=as_user(), json={"name": "Ana", "email": "ana@example.com", "emailConfirmed": True})
+    one = f"/v1/people/{app.person()}"
+    call("PUT", one, "/v1/people/{person_id}", headers=ADMIN, json={"role": "reviewer"})
+    call("POST", one + "/remove", "/v1/people/{person_id}/remove", headers=ADMIN)
+    call("GET", "/v1/people", headers=ADMIN)
+
+
 def test_every_typed_route_answers_with_its_declared_shape():
     from tests.test_rollout import H, api
     script = [tool_call("issue_refund", {"order_id": "A-1042", "amount": 500, "reason": "late"}, "t1"),
@@ -260,6 +271,7 @@ def test_every_typed_route_answers_with_its_declared_shape():
     configured_service_flows(models, seen)
     asyncio.run(connected_system(models, seen))
     connected_phones(models, seen)
+    signed_in_person(models, seen)
     from tests.test_staff_api_responses import in_memory, staff_flows
     staff_flows(*in_memory(), models, seen)
     assert seen == set(models), f"routes with a response model that this test did not call: {sorted(set(models) - seen)}"

@@ -98,6 +98,10 @@ export class NorthCXClient {
 
   me = () => this.request<AgentServer.Me>('/v1/me');
 
+  /** With a pass: puts somebody new on the waiting list, and says whether they have a role. */
+  signIn = (person: AgentServer.SignInBody) =>
+    this.request<AgentServer.SignIn>('/v1/people/sign-in', person);
+
   /** Every agent customers can reach. Several tabs list them. */
   agents = async () => (await this.request<AgentServer.AgentList>('/v1/agents')).agents;
 }

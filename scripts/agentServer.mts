@@ -1,7 +1,8 @@
 /**
  * Runs the agent server in `apps/agent-server` with the app's own `.env`:
  *   pnpm agents                                        start only the agent server
- *   pnpm agents keys create --name "Ana" --role admin  make a person's access key
+ *   pnpm agents keys create --name "Ana" --role admin  make an access key
+ *   pnpm agents people role ana@example.com admin      give somebody who signed in a role
  *   pnpm agents backup --out agents.backup             any other command it has
  */
 import type { ChildProcess } from 'node:child_process';
@@ -77,18 +78,20 @@ export const startAgentServer = async (): Promise<ChildProcess | undefined> => {
   return start(port, process.platform !== 'win32');
 };
 
+/** Commands that are programs of their own. */
+const TOOLS = new Map([
+  ['keys', 'northcx.keys'],
+  ['people', 'northcx.people_cli'],
+]);
+
 const main = () => {
   loadEnv();
   const [command, ...rest] = process.argv.slice(2);
+  const tool = TOOLS.get(command);
   const child =
     command === undefined
       ? start(agentServerAddress(process.env).port, false)
-      : run(
-          command === 'keys'
-            ? ['-m', 'northcx.keys', ...rest]
-            : ['-m', 'northcx', command, ...rest],
-          process.env,
-        );
+      : run(tool ? ['-m', tool, ...rest] : ['-m', 'northcx', command, ...rest], process.env);
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const)
     process.on(signal, () => child.kill(signal));
   child.once('exit', (code) => {

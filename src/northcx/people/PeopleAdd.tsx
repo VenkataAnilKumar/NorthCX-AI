@@ -17,17 +17,19 @@ interface PeopleAddProps {
   keys: NorthCXAccessKey[];
   onAdded: () => Promise<unknown>;
   onDone: (id?: string) => void;
+  /** People sign in, so keys are only for programs. */
+  signIn: boolean;
 }
 
-export const PeopleAdd = memo<PeopleAddProps>(({ keys, onAdded, onDone }) => {
+export const PeopleAdd = memo<PeopleAddProps>(({ keys, onAdded, onDone, signIn }) => {
   const [name, setName] = useState('');
-  const [role, setRole] = useState('reviewer');
+  const [role, setRole] = useState(signIn ? 'channel' : 'reviewer');
   const [lifetime, setLifetime] = useState(LIFETIMES[0].value);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string>();
   // Kept only here, so that the key is gone once this page closes.
   const [added, setAdded] = useState<NorthCXNewAccessKey>();
-  const machine = ROLES[role].machine;
+  const forProgram = signIn || !!ROLES[role].machine;
 
   if (added)
     return (
@@ -39,8 +41,10 @@ export const PeopleAdd = memo<PeopleAddProps>(({ keys, onAdded, onDone }) => {
         </Hint>
         <CopyBox name={'key'} value={added.secret} />
         <Hint>
-          {machine ??
-            'Send it privately. They sign up in this app with their own account, open Inbox and paste it there.'}
+          {ROLES[role].machine ??
+            (signIn
+              ? 'Put it in the settings of the program that will use it.'
+              : 'Send it privately. They sign up in this app with their own account, open Inbox and paste it there.')}
         </Hint>
         <div>
           <Button type={'primary'} onClick={() => onDone(added.id)}>
@@ -74,11 +78,17 @@ export const PeopleAdd = memo<PeopleAddProps>(({ keys, onAdded, onDone }) => {
 
   return (
     <Pane>
+      {signIn && (
+        <Hint>
+          Keys are for programs, such as your website’s server. A person needs none: they sign in to
+          this app, open Inbox, and then wait for you under People.
+        </Hint>
+      )}
       <Flexbox as={'form'} gap={20} onSubmit={add}>
         <Field
-          label={machine ? 'What is it for?' : 'Name'}
+          label={forProgram ? 'What is it for?' : 'Name'}
           hint={
-            machine
+            forProgram
               ? 'The audit log shows this name.'
               : 'Give each person their own key. The audit log shows this name next to everything they do.'
           }
@@ -92,7 +102,7 @@ export const PeopleAdd = memo<PeopleAddProps>(({ keys, onAdded, onDone }) => {
           />
         </Field>
         <FormError>{problem}</FormError>
-        <Field hint={ROLES[role].can} label={'What they may do'}>
+        <Field hint={ROLES[role].can} label={forProgram ? 'What it may do' : 'What they may do'}>
           <Select
             options={Object.entries(ROLES).map(([value, { name: label }]) => ({ label, value }))}
             style={WIDE}

@@ -14,6 +14,5 @@ export const sharedApi = {
   runTests: (request: NorthCXTestRequest) => lambdaClient.northcx.runTests.mutate(request),
   tests: () => lambdaClient.northcx.tests.query(),
   connect: (key: string) => lambdaClient.northcx.connect.mutate({ key }),
-  /** Lets the assistant use the same connection as tools. */
   syncTools: (connectorId: string) => lambdaClient.connector.syncTools.mutate({ id: connectorId }),
 };

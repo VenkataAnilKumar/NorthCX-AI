@@ -266,5 +266,5 @@ def test_every_staff_route_answers_with_its_declared_shape_on_postgres(engine):
 
 
 def test_an_organization_that_shares_the_server_learns_only_whether_the_audit_log_holds():
-    from northcx.api.staff_responses import AuditCheck
+    from northcx.api.access_responses import AuditCheck
     assert json.loads(AuditCheck.model_validate({"ok": True}).model_dump_json(exclude_unset=True)) == {"ok": True}

@@ -14,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 
 from fastapi.middleware.cors import CORSMiddleware
 
-from .access import AccessControl, OPEN_IDENTITY
+from .access import AccessControl, NO_ROLE, NO_ROLE_YET, OPEN_IDENTITY
 from .budget_settings import InMemorySettings
 from .channels.email import EmailChannel
 from .shop import Shop
@@ -63,6 +63,7 @@ from .api.routers import sms as _sms_router
 from .api.routers import whatsapp as _whatsapp_router
 from .api.routers import telegram as _telegram_router
 from .api.routers import identity as _identity_router
+from .api.routers import people as _people_router
 from .api.routers import insights as _insights_router
 from .api.routers import alerts as _alerts_router
 from .api.routers import observability as _observability_router
@@ -365,6 +366,10 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("POST", r"/v1/simulations/runs", "simulations:run"),
     ("GET", r"/v1/agents/[^/]+/qualifications", "versions:read"),
     ("POST", r"/v1/agents/[^/]+/qualifications", "scenarios:require"),  # what may serve customers is a release decision
+    ("POST", r"/v1/people/sign-in", "authenticated"),
+    ("GET", r"/v1/people", "keys:manage"),
+    ("PUT", r"/v1/people/[^/]+", "keys:manage"),
+    ("POST", r"/v1/people/[^/]+/remove", "keys:manage"),
     ("GET", r"/v1/keys", "keys:manage"),
     ("POST", r"/v1/keys", "keys:manage"),
     ("POST", r"/v1/keys/[^/]+/revoke", "keys:manage"),
@@ -519,7 +524,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
                 return _err(403, "forbidden", limit)
         if perm != "authenticated" and not ident.can(perm):
             await record(request, "auth.denied", f"{method} {path}", "denied", permission=perm)
-            return _err(403, "forbidden", f"The '{ident.role}' role cannot do this (needs {perm})")
+            return _err(403, "forbidden", NO_ROLE_YET if ident.role == NO_ROLE else f"The '{ident.role}' role cannot do this (needs {perm})")
         return await call_next(request)
 
     app.add_middleware(SecurityHeaders)
@@ -555,6 +560,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     _phone_channels_router.register(app, deps)
     _shop_router.register(app, deps)
     _identity_router.register(app, deps)
+    _people_router.register(app, deps)
     _insights_router.register(app, deps)
     _alerts_router.register(app, deps)
     _observability_router.register(app, deps)

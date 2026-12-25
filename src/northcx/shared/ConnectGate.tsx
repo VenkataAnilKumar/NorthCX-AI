@@ -5,7 +5,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { ICON_DISPLAY_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
 import { KeyRoundIcon } from 'lucide-react';
-import { type FormEvent, memo, type ReactNode, useState } from 'react';
+import { type FormEvent, memo, type ReactNode, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding';
@@ -15,6 +15,7 @@ import { sharedApi } from './api';
 import { useNorthCXStatus } from './data';
 import { useLiveUpdates } from './live';
 import LoadError from './LoadError';
+import { WaitingForRole, waitingTitle } from './WaitingForRole';
 
 const styles = stylex.create({
   error: { margin: 0, color: cssVar.colorErrorText },
@@ -23,13 +24,20 @@ const styles = stylex.create({
   title: { margin: 0, fontSize: '24px', fontWeight: 700, lineHeight: 1.2 },
 });
 
-/** `?access` opens the key form for someone who is already connected. */
+/** Lets the assistant use the same connection as tools. */
+const readTools = (connectorId: string) => {
+  sharedApi.syncTools(connectorId).catch((e: Error) => {
+    toast.error(`Connected, but the assistant could not read the NorthCX tools: ${e.message}`);
+  });
+};
+
+/** `?access` opens the key form for someone who is already connected with a key. */
 const ACCESS_PARAM = 'access';
 
 export const AccessButton = memo(() => {
   const { data } = useNorthCXStatus();
   const [, setParams] = useSearchParams();
-  if (!data?.connected) return null;
+  if (!data?.connected || data.signIn) return null;
   return (
     <Button
       icon={KeyRoundIcon}
@@ -43,12 +51,17 @@ export const AccessButton = memo(() => {
   );
 });
 
-const Connected = memo<{ children: ReactNode }>(({ children }) => {
-  useLiveUpdates();
-  return children;
-});
+const Connected = memo<{ children: ReactNode; connectorId?: string }>(
+  ({ children, connectorId }) => {
+    useLiveUpdates();
+    useEffect(() => {
+      if (connectorId) readTools(connectorId);
+    }, [connectorId]);
+    return children;
+  },
+);
 
-/** Shows its children once this person has a working NorthCX access key. */
+/** Shows its children once this person has a role in NorthCX, or a working access key. */
 const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
   const { data, error, isLoading, mutate } = useNorthCXStatus();
   const [key, setKey] = useState('');
@@ -58,7 +71,18 @@ const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
 
   if (error) return <LoadError error={error} onRetry={() => mutate()} />;
   if (isLoading || !data) return <RouteLoading />;
-  if (data.connected && !params.has(ACCESS_PARAM)) return <Connected>{children}</Connected>;
+  if (data.connected && (data.signIn || !params.has(ACCESS_PARAM)))
+    return <Connected connectorId={data.connectorId}>{children}</Connected>;
+  if (data.signIn)
+    return (
+      <Center flex={1} padding={24} width={'100%'}>
+        <Flexbox gap={16} {...stylex.props(styles.form)}>
+          <ProductLogo size={ICON_DISPLAY_SIZE.lg} />
+          <h1 {...stylex.props(styles.title)}>{waitingTitle(data)}</h1>
+          <WaitingForRole status={data} />
+        </Flexbox>
+      </Center>
+    );
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -69,9 +93,7 @@ const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
       setKey('');
       await mutate();
       setParams({}, { replace: true });
-      sharedApi.syncTools(connectorId).catch((e: Error) => {
-        toast.error(`Connected, but the assistant could not read the NorthCX tools: ${e.message}`);
-      });
+      readTools(connectorId);
     } catch (e) {
       setFailure((e as Error).message);
     } finally {

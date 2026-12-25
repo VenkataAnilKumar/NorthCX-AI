@@ -1,4 +1,28 @@
-import type { NorthCXAccessKey } from '@northcx/types';
+import type { NorthCXAccessKey, NorthCXPerson } from '@northcx/types';
+
+import { roleName, ROLES } from '@/northcx/shared/roles';
+
+/** What a person can be. The other roles are for programs. */
+export const PERSON_ROLES = Object.entries(ROLES)
+  .filter(([, { machine }]) => !machine)
+  .map(([value, { name: label }]) => ({ label, value }));
+
+const ORDER: Record<NorthCXPerson['state'], number> = { waiting: 0, active: 1, removed: 2 };
+
+/** Who waits for an answer comes first, and who left comes last. */
+export const sortPeople = (people: NorthCXPerson[]) =>
+  people.toSorted((a, b) => ORDER[a.state] - ORDER[b.state] || a.name.localeCompare(b.name));
+
+/** The line under a name in the list. */
+export const personStanding = ({ mine, role, state }: NorthCXPerson) => {
+  if (state === 'waiting') return 'Waits for a role';
+  if (state === 'removed') return 'Removed';
+  return `${roleName(role ?? '')}${mine ? ' · You' : ''}`;
+};
+
+/** Whether a key of the same name still works. Removing the person does not end it. */
+export const keysCalled = (name: string, keys: NorthCXAccessKey[]) =>
+  keys.some((key) => key.active && key.name.toLowerCase() === name.toLowerCase());
 
 /** How long a new key works. */
 export const LIFETIMES = [

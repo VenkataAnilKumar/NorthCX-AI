@@ -42,6 +42,7 @@ Copy `.env.example` to `.env` and set these. The example file explains the rest.
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                                                                                                    |
 | `NORTHCX_DATABASE_URL`                                                 | The agent server's own database, `postgresql://user:password@host:5432/northcx_agents`                                                                                                          |
 | `ANTHROPIC_API_KEY`                                                    | The key for the customer agents' model. To use other or local models, set `NORTHCX_PROVIDERS_FILE` instead                                                                                      |
+| `NORTHCX_APP_SECRET`                                                   | Output of `openssl rand -base64 32`, another one. It lets people sign in to the app without an access key. The app and the agent server read the same value                                     |
 | `NORTHCX_TOKEN_SECRET`                                                 | Output of `openssl rand -base64 32`, another one. Without it, open website chats end when the agent server restarts. If it changes, other systems need new signing secrets to start automations |
 | `NORTHCX_MASTER_KEY`                                                   | Output of `openssl rand -base64 32`, another one. It encrypts the passwords an admin saves under **Connections**. Without it, email cannot be set up in the app                                 |
 | `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                                                                                                         |
@@ -74,21 +75,35 @@ Never commit `.env`.
 pnpm install
 pnpm agents:install
 pnpm db:migrate
-pnpm agents keys create --name "Your name" --role admin
 pnpm dev
 ```
-
-The fourth line prints your access key once. Keep it for the next step.
 
 `pnpm dev` starts the app and the agent server. The agent server listens on `http://127.0.0.1:3000`, and only this computer can reach it. To use another port, set `NORTHCX_API_URL`. If that address is on another computer, `pnpm dev` leaves the agent server there to you.
 
 `pnpm-lock.yaml` fixes the version of every package. When you add or change a package, commit that file too, or the check on GitHub fails. To move to newer versions on purpose, run `pnpm update --recursive`.
 
-## 3. Connect your access key
+## 3. Sign in and give people a role
 
 1. Sign up in the app. Everyone has their own account.
-2. Open **Inbox** and paste your access key. Then add one for each person under **People and keys**, because the audit log records the key's name. The app shows a new key once.
-3. The key's role decides what each person can do: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. With a viewer key you can look but not decide.
+2. Open **Inbox**. The first time, it shows a command that makes you the admin. Run it on the computer NorthCX runs on:
+
+   ```bash
+   pnpm agents people role you@example.com admin
+   ```
+
+   The Inbox then opens by itself.
+
+3. Everybody else signs up and opens **Inbox** too. They appear under **People and keys** and can do nothing until you give them a role: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. A viewer can look but not decide.
+
+The audit log records the name you see there. Only an admin can change it. When somebody leaves, open their name and press **Remove access**: it ends at once, for their assistants too. An access key of theirs is separate, so remove that as well.
+
+Sign-up does not check that an address belongs to the person who typed it, unless you set `AUTH_EMAIL_VERIFICATION=1` and a mail server. Ask before you let somebody in. `AUTH_ALLOWED_EMAILS` limits who can sign up at all.
+
+**Access keys** are for programs, such as your website's server. Make them under **People and keys → Keys**. The app shows a new key once.
+
+**You already use access keys?** They keep working after you set `NORTHCX_APP_SECRET`. Whoever pasted one goes on with it and appears under **People and keys**. Give them a role, and they no longer need it. Then remove the key.
+
+**Without `NORTHCX_APP_SECRET`** everybody needs an access key, which they paste under **Inbox**. `pnpm agents keys create --name "Your name" --role admin` makes the first one.
 
 ### Make a new agent
 
@@ -98,7 +113,7 @@ Agents "For your team" never answer customers. An automation can ask one of them
 
 ### Answer customers' email
 
-Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Email** with an `admin` key and enter the address, the mail servers and the password. NorthCX signs in to both servers before it saves anything, then looks for new mail every 30 seconds and answers in the same thread.
+Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Email** as an admin and enter the address, the mail servers and the password. NorthCX signs in to both servers before it saves anything, then looks for new mail every 30 seconds and answers in the same thread.
 
 - It answers only mail that arrives after you connect the mailbox. It never moves, marks or deletes a message.
 - **Gmail:** the servers are `imap.gmail.com` (993) and `smtp.gmail.com` (587), and you need an app password.
@@ -283,11 +298,16 @@ The last line adds a signing key to `.env`. Open that file and replace every val
 
 ```bash
 docker compose build
-docker compose run --rm agent-server python -m northcx.keys create --name "Your name" --role admin
 docker compose up -d --wait
 ```
 
-The second line prints your access key once. Open `http://localhost:3210`, sign up, and [connect the key](#3-connect-your-access-key).
+Open `http://localhost:3210`, sign up and open **Inbox**. It shows a command that makes you the admin:
+
+```bash
+docker compose exec agent-server python -m northcx.people_cli role you@example.com admin
+```
+
+Then [give the others a role](#3-sign-in-and-give-people-a-role).
 
 - **Other computers:** set `APP_URL` and `S3_ENDPOINT` to addresses people's browsers can open, not `localhost`, and put a web server with HTTPS in front. New work shows in the Inbox at once if that server passes answers on as they come. If it holds them back, new work shows within about 5 seconds.
 - **Ports:** the databases answer only on this computer. If it already uses 5432 or 6379, change them in `docker-compose.yml`.
@@ -395,11 +415,12 @@ These steps have not been tried on a server with real data.
 
 ## When something goes wrong
 
-| What you see                                   | What to check                                                                                                                                         |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Every page says "Internal Server Error"        | PostgreSQL and Redis are running                                                                                                                      |
-| Screens say the agent server cannot be reached | The messages where you ran `pnpm dev`, and `NORTHCX_API_URL` if you set it                                                                            |
-| "The agent server is not installed yet"        | Run `pnpm agents:install`                                                                                                                             |
-| "Your access key can look but not act on this" | Ask an admin for a key with a role that can                                                                                                           |
-| Uploads fail                                   | The `S3_*` settings                                                                                                                                   |
-| "Needs checking" in the Inbox                  | The agent server stopped while an approved action ran. Look in the system it changes, for example your shop, and say in the Inbox whether it happened |
+| What you see                                              | What to check                                                                                                                                         |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every page says "Internal Server Error"                   | PostgreSQL and Redis are running                                                                                                                      |
+| Screens say the agent server cannot be reached            | The messages where you ran `pnpm dev`, and `NORTHCX_API_URL` if you set it                                                                            |
+| "The agent server is not installed yet"                   | Run `pnpm agents:install`                                                                                                                             |
+| "Your role can look but not act on this"                  | Ask an admin for a role that can                                                                                                                      |
+| "The agent server does not accept sign-ins from this app" | Give the app and the agent server the same `NORTHCX_APP_SECRET`, then restart both                                                                    |
+| Uploads fail                                              | The `S3_*` settings                                                                                                                                   |
+| "Needs checking" in the Inbox                             | The agent server stopped while an approved action ran. Look in the system it changes, for example your shop, and say in the Inbox whether it happened |

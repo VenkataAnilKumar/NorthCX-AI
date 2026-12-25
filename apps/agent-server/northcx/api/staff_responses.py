@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from pydantic import Field
 
-from northcx.api.responses import AccessKey, ConversationReview, Period, Rate, Response
+from northcx.api.responses import ConversationReview, Period, Rate, Response
 
 
 class Enabled(Response):
@@ -16,42 +16,6 @@ class Enabled(Response):
 
 class Deleted(Response):
     deleted: bool
-
-
-# ---- access keys and the audit log ----
-class NewAccessKey(AccessKey):
-    key: str = Field(description="The key to hand over. It cannot be shown a second time.")
-
-
-class AuditEntry(Response):
-    """One thing someone did, or tried to. It never holds what a customer said."""
-    id: int
-    at: float
-    actor: str
-    role: str
-    keyId: str | None
-    action: str
-    target: str
-    outcome: str
-    detail: dict[str, Any]
-
-
-class AuditPage(Response):
-    entries: list[AuditEntry]
-
-
-class AuditNames(Response):
-    actors: list[str]
-    actions: list[str]
-
-
-class AuditCheck(Response):
-    """Whether every entry is as it was written."""
-    ok: bool
-    checked: int = Field(default=None, description="Left out, like the rest, for an organization that shares this server: the log runs through every organization's entries.")
-    brokenAt: int | None = None
-    reason: str | None = None
-    head: str | None = None
 
 
 # ---- customers ----

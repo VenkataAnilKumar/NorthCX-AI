@@ -22,7 +22,7 @@ export const ROLES: Record<string, Role> = {
     name: 'Release manager',
   },
   admin: {
-    can: 'Does everything, including access keys and deleting customer data.',
+    can: 'Does everything, including giving access and deleting customer data.',
     name: 'Admin',
   },
   auditor: {

@@ -263,7 +263,7 @@ const Actions = memo<ActionsProps>(
             )}
           </Flexbox>
         )}
-        {!canWrite && !canRun && <Hint>Your access key can only look at automations.</Hint>}
+        {!canWrite && !canRun && <Hint>Your role can only look at automations.</Hint>}
       </Flexbox>
     );
   },

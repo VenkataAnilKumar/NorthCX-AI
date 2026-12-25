@@ -136,7 +136,7 @@ const CHECKS: Record<string, string> = {
   alerts: 'No alerts right now',
   no_rollout: 'No gradual release is running',
   not_live: 'It is not live already',
-  permission: 'Your access key may make it live',
+  permission: 'Your role may make it live',
   scenarios: 'Every needed test passed',
   staged: 'Tried in staging first',
   valid: 'The setup has no mistakes',

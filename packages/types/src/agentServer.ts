@@ -1286,9 +1286,34 @@ export interface Overview {
   turns: number;
 }
 
+export interface People {
+  people: PersonOut[];
+  signIn: boolean;
+}
+
 export interface Period {
   from: number;
   to: number;
+}
+
+export interface PersonOut {
+  askedAt: number;
+  email: string;
+  emailConfirmed: boolean;
+  id: string;
+  lastUsedAt: number | null;
+  name: string;
+  removedAt: number | null;
+  removedBy: string | null;
+  role: string | null;
+  roleAt: number | null;
+  roleBy: string | null;
+  state: 'active' | 'removed' | 'waiting';
+}
+
+export interface PersonRoleBody {
+  name?: string | null;
+  role: string;
 }
 
 export interface PhoneChannelSettings {
@@ -1791,6 +1816,19 @@ export interface ShopSettings {
   refundLimit: string | null;
   savedAt: number;
   savedBy: string;
+}
+
+export interface SignIn {
+  name: string;
+  needsFirstAdmin: boolean;
+  permissions: string[];
+  state: 'active' | 'removed' | 'waiting';
+}
+
+export interface SignInBody {
+  email: string;
+  emailConfirmed: boolean;
+  name: string;
 }
 
 export interface SimRunBody {

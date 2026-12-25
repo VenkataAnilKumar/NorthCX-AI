@@ -55,8 +55,7 @@ services:
     networks:
       - northcx-network
 
-  # Runs the customer agents, approvals and audit log. Make the first access key before the first start:
-  # docker compose run --rm agent-server python -m northcx.keys create --name "Your name" --role admin
+  # Runs the customer agents, approvals and audit log
   agent-server:
     image: northcx-agent-server
     build: ../../apps/agent-server
