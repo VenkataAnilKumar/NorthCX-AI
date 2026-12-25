@@ -99,6 +99,7 @@
   "GET /v1/knowledge/search": "/v1/knowledge/search -> kb_search",
   "GET /v1/knowledge/sources": "/v1/knowledge/sources -> kb_sources",
   "GET /v1/knowledge/sources/x/documents/a/b": "/v1/knowledge/sources/{source_id}/documents/{external_id:path} -> kb_get_document",
+  "GET /v1/live": "/v1/live -> live",
   "GET /v1/me": "/v1/me -> me",
   "GET /v1/memories": "/v1/memories -> memories_list",
   "GET /v1/models/overview": "/v1/models/overview -> models_overview",
@@ -817,6 +818,11 @@
    "GET",
    "/v1/knowledge/sources/{source_id}/documents/{external_id:path}",
    "kb_get_document"
+  ],
+  [
+   "GET",
+   "/v1/live",
+   "live"
   ],
   [
    "GET",

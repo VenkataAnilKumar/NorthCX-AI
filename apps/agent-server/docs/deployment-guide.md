@@ -154,6 +154,9 @@ Every process needs the same `NORTHCX_DATABASE_URL`, `NORTHCX_API_KEY` (or `NORT
 | Alert state, alert events, crawl progress                                                        | The database       | Any process shows and continues them                                                                                                                                 |
 | Rate limits, abuse burst check                                                                   | The database       | `NORTHCX_LIMITS_BACKEND=postgres`                                                                                                                                    |
 | Daily AI limits                                                                                  | The database       | Always, when there is one                                                                                                                                            |
+| Live updates (`GET /v1/live`)                                                                    | `api` and `all`    | Each process listens to the database on one connection, so everyone hears of a change made by any process                                                            |
+
+A connection pooler has to be in session mode: in transaction mode the tenant setting and live updates do not work.
 
 Things to know. Chat turns that ask a person to approve something wait in the database, so any replica can finish them. A crawl runs in the process that was asked to start it (an API replica when you start one from the app) and reports progress to the database; if that process stops, its crawl stops and the job shows as running until its heartbeat goes stale after five minutes. Give workers the `/ready` check but no route from the load balancer. `tests/test_multi_replica.py` starts two API replicas and two workers against one database as part of the normal backend test run.
 

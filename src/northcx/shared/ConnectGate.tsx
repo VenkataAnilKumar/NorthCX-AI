@@ -13,6 +13,7 @@ import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 
 import { sharedApi } from './api';
 import { useNorthCXStatus } from './data';
+import { useLiveUpdates } from './live';
 import LoadError from './LoadError';
 
 const styles = stylex.create({
@@ -42,6 +43,11 @@ export const AccessButton = memo(() => {
   );
 });
 
+const Connected = memo<{ children: ReactNode }>(({ children }) => {
+  useLiveUpdates();
+  return children;
+});
+
 /** Shows its children once this person has a working NorthCX access key. */
 const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
   const { data, error, isLoading, mutate } = useNorthCXStatus();
@@ -52,7 +58,7 @@ const ConnectGate = memo<{ children: ReactNode }>(({ children }) => {
 
   if (error) return <LoadError error={error} onRetry={() => mutate()} />;
   if (isLoading || !data) return <RouteLoading />;
-  if (data.connected && !params.has(ACCESS_PARAM)) return children;
+  if (data.connected && !params.has(ACCESS_PARAM)) return <Connected>{children}</Connected>;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();

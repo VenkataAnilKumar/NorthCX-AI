@@ -101,6 +101,7 @@ class Runtime:
         self.mailbox: Any = None  # northcx.channels.mailbox.Mailbox: the email channel an admin sets up in the app; None when the settings file sets email
         self.sms_setup: Any = None  # northcx.channels.phone.SmsSetup: SMS as an admin sets it up in the app; None when the settings file sets it
         self.whatsapp_setup: Any = None  # the same for WhatsApp
+        self.live: Any = None  # northcx.live.LiveUpdates: tells the app at once that a list changed (PostgreSQL only)
         self.shop: Any = None  # northcx.shop.Shop: the shop an admin connects in the app
         self.tenant_llm: Any = None  # northcx.vault.TenantLLM when tenants may have their own model provider
         self.pilot_actions: Any = None  # northcx.pilot_actions.PilotActionService: what the Pilot proposed and the person has yet to confirm

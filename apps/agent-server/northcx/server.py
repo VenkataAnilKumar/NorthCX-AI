@@ -73,6 +73,7 @@ from .api.routers import approvals as _approvals_router
 from .api.routers import shadow as _shadow_router
 from .api.routers import rerun as _rerun_router
 from .api.routers import handoffs as _handoffs_router
+from .api.routers import live as _live_router
 from .api.routers import rollouts as _rollouts_router
 from .api.routers import groups as _groups_router
 from .api.routers import scim as _scim_router
@@ -252,6 +253,7 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("POST", r"/v1/approvals/[^/]+/settle", "approvals:decide"),
     ("GET", r"/v1/routing", "handoffs:read"),
     ("GET", r"/v1/handoffs", "handoffs:read"),
+    ("GET", r"/v1/live", "handoffs:read"),  # each list also needs its own permission (northcx/live.py)
     ("GET", r"/v1/handoffs/[^/]+/inbox", "handoffs:read"),
     ("GET", r"/v1/handoffs/[^/]+", "handoffs:read"),
     ("POST", r"/v1/handoffs/[^/]+/resolve", "handoffs:resolve"),
@@ -465,10 +467,11 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     async def lifespan(_: FastAPI):
         stop = start_background(role, leases, tenants=access.tenants, runtime=runtime, traces=traces, flow=flow, agents=agents, approval_ttl_seconds=approval_ttl_seconds, shadow_ttl_seconds=shadow_ttl_seconds,
                                 alerts=alerts, privacy=privacy, audit=audit, retention_days=retention_days, kb=kb, crawl_scheduler=crawl_scheduler, automations=getattr(runtime, "automations", None))
-        current = [asyncio.create_task(x.keep_current()) for x in (runtime.mcp, runtime.shop) if x is not None]  # registers the approved MCP tools, then keeps them and the shop's current
+        current = [asyncio.create_task(x.keep_current()) for x in (runtime.mcp, runtime.shop, runtime.live) if x is not None]  # registers the approved MCP tools, keeps them and the shop's current, and listens for changes
         yield
         for task in current:
             task.cancel()
+        await asyncio.gather(*current, return_exceptions=True)
         await stop()
 
     # The interactive API docs are off: they would describe the API to anyone who can reach the server.
@@ -562,6 +565,7 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
     _shadow_router.register(app, deps)
     _rerun_router.register(app, deps)
     _handoffs_router.register(app, deps)
+    _live_router.register(app, deps)
     _rollouts_router.register(app, deps)
     _groups_router.register(app, deps)
     _scim_router.register(app, deps)

@@ -7871,6 +7871,29 @@
         ]
       }
     },
+    "/v1/live": {
+      "get": {
+        "summary": "Live",
+        "description": "Server-sent events: `ready`, then `changed` with the names of the lists that changed (`approvals`, `handoffs`, `drafts`), only those this key may read.\nNothing about the change itself is sent. Connect again when it ends, which is after 280 seconds at most. Needs PostgreSQL.",
+        "operationId": "live_v1_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Live V1 Live Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "handoffs:read",
+        "tags": [
+          "live"
+        ]
+      }
+    },
     "/v1/mcp": {
       "post": {
         "summary": "Mcp",

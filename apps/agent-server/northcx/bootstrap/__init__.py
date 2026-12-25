@@ -1,7 +1,9 @@
 """Server start-up, one step per module. Each step reads what earlier steps built from a shared
 namespace and adds what it builds, in the same order as the original single function."""
 import os
+import sys
 from types import SimpleNamespace
+from typing import Any
 
 import uvicorn
 
@@ -11,6 +13,19 @@ STEPS = (settings.load_settings, storage.build_storage, notifiers.build_notifier
          runtime.build_runtime, agents.build_agents, observe.build_observability, security.build_security, optional.build_optional)
 
 
+class Server(uvicorn.Server):
+    """Ends the live-update connections first: they stay open for minutes, and the server waits for every connection before it stops."""
+
+    def __init__(self, config: uvicorn.Config, live: Any):
+        super().__init__(config)
+        self.live = live
+
+    async def shutdown(self, sockets: Any = None) -> None:
+        if self.live is not None:
+            self.live.stop()
+        await super().shutdown(sockets)
+
+
 def run() -> None:
     c = SimpleNamespace()
     for step in STEPS:
@@ -18,14 +33,19 @@ def run() -> None:
     web = app.build_app(c)
     platform = build_platform(c)
     host = os.environ.get("NORTHCX_HOST", "127.0.0.1")    # this computer only, unless told otherwise
+    server = Server(uvicorn.Config(web, host=host, port=int(os.environ.get("PORT", "3000"))), c.runtime.live)
     if platform is None:
-        uvicorn.run(web, host=host, port=int(os.environ.get("PORT", "3000")))
+        try:
+            server.run()
+        except KeyboardInterrupt:
+            pass
+        if not server.started:
+            sys.exit(3)  # it could not start, for example because the port is taken
         return
     import asyncio
 
     async def both() -> None:        # the platform API is a second listener, by default on this machine only
-        servers = [uvicorn.Server(uvicorn.Config(web, host=host, port=int(os.environ.get("PORT", "3000")))),
-                   uvicorn.Server(uvicorn.Config(platform, host=os.environ.get("NORTHCX_PLATFORM_HOST", "127.0.0.1"), port=int(os.environ.get("NORTHCX_PLATFORM_PORT", "3100"))))]
+        servers = [server, uvicorn.Server(uvicorn.Config(platform, host=os.environ.get("NORTHCX_PLATFORM_HOST", "127.0.0.1"), port=int(os.environ.get("NORTHCX_PLATFORM_PORT", "3100"))))]
         await asyncio.gather(*(s.serve() for s in servers))
     asyncio.run(both())
 

@@ -2,6 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { ConnectorModel } from '@/database/models/connector';
+import type { NorthCXDatabase } from '@/database/type';
 import { getNorthCXEnv } from '@/envs/northcx';
 import { authedProcedure } from '@/libs/trpc/lambda';
 import { trpc } from '@/libs/trpc/lambda/init';
@@ -49,10 +50,10 @@ export const call = async <T>(run: () => Promise<T>): Promise<T> => {
  * connection and NorthCX's audit log names the person. The key is only ever
  * sent to the address the operator set.
  */
-export const northcxProcedure = authedProcedure.use(serverDatabase).use(async ({ ctx, next }) => {
+export const findConnection = async (db: NorthCXDatabase, userId: string) => {
   const baseUrl = getNorthCXEnv().NORTHCX_API_URL;
   const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
-  const connectorModel = new ConnectorModel(ctx.serverDB, ctx.userId, undefined, gateKeeper);
+  const connectorModel = new ConnectorModel(db, userId, undefined, gateKeeper);
   const connector = baseUrl ? await connectorModel.findScopedByIdentifier(CONNECTOR) : null;
   const key =
     baseUrl &&
@@ -61,15 +62,12 @@ export const northcxProcedure = authedProcedure.use(serverDatabase).use(async ({
       ? connector.credentials.token
       : undefined;
 
-  return next({
-    ctx: {
-      baseUrl,
-      connector,
-      connectorModel,
-      key,
-    },
-  });
-});
+  return { baseUrl, connector, connectorModel, key };
+};
+
+export const northcxProcedure = authedProcedure
+  .use(serverDatabase)
+  .use(async ({ ctx, next }) => next({ ctx: await findConnection(ctx.serverDB, ctx.userId) }));
 
 /** Never an API key or an agent's own login: an agent must not decide what waits for a person, or change what agents answer from. */
 export const requirePerson = trpc.middleware(({ ctx, next }) => {

@@ -289,7 +289,7 @@ docker compose up -d --wait
 
 The second line prints your access key once. Open `http://localhost:3210`, sign up, and [connect the key](#3-connect-your-access-key).
 
-- **Other computers:** set `APP_URL` and `S3_ENDPOINT` to addresses people's browsers can open, not `localhost`, and put a web server with HTTPS in front.
+- **Other computers:** set `APP_URL` and `S3_ENDPOINT` to addresses people's browsers can open, not `localhost`, and put a web server with HTTPS in front. New work shows in the Inbox at once if that server passes answers on as they come. If it holds them back, new work shows within about 5 seconds.
 - **Ports:** the databases answer only on this computer. If it already uses 5432 or 6379, change them in `docker-compose.yml`.
 - **Files are private:** the store refuses anyone without a link from the app, and those links expire.
 - **A newer version:** make a backup and get the new code. Then run `docker compose build`, `docker compose down` and `docker compose up -d --wait`. `down` stops everything and keeps your data.
