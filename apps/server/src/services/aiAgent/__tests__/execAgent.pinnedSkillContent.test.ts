@@ -228,16 +228,6 @@ const operationSkillSetArg = () =>
       }
     | undefined;
 
-const toolsEngineConfigArg = () =>
-  mockCreateServerAgentToolsEngine.mock.calls[0][1] as
-    | {
-        agentConfig: {
-          chatConfig?: { toolMode?: string };
-          plugins: string[];
-        };
-      }
-    | undefined;
-
 const skillById = (identifier: string) =>
   operationSkillSetArg()?.skills.find((s) => s.identifier === identifier);
 
