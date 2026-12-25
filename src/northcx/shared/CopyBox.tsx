@@ -29,6 +29,6 @@ const styles = stylex.create({
 export const CopyBox = ({ name, value }: { name: string; value: string }) => (
   <div {...stylex.props(styles.box)}>
     <span>{value}</span>
-    <CopyButton content={value} title={`Copy the ${name}`} />
+    <CopyButton aria-label={`Copy the ${name}`} content={value} title={`Copy the ${name}`} />
   </div>
 );
