@@ -517,7 +517,7 @@ export const createMainAreaRouteFactory = (options: MainAreaRouteOptions = {}) =
 
 export interface SharedDesktopRouteOptions {
   mainAreaChildren: RouteObject[];
-  /** Runtime-only routes, such as Web `/verify-im` or Electron `/desktop-onboarding`. */
+  /** Runtime-only routes, such as Electron `/desktop-onboarding`. */
   platformRoutes?: RouteObject[];
 }
 

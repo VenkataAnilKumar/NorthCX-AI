@@ -26,7 +26,6 @@ describe('index.html boot-shell scope', () => {
     const paths = [
       ...collectRoutePaths(desktopRoutes),
       '/onboarding',
-      '/verify-im',
       '/acceptance/acc-1',
       '/acme/acceptance/acc-1',
     ];
