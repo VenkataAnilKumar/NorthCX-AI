@@ -20,6 +20,10 @@ export const agentsRoutes = {
 
   agentTemplates: connectedProcedure.query(({ ctx }) => call(ctx.northcx.agentTemplates)),
 
+  draftSummary: connectedProcedure
+    .input(z.object({ id }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.draftSummary(input.id))),
+
   createAgent: personProcedure
     .input(
       z.object({

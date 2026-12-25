@@ -9,7 +9,8 @@ describe('outcomeOf', () => {
     ['escalated', true, 'person', 'Passed to a person'],
     ['needs_approval', true, 'person', 'Sent for approval'],
     ['failed', true, 'neutral', 'Failed'],
-    ['in_review', false, 'neutral', 'In review'],
+    ['in_review', false, 'person', 'Reply goes through a person'],
+    ['timed_out', false, 'neutral', 'Timed out'],
   ])('%s (handed off: %s) is %s: %s', (lastStatus, handedOff, actor, label) => {
     expect(outcomeOf({ handedOff, lastStatus })).toMatchObject({ actor, label });
   });

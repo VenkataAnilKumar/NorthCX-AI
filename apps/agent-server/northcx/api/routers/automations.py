@@ -223,7 +223,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
                 break
         out = []
         for sid in sessions:
-            lines = [f"{m['from']}: {mask(m['text'], 600)}" for m in transcript(await runtime.store.load_messages(sid))[:40]]
+            lines = [f"{m['from']}: {mask(m['text'], 600)}" for m in transcript(await runtime.store.load_messages(sid), await runtime.shadow.unsent(sid))[:40]]
             if lines:
                 out.append("\n".join(lines))
         return out

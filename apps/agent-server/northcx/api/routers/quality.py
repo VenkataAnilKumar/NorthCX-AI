@@ -119,7 +119,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         from northcx.types import LLMRequest, text_of
         if not await traces.summaries(body.session_id, 1):
             return _err(404, "not_found", "Unknown conversation")
-        lines = "\n".join(f"{m['from']}: {mask(m['text'], 600)}" for m in transcript(await runtime.store.load_messages(body.session_id))[:60])
+        lines = "\n".join(f"{m['from']}: {mask(m['text'], 600)}" for m in transcript(await runtime.store.load_messages(body.session_id), await runtime.shadow.unsent(body.session_id))[:60])
         if not lines.strip():
             return _err(409, "conflict", "That conversation has nothing to judge")
         try:

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { checkOf, failureOf, interruptionOf } from './utils';
+import { checkOf, failureOf, interruptionOf, sendingOf } from './utils';
 
 describe('approved actions', () => {
   it('gives the reason only for a failed action', () => {
@@ -22,5 +22,20 @@ describe('approved actions', () => {
       note: 'Paid',
     });
     expect(checkOf({ result: { result: { refunded: 5 } } })).toBeUndefined();
+  });
+});
+
+describe('sendingOf', () => {
+  it('sends the draft as it is when nobody changed its words', () => {
+    expect(sendingOf('On its way.', ' On its way.\n', ['tone'], 'x')).toEqual({ action: 'send' });
+  });
+
+  it('sends the person’s own version with what was wrong', () => {
+    expect(sendingOf('On its way.', ' It left on Monday. ', ['incomplete'], ' ')).toEqual({
+      action: 'edit',
+      note: undefined,
+      reasons: ['incomplete'],
+      text: 'It left on Monday.',
+    });
   });
 });

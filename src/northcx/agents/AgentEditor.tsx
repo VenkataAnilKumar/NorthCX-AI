@@ -69,7 +69,7 @@ const Action = ({ action, draft, onChange }: ActionProps) => {
         {on && approval && !always && (
           <Hint>It has its own rule for when a person has to approve it.</Hint>
         )}
-        {on && isUnsupervised(action, draft.always) && (
+        {on && !draft.reviewed && isUnsupervised(action, draft.always) && (
           <p {...stylex.props(styles.warning)}>It changes things without anyone’s approval.</p>
         )}
       </div>
@@ -130,6 +130,22 @@ export const AgentEditor = memo<AgentEditorProps>(
               onChange={(e) => onChange({ ...draft, instructions: e.target.value })}
             />
           </Field>
+          {initial.audience !== 'staff' && (
+            <Flexbox gap={6}>
+              <Heading>Who sends its replies</Heading>
+              <Checkbox
+                checked={draft.reviewed}
+                onChange={(reviewed) => onChange({ ...draft, reviewed })}
+              >
+                A person sends every reply
+              </Checkbox>
+              <Hint>
+                The agent writes, and each reply waits in the Inbox until a person sends it, changes
+                it or holds it back. Every action that changes something waits for a person too. The
+                agent cannot take phone calls this way.
+              </Hint>
+            </Flexbox>
+          )}
           <Flexbox gap={8}>
             <Heading>What it can do</Heading>
             <ul {...stylex.props(styles.list)}>

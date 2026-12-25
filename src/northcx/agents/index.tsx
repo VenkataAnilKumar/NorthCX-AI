@@ -163,8 +163,12 @@ const AgentsView = memo(() => {
         ))}
         <AgentSetup
           instructions={agent.instructions}
-          tools={agent.tools}
+          reviewed={agent.shadow}
           topics={agent.forcedTopics}
+          tools={agent.tools.map((tool) => ({
+            ...tool,
+            always: agent.shadow && tool.effect !== 'read',
+          }))}
         />
         <Flexbox horizontal gap={8}>
           {canChange && (

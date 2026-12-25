@@ -70,8 +70,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
             live = await provider.all()
         except AgentUnavailable as e:
             return _err(503, "agent_unavailable", str(e))
-        return {"agents": [{"id": a.id, "audience": a.audience, "version": a.version, "digest": a.digest, "instructions": a.instructions, "model": a.model, "maxSteps": a.max_steps,
-                            "tools": [{"name": t.name, "description": t.description, "approval": t.requires_approval is not None}
+        return {"agents": [{"id": a.id, "audience": a.audience, "shadow": a.shadow, "version": a.version, "digest": a.digest, "instructions": a.instructions, "model": a.model, "maxSteps": a.max_steps,
+                            "tools": [{"name": t.name, "description": t.description, "approval": t.requires_approval is not None, "effect": t.effect}
                                       for t in a.tools],
                             "guardrails": [g.name for g in a.guardrails],
                             "inputGuardrails": [g.name for g in a.input_guardrails],

@@ -32,6 +32,11 @@ const styles = stylex.create({
   },
   customer: { backgroundColor: cssVar.colorFillTertiary },
   customerLabel: { color: cssVar.colorTextSecondary },
+  draft: {
+    borderWidth: '1px',
+    borderStyle: 'dashed',
+    borderColor: 'var(--ncx-agent)',
+  },
   end: { alignSelf: 'flex-end' },
   hint: { fontSize: '13px', color: cssVar.colorTextSecondary },
   label: { marginBlockEnd: '4px', fontSize: '13px', fontWeight: 600 },
@@ -60,6 +65,12 @@ const styles = stylex.create({
 const SPEAKERS = {
   agent: { bubble: styles.agent, end: true, label: styles.agentLabel, name: 'AI agent' },
   customer: { bubble: styles.customer, end: false, label: styles.customerLabel, name: 'Customer' },
+  draft: {
+    bubble: styles.draft,
+    end: true,
+    label: styles.agentLabel,
+    name: 'AI agent’s draft, not sent',
+  },
   platform: {
     bubble: styles.platform,
     end: false,

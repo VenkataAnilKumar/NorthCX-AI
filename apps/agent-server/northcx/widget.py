@@ -28,5 +28,5 @@ let last=0;async function poll(){try{const r=await fetch('/v1/sessions/'+encodeU
 setInterval(poll,3000);
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('i'),m=i.value.trim();if(!m)return;i.value='';add(m,'u');
 try{const r=await fetch('/v1/agents/'+encodeURIComponent(agent)+'/chat',{method:'POST',headers:hdr(),body:JSON.stringify({sessionId:sid,message:m})});
-const j=await r.json();if(r.status===401){add(j.error?.code==='token_expired'?'This chat has expired. Please reload the page from the site.':'This chat is not signed in. Please open it from the site.','s');return}if(!r.ok){add(j.error?.message||'Error','s');return}add(j.reply,'a');if(j.status!=='completed')add('Status: '+j.status,'s')}catch{add('Network error','s')}};
+const j=await r.json();if(r.status===401){add(j.error?.code==='token_expired'?'This chat has expired. Please reload the page from the site.':'This chat is not signed in. Please open it from the site.','s');return}if(!r.ok){add(j.error?.message||'Error','s');return}if(j.reply)add(j.reply,'a');if(j.status!=='completed')add('Status: '+j.status,'s')}catch{add('Network error','s')}};
 </script></body></html>"""

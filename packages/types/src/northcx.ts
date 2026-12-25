@@ -13,6 +13,20 @@ export type NorthCXHandoff = Omit<AgentServer.Handoff, 'customerId'> & {
   customerRef: string | null;
 };
 
+/** A reply an agent wrote for a person to send. */
+export type NorthCXDraft = Omit<AgentServer.Draft, 'customerId'> & {
+  /** A one-way short name. The customer's own identifier stays on the server. */
+  customerRef: string | null;
+};
+
+export interface NorthCXDraftDecision {
+  action: AgentServer.ShadowDecisionBody['action'];
+  note?: string;
+  reasons?: string[];
+  /** The person's own words, when they changed the draft. */
+  text?: string;
+}
+
 /** What a search can narrow by. NorthCX looks at the last 30 days unless told otherwise. */
 export interface NorthCXConversationFilter {
   agentId?: string;
@@ -327,6 +341,8 @@ export interface NorthCXAgentSpec {
   forced_handoff?: { name: string }[];
   id: string;
   instructions: string;
+  /** It writes drafts, and a person sends every reply. */
+  shadow?: boolean;
   tools: string[];
 }
 

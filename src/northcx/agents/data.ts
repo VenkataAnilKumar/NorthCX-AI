@@ -7,6 +7,10 @@ export const useOverview = () =>
 
 export const useActions = () => useClientDataSWR(['northcx', 'actions'], api.actions);
 
+/** How often people sent this agent's drafts unchanged. Nothing for an agent that answers by itself. */
+export const useDraftSummary = (id?: string) =>
+  useClientDataSWR(id ? ['northcx', 'draftSummary', id] : null, () => api.draftSummary(id!));
+
 /** Agents that nobody can reach yet. */
 export const useAgentDrafts = () => useClientDataSWR(['northcx', 'agentDrafts'], api.agentDrafts);
 

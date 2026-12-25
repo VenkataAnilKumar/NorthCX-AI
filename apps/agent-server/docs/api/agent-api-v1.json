@@ -102,6 +102,9 @@
                       "staff"
                     ]
                   },
+                  "shadow": {
+                    "type": "boolean"
+                  },
                   "version": {
                     "anyOf": [
                       {
@@ -146,6 +149,13 @@
                         },
                         "approval": {
                           "type": "boolean"
+                        },
+                        "effect": {
+                          "type": "string",
+                          "enum": [
+                            "read",
+                            "write"
+                          ]
                         }
                       },
                       "additionalProperties": true,
@@ -153,7 +163,8 @@
                       "required": [
                         "name",
                         "description",
-                        "approval"
+                        "approval",
+                        "effect"
                       ]
                     },
                     "type": "array"
@@ -188,6 +199,7 @@
                 "required": [
                   "id",
                   "audience",
+                  "shadow",
                   "version",
                   "digest",
                   "instructions",

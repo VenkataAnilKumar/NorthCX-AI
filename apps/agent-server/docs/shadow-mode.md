@@ -1,6 +1,6 @@
 # Shadow mode (WP 3.4)
 
-Status: stages 1 to 4 written 2026-11-20. **3.4a (backend) and 3.4b (the Workspace Drafts screen and the widget change) are built.** Checked by `tests/test_shadow.py` (memory and Postgres), component tests for the screen and the widget, and a real-browser run (`src/apps/workspace/e2e/shadow.mjs`, which needs a stack whose agent has `shadow: true`; CI's smoke test only loads the page). Nothing has met a real customer.
+Status: built. The server side is checked by `tests/test_shadow.py` (memory and Postgres) and the widget by its own tests. In the app, drafts are in the Inbox, and an agent is set to it with **A person sends every reply** (`src/northcx/inbox`, `src/northcx/agents`). Nothing has met a real customer.
 
 ## What it is for
 
@@ -44,7 +44,7 @@ A company that already answers customers with people, or with another vendor's A
 - **Routes.** `GET /v1/shadow/drafts?state=`, `POST /v1/shadow/drafts/{id}/decision` with `{action: send|edit|reject, text?, reasons?, note?}`, `GET /v1/shadow/summary`. New permission `shadow:review`. Additive to the Agent API.
 - **Expiry.** The same sweep that expires approvals also expires drafts.
 - **Channels.** SMS, WhatsApp and Telegram already skip an empty reply; email does too; their status mapping gains `in_review`. Voice refuses a shadow agent. The widget skips an empty reply.
-- **Screens (3.4b).** Workspace, Inbox: a Drafts list and a review pane (customer message, draft in an editable box, tools used, buttons Send, Send with my edit, Reject with reasons), in plain words and keyboard operable.
+- **Screens (3.4b).** The app's Inbox lists drafts with approvals and hand-offs, next to their conversation (draft in an editable box, tools used, buttons Send it as it is, Send your version, Do not send it, with reasons and a note).
 
 ## Architecture decisions
 
@@ -61,8 +61,8 @@ A company that already answers customers with people, or with another vendor's A
 
 ## Built
 
-Workspace page `/drafts` (Work, Drafts): the badge counts waiting drafts; each card shows the customer's message, the agent's reply in an editable box, optional reasons and a note, and the buttons Send as is (Send my edit once the text differs) and Reject: send nothing. The widget skips an empty reply and the rating bar. In shadow mode, a held action that a tool's own rule already holds keeps that rule's reason (for example "Refund over 100 needs approval"); the shadow reason is used for every other write.
+A transcript marks a waiting draft as from `draft`, and a message that got no reply as a note from the platform; the package of a hand-off does the same. When a draft expires while a person has the conversation, no second hand-off is made, and nothing is sent once that person has answered or finished. The widget skips an empty reply and the rating bar. In shadow mode, a held action that a tool's own rule already holds keeps that rule's reason (for example "Refund over 100 needs approval"); the shadow reason is used for every other write.
 
 ## Order of work
 
-3.4a: spec flag and validation, runtime, store and migration, flow, routes, permission, expiry, privacy, channel statuses, voice refusal, summary, tests for S1 to S3, S5 to S13. 3.4b: Workspace Drafts screen, the widget change (S14), browser tests, and the end-to-end check on the demo stack.
+3.4a: spec flag and validation, runtime, store and migration, flow, routes, permission, expiry, privacy, channel statuses, voice refusal, summary, tests for S1 to S3, S5 to S13. 3.4b: the drafts in the app's Inbox and the widget change (S14).

@@ -120,7 +120,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         hs = await runtime.handoffs.list(None, session_id, 20)
         rev = await review_repo.get(session_id)
         fbk = await fb.for_session(session_id)
-        return {"sessionId": session_id, "transcript": transcript(msgs), "tags": await tag_repo.all_for(session_id),
+        return {"sessionId": session_id, "transcript": transcript(msgs, await runtime.shadow.unsent(session_id)), "tags": await tag_repo.all_for(session_id),
                 "traces": [{"id": t.id, "status": t.status, "tools": t.tools, "startedAt": t.started_at, "agentVersion": t.agent_version, "environment": t.environment}
                            for t in sorted(summaries, key=lambda t: t.started_at or 0)],
                 "handoffs": [{"id": h.id, "trigger": h.trigger, "state": h.state, "queue": h.queue, "reason": h.reason} for h in hs],

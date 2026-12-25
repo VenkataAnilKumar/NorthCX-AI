@@ -133,7 +133,7 @@ class HeaderClient:
 def configured_service_flows(models, seen):
     """The routes that answer only when a service or a model is configured, driven through the harnesses of the tests that already cover them."""
     import httpx
-    from tests import test_collab, test_events, test_hub, test_improve, test_journeys, test_org_policies, test_qualification, test_scenario_editor, test_try
+    from tests import test_collab, test_events, test_hub, test_improve, test_journeys, test_org_policies, test_qualification, test_scenario_editor, test_shadow, test_try
 
     client, *_ = test_try.setup([tool_call("lookup_order", {"order_id": "1042"}, "a"), text("Order 1042 was delivered.")])
     make_caller(HeaderClient(client, test_try.H()), models, seen)("POST", "/v1/agents/support/try", "/v1/agents/{agent_id}/try", json={"spec": test_try.SPEC, "message": "where is order 1042?"})
@@ -169,6 +169,14 @@ def configured_service_flows(models, seen):
     ann("PUT", url, route, json={})
     assert ann("GET", "/v1/org-policies")["policies"][0]["inForce"]
     ben("POST", f"{url}/retire", f"{route}/retire", json={})
+
+    client, *_ = test_shadow.setup([test_shadow.text("On its way."), test_shadow.text("Tomorrow.")])
+    client.headers.update(test_shadow.H())
+    call = make_caller(client, models, seen)
+    test_shadow.chat(client)
+    draft = call("GET", "/v1/shadow/drafts")["drafts"][0]["id"]
+    call("POST", f"/v1/shadow/drafts/{draft}/decision", "/v1/shadow/drafts/{draft_id}/decision", json={"action": "send"})
+    call("GET", "/v1/shadow/summary")
 
     client, *_ = test_hub.world()
     call = make_caller(HeaderClient(client, test_hub.H), models, seen)

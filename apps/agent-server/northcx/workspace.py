@@ -120,7 +120,7 @@ class WorkspaceService:
             if not await svc.traces.summaries(inp.session_id, 1):
                 return {"error": "No such conversation"}
             msgs = await svc.runtime.store.load_messages(inp.session_id)
-            turns = [{"from": m["from"], "text": mask(m["text"])} for m in transcript(msgs)][-40:]
+            turns = [{"from": m["from"], "text": mask(m["text"])} for m in transcript(msgs, await svc.runtime.shadow.unsent(inp.session_id))][-40:]
             hs = await svc.runtime.handoffs.list(None, inp.session_id, 5)
             await svc._audit(ctx, "get_conversation", inp.session_id, messages=len(turns))
             return {"sessionId": inp.session_id, "messages": turns, "handoffs": [{"id": h.id, "state": h.state, "trigger": h.trigger, "reason": mask(h.reason)} for h in hs],

@@ -605,7 +605,7 @@ class Runtime:
         approvals = [a for a in await self.approvals.list() if a.session_id == session_id]
         facts = {**(await self.store.get_facts(customer_id) if customer_id else {}), **(extra_facts or {})}
         package = self.secrets.redact(build_package(messages=messages, traces=traces + [trace], approvals=approvals, facts=facts,
-                                                    trigger=trigger, reason=reason, topics=topics))
+                                                    trigger=trigger, reason=reason, topics=topics, unsent=await self.shadow.unsent(session_id)))
         route = route or self.router.route(topics, trigger)
         package["routing"] = {"queue": route.queue, "afterHours": not route.open_now, "nextOpen": route.next_open}
         added = await self.handoffs.add(Handoff(

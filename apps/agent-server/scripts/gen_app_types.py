@@ -53,6 +53,9 @@ ROUTES = (
     "GET /v1/approvals",
     "POST /v1/approvals/{approval_id}/decision",
     "POST /v1/approvals/{approval_id}/settle",
+    "GET /v1/shadow/drafts",
+    "POST /v1/shadow/drafts/{draft_id}/decision",
+    "GET /v1/shadow/summary",
     "GET /v1/handoffs",
     "POST /v1/handoffs/{handoff_id}/reply",
     "POST /v1/handoffs/{handoff_id}/resolve",
@@ -202,7 +205,7 @@ def comment(text: str | None, indent: str = "") -> str:
 
 def interface(name: str, schema: dict) -> str:
     required = set(schema.get("required", []))
-    fields = "".join(comment(p.get("description"), "  ") + f"  {key}{'' if key in required else '?'}: {ts_type(p)};\n" for key, p in sorted(schema.get("properties", {}).items()))
+    fields = "".join(comment(p.get("description"), "  ") + f"  {key}{'' if key in required else '?'}: {ts_type(p)};\n" for key, p in sorted(schema.get("properties", {}).items(), key=lambda item: item[0].lower()))
     return comment(schema.get("description")) + f"export interface {name} {{\n{fields}}}\n"
 
 

@@ -6,6 +6,7 @@ export const sharedApi = {
   agents: () => lambdaClient.northcx.agents.query(),
   approvals: () => lambdaClient.northcx.approvals.query(),
   conversation: (sessionId: string) => lambdaClient.northcx.conversation.query({ sessionId }),
+  drafts: () => lambdaClient.northcx.drafts.query(),
   handoffs: () => lambdaClient.northcx.handoffs.query(),
   reply: (id: string, text: string) => lambdaClient.northcx.reply.mutate({ id, text }),
   status: () => lambdaClient.northcx.status.query(),

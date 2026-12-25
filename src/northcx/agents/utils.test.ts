@@ -44,7 +44,12 @@ describe('editing an agent', () => {
   });
 
   it('keeps what the form has no control for', () => {
-    const next = specOf(spec, { always: ['remember'], instructions: 'Hi', tools: ['remember'] });
+    const next = specOf(spec, {
+      ...agentDraft(spec),
+      always: ['remember'],
+      instructions: 'Hi',
+      tools: ['remember'],
+    });
     expect(next).toEqual({
       ...spec,
       approvals: { always: ['remember'] },
@@ -54,8 +59,20 @@ describe('editing an agent', () => {
   });
 
   it('does not hold an action the agent no longer has', () => {
-    const next = specOf(spec, { always: ['remember'], instructions: 'Hi', tools: [] });
+    const next = specOf(spec, { ...agentDraft(spec), always: ['remember'], tools: [] });
     expect(next).not.toHaveProperty('approvals');
+  });
+
+  it('lets a person send every reply, and takes that back without a trace', () => {
+    const reviewed = specOf(spec, { ...agentDraft(spec), reviewed: true });
+    expect(reviewed).toEqual({ ...spec, shadow: true });
+    expect(agentDraft(reviewed).reviewed).toBe(true);
+    expect(specOf(reviewed, { ...agentDraft(reviewed), reviewed: false })).toEqual(spec);
+
+    expect(changesBetween(spec, reviewed)).toMatchObject({ other: [], reviewed: true });
+    expect(changesBetween(reviewed, spec).reviewed).toBe(false);
+    expect(isUnchanged(changesBetween(spec, reviewed))).toBe(false);
+    expect(isUnchanged(changesBetween(spec, { ...spec, shadow: false }))).toBe(true);
   });
 
   it('starts an action that could run unsupervised with approval on', () => {

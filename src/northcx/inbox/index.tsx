@@ -1,7 +1,13 @@
 'use client';
 
 import { Center, Empty, Flexbox, Segmented } from '@lobehub/ui';
-import { CircleCheckIcon, HandIcon, InboxIcon, MessageCircleIcon } from 'lucide-react';
+import {
+  CircleCheckIcon,
+  HandIcon,
+  InboxIcon,
+  MailCheckIcon,
+  MessageCircleIcon,
+} from 'lucide-react';
 import { memo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
@@ -15,12 +21,13 @@ import type { QueueItem } from '@/northcx/shared/queue';
 import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from '@/northcx/shared/SplitView';
 
 import DecisionPanel from './DecisionPanel';
+import DraftPanel from './DraftPanel';
 
 type Filter = 'done' | 'open';
 
 const icon = (item: QueueItem) => {
   if (!item.open) return CircleCheckIcon;
-  return item.kind === 'approval' ? HandIcon : MessageCircleIcon;
+  return { approval: HandIcon, draft: MailCheckIcon, handoff: MessageCircleIcon }[item.kind];
 };
 
 const InboxView = memo(() => {
@@ -44,7 +51,6 @@ const InboxView = memo(() => {
       chosen={!!chosen}
       itemKey={selected?.id}
       listLabel={'Queue'}
-      panel={selected && <DecisionPanel item={selected} onDone={refresh} />}
       panelLabel={'Decision'}
       title={agentName(selected?.agentId)}
       list={
@@ -63,7 +69,7 @@ const InboxView = memo(() => {
                 title={filter === 'open' ? 'Nothing needs you' : 'Nothing finished yet'}
                 description={
                   filter === 'open'
-                    ? 'When an agent needs a decision or a customer asks for a person, it appears here.'
+                    ? 'When an agent needs a decision or wrote a reply for you to check, or a customer asks for a person, it appears here.'
                     : 'Decisions and finished conversations appear here.'
                 }
               />
@@ -87,6 +93,14 @@ const InboxView = memo(() => {
             </Rows>
           )}
         </>
+      }
+      panel={
+        selected &&
+        (selected.kind === 'draft' ? (
+          <DraftPanel item={selected} key={selected.id} onDone={refresh} />
+        ) : (
+          <DecisionPanel item={selected} onDone={refresh} />
+        ))
       }
       tools={
         <Segmented

@@ -62,7 +62,9 @@ export const setupTools = (spec: NorthCXAgentSpec, catalog: NorthCXAction[]): Se
   spec.tools.map((name) => {
     const action = catalog.find((item) => item.name === name);
     return {
-      always: spec.approvals?.always?.includes(name),
+      always:
+        spec.approvals?.always?.includes(name) ||
+        (spec.shadow && action && action.effect !== 'read'),
       approval: action?.approval ?? false,
       description: action?.description ?? 'This agent server does not have this action.',
       name,
@@ -77,13 +79,15 @@ const Supervision = ({ always, approval }: SetupTool) => {
 
 interface AgentSetupProps {
   instructions: string;
+  /** The agent writes drafts, and a person sends every reply. */
+  reviewed?: boolean;
   tools: SetupTool[];
   /** Subjects that go to a person before the agent can answer. */
   topics: string[];
 }
 
 /** What an agent is told, may do, and must leave to people. */
-export const AgentSetup = ({ instructions, tools, topics }: AgentSetupProps) => (
+export const AgentSetup = ({ instructions, reviewed, tools, topics }: AgentSetupProps) => (
   <div {...stylex.props(styles.columns)}>
     <Flexbox gap={10}>
       <Heading>Instructions</Heading>
@@ -104,6 +108,12 @@ export const AgentSetup = ({ instructions, tools, topics }: AgentSetupProps) => 
         ))}
       </ul>
     </Flexbox>
+    {reviewed && (
+      <Flexbox align={'flex-start'} gap={10}>
+        <Heading>Who sends its replies</Heading>
+        <ActorTag actor={'person'}>A person sends every reply</ActorTag>
+      </Flexbox>
+    )}
     {topics.length > 0 && (
       <Flexbox gap={10}>
         <Heading>Always goes to a person</Heading>
@@ -124,13 +134,18 @@ const quoted = (names: string[]) => names.map((name) => `“${humanize(name)}”
 /** What customers would notice if `after` took the place of `before`. */
 export const AgentChanges = ({ after, before }: Record<'after' | 'before', NorthCXAgentSpec>) => {
   const changes = changesBetween(before, after);
-  const { added, held, instructions, loosened, other, removed } = changes;
+  const { added, held, instructions, loosened, other, removed, reviewed } = changes;
   if (isUnchanged(changes)) return <Hint>It is the same as what is live.</Hint>;
 
   return (
     <Flexbox gap={14}>
-      {added.length + removed.length + held.length + loosened.length + other.length > 0 && (
+      {(reviewed !== undefined ||
+        added.length + removed.length + held.length + loosened.length + other.length > 0) && (
         <ul {...stylex.props(styles.changes)}>
+          {reviewed === true && <li>A person sends every reply</li>}
+          {reviewed === false && (
+            <li>It answers customers by itself, without a person sending it</li>
+          )}
           {added.length > 0 && <li>It can now use {quoted(added)}</li>}
           {removed.length > 0 && <li>It can no longer use {quoted(removed)}</li>}
           {held.length > 0 && <li>A person approves every use of {quoted(held)}</li>}

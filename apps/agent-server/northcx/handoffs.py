@@ -8,7 +8,7 @@ import re
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any, Iterable, Protocol
 
 from .approvals import Approval
 from .trace import Trace
@@ -24,6 +24,7 @@ TRIGGERS = {
     "step_limit": "The agent could not finish within its step limit",
     "model_error": "The model could not be reached",
     "approval_expired": "A held action was not approved in time",
+    "shadow_expired": "The agent's draft reply was not reviewed in time",
     "budget_exceeded": "The model budget for this conversation or day was used up",
     "customer_request": "The customer asked for a person",
 }
@@ -92,6 +93,7 @@ class InMemoryHandoffs:
 
 
 PERSON_PREFIX = "[person]"
+NOT_SENT = "[No reply was sent for this message.]"  # what the history keeps in place of a draft nobody sent (shadow.py)
 HOLD_REPLY = "A teammate is looking after this conversation and will reply here. Your message has been passed on."
 
 
@@ -102,8 +104,9 @@ def return_note(by: str, note: str | None) -> str:
             f"Messages starting with {PERSON_PREFIX} were written by the teammate; do not repeat that marker. Carry on from where they left off.")
 
 
-def transcript(messages: list[Message]) -> list[dict[str, str]]:
-    """What was said, in order. Tool plumbing is left out; actions are listed separately."""
+def transcript(messages: list[Message], unsent: Iterable[str] = ()) -> list[dict[str, str]]:
+    """What was said, in order. Tool plumbing is left out; actions are listed separately. `unsent` holds the replies that still wait
+    for a person to send them: those are from "draft", since the customer has not seen them."""
     out: list[dict[str, str]] = []
     for m in messages:
         c = m["content"]
@@ -121,12 +124,18 @@ def transcript(messages: list[Message]) -> list[dict[str, str]]:
         elif isinstance(c, str):
             if c.startswith(PERSON_PREFIX):
                 out.append({"from": "person", "text": c.removeprefix(PERSON_PREFIX).strip()})
+            elif c == NOT_SENT:
+                out.append({"from": "platform", "text": c.strip("[]")})
             else:
                 out.append({"from": "agent", "text": c})
         else:
             text = "".join(b.get("text", "") for b in c if b.get("type") == "text").strip()
             if text:
                 out.append({"from": "agent", "text": text})
+    for draft in unsent:
+        line = next((m for m in reversed(out) if m["from"] == "agent" and m["text"].strip() == draft.strip()), None)
+        if line is not None:
+            line["from"] = "draft"
     return out
 
 
@@ -174,8 +183,8 @@ def summarize(trigger: str, reason: str, msgs: list[dict[str, str]], acts: list[
 
 
 def build_package(*, messages: list[Message], traces: list[Trace], approvals: list[Approval], facts: dict[str, str],
-                  trigger: str, reason: str, topics: list[str]) -> dict[str, Any]:
-    msgs = transcript(messages)
+                  trigger: str, reason: str, topics: list[str], unsent: Iterable[str] = ()) -> dict[str, Any]:
+    msgs = transcript(messages, unsent)
     acts = actions(traces)
     return {
         "summary": summarize(trigger, reason, msgs, acts, approvals),

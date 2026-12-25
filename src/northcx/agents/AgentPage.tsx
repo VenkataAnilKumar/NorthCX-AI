@@ -51,6 +51,7 @@ const Version = ({ actions, live, number, spec, written }: VersionProps) => (
     )}
     <AgentSetup
       instructions={spec.instructions}
+      reviewed={spec.shadow}
       tools={setupTools(spec, actions)}
       topics={(spec.forced_handoff ?? []).map(({ name }) => name)}
     />

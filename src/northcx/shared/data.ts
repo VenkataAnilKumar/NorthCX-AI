@@ -1,3 +1,4 @@
+import type { NorthCXDraft } from '@northcx/types';
 import { useMemo } from 'react';
 
 import { sharedApi } from './api';
@@ -16,18 +17,32 @@ export const forgetLoaded = () =>
 export const useCan = (permission: string) =>
   useNorthCXStatus().data?.permissions.includes(permission) ?? false;
 
+const NO_DRAFTS: NorthCXDraft[] = [];
+
 export const useQueue = () => {
   const approvals = useClientDataSWR(['northcx', 'approvals'], sharedApi.approvals, REFRESH);
   const handoffs = useClientDataSWR(['northcx', 'handoffs'], sharedApi.handoffs, REFRESH);
+  // NorthCX shows drafts only to people who may send them.
+  const canReview = useCan('shadow:review');
+  const drafts = useClientDataSWR(
+    canReview ? ['northcx', 'drafts'] : null,
+    sharedApi.drafts,
+    REFRESH,
+  );
+  const written = canReview ? drafts.data : NO_DRAFTS;
 
   const items = useMemo(
-    () => approvals.data && handoffs.data && buildQueue(approvals.data, handoffs.data),
-    [approvals.data, handoffs.data],
+    () =>
+      approvals.data &&
+      handoffs.data &&
+      written &&
+      buildQueue(approvals.data, handoffs.data, written),
+    [approvals.data, handoffs.data, written],
   );
   return {
-    error: approvals.error ?? handoffs.error,
+    error: approvals.error ?? handoffs.error ?? drafts.error,
     items,
-    refresh: () => Promise.all([approvals.mutate(), handoffs.mutate()]),
+    refresh: () => Promise.all([approvals.mutate(), handoffs.mutate(), drafts.mutate()]),
   };
 };
 

@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from .catalog import AgentUnavailable, as_provider
+from .handoffs import NOT_SENT, OPEN, PERSON_PREFIX
 from .insights import ratio
 from .trace import Trace
 
@@ -18,7 +19,6 @@ STATES = (PENDING, SENT, EDITED, REJECTED, EXPIRED)
 ACTION_STATE = {"send": SENT, "edit": EDITED, "reject": REJECTED}
 REASON = "Shadow mode: a person approves every action"
 REJECT_REASONS = ("wrong", "tone", "incomplete", "unsafe", "other")  # a short list, so the figures can be read; the note takes the rest
-NOT_SENT = "[No reply was sent for this message.]"  # what the conversation history keeps in place of a draft nobody sent
 EXPIRED_REPLY = "Thanks for waiting. I'm connecting you with a person who can help."
 MAX_TEXT = 4000
 
@@ -53,7 +53,8 @@ class ShadowRepo(Protocol):
 
     async def add(self, **kw: Any) -> ShadowDraft: ...
     async def get(self, draft_id: str) -> ShadowDraft | None: ...
-    async def list(self, state: str | None = None, since: float | None = None, session_id: str | None = None, limit: int = 500) -> list[ShadowDraft]: ...
+    async def list(self, state: str | None = None, since: float | None = None, session_id: str | None = None, limit: int = 500, newest: bool = False) -> list[ShadowDraft]: ...
+    async def unsent(self, session_id: str) -> list[str]: ...
     async def decide(self, draft_id: str, state: str, by: str, final_text: str | None, reasons: list[str], note: str | None) -> ShadowDraft: ...
     async def expire(self, draft_id: str) -> ShadowDraft | None: ...
     async def erase_session(self, session_id: str) -> int: ...
@@ -71,9 +72,12 @@ class InMemoryShadowDrafts:
     async def get(self, draft_id: str) -> ShadowDraft | None:
         return self._items.get(draft_id)
 
-    async def list(self, state: str | None = None, since: float | None = None, session_id: str | None = None, limit: int = 500) -> list[ShadowDraft]:
+    async def list(self, state: str | None = None, since: float | None = None, session_id: str | None = None, limit: int = 500, newest: bool = False) -> list[ShadowDraft]:
         found = [d for d in self._items.values() if (not state or d.state == state) and (since is None or d.created_at >= since) and (not session_id or d.session_id == session_id)]
-        return sorted(found, key=lambda d: d.created_at)[:limit]
+        return sorted(found, key=lambda d: d.created_at, reverse=newest)[:limit]
+
+    async def unsent(self, session_id: str) -> list[str]:
+        return [d.draft for d in await self.list(PENDING, session_id=session_id)]
 
     async def decide(self, draft_id: str, state: str, by: str, final_text: str | None, reasons: list[str], note: str | None) -> ShadowDraft:
         d = self._items.get(draft_id)
@@ -99,7 +103,7 @@ class InMemoryShadowDrafts:
 
 
 def draft_json(d: ShadowDraft) -> dict[str, Any]:
-    return {"id": d.id, "sessionId": d.session_id, "agentId": d.agent_id, "agentVersion": d.agent_version, "traceId": d.trace_id, "customerMessage": d.customer_message,
+    return {"id": d.id, "sessionId": d.session_id, "agentId": d.agent_id, "agentVersion": d.agent_version, "customerId": d.customer_id, "traceId": d.trace_id, "customerMessage": d.customer_message,
             "draft": d.draft, "state": d.state, "finalText": d.final_text, "reasons": d.reasons, "note": d.note, "decidedBy": d.decided_by, "decidedAt": d.decided_at, "createdAt": d.created_at}
 
 
@@ -114,11 +118,20 @@ def _text_of(content: Any) -> str | None:
 
 def _swap_in_history(messages: list[dict[str, Any]], draft: str, replacement: str) -> bool:
     """Put what was really sent (or a note that nothing was) where the draft is in the stored conversation, so the next turn builds on what the customer saw."""
-    for m in reversed(messages):
-        if m.get("role") == "assistant" and _text_of(m.get("content")) == draft:
-            m["content"] = replacement
-            return True
-    return False
+    at = _position(messages, draft)
+    if at is None:
+        return False
+    messages[at]["content"] = replacement
+    return True
+
+
+def _position(messages: list[dict[str, Any]], draft: str) -> int | None:
+    return next((i for i in reversed(range(len(messages))) if messages[i].get("role") == "assistant" and _text_of(messages[i].get("content")) == draft), None)
+
+
+def _person_answered_after(messages: list[dict[str, Any]], draft: str) -> bool:
+    at = _position(messages, draft)
+    return at is not None and any(isinstance(m.get("content"), str) and m["content"].startswith(PERSON_PREFIX) for m in messages[at + 1:])
 
 
 class ShadowFlow:
@@ -180,7 +193,8 @@ class ShadowFlow:
             raise ShadowError(400, f"A check stopped this reply: {blocked}. Change the text and try again")
 
     async def expire_stale(self, agents: Any, ttl_seconds: float, now: float | None = None) -> list[ShadowDraft]:
-        """Expire drafts nobody decided within the limit and hand each conversation to a person."""
+        """Expire drafts nobody decided within the limit and hand each conversation to a person. When a person has it already, no second
+        hand-off is made. The customer is told once, and not at all when a person has answered or finished in the meantime."""
         cutoff = (now if now is not None else time.time()) - ttl_seconds
         expired = []
         for d in await self.rt.shadow.list(PENDING):
@@ -191,13 +205,17 @@ class ShadowFlow:
                 continue
             expired.append(done)
             messages = await self.rt.store.load_messages(done.session_id)
-            _swap_in_history(messages, done.draft, EXPIRED_REPLY)
+            taken = [h for h in await self.rt.handoffs.list(None, done.session_id, 20) if h.state == OPEN or h.created_at >= done.created_at]
+            quiet = any(h.state != OPEN or h.trigger == "shadow_expired" for h in taken) or _person_answered_after(messages, done.draft)
+            _swap_in_history(messages, done.draft, NOT_SENT if quiet else EXPIRED_REPLY)
             await self.rt.store.save_messages(done.session_id, messages)
             trace = await self.rt.traces.get(done.trace_id) or Trace(done.agent_id, done.session_id)
             trace.add("shadow_decision", draft=done.id, action="expired", reasons=[])
             await self.rt.traces.save(trace)
-            handoff = await self.rt.create_handoff(agent_id=done.agent_id, session_id=done.session_id, customer_id=done.customer_id, trace=trace, messages=messages,
-                                                   trigger="shadow_expired", reason="No one reviewed the agent's draft in time", topics=[])
+            if quiet:
+                continue
+            handoff = taken[0] if taken else await self.rt.create_handoff(agent_id=done.agent_id, session_id=done.session_id, customer_id=done.customer_id, trace=trace, messages=messages,
+                                                                             trigger="shadow_expired", reason="No one reviewed the agent's draft in time", topics=[])
             await self.rt.outbox.publish(done.session_id, "shadow_expired", {"handoffId": handoff.id, "draftId": done.id, "reply": EXPIRED_REPLY, "status": "escalated", "traceId": done.trace_id})
         return expired
 

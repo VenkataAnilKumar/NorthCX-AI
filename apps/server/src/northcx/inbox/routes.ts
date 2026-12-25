@@ -18,6 +18,22 @@ export const inboxRoutes = {
       return call(() => ctx.northcx.decide(input.id, input.approved, input.note));
     }),
 
+  drafts: connectedProcedure.query(({ ctx }) => call(ctx.northcx.drafts)),
+
+  decideDraft: personProcedure
+    .input(
+      z.object({
+        action: z.enum(['send', 'edit', 'reject']),
+        id,
+        note: z.string().trim().max(1000).optional(),
+        reasons: z.array(z.string().max(40)).max(5).optional(),
+        text: z.string().trim().max(4000).optional(),
+      }),
+    )
+    .mutation(({ ctx, input: { id, ...decision } }) =>
+      call(() => ctx.northcx.decideDraft(id, decision)),
+    ),
+
   settleApproval: personProcedure
     .input(z.object({ happened: z.boolean(), id, note: z.string().trim().min(1).max(1000) }))
     .mutation(({ ctx, input }) =>

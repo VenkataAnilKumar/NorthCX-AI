@@ -30,8 +30,8 @@ class PgShadowDrafts(_Base):
             r = (await s.execute(select(ShadowDraftRow).where(ShadowDraftRow.id == draft_id))).scalar_one_or_none()
         return _from(r) if r else None
 
-    async def list(self, state: str | None = None, since: float | None = None, session_id: str | None = None, limit: int = 500) -> list[ShadowDraft]:
-        q = select(ShadowDraftRow).order_by(ShadowDraftRow.created_at).limit(limit)
+    async def list(self, state: str | None = None, since: float | None = None, session_id: str | None = None, limit: int = 500, newest: bool = False) -> list[ShadowDraft]:
+        q = select(ShadowDraftRow).order_by(ShadowDraftRow.created_at.desc() if newest else ShadowDraftRow.created_at).limit(limit)
         if state:
             q = q.where(ShadowDraftRow.state == state)
         if since is not None:
@@ -40,6 +40,10 @@ class PgShadowDrafts(_Base):
             q = q.where(ShadowDraftRow.session_id == session_id)
         async with self._ro() as s:
             return [_from(r) for r in (await s.execute(q)).scalars().all()]
+
+    async def unsent(self, session_id: str) -> list[str]:
+        """The words of the replies that still wait for a person to send them."""
+        return [d.draft for d in await self.list(PENDING, session_id=session_id)]
 
     async def decide(self, draft_id: str, state: str, by: str, final_text: str | None, reasons: list[str], note: str | None) -> ShadowDraft:
         """Atomically move one pending draft to its decided state. KeyError if unknown, ValueError if it was no longer pending."""
