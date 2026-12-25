@@ -108,8 +108,6 @@ describe('desktop router shared definition', () => {
     (_, createMainAreaChildren) => {
       for (const pathname of [
         '/agent/agent-1/profile',
-        '/agent/agent-1/channel',
-        '/agent/agent-1/channel/slack',
         '/agent/agent-1/statistics',
         '/agent/agent-1/share',
         '/group/group-1/profile',
@@ -366,7 +364,7 @@ describe('desktop router shared definition', () => {
     const webPaths = desktopRoutes.map((route) => route.path);
 
     expect(webRoot?.children).toHaveLength(createMainAreaChildren().length);
-    expect(webPaths).toContain('/verify-im');
+    expect(webPaths).not.toContain('/verify-im');
     // `/share/*` moved to the standalone Share app (apps/share).
     expect(webPaths).not.toContain('/share/t');
     expect(webPaths).not.toContain('/share/page');
