@@ -20,7 +20,7 @@ import { Table } from '@/northcx/shared/Table';
 import { AsTable, Columns, WidePage } from '@/northcx/shared/WidePage';
 
 import { useAnalytics } from './data';
-import { changeOf, points, ranked, reasonLabel } from './utils';
+import { changeOf, checkLabel, points, ranked, reasonLabel } from './utils';
 
 const ALL = 'all';
 const DEFAULT_PERIOD = 30;
@@ -245,7 +245,7 @@ const Figured = memo<NorthCXAnalytics & { agentId?: string; period: number }>(
             columns={['Safety check', 'Times']}
             counts={guardrails}
             empty={'No safety check had to step in.'}
-            label={humanize}
+            label={checkLabel}
             name={'Safety checks that stepped in'}
           />
           <Flexbox gap={10}>

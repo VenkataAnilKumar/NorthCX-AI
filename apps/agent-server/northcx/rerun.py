@@ -33,6 +33,7 @@ async def sandbox_run(runtime: Runtime, agent: Any, resolver: Any, history: list
     daily budget counts it. Nothing is saved anywhere else."""
     sandbox = Runtime(runtime.llm, InMemoryStore(), TraceStore(), ApprovalStore(), Outbox(), InMemoryHandoffs(), secrets=runtime.secrets, dry_run=True, ledger=runtime.ledger)
     sandbox.agent_resolver = resolver
+    sandbox.org_policies = runtime.org_policies  # company policies stop here what they would stop for a customer
     sandbox.pricing, sandbox.model_prices = runtime.pricing, runtime.model_prices
     session = "sandbox"
     await sandbox.store.save_messages(session, [dict(m) for m in history])

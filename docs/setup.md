@@ -173,6 +173,15 @@ Use your own name in place of `hooks.example.com`, and point it at this computer
 
 Both have been tested with stand-ins for Twilio and Meta, not yet with a real account.
 
+### Make one rule for every customer agent
+
+Open **Policies** with a `developer` or `admin` key and press **New policy**. Choose the kind of rule, write it, and give at least one example that is allowed and one that is stopped. **Try the examples** shows what comes out. A policy can only be sent for approval when every example comes out right, and someone else has to approve it.
+
+- **What it covers:** every customer agent, also ones made later, or only the agents you choose. Agents for the team are not covered.
+- **When an agent breaks it:** the action is not done, or the reply is not sent and the agent writes it again. After two more tries a person takes over.
+- **A change** is a new draft. The rule in force stays until the change is approved.
+- **Tests under Simulations do not follow policies.** To see an agent and the policies together, open the agent, press **Change it** and use **Try it** beside the form.
+
 ### Let another system start an automation
 
 Your shop, a form or a help desk can start an automation by calling its address. Each call needs an access key, and a signature that proves nobody changed what was sent.

@@ -103,3 +103,18 @@ def test_every_try_gets_its_own_test_name_so_two_can_be_saved():
     c, _, _, _, _ = setup([text("One."), text("Two.")])
     a, b = (yaml.safe_load(try_(c, m).json()["testYaml"])["name"] for m in ("hello", "hello again"))
     assert a != b and a.startswith("regression-")
+
+
+def test_a_try_stops_what_a_company_policy_would_stop_for_a_customer():
+    from northcx.org_policies import OrgPolicyService
+    from tests.test_org_policies import REFUND_LIMIT
+    c, _, rt, _, _ = setup([tool_call("issue_refund", {"order_id": "1042", "amount": 80}, "a"), text("I cannot refund that much.")])
+    rt.org_policies = policies = OrgPolicyService()
+
+    async def in_force():
+        p = await policies.create(REFUND_LIMIT["name"], REFUND_LIMIT["policy"], REFUND_LIMIT["config"], REFUND_LIMIT["cases"], None, "ann")
+        await policies.propose(p.id, "ann")
+        await policies.decide(p.id, True, "ben", None)
+    asyncio.run(in_force())
+    events = try_(c, "refund 80 on order 1042").json()["events"]
+    assert [e["data"]["guardrail"] for e in events if e["type"] == "guardrail"] == ["org:Refund ceiling"]

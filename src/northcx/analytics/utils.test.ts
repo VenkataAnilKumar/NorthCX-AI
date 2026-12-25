@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { changeOf, points, ranked, reasonLabel } from './utils';
+import { changeOf, checkLabel, points, ranked, reasonLabel } from './utils';
+
+describe('checkLabel', () => {
+  it('names a company policy as it was written', () => {
+    expect(checkLabel('org:Refund limit')).toBe('Policy “Refund limit”');
+    expect(checkLabel('no_personal_data')).toBe('No personal data');
+  });
+});
 
 describe('changeOf', () => {
   it('says how far a figure moved, and whether that is good', () => {

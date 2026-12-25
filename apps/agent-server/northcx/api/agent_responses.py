@@ -228,6 +228,7 @@ class CatalogTool(Response):
     fingerprint: str
     approval: bool = Field(description="The action has its own rule that can hold a use of it for a person.")
     inputs: list[str]
+    numericInputs: list[str] = Field(description="The inputs that are a number, so that a company policy can limit them.")
 
 
 class Catalog(Response):

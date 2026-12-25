@@ -112,6 +112,32 @@ def test_changing_an_active_policy_makes_a_new_version_and_the_old_one_stays_in_
     assert [(v["version"], v["status"]) for v in after["versions"]] == [(2, "active"), (1, "superseded")]
 
 
+def test_a_change_from_some_agents_to_every_agent_covers_every_agent():
+    c, rt, key, loop = world()
+    ann, ben = key("ann"), key("ben")
+    p = c.post("/v1/org-policies", headers=ann, json={**REFUND_LIMIT, "appliesTo": ["billing"]}).json()
+    url = f"/v1/org-policies/{p['id']}"
+    for change in (None, {"appliesTo": []}):
+        if change is not None:
+            assert c.put(url, headers=ann, json=change).json()["appliesTo"] is None
+        c.post(f"{url}/propose", headers=ann)
+        c.post(f"{url}/approve", headers=ben, json={})
+    assert [g.name for g in loop.run_until_complete(rt.org_policies.guardrails_for("support"))] == ["org:Refund ceiling"]
+
+
+def test_the_list_gives_the_version_in_force_next_to_a_newer_draft():
+    c, rt, key, loop = world()
+    ann, ben = key("ann"), key("ben")
+    p = c.post("/v1/org-policies", headers=ann, json=REFUND_LIMIT).json()
+    listed = lambda: c.get("/v1/org-policies", headers=ann).json()["policies"][0]  # noqa: E731
+    assert listed()["inForce"] is None
+    c.post(f"/v1/org-policies/{p['id']}/propose", headers=ann)
+    c.post(f"/v1/org-policies/{p['id']}/approve", headers=ben, json={})
+    c.put(f"/v1/org-policies/{p['id']}", headers=ann, json={"config": {**REFUND_LIMIT["config"], "max": 45}})
+    now = listed()
+    assert (now["version"], now["config"]["max"], now["inForce"]["version"], now["inForce"]["config"]["max"]) == (2, 45, 1, 50)
+
+
 def test_retiring_is_deliberate_and_takes_the_policy_out_of_force():
     c, rt, key, loop = world()
     ann, ben, rel = key("ann"), key("ben"), key("rel")

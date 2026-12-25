@@ -8390,6 +8390,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/PolicyList",
                   "title": "Response List Policies V1 Org Policies Get"
                 }
               }
@@ -8420,6 +8421,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Policy",
                   "title": "Response Create Policy V1 Org Policies Post"
                 }
               }
@@ -8463,6 +8465,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/PolicyProof",
                   "title": "Response Prove Policy V1 Org Policies Prove Post"
                 }
               }
@@ -8517,7 +8520,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Edit Policy V1 Org Policies  Policy Id  Put"
+                  "title": "Response Edit Policy V1 Org Policies  Policy Id  Put",
+                  "$ref": "#/components/schemas/Policy"
                 }
               }
             }
@@ -8570,7 +8574,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Approve Policy V1 Org Policies  Policy Id  Approve Post"
+                  "title": "Response Approve Policy V1 Org Policies  Policy Id  Approve Post",
+                  "$ref": "#/components/schemas/Policy"
                 }
               }
             }
@@ -8613,7 +8618,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Propose Policy V1 Org Policies  Policy Id  Propose Post"
+                  "title": "Response Propose Policy V1 Org Policies  Policy Id  Propose Post",
+                  "$ref": "#/components/schemas/Policy"
                 }
               }
             }
@@ -8666,7 +8672,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Reject Policy V1 Org Policies  Policy Id  Reject Post"
+                  "title": "Response Reject Policy V1 Org Policies  Policy Id  Reject Post",
+                  "$ref": "#/components/schemas/Policy"
                 }
               }
             }
@@ -8720,7 +8727,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Retire Policy V1 Org Policies  Policy Id  Retire Post"
+                  "title": "Response Retire Policy V1 Org Policies  Policy Id  Retire Post",
+                  "$ref": "#/components/schemas/Policy"
                 }
               }
             }
@@ -17317,6 +17325,14 @@
             },
             "type": "array",
             "title": "Inputs"
+          },
+          "numericInputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Numericinputs",
+            "description": "The inputs that are a number, so that a company policy can limit them."
           }
         },
         "additionalProperties": true,
@@ -17330,7 +17346,8 @@
           "connection",
           "fingerprint",
           "approval",
-          "inputs"
+          "inputs",
+          "numericInputs"
         ],
         "title": "CatalogTool",
         "description": "Something an agent can be allowed to do."
@@ -22346,6 +22363,495 @@
           "steps"
         ],
         "title": "PlanBody"
+      },
+      "Policy": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy",
+            "description": "The kind of rule."
+          },
+          "config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyCase"
+            },
+            "type": "array",
+            "title": "Cases"
+          },
+          "appliesTo": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appliesto",
+            "description": "Null for every customer agent."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "active",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked",
+            "description": "It is in force."
+          },
+          "proof": {
+            "$ref": "#/components/schemas/PolicyProof"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "proposedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposedby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "name",
+          "policy",
+          "config",
+          "cases",
+          "appliesTo",
+          "status",
+          "locked",
+          "proof",
+          "createdBy",
+          "proposedBy",
+          "decidedBy",
+          "decisionNote",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "Policy",
+        "description": "One version of a policy."
+      },
+      "PolicyCase": {
+        "properties": {
+          "on": {
+            "type": "string",
+            "enum": [
+              "tool",
+              "reply"
+            ],
+            "title": "On"
+          },
+          "input": {
+            "title": "Input",
+            "description": "The words of a reply, or for an action `{tool, input}`."
+          },
+          "expected": {
+            "type": "string",
+            "enum": [
+              "allowed",
+              "blocked"
+            ],
+            "title": "Expected"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "on",
+          "input",
+          "expected"
+        ],
+        "title": "PolicyCase",
+        "description": "One example that shows what the policy lets through or stops."
+      },
+      "PolicyCaseResult": {
+        "properties": {
+          "on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "got": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "blocked"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Got",
+            "description": "Null when the example could not be read."
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "on",
+          "input",
+          "expected",
+          "got",
+          "ok",
+          "reason"
+        ],
+        "title": "PolicyCaseResult"
+      },
+      "PolicyList": {
+        "properties": {
+          "policies": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyWithVersions"
+            },
+            "type": "array",
+            "title": "Policies"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "policies"
+        ],
+        "title": "PolicyList"
+      },
+      "PolicyProof": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problems"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyCaseResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "ranAt": {
+            "type": "number",
+            "title": "Ranat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "passed",
+          "problems",
+          "results",
+          "ranAt"
+        ],
+        "title": "PolicyProof"
+      },
+      "PolicyVersion": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "active",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "version",
+          "status",
+          "createdBy",
+          "decidedBy"
+        ],
+        "title": "PolicyVersion"
+      },
+      "PolicyWithVersions": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy",
+            "description": "The kind of rule."
+          },
+          "config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyCase"
+            },
+            "type": "array",
+            "title": "Cases"
+          },
+          "appliesTo": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appliesto",
+            "description": "Null for every customer agent."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "proposed",
+              "active",
+              "rejected",
+              "retired",
+              "superseded"
+            ],
+            "title": "Status"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked",
+            "description": "It is in force."
+          },
+          "proof": {
+            "$ref": "#/components/schemas/PolicyProof"
+          },
+          "createdBy": {
+            "type": "string",
+            "title": "Createdby"
+          },
+          "proposedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposedby"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decisionNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisionnote"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updatedat"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyVersion"
+            },
+            "type": "array",
+            "title": "Versions"
+          },
+          "inForce": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Policy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "name",
+          "policy",
+          "config",
+          "cases",
+          "appliesTo",
+          "status",
+          "locked",
+          "proof",
+          "createdBy",
+          "proposedBy",
+          "decidedBy",
+          "decisionNote",
+          "createdAt",
+          "updatedAt",
+          "versions",
+          "inForce"
+        ],
+        "title": "PolicyWithVersions",
+        "description": "The newest version, with the one that is in force."
       },
       "PricePerMillion": {
         "properties": {

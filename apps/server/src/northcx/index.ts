@@ -12,6 +12,7 @@ import { customersRoutes } from './customers/routes';
 import { inboxRoutes } from './inbox/routes';
 import { knowledgeRoutes } from './knowledge/routes';
 import { peopleRoutes } from './people/routes';
+import { policiesRoutes } from './policies/routes';
 import { qualityRoutes } from './quality/routes';
 import { connectionRoutes } from './shared/connection';
 import { simulationsRoutes } from './simulations/routes';
@@ -34,5 +35,6 @@ export const northcxRouter = router({
   ...qualityRoutes,
   ...simulationsRoutes,
   ...automationsRoutes,
+  ...policiesRoutes,
   ...knowledgeRoutes,
 });

@@ -164,7 +164,11 @@ Tested in a test copy with signed calls from the command line. Not tried: a real
    - A name that is taken is refused. No version is added to the agent that has it.
    - Agents that are not live, and assistants for the team, have their own places in the list. An assistant for the team is not offered where customers are answered.
    - An agent whose first version went live can be taken offline again.
-2. **Company policies.** For an admin who wants one rule to hold for every customer agent, whatever its own setup says. Done when a policy can be written, tried on examples of what it must allow and stop, approved by a second person and retired in the app, and a customer agent that breaks it is stopped.
+2. **Company policies (done).** For an admin who wants one rule to hold for every customer agent, whatever its own setup says. **Policies** has five kinds of rule: a limit on an action, words an agent may not use, words it must add, no personal details, and a longest reply.
+   - A policy comes with examples of what it must allow and stop, and is sent for approval only when all of them come out right. A second person approves it.
+   - A customer agent that breaks it is stopped: the action is not done, or the reply is written again and in the end a person takes over.
+   - While a change waits, the version in force stays in force. A policy can be taken out of force.
+   - Trying an agent in the app follows the policies. Tests under Simulations do not yet.
 3. **Reviewing draft replies.** For a team that wants an agent to write but a person to send. Done when a version can be set to write drafts only, each draft shows in the Inbox next to its conversation, and nothing reaches the customer before a person sends it.
 
 ## Phase 5. Architecture

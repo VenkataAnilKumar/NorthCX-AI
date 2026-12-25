@@ -10,6 +10,7 @@ import {
   InboxIcon,
   MessagesSquareIcon,
   PlugIcon,
+  ScaleIcon,
   ScrollTextIcon,
   UsersIcon,
   WorkflowIcon,
@@ -195,5 +196,17 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'automations',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/policies'), 'NorthCX > Policies'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: ScaleIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.policies',
+      }),
+    },
+    path: 'policies',
   },
 ];
