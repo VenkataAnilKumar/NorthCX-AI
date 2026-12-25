@@ -50,6 +50,8 @@ const checkKey = async (baseUrl: string, key?: string): Promise<NorthCXStatus> =
   if (!key) return { configured: true, connected: false, permissions: [] };
   try {
     const { name, permissions } = await new NorthCXClient(baseUrl, key).me();
+    // The pass of somebody without a role is genuine, but opens nothing.
+    if (permissions.length === 0) return { configured: true, connected: false, permissions };
     return { configured: true, connected: true, name, permissions };
   } catch (error) {
     if (error instanceof NorthCXError && error.status === 401)

@@ -182,6 +182,18 @@ describe('status, for somebody signed in', () => {
 });
 
 describe('status, for others', () => {
+  it('does not take the pass of somebody without a role for a connection', async () => {
+    const pass = passFor('u1')!;
+    vi.stubEnv('NORTHCX_APP_SECRET', '');
+    fetchMock.mockResolvedValue(Response.json({ name: 'Ana', permissions: [], role: 'no_role' }));
+    saved(pass);
+    await expect(status()).resolves.toEqual({
+      configured: true,
+      connected: false,
+      permissions: [],
+    });
+  });
+
   it('signs nobody in for a program that uses the app’s API', async () => {
     agentServer(answerFor('active'));
     await expect(status({ apiKeyScopes: null })).resolves.toMatchObject({ connected: false });
