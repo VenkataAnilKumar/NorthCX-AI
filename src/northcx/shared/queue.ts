@@ -6,7 +6,7 @@ interface QueueItemBase {
   agentId: string | null;
   at: number;
   customerRef: string | null;
-  /** The action's own values, for example `Order 1042 · Amount 150`. */
+  /** The action's own values, such as `Order 1042 · Amount 150`, or the start of what the customer wrote. */
   detail?: string;
   id: string;
   /** A person still has to act. */

@@ -65,6 +65,10 @@ const DraftPanel = memo<DraftPanelProps>(({ item, onDone }) => {
           </Hint>
         )}
       </Flexbox>
+      {/* On a phone the conversation comes after this panel. */}
+      <Facts>
+        <Fact name={'What the customer wrote'} value={item.detail ?? ''} />
+      </Facts>
       {open && canSend && (
         <Flexbox gap={14}>
           <Field label={'Reply to the customer'}>
@@ -84,7 +88,7 @@ const DraftPanel = memo<DraftPanelProps>(({ item, onDone }) => {
             {sending.action === 'send' ? 'Send it as it is' : 'Send your version'}
           </Button>
           <Field
-            hint={'If you change the reply or do not send it. It shows how the agent can improve.'}
+            hint={'If you change the reply or do not send it. Your team sees it with the reply.'}
             label={'What was wrong, if you like'}
           >
             <Select
