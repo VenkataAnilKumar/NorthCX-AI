@@ -326,7 +326,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
     path: 'agents',
   },
 
-  // Tasks, goals, projects, resources, memory, pages, generation, dashboards
+  // Tasks, goals, projects, resources, memory, pages, generation
   ...mobileWorkspaceRoutes,
   ...mobileUnsupportedRoutes,
 

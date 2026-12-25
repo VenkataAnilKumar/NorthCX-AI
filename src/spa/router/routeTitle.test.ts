@@ -87,8 +87,6 @@ describe('route document titles', () => {
     '/marketplace/mcp/some-mcp',
     '/marketplace/user/someone',
     '/marketplace/org/some-org',
-    '/dashboard/dsh_1',
-    '/project/prj_1/dashboard/dsh_1',
     '/settings/provider/openai',
     '/team/settings/members',
     '/team/settings/provider',
