@@ -3,14 +3,12 @@ import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
 import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { BrowserManifest } from '@northcx/builtin-tool-browser';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
-import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
 import { MemoryManifest } from '@northcx/builtin-tool-memory';
 import { MessageManifest } from '@northcx/builtin-tool-message';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
-import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
   alwaysOnToolIds,
@@ -48,7 +46,7 @@ export const deviceToolWallParams = (request: ToolRuleRequest): DeviceToolWallPa
  * and feed the result to the tools engine's enable checker.
  */
 export const resolveToolRules = (request: ToolRuleRequest): ResolvedToolRules => {
-  const { agent, device, deviceAccess, executionTarget, model } = request;
+  const { agent, device, deviceAccess, executionTarget } = request;
   const pinnedPluginIds = agent.plugins ?? [];
   const toolMode = resolveToolMode(agent.chatConfig);
   const runtimeMode = executionTargetToRuntimeMode(executionTarget);
@@ -68,15 +66,6 @@ export const resolveToolRules = (request: ToolRuleRequest): ResolvedToolRules =>
   // preview names it only when it survives into the final tool set (see `MessagesEngine`).
   const attachmentsEnabled = request.hasOversizedFiles ?? false;
   const memoryEnabled = request.memoryEnabled ?? false;
-  // Image generation is never auto-injected: the user opts in by pinning the
-  // tool, and a model with native image output never gets the fallback.
-  const imageGenerationEnabled =
-    model.canUseFC &&
-    !model.hasImageOutput &&
-    pinnedPluginIds.includes(ImageGenerationManifest.identifier);
-  // Video generation follows the same opt-in contract as image generation.
-  const videoGenerationEnabled =
-    model.canUseFC && pinnedPluginIds.includes(VideoGenerationManifest.identifier);
   // Local tools need a `local` target that can actually reach a machine.
   const localToolsEnabled =
     !request.disableLocalSystem && runtimeMode === 'local' && request.localExecutionReady;
@@ -94,12 +83,6 @@ export const resolveToolRules = (request: ToolRuleRequest): ResolvedToolRules =>
     [AttachmentsManifest.identifier]: attachmentsEnabled,
     [CloudSandboxManifest.identifier]:
       runtimeMode === 'cloud' || executionTarget === 'auto' || !!request.pageScope,
-    ...(pinnedPluginIds.includes(ImageGenerationManifest.identifier) && {
-      [ImageGenerationManifest.identifier]: imageGenerationEnabled,
-    }),
-    ...(pinnedPluginIds.includes(VideoGenerationManifest.identifier) && {
-      [VideoGenerationManifest.identifier]: videoGenerationEnabled,
-    }),
     [KnowledgeBaseManifest.identifier]: kbEnabled,
     [LocalSystemManifest.identifier]: localToolsEnabled,
     // The in-app browser drives the same machine as local-system.

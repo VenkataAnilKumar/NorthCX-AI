@@ -122,7 +122,6 @@ export const createServerAgentToolsEngine = (
     isGroupSupervisor = false,
     manifestContext,
     model,
-    modelAbilities,
     provider,
     useApplicationBuiltinSearchTool,
   } = params;
@@ -175,10 +174,6 @@ export const createServerAgentToolsEngine = (
     localExecutionReady:
       hasDeviceProxy && !!deviceContext?.deviceOnline && !!deviceContext?.autoActivated,
     memoryEnabled: globalMemoryEnabled,
-    model: {
-      canUseFC: context.isModelSupportToolUse(model, provider),
-      hasImageOutput: !!modelAbilities?.imageOutput,
-    },
     // Page scope opens the sandbox for the page agent, so it applies only when
     // the page agent was injected (it is left out without a usable sandbox).
     pageScope:

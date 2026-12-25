@@ -61,7 +61,6 @@ describe('FeatureFlagsSchema', () => {
       create_session: true,
       edit_agent: false,
       dalle: true,
-      ai_image: true,
     });
 
     expect(result.success).toBe(true);
@@ -72,7 +71,6 @@ describe('FeatureFlagsSchema', () => {
       edit_agent: ['user-123', 'user-456'],
       create_session: ['user-789'],
       dalle: true,
-      ai_image: false,
     });
 
     expect(result.success).toBe(true);
@@ -496,7 +494,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       openai_api_key: true,
       openai_proxy_url: false,
       edit_agent: false,
-      ai_image: true,
       welcome_suggest: true,
       knowledge_base: false,
       auth_captcha: true,
@@ -513,7 +510,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       showProvider: true,
       showOpenAIApiKey: true,
       showOpenAIProxyUrl: false,
-      showAiImage: true,
       showWelcomeSuggest: true,
       enableKnowledgeBase: false,
       enableAuthCaptcha: true,
@@ -570,14 +566,14 @@ describe('mapFeatureFlagsEnvToState', () => {
       edit_agent: ['user-123'],
       create_session: true,
       dalle: false,
-      ai_image: ['user-456'],
+      market: ['user-456'],
       knowledge_base: ['user-123', 'user-789'],
     };
 
     const mappedState = mapFeatureFlagsEnvToState(config, userId);
 
     expect(mappedState.isAgentEditable).toBe(true);
-    expect(mappedState.showAiImage).toBe(false);
+    expect(mappedState.showMarket).toBe(false);
     expect(mappedState.enableKnowledgeBase).toBe(true);
   });
 

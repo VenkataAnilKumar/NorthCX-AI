@@ -1,5 +1,4 @@
 import { type AIChatModelCard } from '../../types/aiModel';
-import { zhipuImageModels, zhipuVideoModels } from './nonChat';
 
 // USD price: https://docs.z.ai/guides/overview/pricing
 // CNY price (cards z.ai does not sell): https://bigmodel.cn/pricing
@@ -1061,6 +1060,6 @@ const zhipuChatModels: AIChatModelCard[] = [
   },
 ];
 
-export const allModels = [...zhipuChatModels, ...zhipuImageModels, ...zhipuVideoModels];
+export const allModels = [...zhipuChatModels];
 
 export default allModels;

@@ -22,7 +22,6 @@ export interface SettingsSearchContext {
   isMobile: boolean;
   /** Whether the app is running on Windows (for Windows-only settings) */
   isWindows: boolean;
-  showAiImage: boolean;
 }
 
 export interface SettingsSearchItem {
@@ -582,14 +581,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     labelKey: 'systemAgent.channelRouting.title',
     tab: SettingsTabs.ServiceModel,
     visible: (ctx) => ctx.enableChannels,
-  },
-  {
-    anchor: 'service-model-image',
-    descKey: 'settingImage.defaultCount.desc',
-    keywords: ['image', 'image generation', 'ai image'],
-    labelKey: 'settingImage.defaultCount.title',
-    tab: SettingsTabs.ServiceModel,
-    visible: (ctx) => ctx.showAiImage,
   },
   // Storage
   {

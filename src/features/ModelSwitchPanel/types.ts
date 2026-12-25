@@ -1,10 +1,7 @@
 import { type DropdownMenuPlacement } from '@lobehub/ui';
 import { type AiModelForSelect } from 'model-bank';
-import { type ComponentType } from 'react';
 
 import { type EnabledProviderWithModels } from '@/types/aiProvider';
-
-export type PricingMode = 'image' | 'video';
 
 /**
  * A model listed in its own section above the provider list. Declared here rather than imported
@@ -62,7 +59,7 @@ export interface ModelSwitchPanelProps {
   activeSecondaryText?: string;
   children?: React.ReactNode;
   /**
-   * When set (e.g. image/video generation), uses this list instead of enabled chat models.
+   * When set (e.g. a shared agent's picker), uses this list instead of enabled chat models.
    */
   enabledList?: EnabledProviderWithModels[];
   /**
@@ -74,10 +71,6 @@ export interface ModelSwitchPanelProps {
    * Current model ID. If not provided, uses currentAgentModel from store.
    */
   model?: string;
-  /**
-   * Optional row component for generation UIs (e.g. ImageModelItem). Requires `enabledList` + `pricingMode`.
-   */
-  ModelItemComponent?: ComponentType<any>;
   /** Explanation of any restrictions applied by the host. */
   notice?: React.ReactNode;
   /**
@@ -94,10 +87,6 @@ export interface ModelSwitchPanelProps {
    * Dropdown placement. Defaults to 'topLeft'.
    */
   placement?: DropdownPlacement;
-  /**
-   * Pass-through to ModelDetailPanel for image/video approximate pricing.
-   */
-  pricingMode?: PricingMode;
   /**
    * Current provider ID. If not provided, uses currentAgentModelProvider from store.
    */

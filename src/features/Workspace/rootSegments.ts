@@ -27,13 +27,11 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'goal',
   'goals',
   'group',
-  'image',
   'inbox',
   'knowledge',
   // Formerly `community`, which stays mirrored as a redirect route.
   'marketplace',
   'memory',
-  'music',
   'page',
   'people',
   'project',
@@ -52,7 +50,6 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'tasks',
   // A topic opened beside the Home sidebar.
   'topic',
-  'video',
 ]);
 
 /**

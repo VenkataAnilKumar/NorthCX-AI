@@ -1,11 +1,6 @@
-import { nanoBanana3Parameters } from '../../const/imageParameters';
 import type { AIChatModelCard } from '../../types';
 import { gemini25ChatModels } from './gemini25';
-import { googleImageModels } from './image';
 import { googleTTSModels } from './tts';
-import { googleVideoModels } from './video';
-
-export { imagenGenParameters } from './image';
 
 /**
  * gemini implicit caching not extra cost
@@ -657,11 +652,10 @@ const googleChatModels: AIChatModelCard[] = [
     isOfficial: true,
     maxOutput: 65_536,
     // The chat `imageResolution` control offers the image page's 1K–8K from this list.
-    parameters: { resolution: nanoBanana3Parameters.resolution },
+    parameters: { resolution: { default: '1K', enum: ['1K', '2K', '4K', '8K'] } },
     // https://aistudio.google.com/docs/models/gemini-nano-banana-3 ($0.0336 per 1K image).
     // The per-image estimate adds ~550 thinking tokens measured at the default `medium` level.
     pricing: {
-      approximatePricePerImage: 0.038,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -701,7 +695,6 @@ const googleChatModels: AIChatModelCard[] = [
     maxOutput: 32_768,
     // https://ai.google.dev/gemini-api/docs/pricing ($0.0336 per 1K image)
     pricing: {
-      approximatePricePerImage: 0.0336,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -739,7 +732,6 @@ const googleChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.067,
       units: [
         { name: 'imageOutput', rate: 60, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -775,7 +767,6 @@ const googleChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.067,
       units: [
         { name: 'imageOutput', rate: 60, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -814,7 +805,6 @@ const googleChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 4_096,
     pricing: {
-      approximatePricePerImage: 0.034,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.25, strategy: 'fixed', unit: 'millionTokens' },
@@ -1065,7 +1055,6 @@ const googleChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.134,
       units: [
         { name: 'imageOutput', rate: 120, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
@@ -1142,11 +1131,6 @@ const googleChatModels: AIChatModelCard[] = [
   ...gemini25ChatModels,
 ];
 
-export const allModels = [
-  ...googleChatModels,
-  ...googleImageModels,
-  ...googleVideoModels,
-  ...googleTTSModels,
-];
+export const allModels = [...googleChatModels, ...googleTTSModels];
 
 export default allModels;

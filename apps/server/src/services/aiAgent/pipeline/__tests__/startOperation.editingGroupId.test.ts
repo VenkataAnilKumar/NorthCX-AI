@@ -16,7 +16,6 @@ describe('startOperation › group builder editing target inheritance', () => {
     const calls: string[] = [];
     const agentRuntimeService = {
       acceptsFileWorks: vi.fn(async () => true),
-      acceptsImageToolErrorCard: vi.fn(async () => true),
       acceptsMemberRuntimeEnd: vi.fn(async () => true),
       createOperation: vi.fn(async () => ({ autoStarted: true, messageId: 'msg-assistant' })),
       getLlmExecutor: vi.fn(async () => undefined),

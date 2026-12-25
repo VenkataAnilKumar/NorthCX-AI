@@ -1,6 +1,24 @@
-import type { AIEditDeps } from './AIEdit/runAIImageEdit';
-
-export type SaveDerivedFileDeps = Pick<AIEditDeps, 'addToKnowledgeBase' | 'getFile' | 'uploadFile'>;
+/** What saving an edit talks to, passed in so the flow is testable without a network. */
+export interface SaveDerivedFileDeps {
+  /** File the result into the same library as the original. */
+  addToKnowledgeBase: (knowledgeBaseId: string, fileIds: string[]) => Promise<unknown>;
+  /** Read where the original lives; never used to write. */
+  getFile: (id: string) => Promise<
+    | {
+        knowledgeBaseIds?: string[];
+        parentId?: string | null;
+        visibility?: 'private' | 'public' | null;
+      }
+    | null
+    | undefined
+  >;
+  uploadFile: (params: {
+    file: File;
+    metadata?: Record<string, unknown>;
+    parentId?: string;
+    visibility?: 'private' | 'public';
+  }) => Promise<{ id: string; url: string } | undefined>;
+}
 
 export interface SaveDerivedFileParams {
   file: File;
@@ -15,7 +33,7 @@ export interface SaveDerivedFileParams {
  * a failed link is reported (it only hides the file in that library) rather
  * than thrown. Returns whether any link failed.
  */
-export const fileIntoLibraries = async (
+const fileIntoLibraries = async (
   deps: Pick<SaveDerivedFileDeps, 'addToKnowledgeBase'>,
   knowledgeBaseIds: string[] | undefined,
   fileId: string,

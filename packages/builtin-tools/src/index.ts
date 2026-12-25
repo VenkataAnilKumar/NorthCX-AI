@@ -33,7 +33,6 @@ import {
 } from '@northcx/builtin-tool-goal';
 import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
-import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
@@ -57,7 +56,6 @@ import {
 import { TaskManifest } from '@northcx/builtin-tool-task';
 import { UserInteractionManifest } from '@northcx/builtin-tool-user-interaction';
 import { VerifyToolManifest } from '@northcx/builtin-tool-verify';
-import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { WebhookDeliveryManifest, WebhookManifest } from '@northcx/builtin-tool-webhook';
 import { WorkManifest } from '@northcx/builtin-tool-work';
@@ -120,13 +118,11 @@ export const getUserDisabledToolIds = (
  * (`chatConfig.enableAgentMode === false`). Each one still passes through
  * its own runtime gate (e.g. knowledge base requires `hasEnabledKnowledgeBases`,
  * memory requires the global memory setting, web-browsing requires search
- * enabled, image/video generation require an explicit pin). This list is the
- * strict outer whitelist.
+ * enabled). This list is the strict outer whitelist.
  *
  * In chat mode, both the server `createServerAgentToolsEngine` and the
  * frontend `createAgentToolsEngine` build their rules from ONLY these
- * identifiers, drop user plugins / `alwaysOnToolIds` entirely (except
- * image/video generation, which are re-enabled only when pinned), and disable
+ * identifiers, drop user plugins / `alwaysOnToolIds` entirely, and disable
  * `allowExplicitActivation` so the activator can't smuggle other tools in.
  */
 export const chatModeAllowedToolIds = [
@@ -134,8 +130,6 @@ export const chatModeAllowedToolIds = [
   KnowledgeBaseManifest.identifier,
   MemoryManifest.identifier,
   WebBrowsingManifest.identifier,
-  ImageGenerationManifest.identifier,
-  VideoGenerationManifest.identifier,
 ];
 
 /**
@@ -236,10 +230,6 @@ export const runtimeManagedToolIds = [
 export const AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS = new Set<string>([
   CalculatorManifest.identifier,
   WebBrowsingManifest.identifier,
-  ImageGenerationManifest.identifier,
-  // Like image generation: a visitor run spends the creator's quota, so it still needs the
-  // owner's explicit share tool grant, and its charges carry the share `spendOrigin`.
-  VideoGenerationManifest.identifier,
   VerifyToolManifest.identifier,
   AcceptanceEvidenceManifest.identifier,
   NorthCXAgentManifest.identifier,
@@ -516,19 +506,6 @@ const builtinToolRegistry: NorthCXBuiltinTool[] = [
     hidden: true,
     identifier: AttachmentsManifest.identifier,
     manifest: AttachmentsManifest,
-    type: 'builtin',
-  },
-  {
-    // Opt-in image generation: chat mode no longer auto-injects it, so the
-    // Tools popover must expose a pin/disable control.
-    identifier: ImageGenerationManifest.identifier,
-    manifest: ImageGenerationManifest,
-    type: 'builtin',
-  },
-  {
-    // Opt-in video generation: exposed in the Tools popover so users can pin it.
-    identifier: VideoGenerationManifest.identifier,
-    manifest: VideoGenerationManifest,
     type: 'builtin',
   },
   {

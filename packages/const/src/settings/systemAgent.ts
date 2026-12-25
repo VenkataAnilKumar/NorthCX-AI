@@ -99,7 +99,6 @@ export const DEFAULT_SYSTEM_AGENT_CONFIG: UserServiceModelConfig = {
   // The deployment default comes from `DEFAULT_FILES_CONFIG`, not `SYSTEM_AGENT`.
   fileEmbedding: DEFAULT_FILE_EMBEDDING_MODEL_ITEM,
   followUpAction: DEFAULT_FOLLOW_UP_ACTION_SYSTEM_AGENT_ITEM,
-  generationTopic: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
   goal: DEFAULT_SYSTEM_AGENT_ITEM,
   inputCompletion: DEFAULT_INPUT_COMPLETION_SYSTEM_AGENT_ITEM,
   memoryAnalysisAgentConfig: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
@@ -129,7 +128,6 @@ export const SERVICE_MODEL_TIER_SLOTS: Record<ServiceModelTier, UserServiceModel
   flash: [
     'topic',
     'thread',
-    'generationTopic',
     'translation',
     'promptRewrite',
     'memoryAnalysisAgentConfig',

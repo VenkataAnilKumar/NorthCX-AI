@@ -697,10 +697,7 @@ describe('AiAgentService.execAgent - legacy chat mode normalization', () => {
     mockGetAgentConfig.mockResolvedValue({
       ...defaultAgentConfig,
       chatConfig: { enableAgentMode: false, toolMode: 'chat' },
-      plugins: [
-        'northcx-image-generation',
-        { identifier: 'northcx-video-generation', mode: 'pinned' },
-      ],
+      plugins: ['northcx-task', { identifier: 'northcx-agent-documents', mode: 'pinned' }],
     });
 
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello', toolModeOverride: 'chat' });

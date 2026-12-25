@@ -6,12 +6,9 @@ import {
   AudioLines,
   BoltIcon,
   Grid3x3Icon,
-  ImageIcon,
   MessageSquareTextIcon,
   MicIcon,
-  MusicIcon,
   SplitIcon,
-  VideoIcon,
 } from 'lucide-react';
 import { memo, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -56,10 +53,7 @@ const Content = memo<ContentProps>(({ id }) => {
       chat: 0,
       decision: 0,
       embedding: 0,
-      image: 0,
-      text2music: 0,
       tts: 0,
-      video: 0,
     };
 
     allModels.forEach((model) => {
@@ -91,18 +85,6 @@ const Content = memo<ContentProps>(({ id }) => {
         label: formatTabLabel(t('providerModels.tabs.chat'), modelCounts.chat),
       },
       {
-        count: modelCounts.image,
-        icon: <Icon icon={ImageIcon} />,
-        key: 'image',
-        label: formatTabLabel(t('providerModels.tabs.image'), modelCounts.image),
-      },
-      {
-        count: modelCounts.video,
-        icon: <Icon icon={VideoIcon} />,
-        key: 'video',
-        label: formatTabLabel(t('providerModels.tabs.video'), modelCounts.video),
-      },
-      {
         count: modelCounts.embedding,
         icon: <Icon icon={BoltIcon} />,
         key: 'embedding',
@@ -119,12 +101,6 @@ const Content = memo<ContentProps>(({ id }) => {
         icon: <Icon icon={AudioLines} />,
         key: 'tts',
         label: formatTabLabel(t('providerModels.tabs.tts'), modelCounts.tts),
-      },
-      {
-        count: modelCounts.text2music,
-        icon: <Icon icon={MusicIcon} />,
-        key: 'text2music',
-        label: formatTabLabel(t('providerModels.tabs.text2music'), modelCounts.text2music),
       },
       {
         count: modelCounts.decision,

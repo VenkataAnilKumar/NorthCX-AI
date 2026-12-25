@@ -9,7 +9,6 @@ export type ApiType =
   | 'deepseek'
   | 'doubaospeech'
   | 'elevenlabs'
-  | 'fal'
   | 'fishaudio'
   | 'google'
   | 'meta'

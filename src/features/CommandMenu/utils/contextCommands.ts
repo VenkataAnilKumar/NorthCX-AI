@@ -90,8 +90,6 @@ export const CONTEXT_COMMANDS: Record<ContextType, ContextCommand[]> = {
   agent: [],
   group: [],
   page: [],
-  painting: [],
-  video: [],
   resource: [],
   settings: [
     {

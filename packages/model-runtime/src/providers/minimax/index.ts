@@ -16,9 +16,7 @@ import { getModelPropertyWithFallback } from '../../utils/getFallbackModelProper
 import { resolveMappedModelId } from '../../utils/modelIdMapping';
 import { resolveSafeMaxTokens } from '../../utils/resolveSafeMaxTokens';
 import { sanitizeAnthropicThinkingParts } from '../../utils/sanitizeAnthropicThinkingParts';
-import { createMiniMaxImage } from './createImage';
 import { NorthCXMinimaxSpeechAI } from './createSpeech';
-import { createMiniMaxVideo } from './createVideo';
 
 const DEFAULT_MINIMAX_BASE_URL = 'https://api.minimaxi.com/v1';
 const DEFAULT_MINIMAX_ANTHROPIC_BASE_URL = 'https://api.minimax.io/anthropic';
@@ -400,17 +398,8 @@ export const openAIParams = {
       });
     },
   },
-  createImage: createMiniMaxImage,
-  createVideo: createMiniMaxVideo,
   debug: {
     chatCompletion: () => process.env.DEBUG_MINIMAX_CHAT_COMPLETION === '1',
-  },
-  handlePollVideoStatus: async (inferenceId: string, options: any) => {
-    const { pollMiniMaxVideoStatus } = await import('./createVideo');
-    return pollMiniMaxVideoStatus(inferenceId, {
-      apiKey: options.apiKey,
-      baseURL: options.baseURL || '',
-    });
   },
   provider: ModelProvider.Minimax,
 } satisfies OpenAICompatibleFactoryOptions;

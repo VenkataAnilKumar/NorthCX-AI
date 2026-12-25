@@ -1,4 +1,5 @@
 import type { AiFullModelCard, AiModelType, NorthCXDefaultAiModelListItem } from 'model-bank';
+import { detectMediaModelType } from 'model-bank/mediaModels';
 
 import { EMBEDDING_MODEL_KEYWORDS } from './modelTypeKeywords';
 
@@ -7,6 +8,9 @@ interface BusinessModelConfigModule {
 }
 
 const getDefaultModelType = (modelId: string): AiModelType => {
+  const mediaType = detectMediaModelType(modelId);
+  if (mediaType) return mediaType;
+
   const lowerModelId = modelId.toLowerCase();
 
   if (EMBEDDING_MODEL_KEYWORDS.some((keyword) => lowerModelId.includes(keyword))) {

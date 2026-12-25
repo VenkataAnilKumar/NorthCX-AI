@@ -38,7 +38,6 @@ import {
   agentSelectors,
   chatConfigByIdSelectors,
 } from '@/store/agent/selectors';
-import { aiModelSelectors, getAiInfraStoreState } from '@/store/aiInfra';
 import { getServerConfigStoreState } from '@/store/serverConfig';
 import { getToolStoreState } from '@/store/tool';
 import {
@@ -313,13 +312,6 @@ export const createAgentToolsEngine = (
     localExecutionReady: true,
     memoryEnabled:
       chatConfig.memory?.enabled ?? settingsSelectors.memoryEnabled(useUserStore.getState()),
-    model: {
-      canUseFC: isCanUseFC(workingModel.model, workingModel.provider),
-      hasImageOutput: aiModelSelectors.isModelSupportImageOutput(
-        workingModel.model,
-        workingModel.provider,
-      )(getAiInfraStoreState()),
-    },
     runtimePluginIds: pluginIds,
     useApplicationBuiltinSearchTool: searchConfig.useApplicationBuiltinSearchTool,
   });

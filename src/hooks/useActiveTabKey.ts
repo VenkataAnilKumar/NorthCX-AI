@@ -5,14 +5,12 @@ import { ProfileTabs, SettingsTabs, SidebarTabKey } from '@/store/global/initial
 
 /**
  * Detail and sibling roots that belong to a sidebar tab named differently:
- * `/task/:id` highlights Tasks, `/video` and `/music` highlight Generation (`image`).
+ * `/task/:id` highlights Tasks.
  */
 const TAB_KEY_ALIASES: Record<string, string> = {
   goal: SidebarTabKey.Goals,
-  music: SidebarTabKey.Image,
   project: 'projects',
   task: SidebarTabKey.Tasks,
-  video: SidebarTabKey.Image,
 };
 
 /**

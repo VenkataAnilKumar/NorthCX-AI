@@ -10,17 +10,14 @@ import { NorthCXAzureOpenAI } from './providers/azureOpenai';
 import { NorthCXBaichuanAI } from './providers/baichuan';
 import { NorthCXBailianCodingPlanAI } from './providers/bailianCodingPlan';
 import { NorthCXBedrockAI } from './providers/bedrock';
-import { NorthCXBflAI } from './providers/bfl';
 import { NorthCXCerebrasAI } from './providers/cerebras';
 import { NorthCXGPTAI } from './providers/chatGPT';
 import { NorthCXCloudflareAI } from './providers/cloudflare';
 import { NorthCXCohereAI } from './providers/cohere';
 import { NorthCXCometAPIAI } from './providers/cometapi';
-import { NorthCXComfyUI } from './providers/comfyui';
 import { NorthCXDeepSeekAI } from './providers/deepseek';
 import { NorthCXDoubaoSpeechAI } from './providers/doubaospeech';
 import { NorthCXElevenLabsAI } from './providers/elevenlabs';
-import { NorthCXFalAI } from './providers/fal';
 import { NorthCXFireworksAI } from './providers/fireworksai';
 import { NorthCXFishAudioAI } from './providers/fishaudio';
 import { NorthCXGiteeAI } from './providers/giteeai';
@@ -60,7 +57,6 @@ import { NorthCXPerplexityAI } from './providers/perplexity';
 import { NorthCXPPIOAI } from './providers/ppio';
 import { NorthCXQiniuAI } from './providers/qiniu';
 import { NorthCXQwenAI } from './providers/qwen';
-import { NorthCXReplicateAI } from './providers/replicate';
 import { NorthCXSambaNovaAI } from './providers/sambanova';
 import { NorthCXSearch1API } from './providers/search1api';
 import { NorthCXSenseNovaAI } from './providers/sensenova';
@@ -102,17 +98,14 @@ export const providerRuntimeMap = {
   azureai: NorthCXAzureAI,
   baichuan: NorthCXBaichuanAI,
   bedrock: NorthCXBedrockAI,
-  bfl: NorthCXBflAI,
   cerebras: NorthCXCerebrasAI,
   chatgpt: NorthCXGPTAI,
   cloudflare: NorthCXCloudflareAI,
   cohere: NorthCXCohereAI,
   cometapi: NorthCXCometAPIAI,
-  comfyui: NorthCXComfyUI,
   deepseek: NorthCXDeepSeekAI,
   doubaospeech: NorthCXDoubaoSpeechAI,
   elevenlabs: NorthCXElevenLabsAI,
-  fal: NorthCXFalAI,
   fireworksai: NorthCXFireworksAI,
   fishaudio: NorthCXFishAudioAI,
   giteeai: NorthCXGiteeAI,
@@ -152,7 +145,6 @@ export const providerRuntimeMap = {
   ppio: NorthCXPPIOAI,
   qiniu: NorthCXQiniuAI,
   qwen: NorthCXQwenAI,
-  replicate: NorthCXReplicateAI,
   router: NorthCXNewAPIAI,
   sambanova: NorthCXSambaNovaAI,
   search1api: NorthCXSearch1API,

@@ -574,28 +574,6 @@ export default {
   'limitation.hobby.docs': 'View configuration docs',
   'limitation.hobby.tip': 'Remember to switch to a model with a custom API key',
   'limitation.hobby.title': 'Configure a model service API',
-  'limitation.image.budgetReady.action': 'Continue generating',
-  'limitation.image.budgetReady.desc': 'Your available balance now covers this generation.',
-  'limitation.image.budgetReady.title': 'Balance ready',
-  'limitation.image.success.action': 'Continue generating',
-  'limitation.image.success.desc':
-    'Your {{plan}} subscription has been upgraded successfully. Enjoy AI image generation. Your current plan includes:',
-  'limitation.image.success.title': 'Upgrade successful',
-  'limitation.image.topupSuccess.action': 'Continue generating',
-  'limitation.image.topupSuccess.desc':
-    'Your top-up balance is now active. Enjoy AI image generation.',
-  'limitation.image.topupSuccess.title': 'Top-up successful',
-  'limitation.video.budgetReady.action': 'Continue generating',
-  'limitation.video.budgetReady.desc': 'Your available balance now covers this generation.',
-  'limitation.video.budgetReady.title': 'Balance ready',
-  'limitation.video.success.action': 'Continue generating',
-  'limitation.video.success.desc':
-    'Your {{plan}} subscription has been upgraded successfully. Enjoy AI video generation. Your current plan includes:',
-  'limitation.video.success.title': 'Upgrade successful',
-  'limitation.video.topupSuccess.action': 'Continue generating',
-  'limitation.video.topupSuccess.desc':
-    'Your top-up balance is now active. Enjoy AI video generation.',
-  'limitation.video.topupSuccess.title': 'Top-up successful',
   'limitation.limited.action': 'Upgrade now',
   'limitation.limited.advanceFeature': 'Upgrade to enjoy premium features:',
   'limitation.limited.desc': 'You have reached your {{plan}} usage limit. Upgrade to get more.',

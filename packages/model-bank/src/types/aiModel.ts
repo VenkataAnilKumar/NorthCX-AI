@@ -1,12 +1,6 @@
 import { z } from 'zod';
 
-import {
-  type ModelParamsSchema,
-  type MusicModelParamsSchema,
-  type TTSModelParamsSchema,
-  type TTSVoice,
-  type VideoModelParamsSchema,
-} from '../standard-parameters';
+import { type TTSModelParamsSchema, type TTSVoice } from '../standard-parameters';
 import {
   LEGACY_EXTEND_PARAMS,
   LEGACY_REASONING_EFFORT_KEYS,
@@ -34,6 +28,7 @@ export const AiModelSourceEnum = {
 
 export type AiModelSourceType = (typeof AiModelSourceEnum)[keyof typeof AiModelSourceEnum];
 
+/** `image`, `video` and `text2music` only occur on rows stored by earlier versions. */
 export const AiModelTypeSchema = z.enum([
   'chat',
   'embedding',
@@ -259,14 +254,6 @@ export interface LookupPricingUnit extends PricingUnitBase {
 export type PricingUnit = FixedPricingUnit | TieredPricingUnit | LookupPricingUnit;
 
 export interface Pricing {
-  /**
-   * Fallback approximate per-image price (USD) when detailed pricing table is unavailable
-   */
-  approximatePricePerImage?: number;
-  /**
-   * Fallback approximate per-video price (USD) when detailed pricing table is unavailable
-   */
-  approximatePricePerVideo?: number;
   /**
    * Positive model-specific audio input token rate used for duration-based pre-flight estimates.
    * Authoritative billing continues to use provider-reported usage.
@@ -572,8 +559,10 @@ export const translateLegacyModelSettings = (
   return AiModelSettingsSchema.parse(migrateModelSettings(settings, context) ?? settings);
 };
 
-/** The part of the image `ModelParamsSchema` a chat card carries. */
-export type ChatModelParamsSchema = Pick<ModelParamsSchema, 'resolution'>;
+/** The picture sizes a chat model can answer in. */
+export interface ChatModelParamsSchema {
+  resolution?: { default: string; enum: string[] };
+}
 
 export interface AIChatModelCard extends AIBaseModelCard {
   abilities?: ModelAbilities;
@@ -581,8 +570,8 @@ export interface AIChatModelCard extends AIBaseModelCard {
   config?: AiModelConfig;
   maxOutput?: number;
   /**
-   * Same schema as the `:image` card. Chat reads only `resolution`: its `enum` lists the levels
-   * the chat `imageResolution` control offers and the runtime forwards (1K / 2K / 4K when absent).
+   * `resolution.enum` lists the levels the chat `imageResolution` control offers and the runtime
+   * forwards (1K / 2K / 4K when absent).
    */
   parameters?: ChatModelParamsSchema;
   pricing?: Pricing;
@@ -594,34 +583,6 @@ export interface AIEmbeddingModelCard extends AIBaseModelCard {
   maxDimension: number;
   pricing?: Pricing;
   type: 'embedding';
-}
-
-export interface AIImageModelCard extends AIBaseModelCard {
-  parameters?: ModelParamsSchema;
-  pricing?: Pricing;
-  resolutions?: string[];
-  type: 'image';
-}
-
-export interface AIVideoModelCard extends AIBaseModelCard {
-  parameters?: VideoModelParamsSchema;
-  pricing?: Pricing;
-  type: 'video';
-}
-
-export interface AIText2MusicModelCard extends AIBaseModelCard {
-  /**
-   * How many songs one request returns.
-   * Generation pre-creates this many result rows.
-   * @default 1
-   */
-  outputsPerRequest?: number;
-  /**
-   * Standard music parameters the model accepts and their allowed values.
-   */
-  parameters?: MusicModelParamsSchema;
-  pricing?: Pricing;
-  type: 'text2music';
 }
 
 export interface AITTSModelCard extends AIBaseModelCard {
@@ -688,11 +649,8 @@ export interface AiFullModelCard extends AIBaseModelCard {
   displayName?: string;
   id: string;
   maxDimension?: number;
-  /** Songs returned per request, for `text2music` models. */
-  outputsPerRequest?: number;
-  /** Image generation params, standard TTS params for `tts`, music params for `text2music`, or a chat card's `resolution`. */
-  parameters?:
-    ModelParamsSchema | TTSModelParamsSchema | MusicModelParamsSchema | ChatModelParamsSchema;
+  /** Standard TTS params for `tts`, or a chat card's `resolution`. */
+  parameters?: TTSModelParamsSchema | ChatModelParamsSchema;
   pricing?: Pricing;
   settings?: AiModelSettings;
   type: AiModelType;
@@ -736,7 +694,7 @@ export interface AiProviderModelListItem {
   generation?: string;
   id: string;
   knowledgeCutoff?: string;
-  parameters?: ModelParamsSchema | ChatModelParamsSchema;
+  parameters?: ChatModelParamsSchema;
   pricing?: Pricing;
   releasedAt?: string;
   settings?: AiModelSettings;
@@ -784,14 +742,6 @@ export type ToggleAiModelEnableParams = z.infer<typeof ToggleAiModelEnableSchema
 
 export interface AiModelForSelect {
   abilities: ModelAbilities;
-  /**
-   * Approximate per-image price (USD), used when exact calculation is not possible
-   */
-  approximatePricePerImage?: number;
-  /**
-   * Approximate per-video price (USD), used when exact calculation is not possible
-   */
-  approximatePricePerVideo?: number;
   contextWindowTokens?: number;
   description?: string;
   /** See {@link AIBaseModelCard.descriptionLocales}. */
@@ -801,15 +751,6 @@ export interface AiModelForSelect {
   generation?: string;
   id: string;
   knowledgeCutoff?: string;
-  parameters?: ModelParamsSchema;
-  /**
-   * Exact per-image price (USD) calculated from pricing units
-   */
-  pricePerImage?: number;
-  /**
-   * Exact per-video price (USD) when resolved from pricing units
-   */
-  pricePerVideo?: number;
   pricing?: Pricing;
   releasedAt?: string;
 }
@@ -825,8 +766,8 @@ export interface EnabledAiModel {
   id: string;
   knowledgeCutoff?: string;
   maxOutput?: number;
-  /** Image generation params, or standard TTS params for `tts` models. */
-  parameters?: ModelParamsSchema | TTSModelParamsSchema | ChatModelParamsSchema;
+  /** Standard TTS params for `tts` models, or a chat card's `resolution`. */
+  parameters?: TTSModelParamsSchema | ChatModelParamsSchema;
   pricing?: Pricing;
   providerId: string;
   releasedAt?: string;

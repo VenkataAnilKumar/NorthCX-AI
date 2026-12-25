@@ -34,7 +34,7 @@ describe('AGENT_BUILDER runtime plugins', () => {
   it('keeps functional plugins (web browsing, Gmail/Composio, etc.)', () => {
     const plugins = resolvePlugins([
       'northcx-web-browsing',
-      'northcx-image-generation',
+      'northcx-user-memory',
       'gmail',
       'northcx-agent-management', // conflicting → removed
     ]);
@@ -42,7 +42,7 @@ describe('AGENT_BUILDER runtime plugins', () => {
     expect(plugins).toEqual([
       AgentBuilderIdentifier,
       'northcx-web-browsing',
-      'northcx-image-generation',
+      'northcx-user-memory',
       'gmail',
     ]);
   });

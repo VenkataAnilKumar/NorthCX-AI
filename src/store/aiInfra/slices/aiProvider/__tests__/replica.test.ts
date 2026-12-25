@@ -235,8 +235,6 @@ describe('AiProviderSlice (replica)', () => {
       enabledAiProviders: [{ id: 'openai', source: 'builtin' }] as any,
       enabledChatAiProviders: [],
       enabledChatModelList: [{ children: [], id: 'openai', name: 'OpenAI' }] as any,
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       runtimeConfig: { openai: { keyVaults: { apiKey: 'sk-live' } } } as any,
     });
 

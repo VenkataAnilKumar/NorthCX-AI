@@ -20,14 +20,13 @@ const firstRequestFunctions = (overrides: Partial<ToolRuleRequest> = {}) => {
     hasOversizedFiles: true,
     localExecutionReady: true,
     memoryEnabled: true,
-    model: { canUseFC: true },
     ...overrides,
   };
   const policy = resolveToolRules(request);
   const engine = new ToolsEngine({
     defaultToolIds: policy.defaultToolIds,
     enableChecker: createEnableChecker({ rules: policy.rules }),
-    functionCallChecker: () => request.model.canUseFC,
+    functionCallChecker: () => true,
     manifestSchemas: assembleManifestPool(
       {
         additional: [

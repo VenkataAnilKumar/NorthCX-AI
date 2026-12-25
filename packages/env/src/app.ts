@@ -39,7 +39,6 @@ export const getAppConfig = () => {
       INTERNAL_APP_URL: z.string().optional(),
       EDGE_URL: z.string().url().optional(),
       NORTHCX_URL: z.string().url().optional(),
-      VIDEO_GENERATION_PREFER_WEBHOOK: z.boolean().optional(),
       WEBHOOK_PROXY_URL: z.string().url().optional(),
 
       CDN_USE_GLOBAL: z.boolean().optional(),
@@ -124,7 +123,6 @@ export const getAppConfig = () => {
       INTERNAL_APP_URL,
       EDGE_URL,
       NORTHCX_URL,
-      VIDEO_GENERATION_PREFER_WEBHOOK: process.env.VIDEO_GENERATION_PREFER_WEBHOOK === '1',
       WEBHOOK_PROXY_URL: process.env.WEBHOOK_PROXY_URL,
 
       CUSTOM_FONT_FAMILY: process.env.CUSTOM_FONT_FAMILY,

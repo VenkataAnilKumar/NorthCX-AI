@@ -76,8 +76,6 @@ describe('aiProviderRouter', () => {
     enabledAiModels: [],
     enabledAiProviders: [],
     enabledChatAiProviders: [],
-    enabledImageAiProviders: [],
-    enabledVideoAiProviders: [],
     runtimeConfig: {},
   };
 
@@ -457,8 +455,6 @@ describe('aiProviderRouter', () => {
         enabledAiModels: [hiddenImageModel, visibleChatModel, visibleImageModel],
         enabledAiProviders: [northcxProvider, openaiProvider],
         enabledChatAiProviders: [northcxProvider],
-        enabledImageAiProviders: [northcxProvider, openaiProvider],
-        enabledVideoAiProviders: [],
         runtimeConfig: {},
       };
       vi.mocked(AiInfraRepos).prototype.getAiProviderRuntimeState = vi
@@ -473,7 +469,6 @@ describe('aiProviderRouter', () => {
 
       expect(result.enabledAiModels).toEqual([visibleChatModel, visibleImageModel]);
       expect(result.enabledChatAiProviders).toEqual([northcxProvider]);
-      expect(result.enabledImageAiProviders).toEqual([openaiProvider]);
     });
   });
 

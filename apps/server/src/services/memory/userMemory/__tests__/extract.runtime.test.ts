@@ -11,8 +11,6 @@ const createRuntimeState = (models: EnabledAiModel[], keyVaults: Record<string, 
     enabledAiModels: models,
     enabledAiProviders: [],
     enabledChatAiProviders: [],
-    enabledImageAiProviders: [],
-    enabledVideoAiProviders: [],
     runtimeConfig: Object.fromEntries(
       Object.entries(keyVaults).map(([providerId, vault]) => [
         providerId,

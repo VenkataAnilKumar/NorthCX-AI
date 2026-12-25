@@ -122,7 +122,7 @@ describe('parseModelString', () => {
       });
     });
 
-    it('token and image output', async () => {
+    it('token and image output, on a model that makes pictures', async () => {
       const result = await parseModelString(
         'test-provider',
         'gemini-2.0-flash-exp-image-generation=Gemini 2.0 Flash (Image Generation) Experimental<32768:imageOutput>',
@@ -135,7 +135,7 @@ describe('parseModelString', () => {
         },
         id: 'gemini-2.0-flash-exp-image-generation',
         contextWindowTokens: 32_768,
-        type: 'chat',
+        type: 'image',
       });
     });
 

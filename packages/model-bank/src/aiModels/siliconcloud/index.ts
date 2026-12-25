@@ -1,6 +1,4 @@
 import { type AIChatModelCard } from '../../types/aiModel';
-import { siliconcloudImageModels } from './image';
-import { siliconcloudVideoModels } from './video';
 
 // https://siliconflow.cn/zh-cn/models
 const siliconcloudChatModels: AIChatModelCard[] = [
@@ -1648,10 +1646,6 @@ const siliconcloudChatModels: AIChatModelCard[] = [
   },
 ];
 
-export const allModels = [
-  ...siliconcloudChatModels,
-  ...siliconcloudImageModels,
-  ...siliconcloudVideoModels,
-];
+export const allModels = [...siliconcloudChatModels];
 
 export default allModels;

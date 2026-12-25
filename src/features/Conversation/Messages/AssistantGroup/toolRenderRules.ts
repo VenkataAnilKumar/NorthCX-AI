@@ -1,8 +1,4 @@
 import { A2uiApiName, A2uiIdentifier } from '@northcx/builtin-tool-a2ui';
-import {
-  ImageGenerationApiName,
-  ImageGenerationIdentifier,
-} from '@northcx/builtin-tool-image-generation';
 import type { ChatToolPayloadWithResult } from '@northcx/types';
 
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
@@ -10,33 +6,17 @@ import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
 const hasUploadedImages = (state: unknown): boolean =>
   !!(state as { images?: { url?: string }[] } | undefined)?.images?.some((image) => !!image.url);
 
-const hasGeneratedImage = (state: unknown): boolean =>
-  !!(state as { generations?: { asset?: unknown }[] } | undefined)?.generations?.some(
-    (generation) => !!generation.asset,
-  );
-
 /**
- * Tools whose result IS an image the turn produced — a generated image, or a
- * Codex image output. These are the turn's deliverable, so a finished turn
- * carrying one must not fold it away.
+ * Tools whose result IS an image the turn produced: a Codex image output. It is
+ * the turn's deliverable, so a finished turn carrying one must not fold it away.
  *
  * Deliberately excludes tools that merely READ an image (`readFile`, Claude
  * Code `Read`, the in-app browser's `screenshot`): a read is one ordinary step
  * among many, and letting it block the fold unfolded the whole process.
  */
-export const isImageOutputTool = (tool: ChatToolPayloadWithResult): boolean => {
+export const isImageOutputTool = (tool: ChatToolPayloadWithResult): boolean =>
   // Image delivery failures must stay visible alongside successful outputs.
-  if (tool.identifier === 'codex' && tool.apiName === 'image_output') return true;
-
-  const state = tool.result?.state;
-  if (!state) return false;
-
-  return (
-    tool.identifier === ImageGenerationIdentifier &&
-    tool.apiName === ImageGenerationApiName.generateImage &&
-    hasGeneratedImage(state)
-  );
-};
+  tool.identifier === 'codex' && tool.apiName === 'image_output';
 
 /**
  * A plan Codex proposed in plan mode (`proposed_plan`): the turn delivers the

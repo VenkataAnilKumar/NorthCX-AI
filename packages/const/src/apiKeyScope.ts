@@ -13,7 +13,7 @@ export const API_KEY_FULL_ACCESS_SCOPE = '*';
 
 /**
  * The selectable scope catalog. `model:invoke` is its own tier because it is
- * the one that burns money (chat/completions, image, video, music, asr).
+ * the one that burns money (chat/completions, asr).
  *
  * Deliberately absent (a restricted key can never obtain them):
  * - `api_key:*` — keys must not mint keys (self-provisioning)
@@ -50,13 +50,8 @@ export const API_KEY_SCOPES = [
   'knowledge:read',
   'knowledge:write',
   /**
-   * Text, JSON (structured output), image and video generation, text-to-speech
-   * and transcription on the public REST API (`/api/v1/text`, `/api/v1/objects`,
-   * `/api/v1/images`, `/api/v1/videos`, `/api/v1/generations`, `/api/v1/audio`).
-   * `generation:write` starts paid generations and deletes generated assets;
-   * `generation:read` reads their status and results. Text / JSON generation and
-   * speech also accept keys issued with `model:invoke`. The tRPC generation
-   * namespaces keep requiring `model:invoke`.
+   * Text and JSON (structured output) generation, text-to-speech and transcription. Kept so that
+   * keys issued with these scopes stay valid.
    */
   'generation:read',
   'generation:write',
@@ -445,7 +440,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // the address book sends and accepts contact requests and grants access to shared Agents
   contact: 'blocked',
   chunk: rw('knowledge:read', 'knowledge:write'),
-  comfyui: rw('model:read', 'model:write'),
   // third-party integrations hold external credentials
   composio: 'blocked',
   config: 'open',
@@ -473,9 +467,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // as the file itself
   fileShare: rw('file:read', 'file:write'),
   followUpAction: rw('chat:read', 'chat:write'),
-  generation: { any: 'model:invoke' },
-  generationBatch: { any: 'model:invoke' },
-  generationTopic: { any: 'model:invoke' },
   goal: rw('agent:read', 'agent:write'),
   // a share link publishes the goal's wrap-up to anyone holding it; restricted
   // API keys must not flip it (full-access keys still can)
@@ -483,7 +474,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   group: rw('agent:read', 'agent:write'),
   healthcheck: 'open',
   home: rw('chat:read', 'chat:write'),
-  image: { any: 'model:invoke' },
   // whole-account backup import can overwrite credential-bearing settings,
   // provider/model config and agents
   importer: 'blocked',
@@ -513,8 +503,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // numeric telemetry attached to a goal / agent / task / project — same
   // domain as the subjects that own it
   metric: rw('agent:read', 'agent:write'),
-  // submits paid music generation tasks
-  music: { any: 'model:invoke' },
   northcx: 'blocked',
   notebook: rw('knowledge:read', 'knowledge:write'),
   notification: rw('user:read', 'user:write'),
@@ -578,7 +566,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   vault: 'blocked',
   // an acceptance's verification runs and evidence
   verify: rw('acceptance:read', 'acceptance:write'),
-  video: { any: 'model:invoke' },
   waitlist: 'blocked',
   webBrowsing: { any: 'model:invoke' },
   work: rw('agent:read', 'agent:write'),
@@ -663,20 +650,8 @@ export const TRPC_PROCEDURE_EXTRA_SCOPES: Record<string, ApiKeyScope[]> = {
   'aiChat.sendMessageInServer': ['chat:write'],
   // connectivity test sends a real (1-token) chat request to the provider
   'aiProvider.checkProviderConnectivity': ['model:invoke'],
-  // runs a ComfyUI image-generation workflow, not a config write
-  'comfyui.createImage': ['model:invoke'],
   // extracts follow-up actions via `AiGenerationService.generateObject`
   'followUpAction.extract': ['model:invoke'],
-  // asset cleanup/organization is file management, not model invocation —
-  // a model-only key must not delete or reorganize generated assets
-  'generation.deleteGeneration': ['file:write'],
-  'generationBatch.deleteGenerationBatch': ['file:write'],
-  'generationTopic.deleteTopic': ['file:write'],
-  // sharing/visibility control is asset management, not generation
-  'generationTopic.setTopicVisibility': ['file:write'],
-  'generationTopic.updateTopic': ['file:write'],
-  // fetches caller-supplied image data and uploads a cover file
-  'generationTopic.updateTopicCover': ['file:write'],
   // Market tool-execution surface (mounted on the tools router): external
   // tool calls burn quota / cause side effects; file export writes files
   'market.callCloudMcpEndpoint': ['model:invoke'],

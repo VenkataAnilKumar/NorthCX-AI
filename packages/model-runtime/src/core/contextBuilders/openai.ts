@@ -1,13 +1,10 @@
 import { Buffer } from 'buffer.js';
 import type OpenAI from 'openai';
-import { toFile } from 'openai';
 
 import { disableStreamModels, systemToUserModels } from '../../providers/openai/modelId';
 import type { ChatStreamPayload, OpenAIChatMessage, UserMessageContentPart } from '../../types';
 import { imageUrlToBase64 } from '../../utils/imageToBase64';
-import { fetchReferenceImageBytes } from '../../utils/referenceImageCache';
 import { type SignatureScope } from '../../utils/signatureScope';
-import { ssrfFetch } from '../../utils/ssrfFetch';
 import { parseDataUri } from '../../utils/uriParser';
 import { videoUrlToBase64 } from '../../utils/videoToBase64';
 
@@ -204,33 +201,4 @@ export const pruneReasoningPayload = (payload: ChatStreamPayload) => {
     top_logprobs: isEffortNone ? top_logprobs : undefined,
     top_p: isEffortNone ? payload.top_p : undefined,
   };
-};
-
-/**
- * Convert image URL (data URL or HTTP URL) to File object for OpenAI API
- */
-export const convertImageUrlToFile = async (imageUrl: string) => {
-  let buffer: Buffer;
-  let mimeType: string;
-
-  if (imageUrl.startsWith('data:')) {
-    // a base64 image
-    const [mimeTypePart, base64Data] = imageUrl.split(',');
-    mimeType = mimeTypePart.split(':')[1].split(';')[0];
-    buffer = Buffer.from(base64Data, 'base64');
-  } else {
-    // a http url; generation retries and batch siblings reuse the same download
-    ({ buffer, mimeType } = await fetchReferenceImageBytes(imageUrl, async (url) => {
-      const response = await ssrfFetch(url);
-      if (!response.ok) {
-        throw new Error(`Failed to fetch image from ${url}: ${response.statusText}`);
-      }
-      return {
-        buffer: Buffer.from(await response.arrayBuffer()),
-        mimeType: response.headers.get('content-type') || 'image/png',
-      };
-    }));
-  }
-
-  return toFile(buffer, `image.${mimeType.split('/')[1]}`, { type: mimeType });
 };

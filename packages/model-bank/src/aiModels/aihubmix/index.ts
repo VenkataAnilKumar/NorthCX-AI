@@ -1,5 +1,4 @@
 import type { AIChatModelCard } from '../../types/aiModel';
-import { aihubmixImageModels } from './image';
 
 const aihubmixChatModels: AIChatModelCard[] = [
   {
@@ -1734,7 +1733,6 @@ const aihubmixChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.067,
       units: [
         { name: 'imageOutput', rate: 60, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.25, strategy: 'fixed', unit: 'millionTokens' },
@@ -1973,7 +1971,6 @@ const aihubmixChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.134,
       units: [
         { name: 'imageOutput', rate: 120, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
@@ -2064,7 +2061,6 @@ const aihubmixChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-06',
     maxOutput: 8192,
     pricing: {
-      approximatePricePerImage: 0.039,
       units: [
         { name: 'textInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'imageInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },
@@ -2202,6 +2198,6 @@ const aihubmixChatModels: AIChatModelCard[] = [
   },
 ];
 
-export const allModels = [...aihubmixChatModels, ...aihubmixImageModels];
+export const allModels = [...aihubmixChatModels];
 
 export default allModels;

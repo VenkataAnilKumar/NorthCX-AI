@@ -4707,10 +4707,10 @@ describe('RuntimeExecutors', { timeout: 60_000 }, () => {
 
       const instruction = createBatchToolInstruction([
         {
-          apiName: 'generateImage',
-          arguments: '{"prompt":"A lighthouse"}',
+          apiName: 'search',
+          arguments: '{"query":"lighthouse"}',
           id: 'tool-call-1',
-          identifier: 'northcx-image-generation',
+          identifier: 'northcx-web-browsing',
           type: 'builtin' as const,
         },
       ]);

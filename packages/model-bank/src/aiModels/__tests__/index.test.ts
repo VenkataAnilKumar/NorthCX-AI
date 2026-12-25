@@ -201,38 +201,6 @@ describe('Hunyuan models', () => {
   });
 });
 
-describe('MiniMax video models', () => {
-  it('registers MiniMax-H3 with the official v2 parameter limits', () => {
-    const h3 = NORTHCX_DEFAULT_MODEL_LIST.find(
-      (model) => model.providerId === ModelProvider.Minimax && model.id === 'MiniMax-H3',
-    );
-
-    expect(h3).toEqual(
-      expect.objectContaining({
-        enabled: true,
-        parameters: expect.objectContaining({
-          aspectRatio: expect.objectContaining({ default: '16:9' }),
-          duration: expect.objectContaining({ max: 15, min: 4 }),
-          imageUrls: expect.objectContaining({ maxCount: 9 }),
-          resolution: expect.objectContaining({ default: '768P', enum: ['768P', '2K'] }),
-        }),
-        releasedAt: '2026-07-31',
-        type: 'video',
-      }),
-    );
-  });
-
-  it('lets References mode fill the whole MiniMax-H3 reference pool of 9', () => {
-    const h3 = NORTHCX_DEFAULT_MODEL_LIST.find(
-      (model) => model.providerId === ModelProvider.Minimax && model.id === 'MiniMax-H3',
-    );
-
-    // The UI's References mode clears the frame slots and submits only imageUrls, so the
-    // reference slot alone must allow the full pool the v2 API accepts.
-    expect((h3?.parameters as { imageUrls?: { maxCount?: number } })?.imageUrls?.maxCount).toBe(9);
-  });
-});
-
 describe('Google rolling model aliases', () => {
   it('tracks the current Flash and Flash-Lite model versions', () => {
     const googleModels = NORTHCX_DEFAULT_MODEL_LIST.filter(
@@ -268,9 +236,7 @@ describe('Google Gemini 3.1 Flash Image models', () => {
     const googleModels = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (model) => model.providerId === ModelProvider.Google,
     );
-    const stableImageModel = googleModels.find(
-      (model) => model.id === 'gemini-3.1-flash-image:image',
-    );
+    const stableModel = googleModels.find((model) => model.id === 'gemini-3.1-flash-image');
 
     expect(googleModels).toEqual(
       expect.arrayContaining([
@@ -281,26 +247,14 @@ describe('Google Gemini 3.1 Flash Image models', () => {
           type: 'chat',
         }),
         expect.objectContaining({
-          enabled: true,
-          id: 'gemini-3.1-flash-image:image',
-          releasedAt: '2026-05-28',
-          type: 'image',
-        }),
-        expect.objectContaining({
           enabled: false,
           id: 'gemini-3.1-flash-image-preview',
           releasedAt: '2026-02-26',
           type: 'chat',
         }),
-        expect.objectContaining({
-          enabled: false,
-          id: 'gemini-3.1-flash-image-preview:image',
-          releasedAt: '2026-02-26',
-          type: 'image',
-        }),
       ]),
     );
-    expect(stableImageModel?.pricing?.units).toEqual(
+    expect(stableModel?.pricing?.units).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ name: 'textInput', rate: 0.5 }),
         expect.objectContaining({ name: 'imageInput', rate: 0.5 }),
@@ -712,17 +666,11 @@ describe('Google context-caching pricing', () => {
   // https://cloud.google.com/model-garden/pricing?hl=en (Global region: 10% of input rate)
   it.each([
     [ModelProvider.Google, 'gemini-nano-banana-3', 0.15],
-    [ModelProvider.Google, 'gemini-nano-banana-3:image', 0.15],
     [ModelProvider.Google, 'gemini-nano-banana-2.1', 0.15],
-    [ModelProvider.Google, 'gemini-nano-banana-2.1:image', 0.15],
     [ModelProvider.Google, 'gemini-3.1-flash-image', 0.05],
-    [ModelProvider.Google, 'gemini-3.1-flash-image:image', 0.05],
     [ModelProvider.Google, 'gemini-3.1-flash-image-preview', 0.05],
-    [ModelProvider.Google, 'gemini-3.1-flash-image-preview:image', 0.05],
     [ModelProvider.Google, 'gemini-3.1-flash-lite-image', 0.025],
-    [ModelProvider.Google, 'gemini-3.1-flash-lite-image:image', 0.025],
     [ModelProvider.Google, 'gemini-3-pro-image-preview', 0.2],
-    [ModelProvider.Google, 'gemini-3-pro-image-preview:image', 0.2],
     [ModelProvider.VertexAI, 'gemini-nano-banana-3', 0.15],
     [ModelProvider.VertexAI, 'gemini-3.1-flash-image-preview', 0.05],
     [ModelProvider.VertexAI, 'gemini-3-pro-image-preview', 0.2],

@@ -4,7 +4,6 @@ import {
   NorthCXAnthropicAI,
   NorthCXAzureOpenAI,
   NorthCXBedrockAI,
-  NorthCXComfyUI,
   NorthCXDeepSeekAI,
   NorthCXGoogleAI,
   NorthCXGroq,
@@ -405,49 +404,6 @@ describe('initModelRuntimeWithUserPayload method', () => {
       expect(runtime['_runtime']).toBeInstanceOf(NorthCXStepfunAI);
     });
 
-    it('ComfyUI provider: with multiple auth types', async () => {
-      // Test basic auth
-      const basicAuthPayload: ClientSecretPayload = {
-        authType: 'basic',
-        username: 'test-user',
-        password: 'test-pass',
-        baseURL: 'http://localhost:8188',
-      };
-      let runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, basicAuthPayload);
-      expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
-      expect(runtime['_runtime'].baseURL).toBe(basicAuthPayload.baseURL);
-
-      // Test bearer auth
-      const bearerAuthPayload: ClientSecretPayload = {
-        authType: 'bearer',
-        apiKey: 'test-token',
-        baseURL: 'http://localhost:8188',
-      };
-      runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, bearerAuthPayload);
-      expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
-
-      // Test custom auth
-      const customAuthPayload: ClientSecretPayload = {
-        authType: 'custom',
-        customHeaders: { 'X-API-Key': 'secret123' },
-        baseURL: 'http://localhost:8188',
-      };
-      runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, customAuthPayload);
-      expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
-
-      // Test none auth
-      const noAuthPayload: ClientSecretPayload = {
-        authType: 'none',
-        baseURL: 'http://localhost:8188',
-      };
-      runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, noAuthPayload);
-      expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
-    });
-
     it('Unknown Provider: with apikey and endpoint, should initialize to OpenAi', async () => {
       const jwtPayload: ClientSecretPayload = {
         apiKey: 'user-unknown-key',
@@ -609,28 +565,6 @@ describe('initModelRuntimeWithUserPayload method', () => {
       expect(runtime['_runtime'].baseURL).toBe('https://dashscope.aliyuncs.com/compatible-mode/v1');
     });
 
-    it('ComfyUI provider: without user payload (using environment variables)', async () => {
-      const jwtPayload: ClientSecretPayload = {};
-      const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, jwtPayload);
-
-      expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
-      // Should use environment variable defaults
-      expect(runtime['_runtime'].baseURL).toBe('http://127.0.0.1:8000');
-    });
-
-    it('ComfyUI provider: partial payload (mixed with env vars)', async () => {
-      const jwtPayload: ClientSecretPayload = {
-        baseURL: 'http://custom-comfyui:8188',
-        // authType, username, password will come from env vars
-      };
-      const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, jwtPayload);
-
-      expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
-      expect(runtime['_runtime'].baseURL).toBe('http://custom-comfyui:8188');
-    });
-
     it('Unknown Provider: requires user credentials', () => {
       expect(() => initModelRuntimeWithUserPayload('unknown', {})).toThrow();
     });
@@ -774,28 +708,6 @@ describe('buildPayloadFromKeyVaults', () => {
         baseURL: 'https://vertex-endpoint.com',
         runtimeProvider: ModelProvider.VertexAI,
         vertexAIRegion: 'us-central1',
-      });
-    });
-
-    it('ComfyUI: returns all auth fields and runtimeProvider', () => {
-      const keyVaults = {
-        apiKey: 'comfyui-api-key',
-        authType: 'bearer',
-        baseURL: 'http://localhost:8188',
-        customHeaders: { 'X-Custom': 'header' },
-        password: 'pass',
-        username: 'user',
-      } as const;
-      const payload = buildPayloadFromKeyVaults(keyVaults, ModelProvider.ComfyUI);
-
-      expect(payload).toEqual({
-        apiKey: 'comfyui-api-key',
-        authType: 'bearer',
-        baseURL: 'http://localhost:8188',
-        customHeaders: { 'X-Custom': 'header' },
-        password: 'pass',
-        runtimeProvider: ModelProvider.ComfyUI,
-        username: 'user',
       });
     });
 

@@ -167,7 +167,7 @@ export const AgentBuilderManifest: BuiltinToolManifest = {
               },
               pluginId: {
                 description:
-                  'The identifier of the plugin to toggle (e.g., "northcx-web-browsing", "northcx-image-generation")',
+                  'The identifier of the plugin to toggle (e.g., "northcx-web-browsing", "northcx-user-memory")',
                 type: 'string',
               },
             },

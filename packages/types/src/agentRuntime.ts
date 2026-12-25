@@ -447,14 +447,6 @@ export const AgentRuntimeErrorType = {
   ProviderContentPolicyViolation: 'ProviderContentPolicyViolation',
   ProviderNoImageGenerated: 'ProviderNoImageGenerated',
 
-  InvalidComfyUIArgs: 'InvalidComfyUIArgs',
-  ComfyUIBizError: 'ComfyUIBizError',
-  ComfyUIServiceUnavailable: 'ComfyUIServiceUnavailable',
-  ComfyUIEmptyResult: 'ComfyUIEmptyResult',
-  ComfyUIUploadFailed: 'ComfyUIUploadFailed',
-  ComfyUIWorkflowError: 'ComfyUIWorkflowError',
-  ComfyUIModelError: 'ComfyUIModelError',
-
   /**
    * @deprecated
    */

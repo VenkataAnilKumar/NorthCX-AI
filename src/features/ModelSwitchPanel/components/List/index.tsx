@@ -2,16 +2,7 @@ import { Center, cssVar, Flexbox, Icon, toast } from '@lobehub/ui';
 import { ICON_SIZE } from '@northcx/const/iconSize';
 import { type FavoriteModel, favoriteModelKey } from '@northcx/types';
 import { StarIcon } from 'lucide-react';
-import {
-  type ComponentType,
-  type FC,
-  useCallback,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { type FC, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
@@ -29,19 +20,13 @@ import type { EnabledProviderWithModels } from '@/types/aiProvider';
 import { filterHiddenModels } from '@/utils/filterHiddenModels';
 
 import { FOOTER_HEIGHT, ITEM_HEIGHT, MAX_PANEL_HEIGHT, TOOLBAR_HEIGHT } from '../../const';
-import {
-  FAVORITES_TAB,
-  resolveListGuardOptions,
-  useBuildListItems,
-} from '../../hooks/useBuildListItems';
+import { FAVORITES_TAB, useBuildListItems } from '../../hooks/useBuildListItems';
 import { useModelAndProvider } from '../../hooks/useModelAndProvider';
 import { usePanelHandlers } from '../../hooks/usePanelHandlers';
 import { styles } from '../../styles';
 import { getListItemKey, menuKey, resolvePanelHiddenPredicate } from '../../utils';
-import type { PricingMode } from '../ModelDetailPanel';
 import { ProviderRail } from '../ProviderRail';
 import { Toolbar } from '../Toolbar';
-import GenerationListItemRenderer from './GenerationListItemRenderer';
 import { ListItemRenderer } from './ListItemRenderer';
 import { MetaColumnsContext, resolveMetaColumns } from './metaColumns';
 import { type RowFavorite } from './ModelRowRender';
@@ -51,21 +36,17 @@ interface ListProps {
   activeSecondaryText?: string;
   enabledList?: EnabledProviderWithModels[];
   model?: string;
-  ModelItemComponent?: ComponentType<any>;
   onModelChange?: (params: { model: string; provider: string }) => Promise<void>;
   onOpenChange?: (open: boolean) => void;
-  pricingMode?: PricingMode;
   provider?: string;
 }
 
 export const List: FC<ListProps> = ({
-  ModelItemComponent,
   activeSecondaryText,
   enabledList: enabledListProp,
   model: modelProp,
   onModelChange: onModelChangeProp,
   onOpenChange,
-  pricingMode,
   provider: providerProp,
 }) => {
   const [searchKeyword, setSearchKeyword] = useState('');
@@ -107,17 +88,12 @@ export const List: FC<ListProps> = ({
     [chatEnabledList, enabledListProp, isHiddenInPanel],
   );
   const { model, provider } = useModelAndProvider(modelProp, providerProp);
-  const storedFavorites = useUserStore(preferenceSelectors.favoriteModels);
+  const favoriteModels = useUserStore(preferenceSelectors.favoriteModels);
   const setFavoriteModel = useUserStore((s) => s.setFavoriteModel);
-  // Generation lists render the host's own row component, which has no star, so they get no
-  // Favorites tab either.
-  const favoriteModels = ModelItemComponent ? undefined : storedFavorites;
   const { handleModelChange, handleClose } = usePanelHandlers({
     onModelChange: onModelChangeProp,
     onOpenChange,
   });
-  // Generation lists (image, video, music) are the only ones rendered with their own row
-  // component.
   const {
     activeProvider,
     hasFavoritesTab,
@@ -127,7 +103,7 @@ export const List: FC<ListProps> = ({
   } = useBuildListItems(enabledList, {
     currentProvider: provider,
     favoriteModels,
-    featuredModels: resolveListGuardOptions(!!ModelItemComponent, featuredModels),
+    featuredModels,
     lastProvider: lastPickedTab,
     provider: pickedProvider,
     searchKeyword,
@@ -302,41 +278,24 @@ export const List: FC<ListProps> = ({
                 (item.type === 'model-item-multiple' &&
                   item.data.providers.some((p) => menuKey(p.id, item.data.model.id) === activeKey));
 
-              const renderItem = (key?: string) =>
-                ModelItemComponent ? (
-                  <GenerationListItemRenderer
-                    ModelItemComponent={ModelItemComponent}
-                    activeKey={activeKey}
-                    enabledList={enabledList}
-                    getDisabledReason={getModelDisabledReason}
-                    getRestrictedLabel={getRestrictedLabel}
-                    isModelRestricted={isModelRestricted}
-                    item={item}
-                    key={key}
-                    pricingMode={pricingMode}
-                    onBeforeModelSelect={onBeforeModelSelect}
-                    onClose={handleClose}
-                    onModelChange={handleModelChange}
-                    onRestrictedModelClick={onRestrictedModelClick}
-                  />
-                ) : (
-                  <ListItemRenderer
-                    activeKey={activeKey}
-                    activeSecondaryText={activeSecondaryText}
-                    getDisabledReason={getModelDisabledReason}
-                    getRestrictedLabel={getRestrictedLabel}
-                    getRowFavorite={getRowFavorite}
-                    isModelRestricted={isModelRestricted}
-                    item={item}
-                    key={key}
-                    newLabel={newLabel}
-                    subscribeScroll={subscribeScroll}
-                    onBeforeModelSelect={onBeforeModelSelect}
-                    onClose={handleClose}
-                    onModelChange={handleModelChange}
-                    onRestrictedModelClick={onRestrictedModelClick}
-                  />
-                );
+              const renderItem = (key?: string) => (
+                <ListItemRenderer
+                  activeKey={activeKey}
+                  activeSecondaryText={activeSecondaryText}
+                  getDisabledReason={getModelDisabledReason}
+                  getRestrictedLabel={getRestrictedLabel}
+                  getRowFavorite={getRowFavorite}
+                  isModelRestricted={isModelRestricted}
+                  item={item}
+                  key={key}
+                  newLabel={newLabel}
+                  subscribeScroll={subscribeScroll}
+                  onBeforeModelSelect={onBeforeModelSelect}
+                  onClose={handleClose}
+                  onModelChange={handleModelChange}
+                  onRestrictedModelClick={onRestrictedModelClick}
+                />
+              );
 
               return isActive ? (
                 <div key={itemKey} ref={activeItemRef}>

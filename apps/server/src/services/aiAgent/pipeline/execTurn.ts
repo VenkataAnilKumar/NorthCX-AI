@@ -997,7 +997,6 @@ export const execAgentTurn = async (
       runContext,
       {
         acceptsFileWorks: params.acceptsFileWorks,
-        acceptsImageToolErrorCard: params.acceptsImageToolErrorCard,
         acceptsMemberRuntimeEnd: params.acceptsMemberRuntimeEnd,
         apiKeyId,
         oauthClientId,

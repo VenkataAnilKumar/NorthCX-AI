@@ -100,24 +100,6 @@ const createWebRoutePreloadTasks = (): RoutePreloadTask[] => [
     matches: matchesRoute('page'),
     priority: 'low',
   }),
-  createTask({
-    id: 'image',
-    idleDelay: Number.POSITIVE_INFINITY,
-    matches: matchesRoute('image'),
-    priority: 'low',
-  }),
-  createTask({
-    id: 'video',
-    idleDelay: Number.POSITIVE_INFINITY,
-    matches: matchesRoute('video'),
-    priority: 'low',
-  }),
-  createTask({
-    id: 'music',
-    idleDelay: Number.POSITIVE_INFINITY,
-    matches: matchesRoute('music'),
-    priority: 'low',
-  }),
 ];
 
 const createMobileRoutePreloadTasks = (): RoutePreloadTask[] => [

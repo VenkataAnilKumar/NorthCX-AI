@@ -19,7 +19,7 @@ import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { userProcedure } from './procedures';
 
-const OWNER_SETTING_KEYS = ['defaultAgent', 'image', 'memory', 'systemAgent', 'tts'] as const;
+const OWNER_SETTING_KEYS = ['defaultAgent', 'memory', 'systemAgent', 'tts'] as const;
 
 const MEMBER_SETTING_KEYS = ['tool'] as const;
 

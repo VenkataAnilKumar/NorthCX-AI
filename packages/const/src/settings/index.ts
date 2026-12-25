@@ -2,7 +2,6 @@ export * from './agent';
 export * from './common';
 export * from './group';
 export * from './hotkey';
-export * from './image';
 export * from './knowledge';
 export * from './llm';
 export * from './memory';

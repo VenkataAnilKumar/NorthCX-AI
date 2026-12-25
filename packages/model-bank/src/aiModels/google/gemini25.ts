@@ -152,7 +152,6 @@ export const gemini25ChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-06',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.039,
       units: [
         { name: 'textInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'imageInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },

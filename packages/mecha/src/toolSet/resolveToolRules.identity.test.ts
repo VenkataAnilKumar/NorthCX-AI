@@ -9,7 +9,6 @@ const request = (overrides: Partial<ToolRuleRequest> = {}): ToolRuleRequest => (
   agent: { chatConfig: {}, plugins: ['my-plugin'] },
   executionTarget: 'sandbox',
   localExecutionReady: false,
-  model: { canUseFC: true },
   ...overrides,
 });
 

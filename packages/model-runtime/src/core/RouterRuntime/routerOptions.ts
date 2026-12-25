@@ -7,19 +7,9 @@ import type {
   ChatCompletionErrorPayload,
   ChatStreamCallbacks,
   ChatStreamPayload,
-  CreateImagePayload,
-  CreateImageResponse,
-  CreateVideoPayload,
-  CreateVideoResult,
-  HandleCreateVideoWebhookPayload,
-  HandleCreateVideoWebhookResult,
   INorthCXAgentRuntimeErrorType,
 } from '../../types';
-import type {
-  CreateImageOptions,
-  CreateVideoOptions,
-  CustomClientOptions,
-} from '../openaiCompatible';
+import type { CustomClientOptions } from '../openaiCompatible';
 import type { ApiType, RuntimeClass } from './apiTypes';
 import type { ChatStreamRetryContext } from './chatStreamFallback';
 import type { RouteAttemptFinished, RouteAttemptResult } from './routeAttempt';
@@ -111,15 +101,7 @@ export interface RouteSuccessParams {
 }
 
 export type RouterRuntimeMethod =
-  | 'chat'
-  | 'createImage'
-  | 'createMusic'
-  | 'createVideo'
-  | 'decide'
-  | 'embeddings'
-  | 'generateObject'
-  | 'textToSpeech'
-  | 'transcribe';
+  'chat' | 'decide' | 'embeddings' | 'generateObject' | 'textToSpeech' | 'transcribe';
 
 export interface CreateRouterRuntimeOptions<T extends Record<string, any> = any> {
   apiKey?: string;
@@ -147,14 +129,6 @@ export interface CreateRouterRuntimeOptions<T extends Record<string, any> = any>
     noUserId?: boolean;
   };
   constructorOptions?: ConstructorOptions<T>;
-  createImage?: (
-    payload: CreateImagePayload,
-    options: CreateImageOptions,
-  ) => Promise<CreateImageResponse>;
-  createVideo?: (
-    payload: CreateVideoPayload,
-    options: CreateVideoOptions,
-  ) => Promise<CreateVideoResult>;
   customClient?: CustomClientOptions<T>;
   debug?: {
     chatCompletion: () => boolean;
@@ -165,10 +139,6 @@ export interface CreateRouterRuntimeOptions<T extends Record<string, any> = any>
     bizError: INorthCXAgentRuntimeErrorType;
     invalidAPIKey: INorthCXAgentRuntimeErrorType;
   };
-  handleCreateVideoWebhook?: (
-    payload: HandleCreateVideoWebhookPayload,
-    options: CreateVideoOptions,
-  ) => Promise<HandleCreateVideoWebhookResult>;
   id: string;
   /**
    * Whether a chat model's deliverable is an image. Its reasoning then stays provisional

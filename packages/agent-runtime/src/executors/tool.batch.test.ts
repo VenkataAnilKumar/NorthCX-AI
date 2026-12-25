@@ -1029,9 +1029,8 @@ describe('batch tool executors', () => {
     runTool.mockResolvedValueOnce({
       attempts: 1,
       result: {
-        content: 'Image generation failed: SubscriptionPlanLimit',
-        error: { message: 'One or more image generations failed.', type: 'ImageGenerationFailed' },
-        state: { generations: [] },
+        content: 'Payment failed: account suspended',
+        error: { message: 'The account is suspended.', type: 'AccountSuspended' },
         stop: true,
         success: false,
       },
@@ -1049,8 +1048,8 @@ describe('batch tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolsCalling: [
-            createToolCall('img-1', 'northcx-image-generation'),
-            createToolCall('img-2', 'northcx-image-generation'),
+            createToolCall('call-1', 'northcx-task'),
+            createToolCall('call-2', 'northcx-task'),
           ],
         },
         type: 'call_tools_batch',

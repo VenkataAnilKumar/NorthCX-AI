@@ -25,7 +25,6 @@ import {
 } from '@northcx/builtin-tool-goal';
 import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
-import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
@@ -39,7 +38,6 @@ import { SkillStoreManifest } from '@northcx/builtin-tool-skill-store';
 import { SkillsManifest } from '@northcx/builtin-tool-skills';
 import { UserInteractionManifest } from '@northcx/builtin-tool-user-interaction';
 import { VerifyToolManifest } from '@northcx/builtin-tool-verify';
-import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { WebhookDeliveryManifest, WebhookManifest } from '@northcx/builtin-tool-webhook';
 import { WorkManifest } from '@northcx/builtin-tool-work';
@@ -68,8 +66,6 @@ export const builtinToolIdentifiers: string[] = [
   GoalManifest.identifier,
   GoalSupervisorManifest.identifier,
   GoalReportManifest.identifier,
-  ImageGenerationManifest.identifier,
-  VideoGenerationManifest.identifier,
   KnowledgeBaseManifest.identifier,
   BrowserManifest.identifier,
   LocalSystemManifest.identifier,

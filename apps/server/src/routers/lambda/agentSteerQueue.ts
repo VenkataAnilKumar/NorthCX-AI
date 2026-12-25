@@ -14,11 +14,7 @@ import type { SteerQueueScope } from '@/server/services/redis/steerQueue';
 
 import { ExecAgentFieldsSchema, foldLegacyUserMessageFields } from './aiAgent/execSchemas';
 import { assertCanUseAgentRunConversation } from './aiAgent/guards';
-import {
-  acceptsFileWorksOf,
-  acceptsImageToolErrorCardOf,
-  acceptsMemberRuntimeEndOf,
-} from './aiAgent/utils';
+import { acceptsFileWorksOf, acceptsMemberRuntimeEndOf } from './aiAgent/utils';
 
 /**
  * A composer send queued behind the running turn: the fresh-send part of an
@@ -156,7 +152,6 @@ export const agentSteerQueueRouter = router({
           // A client from before `userMessage` sends the top-level selection fields.
           ...foldLegacyUserMessageFields(request),
           acceptsFileWorks: acceptsFileWorksOf(streamFeatures),
-          acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(streamFeatures),
           // A follow-up continues the conversation it was typed into; it never
           // branches or creates one.

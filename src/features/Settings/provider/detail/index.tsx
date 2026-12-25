@@ -25,10 +25,6 @@ const Unsloth = dynamic(() => import('./unsloth'), {
   loading: () => <SurfaceSkeleton header={false} variant={'form'} />,
   ssr: false,
 });
-const ComfyUI = dynamic(() => import('./comfyui'), {
-  loading: () => <SurfaceSkeleton header={false} variant={'form'} />,
-  ssr: false,
-});
 const Cloudflare = dynamic(() => import('./cloudflare'), {
   loading: () => <SurfaceSkeleton header={false} variant={'form'} />,
   ssr: false,
@@ -81,9 +77,6 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
     }
     case 'cloudflare': {
       return <Cloudflare />;
-    }
-    case 'comfyui': {
-      return <ComfyUI />;
     }
     case 'doubaospeech': {
       return <DoubaoSpeech />;

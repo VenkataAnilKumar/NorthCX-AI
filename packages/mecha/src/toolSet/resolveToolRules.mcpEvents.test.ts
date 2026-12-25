@@ -13,7 +13,6 @@ const request = (extra: Partial<ToolRuleRequest> = {}): ToolRuleRequest => ({
   agent: { chatConfig: {}, plugins: [] },
   executionTarget: 'sandbox',
   localExecutionReady: false,
-  model: { canUseFC: true },
   ...extra,
 });
 

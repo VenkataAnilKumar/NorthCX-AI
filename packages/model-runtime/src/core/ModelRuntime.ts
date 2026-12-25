@@ -29,29 +29,9 @@ import type {
   UsageReportContext,
 } from '../types';
 import { AgentRuntimeErrorType } from '../types/error';
-import type {
-  AuthenticatedImageRuntime,
-  CreateImageMethodOptions,
-  CreateImagePayload,
-} from '../types/image';
-import type {
-  CreateMusicOptions,
-  CreateMusicPayload,
-  CreateMusicResult,
-  MusicPollingRoute,
-  PollMusicStatusOptions,
-} from '../types/music';
-import type {
-  CreateVideoMethodOptions,
-  CreateVideoPayload,
-  CreateVideoResponse,
-  HandleCreateVideoWebhookPayload,
-  VideoPollingRoute,
-} from '../types/video';
 import { AgentRuntimeError } from '../utils/createError';
 import { getModelType } from '../utils/getModelPricing';
 import { createTimingHelpers, getDurationMs } from '../utils/timing';
-import { createVideoWithCompletionMode } from '../utils/videoCompletionMode';
 import type { NorthCXRuntimeAI } from './BaseAI';
 import { emulateDecision } from './decision/emulate';
 
@@ -119,14 +99,6 @@ export interface ModelRuntimeHooks {
    * Runs before the LLM call. Throw to abort (e.g., budget exceeded).
    */
   beforeChat?: (payload: ChatStreamPayload, options?: ChatMethodOptions) => Promise<void>;
-  beforeCreateImage?: (
-    payload: CreateImagePayload,
-    options?: CreateImageMethodOptions,
-  ) => Promise<void>;
-  beforeCreateVideo?: (
-    payload: CreateVideoPayload,
-    options?: CreateVideoMethodOptions,
-  ) => Promise<void>;
   beforeDecide?: (payload: DecisionPayload, options?: DecisionOptions) => Promise<void>;
   beforeEmbeddings?: (payload: EmbeddingsPayload, options?: EmbeddingsOptions) => Promise<void>;
   beforeGenerateObject?: (
@@ -594,54 +566,6 @@ export class ModelRuntime {
     }
   }
 
-  async createImage(payload: CreateImagePayload, options?: CreateImageMethodOptions) {
-    const finalOptions = this._hooks?.beforeCreateImage && !options ? {} : options;
-    await this._hooks?.beforeCreateImage?.(payload, finalOptions);
-
-    return this._runtime.createImage?.(payload, finalOptions);
-  }
-
-  async createVideo(
-    payload: CreateVideoPayload,
-    options?: CreateVideoMethodOptions,
-  ): Promise<CreateVideoResponse | undefined> {
-    const finalOptions = this._hooks?.beforeCreateVideo && !options ? {} : options;
-    await this._hooks?.beforeCreateVideo?.(payload, finalOptions);
-
-    if (!this._runtime.createVideo) return;
-
-    return createVideoWithCompletionMode(this._runtime, payload, finalOptions);
-  }
-
-  /**
-   * Generate music with the provider runtime. Returns `undefined` when the provider has no
-   * music support. Asynchronous providers return a `pending` result with a task id unless
-   * `options.waitForCompletion` is set; poll it with {@link handlePollMusicStatus}.
-   */
-  async createMusic(
-    payload: CreateMusicPayload,
-    options?: CreateMusicOptions,
-  ): Promise<CreateMusicResult | undefined> {
-    return this._runtime.createMusic?.(payload, options);
-  }
-
-  async handlePollMusicStatus(
-    inferenceId: string,
-    model?: string,
-    route?: MusicPollingRoute,
-    options?: PollMusicStatusOptions,
-  ) {
-    return this._runtime.handlePollMusicStatus?.(inferenceId, model, route, options);
-  }
-
-  async handleCreateVideoWebhook(payload: HandleCreateVideoWebhookPayload) {
-    return this._runtime.handleCreateVideoWebhook?.(payload);
-  }
-
-  async handlePollVideoStatus(inferenceId: string, model?: string, route?: VideoPollingRoute) {
-    return this._runtime.handlePollVideoStatus?.(inferenceId, model, route);
-  }
-
   /**
    * Verify the provider key without a chat model. `undefined` when the runtime has no
    * credential check, so callers can fall back to a chat check.
@@ -878,13 +802,6 @@ export class ModelRuntime {
 
   async pullModel(params: PullModelParams, options?: ModelRequestOptions) {
     return this._runtime.pullModel?.(params, options);
-  }
-
-  /**
-   * Get authentication headers if runtime supports it
-   */
-  getAuthHeaders(): Record<string, string> | undefined {
-    return (this._runtime as AuthenticatedImageRuntime).getAuthHeaders?.();
   }
 
   /**

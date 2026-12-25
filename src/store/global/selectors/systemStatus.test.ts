@@ -12,7 +12,6 @@ import {
 import {
   CHANNELS_HIDDEN_BY_DEFAULT,
   DEFAULT_SIDEBAR_ITEMS,
-  GENERATION_IN_MORE_BY_DEFAULT,
   MEMORY_IN_MORE_BY_DEFAULT,
   readOverridableField,
   reorderSidebarItems,
@@ -28,7 +27,6 @@ import {
 /** A list where every default-hidden entry has been shown again. */
 const SHOW_ALL_HIDDEN_SECTIONS = [
   CHANNELS_HIDDEN_BY_DEFAULT,
-  GENERATION_IN_MORE_BY_DEFAULT,
   SKILLS_IN_MORE_BY_DEFAULT,
   MEMORY_IN_MORE_BY_DEFAULT,
 ];
@@ -398,7 +396,6 @@ describe('systemStatusSelectors', () => {
         'pages',
         'goals',
         'resource',
-        'image',
         'skills',
         'memories',
         'community',
@@ -436,7 +433,6 @@ describe('systemStatusSelectors', () => {
         'dashboard',
         'resource',
         // Untouched former bottom links move above the accordion.
-        'image',
         'skills',
         'memories',
         'community',
@@ -494,14 +490,15 @@ describe('systemStatusSelectors', () => {
       ]);
       // They land in default order, below the links that lead the list.
       expect(items.indexOf('tasks')).toBeLessThan(items.indexOf('resource'));
-      expect(items.indexOf('resource')).toBeLessThan(items.indexOf('image'));
-      expect(items.indexOf('image')).toBeLessThan(items.indexOf('community'));
+      expect(items.indexOf('resource')).toBeLessThan(items.indexOf('community'));
+      // The picture-making page those defaults listed is gone.
+      expect(items).not.toContain('image');
       expect(items.indexOf('community')).toBeLessThan(firstSection);
       // Projects are a section now, right above Agents.
       expect(items.indexOf('project')).toBe(items.indexOf('agent') - 1);
     });
 
-    it('should keep Generation and Plugins pinned at the bottom once saved that way', () => {
+    it('should keep links pinned at the bottom once saved that way', () => {
       // A layout saved after the move no longer lists `memory`.
       const stored = ['tasks', 'recents', 'agent', SIDEBAR_SPACER_ID, 'image', 'community'];
       const items = systemStatusSelectors.sidebarItems(null)(
@@ -603,7 +600,6 @@ describe('systemStatusSelectors', () => {
       expect(items.indexOf('tasks')).toBeLessThan(spacerIdx - 4);
       expect(items.indexOf('project')).toBe(items.indexOf('agent') - 1);
       expect(items.indexOf('resource')).toBeLessThan(spacerIdx - 4);
-      expect(items.indexOf('image')).toBeLessThan(spacerIdx - 4);
       // Pages live in Docs now; the retired entry is not backfilled
       expect(items).not.toContain('pages');
     });
@@ -635,7 +631,6 @@ describe('systemStatusSelectors', () => {
         'tasks',
         'goals',
         'resource',
-        'image',
         'skills',
         'memories',
         'community',
@@ -659,7 +654,6 @@ describe('systemStatusSelectors', () => {
         'tasks',
         'goals',
         'resource',
-        'image',
         'skills',
         'memories',
         'community',
@@ -976,8 +970,6 @@ describe('systemStatusSelectors', () => {
           'recents',
           'channels',
           CHANNELS_HIDDEN_BY_DEFAULT,
-          'image',
-          GENERATION_IN_MORE_BY_DEFAULT,
           'skills',
           SKILLS_IN_MORE_BY_DEFAULT,
           'memories',
@@ -1005,8 +997,6 @@ describe('systemStatusSelectors', () => {
         expect(systemStatusSelectors.hiddenSidebarSections('ws-1')(s)).toEqual([
           'channels',
           CHANNELS_HIDDEN_BY_DEFAULT,
-          'image',
-          GENERATION_IN_MORE_BY_DEFAULT,
           'skills',
           SKILLS_IN_MORE_BY_DEFAULT,
           'memories',
@@ -1022,8 +1012,6 @@ describe('systemStatusSelectors', () => {
         expect(systemStatusSelectors.hiddenSidebarSections(null)(s)).toEqual([
           'channels',
           CHANNELS_HIDDEN_BY_DEFAULT,
-          'image',
-          GENERATION_IN_MORE_BY_DEFAULT,
           'skills',
           SKILLS_IN_MORE_BY_DEFAULT,
           'memories',
@@ -1039,8 +1027,6 @@ describe('systemStatusSelectors', () => {
           'pages',
           'channels',
           CHANNELS_HIDDEN_BY_DEFAULT,
-          'image',
-          GENERATION_IN_MORE_BY_DEFAULT,
           'skills',
           SKILLS_IN_MORE_BY_DEFAULT,
           'memories',

@@ -27,7 +27,7 @@ describe('aiAgentService.execAgentTask', () => {
       {
         agentId: 'agt-1',
         prompt: 'hi',
-        streamFeatures: ['file_works', 'image_tool_error_card', 'member_runtime_end'],
+        streamFeatures: ['file_works', 'member_runtime_end'],
       },
       { signal },
     );

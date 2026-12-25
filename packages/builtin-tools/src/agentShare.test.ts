@@ -30,7 +30,6 @@ describe('getShareAgentEnabledToolIds', () => {
         'northcx-web-browsing',
         'northcx-user-memory',
         'northcx-calculator',
-        'northcx-image-generation',
       ]),
     );
   });

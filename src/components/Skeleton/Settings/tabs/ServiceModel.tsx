@@ -5,10 +5,8 @@ import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 
 import { useChannelsEnabled } from '@/hooks/useChannelsEnabled';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import SkeletonBar from '../../Bar';
-import SettingsSectionSkeleton from '../Section';
 import { sectionGroupStyles } from '../sectionGroupStyles';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
@@ -56,27 +54,9 @@ const TierGroup = ({
   </Form.Group>
 );
 
-/** The image-generation form below the model cards: one default-count slider row. */
-export const ImageSettingsSkeleton = () => {
-  const text = useSkeletonText('setting');
-
-  return (
-    <SettingsSectionSkeleton
-      groups={[
-        {
-          control: { height: 32, width: 335 },
-          labels: [text('settingImage.defaultCount.label', 96)],
-          rows: 1,
-          title: text('settingImage.defaultCount.title', 32, 18),
-        },
-      ]}
-    />
-  );
-};
-
 /**
  * The service-model tab: one grouped form of model cards 16px apart (main and
- * flash carry a folded 「高级」 line), then the image form 36px below.
+ * flash carry a folded 「高级」 line).
  */
 export const ServiceModelFormSkeleton = () => {
   const text = useSkeletonText('setting');
@@ -110,17 +90,6 @@ export const ServiceModelFormSkeleton = () => {
   );
 };
 
-const Body = () => {
-  const { showAiImage } = useServerConfigStore(featureFlagsSelectors);
-
-  return (
-    <>
-      <ServiceModelFormSkeleton />
-      {showAiImage && <ImageSettingsSkeleton />}
-    </>
-  );
-};
-
-const ServiceModelSkeleton: SettingsTabSkeleton = { Body };
+const ServiceModelSkeleton: SettingsTabSkeleton = { Body: ServiceModelFormSkeleton };
 
 export default ServiceModelSkeleton;

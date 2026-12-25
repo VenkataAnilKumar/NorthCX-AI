@@ -21,7 +21,6 @@ import northcxBrowser from './northcx-browser';
 import northcxCloudSandbox from './northcx-cloud-sandbox';
 import northcxGroupAgentBuilder from './northcx-group-agent-builder';
 import northcxGroupManagement from './northcx-group-management';
-import northcxImageGeneration from './northcx-image-generation';
 import northcxKnowledgeBase from './northcx-knowledge-base';
 import northcxLocalSystem from './northcx-local-system';
 import northcxNotebook from './northcx-notebook';
@@ -99,7 +98,6 @@ const toolsetModules: ToolsetFixtureModule[] = [
   northcxCloudSandbox,
   northcxGroupAgentBuilder,
   northcxGroupManagement,
-  northcxImageGeneration,
   northcxKnowledgeBase,
   northcxLocalSystem,
   northcxNotebook,

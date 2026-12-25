@@ -255,9 +255,7 @@ const getErrorAlertConfig = (
     }
 
     case AgentRuntimeErrorType.OllamaServiceUnavailable:
-    case AgentRuntimeErrorType.NoOpenAIAPIKey:
-    case AgentRuntimeErrorType.ComfyUIServiceUnavailable:
-    case AgentRuntimeErrorType.InvalidComfyUIArgs: {
+    case AgentRuntimeErrorType.NoOpenAIAPIKey: {
       return {
         type: 'secondary',
       };

@@ -1,7 +1,5 @@
 import { type AIChatModelCard } from '../../types/aiModel';
-import { qwenImageModels } from './image';
 import { qwen4ChatModels } from './qwen4';
-import { qwenVideoModels } from './video';
 // https://help.aliyun.com/zh/model-studio/models?spm=a2c4g.11186623
 const qwenChatModels: AIChatModelCard[] = [
   ...qwen4ChatModels,
@@ -3688,6 +3686,6 @@ const qwenChatModels: AIChatModelCard[] = [
   },
 ];
 
-export const allModels = [...qwenChatModels, ...qwenImageModels, ...qwenVideoModels];
+export const allModels = [...qwenChatModels];
 
 export default allModels;

@@ -34,8 +34,6 @@ import type { EnabledProviderWithModels } from '@/types/aiProvider';
 import { formatTokenNumber } from '@/utils/format';
 import { formatPriceByCurrency, getOriginalUnitRateByName, getUnitRateByName } from '@/utils/index';
 
-import type { PricingMode } from '../types';
-
 export interface FormattedUnitPrice {
   current: string;
   original?: string;
@@ -280,7 +278,6 @@ const ABILITY_CONFIG: AbilityItem[] = [
 interface UseModelDetailPanelParams {
   enabledList?: EnabledProviderWithModels[];
   modelId?: string;
-  pricingMode?: PricingMode;
   provider?: string;
   t: TFunction<'components'>;
 }
@@ -288,7 +285,6 @@ interface UseModelDetailPanelParams {
 export const useModelDetailPanel = ({
   enabledList: enabledListProp,
   modelId,
-  pricingMode,
   provider,
   t,
 }: UseModelDetailPanelParams) => {
@@ -324,26 +320,6 @@ export const useModelDetailPanel = ({
     () => (displayPricing ? groupPricingUnits(displayPricing.units) : []),
     [displayPricing],
   );
-
-  const approximatePriceLabel = useMemo(() => {
-    if (!displayPricing || !pricingMode) return null;
-    const currency = displayPricing.currency as ModelPriceCurrency | undefined;
-    if (pricingMode === 'image' && typeof displayPricing.approximatePricePerImage === 'number') {
-      const amount = formatPriceByCurrency(displayPricing.approximatePricePerImage, currency);
-      return t('ModelSwitchPanel.detail.pricing.perImage', {
-        amount,
-        defaultValue: '~ ${{amount}} / image',
-      });
-    }
-    if (pricingMode === 'video' && typeof displayPricing.approximatePricePerVideo === 'number') {
-      const amount = formatPriceByCurrency(displayPricing.approximatePricePerVideo, currency);
-      return t('ModelSwitchPanel.detail.pricing.perVideo', {
-        amount,
-        defaultValue: '~ ${{amount}} / video',
-      });
-    }
-    return null;
-  }, [displayPricing, pricingMode, t]);
 
   const getPricingTooltip = useCallback(
     (key: 'cachedInput' | 'input' | 'output', amount: string): string => {
@@ -418,7 +394,6 @@ export const useModelDetailPanel = ({
   );
 
   return {
-    approximatePriceLabel,
     contextWindowLabel,
     enabledAbilities,
     expandedKeys,

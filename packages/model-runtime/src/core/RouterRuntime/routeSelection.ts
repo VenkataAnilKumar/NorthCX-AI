@@ -2,7 +2,6 @@ import type { ModelPricingContext, RouterRuntimeRequestContext } from '@northcx/
 import { AgentRuntimeErrorType } from '@northcx/types';
 import debug from 'debug';
 
-import type { VideoPollingRoute } from '../../types';
 import { AgentRuntimeError } from '../../utils/createError';
 import { getDurationMs } from '../../utils/timing';
 import type { ApiType } from './apiTypes';
@@ -33,7 +32,6 @@ export interface RouteAttemptContext {
   metadata?: Record<string, unknown>;
   method: RouterRuntimeMethod;
   /** Skip routing and fallback: only the route's router/channel may serve the request. */
-  pinnedRoute?: VideoPollingRoute;
   pricingContext?: ModelPricingContext;
   toolsCount?: number;
   user?: string;
@@ -215,42 +213,6 @@ export const applySortRouterOptions = async (
 };
 
 /**
- * Resolve the exact router/channel that created a video instead of re-running normal
- * routing: stateful providers such as Gemini Omni scope the interaction to the creating
- * API key, so another channel's key can neither read nor continue it. Fail loudly when
- * that route disappears rather than silently switching keys.
- */
-export const resolvePinnedRoute = async (
-  deps: RouterRuntimeDeps,
-  model: string | undefined,
-  route?: VideoPollingRoute,
-) => {
-  if (!route?.routerId && !route?.channelId) return;
-
-  const resolvedRouters = await resolveRouters(deps, { model });
-  const router = route.routerId
-    ? resolvedRouters.find((item) => item.id === route.routerId)
-    : resolvedRouters.find((item) =>
-        normalizeRouterOptions(deps, item).some((option) => option.id === route.channelId),
-      );
-
-  if (!router) {
-    throw new Error('The video generation route is no longer available');
-  }
-
-  const routerOptions = normalizeRouterOptions(deps, router);
-  const option = route.channelId
-    ? routerOptions.find((item) => item.id === route.channelId)
-    : routerOptions[0];
-
-  if (!option) {
-    throw new Error('The video generation channel is no longer available');
-  }
-
-  return { option, router };
-};
-
-/**
  * Pick the router and the ordered channels that may serve a request: the pinned
  * route when one is given, otherwise the matched router's eligible channels in
  * the order `sortRouterOptions` chose.
@@ -260,19 +222,17 @@ export const selectRouteOptions = async (
   model: string,
   routeContext: RouteAttemptContext,
 ) => {
-  const { allowedApiTypes, metadata, method, pinnedRoute, pricingContext } = routeContext;
-  const pinned = await resolvePinnedRoute(deps, model, pinnedRoute);
-  const matchedRouter =
-    pinned?.router ?? (await resolveMatchedRouter(deps, model, pricingContext, metadata));
+  const { allowedApiTypes, metadata, method, pricingContext } = routeContext;
+  const matchedRouter = await resolveMatchedRouter(deps, model, pricingContext, metadata);
   const eligibleByApiType = normalizeRouterOptions(deps, matchedRouter).filter(
     (option) => !allowedApiTypes || allowedApiTypes.has(option.apiType ?? matchedRouter.apiType),
   );
   if (eligibleByApiType.length === 0) {
     throw new TypeError(`No provider route supports raw audio input for model ${model}`);
   }
-  const eligibleRouterOptions = pinned
-    ? eligibleByApiType
-    : eligibleByApiType.filter((option) => !option.unsupportedMethods?.includes(method));
+  const eligibleRouterOptions = eligibleByApiType.filter(
+    (option) => !option.unsupportedMethods?.includes(method),
+  );
   if (eligibleRouterOptions.length === 0) {
     throw AgentRuntimeError.chat({
       error: new Error(`No provider route supports ${method} for model ${model}`),
@@ -280,9 +240,13 @@ export const selectRouteOptions = async (
       provider: deps.id,
     });
   }
-  const routerOptions = pinned
-    ? [pinned.option]
-    : await applySortRouterOptions(deps, matchedRouter, model, eligibleRouterOptions, routeContext);
+  const routerOptions = await applySortRouterOptions(
+    deps,
+    matchedRouter,
+    model,
+    eligibleRouterOptions,
+    routeContext,
+  );
 
   return { matchedRouter, routerOptions };
 };

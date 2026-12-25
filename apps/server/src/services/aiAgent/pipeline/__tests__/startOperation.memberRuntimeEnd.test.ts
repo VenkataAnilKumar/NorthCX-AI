@@ -12,7 +12,6 @@ const setup = (sourceAccepts: boolean) => {
   const calls: string[] = [];
   const agentRuntimeService = {
     acceptsFileWorks: vi.fn(async () => sourceAccepts),
-    acceptsImageToolErrorCard: vi.fn(async () => sourceAccepts),
     acceptsMemberRuntimeEnd: vi.fn(async () => {
       calls.push('read-source');
       return sourceAccepts;

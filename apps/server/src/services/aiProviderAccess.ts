@@ -107,16 +107,6 @@ export const getUserScopedAiProviderRuntimeState = async (
       enabledAiModels,
       'chat',
     ),
-    enabledImageAiProviders: filterEnabledProvidersByModelType(
-      runtimeState.enabledImageAiProviders,
-      enabledAiModels,
-      'image',
-    ),
-    enabledVideoAiProviders: filterEnabledProvidersByModelType(
-      runtimeState.enabledVideoAiProviders,
-      enabledAiModels,
-      'video',
-    ),
     ...(isHiddenBuiltinModelsResolved
       ? { hiddenBuiltinModels }
       : { hiddenBuiltinModelsResolved: false }),

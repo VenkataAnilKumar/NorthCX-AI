@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { eq } from 'drizzle-orm';
 import type { AiProviderModelListItem } from 'model-bank';
-import { CHAT_MODEL_IMAGE_GENERATION_PARAMS } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
@@ -25,40 +24,10 @@ afterEach(async () => {
 });
 
 /**
- * Cards generated from a whitelisted chat model (`<id>:image`, `<id>:decision`) can collide
- * with a card the provider already lists under that id; the generated one wins.
+ * The `<id>:decision` card generated from a whitelisted chat model can collide with a card the
+ * provider already lists under that id; the generated one wins.
  */
 describe('AiModelModel.batchUpdateAiModels with generated models', () => {
-  it('should keep a generated image model when it follows a provider duplicate', async () => {
-    const baseModelId = 'gemini-3.1-flash-image-preview';
-    const generatedImageModelId = `${baseModelId}:image`;
-    const models = [
-      {
-        id: baseModelId,
-        type: 'chat',
-      },
-      {
-        displayName: 'Provider Image Model',
-        id: generatedImageModelId,
-        type: 'image',
-      },
-      {
-        displayName: 'NorthCX Image Model',
-        id: generatedImageModelId,
-        parameters: CHAT_MODEL_IMAGE_GENERATION_PARAMS,
-        type: 'image',
-      },
-    ] as AiProviderModelListItem[];
-
-    const result = await aiProviderModel.batchUpdateAiModels('openai', models);
-
-    expect(result).toHaveLength(2);
-    expect(await aiProviderModel.findById(generatedImageModelId)).toMatchObject({
-      displayName: 'NorthCX Image Model',
-      parameters: CHAT_MODEL_IMAGE_GENERATION_PARAMS,
-    });
-  });
-
   it('should keep a generated decision model when it follows a provider duplicate', async () => {
     const models = [
       { id: 'gpt-6-luna', type: 'chat' },

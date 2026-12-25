@@ -343,7 +343,7 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
 
         if (source === 'official') {
           if (builtinTools.some((t) => t.identifier === identifier)) {
-            // Builtin tools (northcx-web-browsing, northcx-image-generation, etc.) need no OAuth
+            // Builtin tools (northcx-web-browsing, northcx-user-memory, etc.) need no OAuth
             try {
               const agent = await agentModel.getAgentConfigById(agentId);
               if (!agent) return { content: `Agent "${agentId}" not found.`, success: false };

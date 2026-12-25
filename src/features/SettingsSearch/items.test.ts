@@ -20,7 +20,6 @@ const webContext: SettingsSearchContext = {
   isLogin: true,
   isMobile: false,
   isWindows: false,
-  showAiImage: true,
 };
 
 describe('settings search index', () => {

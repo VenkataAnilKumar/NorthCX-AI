@@ -465,7 +465,6 @@ export const dispatchClaimedAgentIntervention = async (
    */
   options: {
     acceptsFileWorks?: boolean;
-    acceptsImageToolErrorCard?: boolean;
     acceptsMemberRuntimeEnd?: boolean;
   } = {},
 ): Promise<{ execution?: ExecAgentResult; status: AgentInterventionReviewStatus }> => {
@@ -538,7 +537,6 @@ export const dispatchClaimedAgentIntervention = async (
           execution = await ctx.aiAgentService.execAgent({
             agentId: runtimeAction.agentId,
             acceptsFileWorks: options.acceptsFileWorks,
-            acceptsImageToolErrorCard: options.acceptsImageToolErrorCard,
             acceptsMemberRuntimeEnd: options.acceptsMemberRuntimeEnd,
             approvalResolutionRequestId: resolution.resolutionRequestId,
             approvalSourceOperationId: runtimeAction.operationId,
@@ -562,7 +560,6 @@ export const dispatchClaimedAgentIntervention = async (
           execution = await ctx.aiAgentService.execAgent({
             agentId: runtimeAction.agentId,
             acceptsFileWorks: options.acceptsFileWorks,
-            acceptsImageToolErrorCard: options.acceptsImageToolErrorCard,
             acceptsMemberRuntimeEnd: options.acceptsMemberRuntimeEnd,
             approvalResolutionRequestId: resolution.resolutionRequestId,
             approvalSourceOperationId: runtimeAction.operationId,

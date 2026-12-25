@@ -8,12 +8,10 @@ import { credsExecutor } from '@northcx/builtin-tool-creds/executor';
 import { goalExecutor } from '@northcx/builtin-tool-goal/client/executor';
 import { groupAgentBuilderExecutor } from '@northcx/builtin-tool-group-agent-builder/executor';
 import { groupManagementExecutor } from '@northcx/builtin-tool-group-management/executor';
-import { imageGenerationExecutor } from '@northcx/builtin-tool-image-generation/executor';
 import { knowledgeBaseExecutor } from '@northcx/builtin-tool-knowledge-base/client/executor';
 import { memoryExecutor } from '@northcx/builtin-tool-memory/executor';
 import { northcxAgentExecutor } from '@northcx/builtin-tool-northcx-agent/client/executor';
 import { taskExecutor } from '@northcx/builtin-tool-task/client/executor';
-import { videoGenerationExecutor } from '@northcx/builtin-tool-video-generation/executor';
 
 import type { IBuiltinToolExecutor } from '../types';
 import { a2uiExecutor } from './a2ui';
@@ -78,7 +76,6 @@ export const builtinToolExecutors = [
   groupAgentBuilderExecutor,
   groupManagementExecutor,
   goalExecutor,
-  imageGenerationExecutor,
   knowledgeBaseExecutor,
   browserExecutor,
   localSystemExecutorWithGitEffects,
@@ -89,7 +86,6 @@ export const builtinToolExecutors = [
   skillStoreExecutor,
   withPageEditHooks(skillsExecutor),
   taskExecutor,
-  videoGenerationExecutor,
   activatorExecutor,
   userInteractionExecutor,
   northcxAgentExecutor,

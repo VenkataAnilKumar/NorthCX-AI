@@ -40,7 +40,6 @@ import { goalReportRuntime } from './goalReport';
 import { goalSupervisorRuntime } from './goalSupervisor';
 import { groupAgentBuilderRuntime } from './groupAgentBuilder';
 import { groupManagementRuntime } from './groupManagement';
-import { imageGenerationRuntime } from './imageGeneration';
 import { knowledgeBaseRuntime } from './knowledgeBase';
 import { localSystemRuntime } from './localSystem';
 import { mcpEventsRuntime } from './mcpEvents';
@@ -59,7 +58,6 @@ import { taskRuntime } from './task';
 import type { ServerRuntimeFactory, ServerRuntimeRegistration } from './types';
 import { userInteractionRuntime } from './userInteraction';
 import { verifyResultRuntime } from './verifyResult';
-import { videoGenerationRuntime } from './videoGeneration';
 import { webBrowsingRuntime } from './webBrowsing';
 import { webhookRuntime } from './webhook';
 import { webhookDeliveryRuntime } from './webhookDelivery';
@@ -116,8 +114,6 @@ registerRuntimes([
   goalRuntime,
   goalReportRuntime,
   goalSupervisorRuntime,
-  imageGenerationRuntime,
-  videoGenerationRuntime,
   knowledgeBaseRuntime,
   attachmentsRuntime,
   northcxAgentRuntime,
