@@ -2,7 +2,6 @@ import type { ModelUsage } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type {
-  CreateImagePayload,
   EmbeddingsOptions,
   EmbeddingsPayload,
   GenerateObjectOptions,
@@ -83,37 +82,6 @@ describe('createRouterRuntime usage attribution', () => {
       expect(readRouteAttemptIdentity(metadata)).toEqual(second);
     },
   );
-
-  it('exposes the serving attempt identity to callers billing after createImage returns', async () => {
-    class MockRuntime implements NorthCXRuntimeAI {
-      createImage = vi.fn(async (_payload: CreateImagePayload) => ({ imageUrl: 'https://img' }));
-    }
-    const Runtime = createRouterRuntime({
-      id: 'northcx',
-      routers: [
-        {
-          apiType: 'openai',
-          id: 'router-1',
-          models: ['image-x'],
-          options: { id: 'channel-1' },
-          runtime: MockRuntime as any,
-        },
-      ],
-    });
-    const metadata: Record<string, unknown> = { traceId: 'trace-1', trigger: 'image' };
-
-    await new Runtime({ userId: 'user-1' }).createImage(
-      { model: 'image-x', params: { prompt: 'cat' } as any },
-      { metadata },
-    );
-
-    expect(readRouteAttemptIdentity(metadata)).toEqual({
-      attemptId: expect.any(String),
-      channelId: 'channel-1',
-      requestId: expect.any(String),
-      routerId: 'router-1',
-    });
-  });
 });
 
 describe('readRouteAttemptIdentity', () => {

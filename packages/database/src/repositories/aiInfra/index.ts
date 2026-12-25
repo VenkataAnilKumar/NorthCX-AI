@@ -11,7 +11,9 @@ import { isEmpty } from 'es-toolkit/compat';
 import type { AIChatModelCard, AiProviderModelListItem, EnabledAiModel } from 'model-bank';
 import {
   AiModelSourceEnum,
+  detectMediaModelType,
   isAiModelVisible,
+  isMediaModelType,
   normalizeAiModelType,
   resolveModelSearchDefaultSettings,
 } from 'model-bank';
@@ -70,6 +72,14 @@ const injectSearchSettings = (providerId: string, item: any) => {
   return item;
 };
 
+/**
+ * Rows of models that only make pictures, videos or music. "Fetch models" stored some of them as
+ * `chat`, because the provider sent no type, so a fetched row is also checked by its id.
+ */
+const isStoredMediaModel = (model: { id: string; source?: string | null; type?: string | null }) =>
+  isMediaModelType(model.type) ||
+  (model.source === AiModelSourceEnum.Remote && !!detectMediaModelType(model.id));
+
 export class AiInfraRepos {
   private userId: string;
   private db: NorthCXDatabase;
@@ -110,7 +120,10 @@ export class AiInfraRepos {
       source: 'builtin',
     })) as AiProviderListItem[];
 
-    const mergedProviders = mergeArrayById(builtinProviders, userProviders);
+    // Settings saved for a built-in provider that NorthCX no longer has stay stored but unlisted
+    const mergedProviders = mergeArrayById(builtinProviders, userProviders).filter(
+      (provider) => provider.source !== 'builtin' || orderMap.has(provider.id),
+    );
 
     // 3. Sort based on orderMap
     return mergedProviders.sort((a, b) => {
@@ -202,6 +215,7 @@ export class AiInfraRepos {
       .filter((item) => {
         if (item.providerId === BRANDING_PROVIDER) return false;
         if (builtinModelKeys.has(`${item.providerId}:${item.id}`)) return false;
+        if (isStoredMediaModel(item)) return false;
         return filterEnabled ? enabledProviderIds.has(item.providerId) && item.enabled : true;
       })
       .map((item) =>
@@ -230,19 +244,11 @@ export class AiInfraRepos {
     const enabledChatAiProviders = enabledAiProviders.filter((provider) => {
       return allModels.some((model) => model.providerId === provider.id && model.type === 'chat');
     });
-    const enabledImageAiProviders = enabledAiProviders.filter((provider) => {
-      return allModels.some((model) => model.providerId === provider.id && model.type === 'image');
-    });
-    const enabledVideoAiProviders = enabledAiProviders.filter((provider) => {
-      return allModels.some((model) => model.providerId === provider.id && model.type === 'video');
-    });
 
     return {
       enabledAiModels,
       enabledAiProviders,
       enabledChatAiProviders,
-      enabledImageAiProviders,
-      enabledVideoAiProviders,
       runtimeConfig,
     };
   };
@@ -364,10 +370,9 @@ export class AiInfraRepos {
     // Not modifying search settings here doesn't affect usage, but done for data consistency on get
     let mergedModel = mergeArrayById(defaultModels, aiModels) as AiProviderModelListItem[];
 
-    // Model type (chat/video/image/embedding/tts/stt) should always come from builtin config,
-    // because remote-fetched models from provider API (e.g. OpenAI /v1/models) don't return
-    // a type field, causing them to fallback to 'chat' and get saved to DB with wrong type.
-    // e.g. sora-2 is a video model but gets stored as 'chat' after "Fetch models".
+    // Model type (chat/embedding/tts/stt) should always come from builtin config, because
+    // remote-fetched models from provider API (e.g. OpenAI /v1/models) don't return a type
+    // field, causing them to fallback to 'chat' and get saved to DB with wrong type.
     const builtinTypeMap = new Map(defaultModels.map((m) => [m.id, m.type]));
     for (const m of mergedModel) {
       const builtinType = builtinTypeMap.get(m.id);
@@ -392,7 +397,9 @@ export class AiInfraRepos {
       (m) => builtinIds.has(m.id) || !AiModelModel.isPreferenceOnlyRow(m),
     );
 
-    mergedModel = mergedModel.filter(isAiModelVisible);
+    mergedModel = mergedModel.filter(
+      (m) => isAiModelVisible(m) && (builtinIds.has(m.id) || !isStoredMediaModel(m)),
+    );
 
     let list = mergedModel.map((m) =>
       injectSearchSettings(providerId, m),
@@ -443,11 +450,13 @@ export class AiInfraRepos {
         this.providerConfigs[providerId]?.serverModelLists ||
         (await this.getModelBankModels()).filter((model) => model.providerId === providerId);
 
-      return (presetList as AIChatModelCard[]).map<AiProviderModelListItem>((m) => ({
-        ...m,
-        enabled: m.enabled || false,
-        source: AiModelSourceEnum.Builtin,
-      }));
+      return (presetList as AIChatModelCard[])
+        .filter((m) => !isMediaModelType(m.type))
+        .map<AiProviderModelListItem>((m) => ({
+          ...m,
+          enabled: m.enabled || false,
+          source: AiModelSourceEnum.Builtin,
+        }));
     } catch (error) {
       console.error(error);
       // maybe provider id not exist

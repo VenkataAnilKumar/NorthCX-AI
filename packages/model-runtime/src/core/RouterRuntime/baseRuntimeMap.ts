@@ -6,7 +6,6 @@ import { NorthCXCloudflareAI } from '../../providers/cloudflare';
 import { NorthCXDeepSeekAI } from '../../providers/deepseek';
 import { NorthCXDoubaoSpeechAI } from '../../providers/doubaospeech';
 import { NorthCXElevenLabsAI } from '../../providers/elevenlabs';
-import { NorthCXFalAI } from '../../providers/fal';
 import { NorthCXFishAudioAI } from '../../providers/fishaudio';
 import { NorthCXGoogleAI } from '../../providers/google';
 import { NorthCXMetaAI } from '../../providers/meta';
@@ -31,7 +30,6 @@ export const baseRuntimeMap = {
   deepseek: NorthCXDeepSeekAI,
   doubaospeech: NorthCXDoubaoSpeechAI,
   elevenlabs: NorthCXElevenLabsAI,
-  fal: NorthCXFalAI,
   fishaudio: NorthCXFishAudioAI,
   google: NorthCXGoogleAI,
   meta: NorthCXMetaAI,

@@ -147,13 +147,6 @@ const textPricing = {
   ],
 };
 
-const imagePricing = {
-  approximatePricePerImage: 0.04,
-  approximatePricePerVideo: 0.8,
-  currency: 'USD',
-  units: [{ name: 'imageGeneration', rate: 0.04, strategy: 'fixed', unit: 'image' }],
-};
-
 const emptyLookupPricing = {
   currency: 'USD',
   units: [
@@ -379,34 +372,6 @@ describe('ModelDetailPanel pricing', () => {
     expect(container).toHaveTextContent('$5.00/M tokens');
     expect(container).toHaveTextContent('$25.00/M tokens');
     expect(container).not.toHaveTextContent('credits/M tokens');
-  });
-
-  it('renders branding provider image and video pricing in dollars', () => {
-    const imageResult = render(
-      <ModelDetailPanel
-        enabledList={createEnabledList('northcx', imagePricing)}
-        model="test-model"
-        pricingMode="image"
-        provider="northcx"
-      />,
-    );
-
-    expect(imageResult.container).toHaveTextContent('~ $0.04 / image');
-    expect(imageResult.container).not.toHaveTextContent('credits');
-
-    imageResult.unmount();
-
-    const videoResult = render(
-      <ModelDetailPanel
-        enabledList={createEnabledList('northcx', imagePricing)}
-        model="test-model"
-        pricingMode="video"
-        provider="northcx"
-      />,
-    );
-
-    expect(videoResult.container).toHaveTextContent('~ $0.80 / video');
-    expect(videoResult.container).not.toHaveTextContent('credits');
   });
 
   it('renders a placeholder for empty lookup pricing tables', () => {

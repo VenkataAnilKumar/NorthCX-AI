@@ -279,7 +279,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       plugins: [
         { identifier: 'plugin-a', mode: 'pinned' },
         { identifier: 'plugin-b', mode: 'disabled' },
-        { identifier: 'northcx-image-generation', mode: 'pinned' },
+        { identifier: 'northcx-agent-documents', mode: 'pinned' },
       ],
       provider: 'openai',
       systemRole: 'You are a helper',
@@ -297,8 +297,8 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     expect(toolManifestMapArg()).toHaveProperty('plugin-a');
     expect(disabledPluginIdsArg()).toContain('plugin-b');
     // Both the legacy pin and the implicit default remain discoverable.
-    expect(disabledPluginIdsArg()).not.toContain('northcx-image-generation');
-    expect(disabledPluginIdsArg()).not.toContain('northcx-video-generation');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-agent-documents');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-calculator');
   });
 
   it('normalizes legacy enableAgentMode=false to Agent mode activator while keeping custom mode up front', async () => {
@@ -306,7 +306,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       chatConfig: { enableAgentMode: false },
       id: 'agent-1',
       model: 'gpt-4',
-      plugins: [{ identifier: 'northcx-image-generation', mode: 'pinned' }],
+      plugins: [{ identifier: 'northcx-agent-documents', mode: 'pinned' }],
       provider: 'openai',
       systemRole: 'You are a helper',
     });
@@ -314,7 +314,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' } as any);
 
     expect(agentConfigPluginsArg()).toEqual([]);
-    expect(disabledPluginIdsArg()).not.toContain('northcx-image-generation');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-agent-documents');
   });
 
   it('treats a legacy manual preference like Agent mode: plugins that are on stay discoverable, disabled ones stay out', async () => {

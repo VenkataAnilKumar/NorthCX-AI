@@ -11,15 +11,6 @@ import type {
   GenerateObjectPayload,
 } from '../../types';
 import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
-import type { CreateImagePayload, CreateImageResponse } from '../../types/image';
-import type {
-  CreateVideoPayload,
-  CreateVideoResult,
-  HandleCreateVideoWebhookPayload,
-  HandleCreateVideoWebhookResult,
-  PollVideoStatusResult,
-  VideoGenerationCapabilities,
-} from '../../types/video';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import type { AssertContextWithinWindowOptions } from '../../utils/resolveSafeMaxTokens';
 import type { ResponsesToolAnchoringMode } from '../protocols/openaiResponses/toolAnchoring';
@@ -43,23 +34,6 @@ export type ResponseCreateParamsWithPromptCacheKey = (
   OpenAI.Responses.ResponseCreateParamsStreaming | OpenAI.Responses.ResponseCreateParams
 ) &
   OpenAIExtraParams;
-// Exclude openai's own `provider` (added in openai SDK 6.45.0 as `provider?: Provider`
-// for its third-party-provider feature) — otherwise intersecting it with our
-// `provider: string` collapses to `Provider & string`, breaking every call site
-// that passes a plain provider id string.
-export type CreateImageOptions = Omit<ClientOptions, 'apiKey' | 'provider'> &
-  ModelIdMappingOptions & {
-    apiKey: string;
-    provider: string;
-  };
-
-// See CreateImageOptions above: drop openai's `provider` so ours stays `string`.
-export type CreateVideoOptions = Omit<ClientOptions, 'apiKey' | 'provider'> &
-  ModelIdMappingOptions & {
-    apiKey: string;
-    provider: string;
-  };
-
 export interface CustomClientOptions<T extends Record<string, any> = any> {
   createChatCompletionStream?: (
     client: any,
@@ -141,14 +115,6 @@ export interface OpenAICompatibleFactoryOptions<T extends Record<string, any> = 
     useResponseModels?: Array<string | RegExp>;
   };
   constructorOptions?: ConstructorOptions<T>;
-  createImage?: (
-    payload: CreateImagePayload,
-    options: CreateImageOptions,
-  ) => Promise<CreateImageResponse>;
-  createVideo?: (
-    payload: CreateVideoPayload,
-    options: CreateVideoOptions,
-  ) => Promise<CreateVideoResult>;
   customClient?: CustomClientOptions<T>;
   debug?: {
     chatCompletion: () => boolean;
@@ -186,14 +152,6 @@ export interface OpenAICompatibleFactoryOptions<T extends Record<string, any> = 
      */
     useToolsCalling?: boolean;
   };
-  handleCreateVideoWebhook?: (
-    payload: HandleCreateVideoWebhookPayload,
-    options: CreateVideoOptions,
-  ) => Promise<HandleCreateVideoWebhookResult>;
-  handlePollVideoStatus?: (
-    inferenceId: string,
-    options: CreateVideoOptions,
-  ) => Promise<PollVideoStatusResult>;
   models?:
     | ((params: { client: OpenAI; options?: ConstructorOptions<T> }) => Promise<ChatModelCard[]>)
     | {
@@ -231,6 +189,4 @@ export interface OpenAICompatibleFactoryOptions<T extends Record<string, any> = 
       options: ConstructorOptions<T>;
     }) => ResponsesToolAnchoringMode | undefined;
   };
-  videoGenerationCapabilities?:
-    VideoGenerationCapabilities | ((model: string) => VideoGenerationCapabilities);
 }

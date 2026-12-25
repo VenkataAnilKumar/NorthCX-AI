@@ -5,19 +5,12 @@ import {
   type ReasoningEffortLevel,
 } from 'model-bank/aiModel';
 
-/**
- * Model types selectable when creating or editing a custom model.
- *
- * `image` and `video` are intentionally excluded: generation relies on a model-bank
- * `parameters` schema that this form cannot edit yet, so custom image/video models end up
- * schema-less and break model switching on the generation pages.
- */
+/** Model types selectable when creating or editing a custom model. */
 export const CUSTOM_MODEL_TYPES: AiModelType[] = [
   'chat',
   'embedding',
   'tts',
   'asr',
-  'text2music',
   'realtime',
   'decision',
 ];

@@ -136,12 +136,12 @@ vi.mock('@/store/tool', () => ({
         type: 'builtin' as const,
       },
       {
-        identifier: 'northcx-image-generation',
+        identifier: 'northcx-unit-converter',
         manifest: {
           api: [
             {
-              description: 'Generate image',
-              name: 'generateImage',
+              description: 'Convert a unit',
+              name: 'convertUnit',
               parameters: {
                 properties: {
                   prompt: { type: 'string' },
@@ -151,35 +151,10 @@ vi.mock('@/store/tool', () => ({
               },
             },
           ],
-          identifier: 'northcx-image-generation',
+          identifier: 'northcx-unit-converter',
           meta: {
-            title: 'Image Generation',
-            avatar: 'I',
-          },
-          type: 'builtin',
-        } as unknown as ToolManifest,
-        type: 'builtin' as const,
-      },
-      {
-        identifier: 'northcx-video-generation',
-        manifest: {
-          api: [
-            {
-              description: 'Generate video',
-              name: 'generateVideo',
-              parameters: {
-                properties: {
-                  prompt: { type: 'string' },
-                },
-                required: ['prompt'],
-                type: 'object',
-              },
-            },
-          ],
-          identifier: 'northcx-video-generation',
-          meta: {
-            avatar: 'V',
-            title: 'Video Generation',
+            title: 'Unit converter',
+            avatar: 'U',
           },
           type: 'builtin',
         } as unknown as ToolManifest,
@@ -233,7 +208,6 @@ let mockCurrentChatConfig: {
   skillActivateMode?: 'auto' | 'manual';
   toolMode?: 'agent' | 'chat' | 'custom';
 } = {};
-let mockImageOutputSupport = false;
 
 vi.mock('@/store/agent', () => ({
   getAgentStoreState: () => ({}),
@@ -267,9 +241,7 @@ vi.mock('@/store/agent/selectors', () => ({
 }));
 
 vi.mock('@/store/aiInfra', () => ({
-  aiModelSelectors: {
-    isModelSupportImageOutput: () => () => mockImageOutputSupport,
-  },
+  aiModelSelectors: {},
   getAiInfraStoreState: () => ({}),
 }));
 
@@ -303,7 +275,6 @@ describe('toolEngineering', () => {
     mockCurrentAgentAutoPlugins = [];
     mockIsCanUseFC = true;
     mockCurrentChatConfig = {};
-    mockImageOutputSupport = false;
     mockServerConfig = {};
     mockFeatureFlags = {};
     mockConnectors = [];
@@ -429,9 +400,8 @@ describe('toolEngineering', () => {
   });
 
   describe('createChatToolsEngine', () => {
-    it('should not auto-enable image generation in chat mode', () => {
+    it('should not auto-enable an optional tool in chat mode', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockImageOutputSupport = false;
 
       const toolsEngine = createAgentToolsEngine({
         model: 'claude-sonnet',
@@ -444,13 +414,12 @@ describe('toolEngineering', () => {
         provider: 'anthropic',
       });
 
-      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-unit-converter');
     });
 
-    it('defers pinned image generation to the activator when legacy enableAgentMode=false normalizes to agent mode', () => {
+    it('defers a pinned tool to the activator when legacy enableAgentMode=false normalizes to agent mode', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['northcx-image-generation'];
-      mockImageOutputSupport = false;
+      mockCurrentAgentPlugins = ['northcx-unit-converter'];
 
       const toolsEngine = createAgentToolsEngine({
         model: 'claude-sonnet',
@@ -463,31 +432,12 @@ describe('toolEngineering', () => {
         provider: 'anthropic',
       });
 
-      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-unit-converter');
     });
 
-    it('should not enable image generation in chat mode when model has native image output', () => {
+    it('should not enable a pinned tool in chat mode when model cannot call tools', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['northcx-image-generation'];
-      mockImageOutputSupport = true;
-
-      const toolsEngine = createAgentToolsEngine({
-        model: 'gpt-image-chat',
-        provider: 'openai',
-      });
-
-      const result = toolsEngine.generateToolsDetailed({
-        toolIds: ['northcx-image-generation'],
-        model: 'gpt-image-chat',
-        provider: 'openai',
-      });
-
-      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
-    });
-
-    it('should not enable image generation in chat mode when model cannot call tools', () => {
-      mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['northcx-image-generation'];
+      mockCurrentAgentPlugins = ['northcx-unit-converter'];
       mockIsCanUseFC = false;
 
       const toolsEngine = createAgentToolsEngine({
@@ -496,48 +446,12 @@ describe('toolEngineering', () => {
       });
 
       const result = toolsEngine.generateToolsDetailed({
-        toolIds: ['northcx-image-generation'],
+        toolIds: ['northcx-unit-converter'],
         model: 'plain-text-model',
         provider: 'test',
       });
 
-      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
-    });
-
-    it('defers pinned video generation to the activator when legacy enableAgentMode=false normalizes to agent mode', () => {
-      mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['northcx-video-generation'];
-
-      const toolsEngine = createAgentToolsEngine({
-        model: 'claude-sonnet',
-        provider: 'anthropic',
-      });
-
-      const result = toolsEngine.generateToolsDetailed({
-        toolIds: [],
-        model: 'claude-sonnet',
-        provider: 'anthropic',
-      });
-
-      expect(result.enabledToolIds).not.toContain('northcx-video-generation');
-    });
-
-    it('should not enable video generation in chat mode when model cannot call tools', () => {
-      mockCurrentChatConfig = { enableAgentMode: false };
-      mockIsCanUseFC = false;
-
-      const toolsEngine = createAgentToolsEngine({
-        model: 'plain-text-model',
-        provider: 'test',
-      });
-
-      const result = toolsEngine.generateToolsDetailed({
-        toolIds: [],
-        model: 'plain-text-model',
-        provider: 'test',
-      });
-
-      expect(result.enabledToolIds).not.toContain('northcx-video-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-unit-converter');
     });
 
     it('should include web browsing tool as default when no tools are provided', () => {
@@ -664,11 +578,11 @@ describe('toolEngineering', () => {
         toolIds: [],
       });
 
-      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-unit-converter');
     });
 
     it('should allow opted-in image generation explicit activation in agent mode', () => {
-      mockCurrentAgentAutoPlugins = ['northcx-image-generation'];
+      mockCurrentAgentAutoPlugins = ['northcx-unit-converter'];
       const toolsEngine = createAgentToolsEngine({
         model: 'gpt-4',
         provider: 'openai',
@@ -679,10 +593,10 @@ describe('toolEngineering', () => {
         model: 'gpt-4',
         provider: 'openai',
         skipDefaultTools: true,
-        toolIds: ['northcx-image-generation'],
+        toolIds: ['northcx-unit-converter'],
       });
 
-      expect(result.enabledToolIds).toContain('northcx-image-generation');
+      expect(result.enabledToolIds).toContain('northcx-unit-converter');
     });
   });
 

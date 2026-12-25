@@ -31,7 +31,6 @@ const run = ({
     disabledPluginIds: getFeatureDisabledToolIds({ enableWebhook }),
     executionTarget: 'sandbox',
     localExecutionReady: false,
-    model: { canUseFC: true },
     runtimePluginIds,
   };
   const rules = resolveToolRules(request);

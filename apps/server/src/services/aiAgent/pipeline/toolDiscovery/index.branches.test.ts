@@ -374,13 +374,13 @@ describe('discoverTools — connector discovery', () => {
   it('reads a connector pinned before the two-state switch as on, not invoked up front', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { plugins: ['northcx-notion', 'community-mcp', 'northcx-image-generation'] },
+      agentConfig: { plugins: ['northcx-notion', 'community-mcp', 'northcx-artifacts'] },
     }).promise;
 
     expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
     // A pinned builtin tool keeps its pin; only connectors lost that state.
-    expect(result.agentPlugins).toEqual(['northcx-image-generation']);
+    expect(result.agentPlugins).toEqual(['northcx-artifacts']);
   });
 
   it('limits connector discovery to the custom toolset', async () => {

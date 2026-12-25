@@ -25,16 +25,6 @@ const CONTEXT_CONFIGS: ContextConfig[] = [
     type: 'group',
   },
   {
-    matcher: /^\/image$/,
-    name: 'Painting',
-    type: 'painting',
-  },
-  {
-    matcher: /^\/video$/,
-    name: 'Video',
-    type: 'video',
-  },
-  {
     captureSubPath: true,
     matcher: /^\/settings(?:\/([^/]+))?/,
     name: 'Settings',

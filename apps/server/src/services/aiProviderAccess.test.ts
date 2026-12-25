@@ -97,8 +97,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
       enabledAiModels: [hiddenChatModel, visibleImageModel],
       enabledAiProviders: [northcxProvider, openaiProvider],
       enabledChatAiProviders: [northcxProvider],
-      enabledImageAiProviders: [openaiProvider],
-      enabledVideoAiProviders: [],
       runtimeConfig: {},
     };
     mockGetHiddenBuiltinModelsForUser.mockResolvedValue([
@@ -121,8 +119,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
       enabledAiModels: [],
       enabledAiProviders: [],
       enabledChatAiProviders: [],
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       runtimeConfig: {},
     };
     mockGetHiddenBuiltinModelsForUser.mockResolvedValue([]);
@@ -138,8 +134,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
       enabledAiModels: [],
       enabledAiProviders: [],
       enabledChatAiProviders: [],
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       runtimeConfig: {},
     };
     mockGetHiddenBuiltinModelsForUser.mockResolvedValue([
@@ -160,8 +154,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
       enabledAiModels: [],
       enabledAiProviders: [],
       enabledChatAiProviders: [],
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       runtimeConfig: {},
     };
     mockGetHiddenBuiltinModelsForUser.mockResolvedValue(undefined);
@@ -185,8 +177,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
       ],
       enabledAiProviders: [provider],
       enabledChatAiProviders: [provider],
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       runtimeConfig: {},
     };
     mockGetHiddenBuiltinModelsForUser.mockResolvedValue(undefined);
@@ -196,8 +186,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
     expect(result).toMatchObject({
       enabledAiModels: [],
       enabledChatAiProviders: [],
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       hiddenBuiltinModelsResolved: false,
       runtimeConfig: {},
     });
@@ -214,8 +202,6 @@ describe('getUserScopedAiProviderRuntimeState', () => {
           enabledAiModels: [],
           enabledAiProviders: [],
           enabledChatAiProviders: [],
-          enabledImageAiProviders: [],
-          enabledVideoAiProviders: [],
           runtimeConfig: { northcx: {} as never },
         }),
         { throwOnUnresolvedAccess: true },

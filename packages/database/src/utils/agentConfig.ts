@@ -24,8 +24,6 @@ export const getNewAgentPlugins = (
     return config.plugins;
 
   return [
-    { identifier: 'northcx-image-generation', mode: 'auto' },
-    { identifier: 'northcx-video-generation', mode: 'auto' },
     { identifier: 'northcx-agent-documents', mode: 'auto' },
     { identifier: 'northcx-agent', mode: 'auto' },
   ];

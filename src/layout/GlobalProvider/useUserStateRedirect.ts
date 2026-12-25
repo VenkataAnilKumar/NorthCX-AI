@@ -22,7 +22,6 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   'goal',
   'goals',
   'group',
-  'image',
   'marketplace',
   'me',
   'memory',
@@ -39,7 +38,6 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   'task',
   'tasks',
   'verify-im',
-  'video',
 ]);
 
 const FIRST_SEGMENT_REGEX = /^\/([^/?#]+)/;

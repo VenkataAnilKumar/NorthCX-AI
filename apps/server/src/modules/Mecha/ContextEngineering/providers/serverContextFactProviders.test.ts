@@ -654,8 +654,6 @@ describe('createServerContextFactProviders', () => {
       enabledAiModels,
       enabledAiProviders: enabledChatAiProviders,
       enabledChatAiProviders,
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
       runtimeConfig: {},
     });
     const list = () => createServerContextFactProviders(source()).listEnabledProviders!();

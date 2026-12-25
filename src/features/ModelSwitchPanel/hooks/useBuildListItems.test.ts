@@ -10,7 +10,6 @@ import {
   FAVORITES_TAB,
   MAX_PINNED_NEW_MODELS,
   type ModelListView,
-  resolveListGuardOptions,
 } from './useBuildListItems';
 
 const model = (id: string, displayName = id, releasedAt?: string) =>
@@ -516,17 +515,5 @@ describe('buildListView', () => {
       'gpt-6-terra',
       'gpt-6-sol',
     ]);
-  });
-});
-
-describe('resolveListGuardOptions', () => {
-  const featuredModels = [{ modelId: 'auto', providerId: 'northcx' }];
-
-  it('applies the guard to chat lists, including a list the host narrowed', () => {
-    expect(resolveListGuardOptions(false, featuredModels)).toEqual(featuredModels);
-  });
-
-  it('keeps generation lists as given', () => {
-    expect(resolveListGuardOptions(true, featuredModels)).toBeUndefined();
   });
 });

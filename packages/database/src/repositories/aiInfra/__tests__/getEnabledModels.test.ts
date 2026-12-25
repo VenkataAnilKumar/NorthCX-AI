@@ -59,6 +59,29 @@ describe('AiInfraRepos', () => {
       });
     });
 
+    it('leaves out stored models that only make pictures, videos or music', async () => {
+      const result = await getMergedModels(
+        [{ enabled: true, id: 'openai' }] as AiProviderListItem[],
+        [
+          {
+            enabled: true,
+            id: 'gpt-image-2',
+            providerId: 'openai',
+            source: 'remote',
+            type: 'image',
+          },
+          // Fetched without a type, so an earlier version stored it as a chat model
+          { enabled: true, id: 'sora-2', providerId: 'openai', source: 'remote', type: 'chat' },
+          { enabled: true, id: 'gpt-new', providerId: 'openai', source: 'remote', type: 'chat' },
+          // The person added this one and chose its type
+          { enabled: true, id: 'flux-chat', providerId: 'openai', source: 'custom', type: 'chat' },
+        ] as unknown as Awaited<ReturnType<AiInfraRepos['aiModelModel']['getAllModels']>>,
+        [],
+      );
+
+      expect(result.map((model) => model.id)).toEqual(['gpt-new', 'flux-chat']);
+    });
+
     it('should merge builtin and user models correctly', async () => {
       const mockProviders = [
         { enabled: true, id: 'openai', name: 'OpenAI', sort: 1, source: 'builtin' as const },

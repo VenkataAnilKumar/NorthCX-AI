@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   CHANNELS_HIDDEN_BY_DEFAULT,
-  GENERATION_IN_MORE_BY_DEFAULT,
   MEMORY_IN_MORE_BY_DEFAULT,
   SKILLS_IN_MORE_BY_DEFAULT,
 } from '@/store/global/selectors/systemStatus';
@@ -14,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   channelsEnabled: true,
   favorites: [{ id: 'f1' }] as unknown[] | undefined,
   favoritesError: undefined as Error | undefined,
-  links: ['tasks', 'image'],
+  links: ['tasks', 'community'],
   recents: [{ id: 'r1' }] as unknown[] | undefined,
   openCustomizeSidebarModal: vi.fn(),
   status: {} as { hiddenSidebarSections?: string[]; sidebarItems?: string[] },
@@ -69,14 +68,14 @@ describe('useSidebarSectionMenuItems', () => {
     mocks.channelsEnabled = true;
     mocks.favorites = [{ id: 'f1' }];
     mocks.favoritesError = undefined;
-    mocks.links = ['tasks', 'image'];
+    mocks.links = ['tasks', 'community'];
     mocks.recents = [{ id: 'r1' }];
     mocks.openCustomizeSidebarModal.mockReset();
     mocks.updateSystemStatus.mockReset();
-    // Channels and Generation shown: the user turned them back on after the defaults moved them.
+    // Channels shown: the user turned them back on after the default moved them.
     // Saved by hand after Recents moved to the bottom (the marker), so it is kept as is.
     mocks.status = {
-      hiddenSidebarSections: [CHANNELS_HIDDEN_BY_DEFAULT, GENERATION_IN_MORE_BY_DEFAULT],
+      hiddenSidebarSections: [CHANNELS_HIDDEN_BY_DEFAULT],
       sidebarItems: [
         'tasks',
         'favorites',
@@ -84,7 +83,7 @@ describe('useSidebarSectionMenuItems', () => {
         'agent',
         'channels',
         '__spacer__',
-        'image',
+        'community',
         '__recents_last__',
       ],
     };
@@ -122,7 +121,6 @@ describe('useSidebarSectionMenuItems', () => {
     mocks.status.hiddenSidebarSections = [
       'recents',
       CHANNELS_HIDDEN_BY_DEFAULT,
-      GENERATION_IN_MORE_BY_DEFAULT,
       SKILLS_IN_MORE_BY_DEFAULT,
       MEMORY_IN_MORE_BY_DEFAULT,
     ];
@@ -134,7 +132,6 @@ describe('useSidebarSectionMenuItems', () => {
       hiddenSidebarSections: [
         'recents',
         CHANNELS_HIDDEN_BY_DEFAULT,
-        GENERATION_IN_MORE_BY_DEFAULT,
         SKILLS_IN_MORE_BY_DEFAULT,
         MEMORY_IN_MORE_BY_DEFAULT,
         'favorites',
@@ -177,9 +174,9 @@ describe('useSidebarSectionMenuItems', () => {
     const { sidebarItems } = mocks.updateSystemStatus.mock.calls[0][0] as {
       sidebarItems: string[];
     };
-    const imageIndex = sidebarItems.indexOf('image');
-    expect(sidebarItems.slice(imageIndex, imageIndex + 6)).toEqual([
-      'image',
+    const linkIndex = sidebarItems.indexOf('community');
+    expect(sidebarItems.slice(linkIndex, linkIndex + 6)).toEqual([
+      'community',
       'favorites',
       'recents',
       'project',
@@ -192,7 +189,15 @@ describe('useSidebarSectionMenuItems', () => {
     mocks.channelsEnabled = false;
     mocks.status = {
       hiddenSidebarSections: ['recents'],
-      sidebarItems: ['tasks', 'agent', 'recents', 'channels', 'favorites', '__spacer__', 'image'],
+      sidebarItems: [
+        'tasks',
+        'agent',
+        'recents',
+        'channels',
+        'favorites',
+        '__spacer__',
+        'community',
+      ],
     };
 
     const moveUp = find(itemsFor('favorites'), 'moveUp');
@@ -215,7 +220,7 @@ describe('useSidebarSectionMenuItems', () => {
       'favorites',
       'agent',
       '__spacer__',
-      'image',
+      'community',
     ];
 
     const moveUp = find(itemsFor('channels'), 'moveUp');

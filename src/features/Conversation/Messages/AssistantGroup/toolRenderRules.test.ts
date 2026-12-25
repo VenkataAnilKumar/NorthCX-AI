@@ -29,25 +29,6 @@ describe('isImageBearingTool', () => {
     expect(isImageBearingTool(cc())).toBe(false);
     expect(isImageBearingTool(cc({ images: [{}] }))).toBe(false);
   });
-
-  it('is true for a generateImage result with a finished asset', () => {
-    expect(
-      isImageBearingTool({
-        apiName: 'generateImage',
-        id: 't',
-        identifier: 'northcx-image-generation',
-        result: { content: 'x', id: 'r', state: { generations: [{ asset: { url: 'u' } }] } },
-      } as any),
-    ).toBe(true);
-    expect(
-      isImageBearingTool({
-        apiName: 'generateImage',
-        id: 't',
-        identifier: 'northcx-image-generation',
-        result: { content: 'x', id: 'r', state: { generations: [{ asset: null }] } },
-      } as any),
-    ).toBe(false);
-  });
 });
 
 describe('isImageOutputTool', () => {
@@ -73,25 +54,6 @@ describe('isImageOutputTool', () => {
         } as any),
       ).toBe(true);
     }
-  });
-
-  it('is true for a generateImage result only once it carries a finished asset', () => {
-    expect(
-      isImageOutputTool({
-        apiName: 'generateImage',
-        id: 't',
-        identifier: 'northcx-image-generation',
-        result: { content: 'x', id: 'r', state: { generations: [{ asset: { url: 'u' } }] } },
-      } as any),
-    ).toBe(true);
-    expect(
-      isImageOutputTool({
-        apiName: 'generateImage',
-        id: 't',
-        identifier: 'northcx-image-generation',
-        result: { content: 'x', id: 'r', state: { generations: [{ asset: null }] } },
-      } as any),
-    ).toBe(false);
   });
 });
 

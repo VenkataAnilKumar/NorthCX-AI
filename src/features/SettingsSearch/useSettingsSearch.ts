@@ -134,7 +134,7 @@ export const useSettingsSearch = (
     mergedTabs,
     providerUrl = getPersonalProviderUrl,
   } = scope;
-  const { hideDocs, showAiImage } = useServerConfigStore(featureFlagsSelectors);
+  const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const enableChannels = useChannelsEnabled();
   const enableComposio = useServerConfigStore(serverConfigSelectors.enableComposio);
@@ -160,7 +160,6 @@ export const useSettingsSearch = (
       isLogin: !!isLogin,
       isMobile: isMobileSurface(),
       isWindows: getPlatform() === 'Windows',
-      showAiImage: !!showAiImage,
     };
 
     // Tab-level entries first so they rank above item-level matches.
@@ -310,7 +309,6 @@ export const useSettingsSearch = (
     hasEmail,
     hideDocs,
     isLogin,
-    showAiImage,
   ]);
 
   // Load the pinyin dict only when the index actually contains Han text, so

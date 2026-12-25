@@ -115,8 +115,6 @@ export default {
 
   'cmdk.keywords.pages': 'documents write notes',
 
-  'cmdk.keywords.painting': 'painting art generate draw',
-
   'cmdk.keywords.plans': 'subscription plan upgrade pricing',
 
   'cmdk.keywords.profile': 'profile user account personal',
@@ -141,8 +139,6 @@ export default {
 
   'cmdk.keywords.usage': 'usage statistics consumption quota',
 
-  'cmdk.keywords.video': 'video,generate,seedance,kling',
-
   'cmdk.memory': 'Memory',
 
   'cmdk.mentionAgent': 'Mention assistant',
@@ -165,8 +161,6 @@ export default {
   'cmdk.openSettings': 'Open settings',
 
   'cmdk.pages': 'Pages',
-
-  'cmdk.painting': 'Image',
 
   'cmdk.resource': 'Library',
 
@@ -234,8 +228,6 @@ export default {
   'cmdk.themeLight': 'Light',
   'cmdk.toOpen': 'Open',
   'cmdk.toSelect': 'Select',
-
-  'cmdk.video': 'AI video',
 
   'betaFeedback.collapse': 'Collapse',
   'betaFeedback.desc':
@@ -341,8 +333,6 @@ export default {
   'footer.star.title': 'Star us on GitHub',
   'footer.title': 'Like our product?',
   'fullscreen': 'Full screen mode',
-  'generation.hero.taglinePrefix': 'Start creating with',
-  'generation.promptModeration.blocked': 'Content policy check failed. Please revise your prompt.',
   'historyRange': 'History range',
   'home.suggestQuestions': 'Try these examples',
   'import': 'Import',
@@ -608,7 +598,6 @@ export default {
     'You can adjust the schedule after creating the task.',
   'taskTemplate.schedule.weekly': 'Every {{weekday}} at {{time}}',
   'taskTemplate.section.title': 'Try these scheduled tasks',
-  'tab.image': 'Image',
   'tab.audio': 'Audio',
   'tab.chat': 'Chat',
   'tab.projects': 'Projects',
@@ -623,14 +612,12 @@ export default {
   'tab.tools': 'Tools and connectors',
   'tab.me': 'Me',
   'tab.memory': 'Memory',
-  'tab.music': 'Music',
   'tab.pages': 'Pages',
   'tab.resource': 'Files',
   'tab.search': 'Search',
   'tab.setting': 'Settings',
   'tab.skills': 'Skills',
   'tab.tasks': 'Tasks',
-  'tab.video': 'Video',
   'taskDock.activeOf': '{{active}} running · {{total}} total',
   'taskDock.cancelAll': 'Cancel all',
   'taskDock.collapse': 'Collapse',

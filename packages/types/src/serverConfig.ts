@@ -4,7 +4,6 @@ import type { PartialDeep } from 'type-fest';
 import type {
   GlobalLLMProviderKey,
   UserDefaultAgent,
-  UserImageConfig,
   UserServiceModelConfig,
 } from './user/settings';
 
@@ -118,7 +117,6 @@ export type IFeatureFlagsState = {
   hideDocs: boolean | undefined;
   hideGitHub: boolean | undefined;
   isAgentEditable: boolean | undefined;
-  showAiImage: boolean | undefined;
   showMarket: boolean | undefined;
   showOpenAIApiKey: boolean | undefined;
   showOpenAIProxyUrl: boolean | undefined;
@@ -227,7 +225,6 @@ export interface GlobalServerConfig {
    * counts it as this app when it recognizes file links.
    */
   fileLinkOrigin?: string;
-  image?: PartialDeep<UserImageConfig>;
   /**
    * Whether the server can relay an LLM call to a browser tab (Agent Gateway
    * with its service token + Redis). The one-shot relay is used only then.

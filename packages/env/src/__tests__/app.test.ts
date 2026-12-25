@@ -110,32 +110,17 @@ describe('APP_URL fallback', () => {
   });
 });
 
-describe('video generation completion settings', () => {
+describe('webhook proxy setting', () => {
   beforeEach(() => {
     vi.resetModules();
-    delete process.env.VIDEO_GENERATION_PREFER_WEBHOOK;
     delete process.env.WEBHOOK_PROXY_URL;
   });
 
-  it('should default to polling', async () => {
-    const { getAppConfig } = await import('../app');
-
-    expect(getAppConfig().VIDEO_GENERATION_PREFER_WEBHOOK).toBe(false);
-  });
-
-  it('should enable the webhook preference with an explicit flag', async () => {
-    process.env.VIDEO_GENERATION_PREFER_WEBHOOK = '1';
-
-    const { getAppConfig } = await import('../app');
-
-    expect(getAppConfig().VIDEO_GENERATION_PREFER_WEBHOOK).toBe(true);
-  });
-
   it('should expose the typed webhook proxy URL', async () => {
-    process.env.WEBHOOK_PROXY_URL = 'https://video-webhook.example.com';
+    process.env.WEBHOOK_PROXY_URL = 'https://webhook.example.com';
 
     const { getAppConfig } = await import('../app');
 
-    expect(getAppConfig().WEBHOOK_PROXY_URL).toBe('https://video-webhook.example.com');
+    expect(getAppConfig().WEBHOOK_PROXY_URL).toBe('https://webhook.example.com');
   });
 });

@@ -1,5 +1,5 @@
 import { Flexbox } from '@lobehub/ui';
-import { type ComponentType, type FC, type ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 import { useMemo } from 'react';
 import { Rnd } from 'react-rnd';
 
@@ -15,7 +15,6 @@ import { usePanelWidthConstraints } from '../hooks/usePanelWidthConstraints';
 import { styles } from '../styles';
 import { resolvePanelHiddenPredicate } from '../utils';
 import { List } from './List';
-import type { PricingMode } from './ModelDetailPanel';
 
 interface PanelContentProps {
   /** Muted text shown after the active model's name, e.g. its reasoning effort */
@@ -24,16 +23,13 @@ interface PanelContentProps {
   /** Pinned below the list across the full panel width; see `ModelSwitchPanelProps.footer`. */
   footer?: ReactNode;
   model?: string;
-  ModelItemComponent?: ComponentType<any>;
   notice?: ReactNode;
   onModelChange?: (params: { model: string; provider: string }) => Promise<void>;
   onOpenChange?: (open: boolean) => void;
-  pricingMode?: PricingMode;
   provider?: string;
 }
 
 export const PanelContent: FC<PanelContentProps> = ({
-  ModelItemComponent,
   activeSecondaryText,
   enabledList: enabledListProp,
   footer,
@@ -41,7 +37,6 @@ export const PanelContent: FC<PanelContentProps> = ({
   notice,
   onModelChange: onModelChangeProp,
   onOpenChange,
-  pricingMode,
   provider: providerProp,
 }) => {
   // Unfiltered on purpose: `List` applies the business guard, keeping models it disables
@@ -84,11 +79,9 @@ export const PanelContent: FC<PanelContentProps> = ({
         </Flexbox>
       )}
       <List
-        ModelItemComponent={ModelItemComponent}
         activeSecondaryText={activeSecondaryText}
         enabledList={enabledList}
         model={modelProp}
-        pricingMode={pricingMode}
         provider={providerProp}
         onModelChange={onModelChangeProp}
         onOpenChange={onOpenChange}

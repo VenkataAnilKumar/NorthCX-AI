@@ -184,7 +184,6 @@ export class UserModel {
 
         settingsGeneral: userSettings.general,
         settingsHotkey: userSettings.hotkey,
-        settingsImage: userSettings.image,
         settingsKeyVaults: userSettings.keyVaults,
         settingsLanguageModel: userSettings.languageModel,
         settingsMarket: userSettings.market,
@@ -219,7 +218,6 @@ export class UserModel {
       defaultAgent: state.settingsDefaultAgent || {},
       general: state.settingsGeneral || {},
       hotkey: state.settingsHotkey || {},
-      image: state.settingsImage || {},
       keyVaults: decryptKeyVaults,
       languageModel: state.settingsLanguageModel || {},
       market: state.settingsMarket || undefined,

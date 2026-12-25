@@ -36,7 +36,6 @@ export interface UserSystemAgentConfig {
    */
   fileEmbedding: SystemAgentItem;
   followUpAction: SystemAgentItem;
-  generationTopic: SystemAgentItem;
   /** Model used to turn a persistent goal into its standing acceptance criteria. */
   goal: SystemAgentItem;
   inputCompletion: SystemAgentItem;

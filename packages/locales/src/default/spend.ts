@@ -74,7 +74,7 @@ export default {
   'table.columns.type.title': 'Type',
   'table.agentShareDesc':
     'Every model call a visitor of this share triggered, billed to your account.',
-  'table.desc': 'Details of spend for text generation, embedding, image generation, etc.',
+  'table.desc': 'Details of spend for text generation, embedding, speech and more.',
   'table.empty.clearFilters': 'Clear filters',
   'table.empty.description': 'Every request you run is listed here with its cost.',
   'table.empty.filteredDescription': 'Try a different model, type, or date range.',

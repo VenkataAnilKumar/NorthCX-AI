@@ -131,7 +131,6 @@ export const openrouterGoogleModels: AIChatModelCard[] = [
     id: 'google/gemini-nano-banana-3',
     maxOutput: 65_536,
     pricing: {
-      approximatePricePerImage: 0.038,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -162,7 +161,6 @@ export const openrouterGoogleModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 65_536,
     pricing: {
-      approximatePricePerImage: 0.067,
       units: [
         { name: 'imageOutput', rate: 60, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.25, strategy: 'fixed', unit: 'millionTokens' },
@@ -192,7 +190,6 @@ export const openrouterGoogleModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.134,
       units: [
         { name: 'imageOutput', rate: 120, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
@@ -220,7 +217,6 @@ export const openrouterGoogleModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-06',
     maxOutput: 8192,
     pricing: {
-      approximatePricePerImage: 0.039,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },

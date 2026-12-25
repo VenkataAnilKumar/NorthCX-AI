@@ -24,7 +24,6 @@ import { getModelDescriptionI18nKey, resolveModelDescription } from '@/utils/mod
 
 import type { FormattedUnitPrice } from '../hooks/useModelDetailPanel';
 import { UNIT_ICON_MAP, useModelDetailPanel } from '../hooks/useModelDetailPanel';
-import type { PricingMode } from '../types';
 import { openBenchmarkModal } from './BenchmarkModal';
 import type { RadarDimensionDatum } from './ModelRatingRadar';
 import ModelRatingRadar, {
@@ -32,8 +31,6 @@ import ModelRatingRadar, {
   RATING_DIMENSION_ORDER,
   RATING_SOURCE_NAMES,
 } from './ModelRatingRadar';
-
-export type { PricingMode } from '../types';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   actionText: css`
@@ -135,15 +132,13 @@ const SectionAccent: FC<{ color: string }> = ({ color }) => (
 interface ModelDetailPanelProps {
   enabledList?: EnabledProviderWithModels[];
   model?: string;
-  pricingMode?: PricingMode;
   provider?: string;
 }
 
 const ModelDetailPanel: FC<ModelDetailPanelProps> = memo(
-  ({ model: modelId, provider, enabledList: enabledListProp, pricingMode }) => {
+  ({ model: modelId, provider, enabledList: enabledListProp }) => {
     const { i18n, t } = useTranslation(['components', 'models']);
     const {
-      approximatePriceLabel,
       contextWindowLabel,
       enabledAbilities,
       expandedKeys,
@@ -163,7 +158,6 @@ const ModelDetailPanel: FC<ModelDetailPanelProps> = memo(
     } = useModelDetailPanel({
       enabledList: enabledListProp,
       modelId,
-      pricingMode,
       provider,
       t,
     });
@@ -358,7 +352,7 @@ const ModelDetailPanel: FC<ModelDetailPanelProps> = memo(
             )}
 
             {/* Pricing */}
-            {hasPricing && (formatPrice || approximatePriceLabel) && (
+            {hasPricing && formatPrice && (
               <AccordionItem value="pricing">
                 <AccordionHeader>
                   <AccordionTrigger style={{ paddingBlock: 6, paddingInline: 8 }}>
@@ -369,46 +363,35 @@ const ModelDetailPanel: FC<ModelDetailPanelProps> = memo(
                       </span>
                     </Flexbox>
                   </AccordionTrigger>
-                  {!isPricingExpanded &&
-                    (approximatePriceLabel ? (
-                      <span className={styles.actionText}>{approximatePriceLabel}</span>
-                    ) : (
-                      <Flexbox horizontal align={'center'} className={styles.actionText} gap={8}>
-                        {hasCachedInputPricing && (
-                          <Tooltip
-                            title={getPricingTooltip(
-                              'cachedInput',
-                              formatPrice!.cachedInput.current,
-                            )}
-                          >
-                            <Flexbox horizontal align={'center'} gap={2}>
-                              <Icon icon={CircleFadingArrowUp} size={'small'} />
-                              <PriceValue prefix="$" price={formatPrice!.cachedInput} />
-                            </Flexbox>
-                          </Tooltip>
-                        )}
-                        <Tooltip title={getPricingTooltip('input', formatPrice!.input.current)}>
+                  {!isPricingExpanded && (
+                    <Flexbox horizontal align={'center'} className={styles.actionText} gap={8}>
+                      {hasCachedInputPricing && (
+                        <Tooltip
+                          title={getPricingTooltip('cachedInput', formatPrice!.cachedInput.current)}
+                        >
                           <Flexbox horizontal align={'center'} gap={2}>
-                            <Icon icon={ArrowUpFromDot} size={'small'} />
-                            <PriceValue prefix="$" price={formatPrice!.input} />
+                            <Icon icon={CircleFadingArrowUp} size={'small'} />
+                            <PriceValue prefix="$" price={formatPrice!.cachedInput} />
                           </Flexbox>
                         </Tooltip>
-                        <Tooltip title={getPricingTooltip('output', formatPrice!.output.current)}>
-                          <Flexbox horizontal align={'center'} gap={2}>
-                            <Icon icon={ArrowDownToDot} size={'small'} />
-                            <PriceValue prefix="$" price={formatPrice!.output} />
-                          </Flexbox>
-                        </Tooltip>
-                      </Flexbox>
-                    ))}
+                      )}
+                      <Tooltip title={getPricingTooltip('input', formatPrice!.input.current)}>
+                        <Flexbox horizontal align={'center'} gap={2}>
+                          <Icon icon={ArrowUpFromDot} size={'small'} />
+                          <PriceValue prefix="$" price={formatPrice!.input} />
+                        </Flexbox>
+                      </Tooltip>
+                      <Tooltip title={getPricingTooltip('output', formatPrice!.output.current)}>
+                        <Flexbox horizontal align={'center'} gap={2}>
+                          <Icon icon={ArrowDownToDot} size={'small'} />
+                          <PriceValue prefix="$" price={formatPrice!.output} />
+                        </Flexbox>
+                      </Tooltip>
+                    </Flexbox>
+                  )}
                 </AccordionHeader>
                 <AccordionPanel>
                   <Flexbox gap={8}>
-                    {approximatePriceLabel && (
-                      <Flexbox className={styles.row} style={{ fontWeight: 500 }}>
-                        {approximatePriceLabel}
-                      </Flexbox>
-                    )}
                     {pricingGroups.map(({ group, units }) => (
                       <Flexbox gap={4} key={group}>
                         {pricingGroups.length > 1 && (

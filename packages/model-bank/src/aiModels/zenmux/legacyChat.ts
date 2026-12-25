@@ -75,7 +75,6 @@ export const zenmuxLegacyChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-06',
     maxOutput: 8192,
     pricing: {
-      approximatePricePerImage: 0.039,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },

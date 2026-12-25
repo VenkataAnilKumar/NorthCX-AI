@@ -1,6 +1,6 @@
 import type { OpenAIChatMessage, UserMessageContentPart } from '../../types';
 import { imageUrlToBase64 } from '../../utils/imageToBase64';
-import { DownloadCache } from '../../utils/referenceImageCache';
+import { DownloadCache } from '../../utils/downloadCache';
 
 /**
  * Request-size budget for images that a context builder inlines as base64.

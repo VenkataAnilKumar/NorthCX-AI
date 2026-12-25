@@ -8,7 +8,6 @@ const descriptions = models as Record<string, string>;
 const addedDescriptionKeys = [
   'northcx.deepseek-v4-flash-vision-exp.description',
   'northcx.gemini-3.1-flash-image.description',
-  'northcx.gemini-3.1-flash-image:image.description',
   'northcx.gemini-3.7-flash.description',
   'northcx.glm-5.3-flash.description',
   'northcx.qwen3.8-max.description',
@@ -24,13 +23,10 @@ describe('NorthCX online model descriptions', () => {
     expect(descriptions[key]).toBe(northcxHubOnlineModelDescriptions[key]);
   });
 
-  it.each([
-    ['gemini-3.1-flash-image.description', 'gemini-3.1-flash-image-preview.description'],
-    [
-      'gemini-3.1-flash-image:image.description',
-      'gemini-3.1-flash-image-preview:image.description',
-    ],
-  ])('ships the stable Google text for %s', (stableKey, previewKey) => {
-    expect(descriptions[stableKey]).toBe(descriptions[previewKey]);
-  });
+  it.each([['gemini-3.1-flash-image.description', 'gemini-3.1-flash-image-preview.description']])(
+    'ships the stable Google text for %s',
+    (stableKey, previewKey) => {
+      expect(descriptions[stableKey]).toBe(descriptions[previewKey]);
+    },
+  );
 });

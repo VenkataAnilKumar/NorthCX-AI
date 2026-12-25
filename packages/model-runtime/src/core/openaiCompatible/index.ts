@@ -16,14 +16,6 @@ import type {
   TextToSpeechOptions,
   TextToSpeechPayload,
 } from '../../types';
-import type { CreateImageMethodOptions, CreateImagePayload } from '../../types/image';
-import type {
-  CreateVideoPayload,
-  CreateVideoResult,
-  HandleCreateVideoWebhookPayload,
-  PollVideoStatusResult,
-  VideoGenerationCapabilities,
-} from '../../types/video';
 import { AgentRuntimeError } from '../../utils/createError';
 import { getModelPricing } from '../../utils/getModelPricing';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
@@ -48,8 +40,6 @@ import {
 } from './apiMode';
 import { OpenAICompatibleClient } from './client';
 import type { OpenAICompatibleRuntimeContext } from './context';
-import { createOpenAICompatibleImage } from './createImage';
-import { createOpenAICompatibleVideo, pollOpenAICompatibleVideoStatus } from './createVideo';
 import { createDecision } from './decide';
 import { mapOpenAICompatibleError, resolveErrorTypes } from './errors';
 import type {
@@ -62,17 +52,10 @@ import { generateObject as runGenerateObject } from './generateObject';
 import { listOpenAICompatibleModels } from './models';
 import { createOpenAICompatibleSpeech } from './textToSpeech';
 
-export type { PollVideoStatusResult };
 export { isResponseFormatUnsupportedError } from '../protocols/openaiChatCompletions/generateObject';
 export * from '../protocols/openaiChatCompletions/nonStreamToStream';
 export * from '../protocols/openaiResponses/nonStreamToStream';
-export * from './createVideo';
-export type {
-  CreateImageOptions,
-  CreateVideoOptions,
-  CustomClientOptions,
-  OpenAICompatibleFactoryOptions,
-} from './factoryOptions';
+export type { CustomClientOptions, OpenAICompatibleFactoryOptions } from './factoryOptions';
 export { CHAT_MODELS_BLOCK_LIST } from './models';
 
 export const createOpenAICompatibleRuntime = <T extends Record<string, any> = any>(
@@ -87,12 +70,7 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
     customClient,
     responses,
     promptCacheKeyModels,
-    createImage: customCreateImage,
-    createVideo: customCreateVideo,
     decide: decideConfig,
-    videoGenerationCapabilities,
-    handleCreateVideoWebhook: customHandleCreateVideoWebhook,
-    handlePollVideoStatus: customHandlePollVideoStatus,
   } = factory;
   const ErrorType = resolveErrorTypes(factory);
 
@@ -107,14 +85,6 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
     baseURL!: string;
     decide?: NorthCXRuntimeAI['decide'];
     protected _options: ConstructorOptions<T>;
-
-    getVideoGenerationCapabilities(model: string): VideoGenerationCapabilities {
-      const requestModel = resolveMappedModelId(model, this.modelIdMappingOptions);
-
-      return typeof videoGenerationCapabilities === 'function'
-        ? videoGenerationCapabilities(requestModel)
-        : (videoGenerationCapabilities ?? { completionModes: ['polling'] });
-    }
 
     constructor(options: NorthCXClientOptions & Record<string, any> = {}) {
       const { modelIdMapping, ...inputOptions } = options as NorthCXClientOptions &
@@ -412,85 +382,6 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
       } catch (error) {
         throw this.handleError(error);
       }
-    }
-
-    async createImage(payload: CreateImagePayload, options?: CreateImageMethodOptions) {
-      const log = debug(`${this.logPrefix}:createImage`);
-
-      // If custom createImage implementation is provided, use it
-      if (customCreateImage) {
-        log('using custom createImage implementation');
-        return customCreateImage(payload, {
-          ...this._options,
-          apiKey: this._options.apiKey!,
-          modelIdMapping: this.modelIdMappingOptions.modelIdMapping,
-          provider,
-        });
-      }
-
-      log('using default createOpenAICompatibleImage');
-      // Use the new createOpenAICompatibleImage function
-      return createOpenAICompatibleImage(this.client, payload, this.id, {
-        pricingContext: options?.pricingContext,
-        pricingModel: payload.model,
-        requestModel: resolveMappedModelId(payload.model, this.modelIdMappingOptions),
-        routingModel: payload.model,
-      });
-    }
-
-    async createVideo(payload: CreateVideoPayload): Promise<CreateVideoResult> {
-      const log = debug(`${this.logPrefix}:createVideo`);
-
-      if (customCreateVideo) {
-        log('using custom createVideo implementation');
-        return customCreateVideo(payload, {
-          ...this._options,
-          apiKey: this._options.apiKey!,
-          modelIdMapping: this.modelIdMappingOptions.modelIdMapping,
-          provider,
-        });
-      }
-
-      log('using default createOpenAICompatibleVideo');
-      return createOpenAICompatibleVideo(payload, {
-        ...this._options,
-        apiKey: this._options.apiKey!,
-        baseURL: this._options.baseURL || '',
-        modelIdMapping: this.modelIdMappingOptions.modelIdMapping,
-        provider,
-      });
-    }
-
-    async handleCreateVideoWebhook(payload: HandleCreateVideoWebhookPayload) {
-      if (!customHandleCreateVideoWebhook) {
-        throw new Error('handleCreateVideoWebhook is not supported by this provider');
-      }
-      return customHandleCreateVideoWebhook(payload, {
-        ...this._options,
-        apiKey: this._options.apiKey!,
-        provider,
-      });
-    }
-
-    async handlePollVideoStatus(inferenceId: string): Promise<PollVideoStatusResult> {
-      const log = debug(`${this.logPrefix}:handlePollVideoStatus`);
-
-      if (customHandlePollVideoStatus) {
-        log('using custom handlePollVideoStatus implementation');
-        return customHandlePollVideoStatus(inferenceId, {
-          ...this._options,
-          apiKey: this._options.apiKey!,
-          provider,
-        });
-      }
-
-      log('using default pollOpenAICompatibleVideoStatus');
-      return pollOpenAICompatibleVideoStatus(inferenceId, {
-        ...this._options,
-        apiKey: this._options.apiKey!,
-        baseURL: this._options.baseURL || '',
-        provider,
-      });
     }
 
     async models() {

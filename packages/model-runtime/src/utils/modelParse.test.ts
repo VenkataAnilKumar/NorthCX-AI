@@ -110,7 +110,8 @@ const { loadModelsMock, mockDefaultModelList } = vi.hoisted(() => ({
 }));
 
 // Mock the import
-vi.mock('model-bank', () => ({
+vi.mock('model-bank', async () => ({
+  ...(await vi.importActual('model-bank/mediaModels')),
   AiModelTypeSchema: {
     options: ['chat', 'embedding', 'tts', 'asr', 'image', 'video', 'text2music', 'realtime'],
   },
@@ -171,8 +172,6 @@ describe('modelParse', () => {
       expect(detectModelProvider('deepseek-coder')).toBe('deepseek');
       expect(detectModelProvider('doubao-pro')).toBe('volcengine');
       expect(detectModelProvider('yi-large')).toBe('zeroone');
-      expect(detectModelProvider('comfyui/flux-dev')).toBe('comfyui');
-      expect(detectModelProvider('comfyui/sdxl-model')).toBe('comfyui');
     });
 
     it('should default to OpenAI when no provider is detected', () => {
@@ -306,7 +305,6 @@ describe('modelParse', () => {
         );
         expect(out).toHaveLength(1);
         expect(out[0].imageOutput).toBe(true);
-        // due to '!gemini' exclusion in IMAGE_MODEL_KEYWORDS
         expect(out[0].type).toBe('chat');
       });
 
@@ -498,6 +496,20 @@ describe('modelParse', () => {
     });
   });
 
+  it('leaves out models that only make pictures, videos or music', async () => {
+    const list = [
+      { id: 'gpt-4' },
+      { id: 'dall-e-3' },
+      { id: 'sora-2' },
+      { id: 'x', type: 'image' },
+    ];
+
+    expect(
+      (await processModelList(list, MODEL_LIST_CONFIGS.openai, 'openai')).map((model) => model.id),
+    ).toEqual(['gpt-4']);
+    expect((await processMultiProviderModelList(list)).map((model) => model.id)).toEqual(['gpt-4']);
+  });
+
   describe('processMultiProviderModelList', () => {
     it('should detect provider for each model and apply correct config', async () => {
       const modelList = [
@@ -505,28 +517,21 @@ describe('modelParse', () => {
         { id: 'claude-3-opus' }, // anthropic
         { id: 'gemini-pro' }, // google
         { id: 'qwen-turbo' }, // qwen
-        { id: 'comfyui/flux-dev', parameters: { width: 1024, height: 1024 } }, // comfyui
       ];
 
       const result = await processMultiProviderModelList(modelList);
-      expect(result).toHaveLength(5);
+      expect(result).toHaveLength(4);
 
       const gpt4 = result.find((model) => model.id === 'gpt-4')!;
       const claude = result.find((model) => model.id === 'claude-3-opus')!;
       const gemini = result.find((model) => model.id === 'gemini-pro')!;
       const qwen = result.find((model) => model.id === 'qwen-turbo')!;
-      const comfyui = result.find((model) => model.id === 'comfyui/flux-dev')!;
 
       // Check abilities based on their respective provider configs and knownModels
       expect(gpt4.reasoning).toBe(false); // From knownModel (gpt-4)
       expect(claude.functionCall).toBe(true); // From knownModel (claude-3-opus)
       expect(gemini.functionCall).toBe(true); // From google keyword 'gemini'
       expect(qwen.functionCall).toBe(true); // From knownModel (qwen-turbo)
-
-      // ComfyUI models should have no chat capabilities (all false)
-      expect(comfyui.functionCall).toBe(false); // ComfyUI config has empty arrays
-      expect(comfyui.reasoning).toBe(false); // ComfyUI config has empty arrays
-      expect(comfyui.vision).toBe(false); // ComfyUI config has empty arrays
     });
 
     it('should recognize model capabilities based on keyword detection across providers', async () => {

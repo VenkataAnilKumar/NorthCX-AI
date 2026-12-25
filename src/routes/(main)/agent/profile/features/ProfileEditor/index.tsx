@@ -65,9 +65,6 @@ const ProfileEditor = memo(() => {
   const { allowed: canEdit } = usePermission('edit_own_content');
   const agentId = useAgentStore((s) => s.activeAgentId || '');
   const meta = useAgentStore(agentSelectors.getAgentMetaById(agentId), isEqual);
-  const config = useAgentStore(agentSelectors.getAgentConfigById(agentId), isEqual);
-  /** Keeps the render-only fallback avatar out of generation references. */
-  const storedAvatar = useAgentStore(agentSelectors.getAgentStoredAvatarById(agentId));
   const updateMetaById = useAgentStore((s) => s.updateAgentMetaById);
 
   return (
@@ -86,11 +83,8 @@ const ProfileEditor = memo(() => {
           avatar={meta.avatar}
           background={meta.backgroundColor}
           canEdit={canEdit}
-          description={meta.description}
           locale={locale}
           name={meta.name}
-          storedAvatar={storedAvatar}
-          systemRole={config?.systemRole}
           title={meta.title}
           onAvatarChange={(avatar) => {
             if (canEdit) void updateMetaById(agentId, { avatar });

@@ -3,11 +3,6 @@ export interface ClientSecretPayload {
    * Represents the user's API key
    */
   apiKey?: string;
-  /**
-   * ComfyUI specific authentication fields
-   */
-  authType?: string;
-
   awsAccessKeyId?: string;
 
   awsRegion?: string;
@@ -29,7 +24,6 @@ export interface ClientSecretPayload {
    */
   chatgptAccountId?: string;
   cloudflareBaseURLOrAccountID?: string;
-  customHeaders?: Record<string, string>;
   /**
    * Doubao Speech legacy console credentials (App ID + Access Token)
    */
@@ -39,7 +33,6 @@ export interface ClientSecretPayload {
    * GitHub Copilot OAuth fields
    */
   oauthAccessToken?: string;
-  password?: string;
 
   runtimeProvider?: string;
   /**
@@ -48,7 +41,6 @@ export interface ClientSecretPayload {
    * in server db mode it's a user id
    */
   userId?: string;
-  username?: string;
 
   vertexAIRegion?: string;
 }

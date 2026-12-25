@@ -19,9 +19,6 @@ export const RECOMMENDED_SKILLS: RecommendedSkillItem[] = [
   { id: 'northcx-task', type: RecommendedSkillType.Builtin },
   { id: 'northcx-agent-documents', type: RecommendedSkillType.Builtin },
   { id: 'northcx-message', type: RecommendedSkillType.Builtin },
-  // Opt-in chat image/video generation: default-installed so Tools can pin them without Skill Store first.
-  { id: 'northcx-image-generation', type: RecommendedSkillType.Builtin },
-  { id: 'northcx-video-generation', type: RecommendedSkillType.Builtin },
   // NorthCX skills
   { id: 'notion', type: RecommendedSkillType.NorthCX },
   { id: 'posthog', type: RecommendedSkillType.NorthCX },

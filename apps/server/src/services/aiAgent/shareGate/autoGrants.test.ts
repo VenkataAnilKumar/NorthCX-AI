@@ -239,7 +239,6 @@ describe('resolveShareAutoAgentGrants', () => {
       expect(toolIds).toContain('northcx-web-browsing');
       expect(toolIds).not.toContain('mcp-connected');
       expect(toolIds).not.toContain('northcx-calculator');
-      expect(toolIds).not.toContain('northcx-image-generation');
     }
   });
 });

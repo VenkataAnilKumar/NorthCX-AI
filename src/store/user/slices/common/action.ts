@@ -87,7 +87,6 @@ export class CommonActionImpl {
     // merge settings
     const serverSettings: PartialDeep<UserSettings> = {
       defaultAgent: this.#serverConfig?.defaultAgent,
-      image: this.#serverConfig?.image,
       systemAgent: this.#serverConfig?.systemAgent,
     };
 

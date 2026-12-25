@@ -80,12 +80,6 @@ export interface ToolRuleRequest {
   localExecutionReady: boolean;
   /** Memory tool on, as the host resolved it (agent override, else user setting). */
   memoryEnabled?: boolean;
-  model: {
-    /** The model can call functions; unknown counts as yes. */
-    canUseFC: boolean;
-    /** The model produces images natively, so the fallback tool is never offered. */
-    hasImageOutput?: boolean;
-  };
   /** The page agent edits the open page through the conversation sandbox. */
   pageScope?: boolean;
   /**

@@ -531,9 +531,6 @@ export const discoverTools = async (
     }
 
     // Dynamically inject turn-scoped builtin tools.
-    const modelAbilities =
-      builtinModels.find((item) => item.id === model && item.providerId === provider)?.abilities ??
-      builtinModels.find((item) => item.id === model)?.abilities;
     agentPlugins = [
       ...new Set([
         ...agentPlugins,
@@ -690,7 +687,6 @@ export const discoverTools = async (
       hasOversizedFiles,
       isBotConversation,
       isGroupSupervisor,
-      modelAbilities,
       manifestContext,
       model,
       provider,

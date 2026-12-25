@@ -1,10 +1,4 @@
-import type {
-  ModelParamsSchema,
-  NorthCXDefaultAiModelListItem,
-  Pricing,
-  TTSModelParamsSchema,
-  VideoModelParamsSchema,
-} from 'model-bank';
+import type { NorthCXDefaultAiModelListItem, Pricing } from 'model-bank';
 
 import type { ModelPricingContext } from '../types';
 
@@ -48,27 +42,6 @@ export async function getModelPricing(
 ): Promise<Pricing | undefined> {
   const card = await findModelCard(model, provider, pricingContext, (m) => !!m.pricing);
   return card?.pricing;
-}
-
-/**
- * Parameter schema of a generation model card, resolved like {@link getModelPricing} so the
- * defaults used for a request come from the same card that prices it.
- */
-export async function getModelParameters(
-  model: string,
-  provider?: string,
-  pricingContext?: ModelPricingContext,
-): Promise<ModelParamsSchema | TTSModelParamsSchema | VideoModelParamsSchema | undefined> {
-  const card = await findModelCard(
-    model,
-    provider,
-    pricingContext,
-    // A chat card's `parameters` only lists its chat image resolutions, not a generation schema.
-    (m) => m.type !== 'chat' && 'parameters' in m && !!m.parameters,
-  );
-  return card && 'parameters' in card
-    ? (card.parameters as ModelParamsSchema | TTSModelParamsSchema | VideoModelParamsSchema)
-    : undefined;
 }
 
 /**

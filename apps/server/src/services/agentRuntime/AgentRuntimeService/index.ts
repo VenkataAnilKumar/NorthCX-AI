@@ -78,7 +78,6 @@ import {
 } from './messages';
 import {
   acceptsFileWorks,
-  acceptsImageToolErrorCard,
   acceptsMemberRuntimeEnd,
   controlCompletedToolResult,
   getOperationEditingGroupId,
@@ -352,7 +351,6 @@ export class AgentRuntimeService {
         return self.messageService;
       },
       acceptsFileWorks: (...args) => self.acceptsFileWorks(...args),
-      acceptsImageToolErrorCard: (...args) => self.acceptsImageToolErrorCard(...args),
       acceptsMemberRuntimeEnd: (...args) => self.acceptsMemberRuntimeEnd(...args),
       allPendingToolsFulfilled: (...args) => self.allPendingToolsFulfilled(...args),
       buildShareAbortResult: (...args) => self.buildShareAbortResult(...args),
@@ -442,10 +440,6 @@ export class AgentRuntimeService {
 
   acceptsFileWorks(...args: MethodArgs<typeof acceptsFileWorks>) {
     return acceptsFileWorks(this.context, ...args);
-  }
-
-  acceptsImageToolErrorCard(...args: MethodArgs<typeof acceptsImageToolErrorCard>) {
-    return acceptsImageToolErrorCard(this.context, ...args);
   }
 
   acceptsMemberRuntimeEnd(...args: MethodArgs<typeof acceptsMemberRuntimeEnd>) {

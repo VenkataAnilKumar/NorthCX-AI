@@ -43,6 +43,18 @@ describe('AiInfraRepos', () => {
       expect(openaiProvider).toMatchObject({ enabled: true, name: 'Custom OpenAI' });
     });
 
+    it('leaves out settings saved for a built-in provider that no longer exists', async () => {
+      vi.spyOn(repo.aiProviderModel, 'getAiProviderList').mockResolvedValueOnce([
+        { enabled: true, id: 'fal', source: 'builtin' },
+        { enabled: true, id: 'my-gateway', name: 'My gateway', source: 'custom' },
+      ] as AiProviderListItem[]);
+
+      const ids = (await repo.getAiProviderList()).map((provider) => provider.id);
+
+      expect(ids).toContain('my-gateway');
+      expect(ids).not.toContain('fal');
+    });
+
     it('should sort providers according to getDefaultModelProviderList order', async () => {
       vi.spyOn(repo.aiProviderModel, 'getAiProviderList').mockResolvedValue([]);
 

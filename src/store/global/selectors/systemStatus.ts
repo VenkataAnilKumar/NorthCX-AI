@@ -219,15 +219,6 @@ export const CHANNELS_SECTION_KEY = 'channels';
  */
 export const CHANNELS_HIDDEN_BY_DEFAULT = 'channels:hidden-by-default';
 
-export const GENERATION_SECTION_KEY = 'image';
-
-/**
- * Marker for Generation's move into the sidebar "More" menu, which lists the hidden nav links.
- * Works like `CHANNELS_HIDDEN_BY_DEFAULT`: a list without it gets Generation moved once, and
- * pinning Generation back to the sidebar later only drops `image` and keeps this marker.
- */
-export const GENERATION_IN_MORE_BY_DEFAULT = 'image:in-more-by-default';
-
 export const SKILLS_SECTION_KEY = 'skills';
 /**
  * Memory's sidebar link. Not `memory`: that id marks layouts saved before Memory moved into
@@ -235,19 +226,21 @@ export const SKILLS_SECTION_KEY = 'skills';
  */
 export const MEMORY_SECTION_KEY = 'memories';
 
-/** Markers for Skills and Memory starting in "More"; same rule as `GENERATION_IN_MORE_BY_DEFAULT`. */
+/**
+ * Markers for Skills and Memory starting in the sidebar "More" menu, which lists the hidden nav
+ * links. They work like `CHANNELS_HIDDEN_BY_DEFAULT`: a list without a marker gets that link moved
+ * once, and pinning it back to the sidebar later only drops the link's key and keeps the marker.
+ */
 export const SKILLS_IN_MORE_BY_DEFAULT = 'skills:in-more-by-default';
 export const MEMORY_IN_MORE_BY_DEFAULT = 'memories:in-more-by-default';
 
 /**
- * Channels start hidden; the user turns them on from the sidebar customizer. Generation, Skills
- * and Memory start in the "More" menu.
+ * Channels start hidden; the user turns them on from the sidebar customizer. Skills and
+ * Memory start in the "More" menu.
  */
 export const DEFAULT_HIDDEN_SECTIONS: string[] = [
   CHANNELS_SECTION_KEY,
   CHANNELS_HIDDEN_BY_DEFAULT,
-  GENERATION_SECTION_KEY,
-  GENERATION_IN_MORE_BY_DEFAULT,
   SKILLS_SECTION_KEY,
   SKILLS_IN_MORE_BY_DEFAULT,
   MEMORY_SECTION_KEY,
@@ -261,10 +254,6 @@ const applyHiddenByDefault = (hidden: string[], key: string, marker: string): st
 export const applyChannelsHiddenByDefault = (hidden: string[]): string[] =>
   applyHiddenByDefault(hidden, CHANNELS_SECTION_KEY, CHANNELS_HIDDEN_BY_DEFAULT);
 
-/** Move Generation into "More" in a stored list that predates that default. */
-export const applyGenerationInMoreByDefault = (hidden: string[]): string[] =>
-  applyHiddenByDefault(hidden, GENERATION_SECTION_KEY, GENERATION_IN_MORE_BY_DEFAULT);
-
 /** Put Skills and Memory in "More" in a stored list that predates that default. */
 export const applySkillsAndMemoryInMoreByDefault = (hidden: string[]): string[] =>
   applyHiddenByDefault(
@@ -275,9 +264,7 @@ export const applySkillsAndMemoryInMoreByDefault = (hidden: string[]): string[] 
 
 const applySectionDefaults = (hidden: string[]): string[] =>
   applySkillsAndMemoryInMoreByDefault(
-    applyGenerationInMoreByDefault(
-      applyChannelsHiddenByDefault(normalizeLegacyHiddenSections(hidden)),
-    ),
+    applyChannelsHiddenByDefault(normalizeLegacyHiddenSections(hidden)),
   );
 
 /** Sections hidden by default in workspace mode until the user customizes
@@ -353,7 +340,6 @@ export const DEFAULT_SIDEBAR_ITEMS: string[] = [
   'tasks',
   'goals',
   'resource',
-  'image',
   SKILLS_SECTION_KEY,
   MEMORY_SECTION_KEY,
   'community',
@@ -702,8 +688,6 @@ const showDeviceGatewayIndicator = (s: GlobalState) => s.status.showDeviceGatewa
 const terminalPanelHeight = (s: GlobalState) => s.status.terminalPanelHeight || 320;
 const showFilePanel = (s: GlobalState) => s.status.showFilePanel;
 const showVerifyReportPanel = (s: GlobalState) => s.status.showVerifyReportPanel ?? true;
-const showImagePanel = (s: GlobalState) => s.status.showImagePanel;
-const showImageTopicPanel = (s: GlobalState) => s.status.showImageTopicPanel;
 const hidePWAInstaller = (s: GlobalState) => s.status.hidePWAInstaller;
 const isShowCredit = (s: GlobalState) => s.status.isShowCredit;
 const modelDetailPanelExpandedKeys = (s: GlobalState): ModelDetailPanelExpandedKey[] => {
@@ -723,7 +707,6 @@ const portalWidth = (s: GlobalState) => s.status.portalWidth || 400;
 const portalWidths = (s: GlobalState) => s.status.portalWidths;
 const filePanelWidth = (s: GlobalState) => s.status.filePanelWidth;
 const groupAgentBuilderPanelWidth = (s: GlobalState) => s.status.groupAgentBuilderPanelWidth || 360;
-const imagePanelWidth = (s: GlobalState) => s.status.imagePanelWidth;
 const agentListViewMode = (s: GlobalState) => s.status.agentListViewMode || 'card';
 const DEFAULT_AGENT_DOCUMENT_SORT: AgentDocumentSort = {
   by: 'name',
@@ -746,15 +729,7 @@ const agentListRecommendedSectionCollapsed = (s: GlobalState) =>
   s.status.agentListRecommendedSectionCollapsed ?? false;
 const agentListSidebarSectionCollapsed = (s: GlobalState) =>
   !s.status.agentListSidebarSectionExpanded;
-const imageTopicViewMode = (s: GlobalState) => s.status.imageTopicViewMode || 'grid';
-const imageTopicPanelWidth = (s: GlobalState) => s.status.imageTopicPanelWidth;
-const musicTopicViewMode = (s: GlobalState) => s.status.musicTopicViewMode || 'list';
 const verifyReportPanelWidth = (s: GlobalState) => s.status.verifyReportPanelWidth || 300;
-const videoPanelWidth = (s: GlobalState) => s.status.videoPanelWidth;
-const videoTopicViewMode = (s: GlobalState) => s.status.videoTopicViewMode || 'grid';
-const videoTopicPanelWidth = (s: GlobalState) => s.status.videoTopicPanelWidth;
-const showVideoPanel = (s: GlobalState) => s.status.showVideoPanel;
-const showVideoTopicPanel = (s: GlobalState) => s.status.showVideoTopicPanel;
 const wideScreen = (s: GlobalState) => !s.status.noWideScreen;
 const chatInputHeight = (s: GlobalState) => s.status.chatInputHeight || 64;
 const expandInputActionbar = (s: GlobalState) => s.status.expandInputActionbar;
@@ -827,9 +802,6 @@ export const systemStatusSelectors = {
   homeRailEmpty,
   homeRecentsCount,
   homeSelectedAgentId,
-  imagePanelWidth,
-  imageTopicViewMode,
-  imageTopicPanelWidth,
   isBannerDismissed,
   isNotificationRead,
   isShowCredit,
@@ -870,8 +842,6 @@ export const systemStatusSelectors = {
   showFilePanel,
   showHomePortrait,
   showHomeRail,
-  showImagePanel,
-  showImageTopicPanel,
   showLeftPanel,
   showPageAgentPanel,
   showRightPanel,
@@ -880,8 +850,6 @@ export const systemStatusSelectors = {
   showWorkingOverview,
   showTerminalPanel,
   showVerifyReportPanel,
-  showVideoPanel,
-  showVideoTopicPanel,
   systemStatus,
   terminalPanelHeight,
   verifyReportPanelWidth,
@@ -890,10 +858,6 @@ export const systemStatusSelectors = {
   projectTopicSubGroupMode,
   topicOnlyMine,
   topicPageSize,
-  videoPanelWidth,
-  musicTopicViewMode,
-  videoTopicViewMode,
-  videoTopicPanelWidth,
   wideScreen,
   workingSidebarWidth,
 };

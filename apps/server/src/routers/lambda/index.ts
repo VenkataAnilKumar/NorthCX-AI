@@ -56,7 +56,6 @@ import { botMessageRouter } from './botMessage';
 import { briefRouter } from './brief';
 import { canvasRouter } from './canvas';
 import { chunkRouter } from './chunk';
-import { comfyuiRouter } from './comfyui';
 import { composioRouter } from './composio';
 import { configRouter } from './config';
 import { connectorRouter } from './connector';
@@ -71,13 +70,9 @@ import { exporterRouter } from './exporter';
 import { favoriteRouter } from './favorite';
 import { fileRouter } from './file';
 import { followUpActionRouter } from './followUpAction';
-import { generationRouter } from './generation';
-import { generationBatchRouter } from './generationBatch';
-import { generationTopicRouter } from './generationTopic';
 import { goalRouter } from './goal';
 import { goalShareRouter } from './goalShare';
 import { homeRouter } from './home';
-import { imageRouter } from './image';
 import { importerRouter } from './importer';
 import { inboundWebhookRouter } from './inboundWebhook';
 import { klavisRouter } from './klavis';
@@ -93,7 +88,6 @@ import { meetingRouter } from './meeting';
 import { messageRouter } from './message';
 import { messengerRouter } from './messenger';
 import { metricRouter } from './metric';
-import { musicRouter } from './music';
 import { notebookRouter } from './notebook';
 import { notificationRouter } from './notification';
 import { oauthAppRouter } from './oauthApp';
@@ -127,7 +121,6 @@ import { userMemoryRouter } from './userMemory';
 import { userSkillRouter } from './userSkill';
 import { vaultRouter } from './vault';
 import { verifyRouter } from './verify';
-import { videoRouter } from './video';
 import { webBrowsingRouter } from './webBrowsing';
 import { workRouter } from './work';
 import { workspaceUserSettingsRouter } from './workspaceUserSettings';
@@ -170,7 +163,6 @@ export const lambdaRouter = router({
   auth: authRouter,
   tts: ttsRouter,
   chunk: chunkRouter,
-  comfyui: comfyuiRouter,
   config: configRouter,
   connector: connectorRouter,
   device: deviceRouter,
@@ -181,15 +173,11 @@ export const lambdaRouter = router({
   exporter: exporterRouter,
   file: fileRouter,
   followUpAction: followUpActionRouter,
-  generation: generationRouter,
-  generationBatch: generationBatchRouter,
-  generationTopic: generationTopicRouter,
   goal: goalRouter,
   goalShare: goalShareRouter,
   group: agentGroupRouter,
   healthcheck: publicProcedure.query(() => "i'm live!"),
   home: homeRouter,
-  image: imageRouter,
   inboundWebhook: inboundWebhookRouter,
   importer: importerRouter,
   composio: composioRouter,
@@ -206,7 +194,6 @@ export const lambdaRouter = router({
   message: messageRouter,
   messenger: messengerRouter,
   metric: metricRouter,
-  music: musicRouter,
   northcx: northcxRouter,
   notebook: notebookRouter,
   notification: notificationRouter,
@@ -240,7 +227,6 @@ export const lambdaRouter = router({
   userSkill: userSkillRouter,
   vault: vaultRouter,
   verify: verifyRouter,
-  video: videoRouter,
   webBrowsing: webBrowsingRouter,
   work: workRouter,
   workspace: workspaceRouter,

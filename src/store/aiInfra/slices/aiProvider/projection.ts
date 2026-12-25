@@ -88,9 +88,6 @@ export type AiProviderRuntimeStateView = AiProviderRuntimeState & {
   enabledAsrModelList?: EnabledProviderWithModels[];
   enabledChatModelList?: EnabledProviderWithModels[];
   enabledEmbeddingModelList?: EnabledProviderWithModels[];
-  enabledImageModelList?: EnabledProviderWithModels[];
-  enabledMusicModelList?: EnabledProviderWithModels[];
-  enabledVideoModelList?: EnabledProviderWithModels[];
   isDisplaySnapshot?: true;
 };
 
@@ -101,11 +98,6 @@ const RUNTIME_STATE_DISPLAY_FIELDS = [
   'enabledChatAiProviders',
   'enabledChatModelList',
   'enabledEmbeddingModelList',
-  'enabledImageAiProviders',
-  'enabledImageModelList',
-  'enabledMusicModelList',
-  'enabledVideoAiProviders',
-  'enabledVideoModelList',
   'modelRedirects',
   'providerBindingAgentTypes',
 ] as const satisfies readonly (keyof AiProviderRuntimeStateView)[];
@@ -129,8 +121,6 @@ export const toRuntimeStateDisplaySnapshot = (
     enabledAiModels: [],
     enabledAiProviders: [],
     enabledChatAiProviders: [],
-    enabledImageAiProviders: [],
-    enabledVideoAiProviders: [],
     ...snapshot,
     builtinAiModelList: [],
     isDisplaySnapshot: true,

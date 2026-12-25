@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   CHANNELS_HIDDEN_BY_DEFAULT,
-  GENERATION_IN_MORE_BY_DEFAULT,
+  SKILLS_IN_MORE_BY_DEFAULT,
 } from '@/store/global/selectors/systemStatus';
 
 import Body from './index';
@@ -157,8 +157,8 @@ beforeEach(() => {
   };
   mocks.globalState = {
     status: {
-      // Channels and Generation shown: the user turned them back on after the defaults moved them.
-      hiddenSidebarSections: [CHANNELS_HIDDEN_BY_DEFAULT, GENERATION_IN_MORE_BY_DEFAULT],
+      // Channels and Skills shown: the user turned them back on after the defaults moved them.
+      hiddenSidebarSections: [CHANNELS_HIDDEN_BY_DEFAULT, SKILLS_IN_MORE_BY_DEFAULT],
       sidebarExpandedKeys: ['recents', 'agent'],
       sidebarItems: ['recents', 'agent'],
     },
@@ -210,7 +210,7 @@ describe('Home sidebar body', () => {
   it('renders items strictly in sidebarItems order as one continuous list', () => {
     mocks.navLayout = {
       bottomMenuItems: [
-        { key: 'image', title: 'Image', url: '/image' },
+        { key: 'skills', title: 'Skills', url: '/skills' },
         { key: 'community', title: 'Marketplace', url: '/community' },
       ],
       topNavItems: [
@@ -223,7 +223,7 @@ describe('Home sidebar body', () => {
       'recents',
       'agent',
       '__spacer__',
-      'image',
+      'skills',
       'dashboard',
       'community',
     ];
@@ -236,7 +236,7 @@ describe('Home sidebar body', () => {
     expect(children[0]).toHaveTextContent('Pages');
     expect(children[1]).toContainElement(screen.getByTestId('sidebar-item-agent'));
     expect(children[1]).toContainElement(screen.getByTestId('sidebar-channels'));
-    expect(children[2]).toHaveTextContent('Image');
+    expect(children[2]).toHaveTextContent('Skills');
     expect(children[3]).toHaveTextContent('Boards');
     expect(children[4]).toHaveTextContent('Marketplace');
     expect(children[5]).toHaveAttribute('data-testid', 'sidebar-more');
@@ -244,15 +244,15 @@ describe('Home sidebar body', () => {
 
   it('keeps a top item dragged below the sections in its new position', () => {
     mocks.navLayout = {
-      bottomMenuItems: [{ key: 'image', title: 'Image', url: '/image' }],
+      bottomMenuItems: [{ key: 'skills', title: 'Skills', url: '/skills' }],
       topNavItems: [{ key: 'dashboard', title: 'Boards', url: '/dashboard' }],
     };
-    // User dragged `dashboard` from the top section to sit after `image`.
+    // User dragged `dashboard` from the top section to sit after `skills`.
     mocks.globalState.status.sidebarItems = [
       'recents',
       'agent',
       '__spacer__',
-      'image',
+      'skills',
       'dashboard',
     ];
 
@@ -262,7 +262,7 @@ describe('Home sidebar body', () => {
 
     expect(children[0]).toContainElement(screen.getByTestId('sidebar-item-agent'));
     expect(children[0]).toContainElement(screen.getByTestId('sidebar-channels'));
-    expect(children[1]).toHaveTextContent('Image');
+    expect(children[1]).toHaveTextContent('Skills');
     expect(children[2]).toHaveTextContent('Boards');
     expect(children[3]).toHaveAttribute('data-testid', 'sidebar-more');
   });
@@ -270,16 +270,22 @@ describe('Home sidebar body', () => {
   it('moves hidden nav links into More, placed after the last nav link', () => {
     mocks.navLayout = {
       bottomMenuItems: [
-        { key: 'image', title: 'Generation', url: '/image' },
+        { key: 'skills', title: 'Skills', url: '/skills' },
         { key: 'community', title: 'Marketplace', url: '/community' },
       ],
       topNavItems: [{ key: 'dashboard', title: 'Boards', url: '/dashboard' }],
     };
-    mocks.globalState.status.sidebarItems = ['dashboard', 'image', 'community', 'recents', 'agent'];
+    mocks.globalState.status.sidebarItems = [
+      'dashboard',
+      'skills',
+      'community',
+      'recents',
+      'agent',
+    ];
     mocks.globalState.status.hiddenSidebarSections = [
       CHANNELS_HIDDEN_BY_DEFAULT,
-      'image',
-      GENERATION_IN_MORE_BY_DEFAULT,
+      'skills',
+      SKILLS_IN_MORE_BY_DEFAULT,
     ];
 
     render(<Body />);
@@ -289,9 +295,9 @@ describe('Home sidebar body', () => {
     expect(children[0]).toHaveTextContent('Boards');
     expect(children[1]).toHaveTextContent('Marketplace');
     expect(children[2]).toHaveAttribute('data-testid', 'sidebar-more');
-    expect(children[2]).toHaveTextContent('Generation');
+    expect(children[2]).toHaveTextContent('Skills');
     expect(children[3]).toContainElement(screen.getByTestId('sidebar-item-agent'));
-    expect(screen.queryByText('Generation', { selector: '[data-active]' })).toBeNull();
+    expect(screen.queryByText('Skills', { selector: '[data-active]' })).toBeNull();
   });
 
   it('leaves the pinned rows out: a saved order still lists them', () => {
@@ -308,34 +314,23 @@ describe('Home sidebar body', () => {
     expect(screen.queryByText('Files')).toBeNull();
   });
 
-  it('moves Generation into More for a layout saved before the move', () => {
-    mocks.navLayout.bottomMenuItems = [{ key: 'image', title: 'Generation', url: '/image' }];
-    mocks.globalState.status.sidebarItems = ['image', 'recents', 'agent'];
-    mocks.globalState.status.hiddenSidebarSections = [CHANNELS_HIDDEN_BY_DEFAULT];
-
-    render(<Body />);
-
-    expect(screen.getByTestId('sidebar-more')).toHaveTextContent('Generation');
-    expect(screen.queryByText('Generation', { selector: '[data-active]' })).toBeNull();
-  });
-
-  it('adds Skills and Memory to More, after Generation, for a layout saved before them', () => {
+  it('adds Skills and Memory to More for a layout saved before them, and skips a removed page', () => {
     mocks.navLayout.bottomMenuItems = [
-      { key: 'image', title: 'Generation', url: '/image' },
       { key: 'skills', title: 'Skills', url: '/skills' },
       { activeTab: 'memory', key: 'memories', title: 'Memory', url: '/memory' },
       { key: 'community', title: 'Marketplace', url: '/community' },
     ];
+    // `image` was the picture-making page; layouts saved before its removal still list it.
     mocks.globalState.status.sidebarItems = ['image', 'community', 'recents', 'agent'];
     mocks.globalState.status.hiddenSidebarSections = [
       CHANNELS_HIDDEN_BY_DEFAULT,
       'image',
-      GENERATION_IN_MORE_BY_DEFAULT,
+      'image:in-more-by-default',
     ];
 
     render(<Body />);
 
-    expect(screen.getByTestId('sidebar-more')).toHaveTextContent('Generation,Skills,Memory');
+    expect(screen.getByTestId('sidebar-more')).toHaveTextContent('Skills,Memory');
     expect(screen.getByText('Marketplace')).toBeInTheDocument();
   });
 

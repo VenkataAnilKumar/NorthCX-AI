@@ -65,7 +65,7 @@ describe('getModelPropertyWithFallback', () => {
   });
 
   it('treats an empty supplied snapshot as authoritative instead of loading another catalog', async () => {
-    expect(await getModelPropertyWithFallback('dall-e-3', 'type', 'openai', [])).toBe('chat');
+    expect(await getModelPropertyWithFallback('gpt-4', 'type', 'openai', [])).toBe('chat');
     expect(
       await getModelPropertyWithFallback('gpt-4', 'displayName', 'openai', []),
     ).toBeUndefined();

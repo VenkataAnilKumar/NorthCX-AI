@@ -3,13 +3,11 @@ import {
   BrainCircuit,
   FilePenIcon,
   FolderKanbanIcon,
-  Image,
   LayoutGridPlus,
   LibraryBigIcon,
   ListTodoIcon,
   Settings,
   TargetIcon,
-  Video,
 } from 'lucide-react';
 
 export interface NavigationRoute {
@@ -60,26 +58,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
     keywordsKey: 'cmdk.keywords.marketplace',
     path: '/marketplace',
     pathPrefix: '/marketplace',
-  },
-  {
-    cmdkKey: 'cmdk.video',
-    electronKey: 'navigation.video',
-    icon: Video,
-    id: 'video',
-    keywords: ['video', 'generate', 'seedance', 'kling'],
-    keywordsKey: 'cmdk.keywords.video',
-    path: '/video',
-    pathPrefix: '/video',
-  },
-  {
-    cmdkKey: 'cmdk.painting',
-    electronKey: 'navigation.image',
-    icon: Image,
-    id: 'image',
-    keywords: ['painting', 'art', 'generate', 'draw'],
-    keywordsKey: 'cmdk.keywords.painting',
-    path: '/image',
-    pathPrefix: '/image',
   },
   {
     cmdkKey: 'cmdk.resource',

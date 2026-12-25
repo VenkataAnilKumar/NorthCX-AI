@@ -17,7 +17,6 @@ import file from './file';
 import fileShare from './fileShare';
 import home from './home';
 import hotkey from './hotkey';
-import image from './image';
 import integration from './integration';
 import knowledgeBase from './knowledgeBase';
 import labs from './labs';
@@ -29,7 +28,6 @@ import migration from './migration';
 import modelProvider from './modelProvider';
 import modelRuntime from './modelRuntime';
 import models from './models';
-import music from './music';
 import notification from './notification';
 import oauth from './oauth';
 import onboarding from './onboarding';
@@ -50,7 +48,6 @@ import tool from './tool';
 import topic from './topic';
 import ui from './ui';
 import verify from './verify';
-import video from './video';
 import welcome from './welcome';
 
 const resources = {
@@ -73,7 +70,6 @@ const resources = {
   fileShare,
   home,
   hotkey,
-  image,
   integration,
   knowledgeBase,
   labs,
@@ -85,7 +81,6 @@ const resources = {
   modelProvider,
   modelRuntime,
   models,
-  music,
   notification,
   oauth,
   onboarding,
@@ -106,7 +101,6 @@ const resources = {
   topic,
   ui,
   verify,
-  video,
   welcome,
 } as const;
 

@@ -6,10 +6,8 @@ import { openaiLegacyChatModels } from './legacyChat';
 import {
   openaiASRModels,
   openaiEmbeddingModels,
-  openaiImageModels,
   openaiRealtimeModels,
   openaiTTSModels,
-  openaiVideoModels,
 } from './nonChat';
 
 // Keep every card array importable from `model-bank/openai` as before the split.
@@ -1183,9 +1181,7 @@ export const allModels = [
   ...openaiEmbeddingModels,
   ...openaiTTSModels,
   ...openaiASRModels,
-  ...openaiImageModels,
   ...openaiRealtimeModels,
-  ...openaiVideoModels,
   ...openaiDecisionModels,
 ];
 

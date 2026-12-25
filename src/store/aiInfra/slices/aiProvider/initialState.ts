@@ -38,9 +38,6 @@ export interface AIProviderState {
   // used for select
   enabledChatModelList?: EnabledProviderWithModels[];
   enabledEmbeddingModelList?: EnabledProviderWithModels[];
-  enabledImageModelList?: EnabledProviderWithModels[];
-  enabledMusicModelList?: EnabledProviderWithModels[];
-  enabledVideoModelList?: EnabledProviderWithModels[];
   hiddenBuiltinModels?: BuiltinModelIdentifier[];
   initAiProviderList: boolean;
   isInitAiProviderRuntimeState: boolean;

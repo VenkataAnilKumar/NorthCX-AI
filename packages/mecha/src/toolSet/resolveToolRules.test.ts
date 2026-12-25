@@ -10,7 +10,6 @@ const request = (overrides: Partial<ToolRuleRequest> = {}): ToolRuleRequest => (
   agent: { chatConfig: {}, plugins: ['my-plugin'] },
   executionTarget: 'sandbox',
   localExecutionReady: false,
-  model: { canUseFC: true },
   ...overrides,
 });
 
@@ -25,9 +24,6 @@ describe('resolveToolRules', () => {
       resolveToolRules(request({ agent: { chatConfig: { toolMode: 'custom' }, plugins: [] } }))
         .toolMode,
     ).toBe('custom');
-    // A model without function calling keeps the stored mode; the tools
-    // engine marks the tools incompatible instead.
-    expect(resolveToolRules(request({ model: { canUseFC: false } })).toolMode).toBe('agent');
   });
 
   it('enables only the attachments tool when an oversized file is previewed', () => {
@@ -98,25 +94,6 @@ describe('resolveToolRules', () => {
         expect(kept.rules[id]).toBe(true);
       }
     }
-  });
-
-  it('offers image generation only when pinned on a tool-calling model without native output', () => {
-    const pinned = {
-      chatConfig: { enableAgentMode: false },
-      plugins: ['northcx-image-generation'],
-    };
-    expect(resolveToolRules(request({ agent: pinned })).rules['northcx-image-generation']).toBe(
-      true,
-    );
-    expect(
-      resolveToolRules(request({ agent: pinned, model: { canUseFC: true, hasImageOutput: true } }))
-        .rules['northcx-image-generation'],
-    ).toBe(false);
-    expect(
-      resolveToolRules(request({ agent: pinned, model: { canUseFC: false } })).rules[
-        'northcx-image-generation'
-      ],
-    ).toBe(false);
   });
 
   it('lets an agent with no bound knowledge base activate the tool to create one', () => {

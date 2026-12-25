@@ -178,7 +178,7 @@ afterEach(async () => {
 });
 
 describe('AgentModel - characterization', () => {
-  it('persists four on-demand tools for new agents and respects an explicit tool list', async () => {
+  it('persists two on-demand tools for new agents and respects an explicit tool list', async () => {
     const model = new AgentModel(serverDB, userId);
     const created = await model.create({ title: 'New assistant' });
     const [ordinary, empty, configured, virtual, market] = await model.batchCreate([
@@ -189,10 +189,8 @@ describe('AgentModel - characterization', () => {
       { marketIdentifier: 'from-market' },
     ]);
 
-    // All four starter tools use the two-state on-demand representation; Chat mode accepts auto too.
+    // Both starter tools use the two-state on-demand representation; Chat mode accepts auto too.
     const expected = [
-      { identifier: 'northcx-image-generation', mode: 'auto' },
-      { identifier: 'northcx-video-generation', mode: 'auto' },
       { identifier: 'northcx-agent-documents', mode: 'auto' },
       { identifier: 'northcx-agent', mode: 'auto' },
     ];

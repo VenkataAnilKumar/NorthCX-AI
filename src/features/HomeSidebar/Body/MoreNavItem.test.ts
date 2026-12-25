@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { ImageIcon } from 'lucide-react';
+import { ZapIcon } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { isNavItemActive, useMoreMenuItems } from './MoreNavItem';
@@ -10,7 +10,7 @@ vi.mock('./CustomizeSidebarModal', () => ({
   openCustomizeSidebarModal: mocks.openCustomizeSidebarModal,
 }));
 
-const generation = { icon: ImageIcon, key: 'image', title: 'Generation', url: '/image' };
+const skills = { icon: ZapIcon, key: 'skills', title: 'Skills', url: '/skills' };
 
 const keysOf = (items: ReturnType<typeof useMoreMenuItems>) =>
   items.map((item) => {
@@ -22,12 +22,12 @@ const keysOf = (items: ReturnType<typeof useMoreMenuItems>) =>
 describe('useMoreMenuItems', () => {
   it('lists the hidden links, then the sidebar customizer', () => {
     const onNavigate = vi.fn();
-    const { result } = renderHook(() => useMoreMenuItems([generation], onNavigate));
+    const { result } = renderHook(() => useMoreMenuItems([skills], onNavigate));
 
-    expect(keysOf(result.current)).toEqual(['image', 'divider', 'customizeSidebar']);
+    expect(keysOf(result.current)).toEqual(['skills', 'divider', 'customizeSidebar']);
 
     (result.current[0] as { onClick: () => void }).onClick();
-    expect(onNavigate).toHaveBeenCalledWith('/image');
+    expect(onNavigate).toHaveBeenCalledWith('/skills');
 
     (result.current[2] as { onClick: () => void }).onClick();
     expect(mocks.openCustomizeSidebarModal).toHaveBeenCalled();
@@ -42,11 +42,11 @@ describe('useMoreMenuItems', () => {
 
 describe('isNavItemActive', () => {
   it('matches the page a hidden link opens, so More can mark it', () => {
-    expect(isNavItemActive(generation, 'image')).toBe(true);
-    expect(isNavItemActive(generation, 'home')).toBe(false);
-    expect(
-      isNavItemActive({ ...generation, activeTab: 'projects', key: 'project' }, 'projects'),
-    ).toBe(true);
-    expect(isNavItemActive({ ...generation, additionalActiveTabs: ['video'] }, 'video')).toBe(true);
+    expect(isNavItemActive(skills, 'skills')).toBe(true);
+    expect(isNavItemActive(skills, 'home')).toBe(false);
+    expect(isNavItemActive({ ...skills, activeTab: 'projects', key: 'project' }, 'projects')).toBe(
+      true,
+    );
+    expect(isNavItemActive({ ...skills, additionalActiveTabs: ['video'] }, 'video')).toBe(true);
   });
 });

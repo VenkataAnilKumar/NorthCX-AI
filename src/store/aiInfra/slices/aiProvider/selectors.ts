@@ -18,11 +18,6 @@ const disabledCustomAiProviderList = (s: AIProviderStoreState) =>
 const enabledEmbeddingModelList = (s: AIProviderStoreState) => s.enabledEmbeddingModelList || [];
 const enabledAsrModelList = (s: AIProviderStoreState) => s.enabledAsrModelList || [];
 
-const enabledImageModelList = (s: AIProviderStoreState) => s.enabledImageModelList || [];
-
-const enabledMusicModelList = (s: AIProviderStoreState) => s.enabledMusicModelList || [];
-const enabledVideoModelList = (s: AIProviderStoreState) => s.enabledVideoModelList || [];
-
 const hiddenBuiltinModels = (s: AIProviderStoreState) => s.hiddenBuiltinModels;
 
 const isProviderEnabled = (id: string) => (s: AIProviderStoreState) =>
@@ -119,9 +114,6 @@ export const aiProviderSelectors = {
   enabledAiProviderList,
   enabledAsrModelList,
   enabledEmbeddingModelList,
-  enabledImageModelList,
-  enabledMusicModelList,
-  enabledVideoModelList,
   hiddenBuiltinModels,
   isActiveProviderApiKeyNotEmpty,
   isActiveProviderEndpointNotEmpty,

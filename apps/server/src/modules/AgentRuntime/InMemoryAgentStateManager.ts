@@ -122,7 +122,6 @@ export class InMemoryAgentStateManager implements IAgentStateManager {
   async createOperationMetadata(
     operationId: string,
     data: {
-      acceptsImageToolErrorCard?: boolean;
       acceptsMemberRuntimeEnd?: boolean;
       mirrorToOperationId?: string;
       modelRuntimeConfig?: any;
@@ -132,7 +131,6 @@ export class InMemoryAgentStateManager implements IAgentStateManager {
     },
   ): Promise<void> {
     const metadata: AgentOperationMetadata = {
-      acceptsImageToolErrorCard: data.acceptsImageToolErrorCard,
       acceptsMemberRuntimeEnd: data.acceptsMemberRuntimeEnd,
       createdAt: new Date().toISOString(),
       lastActiveAt: new Date().toISOString(),

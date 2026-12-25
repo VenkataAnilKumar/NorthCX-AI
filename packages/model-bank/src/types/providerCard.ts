@@ -1,4 +1,3 @@
-import type { ModelParamsSchema } from '../standard-parameters';
 import type { AiModelSettings, AiModelType, ChatModelParamsSchema, Pricing } from './aiModel';
 import type { AiProviderSettings } from './aiProvider';
 
@@ -44,7 +43,7 @@ export interface ChatModelCard {
    */
   legacy?: boolean;
   maxOutput?: number;
-  parameters?: ModelParamsSchema | ChatModelParamsSchema;
+  parameters?: ChatModelParamsSchema;
 
   pricing?: Pricing;
 

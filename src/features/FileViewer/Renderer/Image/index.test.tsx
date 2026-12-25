@@ -30,10 +30,10 @@ const AddVersionProbe = () => {
     <button
       onClick={() =>
         addVersion({
-          fileId: 'file_nobg',
-          name: 'sunset-no-bg.png',
-          operation: 'removeBackground',
-          url: 'https://s3/sunset-no-bg.png',
+          fileId: 'file_resized',
+          name: 'sunset-resized.png',
+          operation: 'resize',
+          url: 'https://s3/sunset-resized.png',
         })
       }
     >
@@ -137,15 +137,15 @@ describe('ImageViewer', () => {
     expect(screen.queryByRole('toolbar', { name: 'imageViewer.version.label' })).toBeNull();
 
     fireEvent.click(screen.getByText('add-version'));
-    expect(document.querySelector('img')).toHaveAttribute('src', 'https://s3/sunset-no-bg.png');
+    expect(document.querySelector('img')).toHaveAttribute('src', 'https://s3/sunset-resized.png');
     loadImage(640, 480);
     // Tools now act on the edit, so a follow-up edit chains from it.
-    expect(screen.getByTestId('probe')).toHaveTextContent('file_nobg:640x480:1');
+    expect(screen.getByTestId('probe')).toHaveTextContent('file_resized:640x480:1');
 
     const original = screen.getByRole('button', { name: 'imageViewer.version.original' });
-    const edit = screen.getByRole('button', { name: 'imageViewer.tool.removeBackground' });
+    const edit = screen.getByRole('button', { name: 'imageViewer.tool.resize' });
     expect(edit).toHaveAttribute('aria-pressed', 'true');
-    expect(edit).toHaveAttribute('title', 'sunset-no-bg.png');
+    expect(edit).toHaveAttribute('title', 'sunset-resized.png');
 
     fireEvent.click(original);
     expect(document.querySelector('img')).toHaveAttribute('src', 'https://s3/sunset.png');
@@ -156,7 +156,10 @@ describe('ImageViewer', () => {
     // Download follows the version on stage.
     fireEvent.click(edit);
     fireEvent.click(screen.getByRole('button', { name: 'imageViewer.download' }));
-    expect(downloadFile).toHaveBeenCalledWith('https://s3/sunset-no-bg.png', 'sunset-no-bg.png');
+    expect(downloadFile).toHaveBeenCalledWith(
+      'https://s3/sunset-resized.png',
+      'sunset-resized.png',
+    );
   });
 
   // Regression: the tools remount while a version loads, which dropped the

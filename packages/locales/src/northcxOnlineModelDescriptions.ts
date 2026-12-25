@@ -8,11 +8,7 @@
  * Consumed by both `default/models.ts` (Node) and `default/models.vite.ts` (Vite SPA).
  */
 export const northcxHubOnlineModelDescriptions = {
-  'northcx.alibaba/qwen-image-3.description':
-    "Alibaba's newest Qwen image model: one card for both generation and editing (up to 3 reference images), native 2K output, and precise Chinese/English typography for posters, slides and infographics.",
   'northcx.auto.description': 'Auto',
-  'northcx.bytedance/seedance-2.5.description':
-    "ByteDance's Seedance 2.5 on fal, generating up to 30-second single-shot videos with native audio from text, first/last frames, or up to 30 reference images.",
   'northcx.claude-fable-5-1.description':
     'Stronger than Fable 5 on long-running coding and research — 55.8% on Terminal-Bench 4.0 versus 42.0%, at the same $10/$50 with cache reads at a quarter of the cost.',
   'northcx.claude-fable-5-2.description':
@@ -51,14 +47,8 @@ export const northcxHubOnlineModelDescriptions = {
     'DeepSeek V4 Flash balances fast responses with strong reasoning for latency-sensitive workflows.',
   'northcx.deepseek-v4-pro.description':
     'DeepSeek V4 Pro is the flagship of the V4 family, built for high-intensity reasoning and agentic workflows with a 1M context window.',
-  'northcx.dola-seedream-5-0-pro-260628.description':
-    'ByteDance Seedream 5.0 Pro by BytePlus is a high-precision image generation model with precise control over element positioning, supporting text-to-image and single-image editing at 2K resolution.',
   'northcx.drama-3.description':
     'Fish Audio’s most expressive model: direct each line in natural language, with sound effects, pauses and per-word tags.',
-  'northcx.dreamina-seedance-2-0-260128.description':
-    'Seedance 2.0 by ByteDance is the most powerful video generation model, supporting multimodal reference video generation, video editing, video extension, text-to-video, and image-to-video with synchronized audio.',
-  'northcx.dreamina-seedance-2-0-fast-260128.description':
-    'Seedance 2.0 Fast by ByteDance offers the same capabilities as Seedance 2.0 with faster generation speeds at a more competitive price.',
   'northcx.eleven_flash_v2_5.description':
     'Ultra-low-latency (~100 ms) speech model for real-time use across 32 languages, at half the price of the quality models. Up to 40,000 characters per request.',
   'northcx.eleven_flash_v2.description':
@@ -69,26 +59,12 @@ export const northcxHubOnlineModelDescriptions = {
     'Previous-generation expressive speech model with audio tags and 70+ languages. Up to 5,000 characters per request.',
   'northcx.eleven_v4.description':
     'ElevenLabs’ most expressive, highest-quality speech model, with audio tags, high-fidelity voice cloning and 90+ languages. Up to 10,000 characters per request.',
-  'northcx.fal-ai/ace-step-1.5.description':
-    'ACE-Step 1.5 on fal: open-source song generation in 50+ languages with lyrics, style tags, instrumental mode and lengths up to 10 minutes, billed by the generated length.',
-  'northcx.fal-ai/minimax-music.description':
-    'MiniMax Music 01 on fal: sings your lyrics (up to 600 characters) in the style of a reference song. The reference must be an MP3 or WAV with music and vocals, longer than 15 seconds.',
-  'northcx.fal-ai/minimax-music/v2.6.description':
-    'MiniMax Music 2.6 on fal: full songs with vocals and arrangement from lyrics and a style description. Leave the lyrics empty to have them written from the description, or switch on instrumental.',
-  'northcx.gemini-2.5-flash-image:image.description':
-    "Nano Banana is Google's newest, fastest, and most efficient native multimodal model, enabling conversational image generation and editing.",
   'northcx.gemini-2.5-flash-image.description':
     "Nano Banana is Google's newest, fastest, and most efficient native multimodal model, enabling conversational image generation and editing.",
-  'northcx.gemini-3-pro-image-preview:image.description':
-    "Gemini 3 Pro Image (Nano Banana Pro) is Google's image generation model and also supports multimodal chat.",
   'northcx.gemini-3-pro-image-preview.description':
     "Gemini 3 Pro Image (Nano Banana Pro) is Google's image generation model and also supports multimodal chat.",
-  'northcx.gemini-3.1-flash-image:image.description':
-    'Gemini 3.1 Flash Image (Nano Banana 2) delivers Pro-level image quality at Flash speed with multimodal chat support.',
   'northcx.gemini-3.1-flash-image.description':
     'Gemini 3.1 Flash Image (Nano Banana 2) delivers Pro-level image quality at Flash speed with multimodal chat support.',
-  'northcx.gemini-3.1-flash-lite-image:image.description':
-    "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) is Google's fastest and most cost-efficient image generation model, built for high-volume generation and editing.",
   'northcx.gemini-3.1-flash-lite-image.description':
     "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) is Google's fastest and most cost-efficient image generation model, built for high-volume generation and editing.",
   'northcx.gemini-3.1-pro-preview.description':
@@ -119,16 +95,10 @@ export const northcxHubOnlineModelDescriptions = {
     "Close to Gemini 4 Carbon on coding and agent work at Flash-class speed, for 25% less than Carbon's list price.",
   'northcx.gemini-helium.description':
     'Successor to Gemini 4 Hydrogen at the same price — uses over 40% fewer output tokens to outperform it on coding and parallel agent work, with five thinking levels from minimal to xhigh.',
-  'northcx.gemini-nano-banana-2.1:image.description':
-    'Successor to Nano Banana 2 at roughly half the per-image price, with sharper text rendering and steadier multi-turn character consistency.',
   'northcx.gemini-nano-banana-2.1.description':
     'Successor to Nano Banana 2 at roughly half the per-image price, with sharper text rendering and steadier multi-turn character consistency.',
-  'northcx.gemini-nano-banana-3:image.description':
-    "Google's most precise Nano Banana: edit one object while the rest of the scene stays untouched, now up to 8K, at the same price as Nano Banana 2.1.",
   'northcx.gemini-nano-banana-3.description':
     "Google's most precise Nano Banana: edit one object while the rest of the scene stays untouched, at the same price as Nano Banana 2.1.",
-  'northcx.gemini-omni-1.1-flash.description':
-    'Gemini Omni Flash is a natively multimodal model for text-to-video, image-to-video, reference-to-video, and conversational video editing.',
   'northcx.glm-5-3-flash-uncensored.description':
     'Uncensored GLM 5.3 Flash with 1M context, native vision, and reasoning.',
   'northcx.glm-5.1.description':
@@ -198,19 +168,6 @@ export const northcxHubOnlineModelDescriptions = {
     "OpenAI's new frontier model, topping GPT-6 Astra on professional and research evals at under a third of the cost per task.",
   'northcx.gpt-6.2-sol.description':
     "OpenAI's everyday model, outscoring GPT-6 Astra on professional work at about one-seventh the cost.",
-  'northcx.gpt-image-1.5.description':
-    'An enhanced GPT Image 1 model with 4× faster generation, more precise editing, and improved text rendering.',
-  'northcx.gpt-image-1.description': 'ChatGPT native multimodal image generation model.',
-  'northcx.gpt-image-2.5-flare.description':
-    'Faster everyday image generation with more precise edits and better preservation of reference subjects than GPT Image 2.',
-  'northcx.gpt-image-2.5-sunburst.description':
-    'Higher image quality than GPT Image 2, with precise editing for detailed product imagery and creative production.',
-  'northcx.gpt-image-2.6-flare.description':
-    'The fastest GPT Image yet: drafts in as little as six seconds at low quality, with cleaner layouts for posters and product shots.',
-  'northcx.gpt-image-2.6-sunburst.description':
-    'The detail tier of GPT Image 2.6, keeping characters, products and brand details consistent across rounds of edits.',
-  'northcx.gpt-image-2.description':
-    "OpenAI's next-generation multimodal image model with native reasoning, up to 4K resolution, near-perfect text rendering, and high-fidelity multilingual support.",
   'northcx.grok-4.20-beta-0309-non-reasoning.description':
     'A non-reasoning variant for simple use cases',
   'northcx.grok-4.20-beta-0309-reasoning.description':
@@ -222,13 +179,8 @@ export const northcxHubOnlineModelDescriptions = {
     'Grok 4.6 builds on Grok 4.5 with a particular focus on long-running agents and more ambitious interactive and visual work.',
   'northcx.grok-4.7.description':
     'Grok 4.7 is more reliable on long coding and knowledge work than Grok 4.6, at the same price and speed.',
-  'northcx.grok-imagine-image-2.0.description':
-    "xAI's second-generation Grok Imagine image model for generation and natural-language editing, with selectable quality and up to 2K output across ultra-wide and phone-screen aspect ratios.",
   'northcx.hy4-flash.description':
     "Edges past Hy4 preview at about one-twentieth of Hy4's per-task cost — Tencent's cheapest Hy model, now with image input.",
-  'northcx.imagen-4.0-fast-generate-001.description':
-    'Imagen 4th generation text-to-image model series',
-  'northcx.imagen-4.0-generate-001.description': 'Imagen 4th generation text-to-image model series',
   'northcx.jev-1.14.0.description':
     "TypeSafe's latest System One model for fast, typed decisions with calibrated probabilities instead of generated prose.",
   'northcx.kimi-k2.5.description':
@@ -267,10 +219,6 @@ export const northcxHubOnlineModelDescriptions = {
     'A frontier multimodal model for coding and agentic tasks, with native image and video understanding.',
   'northcx.MiniMax-M4.description':
     "MiniMax's most intelligent model yet: a 2.74T flagship built for long-horizon coding and agent work, at a fraction of other flagships' prices.",
-  'northcx.minimax/h3-max.description':
-    "fal's post-trained MiniMax H3 with stronger prompt adherence and aesthetics, supporting text-to-video, first/last-frame image-to-video, and reference-to-video with native audio.",
-  'northcx.minimax/music-3.description':
-    'MiniMax Music 3 on fal: complete songs up to five minutes from a structured style description and lyrics, billed by the generated length.',
   'northcx.muse-spark-1.3.description':
     "Meta's frontier reasoning model, trained for agentic workflows and optimized for competitive coding performance. Muse Spark 1.3 tracks context and prior results, works through messy or conflicting inputs, and asks for input when needed.",
   'northcx.muse-wonder-1.0.description':
@@ -301,10 +249,6 @@ export const northcxHubOnlineModelDescriptions = {
     'Fish Audio’s recommended production speech model: 80+ languages, natural-language [directions] for delivery, multi-speaker and voice cloning.',
   'northcx.seed-tts-2.0.description':
     'Doubao Speech Synthesis 2.0 (Seed-TTS 2.0): natural, expressive Mandarin and English speech with official 2.0 voices.',
-  'northcx.seedance-1-5-pro-251215.description':
-    'Seedance 1.5 Pro by ByteDance supports text-to-video, image-to-video (first frame, first+last frame), and audio generation synchronized with visuals.',
-  'northcx.seedream-5-0-260128.description':
-    'ByteDance-Seedream-5.0-lite by BytePlus features web-retrieval-augmented generation for real-time information, enhanced complex prompt interpretation, and improved reference consistency for professional visual creation.',
   'northcx.speech-2.8-hd.description':
     'The latest high-fidelity speech model with natural prosody, rich emotion and precise timbre reproduction.',
   'northcx.speech-2.8-turbo.description':

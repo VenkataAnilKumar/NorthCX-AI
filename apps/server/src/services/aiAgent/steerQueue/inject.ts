@@ -51,9 +51,6 @@ const matchesRunningTurnSettings = (
     return false;
   }
   if (!!request.acceptsFileWorks !== !!state.host?.acceptsFileWorks) return false;
-  if (!!request.acceptsImageToolErrorCard !== !!state.host?.acceptsImageToolErrorCard) {
-    return false;
-  }
 
   if (request.llmExecutor) {
     // `channelOperationId` is server-set on the run's executor, never sent by a client.

@@ -54,11 +54,7 @@ import { assertCanUseAgentRunConversation } from './guards';
 import type { AgentInterventionDispatchContext } from './interventionDispatch';
 import { dispatchClaimedAgentIntervention } from './interventionDispatch';
 import { aiAgentWriteProcedure } from './procedures';
-import {
-  acceptsFileWorksOf,
-  acceptsImageToolErrorCardOf,
-  acceptsMemberRuntimeEndOf,
-} from './utils';
+import { acceptsFileWorksOf, acceptsMemberRuntimeEndOf } from './utils';
 
 const log = debug('northcx-server:ai-agent-router');
 
@@ -117,7 +113,6 @@ export const bridgeLegacyResumeToSourceIntervention = async (
   /** Forwarded to {@link dispatchClaimedAgentIntervention}; see its `options`. */
   options: {
     acceptsFileWorks?: boolean;
-    acceptsImageToolErrorCard?: boolean;
     acceptsMemberRuntimeEnd?: boolean;
   } = {},
 ): Promise<ExecAgentResult | undefined> => {
@@ -304,7 +299,6 @@ export const execRouter = router({
         ctx,
         {
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
-          acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),
         },
       );
@@ -324,7 +318,6 @@ export const execRouter = router({
         {
           ...request,
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
-          acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),
           // A non-superseding start waits on the surface like a server-started
           // follow-up, so a thread's live run is refused as well.
@@ -590,7 +583,6 @@ export const execRouter = router({
         });
         const result = await ctx.aiAgentService.execAgent({
           acceptsFileWorks: acceptsFileWorksOf(task.streamFeatures),
-          acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(task.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(task.streamFeatures),
           clientProtocol: task.clientProtocol,
           includeFinalState: task.includeFinalState,

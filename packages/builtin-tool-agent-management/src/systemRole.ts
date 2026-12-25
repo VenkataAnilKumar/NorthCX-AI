@@ -291,10 +291,10 @@ Pick only from the available models in the injected context, and pass the exact 
 
 ### 4. Plugins (Optional)
 You can specify plugins during agent creation using the \`plugins\` parameter:
-- **plugins**: Array of plugin identifiers (e.g., ["northcx-image-generation", "northcx-web-browsing"])
+- **plugins**: Array of plugin identifiers (e.g., ["northcx-user-memory", "northcx-web-browsing"])
 
 **Plugin types available:**
-- **Builtin tools**: Core system tools (e.g., web search, image generation)
+- **Builtin tools**: Core system tools (e.g., web search, memory)
 - **Composio integrations**: Third-party service integrations requiring OAuth
 - **NorthCXSkill providers**: Advanced skill providers
 

@@ -3,7 +3,6 @@ import {
   type AWSBedrockKeyVault,
   type AzureOpenAIKeyVault,
   type CloudflareKeyVault,
-  type ComfyUIKeyVault,
   type OpenAICompatibleKeyVault,
   type VertexAIKeyVault,
 } from '@northcx/types';
@@ -20,7 +19,6 @@ export const getProviderAuthPayload = (
     AzureOpenAIKeyVault &
     AWSBedrockKeyVault &
     CloudflareKeyVault &
-    ComfyUIKeyVault &
     VertexAIKeyVault,
 ) => {
   switch (provider) {
@@ -65,17 +63,6 @@ export const getProviderAuthPayload = (
         baseURLOrAccountID: keyVaults?.baseURLOrAccountID,
         /** @deprecated */
         cloudflareBaseURLOrAccountID: keyVaults?.baseURLOrAccountID,
-      };
-    }
-
-    case ModelProvider.ComfyUI: {
-      return {
-        apiKey: keyVaults?.apiKey,
-        authType: keyVaults?.authType,
-        baseURL: keyVaults?.baseURL,
-        customHeaders: keyVaults?.customHeaders,
-        password: keyVaults?.password,
-        username: keyVaults?.username,
       };
     }
 

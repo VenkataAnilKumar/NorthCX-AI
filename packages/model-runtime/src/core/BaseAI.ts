@@ -8,15 +8,6 @@ import type {
   ChatMethodOptions,
   ChatStreamPayload,
   CheckCredentialsResult,
-  CreateImageMethodOptions,
-  CreateImagePayload,
-  CreateImageResponse,
-  CreateMusicOptions,
-  CreateMusicPayload,
-  CreateMusicResult,
-  CreateVideoMethodOptions,
-  CreateVideoPayload,
-  CreateVideoResult,
   DecisionOptions,
   DecisionPayload,
   DecisionQuestions,
@@ -26,19 +17,11 @@ import type {
   EmbeddingsPayload,
   GenerateObjectOptions,
   GenerateObjectPayload,
-  HandleCreateVideoWebhookPayload,
-  HandleCreateVideoWebhookResult,
   ModelRequestOptions,
-  MusicPollingRoute,
-  PollMusicStatusOptions,
-  PollMusicStatusResult,
-  PollVideoStatusResult,
   PullModelParams,
   TextToSpeechOptions,
   TextToSpeechPayload,
   TextToSpeechResponse,
-  VideoGenerationCapabilities,
-  VideoPollingRoute,
 } from '../types';
 
 export interface NorthCXRuntimeAI {
@@ -51,25 +34,6 @@ export interface NorthCXRuntimeAI {
    * (`settings.checkMode: 'credentials'`). Throws an `AgentRuntimeError` on a rejected key.
    */
   checkCredentials?: () => Promise<CheckCredentialsResult>;
-
-  createImage?: (
-    payload: CreateImagePayload,
-    options?: CreateImageMethodOptions,
-  ) => Promise<CreateImageResponse>;
-
-  /**
-   * Generate a song. Synchronous providers return `success` with tracks; asynchronous ones
-   * return `pending` with a task id unless `options.waitForCompletion` is set.
-   */
-  createMusic?: (
-    payload: CreateMusicPayload,
-    options?: CreateMusicOptions,
-  ) => Promise<CreateMusicResult>;
-
-  createVideo?: (
-    payload: CreateVideoPayload,
-    options?: CreateVideoMethodOptions,
-  ) => Promise<CreateVideoResult>;
 
   /**
    * Answer typed questions with probabilities through a decision model.
@@ -87,32 +51,7 @@ export interface NorthCXRuntimeAI {
     options?: GenerateObjectOptions,
   ) => Promise<any>;
 
-  getVideoGenerationCapabilities?: (model: string) => VideoGenerationCapabilities;
-
-  handleCreateVideoWebhook?: (
-    payload: HandleCreateVideoWebhookPayload,
-  ) => Promise<HandleCreateVideoWebhookResult>;
-
-  /** Query an asynchronous music task once, for `createMusic` results that are `pending`. */
-  handlePollMusicStatus?: (
-    inferenceId: string,
-    model?: string,
-    route?: MusicPollingRoute,
-    options?: PollMusicStatusOptions,
-  ) => Promise<PollMusicStatusResult>;
-
-  handlePollVideoStatus?: (
-    inferenceId: string,
-    model?: string,
-    route?: VideoPollingRoute,
-  ) => Promise<PollVideoStatusResult>;
-
   models?: () => Promise<any>;
-
-  /**
-   * Composite runtimes set this when they resolve completion mode inside their selected route.
-   */
-  orchestratesVideoGenerationCompletion?: boolean;
 
   // Model management related interface
   pullModel?: (params: PullModelParams, options?: ModelRequestOptions) => Promise<Response>;
@@ -131,7 +70,6 @@ export abstract class NorthCXOpenAICompatibleRuntime {
   abstract client: OpenAI;
 
   abstract chat(payload: ChatStreamPayload, options?: ChatMethodOptions): Promise<Response>;
-  abstract createImage(payload: CreateImagePayload): Promise<CreateImageResponse>;
   abstract generateObject(
     payload: GenerateObjectPayload,
     options?: GenerateObjectOptions,

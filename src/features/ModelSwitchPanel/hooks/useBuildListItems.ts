@@ -397,16 +397,6 @@ export const buildListItems = (
   options: BuildListItemsOptions = {},
 ): ModelListView => buildListView(buildProviderCatalog(sourceList, options), options);
 
-/**
- * The guard's featured models describe chat models only. Any chat list applies them,
- * including one a host narrows (a shared agent's picker); a generation list (image, video,
- * music) keeps its models as given.
- */
-export const resolveListGuardOptions = (
-  isGenerationList: boolean,
-  featuredModels: FeaturedModel[] | undefined,
-): FeaturedModel[] | undefined => (isGenerationList ? undefined : featuredModels);
-
 export const useBuildListItems = (
   enabledList: EnabledProviderWithModels[],
   options: BuildListItemsOptions,

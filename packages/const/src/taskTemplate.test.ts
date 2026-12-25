@@ -26,18 +26,4 @@ describe('taskTemplate constants', () => {
       type: RecommendedSkillType.NorthCX,
     });
   });
-
-  it('keeps image generation default-installed as a recommended builtin', () => {
-    expect(RECOMMENDED_SKILLS).toContainEqual({
-      id: 'northcx-image-generation',
-      type: RecommendedSkillType.Builtin,
-    });
-  });
-
-  it('keeps video generation default-installed as a recommended builtin', () => {
-    expect(RECOMMENDED_SKILLS).toContainEqual({
-      id: 'northcx-video-generation',
-      type: RecommendedSkillType.Builtin,
-    });
-  });
 });

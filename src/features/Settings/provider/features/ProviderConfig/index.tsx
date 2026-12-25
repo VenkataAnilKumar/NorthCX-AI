@@ -165,8 +165,6 @@ const ProviderConfig = memo<ProviderConfigProps>(
     const formApiKey = useWatch(form, 'keyVaults.apiKey');
     const formAccessKeyId = useWatch(form, 'keyVaults.accessKeyId');
     const formSecretAccessKey = useWatch(form, 'keyVaults.secretAccessKey');
-    const formUsername = useWatch(form, 'keyVaults.username');
-    const formPassword = useWatch(form, 'keyVaults.password');
 
     // Check if provider has endpoint and apiKey based on runtime config
     // Fallback to data.keyVaults if runtime config is not yet loaded
@@ -177,16 +175,13 @@ const ProviderConfig = memo<ProviderConfigProps>(
     // Check if any credential is present for different authentication types:
     // - Standard apiKey (OpenAI, Azure, Cloudflare, VertexAI, etc.)
     // - AWS Bedrock credentials (accessKeyId, secretAccessKey)
-    // - ComfyUI basic auth (username and password)
     const isProviderApiKeyNotEmpty = !!(
       formApiKey ||
       keyVaults?.apiKey ||
       formAccessKeyId ||
       keyVaults?.accessKeyId ||
       formSecretAccessKey ||
-      keyVaults?.secretAccessKey ||
-      (formUsername && formPassword) ||
-      (keyVaults?.username && keyVaults?.password)
+      keyVaults?.secretAccessKey
     );
 
     // Track the last initialized provider ID to avoid resetting form during edits

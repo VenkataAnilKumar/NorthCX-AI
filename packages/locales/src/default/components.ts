@@ -139,8 +139,6 @@ export default {
   'FileParsingStatus.chunks.status.processingTip':
     'The server is splitting text chunks; closing the page will not affect the chunking progress.',
   'GenerationModelItem.creditsPerImageApproximate': 'Approx. ${{amount}} / image',
-  'GenerationModelItem.creditsPerImageExact': '${{amount}} / image',
-  'GenerationModelItem.creditsPerVideoApproximate': 'Approx. ${{amount}} / video',
   'GenerationModelItem.creditsPerVideoExact': '${{amount}} / video',
   'GoBack.back': 'Back',
   'HtmlPreview.actions.download': 'Download',
@@ -149,17 +147,6 @@ export default {
   'HtmlPreview.mode.code': 'Code',
   'HtmlPreview.mode.preview': 'Preview',
   'HtmlPreview.title': 'HTML preview',
-  'ImageUpload.actions.changeImage': 'Click to change image',
-  'ImageUpload.actions.dropMultipleFiles':
-    'Uploading multiple files at once is not supported; only the first file will be used',
-  'ImageUpload.placeholder.primary': 'Add image',
-  'ImageUpload.placeholder.secondary': 'Click or drag to upload',
-  'ImageUpload.validation.imageAspectRatioInvalid':
-    '{{fileName}} aspect ratio ({{actualRatio}}) is out of range, required: {{range}}',
-  'ImageUpload.validation.imageDimensionTooLarge':
-    '{{fileName}} ({{width}}x{{height}}) is too large, required: {{maxDimension}}',
-  'ImageUpload.validation.imageDimensionTooSmall':
-    '{{fileName}} ({{width}}x{{height}}) is too small, required: {{minDimension}}',
   'KeyValueEditor.addButton': 'Add a row',
   'KeyValueEditor.deleteTooltip': 'Delete',
   'KeyValueEditor.duplicateKeyError': 'Key must be unique',
@@ -321,11 +308,6 @@ export default {
   'MultiImagesUpload.placeholder.secondary': 'Supports multiple image selection',
   'MultiImagesUpload.progress.uploadingWithCount': '{{completed}}/{{total}} uploaded',
   'MultiImagesUpload.validation.fileSizeExceeded': 'File size exceeds the maximum allowed',
-  'MultiImagesUpload.validation.fileSizeExceededDetail':
-    '{{fileName}} ({{actualSize}}) exceeds the maximum allowed size of {{maxSize}}',
-  'MultiImagesUpload.validation.fileSizeExceededMultiple':
-    '{{count}} files exceed the maximum allowed size of {{maxSize}}: {{fileList}}',
-  'MultiImagesUpload.validation.imageCountExceeded': 'Maximum number of images exceeded',
   'OllamaSetupGuide.action.close': 'Close prompt',
   'OllamaSetupGuide.action.start': 'Installed',
   'OllamaSetupGuide.cors.description':

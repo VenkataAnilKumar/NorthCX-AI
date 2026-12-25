@@ -43,7 +43,6 @@ const SETTINGS_SECTIONS = [
   'defaultAgent',
   'general',
   'hotkey',
-  'image',
   'languageModel',
   'memory',
   'notification',

@@ -1,5 +1,4 @@
 import type { AIChatModelCard } from '../../types/aiModel';
-import { vertexaiImageModels } from './image';
 import { vertexaiLegacyChatModels } from './legacyChat';
 
 // ref: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
@@ -473,7 +472,6 @@ const vertexaiChatModels: AIChatModelCard[] = [
     maxOutput: 65_536,
     // Served only on the `global` endpoint. https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3
     pricing: {
-      approximatePricePerImage: 0.038,
       units: [
         { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -511,7 +509,6 @@ const vertexaiChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.067,
       units: [
         { name: 'imageOutput', rate: 60, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 0.5, strategy: 'fixed', unit: 'millionTokens' },
@@ -825,7 +822,6 @@ const vertexaiChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-01',
     maxOutput: 32_768,
     pricing: {
-      approximatePricePerImage: 0.134,
       units: [
         { name: 'imageOutput', rate: 120, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textInput', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
@@ -846,6 +842,6 @@ const vertexaiChatModels: AIChatModelCard[] = [
   ...vertexaiLegacyChatModels,
 ];
 
-export const allModels = [...vertexaiChatModels, ...vertexaiImageModels];
+export const allModels = [...vertexaiChatModels];
 
 export default allModels;

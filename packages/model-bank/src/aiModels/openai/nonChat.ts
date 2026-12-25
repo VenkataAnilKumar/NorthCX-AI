@@ -1,4 +1,3 @@
-import { gptImage1Schema, gptImage2Schema } from '../../const/imageParameters';
 import {
   openaiGpt4oMiniTTSSchema,
   openaiGpt4oTTSVoices,
@@ -8,13 +7,9 @@ import {
 import type {
   AIASRModelCard,
   AIEmbeddingModelCard,
-  AIImageModelCard,
   AIRealtimeModelCard,
   AITTSModelCard,
-  AIVideoModelCard,
 } from '../../types/aiModel';
-
-import { gptImage26Schema } from './gptImage26Parameters';
 
 /** OpenAI cards for endpoints other than chat and decisions; `allModels` lives in `./index`. */
 
@@ -152,181 +147,6 @@ export const openaiASRModels: AIASRModelCard[] = [
   },
 ];
 
-// Image generation models
-export const openaiImageModels: AIImageModelCard[] = [
-  {
-    description:
-      'GPT Image 2.6 Sunburst generates and edits images from text and image inputs for detailed compositions and precise visual editing.',
-    displayName: 'GPT Image 2.6 Sunburst',
-    enabled: true,
-    id: 'gpt-image-2.6-sunburst',
-    isOfficial: true,
-    parameters: gptImage26Schema,
-    // https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst
-    pricing: {
-      // Token rates match GPT Image 2.5; a GIF bills its frames as image output tokens.
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2026-11-04',
-    type: 'image',
-  },
-  {
-    description:
-      'GPT Image 2.6 Flare generates and edits images from text and image inputs for fast, interactive visual workflows.',
-    displayName: 'GPT Image 2.6 Flare',
-    enabled: true,
-    id: 'gpt-image-2.6-flare',
-    isOfficial: true,
-    parameters: gptImage26Schema,
-    // https://developers.openai.com/api/docs/models/gpt-image-2.6-flare
-    pricing: {
-      // Token rates match GPT Image 2.5; a GIF bills its frames as image output tokens.
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2026-11-04',
-    type: 'image',
-  },
-  {
-    description:
-      "OpenAI's most capable image generation and editing model, built for workflows where editing precision matters most, with quality up to max and up to 4K output.",
-    displayName: 'GPT Image 2.5 Sunburst',
-    enabled: true,
-    id: 'gpt-image-2.5-sunburst',
-    isOfficial: true,
-    parameters: gptImage2Schema,
-    pricing: {
-      // Token rates match GPT Image 2; OpenAI publishes no per-image estimate for GPT Image 2.5,
-      // so there is no `approximatePricePerImage`.
-      // https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2026-09-08',
-    type: 'image',
-  },
-  {
-    description:
-      "OpenAI's fastest model for high-quality everyday image generation and editing, with quality up to max and up to 4K output.",
-    displayName: 'GPT Image 2.5 Flare',
-    enabled: true,
-    id: 'gpt-image-2.5-flare',
-    isOfficial: true,
-    parameters: gptImage2Schema,
-    pricing: {
-      // Token rates match GPT Image 2; OpenAI publishes no per-image estimate for GPT Image 2.5,
-      // so there is no `approximatePricePerImage`.
-      // https://developers.openai.com/api/docs/models/gpt-image-2.5-flare
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2026-09-08',
-    type: 'image',
-  },
-  {
-    description:
-      "OpenAI's next-generation multimodal image model with native reasoning, up to 4K resolution, near-perfect text rendering, and high-fidelity multilingual support.",
-    displayName: 'GPT Image 2',
-    enabled: true,
-    id: 'gpt-image-2',
-    isOfficial: true,
-    parameters: gptImage2Schema,
-    pricing: {
-      // Medium quality at 1024x1024: ~1767 output tokens * $30/M = $0.053 per image.
-      // Source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
-      approximatePricePerImage: 0.053,
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 30, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2026-04-21',
-    type: 'image',
-  },
-  {
-    description:
-      'An enhanced GPT Image 1 model with 4× faster generation, more precise editing, and improved text rendering.',
-    displayName: 'GPT Image 1.5',
-    id: 'gpt-image-1.5',
-    isOfficial: true,
-    parameters: gptImage1Schema,
-    pricing: {
-      approximatePricePerImage: 0.034,
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 32, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2025-12-16',
-    type: 'image',
-  },
-  // https://platform.openai.com/docs/models/gpt-image-1
-  {
-    description: 'ChatGPT native multimodal image generation model.',
-    displayName: 'GPT Image 1',
-    id: 'gpt-image-1',
-    isOfficial: true,
-    parameters: gptImage1Schema,
-    pricing: {
-      approximatePricePerImage: 0.042,
-      units: [
-        { name: 'textInput', rate: 5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 10, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 2.5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 40, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    type: 'image',
-  },
-  {
-    description:
-      'A lower-cost GPT Image 1 variant with native text and image input and image output.',
-    displayName: 'GPT Image 1 Mini',
-    id: 'gpt-image-1-mini',
-    parameters: gptImage1Schema,
-    pricing: {
-      approximatePricePerImage: 0.011,
-      units: [
-        { name: 'textInput', rate: 2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textInput_cacheRead', rate: 0.2, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput', rate: 2.5, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageInput_cacheRead', rate: 0.25, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'imageOutput', rate: 8, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    releasedAt: '2025-10-06',
-    type: 'image',
-  },
-];
-
 // GPT-4o and GPT-4o-mini realtime models
 export const openaiRealtimeModels: AIRealtimeModelCard[] = [
   {
@@ -432,54 +252,5 @@ export const openaiRealtimeModels: AIRealtimeModelCard[] = [
     },
     releasedAt: '2024-12-17',
     type: 'realtime',
-  },
-];
-
-export const openaiVideoModels: AIVideoModelCard[] = [
-  {
-    description:
-      'Sora 2 is our new powerful media generation model, generating videos with synced audio. It can create richly detailed, dynamic clips from natural language or images.',
-    displayName: 'Sora 2',
-    enabled: true,
-    id: 'sora-2',
-    parameters: {
-      duration: { default: 4, enum: [4, 8, 12] },
-      imageUrl: {
-        default: null,
-      },
-      prompt: { default: '' },
-      size: {
-        default: '720x1280',
-        enum: ['720x1280', '1280x720', '1024x1792', '1792x1024'],
-      },
-    },
-    pricing: {
-      units: [{ name: 'videoGeneration', rate: 0.1, strategy: 'fixed', unit: 'second' }],
-    },
-    releasedAt: '2025-12-08',
-    type: 'video',
-  },
-  {
-    description:
-      'Sora 2 Pro is our state-of-the-art, most advanced media generation model, generating videos with synced audio. It can create richly detailed, dynamic clips from natural language or images.',
-    displayName: 'Sora 2 Pro',
-    enabled: true,
-    id: 'sora-2-pro',
-    parameters: {
-      duration: { default: 4, enum: [4, 8, 12] },
-      imageUrl: {
-        default: null,
-      },
-      prompt: { default: '' },
-      size: {
-        default: '720x1280',
-        enum: ['720x1280', '1280x720', '1024x1792', '1792x1024'],
-      },
-    },
-    pricing: {
-      units: [{ name: 'videoGeneration', rate: 0.5, strategy: 'fixed', unit: 'second' }],
-    },
-    releasedAt: '2025-10-06',
-    type: 'video',
   },
 ];

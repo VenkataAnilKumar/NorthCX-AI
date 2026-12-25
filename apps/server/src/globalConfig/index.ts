@@ -10,7 +10,6 @@ import { appEnv, getAppConfig } from '@/envs/app';
 import { authEnv } from '@/envs/auth';
 import { fileEnv } from '@/envs/file';
 import { gatewayEnv } from '@/envs/gateway';
-import { imageEnv } from '@/envs/image';
 import { knowledgeEnv } from '@/envs/knowledge';
 import { langfuseEnv } from '@/envs/langfuse';
 import { toolsEnv } from '@/envs/tools';
@@ -239,9 +238,6 @@ export const getServerGlobalConfig = async () => {
     // The host `/f/:id` links are built on (`getFileProxyUrl`), so the client
     // recognizes them as this app's files.
     ...getFileLinkOrigin(),
-    image: cleanObject({
-      defaultImageNum: imageEnv.AI_IMAGE_DEFAULT_IMAGE_NUM,
-    }),
     memory: {
       userMemory: cleanObject(getPublicMemoryExtractionConfig()),
     },

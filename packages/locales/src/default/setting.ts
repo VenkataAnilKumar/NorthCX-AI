@@ -177,35 +177,6 @@ export default {
   'accountDeletion.workspaceBlocked.reasonPaid': 'Paid plan active',
   'accountDeletion.workspaceBlocked.title': 'Transfer your workspaces first',
   'advancedSettings': 'Advanced settings',
-  'artworkStudio.cancel': 'Cancel generation',
-  'artworkStudio.composition.avatar': 'Avatar',
-  'artworkStudio.composition.fullBody': 'Full body',
-  'artworkStudio.direction.placeholder':
-    'Add a detail — "a boy with glasses", "cyberpunk mechanic" (optional)',
-  'artworkStudio.diyTitle': 'Make your own',
-  'artworkStudio.enableModel': 'Enable a model',
-  'artworkStudio.generate.avatar': 'Generate',
-  'artworkStudio.generate.fullBody': 'Generate',
-  'artworkStudio.generate.characterSet': 'Generate both images',
-  'artworkStudio.framePreview': 'Preview what home shows',
-  'artworkStudio.generateFailed': 'Could not generate the image. Try again.',
-  'artworkStudio.generateTitle': 'Generate with AI',
-  'artworkStudio.generatingHint':
-    'This usually takes about 60 seconds. You can keep editing while it finishes.',
-  'artworkStudio.noModel': 'Enable an image generation model to use one-click generation.',
-  'artworkStudio.reference.remove': 'Remove reference',
-  'artworkStudio.reference.title': 'Reference',
-  'artworkStudio.remove': 'Remove',
-  'artworkStudio.style.anime': 'Anime',
-  'artworkStudio.style.lineArt': 'Hand-drawn lines',
-  'artworkStudio.style.northcx': 'NorthCX style',
-  'artworkStudio.style.painterly': 'Hand-painted',
-  'artworkStudio.style.pixel': 'Pixel art',
-  'artworkStudio.style.title': 'Style',
-  'artworkStudio.upload': 'Upload',
-  'artworkStudio.uploadSpec.avatar': '1:1 · PNG / JPG ≤ 1 MB',
-  'artworkStudio.uploadSpec.fullBody': '3:4 · transparent PNG ≤ 1 MB',
-  'artworkStudio.preview.fullBody': 'Full-body character preview',
   'agentCronJobs.addJob': 'Add scheduled task',
   'agentCronJobs.clearTopics': 'Clear topics',
   'agentCronJobs.clearTopicsFailed': 'Failed to clear topics',
@@ -1426,7 +1397,6 @@ export default {
   'notification.test.title': 'Test notifications',
   'notification.category.agent.title': 'Assistant',
   'notification.category.billing.title': 'Billing',
-  'notification.category.generation.title': 'Generation',
   'notification.category.mention.title': 'Mentions',
   'notification.category.schedule.title': 'Scheduled',
   'notification.category.workspace.title': 'Workspace',
@@ -1438,7 +1408,6 @@ export default {
   'notification.item.channel_mentioned': 'Mentioned in a channel',
   'notification.item.checkout_abandoned': 'Unfinished checkout reminders',
   'notification.item.credit_balance_low': 'Balance running low',
-  'notification.item.image_generation_completed': 'Image generation completed',
   'notification.item.storage_overage_cap_reached': 'Storage pay-as-you-go cap reached',
   'notification.item.subscription_cancelled': 'Subscription ended',
   'notification.item.subscription_one_time_expired': 'One-time plan ended',
@@ -1451,7 +1420,6 @@ export default {
   'notification.item.task_comment_mentioned': 'Mentioned in a task comment',
   'notification.item.topic_comment_activity': 'Comment activity',
   'notification.item.topic_comment_mentioned': 'Mentioned in a comment',
-  'notification.item.video_generation_completed': 'Video generation completed',
   'notification.item.workspace_credit_balance_low': 'Workspace balance running low',
   'notification.item.workspace_member_budget_exceeded': 'Member budget used up',
   'notification.item.workspace_member_invited': 'Workspace invitation',
@@ -1503,29 +1471,12 @@ export default {
   'settingAgent.avatar.persona': 'Ready-made tiles',
   'settingAgent.avatar.sizeExceeded': 'Image size exceeds 1MB limit, please choose a smaller image',
   'settingAgent.avatar.title': 'Avatar',
-  'settingAgent.artwork.avatar.generating': 'Creating an image that matches this assistant…',
-  'settingAgent.artwork.avatar.image': 'AI avatar',
   'settingAgent.artwork.background.empty':
     'Add a background to give this assistant a visual identity',
   'settingAgent.artwork.background.emptyHint': 'Add a cover image',
-  'settingAgent.artwork.background.generate': 'Generate background',
-  'settingAgent.artwork.background.generating': 'Creating a matching background…',
   'settingAgent.artwork.background.remove': 'Remove background',
   'settingAgent.artwork.background.upload': 'Upload background',
-  'settingAgent.artwork.cancel': 'Cancel generation',
-  'settingAgent.artwork.generateFailed': 'Could not generate the image. Try again.',
-  'settingAgent.artwork.generatingHint':
-    'This usually takes about 60 seconds. You can keep editing while it finishes.',
-  'settingAgent.artwork.retry': 'Try again',
   'settingAgent.artwork.sizeExceeded': 'Image must be smaller than 1 MB',
-  'settingAgent.artwork.studio.diyHint':
-    'Upload your own image (under 1 MB), or click the avatar on the profile to pick an emoji.',
-  'settingAgent.artwork.studio.generateHint':
-    "Pick a style and we'll create an avatar from this assistant's profile.",
-  'settingAgent.artwork.studio.open': 'Customize appearance',
-  'settingAgent.artwork.studio.openAction': 'Open the avatar studio',
-  'settingAgent.artwork.studio.title': 'Assistant appearance',
-  'settingAgent.artwork.styleMenu': 'Generation style',
   'settingAgent.artwork.uploadFailed': 'Could not upload the image. Try again.',
   'settingAgent.backgroundColor.title': 'Background color',
   'settingAgent.description.desc':
@@ -2086,10 +2037,6 @@ export default {
   'settingGroupMembers.remove': 'Remove member',
   'settingGroupMembers.removeFromGroup': 'Remove from group',
   'settingGroupMembers.you': 'You',
-  'settingImage.defaultCount.desc':
-    'Set the default number of images generated when creating a new task in the image generation panel.',
-  'settingImage.defaultCount.label': 'Default image count',
-  'settingImage.defaultCount.title': 'Image generation',
   'settingModel.enableContextCompression.desc':
     'Automatically compress historical messages into summaries when conversation exceeds 64,000 tokens, saving 60-80% token usage',
   'settingModel.enableContextCompression.title': 'Enable auto context compression',
@@ -2570,9 +2517,6 @@ When I am ___, I need ___
   'systemAgent.followUpAction.modelDesc':
     'Model used to suggest one-click follow-up replies under each assistant message',
   'systemAgent.followUpAction.title': 'Follow-up suggestions',
-  'systemAgent.generationTopic.label': 'Model',
-  'systemAgent.generationTopic.modelDesc': 'Model used to name AI image topics',
-  'systemAgent.generationTopic.title': 'AI image topic naming',
   'systemAgent.helpInfo': 'New assistants start with these settings.',
   'systemAgent.inputCompletion.label': 'Model',
   'systemAgent.inputCompletion.modelDesc':
@@ -2638,7 +2582,6 @@ When I am ___, I need ___
   'tab.diagnostics': 'Diagnostics & debugging',
   'tab.experiment': 'Experiment',
   'tab.hotkey': 'Hotkeys',
-  'tab.image': 'Image generation',
   'tab.importFromGithub': 'Import from GitHub',
   'tab.importFromGithub.desc': 'Import from a GitHub repository',
   'tab.importFromUrl': 'Import from URL',
@@ -4990,16 +4933,6 @@ When I am ___, I need ___
   'tools.builtins.northcx-web-browsing.readme':
     'Search the web for current information and crawl web pages to extract content. Supports multiple search engines, categories, and time ranges for comprehensive research.',
   'tools.builtins.northcx-web-browsing.title': 'Web browsing',
-  'tools.builtins.northcx-image-generation.description':
-    'Generate images through NorthCX providers when the current chat model has no native image output.',
-  'tools.builtins.northcx-image-generation.readme':
-    'Opt-in image generation for models without native image output. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
-  'tools.builtins.northcx-image-generation.title': 'Image generation',
-  'tools.builtins.northcx-video-generation.description':
-    'Generate videos through NorthCX providers from text or reference images.',
-  'tools.builtins.northcx-video-generation.readme':
-    'Opt-in video generation. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
-  'tools.builtins.northcx-video-generation.title': 'Video generation',
   // ===== Builtin Agent Skills =====
   'tools.builtins.find-skills.description':
     'Helps users discover and install assistant skills when they ask "how do I do X", "find a skill for X", or want to extend capabilities',

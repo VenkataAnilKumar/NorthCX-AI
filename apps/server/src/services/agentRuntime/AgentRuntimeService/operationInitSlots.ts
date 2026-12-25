@@ -42,14 +42,11 @@ export const buildPreInitState = (
   params: OperationCreationParams,
   {
     fileWorksAccepted,
-    imageToolErrorCardAccepted,
     llmExecutor,
     rootAgentId,
   }: {
     /** The client's `file` Works declaration, inherited by a group member. */
     fileWorksAccepted?: boolean;
-    /** The client's `image_tool_error_card` declaration, inherited by a group member. */
-    imageToolErrorCardAccepted?: boolean;
     llmExecutor?: NonNullable<AgentState['host']>['llmExecutor'];
     /** See `AgentRunLineage.rootAgentId`; resolved from the parent by `createOperation`. */
     rootAgentId?: string;
@@ -94,7 +91,6 @@ export const buildPreInitState = (
     // right after creation once the dispatcher has serialized them.
     host: {
       ...(fileWorksAccepted === true && { acceptsFileWorks: true }),
-      ...(imageToolErrorCardAccepted === true && { acceptsImageToolErrorCard: true }),
       ...(params.clientProtocol === 2 && { clientProtocol: 2 as const }),
       ...(params.includeFinalState === true && { includeFinalState: true }),
       ...(llmExecutor && { llmExecutor }),

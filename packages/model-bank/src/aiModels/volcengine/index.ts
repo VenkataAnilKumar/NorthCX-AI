@@ -1,6 +1,4 @@
 import { type AIChatModelCard } from '../../types/aiModel';
-import { volcengineImageModels } from './image';
-import { volcengineVideoModels } from './video';
 
 // https://www.volcengine.com/docs/82379/1330310
 
@@ -1127,6 +1125,6 @@ const doubaoChatModels: AIChatModelCard[] = [
   },
 ];
 
-export const allModels = [...doubaoChatModels, ...volcengineImageModels, ...volcengineVideoModels];
+export const allModels = [...doubaoChatModels];
 
 export default allModels;

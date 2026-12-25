@@ -25,7 +25,6 @@ export enum SidebarTabKey {
   Customers = 'customers',
   Goals = 'goals',
   Home = 'home',
-  Image = 'image',
   Inbox = 'inbox',
   Knowledge = 'knowledge',
   Me = 'me',
@@ -38,7 +37,6 @@ export enum SidebarTabKey {
   Setting = 'settings',
   Simulations = 'simulations',
   Tasks = 'tasks',
-  Video = 'video',
 }
 
 export enum ChatSettingsTabs {
@@ -402,25 +400,10 @@ export interface SystemStatus {
    * agent list loaded.
    */
   homeSelectedAgentIdByScope?: Record<string, string>;
-  imagePanelWidth: number;
-  imageTopicPanelWidth?: number;
-  imageTopicViewMode?: 'grid' | 'list';
   /** This client's legacy `dismissedIslandItemKeys` have been uploaded to the server. */
   islandDismissalsUploaded?: boolean;
   isShowCredit?: boolean;
   knowledgeBaseModalViewMode?: 'list' | 'masonry';
-  /**
-   * Remember user's last selected image generation model
-   */
-  lastSelectedImageModel?: string;
-  /**
-   * Remember user's last selected image generation provider
-   */
-  lastSelectedImageProvider?: string;
-  lastSelectedMusicModel?: string;
-  lastSelectedMusicProvider?: string;
-  lastSelectedVideoModel?: string;
-  lastSelectedVideoProvider?: string;
   latestChangelogId?: string;
   leftPanelWidth: number;
   mobileShowPortal?: boolean;
@@ -442,7 +425,6 @@ export interface SystemStatus {
    * ModelSwitchPanel width
    */
   modelSwitchPanelWidth?: number;
-  musicTopicViewMode?: 'grid' | 'list';
   noWideScreen?: boolean;
   pageAgentPanelWidth?: number;
   /**
@@ -522,8 +504,6 @@ export interface SystemStatus {
    */
   showHomeRail?: boolean;
   showHotkeyHelper?: boolean;
-  showImagePanel?: boolean;
-  showImageTopicPanel?: boolean;
   showLeftPanel?: boolean;
   /**
    * Visibility of the PageEditor right-side agent panel (Copilot / History).
@@ -546,8 +526,6 @@ export interface SystemStatus {
    * Independent from the nav rail so collapsing the report list does not affect other pages.
    */
   showVerifyReportPanel?: boolean;
-  showVideoPanel?: boolean;
-  showVideoTopicPanel?: boolean;
   /** Visibility of the lightweight chat overview card. Independent from the workspace panel. */
   showWorkingOverview?: boolean;
   /**
@@ -645,9 +623,6 @@ export interface SystemStatus {
    * Width of the Verify workspace left-side report-list panel.
    */
   verifyReportPanelWidth: number;
-  videoPanelWidth: number;
-  videoTopicPanelWidth?: number;
-  videoTopicViewMode?: 'grid' | 'list';
   /**
    * One-shot navigation request for the WorkingSidebar browser tab, so external
    * triggers (e.g. web-browsing search results) can open a URL in the in-app
@@ -783,9 +758,6 @@ export const INITIAL_STATUS = {
   homeDefaultsVersion: HOME_DEFAULTS_VERSION,
   homeGoalsCollapsed: false,
   homeRecentsCount: HOME_CUSTOMIZE_DEFAULTS.homeRecentsCount,
-  imagePanelWidth: 320,
-  imageTopicViewMode: 'grid' as const,
-  imageTopicPanelWidth: 80,
   knowledgeBaseModalViewMode: 'list' as const,
   leftPanelWidth: 280,
   mobileShowTopic: false,
@@ -809,8 +781,6 @@ export const INITIAL_STATUS = {
    * persists the whole status, so earlier sessions already stored `true`.
    */
   showHomeRail: false,
-  showImagePanel: true,
-  showImageTopicPanel: true,
   showAgentBuilderPanel: false,
   showLeftPanel: true,
   showPageAgentPanel: true,
@@ -819,20 +789,13 @@ export const INITIAL_STATUS = {
   showTaskAgentPanel: false,
   showTerminalPanel: false,
   showVerifyReportPanel: true,
-  showVideoPanel: true,
-  showVideoTopicPanel: true,
   sidebarExpandedKeys: [...DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS],
   sidebarProjectPageSize: DEFAULT_SIDEBAR_PROJECT_PAGE_SIZE,
   systemRoleExpandedMap: {},
   terminalPanelHeight: 320,
   tokenDisplayFormatShort: true,
   topicPageSize: 20,
-  // Songs rarely carry cover art, so music topics read better as a titled list
-  musicTopicViewMode: 'list' as const,
   verifyReportPanelWidth: 300,
-  videoPanelWidth: 320,
-  videoTopicViewMode: 'grid' as const,
-  videoTopicPanelWidth: 80,
   workingSidebarWidth: 360,
 } satisfies SystemStatus;
 

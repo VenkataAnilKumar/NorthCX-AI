@@ -2236,17 +2236,6 @@ export default {
   'shareModal.format.markdown': 'Markdown',
   'shareModal.generatePdf': 'Generate PDF',
   'shareModal.generatingPdf': 'Generating PDF...',
-  'shareModal.generation.disabled': 'Public link turned off',
-  'shareModal.generation.disabledHint': 'Turn on the public link to share it on social media',
-  'shareModal.generation.enabled': 'Public link created and copied',
-  'shareModal.generation.enabledNotCopied': 'Public link created',
-  'shareModal.generation.entry': 'Share',
-  'shareModal.generation.link.desc':
-    'Visitors can view and download the file. You can turn the link off at any time.',
-  'shareModal.generation.link.label': 'Anyone with the link can view',
-  'shareModal.generation.loadError': "Couldn't load the share settings",
-  'shareModal.generation.title': 'Share this creation',
-  'shareModal.generation.updateError': "Couldn't update the link. Try again.",
   'shareModal.imageType': 'Image format',
   'shareModal.includeTool': 'Include tool messages',
   'shareModal.includeUser': 'Include user messages',
@@ -5084,8 +5073,6 @@ export default {
   'sessionGroup.createFailedRetry':
     "Couldn't create the category. Check your network and try again.",
   'shareModal.downloadFailedRetry': "Couldn't download the PDF. Check your network and try again.",
-  'shareModal.generation.updateFailedRetry':
-    "Couldn't update the share link. Check your network and try again.",
   'starterAgents.add': 'Add {{count}}',
   'starterAgents.dismiss': 'Dismiss',
   'starterAgents.failed': "Couldn't add some of them. Try again.",

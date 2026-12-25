@@ -1,6 +1,6 @@
 'use client';
 
-import { HomeIcon, Image, Music, Settings, Video } from 'lucide-react';
+import { HomeIcon, Settings } from 'lucide-react';
 import { createElement, type ReactElement } from 'react';
 import type { RouteObject } from 'react-router';
 
@@ -12,7 +12,6 @@ import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/
 import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
 import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
-import GenerationSkeleton from '@/components/Skeleton/Generation';
 import ProviderSettingsSkeleton, {
   ProviderDetailSkeleton,
 } from '@/components/Skeleton/Settings/Provider';
@@ -227,75 +226,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
     errorElement: <ErrorBoundary />,
     handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('list') }) },
     path: 'memory',
-  },
-
-  // Video routes
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/(create)/video'), 'Desktop > Video', {
-          preloadId: 'video',
-        }),
-        handle: {
-          meta: routeMeta({ icon: Video, titleKey: 'navigation.video' }),
-        },
-        index: true,
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/(create)/video/_layout'),
-      'Desktop > Video > Layout',
-      { preloadId: 'video' },
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-    path: 'video',
-  },
-
-  // Music routes
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/(create)/music'), 'Desktop > Music', {
-          preloadId: 'music',
-        }),
-        handle: {
-          meta: routeMeta({ icon: Music, titleKey: 'navigation.music' }),
-        },
-        index: true,
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/(create)/music/_layout'),
-      'Desktop > Music > Layout',
-      { preloadId: 'music' },
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-    path: 'music',
-  },
-
-  // Image routes
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/(create)/image'), 'Desktop > Image', {
-          preloadId: 'image',
-        }),
-        handle: {
-          meta: routeMeta({ icon: Image, titleKey: 'navigation.image' }),
-        },
-        index: true,
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/(create)/image/_layout'),
-      'Desktop > Image > Layout',
-      { preloadId: 'image' },
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-    path: 'image',
   },
 
   ...BusinessDesktopRoutesWithMainLayout,

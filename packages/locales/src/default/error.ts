@@ -195,28 +195,12 @@ export default {
     'Connector server request returned an error. Please check your connector manifest file, connector configuration, or server implementation based on the error information below',
   'response.PluginSettingsInvalid':
     'This connector needs to be correctly configured before it can be used. Please check if your configuration is correct',
-  'response.ProviderContentModeration':
-    'Content policy check failed. Revise your prompt and try again.',
   'response.ProviderContentModerationChatText':
     "The provider's safety policy blocked this request without giving a reason. Try adjusting your message, or switch to another model or assistant.",
   'response.ProviderContentModerationChatWithImage':
     "The provider's safety policy blocked this request without giving a reason. Try a different image, or switch to another model or assistant.",
-  'response.ProviderContentModerationWarning':
-    'Repeated content policy rejections detected. Please revise your prompt before retrying.',
-  'response.ProviderImageContentModeration':
-    'This generation was blocked by a safety policy, and no specific reason was given. Try adjusting the description, using a different reference image, or switching to another image model.',
   'response.ProviderImageContentModerationWarningChat':
     'Repeated safety rejections detected. Another one may pause image models for a while. Try adjusting your message, or switch to another model or assistant.',
-  'response.ProviderImageContentModerationWarning':
-    'Repeated image safety rejections detected. Similar prompts may temporarily pause image generation.',
-  'response.ProviderImageContentModerationCooldown':
-    'Image generation is temporarily paused due to repeated safety rejections. Try again later with safer prompts.',
-  'response.ProviderImageContentModerationCooldownUntil':
-    'Image generation is temporarily paused due to repeated safety rejections and is expected to resume at {{time}}. Revise your prompt before retrying.',
-  'response.ProviderImageContentModerationGroupCooldownUntil':
-    '{{group}} image models are paused due to repeated safety rejections and are expected to resume at {{time}}. Revise your prompt, or switch to another image model for now.',
-  'response.ProviderImageContentModerationCooldownExpired':
-    'This generation was paused due to content safety restrictions. Its waiting period has ended. Revise your prompt and try again.',
   'response.DeviceGatewayNotConfigured':
     "Couldn't reach a run device for this assistant. Connect a device, or configure the device gateway on the server, then try again.",
   'response.ManagedDeviceEnded':
@@ -324,9 +308,6 @@ export default {
   'unlock.apiKey.imageGenerationDescription': 'Enter your {{name}} API key to start generating',
   'unlock.apiKey.title': 'Use custom {{name}} API key',
   'unlock.closeMessage': 'Close message',
-  'unlock.comfyui.description': 'Enter valid {{name}} credentials to start generating images.',
-  'unlock.comfyui.modifyBaseUrl': 'Edit ComfyUI service URL',
-  'unlock.comfyui.title': 'Verify your {{name}} credentials',
   'unlock.confirm': 'Confirm and retry',
   'unlock.goToSettings': 'Go to settings',
   'unlock.oauth.description':

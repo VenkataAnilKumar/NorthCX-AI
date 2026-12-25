@@ -38,16 +38,8 @@ export const resolveNavPanelKey = (
       return 'group';
     }
 
-    case 'image': {
-      return 'image';
-    }
-
     case 'memory': {
       return 'memory';
-    }
-
-    case 'music': {
-      return 'music';
     }
 
     case 'page': {
@@ -66,10 +58,6 @@ export const resolveNavPanelKey = (
 
     case 'skills': {
       return 'skills';
-    }
-
-    case 'video': {
-      return 'video';
     }
 
     default: {

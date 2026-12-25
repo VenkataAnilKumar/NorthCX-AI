@@ -154,7 +154,6 @@ export const vertexaiLegacyChatModels: AIChatModelCard[] = [
     knowledgeCutoff: '2025-06',
     maxOutput: 8192,
     pricing: {
-      approximatePricePerImage: 0.039,
       units: [
         { name: 'textInput', rate: 0.3, strategy: 'fixed', unit: 'millionTokens' },
         { name: 'textOutput', rate: 2.5, strategy: 'fixed', unit: 'millionTokens' },
