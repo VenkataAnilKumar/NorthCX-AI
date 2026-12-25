@@ -43,6 +43,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Changed
 
+- The load tool (`python -m northcx.loadtest`) counts a refused request as failed, and says whose event loop it measured. What one agent server handled is in [its deployment guide](./apps/agent-server/docs/deployment-guide.md#how-much-one-agent-server-handles).
 - In Docker, automations, alerts, reading email, sending again and clean-up run in a program of their own (`agent-worker`), so they cannot slow a conversation. The rate limits are now kept in the database, for both. Outside Docker one program still does everything, unless you set `NORTHCX_ROLE`.
 - What started an automation run, such as an event or an order from another system, is no longer kept once the run is over. The upgrade clears it from old runs. Email addresses, phone numbers and card numbers in it are hidden before an assistant reads it.
 - `NORTHCX_RETENTION_DAYS` now also deletes automation runs older than that.
