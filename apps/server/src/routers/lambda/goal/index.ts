@@ -8,7 +8,6 @@ import { markRouter } from './marks';
 import { objectiveRouter } from './objective';
 import { planningRouter } from './planning';
 import { readRouter } from './reads';
-import { subscriptionRouter } from './subscriptions';
 import { transferRouter } from './transfer';
 
 export const goalRouter = mergeRouters(
@@ -19,7 +18,6 @@ export const goalRouter = mergeRouters(
   creationRouter,
   configurationRouter,
   readRouter,
-  subscriptionRouter,
   transferRouter,
   router({
     ...goalGraphEditProcedures,

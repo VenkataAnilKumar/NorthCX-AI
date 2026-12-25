@@ -388,9 +388,6 @@ importers:
       '@northcx/builtin-tool-agent-signal':
         specifier: workspace:*
         version: link:packages/builtin-tool-agent-signal
-      '@northcx/builtin-tool-artboard':
-        specifier: workspace:*
-        version: link:packages/builtin-tool-artboard
       '@northcx/builtin-tool-attachments':
         specifier: workspace:*
         version: link:packages/builtin-tool-attachments
@@ -418,9 +415,6 @@ importers:
       '@northcx/builtin-tool-creds':
         specifier: workspace:*
         version: link:packages/builtin-tool-creds
-      '@northcx/builtin-tool-dashboard':
-        specifier: workspace:*
-        version: link:packages/builtin-tool-dashboard
       '@northcx/builtin-tool-goal':
         specifier: workspace:*
         version: link:packages/builtin-tool-goal
@@ -637,9 +631,6 @@ importers:
       '@northcx/web-crawler':
         specifier: workspace:*
         version: link:packages/web-crawler
-      '@northcx/widget-spec':
-        specifier: workspace:*
-        version: link:packages/widget-spec
       '@opentelemetry/auto-instrumentations-node':
         specifier: ^0.76.0
         version: 0.76.0(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.12.2(@opentelemetry/api@1.9.1))(supports-color@10.2.2)
@@ -1544,8 +1535,6 @@ importers:
         specifier: ^6.1.1
         version: 6.1.1(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4)
 
-  packages/artboard-viewer: {}
-
   packages/artifact-template: {}
 
   packages/builtin-agents:
@@ -1744,25 +1733,6 @@ importers:
         specifier: workspace:*
         version: link:../types
 
-  packages/builtin-tool-artboard:
-    dependencies:
-      '@lobehub/ui':
-        specifier: ^6.29.2
-        version: 6.32.2(@lobehub/fluent-emoji@5.0.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.8.2)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.3)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.14.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)
-      '@stylexjs/stylex':
-        specifier: '*'
-        version: 0.19.1
-      react:
-        specifier: 19.2.7
-        version: 19.2.7
-      react-i18next:
-        specifier: '*'
-        version: 16.6.6(i18next@25.10.10(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
-    devDependencies:
-      '@northcx/types':
-        specifier: workspace:*
-        version: link:../types
-
   packages/builtin-tool-attachments:
     dependencies:
       '@northcx/prompts':
@@ -1952,31 +1922,6 @@ importers:
       react:
         specifier: 19.2.7
         version: 19.2.7
-    devDependencies:
-      '@northcx/types':
-        specifier: workspace:*
-        version: link:../types
-
-  packages/builtin-tool-dashboard:
-    dependencies:
-      '@lobehub/ui':
-        specifier: ^6.29.2
-        version: 6.32.2(@lobehub/fluent-emoji@5.0.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.8.2)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.3)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.14.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)
-      '@northcx/const':
-        specifier: workspace:*
-        version: link:../const
-      '@northcx/widget-spec':
-        specifier: workspace:*
-        version: link:../widget-spec
-      lucide-react:
-        specifier: '*'
-        version: 1.95.0(@types/react@19.2.13)(react@19.2.7)
-      react:
-        specifier: 19.2.7
-        version: 19.2.7
-      react-i18next:
-        specifier: '*'
-        version: 16.6.6(i18next@25.10.10(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
     devDependencies:
       '@northcx/types':
         specifier: workspace:*
@@ -2562,9 +2507,6 @@ importers:
       '@northcx/builtin-tool-agent-signal':
         specifier: workspace:*
         version: link:../builtin-tool-agent-signal
-      '@northcx/builtin-tool-artboard':
-        specifier: workspace:*
-        version: link:../builtin-tool-artboard
       '@northcx/builtin-tool-attachments':
         specifier: workspace:*
         version: link:../builtin-tool-attachments
@@ -2589,9 +2531,6 @@ importers:
       '@northcx/builtin-tool-creds':
         specifier: workspace:*
         version: link:../builtin-tool-creds
-      '@northcx/builtin-tool-dashboard':
-        specifier: workspace:*
-        version: link:../builtin-tool-dashboard
       '@northcx/builtin-tool-goal':
         specifier: workspace:*
         version: link:../builtin-tool-goal
@@ -4147,15 +4086,6 @@ importers:
       url-join:
         specifier: 5.0.0
         version: 5.0.0
-
-  packages/widget-spec:
-    dependencies:
-      '@northcx/types':
-        specifier: workspace:*
-        version: link:../types
-      zod:
-        specifier: 4.6.5
-        version: 4.6.5
 
 packages:
 

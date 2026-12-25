@@ -16,7 +16,6 @@ import type { InternalExecAgentParams } from './types';
  */
 export type ComposerRunRequest = Pick<
   InternalExecAgentParams,
-  | 'acceptsArtboardWorks'
   | 'acceptsFileWorks'
   | 'acceptsImageToolErrorCard'
   | 'acceptsMemberRuntimeEnd'
@@ -134,7 +133,6 @@ export const startComposerRun = async (ctx: ComposerRunContext, input: ComposerR
   let reopenOutcome: TopicRunReopenOutcome | undefined;
 
   const result = await ctx.aiAgentService.execAgent({
-    acceptsArtboardWorks: input.acceptsArtboardWorks,
     additionalContexts: input.additionalContexts,
     acceptsFileWorks: input.acceptsFileWorks,
     acceptsImageToolErrorCard: input.acceptsImageToolErrorCard,

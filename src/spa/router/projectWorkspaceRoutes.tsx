@@ -1,10 +1,8 @@
 import { Navigate, type RouteObject, useLocation, useParams } from 'react-router';
 
 import { projectChannelRoutes } from '@/business/client/channel/routes';
-import { dashboardRouteMeta } from '@/features/Dashboard/routeMeta';
 import {
   projectConversationRouteMeta,
-  projectDashboardsRouteMeta,
   projectDirectoriesRouteMeta,
   projectGoalsRouteMeta,
   projectHomeRouteMeta,
@@ -25,7 +23,7 @@ const LegacyProjectConversationRedirect = () => {
 
 /**
  * One project's workspace under `/project/:projectId`: its home, channels, topics, tasks,
- * settings, goals, dashboards and acceptance. Mounted under the workspace
+ * settings, goals and acceptance. Mounted under the workspace
  * layout in `desktopRouter.shared.tsx`.
  */
 export const projectWorkspaceRoute: RouteObject = {
@@ -75,35 +73,6 @@ export const projectWorkspaceRoute: RouteObject = {
       ),
       handle: { meta: projectGoalsRouteMeta },
       path: 'goals',
-    },
-    {
-      children: [
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/project/[projectId]/dashboard'),
-            'Desktop > Project Dashboards',
-            { preloadId: 'dashboard' },
-          ),
-          handle: { meta: projectDashboardsRouteMeta },
-          index: true,
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/project/[projectId]/dashboard/[dashboardId]'),
-            'Desktop > Project Dashboard Detail',
-            { preloadId: 'dashboard' },
-          ),
-          handle: { meta: dashboardRouteMeta },
-          path: ':dashboardId',
-        },
-      ],
-      // Off unless the `dashboard` feature flag is on: the gate leaves for the project.
-      element: dynamicLayout(
-        () => import('@/routes/(main)/project/[projectId]/dashboard/_layout'),
-        'Desktop > Project Dashboards > Layout',
-        { preloadId: 'dashboard' },
-      ),
-      path: 'dashboard',
     },
     projectAcceptanceRoute,
   ],

@@ -1,18 +1,6 @@
 import { WORK_TYPES_HEADER } from '@northcx/const';
 
-import { serverConfigSelectors } from '@/store/serverConfig/selectors';
-import { getServerConfigStoreState } from '@/store/serverConfig/store';
+/** Work types this client can show beyond the ones every released client knows. */
+export const WORK_TYPE_OPT_IN = { includeFileWorks: true } as const;
 
-export const workTypeOptIn = () => {
-  const config = getServerConfigStoreState();
-  return {
-    includeArtboardWorks: !!config && serverConfigSelectors.enableArtboard(config),
-    includeFileWorks: true,
-  };
-};
-
-export const workTypeOptInHeaders = (): Record<string, string> => {
-  const { includeArtboardWorks, includeFileWorks } = workTypeOptIn();
-  const types = [includeArtboardWorks && 'artboard', includeFileWorks && 'file'].filter(Boolean);
-  return { [WORK_TYPES_HEADER]: types.join(',') };
-};
+export const workTypeOptInHeaders = (): Record<string, string> => ({ [WORK_TYPES_HEADER]: 'file' });

@@ -92,7 +92,6 @@ const BACKEND_PREFIXES = [
   '/oauth/connector',
   '/f',
   '/market',
-  '/artboard-files',
   '/cron',
   '/mcp',
   '/.well-known',

@@ -168,57 +168,9 @@ describe('parseInternalLink', () => {
     ).toBeNull();
   });
 
-  it('parses artboard page links, workspace-prefixed or not', () => {
-    expect(parseInternalLink('https://app.example.com/resource/artboards/art_1', ORIGIN)).toEqual({
-      artboardId: 'art_1',
-      pathname: '/resource/artboards/art_1',
-      type: 'artboard',
-    });
-    expect(
-      parseInternalLink(
-        'https://app.example.com/northcx/resource/artboards/art_2',
-        ORIGIN,
-        ['northcx'],
-        'northcx',
-      ),
-    ).toEqual({ artboardId: 'art_2', pathname: '/resource/artboards/art_2', type: 'artboard' });
-    expect(
-      parseInternalLink('/northcx-team/resource/artboards/art_3', undefined, ['northcx-team']),
-    ).toEqual({
-      artboardId: 'art_3',
-      pathname: '/northcx-team/resource/artboards/art_3',
-      type: 'artboard',
-      workspaceSlug: 'northcx-team',
-    });
-  });
-
-  it('parses the standalone /artboards/:id links the CLI prints', () => {
-    expect(parseInternalLink('https://app.example.com/artboards/art_1', ORIGIN)).toEqual({
-      artboardId: 'art_1',
-      pathname: '/artboards/art_1',
-      type: 'artboard',
-    });
-    expect(
-      parseInternalLink(
-        'https://app.example.com/northcx/artboards/art_2',
-        ORIGIN,
-        ['northcx'],
-        'northcx',
-      ),
-    ).toEqual({ artboardId: 'art_2', pathname: '/artboards/art_2', type: 'artboard' });
-    expect(parseInternalLink('/northcx-team/artboards/art_3', undefined, ['northcx-team'])).toEqual(
-      {
-        artboardId: 'art_3',
-        pathname: '/northcx-team/artboards/art_3',
-        type: 'artboard',
-        workspaceSlug: 'northcx-team',
-      },
-    );
-  });
-
   it('keeps other resource pages as SPA routes', () => {
-    expect(parseInternalLink('/resource/artboards')).toEqual({
-      pathname: '/resource/artboards',
+    expect(parseInternalLink('/resource/works')).toEqual({
+      pathname: '/resource/works',
       type: 'route',
     });
     expect(

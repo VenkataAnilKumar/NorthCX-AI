@@ -9,7 +9,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agents, documents, projects, tasks, topics, works, workspaces } from '../../../schemas';
 import { AgentDocumentModel } from '../../agentDocuments';
-import { ArtboardModel } from '../../artboard';
 import { TaskModel } from '../../task';
 import { WorkModel } from '..';
 import {
@@ -33,9 +32,6 @@ const listHasWorks = async (
   (
     await model.listByRootOperation({
       ...params,
-      ...(params.includeArtboardWorks !== undefined
-        ? { includeArtboardWorks: params.includeArtboardWorks }
-        : {}),
       ...(params.includeFileWorks !== undefined
         ? { includeFileWorks: params.includeFileWorks }
         : {}),
@@ -211,61 +207,6 @@ describe('WorkModel · existsByRootOperation', () => {
     );
     expect(await listHasWorks(model, { rootOperationId: 'op-exists-gated-file' })).toBe(false);
 
-    const projectId = 'exists-artboard-project';
-    const taskId = 'exists-artboard-task';
-    await serverDB.insert(projects).values({ id: projectId, name: 'Project', userId });
-    await serverDB.insert(tasks).values({
-      createdByUserId: userId,
-      id: taskId,
-      identifier: 'EXISTS-ARTBOARD',
-      instruction: 'Design board',
-      seq: 1,
-    });
-    const board = await new ArtboardModel(serverDB, userId).create({
-      projectId,
-      taskId,
-      title: 'Board',
-    });
-    await model.registerArtboard({
-      agentId,
-      artboardId: board.id,
-      changeType: 'created',
-      projectId,
-      rootOperationId: 'op-exists-artboard',
-      title: 'Board',
-      toolCallId: 'call-exists-artboard',
-      toolIdentifier: 'builtin-artboard',
-      toolName: 'createArtboard',
-      topicId,
-    });
-
-    expect(
-      await model.existsByRootOperation({
-        includeFileWorks: true,
-        rootOperationId: 'op-exists-artboard',
-      }),
-    ).toBe(false);
-    expect(
-      await listHasWorks(model, {
-        includeFileWorks: true,
-        rootOperationId: 'op-exists-artboard',
-      }),
-    ).toBe(false);
-    expect(
-      await model.existsByRootOperation({
-        includeArtboardWorks: true,
-        includeFileWorks: true,
-        rootOperationId: 'op-exists-artboard',
-      }),
-    ).toBe(true);
-    expect(
-      await listHasWorks(model, {
-        includeArtboardWorks: true,
-        includeFileWorks: true,
-        rootOperationId: 'op-exists-artboard',
-      }),
-    ).toBe(true);
-
     await model.registerGoalReport({
       content: '# Goal',
       goalId: 'exists-goal',
@@ -279,7 +220,6 @@ describe('WorkModel · existsByRootOperation', () => {
     });
     expect(
       await model.existsByRootOperation({
-        includeArtboardWorks: true,
         includeFileWorks: true,
         rootOperationId: 'op-exists-goal-report',
       }),

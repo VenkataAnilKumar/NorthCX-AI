@@ -1447,7 +1447,6 @@ export default {
     'Selected by the creator. See what this assistant can deliver.',
   'share.visitor.profile.works.untitled': 'Untitled work',
   'share.visitor.profile.works.open': 'Open work',
-  'share.visitor.profile.works.type.artboard': 'Artboard',
   'share.visitor.profile.works.type.canvas': 'Canvas',
   'share.visitor.profile.works.type.document': 'Document',
   'share.visitor.profile.works.type.task': 'Task',

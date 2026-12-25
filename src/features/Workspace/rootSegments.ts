@@ -15,8 +15,6 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'acceptance',
   'agent',
   'agents',
-  // An artboard's own page; the list stays under `resource`.
-  'artboards',
   'audit-log',
   'billing',
   'channels',
@@ -26,7 +24,6 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'conversations',
   'customer-agents',
   'customers',
-  'dashboard',
   'goal',
   'goals',
   'group',

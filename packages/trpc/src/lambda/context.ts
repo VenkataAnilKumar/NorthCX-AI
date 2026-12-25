@@ -119,7 +119,6 @@ const readWorkTypeOptIn = (headers: Headers): WorkTypeOptIn => {
     (headers.get(WORK_TYPES_HEADER) ?? '').split(',').map((type) => type.trim()),
   );
   return {
-    ...(types.has('artboard') && { includeArtboardWorks: true }),
     ...(types.has('file') && { includeFileWorks: true }),
   };
 };

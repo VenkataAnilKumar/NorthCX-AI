@@ -4,6 +4,8 @@ import { cleanBotPromptTags } from '@/store/chat/utils/parseReferencedMessage';
 import { unescapeMarkdown } from '@/store/chat/utils/unescapeMarkdown';
 import { type UploadFileItem } from '@/types/files/upload';
 
+import { loadableEditorData } from '../../../User/editorData';
+
 export interface RestoredInput {
   /** Persisted editor JSON, present only when it round-trips rich formatting. */
   editorData?: Record<string, unknown>;
@@ -28,9 +30,10 @@ export const buildRestoredInput = (
     'audioList' | 'content' | 'editorData' | 'fileList' | 'imageList' | 'videoList'
   >,
 ): RestoredInput => {
-  const { content, imageList, fileList, videoList, audioList, editorData } = data;
+  const { content, imageList, fileList, videoList, audioList } = data;
 
   const markdown = unescapeMarkdown(cleanBotPromptTags(content ?? ''));
+  const editorData = loadableEditorData(data.editorData);
   const hasEditorData =
     !!editorData && typeof editorData === 'object' && Object.keys(editorData).length > 0;
 

@@ -33,12 +33,4 @@ describe('useShowLeftPanel', () => {
     rerender();
     expect(result.current).toBe(false);
   });
-
-  it('hides the panel on an artboard page without changing the preference', () => {
-    pathname = '/northcx-team/artboards/art-1';
-    const { result } = renderHook(() => useShowLeftPanel());
-
-    expect(result.current).toBe(false);
-    expect(useGlobalStore.getState().status.showLeftPanel).toBe(true);
-  });
 });

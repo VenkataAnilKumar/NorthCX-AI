@@ -13,7 +13,6 @@ const {
   mockListOperationTree,
   mockListPlugins,
   mockRegisterFile,
-  mockRegisterShellArtboardResult,
   mockRegisterShellGithubResult,
   mockFindFileVersionByToolCall,
   mockExportAndUploadFile,
@@ -34,7 +33,6 @@ const {
   mockListOperationTree: vi.fn(),
   mockListPlugins: vi.fn(),
   mockRegisterFile: vi.fn(),
-  mockRegisterShellArtboardResult: vi.fn(),
   mockRegisterShellGithubResult: vi.fn(),
   mockUpdateMessage: vi.fn(),
 }));
@@ -72,7 +70,6 @@ vi.mock('@/database/models/work', async (importOriginal) => ({
       fillAgentWorkCost: mockFillAgentWorkCost,
       findFileVersionByToolCall: mockFindFileVersionByToolCall,
       registerFile: mockRegisterFile,
-      registerShellArtboardResult: mockRegisterShellArtboardResult,
       registerShellGithubResult: mockRegisterShellGithubResult,
     };
   }),
@@ -970,34 +967,6 @@ describe('redeployFileWork', () => {
     await expect(
       redeployFileWork({ filePath: '/x/a.pptx', versionId: 'v1', workId: 'w1' }),
     ).resolves.toBeUndefined();
-  });
-});
-
-describe('registerWorksForOperation · shell artboard works', () => {
-  it('hands a codex lh artboard create to the artboard scanner, not the github one', async () => {
-    mockRegisterShellArtboardResult.mockResolvedValue({ id: 'work-artboard' });
-    mockListPlugins.mockResolvedValue([
-      codexCommandRow(
-        'a',
-        `lh artboard create --title '首次进入'`,
-        'artboard art_1 · revision 1 · 2 groups · 4 frames\n',
-      ),
-    ]);
-
-    const outcome = await registerWorksForOperation({
-      ...baseParams,
-      assistantMessageId: 'msg-assistant',
-    });
-
-    expect(mockRegisterShellGithubResult).not.toHaveBeenCalled();
-    expect(mockRegisterShellArtboardResult).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({ command: `lh artboard create --title '首次进入'` }),
-        rootOperationId: 'op-1',
-        toolIdentifier: 'codex',
-      }),
-    );
-    expect(outcome).toEqual({ anchorMessageId: 'msg-assistant', attempted: 1, failed: 0 });
   });
 });
 

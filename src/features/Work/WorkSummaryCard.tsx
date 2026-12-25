@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 
 import WorkCardActions from '@/business/client/features/WorkCardActions';
 import { ICON_SIZE } from '@/const/iconSize';
-import { openArtboard } from '@/features/Artboard/openArtboard';
 import { openCollectionModal } from '@/features/CollectionModal/loader';
 import { useChatStore } from '@/store/chat';
 import { mcpAppSelectors, useMcpAppStore } from '@/store/mcpApp/store';
@@ -411,10 +410,6 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
       if (!openTarget) return;
 
       switch (openTarget.kind) {
-        case 'artboard': {
-          void openArtboard(openTarget.artboardId);
-          return;
-        }
         case 'canvas': {
           openCanvas(openTarget.canvasId, openTarget.version);
           return;

@@ -3,8 +3,7 @@ import type { GoalStatus } from '@northcx/const/goal';
 import { defineReplica } from '@/libs/replica';
 
 /** Entities an internal link can name and preview (every reference type but `route`). */
-export type EntityPreviewType =
-  'acceptance' | 'agent' | 'artboard' | 'document' | 'goal' | 'task' | 'verify';
+export type EntityPreviewType = 'acceptance' | 'agent' | 'document' | 'goal' | 'task' | 'verify';
 
 export interface EntityPreviewParams {
   id: string;

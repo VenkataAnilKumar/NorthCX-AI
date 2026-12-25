@@ -19,11 +19,6 @@ export const resolveNavPanelKey = (
   }
 
   switch (rootSegment) {
-    // An artboard's own page is a canvas: it takes the whole window.
-    case 'artboards': {
-      return childSegment ? FULLSCREEN_NAV_KEY : 'home';
-    }
-
     case 'agent': {
       // An own skill's page (`/agent/:aid/skills/:skillId`) shares the docs
       // sidebar; the bare `/agent/:aid/skills` is the profile Skills tab.

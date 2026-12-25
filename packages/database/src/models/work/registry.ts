@@ -1,6 +1,5 @@
 import type { WorkType } from '@northcx/types';
 
-import { artboardWorkAdapter } from './artboard';
 import { canvasWorkAdapter } from './canvas';
 import { collectionWorkAdapter } from './collection';
 import { documentWorkAdapter } from './document';
@@ -18,7 +17,6 @@ import { taskWorkAdapter } from './task';
  * set) plus its type unions in `@northcx/types`.
  */
 export const WORK_TYPE_ADAPTERS = {
-  artboard: artboardWorkAdapter,
   canvas: canvasWorkAdapter,
   document: documentWorkAdapter,
   external: externalWorkAdapter,
@@ -52,30 +50,19 @@ export const workTypeAdapters = WORK_TYPES.map(
 const OPT_IN_WORK_TYPES = new Set<WorkType>(['canvas', 'file', 'collection']);
 
 /**
- * `artboard` shipped after clients already sent `includeFileWorks`, so it needs
- * its own declaration: a client that opted into `file` still has no artboard
- * descriptor and would throw on it the same way.
- */
-const ARTBOARD_OPT_IN_WORK_TYPES = new Set<WorkType>(['artboard']);
-
-/**
- * `live_report` shipped after clients already sent `includeFileWorks` / `includeArtboardWorks`,
+ * `live_report` shipped after clients already sent `includeFileWorks`,
  * so it carries its own opt-in declaration on read paths.
  */
 const LIVE_REPORT_OPT_IN_WORK_TYPES = new Set<WorkType>(['live_report']);
 
 export interface WorkTypeOptIn {
-  includeArtboardWorks?: boolean;
   includeFileWorks?: boolean;
   includeLiveReportWorks?: boolean;
 }
 
 /** The pre-`file` type set every already-deployed client is known to render. */
 export const LEGACY_WORK_TYPES = WORK_TYPES.filter(
-  (type) =>
-    !OPT_IN_WORK_TYPES.has(type) &&
-    !ARTBOARD_OPT_IN_WORK_TYPES.has(type) &&
-    !LIVE_REPORT_OPT_IN_WORK_TYPES.has(type),
+  (type) => !OPT_IN_WORK_TYPES.has(type) && !LIVE_REPORT_OPT_IN_WORK_TYPES.has(type),
 );
 
 /**
@@ -88,7 +75,6 @@ export const resolveAllowedWorkTypes = (optIn: WorkTypeOptIn = {}): WorkType[] =
   WORK_TYPES.filter(
     (type) =>
       (!OPT_IN_WORK_TYPES.has(type) || optIn.includeFileWorks) &&
-      (!ARTBOARD_OPT_IN_WORK_TYPES.has(type) || optIn.includeArtboardWorks) &&
       (!LIVE_REPORT_OPT_IN_WORK_TYPES.has(type) || optIn.includeLiveReportWorks),
   );
 

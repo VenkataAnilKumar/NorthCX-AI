@@ -23,19 +23,12 @@ export type IFeatureFlagsState = {
    * open/chat on an already-live shared agent. One allowlist gates both sides.
    */
   enableAgentShare: boolean | undefined;
-  enableArtboard: boolean | undefined;
   enableAuthCaptcha: boolean | undefined;
   /**
    * Multi-agent Channels (`channel`). Off by default: the sidebar section and Channel pages are
    * hidden and the Channel APIs answer FORBIDDEN.
    */
   enableChannels: boolean | undefined;
-  /**
-   * Dashboards and the `builtin-dashboard` agent tool (`dashboard`). Off by
-   * default: the pages, Portal view, in-chat previews and the tool are hidden
-   * and the widget / dashboard APIs answer FORBIDDEN.
-   */
-  enableDashboard: boolean | undefined;
   enableDevDock: boolean | undefined;
   /**
    * @deprecated The new subscription tiers are always on. Kept as a constant

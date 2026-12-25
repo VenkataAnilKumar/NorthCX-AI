@@ -25,12 +25,8 @@ describe('isValidApiKeyScope', () => {
     expect(isValidApiKeyScope('billing:read')).toBe(false);
   });
 
-  it('keeps running and publishing widgets apart from editing them', () => {
-    expect(hasApiKeyScope(['widget:write'], 'widget:read')).toBe(true);
-    expect(hasApiKeyScope(['widget:write'], 'widget:publish')).toBe(false);
-    expect(hasApiKeyScope(['widget:publish'], 'widget:write')).toBe(false);
+  it('keeps publishing apart from writing', () => {
     expect(hasApiKeyScope(['project:write'], 'project:read')).toBe(true);
-    expect(hasApiKeyScope(['dashboard:write'], 'dashboard:read')).toBe(true);
     expect(hasApiKeyScope(['agent:write'], 'project:write')).toBe(false);
     expect(isValidApiKeyScope('artifact:publish')).toBe(true);
     expect(hasApiKeyScope(['file:write'], 'artifact:publish')).toBe(false);
@@ -111,16 +107,6 @@ describe('HETERO_CALLER_SCOPES', () => {
     ['device.mintDeviceExecToken', 'mutation'],
     ['agentTrace.listOperations', 'query'],
     ['agentTrace.getSnapshotUrl', 'query'],
-    // `lh artboard create|list|read|update|files`
-    ['artboard.create', 'mutation'],
-    ['artboard.list', 'query'],
-    ['artboard.read', 'query'],
-    ['artboard.update', 'mutation'],
-    ['artboard.writeFiles', 'mutation'],
-    ['artboard.prepareFileUploads', 'mutation'],
-    ['artboard.readFile', 'query'],
-    ['artboard.publish', 'mutation'],
-    ['artboard.unpublish', 'mutation'],
     ['channel.emoji.create', 'mutation'],
     ['channel.emoji.createBatch', 'mutation'],
     ['channel.emoji.createPack', 'mutation'],
@@ -143,9 +129,6 @@ describe('HETERO_CALLER_SCOPES', () => {
     ['device.wakeManagedDevice', 'mutation'],
     ['device.mintDeviceExecToken', 'mutation'],
     ['agentTrace.listOperations', 'query'],
-    ['artboard.list', 'query'],
-    ['artboard.update', 'mutation'],
-    ['artboard.publish', 'mutation'],
   ] as const)('keeps %s closed to a restricted key holding every issuable scope', (path, type) => {
     const issuable = API_KEY_SCOPES.filter((scope) => !isFullAccessApiKey([scope]));
     expect(reaches(issuable, path, type)).toBe(false);

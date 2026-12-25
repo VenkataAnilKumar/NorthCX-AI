@@ -1,6 +1,5 @@
 import type { AgentRuntimeContext } from '@northcx/agent-runtime';
 import { extractActivatedToolIdsFromMessages } from '@northcx/agent-runtime';
-import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
 import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
 import { isGoalPrompt } from '@northcx/builtin-tool-goal';
 import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
@@ -42,7 +41,6 @@ import type {
   ResolvedWorkspaceInit,
 } from '../types';
 import { isWorkspaceCacheFresh, upsertWorkspaceScan } from '../workspaceInitCache';
-import { buildArtboardCommentsPrompt } from './artboardContext';
 import { deferUnusedSkillsTool, type DeferUnusedSkillsToolParams } from './deferUnusedSkillsTool';
 import { buildOperationSkillSet, collectSelectedSkillIds } from './operationSkillSet';
 import { persistSelectedContext } from './persistSelectedContext';
@@ -631,9 +629,6 @@ export const prepareOperation = async (
           toolsResult.enabledToolIds?.includes(ChannelIdentifier)
           ? buildCoordinatorHandoffContext(deps, resolvedAgentId, shareGate)
           : undefined,
-      toolsResult.enabledToolIds?.includes(ArtboardIdentifier)
-        ? buildArtboardCommentsPrompt(deps, topicId)
-        : undefined,
     ]),
   );
 
@@ -840,10 +835,8 @@ export const prepareOperation = async (
     };
   }
 
-  const [taskManagerPrompt, goalOverview, projectOverview, artboardComments] =
-    await pageContextPromise;
-  const projectPrompt =
-    [projectOverview, artboardComments].filter(Boolean).join('\n\n') || undefined;
+  const [taskManagerPrompt, goalOverview, projectOverview] = await pageContextPromise;
+  const projectPrompt = projectOverview || undefined;
   if (taskManagerPrompt || goalOverview || projectPrompt) {
     initialContext = {
       ...initialContext,

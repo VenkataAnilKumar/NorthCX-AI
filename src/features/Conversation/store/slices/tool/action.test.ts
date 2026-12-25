@@ -530,13 +530,13 @@ describe('Tool Actions', () => {
     const context: ConversationContext = { agentId: 'agent', topicId: 'topic' };
     const pending = (
       toolMessageId: string,
-      apiName = 'dryRunWidget',
+      apiName = 'tryRun',
       batchId = 'batch-1',
     ): PendingIntervention =>
       ({
         apiName,
         batchId,
-        identifier: 'builtin-dashboard',
+        identifier: 'some-tool',
         operationId: 'op-1',
         requestArgs: JSON.stringify({ versionId: toolMessageId }),
         toolCallId: `call-${toolMessageId}`,
@@ -568,14 +568,14 @@ describe('Tool Actions', () => {
       await act(async () => {
         await store.getState().approveToolCallAndCovered('tool-a', 'group-1', {
           isCovered: async () => false,
-          rememberToolKey: 'builtin-dashboard/dryRunWidget',
+          rememberToolKey: 'some-tool/tryRun',
         });
       });
 
       expect(mockApproveAllToolCalls).not.toHaveBeenCalled();
       expect(mockApproveToolCalling).toHaveBeenCalledWith('tool-a', 'group-1', context, {
         editedArguments: undefined,
-        rememberToolKey: 'builtin-dashboard/dryRunWidget',
+        rememberToolKey: 'some-tool/tryRun',
       });
     });
 
@@ -586,16 +586,16 @@ describe('Tool Actions', () => {
       await act(async () => {
         await store.getState().approveToolCallAndCovered('tool-a', 'group-1', {
           isCovered: async () => true,
-          rememberToolKey: 'builtin-dashboard/dryRunWidget',
+          rememberToolKey: 'some-tool/tryRun',
         });
       });
 
-      expect(mockAddToolToAllowList).toHaveBeenCalledWith('builtin-dashboard/dryRunWidget');
+      expect(mockAddToolToAllowList).toHaveBeenCalledWith('some-tool/tryRun');
       expect(mockApproveAllToolCalls).toHaveBeenCalledWith(['tool-a', 'tool-b'], context);
     });
 
     it('never reaches into another batch', async () => {
-      withPending([pending('tool-a'), pending('tool-b', 'dryRunWidget', 'batch-2')]);
+      withPending([pending('tool-a'), pending('tool-b', 'tryRun', 'batch-2')]);
       const store = createStore({ context });
       const isCovered = vi.fn(async () => true);
 

@@ -315,8 +315,6 @@ describe('AgentRuntimeService', () => {
     it.each([
       [{}, ['document']],
       [{ acceptsFileWorks: true }, ['document', 'file']],
-      [{ acceptsArtboardWorks: true }, ['document', 'artboard']],
-      [{ acceptsArtboardWorks: true, acceptsFileWorks: true }, ['document', 'file', 'artboard']],
     ])('gates terminal snapshot Work cards independently for host %j', async (host, types) => {
       stubMessageService(
         service,
@@ -327,7 +325,6 @@ describe('AgentRuntimeService', () => {
             works: [
               { id: 'doc', type: 'document' },
               ...(params.includeFileWorks ? [{ id: 'file', type: 'file' }] : []),
-              ...(params.includeArtboardWorks ? [{ id: 'board', type: 'artboard' }] : []),
             ],
           },
         ]),

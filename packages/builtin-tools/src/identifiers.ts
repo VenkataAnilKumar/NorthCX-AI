@@ -11,7 +11,6 @@ import {
   agentSignalSkillCuratorManifest,
   agentSignalSkillManagementManifest,
 } from '@northcx/builtin-tool-agent-signal';
-import { ArtboardManifest } from '@northcx/builtin-tool-artboard';
 import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
 import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { BrowserManifest } from '@northcx/builtin-tool-browser';
@@ -19,7 +18,6 @@ import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@northcx/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
 import { CredsManifest } from '@northcx/builtin-tool-creds';
-import { DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import {
   GoalManifest,
   GoalReportManifest,
@@ -58,7 +56,6 @@ export const builtinToolIdentifiers: string[] = [
   AgentBuilderManifest.identifier,
   AgentDocumentsManifest.identifier,
   AgentManagementManifest.identifier,
-  ArtboardManifest.identifier,
   ProjectManifest.identifier,
   AttachmentsManifest.identifier,
   AuvManifest.identifier,
@@ -66,7 +63,6 @@ export const builtinToolIdentifiers: string[] = [
   CanvasManifest.identifier,
   CloudSandboxManifest.identifier,
   CredsManifest.identifier,
-  DashboardManifest.identifier,
   GroupAgentBuilderManifest.identifier,
   GroupManagementManifest.identifier,
   GoalManifest.identifier,

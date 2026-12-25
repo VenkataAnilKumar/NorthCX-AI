@@ -23,7 +23,7 @@ export enum FileSource {
   Acceptance = 'acceptance',
   /** Original upload owned by an agent's document tree rather than the resource library. */
   AgentDocument = 'agent-document',
-  /** A file in an artboard's folder; counted toward storage, owned by the artboard. */
+  /** Stored by the removed artboards; still counted toward storage. */
   Artboard = 'artboard',
   Canvas = 'canvas',
   /** Attachment sent in a public agent's conversation; shared with the conversation, not the library. */

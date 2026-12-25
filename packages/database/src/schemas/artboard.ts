@@ -1,18 +1,3 @@
-import type {
-  ArtboardBoardMetadata,
-  ArtboardBoardType,
-  ArtboardCommentAnchor,
-  ArtboardCommentMetadata,
-  ArtboardEdgeMetadata,
-  ArtboardGroupKind,
-  ArtboardGroupMetadata,
-  ArtboardMetadata,
-  ArtboardPageMetadata,
-  ArtboardPhase,
-  ArtboardRect,
-  ArtboardRoundMetadata,
-  ArtboardRoundStatus,
-} from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import {
@@ -49,6 +34,9 @@ const artboardRef = () =>
     .references(() => artboards.id, { onDelete: 'cascade' })
     .notNull();
 
+// The feature that wrote these tables was removed; they stay so that stored rows are
+// kept on an upgrade. Nothing writes to them.
+
 export const artboards = pgTable(
   'artboards',
   {
@@ -66,10 +54,10 @@ export const artboards = pgTable(
     title: text('title').notNull(),
     description: text('description'),
     content: text('content'),
-    phase: text('phase').$type<ArtboardPhase>().notNull().default('discuss'),
+    phase: text('phase').$type<'discuss' | 'finalized'>().notNull().default('discuss'),
     // Bumped only by canvas-structure writes; comments and choices leave it alone.
     revision: integer('revision').notNull().default(1),
-    metadata: jsonb('metadata').$type<ArtboardMetadata>(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [
@@ -101,7 +89,7 @@ export const artboardPages = pgTable(
     ...ownerColumns,
     name: text('name').notNull(),
     sortOrder: integer('sort_order').notNull().default(0),
-    metadata: jsonb('metadata').$type<ArtboardPageMetadata>(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [
@@ -123,7 +111,7 @@ export const artboardRounds = pgTable(
       .notNull(),
     ...ownerColumns,
     title: text('title').notNull(),
-    status: text('status').$type<ArtboardRoundStatus>().notNull().default('open'),
+    status: text('status').$type<'open' | 'submitted'>().notNull().default('open'),
     recommendedBoardId: uuid('recommended_board_id').references(
       (): AnyPgColumn => artboardBoards.id,
       { onDelete: 'set null' },
@@ -134,7 +122,7 @@ export const artboardRounds = pgTable(
     }),
     selectedBy: text('selected_by').references(() => users.id, { onDelete: 'set null' }),
     selectedAt: timestamptz('selected_at'),
-    metadata: jsonb('metadata').$type<ArtboardRoundMetadata>(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [
@@ -165,11 +153,11 @@ export const artboardGroups = pgTable(
       .references(() => artboardPages.id)
       .notNull(),
     ...ownerColumns,
-    kind: text('kind').$type<ArtboardGroupKind>().notNull(),
+    kind: text('kind').$type<'journey' | 'options' | 'references' | 'other'>().notNull(),
     title: text('title').notNull(),
     description: text('description'),
-    rect: jsonb('rect').$type<ArtboardRect>().notNull(),
-    metadata: jsonb('metadata').$type<ArtboardGroupMetadata>(),
+    rect: jsonb('rect').$type<{ h: number; w: number; x: number; y: number }>().notNull(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [
@@ -197,13 +185,13 @@ export const artboardBoards = pgTable(
     // No foreign key on purpose: publishing an acceptance flow deletes and reinserts its nodes
     // under the same ids, and any ON DELETE action would drop the link each time.
     acceptanceFlowNodeId: uuid('acceptance_flow_node_id'),
-    type: text('type').$type<ArtboardBoardType>().notNull(),
+    type: text('type').$type<'html' | 'image' | 'video' | 'decision'>().notNull(),
     title: text('title').notNull(),
     description: text('description'),
     expected: text('expected'),
-    rect: jsonb('rect').$type<ArtboardRect>().notNull(),
+    rect: jsonb('rect').$type<{ h: number; w: number; x: number; y: number }>().notNull(),
     sourcePath: text('source_path'),
-    metadata: jsonb('metadata').$type<ArtboardBoardMetadata>(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [
@@ -250,7 +238,7 @@ export const artboardEdges = pgTable(
     condition: text('condition'),
     isDefault: boolean('is_default').notNull().default(false),
     sortOrder: integer('sort_order').notNull().default(0),
-    metadata: jsonb('metadata').$type<ArtboardEdgeMetadata>(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [
@@ -289,13 +277,13 @@ export const artboardComments = pgTable(
     boardId: uuid('board_id').references(() => artboardBoards.id, { onDelete: 'set null' }),
     content: text('content').notNull(),
     clientId: text('client_id').notNull(),
-    anchor: jsonb('anchor').$type<ArtboardCommentAnchor>(),
+    anchor: jsonb('anchor').$type<Record<string, unknown>>(),
     deliveredAt: timestamptz('delivered_at'),
     resolvedAt: timestamptz('resolved_at'),
     resolvedByUserId: text('resolved_by_user_id').references(() => users.id, {
       onDelete: 'set null',
     }),
-    metadata: jsonb('metadata').$type<ArtboardCommentMetadata>(),
+    metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [

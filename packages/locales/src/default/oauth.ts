@@ -77,8 +77,6 @@ export default {
   'consent.scope.agent-transfer':
     'Move your assistants to another workspace or hand them to another member',
   'consent.scope.artifact-publish': 'Publish HTML pages to a public link',
-  'consent.scope.dashboard-read': 'View your dashboards',
-  'consent.scope.dashboard-write': 'Create and arrange your dashboards',
   'consent.scope.device-operate':
     'Run commands, change files and git state on your devices and sandboxes',
   'consent.scope.device-read': 'View your devices and sandboxes, their files and git state',
@@ -109,9 +107,6 @@ export default {
   'consent.scope.trash-write': 'Restore or permanently delete the items in your recycle bin',
   'consent.scope.project-read': 'View your projects and their members',
   'consent.scope.project-write': 'Create, edit and delete your projects',
-  'consent.scope.widget-publish': 'Run and publish your widgets with your connected accounts',
-  'consent.scope.widget-read': 'View your widgets and their output',
-  'consent.scope.widget-write': 'Create, edit and delete your widgets',
   'consent.thirdParty.developedBy': 'By {{developerName}}',
   'consent.thirdParty.footnote':
     '{{clientName}} is built by {{developerName}}, not operated by {{productName}}. Once authorized, it can act on your behalf and use your account credits.',

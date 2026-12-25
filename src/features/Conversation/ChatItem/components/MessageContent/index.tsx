@@ -6,6 +6,7 @@ import { memo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePrintMode } from '@/features/Conversation/components/PrintModeContext';
+import { loadableEditorData } from '@/features/Conversation/Messages/User/editorData';
 import { dataSelectors, useConversationStore } from '@/features/Conversation/store';
 import { openEditorModal } from '@/features/EditorModal';
 import { usePermission } from '@/hooks/usePermission';
@@ -97,7 +98,7 @@ const MessageContent = memo<MessageContentProps>(
     const openEditorRef = useRef<() => ModalInstance>(undefined);
     openEditorRef.current = () =>
       openEditorModal({
-        editorData,
+        editorData: loadableEditorData(editorData),
         notice,
         okText: shouldSendOnConfirm ? t('send') : t('save'),
         value: message ? String(message) : '',

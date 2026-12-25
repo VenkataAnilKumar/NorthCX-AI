@@ -139,24 +139,6 @@ describe('NavPanel', () => {
     expect(screen.getByTestId('nav-panel')).toHaveAttribute('data-nav-key', 'home');
   });
 
-  it('keeps the Home entry behind the collapsed panel on a full screen artboard page', async () => {
-    pathname = '/northcx-team/artboards/art-1';
-
-    render(
-      <>
-        <NavPanelPortal navKey="home">
-          <div>Home sidebar</div>
-        </NavPanelPortal>
-        <NavPanel />
-      </>,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText('Home sidebar')).toBeInTheDocument();
-    });
-    expect(screen.getByTestId('nav-panel')).toHaveAttribute('data-nav-key', 'home');
-  });
-
   it('shows a route-keyed fallback instead of stale Home content while a dedicated portal loads', async () => {
     pathname = '/northcx-team/community';
 

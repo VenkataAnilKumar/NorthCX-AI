@@ -6,11 +6,9 @@ import { scopeDescriptionKey } from './scopeDescription';
 const ICON_FAMILIES = [
   'acceptance',
   'agent',
-  'artboard',
   'artifact',
   'bot',
   'chat',
-  'dashboard',
   'device',
   'document',
   'file',
@@ -28,7 +26,6 @@ const ICON_FAMILIES = [
   'trash',
   'usage',
   'user',
-  'widget',
   'workspace',
 ] as const;
 

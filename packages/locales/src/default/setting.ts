@@ -2733,11 +2733,9 @@ When I am ___, I need ___
   'trash.type.agent': 'Assistant',
   'trash.type.channel': 'Channel',
   'trash.type.channelThread': 'Channel thread',
-  'trash.type.dashboard': 'Dashboard',
   'trash.type.message': 'Message',
   'trash.type.task': 'Task',
   'trash.type.topic': 'Topic',
-  'trash.type.widget': 'Widget',
   'trash.untitled': 'Untitled',
   'trash.workspaceDesc':
     'Public shows the shared content members deleted. Private shows only the private content you deleted, and no one else can see it. Deleted items stay here for {{days}} days and can be restored. After that they are removed permanently.',
@@ -4981,9 +4979,6 @@ When I am ___, I need ___
   'tools.builtins.builtin-skills.description':
     "Activate and use reusable skill packages, and write this assistant's own skills",
   'tools.builtins.builtin-skills.title': 'Skills',
-  'tools.builtins.builtin-dashboard.description':
-    'Build live monitoring widgets from sandboxed scripts, preview them with real data and put them on dashboards',
-  'tools.builtins.builtin-dashboard.title': 'Dashboards',
   'tools.builtins.northcx-task.description':
     'Create, schedule, list, edit, and delete tasks with dependencies and review configuration',
   'tools.builtins.northcx-task.title': 'Task tools',

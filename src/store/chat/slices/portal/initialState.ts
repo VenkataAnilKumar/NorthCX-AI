@@ -13,10 +13,8 @@ export enum PortalViewType {
   Acceptance = 'acceptance',
   AcceptanceCheck = 'acceptanceCheck',
   AgentDetail = 'agentDetail',
-  Artboard = 'artboard',
   Artifact = 'artifact',
   Browser = 'browser',
-  DashboardWidget = 'dashboardWidget',
   DeviceStream = 'deviceStream',
   Document = 'document',
   FilePreview = 'filePreview',
@@ -111,7 +109,6 @@ export type PortalViewData =
   | { acceptanceId: string; type: PortalViewType.Acceptance }
   | { acceptanceId: string; checkId: string; type: PortalViewType.AcceptanceCheck }
   | { agentId: string; type: PortalViewType.AgentDetail }
-  | { artboardId: string; type: PortalViewType.Artboard }
   | { artifact: PortalArtifact; type: PortalViewType.Artifact }
   /**
    * The desktop side browser, for hosts without the working sidebar. `sessionId`
@@ -123,7 +120,6 @@ export type PortalViewData =
       sessionId: string;
       type: PortalViewType.Browser;
     }
-  | { runId?: string; type: PortalViewType.DashboardWidget; widgetId: string }
   /**
    * A Simulator streamed live; `udid` picks which one. `deviceId` is another Mac of this account,
    * absent for this Mac.

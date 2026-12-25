@@ -7,7 +7,6 @@
  * - Per-request runtimes (e.g., CloudSandbox - needs topicId, userId)
  */
 
-import { LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
 import { LegacyGoalIdentifier } from '@northcx/builtin-tool-goal';
 import { LegacySkillsIdentifier } from '@northcx/builtin-tool-skills';
 
@@ -28,7 +27,6 @@ import {
   agentSignalSkillCuratorRuntime,
   agentSignalSkillManagementRuntime,
 } from './agentSignalSkillManagement';
-import { artboardRuntime } from './artboard';
 import { attachmentsRuntime } from './attachments';
 import { auvRuntime } from './auv';
 import { briefRuntime } from './brief';
@@ -37,7 +35,6 @@ import { calculatorRuntime } from './calculator';
 import { canvasRuntime } from './canvas';
 import { cloudSandboxRuntime } from './cloudSandbox';
 import { credsRuntime } from './creds';
-import { dashboardRuntime } from './dashboard';
 import { goalRuntime } from './goal';
 import { goalReportRuntime } from './goalReport';
 import { goalSupervisorRuntime } from './goalSupervisor';
@@ -112,10 +109,8 @@ registerRuntimes([
   taskRuntime,
   userInteractionRuntime,
   credsRuntime,
-  artboardRuntime,
   projectRuntime,
   canvasRuntime,
-  dashboardRuntime,
   groupAgentBuilderRuntime,
   groupManagementRuntime,
   goalRuntime,
@@ -141,8 +136,6 @@ registerRuntimes(businessServerRuntimes);
 
 // Goal calls approved after the rename still name the tool `northcx-goal`.
 serverRuntimeFactories.set(LegacyGoalIdentifier, goalRuntime.factory);
-// Same for dashboard calls approved after the rename from `northcx-dashboard`.
-serverRuntimeFactories.set(LegacyDashboardIdentifier, dashboardRuntime.factory);
 // Same for skills calls persisted before the rename from `northcx-skills`.
 serverRuntimeFactories.set(LegacySkillsIdentifier, skillsRuntime.factory);
 

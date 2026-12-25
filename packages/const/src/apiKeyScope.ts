@@ -68,23 +68,6 @@ export const API_KEY_SCOPES = [
   'project:read',
   'project:write',
   /**
-   * Widgets on the public REST API (`/api/v1/widgets`). `widget:write` covers
-   * the widget and its drafts; running a script — a dry run, a manual run, a
-   * refresh schedule — or publishing a version is `widget:publish`, its own
-   * tier: those execute the script in the sandbox with the owner's connector
-   * credentials, so editing a widget must not imply running it.
-   */
-  'widget:read',
-  'widget:write',
-  'widget:publish',
-  /**
-   * Dashboards on the public REST API (`/api/v1/dashboards`): boards and widget
-   * layout. Reading a board shows the cards on it — each widget's latest output
-   * — as the app does; editing or running those widgets stays `widget:*`.
-   */
-  'dashboard:read',
-  'dashboard:write',
-  /**
    * Publishing an HTML artifact to a public URL (`POST /api/v1/artifacts`).
    * Its own REST tier with no read twin: it puts content in front of anyone
    * with the link. The tRPC `market` namespace keeps its `agent:*` rule.
@@ -174,7 +157,6 @@ export const API_KEY_SCOPES = [
  * the namespaces they gate.
  *
  * - `acceptance:*` — the acceptance and verify surfaces
- * - `artboard:*` — project artboards (boards, flows, choices and their comments)
  * - `bot:message` — sending and reading through the user's connected bots
  * - `device:exec` — minting the per-device ticket `lh device exec` opens a
  *   workspace device's remote shell with
@@ -188,8 +170,6 @@ export const API_KEY_SCOPES = [
 export const INTERNAL_API_KEY_SCOPES = [
   'acceptance:read',
   'acceptance:write',
-  'artboard:read',
-  'artboard:write',
   'bot:message',
   'device:exec',
   'device:wake',
@@ -203,7 +183,7 @@ export type ApiKeyScope =
 /**
  * The scopes of a device run's `caller:act` token, which acts as the user who
  * started the run (`oidcAuth`). Limited to the work an agent does through `lh`
- * — tasks, documents, files, acceptance, artboards, bot messages, custom
+ * — tasks, documents, files, acceptance, bot messages, custom
  * emojis, picking a device, waking a sleeping cloud device, running commands on
  * a workspace device the user may operate and reading traces —
  * so the run cannot reach the account's high-risk surfaces: workspace ownership
@@ -214,7 +194,6 @@ export type ApiKeyScope =
 export const HETERO_CALLER_SCOPES: readonly ApiKeyScope[] = [
   'acceptance:write',
   'agent:write',
-  'artboard:write',
   'bot:message',
   'chat:write',
   'device:exec',
@@ -453,10 +432,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   asr: { any: 'model:invoke' },
   // pairing codes check for themselves that a person signed in through a browser
   auth: 'open',
-  // `artboard:*` is internal, so restricted keys stay out; a device run's caller
-  // token drives artboards through `lh artboard`, publishing included (the
-  // router still requires a workspace member for it)
-  artboard: rw('artboard:read', 'artboard:write'),
   artifactShare: rw('chat:read', null),
   // decrypts stored bot/messenger credentials and calls external channel APIs.
   // `bot:message` is internal, so restricted keys stay blocked
@@ -475,9 +450,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   composio: 'blocked',
   config: 'open',
   connector: 'blocked',
-  // boards only lay out widgets; reads mirror `widget`, writes stay key-less
-  // so a restricted key cannot reshape what a widget run is attached to
-  dashboard: rw('agent:read', null),
   // device reads include other devices' files, git state and terminals, so
   // the namespace stays closed; only `device.listDevices`,
   // `device.wakeManagedDevice`, `device.mintDeviceExecToken` and the exec
@@ -609,10 +581,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   video: { any: 'model:invoke' },
   waitlist: 'blocked',
   webBrowsing: { any: 'model:invoke' },
-  // widget runs execute user scripts in the sandbox with the owner's connector
-  // credentials, so restricted keys may read widgets and runs but not change
-  // or trigger them
-  widget: rw('agent:read', null),
   work: rw('agent:read', 'agent:write'),
   workspace: rw('workspace:read', 'workspace:write'),
   workspaceAuditLog: rw('workspace:read', null),

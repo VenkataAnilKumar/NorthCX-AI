@@ -43,9 +43,7 @@ describe('getWorkTypeDescriptor', () => {
       } as any;
       return getWorkTypeDescriptor(item).getIcon(item);
     };
-    const kinds = 'artboard checklist document report slides table video webpage whiteboard'.split(
-      ' ',
-    );
+    const kinds = 'checklist document report slides table video webpage whiteboard'.split(' ');
     const plain = iconOf();
     expect(new Set([plain, ...kinds.map(iconOf)]).size).toBe(kinds.length + 1);
     expect(iconOf('kind-from-a-newer-cli')).toBe(plain);
@@ -344,21 +342,6 @@ describe('getWorkTypeDescriptor', () => {
         type: 'external',
       } as any;
       expect(getWorkTypeDescriptor(linear).getDescription(linear)).toBe('In Progress');
-    });
-  });
-
-  describe('artboard open target', () => {
-    it('opens the board it records', () => {
-      const item = { resourceId: 'art_1', title: '首次进入', type: 'artboard' } as any;
-      expect(getWorkTypeDescriptor(item).getOpenTarget(item)).toEqual({
-        artboardId: 'art_1',
-        kind: 'artboard',
-      });
-    });
-
-    it('has nothing to open without a board id', () => {
-      const item = { resourceId: null, title: 'x', type: 'artboard' } as any;
-      expect(getWorkTypeDescriptor(item).getOpenTarget(item)).toBeNull();
     });
   });
 });

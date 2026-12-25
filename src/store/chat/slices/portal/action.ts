@@ -511,11 +511,6 @@ export class ChatPortalActionImpl {
     this.#get().pushPortalView({ agentId, type: PortalViewType.AgentDetail });
   };
 
-  /** An artboard beside a surface that has no working sidebar to dock it in. */
-  openArtboardView = (artboardId: string): void => {
-    this.#get().pushPortalView({ artboardId, type: PortalViewType.Artboard });
-  };
-
   openDocument = (documentId: string, agentDocumentId?: string): void => {
     this.#get().pushPortalView({ agentDocumentId, documentId, type: PortalViewType.Document });
   };
@@ -716,17 +711,6 @@ export class ChatPortalActionImpl {
 
   openMessageDetail = (messageId: string): void => {
     this.#get().pushPortalView({ messageId, type: PortalViewType.MessageDetail });
-  };
-
-  /** A dashboard widget in full: data, the dry run that produced a preview, versions and logs. */
-  openDashboardWidget = (widgetId: string, runId?: string): void => {
-    // The widget view only exists while the `dashboard` feature flag is on.
-    if (getServerConfigStoreState()?.featureFlags.enableDashboard !== true) return;
-    this.#get().pushPortalView({
-      ...(runId ? { runId } : {}),
-      type: PortalViewType.DashboardWidget,
-      widgetId,
-    });
   };
 
   openCanvas = (canvasId: string, version?: number): void => {

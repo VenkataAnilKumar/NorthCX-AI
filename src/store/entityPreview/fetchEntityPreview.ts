@@ -1,7 +1,6 @@
 import type { VerifyCodingScope } from '@northcx/types';
 
 import { agentService } from '@/services/agent';
-import { artboardService } from '@/services/artboard';
 import { documentService } from '@/services/document';
 import { goalService } from '@/services/goal';
 import { taskService } from '@/services/task';
@@ -45,11 +44,6 @@ const readEntityPreview = async ({
         description: clipDescription(agent.description),
         title: agent.title,
       };
-    }
-    case 'artboard': {
-      const { artboard } = await artboardService.get(id);
-
-      return { description: clipDescription(artboard.description), title: artboard.title };
     }
     case 'document': {
       const document = await documentService.getDocumentById(id);

@@ -132,12 +132,12 @@ describe('AiChatService', () => {
     });
 
     const service = new AiChatService({} as NorthCXDatabase, 'u1', undefined, {
-      workTypeOptIn: { includeArtboardWorks: true },
+      workTypeOptIn: { includeFileWorks: true },
     });
     await service.getMessagesAndTopics({ topicId: 't1' });
 
     expect(mockQueryMessages).toHaveBeenCalledWith(
-      { includeArtboardWorks: true, topicId: 't1' },
+      { includeFileWorks: true, topicId: 't1' },
       expect.anything(),
     );
   });

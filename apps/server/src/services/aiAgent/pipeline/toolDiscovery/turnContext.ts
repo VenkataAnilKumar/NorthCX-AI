@@ -1,4 +1,3 @@
-import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { GoalIdentifier, hasUnfinishedGoalProposal } from '@northcx/builtin-tool-goal';
 import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
@@ -179,8 +178,8 @@ export const collectSelectedToolIds = (
  * and the goal tool while the conversation's latest goal proposal has not
  * created a goal (rejected with feedback, pending, or failed), so the resumed
  * turn or a plain "try again" can revise and resubmit it without `/goal`.
- * The artboard and project tools belong to project conversations only; this
- * server-side discovery is their only way in, since they have no client executor.
+ * The project tool belongs to project conversations only; this server-side
+ * discovery is its only way in, since it has no client executor.
  */
 export const resolveTurnScopedPluginIds = async (params: {
   attachedFileTypes: string[];
@@ -232,7 +231,7 @@ export const resolveTurnScopedPluginIds = async (params: {
     ...(isBotConversation ? [MessageToolIdentifier] : []),
     ...(continuesGoalProposal ? [GoalIdentifier] : []),
     ...(isProjectCoordinator ? [TaskIdentifier] : []),
-    ...(isProjectConversation ? [ArtboardIdentifier, ProjectIdentifier] : []),
+    ...(isProjectConversation ? [ProjectIdentifier] : []),
     ...(shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : []),
   ];
 };

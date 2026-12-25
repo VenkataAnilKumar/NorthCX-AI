@@ -1,16 +1,3 @@
-import type {
-  WidgetManifest,
-  WidgetOutput,
-  WidgetOutputType,
-  WidgetRunError,
-  WidgetRunStatus,
-  WidgetRuntime,
-  WidgetRunTrigger,
-  WidgetVersionSource,
-  WidgetVersionStatus,
-  WidgetView,
-  WidgetVisibility,
-} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
@@ -23,16 +10,17 @@ import { topics } from './topic';
 import { users } from './user';
 import { workspaces } from './workspace';
 
+// The feature that wrote these tables was removed; they stay so that stored rows are
+// kept on an upgrade. Nothing writes to them.
+//
 // ── Widgets ──────────────────────────────────────────────
 //
 // Scope model: `user_id` is the creator and always set; `workspace_id` /
 // `project_id` / `agent_id` are optional and together decide the direct level
-// the widget lives on (personal, workspace, project, agent — see
-// `WidgetLevel`). A row may carry both a project and an agent (an agent's
+// the widget lives on (personal, workspace, project, agent). A row may carry both a project and an agent (an agent's
 // widget inside a project). The project and agent must belong to the same
-// workspace as the row itself; the model layer enforces that (see
-// `utils/scopeLevel.ts`) because a composite FK cannot express "NULL =
-// personal".
+// workspace as the row itself; a composite FK cannot express that, because NULL
+// means personal.
 //
 // The partial list indexes below mirror those levels one to one and skip
 // trashed rows, so every "list what lives directly here" query walks exactly
@@ -88,12 +76,14 @@ export const widgets = pgTable(
     // ── Last run snapshot (denormalized from widget_runs, previews excluded) ──
     lastRunId: uuid('last_run_id'),
     lastRunAt: timestamptz('last_run_at'),
-    lastRunStatus: text('last_run_status').$type<WidgetRunStatus>(),
-    lastRunError: jsonb('last_run_error').$type<WidgetRunError>(),
+    lastRunStatus: text('last_run_status').$type<
+      'running' | 'succeeded' | 'partial' | 'failed' | 'timeout'
+    >(),
+    lastRunError: jsonb('last_run_error').$type<{ code: string; message: string }>(),
     /** Failed / timed-out runs since the last usable one; drives back-off and the failing badge. */
     consecutiveFailures: integer('consecutive_failures').notNull().default(0),
     /** Output of the most recent `succeeded` or `partial` non-preview run. */
-    latestOutput: jsonb('latest_output').$type<WidgetOutput>(),
+    latestOutput: jsonb('latest_output').$type<Record<string, unknown>>(),
     latestOutputAt: timestamptz('latest_output_at'),
 
     /** Numeric trend series in `metrics` (subject_type = 'widget'). */
@@ -109,7 +99,7 @@ export const widgets = pgTable(
      * Workspace visibility. Forced to 'private' at creation when the attached
      * project or agent is private, so a widget never outshares its parent.
      */
-    visibility: text('visibility').$type<WidgetVisibility>().notNull().default('public'),
+    visibility: text('visibility').$type<'private' | 'public'>().notNull().default('public'),
     /** Recycle bin — see `schemas/trash.ts`. */
     ...softDeleteColumns(),
     ...timestamps,
@@ -174,14 +164,16 @@ export const widgetVersions = pgTable(
 
     /** Monotonic per widget, starting at 1. */
     version: integer('version').notNull(),
-    runtime: text('runtime').$type<WidgetRuntime>().notNull(),
+    runtime: text('runtime').$type<'node' | 'python' | 'bash'>().notNull(),
     script: text('script').notNull(),
     /** sha256 over runtime + script + manifest + outputType + view. */
     contentHash: text('content_hash').notNull(),
-    manifest: jsonb('manifest').$type<WidgetManifest>(),
-    outputType: text('output_type').$type<WidgetOutputType>().notNull(),
-    view: jsonb('view').$type<WidgetView>(),
-    status: text('status').$type<WidgetVersionStatus>().notNull().default('draft'),
+    manifest: jsonb('manifest').$type<Record<string, unknown>>(),
+    outputType: text('output_type')
+      .$type<'stat' | 'list' | 'series' | 'table' | 'data'>()
+      .notNull(),
+    view: jsonb('view').$type<Record<string, unknown>>(),
+    status: text('status').$type<'draft' | 'published' | 'archived'>().notNull().default('draft'),
     /** Author's summary of what changed, e.g. 'switch to GraphQL API'. */
     changeNote: text('change_note'),
 
@@ -192,7 +184,7 @@ export const widgetVersions = pgTable(
     }),
 
     // ── Provenance ──
-    sourceType: text('source_type').$type<WidgetVersionSource>().notNull(),
+    sourceType: text('source_type').$type<'agent' | 'user'>().notNull(),
     /** Agent that wrote the script when `source_type = 'agent'`. */
     sourceAgentId: text('source_agent_id').references(() => agents.id, { onDelete: 'set null' }),
     /** Conversation the version was authored in. */
@@ -238,19 +230,22 @@ export const widgetRuns = pgTable(
       .notNull(),
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
 
-    trigger: text('trigger').$type<WidgetRunTrigger>().notNull(),
-    /** See `WidgetRunStatus`; `partial` = valid output flagged `meta.complete === false`. */
-    status: text('status').$type<WidgetRunStatus>().notNull().default('running'),
+    trigger: text('trigger').$type<'preview' | 'manual' | 'schedule'>().notNull(),
+    /** `partial` = valid output flagged `meta.complete === false`. */
+    status: text('status')
+      .$type<'running' | 'succeeded' | 'partial' | 'failed' | 'timeout'>()
+      .notNull()
+      .default('running'),
     startedAt: timestamptz('started_at').notNull().defaultNow(),
     finishedAt: timestamptz('finished_at'),
     durationMs: integer('duration_ms'),
     exitCode: integer('exit_code'),
     /** Parsed stdout when it matched the output contract. */
-    output: jsonb('output').$type<WidgetOutput>(),
+    output: jsonb('output').$type<Record<string, unknown>>(),
     /** Raw streams, truncated by the service before persisting. */
     stdout: text('stdout'),
     stderr: text('stderr'),
-    error: jsonb('error').$type<WidgetRunError>(),
+    error: jsonb('error').$type<{ code: string; message: string }>(),
     /** Sandbox execution id returned by the runner, for log correlation. */
     sandboxId: text('sandbox_id'),
     /** Agent run that triggered a preview — join key into agent-tracing. */
@@ -265,10 +260,3 @@ export const widgetRuns = pgTable(
     index('widget_runs_workspace_id_idx').on(t.workspaceId),
   ],
 );
-
-export type WidgetRow = typeof widgets.$inferSelect;
-export type NewWidgetRow = typeof widgets.$inferInsert;
-export type WidgetVersionRow = typeof widgetVersions.$inferSelect;
-export type NewWidgetVersionRow = typeof widgetVersions.$inferInsert;
-export type WidgetRunRow = typeof widgetRuns.$inferSelect;
-export type NewWidgetRunRow = typeof widgetRuns.$inferInsert;

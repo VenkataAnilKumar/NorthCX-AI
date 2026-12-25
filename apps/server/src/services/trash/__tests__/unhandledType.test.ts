@@ -47,19 +47,19 @@ describe('TrashService with registry rows of a kind it has no handler for', () =
       root: { projectId: null, resourceId: randomUUID(), resourceType: unhandled, title: 'x' },
     });
 
-  const registerWidget = (deletedAt = new Date()) =>
+  const registerMessage = (deletedAt = new Date()) =>
     trashModel.register({
       deletedAt,
-      root: { projectId: null, resourceId: 'wgt_1', resourceType: 'widget', title: 'w' },
+      root: { projectId: null, resourceId: 'msg_1', resourceType: 'message', title: 'm' },
     });
 
   it('leaves them out of the list and the counts', async () => {
     await registerUnhandled();
-    const widget = await registerWidget();
+    const message = await registerMessage();
 
     const { items } = await service.list();
-    expect(items.map((i) => i.id)).toEqual([widget.id]);
-    expect(await service.countByType()).toEqual({ widget: 1 });
+    expect(items.map((i) => i.id)).toEqual([message.id]);
+    expect(await service.countByType()).toEqual({ message: 1 });
   });
 
   it('empties the bin around them instead of failing the request', async () => {

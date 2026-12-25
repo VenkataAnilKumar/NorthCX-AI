@@ -29,10 +29,10 @@ describe('FeatureFlagsSchema', () => {
    * it must neither fail validation nor reach the mapped client state.
    */
   it('drops unknown flags instead of failing validation', () => {
-    const result = FeatureFlagsSchema.safeParse({ dashboard: true, some_removed_flag: ['user-1'] });
+    const result = FeatureFlagsSchema.safeParse({ webhook: true, some_removed_flag: ['user-1'] });
 
     expect(result.success).toBe(true);
-    expect(result.data).toEqual({ dashboard: true });
+    expect(result.data).toEqual({ webhook: true });
   });
 
   /**
@@ -43,14 +43,14 @@ describe('FeatureFlagsSchema', () => {
   it('parses a snapshot that still holds the retired rollout flags', () => {
     const result = FeatureFlagsSchema.safeParse({
       agent_gateway_mux_mobile: true,
-      dashboard: ['user-1'],
+      webhook: ['user-1'],
       storage_overage: true,
       voice_dictation: true,
       workspace: ['rollout:100', 'user-1'],
     });
 
     expect(result.success).toBe(true);
-    expect(result.data).toEqual({ dashboard: ['user-1'] });
+    expect(result.data).toEqual({ webhook: ['user-1'] });
   });
 
   it('should validate correct feature flags with boolean values', () => {
@@ -427,18 +427,6 @@ describe('mapFeatureFlagsEnvToState', () => {
     expect(mapFeatureFlagsEnvToState(config, 'user-456').enableTopicPreview).toBe(false);
   });
 
-  it('should keep dashboards off by default and enable them per user or globally', () => {
-    expect(DEFAULT_FEATURE_FLAGS.dashboard).toBe(false);
-    expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS, 'user-1').enableDashboard).toBe(false);
-
-    expect(mapFeatureFlagsEnvToState({ dashboard: true }).enableDashboard).toBe(true);
-
-    const config = { dashboard: ['user-123'] };
-    expect(mapFeatureFlagsEnvToState(config, 'user-123').enableDashboard).toBe(true);
-    expect(mapFeatureFlagsEnvToState(config, 'user-456').enableDashboard).toBe(false);
-    expect(mapFeatureFlagsEnvToState(config).enableDashboard).toBe(false);
-  });
-
   it('should keep MCP Apps views off by default and enable them per user or globally', () => {
     expect(DEFAULT_FEATURE_FLAGS.mcp_apps).toBe(false);
     expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS, 'user-1').enableMcpApps).toBe(false);
@@ -448,17 +436,6 @@ describe('mapFeatureFlagsEnvToState', () => {
     const config = { mcp_apps: ['user-123'] };
     expect(mapFeatureFlagsEnvToState(config, 'user-123').enableMcpApps).toBe(true);
     expect(mapFeatureFlagsEnvToState(config, 'user-456').enableMcpApps).toBe(false);
-  });
-
-  it('should keep the artboard off outside development and enable it per user or globally', () => {
-    expect(DEFAULT_FEATURE_FLAGS.artboard).toBe(false);
-    expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS, 'user-1').enableArtboard).toBe(false);
-
-    expect(mapFeatureFlagsEnvToState({ artboard: true }).enableArtboard).toBe(true);
-
-    const config = { artboard: ['user-123'] };
-    expect(mapFeatureFlagsEnvToState(config, 'user-123').enableArtboard).toBe(true);
-    expect(mapFeatureFlagsEnvToState(config, 'user-456').enableArtboard).toBe(false);
   });
 
   it('should keep agent knowledge spaces off by default and enable them per user', () => {
@@ -605,12 +582,12 @@ describe('mapFeatureFlagsEnvToState', () => {
   });
 
   it('salts the rollout bucket with each flag key', () => {
-    // user-1 lands in bucket 39 for channel and 74 for dashboard
-    const config = { channel: ['rollout:40'], dashboard: ['rollout:40'] };
+    // user-1 lands in bucket 39 for channel and 69 for webhook
+    const config = { channel: ['rollout:40'], webhook: ['rollout:40'] };
     const mappedState = mapFeatureFlagsEnvToState(config, 'user-1');
 
     expect(mappedState.enableChannels).toBe(true);
-    expect(mappedState.enableDashboard).toBe(false);
+    expect(mappedState.enableWebhook).toBe(false);
   });
 
   describe('agent_runtime_slim_state', () => {

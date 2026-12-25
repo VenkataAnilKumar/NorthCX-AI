@@ -614,10 +614,10 @@ describe('callLlmFinalizer', () => {
               id: 'assistant-0',
               tools: [
                 {
-                  apiName: 'createArtboard',
+                  apiName: 'createCanvas',
                   arguments: '{}',
                   id: 'call-1',
-                  identifier: 'builtin-artboard',
+                  identifier: 'northcx-canvas',
                   type: 'default',
                 },
               ],

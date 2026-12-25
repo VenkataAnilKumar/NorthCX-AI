@@ -82,9 +82,6 @@ const agentDetailId = (s: ChatStoreState): string | undefined => {
   return view?.agentId;
 };
 
-const artboardId = (s: ChatStoreState): string | undefined =>
-  getViewData(s, PortalViewType.Artboard)?.artboardId;
-
 const memoryDetailView = (s: ChatStoreState) => getViewData(s, PortalViewType.MemoryDetail);
 
 // Artifact selectors
@@ -277,8 +274,6 @@ const taskResultId = (s: ChatStoreState): string | undefined => {
   return view?.taskId;
 };
 
-const dashboardWidgetView = (s: ChatStoreState) => getViewData(s, PortalViewType.DashboardWidget);
-
 // Goal detail drill-down selectors
 const goalPortalId = (s: ChatStoreState): string | undefined =>
   getViewData(s, PortalViewType.Goal)?.goalId;
@@ -351,8 +346,6 @@ export const chatPortalSelectors = {
   // Agent detail data
   agentDetailId,
 
-  artboardId,
-
   // Artifact data
   currentArtifact,
   artifactTitle,
@@ -378,7 +371,6 @@ export const chatPortalSelectors = {
   // Goal drill-down data
   goalMetricView,
   goalNorthStarView,
-  dashboardWidgetView,
   goalNodeView,
   goalPortalId,
   goalReportChapterView,

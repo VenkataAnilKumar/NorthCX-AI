@@ -281,7 +281,7 @@ export const createAgentToolsEngine = (
         connectors,
       ),
     },
-    // Feature-flagged tools (e.g. builtin-dashboard) leave the pool while their
+    // Feature-flagged tools (e.g. webhooks) leave the pool while their
     // flag is off for this user.
     disabledPluginIds: [
       ...getUserDisabledToolIds(agent.plugins, chatConfig),

@@ -1,11 +1,11 @@
 import { Button, Flexbox, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import { ErrorLine } from '@/features/Dashboard/ErrorLine';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { useToolStore } from '@/store/tool';
 
+import { ErrorLine } from './ErrorLine';
 import { getOAuthErrorPresentation } from './oauthErrorPresentation';
 
 interface MCPOAuthAuthorizationProps {

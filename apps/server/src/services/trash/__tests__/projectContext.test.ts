@@ -3,21 +3,17 @@ import { getTestDB } from '@northcx/database/test-utils';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DashboardModel } from '@/database/models/dashboard';
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
-import { WidgetModel } from '@/database/models/widget';
 import {
   agents,
-  dashboards,
   messages,
   projectAgents,
   projects,
   topics,
   trashItems,
   users,
-  widgets,
   workspaces,
 } from '@/database/schemas';
 
@@ -229,39 +225,6 @@ describe('trash project context', () => {
     },
   );
 
-  it.each(['widget', 'dashboard'] as const)(
-    'keeps %s creator permissions in workspace mode',
-    async (kind) => {
-      await db
-        .insert(workspaces)
-        .values({ id: workspaceId, name: 'context', primaryOwnerId: userId, slug: workspaceId });
-      await seedProject('ctx-a', workspaceId);
-      const member =
-        kind === 'widget'
-          ? new WidgetModel(db, memberId, workspaceId)
-          : new DashboardModel(db, memberId, workspaceId);
-      const owner =
-        kind === 'widget'
-          ? new WidgetModel(db, userId, workspaceId)
-          : new DashboardModel(db, userId, workspaceId);
-      const source = await member.create({ projectId: 'ctx-a', title: kind });
-      expect(await owner.trash(source.id)).toBeUndefined();
-      expect(
-        await new TrashModel(db, userId, workspaceId).findByResource(kind, source.id),
-      ).toBeUndefined();
-      await member.trash(source.id);
-      expect(
-        await new TrashModel(db, userId, workspaceId).findByResource(kind, source.id),
-      ).toMatchObject({
-        projectId: 'ctx-a',
-        userId: memberId,
-        deletedByUserId: memberId,
-        workspaceId,
-      });
-      expect(await registry.findByResource(kind, source.id)).toBeUndefined();
-    },
-  );
-
   it('retains personal/workspace and owner/member actor boundaries for projects', async () => {
     await db
       .insert(workspaces)
@@ -286,45 +249,4 @@ describe('trash project context', () => {
     ).toEqual([own.id]);
     expect(await new TrashService(db, memberId).trashMessages(['missing'])).toEqual([]);
   });
-
-  it.each(['widget', 'dashboard'] as const)(
-    'records %s context atomically without changing its restore/purge unit',
-    async (kind) => {
-      await seedProject('ctx-a');
-      await seedProject('ctx-b');
-      const model =
-        kind === 'widget' ? new WidgetModel(db, userId) : new DashboardModel(db, userId);
-      const source = await model.create({ projectId: 'ctx-a', title: kind });
-      await model.trash(source.id);
-      const first = await registry.findByResource(kind, source.id);
-      expect(first?.projectId).toBe('ctx-a');
-      const table = kind === 'widget' ? widgets : dashboards;
-      await db.update(table).set({ projectId: 'ctx-b' }).where(eq(table.id, source.id));
-      await model.trash(source.id);
-      expect((await registry.findByResource(kind, source.id))?.projectId).toBe('ctx-a');
-      expect((await service.restore([first!.id])).failed).toEqual([]);
-      await model.trash(source.id);
-      const fresh = await registry.findByResource(kind, source.id);
-      expect(fresh?.projectId).toBe('ctx-b');
-      expect(await service.purge([fresh!.id])).toEqual({ blocked: [], purged: 1 });
-      const next = await model.create({ projectId: 'ctx-b', title: kind });
-      await db.execute(
-        sql`ALTER TABLE trash_items ADD CONSTRAINT reject_ctx_project CHECK (project_id IS NULL)`,
-      );
-      try {
-        await expect(model.trash(next.id)).rejects.toThrow();
-        expect(await model.findById(next.id)).toBeDefined();
-        expect(await registry.findByResource(kind, next.id)).toBeUndefined();
-      } finally {
-        await db.execute(sql`ALTER TABLE trash_items DROP CONSTRAINT reject_ctx_project`);
-      }
-      const lost = await model.create({ projectId: 'ctx-a', title: 'project deleted' });
-      await model.trash(lost.id);
-      await db.delete(projects).where(eq(projects.id, 'ctx-a'));
-      expect((await registry.findByResource(kind, lost.id))?.projectId).toBe('ctx-a');
-      const unscoped = await model.create({ title: 'no project' });
-      await model.trash(unscoped.id);
-      expect((await registry.findByResource(kind, unscoped.id))?.projectId).toBeNull();
-    },
-  );
 });

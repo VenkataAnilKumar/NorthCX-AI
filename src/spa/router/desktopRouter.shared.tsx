@@ -50,7 +50,7 @@ import { onboardingRoute } from '@/spa/router/onboardingRoute';
 import { pageListLoader } from '@/spa/router/pageListLoader';
 import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
 import { agentAccessLoader, agentGroupAccessLoader } from '@/spa/router/resourceAccessLoader';
-import { artboardRoute, resourceRoute, skillPageRoute } from '@/spa/router/resourceRoutes';
+import { resourceRoute, skillPageRoute } from '@/spa/router/resourceRoutes';
 import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
 import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { settingsTabLoader } from '@/spa/router/statsPageLoader';
@@ -213,8 +213,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
 
   resourceRoute,
 
-  // An artboard's own page, outside the Docs layout.
-  artboardRoute,
   skillPageRoute,
 
   // Memory pages (`/memory/*`), with their own section sidebar. The member's

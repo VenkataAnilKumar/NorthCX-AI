@@ -6,7 +6,6 @@ import {
   BotIcon,
   FileTextIcon,
   HashIcon,
-  LayoutDashboardIcon,
   LibraryBigIcon,
   LinkIcon,
   ListTodoIcon,
@@ -22,7 +21,6 @@ import { ICON_SIZE } from '@/const/iconSize';
 
 const TYPE_ICONS: Record<FavoriteType, LucideIcon> = {
   agent: BotIcon,
-  dashboard: LayoutDashboardIcon,
   goal: TargetIcon,
   group: UsersIcon,
   library: LibraryBigIcon,

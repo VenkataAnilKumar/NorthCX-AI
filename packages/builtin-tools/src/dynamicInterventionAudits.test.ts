@@ -2,30 +2,21 @@ import {
   CLOUD_SANDBOX_DELETE_AUDIT,
   CloudSandboxManifest,
 } from '@northcx/builtin-tool-cloud-sandbox';
-import { DASHBOARD_DRY_RUN_AUDIT, DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import { describe, expect, it } from 'vitest';
 
 import { dynamicInterventionAudits } from './dynamicInterventionAudits';
 
 describe('dynamicInterventionAudits', () => {
   it('registers every dynamic audit a builtin manifest references', () => {
-    const referenced = [...DashboardManifest.api, ...CloudSandboxManifest.api]
+    const referenced = CloudSandboxManifest.api
       .map((api) => api.humanIntervention)
       .filter((config): config is { dynamic: { type: string } } =>
         Boolean(config && typeof config === 'object' && 'dynamic' in config),
       )
       .map((config) => config.dynamic.type);
 
-    expect(referenced).toContain(DASHBOARD_DRY_RUN_AUDIT);
     expect(referenced).toContain(CLOUD_SANDBOX_DELETE_AUDIT);
     for (const type of referenced) expect(dynamicInterventionAudits).toHaveProperty(type);
-  });
-
-  it('asks the user for a dashboard dry run when the host cannot read the version', async () => {
-    // A missing resolver would fall back to the manifest's `default: never`.
-    await expect(
-      dynamicInterventionAudits[DASHBOARD_DRY_RUN_AUDIT]({ versionId: 'v1', widgetId: 'w1' }),
-    ).resolves.toBe(true);
   });
 
   it('asks before a sandbox delete unless every path is claimed regenerable', async () => {

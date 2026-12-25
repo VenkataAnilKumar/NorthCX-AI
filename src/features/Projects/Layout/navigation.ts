@@ -31,11 +31,6 @@ export const getProjectTasksPath = (projectId: string) => `/project/${projectId}
 
 export const getProjectGoalsPath = (projectId: string) => `/project/${projectId}/goals`;
 
-export const getProjectDashboardPath = (projectId: string, dashboardId?: string) =>
-  dashboardId
-    ? `/project/${projectId}/dashboard/${dashboardId}`
-    : `/project/${projectId}/dashboard`;
-
 export type ProjectSettingsSection =
   'advanced' | 'environment' | 'environments' | 'general' | 'knowledge' | 'members';
 

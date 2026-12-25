@@ -1,4 +1,5 @@
-import { DashboardIdentifier, LegacyDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
+import { LegacySkillsIdentifier, SkillsIdentifier } from '@northcx/builtin-tool-skills';
+import { WebhookIdentifier } from '@northcx/builtin-tool-webhook';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -165,12 +166,12 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-const dashboardFlag = vi.hoisted(() => ({ value: false as boolean | string[] }));
+const webhookFlag = vi.hoisted(() => ({ value: false as boolean | string[] }));
 vi.mock('@/server/featureFlags', async () => {
   const { mapFeatureFlagsEnvToState } = await import('@/config/featureFlags');
   return {
     getServerFeatureFlagsStateFromRuntimeConfig: async (userId?: string) =>
-      mapFeatureFlagsEnvToState({ dashboard: dashboardFlag.value }, userId),
+      mapFeatureFlagsEnvToState({ webhook: webhookFlag.value }, userId),
   };
 });
 
@@ -234,8 +235,8 @@ describe('discoverTools - feature-flagged builtin tools', () => {
       chatConfig: {},
       id: 'agent-1',
       model: 'gpt-4',
-      // Even a pinned builtin-dashboard must not be offered while the flag is off.
-      plugins: [DashboardIdentifier],
+      // Even a pinned northcx-webhook must not be offered while the flag is off.
+      plugins: [WebhookIdentifier],
       provider: 'openai',
       systemRole: '',
     });
@@ -245,25 +246,24 @@ describe('discoverTools - feature-flagged builtin tools', () => {
   const disabledIds = () =>
     mockCreateServerAgentToolsEngine.mock.calls[0][1].disabledPluginIds as string[];
 
-  it('drops builtin-dashboard from the run while the dashboard flag is off', async () => {
-    dashboardFlag.value = false;
+  it('drops northcx-webhook from the run while the webhook flag is off', async () => {
+    webhookFlag.value = false;
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' });
-    expect(disabledIds()).toContain(DashboardIdentifier);
+    expect(disabledIds()).toContain(WebhookIdentifier);
   });
 
-  it('keeps builtin-dashboard available for a user the flag enables', async () => {
-    dashboardFlag.value = ['user-1'];
+  it('keeps northcx-webhook available for a user the flag enables', async () => {
+    webhookFlag.value = ['user-1'];
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' });
-    expect(disabledIds()).not.toContain(DashboardIdentifier);
+    expect(disabledIds()).not.toContain(WebhookIdentifier);
   });
 
   it('offers the current id to an agent that pinned the tool before its rename', async () => {
-    dashboardFlag.value = ['user-1'];
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-1',
       model: 'gpt-4',
-      plugins: [LegacyDashboardIdentifier],
+      plugins: [LegacySkillsIdentifier],
       provider: 'openai',
       systemRole: '',
     });
@@ -271,7 +271,7 @@ describe('discoverTools - feature-flagged builtin tools', () => {
 
     const engine = mockCreateServerAgentToolsEngine.mock.results[0].value;
     const { toolIds } = engine.generateToolsDetailed.mock.calls[0][0];
-    expect(toolIds).toContain(DashboardIdentifier);
-    expect(toolIds).not.toContain(LegacyDashboardIdentifier);
+    expect(toolIds).toContain(SkillsIdentifier);
+    expect(toolIds).not.toContain(LegacySkillsIdentifier);
   });
 });

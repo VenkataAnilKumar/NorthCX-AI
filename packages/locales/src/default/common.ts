@@ -613,7 +613,6 @@ export default {
   'tab.chat': 'Chat',
   'tab.projects': 'Projects',
   'recents': 'Recents',
-  'tab.dashboard': 'Dashboards',
   'tab.create': 'Create',
   'tab.discover': 'Discover',
   'tab.files': 'Files',

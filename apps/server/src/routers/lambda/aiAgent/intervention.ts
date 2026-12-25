@@ -35,7 +35,6 @@ import type { AgentInterventionDispatchContext } from './interventionDispatch';
 import { dispatchClaimedAgentIntervention } from './interventionDispatch';
 import { aiAgentBaseProcedure, aiAgentWriteProcedure } from './procedures';
 import {
-  acceptsArtboardWorksOf,
   acceptsFileWorksOf,
   acceptsImageToolErrorCardOf,
   acceptsMemberRuntimeEndOf,
@@ -275,7 +274,6 @@ export const interventionRouter = router({
       }
 
       const dispatch = await dispatchClaimedAgentIntervention(resolution, ctx, {
-        acceptsArtboardWorks: acceptsArtboardWorksOf(input.streamFeatures),
         acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
         acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(input.streamFeatures),
         acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),
