@@ -342,6 +342,7 @@ class NoteBody(BaseModel):
 class HubBody(BaseModel):
     agent_id: str = Field(alias="agentId", min_length=2, max_length=40)
     params: dict[str, Any] = Field(default_factory=dict)
+    must_be_new: bool = Field(default=False, alias="mustBeNew", description="Refuse if there is already an agent with this id, instead of adding a version to it.")
     by: str | None = Field(default=None, max_length=200)
     note: str | None = Field(default=None, max_length=1000)
     model_config = {"populate_by_name": True}

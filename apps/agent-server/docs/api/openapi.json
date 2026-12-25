@@ -804,6 +804,30 @@
         ]
       }
     },
+    "/v1/agent-drafts": {
+      "get": {
+        "summary": "Agent Drafts",
+        "description": "Agents that have versions, but none that is live. The list of agents leaves them out, because nobody can reach them.",
+        "operationId": "agent_drafts_v1_agent_drafts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentDraftList",
+                  "title": "Response Agent Drafts V1 Agent Drafts Get"
+                }
+              }
+            }
+          }
+        },
+        "x-required-permission": "versions:read",
+        "tags": [
+          "agent-drafts"
+        ]
+      }
+    },
     "/v1/agents": {
       "get": {
         "summary": "List Agents",
@@ -11681,6 +11705,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/TemplateList",
                   "title": "Response List Templates V1 Templates Get"
                 }
               }
@@ -11822,7 +11847,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Install V1 Templates  Template Id  Install Post"
+                  "title": "Response Install V1 Templates  Template Id  Install Post",
+                  "$ref": "#/components/schemas/TemplateInstalled"
                 }
               }
             }
@@ -14561,6 +14587,63 @@
         ],
         "title": "AccessKeyList"
       },
+      "AgentDraft": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "staff"
+            ],
+            "title": "Audience"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "description": "Its newest version."
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "audience",
+          "version",
+          "author",
+          "createdAt"
+        ],
+        "title": "AgentDraft",
+        "description": "An agent that has versions, but none that is live."
+      },
+      "AgentDraftList": {
+        "properties": {
+          "drafts": {
+            "items": {
+              "$ref": "#/components/schemas/AgentDraft"
+            },
+            "type": "array",
+            "title": "Drafts"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "drafts"
+        ],
+        "title": "AgentDraftList"
+      },
       "AgentImprovement": {
         "properties": {
           "findings": {
@@ -14652,6 +14735,15 @@
             "type": "string",
             "title": "Id"
           },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "staff"
+            ],
+            "title": "Audience",
+            "description": "A staff assistant works for the team and never answers customers."
+          },
           "version": {
             "anyOf": [
               {
@@ -14734,6 +14826,7 @@
         "type": "object",
         "required": [
           "id",
+          "audience",
           "version",
           "digest",
           "instructions",
@@ -14746,6 +14839,118 @@
           "forcedTopics"
         ],
         "title": "AgentSummary"
+      },
+      "AgentTemplate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "parameters": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateParameter"
+            },
+            "type": "array",
+            "title": "Parameters"
+          },
+          "requiresTools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requirestools"
+          },
+          "scenarios": {
+            "type": "integer",
+            "title": "Scenarios",
+            "description": "How many tests come with it."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "staff"
+            ],
+            "title": "Audience"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Channels"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "sees": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sees"
+          },
+          "does": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Does"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Provenance"
+          },
+          "needs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Needs"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "intent",
+          "parameters",
+          "requiresTools",
+          "scenarios",
+          "audience",
+          "category",
+          "channels",
+          "version",
+          "notes",
+          "sees",
+          "does",
+          "provenance",
+          "needs"
+        ],
+        "title": "AgentTemplate",
+        "description": "A ready-made agent, to fill in and save as a first version."
       },
       "AgentTool": {
         "properties": {
@@ -20030,6 +20235,12 @@
             "type": "object",
             "title": "Params"
           },
+          "mustBeNew": {
+            "type": "boolean",
+            "title": "Mustbenew",
+            "description": "Refuse if there is already an agent with this id, instead of adding a version to it.",
+            "default": false
+          },
           "by": {
             "anyOf": [
               {
@@ -20880,6 +21091,11 @@
             "type": "string",
             "title": "Source"
           },
+          "baseline": {
+            "type": "boolean",
+            "title": "Baseline",
+            "description": "The server has its own file for this agent, which is used when no version is live."
+          },
           "version": {
             "anyOf": [
               {
@@ -20930,6 +21146,7 @@
           "environment",
           "servedFrom",
           "source",
+          "baseline",
           "version",
           "digest",
           "release",
@@ -25805,6 +26022,107 @@
         ],
         "title": "TemplateBody"
       },
+      "TemplateInstalled": {
+        "properties": {
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "live": {
+            "type": "boolean",
+            "title": "Live"
+          },
+          "requirements": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Requirements"
+          },
+          "scenariosSaved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scenariossaved"
+          },
+          "tests": {
+            "$ref": "#/components/schemas/TemplateTests"
+          },
+          "install": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Install"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "agent",
+          "version",
+          "live",
+          "requirements",
+          "scenariosSaved",
+          "tests",
+          "install"
+        ],
+        "title": "TemplateInstalled"
+      },
+      "TemplateList": {
+        "properties": {
+          "templates": {
+            "items": {
+              "$ref": "#/components/schemas/AgentTemplate"
+            },
+            "type": "array",
+            "title": "Templates"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "templates"
+        ],
+        "title": "TemplateList"
+      },
+      "TemplateParameter": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "default": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "default",
+          "required"
+        ],
+        "title": "TemplateParameter"
+      },
       "TemplateSendBody": {
         "properties": {
           "phoneId": {
@@ -25847,6 +26165,68 @@
           "template"
         ],
         "title": "TemplateSendBody"
+      },
+      "TemplateTests": {
+        "properties": {
+          "ran": {
+            "type": "boolean",
+            "title": "Ran"
+          },
+          "runId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runid"
+          },
+          "passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passed"
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counts"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why they did not run."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "ran"
+        ],
+        "title": "TemplateTests"
       },
       "TokenBody": {
         "properties": {

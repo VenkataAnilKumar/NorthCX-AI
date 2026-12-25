@@ -1,10 +1,18 @@
-import type { NorthCXAgentSpec, NorthCXReleaseDecision, NorthCXTryTurn } from '@northcx/types';
+import type {
+  NorthCXAgentSpec,
+  NorthCXNewAgent,
+  NorthCXReleaseDecision,
+  NorthCXTryTurn,
+} from '@northcx/types';
 
 import { lambdaClient } from '@/northcx/shared/client';
 
 export const api = {
   overview: () => lambdaClient.northcx.overview.query(),
   actions: () => lambdaClient.northcx.actions.query(),
+  agentDrafts: () => lambdaClient.northcx.agentDrafts.query(),
+  agentTemplates: () => lambdaClient.northcx.agentTemplates.query(),
+  createAgent: (input: NorthCXNewAgent) => lambdaClient.northcx.createAgent.mutate(input),
   agentVersion: (id: string, version: number) =>
     lambdaClient.northcx.agentVersion.query({ id, version }),
   agentVersions: (id: string) => lambdaClient.northcx.agentVersions.query({ id }),

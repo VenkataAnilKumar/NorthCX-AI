@@ -7,6 +7,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from northcx.api.agent_responses import TemplateInstalled
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import HubBody
@@ -52,7 +53,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         r = await rendered(t, body)
         return r if isinstance(r, JSONResponse) else await requirements_of(t, r, body)
 
-    @app.post("/v1/templates/{template_id}/install", status_code=201)
+    @app.post("/v1/templates/{template_id}/install", status_code=201, responses={201: {"model": TemplateInstalled}})
     async def install(template_id: str, body: HubBody, request: Request) -> Any:
         """Create a draft from a template, save its scenarios and run them, and record where the agent came from. The agent is not live."""
         t = await find(template_id)
@@ -68,9 +69,12 @@ def register(app: FastAPI, d: AppDeps) -> None:
             return r
         req = await requirements_of(t, r, body)
         if not req["ok"]:
-            return JSONResponse({"error": {"code": "requirements_not_met", "message": "This deployment does not meet the template's requirements", "reasons": [f"{c['label']}: {c['detail']}" for c in req["checks"] if c["blocking"] and not c["ok"]]},
+            reasons = [f"{c['label']}: {c['detail']}" for c in req["checks"] if c["blocking"] and not c["ok"]]
+            return JSONResponse({"error": {"code": "requirements_not_met", "message": " ".join(["This server does not have what the template needs.", *reasons]), "reasons": reasons},
                                  "requirements": req}, status_code=400)
         who = actor(request, body.by)
+        if body.must_be_new and (svc.baseline(body.agent_id) is not None or await svc.versions.list(body.agent_id)):
+            return _err(409, "conflict", "There is already an agent with this name. Choose another one.")
         try:
             v = await svc.create_version(body.agent_id, r.spec, who, body.note or f"from template {t.id} v{t.version}")
         except (InvalidSpec, Conflict) as e:

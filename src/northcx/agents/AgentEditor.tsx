@@ -104,7 +104,7 @@ export const AgentEditor = memo<AgentEditorProps>(
       try {
         const { number } = await api.saveAgent(specOf(initial, draft), note.trim() || undefined);
         release();
-        toast.success(`Version ${number} saved. Customers do not get it yet.`);
+        toast.success(`Version ${number} saved. It is not live yet.`);
         await onSaved(number);
       } catch (e) {
         setFailure((e as Error).message);
@@ -116,8 +116,7 @@ export const AgentEditor = memo<AgentEditorProps>(
       <Pane>
         {notice}
         <Hint>
-          Saving makes a new version. Customers keep getting the live one until you make the new one
-          live.
+          Saving makes a new version. What is live now stays live until you make the new one live.
         </Hint>
         <Flexbox as={'form'} gap={20} onSubmit={submit}>
           <Field

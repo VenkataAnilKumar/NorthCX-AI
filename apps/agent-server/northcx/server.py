@@ -222,6 +222,7 @@ ROUTE_PERMISSIONS: list[tuple[str, str, str]] = [
     ("GET", r"/v1/skills", "agents:read"),
     ("GET", r"/v1/agents", "agents:read"),
     ("GET", r"/v1/agents/[^/]+/live", "agents:read"),
+    ("GET", r"/v1/agent-drafts", "versions:read"),
     ("GET", r"/v1/agents/[^/]+/versions", "versions:read"),
     ("GET", r"/v1/agents/[^/]+/versions/[^/]+", "versions:read"),
     ("GET", r"/v1/agents/[^/]+/versions/[^/]+/diff/[^/]+", "versions:read"),

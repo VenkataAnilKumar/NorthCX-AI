@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from northcx.access import Identity
-from northcx.api.agent_responses import (AgentList, Catalog, Checklist, Environments, LiveAgent, Release, ReleaseApproved, ReleaseHeld, ReleaseList, ReleaseRequest, ReleaseRequestList,
+from northcx.api.agent_responses import (AgentDraftList, AgentList, Catalog, Checklist, Environments, LiveAgent, Release, ReleaseApproved, ReleaseHeld, ReleaseList, ReleaseRequest, ReleaseRequestList,
                                           VersionDetail, VersionDiff, VersionList, VersionPreview)
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
@@ -70,13 +70,26 @@ def register(app: FastAPI, d: AppDeps) -> None:
             live = await provider.all()
         except AgentUnavailable as e:
             return _err(503, "agent_unavailable", str(e))
-        return {"agents": [{"id": a.id, "version": a.version, "digest": a.digest, "instructions": a.instructions, "model": a.model, "maxSteps": a.max_steps,
+        return {"agents": [{"id": a.id, "audience": a.audience, "version": a.version, "digest": a.digest, "instructions": a.instructions, "model": a.model, "maxSteps": a.max_steps,
                             "tools": [{"name": t.name, "description": t.description, "approval": t.requires_approval is not None}
                                       for t in a.tools],
                             "guardrails": [g.name for g in a.guardrails],
                             "inputGuardrails": [g.name for g in a.input_guardrails],
                             "outputGuardrails": [g.name for g in a.output_guardrails],
                             "forcedTopics": [t.name for t in a.forced_handoffs]} for a in live if request.state.identity.allows_agent(a.id)]}
+
+    @app.get("/v1/agent-drafts", responses={200: {"model": AgentDraftList}})
+    async def agent_drafts(request: Request) -> Any:
+        """Agents that have versions, but none that is live. The list of agents leaves them out, because nobody can reach them."""
+        svc = need_rel()
+        if isinstance(svc, JSONResponse):
+            return svc
+        try:
+            live = {a.id for a in await provider.all()}
+        except AgentUnavailable as e:
+            return _err(503, "agent_unavailable", str(e))
+        return {"drafts": [{"id": v.agent_id, "audience": v.spec.get("audience", "customer"), "version": v.number, "author": v.author, "createdAt": v.created_at}
+                           for v in await svc.versions.latest() if v.agent_id not in live and request.state.identity.allows_agent(v.agent_id)]}
 
     def release_json(r: Any) -> dict[str, Any]:
         return {"id": r.id, "agentId": r.agent_id, "environment": r.environment, "action": r.action, "version": r.number,
@@ -339,6 +352,6 @@ def register(app: FastAPI, d: AppDeps) -> None:
         if v is None and base is None:
             return _err(404, "not_found", f"Unknown agent '{agent_id}'")
         spec = v.spec if v else json.loads(base.canonical())
-        return {"agentId": agent_id, "environment": environment, "servedFrom": served, "source": "release" if v else "baseline", "version": v.number if v else None,
+        return {"agentId": agent_id, "environment": environment, "servedFrom": served, "source": "release" if v else "baseline", "baseline": base is not None, "version": v.number if v else None,
                 "digest": v.digest if v else base.digest(), "release": release_json(rel) if rel else None,
                 "spec": spec, "specYaml": spec_yaml(spec)}

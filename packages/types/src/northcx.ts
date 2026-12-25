@@ -52,6 +52,21 @@ export interface NorthCXLimitsInput {
 
 export type NorthCXAgent = AgentServer.AgentSummary;
 
+export type NorthCXAgentDraft = AgentServer.AgentDraft;
+
+export type NorthCXAgentTemplate = Pick<
+  AgentServer.AgentTemplate,
+  'audience' | 'description' | 'id' | 'parameters' | 'requiresTools' | 'title'
+>;
+
+export interface NorthCXNewAgent {
+  /** The new agent's own id. */
+  id: string;
+  note: string;
+  params: Record<string, string>;
+  template: string;
+}
+
 export type NorthCXKnowledgeSource = AgentServer.KnowledgeSource;
 
 export type NorthCXKnowledgeDocument = AgentServer.KnowledgeDocument;

@@ -51,6 +51,12 @@ class PgVersions(_Base):
                                     .order_by(AgentVersionRow.number.desc()))).scalars().all()
         return [self._to_version(r) for r in rows]
 
+    async def latest(self) -> list[AgentVersion]:
+        async with self._ro() as s:
+            rows = (await s.execute(select(AgentVersionRow).distinct(AgentVersionRow.agent_id)
+                                    .order_by(AgentVersionRow.agent_id, AgentVersionRow.number.desc()))).scalars().all()
+        return [self._to_version(r) for r in rows]
+
 
 class PgReleases(_Base):
     @staticmethod

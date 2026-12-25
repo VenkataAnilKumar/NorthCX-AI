@@ -6,6 +6,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from northcx.api.agent_responses import TemplateList
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import TemplateBody
@@ -33,7 +34,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     def rendered_json(r: Any) -> dict[str, Any]:
         return {"specYaml": r.spec_yaml, "scenariosYaml": r.scenarios_yaml, "scenarios": len(r.scenarios), "missingTools": r.missing_tools, "warnings": r.warnings}
 
-    @app.get("/v1/templates")
+    @app.get("/v1/templates", responses={200: {"model": TemplateList}})
     async def list_templates() -> Any:
         return {"templates": [t.info() for t in (await all_templates(d)).values()]}
 
