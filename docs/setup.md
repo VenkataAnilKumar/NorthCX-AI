@@ -286,7 +286,7 @@ The app listens on port 3210, so set `APP_URL` to `http://localhost:3210` first.
 
 ## Run it in Docker
 
-This starts the app, the agent server, PostgreSQL 17, Redis, file storage and web search on one computer. You need Docker with Compose, and about 8 GB of free memory for the first build.
+This starts the app, the agent server and its worker, PostgreSQL 17, Redis, file storage and web search on one computer. You need Docker with Compose, and about 8 GB of free memory for the first build.
 
 ```bash
 cd docker-compose/deploy
@@ -312,6 +312,7 @@ Then [give the others a role](#3-sign-in-and-give-people-a-role).
 - **Other computers:** set `APP_URL` and `S3_ENDPOINT` to addresses people's browsers can open, not `localhost`, and put a web server with HTTPS in front. New work shows in the Inbox at once if that server passes answers on as they come. If it holds them back, new work shows within about 5 seconds.
 - **Ports:** the databases answer only on this computer. If it already uses 5432 or 6379, change them in `docker-compose.yml`.
 - **Files are private:** the store refuses anyone without a link from the app, and those links expire.
+- **The worker** (`agent-worker`) runs automations and alerts, reads the mailbox, sends again what failed, indexes knowledge and cleans up, so none of that slows a conversation. `docker compose logs agent-worker` shows what it does.
 - **A newer version:** make a backup and get the new code. Then run `docker compose build`, `docker compose down` and `docker compose up -d --wait`. `down` stops everything and keeps your data.
 
 ## Back up and restore
@@ -422,5 +423,6 @@ These steps have not been tried on a server with real data.
 | "The agent server is not installed yet"                   | Run `pnpm agents:install`                                                                                                                             |
 | "Your role can look but not act on this"                  | Ask an admin for a role that can                                                                                                                      |
 | "The agent server does not accept sign-ins from this app" | Give the app and the agent server the same `NORTHCX_APP_SECRET`, then restart both                                                                    |
+| Docker: automations do not start, or email is not read    | `docker compose ps` lists `agent-worker` as healthy. If not, `docker compose logs agent-worker` says why                                              |
 | Uploads fail                                              | The `S3_*` settings                                                                                                                                   |
 | "Needs checking" in the Inbox                             | The agent server stopped while an approved action ran. Look in the system it changes, for example your shop, and say in the Inbox whether it happened |

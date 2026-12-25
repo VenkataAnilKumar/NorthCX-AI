@@ -8,7 +8,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done                 |
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done                 |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Done, except Shopify |
-| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | 5.1 and 5.2 are done |
+| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | 5.1 to 5.3 are done  |
 | 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started          |
 | 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started          |
 | -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started          |
@@ -181,7 +181,7 @@ Tested in a test copy with signed calls from the command line. Not tried: a real
 
 **5.2 One sign-in (done).** People signed in to the app, then pasted an access key. Now the app server vouches for the signed-in person, and an admin gives that person a role under People. Keys stay for programs. Done when the audit log names the person without a key having been pasted, and removing someone stops their access at once.
 
-**5.3 Separate worker.** Automations, alerts, sending and clean-up run in their own program in the Docker setup, so a heavy job cannot slow a conversation. The agent server already supports this with `NORTHCX_ROLE`.
+**5.3 Separate worker (done).** Automations, alerts, reading email, sending again and clean-up run in their own program in the Docker setup, so a heavy job cannot slow a conversation.
 
 **5.4 One reference number** follows a request from the screen through both servers into the logs, and is shown with an error message.
 

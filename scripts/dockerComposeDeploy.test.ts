@@ -67,6 +67,30 @@ describe.each(['deploy', 'dev'])('%s docker-compose rustfs-init', (directory) =>
   });
 });
 
+describe('deploy docker-compose agent server and worker', () => {
+  const { 'agent-server': server, 'agent-worker': worker, 'northcx': app } = compose.services;
+
+  it('runs the jobs in the worker and answers requests in the server', () => {
+    expect(server.environment).toContain('NORTHCX_ROLE=api');
+    expect(worker.environment).toContain('NORTHCX_ROLE=worker');
+    expect(app.environment).toContain('NORTHCX_API_URL=http://agent-server:3000');
+    expect(worker.ports).toBeUndefined();
+  });
+
+  it('gives both the same program and settings', () => {
+    const shared = (service: typeof server) =>
+      service.environment!.filter((entry) => !entry.startsWith('NORTHCX_ROLE='));
+    expect(worker.image).toBe(server.image);
+    expect(shared(worker)).toEqual(shared(server));
+    // Without it each of them would count limits on its own.
+    expect(shared(worker)).toContain('NORTHCX_LIMITS_BACKEND=postgres');
+  });
+
+  it('starts the worker when the server has updated the tables', () => {
+    expect(worker.depends_on).toEqual({ 'agent-server': { condition: 'service_healthy' } });
+  });
+});
+
 describe('deploy docker-compose optional Elasticsearch', () => {
   const {
     elasticsearch,
