@@ -44,6 +44,7 @@ describe('AgentsApi', () => {
     answer({ agent: 'returns', tests: { passed: true, ran: true }, version: 1 }, 201);
     const input = {
       id: 'returns',
+      note: 'Made from “Returns”.',
       params: { company_name: 'Acme' },
       template: 'returns-and-refunds',
     };
@@ -51,6 +52,7 @@ describe('AgentsApi', () => {
     expectPosted('/v1/templates/returns-and-refunds/install', {
       agentId: 'returns',
       mustBeNew: true,
+      note: 'Made from “Returns”.',
       params: { company_name: 'Acme' },
     });
 

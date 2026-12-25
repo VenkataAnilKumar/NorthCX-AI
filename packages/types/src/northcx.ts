@@ -62,6 +62,7 @@ export type NorthCXAgentTemplate = Pick<
 export interface NorthCXNewAgent {
   /** The new agent's own id. */
   id: string;
+  note: string;
   params: Record<string, string>;
   template: string;
 }

@@ -54,10 +54,10 @@ export class AgentsApi extends NorthCXClient {
   };
 
   /** Saves the template's first version and its tests, and runs them. Nobody gets the agent until it is released. */
-  createAgent = async ({ id, params, template }: NorthCXNewAgent) => {
+  createAgent = async ({ id, note, params, template }: NorthCXNewAgent) => {
     const { tests, version } = await this.request<AgentServer.TemplateInstalled>(
       `/v1/templates/${encodeURIComponent(template)}/install`,
-      { agentId: id, mustBeNew: true, params } satisfies AgentServer.HubBody,
+      { agentId: id, mustBeNew: true, note, params } satisfies AgentServer.HubBody,
       { timeout: MODEL_TIMEOUT_MS },
     );
     return { passed: tests.ran ? tests.passed === true : null, version };

@@ -63,7 +63,12 @@ const TemplateForm = memo<TemplateFormProps>(({ actions, onCancel, onMade, templ
     setSaving(true);
     setFailure(undefined);
     try {
-      const { passed } = await api.createAgent({ id, params: values, template: template.id });
+      const { passed } = await api.createAgent({
+        id,
+        note: `Made from “${template.title}”.`,
+        params: values,
+        template: template.id,
+      });
       release();
       toast.success(
         passed === null
@@ -226,7 +231,9 @@ export const AgentNew = memo<AgentNewProps>(({ chosen, onChoose, onLeave, onMade
       tools={
         <Flexbox gap={10}>
           <Heading>New agent</Heading>
-          <Hint>Start from a ready-made agent. You can change everything about it later.</Hint>
+          <Hint>
+            Start from a ready-made agent. You can change its instructions and actions later.
+          </Hint>
           <Button onClick={onLeave}>All agents</Button>
         </Flexbox>
       }

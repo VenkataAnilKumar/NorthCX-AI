@@ -24,6 +24,7 @@ export const agentsRoutes = {
     .input(
       z.object({
         id: z.string().regex(/^[a-z][\d_a-z-]{1,39}$/),
+        note: z.string().max(1000),
         params: z.record(z.string().max(100), z.string().max(1000)),
         template: id,
       }),

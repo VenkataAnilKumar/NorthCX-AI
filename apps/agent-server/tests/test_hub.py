@@ -161,7 +161,7 @@ def test_a_new_agent_never_adds_a_version_to_one_that_exists():
         r = c.post("/v1/templates/delivery-problems/install", json={**new, "agentId": taken}, headers=H)
         assert r.status_code == 409 and "already an agent" in r.json()["error"]["message"]
     assert len(asyncio.run(svc.versions.list("late-parcels"))) == 1
-    assert c.post("/v1/templates/delivery-problems/install", json={"agentId": "late-parcels"}, headers=H).json()["version"] == 2
+    assert c.post("/v1/templates/delivery-problems/install", json={"agentId": "late-parcels", "params": {"company_name": "Acme"}}, headers=H).json()["version"] == 2
 
 
 def test_the_refusal_names_the_action_that_is_missing():

@@ -95,7 +95,11 @@ export const LivePanel = memo<LivePanelProps>(({ id, live, onReleased }) => {
         ? `Take the ${agentName(id)} offline?`
         : `Go back to ${previous.replace(/^T/, 't').replace(/^V/, 'v')}?`,
       `${
-        isFirst ? `${users} can no longer use it.` : `${users} get what was live before right away.`
+        isFirst
+          ? users === 'Customers'
+            ? 'Customers can no longer use it. A mailbox or number it answers gets no replies until you choose another agent under Connections.'
+            : 'Your team and your automations can no longer use it.'
+          : `${users} get what was live before right away.`
       } ${versionName(version)} is kept, and you can make it live again.`,
       isFirst ? 'Take it offline' : 'Go back',
       async () => {
