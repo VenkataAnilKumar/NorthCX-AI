@@ -195,7 +195,7 @@ const StepForm = memo<StepFormProps>(
                 [
                   !first && 'Write {{previous}} where the result of the step before should go.',
                   (trigger === 'event' || trigger === 'webhook') &&
-                    `Write {{input}} where what ${trigger === 'event' ? 'happened' : 'the other system sent'} should go.`,
+                    `Write {{input}} where what ${trigger === 'event' ? 'happened' : 'the other system sent'} should go. Email addresses, phone numbers and card numbers in it are hidden from the assistant.`,
                 ]
                   .filter(Boolean)
                   .join(' ') || undefined

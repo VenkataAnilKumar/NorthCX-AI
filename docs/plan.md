@@ -152,7 +152,9 @@ Tested in a test copy: figures from failed conversations raised an alert, one em
 
 What another system sent used to be stored with every run and was never deleted. It is now kept only while the run goes on or waits for a person, an upgrade clears the old ones, and runs are deleted together with old conversations.
 
-Tested in a test copy with signed calls from the command line. Not tried: a real shop or form as the caller.
+An assistant that reads what was sent sees no email addresses, phone numbers or card numbers.
+
+Tested in a test copy with signed calls from the command line. Not tried: a real shop or form as the caller. A step that reads what was sent needs a staff assistant, and until step 4.5 brings the templates into the app, a staff assistant can be made only through the API. Without one, such an automation can still label a conversation, raise an alert, run tests or make a report.
 
 **4.5 Agent templates, company policies and reviewing draft replies.**
 

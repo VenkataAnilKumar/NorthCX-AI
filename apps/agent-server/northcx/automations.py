@@ -674,7 +674,7 @@ class AutomationService:
             await self.repo.save_run(run)
             try:
                 if s["kind"] == "assistant":
-                    prompt = PLACEHOLDER.sub(lambda m: _block(m.group(1), prev if m.group(1) == "previous" else input_text), s["prompt"])
+                    prompt = self._prompt(s["prompt"], {"previous": prev, "input": input_text})
                     reply, status, trace = await self.hooks.run_assistant(s["assistant"], prompt, f"auto:{run.id}:{s['id']}")
                     rec.update({"traceId": trace, "assistantStatus": status})
                     if status != "completed":
@@ -745,6 +745,12 @@ class AutomationService:
             idx += 1
         run.outcome = self._kept(run, prev)
 
+    def _prompt(self, template: str, data: dict[str, str]) -> str:
+        """What an assistant is asked. Personal data in what it is given is hidden: the assistant, its conversation and its trace never have it."""
+        assert self.hooks is not None
+        hide = self.hooks.mask
+        return PLACEHOLDER.sub(lambda m: _block(m.group(1), hide(data[m.group(1)])), template)
+
     def _kept(self, run: Run, text: str) -> str:
         """A result as the run's record keeps it."""
         assert self.hooks is not None
@@ -802,7 +808,7 @@ class AutomationService:
                     out = await self._tool(a, run, inner, idx, prev, input_text, {}, item=item, key=f"auto:{run.id}:{s['id']}:{n}", effect_rec=rec)
                 else:
                     assert self.hooks is not None
-                    prompt = PLACEHOLDER.sub(lambda m: _block(m.group(1), json.dumps(item, default=str) if m.group(1) == "item" else prev if m.group(1) == "previous" else input_text), inner["prompt"])
+                    prompt = self._prompt(inner["prompt"], {"previous": prev, "input": input_text, "item": json.dumps(item, default=str)})
                     out, status, trace = await self.hooks.run_assistant(inner["assistant"], prompt, f"auto:{run.id}:{s['id']}:{n}")
                     if status != "completed":
                         raise AutomationError(502, f"ended with status {status}")

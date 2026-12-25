@@ -342,6 +342,9 @@ def test_what_started_a_run_is_kept_only_while_it_waits_for_a_person(answer):
     assert "maria@shop.example" not in json.dumps(run.__dict__) and run.input_text == ""
     if answer:
         assert "Order 1042" in run.outcome and '"order": "1042"' in str(rt.llm.requests[-1].messages)      # it reached the step after the answer
+    assert "maria@shop.example" not in str([r.messages for r in rt.llm.requests])                          # the assistant works without it
+    asked = loop.run_until_complete(rt.store.load_messages(f"auto:{run.id}:note"))
+    assert "1042" in str(asked[0]) and "maria@shop.example" not in str(asked[0])
 
 
 def test_the_webhook_secret_is_never_stored_and_survives_a_restart_of_the_service():

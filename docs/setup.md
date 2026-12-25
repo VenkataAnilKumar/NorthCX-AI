@@ -185,7 +185,7 @@ The other system sends a POST request of up to 20,000 bytes with two headers: `A
 
 - **The same call twice:** send a third header, `X-Northcx-Event-Id`, with a name for each event, such as the order number. The automation then starts only once for it, however often it is sent.
 - **Refused calls:** 401 means a wrong key or signature, 404 that the automation is not approved, and 409 or 429 that another run is still going on, so send it again later. The audit log lists them.
-- **What was sent** is kept only while the run goes on or waits for a person. An assistant's answer is kept with personal data such as email addresses hidden.
+- **What was sent** is kept only while the run goes on or waits for a person. Assistants never see email addresses, phone numbers or card numbers in it, and none of them are kept.
 - **A system that cannot sign its calls** needs something in between that can, such as a small script.
 
 ### Ask a second person before a release

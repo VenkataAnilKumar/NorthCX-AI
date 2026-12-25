@@ -37,7 +37,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Changed
 
-- What started an automation run, such as an event or an order from another system, is no longer kept once the run is over. The upgrade clears it from old runs. Assistants' answers in a run are kept with personal data such as email addresses hidden.
+- What started an automation run, such as an event or an order from another system, is no longer kept once the run is over. The upgrade clears it from old runs. Email addresses, phone numbers and card numbers in it are hidden before an assistant reads it.
 - `NORTHCX_RETENTION_DAYS` now also deletes automation runs older than that.
 - An alert's `detail`, which the alert webhook also sends, is now written in plain words. The figures are still in fields of their own, and `title` is new. Installs without `NORTHCX_ALERT_RULES` also get two alerts about the daily AI limit.
 - WhatsApp uses version 25 of Meta's API instead of 21, which Meta is about to retire. Installs that set `NORTHCX_WHATSAPP_API_URL` keep their own.
