@@ -235,7 +235,7 @@ describe('discoverTools - feature-flagged builtin tools', () => {
       chatConfig: {},
       id: 'agent-1',
       model: 'gpt-4',
-      // Even a pinned builtin-webhook must not be offered while the flag is off.
+      // Even a pinned northcx-webhook must not be offered while the flag is off.
       plugins: [WebhookIdentifier],
       provider: 'openai',
       systemRole: '',
@@ -246,13 +246,13 @@ describe('discoverTools - feature-flagged builtin tools', () => {
   const disabledIds = () =>
     mockCreateServerAgentToolsEngine.mock.calls[0][1].disabledPluginIds as string[];
 
-  it('drops builtin-webhook from the run while the webhook flag is off', async () => {
+  it('drops northcx-webhook from the run while the webhook flag is off', async () => {
     webhookFlag.value = false;
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' });
     expect(disabledIds()).toContain(WebhookIdentifier);
   });
 
-  it('keeps builtin-webhook available for a user the flag enables', async () => {
+  it('keeps northcx-webhook available for a user the flag enables', async () => {
     webhookFlag.value = ['user-1'];
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' });
     expect(disabledIds()).not.toContain(WebhookIdentifier);

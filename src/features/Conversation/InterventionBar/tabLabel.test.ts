@@ -5,11 +5,11 @@ import { interventionTabLabelKey, numberDuplicateLabels } from './tabLabel';
 describe('interventionTabLabelKey', () => {
   it('names builtin calls by their localized action, not the raw API name', () => {
     expect(
-      interventionTabLabelKey({ apiName: 'createWebhook', identifier: 'builtin-webhook' }),
-    ).toBe('builtins.builtin-webhook.apiName.createWebhook');
+      interventionTabLabelKey({ apiName: 'createWebhook', identifier: 'northcx-webhook' }),
+    ).toBe('builtins.northcx-webhook.apiName.createWebhook');
     expect(
-      interventionTabLabelKey({ apiName: 'deleteWebhook', identifier: 'builtin-webhook' }),
-    ).toBe('builtins.builtin-webhook.apiName.deleteWebhook');
+      interventionTabLabelKey({ apiName: 'deleteWebhook', identifier: 'northcx-webhook' }),
+    ).toBe('builtins.northcx-webhook.apiName.deleteWebhook');
   });
 
   it('keeps the API name for tools that are not builtin', () => {

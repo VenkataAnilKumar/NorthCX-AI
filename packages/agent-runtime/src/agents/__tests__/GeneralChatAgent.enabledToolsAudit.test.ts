@@ -76,7 +76,7 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
   const stateWith = (overrides?: Partial<AgentState>) =>
     createState({
       operationToolSet: {
-        enabledToolIds: ['builtin-webhook'],
+        enabledToolIds: ['northcx-webhook'],
         manifestMap: { 'northcx-activator': activator },
         tools: [],
       },
@@ -85,7 +85,7 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
     } as Partial<AgentState>);
 
   it('runs a call whose audit finds its target among the enabled tools', async () => {
-    const call = activate('builtin-webhook');
+    const call = activate('northcx-webhook');
     const result = await createAgent().runner(createContext([call]), stateWith());
 
     expect(result).toEqual([
@@ -117,6 +117,6 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
         type: 'request_human_approve',
       },
     ]);
-    expect(seen.at(-1)?.enabledToolIds).toEqual(['builtin-webhook']);
+    expect(seen.at(-1)?.enabledToolIds).toEqual(['northcx-webhook']);
   });
 });

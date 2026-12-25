@@ -29,10 +29,10 @@ describe('FeatureFlagsSchema', () => {
    * it must neither fail validation nor reach the mapped client state.
    */
   it('drops unknown flags instead of failing validation', () => {
-    const result = FeatureFlagsSchema.safeParse({ dashboard: true, some_removed_flag: ['user-1'] });
+    const result = FeatureFlagsSchema.safeParse({ webhook: true, some_removed_flag: ['user-1'] });
 
     expect(result.success).toBe(true);
-    expect(result.data).toEqual({ dashboard: true });
+    expect(result.data).toEqual({ webhook: true });
   });
 
   /**
@@ -43,14 +43,14 @@ describe('FeatureFlagsSchema', () => {
   it('parses a snapshot that still holds the retired rollout flags', () => {
     const result = FeatureFlagsSchema.safeParse({
       agent_gateway_mux_mobile: true,
-      dashboard: ['user-1'],
+      webhook: ['user-1'],
       storage_overage: true,
       voice_dictation: true,
       workspace: ['rollout:100', 'user-1'],
     });
 
     expect(result.success).toBe(true);
-    expect(result.data).toEqual({ dashboard: ['user-1'] });
+    expect(result.data).toEqual({ webhook: ['user-1'] });
   });
 
   it('should validate correct feature flags with boolean values', () => {
