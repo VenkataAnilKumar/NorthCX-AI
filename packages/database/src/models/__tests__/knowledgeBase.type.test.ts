@@ -4,12 +4,7 @@ import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import {
-  agents,
-  agentsKnowledgeBases,
-  knowledgeBases,
-  users,
-} from '../../schemas';
+import { agents, agentsKnowledgeBases, knowledgeBases, users } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import { KnowledgeBaseModel } from '../knowledgeBase';
