@@ -186,12 +186,7 @@ describe('buildChainView image reads', () => {
     type: 'default' as const,
   });
   const imageRead = tool('read', 'Read', { images: [{ url: 'https://x/a.png' }] });
-  const generated = tool(
-    'gen',
-    'generateImage',
-    { generations: [{ asset: { url: 'https://x/g.png' } }] },
-    'northcx-image-generation',
-  );
+  const generated = tool('gen', 'image_output', undefined, 'codex');
   const mcpApp = tool('app', 'show', { mcpApp: { resourceUri: 'ui://dash/view' } }, 'dash');
   const workflowRows = (
     tools: unknown[],
@@ -327,21 +322,17 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
     result: { content: 'ok', id: 'r-activate' },
     type: 'builtin' as const,
   };
-  const generateImageTool = {
-    apiName: 'generateImage',
+  const imageOutputTool = {
+    apiName: 'image_output',
     arguments: '{}',
     id: 'tool-image',
-    identifier: 'northcx-image-generation',
-    result: {
-      content: 'ok',
-      id: 'r-image',
-      state: { generations: [{ asset: { url: 'https://x/img.png' } }] },
-    },
+    identifier: 'codex',
+    result: { content: 'ok', id: 'r-image' },
     type: 'builtin' as const,
   };
 
   it('inlines a 0-tool trailing reasoning segment after a standalone breakout tool instead of wrapping it in WorkflowCollapse', () => {
-    // Regression: a breakout deliverable tool (`generateImage`) prevents the
+    // Regression: a breakout deliverable tool (`image_output`) prevents the
     // final block's trailing reasoning from merging into the preceding workflow
     // segment, producing a 0-tool workflow segment. Wrapping that segment in
     // WorkflowCollapse left a permanent "Working..." row after the turn ended.
@@ -349,7 +340,7 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
       {
         blocks: [
           { content: '', id: 'step-1', tools: [activateTool] },
-          { content: '', id: 'step-2', tools: [generateImageTool] },
+          { content: '', id: 'step-2', tools: [imageOutputTool] },
           {
             content: 'Here is your generated image.',
             id: 'step-3',
@@ -378,7 +369,7 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
       {
         blocks: [
           { content: '', id: 'step-1', tools: [activateTool] },
-          { content: '', id: 'step-2', tools: [generateImageTool] },
+          { content: '', id: 'step-2', tools: [imageOutputTool] },
           {
             content: '',
             id: 'step-3',
@@ -395,7 +386,7 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
       {
         blocks: [
           { content: '', id: 'step-1', tools: [activateTool] },
-          { content: '', id: 'step-2', tools: [generateImageTool] },
+          { content: '', id: 'step-2', tools: [imageOutputTool] },
           {
             content: '',
             id: 'step-3',
@@ -414,7 +405,7 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
       {
         blocks: [
           { content: '', id: 'step-1', tools: [activateTool] },
-          { content: '', id: 'step-2', tools: [generateImageTool] },
+          { content: '', id: 'step-2', tools: [imageOutputTool] },
           { content: '', id: 'step-3' },
         ] as AssistantContentBlock[],
         id: 'group-image',
