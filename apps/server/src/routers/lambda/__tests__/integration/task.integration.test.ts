@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import { ProjectRepository } from '@/database/repositories/project';
 import { TaskService } from '@/server/services/task';
 
 import { taskRouter } from '../../task';
@@ -136,45 +135,17 @@ describe('Task Router Integration', () => {
   });
 
   describe('create + find + detail', () => {
-    it.each(['personal', 'workspace'])(
-      'ignores legacy prefixes and inherits project numbering in %s',
-      async (scope) => {
-        let workspaceId: string | undefined;
-        if (scope === 'workspace') {
-          workspaceId = 'task-prefix-integration-workspace';
-          const { workspaces, workspaceMembers } = await import('@/database/schemas');
-          await serverDB.insert(workspaces).values({
-            id: workspaceId,
-            name: 'Task prefixes',
-            primaryOwnerId: userId,
-            slug: workspaceId,
-          });
-          await serverDB.insert(workspaceMembers).values({ role: 'owner', userId, workspaceId });
-        }
-        const scopedCaller = taskRouter.createCaller({ ...createTestContext(userId), workspaceId });
-        const model = new TaskModel(serverDB, userId, workspaceId);
-        const project = await new ProjectRepository(serverDB, userId, workspaceId).create({
-          identifier: 'PROJ',
-          name: 'Prefix project',
-        });
-        for (const identifierPrefix of ['T', 'CUSTOM', '', null, 42]) {
-          const legacyInput = { identifierPrefix, instruction: 'Standalone' };
-          const standalone = await scopedCaller.create(legacyInput);
-          expect(standalone.success).toBe(true);
-          expect(standalone.data.identifier).toBe(`T-${standalone.data.seq}`);
-          const projectInput = { ...legacyInput, projectId: project.id };
-          const parent = await scopedCaller.create(projectInput);
-          expect(parent.data.identifier).toBe(`PROJ-${parent.data.seq}`);
-          for (const parentTaskId of [parent.data.id, parent.data.identifier]) {
-            const childInput = { ...legacyInput, parentTaskId };
-            const child = await scopedCaller.create(childInput);
-            expect(child.data.projectId).toBe(project.id);
-            expect(child.data.identifier).toBe(`PROJ-${child.data.seq}`);
-            expect((await model.findById(child.data.id))?.identifier).toBe(child.data.identifier);
-          }
-        }
-      },
-    );
+    // Released clients still send the prefix; an unknown field must not fail the call.
+    it('ignores an identifier prefix and numbers every task T-n', async () => {
+      for (const identifierPrefix of ['CUSTOM', '', null, 42]) {
+        const legacyInput = { identifierPrefix, instruction: 'Standalone' };
+        const parent = await caller.create(legacyInput);
+        expect(parent.data.identifier).toBe(`T-${parent.data.seq}`);
+        const childInput = { ...legacyInput, parentTaskId: parent.data.id };
+        const child = await caller.create(childInput);
+        expect(child.data.identifier).toBe(`T-${child.data.seq}`);
+      }
+    });
 
     it('should create a task and retrieve it', async () => {
       const result = await caller.create({

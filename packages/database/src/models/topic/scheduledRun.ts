@@ -217,8 +217,6 @@ export async function claimScheduledTopic(
     const [row] = await tx
       .select({
         metadata: topics.metadata,
-        projectId: topics.projectId,
-        projectWorkingDirectoryId: topics.projectWorkingDirectoryId,
         status: topics.status,
       })
       .from(topics)
@@ -267,8 +265,6 @@ export async function clearScheduledRun(
     const [row] = await tx
       .select({
         metadata: topics.metadata,
-        projectId: topics.projectId,
-        projectWorkingDirectoryId: topics.projectWorkingDirectoryId,
         status: topics.status,
       })
       .from(topics)
@@ -310,8 +306,6 @@ export async function repointScheduledRunFailedMessage(
     const [row] = await tx
       .select({
         metadata: topics.metadata,
-        projectId: topics.projectId,
-        projectWorkingDirectoryId: topics.projectWorkingDirectoryId,
         status: topics.status,
       })
       .from(topics)

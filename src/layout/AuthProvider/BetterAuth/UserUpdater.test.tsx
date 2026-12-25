@@ -86,16 +86,16 @@ describe('UserUpdater', () => {
     unmount();
   });
 
-  it('restores the authenticated user avatar and project preference before user-state returns', () => {
+  it('restores the authenticated user avatar and preference before user-state returns', () => {
     writeUserDisplaySnapshot('u1', {
       avatar: '/cached-avatar.webp',
-      preference: { lab: { enableProjects: true } },
+      preference: { lab: { enableOAuthApps: true } },
     });
     useSessionMock.mockReturnValue(sampleSession());
     render(<UserUpdater />);
 
     expect(useUserStore.getState().user?.avatar).toBe('/cached-avatar.webp');
-    expect(useUserStore.getState().preference.lab?.enableProjects).toBe(true);
+    expect(useUserStore.getState().preference.lab?.enableOAuthApps).toBe(true);
     expect(useUserStore.getState().isSignedIn).toBe(true);
   });
 
@@ -119,7 +119,7 @@ describe('UserUpdater', () => {
   it('does not restore another user display snapshot or authenticate from a cache entry', () => {
     writeUserDisplaySnapshot('u1', {
       avatar: '/private-avatar.webp',
-      preference: { lab: { enableProjects: true } },
+      preference: { lab: { enableOAuthApps: true } },
     });
     useSessionMock.mockReturnValue({ data: null, error: null, isPending: true });
     const { unmount } = render(<UserUpdater />);
@@ -130,7 +130,7 @@ describe('UserUpdater', () => {
     useSessionMock.mockReturnValue(sampleSession({ id: 'u2' }));
     render(<UserUpdater />);
     expect(useUserStore.getState().user?.avatar).toBe('');
-    expect(useUserStore.getState().preference.lab?.enableProjects).not.toBe(true);
+    expect(useUserStore.getState().preference.lab?.enableOAuthApps).not.toBe(true);
   });
 
   it('retries a transient cold-start session failure without confirming sign-out', async () => {

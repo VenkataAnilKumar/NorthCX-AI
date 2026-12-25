@@ -26,7 +26,6 @@ type LabFeatureI18nKey =
   | 'nightlyReview'
   | 'oauthApps'
   | 'pageCollab'
-  | 'projects'
   | 'selfLearning'
   | 'topicBugReport';
 
@@ -105,12 +104,6 @@ const ALL_LAB_FEATURES: LabFeatureItem[] = [
     flag: 'enableDeviceTunnel',
     i18nKey: 'deviceTunnel',
     searchKeywords: ['tunnel', 'port forwarding', 'dev server', 'localhost'],
-    stage: 'alpha',
-  },
-  {
-    flag: 'enableProjects',
-    i18nKey: 'projects',
-    searchKeywords: ['project', 'workspace'],
     stage: 'alpha',
   },
   {

@@ -11,7 +11,6 @@ import type {
 } from '@northcx/types';
 import {
   agentShareFileAccessScope,
-  allowsAgentWorkingDirectory,
   ordinaryFileAccessScope,
   resolveHeterogeneousModelOverride,
   resolveHeterogeneousProviderTopicModel,
@@ -23,16 +22,13 @@ import { pickReasoningConfig } from 'model-bank/aiModel';
 
 import { AiModelModel } from '@/database/models/aiModel';
 import type { MessageModel } from '@/database/models/message';
-import { ProjectWorkingDirectoryModel } from '@/database/models/projectWorkingDirectory';
 import type { TopicModel } from '@/database/models/topic';
-import { ProjectDirectoryRepository } from '@/database/repositories/projectDirectory';
 import { resolveToolMode } from '@/helpers/executionTarget';
 import { resolveModelExtendParamsForUser } from '@/server/modules/AgentRuntime/adapters/serverCallLlmContextHints';
 import type { AgentConfigWithId } from '@/server/services/agent';
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import { isDirectUserTurn } from '@/server/services/agentSignal/directUserTurn';
 import { shouldSuppressSignal } from '@/server/services/agentSignal/suppressSignal';
-import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
 import { toTitleText } from '@/utils/markdownToTxt';
 
 import type { DeviceAccessReason } from '../deviceAccessPolicy';
@@ -43,15 +39,14 @@ import { reserveShareVisitorTopic, reserveShareVisitorTurn } from '../shareVisit
 import type { InternalExecAgentParams } from '../types';
 import { resolveNewTopicExtensions } from './newTopicExtensions';
 import { buildNewTopicMetadata, resolveTopicOpenedBy } from './newTopicMetadata';
-import { withProjectSandboxFallback } from './projectOwnDevice';
 import type { ConversationMessage } from './resolveUserMessageParentId';
 import { createUserTurnAnchor } from './resolveUserMessageParentId';
 import { resolveRunAttachments, type RunAttachments } from './runAttachments';
+import { dropRetiredSandboxPlacement } from './sandboxPlacement';
 import { createStageTracer, openStageMark } from './sendTracing';
 import { assertShareHeteroAllowed } from './shareHeteroGate';
 import { resolveSourceDevice } from './sourceDevice';
 import { pickTopicModelPin } from './topicModelPin';
-import { hasPendingTopicMove, resolveTurnProjectId, withProjectSandbox } from './topicProject';
 import { withUserTurnConversationMode } from './userTurnConversationMode';
 import { buildUserTurnMetadata } from './userTurnMetadata';
 
@@ -231,8 +226,6 @@ export interface TurnSetupResult {
   /** Metadata persisted on this turn's user message; see `buildUserTurnMetadata`. */
   /** The conversation before this turn, when anchoring the turn already read it. */
   priorMessages?: ConversationMessage[];
-  /** Project the turn runs in — see `resolveTurnProjectId`. */
-  projectId?: string;
   provider: string;
   /**
    * The request's device, or — when it named none — the device a reused topic
@@ -332,7 +325,6 @@ export const setupTurn = async (
 
   let topicId = appContext?.topicId;
   let editingAgentId = appContext?.editingAgentId;
-  let turnProjectId: string | undefined;
 
   const isFixedExecutionTargetSelection =
     !!deps.workspaceId && agentConfig.agencyConfig?.executionTargetSelectionPolicy === 'fixed';
@@ -424,39 +416,6 @@ export const setupTurn = async (
   };
   await assertShareHetero(model);
 
-  const assertProjectDirectoryAccess = () => {
-    if (shareGate) throw new Error('Project directory access denied');
-  };
-  /** Pin the run to the device a project directory lives on — only it can honour the run. */
-  const routeToProjectDirectory = async (directory: { deviceId: string | null; path: string }) => {
-    if (
-      agentConfig.agencyConfig?.executionTargetSelectionPolicy === 'fixed' &&
-      agentConfig.agencyConfig.boundDeviceId !== directory.deviceId
-    )
-      throw new Error('Agent is fixed to another execution target');
-    if (!allowsAgentWorkingDirectory(agentConfig.agencyConfig, directory))
-      throw new Error('Agent is fixed to another working directory');
-    // Reject an unavailable device *here*, before the user/assistant rows are
-    // persisted: the client treats a rejected send as never accepted, keeps the
-    // draft and rolls back its optimistic pair, so a later rejection would leave
-    // a failed turn durable server-side that the client disagrees with.
-    // Liveness comes from the gateway's device listing — not a device round
-    // trip — so the send path keeps the latency fix, and the dispatch remains
-    // the authority on whether the directory still exists on the device.
-    const projectDevices = await getScopedOnlineDevices(deps.db, deps.userId, deps.workspaceId);
-    if (!projectDevices.some((device) => device.deviceId === directory.deviceId && device.online))
-      throw new Error('Device is offline or working directory is unavailable');
-    const deviceId = directory.deviceId ?? undefined;
-    resolvedRequestedDeviceId = deviceId;
-    effectiveRequestedDeviceId = deviceId;
-    topicBoundDeviceId = deviceId;
-    agentConfig.agencyConfig = {
-      ...agentConfig.agencyConfig,
-      boundDeviceId: deviceId,
-      executionTarget: 'device',
-    };
-  };
-
   // Topic resolution assigns the turn's narrowed bindings (topic id, pinned
   // model, device targets), so it is a marked block rather than a callback:
   // every exit, including a throw, records the error and closes the span.
@@ -465,20 +424,6 @@ export const setupTurn = async (
     if (!topicId) {
       if (resume) {
         throw new Error('Resume mode requires the parent message to belong to a topic');
-      }
-
-      // A blank conversation opened from a project group's "+" is born inside
-      // that directory: bound to it, and run on the device it lives on.
-      let projectDirectory:
-        Awaited<ReturnType<ProjectWorkingDirectoryModel['resolve']>> | undefined;
-      if (appContext?.projectWorkingDirectoryId) {
-        assertProjectDirectoryAccess();
-        projectDirectory = await new ProjectWorkingDirectoryModel(
-          deps.db,
-          deps.userId,
-          deps.workspaceId,
-        ).resolve(appContext.projectWorkingDirectoryId);
-        await routeToProjectDirectory(projectDirectory);
       }
 
       // Deployment parameters of the new topic, asked before it is written: a
@@ -498,30 +443,19 @@ export const setupTurn = async (
         deviceBindingPinned: Boolean(effectiveRequestedDeviceId),
         editingAgentId,
         openedBy,
-        projectDirectory,
         taskId: operationTaskId,
         topicBoundDeviceId,
         webhookThread,
       });
-      turnProjectId = await resolveTurnProjectId(deps, {
-        directoryProjectId: projectDirectory?.projectId,
-        requestedProjectId: appContext?.projectId,
-        shareGate,
-        taskId: operationTaskId,
-      });
-
       const fallbackTitleSource = toTitleText(prompt);
       const snapshot = await resolveNewTopicSnapshot(deps, agentConfig);
-      const metadataWithSnapshot = await withProjectSandbox(deps, {
-        agentId: resolvedAgentId,
-        hasDirectory: !!projectDirectory,
+      const metadataWithSnapshot = dropRetiredSandboxPlacement(
+        deps.userId,
         // The deployment's keys go first: keys the server sets itself win.
-        metadata:
-          metadata || snapshot.metadata || extensionMetadata
-            ? { ...extensionMetadata, ...metadata, ...snapshot.metadata }
-            : undefined,
-        projectId: turnProjectId,
-      });
+        metadata || snapshot.metadata || extensionMetadata
+          ? { ...extensionMetadata, ...metadata, ...snapshot.metadata }
+          : undefined,
+      );
       // Second argument: the id the client already rendered this topic under
       // (sidebar row, message bucket). Absent → the model mints one as before.
       const newTopicParams = {
@@ -535,8 +469,6 @@ export const setupTurn = async (
         // must carry the groupId through too (group topic sidebar + ownership fix).
         groupId: appContext?.groupId,
         metadata: metadataWithSnapshot,
-        projectId: turnProjectId,
-        projectWorkingDirectoryId: projectDirectory?.id,
         // Snapshot the effective model as the topic's pinned model (config).
         model: snapshot.model,
         provider: snapshot.provider,
@@ -586,20 +518,8 @@ export const setupTurn = async (
       // Explicit per-run values (such as callSubAgent) override their own field.
       // The pinned model lives in the top-level `topics.model`/`provider` columns
       // (config source of truth), NOT in metadata.
-      let existingTopic =
+      const existingTopic =
         reusedTopic?.id === topicId ? reusedTopic : await deps.topicModel.findById(topicId);
-      // switchRunner / switchToPersonalDevice (Project tool) cannot move a topic
-      // in the turn that called them, so they record the target; it moves here,
-      // at the start of the next turn a user message opens (not a resume of
-      // the same turn), before anything below reads where the topic runs.
-      if (!resume && !shareGate && hasPendingTopicMove(existingTopic?.metadata)) {
-        const moved = await new ProjectDirectoryRepository(
-          deps.db,
-          deps.userId,
-          deps.workspaceId,
-        ).applyPendingTopicMove(topicId);
-        if (moved) existingTopic = { ...existingTopic, ...moved };
-      }
       const pendingRun = existingTopic?.metadata?.scheduledRun;
       if (
         existingTopic?.status === 'scheduled' &&
@@ -612,24 +532,6 @@ export const setupTurn = async (
         });
       }
       topicEditingGroupId = existingTopic?.metadata?.editingGroupId ?? undefined;
-      turnProjectId = await resolveTurnProjectId(deps, {
-        shareGate,
-        taskId: operationTaskId,
-        topicProjectId: existingTopic?.projectId ?? null,
-      });
-      // A project conversation without a directory follows the plain
-      // topic-pinned device path below, like any other conversation.
-      if (existingTopic?.projectWorkingDirectoryId) {
-        assertProjectDirectoryAccess();
-        const directory = await new ProjectWorkingDirectoryModel(
-          deps.db,
-          deps.userId,
-          deps.workspaceId,
-        ).resolveForTopic(topicId);
-        if (!directory) throw new Error('Project directory binding no longer exists');
-        await routeToProjectDirectory(directory);
-      }
-
       // Fail-closed guard: a non-share run must never operate on a share-visitor
       // topic. `findById` is ownership-scoped but deliberately does NOT exclude
       // visitor topics (see its JSDoc) — they carry the CREATOR's own userId for
@@ -689,7 +591,7 @@ export const setupTurn = async (
         ? existingTopic?.metadata?.boundDeviceId
         : undefined;
       // A binding the caller chose for this conversation (`--device`, the
-      // composer preset, a project directory) is a promise, not an auto pick:
+      // composer preset) is a promise, not an auto pick:
       // later turns stay there even for an `auto` agent, which would otherwise
       // grab whichever machine is online now.
       const topicDeviceBindingPinned =
@@ -698,10 +600,8 @@ export const setupTurn = async (
       // a concrete platform default (`local` / `none`), so its conversation
       // stays on the machine it ran on, like any other target.
       const autoTargetSelected = agentConfig.agencyConfig?.executionTarget === 'auto';
-      // A project-directory topic already routed to its directory's device above.
       if (
         !requestedDeviceId &&
-        !existingTopic?.projectWorkingDirectoryId &&
         topicPinnedDeviceId &&
         !isFixedExecutionTargetSelection &&
         (!autoTargetSelected || topicDeviceBindingPinned)
@@ -732,9 +632,6 @@ export const setupTurn = async (
   } finally {
     topicStage.end();
   }
-  // Its own device is offline for this project conversation: it runs in the sandbox.
-  const turn = { boundDeviceId: topicBoundDeviceId, projectId: turnProjectId, topicId };
-  agentConfig.agencyConfig = await withProjectSandboxFallback(deps, input, agentConfig, turn);
 
   if (heterogeneousProvider) {
     // A new topic has no pins, yet a native Task model still replaces the
@@ -1057,7 +954,6 @@ export const setupTurn = async (
     model,
     pinnedHeterogeneousTopicModel,
     pinnedHeterogeneousTopicSources,
-    projectId: turnProjectId,
     provider,
     requestedDeviceId: resolvedRequestedDeviceId,
     requestTriggerMetadata: persistedTurnMetadata,

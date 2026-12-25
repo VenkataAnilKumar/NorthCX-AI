@@ -17,11 +17,6 @@ import { useElectronStore } from '@/store/electron';
 import { useTopicId } from '../hooks/useTopicId';
 import { findWorkingDirEntry } from './findWorkingDirEntry';
 import GitStatus from './GitStatus';
-import StagedBranchStatus from './StagedBranchStatus';
-import {
-  useActiveProjectDirectoryTopicId,
-  useStagedProjectDirectoryId,
-} from './useProjectTopicDirectory';
 import { useRepoType } from './useRepoType';
 import WorkingDirectoryPicker from './WorkingDirectoryPicker';
 
@@ -61,9 +56,6 @@ const WorkingDirectorySectionInner = memo<WorkingDirectorySectionProps>(({ agent
   const topicWorkingDirectoryConfig = useChatStore((s) =>
     topicId ? topicSelectors.getTopicById(topicId)(s)?.metadata?.workingDirectoryConfig : undefined,
   );
-  // The project owns this conversation's directory and the device switcher
-  // already names it, so there is nothing to pick or show here.
-  const projectTopicId = useActiveProjectDirectoryTopicId();
   // Only trust the persisted config when it actually describes the directory we
   // resolved — the topic override wins in `useEffectiveWorkingDirectory`, so this
   // holds whenever the config is what produced `effectiveWorkingDirectory`.
@@ -97,7 +89,7 @@ const WorkingDirectorySectionInner = memo<WorkingDirectorySectionProps>(({ agent
 
   return (
     <>
-      {!projectTopicId && <WorkingDirectoryPicker agentId={agentId} />}
+      <WorkingDirectoryPicker agentId={agentId} />
       {effectiveWorkingDirectory && repoType && (
         <GitStatus
           agentId={agentId}
@@ -115,22 +107,11 @@ const WorkingDirectorySectionInner = memo<WorkingDirectorySectionProps>(({ agent
 
 WorkingDirectorySectionInner.displayName = 'WorkingDirectorySectionInner';
 
-const WorkingDirectorySection = memo<WorkingDirectorySectionProps>(({ agentId }) => {
-  // A blank conversation staged in a project directory runs there, not in the
-  // agent default this section resolves; the device switcher names it, so only
-  // its branch shows here.
-  const stagedDirectoryId = useStagedProjectDirectoryId(agentId);
-
-  return (
-    <SafeBoundary minHeight={22} resetKeys={[agentId, stagedDirectoryId]}>
-      {stagedDirectoryId ? (
-        <StagedBranchStatus agentId={agentId} />
-      ) : (
-        <WorkingDirectorySectionInner agentId={agentId} />
-      )}
-    </SafeBoundary>
-  );
-});
+const WorkingDirectorySection = memo<WorkingDirectorySectionProps>(({ agentId }) => (
+  <SafeBoundary minHeight={22} resetKeys={[agentId]}>
+    <WorkingDirectorySectionInner agentId={agentId} />
+  </SafeBoundary>
+));
 
 WorkingDirectorySection.displayName = 'WorkingDirectorySection';
 

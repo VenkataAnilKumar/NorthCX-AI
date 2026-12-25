@@ -226,7 +226,6 @@ export interface TaskCalendarProps {
   filter?: TaskListFilter;
   /** Opens the scheduled-task form, its schedule optionally prefilled from a day. */
   onCreateScheduled?: (schedulePattern?: string) => void;
-  projectId?: string;
   routeScope: TaskItemRouteScope;
 }
 
@@ -237,7 +236,7 @@ export interface TaskCalendarProps {
  * timezone, which the header names.
  */
 const TaskCalendar = memo<TaskCalendarProps>(
-  ({ agentId, canCreate, filter, onCreateScheduled, projectId, routeScope }) => {
+  ({ agentId, canCreate, filter, onCreateScheduled, routeScope }) => {
     const { t, i18n } = useTranslation('chat');
     // "Now" for today's highlight, the timezone label and where planned runs
     // begin. It advances each minute, so a calendar left open stays current.
@@ -254,7 +253,6 @@ const TaskCalendar = memo<TaskCalendarProps>(
     const { data, error, isLoading, mutate } = useTaskCalendarTasks({
       agentId,
       filter,
-      projectId,
       range,
     });
 

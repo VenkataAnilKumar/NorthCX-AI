@@ -178,23 +178,6 @@ describe('TaskListSliceAction', () => {
     ) =>
       renderHook(() => useTaskStore.getState().useFetchTaskList(options)).result.current.queryKey;
 
-    it('requests only tasks from the selected project', async () => {
-      const { taskService } = await import('@/services/task');
-
-      renderHook(() =>
-        useTaskStore.getState().useFetchTaskList({ projectId: 'project-1', visibility: 'all' }),
-      );
-
-      const [list] = await syncCalls('taskList');
-      await list.fetcher();
-      expect(taskService.list).toHaveBeenCalledWith(
-        expect.objectContaining({ projectId: 'project-1' }),
-      );
-      expect(taskService.list).toHaveBeenCalledWith(
-        expect.not.objectContaining({ assigneeAgentId: expect.anything() }),
-      );
-    });
-
     it('allows embedded overviews to ignore the Task page visibility filter', async () => {
       const { taskService } = await import('@/services/task');
       useTaskStore.setState({ listVisibility: 'private' });
@@ -224,7 +207,6 @@ describe('TaskListSliceAction', () => {
         listKey({ ...base, complete: true }),
         listKey({ ...base, visibility: 'private' }),
         listKey({ agentId: 'agent-1', visibility: 'all' }),
-        listKey({ projectId: 'project-1', visibility: 'all' }),
       ];
       expect(new Set(keys).size).toBe(keys.length);
       // The status set is order-insensitive.
@@ -325,32 +307,15 @@ describe('TaskListSliceAction', () => {
       );
     });
 
-    it('scopes the scheduled roll-up to one project, never to an agent too', async () => {
-      const { taskService } = await import('@/services/task');
-
-      renderHook(() =>
-        useTaskStore
-          .getState()
-          .useFetchScheduledTaskList({ agentId: 'agent-1', limit: 50, projectId: 'project-1' }),
-      );
-
-      const [page] = await syncCalls('taskList');
-      await page.fetcher();
-      const params = vi.mocked(taskService.list).mock.calls[0][0];
-      expect(params).toMatchObject({ automated: true, projectId: 'project-1' });
-      expect(params.assigneeAgentId).toBeUndefined();
-    });
-
     it('keeps concurrent consumers and scopes isolated by their query keys', () => {
       const { result } = renderHook(() => [
         useTaskStore.getState().useFetchScheduledTaskList({ limit: 5 }),
         useTaskStore.getState().useFetchScheduledTaskList({ limit: 50, offset: 50 }),
         useTaskStore.getState().useFetchScheduledTaskList({ agentId: 'agent-1', limit: 5 }),
-        useTaskStore.getState().useFetchScheduledTaskList({ limit: 5, projectId: 'project-1' }),
         useTaskStore.getState().useFetchTaskList({ allAgents: true, automated: true }),
       ]);
 
-      expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(5);
+      expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(4);
     });
 
     // Regression: the roll-up lived in the SWR persistence layer, so a reload

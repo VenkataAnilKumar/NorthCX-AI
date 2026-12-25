@@ -2,15 +2,8 @@ import { buildHeterogeneousSystemPrompt } from '@northcx/heterogeneous-agents';
 import { formatContextSelections, formatPageSelections } from '@northcx/prompts';
 import type { ContextSelection, PageSelection } from '@northcx/types';
 
-import {
-  formatUncommittedChangesContext,
-  type UncommittedChanges,
-} from '@/helpers/uncommittedChanges';
 import { getAgentStoreState } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
-
-/** {@link readLocalUncommittedChanges}, for the executor that builds this context. */
-export { readLocalUncommittedChanges as readUncommitted } from './localUncommittedChanges';
 
 /** System context a locally spawned CLI receives with the prompt. */
 export const buildLocalHeterogeneousSystemContext = ({
@@ -18,19 +11,15 @@ export const buildLocalHeterogeneousSystemContext = ({
   contextSelections,
   pageSelections,
   previousConversation,
-  uncommittedChanges,
 }: {
   agentSystemContext?: string;
   contextSelections?: ContextSelection[];
   pageSelections?: PageSelection[];
   previousConversation?: string;
-  /** Someone's uncommitted work in the working directory (`readLocalUncommittedChanges`). */
-  uncommittedChanges?: UncommittedChanges;
 }): string | undefined => {
   const parts: string[] = [];
 
   if (agentSystemContext?.trim()) parts.push(agentSystemContext.trim());
-  if (uncommittedChanges) parts.push(formatUncommittedChangesContext(uncommittedChanges));
   if (previousConversation) parts.push(previousConversation);
 
   const selectionContext =

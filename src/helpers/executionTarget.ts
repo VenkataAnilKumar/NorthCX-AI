@@ -325,30 +325,6 @@ export const isExecutionTargetUnselected = (
   !agencyConfig?.boundDeviceId;
 
 /**
- * Whether a project-directory conversation already has its execution target
- * decided by that directory, so an unset agent target is not an unmade choice.
- *
- * A conversation bound to a project directory — or a blank one a project
- * group's "+" staged there (`pendingNewTopicDirectory`) — runs on the
- * directory's device: `resolveProjectDirectoryRun` pins
- * `executionTarget: 'device'` + `boundDeviceId` before dispatch. The composer
- * must not demand a device selection it is about to override, otherwise the
- * staged picker alone can never satisfy the guard.
- *
- * A workspace contract fixed to another device is the exception: that send is
- * rejected rather than re-routed, so the directory cannot decide it.
- */
-export const isProjectDirectoryTargetDecided = (
-  agencyConfig: NorthCXAgentAgencyConfig | undefined,
-  directoryDeviceId: string | undefined,
-): boolean =>
-  !!directoryDeviceId &&
-  !(
-    agencyConfig?.executionTargetSelectionPolicy === 'fixed' &&
-    agencyConfig.boundDeviceId !== directoryDeviceId
-  );
-
-/**
  * Whether this run's shell commands must go through the device sandbox.
  *
  * The stored flag alone is not the answer: `localSandbox` qualifies *local*
@@ -392,7 +368,6 @@ interface TopicDeviceBindingSource {
     workingDirectory?: string;
     workingDirectoryConfig?: { path?: string };
   } | null;
-  projectWorkingDirectoryId?: string | null;
 }
 
 /**
@@ -415,15 +390,14 @@ export const getTopicBoundDeviceId = (
  * A conversation that holds a cwd but never recorded the machine it belongs
  * to — a row written before device pinning existed. The cwd is a bare path, so
  * the agent default must not be presented as its machine: the picker says the
- * machine is unknown until the user names one. Project-directory topics take
- * their machine from the directory, and a `fixed` target ignores the topic.
+ * machine is unknown until the user names one. A `fixed` target ignores the topic.
  */
 export const isTopicDeviceUnknown = (
   topic: TopicDeviceBindingSource | null | undefined,
   agentId: string | undefined,
   agencyConfig: NorthCXAgentAgencyConfig | undefined,
 ): boolean => {
-  if (!topic || !agentId || topic.projectWorkingDirectoryId) return false;
+  if (!topic || !agentId) return false;
   if (topic.metadata?.boundDeviceId) return false;
   if (topic.agentId ? topic.agentId !== agentId : !!topic.groupId) return false;
   if (agencyConfig?.executionTargetSelectionPolicy === 'fixed') return false;

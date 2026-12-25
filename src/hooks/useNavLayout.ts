@@ -26,8 +26,6 @@ import { useCan } from '@/northcx/shared/data';
 import { useGlobalStore } from '@/store/global';
 import { SidebarTabKey } from '@/store/global/initialState';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
-import { useUserStore } from '@/store/user';
-import { labPreferSelectors } from '@/store/user/selectors';
 
 export interface NavItem {
   /** First path segment that marks this item active, when it differs from `key`. */
@@ -62,7 +60,6 @@ export const useNavLayout = (): NavLayout => {
   const { t } = useTranslation(['common', 'chat']);
   const toggleCommandMenu = useGlobalStore((s) => s.toggleCommandMenu);
   const { showMarket, hideGitHub } = useServerConfigStore(featureFlagsSelectors);
-  const enableProjects = useUserStore(labPreferSelectors.enableProjects);
   const canManageKeys = useCan('keys:manage');
   const canReadAudit = useCan('audit:read');
   const canReadFigures = useCan('insights:read');
@@ -201,22 +198,13 @@ export const useNavLayout = (): NavLayout => {
           url: '/audit-log',
         },
         {
-          // Keyed `project` to match the sidebar layout id; the page is `/projects`.
-          activeTab: 'projects',
-          hidden: !enableProjects,
-          icon: getRouteById('project')!.icon,
-          key: 'project',
-          title: t('tab.projects'),
-          url: '/projects',
-        },
-        {
           icon: getRouteById('resource')!.icon,
           key: SidebarTabKey.Resource,
           title: t('tab.resource'),
           url: '/resource',
         },
       ] as NavItem[],
-    [t, toggleCommandMenu, enableProjects, canManageKeys, canReadAudit, canReadFigures],
+    [t, toggleCommandMenu, canManageKeys, canReadAudit, canReadFigures],
   );
 
   const bottomMenuItems = useMemo(

@@ -1258,7 +1258,6 @@ export default {
   'settings.rules.commandRequired': 'Enter command',
   'settings.rules.urlRequired': 'Enter server URL',
   'settings.saveSettings': 'Save',
-  'settings.title': 'Connector community settings',
   'showInPortal': 'View details in workspace',
   'skillDetail.author': 'Author',
   'skillDetail.details': 'Details',

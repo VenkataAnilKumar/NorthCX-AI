@@ -22,19 +22,12 @@ const getErrorMessageKey = (error: unknown) => {
 interface UseCreateFolderOptions {
   /** Makes the folder wherever the picker is browsing — a device, or the drive. */
   create: (parentPath: string, name: string) => Promise<{ path: string }>;
-  /** A source's own reading of an error it threw; the generic one otherwise. */
-  errorMessageKey?: (error: unknown) => string | undefined;
   onCreated: (path: string) => void;
   parentPath: string;
 }
 
 /** Name + create one folder inside the folder a remote picker is browsing. */
-export const useCreateFolder = ({
-  create,
-  errorMessageKey,
-  onCreated,
-  parentPath,
-}: UseCreateFolderOptions) => {
+export const useCreateFolder = ({ create, onCreated, parentPath }: UseCreateFolderOptions) => {
   const { t } = useTranslation('device');
   const mounted = useRef(false);
   useEffect(() => {
@@ -75,7 +68,7 @@ export const useCreateFolder = ({
       else toast.success(t('workingDirectory.newFolderCreated', { path: result.path }));
     } catch (cause) {
       console.error('Failed to create folder', cause);
-      const message = t((errorMessageKey?.(cause) ?? getErrorMessageKey(cause)) as any);
+      const message = t(getErrorMessageKey(cause));
       if (mounted.current) setError(message);
       else toast.error(message);
     } finally {

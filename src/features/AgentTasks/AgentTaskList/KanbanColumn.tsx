@@ -58,10 +58,9 @@ const cardStyles = createStaticStyles(({ css, cssVar }) => ({
 }));
 
 const DraggableTaskCard = memo<{
-  hideProject?: boolean;
   routeScope?: TaskItemRouteScope;
   task: TaskListItem;
-}>(({ hideProject, routeScope, task }) => {
+}>(({ routeScope, task }) => {
   const { attributes, isDragging, listeners, setNodeRef } = useDraggable({
     data: { task },
     id: task.identifier,
@@ -74,12 +73,7 @@ const DraggableTaskCard = memo<{
       {...listeners}
       {...attributes}
     >
-      <AgentTaskItem
-        hideProject={hideProject}
-        routeScope={routeScope}
-        task={task}
-        variant="compact"
-      />
+      <AgentTaskItem routeScope={routeScope} task={task} variant="compact" />
     </div>
   );
 });
@@ -206,11 +200,8 @@ interface KanbanColumnProps {
   droppable: boolean;
   groupBy: TaskKanbanGroupBy;
   groupMeta?: TaskGroupMeta;
-  /** The board already belongs to one project, so its cards do not repeat it. */
-  hideProject?: boolean;
   loading?: boolean;
   onHide?: () => void;
-  projectId?: string;
   routeScope?: TaskItemRouteScope;
   tasks: TaskListItem[];
   total: number;
@@ -224,10 +215,8 @@ const KanbanColumn = memo<KanbanColumnProps>(
     droppable,
     groupBy,
     groupMeta,
-    hideProject,
     loading,
     onHide,
-    projectId,
     routeScope,
     tasks,
     total,
@@ -251,8 +240,8 @@ const KanbanColumn = memo<KanbanColumnProps>(
     const canCreate = !!createDefaults;
     const openCreate = useCallback(() => {
       if (!createDefaults) return;
-      createTaskModal(getKanbanCreateTaskModalProps(createDefaults, { agentId, projectId }));
-    }, [agentId, createDefaults, projectId]);
+      createTaskModal(getKanbanCreateTaskModalProps(createDefaults, { agentId }));
+    }, [agentId, createDefaults]);
 
     // Don't highlight if dragging a card that's already in this column
     const activeTask = active?.data.current?.task as TaskListItem | undefined;
@@ -325,12 +314,7 @@ const KanbanColumn = memo<KanbanColumnProps>(
             <KanbanCardsSkeleton />
           ) : tasks.length > 0 ? (
             tasks.map((task) => (
-              <DraggableTaskCard
-                hideProject={hideProject}
-                key={task.identifier}
-                routeScope={routeScope}
-                task={task}
-              />
+              <DraggableTaskCard key={task.identifier} routeScope={routeScope} task={task} />
             ))
           ) : canCreate ? (
             <div

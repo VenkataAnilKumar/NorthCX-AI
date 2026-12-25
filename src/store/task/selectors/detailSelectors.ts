@@ -25,8 +25,6 @@ const activeTaskStatus = (s: TaskStoreState) => activeTaskDetail(s)?.status;
 
 const activeTaskPriority = (s: TaskStoreState) => activeTaskDetail(s)?.priority ?? 0;
 
-const activeTaskProjectId = (s: TaskStoreState) => activeTaskDetail(s)?.projectId ?? null;
-
 const EMPTY_LABELS: NonNullable<TaskDetailData['labels']> = [];
 const activeTaskLabels = (s: TaskStoreState) => activeTaskDetail(s)?.labels ?? EMPTY_LABELS;
 
@@ -213,7 +211,6 @@ export const taskDetailSelectors = {
   activeTaskParent,
   activeTaskPeriodicInterval,
   activeTaskPriority,
-  activeTaskProjectId,
   activeTaskProvider,
   activeTaskRuntimeConfig,
   activeTaskScheduleMaxExecutions,

@@ -33,12 +33,4 @@ describe('pendingNewTopicModel', () => {
 
     expect(useChatStore.getState().pendingNewTopicModel).toEqual(carried);
   });
-
-  it('drops the carried model when a project draft of the same agent opens', () => {
-    act(() =>
-      useChatStore.getState().setPendingNewTopicDirectory({ agentId: 'agent-1', projectId: 'p-1' }),
-    );
-
-    expect(useChatStore.getState().pendingNewTopicModel).toBeUndefined();
-  });
 });

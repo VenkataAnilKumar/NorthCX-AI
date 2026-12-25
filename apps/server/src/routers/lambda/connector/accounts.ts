@@ -17,12 +17,12 @@ import {
   resolveConnectorOAuthScopes,
   toClientInformation,
 } from '@/server/services/connector/oauth';
+import { sanitizeReturnTo } from '@/server/services/connector/returnTo';
 import {
   generateConnectorOAuthState,
   readConnectorOAuthCompletion,
   saveConnectorOAuthState,
 } from '@/server/services/connector/stateStore';
-import { sanitizeReturnTo } from '@/server/services/scm/scope';
 
 import { assertConnectorMaintainable } from '../_helpers/connectorManagePolicy';
 import { connectorProcedure, connectorWriteProcedure } from './procedures';

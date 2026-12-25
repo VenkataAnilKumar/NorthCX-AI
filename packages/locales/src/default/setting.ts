@@ -344,6 +344,7 @@ export default {
   'agentSkillModal.github.clearSearch': 'Clear search',
   'agentSkillModal.github.complete_one': '{{count}} skill is ready to use',
   'agentSkillModal.github.complete_other': '{{count}} skills are ready to use',
+  'agentSkillModal.github.connect': 'Connect GitHub',
   'agentSkillModal.github.connectionSettings': 'Open GitHub connection settings',
   'agentSkillModal.github.desc': 'Choose a GitHub repository or folder containing a SKILL.md file.',
   'agentSkillModal.github.empty':
@@ -2600,8 +2601,6 @@ When I am ___, I need ___
     'Page through attached files that were too long to include in full',
   'tools.builtins.northcx-attachments.title': 'Attachments',
   'trash.actions.empty': 'Empty trash',
-  'trash.actions.emptyFiltered': 'Empty filtered ({{count}})',
-  'trash.actions.emptyFilteredPending': 'Empty filtered',
   'trash.actions.emptyType': 'Empty {{type}}',
   'trash.actions.loadMore': 'Load more',
   'trash.actions.purge': 'Delete forever',
@@ -2618,29 +2617,17 @@ When I am ___, I need ___
   'trash.empty.title': 'Trash is empty',
   'trash.emptyConfirm.content': 'Permanently delete {{count}} item(s)? This cannot be undone.',
   'trash.emptyConfirm.filteredTitle': 'Empty filtered items',
-  'trash.emptyConfirm.scope': 'Scope: {{type}} · {{project}}',
+  'trash.emptyConfirm.scope': 'Only this type: {{type}}',
   'trash.emptyConfirm.title': 'Empty trash',
-  'trash.emptyFilter.desc': 'Nothing deleted matches this filter.',
   'trash.emptyStopped.scopeChanged':
     'Emptying stopped because the workspace changed. Nothing outside the original filter was deleted.',
   'trash.emptyType.desc': 'No deleted {{type}} right now.',
   'trash.expiresIn.days': 'in {{count}} days',
   'trash.expiresIn.soon': 'within a day',
   'trash.filter.all': 'All',
-  'trash.filter.project.all': 'All projects',
-  'trash.filter.project.empty': 'No projects yet',
-  'trash.filter.project.group': 'Projects',
-  'trash.filter.project.label': 'Filter by project',
-  'trash.filter.project.loadFailed': "Couldn't load projects",
-  'trash.filter.project.none': 'No project',
-  'trash.filter.project.unavailable': 'Project unavailable',
-  'trash.filter.type.all': 'All types',
   'trash.loadFailed.desc': 'Check your connection and try again.',
   'trash.loadFailed.title': 'Could not load the trash',
   'trash.meta.children': '{{count}} items inside',
-  'trash.projectUnavailable.desc':
-    'It was deleted or you no longer have access. Choose All projects, No project or another project to continue.',
-  'trash.projectUnavailable.title': 'This project is no longer available',
   'trash.purgeConfirm.content': 'Permanently delete "{{title}}"? This cannot be undone.',
   'trash.purgeConfirm.title': 'Delete forever',
   'trash.restore.failed.conflict':
@@ -5169,293 +5156,23 @@ When I am ___, I need ___
   'tools.tabs.all': 'All',
   'tools.tabs.installed': 'Enabled',
   'tools.title': 'Skills',
-  'tab.environments': 'Environments',
   'creds.writeOnly.tooltip':
     'Shared with the workspace: its values are no longer shown in settings and can only be replaced.',
   'creds.writeOnly.editHint':
     'Stored values are not shown. Leave the pairs empty to keep them, or enter every pair to replace them all.',
-  'environments.desc':
-    "How to set up a project: the repository to check out, the setup command, the variables. Pick one from the environment menu under the chat input, and the conversation's working directory — a temporary sandbox or a folder on your drive — is initialized from it once.",
-  'environments.create': 'New environment',
-  'environments.cancel': 'Cancel',
-  'environments.createFailed': 'Could not create the environment',
-  'environments.namePlaceholder': 'Environment name',
-  'environments.empty': 'No environments yet',
-  'environments.removeFailed': 'Could not delete this environment',
-  'environments.instances.removeFailed': 'Could not delete this copy',
-  'environments.instances.removing': 'Deleting — removing its folder and everything in it',
-  'environments.instances.removeConfirmTitle': 'Delete copy {{name}}?',
-  'environments.instances.removeConfirmContent':
-    'Its folder and everything it kept — installed packages, reports, data — will be deleted. This cannot be undone.',
-  'environments.remove': 'Delete environment',
-  'environments.removeConfirmTitle': 'Delete environment {{name}}?',
-  'environments.removeConfirmContent':
-    'Its specification and variables are deleted and cannot be recovered. Folders it initialized keep their files; copies built by an earlier version are removed with it.',
-  'environments.storage.used': '{{used}} of {{total}}',
-  'environments.storage.unmeasured': 'Storage not measured yet · {{total}} available',
-  'environments.storage.measuredAt': 'Measured {{time}}. Refresh to measure again.',
-  'environments.storage.over':
-    'Over the storage limit. Saving a file is refused until you delete something.',
-  'environments.duplicateName': 'You already have an environment with this name',
-  'environments.inProject':
-    'A project still uses this environment — remove it from the project first',
-  'environments.hasInstances': 'Remove its other copies first',
-  'environments.loadFailed.title': 'Could not check your plan',
-  'environments.loadFailed.desc':
-    'We could not reach the service that says whether this account has a persistent workspace. Nothing is wrong with your environments.',
-  'environments.loadFailed.retry': 'Try again',
-  'environments.unavailable.title': 'Drive storage is not available here',
-  'environments.unavailable.desc':
-    'Drives are persistent cloud storage for sandbox runs, and this deployment does not provide them.',
-  'environments.upgrade.title': 'Upgrade to Pro to unlock drive storage',
-  'environments.upgrade.desc':
-    'Give cloud-sandbox runs a drive that outlives them: conversations working in a drive folder keep their files after the sandbox is recycled.',
-  'environments.upgrade.cta': 'Upgrade to Pro',
-  'environments.upgrade.benefits.environments.title': 'A public drive and your own',
-  'environments.upgrade.benefits.environments.desc':
-    'In a workspace every member shares the public drive, and each member also has a personal drive only they can reach.',
-  'environments.upgrade.benefits.persist.title': 'Files survive the sandbox',
-  'environments.upgrade.benefits.persist.desc':
-    'The folder is kept when the sandbox is recycled; the next run continues where the last one stopped.',
-  'environments.upgrade.benefits.instances.title': 'Folders initialized from code environments',
-  'environments.upgrade.benefits.instances.desc':
-    'When creating a folder, pick a code environment to clone its repository and install what it needs.',
-  'environments.github.refreshFailed':
-    'Could not refresh GitHub repositories. Showing the previous list. Try again.',
-  'environments.github.loadFailed': 'Could not load GitHub repositories. Try again.',
-  'environments.github.label': 'Repository',
-  'environments.github.notConnected':
-    'No GitHub connection yet — connect one to build an environment from a repository',
-  'environments.nameLabel': 'Name',
-  'environments.github.optional': 'optional',
-  'environments.github.organization': 'Organization',
-  'environments.github.organizationPlaceholder': 'Search organizations',
-  'environments.github.repository': 'Repository',
-  'environments.github.repositoryPlaceholder': 'Search repositories',
-  'environments.github.repositoryPending': 'Choose an organization first',
-  'environments.github.noRepositories': 'This connection cannot see any repositories yet',
-  'environments.github.connect': 'Connect GitHub',
-  'environments.github.reviewAccess': 'Review access',
-  'environments.github.truncated':
-    'Only {{count}} repositories are listed, so some may be missing. Limit the GitHub App to fewer repositories to see the rest.',
-  'environments.github.unconfigured':
-    "GitHub isn't set up on this server, so repositories can't be listed.",
-  'environments.instances.create': 'New copy',
-  'environments.form.description': 'Description',
-  'environments.form.descriptionPlaceholder': 'What this environment is for',
-  'environments.form.sources': 'Repositories',
-  'environments.form.sourcesHint':
-    'Cloned over HTTPS before anything else runs. A private repository clones through the GitHub App installation that grants it; the environment itself stores no credentials.',
-  'environments.form.ref': 'Branch or tag',
-  'environments.form.refDefault': 'Repository default branch',
-  'environments.form.path': 'Folder',
-  'environments.form.addSource': 'Add repository',
-  'environments.form.removeSource': 'Remove repository',
-  'environments.form.bootstrap': 'Setup command',
-  'environments.form.bootstrapHint':
-    'Runs once in the checkout, with network access, before the conversation starts.',
-  'environments.form.env': 'Environment variables',
-  'environments.form.envHint':
-    'Non-secret values only — stored as plain text and exported while the repository is cloned, while the setup command runs, and into every command the conversation runs.',
-  'environments.form.addEnv': 'New variable',
-  'environments.form.envCount_one': '{{count}} variable',
-  'environments.form.envCount_other': '{{count}} variables',
-  'environments.form.envEmpty': 'No variables yet',
-  'environments.form.envEmptyHint': 'Add one, or paste a whole .env file in the',
-  'environments.form.rawEditor': 'Raw editor',
-  'environments.form.rawEditorHint':
-    'One KEY=value per line, the way a .env file reads. Blank lines and # comments are ignored; saving replaces every variable.',
-  'environments.form.rawFormat': 'Detected format: {{format}}',
-  'environments.form.rawFormatsHint':
-    'Edit a JSON object with string values, or replace it with .env text (KEY=value per line). JSON decodes escapes; .env keeps backslashes literally. Saving replaces all variables.',
-  'environments.form.jsonSyntax':
-    'Invalid JSON. Check double quotes, commas and braces, then save again.',
-  'environments.form.jsonValues':
-    'Use a JSON object with a string value for every variable, such as {"NODE_ENV":"production"}.',
-  'environments.form.rawInvalid': 'Line {{line}} is not KEY=value',
-  'environments.form.removeEnv': 'Remove variable',
-  'environments.form.internetAccess': 'Assistant internet access',
-  'environments.form.internetAccessHint':
-    'Setup always has network access. This controls the conversation itself.',
-  'environments.form.saved': 'Saved',
-  'environments.form.editEnv': 'Edit variable',
-  'environments.form.changeRepository': 'Change repository',
-  'environments.form.disconnect': 'Disconnect',
-  'environments.detail.noRepository': 'No repository',
-  'environments.detail.noSetup': 'No setup command',
-  'environments.instances.copy': 'Duplicate copy',
-  'environments.instances.copyTitle': 'Duplicate {{name}}',
-  'environments.instances.copyFailed': 'Could not duplicate this copy',
-  'environments.instances.copyInUse':
-    'A conversation is using this copy, so it cannot be duplicated now — duplicate it once that run ends, or stop the run first',
-  'environments.instances.copyOccupancyUnknown':
-    'Could not check whether this copy is in use, so it cannot be duplicated right now',
-  'environments.instances.copyBuilding':
-    'This copy is being built, so it cannot be duplicated until the build finishes',
-  'environments.instances.title': 'Copies',
-  'environments.instances.desc':
-    'Folders on your drive initialized from this environment. Each keeps its own files and installed packages, so conversations in different folders never overwrite each other.',
-  'environments.instances.empty': 'No copies yet',
-  'environments.instances.emptyHint':
-    'Create one, then pick it under "Working directory" in the chat input.',
-  'environments.instances.emptyReadonly':
-    'Nobody has created a copy of this environment yet. Only its owner can add one.',
-  'environments.instances.count_one': '{{count}} copy',
-  'environments.instances.count_other': '{{count}} copies',
-  'environments.instances.add': 'New copy',
-  'environments.instances.namePlaceholder': 'Copy name',
   // One line, because the field fills itself in from the name: almost nobody
   // has a decision to make here, and a paragraph over a solved field reads as
   // a warning that something is about to go wrong.
-  'environments.instances.directoryHint': 'Folder path. Cannot be changed once created.',
-  'environments.sessions.stale': 'No end recorded',
-  'environments.instances.remove': 'Delete copy',
-  'environments.instances.rename': 'Rename copy',
-  'environments.instances.renameFailed': 'Could not rename this copy',
-  'environments.instances.directoryLocked':
-    'The folder cannot be changed after the copy is built — delete it and create another to move it.',
-  'environments.instances.duplicateDirectory': 'Another copy already uses this folder',
-  'environments.instances.overlappingDirectory':
-    "This folder is inside another copy's folder, or contains one",
-  'environments.instances.createFailed': 'Could not create the copy',
-  'environments.form.maintenance': 'Maintenance command',
-  'environments.form.maintenanceHint':
-    'Runs each time work resumes in a copy — refreshing a checkout, reapplying a migration. Not the setup command again: that one is expensive and is meant to run once.',
-  'environments.form.exclude': 'Regenerable paths',
-  'environments.form.excludeHint':
-    'One per line, relative to the copy. Listing a path says it can be rebuilt, so it is kept apart from your work and may be discarded to reclaim space. Anything named here that cannot be rebuilt is work you can lose.',
-  'environments.form.filesDesc': 'What this folder is called and what it holds for the assistant.',
-  'environments.kind.code': 'Code',
-  'environments.kind.codeDesc':
-    'Clone a repository, set variables and run setup before the assistant starts.',
-  'environments.kind.files': 'Files',
-  'environments.kind.filesDesc':
-    'Upload files for an assistant to work on. Ready as soon as it is created.',
-  'environments.kind.filesHint':
-    'A folder you upload files to for an assistant to work on. Nothing is cloned or installed, so there is no build — it is ready the moment it is created.',
-  'environments.kind.label': 'Type',
-  'environments.meta.creatorTooltip': 'Created by {{name}}',
-  'environments.meta.unknownCreator': 'Unknown',
-  'environments.meta.createdAt': 'Created {{time}}',
-  'environments.meta.storage': 'Using {{size}}',
-  'environments.sessions.title': 'Run history',
-  'environments.sessions.desc':
-    'The most recent sessions that ran in these copies and the builds of them, newest first, with how each ended and whether what it installed was saved.',
-  'environments.sessions.empty': 'Nothing has run here yet',
-  'environments.sessions.emptyHint':
-    'Every conversation and build in this environment will show up here.',
-  'environments.sessions.unavailable':
-    'Part of the history could not be read — some copies are missing from this list',
-  'environments.sessions.running': 'Running',
-  'environments.sessions.activeSession': 'A sandbox is running in {{instance}} right now',
-  'environments.sessions.activeBuild': '{{instance}} is being built right now',
-  'environments.sessions.openConversation': 'Open conversation',
-  'environments.sessions.history': 'History',
-  'environments.sessions.historyEmpty': 'No finished runs yet',
-  'environments.sessions.kind.build': 'Build',
-  'environments.sessions.kind.console': 'File browser',
-  'environments.sessions.kind.conversation': 'Conversation',
-  'environments.sessions.snapshotSaved': 'Saved {{size}}',
-  'environments.sessions.snapshotFailed': 'Not saved',
-  'environments.sessions.reason.idle': 'Stopped after idling',
-  'environments.sessions.reason.expired': 'Reached its time limit',
-  'environments.sessions.reason.switched': 'Replaced by another environment',
-  'environments.sessions.reason.explicit': 'Stopped',
-  'environments.sessions.reason.lost': 'Ended unexpectedly',
-  'environments.sessions.reason.build_succeeded': 'Built',
-  'environments.sessions.reason.build_failed': 'Build failed',
-  'environments.sessions.reason.build_timeout': 'Build timed out',
-  'environments.sessions.reason.build_gone': 'Build interrupted',
-  'environments.form.desc': 'Where the code comes from and what makes it usable.',
-  'environments.form.appliesOnBuild':
-    'Applied when a copy is created. Existing copies keep the definition they were made with — a rebuild replays that one, so use a new copy to pick this up.',
-  'environments.form.appliesOnInit':
-    'Takes effect the next time the environment is applied to a working directory. Folders it was already applied to keep what they have.',
-  'environments.refresh': 'Refresh',
-  'environments.visibility.publish': 'Publish to workspace',
-  'environments.visibility.createPublishedConfirmTitle':
-    'Create this environment in the workspace?',
-  'environments.visibility.publishConfirmTitle': 'Publish this environment to the workspace?',
-  'environments.visibility.publicTag': 'Published',
-  'environments.visibility.changeFailed': "Could not change this environment's visibility",
-  'environments.visibility.readonlyHint':
-    'Published to this workspace by its creator: you can initialize with this environment, but only they can change it.',
-  'environments.files.browse': 'Browse files',
-  'environments.files.back': 'Back',
-  'environments.files.empty': 'This directory is empty',
-  'environments.files.binary': 'Not a text file, so it cannot be shown here.',
-  'environments.files.unreadable': 'This file could not be read',
-  'environments.files.listFailed': 'This directory could not be listed',
-  'environments.files.invalidPath': "The name has to stay inside this copy's directory",
-  'environments.files.truncated': 'Only the first entries are shown',
-  'environments.mine': 'My environments',
-  'environments.form.basics': 'Basics',
-  'environments.form.setup': 'Setup',
-  'environments.form.runtime': 'Runtime and storage',
-  'environments.instances.confirm': 'Create',
-  'environments.instances.save': 'Save',
   // Materializing an instance: the clone and the bootstrap. Minutes long by
   // nature, which is why it is a state of the row rather than a spinner on a
   // button, and why the log is one click away instead of gone.
-  'environments.instances.building': 'Building — cloning and installing',
-  'environments.instances.buildStatusUnknown': 'Lost track of this build',
-  'environments.instances.retryStatus': 'Check again',
-  'environments.instances.buildFailed': 'Build failed',
-  'environments.instances.rebuild': 'Rebuild',
-  'environments.instances.build': 'Build',
-  'environments.instances.buildConfirmTitle': 'Build copy {{name}}?',
-  'environments.instances.buildStartFailed': 'Could not start the build',
   // Context-free on purpose: the same code refuses a rebuild and a delete, so
   // a sentence that only mentions rebuilding was wrong half the time.
-  'environments.instances.running': 'Running',
-  'environments.instances.occupancyUnavailable':
-    'Could not read which copies are running right now',
-  'environments.instances.inUse':
-    'A conversation is using this copy — try again once that run ends',
   // The default copy is what the environment is, so it goes with the
   // environment; a broken one is rebuilt, not deleted on its own.
-  'environments.instances.defaultUndeletable':
-    "This is the environment's default copy and can't be deleted on its own — rebuild it, or delete the environment",
-  'environments.instances.runningHint':
-    'A run is still using this copy — a conversation, a build, or the file browser. It is released on its own roughly 15 minutes after that run goes quiet; Run history shows which one is holding it.',
-  'environments.instances.runningHintStoppable':
-    'A run is still using this copy — a conversation, a build, or the file browser. It is released on its own roughly 15 minutes after that run goes quiet, or you can stop it now; Run history shows which one is holding it.',
-  'environments.instances.stop': 'Stop',
-  'environments.instances.stopConfirmTitle': 'Stop the run in "{{name}}"?',
-  'environments.instances.stopConfirmContent':
-    'The run holding this copy is stopped now instead of when it goes quiet. What it installed and wrote is saved first. A conversation in the middle of a step has that step cut off, and picks up from the saved state with its next message.',
-  'environments.instances.stopping': 'Stopping — saving the run first…',
-  'environments.instances.stopped': 'Stopped. "{{name}}" is free to use',
-  'environments.instances.stopNothing': 'Nothing is running in "{{name}}" any more',
-  'environments.instances.stopFailed': 'Could not stop the run',
-  'environments.instances.stopSnapshotPending':
-    'The run is still saving its work, so it was left running — try again in a moment',
-  'environments.instances.stopStarting':
-    'A run is just starting in this copy — try again in a moment',
-  'environments.instances.stopBusy':
-    'This copy is being duplicated or deleted — try again in a moment',
-  'environments.instances.stopBuilding':
-    'This copy is being built. It is released when the build finishes',
-  'environments.instances.stopRefused': 'The run could not be stopped — try again',
-  'environments.instances.notBuilt': 'Not built yet — nothing has been cloned or installed',
-  'environments.instances.rebuildConfirmContent':
-    "This clears the copy's folder, then clones the code again and runs the setup script. Everything in it now — changes made in conversations, installed packages, reports, data — will be lost. This cannot be undone.",
-  'environments.instances.rebuildConfirmTitle': 'Rebuild copy {{name}}?',
-  'environments.instances.showLog': 'Show log',
-  'environments.instances.hideLog': 'Hide log',
-  'environments.instances.directoryLabel': 'Directory',
-  'environments.files.up': 'Up one level',
-  'environments.files.readOnlyHint':
-    'Read-only: kept in sync by the sandbox. Dependencies such as node_modules are not shown.',
-  'environments.files.openHint': 'Double-click a folder to open it, or a file to view it',
-  'environments.files.unusedInstance':
-    'Nothing here yet. The code appears once the copy is built or a conversation runs in it.',
-  'environments.files.folderNotEmpty':
-    'This folder already has files in it. Only a new or empty folder can be initialized from an environment.',
-  'environments.files.folderTaken': 'An environment directory with this name already exists.',
-  'environments.files.readOnly':
-    'Environment directories are read-only: only their own sessions write to them.',
-  'environments.files.notFound': 'That folder doesn’t exist.',
+  'drive.unavailable.title': 'Drive storage is not available here',
+  'drive.unavailable.desc':
+    'Drives are persistent cloud storage for sandbox runs, and this deployment does not provide them.',
   'drive.tabs.public': 'Public drive',
   'drive.tabs.personal': 'Personal drive',
   'drive.scope.public': 'Visible to all members',
@@ -5516,11 +5233,6 @@ When I am ___, I need ___
     'Some figures are estimates after the last cleanup. Scan again for exact figures.',
   'drive.cleanup.empty': 'Nothing on this drive takes up space yet.',
   'drive.cleanup.failed': 'Couldn’t analyze the drive. Try again.',
-  'drive.cleanup.unavailable': 'Space analysis isn’t available on this deployment yet.',
-  'drive.cleanup.holdsHidden':
-    'This folder holds a private environment directory and can’t be deleted here.',
-  'drive.cleanup.notRegenerable':
-    'Some of these files can’t be regenerated, so deleting them needs your confirmation.',
   'drive.cleanup.regenerable': 'Regenerable',
   'drive.cleanup.expand': 'Show items',
   'drive.cleanup.collapse': 'Hide items',
@@ -5585,9 +5297,6 @@ When I am ___, I need ___
   'drive.explorer.download': 'Download',
   'drive.explorer.downloadFailed': 'Couldn’t prepare the download. Try again.',
   'drive.explorer.downloadPreparing': 'Preparing “{{name}}” for download…',
-  'drive.explorer.downloadTooLarge': 'Over 1 GB or 50,000 files — too large to download here.',
-  'drive.explorer.downloadUnavailable':
-    'Downloading from the drive isn’t available on this server.',
   'drive.explorer.downloadZip': 'Download as ZIP',
   'drive.explorer.preview': 'Preview',
   'drive.explorer.previewFailed': 'Couldn’t open the preview. Try again.',
@@ -5605,24 +5314,6 @@ When I am ___, I need ___
     'Your drive is empty. Create a folder, then pick it as a conversation’s working folder.',
   'drive.explorer.loadFailed': 'Could not load this folder.',
   'drive.loadFailed': 'Could not load storage. Check your connection and try again.',
-  'environments.instances.needsDrive':
-    'Copies are folders on a drive, and this account has no drive yet.',
-  'environments.instances.openDriveSettings': 'Go to storage settings',
-  'environments.instances.rebuildPersonalDesc':
-    '{{names}} is still on the public drive and is hidden. Private environments now keep their folders on your personal drive.',
-  'environments.instances.rebuildPersonal': 'Rebuild on personal drive',
-  'environments.instances.publishPublic': 'Initialize on the public drive',
-  'environments.instances.publishPublicDesc':
-    'Published to the workspace, but its folders are on your personal drive, where members cannot reach them. Members can run it once it has a folder on the public drive.',
-  'environments.instances.publishPublicFailed': 'Could not create a copy on the public drive',
-  'environments.instances.publishPublicStarted': 'Building a copy on the public drive',
-  'environments.instances.rebuildPersonalStarted': 'Building a new copy on your personal drive',
-  'environments.instances.rebuildPersonalFailed':
-    'Could not create the copy on your personal drive',
-  'environments.instances.rebuildPersonalRequired':
-    'This directory is on the public drive. Rebuild it on your personal drive first.',
-  'environments.instances.rebuildPersonalTag': 'Needs rebuild on personal drive',
-  'environments.instances.rebuildPersonalTagHint': 'Hidden on the public drive and no longer used.',
   'subscriptionAccounts.actions.rename': 'Rename',
   'subscriptionAccounts.actions.viewDetails': 'Details',
   'subscriptionAccounts.activeRuns.empty': 'No assistant is using this account right now.',
@@ -5823,32 +5514,6 @@ When I am ___, I need ___
   'creds.file.uploadFailedRetry': 'File upload failed. Check the file and try again.',
   'devices.share.failedRetry':
     "Couldn't share this device to {{name}}. Make sure the device is online, then try again.",
-  'environments.form.addRepository': 'Add repository',
-  'environments.form.noRepositories': 'No repositories. Conversations start in an empty folder.',
-  'environments.form.noVariables': 'No variables',
-  'environments.github.openIntegrations': 'Open GitHub settings',
-  'environments.form.pasteRepository': 'Or paste a public repository URL',
-  'environments.form.addPastedRepository': 'Add',
-  'environments.form.repositoryUrlInvalid': 'Not a GitHub repository URL',
-  'environments.form.doneEditing': 'Done',
-  'environments.form.repositoryOptional':
-    'Optional \u2014 an environment can start without a repository and get one later.',
-  'environments.form.layoutHint':
-    "Each repository is checked out in a folder of its own, side by side. You can change them later in the environment's settings.",
-  'environments.detail.back': 'Environments',
-  'environments.detail.notFound': "This environment doesn't exist or you can't see it.",
-  'environments.form.editRepositorySettings': 'Edit branch, folder and setup',
-  'environments.form.repositorySetupHint':
-    "Runs inside this repository's folder after it's cloned, before the environment's setup command.",
-  'environments.form.setupAndVariables': 'Setup and environment variables',
-  'environments.form.setupConfigured': 'Setup configured',
-  'environments.form.setupNotConfigured': 'No setup',
-  'environments.form.variablesCount_one': '{{count}} variable',
-  'environments.form.variablesCount_other': '{{count}} variables',
-  'environments.form.bootstrapAfterRepositories':
-    "Runs at the top of the working directory, after each repository's own setup. Setup for a single repository goes on that repository.",
-  'environments.form.duplicateFolder': 'Another repository already uses this folder.',
-  'environments.saveFailedRetry': 'Could not save this change. Check your network and try again.',
   'hotkey.updateErrorRetry': "Couldn't save this hotkey. Try recording it again.",
   'settingAgent.avatar.uploadFailed':
     "Couldn't upload the image. Check your network and choose it again.",

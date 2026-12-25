@@ -38,11 +38,11 @@ export const SandboxStorageUpgradeGuide = memo<SandboxStorageUpgradeGuideProps>(
   return (
     <Center style={{ minHeight: compact ? 160 : 320 }} width={'100%'}>
       <Empty
-        description={t('environments.unavailable.desc')}
+        description={t('drive.unavailable.desc')}
         descriptionProps={{ fontSize: 13 }}
         icon={ContainerIcon}
         style={{ maxWidth: 400 }}
-        title={t('environments.unavailable.title')}
+        title={t('drive.unavailable.title')}
       />
     </Center>
   );

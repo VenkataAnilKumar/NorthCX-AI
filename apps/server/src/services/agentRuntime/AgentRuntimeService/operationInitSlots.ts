@@ -114,7 +114,6 @@ export const buildPreInitState = (
         progressAnchor: appContext?.subAgentProgress,
         rootAgentId,
       },
-      projectId: appContext?.projectId,
       scope: appContext?.scope ?? undefined,
       sessionId: appContext?.sessionId,
       signal: appContext?.agentSignal,

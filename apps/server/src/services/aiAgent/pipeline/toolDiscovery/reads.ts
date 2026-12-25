@@ -41,7 +41,6 @@ import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 import type { ExecRunContext } from '../../types';
 import { markDegradedStage, traceDiscoveryStage } from '../discoveryTracing';
 import { hasSupportedEventConnector } from './eventConnectors';
-import { readProjectToolScope } from './projectScope';
 import type { ToolDiscoveryDeps } from './types';
 
 const log = debug('northcx-server:ai-agent-service');
@@ -81,8 +80,6 @@ export interface ToolReadsContext {
    * above) reads a user-defined MCP only when it is listed here.
    */
   optedInIds?: Set<string>;
-  /** Project the run belongs to (`appContext.projectId`). */
-  projectId?: string;
   requestedDeviceId?: string;
   resolvedAgentId: string;
   shareGate: ExecRunContext['shareGate'];
@@ -703,7 +700,6 @@ export const startToolReads = (deps: ToolDiscoveryDeps, ctx: ToolReadsContext) =
     devicePool: started(readDevicePool(deps, ctx)),
     installedPlugins,
     northcxSkillManifests: started(readNorthCXSkillManifests(deps, ctx)),
-    projectScope: started(readProjectToolScope(deps, ctx)), // degrades to no project
   };
 };
 

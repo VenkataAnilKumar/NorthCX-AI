@@ -5,7 +5,6 @@ import type {
   TaskKanbanGroupBy,
   TaskListItem,
 } from '@/store/task/slices/list/initialState';
-import { TASK_UNAVAILABLE_PROJECT_GROUP_KEY } from '@/store/task/slices/list/projection';
 
 import type { CreateTaskContentProps } from '../CreateTaskModal/CreateTaskContent';
 import type { TaskGroupBy, TaskGroupMeta } from './listViewOptions';
@@ -15,7 +14,6 @@ import {
   getTaskLabelGroupMeta,
   getTaskMemberGroupMeta,
   getTaskPriorityGroupMeta,
-  getTaskProjectGroupMeta,
   isTaskLabelGroupBy,
   sortGroupEntries,
 } from './listViewOptions';
@@ -72,7 +70,6 @@ export const normalizeKanbanGroupBy = (groupBy: TaskGroupBy): TaskKanbanGroupBy 
   groupBy === 'assignee' ||
   groupBy === 'member' ||
   groupBy === 'priority' ||
-  groupBy === 'project' ||
   isTaskLabelGroupBy(groupBy)
     ? groupBy
     : 'status';
@@ -83,7 +80,6 @@ export interface KanbanGroupQueryInput {
   groupBy: TaskKanbanGroupBy;
   /** Set on the "My tasks" board; mutually exclusive with the other scopes. */
   myTaskScope?: 'assigned' | 'created';
-  projectId?: string;
 }
 
 export interface KanbanGroupQuery {
@@ -92,7 +88,6 @@ export interface KanbanGroupQuery {
   automated?: boolean;
   excludeStatuses?: readonly TaskStatus[];
   groupBy: TaskKanbanGroupBy;
-  projectId?: string;
   scope?: 'assigned' | 'created';
 }
 
@@ -111,37 +106,11 @@ export const buildKanbanGroupQuery = ({
   excludeStatuses,
   groupBy,
   myTaskScope,
-  projectId,
 }: KanbanGroupQueryInput): KanbanGroupQuery => {
   if (myTaskScope) return { excludeStatuses, groupBy, scope: myTaskScope };
-  if (projectId) return { automated: false, excludeStatuses, groupBy, projectId };
   if (agentId) return { agentId, automated: false, excludeStatuses, groupBy };
 
   return { allAgents: true, automated: false, excludeStatuses, groupBy };
-};
-
-/**
- * Folds the columns of projects the caller cannot see into one "Unavailable
- * project" column: the server groups by the raw column, but only the visible
- * project list can name a column. Before that list loads there is nothing to
- * decide from.
- */
-export const mergeUnresolvedProjectGroups = <T extends TaskGroupItem>(
-  groups: T[],
-  projects: ReadonlyArray<{ id: string }> | undefined,
-): T[] => {
-  if (!projects) return groups;
-  const visible = new Set(projects.map((project) => project.id));
-  const orphans = groups.filter((group) => group.projectId && !visible.has(group.projectId));
-  if (orphans.length === 0) return groups;
-  const unavailable = {
-    ...orphans[0],
-    hasMore: orphans.some((orphan) => orphan.hasMore),
-    key: TASK_UNAVAILABLE_PROJECT_GROUP_KEY,
-    tasks: orphans.flatMap((orphan) => orphan.tasks),
-    total: orphans.reduce((sum, orphan) => sum + orphan.total, 0),
-  } as T;
-  return [...groups.filter((group) => !orphans.includes(group)), unavailable];
 };
 
 export const buildKanbanColumns = (
@@ -157,15 +126,12 @@ export const buildKanbanColumns = (
         ? getTaskAssigneeGroupMeta(group.assigneeAgentId)
         : groupBy === 'member'
           ? getTaskMemberGroupMeta(group.assigneeUserId)
-          : groupBy === 'project'
-            ? getTaskProjectGroupMeta(group.projectId)
-            : getTaskPriorityGroupMeta(group.priority);
+          : getTaskPriorityGroupMeta(group.priority);
     return [meta, group.tasks as TaskListItem[]] as [TaskGroupMeta, TaskListItem[]];
   });
 
   return sortGroupEntries(groupEntries, groupBy).map(([groupMeta]) => ({
-    // Nobody can file a task under a project they cannot see.
-    droppable: !groupMeta.projectUnavailable,
+    droppable: true,
     groupMeta,
     key: groupMeta.key,
     targetStatus: null,
@@ -203,9 +169,6 @@ export const getKanbanTaskPatch = (
   }
   if (groupBy === 'priority' && column.groupMeta?.groupBy === 'priority') {
     return { priority: column.groupMeta.priority ?? 0 };
-  }
-  if (groupBy === 'project' && column.groupMeta?.groupBy === 'project') {
-    return { projectId: column.groupMeta.projectId ?? null };
   }
   if (groupBy === 'status' && column.targetStatus) {
     return { status: column.targetStatus as TaskStatus };
@@ -248,7 +211,6 @@ export interface KanbanColumnCreateDefaults {
    */
   labelIds?: string[];
   priority?: number;
-  projectId?: string;
 }
 
 /**
@@ -270,12 +232,6 @@ export const getTaskGroupCreateDefaults = (
     }
     case 'priority': {
       return { priority: groupMeta.priority ?? 0 };
-    }
-    // A new task starts without a project, so "No project" pins nothing, and
-    // "Unavailable project" has no entry: nobody can file a task under it.
-    case 'project': {
-      if (groupMeta.projectUnavailable) return undefined;
-      return groupMeta.projectId ? { projectId: groupMeta.projectId } : {};
     }
     // The unassigned group has no entry: the modal cannot pin "no agent".
     case 'assignee': {
@@ -320,14 +276,13 @@ export const getKanbanColumnCreateDefaults = (
  */
 export const getKanbanCreateTaskModalProps = (
   defaults: KanbanColumnCreateDefaults,
-  scope: { agentId?: string; projectId?: string },
+  scope: { agentId?: string },
 ): CreateTaskContentProps => ({
   agentId: defaults.assigneeAgentId ?? scope.agentId,
   defaultLabelIds: defaults.labelIds?.length ? defaults.labelIds : undefined,
   defaultPriority: defaults.priority,
   // An agent-scoped board only holds that agent's tasks.
   lockAssignee: !!scope.agentId,
-  projectId: defaults.projectId ?? scope.projectId,
   // The board has no inline entry to minimize into.
   showInlineToggle: false,
 });

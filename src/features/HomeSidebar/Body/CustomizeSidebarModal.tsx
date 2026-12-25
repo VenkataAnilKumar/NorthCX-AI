@@ -73,7 +73,6 @@ export interface SidebarItemConfig {
 
 const ALL_SIDEBAR_ITEMS: SidebarItemConfig[] = [
   { id: 'favorites', labelKey: 'favorite.section' },
-  { id: 'project', labelKey: 'tab.projects', routeId: 'project' },
   { alwaysVisible: true, id: 'agent', labelKey: 'navPanel.agent' },
   { id: 'channels', labelKey: 'title', labelNs: 'channel' },
   { id: 'recents', labelKey: 'recents' },

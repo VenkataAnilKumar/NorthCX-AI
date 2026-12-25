@@ -62,7 +62,6 @@ export interface TaskRuntimeDeps {
   // outside an agent turn (e.g. via the API).
   operationId?: string;
   // Project the run belongs to: tasks it creates land there by default.
-  projectId?: string;
   // Resolves the base URL for task deep-links: app origin + optional `/{slug}`
   // workspace prefix. Provided by the factory (which owns db / userId / the
   // resolved workspaceId); when absent (unit tests) links fall back to the bare
@@ -163,18 +162,15 @@ export const createTaskRuntime = (deps: TaskRuntimeDeps) => {
     // Pre-resolve parent identifier so we can surface a tool-friendly error
     // and label, and pass the resolved id straight through to the service.
     let parentTaskId: string | undefined;
-    let projectId = deps.projectId;
     if (args.parentIdentifier) {
       const parent = await taskModel().resolve(args.parentIdentifier);
       if (!parent)
         return { content: `Parent task not found: ${args.parentIdentifier}`, success: false };
       parentTaskId = parent.id;
       parentLabel = parent.identifier;
-      // A subtask follows its parent's project, which the service enforces.
-      projectId = parent.projectId ?? undefined;
     }
 
-    const assigneeResult = await resolveAssigneeAgent(args.assigneeAgentId, projectId);
+    const assigneeResult = await resolveAssigneeAgent(args.assigneeAgentId);
     if (!assigneeResult.success) return { content: assigneeResult.content, success: false };
     // Resolved before the insert so a bad label name creates nothing.
     const labelResult = await resolveLabels(args.labels);
@@ -211,7 +207,6 @@ export const createTaskRuntime = (deps: TaskRuntimeDeps) => {
         name: args.name,
         parentTaskId,
         priority: args.priority,
-        projectId: parentTaskId ? undefined : projectId,
         sortOrder: args.sortOrder,
       });
     } catch (error) {
@@ -471,7 +466,7 @@ export const createTaskRuntime = (deps: TaskRuntimeDeps) => {
             changes.push(`name → "${args.name}"`);
           }
           if (args.assigneeAgentId !== undefined) {
-            const assigneeResult = await resolveAssigneeAgent(args.assigneeAgentId, task.projectId);
+            const assigneeResult = await resolveAssigneeAgent(args.assigneeAgentId);
             if (!assigneeResult.success) return assigneeResult;
 
             updateData.assigneeAgentId = args.assigneeAgentId;
@@ -855,7 +850,6 @@ export const taskRuntime: ServerRuntimeRegistration = {
       agentId,
       assistantMessageId,
       operationId,
-      projectId: context.projectId,
       rootOperationId: context.rootOperationId ?? operationId,
       resolveLinkBaseUrl,
       scope,

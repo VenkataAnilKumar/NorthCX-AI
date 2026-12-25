@@ -940,8 +940,6 @@ export default {
     'Only you can reach it. Pick it under Only me, or publish it to the workspace first',
   'heteroAgent.executionTarget.sharedNotice':
     'Changes the default for the workspace. Members who chose Only me keep their own.',
-  'heteroAgent.executionTarget.switchProjectTopic.content':
-    'This topic will run in the project directory "{{directory}}" on {{device}}. Its next turn starts a fresh session there.',
   'heteroAgent.executionTarget.reconnect': 'Reconnect',
   'heteroAgent.executionTarget.reconnectFailed':
     'Could not reconnect this device. Make sure the desktop app is running, then try again.',
@@ -1106,7 +1104,6 @@ export default {
     'The assistant already has this message. It shows in the chat once the assistant reads it.',
   'inputQueue.withdrawFailed': 'Couldn’t take the message back. Try again.',
   'intentUnderstanding.title': 'Understanding your intent...',
-  'inviteMembers': 'Invite members',
   'knowledgeBase.all': 'All content',
   'knowledgeBase.allFiles': 'All files',
   'knowledgeBase.allLibraries': 'All knowledge bases',
@@ -2623,12 +2620,10 @@ export default {
   'taskList.filter.field.creator': 'Creator',
   'taskList.filter.field.dates': 'Dates',
   'taskList.filter.field.priority': 'Priority',
-  'taskList.filter.field.project': 'Project',
   'taskList.filter.field.status': 'Status',
   'taskList.filter.field.updatedAt': 'Updated',
   'taskList.filter.me': 'Me',
   'taskList.filter.noAgent': 'No assistant',
-  'taskList.filter.noProject': 'No project',
   'taskList.filter.operator.before': 'is older than',
   'taskList.filter.operator.contains': 'contains',
   'taskList.filter.operator.is': 'is',
@@ -2640,7 +2635,6 @@ export default {
   'taskList.filter.searchPlaceholder': 'Add filter…',
   'taskList.filter.unknownValue': 'Unknown',
   'taskList.filter.untitledAgent': 'Untitled assistant',
-  'taskList.filter.untitledProject': 'Untitled project',
   'taskList.filter.valueCount_one': '{{count}} value',
   'taskList.filter.valueCount_other': '{{count}} values',
   'taskList.filter.window.day': 'Past day',
@@ -2665,7 +2659,6 @@ export default {
   'taskList.groupBy.member': 'Assignee',
   'taskList.groupBy.none': 'No grouping',
   'taskList.groupBy.priority': 'Priority',
-  'taskList.groupBy.project': 'Project',
   'taskList.groupBy.schedule': 'Schedule',
   'taskList.groupBy.status': 'Status',
   'taskList.orderBy.assignee': 'Assistant',
@@ -3244,22 +3237,6 @@ export default {
   'workingPanel.overview.changes': 'Changes',
   'workingPanel.overview.changes.none': 'No changes',
   'workingPanel.overview.ci.failure': 'Failed',
-  'workingPanel.overview.pr.autoFix': 'Auto-fix',
-  'workingPanel.overview.pr.autoFix.capped':
-    'Notified the assistant {{count}}/{{max}} times, the limit. Turn it off and on again to allow more',
-  'workingPanel.overview.pr.autoFix.desc':
-    'Notify the assistant on CI failures and review feedback',
-  'workingPanel.overview.pr.autoFix.disableFailed': "Couldn't turn off auto-fix for {{name}}",
-  'workingPanel.overview.pr.autoFix.enableFailed': "Couldn't turn on auto-fix for {{name}}",
-  'workingPanel.overview.pr.autoFix.noApp':
-    'Install the NorthCX GitHub App on this repository to use auto-fix',
-  'workingPanel.overview.pr.autoFix.openOwner': 'Go to that topic',
-  'workingPanel.overview.pr.autoFix.otherTopic': 'Notifies the assistant in the topic "{{title}}"',
-  'workingPanel.overview.pr.autoFix.otherTopicHidden': 'Notifies the assistant in another topic',
-  'workingPanel.overview.pr.autoFix.resetOnEnable':
-    'Notified the assistant {{count}}/{{max}} times. Turning it on starts the count over',
-  'workingPanel.overview.pr.autoFix.unlinked': 'No topic is linked for it to notify',
-  'workingPanel.overview.pr.autoFix.woken': 'Notified the assistant {{count}}/{{max}} times',
   'workingPanel.overview.pr.dismiss': 'Remove from this topic',
   'workingPanel.overview.pr.dismissFailed': "Couldn't remove {{name}} from this topic",
   'workingPanel.overview.pr.dismissed': 'Removed {{name}} from this topic',
@@ -3841,28 +3818,6 @@ export default {
   'taskLabel.noLabel': 'No label',
   'taskLabel.noLabels': 'No labels',
   'taskLabel.searchPlaceholder': 'Search or create labels…',
-  'taskProject.add': 'Add to project',
-  'taskProject.empty': 'No projects yet',
-  'taskProject.inheritedFromParent': "A subtask stays in its parent's project",
-  'taskProject.label': 'Project',
-  'taskProject.loadFailed': 'Failed to load projects',
-  'taskProject.moveFailed': "Can't move this task to the project.",
-  'taskProject.moveRefusedDependency':
-    'Tasks here depend on tasks outside this task tree. Remove those dependencies first.',
-  'taskProject.moveRefusedFiledSubtask':
-    "Some subtasks already belong to a project, so the task tree can't move together.",
-  'taskProject.moveRefusedHasParent':
-    "A subtask stays in its parent's project. Move the top-level task instead.",
-  'taskProject.moveRefusedSplitSubtasks':
-    "This task's subtasks can't be left behind. Only a task tree without a project can move into one together.",
-  'taskProject.moveTree.content':
-    'This task and all of its subtasks ({{count}}) will move to “{{project}}”.',
-  'taskProject.moveTree.ok': 'Move all',
-  'taskProject.moveTree.title': 'Move with subtasks?',
-  'taskProject.noMatch': 'No matching project',
-  'taskProject.none': 'No project',
-  'taskProject.searchPlaceholder': 'Search projects…',
-  'taskProject.unavailable': 'Unavailable project',
   'taskList.filter.field.label': 'Label',
   'taskList.find.clear': 'Clear search',
   'taskList.find.open': 'Find in view',

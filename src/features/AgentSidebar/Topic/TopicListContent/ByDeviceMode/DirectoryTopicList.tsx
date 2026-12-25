@@ -5,21 +5,17 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
-import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
-import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/useAgentFixedDeviceId';
-import { useProjectDirectories } from '@/store/projectWorkingDirectory';
 import { type ChatTopic } from '@/types/topic';
 
 import TopicSubGroupItem, { renderSubGroupTopic, useSubGroupExpansion } from '../TopicSubGroupItem';
-import { useStartTopicInDirectory } from '../useStartTopicInDirectory';
+import { useStartTopicDraft } from '../useStartTopicDraft';
 import {
   type DirectorySection,
-  directorySectionTag,
   directorySectionTitle,
   groupTopicsByDirectory,
   NO_DIRECTORY_SECTION_ID,
 } from './directorySections';
+import { useAgentFixedDeviceId } from './useAgentFixedDeviceId';
 import { useStartTopicOnDevicePath } from './useStartTopicOnDevicePath';
 
 interface DirectoryTopicListProps {
@@ -32,16 +28,12 @@ interface DirectoryTopicListProps {
  */
 const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
   const { t } = useTranslation('topic');
-  const directories = useProjectDirectories();
   const sections = useMemo(() => groupTopicsByDirectory(topics), [topics]);
   const { expandedIds, onExpandedChange } = useSubGroupExpansion(sections);
 
-  // A project directory section starts a topic in place, where the agent can
-  // run there — an agent fixed to another device never could.
-  const { agentId, openDraft, startInDirectory } = useStartTopicInDirectory();
+  const { agentId, openDraft } = useStartTopicDraft();
   const fixedDeviceId = useAgentFixedDeviceId(agentId);
-  // A plain folder starts a topic on the device it ran on, in that folder —
-  // unless the agent is fixed to another device, or the folder has nowhere it
+  // A folder starts a topic on the device it ran on, in that folder — unless the agent is fixed to another device, or the folder has nowhere it
   // may be saved for this agent.
   const { t: tSetting } = useTranslation('setting');
   const { getAvailability, startOnDevicePath } = useStartTopicOnDevicePath({
@@ -50,7 +42,6 @@ const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
   });
   const pathStartAvailability = (section: DirectorySection) =>
     !!agentId &&
-    !section.directoryId &&
     !!section.path &&
     !!section.deviceId &&
     (fixedDeviceId === undefined || fixedDeviceId === section.deviceId)
@@ -73,11 +64,9 @@ const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
     );
   }
 
-  const labels = {
-    noDirectory: t('groupTitle.byProject.noProject'),
-    unknownDirectory: t('groupTitle.byDevice.unknownDirectory'),
-  };
-  const titles = sections.map((section) => directorySectionTitle(section, directories, labels));
+  const titles = sections.map((section) =>
+    directorySectionTitle(section, t('groupTitle.byProject.noProject')),
+  );
 
   return (
     <AccordionRoot
@@ -87,10 +76,6 @@ const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
       onValueChange={onExpandedChange}
     >
       {sections.map((section, index) => {
-        const directory = section.directoryId
-          ? directories.find((item) => item.id === section.directoryId)
-          : undefined;
-        const startable = !!agentId && !!directory && canStageDraftOn(directory, fixedDeviceId);
         const duplicated = titles.filter((title) => title === titles[index]).length > 1;
         const pathStart = pathStartAvailability(section);
 
@@ -99,29 +84,18 @@ const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
             expanded={!!expandedIds?.includes(section.id)}
             group={section}
             key={section.id}
-            startDirectoryId={startable ? directory.id : undefined}
-            tag={duplicated ? directorySectionTag(section, directories) : undefined}
+            tag={duplicated ? section.path : undefined}
             title={titles[index]}
             icon={
-              directory ? (
-                <ProjectAvatar
-                  avatar={directory.projectAvatar}
-                  id={directory.projectId}
-                  name={directory.projectName}
-                  size={14}
-                />
-              ) : (
-                <Icon
-                  color={cssVar.colorTextTertiary}
-                  icon={section.id === NO_DIRECTORY_SECTION_ID ? FolderXIcon : FolderClosedIcon}
-                  size={{ size: ICON_SIZE.xs }}
-                />
-              )
+              <Icon
+                color={cssVar.colorTextTertiary}
+                icon={section.id === NO_DIRECTORY_SECTION_ID ? FolderXIcon : FolderClosedIcon}
+                size={{ size: ICON_SIZE.xs }}
+              />
             }
             startDisabledReason={
               pathStart === 'noEditAccess' ? tSetting('permission.accessTag.useOnlyTip') : undefined
             }
-            onStartInDirectory={startInDirectory}
             onStartSection={pathStart === 'unavailable' ? undefined : handleStartSection}
           />
         );

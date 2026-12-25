@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { redactRevokedSnapshots, revokedContextSources } from './index';
 
-vi.mock('@/database/models/project', () => ({
-  ProjectModel: class {
+vi.mock('@/database/models/task', () => ({
+  TaskModel: class {
     findById = async () => {
       throw new Error('connection reset');
     };
@@ -43,7 +43,14 @@ describe('context replay withholding', () => {
 
   it('surfaces an unexpected lookup failure instead of treating it as revoked', async () => {
     await expect(
-      revokedContextSources({ db: {} as never, userId: 'user-1' }, ['project:p1']),
+      revokedContextSources({ db: {} as never, userId: 'user-1' }, ['task:t1']),
     ).rejects.toThrow('connection reset');
+  });
+
+  // Projects were removed: nothing can say who may still read one.
+  it('withholds what an older snapshot took from a project', async () => {
+    expect([
+      ...(await revokedContextSources({ db: {} as never, userId: 'user-1' }, ['project:p1'])),
+    ]).toEqual(['project:p1']);
   });
 });

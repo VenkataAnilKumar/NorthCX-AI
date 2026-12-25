@@ -17,7 +17,6 @@ export * from './messagesToText';
 export * from './optionalReply';
 export * from './planTodo';
 export * from './plugin';
-export * from './project';
 export * from './remoteDevice';
 export * from './search';
 export * from './sentAt';

@@ -130,11 +130,6 @@ export interface WorkingDirGitState {
 }
 
 export interface WorkingDirConfig {
-  /**
-   * The code environment picked with this folder. Metadata only on a device:
-   * nothing clones or bootstraps there; the association is kept for later.
-   */
-  environmentId?: string;
   git?: WorkingDirGitState;
   path: string;
   repoType?: WorkingDirRepoType;
@@ -217,7 +212,6 @@ const gitLinkedPullRequestSchema = z.object({
 });
 
 export const workingDirConfigSchema = z.object({
-  environmentId: z.string().max(255).optional(),
   git: z
     .object({
       activeWorktree: z.string().optional(),

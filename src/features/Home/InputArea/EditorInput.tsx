@@ -13,7 +13,6 @@ import {
 import ActionBar from '@/features/ChatInput/ActionBar';
 import DeviceSwitcher from '@/features/ChatInput/ControlBar/DeviceSwitcher';
 import { resolveControlBarView } from '@/features/ChatInput/ControlBar/resolveControlBarView';
-import { useStagedProjectDirectoryId } from '@/features/ChatInput/ControlBar/useProjectTopicDirectory';
 import { useWorkspaceSurface } from '@/features/ChatInput/ControlBar/useWorkspaceSurface';
 import WorkingDirectoryPicker from '@/features/ChatInput/ControlBar/WorkingDirectoryPicker';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
@@ -41,13 +40,8 @@ const HomeWorkingDirectorySelect = ({ agentId }: { agentId: string }) => {
   const { canConfigureResource, canUseResource } = useChatInputResourceAccess();
   const isHetero = useAgentStore(agentByIdSelectors.isAgentHeterogeneousById(agentId));
   const surfaces = useWorkspaceSurface(agentId, isHetero);
-  const stagedDirectoryId = useStagedProjectDirectoryId(agentId);
 
-  const view = resolveHomeWorkingDirectoryState({
-    canConfigureResource,
-    stagedDirectoryId,
-    surfaces,
-  });
+  const view = resolveHomeWorkingDirectoryState({ canConfigureResource, surfaces });
 
   if (view === 'hidden') return null;
 

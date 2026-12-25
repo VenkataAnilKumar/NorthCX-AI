@@ -17,7 +17,6 @@ import { topicSelectors } from '@/store/chat/selectors';
 import AllTopicsDrawer from '../AllTopicsDrawer';
 import { useAgentTopicGroupMode } from '../hooks/useAgentTopicGroupMode';
 import { useSidebarChannelRunTopics } from '../hooks/useSidebarChannelRunTopics';
-import ByAgentMode from '../TopicListContent/ByAgentMode';
 import ByDeviceMode from '../TopicListContent/ByDeviceMode';
 import ByProjectMode from '../TopicListContent/ByProjectMode';
 import ByStatusMode from '../TopicListContent/ByStatusMode';
@@ -68,8 +67,6 @@ const TopicList = memo(() => {
         <ByProjectMode />
       ) : topicGroupMode === 'byStatus' ? (
         <ByStatusMode />
-      ) : topicGroupMode === 'byAgent' ? (
-        <ByAgentMode />
       ) : topicGroupMode === 'byDevice' ? (
         <ByDeviceMode />
       ) : (

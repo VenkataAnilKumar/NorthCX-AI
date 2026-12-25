@@ -48,7 +48,6 @@ const createSchema = z.object({
   name: z.string().optional(),
   parentTaskId: z.string().optional(),
   priority: z.number().min(0).max(4).optional(),
-  projectId: z.string().optional(),
   schedulePattern: schedulePatternSchema.optional(),
   scheduleTimezone: scheduleTimezoneSchema.optional(),
   // When omitted, the server derives visibility from the parent task or the

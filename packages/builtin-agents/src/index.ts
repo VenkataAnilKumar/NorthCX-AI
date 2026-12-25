@@ -27,8 +27,6 @@ export { NIGHTLY_REVIEW } from './agents/nightly-review';
 export { ONBOARDING_TASK_RECOMMENDER } from './agents/onboarding-task-recommender';
 export { ONBOARDING_UNDERSTANDING } from './agents/onboarding-understanding';
 export { PAGE_AGENT } from './agents/page-agent';
-export type { ProjectCoordinatorContext } from './agents/project-coordinator';
-export { createProjectCoordinatorAgentConfig } from './agents/project-coordinator';
 export { SELF_FEEDBACK_INTENT } from './agents/self-feedback-intent';
 export { SELF_REFLECTION } from './agents/self-reflection';
 export { SKILL_CURATOR } from './agents/skill-curator';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveAgentTopicGroupMode, resolveProjectTopicGroupMode } from './topicGroupMode';
+import { resolveAgentTopicGroupMode } from './topicGroupMode';
 
 describe('resolveAgentTopicGroupMode', () => {
   it('defaults Claude Code agents to project grouping', () => {
@@ -75,14 +75,12 @@ describe('resolveAgentTopicGroupMode', () => {
     ).toBe('byTime');
   });
 
-  /** @example byAgent picked in a project sidebar must not leak into a single agent's own sidebar. */
+  /** @example byAgent, which project sidebars used to offer, is read as byTime. */
   it.each([{ agentTopicGroupMode: undefined }, { agentTopicGroupMode: 'byAgent' as const }])(
     'normalizes byAgent to byTime for unscoped agent sidebars (config %o)',
     ({ agentTopicGroupMode }) => {
-      // ROOT CAUSE: the project sidebar persists byAgent into the global
-      // preference and (before this fix) the per-agent config could hold it
-      // too; a single agent's topics then rendered as one self-named bucket.
-      // Project-scoped lists read the global mode directly and keep byAgent.
+      // The stored preference may still say byAgent. One agent's topics would
+      // then render as a single group named after itself.
       expect(
         resolveAgentTopicGroupMode({
           agentTopicGroupMode,
@@ -92,22 +90,11 @@ describe('resolveAgentTopicGroupMode', () => {
     },
   );
 
-  /** @example an agent's own sidebar groups by device too: its topics place by bound device or project directory. */
+  /** @example an agent's own sidebar groups by device too: its topics place by bound device or folder. */
   it.each([
     { agentTopicGroupMode: undefined, globalMode: 'byDevice' as const },
     { agentTopicGroupMode: 'byDevice' as const, globalMode: 'byTime' as const },
   ])('keeps byDevice for unscoped agent sidebars (%o)', ({ agentTopicGroupMode, globalMode }) => {
     expect(resolveAgentTopicGroupMode({ agentTopicGroupMode, globalMode })).toBe('byDevice');
-  });
-});
-
-describe('resolveProjectTopicGroupMode', () => {
-  /** @example a stale byProject must not turn a project's own list into one bucket. */
-  it('normalizes byProject to byAgent', () => {
-    expect(resolveProjectTopicGroupMode('byProject')).toBe('byAgent');
-  });
-
-  it.each(['byStatus', 'byTime', 'byAgent', 'byDevice', 'flat'] as const)('keeps %s', (mode) => {
-    expect(resolveProjectTopicGroupMode(mode)).toBe(mode);
   });
 });

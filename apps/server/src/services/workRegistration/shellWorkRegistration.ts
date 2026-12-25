@@ -90,7 +90,10 @@ export const readShellCommandRecord = (
   record: ShellWorkScanRecord,
 ): {
   data: { command: string; exitCode?: number; output?: string };
-  /** Every text the run left, joined; see `ShellWorkScanner` `transcript`. */
+  /**
+   * Every text the run left (stdout, stderr, combined output, message body), joined: git writes
+   * its push report to stderr.
+   */
   transcript: string;
 } | null => {
   if (!record.identifier || SHELL_COMMAND_SOURCES[record.identifier] !== record.apiName)
@@ -170,11 +173,10 @@ export const registerShellWorks = async (params: {
   for (const record of params.records) {
     const shell = readShellCommandRecord(record);
     if (!shell) continue;
-    const { data, transcript } = shell;
+    const { data } = shell;
     const { command } = data;
 
     for (const scanner of SHELL_WORK_SCANNERS) {
-      if (scanner.requiresPullRequestLinking && !params.pullRequestLinking) continue;
       if (!scanner.matches(command)) continue;
 
       try {
@@ -192,7 +194,6 @@ export const registerShellWorks = async (params: {
           toolIdentifier: record.identifier!,
           toolName: record.apiName,
           topicId: params.topicId,
-          transcript,
           workModel: params.workModel,
         });
         if (!work || (Array.isArray(work) && work.length === 0)) continue;

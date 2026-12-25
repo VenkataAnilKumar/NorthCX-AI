@@ -11,7 +11,6 @@ import pMap from 'p-map';
 
 import { AgentDocumentModel, canReadDocument } from '@/database/models/agentDocuments';
 import { FileModel } from '@/database/models/file';
-import { ProjectModel } from '@/database/models/project';
 import { TaskModel } from '@/database/models/task';
 import { TopicModel } from '@/database/models/topic';
 import { UserMemoryActivityModel } from '@/database/models/userMemory/activity';
@@ -54,7 +53,6 @@ export const revokedContextSources = async (ctx: ReplayAccessContext, sourceIds:
     ? agentShareFileAccessScope(ctx.shareVisitor)
     : ordinaryFileAccessScope;
   const files = new FileModel(ctx.db, ctx.userId, ctx.workspaceId);
-  const projects = new ProjectModel(ctx.db, ctx.userId, ctx.workspaceId);
   const agentDocuments = new AgentDocumentModel(ctx.db, ctx.userId, ctx.workspaceId, documentScope);
   // A conversation that moved into a workspace still references the caller's own
   // personal-space uploads. The caller never lost access to them, so they are not revoked.
@@ -123,9 +121,6 @@ export const revokedContextSources = async (ctx: ReplayAccessContext, sourceIds:
           }
           case 'file': {
             return !!(await findFile(id));
-          }
-          case 'project': {
-            return !!(await projects.findById(id));
           }
           case 'task': {
             return !!(await new TaskModel(ctx.db, ctx.userId, ctx.workspaceId).findById(id));

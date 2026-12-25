@@ -13,7 +13,6 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { MarketplaceDetailBodySkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { ConnectorDetailEmbeddedContext } from '@/features/Connectors/ConnectorDetail';
-import { hasConnectorPage } from '@/features/Integrations/connectorPage';
 import ComposioSkillItem from '@/features/Settings/skill/features/ComposioSkillItem';
 import SkillDetail from '@/features/Settings/skill/features/SkillDetail';
 import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
@@ -29,12 +28,7 @@ import { MARKETPLACE_APPS_PATH } from '../paths';
 import { CONNECT_ON_OPEN_PARAM } from './AppCatalog';
 import AppTile from './AppTile';
 import BackLink from './BackLink';
-import {
-  getAppFacts,
-  getInlineConnectTool,
-  hasAppConnection,
-  type MarketplaceApp,
-} from './catalog';
+import { getAppFacts, getInlineConnectTool, type MarketplaceApp } from './catalog';
 import { CliConnectorConnectButton, CliConnectorConnectionCard } from './CliConnectorActions';
 import { CardSection } from './MarketCard';
 import { useAppSummary } from './useAppSummary';
@@ -186,9 +180,8 @@ InfoCard.displayName = 'MarketplaceAppInfoCard';
 /**
  * An app's own page: a back link, then the header — its tile, name, a
  * Connected pill once connected, what it does, and "+ Connect" while it is not.
- * Below it, a connected tool (and GitHub / Linear, which manage an integration)
- * shows its connector page in cards; otherwise an Information card says what
- * the app is and who makes it.
+ * Below it, a connected tool shows its connector page in cards; otherwise an
+ * Information card says what the app is and who makes it.
  */
 export default function AppDetail() {
   const { appId } = useParams();
@@ -222,7 +215,6 @@ export default function AppDetail() {
     else navigate(MARKETPLACE_APPS_PATH);
   };
 
-  const connectorPage = !!app && (hasConnectorPage(app.id) || app.toolConnected);
   const inlineTool = app && getInlineConnectTool(app, northcxEnabled);
 
   return (
@@ -252,7 +244,7 @@ export default function AppDetail() {
                     <Text as={'h1'} fontSize={titleFontSize} style={{ margin: 0 }} weight={600}>
                       {app.name}
                     </Text>
-                    {hasAppConnection(app) && (
+                    {app.toolConnected && (
                       <span {...stylex.props(styles.status)}>{t('apps.detail.connected')}</span>
                     )}
                   </Flexbox>
@@ -288,7 +280,7 @@ export default function AppDetail() {
                       onChange={(next) => updateParam('visibility', next)}
                     />
                   )}
-                  {connectorPage ? (
+                  {app.toolConnected ? (
                     <>
                       {/* Its status row carries Reauthorize when Composio asks again. */}
                       {tool.type === 'composio' && (

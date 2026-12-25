@@ -24,7 +24,6 @@ import useSWR from 'swr';
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { ConnectorDetail, CustomConnectorModal } from '@/features/Connectors';
 import { asLegacyMigrationPlugin } from '@/features/Connectors/legacyMigrationPlugin';
-import { type ConnectorPageId, hasConnectorPage } from '@/features/Integrations/connectorPage';
 import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
 import { usePermission } from '@/hooks/usePermission';
 import { useResourceManageable } from '@/hooks/useResourceManageable';
@@ -42,8 +41,6 @@ const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
 // Lazy so `SkillDetail`'s static import graph stays free of the agent-navigation
 // chain (`useNavigateToAgent` → chat store); only agent connectors need it.
 const AgentConnectorUsage = lazy(() => import('../AgentConnectorUsage'));
-const ConnectorGate = lazy(() => import('@/features/Integrations/ConnectorGate'));
-const ConnectorPageContent = lazy(() => import('@/features/Integrations/ConnectorPageContent'));
 
 export type ToolDetailType =
   | 'agent-connector'
@@ -326,9 +323,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     { revalidateOnFocus: false },
   );
 
-  const connectorPageId: ConnectorPageId | undefined =
-    type === 'northcx-connector' && hasConnectorPage(identifier) ? identifier : undefined;
-
   const isConnectorType =
     type === 'builtin' ||
     type === 'plugin' ||
@@ -560,13 +554,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
         {canMigrateLegacy
           ? ts('tools.legacyConnector.upgradeDesc')
           : ts('tools.noConfigurablePermissions')}
-        {connectorPageId && (
-          <div style={{ marginBlockStart: 24 }}>
-            <Suspense fallback={null}>
-              <ConnectorPageContent identifier={connectorPageId} />
-            </Suspense>
-          </div>
-        )}
         {canMigrateLegacy && legacyPlugin && (
           <CustomConnectorModal
             legacyPlugin={legacyPlugin}
@@ -586,13 +573,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     <ConnectorDetail
       connectorId={connector.id}
       lifecycleActions={renderNorthCXConnectorAction(() => setNoManifest(true))}
-      middleSlot={
-        connectorPageId ? (
-          <Suspense fallback={null}>
-            <ConnectorPageContent identifier={connectorPageId} />
-          </Suspense>
-        ) : undefined
-      }
       onDelete={onDelete}
     />
   );
@@ -600,25 +580,4 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
 
 SkillDetail.displayName = 'SkillDetail';
 
-/** These pages also manage an integration, so they have content before an account connects. */
-const SkillDetailEntry = memo<SkillDetailProps>((props) =>
-  props.type === 'northcx-connector' && hasConnectorPage(props.identifier) ? (
-    <Suspense
-      fallback={
-        <div style={{ padding: 24 }}>
-          <Skeleton.Text rows={6} />
-        </div>
-      }
-    >
-      <ConnectorGate identifier={props.identifier}>
-        <SkillDetail {...props} />
-      </ConnectorGate>
-    </Suspense>
-  ) : (
-    <SkillDetail {...props} />
-  ),
-);
-
-SkillDetailEntry.displayName = 'SkillDetailEntry';
-
-export default SkillDetailEntry;
+export default SkillDetail;

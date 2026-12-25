@@ -13,7 +13,7 @@ import {
   Flexbox,
   Icon,
   Tag,
-  Text,
+  toast,
 } from '@lobehub/ui';
 import { AGENT_CHAT_URL } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
@@ -24,9 +24,10 @@ import {
   LaptopIcon,
   ListFilter,
   LucideCheck,
+  MoreHorizontalIcon,
   PlusIcon,
 } from 'lucide-react';
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
@@ -35,19 +36,8 @@ import TailMarquee from '@/components/TailMarquee';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useCommitWorkingDirectory } from '@/features/ChatInput/ControlBar/useCommitWorkingDirectory';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
-import { AgentDirectoryActions } from '@/features/Projects/WorkingDirectories/AgentDirectoryActions';
-import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
-import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/useAgentFixedDeviceId';
-import {
-  useWorkspaceAwareNavigate,
-  type WorkspaceAwareNavigateFunction,
-} from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
-import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { usePermission } from '@/hooks/usePermission';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { useAgentStore } from '@/store/agent';
@@ -57,28 +47,23 @@ import { useElectronStore } from '@/store/electron';
 import { useGlobalStore } from '@/store/global';
 import { type ProjectTopicSubGroupMode } from '@/store/global/initialState';
 import { systemStatusSelectors } from '@/store/global/selectors';
-import { useProjectDirectories, useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { getTopicWorkingDirectorySourcePath } from '@/utils/client/topic';
 
 import { buildPrefixedAgentRoutePath, parseAgentPathname } from '../../../utils/agentPathname';
 import { archiveMergedPullRequestTopics } from '../../archiveMergedPullRequestTopics';
-import { useTopicListScope } from '../../TopicListScope';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
-import { useStartTopicInDirectory } from '../useStartTopicInDirectory';
 import { indicatorStyles, useCollapsedIndicators } from './CollapsedIndicators';
 import { deviceCategoryKey, deviceDisplayName } from './deviceIdentity';
 import ProjectTopicList from './ProjectTopicList';
 
 const PROJECT_GROUP_PREFIX = 'project:';
-const PROJECT_ID_GROUP_PREFIX = 'project-id:';
 const SUB_GROUP_MODES: ProjectTopicSubGroupMode[] = ['none', 'byDevice', 'byTime', 'byStatus'];
 // One directory lives on one device, so sectioning it by device would only
 // nest the device under its own folder — devices lead in the sidebar's own
-// "by device" grouping instead. A project spans directories on several
-// machines, and a folder can merge one machine's personal and workspace
-// identities; only those section by device.
+// "by device" grouping instead. Only a folder that merges one machine's personal
+// and workspace identities sections by device.
 const FOLDER_SUB_GROUP_MODES = SUB_GROUP_MODES.filter((mode) => mode !== 'byDevice');
 
 /**
@@ -94,7 +79,6 @@ const DeviceListSync = memo(() => {
 DeviceListSync.displayName = 'TopicByProjectDeviceListSync';
 
 interface GroupItemBodyProps extends GroupItemComponentProps {
-  navigate: WorkspaceAwareNavigateFunction;
   /** Path prefix in front of `/agent/...` (e.g. a popup route), kept on new-topic navigation. */
   routePrefix: string | undefined;
   router: ReturnType<typeof useQueryRoute>;
@@ -103,29 +87,10 @@ interface GroupItemBodyProps extends GroupItemComponentProps {
 }
 
 const GroupItemBody = memo<GroupItemBodyProps>((props) => {
-  const { group, expanded, navigate, router, routePrefix, targetAgentId } = props;
+  const { group, expanded, router, routePrefix, targetAgentId } = props;
   const { id, title, children, deviceId: groupDeviceId } = group;
   const metrics = useNavItemMetrics();
-  const scope = useTopicListScope();
-  // `project-id:` groups merge every directory of one project — resolve the
-  // project through any of its directories; directory/path groups keep the
-  // first child's exact directory so a shared path can't cross projects.
-  const projectId = id.startsWith(PROJECT_ID_GROUP_PREFIX)
-    ? id.slice(PROJECT_ID_GROUP_PREFIX.length)
-    : undefined;
-  useProjectDirectoryStore((s) => s.useFetchDirectories)(
-    undefined,
-    !!children[0]?.projectWorkingDirectoryId || !!projectId,
-  );
-  const directories = useProjectDirectories();
-  const project = projectId
-    ? directories.find((d) => d.projectId === projectId)
-    : directories.find((d) => d.id === children[0]?.projectWorkingDirectoryId);
-  const projectDirectories = useMemo(
-    () => (projectId ? directories.filter((d) => d.projectId === projectId) : []),
-    [directories, projectId],
-  );
-
+  const { t } = useTranslation(['topic', 'common']);
   const workingDirectory = useMemo(
     () =>
       (children[0] ? getTopicWorkingDirectorySourcePath(children[0]) : undefined) ??
@@ -133,7 +98,6 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
     [id, children],
   );
 
-  const currentAgentId = targetAgentId;
   const agentRoute = useMemo(
     () => (routePrefix ? { prefix: routePrefix } : undefined),
     [routePrefix],
@@ -141,103 +105,40 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
   // `null`: the group "+" starts a new conversation, so the write targets the
   // agent default, never the device bound to whichever topic is open.
-  const { commitAgentDefault } = useCommitWorkingDirectory(currentAgentId ?? '', null);
+  const { commitAgentDefault } = useCommitWorkingDirectory(targetAgentId ?? '', null);
 
-  const handleAddTopic = useCallback(
-    async (projectWorkingDirectoryId?: string) => {
-      if (!workingDirectory || !currentAgentId || !targetAgentId) return;
+  const canAddTopic = !!targetAgentId && !!workingDirectory;
+  const [isStarting, setIsStarting] = useState(false);
+  const handleAddTopic = async () => {
+    if (!workingDirectory || !targetAgentId) return;
+    setIsStarting(true);
+    try {
       // Write the agent's per-device default so the new topic inherits this
       // directory at creation time — the same high-precedence slot the picker
       // uses, not the legacy per-agent fallback that gets shadowed by it.
       await commitAgentDefault(workingDirectory);
+      // No topic row is created here — the first message creates it.
       useChatStore.getState().switchTopic(null, { skipRefreshMessage: true });
-      // No topic row is created here — the first message creates it. Stage the
-      // project directory so that creation binds the deferred row to the
-      // project (list, sidebar grouping and execution routing), instead of
-      // dropping it into a path-only conversation.
-      useChatStore
-        .getState()
-        .setPendingNewTopicDirectory(
-          projectWorkingDirectoryId
-            ? { agentId: targetAgentId, projectWorkingDirectoryId }
-            : undefined,
-        );
       router.push(
         buildPrefixedAgentRoutePath(AGENT_CHAT_URL(targetAgentId), agentRoute, activeWorkspaceSlug),
       );
-    },
-    [
-      workingDirectory,
-      currentAgentId,
-      targetAgentId,
-      commitAgentDefault,
-      router,
-      agentRoute,
-      activeWorkspaceSlug,
-    ],
-  );
+    } catch (error) {
+      console.error('Failed to start a topic in the folder', error);
+      toast.error(error instanceof Error ? error.message : t('operationFailed', { ns: 'common' }));
+    } finally {
+      setIsStarting(false);
+    }
+  };
 
-  // A merged project group may span several machines, so there is no single
-  // directory to commit to the agent. It still has to open the blank composer
-  // INSIDE the project: stage one runnable directory — the agent's current
-  // device first — so the first send binds the new topic to the project, and
-  // let the user move to another machine in the composer's device switcher.
-  // Staging nothing (the old behaviour) dropped the topic into a path-only
-  // conversation, detached from the project the "+" belonged to. No directory
-  // can run it → fall back to the plain composer, as before.
-  const fixedDeviceId = useAgentFixedDeviceId(targetAgentId);
-  const { agencyConfig, workspaceScoped } = useEffectiveAgencyConfig(targetAgentId ?? '', {
-    topicId: null,
-  });
-  const currentDeviceId = useElectronStore((s) => s.gatewayDeviceInfo?.deviceId);
-  const handleStartPlain = useCallback(() => {
-    if (!currentAgentId || !targetAgentId) return;
-    const runnable = projectDirectories.filter((d) => canStageDraftOn(d, fixedDeviceId));
-    const preferredDeviceId = resolveTargetDeviceId(agencyConfig, currentDeviceId, {
-      workspaceScoped,
-    });
-    const stagedDirectory =
-      runnable.find((d) => preferredDeviceId && d.deviceId === preferredDeviceId) ?? runnable[0];
-    useChatStore.getState().switchTopic(null, { skipRefreshMessage: true });
-    useChatStore
-      .getState()
-      .setPendingNewTopicDirectory(
-        stagedDirectory
-          ? { agentId: targetAgentId, projectWorkingDirectoryId: stagedDirectory.id }
-          : undefined,
-      );
-    router.push(
-      buildPrefixedAgentRoutePath(AGENT_CHAT_URL(targetAgentId), agentRoute, activeWorkspaceSlug),
-    );
-  }, [
-    currentAgentId,
-    targetAgentId,
-    projectDirectories,
-    fixedDeviceId,
-    agencyConfig,
-    currentDeviceId,
-    workspaceScoped,
-    router,
-    agentRoute,
-    activeWorkspaceSlug,
-  ]);
-
-  // Start on one specific project directory — the device sub-group "+".
-  const { startInDirectory: handleStartInDirectory } = useStartTopicInDirectory();
-
-  const canAddTopic = !scope && !!currentAgentId && !!workingDirectory;
-  const needsPlainStart = !!projectId && projectDirectories.length > 1;
-  const { t: tProject } = useTranslation('project');
-
-  const isProjectGroup = !!projectId || !!children[0]?.projectWorkingDirectoryId;
   const spansDevices =
     new Set(children.map((topic) => topic.metadata?.boundDeviceId).filter(Boolean)).size > 1;
-  const subGroupModes = projectId || spansDevices ? SUB_GROUP_MODES : FOLDER_SUB_GROUP_MODES;
+  const subGroupModes = spansDevices ? SUB_GROUP_MODES : FOLDER_SUB_GROUP_MODES;
 
   // The same folder on another machine is its own group with the same name:
   // name the device, and its category for one machine's several identities.
   // Select strings, not the list: every device-list revalidation writes a new
   // array, and each switch to a topic on another device triggers one.
+  const currentDeviceId = useElectronStore((s) => s.gatewayDeviceInfo?.deviceId);
   const deviceName = useDeviceStore((s) =>
     groupDeviceId ? deviceDisplayName(groupDeviceId, deviceSelectors.deviceList(s)) : undefined,
   );
@@ -258,20 +159,19 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
         children: subGroupModes.map((mode) => ({
           icon: subGroupMode === mode ? <Icon icon={LucideCheck} /> : <div />,
           key: `sub-group-${mode}`,
-          label: tProject(`topics.subGroup.${mode}`),
+          label: t(`folderGroup.subGroup.${mode}`),
           onClick: () => updateSystemStatus({ projectTopicSubGroupModeByGroup: { [id]: mode } }),
         })),
         key: 'sub-group',
-        label: tProject('topics.subGroup.title'),
+        label: t('folderGroup.subGroup.title'),
         type: 'group',
       },
     ],
-    [id, subGroupModes, subGroupMode, tProject, updateSystemStatus],
+    [id, subGroupModes, subGroupMode, t, updateSystemStatus],
   );
 
   // "Archive merged PR topics", scoped to this group — a workspace member only
   // archives their own topics, same as the sidebar-wide action.
-  const { t } = useTranslation('topic');
   const activeWorkspaceId = useActiveWorkspaceId();
   const currentUserId = useUserStore(userProfileSelectors.userId);
   const { allowed: canEditTopic } = usePermission('edit_own_content');
@@ -314,39 +214,31 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
           <ActionIcon
             icon={ListFilter}
             size={'small'}
-            title={tProject('topics.subGroup.title')}
+            title={t('folderGroup.subGroup.title')}
             onClick={(e) => e.stopPropagation()}
           />
         </DropdownMenu>
-        {!canAddTopic ? null : needsPlainStart ? (
+        {canAddTopic && (
           <>
-            <AgentDirectoryActions
-              hideStartAction
-              agentId={currentAgentId!}
-              extraMenuItems={archiveMenuItems}
-              path={workingDirectory!}
-              topics={children}
-              onLegacyStart={handleAddTopic}
-            />
+            <DropdownMenu items={archiveMenuItems}>
+              <ActionIcon
+                icon={MoreHorizontalIcon}
+                size={'small'}
+                title={t('more', { ns: 'common' })}
+                onClick={(e) => e.stopPropagation()}
+              />
+            </DropdownMenu>
             <ActionIcon
+              disabled={isStarting}
               icon={PlusIcon}
               size={'small'}
-              title={tProject('directories.start')}
+              title={t('folderGroup.start')}
               onClick={(e) => {
                 e.stopPropagation();
-                handleStartPlain();
+                void handleAddTopic();
               }}
             />
           </>
-        ) : (
-          <AgentDirectoryActions
-            agentId={currentAgentId!}
-            extraMenuItems={archiveMenuItems}
-            path={workingDirectory!}
-            pathOnly={!isProjectGroup}
-            topics={children}
-            onLegacyStart={handleAddTopic}
-          />
         )}
       </span>
     </Flexbox>
@@ -365,71 +257,25 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
           >
             {groupDeviceId && <DeviceListSync />}
             <Center flex="none" height={24} width={metrics.iconBox}>
-              {project ? (
-                <ProjectAvatar
-                  avatar={project.projectAvatar}
-                  id={project.projectId}
-                  name={project.projectName}
-                  size={18}
-                />
-              ) : (
-                <Icon
-                  color={cssVar.colorTextTertiary}
-                  icon={ProjectFolderIcon}
-                  size={{ size: ICON_SIZE.sm, strokeWidth: 1.5 }}
-                />
-              )}
+              <Icon
+                color={cssVar.colorTextTertiary}
+                icon={ProjectFolderIcon}
+                size={{ size: ICON_SIZE.sm, strokeWidth: 1.5 }}
+              />
             </Center>
-            {project ? (
-              <Text
-                ellipsis
-                fontSize={metrics.fontSize}
-                style={{ color: cssVar.colorText, flex: 1 }}
-              >
-                {scope ? (
-                  title
-                ) : (
-                  <a
-                    style={{ color: 'inherit', textDecoration: 'none' }}
-                    href={buildWorkspaceAwarePath(
-                      `/project/${project.projectSlug ?? project.projectId}`,
-                      activeWorkspaceSlug,
-                    )}
-                    onClick={(event) => {
-                      // Keep the accordion closed either way; leave modified clicks
-                      // (new tab / window) to the browser's native link handling.
-                      event.stopPropagation();
-                      if (
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      event.preventDefault();
-                      navigate(`/project/${project.projectSlug ?? project.projectId}`);
-                    }}
-                  >
-                    {project.projectName}
-                  </a>
-                )}
-              </Text>
-            ) : (
-              // A bare path reads from its end: keep the tail in view and
-              // scroll to the head on hover.
-              <TailMarquee
-                style={{
-                  color: cssVar.colorTextSecondary,
-                  fontSize: metrics.fontSize,
-                  // Beside a device tag, hug the name instead of filling the row,
-                  // so it stays next to its icon and the tag follows it.
-                  ...(deviceLabel && { flex: '0 1 auto' }),
-                }}
-              >
-                {title}
-              </TailMarquee>
-            )}
+            {/* A bare path reads from its end: keep the tail in view and scroll to
+                the head on hover. */}
+            <TailMarquee
+              style={{
+                color: cssVar.colorTextSecondary,
+                fontSize: metrics.fontSize,
+                // Beside a device tag, hug the name instead of filling the row,
+                // so it stays next to its icon and the tag follows it.
+                ...(deviceLabel && { flex: '0 1 auto' }),
+              }}
+            >
+              {title}
+            </TailMarquee>
             {deviceLabel && (
               // The folder name stays readable: the device tag takes nearly all
               // the shrinking when the row is tight; an overflowing label reads
@@ -466,13 +312,7 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
         </div>
       </AccordionHeader>
       <AccordionPanel contentStyle={{ padding: 0 }}>
-        <ProjectTopicList
-          mode={subGroupMode}
-          startAgentId={targetAgentId}
-          startDirectories={projectId ? projectDirectories : project ? [project] : undefined}
-          topics={children}
-          onStartInDirectory={!scope && targetAgentId ? handleStartInDirectory : undefined}
-        />
+        <ProjectTopicList mode={subGroupMode} topics={children} />
       </AccordionPanel>
     </AccordionItem>
   );
@@ -487,7 +327,6 @@ GroupItemBody.displayName = 'TopicByProjectGroupItemBody';
  * keeps the heavy body behind its memo boundary.
  */
 const GroupItem = memo<GroupItemComponentProps>(({ group, expanded }) => {
-  const navigate = useWorkspaceAwareNavigate();
   const router = useQueryRoute();
   const activeAgentId = useAgentStore((s) => s.activeAgentId);
   const { aid: routeAgentId } = useActiveRouteParams<{ aid?: string }>();
@@ -498,7 +337,6 @@ const GroupItem = memo<GroupItemComponentProps>(({ group, expanded }) => {
     <GroupItemBody
       expanded={expanded}
       group={group}
-      navigate={navigate}
       routePrefix={agentRoute?.prefix}
       router={router}
       targetAgentId={routeAgentId ?? agentRoute?.agentId ?? activeAgentId}

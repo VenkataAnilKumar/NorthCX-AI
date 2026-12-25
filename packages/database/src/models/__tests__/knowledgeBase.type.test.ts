@@ -8,21 +8,17 @@ import {
   agents,
   agentsKnowledgeBases,
   knowledgeBases,
-  projectKnowledgeBases,
-  projects,
   users,
 } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import { KnowledgeBaseModel } from '../knowledgeBase';
-import { ProjectModel } from '../project';
 
 const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'kb-type-test-user';
 const otherUserId = 'kb-type-test-other-user';
 const agentId = 'kb-type-test-agent';
-const projectId = 'kb-type-test-project';
 
 const knowledgeBaseModel = new KnowledgeBaseModel(serverDB, userId);
 
@@ -94,31 +90,11 @@ describe('dedicated knowledge bases', () => {
     expect(mounted.some(({ id }) => id === null || id === undefined)).toBe(true);
   });
 
-  it('refuses to mount a dedicated space on an agent or project', async () => {
+  it('refuses to mount a dedicated space on an agent', async () => {
     await serverDB.insert(agents).values({ id: agentId, userId });
-    await serverDB.insert(projects).values({ id: projectId, name: 'Project', userId });
 
     await expect(
       new AgentModel(serverDB, userId).createAgentKnowledgeBase(agentId, 'kb-agent'),
     ).rejects.toThrow('cannot be mounted');
-    await expect(
-      new ProjectModel(serverDB, userId).addKnowledgeBase(projectId, {
-        knowledgeBaseId: 'kb-project',
-      }),
-    ).rejects.toThrow('Knowledge base not found');
-  });
-
-  it('hides a dedicated mount from project knowledge and retrieval', async () => {
-    await serverDB.insert(projects).values({ id: projectId, name: 'Project', userId });
-    await serverDB.insert(projectKnowledgeBases).values([
-      { knowledgeBaseId: 'kb-user', projectId },
-      { knowledgeBaseId: 'kb-project', projectId },
-    ]);
-    const projectModel = new ProjectModel(serverDB, userId);
-
-    const listed = await projectModel.listKnowledgeBases(projectId);
-
-    expect(listed?.map(({ knowledgeBase }) => knowledgeBase.id)).toEqual(['kb-user']);
-    await expect(projectModel.getEnabledKnowledgeBaseIds(projectId)).resolves.toEqual(['kb-user']);
   });
 });

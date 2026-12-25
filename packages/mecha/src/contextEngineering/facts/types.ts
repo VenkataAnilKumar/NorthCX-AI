@@ -216,8 +216,6 @@ export interface ContextFactProviders {
     | {
         cwd?: string;
         mode: 'drive' | 'ephemeral' | 'persistent';
-        /** The repositories the topic's environment checks out, in order. */
-        repositories?: { folder?: string; ref?: string; repository: string }[];
         workingDir?: string;
       }
     | undefined

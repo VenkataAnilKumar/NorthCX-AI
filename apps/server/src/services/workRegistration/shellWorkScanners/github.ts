@@ -11,7 +11,7 @@ import type { ShellWorkScanner } from './types';
 export const githubShellWorkScanner: ShellWorkScanner = {
   matches: (command) => command.includes('gh '),
   name: 'github',
-  register: async ({ pullRequestLinking, transcript: _transcript, workModel, ...input }) => {
+  register: async ({ pullRequestLinking, workModel, ...input }) => {
     if (!pullRequestLinking) return workModel.registerShellGithubResult(input);
 
     // A bare `gh pr ready|merge <n>` names no repository; the topic's own

@@ -9,7 +9,6 @@ import ConversationSkeleton from './Conversation';
 import CreditsSkeleton from './Credits';
 import CredsSkeleton from './Creds';
 import DevicesSkeleton from './Devices';
-import EnvironmentsSkeleton from './Environments';
 import HotkeySkeleton from './Hotkey';
 import LabelsSkeleton from './Labels';
 import LabsSkeleton from './Labs';
@@ -46,7 +45,6 @@ export const SETTINGS_TAB_SKELETONS: Partial<Record<SettingsTabs, SettingsTabSke
   [SettingsTabs.Credits]: CreditsSkeleton,
   [SettingsTabs.Creds]: CredsSkeleton,
   [SettingsTabs.Devices]: DevicesSkeleton,
-  [SettingsTabs.Environments]: EnvironmentsSkeleton,
   [SettingsTabs.Hotkey]: HotkeySkeleton,
   [SettingsTabs.Labels]: LabelsSkeleton,
   [SettingsTabs.Labs]: LabsSkeleton,

@@ -60,7 +60,6 @@ describe('settings search index', () => {
   it('finds nothing for the pages the menus leave out', () => {
     for (const tab of [
       SettingsTabs.Devices,
-      SettingsTabs.Environments,
       SettingsTabs.Labs,
       SettingsTabs.SubscriptionAccounts,
     ]) {

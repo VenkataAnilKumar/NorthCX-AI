@@ -40,7 +40,6 @@ import { recordTopicRunCredentials } from '@/server/services/topicCredential';
 import { supportsCloudHeterogeneousSandbox } from '../../helpers/heteroErrors';
 import type { ExecRunContext } from '../../types';
 import { heteroOperationCapabilities } from '../heteroOperationCapabilities';
-import { buildHeteroProjectContext } from '../projectContext';
 import { traceHeteroStage } from '../sendTracing';
 import { buildViewedTaskContextPrompt, joinSystemContext } from '../viewedTaskContext';
 import { planHeteroCallerTools } from './callerTools';
@@ -334,7 +333,7 @@ export const prepareHeteroRun = async (
     githubToken,
     { conversationHistory, unansweredUserTurns },
     sandbox,
-    [viewedTaskContext, projectContext, expertiseContext],
+    [viewedTaskContext, expertiseContext],
     inlineImages,
   ] = await settleInOrder([
     githubTokenPromise,
@@ -353,7 +352,6 @@ export const prepareHeteroRun = async (
     traceHeteroStage('system_context', () =>
       Promise.all([
         buildViewedTaskContextPrompt(deps, appContext, operationTaskId),
-        buildHeteroProjectContext(deps, appContext?.projectId, agentConfig.id),
         // The agent's learned expertise, which an in-app run gets from the
         // context engine; a hetero run is dispatched before that is built.
         // Learned expertise is the agent's memory, which `runtimePrompt: 'none'` leaves out.
@@ -406,7 +404,6 @@ export const prepareHeteroRun = async (
     : joinSystemContext(
         shareGate ? shareVisitorContextPrompt : undefined,
         providerContext,
-        projectContext,
         viewedTaskContext,
         selectionContext,
         // When the user sent this turn, in their timezone: the CLI's own clock is

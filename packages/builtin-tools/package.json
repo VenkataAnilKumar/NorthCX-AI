@@ -50,7 +50,6 @@
     "@northcx/builtin-tool-northcx-agent": "workspace:*",
     "@northcx/builtin-tool-notebook": "workspace:*",
     "@northcx/builtin-tool-page-agent": "workspace:*",
-    "@northcx/builtin-tool-project": "workspace:*",
     "@northcx/builtin-tool-remote-device": "workspace:*",
     "@northcx/builtin-tool-self-iteration": "workspace:*",
     "@northcx/builtin-tool-skill-maintainer": "workspace:*",

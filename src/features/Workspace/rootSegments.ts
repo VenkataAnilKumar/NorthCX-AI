@@ -31,6 +31,7 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'memory',
   'page',
   'people',
+  // Projects were removed; old links must not read as a workspace address.
   'project',
   'projects',
   'quality',

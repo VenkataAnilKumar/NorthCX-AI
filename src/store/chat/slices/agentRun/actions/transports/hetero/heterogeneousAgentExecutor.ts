@@ -90,11 +90,7 @@ import { buildLocalResumeReplay } from './localResumeReplay';
 import { applyLocalModeReport, registerLocalRunControls } from './localRunControls';
 import { claimLocalRunFee, type LocalRunFeeClaim, settleLocalRunFee } from './localRunFee';
 import { type LocalSteer, startLocalSteer } from './localSteer';
-import {
-  buildLocalHeterogeneousSystemContext,
-  localSystemPrompt,
-  readUncommitted,
-} from './localSystemContext';
+import { buildLocalHeterogeneousSystemContext, localSystemPrompt } from './localSystemContext';
 import { createMessageWriteBatcher, type ToolMessageUpdateOperation } from './messageWriteBatcher';
 import { createPendingCreateLedger } from './pendingCreateLedger';
 import { waitForPersistQueue } from './persistQueue';
@@ -2313,7 +2309,6 @@ export const executeHeterogeneousAgent = async (
         hasHistoryElsewhere(getTopicMetadataById(get(), context.topicId), workingDirectory)
           ? buildEditedTopicPreviousConversation(replaySource, assistantMessageId)
           : undefined,
-      uncommittedChanges: await readUncommitted(get(), params),
     });
 
     // When resuming, the prior turns rebuild a garbage-collected Claude Code transcript.

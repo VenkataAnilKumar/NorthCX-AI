@@ -314,7 +314,6 @@ const Overview = memo<OverviewProps>(
             unvouched={!view.vouched}
             actions={
               <PullRequestRowMenu
-                topicId={topicId}
                 view={view}
                 onDismiss={
                   onDismissPullRequest &&

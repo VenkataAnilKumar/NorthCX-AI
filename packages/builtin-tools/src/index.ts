@@ -36,7 +36,6 @@ import {
   resolveNorthCXAgentManifest,
 } from '@northcx/builtin-tool-northcx-agent';
 import { PageAgentManifest } from '@northcx/builtin-tool-page-agent';
-import { ProjectManifest } from '@northcx/builtin-tool-project';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { selfFeedbackIntentManifest } from '@northcx/builtin-tool-self-iteration';
 import { SkillMaintainerManifest } from '@northcx/builtin-tool-skill-maintainer';
@@ -552,14 +551,6 @@ const builtinToolRegistry: NorthCXBuiltinTool[] = [
   {
     identifier: CanvasManifest.identifier,
     manifest: CanvasManifest,
-    type: 'builtin',
-  },
-  {
-    // Project conversations only: server-side discovery injects it there.
-    discoverable: false,
-    hidden: true,
-    identifier: ProjectManifest.identifier,
-    manifest: ProjectManifest,
     type: 'builtin',
   },
   {

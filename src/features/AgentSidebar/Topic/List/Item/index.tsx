@@ -11,7 +11,7 @@ import {
   Tooltip,
   useTheme,
 } from '@lobehub/ui';
-import { AGENT_CHAT_TOPIC_URL, DEFAULT_INBOX_AVATAR } from '@northcx/const';
+import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
 import type { ChatTopicMetadata, ChatTopicStatus } from '@northcx/types';
 import { formatElapsedClockTime } from '@northcx/utils';
 import {
@@ -27,7 +27,6 @@ import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AgentAvatar from '@/components/AgentAvatar';
 import DotsLoading from '@/components/DotsLoading';
 import { TOPIC_STATUS_VISUALS } from '@/components/ExecutionStatus';
 import RingLoadingIcon from '@/components/RingLoading';
@@ -40,14 +39,13 @@ import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
 import { useHasDraft } from '@/features/ChatInput/draftStorage';
 import { startTopicDrag } from '@/features/ChatInput/InputEditor/ReferTopic/topicDragData';
 import NavItem from '@/features/NavPanel/components/NavItem';
-import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
 import TopicCreatorAvatar, { useTopicCreator } from '@/features/TopicCreatorAvatar';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { getPlatformIcon } from '@/helpers/chatPlatformIcon';
 import { getWorkingDirectoryName } from '@/helpers/workingDirectoryPath';
 import { useTopicOnlyMine } from '@/hooks/useTopicOnlyMine';
 import { useAgentStore } from '@/store/agent';
-import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
+import { agentSelectors } from '@/store/agent/selectors';
 import { useBriefStore } from '@/store/brief';
 import { briefListSelectors } from '@/store/brief/selectors';
 import { useChatStore } from '@/store/chat';
@@ -60,8 +58,6 @@ import { useTopicHoverPrefetch } from '../../hooks/topicHoverPrefetch/useTopicHo
 import { markSidebarTopicActivation } from '../../hooks/useScrollActiveTopicIntoView';
 import { useTopicNavigation } from '../../hooks/useTopicNavigation';
 import ThreadList from '../../TopicListContent/ThreadList';
-import { useTopicListScope } from '../../TopicListScope';
-import { useScopedTopic } from '../../useScopedTopics';
 import Actions from './Actions';
 import TopicItemContextMenu from './ContextMenu';
 import InlineTitleEditor from './InlineTitleEditor';
@@ -225,7 +221,6 @@ interface TopicItemProps {
    * grouping) suppress the row's leading agent avatar — the identity lives in
    * the header, and the row keeps its status/identity icons instead.
    */
-  suppressAgentAvatar?: boolean;
   title: string;
   /** `topic.trigger` — a webhook-started topic marks the row's identity slot. */
   trigger?: string | null;
@@ -261,22 +256,17 @@ const TopicItemRow = memo<TopicItemRowProps>(
     isTopicActive,
     navRef,
     showThreadList,
-    suppressAgentAvatar,
   }) => {
-    const scopedTopic = useScopedTopic(id);
-    const scope = useTopicListScope();
-    const inboxId = useAgentStore(builtinAgentSelectors.inboxAgentId);
     const { t } = useTranslation('topic');
     const { isDarkMode } = useTheme();
     const showRunningTime = useUserStore(preferenceSelectors.topicShowRunningTime);
     // Rows render by the dozen, so agent-level reads share ONE subscription.
     // Only workspace-shared (`public`) agents get the creator avatar — a
     // workspace-private agent's topics all belong to the viewer.
-    const [fallbackAgentId, isSharedAgent] = useAgentStore((s) => [
+    const [activeAgentId, isSharedAgent] = useAgentStore((s) => [
       s.activeAgentId,
       agentSelectors.currentAgentVisibility(s) === 'public',
     ]);
-    const activeAgentId = scopedTopic?.agentId ?? fallbackAgentId;
     const activeWorkspaceSlug = useActiveWorkspaceSlug();
     // Creator of the topic — resolves only inside an active workspace; drives
     // the identity-first icon layout below.
@@ -298,11 +288,8 @@ const TopicItemRow = memo<TopicItemRowProps>(
     // Construct href for cmd+click support
     const href = useMemo(() => {
       if (!activeAgentId || !id) return undefined;
-      return buildWorkspaceAwarePath(
-        scope ? getProjectTopicPath(scope.projectId, id) : AGENT_CHAT_TOPIC_URL(activeAgentId, id),
-        activeWorkspaceSlug,
-      );
-    }, [activeAgentId, activeWorkspaceSlug, id, scope]);
+      return buildWorkspaceAwarePath(AGENT_CHAT_TOPIC_URL(activeAgentId, id), activeWorkspaceSlug);
+    }, [activeAgentId, activeWorkspaceSlug, id]);
 
     const [isLoading, isUnreadCompleted, hasLocalRunningRuntime, isRuntimeVisiblyRunning] =
       useChatStore((s) => [
@@ -598,28 +585,15 @@ const TopicItemRow = memo<TopicItemRowProps>(
     // shrinks into a bottom-right corner badge. Personal mode keeps the
     // original layout untouched.
     const ownIconNode = statusIconNode ?? identityIconNode;
-    const leadingIconNode =
-      scopedTopic && !suppressAgentAvatar ? (
-        <AgentAvatar
-          agentId={scopedTopic.agentId}
-          name={scopedTopic.agentName || scopedTopic.agentTitle || undefined}
-          shape={'circle'}
-          size={20}
-          title={scopedTopic.agentName || scopedTopic.agentTitle || undefined}
-          avatar={
-            scopedTopic.agentAvatar ||
-            (activeAgentId === inboxId ? DEFAULT_INBOX_AVATAR : undefined)
-          }
-        />
-      ) : author ? (
-        <TopicCreatorAvatar
-          botCreator={metadata?.botCreator}
-          corner={ownIconNode}
-          userId={creatorUserId}
-        />
-      ) : (
-        (ownIconNode ?? idleIconPlaceholder)
-      );
+    const leadingIconNode = author ? (
+      <TopicCreatorAvatar
+        botCreator={metadata?.botCreator}
+        corner={ownIconNode}
+        userId={creatorUserId}
+      />
+    ) : (
+      (ownIconNode ?? idleIconPlaceholder)
+    );
 
     const navItem = (
       <TopicItemContextMenu fav={fav} id={id} status={status} title={title} onRename={startEditing}>
@@ -649,7 +623,6 @@ const TopicItemRow = memo<TopicItemRowProps>(
           )}
           extra={
             <>
-              {scopedTopic && !suppressAgentAvatar && ownIconNode}
               <TopicMigrationIndicator agentId={activeAgentId} topicId={id} />
               {/* Gated on the SAME boolean that draws the running ring: both say
                   "this row is visibly running", and a row that stopped spinning
@@ -743,7 +716,6 @@ TopicItemRow.displayName = 'TopicItemRow';
  */
 const TopicItem = memo<TopicItemProps>((props) => {
   const { id } = props;
-  const scope = useTopicListScope();
   const {
     focusTopicPopup,
     navigateToTopic,
@@ -771,9 +743,9 @@ const TopicItem = memo<TopicItemProps>((props) => {
       {...props}
       defaultTopicActive={Boolean(active && !isInAgentSubRoute && !isInTopicContextRoute)}
       navRef={navRef}
-      showThreadList={Boolean(!scope && id && id === urlTopicId)}
+      showThreadList={Boolean(id && id === urlTopicId)}
       isTopicActive={Boolean(
-        (scope ? isRouteTopicActive : active || isRouteTopicActive) &&
+        (active || isRouteTopicActive) &&
         !hasActiveThread &&
         (!isInAgentSubRoute || isRouteTopicActive),
       )}

@@ -6,7 +6,6 @@ import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ConnectorGate from '@/features/Integrations/ConnectorGate';
 import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import SkillDetail from './index';
@@ -259,17 +258,6 @@ describe('SkillDetail', () => {
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
     },
   );
-
-  it('waits for translations before showing GitHub repository access on a cold load', () => {
-    mocks.githubLocaleReady = false;
-    const cold = render(<ConnectorGate identifier="github">{null}</ConnectorGate>);
-    expect(screen.queryByText('Repository access')).toBeNull();
-    cold.unmount();
-
-    mocks.githubLocaleReady = true;
-    render(<ConnectorGate identifier="github">{null}</ConnectorGate>);
-    expect(screen.getByText('Repository access')).toBeTruthy();
-  });
 
   it('offers a Configure migration action for an un-migrated legacy custom MCP', async () => {
     // Legacy `user_installed_plugins` custom MCP with an mcp config but no

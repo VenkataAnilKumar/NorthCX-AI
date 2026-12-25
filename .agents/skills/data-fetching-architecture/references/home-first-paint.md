@@ -23,7 +23,7 @@ the browser.
   another storage framework or duplicate the same data across caches without a
   demonstrated need.
 - Synchronous local restoration may run during pre-paint initialization, as in
-  the `useLayoutEffect` hydration path in `src/store/project/store.ts`. This is not
+  the `useLayoutEffect` hydration path in `src/store/agent/slices/builtin/action.ts`. This is not
   permission to fetch APIs in effects. IndexedDB hydration is asynchronous: account for its readiness instead
   of assuming persisted data is immediately available. With no usable cache, reserve
   stable space or show a bounded loading state until the relevant data resolves.

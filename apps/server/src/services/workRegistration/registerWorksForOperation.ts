@@ -479,13 +479,7 @@ export const registerWorksForOperation = async (
   // links pull requests into them.
   const pullRequestLinking = params.agentShareVisitor
     ? undefined
-    : createShellPullRequestLinking({
-        db: serverDB,
-        topicId,
-        userId,
-        workModel,
-        workspaceId,
-      });
+    : createShellPullRequestLinking({ topicId, workModel });
   const shellOutcome = await registerShellWorks({
     agentId: completingOp.agentId,
     cumulativeCost,
@@ -643,7 +637,6 @@ export const registerWorksForOperation = async (
     fileService,
     marketService,
     sandboxCwd: sandbox.cwd,
-    sandboxInitialization: sandbox.initialization,
     sandboxInstanceId: sandbox.environment,
     sandboxMode: sandbox.mode,
     sandboxSpecification: sandbox.specification,

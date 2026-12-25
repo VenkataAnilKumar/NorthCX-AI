@@ -12,7 +12,7 @@ export const MAX_STORED_TASK_LIST_COLLAPSE_SCOPES = 50;
 
 /**
  * Which view a set of folded groups belongs to: the page scope
- * (`taskListFilterScopeKey`: workspace + global / agent / project page) plus
+ * (`taskListFilterScopeKey`: workspace + global / agent page) plus
  * the tab, so "All tasks" and each "My tasks" tab fold independently, as
  * Linear keeps one set per view.
  */

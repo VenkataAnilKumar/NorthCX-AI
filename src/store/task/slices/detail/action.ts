@@ -33,7 +33,6 @@ import {
   buildOptimisticPropertyActivity,
 } from './optimisticActivity';
 import { taskDetailResource, taskRefIdResource } from './projection';
-import { projectMoveRefusalTitle } from './projectMoveRefusal';
 import type { TaskDetailDispatch } from './reducer';
 import { findSubtaskParentId, taskDetailReducer } from './reducer';
 
@@ -53,8 +52,6 @@ export interface TaskUpdatePayload {
   name?: string;
   parentTaskId?: string | null;
   priority?: number;
-  /** `null` takes the task out of its project. */
-  projectId?: string | null;
 }
 
 export interface TaskUpdateOptions {
@@ -568,7 +565,6 @@ export class TaskDetailSliceActionImpl {
     name?: string;
     parentTaskId?: string;
     priority?: number;
-    projectId?: string;
     schedulePattern?: string;
     scheduleTimezone?: string;
     visibility?: 'private' | 'public';
@@ -902,7 +898,6 @@ export class TaskDetailSliceActionImpl {
       ...task,
       ...(data.name !== undefined ? { name: data.name } : {}),
       ...(data.priority !== undefined ? { priority: data.priority } : {}),
-      ...(data.projectId !== undefined ? { projectId: data.projectId } : {}),
       ...(data.assigneeAgentId !== undefined ? { assigneeAgentId: data.assigneeAgentId } : {}),
       ...(data.assigneeUserId !== undefined ? { assigneeUserId: data.assigneeUserId } : {}),
     }));
@@ -932,15 +927,6 @@ export class TaskDetailSliceActionImpl {
               ...options,
               source: 'external',
             }));
-        // A refused project move has nothing unsaved: the rollback refetch above
-        // already shows the server's value, so the header must not stay on
-        // "failed". The toast names what blocks the move, with no retry.
-        const refusal = data.projectId !== undefined ? projectMoveRefusalTitle(error) : undefined;
-        if (refusal) {
-          saveToast(error, { hideCause: true, title: refusal });
-          this.#get().internal_setTaskSaveStatus(id, 'idle');
-          return;
-        }
         saveToast(error, { retry });
       },
       setStatus: (status) => this.#get().internal_setTaskSaveStatus(id, status),
@@ -957,50 +943,10 @@ export class TaskDetailSliceActionImpl {
       assigneeAgentId !== undefined ||
       assigneeUserId !== undefined ||
       data.parentTaskId !== undefined ||
-      data.priority !== undefined ||
-      // The optimistic patch drops the row from its old project's lists; only a
-      // refetch can add it to the lists of the project it moved into.
-      data.projectId !== undefined
+      data.priority !== undefined
     ) {
       await Promise.all([this.#get().refreshTaskList(), refreshPatchedTargets()]).catch(() => {});
     }
-  };
-
-  /**
-   * File a task without a project, together with all its subtasks, under
-   * `projectId`. `updateTask` moves one row, which the server refuses for a task
-   * with subtasks; this moves the whole tree in one write. No optimistic patch:
-   * the subtasks are spread over lists and cached details, so a refetch shows
-   * the result instead.
-   */
-  moveTaskTreeToProject = async (id: string, projectId: string): Promise<boolean> => {
-    id = this.#get().taskRefIndex[id] ?? id;
-    const moved = await runMutation(this.#set, this.#get, {
-      mutate: async () => {
-        await taskService.moveTreeToProject(id, projectId);
-        return true;
-      },
-      name: 'moveTaskTreeToProject',
-      onError: (error) => {
-        const refusal = projectMoveRefusalTitle(error);
-        if (refusal) {
-          saveToast(error, { hideCause: true, title: refusal });
-          this.#get().internal_setTaskSaveStatus(id, 'idle');
-          return;
-        }
-        saveToast(error, {
-          retry: () => void this.#get().moveTaskTreeToProject(id, projectId),
-        });
-      },
-      rethrow: false,
-      setStatus: (status) => this.#get().internal_setTaskSaveStatus(id, status),
-    });
-    if (!moved) return false;
-
-    await Promise.all([this.#get().refreshTaskList(), this.internal_refreshTaskDetail(id)]).catch(
-      () => {},
-    );
-    return true;
   };
 
   useFetchTaskDetail = (taskRef?: string) => {

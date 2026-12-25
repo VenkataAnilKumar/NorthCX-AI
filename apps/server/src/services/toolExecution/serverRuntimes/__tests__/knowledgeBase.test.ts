@@ -19,8 +19,6 @@ const mocks = vi.hoisted(() => ({
   createDocument: vi.fn(),
   findKnowledgeBase: vi.fn(),
   getAgentAssignedKnowledge: vi.fn(),
-  getEnabledKnowledgeBaseIds: vi.fn(),
-  getEnabledKnowledgeBaseIdsForTask: vi.fn(),
   getDocumentById: vi.fn(),
   semanticSearchForChat: vi.fn(),
   updateDocumentFromInput: vi.fn(),
@@ -29,15 +27,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/database/models/agent', () => ({
   AgentModel: vi.fn().mockImplementation(function () {
     return { getAgentAssignedKnowledge: mocks.getAgentAssignedKnowledge };
-  }),
-}));
-
-vi.mock('@/database/models/project', () => ({
-  ProjectModel: vi.fn().mockImplementation(function () {
-    return {
-      getEnabledKnowledgeBaseIds: mocks.getEnabledKnowledgeBaseIds,
-      getEnabledKnowledgeBaseIdsForTask: mocks.getEnabledKnowledgeBaseIdsForTask,
-    };
   }),
 }));
 
@@ -100,8 +89,6 @@ const createRuntime = (context: Partial<ToolExecutionContext> = {}) =>
 describe('knowledgeBaseRuntime searchKnowledgeBase scope', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.getEnabledKnowledgeBaseIds.mockResolvedValue([]);
-    mocks.getEnabledKnowledgeBaseIdsForTask.mockResolvedValue([]);
   });
 
   it('reports an empty scope instead of "no relevant files" when the agent has no attached knowledge base', async () => {
@@ -137,32 +124,6 @@ describe('knowledgeBaseRuntime searchKnowledgeBase scope', () => {
       expect.objectContaining({ knowledgeIds: ['kb_product'], query: 'launch checklist' }),
     );
     expect(result.content).toContain('No relevant files found');
-  });
-
-  it('searches the project knowledge for an agent talking inside a project', async () => {
-    // A project coordinator has no knowledge of its own and no task: before the
-    // project scope reached the runtime, its search always came back empty.
-    mocks.getAgentAssignedKnowledge.mockResolvedValue({
-      files: [],
-      knowledgeBases: [{ enabled: true, id: 'kb_agent' }],
-    });
-    mocks.getEnabledKnowledgeBaseIds.mockResolvedValue(['kb_project', 'kb_agent']);
-    mocks.semanticSearchForChat.mockResolvedValue({
-      chunks: [],
-      documents: [],
-      fileResults: [],
-      totalResults: 0,
-    });
-
-    await createRuntime({ projectId: 'proj_apollo', taskId: 'task_1' }).searchKnowledgeBase({
-      query: 'launch checklist',
-    });
-
-    expect(mocks.getEnabledKnowledgeBaseIds).toHaveBeenCalledWith('proj_apollo');
-    expect(mocks.getEnabledKnowledgeBaseIdsForTask).not.toHaveBeenCalled();
-    expect(mocks.semanticSearchForChat).toHaveBeenCalledWith(
-      expect.objectContaining({ knowledgeIds: ['kb_agent', 'kb_project'] }),
-    );
   });
 });
 
@@ -250,8 +211,6 @@ describe('knowledgeBaseRuntime restricted knowledge bases', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getAgentAssignedKnowledge.mockResolvedValue({ files: [], knowledgeBases: [] });
-    mocks.getEnabledKnowledgeBaseIds.mockResolvedValue([]);
-    mocks.getEnabledKnowledgeBaseIdsForTask.mockResolvedValue([]);
     mocks.getKnowledgeBaseIdsMountedByBrowsers.mockResolvedValue([]);
     mocks.getRestrictedKnowledgeBaseIds.mockResolvedValue([]);
     mocks.assertKnowledgeBaseBrowsable.mockResolvedValue(undefined);
@@ -293,7 +252,7 @@ describe('knowledgeBaseRuntime restricted knowledge bases', () => {
     expect(result.success).toBe(true);
     expect(mocks.getKnowledgeBaseIdsMountedByBrowsers).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ agentId: 'agt_research' }),
+      'agt_research',
       ['kb_hr'],
     );
     expect(mocks.queryKnowledgeItems).toHaveBeenCalledWith(

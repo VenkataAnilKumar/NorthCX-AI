@@ -12,7 +12,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { CalendarDays, LayoutList, Plus } from 'lucide-react';
-import { memo, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useSearchParams } from 'react-router';
 
@@ -33,12 +33,9 @@ import {
   TASK_COLLECTION_PAGE_SIZE,
 } from '@/store/task/slices/list/action';
 import { useHeaderActionSize } from '@/styles/density';
-import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { createTaskModal } from '../CreateTaskModal';
-import { useTaskProjectList } from '../features/useTaskProjectList';
 import { ScheduledTaskTable } from '../ScheduledTaskTable';
-import Breadcrumb from '../shared/Breadcrumb';
 import {
   resolveMyTaskScope,
   resolveTaskCollection,
@@ -65,7 +62,6 @@ import KanbanBoard from './KanbanBoard';
 import type { TaskListViewOptions } from './listViewOptions';
 import {
   dropMissingLabelGroupings,
-  dropProjectGrouping,
   normalizeTaskListViewOptions,
   toStoredTaskListViewOptions,
 } from './listViewOptions';
@@ -99,28 +95,16 @@ interface TaskPageHeaderVisibilityParams {
   agentId?: string;
   isEmptyHero: boolean;
   isMobile: boolean;
-  /** The mobile bundle, whose header already leads back to the scope. */
-  mobileSurface?: boolean;
-  projectId?: string;
 }
 
 export const getTaskPageHeaderVisibility = ({
   agentId,
   isEmptyHero,
   isMobile,
-  mobileSurface = false,
-  projectId,
 }: TaskPageHeaderVisibilityParams) => {
-  // The global page's own crumb is the `tasks` tab, so the breadcrumb only
-  // earns its place once the list is scoped to an agent or a project.
-  const isScoped = !!(agentId || projectId);
-  const isGlobalEmpty = !isScoped && isEmptyHero;
+  const isGlobalEmpty = !agentId && isEmptyHero;
 
   return {
-    // The mobile header only fits the tabs; its back button and the agent /
-    // project drawer already lead to the scope the breadcrumb names. A narrow
-    // desktop window has neither, so it keeps the breadcrumb.
-    showBreadcrumb: isScoped && !mobileSurface,
     showTaskAgentPanelToggle: !isGlobalEmpty && shouldRenderTaskAgentPanelToggle(isMobile),
     showViewOptions: !isGlobalEmpty,
   };
@@ -179,10 +163,6 @@ interface AgentTasksPageProps {
    * shows tasks across all agents.
    */
   agentId?: string;
-  /** Extra header actions of the task list, e.g. a project's Linear sync. */
-  headerActions?: ReactNode;
-  /** When provided, shows the complete task workspace scoped to one project. */
-  projectId?: string;
 }
 
 const COLLECTION_PAGE_SIZE = TASK_COLLECTION_PAGE_SIZE;
@@ -224,20 +204,6 @@ export const getScheduledTaskViewOptions = (
   groupBy: 'none',
   subGroupBy: 'none',
 });
-
-/**
- * Whether a collection's project groups need the project list to be told apart.
- * Judged on what the collection renders: the scheduled tab never groups by
- * project, so a stored `project` must not hold it behind the project request.
- */
-export const collectionGroupsByProject = (
-  collection: TaskCollection,
-  viewOptions: TaskListViewOptions,
-): boolean => {
-  const { groupBy, subGroupBy } =
-    collection === 'scheduled' ? getScheduledTaskViewOptions(viewOptions) : viewOptions;
-  return groupBy === 'project' || subGroupBy === 'project';
-};
 
 /**
  * "My tasks" additionally sends `completedTasks` as a server filter
@@ -286,7 +252,7 @@ export const resolveTaskCollectionView = (
   return viewMode === 'kanban' ? 'board' : 'list';
 };
 
-const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, projectId }) => {
+const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId }) => {
   const { t } = useTranslation('chat');
   const headerActionSmallSize = useHeaderActionSize(true);
   const navigate = useWorkspaceAwareNavigate();
@@ -304,8 +270,8 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
   // Member assignment is a workspace concept (a task now carries a member
   // owner alongside its executor agent), so "My tasks" only earns its tab on
   // the global page of a workspace: personal mode has no members, and the
-  // agent/project scopes keep their own focused lists.
-  const showMineCollection = !!activeWorkspaceId && !agentId && !projectId;
+  // agent scope keeps its own focused list.
+  const showMineCollection = !!activeWorkspaceId && !agentId;
   const collection = resolveTaskCollection(searchParams, { allowMine: showMineCollection });
   const isScheduledCollection = collection === 'scheduled';
   const isMineCollection = collection === 'mine';
@@ -326,8 +292,8 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
   // The Linear-style filter is kept per list scope (workspace + page) and
   // applied server-side by every collection, so paginated pages and board
   // columns count only the matching tasks.
-  const filterFields = useTaskFilterFields({ agentId, projectId });
-  const pageScope = taskListFilterScopeKey({ agentId, projectId, workspaceId: activeWorkspaceId });
+  const filterFields = useTaskFilterFields({ agentId });
+  const pageScope = taskListFilterScopeKey({ agentId, workspaceId: activeWorkspaceId });
   const [storedFilter, setFilter] = useTaskListFilter(pageScope);
   const filter = useMemo(
     () =>
@@ -348,33 +314,20 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
           .join(',')
       : undefined,
   );
-  // The one read of the project list for this page; rows map ids through its cache.
-  const {
-    enabled: projectsEnabled,
-    error: projectsError,
-    projects,
-    retry: retryProjects,
-  } = useTaskProjectList();
-  const canGroupByProject = projectsEnabled && !projectId;
-  const viewOptions = useMemo(() => {
-    const options = dropMissingLabelGroupings(
-      normalizeTaskListViewOptions(rawViewOptions),
-      labelGroupIdsKey === undefined
-        ? undefined
-        : new Set(labelGroupIdsKey.split(',').filter(Boolean)),
-    );
-    return canGroupByProject ? options : dropProjectGrouping(options);
-  }, [canGroupByProject, rawViewOptions, labelGroupIdsKey]);
-  // Project groups cannot be told apart until the list that names them loads, so
-  // a list view holds its skeleton, or surfaces the failure, instead of
-  // flashing every task under "No project".
-  const needsProjectList = !projects && collectionGroupsByProject(collection, viewOptions);
-  const projectListError = needsProjectList ? projectsError : undefined;
-  const isProjectListPending = needsProjectList && !projectsError;
+  const viewOptions = useMemo(
+    () =>
+      dropMissingLabelGroupings(
+        normalizeTaskListViewOptions(rawViewOptions),
+        labelGroupIdsKey === undefined
+          ? undefined
+          : new Set(labelGroupIdsKey.split(',').filter(Boolean)),
+      ),
+    [rawViewOptions, labelGroupIdsKey],
+  );
   // Group headers of the ordinary list offer the board's column create entry.
   const groupCreateScope = useMemo(
-    () => (canCreateTask ? { agentId, projectId } : undefined),
-    [agentId, canCreateTask, projectId],
+    () => (canCreateTask ? { agentId } : undefined),
+    [agentId, canCreateTask],
   );
   const useFetchTaskList = useTaskStore((s) => s.useFetchTaskList);
   // Keep the sync handle for `error` + `mutate` (the error/Retry state) and the
@@ -388,11 +341,7 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
   // groups, so there only the single page behind the empty-hero decision runs.
   // The calendar fetches its own month, so there too only that first page runs.
   const isListView = collectionView === 'list';
-  const listScope = projectId
-    ? { projectId, visibility: 'all' as const }
-    : agentId
-      ? { agentId }
-      : { allAgents: true };
+  const listScope = agentId ? { agentId } : { allAgents: true };
   const { error, isLoading, isRevalidating, mutate, queryKey } = useFetchTaskList({
     ...listScope,
     automated: false,
@@ -436,7 +385,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
     filter,
     limit: COLLECTION_PAGE_SIZE,
     offset: (collectionPage - 1) * COLLECTION_PAGE_SIZE,
-    projectId,
     recentRuns: SCHEDULED_TASK_RECENT_RUNS,
   });
   const useFetchMyTaskList = useTaskStore((s) => s.useFetchMyTaskList);
@@ -460,7 +408,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
     isMineCollection ? myTaskScope : '',
     collectionPage,
     agentId ?? '',
-    projectId ?? '',
   ].join(':');
   const myTaskViewOptions = useMemo(() => getMyTaskViewOptions(viewOptions), [viewOptions]);
   const filterKey = JSON.stringify(filter ?? null);
@@ -515,7 +462,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
     createTaskModal({
       agentId,
       lockAssignee: !!agentId,
-      projectId,
       // Docking would close the modal into an inline entry "My tasks" never renders.
       showInlineToggle: !isMineCollection,
       onCreated: (task) => {
@@ -530,7 +476,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
     createActionBehavior.mode,
     isMineCollection,
     navigate,
-    projectId,
     taskListOrigin,
     updateSystemStatus,
   ]);
@@ -542,7 +487,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
       createTaskModal({
         agentId,
         lockAssignee: !!agentId,
-        projectId,
         schedule: true,
         schedulePattern,
         // The scheduled tab has no inline entry to dock into.
@@ -554,7 +498,7 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
         },
       });
     },
-    [agentId, canCreateTask, navigate, projectId, taskListOrigin],
+    [agentId, canCreateTask, navigate, taskListOrigin],
   );
   const handleCreateScheduledTask = useCallback(
     () => openScheduledTaskModal(),
@@ -639,8 +583,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
       isOrdinaryCollection,
     }),
     isMobile,
-    mobileSurface: isMobileSurface(),
-    projectId,
   });
   // Find is a keyboard-first desktop entry; the narrow header keeps the filter menu's
   // "Content contains" for the same condition.
@@ -651,7 +593,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
     <Text weight={600}>{t(isScheduledCollection ? 'taskList.scheduled.title' : 'tab.tasks')}</Text>
   ) : (
     <Flexbox horizontal align={'center'} gap={8}>
-      {projectId && headerVisibility.showBreadcrumb && <Breadcrumb />}
       <TaskCollectionTabs
         showMine={showMineCollection}
         value={collection}
@@ -700,7 +641,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
     <TaskListOriginContext value={taskListOrigin}>
       <Flexbox flex={1} height={'100%'}>
         <NavHeader
-          styles={projectId && !agentId ? { left: { gap: 8, paddingLeft: 4 } } : undefined}
           left={
             <Flexbox horizontal align={'center'} gap={8}>
               {headerLeft}
@@ -713,8 +653,7 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
               {(headerVisibility.showViewOptions || hasFilter) && (
                 <TaskFilterButton fields={filterFields} filter={filter} setFilter={setFilter} />
               )}
-              {isOrdinaryCollection && !agentId && !projectId && <TaskListVisibilityFilter />}
-              {isOrdinaryCollection && headerActions}
+              {isOrdinaryCollection && !agentId && <TaskListVisibilityFilter />}
               {isOrdinaryCollection && (inlineCollapsed || !isListView) && (
                 <ActionIcon
                   disabled={createActionBehavior.disabled}
@@ -746,7 +685,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
               {/* The scheduled tab's only view choice is the header tabs above. */}
               {headerVisibility.showViewOptions && !isScheduledCollection && (
                 <TasksGroupConfig
-                  canGroupByProject={canGroupByProject}
                   options={viewOptions}
                   pinnedOptions={isMineCollection ? PAGINATED_COLLECTION_PINNED_OPTIONS : undefined}
                   setOptions={setViewOptions}
@@ -782,7 +720,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
               agentId={agentId}
               canCreate={canCreateTask}
               filter={filter}
-              projectId={projectId}
               routeScope={routeScope}
               onCreateScheduled={openScheduledTaskModal}
             />
@@ -820,7 +757,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
                 emptyDescription={filterEmptyDescription}
                 error={collectionSWR.error}
                 filter={filter}
-                hideProject={!!projectId}
                 routeScope={routeScope}
                 selectionScope={collectionSelectionScope}
                 tasks={collectionTasks}
@@ -842,9 +778,8 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
                 collapseScope={taskListCollapseScopeKey(pageScope, `mine:${myTaskScope}`)}
                 data={isCollectionListInit || undefined}
                 emptyAction={filterEmptyAction}
-                error={collectionSWR.error ?? projectListError}
+                error={collectionSWR.error}
                 filter={filter}
-                hideProject={!!projectId}
                 items={collectionTasks}
                 options={myTaskViewOptions}
                 routeScope={routeScope}
@@ -858,11 +793,9 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
                   )
                 }
                 isLoading={
-                  collectionSWR.isLoading ||
-                  isProjectListPending ||
-                  (!isCollectionListInit && !collectionSWR.error)
+                  collectionSWR.isLoading || (!isCollectionListInit && !collectionSWR.error)
                 }
-                onRetry={() => (projectListError ? retryProjects() : collectionSWR.mutate())}
+                onRetry={() => collectionSWR.mutate()}
               />
             )}
             {(collectionTasksTotal > COLLECTION_PAGE_SIZE || collectionPage > 1) && (
@@ -878,7 +811,7 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
             )}
           </WideScreenContainer>
         ) : isEmptyHero ? (
-          <EmptyState agentId={agentId} projectId={projectId} />
+          <EmptyState agentId={agentId} />
         ) : isBoardView ? (
           <Flexbox flex={1} style={{ overflowX: 'auto', overflowY: 'hidden' }}>
             <KanbanBoard
@@ -886,7 +819,6 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
               emptyDescription={filterEmptyDescription}
               filter={filter}
               options={viewOptions}
-              projectId={projectId}
               routeScope={routeScope}
               onRevalidatingChange={setBoardRevalidating}
             />
@@ -900,11 +832,7 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
             wrapperStyle={{ flex: 1, overflowY: 'auto' }}
           >
             {!inlineCollapsed && (
-              <CreateTaskInlineEntry
-                agentId={agentId}
-                lockAssignee={!!agentId}
-                projectId={projectId}
-              />
+              <CreateTaskInlineEntry agentId={agentId} lockAssignee={!!agentId} />
             )}
             <TaskList
               collapseScope={taskListCollapseScopeKey(pageScope, 'tasks')}
@@ -912,14 +840,13 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
               data={isTaskListInit || undefined}
               emptyAction={filterEmptyAction}
               emptyDescription={filterEmptyDescription}
-              error={error ?? projectListError}
+              error={error}
               filter={filter}
-              hideProject={!!projectId}
-              isLoading={isLoading || isProjectListPending || (!isTaskListInit && !error)}
+              isLoading={isLoading || (!isTaskListInit && !error)}
               options={viewOptions}
               queryKey={queryKey}
               routeScope={routeScope}
-              onRetry={() => (projectListError ? retryProjects() : mutate())}
+              onRetry={() => mutate()}
               onShowHiddenCompleted={handleShowHiddenCompleted}
             />
           </WideScreenContainer>

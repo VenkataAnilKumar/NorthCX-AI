@@ -54,12 +54,10 @@ describe('mobileRouter agent share route', () => {
 describe('mobileRouter task routes', () => {
   it.each([
     ['/tasks', {}],
-    ['/goals', {}],
     ['/task/tsk_1', { taskId: 'tsk_1' }],
     // The `:slug?` tail is the readable title segment; it never resolves the
     // task, so pre-slug links keep matching the same route.
     ['/task/tsk_1/fix-login', { slug: 'fix-login', taskId: 'tsk_1' }],
-    ['/goal/gol_1', { goalId: 'gol_1' }],
     ['/agent/agt_1/task/tsk_1', { aid: 'agt_1', taskId: 'tsk_1' }],
   ])('mounts %s under the shared task workspace layout', (pathname, params) => {
     const taskWorkspace = matchRoutes(mobileRoutes, '/tasks')!.at(-3)!.route;
@@ -208,30 +206,6 @@ describe('mobileRouter page routes', () => {
   });
 });
 
-describe('mobileRouter acceptance routes', () => {
-  it('keeps the personal report and check routes unprefixed', () => {
-    expect(matchRoutes(mobileRoutes, '/acceptance/acc_1')?.at(-1)?.route.path).toBe(
-      '/acceptance/:acceptanceId',
-    );
-    expect(
-      matchRoutes(mobileRoutes, '/acceptance/acc_1/check/chk_1')?.at(-1)?.params,
-    ).toMatchObject({ acceptanceId: 'acc_1', checkId: 'chk_1' });
-  });
-
-  it('mirrors the report and check routes under a workspace slug', () => {
-    const report = matchRoutes(mobileRoutes, '/my-team/acceptance/acc_1');
-    const check = matchRoutes(mobileRoutes, '/my-team/acceptance/acc_1/check/chk_1');
-
-    expect(report?.some((match) => match.route.path === ':workspaceSlug')).toBe(true);
-    expect(report?.at(-1)?.route.path).toBe('acceptance/:acceptanceId');
-    expect(report?.at(-1)?.params).toMatchObject({
-      acceptanceId: 'acc_1',
-      workspaceSlug: 'my-team',
-    });
-    expect(check?.at(-1)?.params).toMatchObject({ acceptanceId: 'acc_1', checkId: 'chk_1' });
-  });
-});
-
 describe('mobileRouter Docs routes', () => {
   it('reuses the desktop Docs subtree and gives the header-less Works view a shell header', () => {
     const works = matchRoutes(mobileRoutes, '/resource/works')!.at(-1)!.route;
@@ -240,19 +214,5 @@ describe('mobileRouter Docs routes', () => {
     expect((works.handle as { mobileShellHeader?: boolean }).mobileShellHeader).toBe(true);
     expect((drive.handle as { mobileShellHeader?: boolean }).mobileShellHeader).toBeUndefined();
     expect(getRouteMetaFromHandle(works.handle)?.titleKey).toBe('navigation.resourceWorks');
-  });
-});
-
-describe('mobileRouter project channel links', () => {
-  // Channels have no mobile layout: a project's Channel link opens the project home.
-  it.each([
-    '/project/prj_1/channels/chn_1',
-    '/project/prj_1/channels/chn_1/settings',
-    '/acme/project/prj_1/channels/chn_1/threads/cht_1',
-  ])('redirects %s to the project home', (pathname) => {
-    const leaf = matchRoutes(mobileRoutes, pathname)?.at(-1)?.route;
-
-    expect(leaf?.path).toBe('channels/*');
-    expect((leaf?.element as ReactElement<{ to?: string }>).props.to).toBe('..');
   });
 });

@@ -116,7 +116,6 @@ const restoreRunContext = async (
       groupId: origin.groupId,
       isSubAgent: lineage?.isSubAgent,
       orchestrationRole: lineage?.orchestrationRole,
-      projectId: origin.projectId,
       scope: origin.scope,
       sessionId: origin.sessionId,
       subAgentProgress: lineage?.progressAnchor,

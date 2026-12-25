@@ -24,9 +24,9 @@ const writeIds = (key: string, ids: string[]) => {
   window.localStorage.setItem(key, JSON.stringify(ids));
 };
 
-export const useSwitcherRecents = (kind: 'agent' | 'project') => {
+export const useSwitcherRecents = () => {
   const workspaceId = useActiveWorkspaceId();
-  const key = `${STORAGE_PREFIX}:${workspaceId ?? 'personal'}:${kind}`;
+  const key = `${STORAGE_PREFIX}:${workspaceId ?? 'personal'}:agent`;
   const [ids, setIds] = useState<string[]>(() => readIds(key));
 
   useEffect(() => {

@@ -22,7 +22,6 @@ const pr = (
   linkedAt: new Date('2026-11-20T00:00:00Z'),
   number,
   repoFullName: 'northcx/northcx',
-  scm: null,
   source: 'created',
   status,
   title: null,
@@ -31,25 +30,6 @@ const pr = (
   workId: `work-${number}`,
   ...extra,
 });
-
-const appState = (state: 'closed' | 'merged' | 'open') =>
-  ({
-    autoFix: {
-      changeRequestId: 'scr',
-      enabled: true,
-      maxWakes: 3,
-      ownerTopic: null,
-      ownerTopicId: null,
-      wakeCount: 0,
-    },
-    ciStatus: null,
-    isDraft: false,
-    mergedAt: state === 'merged' ? new Date('2026-11-21T00:00:00Z') : null,
-    reviewDecision: null,
-    state,
-    title: null,
-    updatedAt: new Date(),
-  }) satisfies TopicPullRequestItem['scm'];
 
 describe('hasLandedPullRequests', () => {
   it.each([
@@ -96,30 +76,20 @@ describe('getArchivableTopics', () => {
 
 describe('getMergedPullRequestTopics', () => {
   it('selects the topics whose Work-row PRs have landed', () => {
-    const topics = [
-      topic('agent-merged'),
-      topic('app-merged'),
-      topic('app-reopened'),
-      topic('mixed'),
-      topic('none'),
-      topic('unknown'),
-    ];
+    const topics = [topic('agent-merged'), topic('mixed'), topic('none'), topic('unknown')];
 
     const merged = getMergedPullRequestTopics(topics, {
       // `gh pr merge` in the conversation left the Work row merged.
       'agent-merged': [pr(1, 'merged')],
-      // The GitHub App's state wins over the Work row's.
-      'app-merged': [pr(2, 'open', { scm: appState('merged') })],
-      'app-reopened': [pr(3, 'merged', { scm: appState('open') })],
       'mixed': [pr(4, 'open'), pr(5, 'merged')],
       // Linked, but nothing knows its state yet: it may still be open.
       'unknown': [pr(6, null)],
     });
 
-    expect(merged.map((t) => t.id)).toEqual(['agent-merged', 'app-merged']);
+    expect(merged.map((t) => t.id)).toEqual(['agent-merged']);
   });
 
-  it('takes a merge only the device saw (merged on GitHub, no App)', () => {
+  it('takes a merge only the device saw (merged on GitHub)', () => {
     const detail = {
       mergedAt: '2026-11-21T00:00:00Z',
       number: 7,

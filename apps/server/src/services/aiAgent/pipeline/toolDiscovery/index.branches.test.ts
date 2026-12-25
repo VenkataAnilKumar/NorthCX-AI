@@ -53,29 +53,6 @@ vi.mock('@/database/models/chatGroup', () => ({
     getGroupAgentsWithMeta = vi.fn(async () => chatGroupState.roster);
   },
 }));
-const { projectState } = vi.hoisted(() => ({
-  projectState: {
-    coordinatorAgentId: 'coordinator-1' as string | null,
-    inboxAgentId: 'northcx-ai',
-    knowledgeBaseIds: [] as string[],
-  },
-}));
-vi.mock('@/database/models/project', () => ({
-  ProjectModel: class {
-    findById = vi.fn(async (id: string) => ({
-      coordinatorAgentId: projectState.coordinatorAgentId,
-      id,
-    }));
-    getEnabledKnowledgeBaseIds = vi.fn(async () => projectState.knowledgeBaseIds);
-    // A cleared main agent reads back as NorthCXAI.
-    resolveCoordinatorAgents = vi.fn(async (items: Array<{ coordinatorAgentId: string | null }>) =>
-      items.map((item) => ({
-        ...item,
-        coordinatorAgentId: item.coordinatorAgentId ?? projectState.inboxAgentId,
-      })),
-    );
-  },
-}));
 const { connectorToolState } = vi.hoisted(() => ({
   connectorToolState: { tools: [] as Array<{ permission: string; toolName: string }> },
 }));
@@ -220,9 +197,6 @@ const lastEngineOptions = () =>
 beforeEach(() => {
   deviceGatewayState.isConfigured = false;
   chatGroupState.roster = [];
-  projectState.coordinatorAgentId = 'coordinator-1';
-  projectState.inboxAgentId = 'northcx-ai';
-  projectState.knowledgeBaseIds = [];
   vi.mocked(getScopedOnlineDevices).mockReset().mockResolvedValue([]);
   vi.mocked(collectBorrowedConnectors).mockReset().mockReturnValue([]);
   vi.mocked(buildConnectorOwnershipPrompt).mockReset().mockReturnValue('');
@@ -485,35 +459,6 @@ describe('discoverTools — turn-scoped builtins', () => {
     const result = await run({ input: { externalFileTypes: ['image/png'] } }).promise;
 
     expect(result.agentPlugins).toContain(NorthCXAgentManifest.identifier);
-  });
-
-  it('gives a project coordinator the task tool and the project knowledge', async () => {
-    projectState.coordinatorAgentId = 'agent-1';
-    projectState.knowledgeBaseIds = ['kb-project'];
-
-    const result = await run({ appContext: { projectId: 'project-1' } }).promise;
-
-    expect(result.agentPlugins).toContain(TaskIdentifier);
-    expect(lastEngineOptions().hasEnabledKnowledgeBases).toBe(true);
-  });
-
-  it('gives NorthCXAI the task tool in a project whose main agent was cleared', async () => {
-    // The run agent is NorthCXAI: a cleared main agent resolves to it.
-    projectState.coordinatorAgentId = null;
-    projectState.inboxAgentId = 'agent-1';
-
-    const result = await run({ appContext: { projectId: 'project-1' } }).promise;
-
-    expect(result.agentPlugins).toContain(TaskIdentifier);
-  });
-
-  it('lets a project member search project knowledge without delegating work', async () => {
-    projectState.knowledgeBaseIds = ['kb-project'];
-
-    const result = await run({ appContext: { projectId: 'project-1' } }).promise;
-
-    expect(result.agentPlugins).not.toContain(TaskIdentifier);
-    expect(lastEngineOptions().hasEnabledKnowledgeBases).toBe(true);
   });
 
   it('adds nothing turn-scoped for a plain text turn', async () => {

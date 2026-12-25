@@ -4,7 +4,6 @@ import { TRPCError } from '@trpc/server';
 import pMap from 'p-map';
 
 import { AgentModel } from '@/database/models/agent';
-import { ProjectModel } from '@/database/models/project';
 import { RbacModel } from '@/database/models/rbac';
 import { isTaskIdentifierUniqueViolation, TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
@@ -76,7 +75,6 @@ export interface CreateTaskInput {
   name?: string;
   parentTaskId?: string;
   priority?: number;
-  projectId?: string;
   schedulePattern?: string;
   scheduleTimezone?: string;
   sortOrder?: number;
@@ -98,7 +96,6 @@ export class TaskService {
   private agentModel: AgentModel;
   private db: NorthCXDatabase;
   private taskModel: TaskModel;
-  private projectModel: ProjectModel;
   private taskTopicModel: TaskTopicModel;
   private topicModel: TopicModel;
   private userId: string;
@@ -110,7 +107,6 @@ export class TaskService {
     this.userId = userId;
     this.workspaceId = workspaceId;
     this.agentModel = new AgentModel(db, userId, workspaceId);
-    this.projectModel = new ProjectModel(db, userId, workspaceId);
     this.taskModel = new TaskModel(db, userId, workspaceId);
     this.taskTopicModel = new TaskTopicModel(db, userId, workspaceId);
     this.topicModel = new TopicModel(db, userId, workspaceId);
@@ -153,18 +149,6 @@ export class TaskService {
       const parent = await this.findOrThrow(createData.parentTaskId);
       createData.parentTaskId = parent.id;
       parentVisibility = parent.visibility;
-      if (createData.projectId && createData.projectId !== parent.projectId) {
-        throw new TRPCError({
-          code: 'BAD_REQUEST',
-          message: 'Subtask must belong to the same project as its parent',
-        });
-      }
-      createData.projectId ??= parent.projectId ?? undefined;
-    }
-
-    if (createData.projectId) {
-      const project = await this.projectModel.findById(createData.projectId);
-      if (!project) throw new TRPCError({ code: 'NOT_FOUND', message: 'Project not found' });
     }
 
     // Pull the model/provider snapshot and the agent's visibility in a single

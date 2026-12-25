@@ -23,6 +23,5 @@ export const labPreferSelectors = {
   enablePageCollab: (s: UserState): boolean => s.preference.lab?.enablePageCollab ?? false,
   enableOAuthApps: (s: UserState): boolean => s.preference.lab?.enableOAuthApps ?? false,
   enableSelfLearning: (s: UserState): boolean => s.preference.lab?.enableSelfLearning ?? false,
-  enableProjects: (s: UserState): boolean => s.preference.lab?.enableProjects ?? false,
   enableTopicBugReport: (s: UserState): boolean => s.preference.lab?.enableTopicBugReport ?? false,
 };

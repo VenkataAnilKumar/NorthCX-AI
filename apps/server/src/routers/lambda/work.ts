@@ -24,8 +24,8 @@ import {
   createShellPullRequestLinking,
   linkPushedPullRequests,
   linkTopicPullRequest,
-  listTopicPullRequestsWithStatus,
-  listTopicsPullRequestsWithStatus,
+  listLinkedTopicPullRequests,
+  listLinkedTopicsPullRequests,
   parsePullRequestUrl,
   registerShellWorksForLocalRun,
   resolveAgentWorkFile,
@@ -461,23 +461,19 @@ export const workRouter = router({
         messageIds: input.messageIds,
         messageModel: ctx.messageModel,
         pullRequestLinking: createShellPullRequestLinking({
-          db: ctx.serverDB,
           topicId: input.topicId,
-          userId: ctx.userId,
           workModel: ctx.workModel,
-          workspaceId: ctx.workspaceId,
         }),
         topicId: input.topicId,
         workModel: ctx.workModel,
       }),
     ),
 
-  // The GitHub pull requests a topic's Work rows
-  // link, with the GitHub App's state where an installation tracks the repo.
+  // The GitHub pull requests a topic's Work rows link.
   listTopicPullRequests: workProcedure
     .input(z.object({ topicId: z.string().min(1) }))
     .query(async ({ ctx, input }) =>
-      listTopicPullRequestsWithStatus({
+      listLinkedTopicPullRequests({
         db: ctx.serverDB,
         topicId: input.topicId,
         topicModel: ctx.topicModel,
@@ -493,7 +489,7 @@ export const workRouter = router({
     .input(z.object({ topicIds: z.array(z.string().min(1)).min(1).max(TOPIC_PULL_REQUEST_BATCH) }))
     .query(async ({ ctx, input }) =>
       Object.fromEntries(
-        await listTopicsPullRequestsWithStatus({
+        await listLinkedTopicsPullRequests({
           db: ctx.serverDB,
           topicIds: input.topicIds,
           topicModel: ctx.topicModel,
@@ -565,14 +561,11 @@ export const workRouter = router({
     )
     .mutation(async ({ ctx, input }) =>
       linkPushedPullRequests({
-        db: ctx.serverDB,
         devicePullRequests: input.pullRequests,
         messageModel: ctx.messageModel,
         toolCallId: input.toolCallId,
         topicId: input.topicId,
-        userId: ctx.userId,
         workModel: ctx.workModel,
-        workspaceId: ctx.workspaceId,
       }),
     ),
 

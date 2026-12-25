@@ -42,7 +42,6 @@ import { memoryRuntime } from './memory';
 import { northcxAgentRuntime } from './northcxAgent';
 import { notebookRuntime } from './notebook';
 import { pageAgentRuntime } from './pageAgent';
-import { projectRuntime } from './project';
 import { remoteDeviceRuntime } from './remoteDevice';
 import { selfFeedbackIntentRuntime } from './selfFeedbackIntent';
 import { skillManagementRuntime } from './skillManagement';
@@ -98,7 +97,6 @@ registerRuntimes([
   taskRuntime,
   userInteractionRuntime,
   credsRuntime,
-  projectRuntime,
   canvasRuntime,
   groupAgentBuilderRuntime,
   groupManagementRuntime,

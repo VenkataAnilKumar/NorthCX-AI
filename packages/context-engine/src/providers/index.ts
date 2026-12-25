@@ -32,7 +32,6 @@ export { KnowledgeInjector } from './KnowledgeInjector';
 export { LocalSystemToolSnapshotInjector } from './LocalSystemToolSnapshotInjector';
 export { ModelInfoProvider } from './ModelInfoProvider';
 export { PlanInjector } from './PlanInjector';
-export { ProjectContextInjector } from './ProjectContextInjector';
 export { ProjectInstructionsInjector } from './ProjectInstructionsInjector';
 export {
   renderRuntimeAdditionalContextFragment,
@@ -138,7 +137,6 @@ export type { KnowledgeInjectorConfig } from './KnowledgeInjector';
 export type { LocalSystemToolSnapshotInjectorConfig } from './LocalSystemToolSnapshotInjector';
 export type { ModelInfoProviderConfig } from './ModelInfoProvider';
 export type { Plan, PlanInjectorConfig } from './PlanInjector';
-export type { ProjectContextInjectorConfig } from './ProjectContextInjector';
 export type {
   ProjectInstructionFile,
   ProjectInstructionsInjectorConfig,

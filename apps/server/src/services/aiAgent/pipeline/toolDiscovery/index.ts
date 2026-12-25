@@ -294,7 +294,6 @@ export const discoverTools = async (
           connectorActivation && !shareGate && !discoverByDefault
             ? new Set(optedInIds.filter((identifier) => !disabledPluginIds.includes(identifier)))
             : undefined,
-        projectId: appContext?.projectId,
         requestedDeviceId,
         resolvedAgentId,
         shareGate,
@@ -449,15 +448,10 @@ export const discoverTools = async (
 
     await throwIfExecutionAborted('tool discovery');
 
-    // 5e. Create tools using Server AgentToolsEngine. Project knowledge counts:
-    // every agent in a project searches it, even with none of its own.
-    const projectScope = await toolReads.projectScope;
+    // 5e. Create tools using Server AgentToolsEngine.
     hasEnabledKnowledgeBases =
-      projectScope.hasKnowledgeBases ||
-      (agentConfig.knowledgeBases?.some(
-        (kb: { enabled?: boolean | null }) => kb.enabled === true,
-      ) ??
-        false);
+      agentConfig.knowledgeBases?.some((kb: { enabled?: boolean | null }) => kb.enabled === true) ??
+      false;
 
     hasAgentDocuments = await toolReads.agentDocuments;
     const hasOversizedFiles = await toolReads.oversizedFiles;
@@ -512,8 +506,6 @@ export const discoverTools = async (
         ...(await resolveTurnScopedPluginIds({
           attachedFileTypes: await toolReads.attachedFileTypes,
           externalFileTypes: rawExternalFileTypes,
-          isProjectConversation: !!appContext?.projectId,
-          isProjectCoordinator: projectScope.isCoordinator,
           loadHistoryMessages: readHistoryMessages,
           modelMediaCapabilities,
         })),

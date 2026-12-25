@@ -2,10 +2,7 @@ import { CLI_CONNECTORS, OFFICIAL_MCP_SERVERS } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 
 import { useFeishuCliConnection } from '@/features/Connectors/FeishuCliConnect';
-import { CONNECTOR_PAGE_IDS } from '@/features/Integrations/connectorPage';
-import { useLinearConnections } from '@/features/Integrations/useLinearIntegration';
 import { buildIntegrationItems } from '@/features/Settings/skill/features/connectorSections';
-import { integrationActions, integrationSelectors, useIntegrationStore } from '@/store/integration';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
@@ -19,9 +16,6 @@ export const useMarketplaceApps = () => {
   const configReady = useServerConfigStore((s) => s.serverConfigInit);
   const northcx = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
   const composio = useServerConfigStore(serverConfigSelectors.enableComposio);
-  const githubSync = integrationActions.useFetchGithubInstallations(configReady);
-  const linear = useLinearConnections();
-  const github = useIntegrationStore(integrationSelectors.scmInstallations);
 
   const useComposio = useToolStore((s) => s.useFetchUserComposioConnections);
   const useNorthCX = useToolStore((s) => s.useFetchNorthCXSkillConnections);
@@ -48,7 +42,6 @@ export const useMarketplaceApps = () => {
   // Feishu is personal: read where it stands also from a workspace.
   const feishu = useFeishuCliConnection(configReady);
   const tools = buildIntegrationItems({
-    pageOnlyProviderIds: CONNECTOR_PAGE_IDS,
     connectorAvailability: { composio, northcx },
     isComposioActive: (id) => activeComposioIds.has(id),
     isNorthCXConnected: (id) => activeNorthCXIds.has(id),
@@ -60,21 +53,13 @@ export const useMarketplaceApps = () => {
       tool.type === 'northcx'
         ? activeNorthCXIds.has(tool.provider.id)
         : activeComposioIds.has(tool.serverType.identifier),
-    integrationConnected: (id) =>
-      (id === 'github' && Boolean(github?.length)) ||
-      (id === 'linear' && Boolean(linear.data?.length)),
     isOfficialMcpConnected: (id) => connectedOfficialIds.has(id),
     officialMcpServers: OFFICIAL_MCP_SERVERS,
     tools,
   });
-  const syncs = [
-    githubSync,
-    ...(northcx ? [northcxSync] : []),
-    ...(composio ? [composioSync] : []),
-  ];
-  const error = syncs.find((s) => s.error)?.error ?? linear.error;
+  const syncs = [...(northcx ? [northcxSync] : []), ...(composio ? [composioSync] : [])];
+  const error = syncs.find((s) => s.error)?.error;
   const retry = () => {
-    void linear.mutate();
     for (const sync of syncs) void sync.revalidate();
   };
   return {
@@ -85,7 +70,7 @@ export const useMarketplaceApps = () => {
     northcxEnabled: northcx,
     retry,
     loading: !configReady,
-    refreshing: linear.isValidating || syncs.some((s) => s.isValidating),
+    refreshing: syncs.some((s) => s.isValidating),
     toolSync: { composio: composioSync, northcx: northcxSync },
   };
 };

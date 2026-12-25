@@ -68,17 +68,16 @@ interface SwitcherMenuProps {
   error?: unknown;
   isLoading?: boolean;
   items: SwitcherItem[];
-  kind: 'agent' | 'project';
   onRetry?: () => void;
   onSelect: (id: string) => void;
   searchPlaceholder: string;
 }
 
 const SwitcherMenu = memo<SwitcherMenuProps>(
-  ({ activeId, error, isLoading, items, kind, onRetry, onSelect, searchPlaceholder }) => {
+  ({ activeId, error, isLoading, items, onRetry, onSelect, searchPlaceholder }) => {
     const { t } = useTranslation('common');
     const { close } = usePopoverContext();
-    const { ids, touch } = useSwitcherRecents(kind);
+    const { ids, touch } = useSwitcherRecents();
     const [query, setQuery] = useState('');
 
     useEffect(() => {
@@ -146,7 +145,6 @@ const SwitcherMenu = memo<SwitcherMenuProps>(
                     <SwitcherRow
                       item={item}
                       key={`recent-${item.id}`}
-                      kind={kind}
                       privateLabel={t('navPanel.privateAgents')}
                       onSelect={handleSelect}
                     />
@@ -163,7 +161,6 @@ const SwitcherMenu = memo<SwitcherMenuProps>(
                   active={item.id === activeId}
                   item={item}
                   key={item.id}
-                  kind={kind}
                   privateLabel={t('navPanel.privateAgents')}
                   onSelect={handleSelect}
                 />

@@ -107,23 +107,6 @@ describe('createGitHubMarketConnectorClient', () => {
       websiteUrl: 'https://example.com',
     });
   });
-
-  it('lists a repository branches through the REST proxy', async () => {
-    const proxyOAuthRequest = createProxy();
-    const transport = createGitHubMarketTransport({ market: { proxyOAuthRequest } });
-
-    await expect(
-      transport.listRepositoryBranches({ owner: 'northcx', perPage: 100, repository: 'northcx' }),
-    ).resolves.toEqual([{ name: 'canary' }, { name: 'main' }, { name: null }]);
-
-    expect(proxyOAuthRequest).toHaveBeenCalledWith(
-      expect.objectContaining({
-        endpoint: '/repos/northcx/northcx/branches',
-        method: 'GET',
-        parameters: [{ in: 'query', name: 'per_page', value: 100 }],
-      }),
-    );
-  });
 });
 
 describe('GitHub proxy authorization failures', () => {
@@ -133,7 +116,7 @@ describe('GitHub proxy authorization failures', () => {
         proxyOAuthRequest: async () => ({ status: 401, data: {} }),
       },
     });
-    const result = client.listAccessibleRepositories();
+    const result = client.getUserProfile();
     await expect(result).rejects.toBeInstanceOf(ConnectorDataError);
     await expect(result).rejects.toMatchObject({
       code: 'github_authorization_unavailable',
@@ -148,7 +131,7 @@ describe('GitHub proxy authorization failures', () => {
         proxyOAuthRequest: async () => ({ status, data: {} }),
       },
     });
-    const result = client.listAccessibleRepositories();
+    const result = client.getUserProfile();
     await expect(result).rejects.not.toBeInstanceOf(ConnectorDataError);
     await expect(result).rejects.toMatchObject({ status });
   });

@@ -99,7 +99,6 @@ export enum SettingsTabs {
   Credits = 'credits',
   Creds = 'credential',
   Devices = 'devices',
-  Environments = 'environments',
   Hotkey = 'hotkey',
   /** @deprecated Use ServiceModel instead */
   Image = 'image',
@@ -179,11 +178,7 @@ export type AgentSkillSidebarGroupBy = 'agent' | 'none' | 'user';
 /** How topics inside one byProject sidebar group are sectioned. */
 export type ProjectTopicSubGroupMode = 'none' | 'byDevice' | 'byTime' | 'byStatus';
 
-/** Page sizes the sidebar's Projects section offers; the first is the default. */
-export const SIDEBAR_PROJECT_PAGE_SIZES = [5, 10, 20] as const;
-export const DEFAULT_SIDEBAR_PROJECT_PAGE_SIZE = SIDEBAR_PROJECT_PAGE_SIZES[0];
-
-export const DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS = ['favorites', 'recents', 'project', 'agent'];
+export const DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS = ['favorites', 'recents', 'agent'];
 
 /** How the agent document tree orders sibling rows. */
 export interface AgentDocumentSort {
@@ -219,12 +214,6 @@ export interface ChannelListSort {
   by: 'createdAt' | 'title' | 'updatedAt';
   order: 'asc' | 'desc';
 }
-
-/** How the sidebar project list is ordered; `manual` follows the shared drag order. */
-export type ProjectListSortBy = 'manual' | 'createdAt' | 'updatedAt';
-
-/** How the projects page lays out projects: folder cards or compact rows. */
-export type ProjectListViewMode = 'folder' | 'list';
 
 export interface SystemStatus {
   /**
@@ -300,7 +289,7 @@ export interface SystemStatus {
   /**
    * Which topicGroups are collapsed, bucketed by group mode. We persist the
    * collapsed keys rather than the expanded ones so a group that shows up later
-   * (a new project directory, a new month bucket) starts expanded; and bucketing
+   * (a new folder, a new month bucket) starts expanded; and bucketing
    * per mode keeps `project:*` keys from leaking into byTime, where nothing would
    * match and every group would render collapsed.
    */
@@ -312,7 +301,6 @@ export interface SystemStatus {
    * so dismissing the current one does not hide future ones.
    */
   dismissedBannerIds?: string[];
-  dismissedProjectOnboarding?: Record<string, boolean>;
   /**
    * List options of each Docs sidebar page section, kept apart so narrowing
    * Shared docs never changes what My docs shows.
@@ -333,11 +321,6 @@ export interface SystemStatus {
    */
   expandedChannelRunTopicGroups?: Record<string, boolean>;
   expandInputActionbar?: boolean;
-  /**
-   * Per-project expanded state of the project sidebar's sections (Channels / Topics), keyed by
-   * projectId. Nested booleans for the same `merge` reason as the agent sections above.
-   */
-  expandProjectSidebarSectionsByProject?: Record<string, Record<string, boolean>>;
   // which sessionGroup should expand
   expandSessionGroupKeys: string[];
   fileManagerViewMode?: 'list' | 'masonry';
@@ -430,14 +413,7 @@ export interface SystemStatus {
    */
   privateAgentPageSize?: number;
   /**
-   * Order of the sidebar project list. Device-local view setting; the manual
-   * order itself is shared and lives on `projects.sort_order`.
-   */
-  projectListSortBy?: ProjectListSortBy;
-  /** Layout of the projects page. Device-local view setting. */
-  projectListViewMode?: ProjectListViewMode;
-  /**
-   * Per byProject group (keyed by the group id, e.g. `project-id:<id>`): how its
+   * Per byProject group (keyed by the group id, e.g. `project:<path>`): how its
    * topics are sectioned. Absent means `none`.
    */
   projectTopicSubGroupModeByGroup?: Record<string, ProjectTopicSubGroupMode>;
@@ -514,11 +490,6 @@ export interface SystemStatus {
   sidebarExpandedKeys?: string[];
   sidebarItems?: string[];
   /**
-   * How many projects the home sidebar's Projects section shows before folding
-   * the rest behind "Show all".
-   */
-  sidebarProjectPageSize?: number;
-  /**
    * Legacy accordion-only ordering (recents/agent) from the pre-rework sidebar.
    * @deprecated Kept for one-time migration into `sidebarItems`.
    */
@@ -565,7 +536,7 @@ export interface SystemStatus {
      */
     completedTasks?: 'all' | 'day' | 'month' | 'none' | 'week';
     /** `label:<groupId>` groups by one label group. */
-    groupBy: 'assignee' | 'member' | 'none' | 'priority' | 'project' | 'status' | `label:${string}`;
+    groupBy: 'assignee' | 'member' | 'none' | 'priority' | 'status' | `label:${string}`;
     /** @deprecated Replaced by `completedTasks`; read once to migrate. */
     hideCompleted?: boolean;
     nestedSubTasks: boolean;
@@ -573,8 +544,7 @@ export interface SystemStatus {
     orderCompletedByRecency: boolean;
     orderDirection: 'asc' | 'desc';
     showSubTasks: boolean;
-    subGroupBy:
-      'assignee' | 'member' | 'none' | 'priority' | 'project' | 'status' | `label:${string}`;
+    subGroupBy: 'assignee' | 'member' | 'none' | 'priority' | 'status' | `label:${string}`;
   };
   /**
    * Home team board: the attention list folded to a slim rail so the timeline
@@ -591,8 +561,8 @@ export interface SystemStatus {
   tokenDisplayFormatShort?: boolean;
   /**
    * Workspace "only my topics" filter, keyed by the topic list's owner: the
-   * agentId of an agent sidebar, the groupId of a group, the projectId of a
-   * project sidebar. Device-local, so each agent keeps its own choice.
+   * agentId of an agent sidebar or the groupId of a
+   * group. Device-local, so each agent keeps its own choice.
    */
   topicOnlyMineByAgent?: Record<string, boolean>;
   /**
@@ -764,7 +734,6 @@ export const INITIAL_STATUS = {
   showTaskAgentPanel: false,
   showTerminalPanel: false,
   sidebarExpandedKeys: [...DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS],
-  sidebarProjectPageSize: DEFAULT_SIDEBAR_PROJECT_PAGE_SIZE,
   systemRoleExpandedMap: {},
   terminalPanelHeight: 320,
   tokenDisplayFormatShort: true,

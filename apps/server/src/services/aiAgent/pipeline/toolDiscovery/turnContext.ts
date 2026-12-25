@@ -1,7 +1,5 @@
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
-import { ProjectIdentifier } from '@northcx/builtin-tool-project';
-import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import type { AgentGroupConfig } from '@northcx/context-engine';
 import type { CompressedToolSelection } from '@northcx/types';
 import { isNonEmptyString } from '@northcx/utils/object';
@@ -157,27 +155,17 @@ export const collectSelectedToolIds = (
   ];
 };
 /**
- * Turn-scoped builtin tools to append to the candidate plugin ids: the IM
- * the task tool for a project coordinator
- * (it delegates by creating and assigning tasks), and multimodal understanding
- * when this turn or its history carries media the model cannot read itself.
- * The project tool belongs to project conversations only; this server-side
- * discovery is its only way in, since it has no client executor.
+ * Turn-scoped builtin tools to append to the candidate plugin ids: multimodal
+ * understanding, when this turn or its history carries media the model cannot
+ * read itself.
  */
 export const resolveTurnScopedPluginIds = async (params: {
   attachedFileTypes: string[];
   externalFileTypes?: string[];
-  isProjectConversation?: boolean;
-  isProjectCoordinator?: boolean;
   loadHistoryMessages: ToolDiscoveryInput['loadHistoryMessages'];
   modelMediaCapabilities: Pick<ModelAbilities, 'audio' | 'video' | 'vision'>;
 }): Promise<string[]> => {
-  const {
-    isProjectConversation,
-    isProjectCoordinator,
-    loadHistoryMessages,
-    modelMediaCapabilities,
-  } = params;
+  const { loadHistoryMessages, modelMediaCapabilities } = params;
   const externalFileTypes = params.externalFileTypes ?? [];
   const inputFileTypes = [...externalFileTypes, ...params.attachedFileTypes];
   const inputMediaAvailability = getMediaAvailabilityFromFileTypes(inputFileTypes);
@@ -203,11 +191,7 @@ export const resolveTurnScopedPluginIds = async (params: {
   const shouldEnableMultimodalUnderstanding =
     multimodalUnderstandingConfigured &&
     (needsAudioUnderstanding || needsImageUnderstanding || needsVideoUnderstanding);
-  return [
-    ...(isProjectCoordinator ? [TaskIdentifier] : []),
-    ...(isProjectConversation ? [ProjectIdentifier] : []),
-    ...(shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : []),
-  ];
+  return shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : [];
 };
 /**
  * Resolve the operation's group context ONCE and snapshot it into op metadata

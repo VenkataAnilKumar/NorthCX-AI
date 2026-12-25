@@ -85,18 +85,6 @@ export interface TrashItem {
   workspaceId: string | null;
 }
 
-/**
- * Project filter over the project recorded when a root was first trashed
- * (`trash_items.project_id`):
- *
- * - `undefined` — every root, whatever its project (including projects that
- *   have since been deleted).
- * - `null` — only roots recorded without a project: agents, project-less
- *   topics / messages, and rows trashed before project context was captured.
- * - a project id — only roots recorded under that project.
- */
-export type TrashProjectFilter = string | null | undefined;
-
 /** Filters shared by the recycle-bin list, its counts and "empty trash". */
 export interface TrashRootFilter {
   /**
@@ -104,7 +92,6 @@ export interface TrashRootFilter {
    * private side, so nobody sees another member's private deletions.
    */
   deletedByUserId?: string;
-  projectId?: TrashProjectFilter;
   resourceType?: TrashResourceType;
   /** Workspace bins only: one side of the bin (see {@link TrashVisibility}). */
   visibility?: TrashVisibility;

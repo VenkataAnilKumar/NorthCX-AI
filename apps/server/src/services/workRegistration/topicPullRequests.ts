@@ -1,17 +1,11 @@
 import type {
-  ScmChangeRequestMetadata,
-  ScmChangeRequestSnapshot,
-  ScmCiStatus,
-  ScmReviewDecision,
   TopicPullRequestItem,
   TopicPullRequestLinkMeta,
-  TopicPullRequestScmState,
   TopicPullRequestWork,
 } from '@northcx/types';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';
-import { ScmChangeRequestModel } from '@/database/models/scm';
 import type { TopicModel } from '@/database/models/topic';
 import { parseGitPushResult, type WorkModel } from '@/database/models/work';
 import type { NorthCXDatabase } from '@/database/type';
@@ -20,53 +14,11 @@ import {
   type TopicAccessRow,
   topicViewRef,
 } from '@/server/routers/lambda/_helpers/conversationResourceGuard';
-import { SCM_MAX_WAKES } from '@/server/services/scm/limits';
 
-import { createShellPullRequestLinking } from './pullRequestLinking';
 import { readShellCommandRecord } from './shellWorkRegistration';
 import { parsePullRequestUrl } from './topicPullRequestLinks';
 
 const log = debug('northcx-server:topic-pull-requests');
-
-const identityKey = (repoFullName: string, number: number) =>
-  `${repoFullName.toLowerCase()}#${number}`;
-
-/** The fields of a tracked change request this listing reports. */
-type ScmChangeRequestState = Pick<
-  ScmChangeRequestSnapshot,
-  'isDraft' | 'mergedAt' | 'number' | 'repoFullName' | 'state' | 'title'
-> & {
-  ciStatus?: ScmCiStatus | null;
-  id: string;
-  metadata?: ScmChangeRequestMetadata | null;
-  reviewDecision?: ScmReviewDecision | null;
-  topicId?: string | null;
-  updatedAt: Date;
-  wakeCount: number;
-};
-
-type OwnerTopic = TopicPullRequestScmState['autoFix']['ownerTopic'];
-
-const toScmState = (
-  row: ScmChangeRequestState,
-  ownerTopic: OwnerTopic,
-): TopicPullRequestScmState => ({
-  autoFix: {
-    changeRequestId: row.id,
-    enabled: row.metadata?.autoFix !== false,
-    maxWakes: SCM_MAX_WAKES,
-    ownerTopic,
-    ownerTopicId: row.topicId ?? null,
-    wakeCount: row.wakeCount,
-  },
-  ciStatus: row.ciStatus ?? null,
-  isDraft: row.isDraft ?? false,
-  mergedAt: row.mergedAt ?? null,
-  reviewDecision: row.reviewDecision ?? null,
-  state: row.state,
-  title: row.title ?? null,
-  updatedAt: row.updatedAt,
-});
 
 const toLinkItem = (link: TopicPullRequestLinkMeta): TopicPullRequestWork | null => {
   const parsed = parsePullRequestUrl(link.url);
@@ -113,18 +65,15 @@ const filterViewableTopics = async <T extends TopicAccessRow>(
 /**
  * Pull requests linked to each topic — its `github_pull_request` Work rows plus
  * the links kept on the topic (branch match, by hand), minus the ones removed
- * from it — latest link first, each with the GitHub App's state when an
- * installation the scope can see tracks the repository. `scm: null` means "not
- * confirmed here": the client then asks the execution device, and only
- * confirmed, vouched data may enable merge / close. A tracked PR also carries
- * its Auto-fix state and the conversation that Auto-fix wakes — named when it
- * is another conversation the viewer can open.
+ * from it — latest link first. Their current state is not known here: the
+ * client asks the execution device, and only confirmed, vouched data may
+ * enable merge / close.
  *
  * Only topics the viewer can see are read; the others, and topics without a
  * pull request, are absent from the map. One read for every topic, so a bulk
  * action over a topic list costs the same few queries as one topic.
  */
-export const listTopicsPullRequestsWithStatus = async (
+export const listLinkedTopicsPullRequests = async (
   params: TopicPullRequestsParams & { topicIds: string[] },
 ): Promise<Map<string, TopicPullRequestItem[]>> => {
   const result = new Map<string, TopicPullRequestItem[]>();
@@ -139,7 +88,6 @@ export const listTopicsPullRequestsWithStatus = async (
   if (visibleIds.length === 0) return result;
   const worksByTopic = await params.workModel.listTopicsPullRequests(visibleIds);
 
-  const itemsByTopic = new Map<string, { item: TopicPullRequestWork; vouched: boolean }[]>();
   for (const topic of visibleTopics) {
     const works = worksByTopic.get(topic.id) ?? [];
     const meta = topic.metadata?.pullRequests;
@@ -148,75 +96,27 @@ export const listTopicsPullRequestsWithStatus = async (
 
     const items = [
       // Work rows were parsed by the server from the run's own tool messages.
-      ...works.map((item) => ({ item, vouched: true })),
+      ...works.map((item) => ({ ...item, vouched: true })),
       ...(meta?.links ?? []).flatMap((link) => {
         const item = toLinkItem(link);
         return item && !fromWorks.has(item.identifier.toLowerCase())
-          ? [{ item, vouched: link.vouched }]
+          ? [{ ...item, vouched: link.vouched }]
           : [];
       }),
     ]
-      .filter(({ item }) => !dismissed.has(item.identifier.toLowerCase()))
-      .sort((a, b) => b.item.linkedAt.getTime() - a.item.linkedAt.getTime());
-    if (items.length > 0) itemsByTopic.set(topic.id, items);
+      .filter((item) => !dismissed.has(item.identifier.toLowerCase()))
+      .sort((a, b) => b.linkedAt.getTime() - a.linkedAt.getTime());
+    if (items.length > 0) result.set(topic.id, items);
   }
-  if (itemsByTopic.size === 0) return result;
 
-  const identities = new Map<string, { number: number; repoFullName: string }>();
-  for (const items of itemsByTopic.values()) {
-    for (const { item } of items) {
-      identities.set(identityKey(item.repoFullName, item.number), {
-        number: item.number,
-        repoFullName: item.repoFullName,
-      });
-    }
-  }
-  const rows = await ScmChangeRequestModel.listByIdentities(
-    params.db,
-    { userId: params.userId, workspaceId: params.workspaceId ?? null },
-    [...identities.values()],
-  );
-  const byIdentity = new Map(rows.map((row) => [identityKey(row.repoFullName, row.number), row]));
-
-  // Scoped to the viewer: a conversation they cannot open stays unnamed.
-  const ownerTopicIds = [...new Set(rows.flatMap((row) => (row.topicId ? [row.topicId] : [])))];
-  const known = new Map(visibleTopics.map((topic) => [topic.id, topic]));
-  const unknownOwnerIds = ownerTopicIds.filter((id) => !known.has(id));
-  const ownerTopics = new Map(
-    [
-      ...ownerTopicIds.flatMap((id) => {
-        const topic = known.get(id);
-        return topic ? [topic] : [];
-      }),
-      ...(unknownOwnerIds.length > 0
-        ? await filterViewableTopics(params, await params.topicModel.findByIds(unknownOwnerIds))
-        : []),
-    ].map((topic) => [
-      topic.id,
-      { agentId: topic.agentId ?? null, id: topic.id, title: topic.title ?? null },
-    ]),
-  );
-
-  for (const [topicId, items] of itemsByTopic) {
-    result.set(
-      topicId,
-      items.map(({ item, vouched }) => {
-        const row = byIdentity.get(identityKey(item.repoFullName, item.number));
-        // The conversation the viewer is in needs no name.
-        const ownerTopic =
-          row?.topicId && row.topicId !== topicId ? (ownerTopics.get(row.topicId) ?? null) : null;
-        return { ...item, scm: row ? toScmState(row, ownerTopic) : null, vouched };
-      }),
-    );
-  }
   return result;
 };
 
-/** {@link listTopicsPullRequestsWithStatus} for one topic. */
-export const listTopicPullRequestsWithStatus = async (
+/** {@link listLinkedTopicsPullRequests} for one topic. */
+export const listLinkedTopicPullRequests = async (
   params: TopicPullRequestsParams & { topicId: string },
 ): Promise<TopicPullRequestItem[]> =>
-  (await listTopicsPullRequestsWithStatus({ ...params, topicIds: [params.topicId] })).get(
+  (await listLinkedTopicsPullRequests({ ...params, topicIds: [params.topicId] })).get(
     params.topicId,
   ) ?? [];
 
@@ -244,23 +144,17 @@ const PULL_URL_RE = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)\/
  * Link the pull requests a `git push` updated, right after the push. The server re-reads the push from the persisted tool
  * message — the client only names which call it was — and takes the
  * repository and branches from git's own report. Which pull request heads the
- * branch comes from, in order:
- *
- * 1. the GitHub App's rows, when an installation tracks the repository;
- * 2. otherwise the execution device's `gh pr list --head` answer, accepted
- *    only for that same repository and one of the pushed branches. The device
- *    belongs to the caller, so this asserts nothing they could not already
- *    register by running `gh pr edit <n>` in the conversation.
+ * branch comes from the execution device's `gh pr list --head` answer, accepted
+ * only for that same repository and one of the pushed branches. The device
+ * belongs to the caller, so this asserts nothing they could not already
+ * register by running `gh pr edit <n>` in the conversation.
  */
 export const linkPushedPullRequests = async (params: {
-  db: NorthCXDatabase;
   devicePullRequests: DeviceReportedPullRequest[];
   messageModel: MessageModel;
   toolCallId: string;
   topicId: string;
-  userId: string;
   workModel: WorkModel;
-  workspaceId?: string | null;
 }): Promise<LinkPushedPullRequestsResult> => {
   const messageId = await params.messageModel.findToolMessageIdByToolCallId(params.toolCallId);
   if (!messageId) return { status: 'pending' };
@@ -287,49 +181,29 @@ export const linkPushedPullRequests = async (params: {
   // tool end; an empty transcript is "not yet", not "no push".
   if (!push) return shell.transcript ? { status: 'skipped' } : { status: 'pending' };
 
-  const linking = createShellPullRequestLinking({
-    db: params.db,
-    topicId: params.topicId,
-    userId: params.userId,
-    workModel: params.workModel,
-    workspaceId: params.workspaceId,
-  });
-  const tracked = await linking.findOpenPullRequestsByHead(push.repoFullName, push.branches);
-
   const branches = new Set(push.branches);
-  const candidates =
-    tracked.length > 0
-      ? tracked.map((pr) => ({
-          headRef: pr.headRef,
-          isDraft: undefined as boolean | undefined,
-          number: pr.number,
-          repoFullName: pr.repoFullName,
-          state: undefined as string | undefined,
-          title: pr.title,
-          url: pr.url,
-        }))
-      : params.devicePullRequests.flatMap((pr) => {
-          const match = PULL_URL_RE.exec(pr.url);
-          if (!match || Number(match[3]) !== pr.number) return [];
-          const repoFullName = `${match[1]}/${match[2]}`;
-          // The push went to the PR's head repository: the PR's own repository,
-          // or — for a fork PR — the fork its head lives in.
-          const pushed = push.repoFullName.toLowerCase();
-          const headRepo = (pr.headRepoFullName ?? repoFullName).toLowerCase();
-          if (headRepo !== pushed) return [];
-          if (!branches.has(pr.headRefName)) return [];
-          return [
-            {
-              headRef: pr.headRefName,
-              isDraft: pr.isDraft,
-              number: pr.number,
-              repoFullName,
-              state: pr.state,
-              title: pr.title ?? null,
-              url: pr.url,
-            },
-          ];
-        });
+  const candidates = params.devicePullRequests.flatMap((pr) => {
+    const match = PULL_URL_RE.exec(pr.url);
+    if (!match || Number(match[3]) !== pr.number) return [];
+    const repoFullName = `${match[1]}/${match[2]}`;
+    // The push went to the PR's head repository: the PR's own repository,
+    // or — for a fork PR — the fork its head lives in.
+    const pushed = push.repoFullName.toLowerCase();
+    const headRepo = (pr.headRepoFullName ?? repoFullName).toLowerCase();
+    if (headRepo !== pushed) return [];
+    if (!branches.has(pr.headRefName)) return [];
+    return [
+      {
+        headRef: pr.headRefName,
+        isDraft: pr.isDraft,
+        number: pr.number,
+        repoFullName,
+        state: pr.state,
+        title: pr.title ?? null,
+        url: pr.url,
+      },
+    ];
+  });
 
   const linked: string[] = [];
   for (const pr of candidates) {

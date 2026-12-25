@@ -159,7 +159,6 @@ export const agentSteerQueueRouter = router({
             ...request.appContext,
             initialTopicMetadata: undefined,
             newThread: undefined,
-            projectWorkingDirectoryId: undefined,
           },
         },
         scope,

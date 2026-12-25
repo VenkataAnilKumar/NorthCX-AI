@@ -48,7 +48,6 @@ class TaskService {
     parentIdentifier?: string;
     parentTaskId?: string | null;
     priorities?: number[];
-    projectId?: string;
     /** Attach each row's latest N runs and its `awaitingHuman` flag. */
     recentRuns?: number;
     /** Attach each row's runs started in `[from, to)` (the Tasks calendar). */
@@ -65,7 +64,7 @@ class TaskService {
     completedWithin?: TaskCompletedWindow;
     excludeStatuses?: TaskStatus[];
     filter?: TaskListFilter;
-    groupBy?: 'assignee' | 'label' | 'member' | 'priority' | 'project';
+    groupBy?: 'assignee' | 'label' | 'member' | 'priority';
     groups?: Array<{
       key: string;
       limit?: number;
@@ -76,7 +75,6 @@ class TaskService {
     /** The label group whose labels are the columns when `groupBy` is 'label'. */
     labelGroupId?: string;
     parentTaskId?: string | null;
-    projectId?: string;
     /** "My tasks" narrowing: assigned to the caller, or created by them. */
     scope?: 'assigned' | 'created';
     visibility?: 'private' | 'public';
@@ -144,7 +142,6 @@ class TaskService {
     name?: string;
     parentTaskId?: string;
     priority?: number;
-    projectId?: string;
     schedulePattern?: string;
     scheduleTimezone?: string;
     visibility?: 'private' | 'public';
@@ -155,10 +152,6 @@ class TaskService {
     visibility: 'private' | 'public',
     options?: { takeOwnership?: boolean },
   ) => lambdaClient.task.updateVisibility.mutate({ id, visibility, ...options });
-
-  /** File a task without a project, with all its subtasks, under `projectId`. */
-  moveTreeToProject = async (id: string, projectId: string) =>
-    lambdaClient.task.moveTreeToProject.mutate({ id, projectId });
 
   update = async (
     id: string,
@@ -187,8 +180,6 @@ class TaskService {
       name?: string;
       parentTaskId?: string | null;
       priority?: number;
-      // null takes the task out of its project
-      projectId?: string | null;
       // schedulePattern: cron expression for scheduled automation (e.g. '0 9 * * *')
       schedulePattern?: string | null;
       // scheduleTimezone: IANA timezone for the cron expression (e.g. 'Asia/Shanghai')

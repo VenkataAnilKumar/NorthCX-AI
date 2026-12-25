@@ -303,13 +303,10 @@ export const getTimeGroupTitle = (id: string, t: LooseT): string => {
 
 /**
  * Resolve the human-readable title for a project-bucket group produced by
- * `groupTopicsByProject` (`project-id:{projectId}`, `project-directory:{id}`,
- * `project:{device}:{path}` or `no-project`).
+ * `groupTopicsByProject` (`project:{device}:{path}` or `no-project`).
  *
- * Merged `project-id:` groups follow the most recently active directory, so
- * the util already carries a path-derived title; when it doesn't (project
- * topics without directory metadata), derive the label from the first child's
- * source path — the same basename the project filter chips use.
+ * The group usually carries a path-derived title. When it doesn't, the label
+ * comes from the first child's source path, the same name the folder filter shows.
  */
 export const getProjectGroupTitle = (group: GroupedTopic, t: LooseT): string => {
   if (group.id === 'no-project') return t('management.group.noProject');
@@ -317,5 +314,5 @@ export const getProjectGroupTitle = (group: GroupedTopic, t: LooseT): string => 
   const withPath = group.children.find((topic) => getTopicWorkingDirectorySourcePath(topic));
   const label = withPath ? getProjectFilterLabel(withPath) : undefined;
   if (label) return label;
-  return group.id.replace(/^(project-id|project-directory|project):/, '');
+  return group.id.replace(/^project:/, '');
 };

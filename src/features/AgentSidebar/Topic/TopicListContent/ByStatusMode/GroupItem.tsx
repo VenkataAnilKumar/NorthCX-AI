@@ -19,7 +19,6 @@ import {
 import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 
 import TopicItem from '../../List/Item';
-import { useTopicListScope } from '../../TopicListScope';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
 
 // Status-group ids map 1:1 to a topic status except the synthetic `favorite`
@@ -34,9 +33,6 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
   const sectionTriggerStyle = useSectionTriggerStyle();
   const { id, title, children } = group;
   const statusIcon = STATUS_ICON[id];
-  // An agent's own status buckets mix topics from different projects, so each
-  // row names its directory; inside a project that line repeats the project.
-  const scope = useTopicListScope();
 
   return (
     <AccordionItem value={id}>
@@ -68,12 +64,13 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
               id={topic.id}
               key={topic.id}
               metadata={topic.metadata}
-              runStartedAt={topic.runStartedAt}
-              showWorkingDirectory={!scope}
               status={topic.status}
               title={topic.title}
               trigger={topic.trigger}
               userId={topic.userId}
+              runStartedAt={topic.runStartedAt}
+              // A status group mixes topics from different folders, so each row names its own.
+              showWorkingDirectory
             />
           ))}
         </Flexbox>

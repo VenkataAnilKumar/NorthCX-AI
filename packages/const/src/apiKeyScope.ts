@@ -55,11 +55,7 @@ export const API_KEY_SCOPES = [
    */
   'generation:read',
   'generation:write',
-  /**
-   * Projects on the public REST API (`/api/v1/projects`): the project itself,
-   * its member agents, linked knowledge bases, works and completion review.
-   * The tRPC `project` namespace keeps requiring `agent:*`.
-   */
+  /** Kept so that keys issued with these scopes stay valid; nothing asks for them any more. */
   'project:read',
   'project:write',
   /**
@@ -425,10 +421,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   document: rw('knowledge:read', 'knowledge:write'),
   documentComment: rw('knowledge:read', 'knowledge:write'),
   documentLike: rw('knowledge:read', 'knowledge:write'),
-  // code environment definitions: the same agent domain as the project
-  // environments they are bound to; what is built from them on the drive stays
-  // behind `sandboxStorage`
-  environment: rw('agent:read', 'agent:write'),
   expertise: rw('agent:read', 'agent:write'),
   // whole-account backup dump (settings incl. market tokens, providers, agents)
   exporter: 'blocked',
@@ -451,7 +443,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   knowledge: rw('knowledge:read', 'knowledge:write'),
   knowledgeBase: rw('knowledge:read', 'knowledge:write'),
   // Linear OAuth connections hold workspace tokens and are managed from Settings
-  linear: 'blocked',
   // Public posts only; nothing of the user's.
   linkPreview: 'open',
   // live surface runs execute scripts in a sandbox, so restricted keys may read
@@ -466,7 +457,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // recorded meetings: transcripts and minutes are conversation content
   meeting: rw('chat:read', 'chat:write'),
   message: rw('chat:read', 'chat:write'),
-  // numeric telemetry attached to an agent / task / project — same
+  // numeric telemetry attached to an agent or task — same
   // domain as the subjects that own it
   metric: rw('agent:read', 'agent:write'),
   northcx: 'blocked',
@@ -476,10 +467,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   oauthDeviceFlow: 'blocked',
   pageShare: rw('chat:read', 'chat:write'),
   plugin: rw('agent:read', 'agent:write'),
-  project: rw('agent:read', 'agent:write'),
-  projectReview: 'blocked',
-  // project environments and working directories: same agent domain as `project`
-  projectWorkingDirectory: rw('agent:read', 'agent:write'),
   pushToken: 'blocked',
   recent: rw('chat:read', null),
   referral: 'blocked',
@@ -496,7 +483,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   search: rw('chat:read', null),
   // source-control integration wiring (installations, linked identities,
   // tracked pull requests) is configured from Settings, not from keys
-  scm: 'blocked',
   session: rw('chat:read', 'chat:write'),
   sessionGroup: rw('chat:read', 'chat:write'),
   share: rw('chat:read', 'chat:write'),
@@ -719,15 +705,6 @@ export const TRPC_BLOCKED_PATH_PREFIXES: string[] = [
   // public Marketplace listings — account-level publisher authority, never
   // granted to restricted API keys or device agent runs (`caller:act`).
   'market.mcp.',
-  // the GitHub picker reads the user's connected GitHub account (private
-  // repositories and branches) through their OAuth grant — connector data
-  // outside the agent domain the rest of `environment` belongs to
-  'environment.listGithub',
-  // publishing decides who else can reach what an environment's directories
-  // captured on the drive (a private one's left on the public drive stops
-  // being hidden); that is drive state, which stays behind `sandboxStorage`
-  // and so out of a restricted key's reach
-  'environment.setEnvironmentVisibility',
 ];
 
 export type TrpcScopeDecision = { scopes: ApiKeyScope[] } | { open: true } | { blocked: true };

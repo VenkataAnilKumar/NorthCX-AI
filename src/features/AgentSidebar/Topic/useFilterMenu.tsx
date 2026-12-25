@@ -6,19 +6,15 @@ import { useTranslation } from 'react-i18next';
 
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
-import type { TopicGroupMode, TopicSortBy } from '@/types/topic';
+import type { TopicSortBy } from '@/types/topic';
 
 import { useAgentTopicGroupMode } from './hooks/useAgentTopicGroupMode';
-import { useTopicListScope } from './TopicListScope';
 import { useOnlyMineFilterItem } from './useOnlyMineFilterItem';
-import { useProjectTopicFilterItems } from './useProjectTopicFilterItems';
 import { useSourceFilterItem } from './useSourceFilterItem';
 
 export const useTopicFilterDropdownMenu = (): (() => DropdownItem[]) => {
   const { t } = useTranslation('topic');
   const { topicGroupMode, updateTopicGroupMode } = useAgentTopicGroupMode();
-  const scope = useTopicListScope();
-  const projectFilterItems = useProjectTopicFilterItems();
   const onlyMineItem = useOnlyMineFilterItem();
   const sourceFilterItem = useSourceFilterItem();
 
@@ -29,13 +25,7 @@ export const useTopicFilterDropdownMenu = (): (() => DropdownItem[]) => {
   ]);
 
   return useCallback(() => {
-    // "by agent" only exists where topics span multiple agents — the
-    // project-scoped list, where it is the default and listed first. That list
-    // already is one project, so it hides "by project" instead. One agent's
-    // topics still run on several machines, so both lists group by device.
-    const groupModes: TopicGroupMode[] = scope
-      ? ['byAgent', 'byStatus', 'byTime', 'byDevice', 'flat']
-      : ['byStatus', 'byTime', 'byProject', 'byDevice', 'flat'];
+    const groupModes = ['byStatus', 'byTime', 'byProject', 'byDevice', 'flat'] as const;
     const sortByOptions: TopicSortBy[] = ['createdAt', 'updatedAt'];
 
     return [
@@ -69,10 +59,7 @@ export const useTopicFilterDropdownMenu = (): (() => DropdownItem[]) => {
       { type: 'divider' as const },
       {
         children: [
-          // Sources are an agent setting; a project list spans agents.
-          ...(scope ? [] : [sourceFilterItem()]),
-          // A project spans agents and devices; narrow its topics by either.
-          ...projectFilterItems(),
+          sourceFilterItem(),
           {
             icon: topicIncludeCompleted ? <Icon icon={LucideCheck} /> : <div />,
             key: 'showCompleted',
@@ -95,9 +82,7 @@ export const useTopicFilterDropdownMenu = (): (() => DropdownItem[]) => {
     onlyMineItem,
     updatePreference,
     updateTopicGroupMode,
-    projectFilterItems,
     sourceFilterItem,
-    scope,
     t,
   ]);
 };

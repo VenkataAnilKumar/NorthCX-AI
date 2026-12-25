@@ -2,7 +2,6 @@ import type {
   DeviceGitPullRequestCheck,
   DeviceGitPullRequestCiStatus,
   DeviceGitPullRequestDetail,
-  TopicPullRequestAutoFix,
   TopicPullRequestItem,
   TopicPullRequestLinkSource,
 } from '@northcx/types';
@@ -11,15 +10,13 @@ import type { PullRequestState } from '@/features/AgentSidebar/Topic/List/Item/m
 
 /**
  * One linked pull request as the UI shows it, resolved from the best source
- * at hand: the GitHub App (confirmed), this session's device answer
+ * at hand: this session's device answer
  * (confirmed), the device answer persisted from an earlier session (last
  * known), or the status the agent's own commands left on the Work row.
  */
 export interface TopicPullRequestView {
-  /** Present only when the GitHub App tracks the PR: Auto-fix needs its webhooks. */
-  autoFix?: TopicPullRequestAutoFix;
   ciStatus?: DeviceGitPullRequestCiStatus;
-  /** Confirmed by the GitHub App or by the device in this session. */
+  /** Confirmed by the device in this session. */
   confirmed: boolean;
   identifier: string;
   isDraft: boolean;
@@ -80,20 +77,6 @@ export const resolvePullRequestView = (
   };
 
   const sameRepo = !!device && isSameRepository(device.detail, item.repoFullName);
-
-  if (item.scm) {
-    return {
-      ...base,
-      autoFix: item.scm.autoFix,
-      ciStatus: item.scm.ciStatus ?? undefined,
-      confirmed: true,
-      isDraft: item.scm.isDraft,
-      localDetail: sameRepo,
-      mergedAt: item.scm.mergedAt ? new Date(item.scm.mergedAt).toISOString() : null,
-      state: item.scm.state,
-      title: item.scm.title ?? item.title ?? item.repoFullName,
-    };
-  }
 
   if (device && sameRepo) {
     const { detail } = device;

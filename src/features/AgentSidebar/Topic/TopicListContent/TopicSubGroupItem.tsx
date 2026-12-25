@@ -26,7 +26,7 @@ import { type ChatTopic, type GroupedTopic } from '@/types/topic';
 import TopicItem from '../List/Item';
 import { indicatorStyles, useCollapsedIndicators } from './ByProjectMode/CollapsedIndicators';
 
-export const renderSubGroupTopic = (topic: ChatTopic, suppressAgentAvatar?: boolean) => (
+export const renderSubGroupTopic = (topic: ChatTopic) => (
   <TopicItem
     fav={topic.favorite}
     id={topic.id}
@@ -34,7 +34,6 @@ export const renderSubGroupTopic = (topic: ChatTopic, suppressAgentAvatar?: bool
     metadata={topic.metadata}
     runStartedAt={topic.runStartedAt}
     status={topic.status}
-    suppressAgentAvatar={suppressAgentAvatar}
     title={topic.title}
     trigger={topic.trigger}
     userId={topic.userId}
@@ -46,16 +45,13 @@ interface TopicSubGroupItemProps {
   group: GroupedTopic;
   /** Sits in the parent row's icon column, so the section title lines up with it. */
   icon?: ReactNode;
-  onStartInDirectory?: (projectWorkingDirectoryId: string) => void;
   /**
-   * Starts a topic in a section no project directory stands for (e.g. a plain
-   * folder on one device). Called with the section id; `startDirectoryId` wins.
+   * Starts a topic in what the section stands for, e.g. a folder on one device.
+   * Called with the section id.
    */
   onStartSection?: (sectionId: string) => void;
-  startDirectoryId?: string;
   /** Shows the "+" disabled, with this explanation, instead of starting a topic. */
   startDisabledReason?: string;
-  suppressAgentAvatar?: boolean;
   /** Tells apart sections whose titles match, e.g. one machine's two device identities. */
   tag?: string;
   title: string;
@@ -63,33 +59,16 @@ interface TopicSubGroupItemProps {
 
 /**
  * The second level of a sidebar topic group: a foldable section with its own
- * collapsed indicators and an optional "+" that starts a topic in one project
- * directory (or, via `onStartSection`, in whatever the section stands for).
+ * collapsed indicators and an optional "+" that starts a topic in it.
  */
 const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
-  ({
-    expanded,
-    group,
-    icon,
-    onStartInDirectory,
-    onStartSection,
-    startDirectoryId,
-    startDisabledReason,
-    suppressAgentAvatar,
-    tag,
-    title,
-  }) => {
+  ({ expanded, group, icon, onStartSection, startDisabledReason, tag, title }) => {
     const metrics = useNavItemMetrics();
     const { t } = useTranslation('topic');
-    const { t: tProject } = useTranslation('project');
     // A folded section keeps the parent row's running / awaiting / failed
     // counts and unread dot, so it still says how much it does.
     const { hasIndicators, indicators } = useCollapsedIndicators(group.children, expanded);
-    const start = startDirectoryId
-      ? () => onStartInDirectory?.(startDirectoryId)
-      : onStartSection
-        ? () => onStartSection(group.id)
-        : undefined;
+    const start = onStartSection ? () => onStartSection(group.id) : undefined;
 
     return (
       <AccordionItem value={group.id}>
@@ -147,7 +126,7 @@ const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
                         <span style={{ display: 'inline-flex' }}>
                           <ActionIcon
                             disabled
-                            aria-label={tProject('directories.start')}
+                            aria-label={t('folderGroup.start')}
                             icon={PlusIcon}
                             size={'small'}
                           />
@@ -157,7 +136,7 @@ const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
                       <ActionIcon
                         icon={PlusIcon}
                         size={'small'}
-                        title={tProject('directories.start')}
+                        title={t('folderGroup.start')}
                         onClick={(e) => {
                           e.stopPropagation();
                           start();
@@ -176,7 +155,7 @@ const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
               // A section listed before any topic ran in it starts one in place.
               <EmptyNavItem title={t('actions.addNewTopic')} onClick={start} />
             ) : (
-              group.children.map((topic) => renderSubGroupTopic(topic, suppressAgentAvatar))
+              group.children.map((topic) => renderSubGroupTopic(topic))
             )}
           </Flexbox>
         </AccordionPanel>

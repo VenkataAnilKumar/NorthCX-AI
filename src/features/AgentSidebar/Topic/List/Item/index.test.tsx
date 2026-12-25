@@ -9,7 +9,6 @@ import { TOPIC_STATUS_VISUALS } from '@/components/ExecutionStatus';
 import { useBriefStore } from '@/store/brief';
 import type { BriefItem } from '@/store/brief/types';
 
-import { TopicListScopeContext } from '../../TopicListScope';
 import TopicItem from './index';
 import type * as MetaCardData from './metaCardData';
 
@@ -303,36 +302,6 @@ describe('TopicItem active state', () => {
 
       expect(screen.getByTestId('creator-avatar')).toHaveAttribute('data-user-id', 'user-2');
     });
-  });
-
-  it('renders the Project row Agent avatar and keeps its link in the Project', () => {
-    scopedTopicMock.value = {
-      agentId: 'other-agent',
-      agentAvatar: '/avatars/other.png',
-      agentName: 'Other Agent',
-    };
-    useTopicNavigationMock.mockReturnValue({
-      isInAgentSubRoute: false,
-      isInTopicContextRoute: true,
-      routeTopicId: 'project-topic',
-      urlTopicId: 'project-topic',
-      focusTopicPopup: vi.fn(),
-      navigateToTopic: vi.fn(),
-    });
-    render(
-      <TopicListScopeContext value={{ projectId: 'project-1' }}>
-        <TopicItem id="project-topic" title="Project work" />
-      </TopicListScopeContext>,
-    );
-    expect(screen.getByRole('img', { name: 'Other Agent' })).toHaveAttribute(
-      'src',
-      '/avatars/other.png',
-    );
-    expect(screen.getByTestId('nav-item')).toHaveAttribute(
-      'data-href',
-      '/team/project/project-1/topic/project-topic',
-    );
-    expect(screen.getByTestId('nav-item')).toHaveAttribute('data-active', 'true');
   });
 
   it('keeps the current topic highlighted on topic page sub-routes', () => {
@@ -667,19 +636,6 @@ describe('TopicItem active state', () => {
       expect(within(screen.getByTestId('nav-item-title')).getByText('draft')).toBeInTheDocument();
       expect(within(screen.getByTestId('nav-item-leading')).queryByText('draft')).toBeNull();
     });
-  });
-
-  /** @example A project row is not in the chat store, so only its own status says unread. */
-  it('shows the unread dot for a project row whose own status is unread', () => {
-    scopedTopicMock.value = { agentId: 'other-agent', agentName: 'Other Agent' };
-
-    render(
-      <TopicListScopeContext value={{ projectId: 'project-1' }}>
-        <TopicItem id="project-topic" status="unread" title="Project work" />
-      </TopicListScopeContext>,
-    );
-
-    expect(screen.getByTestId('topic-unread-dot')).toBeInTheDocument();
   });
 
   describe('webhook marker', () => {

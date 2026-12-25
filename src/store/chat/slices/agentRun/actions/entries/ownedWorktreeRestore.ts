@@ -49,7 +49,6 @@ const sourceFallback = (metadata: ChatTopicMetadata, entry: OwnedWorktree): Chat
     ...metadata,
     workingDirectory: entry.sourcePath,
     workingDirectoryConfig: {
-      ...(config?.environmentId && { environmentId: config.environmentId }),
       path: entry.sourcePath,
       ...(config?.repoType && { repoType: config.repoType }),
     },

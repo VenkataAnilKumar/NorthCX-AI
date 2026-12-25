@@ -8,8 +8,6 @@ import type {
   DocsPageSectionView,
   GlobalState,
   ModelDetailPanelExpandedKey,
-  ProjectListSortBy,
-  ProjectListViewMode,
   ProjectTopicSubGroupMode,
   SystemStatus,
   WorkspaceOverridableField,
@@ -17,7 +15,6 @@ import type {
 import {
   DEFAULT_DOCS_PAGE_SECTION_VIEW,
   DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS,
-  DEFAULT_SIDEBAR_PROJECT_PAGE_SIZE,
   INITIAL_STATUS,
   MODEL_DETAIL_PANEL_EXPANDABLE_KEYS,
   WORKSPACE_OVERRIDABLE_FIELDS,
@@ -124,17 +121,7 @@ const agentSidebarSections =
 const expandedChannelRunTopicGroups = (s: GlobalState): Record<string, boolean> | undefined =>
   s.status.expandedChannelRunTopicGroups;
 
-const projectSidebarSections =
-  (projectId: string | undefined) =>
-  (s: GlobalState): Record<string, boolean> | undefined =>
-    projectId ? s.status.expandProjectSidebarSectionsByProject?.[projectId] : undefined;
-
-const projectOnboardingDismissed =
-  (projectId: string | undefined) =>
-  (s: GlobalState): boolean =>
-    Boolean(projectId && s.status.dismissedProjectOnboarding?.[projectId]);
-
-/** Whether the topic list owned by `ownerId` (agent / group / project) shows only my topics. */
+/** Whether the topic list owned by `ownerId` (agent / group) shows only my topics. */
 const topicOnlyMine =
   (ownerId: string | undefined) =>
   (s: GlobalState): boolean =>
@@ -157,8 +144,6 @@ const privateAgentPageSize = (s: GlobalState): number => s.status.privateAgentPa
 
 const recentPageSize = (s: GlobalState): number =>
   s.status.recentPageSize || INITIAL_STATUS.recentPageSize;
-const sidebarProjectPageSize = (s: GlobalState): number =>
-  s.status.sidebarProjectPageSize || DEFAULT_SIDEBAR_PROJECT_PAGE_SIZE;
 
 const pagePageSize = (s: GlobalState): number => s.status.pagePageSize || 20;
 const taskListViewOptions = (s: GlobalState) =>
@@ -333,7 +318,6 @@ export const DEFAULT_SIDEBAR_ITEMS: string[] = [
   MEMORY_SECTION_KEY,
   'community',
   'favorites',
-  'project',
   'agent',
   'channels',
   'recents',
@@ -345,13 +329,7 @@ export const DEFAULT_SIDEBAR_ITEMS: string[] = [
 export const SIDEBAR_SENTINEL_IDS = new Set([SIDEBAR_SPACER_ID, SIDEBAR_RECENTS_LAST_MARKER]);
 
 /** Items that must stay contiguous in the sidebar list (accordion block). */
-export const SIDEBAR_ACCORDION_KEYS = new Set([
-  'favorites',
-  'project',
-  'agent',
-  'channels',
-  'recents',
-]);
+export const SIDEBAR_ACCORDION_KEYS = new Set(['favorites', 'agent', 'channels', 'recents']);
 
 /**
  * Section key of the former workspace "Private" accordion. It was merged into
@@ -359,7 +337,8 @@ export const SIDEBAR_ACCORDION_KEYS = new Set([
  */
 export const LEGACY_PRIVATE_SECTION_KEY = 'private';
 const AGENT_SECTION_KEY = 'agent';
-const PROJECT_SECTION_KEY = 'project';
+/** Projects were removed; only layouts saved before that still list the section. */
+const RETIRED_PROJECT_KEY = 'project';
 const RECENTS_SECTION_KEY = 'recents';
 
 /**
@@ -453,29 +432,6 @@ const dropFormerDefaultBottom = (order: string[]): string[] => {
     : without;
 };
 
-// Projects are a collapsible section again, laid out like Agents. Saved orders
-// (and the backfill) can hold `project` among the links above the block, where
-// a section would split the block in two, so move it into the block right above
-// Agents; a saved order without it gets it there too. A spot the user picked
-// inside the block is kept.
-const placeProjectInAccordion = (order: string[]): string[] => {
-  const projectIndex = order.indexOf(PROJECT_SECTION_KEY);
-  const isSection = (k: string) => k !== PROJECT_SECTION_KEY && SIDEBAR_ACCORDION_KEYS.has(k);
-  const blockStart = order.findIndex(isSection);
-  if (blockStart === -1) return order;
-
-  if (projectIndex !== -1) {
-    const blockEnd = order.findLastIndex(isSection);
-    // Inside the block, or right above or below it, the block stays whole.
-    if (projectIndex >= blockStart - 1 && projectIndex <= blockEnd + 1) return order;
-  }
-
-  const without = order.filter((k) => k !== PROJECT_SECTION_KEY);
-  const agentIndex = without.indexOf(AGENT_SECTION_KEY);
-  const insertAt = agentIndex === -1 ? without.findIndex(isSection) : agentIndex;
-  return [...without.slice(0, insertAt), PROJECT_SECTION_KEY, ...without.slice(insertAt)];
-};
-
 // Backfill missing default keys just before the accordion, keeping the accordion
 // flush with the spacer.
 // Channels used to render right below Agents outside the saved order; a saved
@@ -487,11 +443,11 @@ const withChannelsAfterAgent = (order: string[]): string[] => {
   return [...order.slice(0, agentIndex + 1), CHANNELS_SECTION_KEY, ...order.slice(agentIndex + 1)];
 };
 
-// Section orders earlier defaults saved (Projects and Channels already placed
-// by the steps above). Recents now sits below every other section.
+// Section orders earlier defaults saved (Projects already dropped and Channels
+// already placed by the steps above). Recents now sits below every other section.
 const FORMER_DEFAULT_SECTION_ORDERS = [
-  ['favorites', 'recents', 'project', 'agent', 'channels'],
-  ['favorites', 'project', 'agent', 'recents', 'channels'],
+  ['favorites', 'recents', 'agent', 'channels'],
+  ['favorites', 'agent', 'recents', 'channels'],
 ];
 
 // A saved order whose sections still follow an earlier default takes Recents to
@@ -518,7 +474,7 @@ const moveRecentsLastFromFormerDefault = (order: string[]): string[] => {
 };
 
 const backfillKnownKeys = (order: string[]): string[] => {
-  const nextOrder = withChannelsAfterAgent(placeProjectInAccordion(order));
+  const nextOrder = withChannelsAfterAgent(order.filter((k) => k !== RETIRED_PROJECT_KEY));
   const withSpacer = dropFormerDefaultBottom(normalizeSpacerPosition(nextOrder));
   const present = new Set(withSpacer);
   const missing = DEFAULT_SIDEBAR_ITEMS.filter(
@@ -704,10 +660,6 @@ const DEFAULT_AGENT_DOCUMENT_SORT: AgentDocumentSort = {
 const DEFAULT_CHANNEL_LIST_SORT: ChannelListSort = { by: 'createdAt', order: 'desc' };
 const channelListSort = (s: GlobalState): ChannelListSort =>
   s.status.channelListSort ?? DEFAULT_CHANNEL_LIST_SORT;
-const projectListSortBy = (s: GlobalState): ProjectListSortBy =>
-  s.status.projectListSortBy ?? 'manual';
-const projectListViewMode = (s: GlobalState): ProjectListViewMode =>
-  s.status.projectListViewMode ?? 'list';
 const agentDocumentSort = (s: GlobalState): AgentDocumentSort =>
   s.status.agentDocumentSort ?? DEFAULT_AGENT_DOCUMENT_SORT;
 const agentListViewOptions = (s: GlobalState) => s.status.agentListViewOptions;
@@ -764,8 +716,6 @@ export const systemStatusSelectors = {
   agentBuilderPanelWidth,
   agentDocumentSort,
   channelListSort,
-  projectListSortBy,
-  projectListViewMode,
   agentListExpandedGroupKeys,
   agentListRecommendedSectionCollapsed,
   agentListSidebarSectionCollapsed,
@@ -816,10 +766,7 @@ export const systemStatusSelectors = {
   taskListViewOptions,
   teamBoardAttentionCollapsed,
   sidebarExpandedKeys,
-  sidebarProjectPageSize,
   agentSidebarSections,
-  projectOnboardingDismissed,
-  projectSidebarSections,
   sidebarItems,
   sessionGroupKeys,
   showAgentBuilderPanel,

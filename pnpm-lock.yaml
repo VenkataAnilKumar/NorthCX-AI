@@ -415,9 +415,6 @@ importers:
       '@northcx/builtin-tool-page-agent':
         specifier: workspace:*
         version: link:packages/builtin-tool-page-agent
-      '@northcx/builtin-tool-project':
-        specifier: workspace:*
-        version: link:packages/builtin-tool-project
       '@northcx/builtin-tool-remote-device':
         specifier: workspace:*
         version: link:packages/builtin-tool-remote-device
@@ -2049,25 +2046,6 @@ importers:
         specifier: workspace:*
         version: link:../types
 
-  packages/builtin-tool-project:
-    dependencies:
-      '@lobehub/ui':
-        specifier: ^6.29.2
-        version: 6.32.2(@lobehub/fluent-emoji@5.0.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.8.2)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.3)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.14.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)
-      '@stylexjs/stylex':
-        specifier: '*'
-        version: 0.19.1
-      react:
-        specifier: 19.2.7
-        version: 19.2.7
-      react-i18next:
-        specifier: '*'
-        version: 16.6.6(i18next@25.10.10(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
-    devDependencies:
-      '@northcx/types':
-        specifier: workspace:*
-        version: link:../types
-
   packages/builtin-tool-remote-device:
     dependencies:
       '@northcx/const':
@@ -2352,9 +2330,6 @@ importers:
       '@northcx/builtin-tool-page-agent':
         specifier: workspace:*
         version: link:../builtin-tool-page-agent
-      '@northcx/builtin-tool-project':
-        specifier: workspace:*
-        version: link:../builtin-tool-project
       '@northcx/builtin-tool-remote-device':
         specifier: workspace:*
         version: link:../builtin-tool-remote-device

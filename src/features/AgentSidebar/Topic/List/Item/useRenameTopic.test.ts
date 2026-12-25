@@ -1,15 +1,12 @@
 import { act, renderHook } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { TopicListScopeContext } from '../../TopicListScope';
 import { useRenameTopic } from './useRenameTopic';
 
 const mocks = vi.hoisted(() => ({
   allowed: true,
   autoRenameTopicTitle: vi.fn(),
   openRenameModal: vi.fn(),
-  refreshProjectTopics: vi.fn(),
   toastError: vi.fn(),
   updateTopicTitle: vi.fn(),
 }));
@@ -25,22 +22,9 @@ vi.mock('@/store/chat', () => ({
       updateTopicTitle: mocks.updateTopicTitle,
     }),
 }));
-vi.mock('@/store/projectWorkingDirectory', () => ({
-  useProjectDirectoryStore: {
-    getState: () => ({ refreshProjectTopics: mocks.refreshProjectTopics }),
-  },
-}));
-
-const projectWrapper = ({ children }: { children: ReactNode }) =>
-  createElement(
-    TopicListScopeContext.Provider,
-    { value: { projectId: 'proj_1' } as never },
-    children,
-  );
-
 /** Opens the modal through the hook and saves `newTitle` through its `onSave`. */
-const renameTo = async (newTitle: string, wrapper?: typeof projectWrapper) => {
-  const { result } = renderHook(() => useRenameTopic('tpc_1', 'Old'), { wrapper });
+const renameTo = async (newTitle: string) => {
+  const { result } = renderHook(() => useRenameTopic('tpc_1', 'Old'));
   act(() => result.current.openRename());
   const { onSave } = mocks.openRenameModal.mock.calls[0][0];
   await onSave(newTitle);
@@ -52,20 +36,13 @@ describe('useRenameTopic', () => {
     vi.clearAllMocks();
   });
 
-  it('saves the new title without refreshing a project outside a project scope', async () => {
+  it('saves the new title', async () => {
     await renameTo('New');
 
     expect(mocks.openRenameModal).toHaveBeenCalledWith(
       expect.objectContaining({ defaultValue: 'Old' }),
     );
     expect(mocks.updateTopicTitle).toHaveBeenCalledWith('tpc_1', 'New');
-    expect(mocks.refreshProjectTopics).not.toHaveBeenCalled();
-  });
-
-  it('refreshes the project topics inside a project scope', async () => {
-    await renameTo('New', projectWrapper);
-
-    expect(mocks.refreshProjectTopics).toHaveBeenCalledWith('proj_1');
   });
 
   it('tells a non-creator that only the creator can rename', async () => {
@@ -76,15 +53,12 @@ describe('useRenameTopic', () => {
     expect(mocks.toastError).toHaveBeenCalledWith('manageOnlyCreator');
   });
 
-  it('generates a title with the topic agent and refreshes the project', async () => {
-    const { result } = renderHook(() => useRenameTopic('tpc_1', 'Old', 'agt_1'), {
-      wrapper: projectWrapper,
-    });
+  it('generates a title with the topic agent', async () => {
+    const { result } = renderHook(() => useRenameTopic('tpc_1', 'Old', 'agt_1'));
 
     await act(() => result.current.autoRename());
 
     expect(mocks.autoRenameTopicTitle).toHaveBeenCalledWith('tpc_1', 'agt_1');
-    expect(mocks.refreshProjectTopics).toHaveBeenCalledWith('proj_1');
   });
 
   it('opens nothing without edit permission', () => {

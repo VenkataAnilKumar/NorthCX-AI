@@ -1,4 +1,4 @@
-import { Avatar, Icon } from '@lobehub/ui';
+import { Icon } from '@lobehub/ui';
 import { TASK_STATUSES } from '@northcx/builtin-tool-task';
 import { DEFAULT_INBOX_AVATAR } from '@northcx/const';
 import {
@@ -17,7 +17,6 @@ import {
   CalendarClockIcon,
   CalendarPlusIcon,
   CircleDashedIcon,
-  FolderClosedIcon,
   SignalHighIcon,
   TagIcon,
   UserRoundIcon,
@@ -38,7 +37,6 @@ import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
-import { useCurrentProjectList, useProjectStore } from '@/store/project';
 import { useTaskStore } from '@/store/task';
 import { taskLabelSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';
@@ -86,8 +84,6 @@ const OPTION_ICON_SIZE = 16;
 interface UseTaskFilterFieldsParams {
   /** The page is one agent's list, so the agent field would only ever hold that agent. */
   agentId?: string;
-  /** The page is one project's list; same reason for the project field. */
-  projectId?: string;
 }
 
 /**
@@ -99,7 +95,6 @@ interface UseTaskFilterFieldsParams {
  */
 export const useTaskFilterFields = ({
   agentId,
-  projectId,
 }: UseTaskFilterFieldsParams): TaskFilterFieldDef[] => {
   const { t } = useTranslation('chat');
   const activeWorkspaceId = useActiveWorkspaceId();
@@ -117,10 +112,6 @@ export const useTaskFilterFields = ({
   const selfUserId = useUserStore(userProfileSelectors.userId);
   const selfAvatar = useUserStore(userProfileSelectors.userAvatar);
   const selfName = useUserStore(userProfileSelectors.displayUserName);
-
-  const useFetchProjectList = useProjectStore((s) => s.useFetchProjectList);
-  useFetchProjectList(!projectId);
-  const projects = useCurrentProjectList();
 
   useFetchTaskLabels();
   const taskLabels = useTaskStore(taskLabelSelectors.labels);
@@ -250,29 +241,6 @@ export const useTaskFilterFields = ({
       ],
     };
 
-    const projectField: TaskFilterSetFieldDef = {
-      icon: FolderClosedIcon,
-      key: 'project',
-      kind: 'set',
-      label: t('taskList.filter.field.project'),
-      options: [
-        {
-          icon: <Icon icon={FolderClosedIcon} size={OPTION_ICON_SIZE} />,
-          label: t('taskList.filter.noProject'),
-          value: TASK_LIST_FILTER_NONE,
-        },
-        ...projects.map((project) => ({
-          icon: project.avatar ? (
-            <Avatar avatar={project.avatar} size={OPTION_ICON_SIZE} />
-          ) : (
-            <Icon icon={FolderClosedIcon} size={OPTION_ICON_SIZE} />
-          ),
-          label: project.name || t('taskList.filter.untitledProject'),
-          value: project.id,
-        })),
-      ],
-    };
-
     // A group value matches any label of the group; groups are listed before
     // their labels so "Type" reads as "any Type".
     const labelOptions: TaskFilterOption[] = [
@@ -334,7 +302,6 @@ export const useTaskFilterFields = ({
       ...(agentId ? [] : [agentField]),
       assigneeField,
       creatorField,
-      ...(projectId ? [] : [projectField]),
       labelField,
       ...dateFields,
     ];
@@ -344,8 +311,6 @@ export const useTaskFilterFields = ({
     inboxAgentId,
     inboxMeta,
     members,
-    projectId,
-    projects,
     selfAvatar,
     selfName,
     selfUserId,

@@ -7,9 +7,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
 import { rememberSandboxSelection } from './rememberedSandboxDirectory';
-import { isOnPublicDrive, selectionWithFolder } from './sandboxEnvironmentOptions';
 import { setPrefersTemporarySandbox } from './temporarySandboxPreference';
-import { useIsSharedAgent, useProjectSandboxEnvironments } from './useSandboxEnvironmentList';
 import {
   hasLegacyDriveBinding,
   isPersistentSelection,
@@ -37,11 +35,6 @@ export type SandboxDriveStatus = 'hidden' | 'legacy' | 'loading' | 'ready' | 'up
  * conversations are seeded by `SandboxStorageSection`, which this hook leaves
  * alone.
  *
- * The sandbox is not set up from an environment any more: only a project
- * conversation still carries one — its project's, applied by the server — and
- * a pick keeps it there. Anywhere else an environment left on the topic from
- * before is dropped with the next pick.
- *
  * `topicId` is the conversation the caller belongs to; `null` means it has no
  * topic yet.
  */
@@ -57,55 +50,36 @@ export const useSandboxOptions = (
     else if (hasDrive === undefined) driveStatus = 'loading';
     else driveStatus = hasDrive ? 'ready' : 'upgrade';
   }
-  const { projectId, selection, setSelection, topicId } = useSandboxPlacement(
-    agentId,
-    scopeTopicId,
-  );
+  const { selection, setSelection, topicId } = useSandboxPlacement(agentId, scopeTopicId);
   const workspaceId = useActiveWorkspaceId();
   const userId = useUserStore(userProfileSelectors.userId);
-  const sharedAgent = useIsSharedAgent(agentId);
-  // Only a project's own environment can still apply, so only its visibility
-  // is asked: a private one is not carried into a public-drive folder.
-  const { environments } = useProjectSandboxEnvironments(projectId, sharedAgent, enabled);
 
-  // Every pick that lands is remembered for the next conversation — the
-  // folder, which is usable anywhere, inside a project or not. A failed save
-  // is not.
-  //
-  // Every member can browse the workspace's public drive, so a private
-  // environment — or one not known to be published — is not carried into a
-  // folder there: the server would not apply it.
+  // Every pick that lands is remembered for the next conversation; a failed
+  // save is not.
   const pick = useCallback(
-    async (picked: SandboxSelection): Promise<SandboxSelection> => {
-      const environment = environments.find((item) => item.id === picked.environmentId);
-      const next =
-        picked.environmentId &&
-        (!projectId ||
-          (environment?.visibility !== 'public' && isOnPublicDrive(picked, workspaceId)))
-          ? { ...picked, environmentId: undefined }
-          : picked;
+    async (next: SandboxSelection) => {
       await setSelection(next);
       rememberSandboxSelection({ userId, workspaceId }, agentId, next);
-      return next;
     },
-    [agentId, environments, projectId, setSelection, userId, workspaceId],
+    [agentId, setSelection, userId, workspaceId],
   );
 
   // Storage is picked under the cloud sandbox's row: a temporary sandbox, or a
-  // folder of the drive. Either keeps a project's environment. Outside a
-  // project the pick is also where the agent's new conversations start.
+  // folder of the drive. The pick is also where the agent's new conversations start.
   const toTemporary = useCallback(async () => {
-    await pick(selection.environmentId ? { environmentId: selection.environmentId } : {});
-    if (!projectId) setPrefersTemporarySandbox({ userId, workspaceId }, agentId, true);
-  }, [agentId, pick, projectId, selection.environmentId, userId, workspaceId]);
+    await pick({});
+    setPrefersTemporarySandbox({ userId, workspaceId }, agentId, true);
+  }, [agentId, pick, userId, workspaceId]);
 
   const pickFolder = useCallback(
     async (folder: SandboxDriveFolderPick) => {
-      const next = await pick(selectionWithFolder(selection, folder));
-      if (!projectId) setPrefersTemporarySandbox({ userId, workspaceId }, agentId, false);
-      return next;
+      await pick({
+        ...(folder.drive && { drive: folder.drive }),
+        workingDirectory: folder.workingDirectory,
+      });
+      setPrefersTemporarySandbox({ userId, workspaceId }, agentId, false);
     },
-    [agentId, pick, projectId, selection, userId, workspaceId],
+    [agentId, pick, userId, workspaceId],
   );
 
   const legacyPlacement =
@@ -124,7 +98,6 @@ export const useSandboxOptions = (
     onDrive,
     pick,
     pickFolder,
-    projectId,
     selection,
     toTemporary,
     topicId,

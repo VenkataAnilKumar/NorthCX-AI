@@ -47,7 +47,7 @@ export const ChannelTargetLink = ({ visible }: { visible: InboundWebhookItem['ch
   return (
     <WorkspaceLink
       title={label}
-      to={CHANNEL_URL(visible.id, visible.threadId, visible.projectId)}
+      to={CHANNEL_URL(visible.id, visible.threadId)}
       {...stylex.props(styles.link)}
       onClick={(event) => event.stopPropagation()}
     >

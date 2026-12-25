@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { realtimeHub } from '@/libs/realtime';
 import { cacheScope, createReplicaState } from '@/libs/replica';
-import { scmService } from '@/services/scm';
 import { topicService } from '@/services/topic';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
@@ -40,6 +39,16 @@ const runningOperation = {
 const wrapper = ({ children }: PropsWithChildren) =>
   createElement(SWRConfig, { value: { provider: () => new Map() } }, children);
 
+/** Deliver the run notice the open topic is subscribed to. */
+const announceRun = (operationId: string) => {
+  const [, onRun] = vi
+    .mocked(realtimeHub.subscribe)
+    .mock.calls.findLast(
+      ([filter]) => filter.kind === 'operation' && filter.topicId === context.topicId,
+    )!;
+  onRun({ kind: 'operation', operationId, status: 'running' });
+};
+
 const useConversation = () => {
   useFetchActiveTopicDetail();
   const marker = useChatStore(
@@ -73,8 +82,8 @@ describe('background runs in the active topic', () => {
       .getState()
       .internal_updateTopics(context.agentId, { items: [topic], pageSize: 20, total: 1 });
     config.serverConfig.agentGatewayUrl = 'wss://gateway.test';
+    vi.spyOn(realtimeHub, 'subscribe');
     vi.spyOn(topicService, 'getTopicDetail').mockResolvedValue(topic);
-    vi.spyOn(scmService, 'hasWakeTarget').mockResolvedValue(true);
     // Network boundary: reconnect's local operation is what the real composer reads.
     vi.spyOn(useChatStore.getState(), 'reconnectToGatewayOperation').mockImplementation(
       async () => {
@@ -131,7 +140,6 @@ describe('background runs in the active topic', () => {
     'recovers a live run on cold entry with %s and stale detail',
     async (source) => {
       vi.useFakeTimers();
-      vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
       useChatStore.setState({
         topicDataMap: source === 'empty bucket' ? {} : useChatStore.getState().topicDataMap,
         topicDetailMap: { [topic.id]: topic },
@@ -278,7 +286,6 @@ describe('background runs in the active topic', () => {
       vi.useFakeTimers();
       config.serverConfig.agentGatewayUrl = gateway ? 'wss://gateway.test' : '';
       useChatStore.setState({ topicDataMap: {}, creatingTopicIds: [topic.id] });
-      vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
       renderHook(useFetchActiveTopicDetail, { wrapper });
       await act(async () => {
         await vi.advanceTimersByTimeAsync(0);
@@ -301,7 +308,6 @@ describe('background runs in the active topic', () => {
       vi.useFakeTimers();
       const cached = { ...topic, status: 'running' as const };
       useChatStore.setState({ topicDataMap: {}, topicDetailMap: { [topic.id]: cached } });
-      vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
       if (response === 'missing') vi.mocked(topicService.getTopicDetail).mockResolvedValue(null);
       else
         vi.mocked(topicService.getTopicDetail).mockRejectedValue(new Error('detail unavailable'));
@@ -318,7 +324,6 @@ describe('background runs in the active topic', () => {
   it('does not create a local run for a completed topic on cold entry', async () => {
     vi.useFakeTimers();
     useChatStore.setState({ topicDataMap: {}, topicDetailMap: { [topic.id]: topic } });
-    vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
     vi.mocked(topicService.getTopicDetail).mockResolvedValue({
       ...topic,
       status: 'completed',
@@ -336,7 +341,7 @@ describe('background runs in the active topic', () => {
     expect(topicService.getTopicDetail).toHaveBeenCalledTimes(1);
   });
 
-  it('discovers a CR run while the conversation stays open and restores the stop control', async () => {
+  it('discovers a run started elsewhere while the conversation stays open and restores the stop control', async () => {
     vi.useFakeTimers();
     const { result } = renderHook(useConversation, { wrapper });
     await act(async () => {
@@ -350,7 +355,8 @@ describe('background runs in the active topic', () => {
       status: 'running',
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(15_000);
+      announceRun(runningOperation.operationId);
+      await vi.advanceTimersByTimeAsync(0);
     });
     expect(result.current.isInputVisiblyLoading).toBe(true);
     expect(
@@ -403,7 +409,8 @@ describe('background runs in the active topic', () => {
       metadata: { runningOperation: next },
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(15_000);
+      announceRun(next.operationId);
+      await vi.advanceTimersByTimeAsync(0);
     });
     expect(result.current.isInputVisiblyLoading).toBe(true);
     expect(useChatStore.getState().reconnectToGatewayOperation).toHaveBeenCalledTimes(2);
@@ -461,22 +468,8 @@ describe('background runs in the active topic', () => {
     expect(useChatStore.getState().reconnectToGatewayOperation).not.toHaveBeenCalled();
   });
 
-  it('does not poll a known topic that no review or CI event can wake', async () => {
+  it('reads an open topic once, then follows a run another client started without polling', async () => {
     vi.useFakeTimers();
-    vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
-    renderHook(useConversation, { wrapper });
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(60_000);
-    });
-    expect(scmService.hasWakeTarget).toHaveBeenCalledWith(context.topicId);
-    // One entry read checks for an existing run; no SCM target means no polling.
-    expect(topicService.getTopicDetail).toHaveBeenCalledTimes(1);
-  });
-
-  it('follows a run another client started in any open topic, without polling', async () => {
-    vi.useFakeTimers();
-    const subscribe = vi.spyOn(realtimeHub, 'subscribe');
-    vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
     const { result } = renderHook(useConversation, { wrapper });
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000);
@@ -488,45 +481,9 @@ describe('background runs in the active topic', () => {
       metadata: { runningOperation },
       status: 'running',
     });
-    const [, onRun] = subscribe.mock.calls.find(
-      ([filter]) => filter.kind === 'operation' && filter.topicId === context.topicId,
-    )!;
     await act(async () => {
-      onRun({ kind: 'operation', operationId: runningOperation.operationId, status: 'running' });
+      announceRun(runningOperation.operationId);
       await vi.advanceTimersByTimeAsync(0);
-    });
-    expect(result.current.isInputVisiblyLoading).toBe(true);
-  });
-
-  it('starts watching once a local run links the topic to a pull request', async () => {
-    vi.useFakeTimers();
-    vi.mocked(scmService.hasWakeTarget).mockResolvedValue(false);
-    const { result } = renderHook(useConversation, { wrapper });
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(0);
-    });
-
-    // The agent opens a pull request during this run.
-    let operationId!: string;
-    act(() => {
-      ({ operationId } = useChatStore.getState().startOperation({ context, type: 'sendMessage' }));
-    });
-    vi.mocked(scmService.hasWakeTarget).mockResolvedValue(true);
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(3000);
-      useChatStore.getState().completeOperation(operationId);
-      // SWR revalidates a cached key on the next animation frame.
-      await vi.advanceTimersByTimeAsync(100);
-    });
-    expect(scmService.hasWakeTarget).toHaveBeenCalledTimes(2);
-    expect(topicService.getTopicDetail).toHaveBeenCalled();
-
-    vi.mocked(topicService.getTopicDetail).mockResolvedValue({
-      ...topic,
-      metadata: { runningOperation },
-    });
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(15_000);
     });
     expect(result.current.isInputVisiblyLoading).toBe(true);
   });

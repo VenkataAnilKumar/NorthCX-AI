@@ -89,8 +89,6 @@ export const settleRunningOperation = async (
     const [existing] = await tx
       .select({
         metadata: topics.metadata,
-        projectId: topics.projectId,
-        projectWorkingDirectoryId: topics.projectWorkingDirectoryId,
         status: topics.status,
       })
       .from(topics)

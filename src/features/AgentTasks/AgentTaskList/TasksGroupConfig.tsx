@@ -40,8 +40,6 @@ import { TASK_COMPLETED_FILTERS, toTaskLabelGroupBy } from './listViewOptions';
 export type TaskListPinnedOption = 'ordering' | 'showSubTasks';
 
 interface TasksHeaderProps {
-  /** Off on a project's own page, where every task shares the one project. */
-  canGroupByProject?: boolean;
   /** Off where the collection's list has no display options (the scheduled table). */
   displayOptions?: boolean;
   /** Stores a picked view; omitted, the ordinary list / board mode is written. */
@@ -91,7 +89,6 @@ const styles = createStaticStyles(({ css, cssVar }) => {
 
 const TasksGroupConfig = memo<TasksHeaderProps>(
   ({
-    canGroupByProject,
     displayOptions = true,
     options,
     pinnedOptions,
@@ -117,9 +114,6 @@ const TasksGroupConfig = memo<TasksHeaderProps>(
         { label: t('taskList.groupBy.assignee'), value: 'assignee' },
         { label: t('taskList.groupBy.member'), value: 'member' },
         { label: t('taskList.groupBy.priority'), value: 'priority' },
-        ...(canGroupByProject
-          ? [{ label: t('taskList.groupBy.project'), value: 'project' as const }]
-          : []),
         // One entry per label group: a task carries at most one label per
         // group, so each lands in exactly one group / column.
         ...labelGroups.map((group) => ({
@@ -127,7 +121,7 @@ const TasksGroupConfig = memo<TasksHeaderProps>(
           value: toTaskLabelGroupBy(group.id),
         })),
       ],
-      [canGroupByProject, labelGroups, t],
+      [labelGroups, t],
     );
     const boardGroupingOptions = useMemo(
       () => groupingOptions.filter((item) => item.value !== 'none'),

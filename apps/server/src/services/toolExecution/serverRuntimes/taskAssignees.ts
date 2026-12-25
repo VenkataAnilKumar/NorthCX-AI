@@ -1,5 +1,4 @@
 import { notifyTaskAssigned } from '@/business/server/task/notifyTaskAssigned';
-import { ProjectModel } from '@/database/models/project';
 import { UserModel } from '@/database/models/user';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import { after } from '@/server/utils/scheduleAfterResponse';
@@ -14,49 +13,13 @@ type AssigneeCheck = { content: string; success: false } | { success: true };
  * first call resolves the owning scope.
  */
 export const createTaskAssigneeHelpers = (deps: TaskRuntimeDeps) => {
-  // Project work goes to the project's own agents: the coordinator delegates
-  // by assignment, so an agent nobody invited must not receive it.
-  const checkProjectMember = async (
-    assigneeAgentId: string,
-    projectId: string,
-  ): Promise<AssigneeCheck> => {
-    if (!deps.db || !deps.userId) return { success: true };
-    const projectModel = new ProjectModel(deps.db, deps.userId, deps.workspaceId);
-    const [project, members] = await Promise.all([
-      projectModel.findById(projectId),
-      projectModel.listAgents(projectId),
-    ]);
-    // An unreadable project fails on write with its own error.
-    if (!project || !members) return { success: true };
-    // The main agent always takes project work, even when it is a shared agent
-    // (or NorthCXAI after the main agent was cleared) without a member row.
-    const [{ coordinatorAgentId }] = await projectModel.resolveCoordinatorAgents([project]);
-    if (assigneeAgentId === coordinatorAgentId) return { success: true };
-    const enabled = members.filter(({ binding }) => binding.enabled);
-    if (enabled.some(({ agent }) => agent.id === assigneeAgentId)) return { success: true };
-
-    const roster = enabled
-      .map(
-        ({ agent, binding }) =>
-          `${agent.title || '(untitled agent)'} (${agent.id})${binding.role ? ` — ${binding.role}` : ''}`,
-      )
-      .join('; ');
-    return {
-      content: `Agent ${assigneeAgentId} is not a member of this project, so it cannot take project work. Assign one of the project members instead: ${roster || '(none)'}. If this agent should help, ask the user to invite it to the project first.`,
-      success: false,
-    };
-  };
-
-  const resolveAssigneeAgent = async (
-    assigneeAgentId?: string | null,
-    projectId?: string | null,
-  ): Promise<AssigneeCheck> => {
+  const resolveAssigneeAgent = async (assigneeAgentId?: string | null): Promise<AssigneeCheck> => {
     if (!assigneeAgentId) return { success: true };
 
     const exists = await deps.agentModel.existsById(assigneeAgentId);
-    if (!exists) return { content: `Assignee agent not found: ${assigneeAgentId}`, success: false };
-
-    return projectId ? checkProjectMember(assigneeAgentId, projectId) : { success: true };
+    return exists
+      ? { success: true }
+      : { content: `Assignee agent not found: ${assigneeAgentId}`, success: false };
   };
 
   // Human-readable label for a member assignee in tool output: "Alice (usr_1)".

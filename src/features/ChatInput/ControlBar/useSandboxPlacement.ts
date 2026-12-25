@@ -12,30 +12,24 @@ import { topicSelectors } from '@/store/chat/selectors';
 const log = debug('northcx-client:sandbox:placement');
 
 /**
- * Where a conversation's cloud sandbox works, and what it starts from. Nothing
- * chosen is a temporary sandbox; choosing a folder IS the choice to keep files:
+ * Where a conversation's cloud sandbox works. Nothing chosen is a temporary
+ * sandbox; choosing a folder IS the choice to keep files:
  *
  * - `workingDirectory` — a folder on the drive, relative to its root (`.` is
  *   the root itself);
- * - `environmentId` — a code environment to initialize the working directory
- *   from: its repository cloned and its setup run once there, whether that is
- *   a temporary sandbox or a folder on the drive. Independent of the folder;
- *   either can be set without the other.
- * - `instanceId` — an environment directory from before environments became
- *   one-time initializers. Read so an old conversation still shows where it
- *   runs; never written, and any new pick clears it.
+ * - `instanceId` — a folder an old conversation was bound to by id. Read so it
+ *   still shows where it runs; never written, and any new pick clears it.
  *
  * In a workspace, `drive` says which drive the folder is on — the public one
  * every member shares, or the member's personal one — and absent means public.
  */
 export interface SandboxSelection {
   drive?: 'personal' | 'public';
-  environmentId?: string;
   instanceId?: string;
   workingDirectory?: string;
 }
 
-/** Whether a selection keeps anything — a folder, or a legacy environment directory. */
+/** Whether a selection keeps anything — a folder, or one bound by id. */
 export const isPersistentSelection = (selection: SandboxSelection) =>
   !!selection.instanceId || selection.workingDirectory !== undefined;
 
@@ -66,32 +60,14 @@ export const useSandboxPlacement = (agentId: string, scopeTopicId?: string | nul
   const topicMetadata = useChatStore((s) =>
     topicId ? topicSelectors.getTopicById(topicId)(s)?.metadata : undefined,
   );
-  // The project the conversation belongs to: the topic's, or — before a topic
-  // exists — the blank draft a project sidebar "+" staged for this agent. A
-  // first send mints the topic and drops the draft before this pane moves to
-  // it, so for that moment the topic being created names the project: the
-  // composer would otherwise read as outside it and re-seed its default just
-  // as the send reads it.
-  const projectId = useChatStore((s) => {
-    if (topicId) return topicSelectors.getTopicById(topicId)(s)?.projectId ?? undefined;
-    if (s.pendingNewTopicDirectory?.agentId === agentId)
-      return s.pendingNewTopicDirectory.projectId;
-    for (const creatingId of s.creatingTopicIds) {
-      const creating = topicSelectors.getTopicById(creatingId)(s);
-      if (creating?.sessionId === agentId && creating.projectId) return creating.projectId;
-    }
-    return undefined;
-  });
-  // A conversation no loaded list holds — a project conversation opened right
-  // after the project home created it — is read by id, or the chip would show
-  // a temporary sandbox while the topic works in a repository.
+  // A conversation no loaded list holds, opened from a link say, is read by
+  // id, or the chip would show a temporary sandbox while it works in a folder.
   const isUnlisted = useChatStore((s) => !!topicId && !topicSelectors.getTopicById(topicId)(s));
   useChatStore((s) => s.useFetchTopicDetail)(isUnlisted ? topicId : undefined);
   const refreshTopicDetail = useChatStore((s) => s.refreshTopicDetail);
   const topicInstanceId = topicMetadata?.sandboxInstanceId;
   const topicWorkingDirectory = topicMetadata?.sandboxWorkingDirectory;
   const topicDrive = topicMetadata?.sandboxDrive;
-  const topicEnvironmentId = topicMetadata?.sandboxEnvironmentId;
   const updateTopicMetadata = useChatStore((s) => s.updateTopicMetadata);
   // The pending value lives outside React, so this subscribes to it the way a
   // store would be subscribed to. Every component using this hook re-renders
@@ -103,7 +79,6 @@ export const useSandboxPlacement = (agentId: string, scopeTopicId?: string | nul
   const selection: SandboxSelection = topicId
     ? {
         drive: topicDrive,
-        environmentId: topicEnvironmentId,
         instanceId: topicInstanceId,
         workingDirectory: topicWorkingDirectory,
       }
@@ -117,11 +92,10 @@ export const useSandboxPlacement = (agentId: string, scopeTopicId?: string | nul
       }
 
       // Written whole, every field every time: a stale half left behind would
-      // come back the moment the other was cleared. A legacy environment
-      // directory is only ever carried forward as it was, never chosen anew.
+      // come back the moment the other was cleared. A folder bound
+      // by id is only ever carried forward as it was, never chosen anew.
       await updateTopicMetadata(topicId, {
         sandboxDrive: isPersistentSelection(next) ? next.drive : undefined,
-        sandboxEnvironmentId: next.environmentId,
         sandboxInstanceId: next.instanceId,
         sandboxWorkingDirectory: next.instanceId ? undefined : next.workingDirectory,
       });
@@ -140,5 +114,5 @@ export const useSandboxPlacement = (agentId: string, scopeTopicId?: string | nul
     [agentId, isUnlisted, refreshTopicDetail, topicId, updateTopicMetadata],
   );
 
-  return { projectId, selection, setSelection, topicId: topicId ?? undefined };
+  return { selection, setSelection, topicId: topicId ?? undefined };
 };

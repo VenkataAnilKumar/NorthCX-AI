@@ -32,13 +32,6 @@ vi.mock('@/store/device', () => ({
     }),
 }));
 
-vi.mock('@/store/projectWorkingDirectory', () => ({
-  useProjectDirectories: () => [
-    { deviceId: 'device-1', id: 'binding-mac' },
-    { deviceId: 'device-2', id: 'binding-linux' },
-  ],
-}));
-
 vi.mock('@/store/user', () => ({
   useUserStore: (selector: (state: object) => unknown) => selector({}),
 }));
@@ -64,15 +57,15 @@ vi.mock('../../List/Item', () => ({
 }));
 
 const topics = [
-  { id: 'mac-running', projectWorkingDirectoryId: 'binding-mac', title: 'Mac running' },
+  { id: 'mac-running', metadata: { boundDeviceId: 'device-1' }, title: 'Mac running' },
   {
     id: 'mac-waiting',
-    projectWorkingDirectoryId: 'binding-mac',
+    metadata: { boundDeviceId: 'device-1' },
     status: 'waitingForHuman',
     title: 'Mac waiting',
   },
-  { id: 'mac-done', projectWorkingDirectoryId: 'binding-mac', title: 'Mac done' },
-  { id: 'linux-idle', projectWorkingDirectoryId: 'binding-linux', title: 'Linux idle' },
+  { id: 'mac-done', metadata: { boundDeviceId: 'device-1' }, title: 'Mac done' },
+  { id: 'linux-idle', metadata: { boundDeviceId: 'device-2' }, title: 'Linux idle' },
 ] as any;
 
 describe('ProjectTopicList device sections', () => {

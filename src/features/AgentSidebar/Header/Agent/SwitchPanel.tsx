@@ -59,7 +59,6 @@ const SwitchPanel = memo<PropsWithChildren>(({ children }) => {
           error={error}
           isLoading={!isInit && !error}
           items={items}
-          kind={'agent'}
           searchPlaceholder={t('navPanel.searchAgent')}
           onRetry={() => mutate()}
           onSelect={handleSelect}

@@ -310,11 +310,10 @@ describe('systemStatusSelectors', () => {
       });
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         // Defaults missing from a saved layout (here the newer `favorites`)
-        // are backfilled; Projects join the block right above Agents.
+        // are backfilled.
         'skills',
         'memories',
         'favorites',
-        'project',
         'agent',
         'channels',
         'recents',
@@ -349,7 +348,7 @@ describe('systemStatusSelectors', () => {
       });
       // The former Private section is merged into Agents; Channels, saved
       // before they joined the layout, keep their spot right below Agents.
-      // Projects, saved as a link, move into the block right above Agents.
+      // Projects no longer exist, so a saved one is dropped.
       // The sections then follow a former default, so Recents moves to the bottom.
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         'pages',
@@ -357,7 +356,6 @@ describe('systemStatusSelectors', () => {
         'skills',
         'memories',
         'favorites',
-        'project',
         'agent',
         'channels',
         'recents',
@@ -396,7 +394,6 @@ describe('systemStatusSelectors', () => {
         'memories',
         'community',
         'favorites',
-        'project',
         'agent',
         'channels',
         'recents',
@@ -431,9 +428,6 @@ describe('systemStatusSelectors', () => {
         'memories',
         'community',
         'favorites',
-        // Projects saved inside the block keep their spot there; the block then
-        // follows a former default, so Recents moves to the bottom.
-        'project',
         'agent',
         'channels',
         'recents',
@@ -488,8 +482,6 @@ describe('systemStatusSelectors', () => {
       // The picture-making page those defaults listed is gone.
       expect(items).not.toContain('image');
       expect(items.indexOf('community')).toBeLessThan(firstSection);
-      // Projects are a section now, right above Agents.
-      expect(items.indexOf('project')).toBe(items.indexOf('agent') - 1);
     });
 
     it('should keep links pinned at the bottom once saved that way', () => {
@@ -516,57 +508,18 @@ describe('systemStatusSelectors', () => {
       expect(items).not.toContain('memory');
     });
 
-    it('should keep projects where the user placed them inside the accordion', () => {
-      const stored = [
-        'favorites',
-        'project',
-        'recents',
-        'agent',
-        SIDEBAR_SPACER_ID,
-        'tasks',
-        'image',
-      ];
-      const s: GlobalState = merge(initialState, {
-        status: { sidebarItems: stored },
-      });
-      const items = systemStatusSelectors.sidebarItems(null)(s);
-      const spacerIdx = items.indexOf(SIDEBAR_SPACER_ID);
-      expect(items.slice(spacerIdx - 5, spacerIdx)).toEqual([
-        'favorites',
-        'project',
-        'recents',
-        'agent',
-        'channels',
-      ]);
-    });
-
-    it('should move projects saved outside the accordion into the block above Agents', () => {
-      const stored = [
-        'tasks',
-        'dashboard',
-        'resource',
-        'favorites',
-        'recents',
-        'agent',
-        SIDEBAR_SPACER_ID,
-        'image',
-        'project',
-        'community',
-        'memory',
-      ];
-      const s: GlobalState = merge(initialState, {
-        status: { sidebarItems: stored },
-      });
-      const items = systemStatusSelectors.sidebarItems(null)(s);
-      const spacerIdx = items.indexOf(SIDEBAR_SPACER_ID);
-      expect(items.slice(spacerIdx - 5, spacerIdx)).toEqual([
-        'favorites',
-        'project',
-        'agent',
-        'channels',
-        'recents',
-      ]);
-      expect(items.filter((key) => key === 'project')).toHaveLength(1);
+    it.each([
+      [
+        'inside the sections',
+        ['favorites', 'project', 'recents', 'agent', SIDEBAR_SPACER_ID, 'tasks'],
+      ],
+      ['as a link', ['tasks', 'favorites', 'recents', 'agent', SIDEBAR_SPACER_ID, 'project']],
+    ])('should drop projects saved %s and keep the rest in order', (_, stored) => {
+      const items = systemStatusSelectors.sidebarItems(null)(
+        merge(initialState, { status: { sidebarItems: stored } }),
+      );
+      expect(items).not.toContain('project');
+      expect(items.indexOf('favorites')).toBeLessThan(items.indexOf('agent'));
     });
 
     it('should slot missing top-group defaults before the accordion block', () => {
@@ -582,16 +535,10 @@ describe('systemStatusSelectors', () => {
       expect(items).not.toContain('memory');
       // accordion block is flush against the spacer, in stored order, with
       // Channels kept right below Agents
-      expect(items.slice(spacerIdx - 4, spacerIdx)).toEqual([
-        'project',
-        'agent',
-        'channels',
-        'recents',
-      ]);
+      expect(items.slice(spacerIdx - 3, spacerIdx)).toEqual(['agent', 'channels', 'recents']);
       // missing top-group defaults slot in just before the accordion
-      expect(items.indexOf('tasks')).toBeLessThan(spacerIdx - 4);
-      expect(items.indexOf('project')).toBe(items.indexOf('agent') - 1);
-      expect(items.indexOf('resource')).toBeLessThan(spacerIdx - 4);
+      expect(items.indexOf('tasks')).toBeLessThan(spacerIdx - 3);
+      expect(items.indexOf('resource')).toBeLessThan(spacerIdx - 3);
       // Pages live in Docs now; the retired entry is not backfilled
       expect(items).not.toContain('pages');
     });
@@ -602,11 +549,10 @@ describe('systemStatusSelectors', () => {
       });
       const items = systemStatusSelectors.sidebarItems(null)(s);
       const spacerIdx = items.indexOf(SIDEBAR_SPACER_ID);
-      expect(items.slice(spacerIdx - 5, spacerIdx)).toEqual([
+      expect(items.slice(spacerIdx - 4, spacerIdx)).toEqual([
         'channels',
         'favorites',
         'recents',
-        'project',
         'agent',
       ]);
       expect(items.filter((key) => key === 'channels')).toHaveLength(1);
@@ -626,7 +572,6 @@ describe('systemStatusSelectors', () => {
         'memories',
         'community',
         'favorites',
-        'project',
         'agent',
         'channels',
         'recents',
@@ -649,7 +594,6 @@ describe('systemStatusSelectors', () => {
         'community',
         'favorites',
         'recents',
-        'project',
         'agent',
         'channels',
         SIDEBAR_SPACER_ID,
@@ -690,7 +634,6 @@ describe('systemStatusSelectors', () => {
         'memories',
         'community',
         'favorites',
-        'project',
         'agent',
         'channels',
         'recents',
@@ -717,7 +660,6 @@ describe('systemStatusSelectors', () => {
       expect(items.filter((key) => SIDEBAR_ACCORDION_KEYS.has(key))).toEqual([
         'favorites',
         'recents',
-        'project',
         'agent',
         'channels',
       ]);
@@ -730,7 +672,6 @@ describe('systemStatusSelectors', () => {
       expect(items.filter((key) => SIDEBAR_ACCORDION_KEYS.has(key))).toEqual([
         'recents',
         'favorites',
-        'project',
         'agent',
         'channels',
       ]);
@@ -1111,19 +1052,6 @@ describe('systemStatusSelectors', () => {
     it('shows it once the user turns it on', () => {
       const s: GlobalState = merge(initialState, { status: { showDeviceGatewayIndicator: true } });
       expect(systemStatusSelectors.showDeviceGatewayIndicator(s)).toBe(true);
-    });
-  });
-
-  describe('projectOnboardingDismissed', () => {
-    it('is false until the card of that project is dismissed', () => {
-      const s: GlobalState = merge(initialState, {
-        status: { dismissedProjectOnboarding: { 'project-1': true } },
-      });
-      expect(systemStatusSelectors.projectOnboardingDismissed('project-1')(s)).toBe(true);
-      expect(systemStatusSelectors.projectOnboardingDismissed('project-2')(s)).toBe(false);
-      expect(systemStatusSelectors.projectOnboardingDismissed('project-2')(initialState)).toBe(
-        false,
-      );
     });
   });
 });

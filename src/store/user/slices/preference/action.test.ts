@@ -47,16 +47,16 @@ describe('createPreferenceSlice', () => {
       });
 
       await act(async () => {
-        await useUserStore.getState().updateLab({ enableProjects: false });
+        await useUserStore.getState().updateLab({ enableOAuthApps: false });
       });
 
       expect(useUserStore.getState().preference.lab).toMatchObject({
-        enableProjects: false,
+        enableOAuthApps: false,
         enableSelfLearning: true,
       });
       expect(updatePreferenceSpy).toHaveBeenCalledWith(
         expect.objectContaining({
-          lab: expect.objectContaining({ enableProjects: false, enableSelfLearning: true }),
+          lab: expect.objectContaining({ enableOAuthApps: false, enableSelfLearning: true }),
         }),
       );
     });
@@ -86,14 +86,14 @@ describe('createPreferenceSlice', () => {
 
       await act(async () => {
         await useUserStore.getState().updatePreference({
-          lab: { enableProjects: true },
+          lab: { enableOAuthApps: true },
         });
       });
 
       expect(updatePreferenceSpy).toHaveBeenCalled();
       expect(readUserDisplaySnapshot('user-a')).toEqual({
         preference: expect.objectContaining({
-          lab: expect.objectContaining({ enableProjects: true }),
+          lab: expect.objectContaining({ enableOAuthApps: true }),
         }),
       });
     });
@@ -106,7 +106,7 @@ describe('createPreferenceSlice', () => {
       });
 
       await expect(
-        useUserStore.getState().updatePreference({ lab: { enableProjects: true } }),
+        useUserStore.getState().updatePreference({ lab: { enableOAuthApps: true } }),
       ).rejects.toThrow('update failed');
       expect(readUserDisplaySnapshot('user-a')).toBeUndefined();
     });
@@ -126,7 +126,9 @@ describe('createPreferenceSlice', () => {
 
       let updatePromise: Promise<void> | undefined;
       act(() => {
-        updatePromise = useUserStore.getState().updatePreference({ lab: { enableProjects: true } });
+        updatePromise = useUserStore
+          .getState()
+          .updatePreference({ lab: { enableOAuthApps: true } });
       });
       writeUserDisplaySnapshot('user-a', { avatar: 'updated-avatar' });
 
@@ -144,7 +146,7 @@ describe('createPreferenceSlice', () => {
       expect(readUserDisplaySnapshot('user-a')).toEqual({
         avatar: 'updated-avatar',
         preference: expect.objectContaining({
-          lab: expect.objectContaining({ enableProjects: true }),
+          lab: expect.objectContaining({ enableOAuthApps: true }),
         }),
       });
       expect(readUserDisplaySnapshot('user-b')).toBeUndefined();

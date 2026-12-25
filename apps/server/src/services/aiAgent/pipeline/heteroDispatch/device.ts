@@ -13,10 +13,6 @@ import { resolveDeviceAgentRunCredential } from '@/business/server/deviceAgentRu
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { DeviceModel } from '@/database/models/device';
 import type { ExecutionPlan } from '@/helpers/executionTarget';
-import {
-  readUncommittedChanges,
-  shouldCheckUncommittedChanges,
-} from '@/helpers/uncommittedChanges';
 import { AgentQuotaService } from '@/server/services/agentQuota';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { resolveDeviceDispatchAuthorizationFailure } from '@/server/services/deviceGateway/dispatchAuthorization';
@@ -405,33 +401,11 @@ export const dispatchToCliDevice = async (
   // Build only device-relevant context instead of reusing the cloud-sandbox one
   // (which describes an ephemeral /workspace + pre-cloned repos and would mislead
   // the agent). The spawned CLI already receives deviceCwd as its actual cwd.
-  // A project conversation in the agent's own working directory may be on top
-  // of someone's uncommitted work: a fresh CLI session is told to take a
-  // worktree first (a resumed one already was, and now finds its own changes).
-  const probe = { deviceId: dispatchDeviceId, path: deviceCwd ?? '', userId: deps.userId };
-  const uncommittedChanges =
-    deviceCwd &&
-    !resumeSessionId &&
-    shouldCheckUncommittedChanges({ cwdConfig: deviceCwdConfig, topic })
-      ? await traceHeteroStage('device uncommitted_changes', () =>
-          readUncommittedChanges(
-            {
-              branch: () => deviceGateway.gitBranch({ ...probe, workspaceId: dispatchWorkspaceId }),
-              status: () =>
-                deviceGateway.gitWorkingTreeStatus({ ...probe, workspaceId: dispatchWorkspaceId }),
-            },
-            deviceCwd,
-          ),
-        )
-      : undefined;
-  // Where to work and whose changes not to touch guard an agent that can edit
-  // files, whatever else `runtimePrompt: 'none'` leaves out.
+  // Where to work guards an agent that can edit files, whatever else `runtimePrompt: 'none'` leaves out.
   const editsFiles = heteroParams.builtinTools !== 'none';
-  const uncommittedContext = uncommittedChanges && editsFiles ? { uncommittedChanges } : {};
   const deviceWorktreeContext = editsFiles ? worktreeContext : {};
   const deviceSystemContext = buildRemoteDeviceHeteroContext({
     ...deviceWorktreeContext,
-    ...uncommittedContext,
     agentSystemContext,
     conversationHistory: resumeSessionId ? undefined : conversationHistory,
     // Fresh sessions only; see `prepareHeteroRun`.
@@ -443,7 +417,6 @@ export const dispatchToCliDevice = async (
     resumeSessionId && (conversationHistory || expertiseContext)
       ? buildRemoteDeviceHeteroContext({
           ...deviceWorktreeContext,
-          ...uncommittedContext,
           agentSystemContext,
           conversationHistory,
           expertiseContext,

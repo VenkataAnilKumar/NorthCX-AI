@@ -242,30 +242,6 @@ export const agentConfigKeys = {
   search: def('agent:search', (keyword?: string) => ['agent:search', keyword]),
 };
 
-// ---- image generation ---------------------------------------------------
-// The topic list and the per-topic batches live in `local-replica`
-// resources now (see `src/store/image/slices/*/projection.ts`); only the
-// generation-status poll is still an SWR key.
-export const imageKeys = {
-  generationStatus: def('image:generationStatus', (generationId: string, asyncTaskId?: string) => [
-    'image:generationStatus',
-    generationId,
-    asyncTaskId,
-  ]),
-};
-
-// ---- video generation ---------------------------------------------------
-// The topic list and the per-topic batches live in `local-replica`
-// resources now (see `src/store/video/slices/*/projection.ts`); only the
-// generation-status poll is still an SWR key.
-export const videoKeys = {
-  generationStatus: def('video:generationStatus', (generationId: string, asyncTaskId?: string) => [
-    'video:generationStatus',
-    generationId,
-    asyncTaskId,
-  ]),
-};
-
 // ---- serverConfig -------------------------------------------------------
 export const serverConfigKeys = {
   get: 'serverConfig:get' as const,
@@ -414,15 +390,6 @@ export const mcpAppKeys = {
       relayWorkspaceId ?? null,
     ],
   ),
-};
-
-// ---- scm (GitHub App integration) --------------------------------------
-export const scmKeys = {
-  repositories: def('scm:repositories', (workspaceId: string | null | undefined) => [
-    'scm:repositories',
-    workspaceId ?? null,
-  ]),
-  wakeTarget: def('scm:wakeTarget', (topicId: string) => ['scm:wakeTarget', topicId]),
 };
 
 // ---- inbox / notifications ----------------------------------------------
@@ -620,12 +587,10 @@ export const swrKeys = {
   electron: electronKeys,
   gateway: gatewayKeys,
   global: globalKeys,
-  image: imageKeys,
   imessage: imessageKeys,
   inbox: inboxKeys,
   localFile: localFileKeys,
   message: messageKeys,
-  scm: scmKeys,
   ollama: ollamaKeys,
   onboarding: onboardingKeys,
   openInApp: openInAppKeys,
@@ -639,5 +604,4 @@ export const swrKeys = {
   topicAction: topicActionKeys,
   user: userKeys,
   userMemory: userMemoryKeys,
-  video: videoKeys,
 };

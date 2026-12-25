@@ -61,7 +61,7 @@ export const taskListLoader = async ({
 
   const { searchParams } = new URL(request.url);
   // Same gate as the page: "My tasks" exists only on a workspace's global page.
-  const allowMine = !!getActiveWorkspaceId() && !params.aid && !params.projectId;
+  const allowMine = !!getActiveWorkspaceId() && !params.aid;
   const collection = resolveTaskCollection(searchParams, { allowMine });
 
   const hydration =
@@ -70,7 +70,6 @@ export const taskListLoader = async ({
           agentId: params.aid,
           limit: TASK_COLLECTION_PAGE_SIZE,
           offset: 0,
-          projectId: params.projectId,
           recentRuns: SCHEDULED_TASK_RECENT_RUNS,
         })
       : collection === 'mine'

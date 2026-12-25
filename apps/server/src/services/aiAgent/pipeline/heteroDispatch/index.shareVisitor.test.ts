@@ -31,7 +31,6 @@ vi.mock('@/server/services/agentRuntime/CompletionLifecycle', () => ({
     return {
       completeOperation: vi.fn(),
       recordStart: mocks.recordStart,
-      waitForVerifyPlan: vi.fn().mockResolvedValue(undefined),
     };
   }),
 }));

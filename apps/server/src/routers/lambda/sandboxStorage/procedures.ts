@@ -7,7 +7,6 @@ import { TRPCError } from '@trpc/server';
 
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
-import { EnvironmentModel } from '@/database/models/environment';
 import { EnvironmentInstanceModel } from '@/database/models/environmentInstance';
 import { TopicModel } from '@/database/models/topic';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
@@ -39,7 +38,7 @@ export const mapStorageError = (error: unknown): never => {
     throw new TRPCError({
       code: WORKSPACE_ERROR_CODES[error.status] ?? 'INTERNAL_SERVER_ERROR',
       // The machine code when the market sent one, the way this router's own
-      // refusals travel (`ENVIRONMENT_HAS_INSTANCES`): the client turns a code
+      // refusals travel (`PATH_HOLDS_HIDDEN`): the client turns a code
       // into a sentence in the reader's language. The description beside it
       // names the row by its id, so forwarding it verbatim put a UUID in a
       // toast — accurate, and useless to the person reading it.
@@ -149,30 +148,8 @@ export const entitledProcedure = storageClaimProcedure.use(async (opts) => {
   return opts.next({ ctx: { claim, client: marketService.getSandboxStorageClient() } });
 });
 
-/**
- * An environment is a specification plus whatever has been built from it. This
- * layer owns the specification; the snapshot belongs to the execution plane and
- * is addressed by the row's id.
- *
- * An environment that was created but never used has no snapshot yet, which is
- * a normal state and not an error: it becomes real the first time a session
- * using it ends.
- */
-export const environmentProcedure = entitledProcedure.use(async (opts) => {
-  const { ctx } = opts;
-
-  return opts.next({
-    ctx: {
-      environmentModel: new EnvironmentModel(
-        ctx.serverDB,
-        ctx.userId,
-        ctx.workspaceId ?? undefined,
-      ),
-    },
-  });
-});
-
-export const instanceProcedure = environmentProcedure.use(async (opts) => {
+/** Adds the folders old conversations are bound to, to find or to hide them. */
+export const instanceProcedure = entitledProcedure.use(async (opts) => {
   const { ctx } = opts;
 
   return opts.next({

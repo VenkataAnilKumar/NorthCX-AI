@@ -14,7 +14,6 @@ import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segm
 import DelayedFallback from '@/components/Skeleton/Delayed';
 import MemorySkeleton from '@/components/Skeleton/Memory';
 import ProfileSkeleton, { GroupProfileRouteSkeleton } from '@/components/Skeleton/Profile';
-import ProjectHomeSkeleton from '@/components/Skeleton/ProjectHome';
 import ResourceHomeSkeleton from '@/components/Skeleton/ResourceHome';
 import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
 import SettingsPageSkeleton from '@/components/Skeleton/Settings/Page';
@@ -60,7 +59,6 @@ async function readRouterSources() {
     [
       'desktopRouter.shared.tsx',
       'desktopRouter.config.tsx',
-      'projectWorkspaceRoutes.tsx',
       'taskWorkspaceRoutes.tsx',
       'workspaceSettingsRoutes.tsx',
       'resourceRoutes.tsx',
@@ -174,21 +172,6 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each(mainAreaVariants)(
-    '%s renders the project home skeleton on the composer layout',
-    (_, factory) => {
-      // Regression: the home is a centered composer page (title, subtitle, then the
-      // tray + card), but its route skeleton was the generic avatar/detail surface,
-      // so the first paint and the loaded page had different layouts.
-      const matches = matchRoutes(createMainAreaRoutes(factory), '/project/prj_1');
-      const Skeleton = resolveRouteSkeleton(
-        matches?.map(({ route }) => ({ handle: route.handle })) ?? [],
-      );
-
-      expect(Skeleton).toBe(ProjectHomeSkeleton);
-    },
-  );
-
   it.each(mainAreaVariants)('%s keeps legacy self-learning deep-links matching', (_, factory) => {
     const matches = matchRoutes(
       createMainAreaRoutes(factory),
@@ -197,46 +180,6 @@ describe('desktop router shared definition', () => {
 
     expect(matches?.at(-1)?.route.path).toBe('self-learning/*');
     expect(matches?.at(-1)?.params['*']).toBe('domain-1/experience/lesson-1');
-  });
-
-  it.each(mainAreaVariants)(
-    '%s exposes the project home, topics, tasks and settings',
-    (_, factory) => {
-      const projectRoute = factory().find((route) => route.path === 'project/:projectId');
-      const projectIndexRoute = projectRoute?.children?.find((route) => route.index);
-      const projectPaths = projectRoute?.children
-        ?.map((route) => route.path)
-        .filter((routePath): routePath is string => Boolean(routePath));
-
-      expect(projectPaths).toEqual([
-        'topic/:topicId?',
-        'conversation/:topicId?',
-        'tasks',
-        'settings/:section?',
-      ]);
-      for (const section of ['general', 'members', 'knowledge', 'environments', 'directories']) {
-        const matches = matchRoutes(
-          createMainAreaRoutes(factory),
-          `/project/project-1/settings/${section}`,
-        );
-        expect(matches?.at(-1)?.params.section).toBe(section);
-      }
-      // The project root is its home page (composer + overview), not a redirect.
-      expect(
-        (projectIndexRoute?.element as ReactElement<{ to?: string }> | undefined)?.props.to,
-      ).toBeUndefined();
-      expect(projectIndexRoute?.handle?.meta?.titleKey).toBe('project:sections.home');
-    },
-  );
-
-  it.each(mainAreaVariants)('%s exposes the projects view-all route', (_, factory) => {
-    const personalMatches = matchRoutes(createMainAreaRoutes(factory), '/projects');
-    const workspaceMatches = matchRoutes(createMainAreaRoutes(factory), '/acme/projects');
-
-    expect(personalMatches?.at(-1)?.route.index).toBe(true);
-    expect(personalMatches?.at(-1)?.route.handle).toMatchObject({ meta: expect.any(Object) });
-    expect(workspaceMatches?.at(-1)?.route.index).toBe(true);
-    expect(workspaceMatches?.at(-1)?.route.handle).toMatchObject({ meta: expect.any(Object) });
   });
 
   it.each(mainAreaVariants)(
@@ -800,7 +743,7 @@ describe('desktop router shared definition', () => {
   );
 
   it('keeps business resource and task routes in the shared definition', async () => {
-    const [sharedSource, , , , , resourceSource, agentPageSource] = await readRouterSources();
+    const [sharedSource, , , , resourceSource, agentPageSource] = await readRouterSources();
 
     expect(sharedSource).toContain('resourceRoute,');
     expect(resourceSource).toContain('...BusinessResourceRoutes');

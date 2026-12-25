@@ -21,7 +21,6 @@ export interface TaskCalendarQueryOptions {
   agentId?: string;
   /** The Tasks page filter, applied server-side exactly as the list applies it. */
   filter?: TaskListFilter;
-  projectId?: string;
   range: CalendarRange;
 }
 
@@ -35,10 +34,9 @@ type TaskListParams = Parameters<typeof taskService.list>[0];
 export const buildTaskCalendarParams = ({
   agentId,
   filter,
-  projectId,
   range,
 }: TaskCalendarQueryOptions): TaskListParams => ({
-  ...(agentId && !projectId ? { assigneeAgentId: agentId } : {}),
+  ...(agentId ? { assigneeAgentId: agentId } : {}),
   automated: true,
   filter: normalizeTaskListFilter(filter),
   limit: TASK_CALENDAR_PAGE_SIZE,
@@ -46,7 +44,6 @@ export const buildTaskCalendarParams = ({
   // Creation time never changes, so a row cannot move past the cursor while
   // the pages are walked (a run finishing bumps `updatedAt`).
   orderBy: 'createdAt',
-  projectId,
   runsBetween: range,
 });
 

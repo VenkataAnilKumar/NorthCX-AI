@@ -23,12 +23,6 @@ describe('buildTaskCalendarParams', () => {
       runsBetween: range,
     });
   });
-
-  it('scopes a project page by its project, not by an agent', () => {
-    expect(
-      buildTaskCalendarParams({ agentId: 'agt_1', projectId: 'prj_1', range }),
-    ).not.toHaveProperty('assigneeAgentId');
-  });
 });
 
 describe('fetchTaskCalendar', () => {

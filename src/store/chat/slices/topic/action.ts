@@ -60,7 +60,7 @@ import { type ChatTopic, type ChatTopicStatus, type CreateTopicParams } from '@/
 import { setNamespace } from '@/utils/storeDebug';
 
 import { displayMessageSelectors } from '../message/selectors';
-import { type PendingNewTopicDirectory, type TopicData } from './initialState';
+import { type TopicData } from './initialState';
 import { type PendingTopicStatusSource, PendingTopicStatusWrites } from './pendingStatusWrites';
 import {
   applyTopicDispatchToBucket,
@@ -74,7 +74,7 @@ import {
 } from './projection';
 import { type ChatTopicDispatch } from './reducer';
 import { topicSelectors } from './selectors';
-import { createTopicDetailSlice, type RunWatch, useTopicDetailSync } from './topicDetail';
+import { createTopicDetailSlice, useTopicDetailSync } from './topicDetail';
 
 const n = setNamespace('t');
 
@@ -267,29 +267,13 @@ export class ChatTopicActionImpl {
     this.#set({ allTopicsDrawerOpen: true }, false, n('openAllTopicsDrawer'));
   };
 
-  /**
-   * Stage (or clear) the project working directory the next topic creation
-   * binds to.
-   *
-   * `+` on a project group opens a blank conversation *without* creating a row;
-   * this records which directory that blank conversation belongs to, and
-   * `internal_createTopic` applies it when the first message creates the topic.
-   * Without it the deferred row would be born with only a path — outside the
-   * project list, the sidebar's project grouping and its execution routing.
-   */
-  setPendingNewTopicDirectory = (value?: PendingNewTopicDirectory): void => {
-    // A project draft is another blank conversation: it starts on the agent's model.
-    const model = value ? { pendingNewTopicModel: undefined } : {};
-    this.#set({ pendingNewTopicDirectory: value, ...model });
-  };
-
   setPendingNewTopicModel = (value?: ChatStore['pendingNewTopicModel']): void =>
     this.#set({ pendingNewTopicModel: value }, false, n('setPendingNewTopicModel'));
 
   openNewTopicOrSaveTopic = async (): Promise<void> => {
     const { switchTopic, saveToTopic, refreshMessages, activeTopicId } = this.#get();
-    // An explicit new topic drops what a group "+" or a carried model staged: a plain conversation.
-    this.#set({ pendingNewTopicDirectory: undefined, pendingNewTopicModel: undefined });
+    // An explicit new topic drops the model a continued conversation carried.
+    this.#set({ pendingNewTopicModel: undefined });
     const hasTopic = !!activeTopicId;
 
     if (hasTopic) switchTopic(null);
@@ -1320,7 +1304,7 @@ export class ChatTopicActionImpl {
   };
 
   /** By-id details and background run discovery. An absent id disables the read. */
-  useFetchTopicDetail = (topicId?: string | null, watch?: RunWatch): ReplicaSyncResult =>
+  useFetchTopicDetail = (topicId?: string | null, watch?: boolean): ReplicaSyncResult =>
     useTopicDetailSync(this.#topicDetail, topicId, watch);
 
   /**
@@ -1493,8 +1477,8 @@ export class ChatTopicActionImpl {
       return;
 
     const epoch = ++this.#switchTopicEpoch;
-    // A real topic ends the blank conversation of the staged directory and model (after the guards).
-    if (id) this.#set({ pendingNewTopicDirectory: undefined, pendingNewTopicModel: undefined });
+    // A real topic ends the blank conversation of the staged model (after the guards).
+    if (id) this.#set({ pendingNewTopicModel: undefined });
 
     this.#set(
       { activeTopicId: id || (null as any), activeThreadId: undefined },
@@ -1704,30 +1688,13 @@ export class ChatTopicActionImpl {
   };
 
   internal_createTopic = async (params: CreateTopicParams): Promise<string> => {
-    // A blank conversation opened from a project group's "+" carries the
-    // directory it belongs to — fold it into the create call so the row is born
-    // inside that project. Only for the agent it was staged on: a pending
-    // directory must never land on another agent's topic.
-    const pending = this.#get().pendingNewTopicDirectory;
-    const targetSessionId = params.sessionId ?? this.#get().activeAgentId;
-    const staged = pending?.agentId === targetSessionId ? pending : undefined;
-    const createParams: CreateTopicParams = staged
-      ? {
-          ...params,
-          ...(staged.projectWorkingDirectoryId
-            ? { projectWorkingDirectoryId: staged.projectWorkingDirectoryId }
-            : { projectId: staged.projectId }),
-        }
-      : params;
-
     const tmpId = Date.now().toString();
     this.#get().internal_dispatchTopic(
-      { type: 'addTopic', value: { ...createParams, id: tmpId } },
+      { type: 'addTopic', value: { ...params, id: tmpId } },
       'internal_createTopic',
     );
 
-    const topicId = await topicService.createTopic(createParams);
-    if (staged) this.#get().setPendingNewTopicDirectory();
+    const topicId = await topicService.createTopic(params);
     await this.#get().refreshTopic();
 
     return topicId;

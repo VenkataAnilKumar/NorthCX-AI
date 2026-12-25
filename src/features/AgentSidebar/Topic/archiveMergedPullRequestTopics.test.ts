@@ -28,7 +28,6 @@ const mergedPr = (number: number): TopicPullRequestItem => ({
   linkedAt: new Date('2026-11-20T00:00:00Z'),
   number,
   repoFullName: 'northcx/northcx',
-  scm: null,
   source: 'created' as const,
   status: 'merged',
   title: null,

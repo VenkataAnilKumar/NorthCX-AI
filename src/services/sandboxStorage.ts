@@ -1,18 +1,15 @@
 import type { SandboxDrive } from '@northcx/builtin-tool-cloud-sandbox';
-import { markDefaultInstances } from '@northcx/utils/environmentInstance';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
 export type { SandboxDrive };
 
 /**
- * Renderer-side data layer for the user's network drives and the environment
- * directories initialized on them.
+ * Renderer-side data layer for the user's network drives.
  *
  * `drive` names which of a workspace's drives a call means — `public`, shared
  * by every member, or `personal`, the caller's own — and defaults to the
- * public one there; a personal account has one drive and ignores it. A call
- * about an environment directory goes to the drive that directory is on.
+ * public one there; a personal account has one drive and ignores it.
  *
  * Every path is relative to the drive's root (`reports/q3.md`); the absolute
  * mount path stays server-side, so there is nothing here for a caller to point
@@ -22,9 +19,6 @@ export type { SandboxDrive };
  * the team), not the topic, but some calls are only reachable from inside a
  * sandbox session, so naming the topic the user is already talking to reuses
  * that warm session instead of cold-starting a second sandbox.
- *
- * The definitions environments are built from need no drive and live in
- * `environmentService`.
  */
 class SandboxStorageService {
   /**
@@ -39,101 +33,16 @@ class SandboxStorageService {
     topicId?: string;
   }) => lambdaClient.sandboxStorage.writeFile.mutate(params);
 
-  /**
-   * Instances, each joined with the state the execution plane holds. A
-   * brand-new instance has no snapshot yet — that is normal, not an error, and
-   * the UI shows it as unused rather than missing.
-   *
-   * Reaching the snapshot store needs a live sandbox session, so this can take
-   * seconds on a cold start and callers should render a loading state.
-   *
-   * Each instance carries `isDefault`, from the same rule the server's delete
-   * guard applies, so no caller has to re-derive which copy is the default.
-   */
-  listInstances = async (
-    params: {
-      drive?: SandboxDrive;
-      environmentId?: string;
-      topicId?: string;
-      withSizes?: boolean;
-    } = {},
-  ) => {
-    const result = await lambdaClient.sandboxStorage.listInstances.query(params);
-
-    return { ...result, instances: markDefaultInstances(result.instances) };
-  };
-
-  /**
-   * The run history of every instance of one environment, newest first: each
-   * sandbox session that ran it and each build of it, with how it ended and
-   * whether its snapshot was saved. Read from the control plane's records —
-   * no sandbox session, no wait.
-   */
-  listInstanceSessions = async (params: { environmentId: string; limit?: number }) =>
-    lambdaClient.sandboxStorage.listInstanceSessions.query(params);
-
-  /** One instance, from the database alone — no sandbox session, no wait. */
+  /** Where a folder an old conversation is bound to is, from the database alone. */
   getInstance = async (params: { id: string }) =>
     lambdaClient.sandboxStorage.getInstance.query(params);
 
-  createInstance = async (params: {
-    environmentId: string;
-    name: string;
-    workingDirectory: string;
-  }) => lambdaClient.sandboxStorage.createInstance.mutate(params);
-
-  /**
-   * Materializes an instance: clones the environment's sources and runs its
-   * bootstrap. Returns as soon as the build has started.
-   *
-   * Separate from {@link createInstance} because starting one attaches a
-   * sandbox session, which is a cold start — the dialog closes on the insert
-   * and this follows it.
-   */
-  startInstanceBuild = async (params: { id: string; topicId?: string }) =>
-    lambdaClient.sandboxStorage.startInstanceBuild.mutate(params);
-
-  /** Follows a build, and settles the instance once it ends. */
-  instanceBuildStatus = async (params: { id: string; logOffset?: number; topicId?: string }) =>
-    lambdaClient.sandboxStorage.instanceBuildStatus.query(params);
-
-  /**
-   * A new instance of an environment, with its directory derived server-side.
-   *
-   * What the composer calls: someone picking an environment has not chosen a
-   * folder, and the folder holds outputs that do not exist yet, so asking would
-   * make them invent an answer before the work.
-   */
-  createInstanceForEnvironment = async (params: { environmentId: string }) =>
-    lambdaClient.sandboxStorage.createInstanceForEnvironment.mutate(params);
-
-  /** Only the label. The directory does not move — the built state sits in it. */
-  renameInstance = async (params: { id: string; name: string }) =>
-    lambdaClient.sandboxStorage.renameInstance.mutate(params);
-
-  /** A second directory that starts with everything the first one had installed. */
   /**
    * Where this topic's sandbox commands run, for the prompt that describes it.
    * The placement only — the entitlement it follows never leaves the server.
    */
   resolveSessionPlacement = async (params: { topicId?: string }) =>
     lambdaClient.sandboxStorage.resolveSessionPlacement.query(params);
-
-  copyInstance = async (params: { id: string; name: string; workingDirectory: string }) =>
-    lambdaClient.sandboxStorage.copyInstance.mutate(params);
-
-  /** Refused while a conversation is still using it — the caller surfaces that. */
-  removeInstance = async (params: { id: string; topicId?: string }) =>
-    lambdaClient.sandboxStorage.removeInstance.mutate(params);
-
-  /**
-   * Ends the run holding an instance, so it is free now rather than after the
-   * idle sweep. The execution plane saves that run's snapshot first, so this
-   * can take seconds — and refuses, retryably, while the snapshot is still
-   * packing. `stopped: false` means nothing was holding it.
-   */
-  stopInstance = async (params: { id: string }) =>
-    lambdaClient.sandboxStorage.stopInstance.mutate(params);
 
   /** Rename or move a file or folder; never overwrites an existing one. */
   renameFile = async (params: {

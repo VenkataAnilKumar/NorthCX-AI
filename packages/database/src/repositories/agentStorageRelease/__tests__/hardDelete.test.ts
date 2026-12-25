@@ -23,8 +23,6 @@ import {
 } from '../../../schemas';
 import type { NorthCXDatabase } from '../../../type';
 import { AgentGroupRepository } from '../../agentGroup';
-import { ProjectRepository } from '../../project';
-import { ProjectCoordinatorRepository } from '../../projectCoordinator';
 
 const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'agent-hard-delete-user';
@@ -212,44 +210,5 @@ describe('agent hard deletes release the storage only the agent held', () => {
 
     expect(await remainingFileIds(['roster-tool'])).toEqual([]);
     expect(releasedUrls(releasedFiles)).toEqual(['files/roster-tool.png']);
-  });
-
-  it('ProjectRepository.delete releases the retired coordinator', async () => {
-    const coordinator = await agentModel.create({ title: 'Coordinator', virtual: true });
-    const projectRepo = new ProjectRepository(serverDB, userId);
-    const project = await projectRepo.create({
-      coordinatorAgentId: coordinator.id,
-      identifier: 'HDDEL',
-      name: 'Retired',
-    });
-    await addAgentDocument(coordinator.id, 'project-coordinator-doc');
-
-    const deleted = await projectRepo.delete(project.id);
-
-    expect(deleted?.project?.id).toBe(project.id);
-    expect(await remainingFileIds(['project-coordinator-doc'])).toEqual([]);
-    expect(releasedUrls(deleted!.releasedFiles)).toEqual(['files/project-coordinator-doc.png']);
-  });
-
-  it('ProjectCoordinatorRepository.replaceCoordinator releases what the coordinator alone kept', async () => {
-    const coordinator = await agentModel.create({ title: 'Coordinator', virtual: true });
-    const lead = await agentModel.create({ title: 'Lead' });
-    const project = await new ProjectRepository(serverDB, userId).create({
-      coordinatorAgentId: coordinator.id,
-      identifier: 'HDREP',
-      name: 'Handover',
-    });
-    // Documents move to the successor; the share and its visitor uploads do not.
-    await addAgentDocument(coordinator.id, 'handover-doc');
-    await addShareUpload(coordinator.id, 'handover-share');
-
-    const replaced = await new ProjectCoordinatorRepository(serverDB, userId).replaceCoordinator(
-      project.id,
-      lead.id,
-    );
-
-    expect(replaced?.project.coordinatorAgentId).toBe(lead.id);
-    expect(await remainingFileIds(['handover-doc', 'handover-share'])).toEqual(['handover-doc']);
-    expect(releasedUrls(replaced!.releasedFiles)).toEqual(['files/handover-share.png']);
   });
 });

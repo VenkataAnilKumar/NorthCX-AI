@@ -1,7 +1,7 @@
 import type { ChatContextContent, ConversationContext } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { checkProjectExecution } from '@/features/Projects/WorkingDirectories/checkExecution';
+import { prepareComposerGitSend } from '@/features/ChatInput/ControlBar/DraftGit';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 import type { UploadFileItem } from '@/types/files/upload';
@@ -9,13 +9,9 @@ import type { UploadFileItem } from '@/types/files/upload';
 import { sendComposerDraft } from './sendComposerDraft';
 import { createSendPreflightGate } from './utils';
 
-vi.mock('@/features/Projects/WorkingDirectories/checkExecution', () => ({
-  checkProjectExecution: vi.fn(),
-}));
-
 vi.mock('@/features/ChatInput/ControlBar/DraftGit', () => ({
   needsSendTimeGit: () => false,
-  prepareComposerGitSend: vi.fn(async () => ({ ok: true })),
+  prepareComposerGitSend: vi.fn(),
   snapshotDraftGit: () => undefined,
 }));
 
@@ -28,13 +24,13 @@ const upload = (id: string) =>
   ({ file: new File([], `${id}.txt`), id, status: 'success' }) as UploadFileItem;
 const selection = (id: string) => ({ content: id, id, type: 'text' }) as ChatContextContent;
 
-/** A project-directory preflight that resolves only when the test says so. */
+/** A git step that resolves only when the test says so. */
 const holdPreflight = () => {
   let release!: () => void;
-  vi.mocked(checkProjectExecution).mockImplementationOnce(
+  vi.mocked(prepareComposerGitSend).mockImplementationOnce(
     () =>
-      new Promise<void>((resolve) => {
-        release = resolve;
+      new Promise((resolve) => {
+        release = () => resolve({ ok: true });
       }),
   );
   return () => release();
@@ -75,15 +71,15 @@ const createComposer = (context: ConversationContext) => {
 };
 
 beforeEach(() => {
-  vi.mocked(checkProjectExecution).mockReset();
-  vi.mocked(checkProjectExecution).mockResolvedValue(undefined);
+  vi.mocked(prepareComposerGitSend).mockReset();
+  vi.mocked(prepareComposerGitSend).mockResolvedValue({ ok: true });
   localStorage.clear();
   useFileStore.setState({ chatContextSelectionsByContext: {}, chatUploadFileListByContext: {} });
 });
 
-describe('sendComposerDraft while project preflight is pending (#20824)', () => {
+describe('sendComposerDraft while the git step is pending', () => {
   /**
-   * @example Send "Original message", then keep typing before the directory check returns.
+   * @example Send "Original message", then keep typing before the git step finishes.
    */
   it('sends the draft as it was at Send and keeps the one edited meanwhile', async () => {
     const release = holdPreflight();
@@ -110,7 +106,7 @@ describe('sendComposerDraft while project preflight is pending (#20824)', () => 
   });
 
   /**
-   * @example Send with A.txt and one quote; attach B.txt and quote again before the check returns.
+   * @example Send with A.txt and one quote; attach B.txt and quote again before the git step finishes.
    */
   it('takes only what was attached or selected at Send out of the composer', async () => {
     useFileStore.setState({
@@ -147,7 +143,7 @@ describe('sendComposerDraft while project preflight is pending (#20824)', () => 
   });
 
   /**
-   * @example Send in topic A, open topic B (which has its own draft) before the check returns.
+   * @example Send in topic A, open topic B (which has its own draft) before the git step finishes.
    */
   it('sends to the conversation it was written in and leaves the one opened meanwhile alone', async () => {
     useFileStore.setState({ chatUploadFileListByContext: { [keyB]: [upload('b-draft-file')] } });
@@ -178,7 +174,7 @@ describe('sendComposerDraft while project preflight is pending (#20824)', () => 
   });
 
   /**
-   * @example Press Send twice before the directory check returns.
+   * @example Press Send twice before the git step finishes.
    */
   it('submits once when Send is pressed again while the preflight is pending', async () => {
     const release = holdPreflight();
@@ -190,7 +186,7 @@ describe('sendComposerDraft while project preflight is pending (#20824)', () => 
     release();
     await Promise.all([first, second]);
 
-    expect(checkProjectExecution).toHaveBeenCalledTimes(1);
+    expect(prepareComposerGitSend).toHaveBeenCalledTimes(1);
     expect(sendMessage).toHaveBeenCalledTimes(1);
 
     // Dispatched: a follow-up typed during generation still sends.
@@ -200,9 +196,8 @@ describe('sendComposerDraft while project preflight is pending (#20824)', () => 
     expect(sendMessage.mock.calls[1][0]).toMatchObject({ message: 'Follow-up' });
   });
 
-  it('keeps the composer and lets Send retry when the preflight rejects', async () => {
-    vi.mocked(checkProjectExecution).mockRejectedValueOnce(new Error('directory unlinked'));
-    vi.spyOn(console, 'error').mockImplementation(() => {});
+  it('keeps the composer and lets Send retry when the git step is refused', async () => {
+    vi.mocked(prepareComposerGitSend).mockResolvedValueOnce({ ok: false });
     useFileStore.setState({ chatUploadFileListByContext: { [keyA]: [upload('a')] } });
     const editor = createEditor('Original message', { doc: 'original' });
     const { deps, sendMessage } = createComposer(topicA);
@@ -223,10 +218,16 @@ describe('sendComposerDraft while project preflight is pending (#20824)', () => 
   });
 
   it('schedules for the agent and time captured at Send', async () => {
-    const release = holdPreflight();
     const editor = createEditor('Later', { doc: 'later' });
     const { deps, state } = createComposer(topicA);
     state.scheduledSendAt = '2026-12-13T09:00:00.000Z';
+    let release!: () => void;
+    state.commitScheduledSend.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = () => resolve(true);
+        }),
+    );
 
     const sending = sendComposerDraft(editor.handlers, deps as any);
     state.context = { agentId: 'agent-2', topicId: 'topic-c' } as ConversationContext;

@@ -3,30 +3,8 @@ import { TRPCError } from '@trpc/server';
 
 import type { EnvironmentInstanceModel } from '@/database/models/environmentInstance';
 import { type DriveAccess, isPathWithin, sandboxStorageBinding } from '@/server/services/sandbox';
-import { SandboxStorageFilesError } from '@/server/services/sandbox/storageFiles';
 
-import { mapStorageError, type SandboxStorageClient } from './procedures';
-
-/**
- * Whether a folder on the drive already holds something. `false` for one that
- * is not there or is empty; an unreachable drive is not read as either and
- * fails the call, since guessing "empty" could build over someone's work.
- */
-export const isFolderOccupied = async (client: SandboxStorageClient, path: string) => {
-  try {
-    const listing = await client.listFiles({ path });
-    return listing.entries.length > 0;
-  } catch (error) {
-    if (error instanceof SandboxStorageFilesError && error.status === 404) return false;
-    return mapStorageError(error);
-  }
-};
-
-export const assertFolderFree = async (client: SandboxStorageClient, path: string) => {
-  if (await isFolderOccupied(client, path)) {
-    throw new TRPCError({ code: 'CONFLICT', message: 'FOLDER_NOT_EMPTY' });
-  }
-};
+import type { SandboxStorageClient } from './procedures';
 
 /**
  * What a file route may touch on the drive, as paths relative to its root.
@@ -79,26 +57,6 @@ export const resolveInstanceDrive = async (
   if (!drive || !access) throw new TRPCError({ code: 'NOT_FOUND', message: 'Instance not found' });
 
   return { ...access, drive };
-};
-
-/**
- * Refuses to build in or copy a private environment's directory left on the
- * public drive: it is hidden there and run by nobody, and the way forward is a
- * new copy on the owner's personal drive.
- */
-export const assertNotLeftOnPublicDrive = async (
-  ctx: Pick<DriveContext, 'instanceModel' | 'workspaceId'>,
-  instance: { id: string },
-  access: { claim: { key: string }; drive: SandboxDrive },
-) => {
-  if (!ctx.workspaceId || access.drive !== 'public') return;
-
-  const directories = await ctx.instanceModel.listStorageDirectories(
-    sandboxStorageBinding(access.claim.key),
-  );
-  if (directories.some((entry) => entry.id === instance.id && entry.isPrivate)) {
-    throw new TRPCError({ code: 'CONFLICT', message: 'INSTANCE_REBUILD_REQUIRED' });
-  }
 };
 
 /** Whether the scope's drive is a workspace's public one, shared by every member. */
@@ -182,20 +140,4 @@ export const assertWritablePath = (path: string, scope: DriveScope) => {
   if (holdsHidden(path, scope)) {
     throw new TRPCError({ code: 'FORBIDDEN', message: 'PATH_HOLDS_HIDDEN' });
   }
-};
-
-/** Names the instance a file route works in; see {@link resolveDriveScope}. */
-
-/**
- * The drive an environment's directories are made on: a private environment's
- * on its owner's personal drive, a published one's on the public drive every
- * member can run it from. A personal account has the one drive.
- */
-export const driveForEnvironment = (
-  environment: { visibility?: string | null; workspaceId?: string | null },
-  workspaceId?: string | null,
-): SandboxDrive => {
-  if (!workspaceId) return 'personal';
-
-  return environment.workspaceId && environment.visibility === 'private' ? 'personal' : 'public';
 };

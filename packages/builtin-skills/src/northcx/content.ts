@@ -60,7 +60,6 @@ run commands.
 | \`lh search\` / \`lh recall\` | Search local resources or the web / recall past work in a time window | \`references/search\` |
 | \`lh gen\` | Generate text or JSON, turn text into speech and speech into text | \`references/generate\` |
 | \`lh emoji\` | The user's custom emojis / stickers: draw one or a set, add images, list, remove | \`references/emoji\` |
-| \`lh project\` | Projects | \`references/project\` |
 | \`lh task\` | Tasks, dependencies and task documents | \`references/task\` |
 | \`lh trace\` | Inspect and replay recorded agent runs | \`references/trace\` |
 | \`lh skill\` | Skill management (install, create, manage) | \`references/skill\` |

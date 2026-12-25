@@ -182,7 +182,6 @@ describe('settings useCategory', () => {
 
     for (const hidden of [
       SettingsTabs.Devices,
-      SettingsTabs.Environments,
       SettingsTabs.Labs,
       SettingsTabs.SubscriptionAccounts,
     ])

@@ -1,13 +1,11 @@
 'use client';
 
 import { ActionIcon, createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
-import { Archive, ArchiveRestore, FolderInput, Pin, Trash2, X } from 'lucide-react';
+import { Archive, ArchiveRestore, Pin, Trash2, X } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
-import { openAssociateTopicModal } from '@/features/Projects/WorkingDirectories/AssociateTopicModal';
-import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { densityVars } from '@/styles/densityVars';
 import type { ChatTopic } from '@/types/topic';
@@ -54,8 +52,6 @@ interface BulkActionBarProps {
 const BulkActionBar = memo<BulkActionBarProps>(({ topics }) => {
   const { t } = useTranslation('topic');
 
-  const { allowed: canEditTopic } = usePermission('edit_own_content');
-  const activeAgentId = useChatStore((s) => s.activeAgentId);
   const selectedIds = useTopicsViewStore((s) => s.selectedIds);
   const exitSelectMode = useTopicsViewStore((s) => s.exitSelectMode);
 
@@ -135,15 +131,6 @@ const BulkActionBar = memo<BulkActionBarProps>(({ topics }) => {
           />
         )}
         <MoveToAgentButton />
-        {selectedIds.length === 1 && canEditTopic && (
-          <ActionIcon
-            aria-label={t('directories.bind', { ns: 'project' })}
-            icon={FolderInput}
-            size="small"
-            title={t('directories.bind', { ns: 'project' })}
-            onClick={() => openAssociateTopicModal(selectedIds[0], activeAgentId)}
-          />
-        )}
         <ActionIcon
           icon={Trash2}
           size={'small'}

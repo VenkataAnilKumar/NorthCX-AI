@@ -98,9 +98,7 @@ const ChannelRunTopicView = () => {
               icon={Hash}
               size={'small'}
               title={`${t('channelRunTopics.openChannel')} · ${topic.channel.title}`}
-              onClick={() =>
-                navigate(CHANNEL_URL(topic.channel.id, topic.thread?.id, topic.channel.projectId))
-              }
+              onClick={() => navigate(CHANNEL_URL(topic.channel.id, topic.thread?.id))}
             />
           </Flexbox>
         }

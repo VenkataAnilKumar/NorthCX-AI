@@ -57,7 +57,6 @@ export default {
   'navigation.pin': 'Pin',
   'navigation.pinned': 'Pinned',
   'navigation.profile': 'Assistant profile',
-  'navigation.projects': 'Projects',
   'navigation.provider': 'Provider',
   'navigation.recentView': 'Recent pages',
   'navigation.resources': 'Files',

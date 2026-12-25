@@ -47,7 +47,6 @@ import { memoryChildren, settingsMemoryChildren } from '@/spa/router/memoryRoute
 import { northcxRoutes } from '@/spa/router/northcxRoutes';
 import { onboardingRoute } from '@/spa/router/onboardingRoute';
 import { pageListLoader } from '@/spa/router/pageListLoader';
-import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
 import { agentAccessLoader, agentGroupAccessLoader } from '@/spa/router/resourceAccessLoader';
 import { resourceRoute, skillPageRoute } from '@/spa/router/resourceRoutes';
 import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
@@ -233,9 +232,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
   ...collaborationRoutes,
 
   ...northcxRoutes,
-
-  // Project workspace routes
-  projectWorkspaceRoute,
 
   {
     children: taskWorkspaceChildren,

@@ -19,7 +19,6 @@ import memory from './references/memory';
 import message from './references/message';
 import model from './references/model';
 import plugin from './references/plugin';
-import project from './references/project';
 import provider from './references/provider';
 import quota from './references/quota';
 import search from './references/search';
@@ -53,7 +52,6 @@ export const NorthCXSkill: BuiltinSkill = {
     'references/message': message,
     'references/model': model,
     'references/plugin': plugin,
-    'references/project': project,
     'references/provider': provider,
     'references/quota': quota,
     'references/search': search,

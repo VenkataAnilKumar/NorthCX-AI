@@ -8,7 +8,6 @@ const item = (number: number, overrides: Record<string, unknown> = {}) =>
     linkedAt: new Date(),
     number,
     repoFullName: 'northcx/northcx',
-    scm: null,
     source: 'created',
     status: 'open',
     title: `PR ${number}`,
@@ -29,37 +28,6 @@ const detail = (overrides: Record<string, unknown> = {}) =>
   }) as any;
 
 describe('resolvePullRequestView', () => {
-  it('prefers the GitHub App state and marks it confirmed', () => {
-    const autoFix = {
-      changeRequestId: 'scr-1',
-      enabled: false,
-      maxWakes: 3,
-      ownerTopic: null,
-      ownerTopicId: 't1',
-      wakeCount: 2,
-    };
-    const view = resolvePullRequestView(
-      item(1, {
-        scm: {
-          autoFix,
-          ciStatus: 'failure',
-          isDraft: false,
-          mergedAt: null,
-          state: 'open',
-          title: 'App',
-        },
-      }),
-      { confirmed: false, detail: detail() },
-    );
-    expect(view).toMatchObject({
-      autoFix,
-      ciStatus: 'failure',
-      confirmed: true,
-      state: 'open',
-      title: 'App',
-    });
-  });
-
   it('uses the device answer only for the same repository', () => {
     expect(resolvePullRequestView(item(1), { confirmed: true, detail: detail() })).toMatchObject({
       ciStatus: 'pending',
@@ -72,8 +40,6 @@ describe('resolvePullRequestView', () => {
       detail: detail({ repo: { name: 'other', owner: 'x' } }),
     });
     expect(other).toMatchObject({ confirmed: false, state: 'open', title: 'PR 1' });
-    // Auto-fix rides on the GitHub App's webhooks; without its row there is none.
-    expect(other.autoFix).toBeUndefined();
   });
 
   it('falls back to the status the agent commands recorded', () => {
