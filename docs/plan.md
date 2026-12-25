@@ -164,7 +164,7 @@ Tested in a test copy with signed calls from the command line. Not tried: a real
    - A name that is taken is refused. No version is added to the agent that has it.
    - Agents that are not live, and assistants for the team, have their own places in the list. An assistant for the team is not offered where customers are answered.
    - An agent whose first version went live can be taken offline again.
-2. **Company policies.** For an admin who wants one rule to hold for every customer agent, whatever its own setup says. Done when a policy can be written, tried against past conversations, approved by a second person and retired in the app, and a customer agent that breaks it is stopped.
+2. **Company policies.** For an admin who wants one rule to hold for every customer agent, whatever its own setup says. Done when a policy can be written, tried on examples of what it must allow and stop, approved by a second person and retired in the app, and a customer agent that breaks it is stopped.
 3. **Reviewing draft replies.** For a team that wants an agent to write but a person to send. Done when a version can be set to write drafts only, each draft shows in the Inbox next to its conversation, and nothing reaches the customer before a person sends it.
 
 ## Phase 5. Architecture

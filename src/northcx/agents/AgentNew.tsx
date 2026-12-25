@@ -65,7 +65,7 @@ const TemplateForm = memo<TemplateFormProps>(({ actions, onCancel, onMade, templ
     try {
       const { passed } = await api.createAgent({
         id,
-        note: `Made from “${template.title}”.`,
+        note: `Made from the template ${template.title}`,
         params: values,
         template: template.id,
       });

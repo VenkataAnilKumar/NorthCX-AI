@@ -210,9 +210,9 @@ export const ReleasePanel = memo<ReleasePanelProps>(
 
     const goBack = () =>
       confirmRelease(
-        `Go back to ${name.toLowerCase()}?`,
+        isServed ? `Go back to ${name.toLowerCase()}?` : `Make ${name.toLowerCase()} live again?`,
         `It was live before, so it needs no new tests. ${users} can use it right away.`,
-        'Go back to it',
+        isServed ? 'Go back to it' : 'Make it live again',
         async () => {
           await api.rollBackAgent(id, version.number);
           await onReleased();
@@ -297,7 +297,9 @@ export const ReleasePanel = memo<ReleasePanelProps>(
             </Button>
           )}
           {canGoBack && version.everReleased && (
-            <Button onClick={goBack}>Go back to this version</Button>
+            <Button onClick={goBack}>
+              {isServed ? 'Go back to this version' : 'Make it live again'}
+            </Button>
           )}
         </Flexbox>
       </Flexbox>
