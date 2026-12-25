@@ -1,4 +1,4 @@
-import { runWithReference } from '@northcx/utils/server';
+import { runWithReference } from '@northcx/utils/server/reference';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

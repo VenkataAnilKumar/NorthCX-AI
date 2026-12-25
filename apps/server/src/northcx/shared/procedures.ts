@@ -1,4 +1,4 @@
-import { currentReference } from '@northcx/utils/server';
+import { currentReference } from '@northcx/utils/server/reference';
 import { TRPCError } from '@trpc/server';
 import { getHTTPStatusCodeFromError } from '@trpc/server/http';
 import { z } from 'zod';

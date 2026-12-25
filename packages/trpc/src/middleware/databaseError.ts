@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { currentReference } from '@northcx/utils/server';
+import { currentReference } from '@northcx/utils/server/reference';
 import { findToolCallIdTooLongError } from '@northcx/utils/toolCallIdIssue';
 import { TRPCError } from '@trpc/server';
 

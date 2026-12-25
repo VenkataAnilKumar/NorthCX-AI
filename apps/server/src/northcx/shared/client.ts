@@ -1,6 +1,6 @@
 import type { AgentServer } from '@northcx/types';
 import { safeParseJSON } from '@northcx/utils';
-import { currentReference, REFERENCE_HEADER } from '@northcx/utils/server';
+import { currentReference, REFERENCE_HEADER } from '@northcx/utils/server/reference';
 
 const TIMEOUT_MS = 30_000;
 

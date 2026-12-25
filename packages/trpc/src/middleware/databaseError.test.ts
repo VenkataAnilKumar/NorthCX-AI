@@ -1,4 +1,4 @@
-import { runWithReference } from '@northcx/utils/server';
+import { runWithReference } from '@northcx/utils/server/reference';
 import { ToolCallIdTooLongError } from '@northcx/utils/toolCallIdIssue';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';

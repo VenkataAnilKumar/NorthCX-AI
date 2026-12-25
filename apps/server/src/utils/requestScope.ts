@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-import { REFERENCE_HEADER, referenceFor, runWithReference } from '@northcx/utils/server';
+import { REFERENCE_HEADER, referenceFor, runWithReference } from '@northcx/utils/server/reference';
 import { parse } from 'cookie';
 import type { MiddlewareHandler } from 'hono';
 

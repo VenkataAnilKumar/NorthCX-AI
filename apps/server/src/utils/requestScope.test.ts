@@ -1,4 +1,4 @@
-import { currentReference } from '@northcx/utils/server';
+import { currentReference } from '@northcx/utils/server/reference';
 import { Hono } from 'hono';
 import { describe, expect, it, vi } from 'vitest';
 

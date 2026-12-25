@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { runWithReference } from '@northcx/utils/server';
+import { runWithReference } from '@northcx/utils/server/reference';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { northcxRouter } from '..';
