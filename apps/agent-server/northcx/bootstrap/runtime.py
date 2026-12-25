@@ -7,6 +7,7 @@ from northcx.channels.email import SmtpSender
 from northcx.channels.mailbox import Mailbox
 from northcx.channels.phone import SmsSetup, WhatsAppSetup
 from northcx.known_emails import EmailMemory
+from northcx.live import LiveUpdates
 from northcx.shop import Shop
 from northcx.notify import CompositeNotifier
 from northcx.summarize import Compactor
@@ -136,6 +137,7 @@ def build_runtime(c: SimpleNamespace) -> None:
     runtime.vault, runtime.tenant_llm, runtime.mailbox = vault, tenant_llm, mailbox
     runtime.sms_setup, runtime.whatsapp_setup = sms_setup, whatsapp_setup
     runtime.shop = Shop(settings, vault, private_hosts)
+    runtime.live = LiveUpdates(c.engine) if c.db_url else None
     runtime.emails = EmailMemory(PgKnownEmails(c.engine) if c.db_url else None, _env("NORTHCX_MASTER_KEY"))
     from northcx.customers import CustomerService
     from northcx.tenant_limits import TenantLimits
