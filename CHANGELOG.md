@@ -23,6 +23,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **A WooCommerce shop:** an admin connects it under **Connections**. Agents can then look up a customer's own order and ask for a refund. The server checks that the order is theirs, and a person approves each refund unless an admin allows a total per order.
 - **Other systems:** an admin connects any system that has an MCP address under **Connections** and ticks the actions agents may use. A person approves each use, unless the admin lets the actions that only look things up run on their own. An action the system changes later stops until it is allowed again. Before, this needed the API and the settings file, and a later change was noticed only when someone checked.
 - **SMS and WhatsApp:** an admin connects a Twilio number or a WhatsApp business number under **Connections**. The page shows what to enter at Twilio or Meta. Before, this needed the settings file. Tested with stand-ins, not yet with a real account.
+- **Automations started by another system:** choose it in the editor, make a signing secret on the automation's page, and give the other system a key that can start automations and nothing else. Before, this needed the API.
 - **Alerts:** what needs attention now and what did lately, such as many failed answers, failing actions or a daily AI limit that is nearly used. An admin chooses when each alert is raised and who gets an email. Before, alerts were not in the app, and rules needed a file.
 - **AI costs:** what the AI models used and cost, by day, agent, model and other use. An admin enters the price of each model and sets a daily limit in money or tokens. Before, prices needed a settings file.
 - **Audit log:** who did what and when, filtered by person or action, and a check that nobody has changed it.
@@ -36,6 +37,8 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Changed
 
+- What started an automation run, such as an event or an order from another system, is no longer kept once the run is over. The upgrade clears it from old runs. Assistants' answers in a run are kept with personal data such as email addresses hidden.
+- `NORTHCX_RETENTION_DAYS` now also deletes automation runs older than that.
 - An alert's `detail`, which the alert webhook also sends, is now written in plain words. The figures are still in fields of their own, and `title` is new. Installs without `NORTHCX_ALERT_RULES` also get two alerts about the daily AI limit.
 - WhatsApp uses version 25 of Meta's API instead of 21, which Meta is about to retire. Installs that set `NORTHCX_WHATSAPP_API_URL` keep their own.
 - The agent server listens on this computer only. Set `NORTHCX_HOST=0.0.0.0` to let other computers reach it. The container image already does.

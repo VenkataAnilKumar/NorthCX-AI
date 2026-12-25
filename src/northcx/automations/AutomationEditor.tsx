@@ -2,7 +2,11 @@
 
 import { Button, Flexbox, Input, Select, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import type { NorthCXAutomationCatalog, NorthCXAutomationDefinition } from '@northcx/types';
+import type {
+  NorthCXAutomationCatalog,
+  NorthCXAutomationDefinition,
+  NorthCXAutomationTrigger,
+} from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { type FormEvent, memo, useState } from 'react';
 
@@ -84,191 +88,201 @@ interface StepFormProps {
   onChange: (change: Partial<StepDraft>) => void;
   problem?: string;
   step: StepDraft;
+  trigger: NorthCXAutomationTrigger['type'];
 }
 
-const StepForm = memo<StepFormProps>(({ catalog, first, kinds, onChange, problem, step }) => {
-  const { kind } = step;
-  if (kind === 'other')
-    return (
-      <Hint>
-        {describeStep(step.original!).title}. This form keeps the step as it is; it can only be
-        changed on the agent server.
-      </Hint>
-    );
-  const agent = (
-    <Choice
-      label={'Agent'}
-      names={agentName}
-      options={catalog.agents}
-      value={step.agent}
-      onChange={(value) => onChange({ agent: value })}
-    />
-  );
-  const days = (
-    <Field label={'How many days to look back'}>
-      <Input
-        inputMode={'numeric'}
-        value={step.days}
-        onChange={(e) => onChange({ days: e.target.value.trim() })}
-      />
-    </Field>
-  );
-  return (
-    <>
+const StepForm = memo<StepFormProps>(
+  ({ catalog, first, kinds, onChange, problem, step, trigger }) => {
+    const { kind } = step;
+    if (kind === 'other')
+      return (
+        <Hint>
+          {describeStep(step.original!).title}. This form keeps the step as it is; it can only be
+          changed on the agent server.
+        </Hint>
+      );
+    const agent = (
       <Choice
-        label={'What happens'}
-        names={(id) => STEP_KINDS[id as keyof typeof STEP_KINDS]}
-        options={kinds}
-        value={kind}
-        onChange={(value) => onChange({ kind: value as StepKind })}
+        label={'Agent'}
+        names={agentName}
+        options={catalog.agents}
+        value={step.agent}
+        onChange={(value) => onChange({ agent: value })}
       />
-      {kind === 'report' && (
-        <>
-          <Choice
-            label={'Report'}
-            names={(id) => REPORTS[id] ?? humanize(id)}
-            options={catalog.reports}
-            value={step.report}
-            onChange={(report) => onChange({ report })}
-          />
-          {days}
-        </>
-      )}
-      {kind === 'simulate' && (
-        <>
-          {agent}
-          <Choice
-            label={'Run with'}
-            names={(id) => (id === 'live' ? 'Your AI model' : 'Recorded replies')}
-            options={['scripted', 'live']}
-            value={step.mode}
-            onChange={(mode) => onChange({ mode })}
-          />
-        </>
-      )}
-      {kind === 'gate' && (
-        <Hint>If every test passed, the automation ends here and does nothing more.</Hint>
-      )}
-      {kind === 'criteria' && (
-        <>
-          {agent}
-          <Field
-            label={'What should be so'}
-            hint={
-              'One sentence on each line, up to 5. An AI reads each conversation, with personal data hidden, and says whether each is so. It needs your AI model.'
-            }
-          >
-            <TextArea
-              autoSize={{ maxRows: 8, minRows: 2 }}
-              placeholder={'The agent says when the order will arrive'}
-              value={step.criteria}
-              onChange={(e) => onChange({ criteria: e.target.value })}
-            />
-          </Field>
-          <Field label={'Most conversations to judge, 1 to 20'}>
-            <Input
-              inputMode={'numeric'}
-              value={step.sample}
-              onChange={(e) => onChange({ sample: e.target.value.trim() })}
-            />
-          </Field>
-          {days}
-        </>
-      )}
-      {kind === 'assistant' && (
-        <>
-          <Choice
-            label={'Assistant'}
-            options={catalog.assistants}
-            value={step.assistant}
-            onChange={(assistant) => onChange({ assistant })}
-          />
-          <Field
-            label={'What it should do'}
-            hint={
-              first
-                ? undefined
-                : 'Write {{previous}} where the result of the step before should go.'
-            }
-          >
-            <TextArea
-              autoSize={{ maxRows: 12, minRows: 3 }}
-              maxLength={2000}
-              value={step.prompt}
-              onChange={(e) => onChange({ prompt: e.target.value })}
-            />
-          </Field>
-        </>
-      )}
-      {kind === 'alert' && (
-        <>
-          <Choice
-            label={'How serious'}
-            options={['warning', 'critical']}
-            value={step.severity}
-            onChange={(severity) => onChange({ severity })}
-          />
-          <Field
-            label={'What it says'}
-            hint={
-              'NorthCX lists it with its alerts, and sends it on if your server is set up to do that. After tests, it also names those that failed.'
-            }
-          >
-            <Input
-              maxLength={200}
-              value={step.text}
-              onChange={(e) => onChange({ text: e.target.value })}
-            />
-          </Field>
-        </>
-      )}
-      {kind === 'person' && (
-        <>
-          <Field
-            label={'What to ask'}
-            hint={
-              'They see the result so far and answer yes or no. Whoever started the run cannot answer it.'
-            }
-          >
-            <Input
-              maxLength={300}
-              placeholder={'Is this report fine to send?'}
-              value={step.ask}
-              onChange={(e) => onChange({ ask: e.target.value })}
-            />
-          </Field>
-          <Field label={'Most hours to wait, 1 to 72'}>
-            <Input
-              inputMode={'numeric'}
-              value={step.hours}
-              onChange={(e) => onChange({ hours: e.target.value.trim() })}
-            />
-          </Field>
-        </>
-      )}
-      {kind === 'notify' && (
-        <Choice
-          label={'Where to'}
-          names={(id) => id}
-          options={catalog.destinations}
-          value={step.to}
-          onChange={(to) => onChange({ to })}
+    );
+    const days = (
+      <Field label={'How many days to look back'}>
+        <Input
+          inputMode={'numeric'}
+          value={step.days}
+          onChange={(e) => onChange({ days: e.target.value.trim() })}
         />
-      )}
-      {kind === 'tag' && (
-        <Field hint={'It is saved with “auto-” in front.'} label={'Label'}>
-          <Input
-            maxLength={32}
-            placeholder={'low-rating'}
-            value={step.tag}
-            onChange={(e) => onChange({ tag: e.target.value.trim() })}
+      </Field>
+    );
+    return (
+      <>
+        <Choice
+          label={'What happens'}
+          names={(id) => STEP_KINDS[id as keyof typeof STEP_KINDS]}
+          options={kinds}
+          value={kind}
+          onChange={(value) => onChange({ kind: value as StepKind })}
+        />
+        {kind === 'report' && (
+          <>
+            <Choice
+              label={'Report'}
+              names={(id) => REPORTS[id] ?? humanize(id)}
+              options={catalog.reports}
+              value={step.report}
+              onChange={(report) => onChange({ report })}
+            />
+            {days}
+          </>
+        )}
+        {kind === 'simulate' && (
+          <>
+            {agent}
+            <Choice
+              label={'Run with'}
+              names={(id) => (id === 'live' ? 'Your AI model' : 'Recorded replies')}
+              options={['scripted', 'live']}
+              value={step.mode}
+              onChange={(mode) => onChange({ mode })}
+            />
+          </>
+        )}
+        {kind === 'gate' && (
+          <Hint>If every test passed, the automation ends here and does nothing more.</Hint>
+        )}
+        {kind === 'criteria' && (
+          <>
+            {agent}
+            <Field
+              label={'What should be so'}
+              hint={
+                'One sentence on each line, up to 5. An AI reads each conversation, with personal data hidden, and says whether each is so. It needs your AI model.'
+              }
+            >
+              <TextArea
+                autoSize={{ maxRows: 8, minRows: 2 }}
+                placeholder={'The agent says when the order will arrive'}
+                value={step.criteria}
+                onChange={(e) => onChange({ criteria: e.target.value })}
+              />
+            </Field>
+            <Field label={'Most conversations to judge, 1 to 20'}>
+              <Input
+                inputMode={'numeric'}
+                value={step.sample}
+                onChange={(e) => onChange({ sample: e.target.value.trim() })}
+              />
+            </Field>
+            {days}
+          </>
+        )}
+        {kind === 'assistant' && (
+          <>
+            <Choice
+              label={'Assistant'}
+              options={catalog.assistants}
+              value={step.assistant}
+              onChange={(assistant) => onChange({ assistant })}
+            />
+            <Field
+              label={'What it should do'}
+              hint={
+                [
+                  !first && 'Write {{previous}} where the result of the step before should go.',
+                  (trigger === 'event' || trigger === 'webhook') &&
+                    `Write {{input}} where what ${trigger === 'event' ? 'happened' : 'the other system sent'} should go.`,
+                ]
+                  .filter(Boolean)
+                  .join(' ') || undefined
+              }
+            >
+              <TextArea
+                autoSize={{ maxRows: 12, minRows: 3 }}
+                maxLength={2000}
+                value={step.prompt}
+                onChange={(e) => onChange({ prompt: e.target.value })}
+              />
+            </Field>
+          </>
+        )}
+        {kind === 'alert' && (
+          <>
+            <Choice
+              label={'How serious'}
+              options={['warning', 'critical']}
+              value={step.severity}
+              onChange={(severity) => onChange({ severity })}
+            />
+            <Field
+              label={'What it says'}
+              hint={
+                'NorthCX lists it with its alerts, and sends it on if your server is set up to do that. After tests, it also names those that failed.'
+              }
+            >
+              <Input
+                maxLength={200}
+                value={step.text}
+                onChange={(e) => onChange({ text: e.target.value })}
+              />
+            </Field>
+          </>
+        )}
+        {kind === 'person' && (
+          <>
+            <Field
+              label={'What to ask'}
+              hint={
+                'They see the result so far and answer yes or no. Whoever started the run cannot answer it.'
+              }
+            >
+              <Input
+                maxLength={300}
+                placeholder={'Is this report fine to send?'}
+                value={step.ask}
+                onChange={(e) => onChange({ ask: e.target.value })}
+              />
+            </Field>
+            <Field label={'Most hours to wait, 1 to 72'}>
+              <Input
+                inputMode={'numeric'}
+                value={step.hours}
+                onChange={(e) => onChange({ hours: e.target.value.trim() })}
+              />
+            </Field>
+          </>
+        )}
+        {kind === 'notify' && (
+          <Choice
+            label={'Where to'}
+            names={(id) => id}
+            options={catalog.destinations}
+            value={step.to}
+            onChange={(to) => onChange({ to })}
           />
-        </Field>
-      )}
-      <FormError>{problem}</FormError>
-    </>
-  );
-});
+        )}
+        {kind === 'tag' && (
+          <Field
+            hint={`It is saved with “auto-” in front.${trigger === 'webhook' ? ' The call has to name the conversation, as “sessionId”.' : ''}`}
+            label={'Label'}
+          >
+            <Input
+              maxLength={32}
+              placeholder={'low-rating'}
+              value={step.tag}
+              onChange={(e) => onChange({ tag: e.target.value.trim() })}
+            />
+          </Field>
+        )}
+        <FormError>{problem}</FormError>
+      </>
+    );
+  },
+);
 
 type Definition = Omit<NorthCXAutomationDefinition, 'id'> & { id?: string };
 
@@ -315,7 +329,7 @@ const AutomationForm = memo<AutomationFormProps>(({ catalog, initial, onCancel, 
           limits: initial.limits ?? { maxSeconds: MAX_SECONDS },
           name: name.trim(),
           steps: stepsOf(steps),
-          trigger,
+          trigger: { ...trigger, when: trigger.when?.trim() || undefined },
         },
         !initial.id,
       );
@@ -355,6 +369,7 @@ const AutomationForm = memo<AutomationFormProps>(({ catalog, initial, onCancel, 
               ...(catalog.events.length > 0
                 ? [{ label: 'When something happens', value: 'event' }]
                 : []),
+              { label: 'When another system calls it', value: 'webhook' },
             ]}
             onChange={(value) =>
               change(setTrigger)(
@@ -362,7 +377,7 @@ const AutomationForm = memo<AutomationFormProps>(({ catalog, initial, onCancel, 
                   ? { everyHours: 24, type: 'schedule' }
                   : value === 'event'
                     ? { event: catalog.events[0], type: 'event' }
-                    : { type: 'manual' },
+                    : { type: value as 'manual' | 'webhook' },
               )
             }
           />
@@ -398,7 +413,28 @@ const AutomationForm = memo<AutomationFormProps>(({ catalog, initial, onCancel, 
             onChange={(event) => change(setTrigger)({ event, type: 'event' })}
           />
         )}
-        {trigger.when && <Hint>It starts only if {trigger.when}.</Hint>}
+        {trigger.type === 'webhook' ? (
+          <>
+            <Hint>
+              Once the draft is saved, its page shows the address to call and what to send.
+            </Hint>
+            <Field
+              label={'Start only if'}
+              hint={
+                'Leave it empty to start at every call. “input” is what the other system sends as JSON, so input.total > 100 looks at its “total”.'
+              }
+            >
+              <Input
+                maxLength={300}
+                placeholder={'input.total > 100'}
+                value={trigger.when ?? ''}
+                onChange={(e) => change(setTrigger)({ type: 'webhook', when: e.target.value })}
+              />
+            </Field>
+          </>
+        ) : (
+          trigger.when && <Hint>It starts only if {trigger.when}.</Hint>
+        )}
         <Heading>Steps</Heading>
         <ol {...stylex.props(styles.list)}>
           {steps.map((step, i) => (
@@ -411,6 +447,7 @@ const AutomationForm = memo<AutomationFormProps>(({ catalog, initial, onCancel, 
                 // What is still empty in a new form is not yet a mistake.
                 problem={touched ? problems[i] : undefined}
                 step={step}
+                trigger={trigger.type}
                 onChange={(part) =>
                   changeSteps(
                     steps.map((other) => (other.key === step.key ? { ...other, ...part } : other)),
@@ -521,15 +558,6 @@ export const EditAutomation = memo<EditorProps & { id: string }>(({ id, ...props
   if (failed && !(data && catalog.data))
     return <LoadError error={failed} onRetry={() => Promise.all([mutate(), catalog.mutate()])} />;
   if (!data || !catalog.data) return <Loading debugId={'NorthCXAutomationEditor'} />;
-  if (data.trigger.type === 'webhook')
-    return (
-      <Pane>
-        <Hint>Another system starts it, so it can only be changed on the agent server.</Hint>
-        <div>
-          <Button onClick={props.onCancel}>Back</Button>
-        </div>
-      </Pane>
-    );
   return (
     <AutomationForm
       catalog={catalog.data}

@@ -241,4 +241,7 @@ class PrivacyService:
         for s in sessions:
             for k, v in (await self.backend.erase_session(s)).items():
                 total[k] = total.get(k, 0) + v
+        automations = getattr(self, "automations", None)
+        if automations is not None:
+            total["automationRuns"] = await automations.repo.purge_runs(cutoff)
         return {"sessions": len(sessions), "removed": total}

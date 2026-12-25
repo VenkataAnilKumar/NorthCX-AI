@@ -3867,7 +3867,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Rotate Secret V1 Automations  Automation Id  Secret Post"
+                  "title": "Response Rotate Secret V1 Automations  Automation Id  Secret Post",
+                  "$ref": "#/components/schemas/AutomationSecret"
                 }
               }
             }
@@ -16318,6 +16319,12 @@
           },
           "trigger": {
             "type": "string",
+            "enum": [
+              "event",
+              "manual",
+              "schedule",
+              "webhook"
+            ],
             "title": "Trigger"
           },
           "by": {
@@ -16603,6 +16610,21 @@
           "definition"
         ],
         "title": "AutomationSaved"
+      },
+      "AutomationSecret": {
+        "properties": {
+          "webhookSecret": {
+            "type": "string",
+            "title": "Webhooksecret",
+            "description": "Signs each call. Shown only here; the one before stops working at once."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "webhookSecret"
+        ],
+        "title": "AutomationSecret"
       },
       "AutomationSettingsBody": {
         "properties": {

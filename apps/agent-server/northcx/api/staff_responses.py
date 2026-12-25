@@ -314,7 +314,7 @@ class AutomationRun(Response):
     id: str
     automationId: str
     version: int
-    trigger: str
+    trigger: Literal["event", "manual", "schedule", "webhook"]
     by: str = Field(description="Who started it: a person's name, or what triggered it.")
     status: Literal["failed", "rejected", "running", "stopped", "succeeded", "timed_out", "waiting"]
     startedAt: float
@@ -347,6 +347,10 @@ class Automation(Response):
 class AutomationSaved(Automation):
     definition: dict[str, Any]
     webhookSecret: str = Field(default=None, description="Shown once, for a new automation that another system starts.")
+
+
+class AutomationSecret(Response):
+    webhookSecret: str = Field(description="Signs each call. Shown only here; the one before stops working at once.")
 
 
 class AutomationSummary(Automation):

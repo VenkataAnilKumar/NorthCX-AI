@@ -2,12 +2,12 @@ import { humanize } from './format';
 
 interface Role {
   can: string;
-  /** For a computer rather than a person. */
-  machine?: boolean;
+  /** For a computer rather than a person: where its key belongs. */
+  machine?: string;
   name: string;
 }
 
-/** What each role may do, as NorthCX enforces it. `trigger` keys are not offered: nothing in this app uses one. */
+/** What each role may do, as NorthCX enforces it. */
 export const ROLES: Record<string, Role> = {
   reviewer: {
     can: 'Answers the Inbox, reviews conversations and opens customer records. Cannot change agents.',
@@ -35,8 +35,14 @@ export const ROLES: Record<string, Role> = {
   },
   channel: {
     can: 'Lets your website or your own server pass customers’ messages to your agents. Not for a person.',
-    machine: true,
+    machine:
+      'Put it in the settings of your website’s server. Never put it in a web page, where anyone can read it.',
     name: 'Website or server',
+  },
+  trigger: {
+    can: 'Lets another system start your automations, and nothing else. Not for a person.',
+    machine: 'Put it in the settings of the system that will start your automations.',
+    name: 'Another system',
   },
 };
 

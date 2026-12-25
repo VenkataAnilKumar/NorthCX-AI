@@ -313,6 +313,37 @@ def test_a_run_lost_with_its_process_is_marked_failed_and_the_organization_limit
         loop.run_until_complete(svc.run("morning-brief", "manual", "ann"))
 
 
+ORDER = json.dumps({"order": "1042", "email": "maria@shop.example"})
+
+
+@pytest.mark.parametrize("answer", [True, False, None])
+def test_what_started_a_run_is_kept_only_while_it_waits_for_a_person(answer):
+    app, rt, key, loop = world(["Order 1042 is from maria@shop.example."] * 2)
+    c = TestClient(app)
+    ann, ben = key("ann", "release_manager"), key("ben", "release_manager")
+    note = {"id": "note", "kind": "assistant", "assistant": "shift-briefing", "prompt": "Note this order: {{input}}"}
+    definition = {**BRIEF, "id": "on-order", "trigger": {"type": "webhook"}, "steps": [note, {"id": "ask", "kind": "person", "ask": "Is this fine?"}, {**note, "id": "again"}]}
+    publish(c, ann, ben, definition)
+    svc = app.state.automations
+
+    async def go():
+        run = await svc.run("on-order", "webhook", "till", ORDER)
+        assert run.status == "waiting" and run.input_text == ORDER                       # the steps after the answer may need it
+        assert "maria@shop.example" not in json.dumps(run.steps)
+        if answer is None:
+            run.waiting["until"] = 0
+            await svc.sweep()
+        else:
+            await svc.decide_run(run.id, answer, "rev", None)
+            await finish(svc)
+        return await svc.repo.get_run(run.id)
+    run = loop.run_until_complete(go())
+    assert run.status == {True: "succeeded", False: "rejected", None: "stopped"}[answer]
+    assert "maria@shop.example" not in json.dumps(run.__dict__) and run.input_text == ""
+    if answer:
+        assert "Order 1042" in run.outcome and '"order": "1042"' in str(rt.llm.requests[-1].messages)      # it reached the step after the answer
+
+
 def test_the_webhook_secret_is_never_stored_and_survives_a_restart_of_the_service():
     app, rt, key, loop = world()
     c = TestClient(app)
@@ -517,9 +548,9 @@ def test_a_tag_step_marks_the_conversation_an_event_names_and_nothing_else():
                 await t
         return n
     assert loop.run_until_complete(go()) == 2
-    runs = {r.input_text and json.loads(r.input_text)["sessionId"]: r for r in loop.run_until_complete(svc.repo.runs("tag-handoffs", 10))}
-    assert runs["web-t"].status == "succeeded" and runs["web-t"].steps[0]["tagged"] == "web-t"
-    assert runs["no-such-session"].status == "stopped" and "could not be tagged" in runs["no-such-session"].error
+    runs = {r.status: r for r in loop.run_until_complete(svc.repo.runs("tag-handoffs", 10))}
+    assert runs["succeeded"].steps[0]["tagged"] == "web-t"
+    assert "could not be tagged" in runs["stopped"].error
     assert c.get("/v1/sessions/web-t/tags", headers=ann).json()["tags"] == ["auto-needs-follow-up"]
     manual = loop.run_until_complete(svc.run("tag-handoffs", "manual", "ann"))
     assert manual.status == "stopped" and "no conversation to tag" in manual.error

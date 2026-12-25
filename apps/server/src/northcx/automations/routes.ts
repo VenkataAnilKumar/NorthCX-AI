@@ -6,7 +6,7 @@ import { AutomationsApi } from './api';
 
 const { connectedProcedure, personProcedure } = proceduresFor(AutomationsApi);
 
-/** NorthCX checks the steps themselves and says what is wrong with one. A webhook, which brings a secret with it, is not offered here. */
+/** NorthCX checks the steps themselves and says what is wrong with one. */
 const automation = z.object({
   description: z.string().max(500).optional(),
   id: z.string().min(3).max(40),
@@ -19,7 +19,7 @@ const automation = z.object({
   trigger: z.object({
     event: z.string().max(60).optional(),
     everyHours: z.number().optional(),
-    type: z.enum(['event', 'manual', 'schedule']),
+    type: z.enum(['event', 'manual', 'schedule', 'webhook']),
     when: z.string().max(500).optional(),
   }),
 });
@@ -60,6 +60,10 @@ export const automationsRoutes = {
     .mutation(({ ctx, input }) =>
       call(() => ctx.northcx.changeAutomation(input.id, input.action, input.note)),
     ),
+
+  newAutomationSecret: personProcedure
+    .input(z.object({ id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.newAutomationSecret(input.id))),
 
   runAutomation: personProcedure
     .input(z.object({ id }))

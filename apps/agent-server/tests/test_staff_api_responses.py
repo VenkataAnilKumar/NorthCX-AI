@@ -189,8 +189,10 @@ def automations(admin, ann, ben, rev):
     ann("POST", f"{path}/pause", f"{ONE}/pause")
     ann("POST", f"{path}/resume", f"{ONE}/resume")
     ann("POST", A, json={"definition": TIMED})
+    ann("POST", A, json={"definition": {**TIMED, "id": "on-order", "trigger": {"type": "webhook", "when": "input.total > 100"}}})
+    assert ann("POST", f"{A}/on-order/secret", f"{ONE}/secret")["webhookSecret"]
     listed = ann("GET", A)["automations"]
-    assert {a["id"]: bool(a["lastRun"]) for a in listed} == {PERSON["id"]: True, "nightly": False}
+    assert {a["id"]: bool(a["lastRun"]) for a in listed} == {PERSON["id"]: True, "nightly": False, "on-order": False}
     assert len(ann("GET", path, ONE)["versions"]) == 2
     ann("POST", f"{path}/retire", f"{ONE}/retire", json={"note": "No longer needed"})
 

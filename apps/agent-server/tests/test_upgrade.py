@@ -120,3 +120,18 @@ def test_an_upgraded_old_database_still_takes_conversations_through_the_current_
         finally:
             await eng.dispose()
     assert asyncio.run(turn()).status == "completed"
+
+
+def test_an_upgrade_clears_what_started_the_automation_runs_that_are_over(fresh):
+    migrate(fresh, "0059")
+    asyncio.run(sql(NAME, "insert into automation_runs (id, automation_id, status, started_at, data) select s, 'a', s, 0, '{\"input_text\": \"maria@shop.example\", \"by\": \"till\"}' "
+                          "from unnest(array['succeeded', 'failed', 'waiting']) s"))
+    migrate(fresh)
+
+    async def kept():
+        conn = await asyncpg.connect(fresh.replace("+asyncpg", ""))
+        try:
+            return {r["id"]: (r["input"], r["by"]) for r in await conn.fetch("select id, data->>'input_text' as input, data->>'by' as by from automation_runs")}
+        finally:
+            await conn.close()
+    assert asyncio.run(kept()) == {"succeeded": ("", "till"), "failed": ("", "till"), "waiting": ("maria@shop.example", "till")}

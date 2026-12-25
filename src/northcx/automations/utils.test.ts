@@ -9,10 +9,12 @@ import {
   kindsFor,
   readResult,
   standingOf,
+  startedBy,
   STARTERS,
   stepDraft,
   stepProblem,
   stepsOf,
+  tryCommand,
   withDefaults,
 } from './utils';
 
@@ -66,6 +68,17 @@ describe('automations in words', () => {
     expect(standingOf({ ...base, version: 2 }).label).toBe('Draft of a change');
     expect(standingOf({ paused: true, status: 'published', version: 1 }).label).toBe('Paused');
   });
+});
+
+it('says who or what started a run', () => {
+  expect(startedBy({ by: 'ann', trigger: 'manual' })).toBe('Started by ann');
+  expect(startedBy({ by: 'web shop', trigger: 'webhook' })).toBe('Called by web shop');
+});
+
+it('shows a call to the address of the automation', () => {
+  expect(tryCommand('on-order')).toContain(
+    'curl "$SERVER/v1/automations/on-order/hook" \\\n  -H "Authorization: Bearer $KEY"',
+  );
 });
 
 describe('readResult', () => {
@@ -131,6 +144,7 @@ describe('the form', () => {
       'person',
     ]);
     expect(kindsFor(CATALOG, 'event')).toContain('tag');
+    expect(kindsFor(CATALOG, 'webhook')).toContain('tag');
   });
 
   it('wants a person before anything is sent out', () => {

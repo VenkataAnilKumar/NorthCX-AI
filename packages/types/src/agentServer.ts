@@ -309,7 +309,7 @@ export interface AutomationRun {
   startedAt: number;
   status: 'failed' | 'rejected' | 'running' | 'stopped' | 'succeeded' | 'timed_out' | 'waiting';
   steps: AutomationRunStep[];
-  trigger: string;
+  trigger: 'event' | 'manual' | 'schedule' | 'webhook';
   version: number;
   /** Set while the run waits for a person to answer. */
   waiting: AutomationWaiting | null;
@@ -355,6 +355,11 @@ export interface AutomationSaved {
   version: number;
   /** Shown once, for a new automation that another system starts. */
   webhookSecret?: string;
+}
+
+export interface AutomationSecret {
+  /** Signs each call. Shown only here; the one before stops working at once. */
+  webhookSecret: string;
 }
 
 export interface AutomationSettingsBody {

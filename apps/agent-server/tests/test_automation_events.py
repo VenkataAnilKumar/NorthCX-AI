@@ -126,5 +126,10 @@ def test_an_event_routine_with_a_condition_starts_only_for_the_events_that_match
             await t
         assert await svc.events_tick() == 0
         return await svc.repo.runs("on-handoff", 10)
-    runs = loop.run_until_complete(go())
-    assert len(runs) == 1 and json.loads(runs[0].input_text)["sessionId"] == "s-2"
+    started, run_it = [], svc.run
+
+    async def watched(automation_id, trigger, by, text="", wait=True):
+        started.append(json.loads(text)["sessionId"])
+        return await run_it(automation_id, trigger, by, text, wait)
+    svc.run = watched
+    assert len(loop.run_until_complete(go())) == 1 and started == ["s-2"]

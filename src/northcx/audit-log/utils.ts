@@ -28,6 +28,8 @@ export const ACTIONS: Record<string, string> = {
   'automation.reject': 'Turned an automation down',
   'automation.resume': 'Resumed an automation',
   'automation.retire': 'Retired an automation',
+  'automation.secret_rotated': 'Made a new signing secret for an automation',
+  'automation.webhook': 'Started an automation from another system',
   'automations.all_enabled': 'Allowed automations again',
   'automations.all_stopped': 'Stopped all automations',
   'alert.emails': 'Changed who gets alerts by email',

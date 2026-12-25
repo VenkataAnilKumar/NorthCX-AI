@@ -58,6 +58,15 @@ export class AutomationsApi extends NorthCXClient {
     } satisfies AgentServer.OrgPolicyDecisionBody);
   };
 
+  /** Signs what another system sends. The secret before it stops working at once. */
+  newAutomationSecret = async (id: string) => {
+    const { webhookSecret } = await this.request<AgentServer.AutomationSecret>(
+      `${automationPath(id)}/secret`,
+      {},
+    );
+    return { secret: webhookSecret };
+  };
+
   /** NorthCX answers as soon as the run has started. */
   runAutomation = async (id: string) => {
     const run = await this.request<AgentServer.AutomationRun>(`${automationPath(id)}/run`, {});
