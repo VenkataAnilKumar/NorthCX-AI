@@ -44,7 +44,6 @@ import { knowledgeBaseRuntime } from './knowledgeBase';
 import { localSystemRuntime } from './localSystem';
 import { mcpEventsRuntime } from './mcpEvents';
 import { memoryRuntime } from './memory';
-import { messageRuntime } from './message';
 import { northcxAgentRuntime } from './northcxAgent';
 import { notebookRuntime } from './notebook';
 import { pageAgentRuntime } from './pageAgent';
@@ -99,7 +98,6 @@ registerRuntimes([
   skillsRuntime,
   memoryRuntime,
   activatorRuntime,
-  messageRuntime,
   localSystemRuntime,
   browserRuntime,
   remoteDeviceRuntime,

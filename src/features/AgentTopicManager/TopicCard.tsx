@@ -7,8 +7,8 @@ import { CircleDollarSign, FolderIcon, GitBranchIcon, MessageSquare, Pin, Zap } 
 import { memo, type MouseEvent, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getPlatformIcon } from '@/features/AgentChannel/const';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { getPlatformIcon } from '@/helpers/chatPlatformIcon';
 import { useActivityTime } from '@/hooks/useActivityTime';
 import { useDensityTokens } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';

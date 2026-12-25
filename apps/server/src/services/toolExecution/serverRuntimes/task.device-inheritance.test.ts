@@ -9,15 +9,10 @@ import { createTaskRuntime } from './task';
 // carries its own copy of the mocks task.ts's transitive deps need.
 
 const memberMocks = vi.hoisted(() => ({
-  findLinksByUserIds: vi.fn(),
   getDisplayInfoByIds: vi.fn(),
   getEmailsByIds: vi.fn(),
   notifyTaskAssigned: vi.fn(),
   searchAssignableMembers: vi.fn(),
-}));
-
-vi.mock('@/database/models/messengerAccountLink', () => ({
-  MessengerAccountLinkModel: { findByUserIds: memberMocks.findLinksByUserIds },
 }));
 
 vi.mock('@/business/server/task/notifyTaskAssigned', () => ({

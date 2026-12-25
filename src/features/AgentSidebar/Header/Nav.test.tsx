@@ -253,17 +253,8 @@ describe('Agent sidebar header nav', () => {
     expect(mutateMock).not.toHaveBeenCalled();
   });
 
-  it('no longer offers a standalone message channels entry', () => {
-    usePathnameMock.mockReturnValue('/agent/agt_eH4zL98zBx5u');
-
-    render(<Nav />);
-
-    expect(screen.queryByRole('button', { name: 'tab.integration' })).not.toBeInTheDocument();
-  });
-
   it.each([
     ['/agent/agt_eH4zL98zBx5u/profile'],
-    ['/agent/agt_eH4zL98zBx5u/channel'],
     ['/agent/agt_eH4zL98zBx5u/channel/slack'],
     ['/agent/agt_eH4zL98zBx5u/statistics'],
   ])('keeps the mobile profile entry active on %s', (pathname) => {

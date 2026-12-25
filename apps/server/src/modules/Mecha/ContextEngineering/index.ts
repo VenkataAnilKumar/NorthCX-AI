@@ -23,10 +23,8 @@ export const toContextSnapshot = ({
   agentIdentity,
   agentManagementContext,
   attachmentPreviewFileIds,
-  botPlatformContext,
   capabilities,
   connectorOwnershipNote,
-  discordContext,
   documentReferences,
   enableAgentMode,
   enableExpertise,
@@ -123,9 +121,7 @@ export const toContextSnapshot = ({
   },
   variables: additionalVariables,
   world: {
-    botPlatformContext,
     connectorOwnershipNote,
-    discordContext,
     group: agentGroup,
     inlineVisuals,
     projectInstructions,
@@ -154,7 +150,6 @@ export const serverMessagesEngine = async (
 
 // Re-export types
 export type {
-  BotPlatformContext,
   ServerKnowledgeConfig,
   ServerMessagesEngineParams,
   ServerModelCapabilities,

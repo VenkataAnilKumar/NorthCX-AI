@@ -202,7 +202,6 @@ export const HierarchyNode = memo<HierarchyNodeProps>(
       onDeleted: handleDeleted,
       onRenameStart: item.isFolder ? handleRenameStart : undefined,
       parentId: parentKey,
-      size: item.size,
       sourceType: item.sourceType,
       url: item.url,
       userId: item.userId,

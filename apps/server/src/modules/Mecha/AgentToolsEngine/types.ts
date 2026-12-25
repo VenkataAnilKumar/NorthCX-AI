@@ -91,10 +91,9 @@ export interface ServerCreateAgentToolsEngineParams {
   allowedConnectorIds?: ReadonlySet<string>;
   /**
    * Whether device tools (local-system / remote-device) are allowed this turn.
-   * Computed by `resolveDeviceAccessPolicy` from the caller identity:
-   * first-party UI and bot-owner senders pass; external bot senders and
-   * unconfigured bot owners do not. The engine treats this as the FINAL
-   * answer — never re-derive from `isBotConversation` or `botContext`.
+   * Computed by `resolveDeviceAccessPolicy`: the account's own runs pass, a
+   * share visitor only with the share's grant. The engine treats this as the
+   * FINAL answer.
    * Defaults to `false` (fail-closed) when the caller forgets to plumb it.
    */
   canUseDevice?: boolean;
@@ -132,8 +131,6 @@ export interface ServerCreateAgentToolsEngineParams {
   hasMailAccount?: boolean;
   /** Whether an attached or agent-assigned file is previewed because it is too long to inline */
   hasOversizedFiles?: boolean;
-  /** Whether the request originates from a bot conversation (auto-enables message tool) */
-  isBotConversation?: boolean;
   /**
    * Whether this run is the group's supervisor (orchestrationRole === 'supervisor').
    * The group-orchestration tools ship only with the builtin group-supervisor

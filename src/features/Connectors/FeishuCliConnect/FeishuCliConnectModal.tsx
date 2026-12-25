@@ -8,10 +8,6 @@ import { memo, useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import {
-  registrationPollInterval,
-  tolerateTransientPollFailure,
-} from '@/features/AgentChannel/quickSetup/links';
 import { useClientDataSWR } from '@/libs/swr';
 import { feishuCliConnectorService } from '@/services/feishuCliConnector';
 
@@ -22,6 +18,7 @@ import {
   type FeishuCliStep,
   getFeishuCliFailure,
 } from './flow';
+import { registrationPollInterval, tolerateTransientPollFailure } from './registrationPoll';
 
 const QR_SIZE = 168;
 

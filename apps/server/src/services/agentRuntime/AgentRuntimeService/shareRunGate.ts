@@ -39,7 +39,7 @@ export async function isShareRunRevoked(
 }
 
 /** Why a run is being ended from outside before its next step. */
-export type RunRevocationReason = 'owner-banned' | 'share-revoked';
+export type RunRevocationReason = 'bots-removed' | 'owner-banned' | 'share-revoked';
 
 /**
  * Terminate a run whose authorization was revoked mid-flight (see the

@@ -47,9 +47,7 @@ const LEGACY_KEY_PATHS: Record<string, readonly string[]> = {
   // --- world ---
   agentConfig: ['world', 'agent'],
   agentGroup: ['world', 'group'],
-  botPlatformContext: ['world', 'channel', 'botPlatform'],
   connectorOwnershipNote: ['world', 'connectorOwnershipNote'],
-  discordContext: ['world', 'channel', 'discord'],
   projectInstructions: ['world', 'projectInstructions'],
   searchDecision: ['world', 'searchDecision'],
   userMemory: ['world', 'userMemory'],

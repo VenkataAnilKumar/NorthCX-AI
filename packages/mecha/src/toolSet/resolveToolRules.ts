@@ -7,7 +7,6 @@ import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
 import { MemoryManifest } from '@northcx/builtin-tool-memory';
-import { MessageManifest } from '@northcx/builtin-tool-message';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
@@ -88,7 +87,6 @@ export const resolveToolRules = (request: ToolRuleRequest): ResolvedToolRules =>
     // The in-app browser drives the same machine as local-system.
     [BrowserManifest.identifier]: runtimeMode === 'local' && request.localExecutionReady,
     [MemoryManifest.identifier]: memoryEnabled,
-    ...(request.isBotConversation && { [MessageManifest.identifier]: true }),
     // The identity/inbox state is context, not a tool; this tool is the
     // on-demand action half and only costs a schema when the agent owns an
     // account. Replaces the always-on mailbox slot the channel design paid.

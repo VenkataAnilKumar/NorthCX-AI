@@ -7,12 +7,7 @@ import type {
   ToolSource,
 } from '@northcx/context-engine';
 import type { NorthCXDatabase } from '@northcx/database';
-import type {
-  ChatTopicBotContext,
-  FrozenCredentialFacts,
-  FrozenModelFacts,
-  RequestTrigger,
-} from '@northcx/types';
+import type { FrozenCredentialFacts, FrozenModelFacts, RequestTrigger } from '@northcx/types';
 import type { ModelAbilities } from 'model-bank';
 
 import type { loadModels } from '@/business/client/model-bank/loadModels';
@@ -46,13 +41,11 @@ export interface ToolDiscoveryInput {
   additionalPluginIds?: string[];
   agentSlug?: string | null;
   attachedFileIds?: string[];
-  botContext?: ChatTopicBotContext;
   /** Tri-state disabled plugin identifiers captured before pinned-id collapse. */
   disabledPluginIds: string[];
   disableLocalSystem?: boolean;
   disableSelfFeedbackIntentTool?: boolean;
   disableTools?: boolean;
-  discordContext?: any;
   exclusivePluginIds?: string[];
   /**
    * Mime types of the raw bot/IM uploads. The stage only ever looked at the

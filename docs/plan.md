@@ -219,7 +219,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | 6.1  | Test benches for assistants                          | 160    | Done   |
 | 6.2  | Artboards and dashboards                             | 239    | Done   |
 | 6.3  | Picture, video and music making                      | 401    | Done   |
-| 6.4  | Chat-app bots for assistants                         | 461    |        |
+| 6.4  | Chat-app bots for assistants                         | 461    | Done   |
 | 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    |        |
 | 6.6  | Code projects, GitHub and Linear                     | 614    |        |
 | 6.7  | Marketplace, after separating it from Skills         | 644    |        |
@@ -229,6 +229,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 - **What 6.1 left on purpose:** the scoring that Tasks use to check a result, the stored rows until 6.9, and the filters that keep those rows out of history, search, memory and tool lists.
 - **What 6.2 left on purpose:** canvases, which are a separate tool, the stored rows until 6.9, and the code that ends a goal's old widget subscriptions, which goes with goals in 6.5.
 - **What 6.3 left on purpose:** reading pictures and videos people attach, pictures a chat model puts in its answer, and the stored rows until 6.9. Links to a shared file keep opening until the file is deleted, but no new ones can be made. Settings saved for the four removed providers stay stored and are not listed.
+- **What 6.4 left on purpose:** the filters and labels that show old bot conversations as what they are, the checks that do not trust them, and the stored rows until 6.9.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
 - **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.

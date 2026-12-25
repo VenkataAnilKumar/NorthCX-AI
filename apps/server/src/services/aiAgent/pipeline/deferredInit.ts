@@ -103,7 +103,6 @@ const restoreRunContext = async (
   const userMessageMetadata = userMessageId
     ? ((await deps.messageModel.findById(userMessageId))?.metadata ?? undefined)
     : undefined;
-  const channel = state.world?.channel;
   const deviceAccess = state.principal?.policy?.deviceAccess;
 
   return {
@@ -129,12 +128,9 @@ const restoreRunContext = async (
     } as ExecRunContext['appContext'],
     assistantMessageId: origin.assistantMessageId,
     autoSkillIds: state.world?.autoSkillIds ?? [],
-    botContext: state.principal?.actor?.bot,
-    botPlatformContext: channel?.botPlatform,
     canUseDevice: deviceAccess?.canUseDevice ?? false,
     deviceAccessReason: deviceAccess?.reason as ExecRunContext['deviceAccessReason'],
     disabledPluginIds: state.world?.disabledPluginIds ?? [],
-    discordContext: channel?.discord,
     model,
     parentMessageId: request.parentMessageId,
     persistAgentId: origin.agentId ?? agentConfig.id,
@@ -233,15 +229,6 @@ export const runDeferredOperationInit = async (
 
   const slots = await resolveOperationInitSlots({ discovery, initialContext, prep });
   const initialized = applyOperationInitSlots(state, slots);
-
-  // The prep appends the attachment warnings to the bot channel facts in place;
-  // the send path writes that object after the init, so this one does too.
-  if (ctx.botPlatformContext && initialized.world) {
-    initialized.world = {
-      ...initialized.world,
-      channel: { ...initialized.world.channel, botPlatform: ctx.botPlatformContext },
-    };
-  }
 
   log(
     '[%s] deferred init: tools=%d, messages=%d',

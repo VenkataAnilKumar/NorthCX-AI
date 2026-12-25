@@ -505,13 +505,6 @@ export const mobileRoutes: RouteObject[] = [
   },
   ...BusinessMobileRoutesWithoutMainLayout,
 
-  // Messenger verify route (outside main layout)
-  {
-    element: dynamicElement(() => import('@/routes/verify-im'), 'Mobile > VerifyIm'),
-    errorElement: <ErrorBoundary />,
-    path: '/verify-im',
-  },
-
   {
     element: dynamicElement(
       () => import('@/routes/acceptance/[acceptanceId]'),

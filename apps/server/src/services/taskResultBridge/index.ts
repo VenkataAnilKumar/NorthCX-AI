@@ -1,9 +1,4 @@
-import type {
-  ChatTopicBotContext,
-  TaskContext,
-  TaskTopicHandoff,
-  UserInterventionConfig,
-} from '@northcx/types';
+import type { TaskContext, TaskTopicHandoff, UserInterventionConfig } from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';
@@ -14,8 +9,6 @@ import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import type { NorthCXDatabase } from '@/database/type';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
-import type { BotCallbackBody } from '@/server/services/bot/BotCallbackService';
-import { BotCallbackService } from '@/server/services/bot/BotCallbackService';
 
 import { AiAgentService } from '../aiAgent';
 import { resolveForegroundInterventionConfig } from '../aiAgent/foregroundIntervention';
@@ -215,10 +208,15 @@ export class TaskResultBridgeService {
 
     const receiptIds = receipts.map((item) => item.id);
     const topicModel = new TopicModel(this.db, this.userId, this.workspaceId);
+    // A conversation that came in through a chat-app bot holds other people's
+    // words. The result card is in it for the owner to read; nothing runs on it.
     const topic = await topicModel.findById(originTopicId);
-    const botContext = topic?.metadata?.bot as ChatTopicBotContext | undefined;
+    if (topic?.metadata?.bot) {
+      await callbackStore.settle(receiptIds);
+      return;
+    }
     const hooks: AgentHook[] = [
-      this.createCreatorCompletionHook(receiptIds, agentId, originTopicId, botContext),
+      this.createCreatorCompletionHook(receiptIds, agentId, originTopicId),
     ];
     const reservationId = `task-result-wakeup-${receiptIds[0]}`;
 
@@ -243,11 +241,9 @@ export class TaskResultBridgeService {
       ).getLastMainThreadSpineMessageId(originTopicId);
 
       // A creator wakeup continues a user-facing conversation. Preserve the
-      // same approval preferences as a foreground send, including its allow
-      // list. Bot channels still lack this UI/resume contract and stay headless.
-      const userInterventionConfig: UserInterventionConfig = botContext
-        ? { approvalMode: 'headless' }
-        : await resolveForegroundInterventionConfig(this.db, this.userId);
+      // same approval preferences as a foreground send, including its allow list.
+      const userInterventionConfig: UserInterventionConfig =
+        await resolveForegroundInterventionConfig(this.db, this.userId);
 
       const result = await new AiAgentService(this.db, this.userId, {
         workspaceId: this.workspaceId,
@@ -255,7 +251,6 @@ export class TaskResultBridgeService {
         agentId,
         appContext: { topicId: originTopicId },
         autoStart: true,
-        botContext,
         hooks,
         parentMessageId,
         prompt: `Process ${receipts.length} completed task result${receipts.length === 1 ? '' : 's'}`,
@@ -288,35 +283,9 @@ export class TaskResultBridgeService {
     receiptIds: string[],
     agentId: string,
     originTopicId: string,
-    botContext?: ChatTopicBotContext,
   ): AgentHook {
     return {
-      handler: async (event) => {
-        if (botContext?.platformThreadId) {
-          const callbackStore = new TaskResultCallbackRedisStore(
-            this.userId,
-            originTopicId,
-            this.workspaceId,
-          );
-          const deliveredChunkCount = await callbackStore.getDeliveredChunkCount(event.operationId);
-          await new BotCallbackService(this.db).handleCallback(
-            {
-              ...event,
-              applicationId: botContext.applicationId,
-              messengerInstallationKey: botContext.messengerInstallationKey,
-              platformThreadId: botContext.platformThreadId,
-              type: 'completion',
-              userId: this.userId,
-              workspaceId: this.workspaceId,
-            } as BotCallbackBody,
-            {
-              deliveredChunkCount,
-              onChunkDelivered: (count) =>
-                callbackStore.markDeliveryChunk(event.operationId, count),
-              strictDelivery: true,
-            },
-          );
-        }
+      handler: async () => {
         await this.completeCreatorWakeup({
           agentId,
           originTopicId,
@@ -328,9 +297,6 @@ export class TaskResultBridgeService {
       webhook: {
         body: {
           agentId,
-          applicationId: botContext?.applicationId,
-          messengerInstallationKey: botContext?.messengerInstallationKey,
-          platformThreadId: botContext?.platformThreadId,
           receiptIds,
           originTopicId,
           type: 'completion',

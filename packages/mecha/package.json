@@ -30,7 +30,6 @@
     "@northcx/builtin-tool-local-system": "workspace:*",
     "@northcx/builtin-tool-mcp-events": "workspace:*",
     "@northcx/builtin-tool-memory": "workspace:*",
-    "@northcx/builtin-tool-message": "workspace:*",
     "@northcx/builtin-tool-northcx-agent": "workspace:*",
     "@northcx/builtin-tool-page-agent": "workspace:*",
     "@northcx/builtin-tool-remote-device": "workspace:*",

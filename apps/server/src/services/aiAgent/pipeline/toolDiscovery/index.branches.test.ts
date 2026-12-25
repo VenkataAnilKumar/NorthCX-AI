@@ -6,7 +6,6 @@
  * ownership note, turn-scoped builtins, device routing and the fixed-device
  * failure, group-supervisor authorization, and the credential snapshot.
  */
-import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
@@ -482,22 +481,6 @@ describe('discoverTools — connector discovery', () => {
 });
 
 describe('discoverTools — turn-scoped builtins', () => {
-  it('adds the message tool and a participant group context for bot conversations', async () => {
-    const result = await run({
-      agentConfig: { title: 'Helper' },
-      input: { botContext: { platform: 'discord' } },
-    }).promise;
-
-    expect(result.agentPlugins).toContain(MessageToolIdentifier);
-    expect(result.operationAgentGroup).toMatchObject({
-      currentAgentId: 'agent-1',
-      currentAgentName: 'Helper',
-      currentAgentRole: 'participant',
-    });
-    expect(lastEngineOptions().isBotConversation).toBe(true);
-    expect(lastEngineOptions().manifestContext.botPlatform.id).toBe('discord');
-  });
-
   it('adds multimodal understanding when the model cannot see an attached image', async () => {
     const result = await run({ input: { externalFileTypes: ['image/png'] } }).promise;
 
@@ -536,7 +519,6 @@ describe('discoverTools — turn-scoped builtins', () => {
   it('adds nothing turn-scoped for a plain text turn', async () => {
     const result = await run().promise;
 
-    expect(result.agentPlugins).not.toContain(MessageToolIdentifier);
     expect(result.agentPlugins).not.toContain(NorthCXAgentManifest.identifier);
     expect(result.agentPlugins).not.toContain(TaskIdentifier);
     expect(lastEngineOptions().hasEnabledKnowledgeBases).toBe(false);

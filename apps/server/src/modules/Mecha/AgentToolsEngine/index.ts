@@ -118,7 +118,6 @@ export const createServerAgentToolsEngine = (
     hasMailAccount = false,
     hasEventConnector = false,
     hasOversizedFiles = false,
-    isBotConversation = false,
     isGroupSupervisor = false,
     manifestContext,
     model,
@@ -167,7 +166,6 @@ export const createServerAgentToolsEngine = (
     hasMailAccount,
     hasEventConnector,
     hasOversizedFiles,
-    isBotConversation,
     isGroupSupervisor,
     // Local tools reach a machine only through an online, auto-activated
     // device on the gateway; access policy is enforced upstream by the plan.

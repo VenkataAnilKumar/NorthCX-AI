@@ -6,15 +6,10 @@ import { createTaskRuntime, taskRuntime } from '../task';
 const verifyMocks = vi.hoisted(() => ({ createCriteriaFromDrafts: vi.fn() }));
 
 const memberMocks = vi.hoisted(() => ({
-  findLinksByUserIds: vi.fn(),
   getDisplayInfoByIds: vi.fn(),
   getEmailsByIds: vi.fn(),
   notifyTaskAssigned: vi.fn(),
   searchAssignableMembers: vi.fn(),
-}));
-
-vi.mock('@/database/models/messengerAccountLink', () => ({
-  MessengerAccountLinkModel: { findByUserIds: memberMocks.findLinksByUserIds },
 }));
 
 vi.mock('@/business/server/task/notifyTaskAssigned', () => ({
@@ -1024,7 +1019,6 @@ describe('createTaskRuntime — human assignee (assigneeUserId)', () => {
     vi.clearAllMocks();
     memberMocks.getDisplayInfoByIds.mockResolvedValue([alice]);
     memberMocks.getEmailsByIds.mockResolvedValue([]);
-    memberMocks.findLinksByUserIds.mockResolvedValue([]);
   });
 
   describe('createTask', () => {
@@ -1239,61 +1233,43 @@ describe('createTaskRuntime — human assignee (assigneeUserId)', () => {
         query: undefined,
       });
       expect(memberMocks.getDisplayInfoByIds).toHaveBeenCalledWith(db, ['usr_1', 'usr_2']);
-      // IM identities are read under this workspace's scope only.
-      expect(memberMocks.findLinksByUserIds).toHaveBeenCalledWith(db, ['usr_1', 'usr_2'], {
-        workspaceId: 'ws_1',
-      });
       expect(result.state).toEqual({ count: 2, success: true, total: 2 });
       expect(result.content).toContain('- Me  @me  role=owner  (you)  id=usr_1');
       expect(result.content).toContain('- Aaron  @alice  role=member  id=usr_2');
     });
 
-    it('surfaces email and linked IM identities so platform handles resolve exactly', async () => {
+    it('surfaces the email so an address resolves exactly', async () => {
       memberMocks.searchAssignableMembers.mockResolvedValue({
         rows: [{ role: 'member', userId: 'usr_2' }],
         total: 1,
       });
       memberMocks.getDisplayInfoByIds.mockResolvedValue([alice]);
       memberMocks.getEmailsByIds.mockResolvedValue([{ email: 'alice@example.com', id: 'usr_2' }]);
-      memberMocks.findLinksByUserIds.mockResolvedValue([
-        {
-          platform: 'discord',
-          platformUserId: '4521',
-          platformUsername: 'Neko',
-          userId: 'usr_2',
-        },
-        { platform: 'slack', platformUserId: 'U123', platformUsername: null, userId: 'usr_2' },
-      ]);
       const runtime = createTaskRuntime({ ...baseDeps, db, userId: 'usr_1', workspaceId: 'ws_1' });
 
       const result = await runtime.listWorkspaceMembers();
 
-      expect(result.content).toContain(
-        '- Alice  @alice  alice@example.com  role=member  im=discord:@Neko(4521),slack:U123  id=usr_2',
-      );
+      expect(result.content).toContain('- Alice  @alice  alice@example.com  role=member  id=usr_2');
     });
 
     it('passes the folded query and the cap to the directory lookup and announces the cut', async () => {
       memberMocks.getEmailsByIds.mockResolvedValue([{ email: 'alice@example.com', id: 'usr_2' }]);
-      memberMocks.findLinksByUserIds.mockResolvedValue([
-        { platform: 'discord', platformUserId: '4521', platformUsername: 'Neko', userId: 'usr_2' },
-      ]);
       const runtime = createTaskRuntime({ ...baseDeps, db, userId: 'usr_1', workspaceId: 'ws_1' });
 
-      // A native Discord mention is folded to the bare platform id before it
-      // reaches SQL; the page it returns is decorated and echoed with the needle.
+      // A leading @ is folded away before the needle reaches SQL; the page it
+      // returns is decorated and echoed with the needle.
       memberMocks.searchAssignableMembers.mockResolvedValueOnce({
         rows: [{ role: 'member', userId: 'usr_2' }],
         total: 1,
       });
-      const byMention = await runtime.listWorkspaceMembers({ query: '<@!4521>' });
+      const byMention = await runtime.listWorkspaceMembers({ query: '@alice' });
       expect(memberMocks.searchAssignableMembers).toHaveBeenLastCalledWith('ws_1', {
         limit: 50,
-        query: '4521',
+        query: 'alice',
       });
-      expect(byMention.state).toEqual({ count: 1, query: '4521', success: true, total: 1 });
-      expect(byMention.content).toContain('matching "4521" (1)');
-      expect(byMention.content).toContain('im=discord:@Neko(4521)  id=usr_2');
+      expect(byMention.state).toEqual({ count: 1, query: 'alice', success: true, total: 1 });
+      expect(byMention.content).toContain('matching "alice" (1)');
+      expect(byMention.content).toContain('alice@example.com  role=member  id=usr_2');
 
       // The cap is announced so the model refines instead of assuming it saw everyone.
       memberMocks.searchAssignableMembers.mockResolvedValueOnce({
@@ -1323,9 +1299,6 @@ describe('createTaskRuntime — human assignee (assigneeUserId)', () => {
       const result = await runtime.listWorkspaceMembers();
 
       expect(memberMocks.searchAssignableMembers).not.toHaveBeenCalled();
-      expect(memberMocks.findLinksByUserIds).toHaveBeenCalledWith(db, ['usr_1'], {
-        workspaceId: null,
-      });
       expect(result.content).toContain('Not in a workspace');
       expect(result.content).toContain('(you)  id=usr_1');
     });

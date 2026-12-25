@@ -23,7 +23,6 @@ export default {
   'error.stack': 'Error stack',
   'error.retry': 'Reload',
   'error.title': 'Oops, something went wrong..',
-  'fetchError.detail': 'Error details',
   'fetchError.title': 'Request failed',
   'import.github.access':
     'Couldn’t open this repository or branch. Check the link and your GitHub account’s access.',

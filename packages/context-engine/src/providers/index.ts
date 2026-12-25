@@ -16,10 +16,8 @@ export {
 } from './AgentDocumentInjector';
 export { AgentIdentityInjector } from './AgentIdentityInjector';
 export { AgentManagementContextInjector } from './AgentManagementContextInjector';
-export { BotPlatformContextInjector } from './BotPlatformContextInjector';
 export { ConnectorOwnershipInjector } from './ConnectorOwnershipInjector';
 export { ContextSelectionsInjector } from './ContextSelectionsInjector';
-export { DiscordContextProvider } from './DiscordContextProvider';
 export { DocumentReferenceContextInjector } from './DocumentReferenceContextInjector';
 export {
   buildExpertiseContextSnapshot,
@@ -115,13 +113,8 @@ export type {
   AvailablePluginInfo,
   AvailableProviderInfo,
 } from './AgentManagementContextInjector';
-export type {
-  BotPlatformContext,
-  BotPlatformContextInjectorConfig,
-} from './BotPlatformContextInjector';
 export type { ConnectorOwnershipInjectorConfig } from './ConnectorOwnershipInjector';
 export type { ContextSelectionsInjectorConfig } from './ContextSelectionsInjector';
-export type { DiscordContext, DiscordContextProviderConfig } from './DiscordContextProvider';
 export type {
   DocumentReferenceContextInjectorConfig,
   DocumentReferenceItem,

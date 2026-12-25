@@ -1,7 +1,6 @@
 import type { AgentSignalMiddleware } from '../runtime/middleware';
-import { createScenarioPolicies } from '../scenarios/registry';
-import { AGENT_SIGNAL_SCENARIO_IDS } from '../scenarios/types';
 import type { CreateAnalyzeIntentPolicyOptions } from './analyzeIntent';
+import { createAnalyzeIntentPolicy } from './analyzeIntent';
 import type {
   SkillManagementActionHandlerOptions,
   UserMemoryActionHandlerOptions,
@@ -9,7 +8,9 @@ import type {
 import type { CreateFeedbackDomainJudgePolicyOptions } from './analyzeIntent/feedbackDomain';
 import type { CreateFeedbackSatisfactionJudgePolicyOptions } from './analyzeIntent/feedbackSatisfaction';
 import type { CreateCompletionPolicyOptions } from './completionPolicy';
+import { createCompletionPolicy } from './completionPolicy';
 import type { CreateReviewNightlyPolicyOptions } from './reviewNightly';
+import { createReviewNightlyPolicy } from './reviewNightly';
 
 export * from './actionIdempotency';
 export * from './analyzeIntent';
@@ -53,6 +54,12 @@ export interface CreateDefaultAgentSignalPoliciesOptions extends CreateFeedbackD
  */
 export const createDefaultAgentSignalPolicies = (
   options: CreateDefaultAgentSignalPoliciesOptions = {},
-): AgentSignalMiddleware[] => {
-  return createScenarioPolicies(AGENT_SIGNAL_SCENARIO_IDS.selfIteration, options);
-};
+): AgentSignalMiddleware[] => [
+  createAnalyzeIntentPolicy(options),
+  ...createReviewNightlyPolicy({
+    nightlyReview: options.nightlyReview,
+    selfFeedbackIntent: options.selfFeedbackIntent,
+    selfReflection: options.selfReflection,
+  }),
+  createCompletionPolicy(options.completion ?? {}),
+];

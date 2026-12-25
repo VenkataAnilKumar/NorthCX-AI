@@ -127,8 +127,6 @@ export const execAgentTurn = async (
     prompt,
     appContext,
     autoStart = true,
-    botContext,
-    botSender,
     createdThreadId,
     externalOrigin,
     apiKeyId,
@@ -139,8 +137,6 @@ export const execAgentTurn = async (
     requireDevice,
     localDeviceId,
     sourceDeviceId,
-    botPlatformContext,
-    discordContext,
     existingMessageIds = [],
     fileIds: attachedFileIds,
     files,
@@ -607,8 +603,6 @@ export const execAgentTurn = async (
         assistantAgentId,
         attachedFileIds,
         batchApprovalAnchorId,
-        botContext,
-        botSender,
         clientIds,
         continuationAssistantId: continuationAssistantId ?? params.reservedAssistantMessageId,
         conversationAgentId,
@@ -685,12 +679,9 @@ export const execAgentTurn = async (
         : appContext,
     assistantMessageId: turn.assistantMessageId,
     autoSkillIds,
-    botContext,
-    botPlatformContext,
     canUseDevice,
     deviceAccessReason,
     disabledPluginIds,
-    discordContext,
     model,
     parentMessageId,
     persistAgentId,
@@ -711,7 +702,7 @@ export const execAgentTurn = async (
         : undefined,
   };
 
-  // Every caller that is not the plain composer (bots, group members,
+  // Every caller that is not the plain composer (group members,
   // sub-agents, share visitors, …): only a plain send may answer before
   // its init (`agent_deferred_init`) or device dispatch
   // (`agent_deferred_hetero_dispatch`) has run.
@@ -719,10 +710,7 @@ export const execAgentTurn = async (
     appContext?.agentSignal ||
     appContext?.groupId ||
     appContext?.isSubAgent ||
-    botContext ||
-    botPlatformContext ||
     continuationOperationId ||
-    discordContext ||
     params.reservedOperationId ||
     params.topicStartOwnerOperationId ||
     parentOperationId ||
@@ -1014,11 +1002,8 @@ export const execAgentTurn = async (
           runSlot.handedOff = true;
           runFee.handedOff = true;
         },
-        botContext,
-        botPlatformContext,
         clientIp,
         disabledPluginIds,
-        discordContext,
         enableExpertise,
         additionalContexts,
         runtimePrompt,

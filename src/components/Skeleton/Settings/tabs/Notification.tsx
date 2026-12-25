@@ -7,7 +7,6 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FORM_STYLE } from '@/const/layoutTokens';
-import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/platforms';
 
 import SkeletonBar from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
@@ -21,8 +20,6 @@ const BASE_CHANNELS = ['inbox', 'email', 'push'] as const;
  * skeleton). The real list comes from the deployment's notification registry.
  */
 const TYPE_ROWS = 6;
-
-const platformName = (id: string) => SUPPORTED_MESSENGER_PLATFORMS.find((p) => p.id === id)?.name;
 
 /** One channel row: 40px icon tile, real channel name, status line and chevron. */
 const ChannelRow = ({ divider, title }: { divider: boolean; title: ReactNode }) => (
@@ -52,7 +49,7 @@ const ChannelRow = ({ divider, title }: { divider: boolean; title: ReactNode }) 
   </div>
 );
 
-/** Channel index: the base channels and messenger platforms, then the summary switch. */
+/** Channel index: the base channels, then the summary switch. */
 const IndexSkeleton = () => {
   const text = useSkeletonText('setting');
   const form = useForm();
@@ -65,9 +62,6 @@ const IndexSkeleton = () => {
           key={channel}
           title={text(`notification.${channel}.title`, 64, 14)}
         />
-      ))}
-      {SUPPORTED_MESSENGER_PLATFORMS.map(({ id, name }) => (
-        <ChannelRow divider key={id} title={name} />
       ))}
     </>
   );
@@ -104,12 +98,10 @@ const IndexSkeleton = () => {
 const DetailSkeleton = ({ channel, typeLabels }: { channel: string; typeLabels?: ReactNode[] }) => {
   const { t, ready } = useTranslation('setting');
   const text = useSkeletonText('setting');
-  const platform = platformName(channel);
   const title =
-    platform ??
-    ((BASE_CHANNELS as readonly string[]).includes(channel) && ready
+    (BASE_CHANNELS as readonly string[]).includes(channel) && ready
       ? t(`notification.${channel as (typeof BASE_CHANNELS)[number]}.title`)
-      : undefined);
+      : undefined;
 
   return (
     <Flexbox aria-busy gap={16}>

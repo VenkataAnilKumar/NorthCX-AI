@@ -8,7 +8,6 @@ import { pickSandboxPlacement } from './sandboxPlacement';
 
 export interface NewTopicMetadataInput {
   appContext?: InternalExecAgentParams['appContext'];
-  botContext?: InternalExecAgentParams['botContext'];
   cronJobId?: string;
   /** The bound device was chosen explicitly for this conversation, not auto-picked. */
   deviceBindingPinned?: boolean;
@@ -40,7 +39,7 @@ const preparedProjectWorktree = (
     : undefined;
 
 /**
- * Metadata a NEW topic is written with: cronJobId, taskId, botContext, the
+ * Metadata a NEW topic is written with: cronJobId, taskId, the
  * generic webhook thread, bound device, and any client-supplied initial metadata (e.g. repos selected before
  * the first message). Returns undefined when there is nothing to record.
  *
@@ -49,7 +48,6 @@ const preparedProjectWorktree = (
  */
 export const buildNewTopicMetadata = ({
   appContext,
-  botContext,
   cronJobId,
   deviceBindingPinned,
   editingAgentId,
@@ -84,7 +82,6 @@ export const buildNewTopicMetadata = ({
   if (
     !cronJobId &&
     !taskId &&
-    !botContext &&
     !topicBoundDeviceId &&
     !initialTopicMeta &&
     !editingGroupId &&
@@ -95,7 +92,6 @@ export const buildNewTopicMetadata = ({
     return;
 
   return {
-    bot: botContext,
     boundDeviceId: topicBoundDeviceId,
     cronJobId: cronJobId || undefined,
     ...(deviceBindingPinned && { deviceBindingPinned }),

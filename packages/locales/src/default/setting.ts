@@ -1374,15 +1374,6 @@ export default {
   'notification.content.scheduledTaskSummary.title': 'Include run summary for scheduled tasks',
   'notification.content.title': 'Notification content',
   'notification.email.desc': 'Receive email notifications when important events occur',
-  'notification.im.banner.platformUnlinked': '{{platform}} is not linked yet',
-  'notification.im.desc':
-    'Deliver notifications to your linked messenger (Telegram, Discord, Slack, or WeChat) via the NorthCX bot',
-  'notification.im.linkAccount': 'Link account',
-  'notification.im.title': 'Messenger notifications',
-  'notification.im.platform.desc':
-    'Deliver notifications to your {{platform}} DM via the NorthCX bot',
-  'notification.im.platform.enable': 'Enable {{platform}} notifications',
-  'notification.im.platform.viewSetup': 'View setup',
   'notification.email.title': 'Email notifications',
   'notification.inbox.desc': 'Show notifications in the in-app inbox',
   'notification.inbox.title': 'Inbox notifications',
@@ -2134,8 +2125,6 @@ export default {
   'settingsSearch.tabKeywords.hotkey': 'hotkey, shortcut, keyboard',
   'settingsSearch.tabKeywords.labels': 'labels, tags, grouping',
   'settingsSearch.tabKeywords.memory': 'memory, memories, personalization',
-  'settingsSearch.tabKeywords.messenger':
-    'messenger, chat platform, bot, telegram, slack, discord, wechat',
   'settingsSearch.tabKeywords.notification':
     'notification, email, push, alerts, inbox, telegram, slack, discord, wechat',
   'settingsSearch.tabKeywords.oauthApps': 'oauth, oauth apps, developer apps',
@@ -4903,8 +4892,6 @@ When I am ___, I need ___
   'tools.builtins.northcx-knowledge-base.title': 'Knowledge base',
   'tools.builtins.northcx-message.description':
     'Send, read, edit, and manage messages across multiple messaging platforms with a unified interface',
-  'tools.builtins.northcx-message.readme':
-    'Cross-platform messaging tool supporting Discord, Telegram, Slack, Google Chat, and IRC. Provides unified APIs for message operations, reactions, pins, threads, channel management, and platform-specific features like polls.',
   'tools.builtins.northcx-message.title': 'Message',
   'tools.builtins.northcx-page-agent.description':
     'Create, read, update, and delete nodes in XML-structured documents',

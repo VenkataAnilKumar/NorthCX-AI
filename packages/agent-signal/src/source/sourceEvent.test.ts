@@ -15,32 +15,24 @@ import {
 describe('AgentSignal source events', () => {
   /**
    * @example
-   * createSourceEvent({ sourceType: 'bot.message.merged', sourceId: 'src-1', payload })
-   * returns a normalized source event with a bot thread scope key.
+   * createSourceEvent({ sourceType: 'agent.user.message', sourceId: 'src-1', payload })
+   * returns a normalized source event with a topic scope key.
    */
-  it('creates a normalized source event with a derived bot thread scope key', () => {
-    const event = createSourceEvent({
-      payload: {
-        applicationId: 'discord-app',
-        message: 'hello',
-        platform: 'discord',
-        platformThreadId: 'thread-1',
-      },
-      sourceId: 'src-1',
-      sourceType: AGENT_SIGNAL_SOURCE_TYPES.botMessageMerged,
-      timestamp: 123,
-    });
+  it('creates a normalized source event with a derived topic scope key', () => {
+    const payload = { message: 'hello', messageId: 'msg-1', topicId: 'topic-1' };
 
-    expect(event).toEqual({
-      payload: {
-        applicationId: 'discord-app',
-        message: 'hello',
-        platform: 'discord',
-        platformThreadId: 'thread-1',
-      },
-      scopeKey: 'bot:discord:discord-app:thread-1',
+    expect(
+      createSourceEvent({
+        payload,
+        sourceId: 'src-1',
+        sourceType: AGENT_SIGNAL_SOURCE_TYPES.agentUserMessage,
+        timestamp: 123,
+      }),
+    ).toEqual({
+      payload,
+      scopeKey: 'topic:topic-1',
       sourceId: 'src-1',
-      sourceType: 'bot.message.merged',
+      sourceType: 'agent.user.message',
       timestamp: 123,
     });
   });
@@ -49,13 +41,13 @@ describe('AgentSignal source events', () => {
    * @example
    * getSourceEventScopeKey({ topicId: 'topic-1' }) returns 'topic:topic-1'.
    */
-  it('prefers topic scope over bot thread scope', () => {
+  it('prefers topic scope over the task and agent', () => {
     expect(
       getSourceEventScopeKey({
-        applicationId: 'discord-app',
-        platform: 'discord',
-        platformThreadId: 'thread-1',
+        agentId: 'agent-1',
+        taskId: 'task-1',
         topicId: 'topic-1',
+        userId: 'user-1',
       }),
     ).toBe('topic:topic-1');
   });

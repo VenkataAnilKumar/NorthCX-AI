@@ -74,7 +74,6 @@ export const RESERVED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   // Personal-only roots in the SPA route table.
   'me',
   'onboarding',
-  'verify-im',
 ]);
 
 const FIRST_SEGMENT_REGEX = /^\/([^/?#]+)/;

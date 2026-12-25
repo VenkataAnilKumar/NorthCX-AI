@@ -42,10 +42,6 @@ Confirmed leak paths (a concrete visitor→creator-data route was found):
 - `northcx-creds`: `injectCreds` takes a free-form `keys: string[]` and decrypts
   matching entries out of the creator's ENTIRE saved credential store.
 
-- `northcx-message`: every bot-management API resolves `botId` straight from
-  model args with no check against `context.agentId`; the messenger APIs act
-  on the creator's whole personal messenger account.
-
 - `northcx-skill-store`: the `importFrom*` family fetches attacker-chosen
   remote code/zip content and persists it into the creator's skill catalog.
 

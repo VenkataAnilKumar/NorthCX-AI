@@ -201,12 +201,9 @@ describe('resolveToolRules', () => {
     expect(unsupported.excludedIdentifiers.has(AuvManifest.identifier)).toBe(true);
   });
 
-  it('enables the message tool in bot conversations and search per the decision', () => {
-    const bot = resolveToolRules(
-      request({ isBotConversation: true, useApplicationBuiltinSearchTool: false }),
-    );
-    expect(bot.rules['northcx-message']).toBe(true);
-    expect(bot.rules['northcx-web-browsing']).toBe(false);
+  it('enables search per the decision', () => {
+    const modelSearch = resolveToolRules(request({ useApplicationBuiltinSearchTool: false }));
+    expect(modelSearch.rules['northcx-web-browsing']).toBe(false);
     const off = resolveToolRules(request({ agent: { chatConfig: { searchMode: 'off' } } }));
     expect(off.rules['northcx-web-browsing']).toBe(false);
   });

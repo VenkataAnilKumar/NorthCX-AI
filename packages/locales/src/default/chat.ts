@@ -2392,7 +2392,6 @@ export default {
   'tab.instruction': 'Instructions',
   'tab.knowledge': 'Knowledge',
   'tab.tools': 'Tools & connectors',
-  'tab.integration': 'Channels',
   'tab.automations': 'Automations',
   'tab.mail': 'Mail',
   'tab.webhook': 'Webhook',

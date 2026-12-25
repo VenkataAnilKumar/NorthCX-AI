@@ -218,8 +218,8 @@ export class HeteroToolBridge {
       throw new HeteroToolBridgeError('Operation not found', 'NOT_FOUND');
     if (operation.status !== 'running')
       throw new HeteroToolBridgeError('Operation has already ended', 'FORBIDDEN');
-    // An IM message may come from someone other than the bot's owner. Native tools check that
-    // sender (`botContext`); the operation row does not record it, so nothing runs here.
+    // A chat-app bot's run may answer someone other than the account's owner. New ones cannot
+    // start; one left over from before the bots were removed runs nothing here.
     if (operation.trigger === RequestTrigger.Bot)
       throw new HeteroToolBridgeError(
         'NorthCX tools are not available in bot conversations yet',

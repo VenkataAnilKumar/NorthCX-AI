@@ -379,12 +379,10 @@ export const buildServerCallLlmContext = async ({
     },
     userTimezone: state.world?.userTimezone,
     capabilities,
-    botPlatformContext: state.world?.channel?.botPlatform,
     // A Channel reply is published to members whose clients (Lobot included) draw only the cards
     // the run drew with lobe-a2ui; an inline fence would reach them, and every preview, as raw JSON.
     inlineVisuals: !channelReplyTriggers.has(state.origin?.trigger),
     ...(facts.step.workspaceContext && { workspaceContext: facts.step.workspaceContext }),
-    discordContext: state.world?.channel?.discord,
     enableExpertise: selectEnableExpertise(state),
     enableHistoryCount: agentConfig.chatConfig?.enableHistoryCount ?? undefined,
     enableStaleToolResultTrim: agentConfig.chatConfig?.enableStaleToolResultTrim ?? undefined,

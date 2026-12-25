@@ -918,15 +918,12 @@ describe('human assignee formatting', () => {
       {
         email: 'alice@example.com',
         id: 'usr_2',
-        imAccounts: ['discord:@Neko(4521)', 'slack:U123'],
         name: 'Alice Chen',
         role: 'member',
         username: 'alice',
       },
     ]);
-    expect(out).toContain(
-      '- Alice Chen  @alice  alice@example.com  role=member  im=discord:@Neko(4521),slack:U123  id=usr_2',
-    );
+    expect(out).toContain('- Alice Chen  @alice  alice@example.com  role=member  id=usr_2');
   });
 
   it('formatWorkspaceMembers announces a capped or filtered directory', () => {

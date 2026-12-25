@@ -21,8 +21,6 @@ import type {
   AgentDocumentChangesByMessage,
 } from '../../providers/AgentDocumentInjector';
 import type { AgentManagementContext } from '../../providers/AgentManagementContextInjector';
-import type { BotPlatformContext } from '../../providers/BotPlatformContextInjector';
-import type { DiscordContext } from '../../providers/DiscordContextProvider';
 import type { DocumentReferenceItem } from '../../providers/DocumentReferenceContextInjector';
 import type { GroupAgentBuilderContext } from '../../providers/GroupAgentBuilderContextInjector';
 import type { GroupMemberInfo } from '../../providers/GroupContextInjector';
@@ -351,7 +349,6 @@ export interface MessagesEngineParams {
   /** Agent Builder context */
   agentBuilderContext?: AgentBuilderContext;
   /** Bot platform context for injecting platform capabilities (e.g. markdown support) */
-  botPlatformContext?: BotPlatformContext;
   inlineVisuals?: boolean;
   /**
    * Where the conversation lives (app origin + workspace slug), so the model
@@ -359,7 +356,6 @@ export interface MessagesEngineParams {
    */
   workspaceContext?: WorkspaceContext;
   /** Discord context for injecting channel/guild info into system injection message */
-  discordContext?: DiscordContext;
   /** Borrowed-connector attribution note, already rendered by the caller. */
   connectorOwnershipNote?: string;
   /** A project's root instruction files (`AGENTS.md` / `CLAUDE.md`). */
@@ -424,8 +420,6 @@ export interface MessagesEngineResult {
 export { type AgentInfo } from '../../processors/GroupRoleTransform';
 export { type AgentBuilderContext } from '../../providers/AgentBuilderContextInjector';
 export { type AgentManagementContext } from '../../providers/AgentManagementContextInjector';
-export { type BotPlatformContext } from '../../providers/BotPlatformContextInjector';
-export { type DiscordContext } from '../../providers/DiscordContextProvider';
 export { type DocumentReferenceItem } from '../../providers/DocumentReferenceContextInjector';
 export { type GroupAgentBuilderContext } from '../../providers/GroupAgentBuilderContextInjector';
 export { type Plan } from '../../providers/PlanInjector';

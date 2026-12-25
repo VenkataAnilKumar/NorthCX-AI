@@ -27,8 +27,7 @@ declare global {
  * Agent Mail (mail.example.com) is the only identity provider today, so
  * `ENABLED_AGENT_IDENTITY` currently mirrors `ENABLED_AGENT_MAIL`; it stays a
  * separate flag for callers that only need to know whether *any* provider is
- * usable. iMessage / SMS is not an agent identity: it is served by the
- * messenger `linq` platform from a shared number pool.
+ * usable.
  */
 export const getAgentIdentityConfig = () =>
   createEnv({

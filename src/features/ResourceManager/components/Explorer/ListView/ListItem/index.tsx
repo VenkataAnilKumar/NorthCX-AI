@@ -318,7 +318,6 @@ const FileListItem = ({
       libraryId={resourceManagerState.libraryId}
       menuItemsRef={menuItemsRef}
       openOnMount={menuActivation === 'click'}
-      size={size}
       sourceType={sourceType}
       url={url}
       userId={userId}

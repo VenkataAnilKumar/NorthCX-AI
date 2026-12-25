@@ -20,16 +20,6 @@ export const bootstrapServer = async (
   const isDev = env.NODE_ENV !== 'production';
   if (isDev) await import('@/libs/debug-file-logger');
 
-  // Hosted deployments reconcile bot connections from a cron job; restarting them in every
-  // replica would redo that work on each rollout.
-  const isHosted = !!env.DEPLOY_PLATFORM;
-  if (env.DATABASE_URL && !isHosted && (!isDev || env.ENABLE_BOT_IN_DEV === '1')) {
-    runInBackground('starting the bot gateway', async () => {
-      const { GatewayService } = await import('@/server/services/gateway');
-      await new GatewayService().ensureRunning();
-    });
-  }
-
   // The in-process job driver forgets its running set on restart.
   if (env.DATABASE_URL) {
     runInBackground('resuming agent-transfer jobs', async () => {

@@ -37,7 +37,6 @@ import { activatorExecutor } from './northcx-activator';
 import { agentDocumentsExecutor } from './northcx-agent-documents';
 import { attachmentsExecutor } from './northcx-attachments';
 import { canvasExecutor } from './northcx-canvas';
-import { messageExecutor } from './northcx-message';
 import { notebookExecutor } from './northcx-notebook';
 import { skillStoreExecutor } from './northcx-skill-store';
 import { skillsExecutor } from './northcx-skills';
@@ -80,7 +79,6 @@ export const builtinToolExecutors = [
   browserExecutor,
   localSystemExecutorWithGitEffects,
   memoryExecutor,
-  messageExecutor,
   notebookExecutor,
   pageAgentHookExecutor,
   skillStoreExecutor,

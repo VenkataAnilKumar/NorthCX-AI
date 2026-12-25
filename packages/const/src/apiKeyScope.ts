@@ -136,14 +136,6 @@ export const API_KEY_SCOPES = [
    * access, never held by a key issued before it existed.
    */
   'device:operate',
-  /**
-   * Agent bots over the public REST API (`/api/v1/bots`): reading the bots
-   * wired to agents in the space (credentials always masked), and managing
-   * them — create, update, delete, enable / disable, test the connection, and
-   * send a message as the bot.
-   */
-  'bot:read',
-  'bot:write',
 ] as const;
 
 /**
@@ -152,7 +144,6 @@ export const API_KEY_SCOPES = [
  * the namespaces they gate.
  *
  * - `acceptance:*` — the acceptance and verify surfaces
- * - `bot:message` — sending and reading through the user's connected bots
  * - `device:exec` — minting the per-device ticket `lh device exec` opens a
  *   workspace device's remote shell with
  * - `device:wake` — starting one of the user's sleeping cloud devices
@@ -165,7 +156,6 @@ export const API_KEY_SCOPES = [
 export const INTERNAL_API_KEY_SCOPES = [
   'acceptance:read',
   'acceptance:write',
-  'bot:message',
   'device:exec',
   'device:wake',
   'emoji:write',
@@ -178,7 +168,7 @@ export type ApiKeyScope =
 /**
  * The scopes of a device run's `caller:act` token, which acts as the user who
  * started the run (`oidcAuth`). Limited to the work an agent does through `lh`
- * — tasks, documents, files, acceptance, bot messages, custom
+ * — tasks, documents, files, acceptance, custom
  * emojis, picking a device, waking a sleeping cloud device, running commands on
  * a workspace device the user may operate and reading traces —
  * so the run cannot reach the account's high-risk surfaces: workspace ownership
@@ -189,7 +179,6 @@ export type ApiKeyScope =
 export const HETERO_CALLER_SCOPES: readonly ApiKeyScope[] = [
   'acceptance:write',
   'agent:write',
-  'bot:message',
   'chat:write',
   'device:exec',
   'device:read',
@@ -390,11 +379,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   agentAccount: rw('agent:read', 'agent:write'),
   // read-only status of the caller's agents: presence, queued replies, quota reset time
   agentAvailability: rw('agent:read', null),
-  // bot channel wiring carries channel credentials
-  agentBotProvider: 'blocked',
-  // a bot's wake records: channel message previews and the owner's marks, read through the same
-  // bot lookup as agentBotProvider
-  agentBotWake: 'blocked',
   agentDocument: rw('knowledge:read', 'knowledge:write'),
   // the owner's inbox page lists the agent's inbox keys beside its queued runs; keys are
   // managed like `apiKey`, so restricted API keys must not read them (the agent itself uses
@@ -428,9 +412,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // pairing codes check for themselves that a person signed in through a browser
   auth: 'open',
   artifactShare: rw('chat:read', null),
-  // decrypts stored bot/messenger credentials and calls external channel APIs.
-  // `bot:message` is internal, so restricted keys stay blocked
-  botMessage: { any: 'bot:message' },
   brief: rw('chat:read', 'chat:write'),
   // publish opens a public site from stored files; no key-based client drives canvases
   canvas: 'blocked',
@@ -498,8 +479,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // recorded meetings: transcripts and minutes are conversation content
   meeting: rw('chat:read', 'chat:write'),
   message: rw('chat:read', 'chat:write'),
-  // IM channel management carries channel credentials
-  messenger: 'blocked',
   // numeric telemetry attached to a goal / agent / task / project — same
   // domain as the subjects that own it
   metric: rw('agent:read', 'agent:write'),

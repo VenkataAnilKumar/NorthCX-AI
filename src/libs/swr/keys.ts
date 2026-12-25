@@ -439,16 +439,6 @@ export const mcpAppKeys = {
   ),
 };
 
-// ---- messenger / platform integration -----------------------------------
-export const messengerKeys = {
-  myLink: def('messenger:myLink', (platform: string, tokenScopeKey: string | undefined) => [
-    'messenger:myLink',
-    platform,
-    tokenScopeKey,
-  ]),
-  peek: def('messenger:peek', (randomId: string) => ['messenger:peek', randomId]),
-};
-
 // ---- scm (GitHub App integration) --------------------------------------
 export const scmKeys = {
   repositories: def('scm:repositories', (workspaceId: string | null | undefined) => [
@@ -580,26 +570,6 @@ export const agentHomeKeys = {
   topics: def('agentHome:topics', (agentId: string) => ['agentHome:topics', agentId]),
 };
 
-// ---- bot wake records (one bot's judged messages; never persisted) ----
-export const botWakeKeys = {
-  decisions: def(
-    'botWake:decisions',
-    (
-      botId: string,
-      filters: { followupOnly: boolean; outcome?: string; unmarkedOnly: boolean },
-      page: number,
-    ) => [
-      'botWake:decisions',
-      botId,
-      filters.outcome ?? null,
-      filters.followupOnly,
-      filters.unmarkedOnly,
-      page,
-    ],
-  ),
-  summary: def('botWake:summary', (botId: string) => ['botWake:summary', botId]),
-};
-
 // ---- misc UI singletons -------------------------------------------------
 export const ollamaKeys = {
   downloadModel: def('ollama:downloadModel', (model: string) => ['ollama:downloadModel', model]),
@@ -692,7 +662,6 @@ export const swrKeys = {
   inbox: inboxKeys,
   localFile: localFileKeys,
   message: messageKeys,
-  messenger: messengerKeys,
   scm: scmKeys,
   ollama: ollamaKeys,
   onboarding: onboardingKeys,

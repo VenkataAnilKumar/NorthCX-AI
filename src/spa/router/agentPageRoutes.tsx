@@ -5,8 +5,6 @@ import { goalDetailRouteMeta } from '@/features/AgentGoals/routeMeta';
 import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import {
   agentAutomationsRouteMeta,
-  agentChannelDetailRouteMeta,
-  agentChannelRouteMeta,
   agentCredentialsRouteMeta,
   agentDeliveriesRouteMeta,
   agentDocumentsRouteMeta,
@@ -33,7 +31,6 @@ import {
 } from '@/routes/(main)/agent/features/routeMeta';
 import { agentDocumentListLoader } from '@/spa/router/agentDocumentListLoader';
 import { agentUsageLoader } from '@/spa/router/agentUsageLoader';
-import { channelDataLoader } from '@/spa/router/channelDataLoader';
 import { selfLearningLoader } from '@/spa/router/expertiseLoaders';
 import { LegacyChannelRunTopicRedirect } from '@/spa/router/legacyPathRedirect';
 import { LEGACY_REDIRECT_HANDLE } from '@/spa/router/marketplaceRoutes';
@@ -176,24 +173,6 @@ export const agentPageChildren: RouteObject[] = [
     element: dynamicElement(() => import('@/routes/(main)/agent/mail'), 'Desktop > Chat > Mail'),
     handle: { meta: agentMailRouteMeta },
     path: 'mail/:messageId?',
-  },
-  {
-    element: dynamicElement(
-      () => import('@/routes/(main)/agent/channel'),
-      'Desktop > Chat > Channel',
-    ),
-    handle: { meta: agentChannelRouteMeta },
-    loader: channelDataLoader,
-    path: 'channel',
-  },
-  {
-    element: dynamicElement(
-      () => import('@/routes/(main)/agent/channel/[platform]'),
-      'Desktop > Chat > Channel Platform',
-    ),
-    handle: { meta: agentChannelDetailRouteMeta },
-    loader: channelDataLoader,
-    path: 'channel/:platform',
   },
   {
     element: dynamicElement(

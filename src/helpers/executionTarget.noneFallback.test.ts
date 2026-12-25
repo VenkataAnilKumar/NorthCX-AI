@@ -1,5 +1,4 @@
 import type { NorthCXAgentAgencyConfig } from '@northcx/types';
-import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveExecutionPlan, resolveExecutionTarget } from './executionTarget';
@@ -30,27 +29,12 @@ describe('none falls back to auto for built-in agents', () => {
       const fixedNone = cfg({ executionTarget: 'none', executionTargetSelectionPolicy: 'fixed' });
       expect(resolveExecutionTarget(fixedNone, { clientExecutionAvailable: true })).toBe('none');
       expect(resolveExecutionTarget(fixedNone, { clientExecutionAvailable: false })).toBe('none');
-      expect(
-        resolveExecutionTarget(fixedNone, {
-          clientExecutionAvailable: true,
-          trigger: RequestTrigger.Bot,
-        }),
-      ).toBe('none');
       // a member-switchable agent has no such contract
       expect(
         resolveExecutionTarget(
           cfg({ executionTarget: 'none', executionTargetSelectionPolicy: 'member' }),
           { clientExecutionAvailable: true },
         ),
-      ).toBe('auto');
-    });
-
-    it('falls a stored `none` back to `auto`, so the bot can reach a device', () => {
-      expect(
-        resolveExecutionTarget(cfg({ executionTarget: 'none' }), {
-          clientExecutionAvailable: true,
-          trigger: RequestTrigger.Bot,
-        }),
       ).toBe('auto');
     });
   });
@@ -84,7 +68,6 @@ describe('none falls back to auto for built-in agents', () => {
           }),
           clientExecutionAvailable: true,
           onlineDeviceIds: ONLINE_A,
-          trigger: RequestTrigger.Bot,
         }),
       ).toEqual({ kind: 'none', target: 'none' });
     });
@@ -96,19 +79,6 @@ describe('none falls back to auto for built-in agents', () => {
           chatConfig: { enableAgentMode: false } as any,
           clientExecutionAvailable: true,
           onlineDeviceIds: ONLINE_A,
-        }),
-      ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'auto' });
-    });
-
-    it('auto-activates a stored `none` — a bot run reaches the online device', () => {
-      // An IM-bot run on an agent whose `none` was saved by an older client
-      // used to stay without a device for good.
-      expect(
-        resolveExecutionPlan({
-          agencyConfig: cfg({ executionTarget: 'none' }),
-          clientExecutionAvailable: true,
-          onlineDeviceIds: ONLINE_A,
-          trigger: RequestTrigger.Bot,
         }),
       ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'auto' });
     });

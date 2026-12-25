@@ -3,11 +3,6 @@ import { fireEvent, render, renderHook, waitFor } from '@testing-library/react';
 import { Component } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-interface SendToMessengerParams {
-  enabled: boolean;
-  file: { fileType?: string; id: string; name?: string; size?: number };
-}
-
 const mocks = vi.hoisted(() => ({
   activeWorkspaceId: null as string | null,
   activeWorkspaceSlug: null as string | null,
@@ -22,7 +17,6 @@ const mocks = vi.hoisted(() => ({
   refreshFileList: vi.fn(async () => undefined),
   removeSearchHits: vi.fn(),
   revalidateTree: vi.fn(async () => undefined),
-  useSendToMessengerMenuItem: vi.fn((_params: SendToMessengerParams) => undefined),
 }));
 
 vi.mock('@lobehub/ui', async (importOriginal) => {
@@ -50,9 +44,6 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
   return merged;
 });
 
-vi.mock('@/features/Messenger/PushResourceModal/useSendToMessengerMenuItem', () => ({
-  useSendToMessengerMenuItem: mocks.useSendToMessengerMenuItem,
-}));
 vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
 vi.mock('@/features/ResourceManager/components/KnowledgeBaseListProvider', () => ({
@@ -101,8 +92,6 @@ const baseParams = {
   size: 10,
   url: 'https://storage.example.com/notes.md',
 };
-
-const pushedFile = () => mocks.useSendToMessengerMenuItem.mock.calls.at(-1)![0].file;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -264,31 +253,6 @@ describe('useFileItemDropdown — backing file visibility', () => {
   });
 });
 
-describe('useFileItemDropdown — messenger push id', () => {
-  it('sends the underlying fileId, not the list id, for a file behind a derived page', () => {
-    // Regression: the unified resource list keys such a row by the PAGE id, but
-    // the server resolves the attachment by `files.id` — pushing sent an id the
-    // file table has never seen and the call failed with NOT_FOUND.
-    renderHook(() => useFileItemDropdown({ ...baseParams, fileId: 'file-id' } as any));
-
-    expect(pushedFile().id).toBe('file-id');
-  });
-
-  it('falls back to the row id when there is no separate fileId', () => {
-    renderHook(() => useFileItemDropdown({ ...baseParams, fileId: undefined } as any));
-
-    expect(pushedFile().id).toBe('resource-id');
-  });
-
-  it('falls back to the row id when fileId is null', () => {
-    // `toTreeItem` carries `fileId` straight from the API, which yields null
-    // (not undefined) for rows with no backing file.
-    renderHook(() => useFileItemDropdown({ ...baseParams, fileId: null } as any));
-
-    expect(pushedFile().id).toBe('resource-id');
-  });
-});
-
 describe('useFileItemDropdown — workspace resource permissions', () => {
   it("lets an editor rename and delete another member's folder", () => {
     const { result } = renderHook(() =>
@@ -424,11 +388,6 @@ describe('useFileItemDropdown — row without a stored URL', () => {
     expect(mocks.downloadFile).not.toHaveBeenCalled();
     expect(close).toHaveBeenCalled();
     expect(toast.error).toHaveBeenCalledWith('FileManager.actions.downloadError');
-  });
-
-  it('still offers Send to chat platform, which resolves the file by id', () => {
-    renderHook(() => useFileItemDropdown({ ...baseParams, fileId: 'file-id', url: '' } as any));
-    expect(mocks.useSendToMessengerMenuItem.mock.calls.at(-1)![0].enabled).toBe(true);
   });
 
   it('uses the row URL without a request when it has one', async () => {

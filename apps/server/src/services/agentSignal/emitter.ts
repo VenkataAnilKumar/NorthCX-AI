@@ -6,25 +6,19 @@ import {
   getSourceEventScopeKey,
   type SourceAgentExecutionCompleted,
   type SourceAgentExecutionFailed,
-  type SourceAgentUserMessage,
-  type SourceBotMessageMerged,
   type SourceRuntimeAfterStep,
   type SourceRuntimeBeforeStep,
 } from '@northcx/agent-signal/source';
 
 import type { NorthCXDatabase } from '@/database/type';
-import type { BotWakeConfig } from '@/server/services/conversationWake/types';
 
-import { isNightlyReviewEnabledForUser } from './featureGate';
+import { isAgentSignalEnabledForUser, isNightlyReviewEnabledForUser } from './featureGate';
 import { parseAgentSignalMarker } from './operationMarker';
 import {
   executeAgentSignalSourceEvent,
   type GeneratedAgentSignalEmissionResult,
 } from './orchestrator';
 import type { CreateDefaultAgentSignalPoliciesOptions } from './policies';
-import type { CreateBotWakePolicyOptions } from './scenarios/botWake';
-import { getAgentSignalScenarioMeta, isAgentSignalScenarioEnabled } from './scenarios/meta';
-import type { AgentSignalScenarioId } from './scenarios/types';
 
 export interface AgentSignalExecutionContext {
   agentId?: string;
@@ -53,30 +47,18 @@ export interface AgentSignalPolicyOptionOverrides extends Omit<
   Partial<CreateDefaultAgentSignalPoliciesOptions>,
   'skillManagement'
 > {
-  /** Bot-wake scenario policy wiring. */
-  botWake?: CreateBotWakePolicyOptions;
   skillManagement?: Partial<
     NonNullable<CreateDefaultAgentSignalPoliciesOptions['skillManagement']>
   >;
 }
 
 export interface AgentSignalEmitOptions {
-  /** Bot configuration the bot-wake scenario gate reads. Ignored by other scenarios. */
-  botWakeConfig?: BotWakeConfig | null;
   ignoreError?: boolean;
   policyOptions?: AgentSignalPolicyOptionOverrides;
 }
 
 export type RuntimeAgentSignalSourceInput<TSourceType extends RuntimeProducerSourceType> =
   AgentSignalSourceEventInput<TSourceType>;
-
-export type BotAgentSignalSourceInput = AgentSignalSourceEventInput<
-  SourceBotMessageMerged['sourceType']
->;
-
-export type UserMessageAgentSignalSourceInput = AgentSignalSourceEventInput<
-  SourceAgentUserMessage['sourceType']
->;
 
 export const resolveSourceScopeKey = getSourceEventScopeKey;
 
@@ -135,10 +117,7 @@ export const emitAgentSignalSourceEvent = async <TSourceType extends AgentSignal
   context: AgentSignalExecutionContext,
   options: AgentSignalEmitOptions = {},
 ): Promise<DedupedSourceEventResult | GeneratedAgentSignalEmissionResult | undefined> => {
-  const selfIterationEnabled = await isAgentSignalScenarioEnabled('self-iteration', {
-    db: context.db,
-    userId: context.userId,
-  });
+  const selfIterationEnabled = await isAgentSignalEnabledForUser(context.db, context.userId);
 
   if (!selfIterationEnabled) {
     // Two runs still finish with Labs → Self-evolving off: nightly review (on by default) and
@@ -159,42 +138,3 @@ export const emitAgentSignalSourceEvent = async <TSourceType extends AgentSignal
 // `procedure/*` imports the leaf module directly (see enqueue.ts for why).
 export type { QueuedAgentSignalEmissionResult } from './enqueue';
 export { enqueueAgentSignalSourceEvent } from './enqueue';
-
-/**
- * Runs one source event through a named scenario and awaits its orchestration result.
- *
- * Use when:
- * - The caller needs the verdict in the same request, for example the bot-wake decision
- * - The scenario is registered as `sync`; the event never goes through the Upstash workflow
- *
- * Expects:
- * - `options.botWakeConfig` carries the bot configuration for the bot-wake gate
- *
- * Returns:
- * - `undefined` when the scenario gate is closed, otherwise the same result as
- *   {@link emitAgentSignalSourceEvent}
- */
-export const emitAgentSignalScenarioEvent = async <TSourceType extends AgentSignalSourceType>(
-  scenarioId: AgentSignalScenarioId,
-  input: AgentSignalSourceEventInput<TSourceType>,
-  context: AgentSignalExecutionContext,
-  options: AgentSignalEmitOptions = {},
-): Promise<DedupedSourceEventResult | GeneratedAgentSignalEmissionResult | undefined> => {
-  const scenario = getAgentSignalScenarioMeta(scenarioId);
-
-  if (scenario.execution !== 'sync') {
-    throw new Error(
-      `[AgentSignal] Scenario "${scenarioId}" is async; enqueue it instead of awaiting it.`,
-    );
-  }
-
-  const enabled = await isAgentSignalScenarioEnabled(scenarioId, {
-    botWake: options.botWakeConfig,
-    db: context.db,
-    userId: context.userId,
-  });
-
-  if (!enabled) return undefined;
-
-  return executeAgentSignalSourceEvent(input, context, { ...options, scenario: scenarioId });
-};

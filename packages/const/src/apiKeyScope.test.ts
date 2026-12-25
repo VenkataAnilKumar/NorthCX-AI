@@ -98,8 +98,6 @@ describe('HETERO_CALLER_SCOPES', () => {
    * `lh trace op` and `lh agent run --device`, which the caller scopes refused.
    */
   it.each([
-    ['botMessage.sendMessage', 'mutation'],
-    ['botMessage.readMessages', 'query'],
     ['device.listDevices', 'query'],
     // `lh device wake`, before `lh device exec` on a sleeping cloud device
     ['device.wakeManagedDevice', 'mutation'],
@@ -120,7 +118,6 @@ describe('HETERO_CALLER_SCOPES', () => {
   });
 
   it.each([
-    ['botMessage.sendMessage', 'mutation'],
     ['channel.emoji.create', 'mutation'],
     ['channel.emoji.createBatch', 'mutation'],
     ['channel.emoji.createPack', 'mutation'],

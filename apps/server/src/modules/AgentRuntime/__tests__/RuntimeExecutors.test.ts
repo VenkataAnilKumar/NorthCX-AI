@@ -1,6 +1,6 @@
 import { type AgentState } from '@northcx/agent-runtime';
 import { BRANDING_PROVIDER } from '@northcx/business-const';
-import { type AgentGroupConfig, ToolNameResolver } from '@northcx/context-engine';
+import { ToolNameResolver } from '@northcx/context-engine';
 import { consumeStreamUntilDone, ModelEmptyError } from '@northcx/model-runtime';
 import type { ChatToolPayload } from '@northcx/types';
 import type * as ModelBank from 'model-bank';
@@ -2880,69 +2880,6 @@ describe('RuntimeExecutors', { timeout: 60_000 }, () => {
             m.content.includes('Do not attempt to use any tools'),
         );
         expect(hasForceFinishMessage).toBe(true);
-      });
-
-      it('forwards the bot-originated agent identity snapshot to serverMessagesEngine', async () => {
-        // The bot/group member roster is resolved once at op creation
-        // (AiAgentService.execAgent → buildBotConversationGroupContext) and
-        // snapshotted into the op's world slot as `group`. The per-step executor no
-        // longer rebuilds it — it just forwards the snapshot to the engine.
-        const agentGroup: AgentGroupConfig = {
-          agentMap: {
-            'agent-support': {
-              name: 'Support Bot',
-              role: 'participant',
-            },
-          },
-          currentAgentId: 'agent-support',
-          currentAgentName: 'Support Bot',
-          currentAgentRole: 'participant',
-          members: [
-            {
-              id: 'agent-support',
-              name: 'Support Bot',
-              role: 'participant',
-            },
-          ],
-          systemPrompt: 'Answers customer support questions.',
-        };
-        const ctxWithConfig: RuntimeExecutorContext = {
-          ...ctx,
-          botContext: {
-            applicationId: 'discord-app',
-            isOwner: true,
-            platform: 'discord',
-            platformThreadId: 'discord:channel-1',
-            senderExternalUserId: 'user-platform-id',
-          },
-        };
-        const executors = createRuntimeExecutors(ctxWithConfig);
-        const state = createMockState({
-          world: {
-            agent: {
-              description: 'Answers customer support questions.',
-              plugins: [],
-              systemRole: 'test',
-              title: 'Support Bot',
-            },
-            group: agentGroup,
-          },
-          principal: {
-            actor: {
-              bot: ctxWithConfig.botContext as any,
-            },
-          },
-          origin: {
-            agentId: 'agent-support',
-            topicId: 'topic-123',
-          },
-        });
-
-        const instruction = createCallLlmInstruction();
-
-        await executors.call_llm!(instruction, state);
-
-        expect(engineSpy).toHaveBeenCalledWith(expect.objectContaining({ agentGroup }));
       });
 
       it('should build capabilities from NORTHCX_DEFAULT_MODEL_LIST', async () => {

@@ -17,9 +17,9 @@ import { FolderIcon, MoreHorizontal, Pin } from 'lucide-react';
 import { Fragment, memo, type MouseEvent, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getPlatformIcon } from '@/features/AgentChannel/const';
 import { useTopicItemDropdownMenu } from '@/features/AgentSidebar/Topic/List/Item/useDropdownMenu';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { getPlatformIcon } from '@/helpers/chatPlatformIcon';
 import { useActivityTime } from '@/hooks/useActivityTime';
 import { densityVars } from '@/styles/densityVars';
 import type { ChatTopic } from '@/types/topic';

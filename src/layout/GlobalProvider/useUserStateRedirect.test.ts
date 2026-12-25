@@ -25,7 +25,6 @@ describe('shouldDeferOnboardingRedirect', () => {
     expect(shouldDeferOnboardingRedirect('/agent')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/projects')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/settings/profile')).toBe(false);
-    expect(shouldDeferOnboardingRedirect('/verify-im')).toBe(false);
   });
 });
 
@@ -49,16 +48,6 @@ describe('useUserStateRedirect on Web', () => {
     Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
   });
 
-  it('sends an un-onboarded user who opens an IM binding link to onboarding and back', () => {
-    const bindingLink = '/verify-im?random_id=abcdefgh&im_type=telegram';
-    openPage(bindingLink);
-
-    const { result } = renderHook(() => useUserStateRedirect());
-    result.current(notOnboarded);
-
-    expect(window.location.href).toBe(`/onboarding?callbackUrl=${encodeURIComponent(bindingLink)}`);
-  });
-
   it.each(['/marketplace/mcp/github?install=1', '/agent/inbox?model=gpt-5&provider=openai'])(
     'sends an un-onboarded user who opens the website deep link %s to onboarding and back',
     (deepLink) => {
@@ -71,14 +60,14 @@ describe('useUserStateRedirect on Web', () => {
     },
   );
 
-  it('lets an onboarded user stay on the IM binding page', () => {
-    const bindingLink = '/verify-im?random_id=abcdefgh&im_type=telegram';
-    openPage(bindingLink);
+  it('lets an onboarded user stay on a deep link', () => {
+    const deepLink = '/marketplace/mcp/github?install=1';
+    openPage(deepLink);
 
     const { result } = renderHook(() => useUserStateRedirect());
     result.current(onboarded);
 
-    expect(window.location.href).toBe(bindingLink);
+    expect(window.location.href).toBe(deepLink);
   });
 
   it('still lets an un-onboarded user accept a workspace invite first', () => {

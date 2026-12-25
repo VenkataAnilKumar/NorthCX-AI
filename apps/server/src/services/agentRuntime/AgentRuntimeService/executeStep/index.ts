@@ -15,6 +15,7 @@ import {
   tracer as agentRuntimeTracer,
 } from '@northcx/observability-otel/modules/agent-runtime';
 import type { UIChatMessage } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
 import { LocalQueueServiceImpl } from '@/server/services/queue/impls';
@@ -260,6 +261,16 @@ export async function executeStep(
         throw new Error(`Agent state not found for operation ${operationId}`);
       }
       stopRunSlotLease = startRunSlotLease(deps.userId, agentState);
+
+      // A chat-app bot started this run before the bots were removed. Its sender
+      // may not be the owner and nothing checks that any more, so it ends here.
+      if (agentState.principal?.actor?.bot || agentState.origin?.trigger === RequestTrigger.Bot) {
+        await timer.time('messagePatch', () => flushPendingMessagePatch());
+        return stepObservation.markExit(
+          'skipped',
+          await deps.buildShareAbortResult(operationId, agentState, 'bots-removed'),
+        );
+      }
 
       // A run created without its init still carries the turn's request: run
       // that init here, after the step claim and before anything is published.

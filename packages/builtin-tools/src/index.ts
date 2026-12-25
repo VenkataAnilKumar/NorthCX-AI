@@ -37,7 +37,6 @@ import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
 import { MemoryManifest, resolveMemoryRestrictedManifest } from '@northcx/builtin-tool-memory';
-import { MessageManifest, resolveMessageManifest } from '@northcx/builtin-tool-message';
 import {
   NorthCXAgentManifest,
   resolveNorthCXAgentManifest,
@@ -219,7 +218,7 @@ export const runtimeManagedToolIds = [
  * Every entry was verified against its actual server runtime
  * (`apps/server/src/services/toolExecution/serverRuntimes/*`), not just its
  * manifest. For the rationale behind every DENIED identifier
- * (`northcx-agent-management`, `northcx-task`, `northcx-creds`, `northcx-message`,
+ * (`northcx-agent-management`, `northcx-task`, `northcx-creds`,
  * `northcx-skill-store`, `northcx-agent-builder`,
  * `northcx-group-agent-builder`, `northcx-group-management`, `agent-signal-review`,
  * `northcx-user-interaction`,
@@ -555,14 +554,6 @@ const builtinToolRegistry: NorthCXBuiltinTool[] = [
     type: 'builtin',
   },
   ...businessBuiltinTools,
-  {
-    identifier: MessageManifest.identifier,
-    manifest: MessageManifest,
-    // Context-aware: drops APIs the current IM platform can't fulfil (e.g.
-    // WeChat has no `readMessages`), trimming both the tool list and systemRole.
-    resolveManifest: resolveMessageManifest,
-    type: 'builtin',
-  },
   {
     hidden: true,
     identifier: RemoteDeviceManifest.identifier,

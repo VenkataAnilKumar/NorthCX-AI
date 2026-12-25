@@ -4,7 +4,6 @@ import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/constants';
 import { useChannelsEnabled } from '@/hooks/useChannelsEnabled';
 import { SettingsTabs } from '@/store/global/initialState';
 import {
@@ -254,27 +253,6 @@ export const useSettingsSearch = (
         url: `${tabInfo.url}#${def.anchor}`,
       });
     }
-
-    // IM notification channels (Telegram / Slack / …) live on the notification
-    // page with per-platform anchors. Index them from the same catalog the page
-    // renders so a search for the platform name deep-links to that row.
-    // Those rows come from the business notification section, so they only
-    // exist with business features on.
-    const notificationTab = getItemTab(SettingsTabs.Notification);
-    if (notificationTab && enableBusinessFeatures)
-      for (const platform of SUPPORTED_MESSENGER_PLATFORMS) {
-        entries.push({
-          anchor: `notification-${platform.id}`,
-          breadcrumb: `${notificationTab.groupTitle} › ${notificationTab.label}`,
-          haystack: [platform.name.toLowerCase(), platform.id.toLowerCase(), 'messenger', 'im'],
-          icon: notificationTab.icon,
-          key: `item-notification-${platform.id}`,
-          label: platform.name,
-          pinyinBase: [platform.name.toLowerCase()],
-          tab: SettingsTabs.Notification,
-          url: `${notificationTab.url}#notification-${platform.id}`,
-        });
-      }
 
     // Model providers rank last: builtin names/ids (e.g. "OpenAI") link straight
     // to the provider detail page. Custom providers need an async store fetch and

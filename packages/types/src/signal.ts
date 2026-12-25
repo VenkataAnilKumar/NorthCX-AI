@@ -166,94 +166,6 @@ export type SignalDecisionLabel = (typeof SIGNAL_DECISION_LABELS)[number];
 /** The label that withdraws a source's earlier one; see {@link SIGNAL_DECISION_LABELS}. */
 export const SIGNAL_DECISION_LABEL_CLEARED = 'cleared' satisfies SignalDecisionLabel;
 
-/** `signal_decision_labels.source` for a mark the bot's owner set in its settings. */
-export const BOT_WAKE_USER_LABEL_SOURCE = 'user';
-
-/** The labels a mark can be, a subset of {@link SIGNAL_DECISION_LABELS}. */
-export const BOT_WAKE_USER_LABELS = ['correct', 'false_wake', 'missed_wake'] as const;
-export type BotWakeUserLabel = (typeof BOT_WAKE_USER_LABELS)[number];
-
-/**
- * What the owner can mark a wake decision as, by what the router did with it: a wake was right or
- * should not have happened, a skip was right or should have woken, and a deferred message can be
- * either.
- */
-export const BOT_WAKE_USER_LABELS_BY_OUTCOME: Record<
-  SignalDecisionOutcome,
-  readonly BotWakeUserLabel[]
-> = {
-  defer: ['correct', 'false_wake', 'missed_wake'],
-  skip: ['correct', 'missed_wake'],
-  wake: ['correct', 'false_wake'],
-};
-
-/** Which model scored a wake decision: is the message for the bot, or within its duties. */
-/**
- * Which model scored a wake: the addressed classifier, the duty judge, or (Channel) the routing
- * decision model choosing among members.
- */
-export type BotWakeJudgeKind = 'addressed' | 'duty' | 'routing';
-
-/** The model score behind a wake decision, as the owner sees it next to the decision. */
-export interface BotWakeJudgeScore {
-  kind: BotWakeJudgeKind;
-  /** 0..1, as the judge returned it. */
-  score: number;
-  verdict: SignalDecisionVerdict['verdict'];
-}
-
-/** One bot wake decision as the bot's settings page lists it. */
-export interface BotWakeDecisionItem {
-  /** Where the message was addressed (`platform`, `platformThreadId`, `messageId`, …). */
-  address: Record<string, string> | null;
-  /** The agent's own silence label, when it woke and chose not to reply. */
-  agentLabel: { label: SignalDecisionLabel; reason?: string } | null;
-  createdAt: Date;
-  finalReason: string | null;
-  /** The bot woke on its own judgement, nobody addressed it. */
-  followup: boolean;
-  id: string;
-  /** The model score behind the decision; null when no model scored. */
-  judge: BotWakeJudgeScore | null;
-  outcome: SignalDecisionOutcome;
-  /** First 200 characters of the message; null once purged. */
-  text: string | null;
-  textPurged: boolean;
-  toTag: string | null;
-  /** The owner's current mark. */
-  userLabel: { createdAt: Date; label: SignalDecisionLabel; note?: string } | null;
-}
-
-export interface BotWakeDecisionPage {
-  items: BotWakeDecisionItem[];
-  /** Keyset position of the next page; absent on the last one. */
-  nextCursor?: { createdAt: string; id: string };
-  /** Decisions matching the filters in the window, across all pages. */
-  total: number;
-}
-
-/** Counts of one bot's wake decisions over the last `days` days. */
-export interface BotWakeSummary {
-  days: number;
-  defer: number;
-  followupWakes: number;
-  /** Decisions the owner currently has a mark on. */
-  marked: number;
-  markedByLabel: Partial<Record<SignalDecisionLabel, number>>;
-  /** Wakes the agent stayed silent on (`false_wake` / `dup_wake` from its own label). */
-  silenced: number;
-  skip: number;
-  total: number;
-  wake: number;
-}
-
-/** The mark now in force after `labelWakeDecision`; null once it was taken back. */
-export type BotWakeUserMark = {
-  createdAt: Date;
-  label: BotWakeUserLabel;
-  note?: string;
-} | null;
-
 /**
  * How a bot wake reached the agent.
  *
@@ -261,27 +173,13 @@ export type BotWakeUserMark = {
  * - `followup`: the pipeline woke the bot on its own judgement (solo conversation, watch keyword,
  *   a classifier). The agent may decide not to speak.
  */
-export const BOT_WAKE_KINDS = ['mention', 'followup'] as const;
-export type BotWakeKind = (typeof BOT_WAKE_KINDS)[number];
+export type BotWakeKind = 'mention' | 'followup';
 
 /**
  * The token an agent ends its turn with to stay silent after a `followup` wake, optionally
  * followed by `:<reason>` — e.g. `NO_REPLY:duplicate`. Anything else is a normal reply.
  */
 export const BOT_NO_REPLY_TOKEN = 'NO_REPLY';
-
-/**
- * The line an agent ends its reply with to step back from the conversation: people told it it is
- * interfering. The line is not posted; whatever it wrote before it (a short acknowledgement) is.
- * `NO_REPLY:stand_down` does the same in silence.
- */
-export const BOT_STAND_DOWN_TOKEN = 'STAND_DOWN';
-
-/**
- * How long a bot that stood down stays out of the conversation: only an @-mention, a reply to it,
- * a DM or a command wakes it until then.
- */
-export const BOT_STAND_DOWN_MINUTES = 30;
 
 /** Why a woken agent chose not to speak. */
 export const BOT_NO_REPLY_REASONS = [
@@ -297,23 +195,6 @@ export const BOT_NO_REPLY_REASONS = [
 export type BotNoReplyReason = (typeof BOT_NO_REPLY_REASONS)[number];
 /** A reason the agent itself can give in the token; `empty_completion` is only ever detected. */
 export type BotNoReplyClaimedReason = Exclude<BotNoReplyReason, 'empty_completion'>;
-
-/**
- * The decision label each silence reason is written under. Staying silent means the wake was not
- * worth an answer (`false_wake`), unless the same message had already been answered (`dup_wake`).
- * Standing down is the one silence that acted on the message (it told the bot to back off), so
- * that wake was `correct`.
- */
-export const BOT_NO_REPLY_LABELS: Record<BotNoReplyReason, SignalDecisionLabel> = {
-  already_handled: 'dup_wake',
-  duplicate: 'dup_wake',
-  empty_completion: 'false_wake',
-  nothing_to_add: 'false_wake',
-  not_addressed: 'false_wake',
-  off_topic: 'false_wake',
-  stand_down: 'correct',
-  unspecified: 'false_wake',
-};
 
 /**
  * `NO_REPLY`, `NO_REPLY:duplicate`, tolerating backticks (`\x60`) / brackets and a trailing period.
@@ -347,8 +228,3 @@ export const parseBotNoReplyToken = (
     ? (raw as BotNoReplyClaimedReason)
     : 'unspecified';
 };
-
-/** An agent run that finished by choosing silence. */
-export interface BotNoReplyResult {
-  reason: BotNoReplyReason;
-}

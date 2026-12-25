@@ -20,8 +20,7 @@ const normalizeFlowControlKeySegment = (value: string) => {
 
 /**
  * The QStash flow-control key that serializes Agent Signal work for one `scopeKey`: one delivery
- * at a time. Anything that must run one-at-a-time per scope (the bot-wake scheduler's delayed
- * flush, per channel) shares this key shape so the serialization is one mechanism, not two.
+ * at a time.
  */
 export const agentSignalScopeFlowControl = (scopeKey: string) => ({
   // NOTICE: see `triggerRun` below for why only the flow-control segment is normalized.

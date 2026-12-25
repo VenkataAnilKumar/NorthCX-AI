@@ -20,7 +20,6 @@ import { shallow } from 'zustand/shallow';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import RepoIcon from '@/components/LibIcon';
-import { useSendToMessengerMenuItem } from '@/features/Messenger/PushResourceModal/useSendToMessengerMenuItem';
 import { useKnowledgeBaseListContext } from '@/features/ResourceManager/components/KnowledgeBaseListProvider';
 import { PAGE_FILE_TYPE } from '@/features/ResourceManager/constants';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
@@ -66,8 +65,6 @@ interface UseFileItemDropdownParams {
    * refresh the deleted folder rather than the list it was listed in.
    */
   parentId?: string;
-  /** Byte size when available — powers the push modal's oversize pre-warning. */
-  size?: number;
   sourceType?: string;
   url: string;
   userId?: string | null;
@@ -99,7 +96,6 @@ export const useFileItemDropdown = ({
   url,
   filename,
   fileType,
-  size,
   sourceType,
   onDeleted,
   onRenameStart,
@@ -161,10 +157,6 @@ export const useFileItemDropdown = ({
   // the id. The server resolves the attachment by
   // `files.id`, but a file that backs a derived page is listed under the PAGE
   // id — always prefer the row's underlying `fileId` when it carries one.
-  const sendToMessengerItem = useSendToMessengerMenuItem({
-    enabled: !isFolder && !isPage,
-    file: { fileType, id: fileId ?? id, name: filename, size },
-  });
 
   const menuItems = useCallback(() => {
     // A sidebar row restored from the persisted tree carries no storage URL (a
@@ -440,7 +432,6 @@ export const useFileItemDropdown = ({
             downloadingToast.close();
           },
         },
-        sendToMessengerItem,
         (hasKnowledgeBaseActions || (canEditResources && (isInLibrary || isFolder))) && {
           type: 'divider',
         },
@@ -547,7 +538,6 @@ export const useFileItemDropdown = ({
     setFileVisibility,
     refreshFileList,
     removeFilesFromKnowledgeBase,
-    sendToMessengerItem,
     sourceType,
     t,
     url,

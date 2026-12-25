@@ -70,7 +70,6 @@ const PUBLIC_METHODS = [
   'findOwnersByIds',
   'findOwnersOfWorktree',
   'findPendingOwnedWorktreeTopics',
-  'findRecentByBotThread',
   'findRunInitiators',
   'findShareVisitorTopicIds',
   'findTrashedByIds',
@@ -347,37 +346,6 @@ describe('TopicModel - characterization', () => {
 
       const foreignModel = new TopicModel(serverDB, otherUserId);
       expect(await foreignModel.countMessagesBySender({ agentId, senderId: 'visitor-1' })).toBe(0);
-    });
-
-    it('findRecentByBotThread matches the bot thread id, newest first, limited', async () => {
-      await serverDB.insert(topics).values([
-        {
-          id: 'bot-1',
-          metadata: { bot: { platformThreadId: 'thread-1' } } as any,
-          updatedAt: new Date('2024-01-01'),
-          userId,
-        },
-        {
-          id: 'bot-2',
-          metadata: { bot: { platformThreadId: 'thread-1' } } as any,
-          updatedAt: new Date('2024-01-02'),
-          userId,
-        },
-        {
-          id: 'bot-other',
-          metadata: { bot: { platformThreadId: 'thread-2' } } as any,
-          userId,
-        },
-      ]);
-
-      expect(await topicModel.findRecentByBotThread('')).toEqual([]);
-      expect((await topicModel.findRecentByBotThread('thread-1')).map((t) => t.id)).toEqual([
-        'bot-2',
-        'bot-1',
-      ]);
-      expect(
-        (await topicModel.findRecentByBotThread('thread-1', { limit: 1 })).map((t) => t.id),
-      ).toEqual(['bot-2']);
     });
   });
 

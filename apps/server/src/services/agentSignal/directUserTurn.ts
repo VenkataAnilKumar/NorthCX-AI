@@ -1,4 +1,4 @@
-import { type ChatTopicBotContext, RequestTrigger } from '@northcx/types';
+import { RequestTrigger } from '@northcx/types';
 
 /** Entry points where the prompt is what a signed-in person typed: the composer and the CLI. */
 const DIRECT_USER_TRIGGERS = new Set<string>([RequestTrigger.Chat, RequestTrigger.Cli]);
@@ -11,8 +11,6 @@ export interface DirectUserTurnInput {
     isSubAgent?: boolean;
     orchestrationRole?: 'member' | 'supervisor';
   };
-  /** Set when the message came in through an IM bot. */
-  botContext?: Pick<ChatTopicBotContext, 'isOwner'>;
   trigger?: string;
 }
 
@@ -30,14 +28,11 @@ export interface DirectUserTurnInput {
 export const isDirectUserTurn = ({
   agentSender,
   appContext,
-  botContext,
   trigger,
 }: DirectUserTurnInput): boolean => {
   if (agentSender) return false;
   if (appContext?.isSubAgent || appContext?.isolationThread) return false;
   if (appContext?.orchestrationRole === 'member') return false;
-  // Anyone in the chat can message a bot; only its verified owner is the run user.
-  if (botContext || trigger === RequestTrigger.Bot) return botContext?.isOwner === true;
 
   return !!trigger && DIRECT_USER_TRIGGERS.has(trigger);
 };
