@@ -32,7 +32,6 @@ vi.mock('@/store/document', () => ({ useDocumentStore: fakeStore() }));
 vi.mock('@/store/expertise', () => ({ expertiseActions: { reset: expertiseReset } }));
 vi.mock('@/store/file', () => ({ useFileStore: fakeStore() }));
 vi.mock('@/store/home', () => ({ useHomeStore: fakeStore() }));
-vi.mock('@/store/image', () => ({ useImageStore: fakeStore() }));
 vi.mock('@/store/library', () => ({ useKnowledgeBaseStore: fakeStore() }));
 vi.mock('@/store/mcpApp/action', () => ({ mcpAppActions: { reset: mcpAppReset } }));
 vi.mock('@/store/mention', () => ({ useMentionStore: fakeStore() }));
@@ -48,7 +47,6 @@ vi.mock('@/store/task', () => ({ useTaskStore: fakeStore() }));
 vi.mock('@/store/tool', () => ({ useToolStore: fakeStore() }));
 vi.mock('@/store/user', () => ({ useUserStore: fakeStore() }));
 vi.mock('@/store/userMemory', () => ({ useUserMemoryStore: fakeStore() }));
-vi.mock('@/store/video', () => ({ useVideoStore: fakeStore() }));
 vi.mock('@/store/work', () => ({ workActions: { reset: workReset } }));
 
 // Loading the real store graph takes seconds: pay it at collection, not inside the test timeout.
@@ -75,7 +73,7 @@ describe('stores.reset', () => {
     stores.reset();
 
     expect(resetGatewayMuxRegistry).toHaveBeenCalledTimes(1);
-    expect(storeResets).toHaveLength(18);
+    expect(storeResets).toHaveLength(16);
     // MCP App views, panels and pending model context belong to the old user
     expect(mcpAppReset).toHaveBeenCalledTimes(1);
     expect(pageReset).toHaveBeenCalledTimes(1);
