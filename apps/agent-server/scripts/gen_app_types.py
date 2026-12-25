@@ -133,6 +133,7 @@ ROUTES = (
     "POST /v1/automations/{automation_id}/retire",
     "POST /v1/automations/{automation_id}/pause",
     "POST /v1/automations/{automation_id}/resume",
+    "POST /v1/automations/{automation_id}/secret",
     "POST /v1/automations/{automation_id}/run",
     "GET /v1/automations/{automation_id}/runs",
     "GET /v1/automations-catalog",

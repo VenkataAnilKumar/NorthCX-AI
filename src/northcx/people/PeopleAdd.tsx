@@ -1,35 +1,15 @@
 'use client';
 
-import { Button, CopyButton, Flexbox, Input, Select } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { Button, Flexbox, Input, Select } from '@lobehub/ui';
 import type { NorthCXAccessKey, NorthCXNewAccessKey } from '@northcx/types';
-import * as stylex from '@stylexjs/stylex';
 import { type FormEvent, memo, useState } from 'react';
 
+import { CopyBox } from '@/northcx/shared/CopyBox';
 import { Field, FormError, Heading, Hint, Pane } from '@/northcx/shared/Form';
 import { ROLES } from '@/northcx/shared/roles';
 
 import { api } from './api';
 import { LIFETIMES, nameProblem } from './utils';
-
-const styles = stylex.create({
-  secret: {
-    display: 'flex',
-    gap: '8px',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: cssVar.colorBorder,
-    borderRadius: '10px',
-    paddingBlock: '10px',
-    paddingInline: '14px',
-    fontFamily: cssVar.fontFamilyCode,
-    fontSize: '14px',
-    overflowWrap: 'anywhere',
-    backgroundColor: cssVar.colorFillQuaternary,
-  },
-});
 
 const WIDE = { width: '100%' };
 
@@ -57,14 +37,10 @@ export const PeopleAdd = memo<PeopleAddProps>(({ keys, onAdded, onDone }) => {
           NorthCX does not keep it, so it cannot be shown again. If it gets lost, remove it and add
           a new one.
         </Hint>
-        <div {...stylex.props(styles.secret)}>
-          <span>{added.secret}</span>
-          <CopyButton content={added.secret} title={'Copy the key'} />
-        </div>
+        <CopyBox name={'key'} value={added.secret} />
         <Hint>
-          {machine
-            ? 'Put it in the settings of your website’s server. Never put it in a web page, where anyone can read it.'
-            : 'Send it privately. They sign up in this app with their own account, open Inbox and paste it there.'}
+          {machine ??
+            'Send it privately. They sign up in this app with their own account, open Inbox and paste it there.'}
         </Hint>
         <div>
           <Button type={'primary'} onClick={() => onDone(added.id)}>

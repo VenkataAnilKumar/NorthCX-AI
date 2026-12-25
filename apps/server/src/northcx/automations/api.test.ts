@@ -22,13 +22,13 @@ describe('AutomationsApi', () => {
     await expect(service.automationCatalog()).resolves.toEqual(offered);
   });
 
-  it('never returns the secret that NorthCX sends with a saved automation', async () => {
+  it('shows a signing secret only to someone who asks for a new one', async () => {
     answer({ id: 'weekly', version: 1, webhookSecret: 'shh' });
     const definition = {
       id: 'weekly',
       name: 'Weekly',
       steps: [{ id: 'figures', kind: 'report', report: 'quality' }],
-      trigger: { type: 'manual' as const },
+      trigger: { type: 'webhook' as const },
     };
     await expect(service.saveAutomation(definition, true)).resolves.toEqual({
       id: 'weekly',
@@ -39,5 +39,9 @@ describe('AutomationsApi', () => {
       ['POST', 'http://northcx.test:8010/v1/automations'],
       ['PUT', 'http://northcx.test:8010/v1/automations/weekly'],
     ]);
+    await expect(service.newAutomationSecret('weekly')).resolves.toEqual({ secret: 'shh' });
+    expect(String(fetchMock.mock.calls[2][0])).toBe(
+      'http://northcx.test:8010/v1/automations/weekly/secret',
+    );
   });
 });

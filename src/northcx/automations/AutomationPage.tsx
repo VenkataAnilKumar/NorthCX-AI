@@ -16,6 +16,7 @@ import { Row, RowMeta, Rows } from '@/northcx/shared/SplitView';
 import { Verdict } from '@/northcx/shared/Verdict';
 
 import { api } from './api';
+import { AutomationCaller } from './AutomationCaller';
 import { Step, StepList } from './AutomationSteps';
 import { useAutomation, useAutomationRuns } from './data';
 import { describeTrigger, inOurWords, RUN_STATUS, standingOf, startedBy } from './utils';
@@ -29,6 +30,7 @@ interface AutomationPageProps {
 export const AutomationPage = memo<AutomationPageProps>(({ id, onOpenRun }) => {
   const { data, error, mutate } = useAutomation(id);
   const { data: runs } = useAutomationRuns(id);
+  const canWrite = useCan('versions:create');
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
   if (!data) return <Loading debugId={'NorthCXAutomation'} />;
   const { description, steps, trigger } = data.definition;
@@ -51,6 +53,7 @@ export const AutomationPage = memo<AutomationPageProps>(({ id, onOpenRun }) => {
           ))}
         </StepList>
       </Flexbox>
+      {trigger.type === 'webhook' && canWrite && <AutomationCaller id={id} />}
       <Flexbox gap={12}>
         <Heading>Past runs</Heading>
         {runs?.length === 0 && <Hint>It has not run yet.</Hint>}
@@ -127,8 +130,6 @@ const Actions = memo<ActionsProps>(
     const { decisionNote, nextRun, paused, status, version, versions } = automation;
     const { actor, label } = standingOf(automation);
     const running = versions.find((other) => other.status === 'published')?.version;
-    // Its secret is only shown on the agent server.
-    const byWebhook = automation.trigger.type === 'webhook';
     const isChange = running !== undefined && running !== version;
 
     const act = async (name: string, run: () => Promise<unknown>) => {
@@ -247,7 +248,7 @@ const Actions = memo<ActionsProps>(
                 Run it now
               </Button>
             )}
-            {status !== 'proposed' && canWrite && !byWebhook && (
+            {status !== 'proposed' && canWrite && (
               <Button disabled={!!busy} onClick={onEdit}>
                 Change it
               </Button>
@@ -261,9 +262,6 @@ const Actions = memo<ActionsProps>(
               </>
             )}
           </Flexbox>
-        )}
-        {byWebhook && canWrite && (
-          <Hint>Another system starts it, so it can only be changed on the agent server.</Hint>
         )}
         {!canWrite && !canRun && <Hint>Your access key can only look at automations.</Hint>}
       </Flexbox>

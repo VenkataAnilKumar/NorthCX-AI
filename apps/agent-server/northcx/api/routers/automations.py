@@ -13,7 +13,7 @@ from northcx.api.common import _err, model_failed
 from northcx.api.deps import AppDeps
 from northcx.api.models import AutomationBody, AutomationDecisionBody, AutomationDraftBody, AutomationRunBody, AutomationSettingsBody, OrgPolicyDecisionBody
 from northcx.api.staff_responses import (Automation, AutomationCatalog, AutomationDetail, AutomationList, AutomationPaused, AutomationRun,
-                                         AutomationRunList, AutomationSaved, Enabled)
+                                         AutomationRunList, AutomationSaved, AutomationSecret, Enabled)
 from northcx.automations import AutomationError, AutomationService, Hooks, InMemoryAutomations, TRIGGER_TYPES, validate_definition
 from northcx.idempotency import request_hash, scope_hash, valid_key
 from northcx.release_requests import principal
@@ -42,6 +42,8 @@ def register(app: FastAPI, d: AppDeps) -> None:
     signer = getattr(d.access, "signer", None)
     svc.derive = signer.derive if signer is not None else None
     app.state.automations = svc
+    if d.privacy is not None:
+        d.privacy.automations = svc                      # old runs are deleted together with old conversations
 
     async def live_assistants() -> list[Any]:
         return [a for a in await d.provider.all() if a.audience == "staff" and a.id != "pilot"]
@@ -347,7 +349,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     async def resume_one(automation_id: str, request: Request) -> Any:
         return await pause(automation_id, request, False)
 
-    @app.post("/v1/automations/{automation_id}/secret")
+    @app.post("/v1/automations/{automation_id}/secret", responses={200: {"model": AutomationSecret}})
     async def rotate_secret(automation_id: str, request: Request) -> Any:
         """Make a new webhook secret. The old one stops working at once; the new one is shown only here."""
         import secrets as _s

@@ -30,22 +30,22 @@ createdb northcx_agents
 
 Copy `.env.example` to `.env` and set these. The example file explains the rest.
 
-| Setting                                                                | What to put                                                                                                                                                     |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                                              | The address people open, for example `http://localhost:3010`                                                                                                    |
-| `KEY_VAULTS_SECRET`                                                    | Output of `openssl rand -base64 32`. It encrypts saved keys: if you lose it, everyone must enter theirs again                                                   |
-| `AUTH_SECRET`                                                          | Output of `openssl rand -base64 32`, a different one                                                                                                            |
-| `DATABASE_URL`                                                         | `postgres://user:password@host:5432/database`                                                                                                                   |
-| `DATABASE_DRIVER`                                                      | `node`                                                                                                                                                          |
-| `REDIS_URL`                                                            | `redis://localhost:6379`                                                                                                                                        |
-| `FTS_SEARCH_PROVIDER`                                                  | `pg_like`, unless your PostgreSQL has the `pg_search` extension                                                                                                 |
-| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                                                                    |
-| `NORTHCX_DATABASE_URL`                                                 | The agent server's own database, `postgresql://user:password@host:5432/northcx_agents`                                                                          |
-| `ANTHROPIC_API_KEY`                                                    | The key for the customer agents' model. To use other or local models, set `NORTHCX_PROVIDERS_FILE` instead                                                      |
-| `NORTHCX_TOKEN_SECRET`                                                 | Output of `openssl rand -base64 32`, another one. Without it, open website chats end when the agent server restarts                                             |
-| `NORTHCX_MASTER_KEY`                                                   | Output of `openssl rand -base64 32`, another one. It encrypts the passwords an admin saves under **Connections**. Without it, email cannot be set up in the app |
-| `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                                                                         |
-| `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                                                                        |
+| Setting                                                                | What to put                                                                                                                                                                                     |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                                                              | The address people open, for example `http://localhost:3010`                                                                                                                                    |
+| `KEY_VAULTS_SECRET`                                                    | Output of `openssl rand -base64 32`. It encrypts saved keys: if you lose it, everyone must enter theirs again                                                                                   |
+| `AUTH_SECRET`                                                          | Output of `openssl rand -base64 32`, a different one                                                                                                                                            |
+| `DATABASE_URL`                                                         | `postgres://user:password@host:5432/database`                                                                                                                                                   |
+| `DATABASE_DRIVER`                                                      | `node`                                                                                                                                                                                          |
+| `REDIS_URL`                                                            | `redis://localhost:6379`                                                                                                                                                                        |
+| `FTS_SEARCH_PROVIDER`                                                  | `pg_like`, unless your PostgreSQL has the `pg_search` extension                                                                                                                                 |
+| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Your storage                                                                                                                                                                                    |
+| `NORTHCX_DATABASE_URL`                                                 | The agent server's own database, `postgresql://user:password@host:5432/northcx_agents`                                                                                                          |
+| `ANTHROPIC_API_KEY`                                                    | The key for the customer agents' model. To use other or local models, set `NORTHCX_PROVIDERS_FILE` instead                                                                                      |
+| `NORTHCX_TOKEN_SECRET`                                                 | Output of `openssl rand -base64 32`, another one. Without it, open website chats end when the agent server restarts. If it changes, other systems need new signing secrets to start automations |
+| `NORTHCX_MASTER_KEY`                                                   | Output of `openssl rand -base64 32`, another one. It encrypts the passwords an admin saves under **Connections**. Without it, email cannot be set up in the app                                 |
+| `SSRF_ALLOW_IP_ADDRESS_LIST`                                           | `127.0.0.1`, so your team's assistants may use the agent server's tools                                                                                                                         |
+| `AUTH_ALLOWED_EMAILS`                                                  | Who may sign up. Empty means anyone who can open the app                                                                                                                                        |
 
 To use Google's Gemini for the customer agents, set these two in place of `ANTHROPIC_API_KEY`:
 
@@ -166,6 +166,27 @@ Use your own name in place of `hooks.example.com`, and point it at this computer
 - **Set in the settings file:** a number set with `NORTHCX_SMS_NUMBER` or `NORTHCX_WHATSAPP_PHONE_ID` stays there, and the app only shows it.
 
 Both have been tested with stand-ins for Twilio and Meta, not yet with a real account.
+
+### Let another system start an automation
+
+Your shop, a form or a help desk can start an automation by calling its address. Each call needs an access key, and a signature that proves nobody changed what was sent.
+
+1. In **Automations**, choose **When another system calls it**, save the draft and have a second person approve it.
+2. Give the agent server a public `https` address, as described under "Answer texts and WhatsApp" above, and publish the automation's address as well. In that `Caddyfile`, the line that starts with `@messages` becomes:
+
+   ```
+   @messages path /channels/sms/twilio /channels/whatsapp/meta /v1/automations/*/hook
+   ```
+
+3. In **People and keys**, add a key with the role **Another system**. It can start automations and nothing else.
+4. Open the automation and press **Make a signing secret**. Enter the address, the key and the secret in the other system.
+
+The other system sends a POST request of up to 20,000 bytes with two headers: `Authorization: Bearer <key>` and `X-Northcx-Signature: sha256=<signature>`. The signature is the HMAC-SHA256 of the body with the secret, in hexadecimal. The automation's page has a command to try it with.
+
+- **The same call twice:** send a third header, `X-Northcx-Event-Id`, with a name for each event, such as the order number. The automation then starts only once for it, however often it is sent.
+- **Refused calls:** 401 means a wrong key or signature, 404 that the automation is not approved, and 409 or 429 that another run is still going on, so send it again later. The audit log lists them.
+- **What was sent** is kept only while the run goes on or waits for a person. Assistants never see email addresses, phone numbers or card numbers in it, and none of them are kept.
+- **A system that cannot sign its calls** needs something in between that can, such as a small script.
 
 ### Ask a second person before a release
 

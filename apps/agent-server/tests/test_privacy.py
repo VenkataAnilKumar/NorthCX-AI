@@ -286,3 +286,16 @@ def test_only_an_administrator_may_export_or_erase():
         key = loop.run_until_complete(ac.issue(role, role, "t"))[1]
         for what in ("export", "erase"):
             assert c.post(f"/v1/privacy/{what}", json={"customerId": "jane", "reason": "She asked for it"}, headers=H(key)).status_code == 403, role
+
+
+async def test_retention_removes_old_automation_runs_but_not_one_that_still_waits(kind):
+    from northcx.automations import AutomationService, Run
+    from northcx.db import PgAutomations
+    rt, _ = build(kind, [])
+    svc = PrivacyService(rt.privacy)
+    svc.automations = AutomationService(*([] if kind[0] == "memory" else [PgAutomations(kind[1])]))
+    now = time.time()
+    for name, status, age in (("run-old", "succeeded", 40), ("run-waits", "waiting", 40), ("run-new", "failed", 2)):
+        await svc.automations.repo.save_run(Run("weekly", 1, "webhook", "till", id=name, status=status, started_at=now - age * DAY))
+    assert (await svc.purge_idle(30, now=now))["removed"]["automationRuns"] == 1
+    assert {r.id for r in await svc.automations.repo.runs("weekly", 10)} == {"run-waits", "run-new"}

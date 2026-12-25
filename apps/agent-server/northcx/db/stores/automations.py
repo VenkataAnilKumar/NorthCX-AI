@@ -4,7 +4,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from sqlalchemy import select, text
+from sqlalchemy import delete, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from northcx.automations import CLAIM_SECONDS, Automation, Run
@@ -77,6 +77,10 @@ class PgAutomations(_Base):
             q = q.where(AutomationRunRow.automation_id == automation_id)
         async with self._ro() as s:
             return len((await s.execute(q)).all())
+
+    async def purge_runs(self, before: float) -> int:
+        async with self._sm.begin() as s:
+            return (await s.execute(delete(AutomationRunRow).where(AutomationRunRow.status.not_in(("running", "waiting")), AutomationRunRow.started_at < before))).rowcount
 
     async def fail_stale(self, before: float) -> int:
         async with self._sm.begin() as s:

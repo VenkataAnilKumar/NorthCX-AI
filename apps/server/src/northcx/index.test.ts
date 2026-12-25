@@ -439,17 +439,6 @@ describe('northcxRouter with a key', () => {
     ]);
   });
 
-  it('refuses an automation that would come with a secret', async () => {
-    fetchMock.mockClear();
-    await expect(
-      caller('ana').saveAutomation({
-        definition: { ...AUTOMATION, trigger: { type: 'webhook' as never } },
-        isNew: true,
-      }),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
-
   it('never reports a refused key as the session of this app ending', async () => {
     delete people[ANA];
     try {

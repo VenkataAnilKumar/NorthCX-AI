@@ -81,7 +81,7 @@ def start_background(role: str, leases: Leases | None, *, runtime: Any, traces: 
             if not days:
                 return
             r = await privacy.purge_idle(days)
-            if r["sessions"]:
+            if r["sessions"] or r["removed"].get("automationRuns"):
                 await audit.append(AuditEntry(actor="system", role="system", key_id=None, action="privacy.retention", target=f"older than {days:g} days",
                                               outcome="success", detail=r))
 

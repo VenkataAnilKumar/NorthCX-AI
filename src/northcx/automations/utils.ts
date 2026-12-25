@@ -64,6 +64,19 @@ export const describeTrigger = ({ event, everyHours, type }: NorthCXAutomationTr
     webhook: 'When another system calls it',
   })[type];
 
+export const hookPath = (id: string) => `/v1/automations/${id}/hook`;
+
+/** A call as the other system has to make it, to run by hand. */
+export const tryCommand = (id: string) => `SERVER=https://hooks.example.com
+KEY='the access key'
+SECRET='the signing secret'
+BODY='{"order":"1042"}'
+SIGNATURE=$(printf %s "$BODY" | openssl dgst -sha256 -hmac "$SECRET" | sed 's/.* //')
+curl "$SERVER${hookPath(id)}" \\
+  -H "Authorization: Bearer $KEY" \\
+  -H "X-Northcx-Signature: sha256=$SIGNATURE" \\
+  --data-raw "$BODY"`;
+
 /** A test step reports how many tests failed; this goes on only if any did. */
 const TESTS_FAILED = 'previous.failed > 0';
 
@@ -197,7 +210,12 @@ export const RUN_STATUS: Record<NorthCXAutomationRun['status'], { good?: boolean
   };
 
 export const startedBy = ({ by, trigger }: Pick<NorthCXAutomationRun, 'by' | 'trigger'>) =>
-  trigger === 'manual' ? `Started by ${by}` : trigger === 'schedule' ? 'On schedule' : 'Triggered';
+  ({
+    event: 'Started by an event',
+    manual: `Started by ${by}`,
+    schedule: 'On schedule',
+    webhook: `Called by ${by}`,
+  })[trigger];
 
 const NAMES: Record<string, string> = {
   afterHours: 'Arrived outside working hours',
@@ -396,7 +414,7 @@ const linesOf = (text: string) =>
     .map((line) => line.trim())
     .filter(Boolean);
 
-/** The kinds this server can carry out. Labelling needs a conversation, which only an event brings. */
+/** The kinds this server can carry out. Labelling needs a conversation, which an event or another system can name. */
 export const kindsFor = (
   { agents, assistants, destinations, reports }: NorthCXAutomationCatalog,
   trigger: NorthCXAutomationTrigger['type'],
@@ -410,7 +428,7 @@ export const kindsFor = (
         notify: destinations.length > 0,
         report: reports.length > 0,
         simulate: agents.length > 0,
-        tag: trigger === 'event',
+        tag: trigger === 'event' || trigger === 'webhook',
       })[kind as string] ?? true,
   );
 

@@ -46,6 +46,7 @@ TENANT_CONCURRENCY = 3
 CLAIM_SECONDS = 300.0       # a claimed schedule is retried after this if the process that claimed it died
 ID_RE = re.compile(r"^[a-z][a-z0-9-]{2,39}$")
 STATUSES = ("draft", "proposed", "published", "rejected", "superseded", "retired")
+FREE_TEXT = ("assistant", "tool", "foreach")  # steps whose result can hold personal data; the others hand on figures
 PLACEHOLDER = re.compile(r"\{\{\s*(previous|input|item)\s*\}\}")
 
 
@@ -362,7 +363,7 @@ class Run:
     steps: list[dict[str, Any]] = field(default_factory=list)
     outcome: str = ""
     error: str | None = None
-    input_text: str = ""
+    input_text: str = ""             # what started the run; kept only while it waits for a person, because it can hold personal data
     waiting: dict[str, Any] | None = None     # while a person is asked: {step, prev, until, ask, preview}
 
     def to_dict(self) -> dict[str, Any]:
@@ -380,6 +381,7 @@ class AutomationRepo(Protocol):
     async def runs(self, automation_id: str | None, limit: int) -> list[Run]: ...
     async def get_run(self, run_id: str) -> Run | None: ...
     async def running(self, automation_id: str | None, since: float) -> int: ...       # None: every routine in this tenant
+    async def purge_runs(self, before: float) -> int: ...                                # ended runs that started before this
     async def fail_stale(self, before: float) -> int: ...                                # runs still 'running' that started before this were lost with their process
     async def state(self, automation_id: str) -> dict[str, Any]: ...    # {"nextRun": float|None, "paused": bool}
     async def set_state(self, automation_id: str, next_run: float | None | str = "keep", paused: bool | None = None) -> None: ...
@@ -423,6 +425,13 @@ class InMemoryAutomations:
     async def running(self, automation_id: str | None, since: float) -> int:
         t = current_tenant()
         return sum(1 for (tt, _), r in self._runs.items() if tt == t and (automation_id is None or r.automation_id == automation_id) and r.status == "running" and r.started_at >= since)
+
+    async def purge_runs(self, before: float) -> int:
+        t = current_tenant()
+        old = [k for k, r in self._runs.items() if k[0] == t and r.status not in ("running", "waiting") and r.started_at < before]
+        for k in old:
+            del self._runs[k]
+        return len(old)
 
     async def fail_stale(self, before: float) -> int:
         t = current_tenant()
@@ -622,7 +631,7 @@ class AutomationService:
             waiting = [r for r in await self.repo.runs(automation_id, 50) if r.status == "waiting"]
             if len(waiting) >= MAX_WAITING:
                 raise AutomationError(429, f"{MAX_WAITING} runs of that routine are already waiting for a person; decide those first")
-            run = Run(a.id, a.version, trigger, by, input_text=input_text[:MAX_INPUT])
+            run = Run(a.id, a.version, trigger, by)
             await self.repo.save_run(run)
         if wait:
             await self._execute(a, run, input_text[:MAX_INPUT], t)
@@ -665,7 +674,7 @@ class AutomationService:
             await self.repo.save_run(run)
             try:
                 if s["kind"] == "assistant":
-                    prompt = PLACEHOLDER.sub(lambda m: _block(m.group(1), prev if m.group(1) == "previous" else input_text), s["prompt"])
+                    prompt = self._prompt(s["prompt"], {"previous": prev, "input": input_text})
                     reply, status, trace = await self.hooks.run_assistant(s["assistant"], prompt, f"auto:{run.id}:{s['id']}")
                     rec.update({"traceId": trace, "assistantStatus": status})
                     if status != "completed":
@@ -697,7 +706,7 @@ class AutomationService:
                     go = self._branch(s, prev, input_text, rec)
                     if go == "stop":
                         rec.update({"status": "ok", "endedAt": time.time()})
-                        run.outcome = prev
+                        run.outcome = self._kept(run, prev)
                         return
                     idx += go
                 elif s["kind"] == "output":
@@ -727,14 +736,25 @@ class AutomationService:
                     rec["sentTo"] = s["to"]
                 else:
                     prev = json.dumps(await self.hooks.reports[s["report"]](s["days"]), default=str)[:MAX_OUTPUT]
-                rec.update({"status": "ok", "output": (self.hooks.mask(prev) if s["kind"] in ("tool", "foreach") else prev) if s["kind"] in ("assistant", "report", "output", "tool", "foreach", "simulate", "criteria") else rec.get("sentTo") or rec.get("tagged") or "", "endedAt": time.time()})
+                rec.update({"status": "ok", "output": (self.hooks.mask(prev) if s["kind"] in FREE_TEXT else prev) if s["kind"] in ("assistant", "report", "output", "tool", "foreach", "simulate", "criteria") else rec.get("sentTo") or rec.get("tagged") or "", "endedAt": time.time()})
             except BaseException as e:
                 rec.update({"status": "failed", "error": str(e)[:200], "endedAt": time.time()})
                 raise
             finally:
                 await self.repo.save_run(run)
             idx += 1
-        run.outcome = prev
+        run.outcome = self._kept(run, prev)
+
+    def _prompt(self, template: str, data: dict[str, str]) -> str:
+        """What an assistant is asked. Personal data in what it is given is hidden: the assistant, its conversation and its trace never have it."""
+        assert self.hooks is not None
+        hide = self.hooks.mask
+        return PLACEHOLDER.sub(lambda m: _block(m.group(1), hide(data[m.group(1)])), template)
+
+    def _kept(self, run: Run, text: str) -> str:
+        """A result as the run's record keeps it."""
+        assert self.hooks is not None
+        return self.hooks.mask(text) if any(r["kind"] in FREE_TEXT for r in run.steps) else text
 
     async def _guard(self, a: Automation) -> None:
         """Before every step and every item: still switched on, still published and not paused, and within the daily budget."""
@@ -788,7 +808,7 @@ class AutomationService:
                     out = await self._tool(a, run, inner, idx, prev, input_text, {}, item=item, key=f"auto:{run.id}:{s['id']}:{n}", effect_rec=rec)
                 else:
                     assert self.hooks is not None
-                    prompt = PLACEHOLDER.sub(lambda m: _block(m.group(1), json.dumps(item, default=str) if m.group(1) == "item" else prev if m.group(1) == "previous" else input_text), inner["prompt"])
+                    prompt = self._prompt(inner["prompt"], {"previous": prev, "input": input_text, "item": json.dumps(item, default=str)})
                     out, status, trace = await self.hooks.run_assistant(inner["assistant"], prompt, f"auto:{run.id}:{s['id']}:{n}")
                     if status != "completed":
                         raise AutomationError(502, f"ended with status {status}")
@@ -911,11 +931,12 @@ class AutomationService:
         if not approve:
             rec["status"] = "refused"
             run.status, run.error, run.ended_at, run.waiting = "rejected", f"{by} refused to continue", time.time(), None
+            run.input_text = ""
             await self.repo.save_run(run)
             return run
         rec["status"] = "ok"
         start, prev, input_text = run.waiting["step"] + 1, run.waiting["prev"], run.input_text
-        run.status, run.waiting = "running", None
+        run.status, run.waiting, run.input_text = "running", None, ""
         await self.repo.save_run(run)
         task = asyncio.ensure_future(self._execute(a, run, input_text, current_tenant(), start, prev))
         self._tasks.add(task)
@@ -927,7 +948,7 @@ class AutomationService:
         now = time.time()
         for r in await self.repo.runs(None, 200):                        # a run nobody answered in time ends instead of waiting for ever
             if r.status == "waiting" and r.waiting and r.waiting["until"] < now:
-                r.status, r.error, r.ended_at, r.waiting = "stopped", "Nobody answered in time", now, None
+                r.status, r.error, r.ended_at, r.waiting, r.input_text = "stopped", "Nobody answered in time", now, None, ""
                 if r.steps:
                     r.steps[-1]["status"] = "expired"
                 await self.repo.save_run(r)

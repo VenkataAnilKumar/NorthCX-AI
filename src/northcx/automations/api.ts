@@ -11,15 +11,10 @@ export const api = {
   automationRuns: (id: string) => lambdaClient.northcx.automationRuns.query({ id }),
   changeAutomation: (id: string, action: NorthCXAutomationAction, note?: string) =>
     lambdaClient.northcx.changeAutomation.mutate({ action, id, note }),
+  newAutomationSecret: (id: string) => lambdaClient.northcx.newAutomationSecret.mutate({ id }),
   runAutomation: (id: string) => lambdaClient.northcx.runAutomation.mutate({ id }),
   saveAutomation: (definition: NorthCXAutomationDefinition, isNew: boolean) =>
-    lambdaClient.northcx.saveAutomation.mutate({
-      // The server refuses a webhook, which these screens never make.
-      definition: definition as Parameters<
-        typeof lambdaClient.northcx.saveAutomation.mutate
-      >[0]['definition'],
-      isNew,
-    }),
+    lambdaClient.northcx.saveAutomation.mutate({ definition, isNew }),
   switchAutomations: (enabled: boolean) =>
     lambdaClient.northcx.switchAutomations.mutate({ enabled }),
 };

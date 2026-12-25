@@ -24,6 +24,7 @@ describe('ACTIONS', () => {
       ...written.replaceAll('"', '').split('\n'),
       // Made from a variable there: how the automation was started.
       'automation.manual',
+      'automation.webhook',
     ]);
 
     expect(Object.keys(ACTIONS).filter((action) => !known.has(action))).toEqual([]);
