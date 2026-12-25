@@ -20,6 +20,7 @@ import { inboxRoutes } from './inbox/routes';
 import { northcxRouter } from './index';
 import { knowledgeRoutes } from './knowledge/routes';
 import { peopleRoutes } from './people/routes';
+import { policiesRoutes } from './policies/routes';
 import { qualityRoutes } from './quality/routes';
 import { connectionRoutes } from './shared/connection';
 import { simulationsRoutes } from './simulations/routes';
@@ -39,6 +40,7 @@ const AUTOMATION = {
   steps: [{ id: 'figures', kind: 'report' }],
   trigger: { type: 'manual' as const },
 };
+const POLICY = { cases: [], config: { max_chars: 400 }, policy: 'max_reply_length' };
 const WEBSITE = { includePaths: [], maxPages: 50, prune: false, url: 'https://help.test/' };
 
 const db = await getTestDB();
@@ -79,6 +81,7 @@ it('gives every tab its own route names', () => {
     inboxRoutes,
     knowledgeRoutes,
     peopleRoutes,
+    policiesRoutes,
     qualityRoutes,
     simulationsRoutes,
   ];
@@ -532,6 +535,10 @@ describe('northcxRouter with a key', () => {
       () => agent.runAutomation({ id: 'weekly' }),
       () => agent.answerAutomationRun({ approve: true, id: 'run-1' }),
       () => agent.switchAutomations({ enabled: true }),
+      () => agent.createAgent({ id: 'returns', note: '', params: {}, template: 'returns' }),
+      () => agent.savePolicy({ ...POLICY, appliesTo: [], name: 'Short replies' }),
+      () => agent.tryPolicy(POLICY),
+      () => agent.decidePolicy({ decision: 'approve', id: 'p1' }),
       () => agent.releaseAgent({ environment: 'production', id: 'support', version: 1 }),
       () => agent.decideRelease({ decision: 'approve', id: 'r1' }),
       () => agent.rollBackAgent({ id: 'support' }),
