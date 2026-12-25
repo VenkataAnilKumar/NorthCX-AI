@@ -143,7 +143,8 @@ def volatile(text: str) -> str:
     return re.sub(r'"(updatedAt|nextRun|lastRun|ranAt|checkedAt|generatedAt|expiresAt)": [0-9.]+', r'"\1": 0', text)
 
 
-def test_tenant_b_cannot_reach_tenant_a_through_any_route(sweep_app):
+def test_tenant_b_cannot_reach_tenant_a_through_any_route(sweep_app, monkeypatch):
+    monkeypatch.setattr("northcx.live.MAX_SECONDS", 0.5)  # read to its end like every other answer
     w = sweep_app
     ids = seed(w)
     before = {k: volatile(v) for k, v in snapshot_a(w, ids).items()}
