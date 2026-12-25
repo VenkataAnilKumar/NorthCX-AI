@@ -424,5 +424,15 @@ These steps have not been tried on a server with real data.
 | "Your role can look but not act on this"                  | Ask an admin for a role that can                                                                                                                      |
 | "The agent server does not accept sign-ins from this app" | Give the app and the agent server the same `NORTHCX_APP_SECRET`, then restart both                                                                    |
 | Docker: automations do not start, or email is not read    | `docker compose ps` lists `agent-worker` as healthy. If not, `docker compose logs agent-worker` says why                                              |
+| An error ends with "Reference: 3f9a1c2b4d5e"              | Search the log for that number: see "Find an error in the log" below                                                                                  |
 | Uploads fail                                              | The `S3_*` settings                                                                                                                                   |
 | "Needs checking" in the Inbox                             | The agent server stopped while an approved action ran. Look in the system it changes, for example your shop, and say in the Inbox whether it happened |
+
+### Find an error in the log
+
+An error that people cannot put right themselves ends with **Reference:** and a number, for example `3f9a1c2b4d5e`. The app and the agent server both write that number in square brackets in the lines of the same request, so the lines around it say what went wrong.
+
+- **`pnpm dev` or `pnpm start`:** search the output for the number.
+- **Docker:** in the folder of the Docker setup, run `docker compose logs --no-log-prefix northcx agent-server | grep -A 30 3f9a1c2b4d5e`, with your number.
+
+Every answer of both programs also has the number in its `x-request-id` header. A proxy in front of the app can send its own number in that header: 8 to 64 letters, digits or hyphens. Anything else is replaced.

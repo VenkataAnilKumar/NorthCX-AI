@@ -1,5 +1,6 @@
 import type { AgentServer } from '@northcx/types';
 import { safeParseJSON } from '@northcx/utils';
+import { currentReference, REFERENCE_HEADER } from '@northcx/utils/server/reference';
 
 const TIMEOUT_MS = 30_000;
 
@@ -20,6 +21,12 @@ export const daysAgo = (days: number) => String(Math.floor(Date.now() / 1000) - 
 
 /** Address the MCP connector of this agent server has. */
 export const northcxMcpUrl = (baseUrl: string) => new URL('/v1/mcp', baseUrl).toString();
+
+/** Lets the agent server log the number an error on the screen shows. */
+export const referenceHeader = () => {
+  const reference = currentReference();
+  return reference ? { [REFERENCE_HEADER]: reference } : undefined;
+};
 
 /** An AI model that runs on the company's own machine can take a while. */
 export const MODEL_TIMEOUT_MS = 120_000;
@@ -58,6 +65,7 @@ export class NorthCXClient {
             : JSON.stringify(body),
         headers: {
           Authorization: `Bearer ${this.key}`,
+          ...referenceHeader(),
           ...(body !== undefined && {
             'Content-Type':
               body instanceof Uint8Array ? 'application/octet-stream' : 'application/json',

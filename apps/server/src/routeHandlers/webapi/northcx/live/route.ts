@@ -1,3 +1,4 @@
+import { referenceHeader } from '@/server/northcx/shared/client';
 import { findConnection } from '@/server/northcx/shared/procedures';
 import { checkAuth } from '@/server/routeHandlers/middleware/auth';
 
@@ -14,7 +15,7 @@ export const GET = checkAuth(async (req, { serverDB, userId }) => {
   let upstream: Response;
   try {
     upstream = await fetch(new URL('/v1/live', baseUrl), {
-      headers: { Authorization: `Bearer ${key}` },
+      headers: { Authorization: `Bearer ${key}`, ...referenceHeader() },
       redirect: 'error',
       signal: req.signal,
     });

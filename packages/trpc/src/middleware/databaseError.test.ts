@@ -1,3 +1,4 @@
+import { runWithReference } from '@northcx/utils/server/reference';
 import { ToolCallIdTooLongError } from '@northcx/utils/toolCallIdIssue';
 import { TRPCError } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -190,6 +191,10 @@ describe('createDatabaseErrorRef', () => {
 
     expect(first).toMatch(/^db_[0-9a-f]{12}$/);
     expect(first).not.toBe(second);
+  });
+
+  it('is the number of the request, when there is one', () => {
+    expect(runWithReference('3f9a1c2b4d5e', () => createDatabaseErrorRef())).toBe('3f9a1c2b4d5e');
   });
 });
 

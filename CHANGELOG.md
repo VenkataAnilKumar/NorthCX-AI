@@ -16,6 +16,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **A person sends every reply:** set it on an agent, and each reply it writes waits in the Inbox. A person sends it, changes it or holds it back, and the customer gets nothing before that. Before, this needed the API.
 - **One sign-in:** people sign in to the app and an admin gives each one a role under People and keys, so nobody pastes an access key. The audit log names the person, and removing somebody ends their access at once. Set the same `NORTHCX_APP_SECRET` for the app and the agent server to switch it on. Without it, and for programs, access keys work as before.
 - **Live Inbox:** a new approval, customer or reply to check shows as soon as it is saved, and leaves when a colleague has dealt with it. Before, that took up to 5 seconds. For your own programs there is `GET /v1/live`.
+- **A reference number with a fault:** the message on the screen ends with a number, and the logs of the app and the agent server have the same number, so whoever runs NorthCX finds the reason. See "Find an error in the log" in [the setup guide](./docs/setup.md).
 - **A second person for releases:** when `NORTHCX_RELEASE_APPROVALS` is set, one person asks to make an agent version live and another has to approve it.
 - **Knowledge:** the documents customer agents answer from: written, uploaded or read from a website.
 - **Simulations:** test conversations, runs, and the check before a release.

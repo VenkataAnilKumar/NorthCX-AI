@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
+import { REFERENCE_HEADER, referenceFor, runWithReference } from '@northcx/utils/server/reference';
 import { parse } from 'cookie';
 import type { MiddlewareHandler } from 'hono';
 
@@ -156,7 +157,9 @@ const flushWhenBodyEnds = (body: ReadableStream<Uint8Array>, scope: RequestScope
 export const requestScope = (): MiddlewareHandler => async (c, next) => {
   const scope: RequestScope = { afterTasks: [], flushed: false, request: c.req.raw };
 
-  await storage.run(scope, next);
+  const reference = referenceFor(c.req.raw.headers);
+  await runWithReference(reference, () => storage.run(scope, next));
+  c.header(REFERENCE_HEADER, reference);
 
   const body = c.res.body;
   if (!body) {

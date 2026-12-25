@@ -7,6 +7,8 @@ from typing import Any
 
 import uvicorn
 
+from northcx.reference import log_config
+
 from . import agents, app, integrations, notifiers, observe, optional, runtime, security, settings, storage
 
 STEPS = (settings.load_settings, storage.build_storage, notifiers.build_notifiers, integrations.build_integrations,
@@ -33,7 +35,7 @@ def run() -> None:
     web = app.build_app(c)
     platform = build_platform(c)
     host = os.environ.get("NORTHCX_HOST", "127.0.0.1")    # this computer only, unless told otherwise
-    server = Server(uvicorn.Config(web, host=host, port=int(os.environ.get("PORT", "3000"))), c.runtime.live)
+    server = Server(uvicorn.Config(web, host=host, port=int(os.environ.get("PORT", "3000")), log_config=log_config()), c.runtime.live)
     if platform is None:
         try:
             server.run()
