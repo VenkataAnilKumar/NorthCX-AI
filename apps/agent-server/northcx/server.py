@@ -32,6 +32,7 @@ from .events import EventFeed, EventingAudit
 from .crawler import Crawler
 from .crawl_schedule import CrawlScheduler
 from .hardening import BodyLimit, SecurityHeaders
+from .reference import RequestReference
 from .voice import CallRepo, InMemoryCalls, VoiceConfig
 from .attachments import AttachmentRepo, InMemoryAttachments, Scanner
 from .transcribe import HttpTranscriber
@@ -533,14 +534,13 @@ def create_app(runtime: Runtime, traces: TraceRepo, agents: dict[str, Agent], ap
         app.add_middleware(CORSMiddleware, allow_origins=cors_origins, allow_methods=["GET", "POST", "PUT", "OPTIONS"], allow_credentials=False, max_age=600,
                            allow_headers=["authorization", "content-type", "idempotency-key"], expose_headers=["retry-after", "idempotent-replay"])
 
+    app.add_middleware(RequestReference)  # last, so outside everything else
+
     @app.exception_handler(RequestValidationError)
     async def bad_request(request: Request, exc: RequestValidationError):
         return _err(400, "bad_request", str(exc.errors()))
 
-
     MAX_EMAIL_BYTES = 1_000_000
-
-
     SSO_COOKIE = "northcx_sso"
     secure_cookie = bool(sso and sso.cfg.redirect_uri.startswith("https://"))
 

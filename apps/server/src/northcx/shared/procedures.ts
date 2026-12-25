@@ -1,4 +1,6 @@
+import { currentReference } from '@northcx/utils/server';
 import { TRPCError } from '@trpc/server';
+import { getHTTPStatusCodeFromError } from '@trpc/server/http';
 import { z } from 'zod';
 
 import { ConnectorModel } from '@/database/models/connector';
@@ -68,7 +70,27 @@ export const findConnection = async (db: NorthCXDatabase, userId: string) => {
 
 export type Connection = Awaited<ReturnType<typeof findConnection>>;
 
+/**
+ * Ends the message of a fault with the number of the request, which both servers' logs have.
+ * What somebody can put right themselves (a missing role, a setting) needs no number.
+ */
+const nameReference = trpc.middleware(async ({ next }) => {
+  const result = await next();
+  const reference = currentReference();
+  if (result.ok || !reference || getHTTPStatusCodeFromError(result.error) < 500) return result;
+
+  const { cause, code, message } = result.error;
+  const known = cause instanceof NorthCXError;
+  if (known && cause.status === 501) return result;
+  throw new TRPCError({
+    cause: cause ?? result.error,
+    code,
+    message: `${known ? message : 'Something went wrong in NorthCX.'} Reference: ${reference}`,
+  });
+});
+
 export const northcxProcedure = authedProcedure
+  .use(nameReference)
   .use(serverDatabase)
   .use(async ({ ctx, next }) => next({ ctx: await findConnection(ctx.serverDB, ctx.userId) }));
 

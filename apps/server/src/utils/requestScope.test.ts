@@ -1,3 +1,4 @@
+import { currentReference } from '@northcx/utils/server';
 import { Hono } from 'hono';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -25,6 +26,40 @@ describe('requestHeaders', () => {
 
   it('throws outside a request scope', () => {
     expect(() => requestHeaders()).toThrow('`requestHeaders` was called outside a request scope');
+  });
+});
+
+describe('the reference of a request', () => {
+  it('is the same in the handler and in the answer', async () => {
+    const app = createApp().get('/ref', (c) => c.text(currentReference() ?? 'none'));
+
+    const response = await app.request('/ref');
+
+    const reference = await response.text();
+    expect(reference).toMatch(/^[\da-f]{12}$/);
+    expect(response.headers.get('x-request-id')).toBe(reference);
+  });
+
+  it('is on the answer to a request that failed', async () => {
+    const app = createApp()
+      .get('/broken', () => {
+        throw new Error('no');
+      })
+      .onError((_, c) => c.text('no', 500));
+
+    const response = await app.request('/broken', { headers: { 'x-request-id': '3f9a1c2b4d5e' } });
+
+    expect(response.status).toBe(500);
+    expect(response.headers.get('x-request-id')).toBe('3f9a1c2b4d5e');
+  });
+
+  it('can be added to an answer passed on from elsewhere', async () => {
+    const app = createApp().get('/passed-on', () => fetch('data:text/plain,hello'));
+
+    const response = await app.request('/passed-on');
+
+    expect(await response.text()).toBe('hello');
+    expect(response.headers.has('x-request-id')).toBe(true);
   });
 });
 

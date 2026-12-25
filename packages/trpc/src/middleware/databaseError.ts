@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import { currentReference } from '@northcx/utils/server';
 import { findToolCallIdTooLongError } from '@northcx/utils/toolCallIdIssue';
 import { TRPCError } from '@trpc/server';
 
@@ -106,7 +107,9 @@ const findPostgresError = (error: unknown): PostgresErrorLike | undefined => {
   }
 };
 
+/** The request's own number, so that one number finds everything. A call outside a request gets a new one. */
 export const createDatabaseErrorRef = (): string =>
+  currentReference() ??
   `${DATABASE_ERROR_REF_PREFIX}${randomUUID().replaceAll('-', '').slice(0, 12)}`;
 
 /**

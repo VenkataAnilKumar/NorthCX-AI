@@ -1,3 +1,4 @@
+import { currentReference } from '@northcx/utils/server';
 import type { TRPCError } from '@trpc/server';
 import { getHTTPStatusCodeFromError } from '@trpc/server/http';
 
@@ -54,6 +55,8 @@ const truncate = (value: string) =>
  * and the server-authored message, and never the cause, whose chain can carry
  * user content (a Drizzle error keeps the statement's bound values). 5xx
  * errors keep the full error at `error` level.
+ *
+ * Each line starts with the number of the request, as the agent server's log does.
  */
 export const createTRPCErrorLogger =
   (endpoint: string) =>
@@ -61,14 +64,16 @@ export const createTRPCErrorLogger =
     if (error.code === 'UNAUTHORIZED') return;
     if (shouldSkipTRPCErrorLog(error.cause)) return;
 
+    const reference = currentReference();
+    const request = reference ? `[${reference}] ` : '';
     const status = getHTTPStatusCodeFromError(error);
     if (status < 500) {
       console.warn(
-        `[trpc] 4xx (${endpoint}) on path: ${path}, type: ${type}, code: ${error.code} (${status}): ${truncate(error.message)}`,
+        `${request}[trpc] 4xx (${endpoint}) on path: ${path}, type: ${type}, code: ${error.code} (${status}): ${truncate(error.message)}`,
       );
       return;
     }
 
-    console.info(`Error in tRPC handler (${endpoint}) on path: ${path}, type: ${type}`);
+    console.info(`${request}Error in tRPC handler (${endpoint}) on path: ${path}, type: ${type}`);
     console.error(error);
   };

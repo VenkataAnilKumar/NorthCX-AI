@@ -1,3 +1,4 @@
+import { runWithReference } from '@northcx/utils/server';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -24,6 +25,19 @@ describe('createTRPCErrorLogger', () => {
       'Error in tRPC handler (mobile) on path: aiChat.outputJSON, type: mutation',
     );
     expect(console.error).toHaveBeenCalledWith(error);
+  });
+
+  it.each([
+    ['INTERNAL_SERVER_ERROR', 'info'],
+    ['CONFLICT', 'warn'],
+  ] as const)('starts the line of a %s with the number of the request', (code, level) => {
+    const error = new TRPCError({ code, message: 'boom' });
+
+    runWithReference('3f9a1c2b4d5e', () =>
+      createTRPCErrorLogger('lambda')({ error, path: 'northcx.agents', type: 'query' }),
+    );
+
+    expect(vi.mocked(console[level]).mock.calls[0][0]).toMatch(/^\[3f9a1c2b4d5e\] /);
   });
 
   it('skips UNAUTHORIZED errors', () => {
