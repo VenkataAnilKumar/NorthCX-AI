@@ -186,7 +186,7 @@ export const AgentManagementManifest: BuiltinToolManifest = {
     },
     {
       description:
-        "Install a plugin/tool for an agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. Use 'official' source for builtin tools, Composio integrations, and NorthCXSkill providers. Use 'market' source for MCP marketplace plugins.",
+        'Install a plugin/tool for an agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. It turns on a builtin tool, an integration, or a connector the user added.',
       // An install adds a third-party endpoint the agent's later runs call
       humanIntervention: 'always',
       name: AgentManagementApiName.installPlugin,
@@ -200,40 +200,8 @@ export const AgentManagementManifest: BuiltinToolManifest = {
             description: 'The plugin identifier to install',
             type: 'string',
           },
-          source: {
-            description:
-              "Plugin source: 'official' (builtin tools, Composio, NorthCXSkill) or 'market' (MCP marketplace)",
-            enum: ['official', 'market'],
-            type: 'string',
-          },
         },
-        required: ['agentId', 'identifier', 'source'],
-        type: 'object',
-      },
-    },
-
-    {
-      description:
-        "Search for tools (MCP plugins) in the NorthCX marketplace. Use this when the user wants a capability that no plugin in the injected context provides, then pass a result's identifier to installPlugin with source 'market'. Each result reports whether it is already installed.",
-      name: AgentManagementApiName.searchMarketTools,
-      parameters: {
-        properties: {
-          category: {
-            description:
-              'Optional: filter by category. Available categories: developer, productivity, web-search, tools, media-generate, etc.',
-            type: 'string',
-          },
-          pageSize: {
-            description: 'Optional: number of results to return (default: 10, max: 20).',
-            type: 'number',
-          },
-          query: {
-            description:
-              'Optional: search keywords to find specific tools. Leave empty to browse all available tools.',
-            type: 'string',
-          },
-        },
-        required: [],
+        required: ['agentId', 'identifier'],
         type: 'object',
       },
     },
@@ -262,23 +230,12 @@ export const AgentManagementManifest: BuiltinToolManifest = {
     // ==================== Search ====================
     {
       description:
-        "Search for agents in your workspace or the marketplace. Use 'user' source to find your own agents, 'market' for marketplace agents, or 'all' for both. Results are paginated: the response reports the real total, and you can page through workspace agents with 'offset'. Each result carries an `origin` (workspace/market) and, for heterogeneous agents, a `heteroType` (e.g. claude-code, codex) — those are backed by an external CLI/device runtime and can execute coding/agentic tasks directly, so you can hand a task to them without further setup.",
+        "Search for agents in your workspace. Results are paginated: the response reports the real total, and you can page through them with 'offset'. A heterogeneous agent carries a `heteroType` (e.g. claude-code, codex) — those are backed by an external CLI/device runtime and can execute coding/agentic tasks directly, so you can hand a task to them without further setup.",
       name: AgentManagementApiName.searchAgent,
       parameters: {
         properties: {
           keyword: {
             description: 'Search keywords to find agents by name or description',
-            type: 'string',
-          },
-          source: {
-            description:
-              "Where to search: 'user' (your agents), 'market' (marketplace), 'all' (both). Default: 'all'",
-            enum: ['user', 'market', 'all'],
-            type: 'string',
-          },
-          category: {
-            description:
-              'Category filter for marketplace search (e.g., "programming", "writing", "translation")',
             type: 'string',
           },
           limit: {
@@ -289,7 +246,7 @@ export const AgentManagementManifest: BuiltinToolManifest = {
           offset: {
             default: 0,
             description:
-              'Number of workspace agents to skip, for pagination (e.g. offset=20 with limit=20 returns agents 21-40). Not applied to marketplace results.',
+              'Number of agents to skip, for pagination (e.g. offset=20 with limit=20 returns agents 21-40).',
             type: 'number',
           },
         },

@@ -59,8 +59,6 @@ vi.mock('@/database/models/file', () => ({ FileModel: class {} }));
 vi.mock('@/server/services/file', () => ({ FileService: class {} }));
 vi.mock('@/server/services/market', () => ({ MarketService: class {} }));
 vi.mock('@/server/services/skill', () => ({
-  ensureMarketSkills: vi.fn(),
-  ensureMarketSkillsInputSchema: { parse: (v: unknown) => v },
   SkillImporter: class {},
   SkillImportError: class extends Error {},
   SkillResourceError: class extends Error {},

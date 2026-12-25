@@ -8,9 +8,6 @@ export type FtsSearchResultType =
   | 'folder'
   | 'memory'
   | 'message'
-  | 'mcp'
-  | 'plugin'
-  | 'communityAgent'
   | 'knowledgeBase'
   | 'task';
 
@@ -92,28 +89,6 @@ export interface FtsSearchMemoryResult extends FtsSearchBaseResult {
   type: 'memory';
 }
 
-export interface FtsSearchMCPResult extends FtsSearchBaseResult {
-  author: string;
-  avatar?: string | null;
-  category?: string | null;
-  connectionType?: 'http' | 'stdio' | null;
-  identifier: string;
-  installCount?: number | null;
-  isFeatured?: boolean | null;
-  isValidated?: boolean | null;
-  tags?: string[] | null;
-  type: 'mcp';
-}
-
-export interface FtsSearchPluginResult extends FtsSearchBaseResult {
-  author: string;
-  avatar?: string | null;
-  category?: string | null;
-  identifier: string;
-  tags?: string[] | null;
-  type: 'plugin';
-}
-
 export interface FtsSearchKnowledgeBaseResult extends FtsSearchBaseResult {
   avatar: string | null;
   type: 'knowledgeBase';
@@ -144,15 +119,6 @@ export interface FtsSearchKnowledgeBaseDocumentHit {
   updatedAt: Date;
 }
 
-export interface FtsSearchAssistantResult extends FtsSearchBaseResult {
-  author: string;
-  avatar?: string | null;
-  homepage?: string | null;
-  identifier: string;
-  tags?: string[] | null;
-  type: 'communityAgent';
-}
-
 export type FtsSearchDatabaseResult =
   | FtsSearchPageResult
   | FtsSearchPageContentResult
@@ -165,12 +131,7 @@ export type FtsSearchDatabaseResult =
   | FtsSearchMemoryResult
   | FtsSearchKnowledgeBaseResult;
 
-export type FtsSearchResult =
-  | FtsSearchDatabaseResult
-  | FtsSearchMCPResult
-  | FtsSearchPluginResult
-  | FtsSearchAssistantResult
-  | FtsSearchTaskResult;
+export type FtsSearchResult = FtsSearchDatabaseResult | FtsSearchTaskResult;
 
 export interface FtsSearchOptions {
   agentId?: string;

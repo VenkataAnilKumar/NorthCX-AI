@@ -28,18 +28,6 @@ describe('SkillStoreExecutor.onAfterCall', () => {
     expect(notifyImported).toHaveBeenCalledTimes(1);
   });
 
-  it('refreshes the skills list after a successful importFromMarket', async () => {
-    await executor.onAfterCall(createCtx(SkillStoreApiName.importFromMarket, true));
-
-    expect(notifyImported).toHaveBeenCalledTimes(1);
-  });
-
-  it('does not refresh for searchSkill', async () => {
-    await executor.onAfterCall(createCtx(SkillStoreApiName.searchSkill, true));
-
-    expect(notifyImported).not.toHaveBeenCalled();
-  });
-
   it('does not refresh when the import failed', async () => {
     await executor.onAfterCall(createCtx(SkillStoreApiName.importSkill, false));
 

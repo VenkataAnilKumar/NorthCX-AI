@@ -8,7 +8,7 @@ const guidelines = ({ withSkills }: { withSkills: boolean }) => `<guidelines>
 </guidelines>`;
 
 const skillStoreDiscovery = `<skill_store_discovery>
-For marketplace skill searches, skill install requests or requests to use a skill given by a link (including SKILL.md, GitHub, NorthCX or other skill-site URLs: a linked skill is not in <available_skills> until installed), or a specialized task that needs a capability missing from the available tools and skills, use the Skill Store. If northcx-skill-store is in <available_tools>, activate it before browsing or trying a CLI. If already active, call it directly.
+For requests to install or use a skill given by a link (including SKILL.md, GitHub, NorthCX or other skill-site URLs: a linked skill is not in <available_skills> until installed), use the Skill Store. If northcx-skill-store is in <available_tools>, activate it before browsing or trying a CLI. If already active, call it directly.
 </skill_store_discovery>`;
 
 const visualAnswers = `<visual_answers>
@@ -28,7 +28,7 @@ export const systemPrompt = getSystemPrompt({ withSkills: true });
 
 /**
  * Agent Share visitors cannot use the Skill Store. Keep discovery scoped to
- * the granted tools and omit the marketplace instructions. The
+ * the granted tools and omit the install instructions. The
  * `activateSkill` lines are kept only when the share grants skills, since
  * `builtin-skills` is otherwise absent from the visitor's tool set.
  */

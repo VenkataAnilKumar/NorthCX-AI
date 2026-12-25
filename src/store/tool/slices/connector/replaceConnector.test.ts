@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
-import { restoreConnector, snapshotReplacedConnector } from './replaceConnector';
+import { restoreConnector } from './replaceConnector';
 
 vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: { connector: { syncToolsFromClientById: { mutate: vi.fn() } } },
@@ -21,111 +21,6 @@ const makeStore = (connectors: Record<string, unknown>[]) => {
 
 beforeEach(() => {
   vi.clearAllMocks();
-});
-
-describe('snapshotReplacedConnector', () => {
-  const row = (over: Record<string, unknown>) => ({
-    id: 'c1',
-    identifier: 'gmail',
-    mcpConnectionType: null,
-    mcpServerUrl: null,
-    metadata: {},
-    ...over,
-  });
-
-  it.each([
-    { case: 'a builtin tool', existing: row({ sourceType: 'builtin' }), source: 'custom' },
-    { case: 'a builtin tool', existing: row({ sourceType: 'builtin' }), source: 'marketplace' },
-    {
-      case: 'a Composio connection',
-      existing: row({
-        metadata: { composio: { connectedAccountId: 'ca_1' } },
-        sourceType: 'marketplace',
-      }),
-      source: 'custom',
-    },
-    {
-      case: 'a Composio connection',
-      existing: row({
-        metadata: { composio: { connectedAccountId: 'ca_1' } },
-        sourceType: 'marketplace',
-      }),
-      source: 'marketplace',
-    },
-    {
-      case: 'an MCP server from another source',
-      existing: row({ mcpConnectionType: 'http', mcpServerUrl: 'https://x', sourceType: 'custom' }),
-      source: 'marketplace',
-    },
-  ] as const)('refuses to replace $case with a $source install', async ({ existing, source }) => {
-    const { get, state } = makeStore([existing]);
-
-    await expect(snapshotReplacedConnector('gmail', source, get)).rejects.toThrow('already exists');
-    expect(state.getConnectorForEdit).not.toHaveBeenCalled();
-  });
-
-  it.each([
-    {
-      case: 'a legacy plugin projection',
-      existing: row({ sourceType: 'marketplace' }),
-      source: 'custom',
-    },
-    {
-      case: 'its own source',
-      existing: row({ mcpConnectionType: 'http', mcpServerUrl: 'https://x', sourceType: 'custom' }),
-      source: 'custom',
-    },
-  ] as const)('snapshots $case for a $source install', async ({ existing, source }) => {
-    const { get } = makeStore([existing]);
-
-    await expect(snapshotReplacedConnector('gmail', source, get)).resolves.toEqual({
-      id: 'c1',
-      snapshot: true,
-    });
-  });
-
-  describe("beside the caller's private row of the same identifier", () => {
-    // An install writes the shared row (`connector.create` upserts the row of
-    // the visibility it is given, shared by default)
-    const shared = row({
-      id: 'shared-row',
-      mcpConnectionType: 'http',
-      mcpServerUrl: 'https://x',
-      sourceType: 'marketplace',
-      visibility: 'public',
-    });
-    const mine = row({
-      id: 'private-row',
-      mcpConnectionType: 'stdio',
-      sourceType: 'custom',
-      visibility: 'private',
-    });
-
-    it('snapshots the shared row the install overwrites, in either list order', async () => {
-      // Regression: the identifier lookup returned whichever row came first, so
-      // a reinstall could be refused over the private row, or snapshot it and
-      // roll back onto it while the shared row stayed half replaced.
-      for (const rows of [
-        [mine, shared],
-        [shared, mine],
-      ]) {
-        const { get, state } = makeStore(rows);
-
-        await expect(snapshotReplacedConnector('gmail', 'marketplace', get)).resolves.toEqual({
-          id: 'shared-row',
-          snapshot: true,
-        });
-        expect(state.getConnectorForEdit).toHaveBeenCalledWith('shared-row');
-      }
-    });
-
-    it('snapshots nothing when only the private row exists: the install creates the shared one', async () => {
-      const { get, state } = makeStore([mine]);
-
-      await expect(snapshotReplacedConnector('gmail', 'marketplace', get)).resolves.toBe(undefined);
-      expect(state.getConnectorForEdit).not.toHaveBeenCalled();
-    });
-  });
 });
 
 describe('restoreConnector', () => {

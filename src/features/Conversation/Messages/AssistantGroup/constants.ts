@@ -181,9 +181,7 @@ export const TOOL_API_DISPLAY_NAMES: Record<string, string> = {
   execScript: 'workflow.toolDisplayName.execScript',
 
   // Skill store
-  importFromMarket: 'workflow.toolDisplayName.importFromMarket',
   importSkill: 'workflow.toolDisplayName.importSkill',
-  searchSkill: 'workflow.toolDisplayName.searchSkill',
 
   // Misc
   getTopicContext: 'workflow.toolDisplayName.getTopicContext',

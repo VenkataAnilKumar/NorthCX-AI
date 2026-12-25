@@ -63,7 +63,6 @@ interface CatalogPageHeaderProps {
   keyword: string;
   onKeywordChange: (value: string) => void;
   onRefresh: () => void;
-  onSearch?: (value: string) => void;
   refreshing: boolean;
   toolbarExtra?: ReactNode;
   viewMode: SkillViewMode;
@@ -76,13 +75,12 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
     keyword,
     onKeywordChange,
     onRefresh,
-    onSearch,
     refreshing,
     toolbarExtra,
     viewMode,
     visibility,
   }) => {
-    const { t } = useTranslation(['setting', 'discover']);
+    const { t } = useTranslation('setting');
     const [showAddConnector, setShowAddConnector] = useState(false);
     const { allowed: canCreate } = usePermission('create_content');
     const { canManage, isPending } = useConnectorManageable();
@@ -115,9 +113,7 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
               variant={'primary'}
               onClick={() => setShowAddConnector(true)}
             >
-              {viewMode === 'mcp'
-                ? t('apps.addMcp', { ns: 'discover' })
-                : t('connectorMarket.add.custom')}
+              {t('connectorMarket.add.custom')}
             </Button>
           </span>
         </Tooltip>
@@ -132,12 +128,9 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
           {t('agentSkillModal.title')}
         </Button>
       );
-    const searchPlaceholder =
-      viewMode === 'mcp'
-        ? t('catalog.searchIn', { ns: 'discover', name: 'MCP' })
-        : t(
-            isConnectorView ? 'connectorMarket.search.placeholder' : 'skillView.search.placeholder',
-          );
+    const searchPlaceholder = t(
+      isConnectorView ? 'connectorMarket.search.placeholder' : 'skillView.search.placeholder',
+    );
 
     const searchBelowTitle = getPageSearchPlacement(compact) === 'below-title';
     const search = (
@@ -152,7 +145,6 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
           stylex.props(searchBelowTitle ? styles.pageSearchCompact : styles.pageSearch).className
         }
         onInputChange={onKeywordChange}
-        onSearch={onSearch}
       />
     );
 
@@ -161,9 +153,7 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
         <div {...stylex.props(styles.pageHeader, compact && styles.pageHeaderCompact)}>
           <div {...stylex.props(styles.pageHeadRow)}>
             <h1 {...stylex.props(styles.pageTitle)}>
-              {viewMode === 'mcp'
-                ? t('tab.mcp', { ns: 'discover' })
-                : t(isConnectorView ? 'skillView.connectors' : 'skillView.skills')}
+              {t(isConnectorView ? 'skillView.connectors' : 'skillView.skills')}
             </h1>
             <Flexbox horizontal align={'center'} flex={'none'} gap={12}>
               {!searchBelowTitle && search}
@@ -180,9 +170,7 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
             </Flexbox>
           </div>
           {searchBelowTitle && search}
-          <Text type={'secondary'}>
-            {viewMode === 'mcp' ? t('apps.mcpDescription', { ns: 'discover' }) : description}
-          </Text>
+          <Text type={'secondary'}>{description}</Text>
         </div>
         {showAddConnector && (
           <CustomConnectorModal

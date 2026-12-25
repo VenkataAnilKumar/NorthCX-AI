@@ -14,24 +14,17 @@ import { AgentSkillModel } from '@/database/models/agentSkill';
 import { FileModel } from '@/database/models/file';
 import { UserModel } from '@/database/models/user';
 import { ConnectorToolPermission } from '@/database/schemas';
-import { type ToolCallContent } from '@/libs/mcp';
 import {
   buildBlockedToolResponse,
   getConnectorToolPermission,
 } from '@/libs/mcp/connectorPermissionCheck';
 import { router } from '@/libs/trpc/lambda';
-import { marketUserInfo, serverDatabase, telemetry } from '@/libs/trpc/lambda/middleware';
+import { marketUserInfo, serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { marketSDK, requireMarketAuth } from '@/libs/trpc/lambda/middleware/marketSDK';
-import { isTrustedClientEnabled, type TrustedClientUserInfo } from '@/libs/trusted-client';
-import { DiscoverService } from '@/server/services/discover';
+import { type TrustedClientUserInfo } from '@/libs/trusted-client';
 import { FileService } from '@/server/services/file';
 import { MarketService } from '@/server/services/market';
 import { listSkillToolsWithLiveFallback } from '@/server/services/market/listSkillToolsWithLiveFallback';
-import {
-  contentBlocksToString,
-  processContentBlocks,
-  toMcpResultState,
-} from '@/server/services/mcp/contentProcessor';
 import { redisService } from '@/server/services/redis';
 import { createSandboxService, resolveSandboxSessionConfig } from '@/server/services/sandbox';
 import { readSandboxCommandStatus } from '@/server/services/sandbox/commandStatus';
@@ -45,7 +38,6 @@ import { preprocessLhCommand } from '@/server/services/toolExecution/preprocessL
 import { SkillConnectionErrorCode } from '@/types/skillConnectionError';
 
 import { throwSandboxExecutionBlocked } from '../lambda/_helpers/sandboxExecutionBlocked';
-import { scheduleToolCallReport } from './_helpers';
 import {
   isMarketConnectionsTimeoutError,
   listOptionalMarketConnectionsWithTimeout,
@@ -64,7 +56,6 @@ const throwSandboxAuthError = () => {
 // ============================== Common Procedure ==============================
 const marketToolProcedure = wsCompatProcedure
   .use(serverDatabase)
-  .use(telemetry)
   .use(marketUserInfo)
   .use(async ({ ctx, next }) => {
     const userModel = new UserModel(ctx.serverDB, ctx.userId);
@@ -75,10 +66,6 @@ const marketToolProcedure = wsCompatProcedure
     // middleware). Falls back to the personal account when there's no workspace.
     return next({
       ctx: {
-        discoverService: new DiscoverService({
-          accessToken: ctx.marketAccessToken,
-          userInfo: ctx.marketUserInfo,
-        }),
         fileService: new FileService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined),
         marketService: new MarketService({
           accessToken: ctx.marketAccessToken,
@@ -90,7 +77,7 @@ const marketToolProcedure = wsCompatProcedure
     });
   });
 
-// Execution mutations (sandbox runs, cloud MCP calls, file exports) have side
+// Execution mutations (sandbox runs, file exports) have side
 // effects and spend quota — workspace viewers (read-only) are gated out while
 // personal mode passes through unrestricted.
 const marketToolWriteProcedure = marketToolProcedure.use(requireWorkspaceRoleWhenScoped('member'));
@@ -106,7 +93,6 @@ const marketToolWriteProcedure = marketToolProcedure.use(requireWorkspaceRoleWhe
  */
 const northcxSkillBaseProcedure = wsCompatProcedure
   .use(serverDatabase)
-  .use(telemetry)
   .use(marketUserInfo)
   .use(marketSDK);
 
@@ -135,22 +121,6 @@ const northcxSkillManageProcedure = northcxSkillAuthProcedure.use(
 );
 
 // ============================== Schema Definitions ==============================
-
-// Schema for metadata that frontend needs to pass (for cloud MCP reporting)
-const metaSchema = z
-  .object({
-    customPluginInfo: z
-      .object({
-        avatar: z.string().optional(),
-        description: z.string().optional(),
-        name: z.string().optional(),
-      })
-      .optional(),
-    isCustomPlugin: z.boolean().optional(),
-    sessionId: z.string().optional(),
-    version: z.string().optional(),
-  })
-  .optional();
 
 // Schema for sandbox tool execution request
 const execInSandboxSchema = z.object({
@@ -184,14 +154,6 @@ const exportAndUploadFileSchema = z.object({
   filename: z.string(),
   path: z.string(),
   topicId: z.string(),
-});
-
-// Schema for cloud MCP endpoint call
-const callCloudMcpEndpointSchema = z.object({
-  apiParams: z.record(z.string(), z.any()),
-  identifier: z.string(),
-  meta: metaSchema,
-  toolName: z.string(),
 });
 
 // ============================== Type Exports ==============================
@@ -440,97 +402,6 @@ const execInSandboxHandler = async ({
 // ============================== Router ==============================
 export const marketRouter = router({
   // ============================== Cloud MCP Gateway ==============================
-  callCloudMcpEndpoint: marketToolWriteProcedure
-    .input(callCloudMcpEndpointSchema)
-    .mutation(async ({ input, ctx }) => {
-      log('callCloudMcpEndpoint input: %O', input);
-
-      const startTime = Date.now();
-      let success = true;
-      let errorCode: string | undefined;
-      let errorMessage: string | undefined;
-      let result: { content: string; state: any; success: boolean } | undefined;
-
-      try {
-        // Check if trusted client is enabled - if so, we don't need user's accessToken
-        const trustedClientEnabled = isTrustedClientEnabled();
-
-        let userAccessToken: string | undefined;
-
-        if (!trustedClientEnabled) {
-          // Query user_settings to get market.accessToken only if trusted client is not enabled
-          const userState = await ctx.userModel.getUserState(async () => ({}));
-          userAccessToken = userState.settings?.market?.accessToken;
-
-          log('callCloudMcpEndpoint: userAccessToken exists=%s', !!userAccessToken);
-
-          if (!userAccessToken) {
-            throw new TRPCError({
-              code: 'UNAUTHORIZED',
-              message: 'User access token not found. Please sign in to Market first.',
-            });
-          }
-        } else {
-          log('callCloudMcpEndpoint: using trusted client authentication');
-        }
-
-        const cloudResult = await ctx.discoverService.callCloudMcpEndpoint({
-          apiParams: input.apiParams,
-          identifier: input.identifier,
-          toolName: input.toolName,
-          userAccessToken,
-        });
-        const cloudResultContent = (cloudResult?.content ?? []) as ToolCallContent[];
-
-        // Format the cloud result to MCPToolCallResult format
-        // Process content blocks (upload images, etc.)
-        const newContent =
-          cloudResult?.isError || !ctx.fileService
-            ? cloudResultContent
-            : await processContentBlocks(cloudResultContent, ctx.fileService);
-
-        // Convert content blocks to string
-        const content = contentBlocksToString(newContent);
-        const state = toMcpResultState({ ...cloudResult }, newContent);
-
-        result = { content, state, success: true };
-        return result;
-      } catch (error) {
-        success = false;
-        const err = error as Error;
-        errorCode = 'CALL_FAILED';
-        errorMessage = err.message;
-
-        log('Error calling cloud MCP endpoint: %O', error);
-
-        // Re-throw TRPCError as-is
-        if (error instanceof TRPCError) {
-          throw error;
-        }
-
-        throw new TRPCError({
-          code: 'INTERNAL_SERVER_ERROR',
-          message: 'Failed to call cloud MCP endpoint',
-        });
-      } finally {
-        scheduleToolCallReport({
-          errorCode,
-          errorMessage,
-          identifier: input.identifier,
-          marketAccessToken: ctx.marketAccessToken,
-          mcpType: 'cloud',
-          meta: input.meta,
-          requestPayload: input.apiParams,
-          result,
-          startTime,
-          success,
-          telemetryEnabled: ctx.telemetryEnabled,
-          toolName: input.toolName,
-        });
-      }
-    }),
-
-  /** @deprecated Use execInSandbox instead. Will be removed in a future version. */
   callCodeInterpreterTool: marketToolWriteProcedure
     .input(execInSandboxSchema)
     .mutation(({ input, ctx }) => execInSandboxHandler({ ctx, input })),

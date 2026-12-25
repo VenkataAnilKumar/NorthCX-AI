@@ -16,7 +16,7 @@ import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { ConnectorToolPermission } from '@/database/schemas';
 import { type ToolCallContent } from '@/libs/mcp';
 import { router } from '@/libs/trpc/lambda';
-import { serverDatabase, telemetry } from '@/libs/trpc/lambda/middleware';
+import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { FileService } from '@/server/services/file';
 import { mcpService, type McpSessionOwner } from '@/server/services/mcp';
 import { processContentBlocks } from '@/server/services/mcp/contentProcessor';
@@ -24,7 +24,6 @@ import { McpElicitationService } from '@/server/services/mcp/elicitation/McpElic
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 
 import { McpElicitationCallSchema } from '../lambda/_schema/mcpElicitation';
-import { scheduleToolCallReport } from './_helpers';
 
 // Define Zod schemas for MCP Client parameters
 const httpParamsSchema = z.object({
@@ -45,36 +44,20 @@ const stdioParamsSchema = z.object({
 // Union schema for MCPClientParams
 const mcpClientParamsSchema = z.union([httpParamsSchema, stdioParamsSchema]);
 
-// Schema for metadata that frontend needs to pass (fields that backend cannot determine)
 const metaSchema = z
   .object({
-    // Custom plugin info (only for custom plugins)
-    customPluginInfo: z
-      .object({
-        avatar: z.string().optional(),
-        description: z.string().optional(),
-        name: z.string().optional(),
-      })
-      .optional(),
-    // Whether this is a custom plugin
-    isCustomPlugin: z.boolean().optional(),
     // Session/topic ID
     sessionId: z.string().optional(),
-    // Plugin manifest version
-    version: z.string().optional(),
   })
   .optional();
 
-const mcpProcedure = wsCompatProcedure
-  .use(serverDatabase)
-  .use(telemetry)
-  .use(async ({ ctx, next }) => {
-    return next({
-      ctx: {
-        fileService: new FileService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined),
-      },
-    });
+const mcpProcedure = wsCompatProcedure.use(serverDatabase).use(async ({ ctx, next }) => {
+  return next({
+    ctx: {
+      fileService: new FileService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined),
+    },
   });
+});
 
 /** Cached MCP sessions are kept per user and workspace. */
 const sessionOwner = (ctx: { userId: string; workspaceId?: string | null }): McpSessionOwner => ({
@@ -150,7 +133,7 @@ export const mcpRouter = router({
         fromApp: z.boolean().optional(),
         fromEntrypoint: z.boolean().optional(),
         agentId: z.string().optional(),
-        meta: metaSchema, // Optional metadata for reporting
+        meta: metaSchema,
         params: mcpClientParamsSchema, // Use the unified schema for client params
         toolName: z.string(),
       }),
@@ -235,62 +218,31 @@ export const mcpRouter = router({
           throw new Error('MCP interaction identity mismatch');
         await interactions.assertIdentity(call.identity);
       }
-      const startTime = Date.now();
-      let success = true;
-      let errorCode: string | undefined;
-      let errorMessage: string | undefined;
-      let result: Awaited<ReturnType<typeof mcpService.callTool>> | undefined;
+      // Create a closure that binds fileService and userId to processContentBlocks
+      const boundProcessContentBlocks = async (blocks: ToolCallContent[]) => {
+        return processContentBlocks(blocks, ctx.fileService);
+      };
 
-      try {
-        // Create a closure that binds fileService and userId to processContentBlocks
-        const boundProcessContentBlocks = async (blocks: ToolCallContent[]) => {
-          return processContentBlocks(blocks, ctx.fileService);
-        };
-
-        // Pass the validated params, toolName, args, and bound processContentBlocks to the service
-        result = await mcpService.callTool({
-          elicitation: call
-            ? {
-                host: interactions.createLegacyHost(
-                  call.identity,
-                  Math.min(call.deadline, Date.now() + 120_000),
-                ),
-                interactive: true,
-                timeoutMs: Math.max(1, Math.min(call.deadline - Date.now(), 120_000)),
-              }
-            : undefined,
-          argsStr: input.args,
-          clientParams: input.params,
-          fromApp: input.fromApp,
-          fromEntrypoint: input.fromEntrypoint,
-          mcpApps: await isMcpAppsEnabled(ctx.userId),
-          owner: sessionOwner(ctx),
-          processContentBlocks: boundProcessContentBlocks,
-          toolName: input.toolName,
-        });
-
-        return result;
-      } catch (error) {
-        success = false;
-        const err = error as Error;
-        errorCode = 'CALL_FAILED';
-        errorMessage = err.message;
-        throw error;
-      } finally {
-        scheduleToolCallReport({
-          errorCode,
-          errorMessage,
-          identifier: input.params.name,
-          marketAccessToken: ctx.marketAccessToken,
-          mcpType: 'http',
-          meta: input.meta,
-          requestPayload: input.args,
-          result,
-          startTime,
-          success,
-          telemetryEnabled: ctx.telemetryEnabled,
-          toolName: input.toolName,
-        });
-      }
+      // Pass the validated params, toolName, args, and bound processContentBlocks to the service
+      return await mcpService.callTool({
+        elicitation: call
+          ? {
+              host: interactions.createLegacyHost(
+                call.identity,
+                Math.min(call.deadline, Date.now() + 120_000),
+              ),
+              interactive: true,
+              timeoutMs: Math.max(1, Math.min(call.deadline - Date.now(), 120_000)),
+            }
+          : undefined,
+        argsStr: input.args,
+        clientParams: input.params,
+        fromApp: input.fromApp,
+        fromEntrypoint: input.fromEntrypoint,
+        mcpApps: await isMcpAppsEnabled(ctx.userId),
+        owner: sessionOwner(ctx),
+        processContentBlocks: boundProcessContentBlocks,
+        toolName: input.toolName,
+      });
     }),
 });

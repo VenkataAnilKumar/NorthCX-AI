@@ -16,16 +16,13 @@ import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
 import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
 import { getCliConnectorById, resolveConnectorCatalogItem } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
-import { AlertCircle, Loader2, Square, SquareCheckBig, SquareMinus, X } from 'lucide-react';
+import { AlertCircle, Square, SquareCheckBig, SquareMinus, X } from 'lucide-react';
 import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
 import PluginAvatar from '@/components/Plugins/PluginAvatar';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useIsDark } from '@/hooks/useIsDark';
-import { useDiscoverStore } from '@/store/discover';
-import { pluginSelectors as discoverPluginSelectors } from '@/store/discover/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import {
@@ -71,21 +68,6 @@ const EMPTY_CONNECTORS: ReturnType<typeof connectorSelectors.connectorList> = []
 const emptyConnectorList = () => EMPTY_CONNECTORS;
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
-  loadingIcon: css`
-    flex-shrink: 0;
-    color: ${cssVar.colorTextSecondary};
-    animation: spin 1s linear infinite;
-
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-  `,
   notInstalledTag: css`
     border-color: ${cssVar.colorWarningBorder};
     background: ${cssVar.colorWarningBg};
@@ -205,7 +187,7 @@ const PluginTag = memo<PluginTagProps>(
 
     // Extract identifier
     const identifier = typeof pluginId === 'string' ? pluginId : pluginId?.identifier;
-    const showMarketSkillIcon = useToolStore(
+    const isImportedSkill = useToolStore(
       (s) =>
         variant === 'row' &&
         isSkill &&
@@ -260,9 +242,6 @@ const PluginTag = memo<PluginTagProps>(
       connectorSelectors.marketplaceMcpConnectors,
       isEqual,
     );
-
-    // Check if plugin is installed
-    const isInstalled = useToolStore(pluginSelectors.isPluginInstalled(identifier));
 
     // Try to find in local lists first (including Composio and NorthCXSkill)
     const localMeta = useMemo(() => {
@@ -414,49 +393,26 @@ const PluginTag = memo<PluginTagProps>(
       useAllMetaList,
     ]);
 
-    // Fetch from remote if not found locally
-    const usePluginDetail = useDiscoverStore((s) => s.useFetchPluginDetail);
-    const { isLoading, queryKey } = usePluginDetail({
-      identifier: !localMeta && !isInstalled ? identifier : undefined,
-      withManifest: false,
-    });
-    // The replica view of this identifier; the sync hook only reports the fetch flags.
-    const remoteData = useDiscoverStore(discoverPluginSelectors.pluginDetail(queryKey));
-
     // Determine final metadata
     const meta = localMeta || {
       availableInWeb: true,
-      avatar: remoteData?.avatar,
       isInstalled: false,
-      title: remoteData?.title || identifier,
+      title: identifier,
       type: 'plugin' as const,
     };
 
-    // Use identifier as title when loading, otherwise use meta.title
     const displayTitle = meta.title;
     const isDesktopOnly = showDesktopOnlyLabel && !meta.availableInWeb;
 
     // Render icon based on type
     const renderIcon = () => {
-      // Show loading spinner when loading
-      if (isLoading) {
-        return <Loader2 className={styles.loadingIcon} size={ICON_SIZE.sm} />;
-      }
-
       // Show warning icon when not installed
       if (!meta.isInstalled) {
         return <AlertCircle className={styles.warningIcon} size={ICON_SIZE.sm} />;
       }
 
-      if (showMarketSkillIcon) {
-        return (
-          <MarketSkillIcon
-            fallback={<Icon icon={SkillsIcon} size={ICON_SIZE.md} />}
-            identifier={identifier}
-            name={displayTitle}
-            size={ICON_SIZE.md}
-          />
-        );
+      if (isImportedSkill) {
+        return <Icon icon={SkillsIcon} size={ICON_SIZE.md} />;
       }
 
       // Composio type has icon property
@@ -497,15 +453,13 @@ const PluginTag = memo<PluginTagProps>(
       if (isDesktopOnly) {
         text += ` (${t('tools.desktopOnly', { defaultValue: 'Desktop Only' })})`;
       }
-      // Don't show "Not Installed" when loading
-      if (!meta.isInstalled && !isLoading) {
+      if (!meta.isInstalled) {
         text += ` (${t('tools.notInstalled', { defaultValue: 'Not Installed' })})`;
       }
       return text;
     };
 
-    // Only show error state when not installed and not loading
-    const showErrorState = !meta.isInstalled && !isLoading;
+    const showErrorState = !meta.isInstalled;
 
     // The tools an item brings, for its count and its details.
     const builtinApi = useToolStore(

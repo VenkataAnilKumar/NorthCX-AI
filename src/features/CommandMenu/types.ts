@@ -21,7 +21,7 @@ export interface Context {
 }
 
 export type MenuContext =
-  'general' | 'agent' | 'group' | 'resource' | 'settings' | 'memory' | 'community' | 'page';
+  'general' | 'agent' | 'group' | 'resource' | 'settings' | 'memory' | 'page';
 
 export type ContextType = Extract<
   MenuContext,

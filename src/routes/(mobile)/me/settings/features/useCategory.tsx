@@ -25,10 +25,6 @@ import { useTranslation } from 'react-i18next';
 
 import { useCodingPlansTab } from '@/business/client/hooks/useCodingPlansTab';
 import { type CellProps } from '@/components/Cell';
-import {
-  MARKETPLACE_INSTALLED_MCP_PATH,
-  MARKETPLACE_INSTALLED_SKILLS_PATH,
-} from '@/features/Marketplace/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { SettingsTabs } from '@/store/global/initialState';
 import {
@@ -59,7 +55,7 @@ export interface CategoryGroup {
 
 export const useCategory = (): CategoryGroup[] => {
   const navigate = useWorkspaceAwareNavigate();
-  const { t } = useTranslation(['setting', 'auth', 'discover', 'subscription']);
+  const { t } = useTranslation(['setting', 'auth', 'subscription']);
   const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
@@ -124,12 +120,7 @@ export const useCategory = (): CategoryGroup[] => {
         key: SettingsTabs.ServiceModel,
         label: t('setting:tab.serviceModel'),
       }),
-      {
-        icon: SkillsIcon,
-        key: SettingsTabs.Skill,
-        label: t('setting:tab.skill'),
-        onClick: () => navigate(MARKETPLACE_INSTALLED_SKILLS_PATH),
-      },
+      makeItem({ icon: SkillsIcon, key: SettingsTabs.Skill, label: t('setting:tab.skill') }),
       makeItem({ icon: TagIcon, key: SettingsTabs.Labels, label: t('setting:tab.labels') }),
       makeItem({ icon: BrainCircuit, key: SettingsTabs.Memory, label: t('setting:tab.memory') }),
       ENABLE_TOOL_CHANNEL_SETTINGS &&
@@ -137,12 +128,7 @@ export const useCategory = (): CategoryGroup[] => {
     ].filter((item): item is CategoryItem => Boolean(item));
 
     const connection: CategoryItem[] = [
-      {
-        icon: Cable,
-        key: SettingsTabs.Mcp,
-        label: t('discover:tab.mcp'),
-        onClick: () => navigate(MARKETPLACE_INSTALLED_MCP_PATH),
-      },
+      makeItem({ icon: Cable, key: SettingsTabs.Connector, label: t('setting:tab.connector') }),
       marketplaceConfigured &&
         makeItem({ icon: KeyRound, key: SettingsTabs.Creds, label: t('setting:tab.creds') }),
     ].filter((item): item is CategoryItem => Boolean(item));

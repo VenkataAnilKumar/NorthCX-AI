@@ -30,12 +30,10 @@ const useSectionRenders = (): ((key: string) => boolean) => {
   const recentCount = useHomeStore(
     (s) => homeRecentSelectors.query(createRecentQueryKey(recentPageSize + 1))(s)?.length,
   );
-  const { bottomMenuItems, topNavItems } = useNavLayout();
+  const { topNavItems } = useNavLayout();
 
   return useMemo(() => {
-    const links = new Set(
-      [...topNavItems, ...bottomMenuItems].filter((item) => !item.hidden).map((item) => item.key),
-    );
+    const links = new Set(topNavItems.filter((item) => !item.hidden).map((item) => item.key));
 
     return (key: string) => {
       switch (key) {
@@ -63,15 +61,7 @@ const useSectionRenders = (): ((key: string) => boolean) => {
         }
       }
     };
-  }, [
-    bottomMenuItems,
-    channelsEnabled,
-    favoriteCount,
-    favoritesError,
-    isLogin,
-    recentCount,
-    topNavItems,
-  ]);
+  }, [channelsEnabled, favoriteCount, favoritesError, isLogin, recentCount, topNavItems]);
 };
 
 /**

@@ -954,7 +954,7 @@ export const useControls = ({
   );
 
   // Distinguish community plugins and custom plugins.
-  // Whitelist `type === 'plugin'` (matching /marketplace/skill/installed) so connected
+  // Whitelist `type === 'plugin'` so connected
   // integrations (Composio/NorthCX Skill gateway plugins with other sources like
   // 'self'/'builtin') don't leak in here and duplicate the brand-icon items
   // already rendered under the NorthCX group.

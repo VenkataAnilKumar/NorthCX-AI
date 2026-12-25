@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ICON_SIZE } from '@/const/iconSize';
 import { ScrollSignalProvider } from '@/features/ChatInput/ActionBar/Tools/ScrollSignalContext';
 import ToolsList, { toolsListStyles } from '@/features/ChatInput/ActionBar/Tools/ToolsList';
-import { MARKETPLACE_INSTALLED_CONNECTORS_PATH } from '@/features/Marketplace/paths';
+import { CONNECTOR_SETTINGS_PATH } from '@/features/Settings/skill/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityVars } from '@/styles/densityVars';
 
@@ -121,7 +121,7 @@ const PopoverContent = memo<PopoverContentProps>((props) => {
           tabIndex={0}
           onClick={() => {
             onClose?.();
-            navigate(MARKETPLACE_INSTALLED_CONNECTORS_PATH);
+            navigate(CONNECTOR_SETTINGS_PATH);
           }}
         >
           <div className={toolsListStyles.itemIcon}>

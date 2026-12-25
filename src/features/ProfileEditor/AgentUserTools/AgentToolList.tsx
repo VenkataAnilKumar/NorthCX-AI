@@ -15,7 +15,7 @@ import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDrop
 import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
 import { useControls } from '@/features/ChatInput/ActionBar/Tools/useControls';
 import { createStore, Provider } from '@/features/ChatInput/store';
-import { buildInstalledDetailPath } from '@/features/Marketplace/paths';
+import { buildConnectorDetailPath } from '@/features/Settings/skill/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
@@ -148,8 +148,7 @@ const Tools = ({ agentId, group, onOpenDetail }: Props) => {
               navigate(
                 connector.agentId
                   ? ownConnectionSettingsPath(connector.id)
-                  : buildInstalledDetailPath(
-                      'mcp',
+                  : buildConnectorDetailPath(
                       connector.identifier,
                       'mcp-connector',
                       connector.visibility,

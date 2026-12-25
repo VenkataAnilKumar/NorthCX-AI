@@ -1,26 +1,21 @@
 import {
-  MarketAPIError,
   type MarketSDK,
   type OrgRef,
   orgRefToPathSegment,
-  type PublishPluginParams,
   type RunBuildInToolsContext,
 } from '@lobehub/market-sdk';
 import { type NorthCXToolManifest } from '@northcx/context-engine';
-import { CacheRevalidate, CacheTag } from '@northcx/types';
-import { GITHUB_PUBLISHER_PROVIDER_ID } from '@northcx/types/discover/mcpPublish';
 import debug from 'debug';
 import pMap from 'p-map';
 
 import { type TrustedClientUserInfo } from '@/libs/trusted-client';
-import { generateTrustedClientToken, getTrustedClientTokenForSession } from '@/libs/trusted-client';
+import { generateTrustedClientToken } from '@/libs/trusted-client';
 import { redisService } from '@/server/services/redis';
 import {
   createSandboxStorageClient,
   type SandboxStorageClient,
 } from '@/server/services/sandbox/storageFiles';
 import { getToolAccessDeniedError } from '@/server/services/toolExecution/errorClassification';
-import type { RouteRequest } from '@/server/utils/routeRequest';
 
 import { getMarketPublicBaseUrl, getMarketServerBaseUrl } from './baseUrl';
 import {
@@ -56,17 +51,6 @@ const NORTHCX_SKILL_PROVIDER_LABELS: Record<string, string> = {
 };
 
 // ============================== Helper Functions ==============================
-
-/**
- * Extract access token from Authorization header
- */
-export function extractAccessToken(req: RouteRequest): string | undefined {
-  const authHeader = req.headers.get('authorization');
-  if (authHeader?.startsWith('Bearer ')) {
-    return authHeader.slice(7);
-  }
-  return undefined;
-}
 
 export interface NorthCXSkillExecuteParams {
   args: Record<string, any>;
@@ -148,10 +132,6 @@ export interface MarketServiceOptions {
  *
  * Usage:
  * ```typescript
- * // From Next.js request (API Routes) - recommended
- * const marketService = await MarketService.createFromRequest(req);
- * await marketService.submitFeedback({ ... });
- *
  * // With user authentication
  * const service = new MarketService({ accessToken, userInfo });
  *
@@ -212,22 +192,6 @@ export class MarketService {
       !!clientCredentials,
       ownerAccountId ?? 'none',
     );
-  }
-
-  // ============================== Factory Methods ==============================
-
-  /**
-   * Create MarketService from Next.js request (server-side only)
-   * Extracts accessToken from Authorization header and trustedClientToken from session
-   */
-  static async createFromRequest(req: RouteRequest): Promise<MarketService> {
-    const accessToken = extractAccessToken(req);
-    const trustedClientToken = await getTrustedClientTokenForSession();
-
-    return new MarketService({
-      accessToken,
-      trustedClientToken,
-    });
   }
 
   /**
@@ -365,29 +329,6 @@ export class MarketService {
     });
   }
 
-  // ============================== Client Methods ==============================
-
-  /**
-   * Register client for M2M authentication
-   */
-  async registerClient(params: {
-    clientName: string;
-    clientType: string;
-    deviceId: string;
-    platform?: string;
-    version?: string;
-  }) {
-    // @ts-ignore
-    return this.market.registerClient(params);
-  }
-
-  /**
-   * Fetch M2M token with client credentials
-   */
-  async fetchM2MToken() {
-    return this.market.fetchM2MToken();
-  }
-
   // ============================== Skills Methods ==============================
 
   /**
@@ -435,278 +376,12 @@ export class MarketService {
   }
 
   /**
-   * Call a skill tool
-   */
-  async callSkillTool(provider: string, params: { args: Record<string, any>; tool: string }) {
-    return this.market.skills.callTool(provider, params);
-  }
-
-  /**
-   * List user's connected skills
-   */
-  async listSkillConnections() {
-    return this.market.connect.listConnections();
-  }
-
-  // ============================== Plugin Methods ==============================
-
-  /**
-   * Call cloud MCP endpoint
-   */
-  async callCloudMcpEndpoint(
-    params: {
-      apiParams: Record<string, any>;
-      identifier: string;
-      toolName: string;
-    },
-    options?: {
-      headers?: Record<string, string>;
-    },
-  ) {
-    return this.market.plugins.callCloudGateway(params, options);
-  }
-
-  /**
    * Export file from sandbox to upload URL
    */
   async exportFile(params: { path: string; uploadUrl: string }, context: RunBuildInToolsContext) {
     const { path, uploadUrl } = params;
 
     return this.market.plugins.runBuildInTool('exportFile', { path, uploadUrl }, context);
-  }
-
-  /**
-   * Get plugin manifest
-   */
-  async getPluginManifest(params: {
-    identifier: string;
-    install?: boolean;
-    locale?: string;
-    version?: string;
-  }) {
-    return this.market.plugins.getPluginManifest(params);
-  }
-
-  /**
-   * Report plugin installation
-   */
-  async reportPluginInstallation(params: any) {
-    return this.market.plugins.reportInstallation(params);
-  }
-
-  /**
-   * Report plugin call
-   */
-  async reportPluginCall(params: any) {
-    return this.market.plugins.reportCall(params);
-  }
-
-  /**
-   * Create plugin event
-   */
-  async createPluginEvent(params: any) {
-    return this.market.plugins.createEvent(params);
-  }
-
-  // ============================== MCP Owner Management Methods ==============================
-
-  /**
-   * List MCP plugins owned by the authenticated user
-   */
-  async listOwnPlugins() {
-    log('listOwnPlugins');
-
-    return this.market.userPublish.listPlugins() as Promise<{
-      data: Array<
-        Awaited<ReturnType<MarketSDK['userPublish']['listPlugins']>>['data'][number] & {
-          enrichment?: {
-            error?: string | null;
-            reason?: string | null;
-            status: 'degraded' | 'failed' | 'processing' | 'skipped' | 'succeeded';
-            updatedAt: string;
-            workflowRunId?: string;
-          } | null;
-          hasReadme?: boolean;
-          license?: string | null;
-          metadataRefresh?: {
-            error?: string | null;
-            reason?: string | null;
-            status: 'failed' | 'succeeded';
-            updatedAt: string;
-          } | null;
-          repositoryUrl?: string | null;
-        }
-      >;
-    }>;
-  }
-
-  /**
-   * Claim ownership of an existing MCP plugin by identifier
-   */
-  async claimPlugin(identifier: string, options?: { repositoryUrl?: string }) {
-    log('claimPlugin: %s, options: %O', identifier, options);
-
-    return this.market.userPublish.claimAssetByIdentifier(identifier, 'plugin', options);
-  }
-
-  /**
-   * Publish an owner-declared MCP plugin and start repository enrichment
-   */
-  async publishPlugin(params: PublishPluginParams) {
-    log('publishPlugin: %s@%s (%s)', params.identifier, params.version, params.gitUrl);
-
-    return this.market.userPublish.publishPlugin(params);
-  }
-
-  /**
-   * Publish a new version or merge metadata updates into an owned MCP plugin
-   */
-  async publishPluginVersion(
-    identifier: string,
-    data: Parameters<MarketSDK['userPublish']['publishPluginVersion']>[1],
-  ) {
-    log('publishPluginVersion: %s@%s', identifier, data.version);
-
-    return this.market.userPublish.publishPluginVersion(identifier, data);
-  }
-
-  /**
-   * Update the listing status of an owned MCP plugin (publish / unpublish)
-   */
-  async updatePluginStatus(identifier: string, status: 'published' | 'unpublished') {
-    log('updatePluginStatus: %s -> %s', identifier, status);
-
-    return this.market.userPublish.updatePluginStatus(identifier, status);
-  }
-
-  /**
-   * Permanently delete an owned MCP plugin
-   */
-  async deletePlugin(identifier: string) {
-    log('deletePlugin: %s', identifier);
-
-    return this.market.userPublish.deletePlugin(identifier);
-  }
-
-  /**
-   * Refresh README and repository metadata (language, license, stars) for an owned plugin
-   */
-  async refreshPlugin(identifier: string): Promise<{
-    hasReadme: boolean;
-    identifier: string;
-    license: string | null;
-    licenseStatus?: 'found' | 'not_found';
-    readmeStatus?: 'found' | 'not_found';
-    repositoryUrl: string;
-    stars: number | null;
-    status: 'succeeded';
-    updated: boolean;
-    version: string;
-  }> {
-    log('refreshPlugin: %s', identifier);
-
-    const url = new URL(
-      `/api/v1/user/plugins/${encodeURIComponent(identifier)}/refresh`,
-      getMarketServerBaseUrl(),
-    );
-    const response = await fetch(url, {
-      headers: {
-        ...this.oauthProxyHeaders,
-        Accept: 'application/json',
-      },
-      method: 'POST',
-    });
-
-    const body = await response.json().catch(() => undefined);
-    if (!response.ok) {
-      throw new MarketAPIError(response.status, response.statusText, body);
-    }
-
-    return body;
-  }
-
-  /**
-   * Start isolated GitHub OAuth connection flow for Market publisher verification
-   */
-  async authorizeGithubConnect(params?: Parameters<MarketSDK['connect']['authorize']>[1]) {
-    log('authorizeGithubConnect: %O', params);
-
-    return params
-      ? this.market.connect.authorize(GITHUB_PUBLISHER_PROVIDER_ID, params)
-      : this.market.connect.authorize(GITHUB_PUBLISHER_PROVIDER_ID);
-  }
-
-  /**
-   * Check isolated GitHub publisher OAuth connection token health for the authenticated user
-   */
-  async getGithubConnectHealth() {
-    log('getGithubConnectHealth');
-
-    return this.market.connect.getHealth(GITHUB_PUBLISHER_PROVIDER_ID);
-  }
-
-  /**
-   * Check isolated GitHub publisher OAuth connection status for the authenticated user
-   */
-  async getGithubConnectStatus() {
-    log('getGithubConnectStatus');
-
-    return this.market.connect.getStatus(GITHUB_PUBLISHER_PROVIDER_ID);
-  }
-
-  /**
-   * Revoke isolated GitHub publisher OAuth connection for the authenticated user
-   */
-  async revokeGithubConnect() {
-    log('revokeGithubConnect');
-
-    return this.market.connect.revoke(GITHUB_PUBLISHER_PROVIDER_ID);
-  }
-
-  // ============================== Agent Methods ==============================
-
-  /**
-   * Get agent detail
-   */
-  async getAgentDetail(identifier: string, options?: { locale?: string; version?: string }) {
-    return this.market.agents.getAgentDetail(identifier, options);
-  }
-
-  /**
-   * Get agent list
-   */
-  async getAgentList(params?: any) {
-    return this.market.agents.getAgentList(params);
-  }
-
-  /**
-   * Increase agent install count
-   */
-  async increaseAgentInstallCount(identifier: string) {
-    return this.market.agents.increaseInstallCount(identifier);
-  }
-
-  /**
-   * Create agent event
-   */
-  async createAgentEvent(params: any) {
-    return this.market.agents.createEvent(params);
-  }
-
-  // ============================== Agent Group Methods ==============================
-
-  /**
-   * Get agent group detail
-   */
-  async getAgentGroupDetail(identifier: string, options?: { locale?: string; version?: number }) {
-    return this.market.agentGroups.getAgentGroupDetail(identifier, options);
-  }
-
-  /**
-   * Get agent group list
-   */
-  async getAgentGroupList(params?: any) {
-    return this.market.agentGroups.getAgentGroupList(params);
   }
 
   // ============================== User Methods ==============================
@@ -716,120 +391,6 @@ export class MarketService {
    */
   async getUserProfile(username: string, options?: { locale?: string }) {
     return this.market.user.getUserInfo(username, options);
-  }
-
-  /**
-   * Register user on market and optionally follow another user
-   */
-  async registerUser(params: { followUserId?: string; registerUserId: string }): Promise<void> {
-    await this.market.user.register(params);
-  }
-
-  // ============================== Skills Methods (using SDK) ==============================
-
-  /**
-   * Search for skills in the NorthCX Market
-   */
-  async searchSkill(params: {
-    category?: string;
-    locale?: string;
-    order?: 'asc' | 'desc';
-    page?: number;
-    pageSize?: number;
-    q?: string;
-    sort?:
-      | 'createdAt'
-      | 'forks'
-      | 'installCount'
-      | 'name'
-      | 'recommended'
-      | 'relevance'
-      | 'stars'
-      | 'updatedAt'
-      | 'watchers';
-  }) {
-    log('searchSkill: %O', params);
-
-    // Cache the catalogue the same way every other discover list is cached
-    // (see DiscoverService.getMcpList). Without this the skill store was the one
-    // browse surface that hit Market on every open and every page, which is why
-    // it — alone among the store's tabs — went down whenever the upstream was
-    // throttled or a credential went stale. The MCP tab looked healthy through
-    // the same incidents only because it was being served from this cache.
-    const result = await this.market.marketSkills.getSkillList(params, {
-      next: {
-        revalidate: CacheRevalidate.List,
-        tags: [CacheTag.Discover, CacheTag.Skills],
-      },
-    });
-
-    log('searchSkill response: %O', result);
-
-    return result;
-  }
-
-  /**
-   * Get skill detail from market
-   */
-  async getSkillDetail(identifier: string, options?: { locale?: string; version?: string }) {
-    log('getSkillDetail: %s, options: %O', identifier, options);
-
-    const result = await this.market.marketSkills.getSkillDetail(identifier, options);
-
-    log('getSkillDetail response: %O', result);
-
-    return result;
-  }
-
-  /**
-   * Get skill comments from market
-   */
-  async getSkillComments(
-    identifier: string,
-    params?: {
-      order?: 'asc' | 'desc';
-      page?: number;
-      pageSize?: number;
-      sort?: 'createdAt' | 'upvotes';
-    },
-  ) {
-    log('getSkillComments: %s, params: %O', identifier, params);
-
-    return this.market.marketSkills.getComments(identifier, params);
-  }
-
-  /**
-   * Get skill rating distribution from market
-   */
-  async getSkillRatingDistribution(identifier: string) {
-    log('getSkillRatingDistribution: %s', identifier);
-
-    return this.market.marketSkills.getRatingDistribution(identifier);
-  }
-
-  /**
-   * Get skill download URL from market
-   */
-  getSkillDownloadUrl(identifier: string, version?: string): string {
-    return this.market.marketSkills.getDownloadUrl(identifier, version);
-  }
-
-  /**
-   * Download skill ZIP directly
-   */
-  async downloadSkill(identifier: string, version?: string) {
-    log('downloadSkill: %s, version: %s', identifier, version);
-
-    return this.market.marketSkills.downloadSkill(identifier, version);
-  }
-
-  /**
-   * Get skill categories
-   */
-  async getSkillCategories(params?: { locale?: string; q?: string }) {
-    log('getSkillCategories: %O', params);
-
-    return this.market.marketSkills.getCategories(params);
   }
 
   /**

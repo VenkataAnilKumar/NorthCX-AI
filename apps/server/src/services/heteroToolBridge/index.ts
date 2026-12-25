@@ -22,7 +22,7 @@ import { agentOperations, ConnectorToolPermission } from '@/database/schemas';
 import type { NorthCXDatabase } from '@/database/type';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import { withRequestConnectorCallers } from '@/server/routers/lambda/_helpers/connectorCallContext';
+import { resolveRequestFileService } from '@/server/routers/lambda/_helpers/requestFileService';
 import { resolveHeteroTopicWorkspace } from '@/server/routers/lambda/aiAgent/guards';
 import { resolveRunSettings } from '@/server/services/aiAgent/pipeline/runSettings';
 import { createRunFacts } from '@/server/services/aiAgent/runFacts';
@@ -166,7 +166,6 @@ export class HeteroToolBridge {
   constructor(
     private readonly db: NorthCXDatabase,
     private readonly run: HeteroToolRun,
-    private readonly options: { marketAccessToken?: string } = {},
   ) {}
 
   /**
@@ -722,7 +721,7 @@ export class HeteroToolBridge {
   private connectorContext = () => {
     this.connectorCtx ??= (async () => {
       const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
-      return buildConnectorContext(this.db, this.run, gateKeeper, this.options.marketAccessToken);
+      return buildConnectorContext(this.db, this.run, gateKeeper);
     })();
     return this.connectorCtx;
   };
@@ -767,21 +766,19 @@ const buildConnectorContext = (
   db: NorthCXDatabase,
   { userId, workspaceId }: HeteroToolRun,
   gateKeeper: Awaited<ReturnType<typeof KeyVaultsGateKeeper.initWithEnvKey>>,
-  marketAccessToken?: string,
-) =>
-  withRequestConnectorCallers({
-    agentModel: new AgentModel(db, userId, workspaceId),
-    connectorLinkModel: new ConnectorLinkModel(db, userId, workspaceId, gateKeeper),
-    connectorModel: new ConnectorModel(db, userId, workspaceId, gateKeeper),
-    // A private agent's run may resolve its owner's personal connector, whose tool rows live
-    // in the personal scope.
-    connectorToolModel: new ConnectorToolModel(db, userId, workspaceId, { agentRun: true }),
-    marketAccessToken,
-    pluginModel: new PluginModel(db, userId, workspaceId),
-    serverDB: db,
-    userId,
-    workspaceId,
-  });
+) => ({
+  agentModel: new AgentModel(db, userId, workspaceId),
+  connectorLinkModel: new ConnectorLinkModel(db, userId, workspaceId, gateKeeper),
+  connectorModel: new ConnectorModel(db, userId, workspaceId, gateKeeper),
+  // A private agent's run may resolve its owner's personal connector, whose tool rows live
+  // in the personal scope.
+  connectorToolModel: new ConnectorToolModel(db, userId, workspaceId, { agentRun: true }),
+  pluginModel: new PluginModel(db, userId, workspaceId),
+  resolveFileService: () => resolveRequestFileService({ serverDB: db, userId, workspaceId }),
+  serverDB: db,
+  userId,
+  workspaceId,
+});
 
 const toExecResult = (result: {
   content?: unknown;

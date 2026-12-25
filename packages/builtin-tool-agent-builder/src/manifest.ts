@@ -24,56 +24,24 @@ export const AgentBuilderManifest: BuiltinToolManifest = {
         type: 'object',
       },
     },
-    {
-      description:
-        'Search for tools (MCP plugins) in the marketplace. Users can browse and install tools directly from the search results. Use this when users want to find new tools or capabilities.',
-      name: AgentBuilderApiName.searchMarketTools,
-      parameters: {
-        properties: {
-          category: {
-            description:
-              'Optional: filter by category. Available categories: developer, productivity, web-search, tools, media-generate, etc.',
-            type: 'string',
-          },
-          pageSize: {
-            description: 'Optional: number of results to return (default: 10, max: 20).',
-            type: 'number',
-          },
-          query: {
-            description:
-              'Optional: search keywords to find specific tools. Leave empty to browse all available tools.',
-            type: 'string',
-          },
-        },
-        required: [],
-        type: 'object',
-      },
-    },
     // Note: searchOfficialTools is removed because official tools are now
     // automatically injected into the conversation context
 
     // ==================== Write Operations ====================
     {
       description:
-        'Install a plugin for the agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. For MCP marketplace plugins, it will install and enable the plugin. For Composio tools and NorthCXSkill providers that need OAuth, it will initiate the connection flow and wait for user to complete authorization.',
+        'Install a plugin for the agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. It turns on a builtin tool, a connector the user added, or an installed plugin. For Composio tools and NorthCXSkill providers that need OAuth, it will initiate the connection flow and wait for user to complete authorization.',
       // An install adds a third-party endpoint the agent's later runs call
       humanIntervention: 'always',
       name: AgentBuilderApiName.installPlugin,
       parameters: {
         properties: {
           identifier: {
-            description:
-              'The plugin identifier to install (e.g., "mcp-tavily-search", "google-calendar")',
-            type: 'string',
-          },
-          source: {
-            description:
-              'Plugin source type: "market" for MCP marketplace plugins, "official" for builtin/Composio/NorthCXSkill tools',
-            enum: ['market', 'official'],
+            description: 'The plugin identifier to install (e.g., "google-calendar")',
             type: 'string',
           },
         },
-        required: ['identifier', 'source'],
+        required: ['identifier'],
         type: 'object',
       },
     },

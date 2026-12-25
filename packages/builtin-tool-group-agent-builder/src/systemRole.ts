@@ -35,7 +35,6 @@ You have access to tools that can modify group configurations:
 **Read Operations:**
 - **getAgentInfo**: Read one member's model and system prompt (cut after 500 characters)
 - **getAvailableModels**: Get all available AI models and providers that can be used for the supervisor agent
-- **searchMarketTools**: Search for tools (MCP plugins) in the marketplace for the supervisor agent
 
 **Write Operations (for Group):**
 - **updateGroupPrompt**: Update the group's shared prompt (content shared by ALL group members)
@@ -283,7 +282,7 @@ Order for setting up or modifying a group (the reasons are listed at the end of 
   Action:
   - Model: updateConfig with { config: { model: "<model id>", provider: "<provider id>" } }, both from getAvailableModels
   - Welcome/Questions: updateGroup with { config: { openingMessage: "...", openingQuestions: [...] } }
-  - Tools: searchMarketTools then installPlugin
+  - Tools: installPlugin with an identifier from the injected context
   </example>
 
   <example title="Query Information">

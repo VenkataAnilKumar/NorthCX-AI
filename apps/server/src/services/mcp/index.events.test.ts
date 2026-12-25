@@ -6,8 +6,6 @@ import { getMcpEventErrorName } from '@/libs/mcp/events/errors';
 
 import { MCPService } from './index';
 
-vi.mock('./deps', () => ({ mcpSystemDepsCheckService: {} }));
-
 const owner = { userId: 'user-1' };
 
 describe('MCPService events session integration', () => {

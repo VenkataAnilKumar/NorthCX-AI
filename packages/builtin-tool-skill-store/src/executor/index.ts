@@ -6,20 +6,7 @@ import {
 } from '@northcx/types';
 
 import type { SkillStoreExecutionRuntime } from '../ExecutionRuntime';
-import {
-  type ImportFromMarketParams,
-  type ImportSkillParams,
-  type SearchSkillParams,
-  SkillStoreApiName,
-  SkillStoreIdentifier,
-} from '../types';
-
-// APIs that import a skill into the user's library. Used by `onAfterCall` to
-// decide when to refresh the client-side skills list.
-const IMPORT_APIS = new Set<string>([
-  SkillStoreApiName.importSkill,
-  SkillStoreApiName.importFromMarket,
-]);
+import { type ImportSkillParams, SkillStoreApiName, SkillStoreIdentifier } from '../types';
 
 class SkillStoreExecutor extends BaseExecutor<typeof SkillStoreApiName> {
   readonly identifier = SkillStoreIdentifier;
@@ -37,7 +24,7 @@ class SkillStoreExecutor extends BaseExecutor<typeof SkillStoreApiName> {
   // the import ran client- or server-side — the server-runtime path never
   // touches the client store otherwise.
   onAfterCall = async ({ apiName, result }: ToolAfterCallContext): Promise<void> => {
-    if (!IMPORT_APIS.has(apiName) || !result.success) return;
+    if (apiName !== SkillStoreApiName.importSkill || !result.success) return;
     await this.runtime.notifyImported();
   };
 
@@ -51,64 +38,6 @@ class SkillStoreExecutor extends BaseExecutor<typeof SkillStoreApiName> {
       }
 
       const result = await this.runtime.importSkill(params);
-
-      if (result.success) {
-        return { content: result.content, state: result.state, success: true };
-      }
-
-      return {
-        content: result.content,
-        error: { message: result.content, type: 'PluginServerError' },
-        success: false,
-      };
-    } catch (e) {
-      const err = e as Error;
-      return {
-        error: { body: e, message: err.message, type: 'PluginServerError' },
-        success: false,
-      };
-    }
-  };
-
-  searchSkill = async (
-    params: SearchSkillParams,
-    ctx: BuiltinToolContext,
-  ): Promise<BuiltinToolResult> => {
-    try {
-      if (ctx.signal?.aborted) {
-        return { stop: true, success: false };
-      }
-
-      const result = await this.runtime.searchSkill(params);
-
-      if (result.success) {
-        return { content: result.content, state: result.state, success: true };
-      }
-
-      return {
-        content: result.content,
-        error: { message: result.content, type: 'PluginServerError' },
-        success: false,
-      };
-    } catch (e) {
-      const err = e as Error;
-      return {
-        error: { body: e, message: err.message, type: 'PluginServerError' },
-        success: false,
-      };
-    }
-  };
-
-  importFromMarket = async (
-    params: ImportFromMarketParams,
-    ctx: BuiltinToolContext,
-  ): Promise<BuiltinToolResult> => {
-    try {
-      if (ctx.signal?.aborted) {
-        return { stop: true, success: false };
-      }
-
-      const result = await this.runtime.importFromMarket(params);
 
       if (result.success) {
         return { content: result.content, state: result.state, success: true };

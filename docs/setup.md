@@ -392,8 +392,6 @@ These are off until you set them. The app does not fill in an address for you.
 
 | Feature                   | Setting                                                     |
 | ------------------------- | ----------------------------------------------------------- |
-| Marketplace               | `MARKET_BASE_URL`                                           |
-| Agent and plugin lists    | `AGENTS_INDEX_URL`, `PLUGINS_INDEX_URL`                     |
 | An inbox for an assistant | `AGENT_MAIL_API_BASE_URL` and the key beside it in the file |
 
 ## Move an earlier copy to this version

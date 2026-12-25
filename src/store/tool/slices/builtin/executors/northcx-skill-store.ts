@@ -2,13 +2,12 @@
  * NorthCX Skill Store Executor
  *
  * Creates and exports the SkillStoreExecutor instance for registration.
- * Handles skill search and import from market/URL.
+ * Handles skill imports from a link.
  */
 import { SkillStoreExecutionRuntime } from '@northcx/builtin-tool-skill-store/executionRuntime';
 import { SkillStoreExecutor } from '@northcx/builtin-tool-skill-store/executor';
 import { LIBRARY_SKILL_IMPLICIT_MODE, parsePluginEntry } from '@northcx/types';
 
-import { marketApiService } from '@/services/marketApi';
 import { agentSkillService } from '@/services/skill';
 
 /**
@@ -33,19 +32,6 @@ const runtime = new SkillStoreExecutionRuntime({
   service: {
     importFromGitHub: async (gitUrl) => {
       const result = await agentSkillService.importFromGitHub({ gitUrl });
-      if (!result) throw new Error('Import failed');
-      await turnOnForActiveAgent(result.skill);
-      return {
-        skill: {
-          description: result.skill.description ?? undefined,
-          id: result.skill.id,
-          name: result.skill.name,
-        },
-        status: result.status,
-      };
-    },
-    importFromMarket: async (identifier) => {
-      const result = await agentSkillService.importFromMarket(identifier);
       if (!result) throw new Error('Import failed');
       await turnOnForActiveAgent(result.skill);
       return {
@@ -87,20 +73,6 @@ const runtime = new SkillStoreExecutionRuntime({
       // Dynamic import to avoid circular dependency (this file is inside the tool store)
       const { getToolStoreState } = await import('@/store/tool/store');
       await getToolStoreState().refreshAgentSkills();
-    },
-    searchSkill: async (params) => {
-      const result = await marketApiService.searchSkill({
-        ...params,
-        // Only pass sort if it's a valid SkillSorts value
-        sort: params.sort as any,
-      });
-      // Transform SDK response to match expected interface
-      return {
-        items: result.items,
-        page: result.currentPage,
-        pageSize: result.pageSize,
-        total: result.totalCount,
-      };
     },
   },
 });

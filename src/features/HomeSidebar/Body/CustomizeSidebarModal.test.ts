@@ -3,25 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { getAvailableSidebarItems, getSortableSidebarItemIds } from './CustomizeSidebarModal';
 
 describe('CustomizeSidebarModal', () => {
-  it('allows Projects to be reordered and hidden', () => {
-    expect(getAvailableSidebarItems(false).some((item) => item.id === 'project')).toBe(true);
-    expect(getSortableSidebarItemIds(false).has('project')).toBe(true);
-  });
-
-  it('no longer offers Dashboards as a sidebar item', () => {
-    expect(getSortableSidebarItemIds(false).has('dashboard')).toBe(false);
-    expect(getSortableSidebarItemIds(true).has('dashboard')).toBe(false);
+  it.each(['dashboard', 'project'])('no longer offers %s as a sidebar item', (id) => {
+    expect(getSortableSidebarItemIds(false).has(id)).toBe(false);
+    expect(getSortableSidebarItemIds(true).has(id)).toBe(false);
   });
 
   it('offers only what can be moved: the pinned rows and retired entries are not listed', () => {
     const ids = getSortableSidebarItemIds(false);
-    for (const id of ['tasks', 'resource', 'image', 'skills', 'memories'])
+    for (const id of ['tasks', 'resource', 'community', 'image', 'skills', 'memories'])
       expect(ids.has(id)).toBe(false);
-  });
-
-  it('offers the Marketplace only while the market is on', () => {
-    expect(getSortableSidebarItemIds(false).has('community')).toBe(false);
-    expect(getSortableSidebarItemIds(false, { showMarket: true }).has('community')).toBe(true);
   });
 
   it('offers Channels, hideable, only while Channels are enabled', () => {

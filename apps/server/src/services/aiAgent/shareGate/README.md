@@ -47,8 +47,8 @@ Confirmed leak paths (a concrete visitor→creator-data route was found):
 
 - `northcx-agent-builder`: `updateConfig`/`updatePrompt` overwrite the shared
   agent's own `systemRole`/config wholesale — a visitor rewriting the
-  creator's live agent. `installPlugin` installs an arbitrary market MCP
-  plugin onto it as the creator, with no consent step.
+  creator's live agent. `installPlugin` turns on any of the creator's
+  tools and connectors for it, with no consent step.
 
 - `northcx-brief`: `createBrief` unconditionally persists a row via
   `BriefModel.create` under `context.userId` (the creator) from

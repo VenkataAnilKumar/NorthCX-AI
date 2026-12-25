@@ -7,11 +7,9 @@ import { DotIcon, ExternalLinkIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
 import PublishedTime from '@/components/PublishedTime';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import SkillAvatar from '@/components/SkillAvatar';
-import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import FileTree, { FileTreeSkeleton } from '@/features/FileTree';
 import { useToolStore } from '@/store/tool';
 import { densityVars } from '@/styles/densityVars';
@@ -126,16 +124,7 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
       {skillDetail && (
         <div className={styles.meta}>
           <Flexbox horizontal align={'center'} gap={12}>
-            {skillDetail.source === 'market' ? (
-              <MarketSkillIcon
-                fallback={<SkillAvatar size={40} />}
-                identifier={skillDetail.identifier}
-                name={skillDetail.name}
-                size={ICON_DISPLAY_SIZE.md}
-              />
-            ) : (
-              <SkillAvatar size={40} />
-            )}
+            <SkillAvatar size={40} />
             <Flexbox className={styles.headerText} flex={1} justify={'space-between'}>
               <Flexbox horizontal align={'center'} className={styles.description} gap={4}>
                 <span className={styles.name}>{skillDetail.name}</span>

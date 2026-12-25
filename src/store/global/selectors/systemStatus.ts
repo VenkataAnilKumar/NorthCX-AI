@@ -316,7 +316,6 @@ export const DEFAULT_SIDEBAR_ITEMS: string[] = [
   'resource',
   SKILLS_SECTION_KEY,
   MEMORY_SECTION_KEY,
-  'community',
   'favorites',
   'agent',
   'channels',
@@ -337,8 +336,8 @@ export const SIDEBAR_ACCORDION_KEYS = new Set(['favorites', 'agent', 'channels',
  */
 export const LEGACY_PRIVATE_SECTION_KEY = 'private';
 const AGENT_SECTION_KEY = 'agent';
-/** Projects were removed; only layouts saved before that still list the section. */
-const RETIRED_PROJECT_KEY = 'project';
+/** Projects and the Marketplace were removed; only layouts saved before that still list them. */
+const RETIRED_SECTION_KEYS = new Set(['community', 'project']);
 const RECENTS_SECTION_KEY = 'recents';
 
 /**
@@ -381,11 +380,11 @@ export const normalizeLegacyExpandedKeys = (keys: string[]): string[] => {
 };
 
 /** Links that used to sit below the spacer by default. */
-const FORMER_BOTTOM_LINKS = new Set(['image', 'community']);
+const FORMER_BOTTOM_LINKS = new Set(['image']);
 /** Memory left the sidebar for Settings; only layouts saved before that still list it. */
 const RETIRED_MEMORY_KEY = 'memory';
 /** Everything earlier defaults kept below the spacer, besides Memory. `pages` is retired. */
-const FORMER_DEFAULT_BOTTOM_KEYS = new Set(['community', 'image', 'pages', 'resource']);
+const FORMER_DEFAULT_BOTTOM_KEYS = new Set(['image', 'pages', 'resource']);
 
 const arraysEqual = (a: string[], b: string[]): boolean => {
   if (a === b) return true;
@@ -474,7 +473,7 @@ const moveRecentsLastFromFormerDefault = (order: string[]): string[] => {
 };
 
 const backfillKnownKeys = (order: string[]): string[] => {
-  const nextOrder = withChannelsAfterAgent(order.filter((k) => k !== RETIRED_PROJECT_KEY));
+  const nextOrder = withChannelsAfterAgent(order.filter((k) => !RETIRED_SECTION_KEYS.has(k)));
   const withSpacer = dropFormerDefaultBottom(normalizeSpacerPosition(nextOrder));
   const present = new Set(withSpacer);
   const missing = DEFAULT_SIDEBAR_ITEMS.filter(

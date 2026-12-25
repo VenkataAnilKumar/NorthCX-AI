@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentModel } from '@/database/models/agent';
 import { PluginModel } from '@/database/models/plugin';
-import { DiscoverService } from '@/server/services/discover';
 
 import { agentManagementRuntime } from '../agentManagement';
 
@@ -13,8 +12,6 @@ const {
   mockGetResourceMeta,
   mockCountAgents,
   mockCreateAgent,
-  mockGetAssistantList,
-  mockGetAssistantDetail,
   mockQueryAgents,
   mockExistsById,
   mockGetAgentConfigById,
@@ -23,9 +20,6 @@ const {
   mockUpdateConfig,
   mockFindById,
   mockCreatePlugin,
-  mockGetMcpList,
-  mockGetMcpManifest,
-  mockInstallMarketplaceConnector,
   mockQueryConnectorsByIdentifiers,
   mockQueryPlugins,
   mockResolveConnectors,
@@ -39,17 +33,12 @@ const {
   mockCreateAgent: vi.fn(),
   mockCreatePlugin: vi.fn(),
   mockFindById: vi.fn(),
-  mockGetMcpList: vi.fn(),
-  mockGetMcpManifest: vi.fn(),
-  mockInstallMarketplaceConnector: vi.fn(),
   mockQueryConnectorsByIdentifiers: vi.fn(),
   mockQueryPlugins: vi.fn(),
   mockResolveConnectors: vi.fn(),
   mockUpdatePlugin: vi.fn(),
   mockExistsById: vi.fn(),
   mockGetAgentConfigById: vi.fn(),
-  mockGetAssistantList: vi.fn(),
-  mockGetAssistantDetail: vi.fn(),
   mockQueryAgents: vi.fn(),
   mockServiceUpdateConfig: vi.fn(),
   mockUpdateAgent: vi.fn(),
@@ -107,23 +96,6 @@ vi.mock('@/database/models/connector', () => ({
   }),
 }));
 
-vi.mock('@/server/services/connector/marketplaceInstall', () => ({
-  installMarketplaceMcpConnector: mockInstallMarketplaceConnector,
-}));
-
-vi.mock('@/server/services/discover', () => ({
-  DiscoverService: vi.fn(function () {
-    return {
-      getAssistantDetail: mockGetAssistantDetail,
-      getAssistantList: mockGetAssistantList,
-      // The market's detail of an MCP it does not host
-      getMcpDetail: async () => ({}),
-      getMcpList: mockGetMcpList,
-      getMcpManifest: mockGetMcpManifest,
-    };
-  }),
-}));
-
 const createRuntime = () =>
   agentManagementRuntime.factory({
     serverDB: {} as never,
@@ -158,8 +130,6 @@ describe('agentManagementRuntime', () => {
     mockResolveConnectors.mockResolvedValue([]);
     mockQueryConnectorsByIdentifiers.mockResolvedValue([]);
     mockQueryPlugins.mockResolvedValue([]);
-    mockGetMcpManifest.mockRejectedValue(new Error('not in marketplace'));
-    mockInstallMarketplaceConnector.mockResolvedValue({ status: 'installed' });
   });
 
   it('does not persist a model change rejected by the shared-agent policy', async () => {
@@ -306,12 +276,10 @@ describe('agentManagementRuntime', () => {
       const result = await createWorkspaceRuntime().installPlugin({
         agentId: 'agent-shared',
         identifier: 'northcx-web-browsing',
-        source: 'official',
       });
 
       expect(result.success).toBe(false);
       expect(mockUpdateConfig).not.toHaveBeenCalled();
-      expect(mockInstallMarketplaceConnector).not.toHaveBeenCalled();
     });
 
     it('shows only the profile of an agent the member may only use', async () => {
@@ -525,7 +493,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(137);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ limit: 20, source: 'user' });
+      const result = await runtime.searchAgent({ limit: 20 });
 
       expect(mockQueryAgents).toHaveBeenCalledWith({
         includeInbox: false,
@@ -544,7 +512,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(50);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ limit: 20, offset: 20, source: 'user' });
+      const result = await runtime.searchAgent({ limit: 20, offset: 20 });
 
       expect(mockQueryAgents).toHaveBeenCalledWith({
         includeInbox: false,
@@ -562,7 +530,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(1);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ limit: 50, source: 'user' });
+      const result = await runtime.searchAgent({ limit: 50 });
 
       expect(mockQueryAgents).toHaveBeenCalledWith({
         includeInbox: false,
@@ -584,7 +552,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(1);
 
       const runtime = createRuntime();
-      await runtime.searchAgent({ keyword: 'northcx', source: 'user' });
+      await runtime.searchAgent({ keyword: 'northcx' });
 
       expect(mockQueryAgents).toHaveBeenCalledWith({
         includeInbox: false,
@@ -600,7 +568,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(0);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ keyword: 'nonexistent', source: 'user' });
+      const result = await runtime.searchAgent({ keyword: 'nonexistent' });
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('No agents matched');
@@ -611,7 +579,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(37);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ offset: 200, source: 'user' });
+      const result = await runtime.searchAgent({ offset: 200 });
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('No agents at offset 200; only 37 match');
@@ -631,7 +599,7 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(1);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ source: 'user' });
+      const result = await runtime.searchAgent({});
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('heteroType="claude-code"');
@@ -641,170 +609,22 @@ describe('agentManagementRuntime', () => {
       });
     });
 
-    it('searches the marketplace without counting workspace agents', async () => {
-      mockGetAssistantList.mockResolvedValue({
-        items: [{ identifier: 'market-agent-1', title: 'Market Agent' }],
-        totalCount: 42,
-      });
-
-      const runtime = createRuntime();
-      const result = await runtime.searchAgent({ keyword: 'market', source: 'market' });
-
-      expect(mockCountAgents).not.toHaveBeenCalled();
-      expect(result.content).toContain('Found 42 agents in the marketplace, showing the first 1');
-      expect(result.state).toMatchObject({
-        agents: [expect.objectContaining({ id: 'market-agent-1', isMarket: true })],
-        totalCount: 42,
-      });
-    });
-
-    it('combines workspace and marketplace totals for source "all"', async () => {
-      mockQueryAgents.mockResolvedValue(makeAgents(1));
-      mockCountAgents.mockResolvedValue(30);
-      mockGetAssistantList.mockResolvedValue({
-        items: [{ identifier: 'market-agent-1', title: 'Market Agent' }],
-        totalCount: 12,
-      });
-
-      const runtime = createRuntime();
-      const result = await runtime.searchAgent({ keyword: 'test' });
-
-      expect(result.content).toContain(
-        'Found 30 agents in your workspace and 12 in the marketplace, showing 2',
-      );
-      // next-page hint should direct the model back to workspace-only pagination
-      expect(result.content).toContain('call searchAgent with offset=1 and source="user"');
-      expect(result.state).toMatchObject({ hasMore: true, totalCount: 42 });
-    });
-
-    it('falls back to item count when marketplace omits totalCount', async () => {
-      mockGetAssistantList.mockResolvedValue({
-        items: [
-          { identifier: 'market-agent-1', title: 'Market Agent' },
-          { identifier: 'market-agent-2', title: 'Another Agent' },
-        ],
-        totalCount: undefined,
-      });
-
-      const runtime = createRuntime();
-      const result = await runtime.searchAgent({ source: 'market' });
-
-      expect(result.success).toBe(true);
-      expect(result.state).toMatchObject({ totalCount: 2 });
-    });
-
     it('handles search failure', async () => {
       mockQueryAgents.mockRejectedValue(new Error('DB unavailable'));
       mockCountAgents.mockResolvedValue(0);
 
       const runtime = createRuntime();
-      const result = await runtime.searchAgent({ source: 'user' });
+      const result = await runtime.searchAgent({});
 
       expect(result.success).toBe(false);
       expect(result.content).toContain('Failed to search agents');
     });
   });
 
-  // Agent Management could install a market plugin but had no way to find
-  // one, so the model either guessed an identifier or gave up.
-  describe('searchMarketTools', () => {
-    it('searches the MCP marketplace and marks installed plugins', async () => {
-      mockGetMcpList.mockResolvedValue({
-        items: [
-          { author: 'tavily', description: 'Web search', identifier: 'tavily', name: 'Tavily' },
-          { description: 'Repos', identifier: 'github', name: 'GitHub' },
-        ],
-        totalCount: 2,
-      });
-      mockQueryPlugins.mockResolvedValue([{ identifier: 'github' }]);
-
-      const result = await createRuntime().searchMarketTools({
-        category: 'web-search',
-        query: 'search',
-      });
-
-      expect(mockGetMcpList).toHaveBeenCalledWith({
-        category: 'web-search',
-        pageSize: 10,
-        q: 'search',
-      });
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('- Tavily (tavily): Web search');
-      expect(result.content).toContain('- GitHub (github) [installed]: Repos');
-      expect(result.state.tools.map((t: any) => [t.identifier, t.installed])).toEqual([
-        ['tavily', false],
-        ['github', true],
-      ]);
-    });
-
-    it('marks marketplace MCPs installed as connectors, once their install finished', async () => {
-      mockGetMcpList.mockResolvedValue({
-        items: [
-          { identifier: 'fetch-mcp', name: 'Fetch' },
-          { identifier: 'half-mcp', name: 'Half' },
-          { identifier: 'custom-mcp', name: 'Custom' },
-        ],
-        totalCount: 3,
-      });
-      const connector = {
-        mcpConnectionType: 'cloud',
-        metadata: { marketplaceInstalled: true },
-        sourceType: 'marketplace',
-      };
-      mockQueryConnectorsByIdentifiers.mockResolvedValue([
-        { ...connector, identifier: 'fetch-mcp' },
-        // An install still running (or interrupted) is not one yet
-        { ...connector, identifier: 'half-mcp', metadata: {} },
-        // A custom connector is not this marketplace MCP
-        { ...connector, identifier: 'custom-mcp', sourceType: 'custom' },
-      ]);
-
-      const result = await createRuntime().searchMarketTools({ query: 'mcp' });
-
-      expect(mockQueryConnectorsByIdentifiers).toHaveBeenCalledWith([
-        'fetch-mcp',
-        'half-mcp',
-        'custom-mcp',
-      ]);
-      expect(result.content).toContain('- Fetch (fetch-mcp) [installed]');
-      expect(result.state.tools.map((t: any) => [t.identifier, t.installed])).toEqual([
-        ['fetch-mcp', true],
-        ['half-mcp', false],
-        ['custom-mcp', false],
-      ]);
-    });
-
-    it('caps the page size at the advertised max', async () => {
-      mockGetMcpList.mockResolvedValue({ items: [], totalCount: 0 });
-
-      const result = await createRuntime().searchMarketTools({ pageSize: 100 });
-
-      expect(mockGetMcpList).toHaveBeenCalledWith(expect.objectContaining({ pageSize: 20 }));
-      expect(result).toMatchObject({
-        content: 'Found 0 tool(s) in the marketplace.',
-        success: true,
-      });
-    });
-
-    it('reports a marketplace failure as a failed tool call', async () => {
-      mockGetMcpList.mockRejectedValue(new Error('unauthorized'));
-
-      const result = await createRuntime().searchMarketTools({ query: 'x' });
-
-      expect(result).toEqual({
-        content: 'Failed to search market tools: unauthorized',
-        success: false,
-      });
-    });
-  });
-
   describe('installPlugin', () => {
-    it('installs a marketplace MCP as a connector, not a plugin row, and pins it', async () => {
-      const manifest = { identifier: 'plugin-b', tools: [{ name: 'run' }] };
+    it('pins a connected connector without writing a plugin row', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: ['plugin-a'] });
       mockFindById.mockResolvedValue(undefined);
-      mockGetMcpManifest.mockResolvedValue(manifest);
-      // The connector the install wrote, as the agent's runs resolve it
       mockResolveConnectors.mockResolvedValue([
         { identifier: 'plugin-b', isEnabled: true, status: 'connected' },
       ]);
@@ -813,42 +633,14 @@ describe('agentManagementRuntime', () => {
       const result = await runtime.installPlugin({
         agentId: 'agent-1',
         identifier: 'plugin-b',
-        source: 'market',
       });
 
       expect(result.success).toBe(true);
-      expect(result.content).toContain('next run');
-      expect(mockInstallMarketplaceConnector).toHaveBeenCalledWith(
-        { serverDB: {}, userId: 'user-1', workspaceId: 'workspace-1' },
-        'plugin-b',
-        manifest,
-        { readHostedEndpoint: expect.any(Function) },
-      );
       expect(mockCreatePlugin).not.toHaveBeenCalled();
       expect(mockUpdatePlugin).not.toHaveBeenCalled();
       expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
         plugins: ['plugin-a', { identifier: 'plugin-b', mode: 'auto' }],
       });
-    });
-
-    it('refuses a marketplace MCP the server cannot install and pins nothing', async () => {
-      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-      mockFindById.mockResolvedValue(undefined);
-      mockGetMcpManifest.mockResolvedValue({ identifier: 'local-mcp' });
-      mockInstallMarketplaceConnector.mockResolvedValue({
-        blocker: 'local-only',
-        status: 'blocked',
-      });
-
-      const result = await createRuntime().installPlugin({
-        agentId: 'agent-1',
-        identifier: 'local-mcp',
-        source: 'market',
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error).toMatchObject({ type: 'PluginNeedsDesktop' });
-      expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
 
     // Vent msg_f46kelJyavbcB2Xkz9: `adkit` was a custom MCP behind OAuth whose
@@ -865,7 +657,6 @@ describe('agentManagementRuntime', () => {
       const result = await createRuntime().installPlugin({
         agentId: 'agent-1',
         identifier: 'adkit',
-        source: 'market',
       });
 
       expect(result.success).toBe(false);
@@ -874,19 +665,17 @@ describe('agentManagementRuntime', () => {
       expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
 
-    it('writes no bare row for an id the marketplace does not know', async () => {
+    it('writes no bare row for an unknown id', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
       mockFindById.mockResolvedValue(undefined);
 
       const result = await createRuntime().installPlugin({
         agentId: 'agent-1',
         identifier: 'adkit-ads-mcp',
-        source: 'market',
       });
 
       expect(result.success).toBe(false);
       expect(result.error).toMatchObject({ type: 'PluginNotFound' });
-      expect(mockInstallMarketplaceConnector).not.toHaveBeenCalled();
       expect(mockCreatePlugin).not.toHaveBeenCalled();
       expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
@@ -898,7 +687,6 @@ describe('agentManagementRuntime', () => {
       const result = await createRuntime().installPlugin({
         agentId: 'agent-1',
         identifier: 'gmail',
-        source: 'official',
       });
 
       expect(result.success).toBe(false);
@@ -912,7 +700,6 @@ describe('agentManagementRuntime', () => {
       const result = await createRuntime().installPlugin({
         agentId: 'agent-1',
         identifier: 'northcx-web-browsing',
-        source: 'official',
       });
 
       expect(result.success).toBe(true);
@@ -954,128 +741,21 @@ describe('agentManagementRuntime', () => {
     });
   });
 
-  // Regression guard: searchAgent surfaces marketplace ids (short codes) that
-  // have no local agents row, but getAgentDetail used to report a false
-  // "not found" for them on the gateway/Cloud execution path.
-  describe('getAgentDetail market fallback', () => {
-    it('falls back to marketplace detail for a market-only agent', async () => {
+  describe('getAgentDetail', () => {
+    it('reports an unknown agent as not found', async () => {
       mockGetAgentConfigById.mockResolvedValue(null);
-      mockGetAssistantDetail.mockResolvedValue({
-        avatar: '🌐',
-        backgroundColor: 'pink',
-        config: {
-          model: 'gpt-4o',
-          openingMessage: 'Hi!',
-          openingQuestions: ['Q1'],
-          plugins: ['web-browsing', 'search'],
-          provider: 'openai',
-          systemRole: 'Market prompt',
-        },
-        description: 'A market agent',
-        identifier: 'mkt12345',
-        related: [],
-        tags: ['ai'],
-        title: 'Market Agent',
-      });
 
-      const runtime = createRuntime();
-      const result = await runtime.getAgentDetail({ agentId: 'mkt12345' });
+      const result = await createRuntime().getAgentDetail({ agentId: 'ghost-id' });
 
-      expect(mockGetAssistantDetail).toHaveBeenCalledWith({
-        identifier: 'mkt12345',
-        source: 'new',
-      });
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Market Agent');
-      expect(result.content).toContain('Market prompt');
-      expect(result.content).toContain('marketplace agent (read-only)');
-      expect(result.state).toMatchObject({
-        agentId: 'mkt12345',
-        isMarket: true,
-        config: expect.objectContaining({ model: 'gpt-4o', systemRole: 'Market prompt' }),
-        meta: expect.objectContaining({ title: 'Market Agent' }),
-      });
+      expect(result).toMatchObject({ content: 'Agent "ghost-id" not found.', success: false });
     });
 
-    it('normalizes the object-shaped marketplace model before rendering', async () => {
-      mockGetAgentConfigById.mockResolvedValue(null);
-      mockGetAssistantDetail.mockResolvedValue({
-        avatar: '🌐',
-        config: {
-          model: { model: 'gpt-4o', parameters: { temperature: 0.6 }, provider: 'openai' },
-          plugins: ['web-browsing'],
-          systemRole: 'Market prompt',
-        },
-        description: 'A market agent',
-        identifier: 'mktobj1',
-        related: [],
-        tags: ['ai'],
-        title: 'Object Model Agent',
-      });
-
-      const runtime = createRuntime();
-      const result = await runtime.getAgentDetail({ agentId: 'mktobj1' });
-
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Model: openai/gpt-4o');
-      expect(result.content).not.toContain('[object Object]');
-      expect(result.state).toMatchObject({
-        config: expect.objectContaining({ model: 'gpt-4o', provider: 'openai' }),
-      });
-    });
-
-    it('still reports not found when the market fallback misses', async () => {
-      mockGetAgentConfigById.mockResolvedValue(null);
-      mockGetAssistantDetail.mockResolvedValue(undefined);
-
-      const runtime = createRuntime();
-      const result = await runtime.getAgentDetail({ agentId: 'ghost-id' });
-
-      expect(result.success).toBe(false);
-      expect(result.content).toBe('Agent "ghost-id" not found.');
-    });
-
-    it('treats a market lookup failure as best-effort and reports not found', async () => {
-      mockGetAgentConfigById.mockResolvedValue(null);
-      mockGetAssistantDetail.mockRejectedValue(new Error('network down'));
-
-      const runtime = createRuntime();
-      const result = await runtime.getAgentDetail({ agentId: 'offline-id' });
-
-      expect(result.success).toBe(false);
-      expect(result.content).toBe('Agent "offline-id" not found.');
-    });
-
-    it('does not hit the market for a local agent', async () => {
+    it('reads an agent of the workspace', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'northcx' });
 
-      const runtime = createRuntime();
-      const result = await runtime.getAgentDetail({ agentId: 'agent-1' });
+      const result = await createRuntime().getAgentDetail({ agentId: 'agent-1' });
 
       expect(result.success).toBe(true);
-      expect(mockGetAssistantDetail).not.toHaveBeenCalled();
-    });
-  });
-
-  // Regression guard: built without an identity, DiscoverService sends no
-  // credentials at all, so every market read from this runtime failed as
-  // `unauthorized` while the client-side path — which signs a trusted-client
-  // token — kept working.
-  describe('market identity', () => {
-    it('passes the run identity to DiscoverService', () => {
-      createRuntime();
-
-      expect(DiscoverService).toHaveBeenCalledWith({
-        userInfo: { userId: 'user-1', workspaceId: undefined },
-      });
-    });
-
-    it('scopes the market identity to the run workspace', () => {
-      createWorkspaceRuntime();
-
-      expect(DiscoverService).toHaveBeenCalledWith({
-        userInfo: { userId: 'user-1', workspaceId: 'workspace-1' },
-      });
     });
   });
 });

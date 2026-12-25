@@ -9,7 +9,6 @@ import common from './common';
 import components from './components';
 import desktopOnboarding from './desktop-onboarding';
 import device from './device';
-import discover from './discover';
 import editor from './editor';
 import electron from './electron';
 import error from './error';
@@ -59,7 +58,6 @@ const resources = {
   components,
   'desktop-onboarding': desktopOnboarding,
   device,
-  discover,
   editor,
   electron,
   error,

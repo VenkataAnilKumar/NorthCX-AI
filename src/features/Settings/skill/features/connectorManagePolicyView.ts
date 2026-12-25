@@ -1,12 +1,11 @@
 import { type WorkspaceConnectorMemberManage } from '@northcx/types';
 
 /**
- * Where the connector member policy renders. `column` is the bordered strip
- * under the sidebar list header; the page splits it in two: `toolbar` is the
- * owner's filled pill select in the header toolbar (the Codex scope dropdown),
- * `page` is a restricted member's one-line notice under the header.
+ * Where the connector member policy renders: `toolbar` is the owner's filled
+ * pill select in the header toolbar, `page` is a restricted member's one-line
+ * notice under the header.
  */
-export type ConnectorManagePolicyVariant = 'column' | 'page' | 'toolbar';
+export type ConnectorManagePolicyVariant = 'page' | 'toolbar';
 
 /** What a slot shows: the policy select, the restricted notice, or nothing. */
 export type ConnectorManagePolicyView = 'none' | 'notice' | 'select';

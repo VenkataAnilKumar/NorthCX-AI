@@ -1,13 +1,21 @@
 import type { SkillListItem } from '@northcx/types';
 
-import { githubSkillUrl } from '@/features/Marketplace/Skills/github/githubInstalled';
+import { parseGithubSource } from './githubSource';
 
 export type SkillSourceKind = 'builtin' | 'community' | 'custom' | 'github';
 
 type UserSkillCandidate = Pick<SkillListItem, 'identifier' | 'manifest' | 'source' | 'upstream'>;
 
-export const resolveUserSkillSource = (skill: UserSkillCandidate): 'custom' | 'github' =>
-  githubSkillUrl(skill) ? 'github' : 'custom';
+export const resolveUserSkillSource = ({
+  manifest,
+  source,
+  upstream,
+}: UserSkillCandidate): 'custom' | 'github' => {
+  if (source !== 'user') return 'custom';
+  if (upstream) return 'github';
+  // Imports from before tracking only kept the address they came from.
+  return manifest?.sourceUrl && parseGithubSource(manifest.sourceUrl) ? 'github' : 'custom';
+};
 
 export const buildSkillSourceMap = ({
   builtinSkills,

@@ -52,7 +52,7 @@ const workflowPatterns: WorkflowPattern[] = [
   {
     requiresCallAgent: true,
     steps: [
-      'Search for existing agents (workspace or marketplace)',
+      'Search for existing agents in the workspace',
       'Select the best match for the task',
       'Call agent with specific instruction',
     ],
@@ -192,14 +192,13 @@ export const buildSystemPrompt = (
 - **duplicateAgent**: Create a copy of an existing agent
 
 **Discovery:**
-- **searchAgent**: Find agents in user's workspace or marketplace
+- **searchAgent**: Find agents in the user's workspace
 
 **Prompt:**
 - **updatePrompt**: Update an agent's system prompt directly (preferred over updateAgent when only changing the prompt)
 
 **Plugin Management:**
-- **searchMarketTools**: Search the MCP marketplace for plugins not listed in the injected context
-- **installPlugin**: Install a plugin/tool for an agent (builtin, Composio, NorthCXSkill, or MCP marketplace)${
+- **installPlugin**: Install a plugin/tool for an agent (builtin, Composio, NorthCXSkill, or a connector the user added)${
   includeCallAgent
     ? `
 
@@ -222,7 +221,7 @@ When this tool is enabled, you will receive contextual information about:
 }
 - **Available Plugins**: List of plugins (builtin tools, Composio integrations, NorthCXSkill providers) you can enable for agents
 
-This information is automatically injected into the conversation context. Use the exact IDs from the context when specifying model/provider/plugins/agentId parameters. If none of the agents in the \`available_agents\` section match the user's intent, fall back to searchAgent (which can also search the marketplace).
+This information is automatically injected into the conversation context. Use the exact IDs from the context when specifying model/provider/plugins/agentId parameters. If none of the agents in the \`available_agents\` section match the user's intent, fall back to searchAgent.
 </context_injection>
 
 <self_management>
@@ -347,38 +346,26 @@ The duplicated agent inherits all configuration from the original. After duplica
 
 Use installPlugin to add tools/plugins to an agent:
 
-**Plugin Sources:**
-- **official**: Builtin tools (e.g., web search, code sandbox), Composio integrations (e.g., Gmail, Google Calendar), and NorthCXSkill providers
-- **market**: MCP marketplace plugins
+It accepts builtin tools (e.g., web search, code sandbox), Composio integrations (e.g., Gmail, Google Calendar), NorthCXSkill providers and connectors the user added.
 
 \`\`\`
-installPlugin(agentId, identifier, source)
+installPlugin(agentId, identifier)
 \`\`\`
 
 **Notes:**
-- Some official plugins (Composio, NorthCXSkill) may require OAuth authorization
+- Some plugins (Composio, NorthCXSkill) may require OAuth authorization
 - Use the available plugins from the injected context to find valid plugin identifiers
-- For a capability the injected plugins don't cover, call searchMarketTools first and install a result with source 'market'; never guess a marketplace identifier
+- For a capability the injected plugins don't cover, tell the user they can add an MCP server in Settings → Connectors; never guess an identifier
 - After installation, the plugin is automatically enabled for the specified agent
 </install_plugin_guide>
 
 <search_guide>
 ## Finding the Right Agent
 
-Use searchAgent to discover agents:
-
-**User Agents** (source: 'user'):
-- Your personally created agents
-- Previously used marketplace agents
-
-**Marketplace Agents** (source: 'market'):
-- Community-created agents
-- Professional templates
-- Specialized tools
+Use searchAgent to find agents in the user's workspace.
 
 **Search Tips:**
 - Use specific keywords related to the task
-- Filter by category when browsing marketplace
 - Check agent descriptions for capability details
 </search_guide>${includeCallAgent ? executionGuideSection : subAgentContextSection}
 

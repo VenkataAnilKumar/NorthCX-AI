@@ -1,12 +1,5 @@
 import { type LucideIcon } from 'lucide-react';
-import {
-  BrainCircuit,
-  FilePenIcon,
-  LayoutGridPlus,
-  LibraryBigIcon,
-  ListTodoIcon,
-  Settings,
-} from 'lucide-react';
+import { BrainCircuit, FilePenIcon, LibraryBigIcon, ListTodoIcon, Settings } from 'lucide-react';
 
 export interface NavigationRoute {
   /** CMDK i18n key in common namespace */
@@ -34,29 +27,6 @@ export interface NavigationRoute {
  * Used by both Electron navigation and CommandMenu (CMDK)
  */
 export const NAVIGATION_ROUTES: NavigationRoute[] = [
-  {
-    // Same label as the sidebar entry (common:tab.marketplace) in every locale.
-    cmdkKey: 'tab.marketplace',
-    electronKey: 'navigation.marketplace',
-    icon: LayoutGridPlus,
-    id: 'community',
-    // "community" stays searchable for people who knew the page by its old name.
-    keywords: [
-      'marketplace',
-      'market',
-      'community',
-      'discover',
-      'agent',
-      'skill',
-      'connector',
-      'model',
-      'provider',
-      'mcp',
-    ],
-    keywordsKey: 'cmdk.keywords.marketplace',
-    path: '/marketplace',
-    pathPrefix: '/marketplace',
-  },
   {
     cmdkKey: 'cmdk.resource',
     electronKey: 'navigation.resources',
@@ -116,6 +86,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
 export const getRouteById = (id: string): NavigationRoute | undefined =>
   NAVIGATION_ROUTES.find((r) => r.id === id);
 
-/** Pages the command palette lists. Picture and video making are left out: NorthCX does not offer them. */
+/** Pages the command palette lists. */
 export const getNavigableRoutes = (): NavigationRoute[] =>
-  NAVIGATION_ROUTES.filter((r) => ['community', 'resource', 'page', 'memory'].includes(r.id));
+  NAVIGATION_ROUTES.filter((r) => ['resource', 'page', 'memory'].includes(r.id));

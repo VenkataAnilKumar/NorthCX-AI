@@ -21,11 +21,9 @@ const SendButton = memo(() => {
     showSendWhileGenerating,
   } = useChatInputStore(selectors.sendButtonProps, isEqual);
   const [send, handleStop] = useChatInputStore((s) => [s.handleSendButton, s.handleStop]);
-  // A send that is committed but not yet sent shows as a loading Send: Market
-  // agents/skills picked from the @ menu are installing, or uploads are settling.
-  const installing = useChatInputStore((s) => s.installingMarketMentions);
-  const queuedForUploads = useChatInputStore(selectors.isSendQueuedForUploads);
-  const queued = installing || queuedForUploads;
+  // A send that is committed but not yet sent shows as a loading Send while
+  // its uploads settle.
+  const queued = useChatInputStore(selectors.isSendQueuedForUploads);
 
   // Workspace viewer doesn't have `message:create` → backend would 403.
   // OR the permission gate into the existing disabled prop so the button

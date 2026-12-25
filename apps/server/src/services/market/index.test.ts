@@ -1,12 +1,10 @@
 // @vitest-environment node
 import { MarketSDK } from '@lobehub/market-sdk';
-import { CacheRevalidate, CacheTag } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { generateTrustedClientToken, getTrustedClientTokenForSession } from '@/libs/trusted-client';
+import { generateTrustedClientToken } from '@/libs/trusted-client';
 
 import {
-  extractAccessToken,
   MarketService,
   NORTHCX_SKILL_DISCOVERY_CONCURRENCY,
   NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS,
@@ -16,48 +14,16 @@ import {
 vi.mock('@lobehub/market-sdk', () => {
   const MarketSDK = vi.fn(function () {
     return {
-      agentGroups: {
-        getAgentGroupDetail: vi.fn(),
-        getAgentGroupList: vi.fn(),
-      },
-      agents: {
-        createEvent: vi.fn(),
-        getAgentDetail: vi.fn(),
-        getAgentList: vi.fn(),
-        increaseInstallCount: vi.fn(),
-      },
       auth: {
         exchangeOAuthToken: vi.fn(),
         getOAuthHandoff: vi.fn(),
         getUserInfo: vi.fn(),
       },
       connect: {
-        authorize: vi.fn(),
-        getHealth: vi.fn(),
-        getStatus: vi.fn(),
         listConnections: vi.fn(),
-        revoke: vi.fn(),
       },
-      feedback: {
-        submitFeedback: vi.fn(),
-      },
-      fetchM2MToken: vi.fn(),
       headers: {},
-      marketSkills: {
-        downloadSkill: vi.fn(),
-        getCategories: vi.fn(),
-        getComments: vi.fn(),
-        getDownloadUrl: vi.fn(),
-        getRatingDistribution: vi.fn(),
-        getSkillDetail: vi.fn(),
-        getSkillList: vi.fn(),
-      },
       plugins: {
-        callCloudGateway: vi.fn(),
-        createEvent: vi.fn(),
-        getPluginManifest: vi.fn(),
-        reportCall: vi.fn(),
-        reportInstallation: vi.fn(),
         runBuildInTool: vi.fn(),
       },
       skills: {
@@ -67,15 +33,6 @@ vi.mock('@lobehub/market-sdk', () => {
       },
       user: {
         getUserInfo: vi.fn(),
-        register: vi.fn(),
-      },
-      userPublish: {
-        claimAssetByIdentifier: vi.fn(),
-        deletePlugin: vi.fn(),
-        listPlugins: vi.fn(),
-        publishPlugin: vi.fn(),
-        publishPluginVersion: vi.fn(),
-        updatePluginStatus: vi.fn(),
       },
     };
   });
@@ -90,35 +47,6 @@ vi.mock('@/libs/trusted-client', () => ({
 vi.mock('debug', () => ({
   default: vi.fn(() => vi.fn()),
 }));
-
-describe('extractAccessToken', () => {
-  it('should return undefined when no authorization header present', () => {
-    const req = { headers: { get: vi.fn().mockReturnValue(null) } } as any;
-    expect(extractAccessToken(req)).toBeUndefined();
-  });
-
-  it('should return undefined when auth header does not start with Bearer', () => {
-    const req = {
-      headers: { get: vi.fn().mockReturnValue('Basic abc123') },
-    } as any;
-    expect(extractAccessToken(req)).toBeUndefined();
-  });
-
-  it('should return the token when auth header starts with Bearer', () => {
-    const token = 'my-access-token';
-    const req = {
-      headers: { get: vi.fn().mockReturnValue(`Bearer ${token}`) },
-    } as any;
-    expect(extractAccessToken(req)).toBe(token);
-  });
-
-  it('should return empty string for "Bearer " with no token', () => {
-    const req = {
-      headers: { get: vi.fn().mockReturnValue('Bearer ') },
-    } as any;
-    expect(extractAccessToken(req)).toBe('');
-  });
-});
 
 describe('MarketService', () => {
   beforeEach(() => {
@@ -181,35 +109,6 @@ describe('MarketService', () => {
           clientSecret: 'client-secret',
         }),
       );
-    });
-  });
-
-  describe('createFromRequest', () => {
-    it('should extract access token from request and get session trusted token', async () => {
-      const req = {
-        headers: { get: vi.fn().mockReturnValue('Bearer session-token') },
-      } as any;
-      (getTrustedClientTokenForSession as any).mockResolvedValue('session-trusted-token');
-
-      const service = await MarketService.createFromRequest(req);
-
-      expect(service).toBeInstanceOf(MarketService);
-      expect(MarketSDK).toHaveBeenCalledWith(
-        expect.objectContaining({
-          accessToken: 'session-token',
-          trustedClientToken: 'session-trusted-token',
-        }),
-      );
-    });
-
-    it('should work without an authorization header', async () => {
-      const req = {
-        headers: { get: vi.fn().mockReturnValue(null) },
-      } as any;
-      (getTrustedClientTokenForSession as any).mockResolvedValue(undefined);
-
-      const service = await MarketService.createFromRequest(req);
-      expect(service).toBeInstanceOf(MarketService);
     });
   });
 
@@ -904,145 +803,6 @@ describe('MarketService', () => {
     });
   });
 
-  describe('MCP owner management & GitHub connect', () => {
-    it('delegates plugin listing, claiming, status updates, and deletion to userPublish', async () => {
-      const service = new MarketService();
-      const listed = { data: [{ identifier: 'ios-sim', status: 'published' }] };
-      const claimed = { success: true };
-      const statusResult = { identifier: 'ios-sim', status: 'unpublished', success: true };
-      const deleted = { success: true };
-
-      vi.mocked(service.market.userPublish.listPlugins).mockResolvedValue(listed as any);
-      vi.mocked(service.market.userPublish.claimAssetByIdentifier).mockResolvedValue(claimed);
-      vi.mocked(service.market.userPublish.updatePluginStatus).mockResolvedValue(statusResult);
-      vi.mocked(service.market.userPublish.deletePlugin).mockResolvedValue(deleted);
-
-      expect(await service.listOwnPlugins()).toEqual(listed);
-      expect(
-        await service.claimPlugin('ios-sim', { repositoryUrl: 'https://github.com/org/ios-sim' }),
-      ).toEqual(claimed);
-      expect(service.market.userPublish.claimAssetByIdentifier).toHaveBeenCalledWith(
-        'ios-sim',
-        'plugin',
-        { repositoryUrl: 'https://github.com/org/ios-sim' },
-      );
-      expect(await service.updatePluginStatus('ios-sim', 'unpublished')).toEqual(statusResult);
-      expect(service.market.userPublish.updatePluginStatus).toHaveBeenCalledWith(
-        'ios-sim',
-        'unpublished',
-      );
-      expect(await service.deletePlugin('ios-sim')).toEqual(deleted);
-      expect(service.market.userPublish.deletePlugin).toHaveBeenCalledWith('ios-sim');
-    });
-
-    it('delegates plugin first publication and version updates to userPublish', async () => {
-      const service = new MarketService();
-      const firstResult = {
-        action: 'created' as const,
-        identifier: 'acme-mcp',
-        message: 'Publication created',
-        parsedUrl: { fullName: 'acme/mcp', owner: 'acme', repo: 'mcp' },
-        status: 'processing' as const,
-        success: true as const,
-        version: '1.0.0',
-        versionId: 10,
-        workflowRunId: 'wfr_123',
-      };
-      const versionResult = {
-        action: 'created' as const,
-        identifier: 'acme-mcp',
-        message: 'Successfully created acme-mcp@1.1.0',
-        version: '1.1.0',
-        versionId: 11,
-      };
-
-      vi.mocked(service.market.userPublish.publishPlugin).mockResolvedValue(firstResult);
-      vi.mocked(service.market.userPublish.publishPluginVersion).mockResolvedValue(versionResult);
-
-      const firstParams = {
-        description: 'Acme MCP server',
-        gitUrl: 'https://github.com/acme/mcp',
-        identifier: 'acme-mcp',
-        name: 'Acme MCP',
-        version: '1.0.0',
-      };
-      expect(await service.publishPlugin(firstParams)).toEqual(firstResult);
-      expect(service.market.userPublish.publishPlugin).toHaveBeenCalledWith(firstParams);
-
-      const versionData = { name: 'Acme MCP', version: '1.1.0' };
-      expect(await service.publishPluginVersion('acme-mcp', versionData)).toEqual(versionResult);
-      expect(service.market.userPublish.publishPluginVersion).toHaveBeenCalledWith(
-        'acme-mcp',
-        versionData,
-      );
-    });
-
-    it('delegates GitHub OAuth authorize, status, health, and revoke to isolated github-publisher provider', async () => {
-      const service = new MarketService();
-      const auth = {
-        authorization_id: 'auth-1234567890abcdef',
-        authorize_url: 'https://marketplace.invalid/connect/github-publisher/start?code=abc',
-        provider: 'github-publisher',
-        scopes: ['read:org', 'read:user', 'user:email'],
-      };
-      const status = { connected: true, username: 'octocat' };
-      const health = { healthy: true, provider: 'github-publisher', tokenStatus: 'unknown' };
-      const revoked = { success: true };
-
-      vi.mocked(service.market.connect.authorize).mockResolvedValue(auth as any);
-      vi.mocked(service.market.connect.getHealth).mockResolvedValue(health as any);
-      vi.mocked(service.market.connect.getStatus).mockResolvedValue(status as any);
-      vi.mocked(service.market.connect.revoke).mockResolvedValue(revoked as any);
-
-      expect(await service.authorizeGithubConnect()).toEqual(auth);
-      expect(service.market.connect.authorize).toHaveBeenCalledWith('github-publisher');
-      expect(
-        await service.authorizeGithubConnect({ scopes: ['read:org', 'read:user', 'user:email'] }),
-      ).toEqual(auth);
-      expect(service.market.connect.authorize).toHaveBeenCalledWith('github-publisher', {
-        scopes: ['read:org', 'read:user', 'user:email'],
-      });
-      expect(await service.getGithubConnectHealth()).toEqual(health);
-      expect(service.market.connect.getHealth).toHaveBeenCalledWith('github-publisher');
-      expect(await service.getGithubConnectStatus()).toEqual(status);
-      expect(service.market.connect.getStatus).toHaveBeenCalledWith('github-publisher');
-      expect(await service.revokeGithubConnect()).toEqual(revoked);
-      expect(service.market.connect.revoke).toHaveBeenCalledWith('github-publisher');
-    });
-  });
-
-  describe('skill comments & ratings', () => {
-    it('getSkillComments delegates to marketSkills.getComments with params', async () => {
-      const service = new MarketService();
-      const response = { currentPage: 1, items: [], pageSize: 10, totalCount: 0, totalPages: 0 };
-      (service.market.marketSkills.getComments as any).mockResolvedValue(response);
-
-      const result = await service.getSkillComments('github.acme.skill-a', {
-        page: 2,
-        sort: 'upvotes',
-      });
-
-      expect(service.market.marketSkills.getComments).toHaveBeenCalledWith('github.acme.skill-a', {
-        page: 2,
-        sort: 'upvotes',
-      });
-      expect(result).toEqual(response);
-    });
-
-    it('getSkillRatingDistribution delegates to marketSkills.getRatingDistribution', async () => {
-      const service = new MarketService();
-      const distribution = { 1: 0, 2: 0, 3: 1, 4: 2, 5: 3, totalCount: 6 };
-      (service.market.marketSkills.getRatingDistribution as any).mockResolvedValue(distribution);
-
-      const result = await service.getSkillRatingDistribution('github.acme.skill-a');
-
-      expect(service.market.marketSkills.getRatingDistribution).toHaveBeenCalledWith(
-        'github.acme.skill-a',
-      );
-      expect(result).toEqual(distribution);
-    });
-  });
-
   describe('getSDK', () => {
     it('should return the underlying MarketSDK instance', () => {
       const service = new MarketService();
@@ -1050,52 +810,4 @@ describe('MarketService', () => {
       expect(sdk).toBe((service as any).market);
     });
   });
-});
-
-describe('MarketService.searchSkill', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  /**
-   * The skill store was the one browse surface hitting Market on every open and
-   * every page, so it alone went down when the upstream was throttled or a
-   * credential went stale — the MCP tab looked healthy through the same
-   * incidents only because it was served from this cache.
-   */
-  it('caches the catalogue like every other discover list', async () => {
-    const service = new MarketService();
-    const getSkillList = service.market.marketSkills.getSkillList as ReturnType<typeof vi.fn>;
-    getSkillList.mockResolvedValue({ currentPage: 1, items: [], totalPages: 1 });
-
-    await service.searchSkill({ page: 1, sort: 'installCount' });
-
-    expect(getSkillList).toHaveBeenCalledWith(
-      { page: 1, sort: 'installCount' },
-      expect.objectContaining({
-        next: expect.objectContaining({
-          revalidate: CacheRevalidate.List,
-          tags: expect.arrayContaining([CacheTag.Discover, CacheTag.Skills]),
-        }),
-      }),
-    );
-  });
-});
-
-describe('MarketService.getSkillCategories', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it.each([{ locale: 'zh-CN', q: 'meeting' }, undefined])(
-    'should forward category filters to Market: %j',
-    async (params) => {
-      const service = new MarketService();
-      const categories = [{ category: 'productivity-tasks', count: 2 }];
-      vi.mocked(service.market.marketSkills.getCategories).mockResolvedValue(categories);
-
-      expect(await service.getSkillCategories(params)).toEqual(categories);
-      if (params) expect(service.market.marketSkills.getCategories).toHaveBeenCalledWith(params);
-    },
-  );
 });

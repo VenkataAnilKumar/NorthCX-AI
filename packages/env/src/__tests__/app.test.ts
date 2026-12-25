@@ -7,34 +7,6 @@ describe('getServerConfig', () => {
     vi.resetModules();
   });
 
-  describe('index url', () => {
-    it('has no index by default', async () => {
-      const { getAppConfig } = await import('../app');
-      const config = getAppConfig();
-      expect(config.AGENTS_INDEX_URL).toBeUndefined();
-      expect(config.PLUGINS_INDEX_URL).toBeUndefined();
-    });
-
-    it('should return custom URLs when environment variables are set', async () => {
-      process.env.AGENTS_INDEX_URL = 'https://custom-agents-url.com';
-      process.env.PLUGINS_INDEX_URL = 'https://custom-plugins-url.com';
-      const { getAppConfig } = await import('../app');
-      const config = getAppConfig();
-      expect(config.AGENTS_INDEX_URL).toBe('https://custom-agents-url.com');
-      expect(config.PLUGINS_INDEX_URL).toBe('https://custom-plugins-url.com');
-    });
-
-    it('treats an empty value as not set', async () => {
-      process.env.AGENTS_INDEX_URL = '';
-      process.env.PLUGINS_INDEX_URL = '';
-
-      const { getAppConfig } = await import('../app');
-      const config = getAppConfig();
-      expect(config.AGENTS_INDEX_URL).toBeUndefined();
-      expect(config.PLUGINS_INDEX_URL).toBeUndefined();
-    });
-  });
-
   describe('INTERNAL_APP_URL', () => {
     it('should default to APP_URL when INTERNAL_APP_URL is not set', async () => {
       process.env.APP_URL = 'https://example.com';

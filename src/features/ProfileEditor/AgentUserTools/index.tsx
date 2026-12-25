@@ -5,9 +5,9 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { getManageLibraryPath } from '@/features/Marketplace/paths';
 import SharedAgentTool, { type AgentToolProps } from '@/features/ProfileEditor/AgentTool';
 import { type ToolGroupMeta } from '@/features/ProfileEditor/ToolListGroup';
+import { getManageLibraryPath } from '@/features/Settings/skill/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAgentStore } from '@/store/agent';
 

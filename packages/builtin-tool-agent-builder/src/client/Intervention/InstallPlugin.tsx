@@ -11,7 +11,6 @@ import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfi
 import { useToolStore } from '@/store/tool';
 import {
   composioStoreSelectors,
-  mcpStoreSelectors,
   northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
@@ -29,7 +28,7 @@ import type { InstallPluginParams } from '../../types';
  */
 const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginParams>>(
   ({ args }) => {
-    const { identifier, source } = args;
+    const { identifier } = args;
     const { t } = useTranslation('chat');
     const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
     const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
@@ -47,9 +46,6 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       northcxSkillStoreSelectors.getServers(s).find((srv) => srv.identifier === identifier),
     );
 
-    // Get Market MCP plugin info
-    const marketPlugin = useToolStore((s) => mcpStoreSelectors.getPluginById(identifier)(s));
-
     // Get Builtin tool info
     const builtinTool = useToolStore((s) =>
       s.builtinTools.find((tool) => tool.identifier === identifier),
@@ -60,10 +56,10 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       northcx: isNorthCXSkillEnabled,
     });
     const composioAppInfo = connector?.type === 'composio' ? connector.serverType : undefined;
-    const isComposio = source === 'official' && !!composioAppInfo;
+    const isComposio = !!composioAppInfo;
 
     const northcxSkillProviderInfo = connector?.type === 'northcx' ? connector.provider : undefined;
-    const isNorthCXSkill = source === 'official' && !!northcxSkillProviderInfo;
+    const isNorthCXSkill = !!northcxSkillProviderInfo;
 
     // Render success state (already installed)
     if (isPluginInstalled) {
@@ -179,11 +175,11 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       );
     }
 
-    // Render MCP marketplace plugin or Builtin tool
+    // Render the builtin tool or the user's own connector
     // Note: The actual installation happens in ExecutionRuntime after user approves
-    const pluginName = marketPlugin?.name || builtinTool?.manifest?.meta?.title || identifier;
-    const pluginIcon = marketPlugin?.icon || builtinTool?.manifest?.meta?.avatar;
-    const pluginType = source === 'market' ? 'MCP Plugin' : 'Builtin Tool';
+    const pluginName = builtinTool?.manifest?.meta?.title || identifier;
+    const pluginIcon = builtinTool?.manifest?.meta?.avatar;
+    const pluginType = builtinTool ? 'Builtin Tool' : 'MCP Plugin';
 
     return (
       <Flexbox

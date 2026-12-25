@@ -10,7 +10,6 @@ interface GlobalStateMock {
 const mocks = vi.hoisted(() => ({
   activeWorkspaceSlug: null as string | null,
   permissions: [] as string[],
-  showMarket: true,
 }));
 
 vi.mock('@/northcx/shared/data', () => ({
@@ -30,15 +29,7 @@ vi.mock('@/store/global', () => ({
 
 vi.mock('@/store/serverConfig', () => ({
   featureFlagsSelectors: 'featureFlags',
-  useServerConfigStore: () => ({ hideGitHub: false, showMarket: mocks.showMarket }),
-}));
-
-vi.mock('@/store/user', () => ({
-  useUserStore: () => false,
-}));
-
-vi.mock('@/store/user/selectors', () => ({
-  labPreferSelectors: { enableProjects: vi.fn() },
+  useServerConfigStore: () => ({ hideGitHub: false }),
 }));
 
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
@@ -48,7 +39,6 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 describe('useNavLayout', () => {
   beforeEach(() => {
     mocks.activeWorkspaceSlug = null;
-    mocks.showMarket = true;
     mocks.permissions = [];
   });
 
@@ -64,19 +54,18 @@ describe('useNavLayout', () => {
     const { useNavLayout } = await import('./useNavLayout');
     const { result } = renderHook(() => useNavLayout());
 
-    const navKeys = [...result.current.topNavItems, ...result.current.bottomMenuItems].map(
-      (item) => item.key,
-    );
+    const navKeys = result.current.topNavItems.map((item) => item.key);
 
     expect(navKeys).not.toContain('pages');
     expect(navKeys).toContain('resource');
   });
 
-  it('leaves Generation, Skills and Memory out: they are not customer-service work', async () => {
+  it('leaves the Marketplace, Skills and Memory out: they are not customer-service work', async () => {
     const { useNavLayout } = await import('./useNavLayout');
     const { result } = renderHook(() => useNavLayout());
 
-    expect(result.current.bottomMenuItems.map((item) => item.key)).toEqual(['community']);
+    const keys = result.current.topNavItems.map((item) => item.key);
+    for (const key of ['community', 'memories', 'skills']) expect(keys).not.toContain(key);
   });
 
   it('gives every NorthCX page its place in the side menu', async () => {
@@ -102,14 +91,5 @@ describe('useNavLayout', () => {
     expect(shown()).toEqual(['alerts', 'costs']);
     mocks.permissions = ['audit:read', 'keys:manage'];
     expect(shown()).toEqual(['people', 'connections', 'audit-log']);
-  });
-
-  it('hides the Marketplace when the market is off', async () => {
-    mocks.showMarket = false;
-
-    const { useNavLayout } = await import('./useNavLayout');
-    const { result } = renderHook(() => useNavLayout());
-
-    expect(result.current.bottomMenuItems[0].hidden).toBe(true);
   });
 });

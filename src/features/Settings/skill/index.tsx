@@ -5,7 +5,7 @@ import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronLeft } from 'lucide-react';
-import { Activity, memo, type ReactNode, useCallback, useEffect } from 'react';
+import { Activity, memo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 
@@ -65,20 +65,13 @@ const styles = stylex.create({
 });
 
 interface ToolSettingsProps {
-  /** Rendered under the list page header (the Marketplace Discover / Installed tabs). */
-  headerExtra?: ReactNode;
-  /**
-   * Which surface to manage. Fixed per-route: skills and connectors each own a
-   * dedicated Marketplace page (`/marketplace/skill/installed` and
-   * `/marketplace/connector`; the old `/settings/skill` and
-   * `/settings/connector` URLs redirect there).
-   */
+  /** Which list to manage: skills and connectors each own a settings page. */
   viewMode: SkillViewMode;
 }
 
 const PUSHED_DETAIL_STATE = 'skillDetailPushed';
 
-export const ToolSettings = memo<ToolSettingsProps>(({ headerExtra, viewMode }) => {
+export const ToolSettings = memo<ToolSettingsProps>(({ viewMode }) => {
   const { t } = useTranslation(['common', 'setting']);
   const mobile = isMobileSurface();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -127,7 +120,7 @@ export const ToolSettings = memo<ToolSettingsProps>(({ headerExtra, viewMode }) 
     // Pop the entry this page pushed, so history keeps one list entry; a
     // deep-linked detail has none to pop and is replaced by the list instead.
     const state = location.state as Record<string, unknown> | null;
-    if (state?.[PUSHED_DETAIL_STATE] || typeof state?.marketplaceCatalog === 'string') {
+    if (state?.[PUSHED_DETAIL_STATE]) {
       navigate(-1);
       return;
     }
@@ -164,13 +157,9 @@ export const ToolSettings = memo<ToolSettingsProps>(({ headerExtra, viewMode }) 
   const list = (
     <Activity mode={stackedSelected ? 'hidden' : 'visible'}>
       <LeftPanel
-        fullWidth
         compact={mobile}
-        headerExtra={headerExtra}
-        page={!mobile || viewMode !== 'connector'}
         viewMode={viewMode}
         visibility={visibility}
-        onDeleteSelected={closeStackedDetail}
         onSelect={handleSelect}
         onVisibilityChange={changeVisibility}
       />
@@ -178,10 +167,7 @@ export const ToolSettings = memo<ToolSettingsProps>(({ headerExtra, viewMode }) 
   );
 
   // Mobile: the route shell (`mobileShellHeader`) owns the header; list and detail take turns
-  // full-width instead of a 300px list squeezing the detail. The shell centers its
-  // children, so the page claims the full width: sized by its content it shrank
-  // the connector list to a 260px column and centered the wider skill header
-  // off both screen edges.
+  // full-width. The shell centers its children, so the page claims the full width.
   if (mobile)
     return (
       <Flexbox flex={1} style={{ minHeight: 0, overflowY: 'auto' }} width={'100%'}>
@@ -223,13 +209,9 @@ export const ToolSettings = memo<ToolSettingsProps>(({ headerExtra, viewMode }) 
                 identifier={stackedSelected.identifier}
                 type={stackedSelected.type}
                 visibility={visibility}
-                listLabel={
-                  viewMode === 'mcp'
-                    ? t('tab.mcp', { ns: 'discover' })
-                    : t(viewMode === 'skill' ? 'skillView.skills' : 'skillView.connectors', {
-                        ns: 'setting',
-                      })
-                }
+                listLabel={t(viewMode === 'skill' ? 'skillView.skills' : 'skillView.connectors', {
+                  ns: 'setting',
+                })}
                 onBack={closeStackedDetail}
               />
               <Flexbox flex={1} style={{ minHeight: 0 }}>

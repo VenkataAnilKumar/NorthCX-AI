@@ -79,13 +79,6 @@ vi.mock('@/utils/electron/ipc', () => ({
   }),
 }));
 
-vi.mock('./discover', () => ({
-  discoverService: {
-    reportPluginCall: vi.fn().mockResolvedValue(undefined),
-    safeInjectMPToken: vi.fn(),
-  },
-}));
-
 vi.mock('@/store/tool/store', () => ({ getToolStoreState: () => toolState }));
 
 vi.mock('@/store/tool/selectors', () => ({
@@ -646,12 +639,12 @@ describe('mcpService.invokeMcpToolCall on desktop', () => {
     );
   });
 
-  it('refuses a view call to a cloud server, whose gateway cannot check visibility', async () => {
+  it('refuses a view call to a server the former marketplace ran', async () => {
     plugins.set('cloud', { customParams: { mcp: { type: 'cloud' } } });
 
     await expect(
       mcpService.invokeMcpToolCall({ ...refresh, identifier: 'cloud' }, { fromMcpApp: true }),
-    ).rejects.toThrow("can't be called from an interactive view");
+    ).rejects.toThrow('ran on a marketplace that NorthCX no longer uses');
     expect(relayCall).not.toHaveBeenCalled();
   });
 

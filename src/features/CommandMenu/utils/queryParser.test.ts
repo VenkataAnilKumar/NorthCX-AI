@@ -60,10 +60,6 @@ describe('parseSearchQuery', () => {
       cleanQuery: 'search',
       typeFilter: 'knowledgeBase',
     });
-    expect(parseSearchQuery('is:communityagent search')).toEqual({
-      cleanQuery: 'search',
-      typeFilter: 'communityAgent',
-    });
   });
 
   it('should ignore invalid type values', () => {
@@ -100,9 +96,6 @@ describe('parseSearchQuery', () => {
       'folder',
       'page',
       'memory',
-      'mcp',
-      'plugin',
-      'communityAgent',
       'knowledgeBase',
       'task',
     ];

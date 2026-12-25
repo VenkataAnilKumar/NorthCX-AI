@@ -6,22 +6,17 @@
  *
  * This runtime provides:
  * - Agent CRUD operations (create, update, delete)
- * - Agent search (user agents + marketplace)
+ * - Agent search
  * - Model/Provider listing
- * - Plugin/Tool search and installation
+ * - Turning on a tool, connector or integration
  * - Prompt updates with streaming support
  *
  * Services must be injected via constructor for runtime-agnostic usage
  * (e.g., server-side services vs client-side services).
  */
-import {
-  marketToolsResultsPrompt,
-  modelsResultsPrompt,
-  searchAgentsResultsPrompt,
-} from '@northcx/prompts';
+import { modelsResultsPrompt, searchAgentsResultsPrompt } from '@northcx/prompts';
 import {
   type BuiltinToolResult,
-  type DiscoverAssistantDetail,
   parsePluginEntry,
   setBuiltinPluginMode,
   upsertConnectorEnabled,
@@ -30,8 +25,7 @@ import {
 import { getAgentStoreState } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors/selectors';
 import { getAiInfraStoreState } from '@/store/aiInfra';
-import { getToolStoreState } from '@/store/tool';
-import { builtinToolSelectors, pluginSelectors } from '@/store/tool/selectors';
+import { builtinToolSelectors } from '@/store/tool/selectors';
 
 import { describeHeterogeneousAgent, renderHeteroRuntimeLines } from '../heteroAgentDescriptor';
 import type {
@@ -45,13 +39,9 @@ import type {
   GetAvailableModelsParams,
   GetAvailableModelsState,
   IAgentService,
-  IDiscoverService,
   InstallPluginParams,
-  MarketToolItem,
   SearchAgentParams,
   SearchAgentState,
-  SearchMarketToolsParams,
-  SearchMarketToolsState,
   UpdateAgentConfigParams,
   UpdateAgentConfigState,
   UpdatePromptParams,
@@ -71,7 +61,6 @@ export class AgentManagerRuntime {
   private static promptUpdateQueues = new Map<string, Promise<unknown>>();
 
   private agentService: IAgentService;
-  private discoverService: IDiscoverService;
 
   /**
    * Create an AgentManagerRuntime instance
@@ -79,7 +68,6 @@ export class AgentManagerRuntime {
    */
   constructor(services: AgentManagerRuntimeServices) {
     this.agentService = services.agentService;
-    this.discoverService = services.discoverService;
   }
 
   // ==================== Agent CRUD ====================
@@ -304,12 +292,6 @@ export class AgentManagerRuntime {
       const config = await this.agentService.getAgentConfigById(agentId);
 
       if (!config) {
-        // searchAgents can surface marketplace agents (short-code ids) that
-        // have no local agents row; read their detail through the market
-        // fallback instead of reporting a false "not found".
-        const marketDetail = await this.getMarketAgentDetail(agentId);
-        if (marketDetail) return marketDetail;
-
         return {
           content: `Agent "${agentId}" not found.`,
           success: false,
@@ -415,96 +397,48 @@ export class AgentManagerRuntime {
   // ==================== Search ====================
 
   /**
-   * Search agents (user's own and marketplace)
+   * Search the agents in the workspace
    */
   async searchAgents(params: SearchAgentParams): Promise<BuiltinToolResult> {
     try {
-      const source = params.source || 'all';
       const limit = Math.min(params.limit || 10, MAX_SEARCH_AGENT_LIMIT);
       const offset = Math.max(params.offset || 0, 0);
-      const agents: AgentSearchItem[] = [];
-
-      let userTotal = 0;
-      let marketTotal = 0;
 
       // This is the CRUD surface: every id it returns can be forwarded to
       // `removeAgent`/`updateAgent`, and the inbox is product-owned. Opt it out
       // explicitly so the reserved assistant is never offered as a target here.
-      if (source === 'user' || source === 'all') {
-        const [userAgents, total] = await Promise.all([
-          this.agentService.queryAgents({
-            includeInbox: false,
-            keyword: params.keyword,
-            limit,
-            offset,
-          }),
-          this.agentService.countAgents({ includeInbox: false, keyword: params.keyword }),
-        ]);
-        userTotal = total;
-
-        agents.push(
-          ...userAgents.map((agent) => ({
-            avatar: agent.avatar ?? undefined,
-            backgroundColor: agent.backgroundColor ?? undefined,
-            description: agent.description ?? undefined,
-            heteroType: agent.heteroType,
-            id: agent.id,
-            isMarket: false,
-            name: agent.name ?? undefined,
-            title: agent.title ?? undefined,
-          })),
-        );
-      }
-
-      // Search marketplace agents (first page only — offset does not apply)
-      if (source === 'market' || source === 'all') {
-        const marketAgents = await this.discoverService.getAssistantList({
-          pageSize: limit,
-          q: params.keyword,
-          ...(params.category && { category: params.category }),
-        });
-        marketTotal = marketAgents.totalCount ?? marketAgents.items.length;
-
-        agents.push(
-          ...marketAgents.items.map((agent) => ({
-            avatar: agent.avatar,
-            backgroundColor: agent.backgroundColor,
-            description: agent.description,
-            id: agent.identifier,
-            isMarket: true,
-            title: agent.title,
-          })),
-        );
-      }
-
-      const uniqueAgents = agents.slice(0, limit);
-      const totalCount = userTotal + marketTotal;
-
-      // hasMore tracks workspace agents only: marketplace results are not offset-paged
-      const shownUserCount = uniqueAgents.filter((a) => !a.isMarket).length;
-      const hasMore = offset + shownUserCount < userTotal;
+      const [userAgents, totalCount] = await Promise.all([
+        this.agentService.queryAgents({
+          includeInbox: false,
+          keyword: params.keyword,
+          limit,
+          offset,
+        }),
+        this.agentService.countAgents({ includeInbox: false, keyword: params.keyword }),
+      ]);
+      const agents: AgentSearchItem[] = userAgents.map((agent) => ({
+        avatar: agent.avatar ?? undefined,
+        backgroundColor: agent.backgroundColor ?? undefined,
+        description: agent.description ?? undefined,
+        heteroType: agent.heteroType,
+        id: agent.id,
+        name: agent.name ?? undefined,
+        title: agent.title ?? undefined,
+      }));
+      const hasMore = offset + agents.length < totalCount;
 
       const content = searchAgentsResultsPrompt({
-        agents: uniqueAgents,
+        agents,
         hasMore,
-        marketTotal,
         maxLimit: MAX_SEARCH_AGENT_LIMIT,
         offset,
         requestedLimit: params.limit,
-        source,
-        userTotal,
+        userTotal: totalCount,
       });
 
       return {
         content,
-        state: {
-          agents: uniqueAgents,
-          hasMore,
-          keyword: params.keyword,
-          offset,
-          source,
-          totalCount,
-        } as SearchAgentState,
+        state: { agents, hasMore, keyword: params.keyword, offset, totalCount } as SearchAgentState,
         success: true,
       };
     } catch (error) {
@@ -608,89 +542,6 @@ export class AgentManagerRuntime {
    * Queue prompt mutations by agent so later invocations cannot finish first
    * and then be overwritten by an older, slower stream.
    */
-  /**
-   * Marketplace fallback for getAgentDetail. searchAgents surfaces agents
-   * from the external market index (short-code identifiers), but those rows
-   * do not exist in the local agents table — reading their detail through
-   * the local path alone reports "not found" even though search found them.
-   * Project the market detail into the same shape getAgentDetail returns so
-   * callers can read (not edit) market agents.
-   */
-  private async getMarketAgentDetail(agentId: string): Promise<BuiltinToolResult | null> {
-    if (!this.discoverService.getAssistantDetail) return null;
-
-    let detail: DiscoverAssistantDetail | undefined;
-    try {
-      detail = await this.discoverService.getAssistantDetail({
-        identifier: agentId,
-        source: 'new',
-      });
-    } catch {
-      // Market lookup is best-effort: fall through to the local "not found".
-      return null;
-    }
-
-    const config = detail?.config as Record<string, any> | undefined;
-    if (!detail || !config) return null;
-
-    const plugins = config.plugins?.map((entry: any) => {
-      const { identifier, mode } = parsePluginEntry(entry);
-      return mode === 'pinned' ? identifier : `${identifier} (${mode})`;
-    }) as string[] | undefined;
-
-    // Marketplace configs can carry the model as an object
-    // ({ model, provider, parameters }) — extract the nested model/provider so
-    // the LLM-facing summary and GetAgentDetailRender never see "[object
-    // Object]" (same normalization as src/services/agent.ts).
-    let provider = config.provider as string | undefined;
-    let model = config.model as string | undefined;
-    if (model !== null && typeof model === 'object') {
-      const { model: modelName, provider: modelProvider } = model as {
-        model?: string;
-        provider?: string;
-      };
-      model = modelName;
-      provider = provider ?? modelProvider;
-    }
-    const systemRole = config.systemRole as string | undefined;
-
-    const parts: string[] = [];
-    if (detail.title) parts.push(`**${detail.title}**`);
-    if (detail.description) parts.push(detail.description);
-    if (model) parts.push(`Model: ${provider ? `${provider}/` : ''}${model}`);
-    if (plugins?.length) parts.push(`Plugins: ${plugins.join(', ')}`);
-    if (systemRole) parts.push(`System Prompt: ${systemRole}`);
-    parts.push(
-      'ℹ️ This is a marketplace agent (read-only). Install it into a workspace before editing.',
-    );
-
-    return {
-      content: parts.join('\n'),
-      state: {
-        agentId,
-        config: {
-          model,
-          openingMessage: config.openingMessage as string | undefined,
-          openingQuestions: config.openingQuestions as string[] | undefined,
-          plugins,
-          provider,
-          ...(config.agencyConfig && { runtime: describeHeterogeneousAgent(config.agencyConfig) }),
-          systemRole,
-        },
-        isMarket: true,
-        meta: {
-          avatar: detail.avatar,
-          backgroundColor: detail.backgroundColor,
-          description: detail.description,
-          tags: detail.tags,
-          title: detail.title,
-        },
-        success: true,
-      },
-      success: true,
-    };
-  }
-
   private async enqueuePromptUpdate<T>(agentId: string, update: () => Promise<T>): Promise<T> {
     const previousUpdate = AgentManagerRuntime.promptUpdateQueues.get(agentId);
     const previousSettled = previousUpdate
@@ -744,62 +595,6 @@ export class AgentManagerRuntime {
   }
 
   // ==================== Plugin/Tools ====================
-
-  /**
-   * Search for tools in the marketplace
-   */
-  async searchMarketTools(params: SearchMarketToolsParams): Promise<BuiltinToolResult> {
-    try {
-      const toolState = getToolStoreState();
-
-      const response = await this.discoverService.getMcpList({
-        category: params.category,
-        pageSize: params.pageSize || 10,
-        q: params.query,
-      });
-
-      const tools: MarketToolItem[] = response.items.map((item) => {
-        const installed = pluginSelectors.isPluginInstalled(item.identifier)(toolState);
-        return {
-          author: item.author,
-          cloudEndPoint: (item as any).cloudEndPoint,
-          description: item.description,
-          haveCloudEndpoint: (item as any).haveCloudEndpoint,
-          icon: item.icon,
-          identifier: item.identifier,
-          installed,
-          name: item.name,
-          tags: item.tags,
-        };
-      });
-
-      const installedCount = tools.filter((t) => t.installed).length;
-      const notInstalledCount = tools.length - installedCount;
-
-      let summary = `Found ${response.totalCount} tool(s) in the marketplace.`;
-      if (params.query) {
-        summary = `Found ${response.totalCount} tool(s) matching "${params.query}".`;
-      }
-      if (installedCount > 0) {
-        summary += ` ${installedCount} already installed, ${notInstalledCount} available to install.`;
-      }
-
-      const xmlContent = marketToolsResultsPrompt(tools);
-      const content = `${summary}\n\n${xmlContent}`;
-
-      return {
-        content,
-        state: {
-          query: params.query,
-          tools,
-          totalCount: response.totalCount,
-        } as SearchMarketToolsState,
-        success: true,
-      };
-    } catch (error) {
-      return handleError(error, 'Failed to search market tools');
-    }
-  }
 
   /**
    * Install a plugin

@@ -36,12 +36,7 @@ import {
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useCodingPlansTab } from '@/business/client/hooks/useCodingPlansTab';
-import {
-  MARKETPLACE_INSTALLED_MCP_PATH,
-  MARKETPLACE_INSTALLED_SKILLS_PATH,
-} from '@/features/Marketplace/paths';
 import { type SettingsScope } from '@/features/SettingsSwitch/settingsScope';
 import { usePermission } from '@/hooks/usePermission';
 import { useElectronStore } from '@/store/electron';
@@ -106,9 +101,7 @@ export interface WorkspaceSettingCategoryGroup {
 export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] => {
   const { t } = useTranslation('setting');
   const { t: tAuth } = useTranslation('auth');
-  const { t: tDiscover } = useTranslation('discover');
   const { t: tSubscription } = useTranslation('subscription');
-  const slug = useActiveWorkspaceSlug();
   const { allowed: canManageWorkspace } = usePermission('manage_settings');
   const { allowed: canViewBilling } = usePermission('view_billing');
   // API keys act as the member who issued them, so the tab follows the same
@@ -286,12 +279,7 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               key: WorkspaceSettingsTabs.ServiceModel,
               label: t('tab.serviceModel'),
             },
-            // Shortcut into Plugins > Installed Skills for users used to finding it in Settings.
             {
-              external: true,
-              href: slug
-                ? `/${slug}${MARKETPLACE_INSTALLED_SKILLS_PATH}`
-                : MARKETPLACE_INSTALLED_SKILLS_PATH,
               icon: SkillsIcon,
               key: WorkspaceSettingsTabs.Skill,
               label: t('workspaceSetting.tab.skill'),
@@ -326,15 +314,10 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
         },
         {
           items: [
-            // Shortcut into Plugins > Installed MCP servers for users used to finding it in Settings.
             {
-              external: true,
-              href: slug
-                ? `/${slug}${MARKETPLACE_INSTALLED_MCP_PATH}`
-                : MARKETPLACE_INSTALLED_MCP_PATH,
               icon: Cable,
-              key: WorkspaceSettingsTabs.Mcp,
-              label: tDiscover('tab.mcp'),
+              key: WorkspaceSettingsTabs.Connector,
+              label: t('workspaceSetting.tab.connector'),
             },
             // Every member sees the workspace's event subscriptions, so it is
             // clear what fires the shared agents; managing one is per row.
@@ -433,9 +416,7 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
     [
       t,
       tAuth,
-      tDiscover,
       tSubscription,
-      slug,
       enableOAuthApps,
       canManageWorkspace,
       canViewBilling,

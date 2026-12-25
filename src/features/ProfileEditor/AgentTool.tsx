@@ -3,13 +3,9 @@
 import type { ItemType } from '@lobehub/ui';
 import { Avatar, Button, cssVar, Flexbox, Icon } from '@lobehub/ui';
 import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
-import {
-  getLegacyDisabledBuiltinToolIds,
-  isOnDemandBuiltinTool,
-  onDemandBuiltinToolIds,
-} from '@northcx/builtin-tools';
+import { getLegacyDisabledBuiltinToolIds, isOnDemandBuiltinTool } from '@northcx/builtin-tools';
 import { CLI_CONNECTORS, getConnectorCatalog } from '@northcx/const';
-import { getImplicitBuiltinSkillIds, legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
+import { getImplicitBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
 import {
   getBuiltinOverrides,
   getDisabledPluginIds,
@@ -25,20 +21,17 @@ import { PlusIcon } from 'lucide-react';
 import React, { memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDropdown';
 import ComposioServerItem from '@/features/ChatInput/ActionBar/Tools/ComposioServerItem';
 import ComposioSkillIcon, {
   SKILL_ICON_SIZE,
 } from '@/features/ChatInput/ActionBar/Tools/ComposioSkillIcon';
-import MarketAgentSkillPopoverContent from '@/features/ChatInput/ActionBar/Tools/MarketAgentSkillPopoverContent';
 import NorthCXSkillIcon from '@/features/ChatInput/ActionBar/Tools/NorthCXSkillIcon';
 import NorthCXSkillServerItem from '@/features/ChatInput/ActionBar/Tools/NorthCXSkillServerItem';
 import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
 import ToolItemDetailPopover from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
 import { useConnectedCliConnectors } from '@/features/ChatInput/ActionBar/Tools/useCliConnectorItems';
-import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import {
   getConnectedConnectorIds,
   getConnectorIdentifiers,
@@ -56,7 +49,6 @@ import {
   composioStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
-import { agentSkillListResource } from '@/store/tool/slices/agentSkills/projection';
 import {
   legacyDisabledBuiltinSkillsForRun,
   runtimeUninstalledBuiltinTools,
@@ -69,7 +61,6 @@ import PluginTag from './PluginTag';
 import PopoverContent from './PopoverContent';
 import { getVisibleProfileToolIds } from './profileToolVisibility';
 import { buildSkillSourceMap, resolveUserSkillSource } from './skillSource';
-import { selectProfileToolCatalogsSynced, useStalePluginAutoResolve } from './staleProfilePlugins';
 import ToolListGroup, { type ToolGroupMeta } from './ToolListGroup';
 
 export interface AgentToolProps {
@@ -143,18 +134,6 @@ const AgentTool = memo<AgentToolProps>(
     const activeAgentId = useAgentStore((s) => s.activeAgentId);
     const effectiveAgentId = agentId || activeAgentId || '';
     const config = useAgentStore(agentSelectors.getAgentConfigById(effectiveAgentId), isEqual);
-    // Workspace General access on this agent. A private agent is creator-only and
-    // has no shared access row, so skip the query for it (same shape as the
-    // prompt editor's gate). Only the automatic stale-plugin cleanup below reads
-    // this — the visible controls keep their own `canEdit` gating.
-    const isPrivateAgent = useAgentStore(
-      (s) => s.agentMap[effectiveAgentId]?.visibility === 'private',
-    );
-    const { canEditResource, isAccessResolved } = useResourceAccess(
-      'agent',
-      isPrivateAgent ? undefined : effectiveAgentId || undefined,
-    );
-
     // A connector is two-state: this page turns it on (found on demand) or off, never pinned.
     const connectorIdList = useToolStore(getConnectorIdentifiers, isEqual);
     // A CLI connector (Feishu) switches like any connected app, though no store lists it.
@@ -166,12 +145,6 @@ const AgentTool = memo<AgentToolProps>(
     const updateAgentConfigById = useAgentStore((s) => s.updateAgentConfigById);
     const installedPluginList = useToolStore(pluginSelectors.installedPluginMetaList, isEqual);
 
-    // Keep the broad list for stale-config validation. The picker uses the
-    // narrower profile list below so runtime-owned tools never become choices.
-    const knownBuiltinList = useToolStore(
-      useAllMetaList ? builtinToolSelectors.installedAllMetaList : builtinToolSelectors.metaList,
-      isEqual,
-    );
     const profileBuiltinList = useToolStore(
       useAllMetaList
         ? builtinToolSelectors.installedProfileConfigurableMetaList
@@ -296,11 +269,6 @@ const AgentTool = memo<AgentToolProps>(
       [agentConnectors, excludeAgentConnectors],
     );
     const isConnectorsInit = useToolStore((s) => s.isConnectorsInit);
-    const isToolStoreCatalogSynced = useToolStore(selectProfileToolCatalogsSynced);
-    // Not `serverConfigInit`: it is also set by the error fallback, whose default
-    // config hides the Composio and NorthCX Skill catalogs.
-    const isServerConfigLoaded = useServerConfigStore((s) => s.serverConfigLoaded);
-    const isToolCatalogSynced = isToolStoreCatalogSynced && isServerConfigLoaded;
     const fetchConnectors = useToolStore((s) => s.fetchConnectors);
     useEffect(() => {
       if (!isConnectorsInit) fetchConnectors();
@@ -587,17 +555,11 @@ const AgentTool = memo<AgentToolProps>(
       [installedBuiltinSkills, isToolEnabled, handleToggleTool, t],
     );
 
-    // Market Agent Skills list items (grouped under Community)
+    // Skills imported from GitHub, a link or a file
     const marketAgentSkillItems = useMemo(
       () =>
         marketAgentSkills.map((skill) => ({
-          icon: (
-            <MarketSkillIcon
-              identifier={skill.identifier}
-              name={skill.name}
-              size={SKILL_ICON_SIZE}
-            />
-          ),
+          icon: <Icon icon={SkillsIcon} size={SKILL_ICON_SIZE} />,
           key: skill.identifier,
           label: (
             <ToolItem
@@ -612,11 +574,12 @@ const AgentTool = memo<AgentToolProps>(
             />
           ),
           popoverContent: (
-            <MarketAgentSkillPopoverContent
+            <ToolItemDetailPopover
               description={skill.description}
+              icon={<Icon icon={SkillsIcon} size={ICON_DISPLAY_SIZE.sm} />}
               identifier={skill.identifier}
-              name={skill.name}
               sourceLabel={t('skillStore.tabs.community')}
+              title={skill.name}
             />
           ),
         })),
@@ -802,7 +765,7 @@ const AgentTool = memo<AgentToolProps>(
       [customPlugins, mapPluginToItem],
     );
 
-    // Community group children (Market Agent Skills + community plugins)
+    // Imported group children (imported skills + plugins installed earlier)
     const communityGroupChildren = useMemo(
       () => [...marketAgentSkillItems, ...communityPluginItems],
       [marketAgentSkillItems, communityPluginItems],
@@ -847,7 +810,7 @@ const AgentTool = memo<AgentToolProps>(
       [customAgentSkillItems, customPluginItems, customConnectorItems],
     );
 
-    // All tab items (marketplace tab)
+    // All tab items
     const allTabItems: ItemType[] = useMemo(
       () => [
         // NorthCX group
@@ -861,7 +824,7 @@ const AgentTool = memo<AgentToolProps>(
               },
             ]
           : []),
-        // Community group (Market Agent Skills + community plugins)
+        // Imported group (imported skills + plugins installed earlier)
         ...(communityGroupChildren.length > 0
           ? [
               {
@@ -912,73 +875,6 @@ const AgentTool = memo<AgentToolProps>(
           : t('tools.add', { defaultValue: 'Add' })}
       </Button>
     );
-
-    // ──────────────────────────────────────────────
-    // Auto-cleanup stale plugins that no longer exist
-    // ──────────────────────────────────────────────
-    // Build the set of all valid identifiers known to the system
-    const validIdentifiers = useMemo(() => {
-      // A desktop-only skill is still a valid saved preference when editing on the web.
-      const all = new Set([...onDemandBuiltinToolIds, ...legacyBuiltinSkillIds]);
-
-      // 1. Builtin tools (includes Composio metas)
-      for (const tool of knownBuiltinList) all.add(tool.identifier);
-
-      // 2. Installed plugins
-      for (const plugin of installedPluginList) all.add(plugin.identifier);
-
-      // 3. Canonical connector identifiers
-      for (const connector of connectorCatalog) {
-        all.add(
-          connector.type === 'northcx' ? connector.provider.id : connector.serverType.identifier,
-        );
-      }
-
-      // 5. Builtin skills
-      for (const skill of installedBuiltinSkills) all.add(skill.identifier);
-
-      // 6. Market agent skills
-      for (const skill of marketAgentSkills) all.add(skill.identifier);
-
-      // 7. User agent skills
-      for (const skill of userAgentSkills) all.add(skill.identifier);
-
-      // 8. Connector MCPs: custom ones and marketplace installs
-      for (const connector of customConnectors) all.add(connector.identifier);
-
-      return all;
-    }, [
-      knownBuiltinList,
-      installedPluginList,
-      connectorCatalog,
-      installedBuiltinSkills,
-      marketAgentSkills,
-      userAgentSkills,
-      customConnectors,
-    ]);
-
-    // Self-heal unresolved plugin entries once the catalogs are complete. They
-    // may be Market skills that are not installed yet, so the server is asked
-    // first and only entries it says are not skills are removed.
-    useStalePluginAutoResolve({
-      agentId: effectiveAgentId,
-      canEditContent: canEdit,
-      canEditResource,
-      getScope: () => agentSkillListResource.scope.get(),
-      getCurrentPlugins: () =>
-        agentSelectors.getAgentConfigById(effectiveAgentId)(useAgentStore.getState())?.plugins,
-      isAccessResolved,
-      isConnectorsInit,
-      isToolCatalogSynced,
-      plugins: config?.plugins,
-      scope: agentSkillListResource.scope.use(),
-      // Best-effort: the user never asked for this, so a rejection (edit lock
-      // held by another member, access revoked between render and write) must
-      // not claim "your change was not applied". It retries on the next open.
-      updatePlugins: (id, nextPlugins) =>
-        updateAgentConfigById(id, { plugins: nextPlugins }, { showErrorMessage: false }),
-      validIdentifiers,
-    });
 
     // Only display tools that this profile surface actually manages. Runtime-
     // managed entries remain untouched in config for compatibility with other

@@ -65,7 +65,7 @@ export interface SocialShareProps {
 
 /**
  * Four-channel social share (X, Weibo, Instagram, WeChat Moments) for any
- * content that has a public link: topics, community agents, generations.
+ * content that has a public link, such as a shared conversation.
  */
 const SocialShare = memo<SocialShareProps>(
   ({ className, style, description, disabledHint, onLeave, shareUrl, title }) => {

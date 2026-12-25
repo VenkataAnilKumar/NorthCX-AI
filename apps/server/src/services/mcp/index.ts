@@ -1,4 +1,3 @@
-import { type DeploymentOption } from '@lobehub/market-sdk';
 import { ProtocolError, SdkError, SdkErrorCode } from '@modelcontextprotocol/client';
 import { isDesktop } from '@northcx/const';
 import {
@@ -16,7 +15,6 @@ import {
   McpInputRequiredError,
 } from '@northcx/mcp-elicitation';
 import {
-  type CheckMcpInstallResult,
   ConnectorErrorCode,
   type CustomPluginMetadata,
   type NorthCXPluginApi,
@@ -54,7 +52,6 @@ import {
   type ProcessContentBlocksFn,
   toMcpResultState,
 } from './contentProcessor';
-import { mcpSystemDepsCheckService } from './deps';
 
 const log = debug('northcx-mcp:service');
 
@@ -723,69 +720,6 @@ export class MCPService {
       // TODO: temporary
       type: 'mcp' as any,
     } as ToolManifest;
-  }
-
-  /**
-   * Check MCP plugin installation status
-   */
-  async checkMcpInstall(input: {
-    deploymentOptions: DeploymentOption[];
-  }): Promise<CheckMcpInstallResult> {
-    try {
-      log(
-        'Checking MCP plugin installation status for %d option(s)',
-        input.deploymentOptions.length,
-      );
-      const results = [];
-
-      // Check each deployment option
-      for (const option of input.deploymentOptions) {
-        // Use system dependency check service to check deployment option
-        const result = await mcpSystemDepsCheckService.checkDeployOption(option);
-        results.push(result);
-      }
-
-      // Find the recommended or first installable option
-      const recommendedResult = results.find((r) => r.isRecommended && r.allDependenciesMet);
-      const firstInstallableResult = results.find((r) => r.allDependenciesMet);
-
-      // Return the recommended result, or the first installable result, or the first result
-      const bestResult = recommendedResult || firstInstallableResult || results[0];
-
-      log('MCP plugin installation check completed: %O', {
-        allDependenciesMet: bestResult?.allDependenciesMet === true,
-        hasResult: Boolean(bestResult),
-        isRecommended: bestResult?.isRecommended === true,
-        needsConfig: bestResult?.needsConfig === true,
-      });
-
-      // Construct return result, ensure configuration check information is included
-      const checkResult: CheckMcpInstallResult = {
-        ...bestResult,
-        allOptions: results,
-        platform: process.platform,
-        success: true,
-      };
-
-      // If the best result requires configuration, ensure related fields are set at the top level
-      if (bestResult?.needsConfig) {
-        checkResult.needsConfig = true;
-        checkResult.configSchema = bestResult.configSchema;
-        log('Configuration is required for the selected MCP deployment option');
-      }
-
-      return checkResult;
-    } catch (error) {
-      log('MCP plugin installation check failed: %O', getMCPErrorLogMetadata(error));
-      return {
-        error:
-          error instanceof Error
-            ? error.message
-            : 'Unknown error when checking MCP plugin installation status',
-        platform: process.platform,
-        success: false,
-      };
-    }
   }
 
   /**

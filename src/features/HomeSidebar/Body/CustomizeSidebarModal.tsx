@@ -41,7 +41,6 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { getRouteById } from '@/config/routes';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useChannelsEnabled } from '@/hooks/useChannelsEnabled';
 import { useGlobalStore } from '@/store/global';
@@ -53,7 +52,6 @@ import {
   setSidebarSectionHidden,
   SIDEBAR_ACCORDION_KEYS,
 } from '@/store/global/selectors/systemStatus';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { densityTokens } from '@/styles/density.stylex';
 
 // ---------------------------------------------------------------------------
@@ -68,7 +66,6 @@ export interface SidebarItemConfig {
   labelKey: string;
   /** i18n namespace of `labelKey`; defaults to `common`. */
   labelNs?: string;
-  routeId?: string;
 }
 
 const ALL_SIDEBAR_ITEMS: SidebarItemConfig[] = [
@@ -76,21 +73,18 @@ const ALL_SIDEBAR_ITEMS: SidebarItemConfig[] = [
   { alwaysVisible: true, id: 'agent', labelKey: 'navPanel.agent' },
   { id: 'channels', labelKey: 'title', labelNs: 'channel' },
   { id: 'recents', labelKey: 'recents' },
-  { id: 'community', labelKey: 'tab.marketplace', routeId: 'community' },
 ];
 
 interface SidebarItemAvailability {
   channelsEnabled?: boolean;
-  showMarket?: boolean;
 }
 
 export const getAvailableSidebarItems = (
   isWorkspaceMode: boolean,
-  { channelsEnabled = false, showMarket = false }: SidebarItemAvailability = {},
+  { channelsEnabled = false }: SidebarItemAvailability = {},
 ): SidebarItemConfig[] =>
   ALL_SIDEBAR_ITEMS.filter((item) => {
     if (item.id === 'channels' && !channelsEnabled) return false;
-    if (item.id === 'community' && !showMarket) return false;
     return true;
   });
 
@@ -181,7 +175,6 @@ const SortableItem = memo<{
 
   if (!item) return null;
 
-  const route = item.routeId ? getRouteById(item.routeId) : undefined;
   const isHidden = !item.alwaysVisible && hiddenSections.includes(id);
 
   return (
@@ -215,7 +208,6 @@ const SortableItem = memo<{
             style={{ color: cssVar.colorTextQuaternary }}
           />
         </Flexbox>
-        {route?.icon && <Icon icon={route.icon} />}
         <Text>{t(labelKey as any, { ns: item.labelNs ?? 'common' })}</Text>
       </Flexbox>
       {item.alwaysVisible ? (
@@ -284,14 +276,12 @@ const OverlayItem = memo<{ id: string }>(({ id }) => {
 
   const item = ITEM_MAP.get(id);
   if (!item) return null;
-  const route = item.routeId ? getRouteById(item.routeId) : undefined;
   const labelKey = item.id === 'agent' ? agentLabelKey : item.labelKey;
   const labelNs = item.id === 'agent' ? 'common' : (item.labelNs ?? 'common');
 
   return (
     <Flexbox horizontal align={'center'} className={stylex.props(styles.overlay).className} gap={8}>
       <Icon icon={GripVertical} size={ICON_SIZE.sm} style={{ color: cssVar.colorTextQuaternary }} />
-      {route?.icon && <Icon icon={route.icon} />}
       <Text>{t(labelKey as any, { ns: labelNs })}</Text>
     </Flexbox>
   );
@@ -316,10 +306,9 @@ const CustomizeSidebarContent = memo(() => {
   const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);
   const isWorkspaceMode = !!useActiveWorkspaceSlug();
   const channelsEnabled = useChannelsEnabled();
-  const { showMarket } = useServerConfigStore(featureFlagsSelectors);
   const sortableItemIds = useMemo(
-    () => getSortableSidebarItemIds(isWorkspaceMode, { channelsEnabled, showMarket }),
-    [isWorkspaceMode, channelsEnabled, showMarket],
+    () => getSortableSidebarItemIds(isWorkspaceMode, { channelsEnabled }),
+    [isWorkspaceMode, channelsEnabled],
   );
   const filteredStoreItems = useMemo(
     () => storeItems.filter((id) => sortableItemIds.has(id)),

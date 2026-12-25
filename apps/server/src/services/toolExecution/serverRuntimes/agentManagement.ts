@@ -7,7 +7,6 @@ import {
   type GetAgentDetailParams,
   type InstallPluginParams,
   type SearchAgentParams,
-  type SearchMarketToolsParams,
   type UpdateAgentParams,
   type UpdatePromptParams,
 } from '@northcx/builtin-tool-agent-management';
@@ -15,13 +14,7 @@ import { buildBackgroundSubAgentReceipt } from '@northcx/builtin-tool-northcx-ag
 import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
 import { isHeterogeneousAgentModelId } from '@northcx/const';
 import { searchAgentsResultsPrompt } from '@northcx/prompts';
-import {
-  type HeterogeneousProviderConfig,
-  parsePluginEntry,
-  setBuiltinPluginMode,
-  upsertConnectorEnabled,
-} from '@northcx/types';
-import debug from 'debug';
+import { parsePluginEntry, setBuiltinPluginMode, upsertConnectorEnabled } from '@northcx/types';
 
 import { serverDBEnv } from '@/config/db';
 import { AgentModel } from '@/database/models/agent';
@@ -29,23 +22,12 @@ import { ConnectorModel } from '@/database/models/connector';
 import { PluginModel } from '@/database/models/plugin';
 import { getResourceConfigAccess } from '@/server/routers/lambda/_helpers/resourceConfigGuard';
 import { AgentService } from '@/server/services/agent';
-import {
-  installMarketplaceMcpConnector,
-  type MarketMcpManifest,
-  type MarketplaceInstallOptions,
-} from '@/server/services/connector/marketplaceInstall';
-import { DiscoverService } from '@/server/services/discover';
 import { FileService } from '@/server/services/file';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 
 import { type ToolExecutionContext, type ToolExecutionResult } from '../types';
 import { startBackgroundSubAgent } from './backgroundSubAgent';
-import { searchMarketTools } from './marketToolSearch';
-import {
-  NEXT_RUN_NOTE,
-  resolveOrInstallMarketPlugin,
-  unresolvablePluginResult,
-} from './pluginResolution';
+import { resolvePluginIdentifier, unresolvablePluginResult } from './pluginResolution';
 import { type ServerRuntimeRegistration } from './types';
 
 const handleError = (error: unknown, message: string): ToolExecutionResult => {
@@ -61,8 +43,6 @@ const noPermissionResult = (action: string, agentId: string): ToolExecutionResul
 /** Max results per searchAgent call (mirrored in the tool manifest: "max: 20") */
 const MAX_SEARCH_AGENT_LIMIT = 20;
 
-const log = debug('northcx-server:agent-management-runtime');
-
 export const agentManagementRuntime: ServerRuntimeRegistration = {
   factory: (context) => {
     if (!context.userId || !context.serverDB) {
@@ -77,17 +57,6 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
       context.userId,
       context.workspaceId,
     );
-    // Same identity requirement as the Agent Builder runtime: built without an
-    // identity, DiscoverService sends no credentials and every market read fails
-    // as `unauthorized`.
-    const discoverService = new DiscoverService({
-      userInfo: { userId: context.userId, workspaceId: context.workspaceId },
-    });
-    const installScope = {
-      serverDB: context.serverDB,
-      userId: context.userId,
-      workspaceId: context.workspaceId,
-    };
     /**
      * Prompts, tools and other config are edit-level, the same as the agent
      * settings page: `full` for members who may edit the agent, `profile` for
@@ -118,12 +87,6 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
         workspaceId: context.workspaceId,
       });
     };
-
-    const installMarketplaceConnector = (
-      identifier: string,
-      manifest: MarketMcpManifest,
-      options?: MarketplaceInstallOptions,
-    ) => installMarketplaceMcpConnector(installScope, identifier, manifest, options);
 
     return {
       callAgent: async (
@@ -321,13 +284,6 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
           const access = agent ? await getConfigAccess(params.agentId) : 'none';
 
           if (!agent || access === 'none') {
-            // searchAgent can surface marketplace agents (short-code ids) that
-            // have no local agents row; read their detail through the market
-            // fallback instead of reporting a false "not found" (same behavior
-            // as the client AgentManagerRuntime).
-            const marketDetail = await getMarketAgentDetail(discoverService, params.agentId);
-            if (marketDetail) return marketDetail;
-
             return { content: `Agent "${params.agentId}" not found.`, success: false };
           }
 
@@ -385,7 +341,7 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
 
       installPlugin: async (params: InstallPluginParams): Promise<ToolExecutionResult> => {
         try {
-          const { agentId, identifier, source } = params;
+          const { agentId, identifier } = params;
           const agent = await agentModel.getAgentConfigById(agentId);
           if (!agent) {
             return { content: `Agent "${agentId}" not found.`, success: false };
@@ -395,13 +351,11 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
           }
 
           // Pin only an id the runtime can load: a builtin, a connector, or an
-          // installed plugin whose manifest lists its APIs. A marketplace MCP
-          // not installed yet is installed as a connector first. Registering a
-          // bare row here used to report success for ids that never produced a tool.
-          const { installedNow, resolution } = await resolveOrInstallMarketPlugin(
+          // installed plugin whose manifest lists its APIs.
+          const resolution = await resolvePluginIdentifier(
             identifier,
-            { connectorModel, discoverService, installMarketplaceConnector, pluginModel },
-            { agentId, source },
+            { connectorModel, pluginModel },
+            { agentId },
           );
           if (resolution.status !== 'loadable')
             return unresolvablePluginResult(identifier, resolution);
@@ -425,7 +379,7 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
           }
 
           return {
-            content: `Successfully enabled plugin "${identifier}" for agent "${agentId}".${installedNow ? NEXT_RUN_NOTE : ''}`,
+            content: `Successfully enabled plugin "${identifier}" for agent "${agentId}".`,
             state: { installed: true, pluginId: identifier, success: true },
             success: true,
           };
@@ -436,92 +390,45 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
 
       searchAgent: async (params: SearchAgentParams): Promise<ToolExecutionResult> => {
         try {
-          const source = params.source || 'all';
           const limit = Math.min(params.limit || 10, MAX_SEARCH_AGENT_LIMIT);
           const offset = Math.max(params.offset || 0, 0);
-          const results: Array<{
-            avatar?: string | null;
-            backgroundColor?: string | null;
-            description?: string | null;
-            heteroType?: HeterogeneousProviderConfig['type'];
-            id: string;
-            isMarket?: boolean;
-            title?: string | null;
-          }> = [];
 
-          let userTotal = 0;
-          let marketTotal = 0;
-
-          if (source === 'user' || source === 'all') {
-            // This is the CRUD surface: every id it returns can be forwarded to
-            // `deleteAgent` / `updateAgent`. The inbox is product-owned and must
-            // not be deletable (see `AgentModel.delete`), so keep it out of the
-            // management search instead of letting a delete proposal reach it.
-            const [userAgents, total] = await Promise.all([
-              agentModel.queryAgents({
-                includeInbox: false,
-                keyword: params.keyword,
-                limit,
-                offset,
-              }),
-              agentModel.countAgents({ includeInbox: false, keyword: params.keyword }),
-            ]);
-            userTotal = total;
-            results.push(...userAgents.map((a) => ({ ...a, isMarket: false })));
-          }
-
-          // Marketplace search returns the first page only — offset does not apply
-          if (source === 'market' || source === 'all') {
-            const marketResult = await discoverService.getAssistantList({
-              pageSize: limit,
-              q: params.keyword,
-              ...(params.category && { category: params.category }),
-            });
-            marketTotal = marketResult.totalCount ?? marketResult.items.length;
-            results.push(
-              ...marketResult.items.map((a) => ({
-                avatar: a.avatar,
-                backgroundColor: a.backgroundColor,
-                description: a.description,
-                id: a.identifier,
-                isMarket: true,
-                title: a.title,
-              })),
-            );
-          }
-
-          const sliced = results.slice(0, limit);
-          const totalCount = userTotal + marketTotal;
-
-          // hasMore tracks workspace agents only: marketplace results are not offset-paged
-          const shownUserCount = sliced.filter((a) => !a.isMarket).length;
-          const hasMore = offset + shownUserCount < userTotal;
+          // This is the CRUD surface: every id it returns can be forwarded to
+          // `deleteAgent` / `updateAgent`. The inbox is product-owned and must
+          // not be deletable (see `AgentModel.delete`), so keep it out of the
+          // management search instead of letting a delete proposal reach it.
+          const [agents, totalCount] = await Promise.all([
+            agentModel.queryAgents({
+              includeInbox: false,
+              keyword: params.keyword,
+              limit,
+              offset,
+            }),
+            agentModel.countAgents({ includeInbox: false, keyword: params.keyword }),
+          ]);
+          const hasMore = offset + agents.length < totalCount;
 
           const content = searchAgentsResultsPrompt({
-            agents: sliced.map((a) => ({
+            agents: agents.map((a) => ({
               description: a.description ?? undefined,
               heteroType: a.heteroType,
               id: a.id,
-              isMarket: a.isMarket,
               title: a.title ?? undefined,
             })),
             hasMore,
-            marketTotal,
             maxLimit: MAX_SEARCH_AGENT_LIMIT,
             offset,
             requestedLimit: params.limit,
-            source,
-            userTotal,
+            userTotal: totalCount,
           });
 
           return {
             content,
             state: {
-              agents: sliced,
+              agents,
               hasMore,
               keyword: params.keyword,
               offset,
-              source,
               totalCount,
             },
             success: true,
@@ -530,9 +437,6 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
           return handleError(error, 'Failed to search agents');
         }
       },
-
-      searchMarketTools: (params: SearchMarketToolsParams): Promise<ToolExecutionResult> =>
-        searchMarketTools({ connectorModel, discoverService, pluginModel }, params),
 
       updateAgent: async (params: UpdateAgentParams): Promise<ToolExecutionResult> => {
         try {
@@ -628,92 +532,4 @@ export const agentManagementRuntime: ServerRuntimeRegistration = {
     };
   },
   identifier: AgentManagementIdentifier,
-};
-
-/**
- * Best-effort marketplace detail lookup for ids that have no local agents row.
- * Mirrors the client `AgentManagerRuntime.getMarketAgentDetail`; market config
- * almost never carries `agencyConfig`, so the hetero runtime descriptor is
- * intentionally not mirrored here (apps/server does not depend on
- * `@northcx/agent-manager-runtime`).
- */
-const getMarketAgentDetail = async (
-  discoverService: DiscoverService,
-  agentId: string,
-): Promise<ToolExecutionResult | null> => {
-  let detail: Awaited<ReturnType<DiscoverService['getAssistantDetail']>>;
-  try {
-    detail = await discoverService.getAssistantDetail({
-      identifier: agentId,
-      source: 'new',
-    });
-  } catch (error) {
-    // Market lookup is best-effort: fall through to the local "not found",
-    // but keep the failure observable instead of silent.
-    log(
-      'getAgentDetail: market fallback lookup failed for identifier=%s: %s',
-      agentId,
-      error instanceof Error ? error.message : error,
-    );
-    return null;
-  }
-
-  const config = detail?.config as Record<string, any> | undefined;
-  if (!detail || !config) return null;
-
-  const plugins = config.plugins?.map((entry: any) => {
-    const { identifier, mode } = parsePluginEntry(entry);
-    return mode === 'pinned' ? identifier : `${identifier} (${mode})`;
-  }) as string[] | undefined;
-
-  // Marketplace configs can carry the model as an object
-  // ({ model, provider, parameters }) — extract the nested model/provider so
-  // the LLM-facing summary and GetAgentDetailRender never see "[object
-  // Object]" (same normalization as src/services/agent.ts).
-  let provider = config.provider as string | undefined;
-  let model = config.model as string | undefined;
-  if (model !== null && typeof model === 'object') {
-    const { model: modelName, provider: modelProvider } = model as {
-      model?: string;
-      provider?: string;
-    };
-    model = modelName;
-    provider = provider ?? modelProvider;
-  }
-  const systemRole = config.systemRole as string | undefined;
-
-  const parts: string[] = [];
-  if (detail.title) parts.push(`**${detail.title}**`);
-  if (detail.description) parts.push(detail.description);
-  if (model) parts.push(`Model: ${provider ? `${provider}/` : ''}${model}`);
-  if (plugins?.length) parts.push(`Plugins: ${plugins.join(', ')}`);
-  if (systemRole) parts.push(`System Prompt: ${systemRole}`);
-  parts.push(
-    'ℹ️ This is a marketplace agent (read-only). Install it into a workspace before editing.',
-  );
-
-  return {
-    content: parts.join('\n'),
-    state: {
-      agentId,
-      config: {
-        model,
-        openingMessage: config.openingMessage as string | undefined,
-        openingQuestions: config.openingQuestions as string[] | undefined,
-        plugins,
-        provider,
-        systemRole,
-      },
-      isMarket: true,
-      meta: {
-        avatar: detail.avatar,
-        backgroundColor: detail.backgroundColor,
-        description: detail.description,
-        tags: detail.tags,
-        title: detail.title,
-      },
-      success: true,
-    },
-    success: true,
-  };
 };

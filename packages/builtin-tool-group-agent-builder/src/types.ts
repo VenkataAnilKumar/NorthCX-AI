@@ -30,8 +30,6 @@ export const GroupAgentBuilderApiName = {
 
   searchAgent: 'searchAgent',
 
-  searchMarketTools: 'searchMarketTools',
-
   updateAgentConfig: 'updateConfig',
   // Group operations
   updateAgentPrompt: 'updateAgentPrompt',

@@ -344,17 +344,13 @@ describe('GroupAgentBuilderExecutor', () => {
       dbMessagesMap = conversationWithCreatedGroup();
       groupMap = { cg_new: groupDetail('cg_new', 'agt_new_supervisor') };
 
-      await groupAgentBuilderExecutor.installPlugin(
-        { identifier: 'web-search', source: 'market' },
-        {
-          agentId: BUILDER_AGENT_ID,
-          messageId: 'msg_create_agent',
-        } as BuiltinToolContext,
-      );
+      await groupAgentBuilderExecutor.installPlugin({ identifier: 'web-search' }, {
+        agentId: BUILDER_AGENT_ID,
+        messageId: 'msg_create_agent',
+      } as BuiltinToolContext);
 
       expect(mockInstallPlugin).toHaveBeenCalledWith('agt_new_supervisor', {
         identifier: 'web-search',
-        source: 'market',
       });
     });
 
@@ -372,13 +368,10 @@ describe('GroupAgentBuilderExecutor', () => {
       dbMessagesMap = conversationWithCreatedGroup();
       mockGetGroupDetail.mockResolvedValue(groupDetail('cg_new', 'agt_new_supervisor'));
 
-      await groupAgentBuilderExecutor.installPlugin(
-        { identifier: 'web-search', source: 'market' },
-        {
-          agentId: BUILDER_AGENT_ID,
-          messageId: 'msg_create_agent',
-        } as BuiltinToolContext,
-      );
+      await groupAgentBuilderExecutor.installPlugin({ identifier: 'web-search' }, {
+        agentId: BUILDER_AGENT_ID,
+        messageId: 'msg_create_agent',
+      } as BuiltinToolContext);
 
       expect(mockGetGroupDetail).toHaveBeenCalledWith('cg_new');
       expect(mockInstallPlugin).toHaveBeenCalledWith('agt_new_supervisor', expect.anything());
@@ -417,10 +410,9 @@ describe('GroupAgentBuilderExecutor', () => {
       const config = await groupAgentBuilderExecutor.updateConfig({ config: { model: 'gpt-4o' } }, {
         agentId: BUILDER_AGENT_ID,
       } as BuiltinToolContext);
-      const plugin = await groupAgentBuilderExecutor.installPlugin(
-        { identifier: 'web-search', source: 'market' },
-        { agentId: BUILDER_AGENT_ID } as BuiltinToolContext,
-      );
+      const plugin = await groupAgentBuilderExecutor.installPlugin({ identifier: 'web-search' }, {
+        agentId: BUILDER_AGENT_ID,
+      } as BuiltinToolContext);
 
       expect(config).toMatchObject({ error: { type: 'NoAgentContext' }, success: false });
       expect(plugin).toMatchObject({ error: { type: 'NoAgentContext' }, success: false });
@@ -481,15 +473,12 @@ describe('GroupAgentBuilderExecutor', () => {
         messageId: 'msg_config',
         toolCallId: 'call_config',
       } as BuiltinToolContext);
-      const plugin = await groupAgentBuilderExecutor.installPlugin(
-        { identifier: 'web-search', source: 'market' },
-        {
-          agentId: BUILDER_AGENT_ID,
-          anchorMessageId: 'msg_assistant',
-          messageId: 'msg_plugin',
-          toolCallId: 'call_plugin',
-        } as BuiltinToolContext,
-      );
+      const plugin = await groupAgentBuilderExecutor.installPlugin({ identifier: 'web-search' }, {
+        agentId: BUILDER_AGENT_ID,
+        anchorMessageId: 'msg_assistant',
+        messageId: 'msg_plugin',
+        toolCallId: 'call_plugin',
+      } as BuiltinToolContext);
 
       for (const result of [config, plugin]) {
         expect(result).toMatchObject({ error: { type: 'AwaitingCreateGroup' }, success: false });

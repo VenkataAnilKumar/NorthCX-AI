@@ -10,7 +10,7 @@ import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
 import SkeletonBar from '../../Bar';
 
-// No radius token reaches a pill (the Codex search field, Add and view tabs).
+// No radius token reaches a pill (the Codex search field and Add).
 const PILL = 999;
 
 const styles = stylex.create({
@@ -63,13 +63,6 @@ export const SkillCatalogListSkeleton = ({ viewMode }: SkillCatalogProps) => {
           {t(skills ? 'skillView.skillsDesc' : 'skillView.connectorsDesc')}
         </Text>
       </Flexbox>
-      {skills && (
-        // The Discover / Installed view tabs
-        <Flexbox horizontal gap={8} paddingInline={12} style={{ paddingBlockStart: 12 }}>
-          <SkeletonBar height={controlHeight} radius={PILL} width={72} />
-          <SkeletonBar height={controlHeight} radius={PILL} width={72} />
-        </Flexbox>
-      )}
       <Flexbox gap={32} paddingBlock={24}>
         {sections.map((key, section) => (
           <Flexbox gap={12} key={key}>

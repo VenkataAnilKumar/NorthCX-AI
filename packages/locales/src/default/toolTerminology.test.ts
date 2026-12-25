@@ -38,9 +38,7 @@ const connectorKeys = [
   'error:response.PluginManifestNotFound',
   'plugin:builtins.northcx-agent-builder.apiName.installPlugin',
   'plugin:mcpInstall.INSTALLING_PLUGIN',
-  'plugin:protocolInstall.custom.title',
   'setting:settingAgent.tools.type.plugin',
-  'setting:tab.addCustomMcp',
 ];
 
 const resolve = (id: string) => {

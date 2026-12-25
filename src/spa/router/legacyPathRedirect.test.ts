@@ -1,17 +1,10 @@
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { createElement } from 'react';
-import { createMemoryRouter, RouterProvider, useLocation } from 'react-router';
+import { createMemoryRouter, type RouteObject, RouterProvider, useLocation } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
-
-import { buildLegacyCommunityRedirectPath, buildLegacyRedirectPath } from './legacyPathRedirect';
-import {
-  legacyCommunityRoutes,
-  legacyConnectorCatalogRoute,
-  legacySettingsMarketplaceRedirects,
-  marketplaceIndexRoute,
-} from './marketplaceRoutes';
+import { buildLegacyMarketplaceRedirectPath, buildLegacyRedirectPath } from './legacyPathRedirect';
+import { createToolSettingsRoutes, legacyMarketplaceRoutes } from './toolSettingsRoutes';
 
 const CurrentUrl = () => {
   const { hash, pathname, search } = useLocation();
@@ -22,35 +15,30 @@ const currentUrl = createElement(CurrentUrl);
 const agentPage = createElement('div', { 'data-testid': 'url' }, 'agent page');
 
 /** A route table shaped like the real one: personal and `/:workspaceSlug` mirrors. */
-const renderAt = (url: string, serverConfigInit = true) => {
-  const store = initServerConfigStore({ serverConfigInit });
-  // The market is off by default; these paths are for an installation that turned it on.
-  store.setState({ featureFlags: { ...store.getState().featureFlags, showMarket: true } });
-  const legacy = legacySettingsMarketplaceRedirects;
-  // The real legacy table, beside a workspace agent route that competes for
-  // `/community/agent/:id` (a lone `community/*` splat lost to it).
-  const shared = [
-    ...legacyCommunityRoutes,
-    // The real tree has static `marketplace/<section>` routes that outrank the workspace ones.
-    { children: [marketplaceIndexRoute, legacyConnectorCatalogRoute], path: 'marketplace' },
-    { element: currentUrl, path: 'marketplace/*' },
-    { element: currentUrl, path: 'marketplace/app' },
-    { element: currentUrl, path: 'marketplace/agent' },
-    { element: currentUrl, path: 'marketplace/agent/:slug' },
-    {
-      children: [{ element: agentPage, index: true }],
-      path: 'agent/:aid',
-    },
+const renderAt = (url: string) => {
+  const settings: RouteObject = {
+    children: createToolSettingsRoutes(() => ({}) as never).map((route) =>
+      route.path === 'skill' || route.path === 'connector'
+        ? { ...route, element: currentUrl }
+        : route,
+    ),
+    path: 'settings',
+  };
+  // Beside a workspace agent route that competes for `/marketplace/agent/:id`.
+  const shared: RouteObject[] = [
+    ...legacyMarketplaceRoutes,
+    settings,
     { element: agentPage, path: 'agent' },
+    { element: agentPage, path: 'agent/:aid' },
   ];
   const router = createMemoryRouter(
     [
       {
         children: [
+          { element: currentUrl, index: true },
           ...shared,
-          { children: legacy, path: 'settings' },
           {
-            children: [...shared, { children: legacy, path: 'settings' }],
+            children: [{ element: currentUrl, index: true }, ...shared],
             path: ':workspaceSlug',
           },
         ],
@@ -60,101 +48,60 @@ const renderAt = (url: string, serverConfigInit = true) => {
     { initialEntries: [url] },
   );
 
-  render(
-    createElement(Provider, {
-      children: createElement(RouterProvider, { router }),
-      createStore: () => store,
-    }),
-  );
-  return { router, store };
+  render(createElement(RouterProvider, { router }));
+  return screen.getByTestId('url').textContent;
 };
 
 describe('buildLegacyRedirectPath', () => {
   it('keeps query and hash and re-applies the workspace slug', () => {
     expect(
-      buildLegacyRedirectPath('/marketplace/connector', {
+      buildLegacyRedirectPath('/settings/connector', {
         hash: '#top',
         search: '?open=mcp-connector%3Amwe',
         workspaceSlug: 'acme',
       }),
-    ).toBe('/acme/marketplace/connector?open=mcp-connector%3Amwe#top');
-    expect(buildLegacyRedirectPath('/marketplace/connector')).toBe('/marketplace/connector');
+    ).toBe('/acme/settings/connector?open=mcp-connector%3Amwe#top');
+    expect(buildLegacyRedirectPath('/settings/connector')).toBe('/settings/connector');
   });
+});
 
-  it('maps the old community root and sub-paths onto the marketplace', () => {
-    expect(buildLegacyCommunityRedirectPath('/community')).toBe('/marketplace');
-    expect(buildLegacyCommunityRedirectPath('/community/')).toBe('/marketplace');
+describe('buildLegacyMarketplaceRedirectPath', () => {
+  it('reads the section after the workspace slug', () => {
     expect(
-      buildLegacyCommunityRedirectPath('/community/mcp/notion', { search: '?activeTab=schema' }),
-    ).toBe('/marketplace/mcp/notion?activeTab=schema');
-    expect(
-      buildLegacyCommunityRedirectPath('/acme/community/agent/x', { workspaceSlug: 'acme' }),
-    ).toBe('/acme/marketplace/agent/x');
+      buildLegacyMarketplaceRedirectPath('/acme/marketplace/skill/x', { workspaceSlug: 'acme' }),
+    ).toBe('/acme/settings/skill');
+    expect(buildLegacyMarketplaceRedirectPath('/marketplace/')).toBe('/settings/connector');
   });
 });
 
 describe('legacy URL redirects', () => {
   it.each([
-    [true, '/acme/marketplace/app?q=developer#results'],
-    [false, '/acme/marketplace/connector/installed?q=developer#results'],
-  ] as const)(
-    'opens the original bookmark directly after loading showMarket=%s',
-    async (showMarket, destination) => {
-      const { router, store } = renderAt('/acme/community?q=developer#results', false);
-      expect(router.state.location.pathname).toBe('/acme/community');
-      await act(() => {
-        store.setState({
-          featureFlags: { ...store.getState().featureFlags, showMarket },
-          serverConfigInit: true,
-        });
-      });
-      expect(screen.getByTestId('url').textContent).toBe(destination);
-    },
-  );
-
-  it.each([
-    // Settings skill / connector moved to the Marketplace (personal scope).
-    ['/settings/skill', '/marketplace/skill/installed'],
-    ['/settings/skill?skill=web-search', '/marketplace/skill/installed?skill=web-search'],
-    ['/settings/skill/anything', '/marketplace/skill/installed'],
-    ['/settings/connector', '/marketplace/connector/installed'],
+    ['/settings/skill/installed', '/settings/skill'],
+    ['/settings/connector/legacy?q=a#section', '/settings/connector?q=a#section'],
+    ['/settings/mcp', '/settings/connector'],
+    ['/settings/integrations/github', '/settings/connector'],
+    ['/acme/settings/integrations/linear', '/acme/settings/connector'],
+    ['/settings/messenger', '/settings/connector'],
+    ['/acme/settings/messenger/telegram', '/acme/settings/connector'],
+    // The removed Marketplace, and `/community`, its earlier address.
+    ['/marketplace', '/settings/connector'],
+    ['/community', '/settings/connector'],
+    ['/acme/community?q=developer#results', '/acme/settings/connector?q=developer#results'],
+    ['/marketplace/skill/installed?skill=web-search', '/settings/skill?skill=web-search'],
+    ['/community/skill', '/settings/skill'],
     [
-      '/settings/connector?open=agent-connector%3Arow-own',
-      '/marketplace/connector/installed?open=agent-connector%3Arow-own',
-    ],
-    ['/settings/connector/legacy#section', '/marketplace/connector/installed#section'],
-    ['/settings/integrations', '/marketplace/app'],
-    ['/settings/integrations/github', '/marketplace/app'],
-    ['/acme/settings/integrations/linear', '/acme/marketplace/app'],
-    ['/settings/messenger', '/marketplace/app'],
-    ['/settings/messenger/slack', '/marketplace/app'],
-    ['/acme/settings/messenger/telegram', '/acme/marketplace/app'],
-    // Workspace scope keeps its slug.
-    ['/acme/settings/skill', '/acme/marketplace/skill/installed'],
-    [
-      '/acme/settings/connector?open=mcp-connector%3Amwe',
       '/acme/marketplace/connector/installed?open=mcp-connector%3Amwe',
+      '/acme/settings/connector?open=mcp-connector%3Amwe',
     ],
-    ['/marketplace/connector?q=slack', '/marketplace/app?q=slack'],
-    [
-      '/acme/marketplace/connector?source=public&q=git#list',
-      '/acme/marketplace/mcp?source=public&q=git#list',
-    ],
-    ['/marketplace/connector?category=search', '/marketplace/mcp?category=search'],
-    // `/community` became `/marketplace`.
-    ['/marketplace', '/marketplace/app'],
-    ['/community', '/marketplace/app'],
-    ['/community/skill?category=dev&page=2', '/marketplace/skill?category=dev&page=2'],
-    ['/community/mcp/notion', '/marketplace/mcp/notion'],
-    ['/acme/community', '/acme/marketplace/app'],
-    ['/acme/marketplace?q=developer#results', '/acme/marketplace/app?q=developer#results'],
-    ['/acme/community/agent/some-agent#top', '/acme/marketplace/agent/some-agent#top'],
-    ['/community/agent', '/marketplace/agent'],
-    ['/community/agent/some-agent', '/marketplace/agent/some-agent'],
-    ['/community/workspace/settings', '/marketplace/workspace/settings'],
-    ['/community/whatever/deep/path', '/marketplace/whatever/deep/path'],
+    ['/community/mcp/notion', '/settings/connector'],
+    ['/marketplace/app/slack', '/settings/connector'],
+    // Sections with no replacement open Home, not an assistant in a workspace called "marketplace".
+    ['/marketplace/agent', '/'],
+    ['/community/agent/some-agent', '/'],
+    ['/acme/community/agent/some-agent', '/acme'],
+    ['/marketplace/workspace/settings', '/'],
+    ['/community/whatever/deep/path', '/'],
   ])('%s → %s', (from, to) => {
-    renderAt(from);
-    expect(screen.getByTestId('url').textContent).toBe(to);
+    expect(renderAt(from)).toBe(to);
   });
 });

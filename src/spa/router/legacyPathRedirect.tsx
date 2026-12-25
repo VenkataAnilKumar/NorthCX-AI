@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { Navigate, useLocation, useParams } from 'react-router';
 
-import { LEGACY_COMMUNITY_SEGMENT, MARKETPLACE_PATH } from '@/features/Marketplace/paths';
+import { CONNECTOR_SETTINGS_PATH, SKILL_SETTINGS_PATH } from '@/features/Settings/skill/paths';
 
 interface RedirectTargetOptions {
   hash?: string;
@@ -26,20 +26,32 @@ export const buildLegacyRedirectPath = (
   return `${pathname}${search}${hash}`;
 };
 
+/** Where each removed Marketplace section leads. Sections with no replacement open Home. */
+const MARKETPLACE_SECTION_TARGETS: Record<string, string> = {
+  app: CONNECTOR_SETTINGS_PATH,
+  connector: CONNECTOR_SETTINGS_PATH,
+  mcp: CONNECTOR_SETTINGS_PATH,
+  plugin: CONNECTOR_SETTINGS_PATH,
+  skill: SKILL_SETTINGS_PATH,
+};
+
 /**
- * `[/:slug]/community/<rest>` → `[/:slug]/marketplace/<rest>`, keeping the
- * trailing path. Reads the full pathname, so it works for every legacy route
- * shape (`community`, `community/agent/:slug`, `community/*`, …).
+ * `[/:slug]/marketplace/<section>/…` (or `community`, its earlier name) → the
+ * settings page that took the section over. The query survives there, so an
+ * `?open=` link still opens its detail.
  */
-export const buildLegacyCommunityRedirectPath = (
+export const buildLegacyMarketplaceRedirectPath = (
   pathname: string,
   options: RedirectTargetOptions = {},
 ): string => {
-  const prefix = options.workspaceSlug ? `/${options.workspaceSlug}` : '';
-  const root = `${prefix}/${LEGACY_COMMUNITY_SEGMENT}`;
-  const rest = pathname.startsWith(root) ? pathname.slice(root.length).replace(/^\/+/, '') : '';
+  const [, section] = pathname
+    .split('/')
+    .filter(Boolean)
+    .slice(options.workspaceSlug ? 1 : 0);
+  const to = section ? MARKETPLACE_SECTION_TARGETS[section] : CONNECTOR_SETTINGS_PATH;
+  if (to) return buildLegacyRedirectPath(to, options);
 
-  return buildLegacyRedirectPath(rest ? `${MARKETPLACE_PATH}/${rest}` : MARKETPLACE_PATH, options);
+  return options.workspaceSlug ? `/${options.workspaceSlug}` : '/';
 };
 
 /** Redirects a retired path to `to` (absolute, without the workspace prefix). */
@@ -82,17 +94,17 @@ export const LegacyMemoryRedirect = memo<{ to: string }>(({ to }) => {
 
 LegacyMemoryRedirect.displayName = 'LegacyMemoryRedirect';
 
-/** Mounted on the old `community/…` routes: forwards them to the Marketplace. */
-export const LegacyCommunityRedirect = memo(() => {
+/** Mounted on the old Marketplace addresses. */
+export const LegacyMarketplaceRedirect = memo(() => {
   const { hash, pathname, search } = useLocation();
   const { workspaceSlug } = useParams();
 
   return (
     <Navigate
       replace
-      to={buildLegacyCommunityRedirectPath(pathname, { hash, search, workspaceSlug })}
+      to={buildLegacyMarketplaceRedirectPath(pathname, { hash, search, workspaceSlug })}
     />
   );
 });
 
-LegacyCommunityRedirect.displayName = 'LegacyCommunityRedirect';
+LegacyMarketplaceRedirect.displayName = 'LegacyMarketplaceRedirect';

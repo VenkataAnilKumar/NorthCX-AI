@@ -29,7 +29,6 @@ export const FeatureFlagsSchema = z.object({
 
   welcome_suggest: FeatureFlagValue.optional(),
 
-  market: FeatureFlagValue.optional(),
   knowledge_base: FeatureFlagValue.optional(),
 
   /**
@@ -279,8 +278,6 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // reaches the client state.
   mobile_purchase_lock_release: false,
 
-  // Lists what NorthCX's marketplace offers, so it is off unless an admin turns it on.
-  market: false,
   speech_to_text: true,
 
   // the flags below can only be used with commercial license
@@ -360,7 +357,6 @@ export const mapFeatureFlagsEnvToState = (
     // Deprecated compatibility field for released NorthCX Mobile clients; see IFeatureFlagsState.
     enableWorkspace: ENABLE_BUSINESS_FEATURES,
 
-    showMarket: evaluateFeatureFlag(config.market, userId, 'market'),
     enableSTT: evaluateFeatureFlag(config.speech_to_text, userId, 'speech_to_text'),
     // Deprecated compatibility field for released NorthCX Mobile clients; see IFeatureFlagsState.
     enableVoiceDictation: ENABLE_BUSINESS_FEATURES,

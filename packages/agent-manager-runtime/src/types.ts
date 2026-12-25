@@ -1,10 +1,4 @@
-import type {
-  AssistantMarketSource,
-  DiscoverAssistantDetail,
-  HeterogeneousProviderConfig,
-  MetaData,
-  NorthCXAgentConfig,
-} from '@northcx/types';
+import type { HeterogeneousProviderConfig, MetaData, NorthCXAgentConfig } from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
 // ==================== Service Interfaces ====================
@@ -40,41 +34,6 @@ export interface IAgentService {
 }
 
 /**
- * Interface for discover/marketplace service operations
- */
-export interface IDiscoverService {
-  getAssistantDetail?: (params: {
-    identifier: string;
-    locale?: string;
-    source?: AssistantMarketSource;
-    version?: string;
-  }) => Promise<DiscoverAssistantDetail | undefined>;
-  getAssistantList: (params: { category?: string; pageSize?: number; q?: string }) => Promise<{
-    items: Array<{
-      avatar?: string;
-      backgroundColor?: string;
-      description?: string;
-      identifier: string;
-      title?: string;
-    }>;
-    totalCount: number;
-  }>;
-  getMcpList: (params: { category?: string; pageSize?: number; q?: string }) => Promise<{
-    items: Array<{
-      author?: string;
-      cloudEndPoint?: string;
-      description?: string;
-      haveCloudEndpoint?: boolean;
-      icon?: string;
-      identifier: string;
-      name: string;
-      tags?: string[];
-    }>;
-    totalCount: number;
-  }>;
-}
-
-/**
  * Required services for AgentManagerRuntime
  * Services must be injected for runtime-agnostic usage
  */
@@ -83,10 +42,6 @@ export interface AgentManagerRuntimeServices {
    * Agent service for CRUD operations
    */
   agentService: IAgentService;
-  /**
-   * Discover service for marketplace operations
-   */
-  discoverService: IDiscoverService;
 }
 
 // ==================== Agent CRUD Types ====================
@@ -146,15 +101,11 @@ export interface DeleteAgentState {
 
 // ==================== Search Types ====================
 
-export type SearchAgentSource = 'user' | 'market' | 'all';
-
 export interface SearchAgentParams {
-  category?: string;
   keyword?: string;
   limit?: number;
-  /** Number of workspace agents to skip, for paginating beyond the per-call limit */
+  /** Number of agents to skip, for paginating beyond the per-call limit */
   offset?: number;
-  source?: SearchAgentSource;
 }
 
 export interface AgentSearchItem {
@@ -168,7 +119,6 @@ export interface AgentSearchItem {
    */
   heteroType?: HeterogeneousProviderConfig['type'];
   id: string;
-  isMarket?: boolean;
   /** User-facing display name; `title` is the agent's role */
   name?: string;
   title?: string;
@@ -181,8 +131,7 @@ export interface SearchAgentState {
   keyword?: string;
   /** The offset used for this page of workspace agents */
   offset?: number;
-  source: SearchAgentSource;
-  /** Real total of matching agents across the searched sources (not just the returned page) */
+  /** Real total of matching agents (not just the returned page) */
   totalCount: number;
 }
 
@@ -229,33 +178,8 @@ export interface UpdatePromptState {
 
 // ==================== Plugin/Tools Types ====================
 
-export interface SearchMarketToolsParams {
-  category?: string;
-  pageSize?: number;
-  query?: string;
-}
-
-export interface MarketToolItem {
-  author?: string;
-  cloudEndPoint?: string;
-  description?: string;
-  haveCloudEndpoint?: boolean;
-  icon?: string;
-  identifier: string;
-  installed?: boolean;
-  name: string;
-  tags?: string[];
-}
-
-export interface SearchMarketToolsState {
-  query?: string;
-  tools: MarketToolItem[];
-  totalCount: number;
-}
-
 export interface InstallPluginParams {
   identifier: string;
-  source: 'market' | 'official';
 }
 
 export interface InstallPluginState {

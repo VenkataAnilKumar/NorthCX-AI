@@ -1113,7 +1113,7 @@ description: A nested skill
 
     // Regression: the imported body is stored and returned to the caller, so a raw fetch here
     // is a full-read SSRF. The fetch must go through the SSRF guard. See GHSA-53h9-fmjf-frwr / #16536.
-    it('should import a market ZIP whose SKILL.md has no front-matter (importFromMarket path)', async () => {
+    it('should import a ZIP whose SKILL.md has no front-matter', async () => {
       // Use the real parser for this case: the regression lives in manifest derivation
       const { SkillParser: RealSkillParser } = (await vi.importActual(
         './parser',
@@ -1144,7 +1144,6 @@ description: A nested skill
       });
 
       const identifier = 'brainbytes-dev-everything-claude-finance-aml-kyc';
-      // Same call shape as agentSkillsRouter.importFromMarket
       const result = await importer.importFromUrl(
         { url: `https://market.example.com/api/v1/skills/${identifier}/download` },
         { identifier, source: 'market' },

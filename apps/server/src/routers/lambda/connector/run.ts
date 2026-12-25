@@ -22,8 +22,8 @@ import { loadConnectorPresentation } from '@/server/services/connector/presentat
 import { McpElicitationService } from '@/server/services/mcp/elicitation/McpElicitationService';
 
 import { assertWorkspaceRowManageable } from '../_helpers/assertWorkspaceRowManageable';
-import { withRequestConnectorCallers } from '../_helpers/connectorCallContext';
 import { toConnectorEditDetail } from '../_helpers/connectorEditDetail';
+import { resolveRequestFileService } from '../_helpers/requestFileService';
 import { McpElicitationCallSchema } from '../_schema/mcpElicitation';
 import { connectorProcedure, connectorWriteProcedure } from './procedures';
 
@@ -239,8 +239,7 @@ export const connectorRunRouter = router({
         server: z.string().optional(),
         toolName: z.string().min(1),
         /**
-         * The conversation the call runs in, reported as the call's session. A
-         * private agent's own topic also lets it use its owner's private
+         * The conversation the call runs in. A private agent's own topic lets it use its owner's private
          * connectors; without it the call resolves the workspace's shared
          * connectors only.
          */
@@ -252,7 +251,8 @@ export const connectorRunRouter = router({
     .mutation(async ({ input, ctx }) => {
       try {
         return await callConnectorToolById(input, {
-          ...withRequestConnectorCallers(ctx),
+          ...ctx,
+          resolveFileService: () => resolveRequestFileService(ctx),
           ...(input.elicitation && {
             mcpElicitationService: new McpElicitationService(
               ctx.serverDB,

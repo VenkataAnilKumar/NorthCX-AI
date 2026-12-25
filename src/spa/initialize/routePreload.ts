@@ -71,12 +71,6 @@ const createWebRoutePreloadTasks = (): RoutePreloadTask[] => [
     priority: 'medium',
   }),
   createTask({
-    id: 'community',
-    idleDelay: 6000,
-    matches: matchesRoute('marketplace'),
-    priority: 'medium',
-  }),
-  createTask({
     id: 'settings',
     idleDelay: 8000,
     matches: matchesRoute('settings'),
@@ -125,12 +119,6 @@ const createMobileRoutePreloadTasks = (): RoutePreloadTask[] => [
     id: 'mobile-tasks',
     idleDelay: 4000,
     matches: matchesRoute('(?:tasks|task|agent/[^/]+/task)'),
-    priority: 'medium',
-  }),
-  createTask({
-    id: 'mobile-community',
-    idleDelay: 6000,
-    matches: matchesRoute('marketplace'),
     priority: 'medium',
   }),
   createTask({

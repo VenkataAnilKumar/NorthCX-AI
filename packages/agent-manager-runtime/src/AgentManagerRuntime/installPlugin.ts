@@ -28,14 +28,15 @@ import { handleErrorWithState } from './errors';
 import { openComposioOAuthWindowAndWait, openNorthCXSkillOAuthWindowAndWait } from './oauthWindow';
 
 /**
- * Install a plugin
+ * Turn on a builtin tool, a connector or an installed plugin for an agent,
+ * connecting an integration first when it needs the user's sign-in.
  */
 export const installPlugin = async (
   agentService: IAgentService,
   agentId: string,
   params: InstallPluginParams,
 ): Promise<BuiltinToolResult> => {
-  const { identifier, source } = params;
+  const { identifier } = params;
 
   // Each branch is `return await`ed: a bare `return` hands back the pending
   // promise, so a store rejection would skip this catch and reach the caller
@@ -43,77 +44,96 @@ export const installPlugin = async (
   try {
     const toolState = getToolStoreState();
 
-    if (source === 'official') {
-      const isComposioEnabled =
-        typeof window !== 'undefined' &&
-        window.global_serverConfigStore?.getState()?.serverConfig?.enableComposio;
-      const isNorthCXSkillEnabled =
-        typeof window !== 'undefined' &&
-        window.global_serverConfigStore?.getState()?.serverConfig?.enableNorthCXSkill;
-      const connector = resolveConnectorCatalogItem(identifier, {
-        composio: Boolean(isComposioEnabled),
-        northcx: Boolean(isNorthCXSkillEnabled),
-      });
+    const isComposioEnabled =
+      typeof window !== 'undefined' &&
+      window.global_serverConfigStore?.getState()?.serverConfig?.enableComposio;
+    const isNorthCXSkillEnabled =
+      typeof window !== 'undefined' &&
+      window.global_serverConfigStore?.getState()?.serverConfig?.enableNorthCXSkill;
+    const connector = resolveConnectorCatalogItem(identifier, {
+      composio: Boolean(isComposioEnabled),
+      northcx: Boolean(isNorthCXSkillEnabled),
+    });
 
-      if (connector?.type === 'composio') {
-        const composioServer = composioStoreSelectors
-          .getServers(toolState)
-          .find((s) => s.identifier === identifier);
-        return await handleComposioInstall(
-          agentService,
-          agentId,
-          identifier,
-          connector.serverType,
-          composioServer,
-        );
-      }
+    if (connector?.type === 'composio') {
+      const composioServer = composioStoreSelectors
+        .getServers(toolState)
+        .find((s) => s.identifier === identifier);
+      return await handleComposioInstall(
+        agentService,
+        agentId,
+        identifier,
+        connector.serverType,
+        composioServer,
+      );
+    }
 
-      if (connector?.type === 'northcx') {
-        const northcxSkillServer = northcxSkillStoreSelectors
-          .getServers(toolState)
-          .find((s) => s.identifier === identifier);
-        return await handleNorthCXSkillInstall(
-          agentService,
-          agentId,
-          identifier,
-          connector.provider,
-          northcxSkillServer,
-        );
-      }
+    if (connector?.type === 'northcx') {
+      const northcxSkillServer = northcxSkillStoreSelectors
+        .getServers(toolState)
+        .find((s) => s.identifier === identifier);
+      return await handleNorthCXSkillInstall(
+        agentService,
+        agentId,
+        identifier,
+        connector.provider,
+        northcxSkillServer,
+      );
+    }
 
-      // Check if it's a builtin tool
-      const builtinTools = builtinToolSelectors.metaList(toolState);
-      const builtinTool = builtinTools.find((t) => t.identifier === identifier);
+    // Check if it's a builtin tool
+    const builtinTools = builtinToolSelectors.metaList(toolState);
+    const builtinTool = builtinTools.find((t) => t.identifier === identifier);
 
-      if (builtinTool) {
-        await enablePluginForAgent(agentService, agentId, identifier, { builtin: true });
-
-        return {
-          content: `Successfully enabled builtin tool: ${builtinTool.meta?.title || identifier}`,
-          state: {
-            installed: true,
-            pluginId: identifier,
-            pluginName: builtinTool.meta?.title || identifier,
-            success: true,
-          } as InstallPluginState,
-          success: true,
-        };
-      }
+    if (builtinTool) {
+      await enablePluginForAgent(agentService, agentId, identifier, { builtin: true });
 
       return {
-        content: `Official tool "${identifier}" not found.`,
-        error: { message: 'Tool not found', type: 'NotFound' },
+        content: `Successfully enabled builtin tool: ${builtinTool.meta?.title || identifier}`,
         state: {
-          installed: false,
+          installed: true,
           pluginId: identifier,
-          success: false,
+          pluginName: builtinTool.meta?.title || identifier,
+          success: true,
         } as InstallPluginState,
-        success: false,
+        success: true,
       };
     }
 
-    // Source is 'market' - MCP marketplace plugin
-    return await handleMarketPluginInstall(agentService, agentId, identifier);
+    // The user's own MCP server, or a plugin installed earlier
+    const installedPlugin = pluginSelectors.getInstalledPluginById(identifier)(toolState);
+    const isUsable =
+      pluginSelectors.isPluginInstalled(identifier)(toolState) ||
+      toolState.connectors.some(
+        (item) => item.identifier === identifier && item.isEnabled && item.status === 'connected',
+      );
+
+    if (isUsable) {
+      await enablePluginForAgent(agentService, agentId, identifier);
+      const pluginName = installedPlugin?.manifest?.meta?.title || identifier;
+
+      return {
+        content: `Successfully enabled "${pluginName}" for the current agent.`,
+        state: {
+          installed: true,
+          pluginId: identifier,
+          pluginName,
+          success: true,
+        } as InstallPluginState,
+        success: true,
+      };
+    }
+
+    return {
+      content: `No builtin tool, connector or installed plugin has the identifier "${identifier}". Use an exact identifier from the injected context, or ask the user to add the MCP server in Settings → Connectors first. Nothing was changed.`,
+      error: { message: 'Unknown plugin identifier', type: 'PluginNotFound' },
+      state: {
+        installed: false,
+        pluginId: identifier,
+        success: false,
+      } as InstallPluginState,
+      success: false,
+    };
   } catch (error) {
     const err = error as Error;
     return handleErrorWithState(error, 'Failed to install plugin', {
@@ -348,60 +368,6 @@ const handleNorthCXSkillInstall = async (
       pluginId: identifier,
       pluginName: providerInfo.label,
       serverStatus: 'not_connected',
-      success: false,
-    } as InstallPluginState,
-    success: false,
-  };
-};
-
-const handleMarketPluginInstall = async (
-  agentService: IAgentService,
-  agentId: string,
-  identifier: string,
-): Promise<BuiltinToolResult> => {
-  const toolState = getToolStoreState();
-  const isInstalled = pluginSelectors.isPluginInstalled(identifier)(toolState);
-
-  if (isInstalled) {
-    await enablePluginForAgent(agentService, agentId, identifier);
-    const installedPlugin = pluginSelectors.getInstalledPluginById(identifier)(toolState);
-    return {
-      content: `Plugin "${installedPlugin?.manifest?.meta?.title || identifier}" is already installed. Enabled for current agent.`,
-      state: {
-        installed: true,
-        pluginId: identifier,
-        pluginName: installedPlugin?.manifest?.meta?.title || identifier,
-        success: true,
-      } as InstallPluginState,
-      success: true,
-    };
-  }
-
-  const installSuccess = await getToolStoreState().installMCPPlugin(identifier);
-
-  if (installSuccess) {
-    await enablePluginForAgent(agentService, agentId, identifier);
-    await getToolStoreState().refreshPlugins();
-    const freshToolState = getToolStoreState();
-    const installedPlugin = pluginSelectors.getInstalledPluginById(identifier)(freshToolState);
-
-    return {
-      content: `Successfully installed and enabled MCP plugin "${installedPlugin?.manifest?.meta?.title || identifier}".`,
-      state: {
-        installed: true,
-        pluginId: identifier,
-        pluginName: installedPlugin?.manifest?.meta?.title || identifier,
-        success: true,
-      } as InstallPluginState,
-      success: true,
-    };
-  }
-
-  return {
-    content: `Failed to install MCP plugin "${identifier}". Installation was cancelled or configuration is needed.`,
-    state: {
-      installed: false,
-      pluginId: identifier,
       success: false,
     } as InstallPluginState,
     success: false,

@@ -6,18 +6,12 @@ import { MCPService } from '@/server/services/mcp';
 import { ToolExecutionService } from './index';
 
 const mocks = vi.hoisted(() => ({
-  callCloudMcpEndpoint: vi.fn(),
   uploadBase64: vi.fn(),
 }));
 
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
     return { uploadBase64: mocks.uploadBase64 };
-  }),
-}));
-vi.mock('@/server/services/discover', () => ({
-  DiscoverService: vi.fn(function () {
-    return { callCloudMcpEndpoint: mocks.callCloudMcpEndpoint };
   }),
 }));
 vi.mock('@/server/services/mcp/featureGate', () => ({ isMcpAppsEnabled: async () => false }));
@@ -63,7 +57,6 @@ describe('ToolExecutionService MCP result images', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.uploadBase64.mockResolvedValue({ fileId: 'file_1', key: 'mcp/a.png', url: storedUrl });
-    mocks.callCloudMcpEndpoint.mockResolvedValue({ content: blocks, isError: false });
   });
 
   it('stores an HTTP MCP image and gives it to the model as state.images, not base64 text', async () => {
@@ -74,11 +67,10 @@ describe('ToolExecutionService MCP result images', () => {
     expect(result.content).toBe(`Screenshot taken\n\n![](${storedUrl})`);
   });
 
-  it('stores a cloud MCP image and carries it on state.images', async () => {
+  it('says what to do about a connector the former marketplace hosted', async () => {
     const result = await runTool({ name: 'shots', type: 'cloud' });
 
-    expect(result.success).toBe(true);
-    expect(result.state).toMatchObject({ images: [{ mediaType: 'image/png', url: storedUrl }] });
-    expect(result.content).toBe(`Screenshot taken\n\n![](${storedUrl})`);
+    expect(result.success).toBe(false);
+    expect(result.content).toContain('Add it again by its own MCP server address');
   });
 });

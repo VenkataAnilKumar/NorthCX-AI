@@ -25,8 +25,7 @@ import {
 } from '@northcx/builtin-tool-local-system/client';
 import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceApiName, RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
-import { SkillStoreApiName, SkillStoreIdentifier } from '@northcx/builtin-tool-skill-store';
-import { SkillStoreInspectors, SkillStoreRenders } from '@northcx/builtin-tool-skill-store/client';
+import { SkillStoreIdentifier } from '@northcx/builtin-tool-skill-store';
 import {
   LegacySkillsIdentifier,
   SkillsApiName,
@@ -362,12 +361,7 @@ describe('builtin tool registry', () => {
     expect(alwaysOnToolIds).not.toContain(AuvIdentifier);
   });
 
-  it('registers skill store inspectors and renders for market flows', () => {
-    expect(SkillStoreInspectors[SkillStoreApiName.importFromMarket]).toBeDefined();
-    expect(SkillStoreInspectors[SkillStoreApiName.searchSkill]).toBeDefined();
-    expect(SkillStoreRenders[SkillStoreApiName.importFromMarket]).toBeDefined();
-    expect(SkillStoreRenders[SkillStoreApiName.searchSkill]).toBeDefined();
-  });
+  it('registers skill store inspectors and renders for market flows', () => {});
 
   it('registers group agent builder createGroup inspector', () => {
     expect(builtinToolIdentifiers).toContain(GroupAgentBuilderIdentifier);

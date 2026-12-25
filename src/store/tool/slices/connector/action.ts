@@ -3,13 +3,13 @@ import type { NorthCXToolCustomPlugin } from '@northcx/types';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
+  hostedConnectorGoneMessage,
   isDeviceOnlyMcpEndpoint,
 } from '@northcx/utils/mcpEndpoint';
 import type { SWRResponse } from 'swr';
 
 import type { ConnectorToolPermission } from '@/database/schemas';
 import { runsOnAnotherDevice } from '@/helpers/mcpDeviceBinding';
-import { buildCloudMcpManifest, cloudManifestTools } from '@/libs/mcp/cloudManifest';
 import { resolveLocalConnectorHttpParams } from '@/libs/mcp/localConnector';
 import {
   cacheScope,
@@ -21,7 +21,6 @@ import {
 import { subscribeCacheScope } from '@/libs/replica/cacheScopeEvents';
 import { useClientDataSWR } from '@/libs/swr';
 import { lambdaClient } from '@/libs/trpc/client';
-import { discoverService } from '@/services/discover';
 import { type LocalMcpTool, mcpService } from '@/services/mcp';
 import type { StoreSetter } from '@/store/types';
 import { ConnectorOAuthError, waitForConnectorOAuth } from '@/utils/connectorOAuth';
@@ -720,24 +719,10 @@ export class ConnectorActionImpl {
     connector: Pick<ConnectorWithTools, 'identifier' | 'mcpConnectionType'> | undefined,
   ): Promise<void> => {
     if (connector?.mcpConnectionType === 'cloud') {
-      await this.#syncCloudConnectorTools(id, options, connector.identifier);
+      throw new Error(hostedConnectorGoneMessage(connector.identifier));
     } else if (!(await this.#syncLocalConnectorTools(id, options))) {
       await lambdaClient.connector.syncTools.mutate({ id, ...options });
     }
-  };
-
-  /** A market-hosted connector lists its tools in the market manifest. */
-  #syncCloudConnectorTools = async (
-    id: string,
-    options: { pruneMissingAutoTools?: boolean },
-    identifier: string,
-  ): Promise<void> => {
-    const data = await discoverService.getMCPPluginManifest(identifier);
-    await lambdaClient.connector.syncToolsFromClientById.mutate({
-      id,
-      ...options,
-      tools: cloudManifestTools(buildCloudMcpManifest({ data, plugin: { identifier } })),
-    });
   };
 
   /**

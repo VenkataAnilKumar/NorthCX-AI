@@ -5,7 +5,7 @@ import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
 import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
-import type { IAgentService, IDiscoverService } from '../types';
+import type { IAgentService } from '../types';
 import { AgentManagerRuntime } from './index';
 
 /**
@@ -44,12 +44,6 @@ const mockAgentService: IAgentService = {
   getAgentConfigById: vi.fn(),
   queryAgents: vi.fn(),
   removeAgent: vi.fn(),
-};
-
-const mockDiscoverService: IDiscoverService = {
-  getAssistantDetail: vi.fn(),
-  getAssistantList: vi.fn(),
-  getMcpList: vi.fn(),
 };
 
 // Mock stores
@@ -110,8 +104,7 @@ vi.mock('@/store/aiInfra', () => ({
 
 vi.mock('@/store/tool', () => ({
   getToolStoreState: vi.fn(() => ({
-    installMCPPlugin: vi.fn().mockResolvedValue(true),
-    refreshPlugins: vi.fn(),
+    connectors: [],
   })),
 }));
 
@@ -152,10 +145,7 @@ describe('AgentManagerRuntime', () => {
     vi.mocked(composioStoreSelectors.getServers).mockReturnValue([]);
     vi.mocked(northcxSkillStoreSelectors.getServers).mockReturnValue([]);
     Reflect.deleteProperty(window, 'global_serverConfigStore');
-    runtime = new AgentManagerRuntime({
-      agentService: mockAgentService,
-      discoverService: mockDiscoverService,
-    });
+    runtime = new AgentManagerRuntime({ agentService: mockAgentService });
   });
 
   describe('createAgent', () => {
@@ -365,7 +355,6 @@ describe('AgentManagerRuntime', () => {
 
       const result = await runtime.searchAgents({
         keyword: 'test',
-        source: 'user',
       });
 
       expect(result.success).toBe(true);
@@ -374,11 +363,10 @@ describe('AgentManagerRuntime', () => {
       expect(result.content).toContain('id="agent-2"');
       expect(result.state).toMatchObject({
         agents: expect.arrayContaining([
-          expect.objectContaining({ id: 'agent-1', isMarket: false }),
-          expect.objectContaining({ id: 'agent-2', isMarket: false }),
+          expect.objectContaining({ id: 'agent-1' }),
+          expect.objectContaining({ id: 'agent-2' }),
         ]),
         hasMore: false,
-        source: 'user',
         totalCount: 2,
       });
     });
@@ -396,10 +384,10 @@ describe('AgentManagerRuntime', () => {
       ] as any);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(1);
 
-      const result = await runtime.searchAgents({ keyword: 'dario', source: 'user' });
+      const result = await runtime.searchAgents({ keyword: 'dario' });
 
       expect(result.content).toContain(
-        '<agent id="agt_dario" name="Dario 任务队列版" title="美国100刀" origin="workspace" />',
+        '<agent id="agt_dario" name="Dario 任务队列版" title="美国100刀" />',
       );
       expect(result.state).toMatchObject({
         agents: [expect.objectContaining({ name: 'Dario 任务队列版', title: '美国100刀' })],
@@ -419,7 +407,7 @@ describe('AgentManagerRuntime', () => {
       ] as any);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(1);
 
-      const result = await runtime.searchAgents({ source: 'user' });
+      const result = await runtime.searchAgents({});
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('heteroType="claude-code"');
@@ -431,63 +419,11 @@ describe('AgentManagerRuntime', () => {
       });
     });
 
-    it('should search marketplace agents', async () => {
-      vi.mocked(mockDiscoverService.getAssistantList).mockResolvedValue({
-        items: [
-          {
-            identifier: 'market-agent-1',
-            title: 'Market Agent',
-            description: 'From market',
-          } as any,
-        ],
-        totalCount: 1,
-      } as any);
-
-      const result = await runtime.searchAgents({
-        keyword: 'market',
-        source: 'market',
-      });
-
-      expect(result.success).toBe(true);
-      expect(mockAgentService.countAgents).not.toHaveBeenCalled();
-      expect(result.state).toMatchObject({
-        agents: expect.arrayContaining([
-          expect.objectContaining({ id: 'market-agent-1', isMarket: true }),
-        ]),
-        source: 'market',
-        totalCount: 1,
-      });
-    });
-
-    it('should search all sources by default', async () => {
-      vi.mocked(mockAgentService.queryAgents).mockResolvedValue([
-        {
-          id: 'user-agent',
-          title: 'User Agent',
-          avatar: null,
-          backgroundColor: null,
-          description: null,
-        },
-      ] as any);
-      vi.mocked(mockAgentService.countAgents).mockResolvedValue(1);
-      vi.mocked(mockDiscoverService.getAssistantList).mockResolvedValue({
-        items: [{ identifier: 'market-agent', title: 'Market Agent' } as any],
-        totalCount: 1,
-      } as any);
-
-      const result = await runtime.searchAgents({ keyword: 'test' });
-
-      expect(result.success).toBe(true);
-      expect(result.state?.source).toBe('all');
-      expect(result.state?.agents).toHaveLength(2);
-      expect(result.state?.totalCount).toBe(2);
-    });
-
     it('should return no agents found message', async () => {
       vi.mocked(mockAgentService.queryAgents).mockResolvedValue([]);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(0);
 
-      const result = await runtime.searchAgents({ keyword: 'nonexistent', source: 'user' });
+      const result = await runtime.searchAgents({ keyword: 'nonexistent' });
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('No agents matched');
@@ -504,7 +440,7 @@ describe('AgentManagerRuntime', () => {
       vi.mocked(mockAgentService.queryAgents).mockResolvedValue(page as any);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(137);
 
-      const result = await runtime.searchAgents({ limit: 20, source: 'user' });
+      const result = await runtime.searchAgents({ limit: 20 });
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('Found 137 agents in your workspace, showing 1-20:');
@@ -523,7 +459,7 @@ describe('AgentManagerRuntime', () => {
       vi.mocked(mockAgentService.queryAgents).mockResolvedValue(page as any);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(50);
 
-      const result = await runtime.searchAgents({ limit: 20, offset: 20, source: 'user' });
+      const result = await runtime.searchAgents({ limit: 20, offset: 20 });
 
       expect(mockAgentService.queryAgents).toHaveBeenCalledWith({
         includeInbox: false,
@@ -548,7 +484,7 @@ describe('AgentManagerRuntime', () => {
       ] as any);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(1);
 
-      const result = await runtime.searchAgents({ limit: 50, source: 'user' });
+      const result = await runtime.searchAgents({ limit: 50 });
 
       expect(mockAgentService.queryAgents).toHaveBeenCalledWith({
         includeInbox: false,
@@ -565,32 +501,17 @@ describe('AgentManagerRuntime', () => {
       vi.mocked(mockAgentService.queryAgents).mockResolvedValue([]);
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(37);
 
-      const result = await runtime.searchAgents({ offset: 200, source: 'user' });
+      const result = await runtime.searchAgents({ offset: 200 });
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('No agents at offset 200; only 37 match');
-    });
-
-    it('should fall back to item count when marketplace omits totalCount', async () => {
-      vi.mocked(mockDiscoverService.getAssistantList).mockResolvedValue({
-        items: [
-          { identifier: 'market-agent-1', title: 'Market Agent' } as any,
-          { identifier: 'market-agent-2', title: 'Another Agent' } as any,
-        ],
-        totalCount: undefined,
-      } as any);
-
-      const result = await runtime.searchAgents({ source: 'market' });
-
-      expect(result.success).toBe(true);
-      expect(result.state?.totalCount).toBe(2);
     });
 
     it('should handle search failure', async () => {
       vi.mocked(mockAgentService.queryAgents).mockRejectedValue(new Error('DB unavailable'));
       vi.mocked(mockAgentService.countAgents).mockResolvedValue(0);
 
-      const result = await runtime.searchAgents({ source: 'user' });
+      const result = await runtime.searchAgents({});
 
       expect(result.success).toBe(false);
       expect(result.content).toContain('Failed to search agents');
@@ -690,10 +611,7 @@ describe('AgentManagerRuntime', () => {
     });
 
     it('should preserve invocation order for concurrent updates to the same agent', async () => {
-      const secondRuntime = new AgentManagerRuntime({
-        agentService: mockAgentService,
-        discoverService: mockDiscoverService,
-      });
+      const secondRuntime = new AgentManagerRuntime({ agentService: mockAgentService });
       const firstUpdate = runtime.updatePrompt('agent-id', {
         prompt: 'First prompt is intentionally longer',
         streaming: true,
@@ -710,36 +628,6 @@ describe('AgentManagerRuntime', () => {
         ['agent-id', { editorData: null, systemRole: 'First prompt is intentionally longer' }],
         ['agent-id', { editorData: null, systemRole: 'Second prompt' }],
       ]);
-    });
-  });
-
-  describe('searchMarketTools', () => {
-    it('should search market tools', async () => {
-      vi.mocked(mockDiscoverService.getMcpList).mockResolvedValue({
-        items: [
-          {
-            identifier: 'tool-1',
-            name: 'Tool One',
-            description: 'First tool',
-            author: 'Author',
-          } as any,
-          { identifier: 'tool-2', name: 'Tool Two', description: 'Second tool' } as any,
-        ],
-        totalCount: 2,
-      } as any);
-
-      const result = await runtime.searchMarketTools({ query: 'test' });
-
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Found 2 tool(s)');
-      expect(result.state).toMatchObject({
-        query: 'test',
-        tools: expect.arrayContaining([
-          expect.objectContaining({ identifier: 'tool-1' }),
-          expect.objectContaining({ identifier: 'tool-2' }),
-        ]),
-        totalCount: 2,
-      });
     });
   });
 
@@ -821,92 +709,6 @@ describe('AgentManagerRuntime', () => {
       expect(result.success).toBe(true);
       expect((result.state as any).config.runtime).toBeUndefined();
     });
-
-    it('should fall back to marketplace detail for a market-only agent', async () => {
-      vi.mocked(mockAgentService.getAgentConfigById).mockResolvedValue(null);
-      vi.mocked(mockDiscoverService.getAssistantDetail!).mockResolvedValue({
-        avatar: '🌐',
-        backgroundColor: 'pink',
-        config: {
-          model: 'gpt-4o',
-          openingMessage: 'Hi!',
-          openingQuestions: ['Q1'],
-          plugins: ['web-browsing', 'search'],
-          provider: 'openai',
-          systemRole: 'Market prompt',
-        },
-        description: 'A market agent',
-        identifier: 'mkt12345',
-        related: [],
-        tags: ['ai'],
-        title: 'Market Agent',
-      } as any);
-
-      const result = await runtime.getAgentDetail('mkt12345');
-
-      expect(mockDiscoverService.getAssistantDetail).toHaveBeenCalledWith({
-        identifier: 'mkt12345',
-        source: 'new',
-      });
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Market Agent');
-      expect(result.content).toContain('Market prompt');
-      expect(result.content).toContain('marketplace agent (read-only)');
-      expect(result.state).toMatchObject({
-        agentId: 'mkt12345',
-        isMarket: true,
-        config: expect.objectContaining({ model: 'gpt-4o', systemRole: 'Market prompt' }),
-        meta: expect.objectContaining({ title: 'Market Agent' }),
-      });
-    });
-
-    it('should still return not found when market fallback misses', async () => {
-      vi.mocked(mockAgentService.getAgentConfigById).mockResolvedValue(null);
-      vi.mocked(mockDiscoverService.getAssistantDetail!).mockResolvedValue(undefined);
-
-      const result = await runtime.getAgentDetail('ghost-id');
-
-      expect(result.success).toBe(false);
-      expect(result.content).toContain('not found');
-    });
-
-    it('should normalize the object-shaped marketplace model before rendering', async () => {
-      vi.mocked(mockAgentService.getAgentConfigById).mockResolvedValue(null);
-      vi.mocked(mockDiscoverService.getAssistantDetail!).mockResolvedValue({
-        avatar: '🌐',
-        config: {
-          model: { model: 'gpt-4o', parameters: { temperature: 0.6 }, provider: 'openai' },
-          plugins: ['web-browsing'],
-          systemRole: 'Market prompt',
-        },
-        description: 'A market agent',
-        identifier: 'mktobj1',
-        related: [],
-        tags: ['ai'],
-        title: 'Object Model Agent',
-      } as any);
-
-      const result = await runtime.getAgentDetail('mktobj1');
-
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Model: openai/gpt-4o');
-      expect(result.content).not.toContain('[object Object]');
-      expect(result.state).toMatchObject({
-        config: expect.objectContaining({ model: 'gpt-4o', provider: 'openai' }),
-      });
-    });
-
-    it('should still return not found when discover service lacks getAssistantDetail', async () => {
-      vi.mocked(mockAgentService.getAgentConfigById).mockResolvedValue(null);
-      const originalGetAssistantDetail = mockDiscoverService.getAssistantDetail;
-      mockDiscoverService.getAssistantDetail = undefined;
-
-      const result = await runtime.getAgentDetail('no-fallback-id');
-
-      mockDiscoverService.getAssistantDetail = originalGetAssistantDetail;
-      expect(result.success).toBe(false);
-      expect(result.content).toContain('not found');
-    });
   });
 
   describe('duplicateAgent', () => {
@@ -948,7 +750,7 @@ describe('AgentManagerRuntime', () => {
 
   describe('installPlugin', () => {
     /** @example An unqualified GitHub install selects the canonical NorthCX owner. */
-    it('routes colliding official connector identifiers to NorthCX', async () => {
+    it('routes colliding connector identifiers to NorthCX', async () => {
       // ROOT CAUSE:
       //
       // Official connector installation used to check the Composio catalog first.
@@ -984,7 +786,6 @@ describe('AgentManagerRuntime', () => {
 
       const result = await runtime.installPlugin('agent-id', {
         identifier: 'github',
-        source: 'official',
       });
 
       expect(result.success).toBe(true);
@@ -995,7 +796,6 @@ describe('AgentManagerRuntime', () => {
     it('should install builtin tool', async () => {
       const result = await runtime.installPlugin('agent-id', {
         identifier: 'northcx-web-browsing',
-        source: 'official',
       });
 
       expect(result.success).toBe(true);
@@ -1007,14 +807,14 @@ describe('AgentManagerRuntime', () => {
       });
     });
 
-    it('should return error for unknown official tool', async () => {
+    it('should say what to do about an unknown identifier', async () => {
       const result = await runtime.installPlugin('agent-id', {
         identifier: 'unknown-tool',
-        source: 'official',
       });
 
       expect(result.success).toBe(false);
-      expect(result.content).toContain('not found');
+      expect(result.content).toContain('ask the user to add the MCP server');
+      expect(getLastOptimisticConfigUpdateCall()).toBeUndefined();
     });
 
     it('flips an existing disabled object entry back to auto with builtinOverride, without duplicating it', async () => {
@@ -1026,7 +826,6 @@ describe('AgentManagerRuntime', () => {
       try {
         const result = await runtime.installPlugin('agent-id', {
           identifier: 'northcx-web-browsing',
-          source: 'official',
         });
 
         expect(result.success).toBe(true);
@@ -1039,16 +838,6 @@ describe('AgentManagerRuntime', () => {
       } finally {
         mockAgentConfig.plugins = originalPlugins;
       }
-    });
-
-    it('should install market plugin', async () => {
-      const result = await runtime.installPlugin('agent-id', {
-        identifier: 'market-plugin',
-        source: 'market',
-      });
-
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Successfully installed and enabled MCP plugin');
     });
   });
 });

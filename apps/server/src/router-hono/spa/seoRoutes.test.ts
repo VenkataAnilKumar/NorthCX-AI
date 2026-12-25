@@ -6,11 +6,7 @@ describe('renderRobotsTxt', () => {
   it('serializes the rules the way Next.js wrote robots.txt', () => {
     const text = renderRobotsTxt('https://app.example.com');
 
-    expect(
-      text.startsWith(
-        'User-Agent: Facebot\nUser-Agent: facebookexternalhit\nAllow: /marketplace/*\n\n',
-      ),
-    ).toBe(true);
+    expect(text.startsWith('User-Agent: *\n')).toBe(true);
     expect(text).toContain(
       'User-Agent: *\nAllow: /\nAllow: /share/t/\nAllow: /share/page/\nAllow: /share/artifact/\nAllow: /share/file/\nDisallow: /api/*',
     );

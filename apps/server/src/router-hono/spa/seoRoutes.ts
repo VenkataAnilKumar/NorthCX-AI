@@ -12,9 +12,6 @@ interface RobotsRule {
 }
 
 const ROBOTS_RULES: RobotsRule[] = [
-  { allow: ['/marketplace/*'], userAgent: ['Facebot', 'facebookexternalhit'] },
-  { allow: ['/marketplace/*'], userAgent: 'LinkedInBot' },
-  { allow: ['/marketplace/*'], userAgent: 'Twitterbot' },
   {
     // Shared links stay out of search results through the `noindex` directive the share
     // document and response header carry. A crawler can only read that directive while it may

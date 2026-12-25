@@ -604,7 +604,6 @@ export const TRPC_PROCEDURE_EXTRA_SCOPES: Record<string, ApiKeyScope[]> = {
   'followUpAction.extract': ['model:invoke'],
   // Market tool-execution surface (mounted on the tools router): external
   // tool calls burn quota / cause side effects; file export writes files
-  'market.callCloudMcpEndpoint': ['model:invoke'],
   'market.exportAndUploadFile': ['file:write'],
   // executes a server-side MCP tool call with caller-supplied endpoint/args —
   // a model-only key must not trigger arbitrary tool side effects
@@ -700,11 +699,6 @@ export const TRPC_BLOCKED_PATH_PREFIXES: string[] = [
   // third-party accounts, and authorize / refresh / revoke those links —
   // connector management, same class as `market.creds.` and composio
   'market.connect',
-  // Market MCP publisher & GitHub-binding management: authorizes/revokes the
-  // user's personal GitHub OAuth connection and publishes/unpublishes/deletes
-  // public Marketplace listings — account-level publisher authority, never
-  // granted to restricted API keys or device agent runs (`caller:act`).
-  'market.mcp.',
 ];
 
 export type TrpcScopeDecision = { scopes: ApiKeyScope[] } | { open: true } | { blocked: true };

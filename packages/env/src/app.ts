@@ -27,12 +27,9 @@ export const getAppConfig = () => {
       NEXT_PUBLIC_ENABLE_SENTRY: z.boolean(),
     },
     server: {
-      AGENTS_INDEX_URL: z.string().url().optional(),
-
       DEFAULT_AGENT_CONFIG: z.string(),
       SYSTEM_AGENT: z.string().optional(),
 
-      PLUGINS_INDEX_URL: z.string().url().optional(),
       PLUGIN_SETTINGS: z.string().optional(),
 
       APP_URL: z.string(),
@@ -55,7 +52,6 @@ export const getAppConfig = () => {
        * URLs returned to clients keep MARKET_BASE_URL. Falls back to MARKET_BASE_URL.
        */
       MARKET_INTERNAL_URL: z.string().url().optional(),
-      MARKET_SKILL_INSTALL_BASE_URL: z.string().url().optional(),
       /**
        * Trusted Client Secret for Market API authentication
        * 64-character hex string (32 bytes) shared with Market server
@@ -104,18 +100,13 @@ export const getAppConfig = () => {
        * @default false
        */
       enableQueueAgentRuntime: z.boolean().optional(),
-      TELEMETRY_DISABLED: z.boolean().optional(),
     },
     runtimeEnv: {
       // Sentry
       NEXT_PUBLIC_ENABLE_SENTRY: !!process.env.NEXT_PUBLIC_SENTRY_DSN,
 
-      AGENTS_INDEX_URL: process.env.AGENTS_INDEX_URL || undefined,
-
       DEFAULT_AGENT_CONFIG: process.env.DEFAULT_AGENT_CONFIG || '',
       SYSTEM_AGENT: process.env.SYSTEM_AGENT,
-
-      PLUGINS_INDEX_URL: process.env.PLUGINS_INDEX_URL || undefined,
 
       PLUGIN_SETTINGS: process.env.PLUGIN_SETTINGS,
 
@@ -133,7 +124,6 @@ export const getAppConfig = () => {
       SSRF_ALLOW_IP_ADDRESS_LIST: process.env.SSRF_ALLOW_IP_ADDRESS_LIST,
       MARKET_BASE_URL: process.env.MARKET_BASE_URL,
       MARKET_INTERNAL_URL: process.env.MARKET_INTERNAL_URL?.trim() || undefined,
-      MARKET_SKILL_INSTALL_BASE_URL: process.env.MARKET_SKILL_INSTALL_BASE_URL || undefined,
 
       MARKET_TRUSTED_CLIENT_SECRET: process.env.MARKET_TRUSTED_CLIENT_SECRET,
       MARKET_TRUSTED_CLIENT_ID: process.env.MARKET_TRUSTED_CLIENT_ID,
@@ -146,7 +136,6 @@ export const getAppConfig = () => {
       AGENT_GATEWAY_PROTOCOL: process.env.AGENT_GATEWAY_PROTOCOL || undefined,
       AGENT_GATEWAY_INTERNAL_URL: process.env.AGENT_GATEWAY_INTERNAL_URL || undefined,
       enableQueueAgentRuntime: process.env.AGENT_RUNTIME_MODE === 'queue',
-      TELEMETRY_DISABLED: process.env.TELEMETRY_DISABLED === '1',
     },
   });
 };

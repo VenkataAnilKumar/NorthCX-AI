@@ -15,7 +15,6 @@ export const AgentBuilderApiName = {
   // because the current agent context is now automatically injected
   getAvailableModels: 'getAvailableModels',
   installPlugin: 'installPlugin',
-  searchMarketTools: 'searchMarketTools',
   // Write operations
   // Note: setModel, setOpeningMessage, setOpeningQuestions, updateChatConfig, updateAgentMeta, togglePlugin are removed
   // and consolidated into updateAgentConfig
@@ -122,41 +121,6 @@ export interface UpdatePromptState {
   success: boolean;
 }
 
-// ============== SearchMarketTools Types ==============
-
-export interface SearchMarketToolsParams {
-  /**
-   * Optional: filter by category (e.g., "developer", "productivity", "web-search")
-   */
-  category?: string;
-  /**
-   * Optional: number of results to return (default: 10, max: 20)
-   */
-  pageSize?: number;
-  /**
-   * Optional: search keywords to find specific tools
-   */
-  query?: string;
-}
-
-export interface MarketToolItem {
-  author?: string;
-  cloudEndPoint?: string;
-  description?: string;
-  haveCloudEndpoint?: boolean;
-  icon?: string;
-  identifier: string;
-  installed?: boolean;
-  name: string;
-  tags?: string[];
-}
-
-export interface SearchMarketToolsState {
-  query?: string;
-  tools: MarketToolItem[];
-  totalCount: number;
-}
-
 // Note: SearchOfficialTools types are removed because official tools are now
 // automatically injected into the conversation context via AgentBuilderContextInjector
 
@@ -167,10 +131,6 @@ export interface InstallPluginParams {
    * Plugin identifier to install
    */
   identifier: string;
-  /**
-   * Plugin source type: 'market' for MCP marketplace, 'official' for builtin/composio/northcxSkill tools
-   */
-  source: 'market' | 'official';
 }
 
 export interface InstallPluginState {

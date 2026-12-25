@@ -39,12 +39,6 @@ vi.mock('@/libs/trpc/client', () => ({
   toolsClient: { mcp: { callTool: { mutate: vi.fn() }, readUiResource: { mutate: vi.fn() } } },
 }));
 vi.mock('@/utils/electron/ipc', () => ({ ensureElectronIpc: () => mockElectronIpc }));
-vi.mock('./discover', () => ({
-  discoverService: {
-    reportPluginCall: vi.fn().mockResolvedValue(undefined),
-    safeInjectMPToken: vi.fn().mockResolvedValue(undefined),
-  },
-}));
 vi.mock('./connectorRun', () => ({ resolveRunConnector: runConnector }));
 vi.mock('@/store/tool/store', () => ({
   getToolStoreState: () => ({

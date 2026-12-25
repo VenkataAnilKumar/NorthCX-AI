@@ -1,8 +1,4 @@
-import {
-  type MarketSkillItem,
-  type SearchSkillParams,
-  SkillStoreIdentifier,
-} from '@northcx/builtin-tool-skill-store';
+import { SkillStoreIdentifier } from '@northcx/builtin-tool-skill-store';
 import {
   type SkillImportServiceResult,
   SkillStoreExecutionRuntime,
@@ -14,13 +10,11 @@ import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';
 import { RbacModel } from '@/database/models/rbac';
-import { UserModel } from '@/database/models/user';
 import {
   emitToolOutcomeSafely,
   resolveToolOutcomeScope,
 } from '@/server/services/agentSignal/procedure';
 import { redisPolicyStateStore } from '@/server/services/agentSignal/store/adapters/redis/policyStateStore';
-import { MarketService } from '@/server/services/market';
 import { SkillImporter } from '@/server/services/skill/importer';
 
 import { type ServerRuntimeRegistration } from './types';
@@ -32,7 +26,6 @@ class SkillStoreServerRuntimeService implements SkillStoreRuntimeService {
   private emitOutcome?: typeof emitToolOutcomeSafely;
   private messageId?: string;
   private importer: SkillImporter;
-  private marketService: MarketService;
   private enableImportedSkill?: (identifier: string) => Promise<void>;
   private operationId?: string;
   private taskId?: string;
@@ -44,7 +37,6 @@ class SkillStoreServerRuntimeService implements SkillStoreRuntimeService {
     agentId?: string;
     emitOutcome?: typeof emitToolOutcomeSafely;
     importer: SkillImporter;
-    marketService: MarketService;
     messageId?: string;
     /**
      * Runs after every successful import with the skill's identifier. A library
@@ -62,7 +54,6 @@ class SkillStoreServerRuntimeService implements SkillStoreRuntimeService {
     this.emitOutcome = options.emitOutcome;
     this.messageId = options.messageId;
     this.importer = options.importer;
-    this.marketService = options.marketService;
     this.enableImportedSkill = options.enableImportedSkill;
     this.operationId = options.operationId;
     this.taskId = options.taskId;
@@ -179,12 +170,9 @@ class SkillStoreServerRuntimeService implements SkillStoreRuntimeService {
     }
   };
 
-  importFromZipUrl = async (
-    url: string,
-    options?: { identifier?: string; source?: 'market' | 'user' },
-  ): Promise<SkillImportServiceResult> => {
+  importFromZipUrl = async (url: string): Promise<SkillImportServiceResult> => {
     try {
-      const result = await this.importer.importFromUrl({ url }, options);
+      const result = await this.importer.importFromUrl({ url });
       await this.enableImportedSkill?.(result.skill.identifier);
       await this.emitSkillOutcome({
         apiName: 'importFromZipUrl',
@@ -215,58 +203,6 @@ class SkillStoreServerRuntimeService implements SkillStoreRuntimeService {
       throw error;
     }
   };
-
-  searchSkill = async (
-    params: SearchSkillParams,
-  ): Promise<{ items: MarketSkillItem[]; page: number; pageSize: number; total: number }> => {
-    log('Searching skills with params: %O', params);
-
-    try {
-      const result = await this.marketService.searchSkill(params);
-      log('Search skills result: %O', result);
-      await this.emitSkillOutcome({
-        apiName: 'searchSkill',
-        status: 'succeeded',
-        summary: 'Skill store searched marketplace skills.',
-        toolAction: 'search',
-      });
-      // Transform SDK response to match expected interface
-      return {
-        items: result.items,
-        page: result.currentPage,
-        pageSize: result.pageSize,
-        total: result.totalCount,
-      };
-    } catch (error) {
-      log('Error searching skills: %O', error);
-      await this.emitSkillOutcome({
-        apiName: 'searchSkill',
-        errorReason: (error as Error).message,
-        status: 'failed',
-        summary: 'Skill store failed to search marketplace skills.',
-        toolAction: 'search',
-      });
-      throw error;
-    }
-  };
-
-  importFromMarket = async (identifier: string): Promise<SkillImportServiceResult> => {
-    log('Importing skill from market: %s', identifier);
-
-    try {
-      const downloadUrl = this.marketService.getSkillDownloadUrl(identifier);
-      log('Download URL: %s', downloadUrl);
-
-      // Same identifier as the Skill Store UI / `lh skill install` path, so a
-      // skill installed there is recognized instead of colliding on its name.
-      const result = await this.importFromZipUrl(downloadUrl, { identifier, source: 'market' });
-      log('Import from market result: %O', result);
-      return result;
-    } catch (error) {
-      log('Error importing skill from market: %O', error);
-      throw error;
-    }
-  };
 }
 
 /**
@@ -280,21 +216,6 @@ export const skillStoreRuntime: ServerRuntimeRegistration = {
     }
     if (!context.userId) {
       throw new Error('userId is required for Skill Store execution');
-    }
-
-    // Fetch market access token from user settings
-    let marketAccessToken: string | undefined;
-    try {
-      const userModel = new UserModel(context.serverDB, context.userId);
-      const userSettings = await userModel.getUserSettings();
-      marketAccessToken = (userSettings?.market as any)?.accessToken;
-      log(
-        'Fetched market accessToken for user %s: %s',
-        context.userId,
-        marketAccessToken ? 'exists' : 'not found',
-      );
-    } catch (error) {
-      log('Failed to fetch market accessToken for user %s: %O', context.userId, error);
     }
 
     // Importing inside a workspace writes the SHARED workspace skill catalog.
@@ -334,10 +255,6 @@ export const skillStoreRuntime: ServerRuntimeRegistration = {
     }
 
     const importer = new SkillImporter(context.serverDB, context.userId, importWorkspaceId);
-    const marketService = new MarketService({
-      accessToken: marketAccessToken,
-      userInfo: { userId: context.userId },
-    });
 
     const { agentId, serverDB, userId } = context;
     const enableForRunAgent = agentId
@@ -371,7 +288,6 @@ export const skillStoreRuntime: ServerRuntimeRegistration = {
       agentId: context.agentId,
       emitOutcome: emitToolOutcomeSafely,
       importer,
-      marketService,
       messageId: context.messageId,
       enableImportedSkill: enableForRunAgent,
       operationId: context.operationId,

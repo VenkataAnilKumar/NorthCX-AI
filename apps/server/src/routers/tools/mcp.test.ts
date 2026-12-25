@@ -21,8 +21,6 @@ const {
 
 vi.mock('@/server/services/mcp/featureGate', () => ({ isMcpAppsEnabled: mockMcpAppsEnabled }));
 
-vi.mock('./_helpers', () => ({ scheduleToolCallReport: vi.fn() }));
-
 // Not a connector unless a test says so: the call skips the permission gate
 vi.mock('@/database/models/connector', () => ({
   ConnectorModel: vi.fn(function () {

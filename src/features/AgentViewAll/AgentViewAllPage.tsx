@@ -552,8 +552,7 @@ const AgentViewAllPage = memo(() => {
   );
 
   const { allowed: canCreate, reason: createBlockedReason } = usePermission('create_content');
-  const { createAgentMenuItem, createGroupChatMenuItem, createMarketAgentMenuItem } =
-    useCreateMenuItems();
+  const { createAgentMenuItem, createGroupChatMenuItem } = useCreateMenuItems();
 
   // Each tab starts creation in its own bucket, so the new row appears in the
   // list the user is currently looking at. The create dialogs still show the
@@ -572,9 +571,8 @@ const AgentViewAllPage = memo(() => {
       createAgentMenuItem(createOptions),
       createGroupChatMenuItem(createOptions),
       { type: 'divider' as const },
-      createMarketAgentMenuItem(),
     ];
-  }, [createAgentMenuItem, createGroupChatMenuItem, createMarketAgentMenuItem, createOptions]);
+  }, [createAgentMenuItem, createGroupChatMenuItem, createOptions]);
 
   return (
     <Flexbox flex={1} height={'100%'}>

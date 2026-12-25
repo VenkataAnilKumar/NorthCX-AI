@@ -5,7 +5,7 @@ import type { ReactElement } from 'react';
 import { matchRoutes } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { LegacyCommunityRedirect, LegacyPathRedirect } from './legacyPathRedirect';
+import { LegacyMarketplaceRedirect, LegacyPathRedirect } from './legacyPathRedirect';
 import { mobileRoutes } from './mobileRouter.config';
 import { getRouteMetaFromHandle } from './routeMeta';
 
@@ -90,37 +90,6 @@ describe('mobileRouter workspace provider routes', () => {
   });
 });
 
-describe('mobile community route layouts', () => {
-  it('renders community list and detail pages without layout-level SWR suspense', async () => {
-    const readLayout = (layoutPath: string) =>
-      readFile(path.join(process.cwd(), layoutPath), 'utf8');
-
-    const [listLayout, detailLayout] = await Promise.all([
-      readLayout('src/routes/(mobile)/community/(list)/_layout/index.tsx'),
-      readLayout('src/routes/(mobile)/community/(detail)/_layout/index.tsx'),
-    ]);
-
-    for (const source of [listLayout, detailLayout]) {
-      expect(source).not.toContain('SWRConfig');
-      expect(source).not.toContain('SuspenseRouteBoundary');
-      expect(source).toContain('<RouteSkeletonChromeProvider>');
-      expect(source).toContain('<Outlet />');
-    }
-  });
-
-  it('declares a route skeleton for the community list and detail layouts', () => {
-    const listMatches = matchRoutes(mobileRoutes, '/marketplace/agent');
-    const detailMatches = matchRoutes(mobileRoutes, '/marketplace/agent/my-agent');
-
-    expect(listMatches?.some((match) => getRouteMetaFromHandle(match.route.handle)?.Skeleton)).toBe(
-      true,
-    );
-    expect(
-      detailMatches?.some((match) => getRouteMetaFromHandle(match.route.handle)?.Skeleton),
-    ).toBe(true);
-  });
-});
-
 describe('mobile share visitors page', () => {
   it('gives the empty visitors page the shell back header', () => {
     const route = matchRoutes(mobileRoutes, '/agent/agt_1/visitor')?.at(-1)?.route;
@@ -144,29 +113,21 @@ describe('mobile agent skill page', () => {
   );
 });
 
-describe('mobile Marketplace skill and connector pages', () => {
-  it.each([
-    ['/marketplace/mcp/installed', 'mcp/installed'],
-    ['/marketplace/skill/installed', 'skill/installed'],
-    ['/acme/marketplace/skill/installed', 'skill/installed'],
-    ['/marketplace/connector/installed', 'connector/installed'],
-    ['/acme/marketplace/connector/installed', 'connector/installed'],
-  ])('serves %s with the shell back header', (url, leaf) => {
-    const route = matchRoutes(mobileRoutes, url)?.at(-1)?.route;
+describe('mobile skill and connector pages', () => {
+  it.each(['/settings/skill', '/acme/settings/skill', '/settings/connector'])(
+    'serves %s with a title',
+    (url) => {
+      const route = matchRoutes(mobileRoutes, url)?.at(-1)?.route;
 
-    expect(route?.path).toBe(leaf);
-    // The settings layout drew their header before they moved out of settings.
-    expect((route?.handle as { mobileShellHeader?: boolean }).mobileShellHeader).toBe(true);
-    expect(getRouteMetaFromHandle(route?.handle)?.titleKey).toBeDefined();
-  });
+      expect(url.endsWith(`/${route?.path}`)).toBe(true);
+      expect(getRouteMetaFromHandle(route?.handle)?.titleKey).toBeDefined();
+    },
+  );
 
   it.each([
-    ['/settings/skill', '/marketplace/skill/installed'],
-    ['/settings/skill/sub', '/marketplace/skill/installed'],
-    ['/settings/connector', '/marketplace/connector/installed'],
-    ['/settings/connector/sub', '/marketplace/connector/installed'],
-    ['/acme/settings/skill', '/marketplace/skill/installed'],
-    ['/acme/settings/connector', '/marketplace/connector/installed'],
+    ['/settings/skill/sub', '/settings/skill'],
+    ['/settings/mcp', '/settings/connector'],
+    ['/acme/settings/connector/sub', '/settings/connector'],
   ])('redirects %s to %s', (url, to) => {
     const element = matchRoutes(mobileRoutes, url)?.at(-1)?.route.element as
       ReactElement<{ to: string }> | undefined;
@@ -175,17 +136,12 @@ describe('mobile Marketplace skill and connector pages', () => {
     expect(element?.props.to).toBe(to);
   });
 
-  it('uses the marketplace entry redirect for the old community root', () => {
-    const entry = matchRoutes(mobileRoutes, '/marketplace')?.at(-1)?.route.element;
-    expect(matchRoutes(mobileRoutes, '/community')?.at(-1)?.route.element).toBe(entry);
-  });
-
-  it.each(['/community/agent/my-agent', '/acme/community/mcp'])(
-    'forwards %s to the Marketplace',
+  it.each(['/marketplace', '/community/agent/my-agent', '/acme/community/mcp'])(
+    'forwards the old Marketplace address %s',
     (url) => {
       const element = matchRoutes(mobileRoutes, url)?.at(-1)?.route.element as
         ReactElement | undefined;
-      expect(element?.type).toBe(LegacyCommunityRedirect);
+      expect(element?.type).toBe(LegacyMarketplaceRedirect);
     },
   );
 });
