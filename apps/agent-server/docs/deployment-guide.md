@@ -145,7 +145,7 @@ customers / the app ─► load balancer / proxy ──► API replicas  (NORTHC
                                                  workers      (NORTHCX_ROLE=worker, 1 to 3 copies; no customer traffic)
 ```
 
-Every process needs the same `NORTHCX_DATABASE_URL`, `NORTHCX_API_KEY` (or `NORTHCX_TOKEN_SECRET`, so chat tokens work on every replica), agent and scenario files, and `NORTHCX_LIMITS_BACKEND=postgres`. What the roles do:
+Every process needs the same `NORTHCX_DATABASE_URL`, `NORTHCX_APP_SECRET`, `NORTHCX_API_KEY` (or `NORTHCX_TOKEN_SECRET`, so chat tokens work on every replica), agent and scenario files, and `NORTHCX_LIMITS_BACKEND=postgres`. What the roles do:
 
 | Work                                                                                             | Where it runs      | How duplicates are avoided                                                                                                                                           |
 | ------------------------------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
