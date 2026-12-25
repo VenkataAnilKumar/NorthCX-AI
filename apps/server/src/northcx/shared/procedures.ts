@@ -45,10 +45,11 @@ export const call = async <T>(run: () => Promise<T>): Promise<T> => {
 };
 
 /**
- * The person's own NorthCX access key, kept encrypted on their personal
- * `northcx` connector, so the chat tools and these screens share one
- * connection and NorthCX's audit log names the person. The key is only ever
- * sent to the address the operator set.
+ * What opens NorthCX for this person: the pass of their sign-in (`pass.ts`) or
+ * an access key of their own. It is kept encrypted on their personal `northcx`
+ * connector, so the chat tools and these screens share one connection and
+ * NorthCX's audit log names the person. It is only ever sent to the address
+ * the operator set.
  */
 export const findConnection = async (db: NorthCXDatabase, userId: string) => {
   const baseUrl = getNorthCXEnv().NORTHCX_API_URL;
@@ -64,6 +65,8 @@ export const findConnection = async (db: NorthCXDatabase, userId: string) => {
 
   return { baseUrl, connector, connectorModel, key };
 };
+
+export type Connection = Awaited<ReturnType<typeof findConnection>>;
 
 export const northcxProcedure = authedProcedure
   .use(serverDatabase)

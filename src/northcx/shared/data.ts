@@ -7,13 +7,17 @@ import { buildQueue } from './queue';
 
 const REFRESH = { refreshInterval: 5000 };
 
-export const useNorthCXStatus = () => useClientDataSWR(['northcx', 'status'], sharedApi.status);
+/** Asks again while somebody waits for a role, so that their page opens by itself. */
+export const useNorthCXStatus = () =>
+  useClientDataSWR(['northcx', 'status'], sharedApi.status, {
+    refreshInterval: (status) => (status?.signIn && !status.connected ? 5000 : 0),
+  });
 
 /** After a deletion: takes what this browser still holds from NorthCX away, and loads what is on screen again. */
 export const forgetLoaded = () =>
   mutate((key) => Array.isArray(key) && key[0] === 'northcx' && key[1] !== 'status', undefined);
 
-/** What this person's access key lets them do. */
+/** What this person's role lets them do. */
 export const useCan = (permission: string) =>
   useNorthCXStatus().data?.permissions.includes(permission) ?? false;
 

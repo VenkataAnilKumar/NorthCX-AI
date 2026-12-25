@@ -109,6 +109,7 @@
   "GET /v1/org-policies": "/v1/org-policies -> list_policies",
   "GET /v1/org-templates": "/v1/org-templates -> list_org_templates",
   "GET /v1/org-templates/x": "/v1/org-templates/{template_id} -> get_org_template",
+  "GET /v1/people": "/v1/people -> list_people",
   "GET /v1/policies": "/v1/policies -> policies",
   "GET /v1/privacy/customers/a/b/export": "/v1/privacy/customers/{customer_id:path}/export -> privacy_export",
   "GET /v1/quality/calibration": "/v1/quality/calibration -> quality_calibration",
@@ -253,6 +254,8 @@
   "POST /v1/org-templates/x/propose": "/v1/org-templates/{template_id}/propose -> propose",
   "POST /v1/org-templates/x/reject": "/v1/org-templates/{template_id}/reject -> reject",
   "POST /v1/org-templates/x/withdraw": "/v1/org-templates/{template_id}/withdraw -> withdraw",
+  "POST /v1/people/sign-in": "/v1/people/sign-in -> sign_in",
+  "POST /v1/people/x/remove": "/v1/people/{person_id}/remove -> remove",
   "POST /v1/privacy/erase": "/v1/privacy/erase -> privacy_erase_request",
   "POST /v1/privacy/export": "/v1/privacy/export -> privacy_export_request",
   "POST /v1/privacy/retention/run": "/v1/privacy/retention/run -> privacy_retention",
@@ -310,6 +313,7 @@
   "PUT /v1/models/prices": "/v1/models/prices -> set_model_price",
   "PUT /v1/org-policies/x": "/v1/org-policies/{policy_id} -> edit_policy",
   "PUT /v1/org-templates/x": "/v1/org-templates/{template_id} -> revise",
+  "PUT /v1/people/x": "/v1/people/{person_id} -> give_role",
   "PUT /v1/quality/rubric": "/v1/quality/rubric -> put_rubric",
   "PUT /v1/sessions/x/attachments": "/v1/sessions/{session_id}/attachments -> upload_attachment",
   "PUT /v1/sessions/x/review": "/v1/sessions/{session_id}/review -> put_review",
@@ -868,6 +872,11 @@
    "GET",
    "/v1/org-templates/{template_id}",
    "get_org_template"
+  ],
+  [
+   "GET",
+   "/v1/people",
+   "list_people"
   ],
   [
    "GET",
@@ -1591,6 +1600,16 @@
   ],
   [
    "POST",
+   "/v1/people/sign-in",
+   "sign_in"
+  ],
+  [
+   "POST",
+   "/v1/people/{person_id}/remove",
+   "remove"
+  ],
+  [
+   "POST",
    "/v1/privacy/erase",
    "privacy_erase_request"
   ],
@@ -1873,6 +1892,11 @@
    "PUT",
    "/v1/org-templates/{template_id}",
    "revise"
+  ],
+  [
+   "PUT",
+   "/v1/people/{person_id}",
+   "give_role"
   ],
   [
    "PUT",

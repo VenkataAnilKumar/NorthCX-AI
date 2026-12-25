@@ -1,9 +1,9 @@
 'use client';
 
 import { Button, Center, confirmModal, Empty, Flexbox, Segmented, toast } from '@lobehub/ui';
-import type { NorthCXAccessKey } from '@northcx/types';
+import type { NorthCXAccessKey, NorthCXPerson } from '@northcx/types';
 import { ServerIcon, UserIcon, UsersIcon } from 'lucide-react';
-import { memo, useState } from 'react';
+import { memo, type ReactNode, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { Loading, NavHeader } from '@/northcx/shared/app';
@@ -17,9 +17,25 @@ import { keyName, madeBy, roleName, ROLES } from '@/northcx/shared/roles';
 import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from '@/northcx/shared/SplitView';
 
 import { api } from './api';
-import { useAccessKeys } from './data';
+import { useAccessKeys, usePeople } from './data';
 import { PeopleAdd } from './PeopleAdd';
-import { keyStanding } from './utils';
+import { PersonPanel } from './PersonPanel';
+import { keyStanding, personStanding, sortPeople } from './utils';
+
+interface PersonListProps {
+  people: NorthCXPerson[];
+  refresh: () => Promise<unknown>;
+  tabs: ReactNode;
+}
+
+/** The address of the second list. */
+const KEYS = { tab: 'keys' };
+
+interface ViewProps {
+  signIn: boolean;
+  /** Switches between people and keys. */
+  tabs?: ReactNode;
+}
 
 interface AccessKeyProps {
   item: NorthCXAccessKey;
@@ -105,13 +121,13 @@ const AccessKey = memo<AccessKeyProps>(({ item, onRemoved }) => {
   );
 });
 
-const PeopleView = memo(() => {
+const KeysView = memo<ViewProps>(({ signIn, tabs }) => {
   const [params, setParams] = useSearchParams();
   const { data, error, mutate } = useAccessKeys();
   const ended = params.get('view') === 'ended';
   const isNew = params.get('show') === 'new';
   const go = (next: Record<string, string>) =>
-    setParams({ ...(ended && { view: 'ended' }), ...next }, { replace: true });
+    setParams({ ...KEYS, ...(ended && { view: 'ended' }), ...next }, { replace: true });
 
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
   if (!data) return <Loading debugId={'NorthCXPeople'} />;
@@ -125,7 +141,7 @@ const PeopleView = memo(() => {
     <SplitView
       chosen={isNew || !!chosen}
       itemKey={isNew ? 'new' : selected?.id}
-      listLabel={'People and keys'}
+      listLabel={'Access keys'}
       panelLabel={'About this key'}
       title={isNew ? 'Add a key' : selected ? keyName(selected.name) : ''}
       list={
@@ -139,7 +155,9 @@ const PeopleView = memo(() => {
                 description={
                   ended
                     ? 'Keys that were removed or ran out appear here.'
-                    : 'Add one for each person, so the audit log can name them.'
+                    : signIn
+                      ? 'Programs need one, such as your website’s server. People sign in instead.'
+                      : 'Add one for each person, so the audit log can name them.'
                 }
               />
             </Center>
@@ -174,7 +192,8 @@ const PeopleView = memo(() => {
       }
       tools={
         <Flexbox gap={8}>
-          <Button block onClick={() => setParams({ show: 'new' }, { replace: true })}>
+          {tabs}
+          <Button block onClick={() => setParams({ ...KEYS, show: 'new' }, { replace: true })}>
             Add a key
           </Button>
           <Segmented
@@ -185,7 +204,7 @@ const PeopleView = memo(() => {
               { label: 'Removed or ended', value: 'ended' },
             ]}
             onChange={(value) =>
-              setParams(value === 'ended' ? { view: 'ended' } : {}, { replace: true })
+              setParams({ ...KEYS, ...(value === 'ended' && { view: 'ended' }) }, { replace: true })
             }
           />
         </Flexbox>
@@ -193,11 +212,100 @@ const PeopleView = memo(() => {
       onBack={() => go({})}
     >
       {isNew ? (
-        <PeopleAdd keys={data} onAdded={() => mutate()} onDone={(id) => go(id ? { id } : {})} />
+        <PeopleAdd
+          keys={data}
+          signIn={signIn}
+          onAdded={() => mutate()}
+          onDone={(id) => go(id ? { id } : {})}
+        />
       ) : (
         selected && <AccessKey item={selected} onRemoved={() => mutate()} />
       )}
     </SplitView>
+  );
+});
+
+const PersonList = memo<PersonListProps>(({ people, refresh, tabs }) => {
+  const [params, setParams] = useSearchParams();
+  const { data: keys = [] } = useAccessKeys();
+  const items = sortPeople(people);
+  const chosen = params.get('id') ?? undefined;
+  const selected = items.find(({ id }) => id === chosen) ?? items[0];
+
+  return (
+    <SplitView
+      chosen={!!chosen}
+      itemKey={selected?.id}
+      listLabel={'People'}
+      panelLabel={'About this person'}
+      title={selected?.name ?? ''}
+      tools={tabs}
+      list={
+        <>
+          <Rows>
+            {items.map((item) => (
+              <Row
+                actor={item.state === 'waiting' ? 'person' : 'neutral'}
+                icon={UserIcon}
+                key={item.id}
+                selected={item.id === selected?.id}
+                title={item.name}
+                onSelect={() => setParams({ id: item.id }, { replace: true })}
+              >
+                <RowMeta>{personStanding(item)}</RowMeta>
+              </Row>
+            ))}
+          </Rows>
+          <ListNote>
+            To add somebody, ask them to sign in to this app and open Inbox. They then appear here
+            and wait for a role.
+          </ListNote>
+        </>
+      }
+      onBack={() => setParams({}, { replace: true })}
+    >
+      {selected && (
+        <PersonPanel
+          item={selected}
+          key={selected.id}
+          keys={keys}
+          onChanged={() => {
+            // Their place in the list changes: stay with them.
+            setParams({ id: selected.id }, { replace: true });
+            return refresh();
+          }}
+        />
+      )}
+    </SplitView>
+  );
+});
+
+const PeopleView = memo(() => {
+  const [params, setParams] = useSearchParams();
+  const { data, error, mutate } = usePeople();
+  if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
+  if (!data) return <Loading debugId={'NorthCXPeople'} />;
+
+  const { people, signIn } = data;
+  if (!signIn) return <KeysView signIn={false} />;
+
+  const keys = params.get('tab') === KEYS.tab;
+  const waiting = people.filter(({ state }) => state === 'waiting').length;
+  const tabs = (
+    <Segmented
+      block
+      value={keys ? KEYS.tab : 'people'}
+      options={[
+        { label: waiting ? `People (${waiting} waiting)` : 'People', value: 'people' },
+        { label: 'Keys', value: KEYS.tab },
+      ]}
+      onChange={(value) => setParams(value === KEYS.tab ? KEYS : {}, { replace: true })}
+    />
+  );
+  return keys ? (
+    <KeysView signIn tabs={tabs} />
+  ) : (
+    <PersonList people={people} refresh={() => mutate()} tabs={tabs} />
   );
 });
 

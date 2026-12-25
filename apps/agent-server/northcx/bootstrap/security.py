@@ -4,9 +4,15 @@ import sys
 from northcx.access import AccessControl, LimitConfig
 from northcx.sso import Sso, config_from_env as sso_config_from_env
 from northcx.tokens import TokenSigner, derive_secret
-from northcx.db import PgKeys, PgLimiter, create_engine
+from northcx.db import PgKeys, PgLimiter, PgPeople, create_engine
+from northcx.people import PeopleService
 from northcx.secrets import ConfigError, env_or_file
 from types import SimpleNamespace
+
+
+def people_from_env(engine: object | None) -> PeopleService:
+    """Who signs in through the app. Without NORTHCX_APP_SECRET nobody does, and everybody needs an access key."""
+    return PeopleService(env_or_file("NORTHCX_APP_SECRET"), PgPeople(engine) if engine is not None else None)
 
 
 def _has_keys(db_url: str, access: AccessControl) -> bool:
@@ -51,12 +57,18 @@ def build_security(c: SimpleNamespace) -> None:
         runtime.shared_limiter = runtime.shop.limiter = shared_limiter
         print("Rate limits and the daily token budget are shared through the database (every server process counts against one limit).")
     access = AccessControl(keys_repo, api_key, limits, limiter=shared_limiter, signer=TokenSigner(token_secret))
+    try:
+        access.people = people_from_env(engine if db_url else None)
+    except (ValueError, ConfigError) as e:
+        sys.exit(f"error: {e}")
     import asyncio
 
-    if asyncio.run(access.enabled()) if db_url is None else _has_keys(db_url, access):
+    if access.people.configured:
+        print("Authentication is ON (people sign in to the app; programs use access keys).")
+    elif asyncio.run(access.enabled()) if db_url is None else _has_keys(db_url, access):
         print("Authentication is ON (API keys required).")
     elif os.environ.get("NORTHCX_REQUIRE_AUTH") == "1":
-        sys.exit("NORTHCX_REQUIRE_AUTH=1 but no API key exists. Set NORTHCX_API_KEY, or create one with "
+        sys.exit("NORTHCX_REQUIRE_AUTH=1 but no API key exists. Set NORTHCX_API_KEY, or NORTHCX_APP_SECRET, or create one with "
                  "`python -m northcx.keys create --name <name> --role admin`.")
     else:
         print("WARNING: authentication is OFF. Anyone who can reach this server has admin access. "

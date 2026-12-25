@@ -13,7 +13,7 @@ from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import KeyBody
 from northcx.api.responses import AccessKeyList, Me
-from northcx.api.staff_responses import AccessKey, AuditCheck, AuditNames, AuditPage, NewAccessKey
+from northcx.api.access_responses import AccessKey, AuditCheck, AuditNames, AuditPage, NewAccessKey
 
 
 def register(app: FastAPI, d: AppDeps) -> None:

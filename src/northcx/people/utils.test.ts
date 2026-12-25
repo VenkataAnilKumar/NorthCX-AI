@@ -1,7 +1,14 @@
-import type { NorthCXAccessKey } from '@northcx/types';
+import type { NorthCXAccessKey, NorthCXPerson } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
-import { keyStanding, nameProblem } from './utils';
+import {
+  keysCalled,
+  keyStanding,
+  nameProblem,
+  PERSON_ROLES,
+  personStanding,
+  sortPeople,
+} from './utils';
 
 const NOW = 1_800_000_000;
 const DAY = 86_400;
@@ -52,5 +59,56 @@ describe('keyStanding', () => {
     expect(keyStanding(key({ active: false, expiresAt: NOW - 1, revokedAt: NOW }), NOW)).toBe(
       'Removed',
     );
+  });
+});
+
+const person = (change: Partial<NorthCXPerson>): NorthCXPerson => ({
+  askedAt: NOW,
+  email: 'ana@example.com',
+  emailConfirmed: true,
+  id: 'p1',
+  lastUsedAt: null,
+  mine: false,
+  name: 'Ana Ruiz',
+  removedAt: null,
+  removedBy: null,
+  role: 'reviewer',
+  roleAt: NOW,
+  roleBy: 'Ben',
+  state: 'active',
+  ...change,
+});
+
+describe('people', () => {
+  it('puts who waits first and who left last, each by name', () => {
+    const people = [
+      person({ name: 'Cy' }),
+      person({ name: 'Ana', state: 'removed' }),
+      person({ name: 'Zoë', state: 'waiting' }),
+      person({ name: 'Ben' }),
+    ];
+    expect(sortPeople(people).map(({ name }) => name)).toEqual(['Zoë', 'Ben', 'Cy', 'Ana']);
+  });
+
+  it('says where each one stands', () => {
+    expect(personStanding(person({ mine: true }))).toBe('Reviewer · You');
+    expect(personStanding(person({ role: null, state: 'waiting' }))).toBe('Waits for a role');
+    expect(personStanding(person({ state: 'removed' }))).toBe('Removed');
+  });
+
+  it('offers a person no role that is for programs', () => {
+    expect(PERSON_ROLES.map(({ value }) => value).sort()).toEqual([
+      'admin',
+      'auditor',
+      'developer',
+      'release_manager',
+      'reviewer',
+      'viewer',
+    ]);
+  });
+
+  it('finds a key of the same name that still works', () => {
+    expect(keysCalled('Ana ruiz', [key({})])).toBe(true);
+    expect(keysCalled('Ana Ruiz', [key({ active: false })])).toBe(false);
   });
 });

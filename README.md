@@ -45,7 +45,7 @@ NorthCX-AI is the app where your team works alongside customer-service agents. T
 - **Quality:** review conversations, keep a scorecard and write coaching notes.
 - **Analytics:** compare figures with the period before.
 - **Alerts:** get an email when answers fail, actions fail or the daily AI limit is nearly used, and choose when.
-- **People and keys:** give each person an access key with a role, and remove it when they leave.
+- **People and keys:** people sign in, and an admin gives each one a role. Remove somebody and their access ends at once. Programs use access keys.
 - **Connections:** connect the mailbox customers write to, a phone number for texts or WhatsApp, a WooCommerce shop and other systems that have an MCP address, choose the agent that answers, and switch each of them off. SMS and WhatsApp have not been tried with a real account.
 - **AI costs:** see what the AI models used and cost, enter their prices, and set a daily limit. When it is reached, new messages go to a person.
 - **Audit log:** see who did what, and check that nobody has changed the log.
@@ -89,11 +89,10 @@ cp .env.example .env   # then fill in the settings listed in the guide
 pnpm install
 pnpm agents:install
 pnpm db:migrate
-pnpm agents keys create --name "Your name" --role admin   # prints your access key once
 pnpm dev
 ```
 
-The [setup guide](./docs/setup.md) explains each setting, the access keys and choosing an AI model.
+The [setup guide](./docs/setup.md) explains each setting, making yourself the admin and choosing an AI model.
 
 ## Where it stands
 

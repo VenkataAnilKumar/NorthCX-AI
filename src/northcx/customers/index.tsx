@@ -220,9 +220,9 @@ const CustomersView = memo(() => {
     return (
       <Center flex={1} padding={24}>
         <Empty
-          description={'Ask your NorthCX admin for a key that can.'}
+          description={'Ask your NorthCX admin for a role that can.'}
           icon={ContactIcon}
-          title={'Your access key cannot open customer records'}
+          title={'Your role cannot open customer records'}
         />
       </Center>
     );

@@ -298,7 +298,7 @@ const Scorecard = memo<{ onChanged: () => Promise<unknown> }>(({ onChanged }) =>
               {!data.isDefault && <Button onClick={reset}>Use the standard scorecard</Button>}
             </Flexbox>
           ) : (
-            <Hint>Your access key cannot change it. A NorthCX admin or release manager can.</Hint>
+            <Hint>Your role cannot change it. A NorthCX admin or release manager can.</Hint>
           )}
         </>
       )}

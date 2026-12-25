@@ -11,6 +11,7 @@ from .platform import PgIdempotency
 from .leases import PgLeases
 from .qualifications import PgQualifications
 from .groups import PgGroups
+from .people import PgPeople
 from .scim import PgScimUsers
 from .tenants import PgTenants
 from .tasks import PgTasks
@@ -34,4 +35,4 @@ from .release_requests import PgReleaseRequests
 from .shared_state import PgAlertState, PgCrawlJobs
 from .limits import PgLimiter, PgUsageLedger
 
-__all__ = ["PgApprovalStore", "PgAttachments", "PgAudit", "PgCalls", "PgEmailRepo", "PgExports", "PgFeedback", "PgHandoffs", "PgIdempotency", "PgKnownEmails", "PgAlertState", "PgCrawlJobs", "PgInbox", "PgLeases", "PgLimiter", "PgUsageLedger", "PgInsightsSource", "PgKeys", "PgKnowledge", "PgMemories", "PgMemoryStore", "PgMonitor", "PgOutbox", "PgPrivacy", "PgReleases", "PgReviews", "PgRollouts", "PgScenarios", "PgSchedules", "PgSessionRoutes", "PgSimRuns", "PgSmsRepo", "PgTags", "PgTraceStore", "PgVerify", "PgVersions"]
+__all__ = ["PgApprovalStore", "PgPeople", "PgAttachments", "PgAudit", "PgCalls", "PgEmailRepo", "PgExports", "PgFeedback", "PgHandoffs", "PgIdempotency", "PgKnownEmails", "PgAlertState", "PgCrawlJobs", "PgInbox", "PgLeases", "PgLimiter", "PgUsageLedger", "PgInsightsSource", "PgKeys", "PgKnowledge", "PgMemories", "PgMemoryStore", "PgMonitor", "PgOutbox", "PgPrivacy", "PgReleases", "PgReviews", "PgRollouts", "PgScenarios", "PgSchedules", "PgSessionRoutes", "PgSimRuns", "PgSmsRepo", "PgTags", "PgTraceStore", "PgVerify", "PgVersions"]

@@ -225,7 +225,7 @@ const Guarded = memo(() =>
   ) : (
     <Center flex={1} padding={24}>
       <Empty
-        description={'Ask your NorthCX admin for a key that can.'}
+        description={'Ask your NorthCX admin for a role that can.'}
         icon={ScrollTextIcon}
         title={'Only an admin or an auditor can read the audit log'}
       />

@@ -123,6 +123,17 @@ export interface NorthCXAnalytics {
   summary: NorthCXOverview;
 }
 
+export type NorthCXPerson = AgentServer.PersonOut & {
+  /** The person who asks. */
+  mine: boolean;
+};
+
+export interface NorthCXPeople {
+  people: NorthCXPerson[];
+  /** People sign in to this app. Otherwise everybody needs an access key. */
+  signIn: boolean;
+}
+
 export type NorthCXAccessKey = Omit<AgentServer.AccessKey, 'prefix'> & {
   /** The key of the person who asks. */
   mine: boolean;
@@ -221,10 +232,18 @@ export type NorthCXAuditCheck = AgentServer.AuditCheck;
 export interface NorthCXStatus {
   /** The operator has set NORTHCX_API_URL. */
   configured: boolean;
-  /** This person has saved an access key that NorthCX accepts. */
+  /** This person has a role, or has saved an access key that NorthCX accepts. */
   connected: boolean;
+  /** Set while the assistant has not read this connection's tools yet. */
+  connectorId?: string;
+  /** The address an admin finds them by. Only while they have no role. */
+  email?: string;
   name?: string;
+  /** Nobody can give them a role yet. */
+  needsFirstAdmin?: boolean;
   permissions: string[];
+  /** Whether their sign-in has a role. Missing when they use an access key. */
+  signIn?: AgentServer.PersonOut['state'];
 }
 
 /** Names a customer by the company's own identifier, or as the customer of a conversation. */

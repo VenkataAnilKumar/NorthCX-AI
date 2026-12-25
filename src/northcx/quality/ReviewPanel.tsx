@@ -266,9 +266,7 @@ const ReviewPanel = memo<ReviewPanelProps>(
           />
         )}
         {!canReview && !review && (
-          <Hint>
-            Your access key can look but not review. Ask your NorthCX admin for a key that can.
-          </Hint>
+          <Hint>Your role can look but not review. Ask your NorthCX admin for one that can.</Hint>
         )}
         {canReview && review && !editing && (
           <>

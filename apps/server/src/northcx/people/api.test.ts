@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   answer,
+  expectPosted,
   failure,
   fetchMock,
   KEY,
@@ -31,6 +32,46 @@ describe('PeopleApi', () => {
       { id: 'k1', mine: false },
       { id: 'k2', mine: true },
     ]);
+  });
+
+  it('marks the person who asks', async () => {
+    fetchMock.mockImplementation(async (url) =>
+      Response.json(
+        new URL(String(url)).pathname === '/v1/me'
+          ? { keyId: 'p2', name: 'Ben' }
+          : { people: [{ id: 'p1' }, { id: 'p2' }], signIn: true },
+      ),
+    );
+
+    await expect(service.people()).resolves.toEqual({
+      people: [
+        { id: 'p1', mine: false },
+        { id: 'p2', mine: true },
+      ],
+      signIn: true,
+    });
+  });
+
+  it('gives a role under the name the audit log will show', async () => {
+    answer({ id: 'p1' });
+    await service.giveRole('p1', 'reviewer', 'Ana');
+
+    const { init, url } = sent();
+    expect(url).toBe(`${SERVER}/v1/people/p1`);
+    expect(init.method).toBe('PUT');
+    expect(JSON.parse(init.body as string)).toEqual({ name: 'Ana', role: 'reviewer' });
+  });
+
+  it('removes a person, and says why when that is refused', async () => {
+    answer({ id: 'p1' });
+    await service.removePerson('p1');
+    expectPosted('/v1/people/p1/remove', {});
+
+    answer({ error: { message: 'This is the last active admin.' } }, 409);
+    await expect(failure(service.removePerson('p1'))).resolves.toMatchObject({
+      message: 'This is the last active admin.',
+      status: 409,
+    });
   });
 
   it('hands over the secret of a new key, and only that', async () => {

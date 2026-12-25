@@ -4,7 +4,7 @@ import { checkAuth } from '@/server/routeHandlers/middleware/auth';
 const refuse = (status: number) => new Response(null, { status });
 
 /**
- * Passes the agent server's live updates on to this person's browser, with their own access key.
+ * Passes the agent server's live updates on to this person's browser, with their own pass or access key.
  * They only say which list changed. Whenever this fails, the screens still ask every few seconds.
  */
 export const GET = checkAuth(async (req, { serverDB, userId }) => {

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from collections import deque
 from typing import Any, Protocol
 
+from .people import PASS_PREFIX, PeopleService
 from .tenancy import DEFAULT_TENANT
 from .tokens import PREFIX as TOKEN_PREFIX, TokenError, TokenSigner
 
@@ -31,7 +32,9 @@ ROLES: dict[str, frozenset[str]] = {
 # Roles that exist only inside the platform; a key can never be given one.
 INTERNAL_ROLES: dict[str, frozenset[str]] = {
     "customer_session": frozenset({"chat:send", "outbox:read", "feedback:send"}),  # a chat token: limited further to its own conversation
+    "no_role": frozenset(),  # somebody signed in to the app whom no admin gave a role, or who was removed
 }
+NO_ROLE, NO_ROLE_YET = "no_role", "You have no role in NorthCX. Ask your NorthCX admin for one"
 SSO_CREATOR = "sso"
 ENVIRONMENTS = ("dev", "staging", "production")
 AGENT_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
@@ -228,14 +231,15 @@ class AccessControl:
         self._touched: dict[str, float] = {}
         self.tenants: Any = None  # northcx.tenancy.TenantService, set by the server (WP2.2)
         self.scim: Any = None  # northcx.scim.ScimService, set by the server when NORTHCX_SCIM_TOKEN is set (WP3.3)
+        self.people = PeopleService()  # those who sign in to the app; the server replaces it with the configured one
         self.groups: Any = None  # northcx.groups.GroupService, set by the server (WP3.2)
         self.configured_keys = bootstrap_key is not None
         self._has_keys = False  # once any key exists, authentication stays on
 
     async def enabled(self) -> bool:
-        """Authentication is on when a bootstrap key is set or any key has ever been created (revoking keys never
+        """Authentication is on when a bootstrap key is set, people sign in through the app, or any key has ever been created (revoking keys never
         turns it back off)."""
-        if self.configured_keys or self._has_keys:
+        if self.configured_keys or self._has_keys or self.people.configured:
             return True
         self._has_keys = bool(await self.keys.list())
         return self._has_keys
@@ -247,7 +251,7 @@ class AccessControl:
         """(identity, None) on success, or (None, why) where why is `expired` for a lapsed chat token and `invalid` otherwise."""
         if token and token.startswith(TOKEN_PREFIX):
             return await self._chat_token(token)
-        who = await self._key(token)
+        who = await (self._person(token) if token and token.startswith(PASS_PREFIX) else self._key(token))
         return (who, None) if who else (None, "invalid")
 
     async def _chat_token(self, token: str) -> tuple[Identity | None, str | None]:
@@ -264,12 +268,34 @@ class AccessControl:
                 return None, "invalid"
         else:
             k = await self.keys.get(c.kid)
-            if k is None or not k.active() or "chat:mint" not in ROLES.get(k.role, frozenset()):
+            person = await self.people.repo.get(c.kid) if k is None else None  # somebody signed in to the app can open one too
+            role = k.role if k is not None and k.active() else person.role if person is not None and person.state == "active" else ""
+            if "chat:mint" not in ROLES.get(role or "", frozenset()):
                 return None, "invalid"
-            tenant = k.tenant_id                    # the conversation belongs to the tenant of the key that opened it, never to the default tenant
+            tenant = k.tenant_id if k is not None else DEFAULT_TENANT                    # the conversation belongs to the tenant of the key that opened it, never to the default tenant
             if self.tenants is not None and tenant != DEFAULT_TENANT and not await self.tenants.is_active(tenant):
                 return None, "invalid"              # suspending a tenant ends its customers' chat tokens at once, as it ends its keys
         return Identity(f"customer session {c.sid[:12]}", "customer_session", f"tok:{c.sid}", False, c.sid, c.cid, c.agent, tenant=tenant), None
+
+    async def _person(self, token: str) -> Identity | None:
+        """Somebody signed in to the app. Their role is read at every request, so a change or a removal works at once."""
+        user_id = self.people.user_of(token)
+        if user_id is None:
+            return None
+        p = await self.people.repo.by_user(user_id)
+        if p is None or p.state != "active" or p.role not in ROLES:
+            return Identity(p.name if p else "somebody new", NO_ROLE, p.id if p else None)
+        if self._used_now(p.id):
+            await self.people.repo.touch(p.id, time.time())
+        return Identity(p.name, p.role, p.id)
+
+    def _used_now(self, key_id: str) -> bool:
+        """Whether to record this use: at most once a minute for each key or person."""
+        now = time.time()
+        if now - self._touched.get(key_id, 0) < self.touch_interval:
+            return False
+        self._touched[key_id] = now
+        return True
 
     async def _key(self, token: str | None) -> Identity | None:
         if not token:
@@ -283,10 +309,8 @@ class AccessControl:
         k = await self.keys.get(key_id)
         if k is None or not hmac.compare_digest(hash_secret(secret), k.key_hash) or not k.active():
             return None
-        now = time.time()
-        if now - self._touched.get(key_id, 0) >= self.touch_interval:  # record use at most once a minute
-            self._touched[key_id] = now
-            await self.keys.touch(key_id, now)
+        if self._used_now(key_id):
+            await self.keys.touch(key_id, time.time())
         if self.tenants is not None and k.tenant_id != DEFAULT_TENANT and not await self.tenants.is_active(k.tenant_id):
             return None  # a suspended (or removed) tenant's keys stop working at once
         return Identity(k.name, k.role, k.key_id, tenant=k.tenant_id, extra_roles=tuple(k.extra_roles or ()), groups=tuple(k.groups or ()), scope_agents=tuple(k.agents) if k.agents is not None else None,
@@ -337,6 +361,20 @@ class AccessControl:
                 n += 1
         return n
 
+    async def has_admin(self, besides: str | None = None, tenant_id: str = DEFAULT_TENANT) -> bool:
+        """Whether an admin is left who can give access, not counting one key or person. A sign-in session expires, so it does not count."""
+        if self.configured_keys and tenant_id == DEFAULT_TENANT:
+            return True
+        if any(k.key_id != besides and k.role == "admin" and k.active() and k.created_by != SSO_CREATOR and k.tenant_id == tenant_id for k in await self.keys.list()):
+            return True
+        return self.people.configured and tenant_id == DEFAULT_TENANT and any(p.id != besides for p in await self.people.admins())
+
+    async def keep_an_admin(self, person_id: str) -> None:
+        """Refuses to take the admin role from the only one who has it."""
+        p = await self.people.repo.get(person_id)
+        if p is not None and p.state == "active" and p.role == "admin" and not await self.has_admin(besides=person_id):
+            raise ValueError("This is the last active admin. Make somebody else an admin first")
+
     async def keys_of(self, tenant_id: str) -> list[ApiKey]:
         return [k for k in await self.keys.list() if k.tenant_id == tenant_id]
 
@@ -346,7 +384,6 @@ class AccessControl:
         target = next((k for k in keys if k.key_id == key_id and (tenant_id is None or k.tenant_id == tenant_id)), None)
         if target is None:
             raise KeyError(key_id)
-        others = [k for k in keys if k.key_id != key_id and k.role == "admin" and k.active() and k.created_by != SSO_CREATOR and k.tenant_id == target.tenant_id]  # a sign-in session expires; it is not a lasting way in
-        if target.role == "admin" and target.active() and not others and not (self.configured_keys and target.tenant_id == DEFAULT_TENANT):
-            raise ValueError("This is the last active admin key; create another admin key first")
+        if target.role == "admin" and target.active() and not await self.has_admin(besides=key_id, tenant_id=target.tenant_id):
+            raise ValueError("This is the last active admin. Add another admin first")
         return await self.keys.revoke(key_id, by)

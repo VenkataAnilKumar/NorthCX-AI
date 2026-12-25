@@ -19,6 +19,10 @@ OUT = ROOT.parent.parent / "packages" / "types" / "src" / "agentServer.ts"
 # The routes the app calls.
 ROUTES = (
     "GET /v1/me",
+    "POST /v1/people/sign-in",
+    "GET /v1/people",
+    "PUT /v1/people/{person_id}",
+    "POST /v1/people/{person_id}/remove",
     "GET /v1/keys",
     "POST /v1/keys",
     "POST /v1/keys/{key_id}/revoke",
