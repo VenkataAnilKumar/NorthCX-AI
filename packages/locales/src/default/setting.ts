@@ -1663,13 +1663,13 @@ export default {
   'settingAgent.envPage.cloud.emptyDesc':
     'No local install required. Files and dependencies persist across conversations, and idle machines auto-sleep after 5 minutes at no cost.',
   'settingAgent.envPage.cloud.perkPersist': 'Persistent disk across sessions',
-  'settingAgent.envPage.cloud.perkAlwaysOn': 'Auto-wakes for IM bots & automations',
+  'settingAgent.envPage.cloud.perkAlwaysOn': 'Wakes by itself for automations',
   'settingAgent.envPage.cloud.perkSleepFree': 'Auto-sleeps after 5 min idle ($0 paused)',
   'settingAgent.envPage.cloud.openTerminal': 'Open terminal',
   'settingAgent.envPage.cloud.manageDetail': 'Manage',
   'settingAgent.envPage.cloud.wakeNow': 'Wake now',
   'settingAgent.envPage.cloud.sleepingNote':
-    'Paused at zero cost — wakes automatically when you send a message or a scheduled task / IM bot triggers.',
+    'Paused at zero cost — wakes automatically when you send a message or a scheduled task starts.',
   'settingAgent.envPage.device.listTitle': 'Select a connected device',
   'settingAgent.envPage.device.manageDevices': 'Manage devices',
   'settingAgent.envPage.fixedNotice':
@@ -4588,40 +4588,6 @@ When I am ___, I need ___
   'workspace.onboarding.flow.starterTasks.addFailed': "Couldn't add the tasks. Please try again.",
   'workspace.onboarding.flow.starterTasks.partialFailed':
     "{{count}} tasks couldn't be added. Try again.",
-  'workspace.onboarding.flow.channels.title': "Bring the assistant into your team's chats",
-  'workspace.onboarding.flow.channels.description':
-    'Connect a bot your team owns to {{name}}. Everyone in the group can @{{name}} to hand off work — nobody has to link an account.',
-  'workspace.onboarding.flow.channels.quote': "Add me to your team's group chats,",
-  'workspace.onboarding.flow.channels.highlight': 'and anyone can hand me work.',
-  'workspace.onboarding.flow.channels.showMore': 'More IM bots ({{count}})',
-  'workspace.onboarding.flow.channels.showLess': 'Show less',
-  'workspace.onboarding.flow.channels.more':
-    'You can change IM bots anytime in Assistant → IM Bots.',
-  'workspace.onboarding.flow.channels.connect.back': 'Back to list',
-  'workspace.onboarding.flow.channels.connect.category': 'IM bot',
-  'workspace.onboarding.flow.channels.connect.description':
-    "Use your own {{platform}} app to bring {{name}} into your team's chats as a bot.",
-  'workspace.onboarding.flow.channels.connect.guide': 'Setup guide',
-  'workspace.onboarding.flow.channels.connect.section': 'Connect',
-  'workspace.onboarding.flow.channels.connect.status.idle': 'Not connected',
-  'workspace.onboarding.flow.channels.connect.status.verifying': 'Verifying',
-  'workspace.onboarding.flow.channels.connect.status.connected': 'Connected',
-  'workspace.onboarding.flow.channels.connect.status.failed': 'Failed',
-  'workspace.onboarding.flow.channels.connect.savedSecret': 'Saved — leave empty to keep it',
-  'workspace.onboarding.flow.channels.connect.submit': 'Verify and save',
-  'workspace.onboarding.flow.channels.connect.skip': 'Skip this one',
-  'workspace.onboarding.flow.channels.connect.verifying':
-    'Checking the credentials with the platform…',
-  'workspace.onboarding.flow.channels.connect.attempt': 'Attempt {{count}}',
-  'workspace.onboarding.flow.channels.connect.connectedTitle': '{{name}} connected',
-  'workspace.onboarding.flow.channels.connect.connectedDesc':
-    'Members can now @{{name}} in your group to hand off work. Change it anytime in Assistant → IM Bots.',
-  'workspace.onboarding.flow.channels.connect.edit': 'Edit credentials',
-  'workspace.onboarding.flow.channels.connect.failedTitle': "Couldn't connect {{name}}",
-  'workspace.onboarding.flow.channels.connect.errorCode': 'Error code: {{code}}',
-  'workspace.onboarding.flow.channels.connect.retry': 'Retry',
-  'workspace.onboarding.flow.channels.connect.footer':
-    'Each one can be retried or skipped on its own',
   'workspace.onboarding.flow.devices.title': "Put the team's computers to work",
   'workspace.onboarding.flow.devices.quote': 'Lend me a computer, ',
   'workspace.onboarding.flow.devices.toolSignIn':

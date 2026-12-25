@@ -52,7 +52,7 @@ export interface ExecutionReadinessBannerProps {
 }
 
 /**
- * Contextual readiness notice for unattended surfaces (IM bots, automations, webhooks):
+ * Contextual readiness notice for unattended surfaces (automations, webhooks):
  * renders only when the agent's execution target carries a real unattended-run risk
  * (personal computer that pauses when offline, or an ephemeral sandbox).
  */

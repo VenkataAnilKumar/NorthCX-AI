@@ -170,8 +170,4 @@ describe('application generation chains', () => {
         .content,
     ).not.toContain('also asked');
   });
-
-  // "只是目前可能判别器还不一定非常准，然后回复模式还都是thread": the owner, a minute after the bot
-  // spoke, telling a teammate what to change in the bot. Scored 0.85 as addressed to it.
-  describe('bot-wake decision questions', () => {});
 });

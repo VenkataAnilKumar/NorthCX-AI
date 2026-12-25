@@ -45,7 +45,6 @@ const testRouter = trpc.router({
   agentNotify: trpc.router({ notify: authed.mutation(principal) }),
   apiKey: trpc.router({ createApiKey: authed.mutation(() => 'minted') }),
   agentTrace: trpc.router({ listOperations: authed.query(() => 'traces') }),
-  botMessage: trpc.router({ sendMessage: authed.mutation(() => 'sent') }),
   device: trpc.router({
     browseDirectory: authed.query(() => 'listing'),
     listDevices: authed.query(() => 'devices'),
@@ -117,11 +116,10 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
   });
 
   /**
-   * Regression: the guide sends device runs to `lh bot message`, `lh trace op` and
-   * `lh agent run --device`, and the caller scopes refused all three.
+   * Regression: the guide sends device runs to `lh trace op` and
+   * `lh agent run --device`, and the caller scopes refused both.
    */
-  it('reaches bot messages, traces and the device list, but no other device read', async () => {
-    await expect(caller().botMessage.sendMessage()).resolves.toBe('sent');
+  it('reaches traces and the device list, but no other device read', async () => {
     await expect(caller().agentTrace.listOperations()).resolves.toBe('traces');
     await expect(caller().device.listDevices()).resolves.toBe('devices');
     await expect(caller().device.browseDirectory()).rejects.toMatchObject({ code: 'FORBIDDEN' });
