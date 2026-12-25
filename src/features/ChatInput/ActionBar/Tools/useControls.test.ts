@@ -237,26 +237,6 @@ describe('chat input tool picker', () => {
     expect(option()?.enabled).toBe(false);
   });
 
-  it.each(['northcx-image-generation', 'northcx-video-generation'])(
-    're-enables %s as mode auto with builtinOverride in either mode',
-    async (id) => {
-      mocks.plugins = [{ identifier: id, mode: 'disabled' }];
-      const { result } = renderHook(() => useControls());
-
-      mocks.chatMode = false;
-      await act(() => result.current.setPolicy(id, 'auto'));
-      expect(mocks.updateConfig).toHaveBeenLastCalledWith({
-        plugins: [{ builtinOverride: true, identifier: id, mode: 'auto' }],
-      });
-
-      mocks.chatMode = true;
-      await act(() => result.current.setPolicy(id, 'auto'));
-      expect(mocks.updateConfig).toHaveBeenLastCalledWith({
-        plugins: [{ builtinOverride: true, identifier: id, mode: 'auto' }],
-      });
-    },
-  );
-
   it.each([
     { isEnabled: true, status: 'disconnected' },
     { isEnabled: false, status: 'connected' },

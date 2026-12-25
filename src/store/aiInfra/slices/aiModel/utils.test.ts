@@ -20,36 +20,6 @@ describe('deduplicateRemoteModels', () => {
     });
   });
 
-  it('should keep the last auto-generated image model with a duplicate id', () => {
-    const result = deduplicateRemoteModels([
-      { id: 'gemini-3.1-flash-image-preview', source: 'base' },
-      { id: 'gemini-3.1-flash-image-preview:image', source: 'provider' },
-      { id: 'other-model', source: 'only' },
-      { id: 'gemini-3.1-flash-image-preview:image', source: 'northcx' },
-    ]);
-
-    expect(result).toEqual({
-      duplicateIds: ['gemini-3.1-flash-image-preview:image'],
-      models: [
-        { id: 'gemini-3.1-flash-image-preview', source: 'base' },
-        { id: 'other-model', source: 'only' },
-        { id: 'gemini-3.1-flash-image-preview:image', source: 'northcx' },
-      ],
-      removedCount: 1,
-    });
-  });
-
-  it('should keep the first image model when its generated base model is absent', () => {
-    const result = deduplicateRemoteModels([
-      { id: 'gemini-3.1-flash-image-preview:image', source: 'first-provider-entry' },
-      { id: 'gemini-3.1-flash-image-preview:image', source: 'second-provider-entry' },
-    ]);
-
-    expect(result.models).toEqual([
-      { id: 'gemini-3.1-flash-image-preview:image', source: 'first-provider-entry' },
-    ]);
-  });
-
   it('should keep the last auto-generated decision model with a duplicate id', () => {
     const result = deduplicateRemoteModels([
       { id: 'gpt-6-luna', source: 'base' },

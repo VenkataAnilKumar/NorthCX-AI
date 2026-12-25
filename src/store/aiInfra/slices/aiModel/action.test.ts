@@ -329,17 +329,17 @@ describe('AiModelAction', () => {
     });
 
     it('should deduplicate remote models and warn after a successful update', async () => {
-      const generatedImageModelId = 'gemini-3.1-flash-image-preview:image';
+      const generatedModelId = 'gpt-6-luna:decision';
       const mockRemoteModels = [
         {
-          displayName: 'Gemini Base',
-          id: 'gemini-3.1-flash-image-preview',
+          displayName: 'Base Model',
+          id: 'gpt-6-luna',
           type: 'chat',
         },
         {
-          displayName: 'Provider Image Model',
-          id: generatedImageModelId,
-          type: 'image',
+          displayName: 'Provider Decision Model',
+          id: generatedModelId,
+          type: 'decision',
         },
         { displayName: 'KoboldCpp First', id: 'koboldcpp', type: 'chat' },
         { displayName: 'KoboldCpp Second', id: 'koboldcpp', type: 'chat' },
@@ -348,9 +348,9 @@ describe('AiModelAction', () => {
         { displayName: 'Duplicate Three First', id: 'duplicate-three', type: 'chat' },
         { displayName: 'Duplicate Three Second', id: 'duplicate-three', type: 'chat' },
         {
-          displayName: 'NorthCX Image Model',
-          id: generatedImageModelId,
-          type: 'image',
+          displayName: 'Generated Decision Model',
+          id: generatedModelId,
+          type: 'decision',
         },
       ];
 
@@ -378,8 +378,8 @@ describe('AiModelAction', () => {
       expect(batchUpdateArg.find(({ id }) => id === 'koboldcpp')?.displayName).toBe(
         'KoboldCpp First',
       );
-      expect(batchUpdateArg.find(({ id }) => id === generatedImageModelId)?.displayName).toBe(
-        'NorthCX Image Model',
+      expect(batchUpdateArg.find(({ id }) => id === generatedModelId)?.displayName).toBe(
+        'Generated Decision Model',
       );
       expect(t).toHaveBeenCalledWith('providerModels.list.fetcher.duplicatesRemovedWithMore', {
         count: 4,

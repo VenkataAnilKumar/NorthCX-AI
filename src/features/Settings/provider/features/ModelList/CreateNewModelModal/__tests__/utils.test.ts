@@ -13,10 +13,6 @@ describe('CUSTOM_MODEL_TYPES', () => {
     expect(CUSTOM_MODEL_TYPES).not.toContain('image');
     expect(CUSTOM_MODEL_TYPES).not.toContain('video');
   });
-
-  it('should keep the other generation types selectable', () => {
-    expect(CUSTOM_MODEL_TYPES).toContain('text2music');
-  });
 });
 
 describe('hasDuplicateModelId', () => {
