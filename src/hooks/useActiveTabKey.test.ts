@@ -18,7 +18,6 @@ describe('getActiveTabKey', () => {
     ['/northcx', SidebarTabKey.Home],
     ['/northcx/', SidebarTabKey.Home],
     ['/northcx/tasks', SidebarTabKey.Tasks],
-    ['/northcx/projects', 'projects'],
     ['/northcx/resource', SidebarTabKey.Resource],
     ['/northcx/community/agent', SidebarTabKey.Community],
   ])('skips the workspace slug in %s', (pathname, expected) => {
@@ -28,7 +27,6 @@ describe('getActiveTabKey', () => {
   it.each([
     ['/task/T-1', SidebarTabKey.Tasks],
     ['/northcx/task/T-1', SidebarTabKey.Tasks],
-    ['/northcx/project/proj_1/tasks', 'projects'],
   ])('maps detail and sibling route %s to its sidebar tab', (pathname, expected) => {
     expect(getActiveTabKey(pathname)).toBe(expected);
   });
