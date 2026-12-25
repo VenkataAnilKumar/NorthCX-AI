@@ -230,7 +230,9 @@ const PersonList = memo<PersonListProps>(({ people, refresh, tabs }) => {
   const { data: keys = [] } = useAccessKeys();
   const items = sortPeople(people);
   const chosen = params.get('id') ?? undefined;
-  const selected = items.find(({ id }) => id === chosen) ?? items[0];
+  // Stays the same when somebody new goes to the top, or a role would go to the wrong person.
+  const [first] = useState(items[0]?.id);
+  const selected = items.find(({ id }) => id === (chosen ?? first)) ?? items[0];
 
   return (
     <SplitView
