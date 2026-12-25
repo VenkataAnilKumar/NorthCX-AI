@@ -253,7 +253,7 @@ describe('internalJwt', () => {
       expect(validateHeteroOperationClaims({ ...validClaims, device_id: 42 })).toBeNull();
     });
 
-    it('accepts the goal capability dispatched runs carry for /goal', async () => {
+    it('accepts the retired goal capability on a token signed before the upgrade', async () => {
       const { validateHeteroOperationClaims } = await import('../internalJwt');
       const claims = {
         ...validClaims,

@@ -30,7 +30,6 @@ const mocks = vi.hoisted(() => {
       setStatus: vi.fn(() => spans.failed.push(name)),
     }),
     spans,
-    waitForVerifyPlan: vi.fn(),
   };
 });
 
@@ -67,7 +66,6 @@ vi.mock('@/server/services/agentRuntime/CompletionLifecycle', () => ({
     return {
       completeOperation: mocks.completeOperation,
       recordStart: mocks.recordStart,
-      waitForVerifyPlan: mocks.waitForVerifyPlan,
     };
   }),
 }));
@@ -238,7 +236,6 @@ beforeEach(() => {
   mocks.featureFlags.mockResolvedValue({ enableDeferredHeteroDispatch: false });
   mocks.isRunningOnTopic.mockResolvedValue(true);
   mocks.recordStart.mockResolvedValue(true);
-  mocks.waitForVerifyPlan.mockResolvedValue(undefined);
   mocks.signHeteroOperationJWT.mockResolvedValue('op-jwt');
   mocks.signUserJWT.mockResolvedValue('user-jwt');
   mocks.finalizeHeteroDispatchError.mockResolvedValue(true);
@@ -253,9 +250,8 @@ beforeEach(() => {
 });
 
 describe('dispatchHeteroAgent — overlapping waits', () => {
-  it('prepares and routes the run while it waits for the verify plan', async () => {
-    const barrier = createBarrier(3);
-    mocks.waitForVerifyPlan.mockImplementation(barrier.gate('verify', undefined));
+  it('prepares and routes the run at the same time', async () => {
+    const barrier = createBarrier(2);
     mocks.signHeteroOperationJWT.mockImplementation(barrier.gate('jwt', 'op-jwt'));
     const { deps } = createDeps({
       resolveDeviceWorkspaceId: vi.fn(barrier.gate('routing', undefined)),
@@ -263,7 +259,7 @@ describe('dispatchHeteroAgent — overlapping waits', () => {
 
     const result = await dispatchHeteroAgent(deps, deviceCtx(), plainInput());
 
-    expect(barrier.started.toSorted()).toEqual(['jwt', 'routing', 'verify']);
+    expect(barrier.started.toSorted()).toEqual(['jwt', 'routing']);
     expect(result.success).toBe(true);
     expect(mocks.dispatchAgentRun).toHaveBeenCalledTimes(1);
   });

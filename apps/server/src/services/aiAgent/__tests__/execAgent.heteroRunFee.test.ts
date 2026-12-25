@@ -324,22 +324,19 @@ describe('AiAgentService.execAgent - external agent run fee', () => {
     expect(fees.releaseAgentRunFee).not.toHaveBeenCalled();
   });
 
-  it('grants goal management to a saved chat turn without inserting another user message', async () => {
+  it('answers a saved chat turn without inserting another user message', async () => {
     topicMock.findById.mockResolvedValue({ id: 'topic-1', metadata: {} });
     const result = await service.execAgent({
       agentId: 'agent-1',
       appContext: { topicId: 'topic-1' },
       parentMessageId: 'msg_saved',
       persistedUserMessageId: 'msg_saved',
-      prompt: 'Create a goal to fix the bug',
+      prompt: 'Fix the bug',
       suppressUserMessage: true,
       trigger: RequestTrigger.Chat,
     });
 
     expect(result.success).toBe(true);
-    expect(mockSignHeteroOperationJWT).toHaveBeenCalledWith(
-      expect.objectContaining({ capabilities: expect.arrayContaining(['goal:manage']) }),
-    );
     expect(mockMessageCreate).toHaveBeenCalledTimes(1);
     expect(mockMessageCreate).toHaveBeenCalledWith(
       expect.objectContaining({ parentId: 'msg_saved', role: 'assistant' }),

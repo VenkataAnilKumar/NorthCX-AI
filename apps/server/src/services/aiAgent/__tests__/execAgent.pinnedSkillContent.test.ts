@@ -440,42 +440,6 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
     expect(mockSkillFindByIds).not.toHaveBeenCalled();
   });
 
-  it('enables the goal tool for a direct server /goal prompt', async () => {
-    mockGetAgentConfig.mockResolvedValue(createAgentConfig([]));
-
-    await service.execAgent({ agentId: 'agent-1', prompt: '/goal ship it' } as any);
-
-    expect(operationSkillSetArg()?.enabledPluginIds).toContain('builtin-goal');
-    expect(operationSkillSetArg()?.enabledPluginIds).not.toContain('northcx-task');
-    expect(toolsEngineConfigArg()?.agentConfig).toEqual({
-      chatConfig: { toolMode: 'custom' },
-      plugins: ['builtin-goal'],
-    });
-  });
-
-  it('isolates a direct server /goal prompt from pinned and selected tools', async () => {
-    mockGetAgentConfig.mockResolvedValue({
-      chatConfig: { toolMode: 'agent' },
-      id: 'agent-1',
-      model: 'gpt-4',
-      plugins: ['northcx-agent', 'pinned-tool'],
-      provider: 'openai',
-      systemRole: 'You are a helper',
-    });
-
-    await service.execAgent({
-      agentId: 'agent-1',
-      prompt: '/goal ship it',
-      selectedToolIds: ['selected-tool'],
-    } as any);
-
-    expect(operationSkillSetArg()?.enabledPluginIds).toEqual(['builtin-goal']);
-    expect(toolsEngineConfigArg()?.agentConfig).toEqual({
-      chatConfig: { toolMode: 'custom' },
-      plugins: ['builtin-goal'],
-    });
-  });
-
   it('does not eager-inject an auto skill whose identifier collides with a turn-scoped tool id', async () => {
     // Nothing pinned — db-skill-auto is in auto mode.
     mockGetAgentConfig.mockResolvedValue(
