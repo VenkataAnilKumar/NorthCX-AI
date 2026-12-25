@@ -48,15 +48,6 @@ import {
 } from '@northcx/builtin-tool-cloud-sandbox/client';
 import { CredsIdentifier, CredsInterventions } from '@northcx/builtin-tool-creds/client';
 import {
-  GoalInspectors,
-  GoalInterventions,
-  GoalManifest,
-  GoalRenders,
-  GoalSupervisorInspectors,
-  GoalSupervisorManifest,
-  LegacyGoalIdentifier,
-} from '@northcx/builtin-tool-goal/client';
-import {
   GroupAgentBuilderInspectors,
   GroupAgentBuilderManifest,
   GroupAgentBuilderRenders,
@@ -281,9 +272,6 @@ export const registerBuiltinToolSurfaces = (): void => {
       BuiltinRender
     >,
     [GroupManagementManifest.identifier]: GroupManagementRenders as Record<string, BuiltinRender>,
-    [GoalManifest.identifier]: GoalRenders as Record<string, BuiltinRender>,
-    // Goal tool calls persisted before the rename to `builtin-goal`.
-    [LegacyGoalIdentifier]: GoalRenders as Record<string, BuiltinRender>,
     [KnowledgeBaseManifest.identifier]: KnowledgeBaseRenders as Record<string, BuiltinRender>,
     [NorthCXAgentManifest.identifier]: NorthCXAgentRenders as Record<string, BuiltinRender>,
     [BrowserManifest.identifier]: BrowserRenders as Record<string, BuiltinRender>,
@@ -360,10 +348,6 @@ export const registerBuiltinToolSurfaces = (): void => {
       string,
       BuiltinInspector
     >,
-    [GoalManifest.identifier]: GoalInspectors as Record<string, BuiltinInspector>,
-    // Goal tool calls persisted before the rename to `builtin-goal`.
-    [LegacyGoalIdentifier]: GoalInspectors as Record<string, BuiltinInspector>,
-    [GoalSupervisorManifest.identifier]: GoalSupervisorInspectors,
     [KnowledgeBaseManifest.identifier]: KnowledgeBaseInspectors as Record<string, BuiltinInspector>,
     [NorthCXAgentManifest.identifier]: NorthCXAgentInspectors as Record<string, BuiltinInspector>,
     [BrowserManifest.identifier]: BrowserInspectors as Record<string, BuiltinInspector>,
@@ -478,9 +462,6 @@ export const registerBuiltinToolSurfaces = (): void => {
       string,
       BuiltinIntervention
     >,
-    [GoalManifest.identifier]: GoalInterventions as Record<string, BuiltinIntervention>,
-    // Goal tool calls persisted before the rename to `builtin-goal`.
-    [LegacyGoalIdentifier]: GoalInterventions as Record<string, BuiltinIntervention>,
     [NorthCXAgentManifest.identifier]: NorthCXAgentInterventions as Record<
       string,
       BuiltinIntervention

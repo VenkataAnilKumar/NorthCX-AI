@@ -3,9 +3,4 @@
  * scope becomes `-` — i18next reads `:` as a namespace separator, and API
  * scopes such as `agent:credential:write` carry more than one.
  */
-export const scopeDescriptionKey = (scope: string, reviewKind?: 'acceptance' | 'site') => {
-  if (scope === 'acceptance:review' && reviewKind === 'site')
-    return 'consent.scope.acceptance-review-site';
-
-  return `consent.scope.${scope.replaceAll(':', '-')}`;
-};
+export const scopeDescriptionKey = (scope: string) => `consent.scope.${scope.replaceAll(':', '-')}`;

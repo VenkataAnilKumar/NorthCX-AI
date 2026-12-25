@@ -27,7 +27,7 @@ import { readTopicTranscript, topicTranscriptInput } from '../_helpers/topicTran
  * else is refused before the topic is looked up, so the refusal says nothing
  * about whether it exists.
  *
- * The capability is `hetero:ingest`, as for the Goal operation reads: every run
+ * The capability is `hetero:ingest`: every run
  * token carries it, and a new capability would make pods that predate it reject
  * the whole token — ingest included — during a rolling deploy.
  * `allowTerminalOperation` stays unset: the token reads only while its run runs.

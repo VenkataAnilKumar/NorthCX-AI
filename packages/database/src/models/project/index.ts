@@ -33,7 +33,6 @@ import {
   normalizeProjectIdentifier,
   ProjectIdentifierTakenError,
 } from '../projectIdentifier';
-import { topicHasGoal } from '../topicGoal';
 import { releaseProjectEnvironment } from '../utils/projectEnvironmentCleanup';
 import type { ProjectAgentInput, ProjectAgentPatch } from './agents';
 import {
@@ -1016,7 +1015,6 @@ export class ProjectModel {
         id: topics.id,
         createdAt: topics.createdAt,
         favorite: topics.favorite,
-        hasGoal: topicHasGoal(this.db, scope),
         metadata: topics.metadata,
         trigger: topics.trigger,
         userId: topics.userId,

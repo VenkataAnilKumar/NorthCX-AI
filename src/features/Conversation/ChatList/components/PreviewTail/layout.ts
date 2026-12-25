@@ -36,18 +36,16 @@ export const groupAnswerProps = (message: PreviewMessage) => ({
 
 export const resolvePreviewLayout = ({
   editedFiles,
-  goals,
   kind,
   message,
   workRootOperationId,
   works,
 }: TopicPreview) => {
   const roundWorks = workRootOperationId ? works : [];
-  const hasCards = editedFiles.length > 0 || goals.length > 0 || roundWorks.length > 0;
+  const hasCards = editedFiles.length > 0 || roundWorks.length > 0;
 
   return {
-    cardsBelow:
-      kind === 'group' && hasCards ? { editedFiles, goals, works: roundWorks } : undefined,
+    cardsBelow: kind === 'group' && hasCards ? { editedFiles, works: roundWorks } : undefined,
     showModelLine: kind === 'single',
     worksAfterActions:
       kind === 'single' && message.metadata?.work?.rootOperationId && works.length > 0

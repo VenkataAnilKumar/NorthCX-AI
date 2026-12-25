@@ -65,10 +65,8 @@ export interface ClarificationQuestionsProps {
 /**
  * The one way the product asks the user its own questions.
  *
- * Goal clarification and task intent used to draw their own question cards,
- * each a little different from the AskUserQuestion form agents use in the
- * conversation. This host renders that same form for questions that do not
- * come from a tool call: the draft lives here instead of on a tool message,
+ * This host renders the AskUserQuestion form agents use in the conversation for
+ * questions that do not come from a tool call: the draft lives here instead of on a tool message,
  * and the answer comes back as `{ questionId, optionId | text }` rather than
  * a payload keyed by question text.
  */

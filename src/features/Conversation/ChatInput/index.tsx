@@ -47,7 +47,6 @@ import {
 import TodoProgress from '../TodoProgress';
 import IdleCacheNotice from './IdleCacheNotice';
 import InputCompletionErrorAlert from './InputCompletionErrorAlert';
-import LinkedGoalTray from './LinkedGoalTray';
 import OpStatusTray from './OpStatusTray';
 import { isOpStatusVisible } from './OpStatusTray/visibility';
 import QueueTray from './QueueTray';
@@ -304,9 +303,8 @@ const ChatInput = memo<ChatInputProps>(
     // can square the top corners of OpStatusTray when it sits flush below.
     const hasTodos = (selectCurrentTurnTodosFromMessages(dbMessages)?.items.length ?? 0) > 0;
 
-    // Detect whether OpStatusTray will render so LinkedGoalTray — which sits flush
-    // below it — can square its top corners and merge with the status strip instead
-    // of showing a seam, and the send area can drop its duplicate running spinner.
+    // Detect whether OpStatusTray will render, so the send area can drop its
+    // duplicate running spinner.
     const hasOpStatus = useChatStore(isOpStatusVisible(context));
 
     // Computed state
@@ -494,10 +492,6 @@ const ChatInput = memo<ChatInputProps>(
             {!disableQueue && hasQueuedMessages && <QueueTray />}
             <TodoProgress topAttached={!disableQueue && hasQueuedMessages} />
             <OpStatusTray topAttached={(!disableQueue && hasQueuedMessages) || hasTodos} />
-            {/* Goals this conversation planned; sits last so it rides flush on the input. */}
-            <LinkedGoalTray
-              topAttached={(!disableQueue && hasQueuedMessages) || hasTodos || hasOpStatus}
-            />
           </Flexbox>
           <DesktopChatInput
             actionBarStyle={actionBarStyle}

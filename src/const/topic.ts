@@ -6,9 +6,8 @@
  * `Document` marks topics auto-provisioned for an agent ↔ document chat panel
  * (see `agentDocument.getOrCreateChatTopic`); these are surfaced through the
  * document UI and should stay out of the main agent chat history.
- * `GoalSupervision` marks the conversation a goal's supervising agent plans in
- * (and the recovery supervisor's); it is read from the goal page's supervision
- * panel, not from the agent's chat history.
+ * `GoalSupervision` marks the planning conversations of the removed goals.
+ * Nothing creates them any more; stored ones stay out of the chat history.
  * `Onboarding` marks the personal onboarding metadata carrier topic used by
  * Understanding and task recommendations; it never holds user chat history.
  * `Channel` marks an agent's execution context for a Channel conversation;
@@ -70,8 +69,7 @@ export const DEFAULT_SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = ['chat', 'cha
 
 /**
  * Triggers that never show in the agent sidebar whatever sources are picked:
- * they have a home of their own (Channel UI, document panel, goal page,
- * onboarding metadata, scheduled-task page), or come from the removed test
+ * they have a home of their own (Channel UI, document panel, onboarding metadata, scheduled-task page), or come from the removed test
  * benches (`eval`), whose stored conversations nothing creates any more.
  */
 export const SIDEBAR_HIDDEN_TRIGGERS: string[] = [

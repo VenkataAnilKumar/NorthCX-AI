@@ -1342,14 +1342,12 @@ describe('TaskModel', () => {
         checkpoint: { onAgentRequest: true, topic: { after: true } },
       });
 
-      // Merge review config — checkpoint should be preserved
-      const updated = await model.updateTaskConfig(task.id, {
-        review: { enabled: true },
-      });
+      // Merge another key: checkpoint should be preserved
+      const updated = await model.updateTaskConfig(task.id, { model: 'gpt-4' });
 
       const config = updated!.config as Record<string, any>;
       expect(config.checkpoint).toEqual({ onAgentRequest: true, topic: { after: true } });
-      expect(config.review).toEqual({ enabled: true });
+      expect(config.model).toBe('gpt-4');
     });
 
     it('should deep merge nested fields within a config key', async () => {
@@ -1373,7 +1371,7 @@ describe('TaskModel', () => {
     });
 
     it('keeps every key when config writers race on the same task', async () => {
-      // The run-location chip, the review/verify toggles and the model picker all
+      // The run-location chip, the checkpoint settings and the model picker all
       // merge into this one column. Without a lock both writers read the same
       // snapshot and the later whole-column write drops the other's key.
       const model = new TaskModel(serverDB, userId);
@@ -1383,14 +1381,14 @@ describe('TaskModel', () => {
         model.updateTaskConfig(task.id, {
           execution: toTaskExecutionConfigPatch({ boundDeviceId: 'device-a' }),
         }),
-        model.updateReviewConfig(task.id, { enabled: true }),
-        model.updateVerifyConfig(task.id, { enabled: true }),
+        model.updateTaskConfig(task.id, { model: 'gpt-4' }),
+        model.updateCheckpointConfig(task.id, { onAgentRequest: true }),
       ]);
 
       const config = (await model.findById(task.id))!.config as Record<string, any>;
       expect(config.execution?.boundDeviceId).toBe('device-a');
-      expect(config.review).toEqual({ enabled: true });
-      expect(config.verify).toEqual({ enabled: true });
+      expect(config.model).toBe('gpt-4');
+      expect(config.checkpoint).toEqual({ onAgentRequest: true });
     });
 
     it('should return null for non-existent task', async () => {
@@ -1413,22 +1411,6 @@ describe('TaskModel', () => {
       const config = updated.config as Record<string, any>;
       expect(config.model).toBe('gpt-4');
       expect(config.checkpoint).toEqual({ onAgentRequest: true });
-    });
-
-    it('should work with updateReviewConfig delegating to updateTaskConfig', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({ instruction: 'Test' });
-
-      // Set some initial non-review config
-      await model.updateTaskConfig(task.id, { provider: 'anthropic' });
-
-      // Use updateReviewConfig — should preserve other config keys
-      await model.updateReviewConfig(task.id, { enabled: true, maxIterations: 3 });
-
-      const updated = (await model.findById(task.id))!;
-      const config = updated.config as Record<string, any>;
-      expect(config.provider).toBe('anthropic');
-      expect(config.review).toEqual({ enabled: true, maxIterations: 3 });
     });
   });
 
@@ -1853,7 +1835,7 @@ describe('TaskModel', () => {
         ),
       });
 
-      // The goal coordinator's handoff / restart hands work on with a plain
+      // A handoff can hand work on with a plain
       // `update` — no activity row, and no second chance to clean up: the repos
       // agent A's provider env resolved must not follow the task to agent B.
       const updated = await model.update(task.id, { assigneeAgentId: 'agt_coord_b' });
@@ -2063,78 +2045,6 @@ describe('TaskModel', () => {
     });
   });
 
-  describe('review rubrics', () => {
-    it('should store EvalBenchmarkRubric format in config', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: {
-          review: {
-            enabled: true,
-            maxIterations: 3,
-            rubrics: [
-              {
-                config: { criteria: '技术概念是否准确' },
-                id: 'r1',
-                name: '内容准确性',
-                threshold: 0.8,
-                type: 'llm-rubric',
-                weight: 1,
-              },
-              {
-                config: { value: '```' },
-                id: 'r2',
-                name: '包含代码示例',
-                type: 'contains',
-                weight: 1,
-              },
-            ],
-          },
-        },
-        instruction: 'Test with rubrics',
-      });
-
-      const review = model.getReviewConfig(task);
-      expect(review).toBeDefined();
-      expect(review!.enabled).toBe(true);
-      expect(review!.rubrics).toHaveLength(2);
-      expect(review!.rubrics[0].type).toBe('llm-rubric');
-      expect(review!.rubrics[0].threshold).toBe(0.8);
-      expect(review!.rubrics[1].type).toBe('contains');
-      expect(review!.rubrics[1].config.value).toBe('```');
-    });
-
-    it('should inherit rubrics from parent when creating subtask', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const rubrics = [
-        {
-          config: { criteria: '准确性检查' },
-          id: 'r1',
-          name: '准确性',
-          threshold: 0.8,
-          type: 'llm-rubric',
-          weight: 1,
-        },
-      ];
-
-      const parent = await model.create({
-        config: { review: { enabled: true, rubrics } },
-        instruction: 'Parent with rubrics',
-      });
-
-      const parentConfig = parent.config as Record<string, any>;
-      const child = await model.create({
-        config: parentConfig?.review ? { review: parentConfig.review } : undefined,
-        instruction: 'Child task',
-        parentTaskId: parent.id,
-      });
-
-      const childReview = model.getReviewConfig(child);
-      expect(childReview).toBeDefined();
-      expect(childReview!.rubrics).toHaveLength(1);
-      expect(childReview!.rubrics[0].type).toBe('llm-rubric');
-    });
-  });
-
   describe('findByIds', () => {
     it('should return empty array for empty input', async () => {
       const model = new TaskModel(serverDB, userId);
@@ -2152,25 +2062,6 @@ describe('TaskModel', () => {
       const found = await model1.findByIds([a.id, b.id, other.id]);
       // other.id belongs to user2, must be excluded
       expect(found.map((t) => t.id).sort()).toEqual([a.id, b.id].sort());
-    });
-  });
-
-  describe('findAssigneesByIds', () => {
-    it('returns only id and assignee, scoped to the owner', async () => {
-      const model1 = new TaskModel(serverDB, userId);
-      const model2 = new TaskModel(serverDB, userId2);
-      const a = await model1.create({ instruction: 'A' });
-      const other = await model2.create({ instruction: 'Other user' });
-
-      const found = await model1.findAssigneesByIds([a.id, other.id]);
-
-      // The goal graph polls this; a full row (instruction, editor data, config)
-      // for every task node is exactly what it must not pull.
-      expect(found).toEqual([{ assigneeAgentId: a.assigneeAgentId, id: a.id }]);
-    });
-
-    it('returns an empty array for empty input', async () => {
-      expect(await new TaskModel(serverDB, userId).findAssigneesByIds([])).toEqual([]);
     });
   });
 
@@ -2411,179 +2302,11 @@ describe('TaskModel', () => {
     });
   });
 
-  describe('getCheckpointConfig / getReviewConfig fallbacks', () => {
+  describe('getCheckpointConfig fallback', () => {
     it('getCheckpointConfig returns empty object when config has no checkpoint', async () => {
       const model = new TaskModel(serverDB, userId);
       const task = await model.create({ instruction: 'Test' });
       expect(model.getCheckpointConfig(task)).toEqual({});
-    });
-
-    it('getReviewConfig returns undefined when no review config', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({ instruction: 'Test' });
-      expect(model.getReviewConfig(task)).toBeUndefined();
-    });
-  });
-
-  describe('verify config', () => {
-    it('updateVerifyConfig writes config.verify and preserves other config keys', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({ instruction: 'Test' });
-
-      await model.updateTaskConfig(task.id, { provider: 'anthropic' });
-      await model.updateVerifyConfig(task.id, {
-        enabled: true,
-        maxIterations: 3,
-        verifierAgentId: 'agt_codex',
-        verifyRubricId: 'rub_1',
-      });
-
-      const updated = (await model.findById(task.id))!;
-      const config = updated.config as Record<string, any>;
-      expect(config.provider).toBe('anthropic');
-      expect(config.verify).toEqual({
-        enabled: true,
-        maxIterations: 3,
-        verifierAgentId: 'agt_codex',
-        verifyRubricId: 'rub_1',
-      });
-    });
-
-    it('updateVerifyConfig leaves omitted keys untouched and merges new ones', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: { verify: { enabled: true, verifyRubricId: 'rub_1' } },
-        instruction: 'Test',
-      });
-
-      await model.updateVerifyConfig(task.id, { verifierAgentId: 'agt_codex' });
-
-      expect(model.getVerifyConfig((await model.findById(task.id))!)).toEqual({
-        enabled: true,
-        verifierAgentId: 'agt_codex',
-        verifyRubricId: 'rub_1',
-      });
-    });
-
-    it('updateVerifyConfig clears a saved key when passed null', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: {
-          provider: 'anthropic',
-          verify: { enabled: true, verifierAgentId: 'agt_codex', verifyRubricId: 'rub_1' },
-        },
-        instruction: 'Test',
-      });
-
-      // Switch back to the default verifier + drop the rubric, keep enabled.
-      await model.updateVerifyConfig(task.id, { verifierAgentId: null, verifyRubricId: null });
-
-      const updated = (await model.findById(task.id))!;
-      const config = updated.config as Record<string, any>;
-      // Sibling config keys survive; cleared keys are gone (not stored as null).
-      expect(config.provider).toBe('anthropic');
-      expect(config.verify).toEqual({ enabled: true });
-      expect('verifyRubricId' in config.verify).toBe(false);
-    });
-
-    it('updateVerifyConfig replaces verifyCriteriaIds wholesale', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: { verify: { verifyCriteriaIds: ['c1', 'c2', 'c3'] } },
-        instruction: 'Test',
-      });
-
-      await model.updateVerifyConfig(task.id, { verifyCriteriaIds: ['c4'] });
-
-      expect(model.getVerifyConfig((await model.findById(task.id))!)).toEqual({
-        verifyCriteriaIds: ['c4'],
-      });
-    });
-
-    it('getVerifyConfig reads config.verify', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: { verify: { enabled: true, verifyRubricId: 'rub_1' } },
-        instruction: 'Test',
-      });
-      expect(model.getVerifyConfig(task)).toEqual({ enabled: true, verifyRubricId: 'rub_1' });
-    });
-
-    it('getVerifyConfig returns undefined when no verify or review config', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({ instruction: 'Test' });
-      expect(model.getVerifyConfig(task)).toBeUndefined();
-    });
-
-    it('getVerifyConfig falls back to the legacy review key during migration', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: { review: { enabled: true, maxIterations: 5, rubrics: [{ id: 'r1' }] } },
-        instruction: 'Test',
-      });
-      // Only the shared fields carry over; inline rubrics are dropped.
-      expect(model.getVerifyConfig(task)).toEqual({ enabled: true, maxIterations: 5 });
-    });
-
-    it('getVerifyConfig prefers config.verify over the legacy review key', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const task = await model.create({
-        config: {
-          review: { enabled: false, maxIterations: 5 },
-          verify: { enabled: true, verifyRubricId: 'rub_1' },
-        },
-        instruction: 'Test',
-      });
-      expect(model.getVerifyConfig(task)).toEqual({ enabled: true, verifyRubricId: 'rub_1' });
-    });
-
-    describe('resolveVerifyConfig inheritance chain', () => {
-      it('uses the task own config when present', async () => {
-        const model = new TaskModel(serverDB, userId);
-        const parent = await model.create({
-          config: { verify: { enabled: true, verifyRubricId: 'parent_rub' } },
-          instruction: 'Parent',
-        });
-        const child = await model.create({
-          config: { verify: { enabled: true, verifyRubricId: 'child_rub' } },
-          instruction: 'Child',
-          parentTaskId: parent.id,
-        });
-
-        const resolved = await model.resolveVerifyConfig(child.id);
-        expect(resolved).toEqual({ enabled: true, verifyRubricId: 'child_rub' });
-      });
-
-      it('falls back to the nearest ancestor with whole-config override', async () => {
-        const model = new TaskModel(serverDB, userId);
-        const grandparent = await model.create({
-          config: { verify: { enabled: true, verifyRubricId: 'gp_rub' } },
-          instruction: 'Grandparent',
-        });
-        const parent = await model.create({
-          instruction: 'Parent (no verify config)',
-          parentTaskId: grandparent.id,
-        });
-        const child = await model.create({
-          instruction: 'Child (no verify config)',
-          parentTaskId: parent.id,
-        });
-
-        // Whole-config override: child adopts the grandparent's config in full.
-        const resolved = await model.resolveVerifyConfig(child.id);
-        expect(resolved).toEqual({ enabled: true, verifyRubricId: 'gp_rub' });
-      });
-
-      it('returns undefined when no task in the chain has a verify config', async () => {
-        const model = new TaskModel(serverDB, userId);
-        const parent = await model.create({ instruction: 'Parent' });
-        const child = await model.create({
-          instruction: 'Child',
-          parentTaskId: parent.id,
-        });
-
-        expect(await model.resolveVerifyConfig(child.id)).toBeUndefined();
-      });
     });
   });
 

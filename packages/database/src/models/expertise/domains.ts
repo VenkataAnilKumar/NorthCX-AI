@@ -35,7 +35,7 @@ const carrierColumns = (
 
 /**
  * The enabled domains bound to a carrier. The owner's own groups are added unless
- * `includeOwner` is false: a project or an acceptance outside one reads them, an Agent does not
+ * `includeOwner` is false: a project reads them, an Agent does not
  * (a group mounted on the owner is not mounted on every Agent).
  */
 export const listDomainsBoundTo = async (
@@ -220,7 +220,7 @@ export const deleteDomain = async (ctx: ExpertiseContext, domainId: string) => {
 
 /**
  * A group the reviewer opens by hand. It is a plain always-on domain: the gate question is the
- * domain filter, and it mounts on the reviewer themselves so every acceptance without a project
+ * domain filter, and it mounts on the reviewer themselves so every correction outside a project
  * can add to it.
  *
  * A name the reviewer already uses returns that group instead of opening a second one. The

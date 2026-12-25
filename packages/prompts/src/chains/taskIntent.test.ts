@@ -4,7 +4,7 @@ import { chainTaskIntent, TASK_INTENT_JSON_SCHEMA, TASK_INTENT_PROMPT_VERSION } 
 
 describe('chainTaskIntent', () => {
   it('owns a dedicated version and a schema that always answers every field', () => {
-    expect(TASK_INTENT_PROMPT_VERSION).toBe('v1');
+    expect(TASK_INTENT_PROMPT_VERSION).toBe('v2');
     expect(TASK_INTENT_JSON_SCHEMA.name).toBe('task_intent');
     // `strict` output drops any field left out of `required`, and the composer
     // reads all of them to decide whether to interrupt the user.
@@ -12,8 +12,6 @@ describe('chainTaskIntent', () => {
       'title',
       'summary',
       'refinedInstruction',
-      'kind',
-      'kindReason',
       'confidence',
       'clarifications',
     ]);
@@ -28,7 +26,6 @@ describe('chainTaskIntent', () => {
     expect(system).toContain('confidence "high" must come with an empty list');
     expect(system).toContain('materially different deliverables');
     expect(system).toContain('Never add scope');
-    expect(system).toContain('When in doubt, "task"');
   });
 
   it('blocks the failure modes a real batch exposed', () => {
@@ -41,7 +38,7 @@ describe('chainTaskIntent', () => {
     expect(system).toContain('name the deliverable you would hand back');
     // Asking the user to make the executor's own build decisions.
     expect(system).toContain('it picks the how, the user owns the what');
-    // A German title for an English draft; kindReason in English for a Chinese one.
+    // A German title for an English draft.
     expect(system).toContain('A single field in another language is a defect');
   });
 

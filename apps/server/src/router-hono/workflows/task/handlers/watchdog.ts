@@ -33,7 +33,7 @@ export async function watchdog(c: Context) {
     const { checked, failed } = await failStuckTasks(db);
 
     // The heartbeat net above cannot see every stuck Task: it requires a
-    // configured `heartbeatTimeout`, which schedule and goal tasks do not set. A
+    // configured `heartbeatTimeout`, which scheduled tasks do not set. A
     // run whose terminal delivery was lost leaves no trace here at all, so its
     // Task would read as `running` forever. Settle those from the
     // operation's own end instead.

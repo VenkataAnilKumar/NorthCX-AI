@@ -27,8 +27,8 @@ interface UseTaskFindOptions {
 
 /**
  * Find-in-page over the rendered task detail — title aside (a textarea has no
- * text nodes to range over), that is the instruction editor, acceptance,
- * subtasks, deliverables and the activity feed. Matches repaint as the page
+ * text nodes to range over), that is the instruction editor, subtasks
+ * and the activity feed. Matches repaint as the page
  * re-renders (autosave, streaming activity, lazy sections), keeping the user's
  * position when the match under it still exists.
  */

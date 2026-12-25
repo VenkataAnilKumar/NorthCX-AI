@@ -30,7 +30,8 @@ import type { AgentStorageReleaseOptions } from '../agentStorageRelease';
 /**
  * Hands a project to another main agent. Retiring a dedicated coordinator moves
  * its record of work to the successor and deletes the agent, which spans the
- * conversation, task, work, goal, widget and document aggregates — so the unit
+ * conversation, task, work and document aggregates, and what the removed goals
+ * and dashboards stored, — so the unit
  * of work lives here and composes {@link ProjectModel} and {@link AgentModel}.
  */
 export class ProjectCoordinatorRepository {

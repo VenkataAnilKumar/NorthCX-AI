@@ -20,7 +20,7 @@ import type { TurnSetupDeps } from './turnSetup';
  *
  * Left alone: runs nobody started from the composer, which keep the agent's own
  * target. A composer send is the `chat` trigger (`startComposerRun`); channels,
- * tasks, schedules, goals, verification and other server-started runs carry
+ * tasks, schedules and other server-started runs carry
  * their own trigger, or are bots and share visitors.
  */
 export const projectFallsBackToSandbox = ({

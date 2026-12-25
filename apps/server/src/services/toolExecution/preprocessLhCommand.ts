@@ -67,10 +67,8 @@ export const isDirectLhInvocation = (command: string): boolean =>
  *
  * `NORTHCX_OPERATION_ID` names the run the command belongs to, as every other
  * runtime already does. Without it the commands that act for the current run
- * cannot work on a device at all: `lh goal plan` / `lh goal report` refuse
- * outright ("Current manager operation ID required"), so a goal whose manager
- * runs on a device never leaves planning, and `lh doc`, `lh notify`,
- * `lh topic send` and `lh agent run` lose their attribution.
+ * lose their attribution on a device: `lh doc`, `lh notify`, `lh topic send`
+ * and `lh agent run`.
  *
  * Applied to EVERY command, deliberately not gated on `isLhCommand`. The device
  * merges this into the spawned process environment, so every descendant

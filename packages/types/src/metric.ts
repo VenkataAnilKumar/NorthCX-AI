@@ -5,27 +5,10 @@
 /**
  * What a metric can be mounted on. Deliberately open-ended: the table stores a
  * polymorphic `subjectType` / `subjectId` pair with no FK (mirroring `goals`),
- * so new subject kinds are a type-only change. Goals are the first consumer;
- * the metrics layer itself never special-cases any of these.
+ * so new subject kinds are a type-only change. Goals and dashboards wrote these
+ * rows; both are gone and the rows stay until the stored data is removed.
  */
-export const METRIC_SUBJECT_TYPES = ['goal', 'task', 'agent', 'project', 'workspace'] as const;
-export type MetricSubjectType = (typeof METRIC_SUBJECT_TYPES)[number];
-
-/**
- * Decimal places `metric_points.value` keeps — the column is `numeric(20, 6)`.
- *
- * Anything compared against a stored observation has to be read at this scale:
- * the database has already rounded its side, so a full-precision threshold
- * would make clauses like `eq 0.1234567` unsatisfiable and could flip `gte` /
- * `lte` right at the rounding boundary.
- */
-export const METRIC_VALUE_SCALE = 6;
-
-/** Round to the scale observations are persisted at. */
-export const toMetricScale = (value: number): number => {
-  const factor = 10 ** METRIC_VALUE_SCALE;
-  return Math.round(value * factor) / factor;
-};
+export type MetricSubjectType = 'agent' | 'goal' | 'project' | 'task' | 'workspace';
 
 /**
  * Aggregation semantics of a series — the one thing a chart renderer cannot
@@ -50,8 +33,7 @@ export type MetricActorType = 'user' | 'agent' | 'system';
  */
 export interface MetricConfig {
   /**
-   * Which way is progress. Lets the UI color a trend and lets goal criteria
-   * evaluation read "current vs target" without per-metric special cases.
+   * Which way is progress. Lets the UI color a trend.
    */
   direction?: 'higher_is_better' | 'lower_is_better';
   /** Display decimal places; undefined leaves formatting to the unit default. */
@@ -61,6 +43,6 @@ export interface MetricConfig {
    * (e.g. 'P1D' for daily probes). Purely advisory — writes are never gated.
    */
   sampleIntervalHint?: string;
-  /** Target value for progress rendering and numeric acceptance criteria. */
+  /** Target value for progress rendering. */
   target?: number;
 }

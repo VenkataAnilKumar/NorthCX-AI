@@ -1,12 +1,4 @@
-import type {
-  AcceptanceCommentAnchorType,
-  AcceptanceCommentAttachmentRef,
-  AcceptanceCommentKind,
-  AcceptanceCommentMetadata,
-  AcceptanceCommentSource,
-  AcceptanceReviewAnnotation,
-  DocumentCommentJson,
-} from '@northcx/types';
+import type { DocumentCommentJson } from '@northcx/types';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { index, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
@@ -66,13 +58,10 @@ export const acceptanceComments = pgTable(
      * `access_request` (asking the deciders for reject access; the answer is
      * server-owned `metadata.accessRequest`, read by the reject path).
      */
-    kind: text('kind').$type<AcceptanceCommentKind>().default('comment').notNull(),
+    kind: text('kind').default('comment').notNull(),
 
     /** `acceptance` for the global discussion, `evidence` for a circled region. */
-    anchorType: text('anchor_type')
-      .$type<AcceptanceCommentAnchorType>()
-      .default('acceptance')
-      .notNull(),
+    anchorType: text('anchor_type').default('acceptance').notNull(),
     /**
      * The round the author was looking at. Kept apart from `evidence_id`: a
      * viewer on round 4 may circle a C2 screenshot that round 4 inherited from
@@ -85,7 +74,7 @@ export const acceptanceComments = pgTable(
     checkItemId: text('check_item_id'),
     evidenceId: uuid('evidence_id').references(() => verifyEvidence.id, { onDelete: 'set null' }),
     /** Normalized (0–1) region on the evidence image, e.g. { x: 0.2, y: 0.1, width: 0.3, height: 0.2 }. */
-    anchorRect: jsonb('anchor_rect').$type<AcceptanceReviewAnnotation['rect']>(),
+    anchorRect: jsonb('anchor_rect'),
 
     content: text('content').notNull(),
     /**
@@ -102,7 +91,7 @@ export const acceptanceComments = pgTable(
      * a presigned link that expires, and storing them apart from the body keeps
      * an attachment an exhibit rather than prose.
      */
-    attachments: jsonb('attachments').$type<AcceptanceCommentAttachmentRef[]>(),
+    attachments: jsonb('attachments'),
     /**
      * The product page a remark was made on, when it came through the embedded
      * acceptance toolbar rather than the viewer: URL, element, what the page
@@ -110,13 +99,13 @@ export const acceptanceComments = pgTable(
      * viewer. Kept as its own column rather than folded into `content` so the
      * viewer can link the page and the repair agent reads it as data.
      */
-    source: jsonb('source').$type<AcceptanceCommentSource>(),
+    source: jsonb('source'),
     /**
      * Server-owned per-remark facts. Video comments store their time in
      * evidenceAnchor.time, e.g. { evidenceAnchor: { time: { start: 2.5 } } }.
      * Other producers' keys remain separate from this typed anchor.
      */
-    metadata: jsonb('metadata').$type<AcceptanceCommentMetadata>(),
+    metadata: jsonb('metadata'),
     /**
      * Set on replies under a review mark. The mark itself carries the reviewer's
      * remark; only the discussion under it lives in this table.

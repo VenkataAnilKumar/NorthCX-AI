@@ -21,7 +21,7 @@ const agentMeta = (s: UserStore) => currentSystemAgent(s).agentMeta;
 const promptRewrite = (s: UserStore) => currentSystemAgent(s).promptRewrite;
 const inputCompletion = (s: UserStore) => currentSystemAgent(s).inputCompletion;
 const followUpAction = (s: UserStore) => currentSystemAgent(s).followUpAction;
-const goal = (s: UserStore) => currentSystemAgent(s).goal;
+const taskDraft = (s: UserStore) => currentSystemAgent(s).taskDraft;
 const expertise = (s: UserStore) => currentSystemAgent(s).expertise;
 
 export const systemAgentSelectors = {
@@ -29,10 +29,10 @@ export const systemAgentSelectors = {
   asr,
   expertise,
   followUpAction,
-  goal,
   inputCompletion,
   isAsrConfigured,
   promptRewrite,
+  taskDraft,
   thread,
   topic,
   topicAutoSummary,

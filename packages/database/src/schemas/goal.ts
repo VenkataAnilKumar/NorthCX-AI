@@ -1,5 +1,3 @@
-import { goalStatuses, goalSubjectTypes } from '@northcx/const/goal';
-import type { GoalConfig, GoalVisibility } from '@northcx/types';
 import { index, integer, jsonb, pgTable, text } from 'drizzle-orm/pg-core';
 
 import { idGenerator } from '../utils/idGenerator';
@@ -40,7 +38,7 @@ export const goals = pgTable(
     requirement: text('requirement'),
 
     /** Runtime policy for automatic recovery and bounded Work execution. */
-    config: jsonb('config').$type<GoalConfig>(),
+    config: jsonb('config'),
 
     // ── Budget (outer loop) ──
     /** Round budget; null = uncapped. */
@@ -49,13 +47,13 @@ export const goals = pgTable(
     maxTotalCost: amountNumeric('max_total_cost'),
 
     // ── Lifecycle (own state machine, decoupled from task.status) ──
-    status: text('status', { enum: goalStatuses }).default('planning').notNull(),
+    status: text('status').default('planning').notNull(),
 
     // ── Optional polymorphic execution carrier ──
     // 'task' | 'topic' | 'standalone' | null — no FK on purpose, the subject
     // may live in different tables (tasks / topics / none). Existence and
     // ownership are validated by the service that binds the carrier.
-    subjectType: text('subject_type', { enum: goalSubjectTypes }),
+    subjectType: text('subject_type'),
     subjectId: text('subject_id'),
 
     startedAt: timestamptz('started_at'),
@@ -70,7 +68,7 @@ export const goals = pgTable(
     // `buildWorkspaceWhere` reads this column off the table, so every
     // goal-joined read is filtered without opting in. Personal-mode rows are
     // implicitly private to their owner and the column is ignored.
-    visibility: text('visibility').$type<GoalVisibility>().default('public').notNull(),
+    visibility: text('visibility').default('public').notNull(),
     /** Recycle bin — see `schemas/trash.ts`. */
     ...softDeleteColumns(),
     createdAt: createdAt(),

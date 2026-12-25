@@ -114,13 +114,8 @@ describe('ExpertiseModel (characterization)', () => {
     const model = new ExpertiseModel(serverDB, userId);
 
     const owner = await model.listDomainsForOwner();
-    const project = await model.listDomainsForProject('char-project');
 
     expect(owner.map(({ domain }) => domain.id)).toEqual(['char-owner-domain']);
-    expect(project.map(({ domain }) => domain.id)).toEqual([
-      'char-owner-domain',
-      'char-project-domain',
-    ]);
   });
 
   it('compares the reach of two domains', async () => {

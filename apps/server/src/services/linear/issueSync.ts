@@ -24,7 +24,6 @@ import { TaskLabelModel } from '@/database/models/taskLabel';
 import type { NorthCXDatabase } from '@/database/type';
 
 import { TaskService } from '../task';
-import { findTasksInOpenGoals } from '../task/archiveGuard';
 import { LinearApiError } from './client';
 import { linearCommentToContent } from './issueComments';
 import { linearIssueLabels, linearLabelKey, type LinearLabelSpec } from './issueLabels';
@@ -703,8 +702,8 @@ export class LinearIssueSyncService {
    * - `archived`: done by this call;
    * - `applied`: nothing to do: already applied, or archived in NorthCX first,
    *   which stays as it is and is recorded;
-   * - `running` / `live`: left for a later run, since it is running, has a schedule
-   *   or heartbeat that can fire, or is unfinished in an open Goal.
+   * - `running` / `live`: left for a later run, since it is running, or has a
+   *   schedule or heartbeat that can fire.
    */
   private async archiveOnce(
     issue: LinearIssue,
@@ -725,13 +724,6 @@ export class LinearIssueSyncService {
         await record();
         return 'applied';
       }
-
-      const inOpenGoal = await findTasksInOpenGoals(
-        tx,
-        { userId: this.userId, workspaceId: this.workspaceId },
-        [task],
-      );
-      if (inOpenGoal.size > 0) return 'live';
 
       const [archived] = await new TaskArchiveModel(tx, this.userId, this.workspaceId).archiveMany(
         [taskId],

@@ -2,7 +2,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as agentSignalService from '@/server/services/agentSignal';
-import * as verifyServices from '@/server/services/verify';
 import type * as WorkRegistrationModule from '@/server/services/workRegistration';
 import { registerWorksForOperation } from '@/server/services/workRegistration';
 
@@ -46,8 +45,6 @@ describe('CompletionLifecycle.dispatchHooks — lastAssistantContent DB recovery
 
   const setupSpies = (lifecycle: CompletionLifecycle) => {
     vi.spyOn(lifecycle as any, 'persistCompletion').mockResolvedValue({});
-    vi.spyOn(lifecycle as any, 'createVerifyMessage').mockResolvedValue(undefined);
-    vi.spyOn(verifyServices, 'scheduleVerifyOnCompletion').mockResolvedValue(undefined);
     vi.spyOn(hookDispatcher, 'unregister').mockImplementation(function () {});
     vi.spyOn(console, 'warn').mockImplementation(function () {});
     return vi.spyOn(hookDispatcher, 'dispatch').mockResolvedValue(undefined as any);

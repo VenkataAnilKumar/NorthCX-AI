@@ -15,21 +15,15 @@ import { homeType } from '@/features/Home/components/homeType';
 import RailCard from '@/features/Home/components/RailCard';
 import { useHomeSpacing } from '@/features/Home/homeDensity';
 import Recommendations, { useRecommendationsVisible } from '@/features/Recommendations';
-// Direct module import, not the feature barrel: home must not pull the whole
-// acceptance workspace into its chunk for one hook.
-import { useCacheScope } from '@/libs/swr/useCacheScope';
 import { useBriefStore } from '@/store/brief';
 import { briefListSelectors, briefNewsSelectors } from '@/store/brief/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
-import { useGoalStore } from '@/store/goal';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/slices/auth/selectors';
 import { useDensityTokens } from '@/styles/density';
 
-import GoalsRailCard from './GoalsRailCard';
 import { filterHiddenWidgetSections } from './hiddenWidgets';
-import { buildHomeGoalEntries } from './homeGoals';
 import { resolveInboxBlockState } from './inboxBlockState';
 import InboxBriefCard from './InboxBriefCard';
 import MarkAllReadButton from './MarkAllReadButton';
@@ -52,7 +46,7 @@ const styles = createStaticStyles(({ css }) => ({
 
 /**
  * Tells the page what the rail is showing. A layout effect, so a rail that
- * paints cards on the first frame (persisted goals) corrects a remembered
+ * paints cards on the first frame (persisted news) corrects a remembered
  * "empty" layout before the browser paints it.
  */
 const RailStateReporter = ({
@@ -95,9 +89,6 @@ interface InboxSection {
  * The home inbox: everything the agents did while you were away, sorted by
  * whether it needs you.
  *
- * - **Goals** — the standing exception to "while you were away": goals run for
- *   days, so the ones still open (waiting on you, or working) are listed here
- *   rather than left to the agent page nobody visits mid-flight.
  * - **Needs you** — decision briefs blocking an agent. Run failures are not
  *   decisions; they go to the notification center instead.
  * - **Unread** — runs that finished while you were away, each showing the agent's
@@ -118,8 +109,8 @@ interface HomeInboxProps {
   hideRunning?: boolean;
   hideUnread?: boolean;
   /**
-   * Main column only: the rail is collapsed, so the sections it owns (goals,
-   * news) fold into this column instead of disappearing with it.
+   * Main column only: the rail is collapsed, so the news it owns
+   * folds into this column instead of disappearing with it.
    */
   inlineRail?: boolean;
   /**
@@ -155,7 +146,6 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   // would fail silently. The `briefList` replica partitions by identity scope
   // and clears its view on a scope switch, so the selectors only ever surface
   // the active scope's feed.
-  const cacheScope = useCacheScope();
   const useFetchBriefs = useBriefStore((s) => s.useFetchBriefs);
   const briefsSWR = useFetchBriefs(isLogin);
   const briefs = useBriefStore(briefListSelectors.briefs);
@@ -192,25 +182,6 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   // items. Clicks navigate relative to the shown day for the same reason:
   // WYSIWYG paging self-heals any offset/data divergence.
   const shownNewsOffset = newsData ? resolveShownNewsOffset(newsData.day) : 0;
-
-  // Goals are the one home feed that is not about today: they run for days, so
-  // the dashboard is where you check on them.
-  const showGoals = isLogin === true && showRailSections;
-  const useFetchHomeGoals = useGoalStore((s) => s.useFetchHomeGoals);
-  const goalsSWR = useFetchHomeGoals(showGoals, cacheScope);
-  // Read the replica view, not the hook: the persisted roll-up paints the rail
-  // on the first frame and the sync only confirms it, so a cache hit no longer
-  // renders one empty frame before the revalidate lands.
-  const goals = useGoalStore((s) => s.homeGoalsByScope[cacheScope]?.goals);
-  // The goal rail reads the goal's own lifecycle state (`goals.status`), so it
-  // no longer needs a separate acceptance read to decide each pile.
-  const goalEntries = useMemo(
-    () => (showGoals ? buildHomeGoalEntries(goals) : []),
-    [goals, showGoals],
-  );
-
-  const goalsCollapsed = useGlobalStore(systemStatusSelectors.homeGoalsCollapsed);
-  const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);
 
   const topics = useHomeInboxTopics(isLogin);
   const recommendationsVisible = useRecommendationsVisible();
@@ -281,35 +252,6 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   }
 
   const sections: InboxSection[] = [];
-
-  // A goal feed failure must not be silent: without this the card just vanishes,
-  // which is indistinguishable from having no open goals — the one reading a
-  // long-running goal surface can least afford.
-  if (showGoals && goalsSWR.error && goals === undefined)
-    sections.push({
-      key: 'goals-error',
-      label: t('inbox.goals.title'),
-      node: (
-        <AsyncError
-          error={goalsSWR.error}
-          variant={'inline'}
-          onRetry={() => void goalsSWR.mutate()}
-        />
-      ),
-    });
-
-  // First: a goal is the longest-lived thing on the page, and the only one whose
-  // absence from the rail leaves it with no home at all.
-  if (goalEntries.length > 0)
-    sections.push({
-      collapsed: goalsCollapsed,
-      count: goalEntries.length,
-      key: 'goals',
-      label: t('inbox.goals.title'),
-      node: <GoalsRailCard bare={isRail} entries={goalEntries} />,
-      onCollapsedChange: (next) =>
-        updateSystemStatus({ homeGoalsCollapsed: next }, 'toggleHomeGoals'),
-    });
 
   if (!isMain && !hideNeedsYou && needsYou.length > 0)
     sections.push(
@@ -495,9 +437,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   // Still waiting on a feed that may yet fill the rail: keep its place with the
   // loading skeleton rather than collapse it and slide the page back when the
   // cards land.
-  const railFeedsSettled =
-    (!showGoals || goals !== undefined || Boolean(goalsSWR.error)) &&
-    (!showRailSections || Boolean(dayNews) || Boolean(newsSync.error));
+  const railFeedsSettled = !showRailSections || Boolean(dayNews) || Boolean(newsSync.error);
   const railState = resolveRailContentState({
     feedsSettled: railFeedsSettled,
     hasCards: visibleSections.length > 0 || recommendationsVisible || Boolean(usageCard),

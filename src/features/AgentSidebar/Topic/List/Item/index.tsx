@@ -21,7 +21,7 @@ import {
 } from '@northcx/utils/client/topic';
 import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
-import { MessageSquareDashed, TargetIcon, WebhookIcon } from 'lucide-react';
+import { MessageSquareDashed, WebhookIcon } from 'lucide-react';
 import type { CSSProperties, DragEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
 import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -205,8 +205,6 @@ RunningElapsedTime.displayName = 'RunningElapsedTime';
 
 interface TopicItemProps {
   fav?: boolean;
-  /** A goal was planned in this conversation — marks the row's identity slot. */
-  hasGoal?: boolean;
   id?: string;
   metadata?: ChatTopicMetadata;
   /**
@@ -253,7 +251,6 @@ const TopicItemRow = memo<TopicItemRowProps>(
     id,
     title,
     fav,
-    hasGoal,
     metadata,
     runStartedAt,
     status,
@@ -566,26 +563,10 @@ const TopicItemRow = memo<TopicItemRowProps>(
       return null;
     })();
 
-    // Identity-flavored icons the row owns (goal, PR marker, bot platform, webhook) — these
+    // Identity-flavored icons the row owns (PR marker, bot platform, webhook) — these
     // keep the leading slot even in workspace mode, with the creator shrunk to
     // a corner badge.
     const identityIconNode = (() => {
-      // The conversation a goal was planned in says more about the row than
-      // the PR it produced, so it outranks the PR marker (which stays in the
-      // meta hover card).
-      if (hasGoal) {
-        return (
-          <Tooltip title={t('metaCard.goal')}>
-            <span aria-label={t('metaCard.goal')} className={styles.markerIcon}>
-              <Icon
-                icon={TargetIcon}
-                size={'small'}
-                style={{ color: cssVar.colorTextDescription }}
-              />
-            </span>
-          </Tooltip>
-        );
-      }
       if (metadata?.bot?.platform) {
         const ProviderIcon = getPlatformIcon(metadata.bot!.platform);
         if (ProviderIcon) {

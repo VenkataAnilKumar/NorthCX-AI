@@ -5,18 +5,15 @@ import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 import { resolveTopicDrawerPortalHostViewType } from './useTopicDrawerArtifactPortal';
 
 describe('resolveTopicDrawerPortalHostViewType', () => {
-  it.each([PortalViewType.TaskDetail, PortalViewType.TaskResult])(
-    'keeps the %s portal mounted while its drawer owns the artifact',
-    (parentViewType) => {
-      expect(
-        resolveTopicDrawerPortalHostViewType({
-          currentViewType: PortalViewType.Artifact,
-          parentViewType,
-          showArtifactPortal: true,
-        }),
-      ).toBe(parentViewType);
-    },
-  );
+  it('keeps the task portal mounted while its drawer owns the artifact', () => {
+    expect(
+      resolveTopicDrawerPortalHostViewType({
+        currentViewType: PortalViewType.Artifact,
+        parentViewType: PortalViewType.TaskDetail,
+        showArtifactPortal: true,
+      }),
+    ).toBe(PortalViewType.TaskDetail);
+  });
 
   it('keeps the artifact in the outer host when no task portal owns it', () => {
     expect(
@@ -32,7 +29,7 @@ describe('resolveTopicDrawerPortalHostViewType', () => {
     expect(
       resolveTopicDrawerPortalHostViewType({
         currentViewType: PortalViewType.Artifact,
-        parentViewType: PortalViewType.Goal,
+        parentViewType: PortalViewType.Document,
         showArtifactPortal: true,
       }),
     ).toBe(PortalViewType.Artifact);

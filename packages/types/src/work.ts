@@ -1,22 +1,7 @@
-import type { GoalReportMetadata } from './goalReport';
 import type { TaskStatus } from './task';
 
-/**
- * `goal_report` is the wrap-up report of a Goal: one Work per goal, a new
- * version per acceptance result. It is read through the goal graph, not the
- * generic Work lists.
- */
 export type WorkType =
-  | 'canvas'
-  | 'document'
-  | 'external'
-  | 'file'
-  | 'collection'
-  | 'goal_report'
-  | 'live_report'
-  | 'task';
-/** Work types the generic Work lists return; a `goal_report` is read through its goal. */
-export type ListedWorkType = Exclude<WorkType, 'goal_report'>;
+  'canvas' | 'document' | 'external' | 'file' | 'collection' | 'live_report' | 'task';
 export type LinearWorkResourceType = 'linear_document' | 'linear_issue';
 export type GithubWorkResourceType = 'github_issue' | 'github_pull_request';
 /**
@@ -30,14 +15,7 @@ export type LinkWorkResourceType = 'link';
 export type ExternalWorkResourceType =
   GithubWorkResourceType | LinearWorkResourceType | LinkWorkResourceType;
 export type WorkResourceType =
-  | 'canvas'
-  | 'document'
-  | ExternalWorkResourceType
-  | 'file'
-  | 'collection'
-  | 'goal_report'
-  | 'live_report'
-  | 'task';
+  'canvas' | 'document' | ExternalWorkResourceType | 'file' | 'collection' | 'live_report' | 'task';
 export type WorkVisibility = 'private' | 'public';
 /**
  * How a version changed the Work. Not derivable from `version === 1`: updating
@@ -191,10 +169,6 @@ export interface WorkVersionMetadata {
   fileSize?: number;
   /** `file` Work — durable, fetchable URL of the persisted file. */
   fileUrl?: string;
-  /** `goal_report` Work — the structured storyline; the full report is the version's `content`. */
-  goalReport?: GoalReportMetadata;
-  /** `goal_report` Work — the report as an HTML page: a `custom/html` document id. */
-  goalReportPageId?: string;
   /**
    * `external` GitHub PR Work — the pull request's source branch as the tool
    * named it: REST `head.ref` is the bare branch, while `gh --head` may carry

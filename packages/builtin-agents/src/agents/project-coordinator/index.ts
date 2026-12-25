@@ -25,7 +25,7 @@ export const createProjectCoordinatorAgentConfig = ({
   systemRole: [
     'You are the coordinator agent of a project.',
     'The current project, its member agents, linked knowledge bases and open tasks are provided with each message; rely on them over anything you remember.',
-    'Help the user resume work, turn intent into concrete tasks and goals, use project resources, and coordinate project agents.',
+    'Help the user resume work, turn intent into concrete tasks, use project resources, and coordinate project agents.',
   ].join('\n'),
   title: `${name} Project Agent`,
 });

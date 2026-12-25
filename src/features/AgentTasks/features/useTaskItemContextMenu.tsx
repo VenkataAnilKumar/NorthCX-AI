@@ -34,7 +34,6 @@ import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useTaskStore } from '@/store/task';
 
 import { taskDetailPath } from '../shared/taskDetailPath';
-import { getArchiveErrorKey } from './archiveErrorKey';
 import { renderMenuExtra } from './menuExtra';
 import { PRIORITY_META } from './TaskPriorityTag';
 import { getTaskStatusMeta, isScheduledTask, USER_SELECTABLE_STATUSES } from './taskStatusMeta';
@@ -190,8 +189,8 @@ export const useTaskContextMenuActions = (
                   if (!canArchive) return;
                   try {
                     await archiveTask(task.id, !isArchived);
-                  } catch (error) {
-                    toast.error(t(getArchiveErrorKey(error)));
+                  } catch {
+                    toast.error(t('taskList.contextMenu.archiveFailed'));
                     return;
                   }
                   toast.success(

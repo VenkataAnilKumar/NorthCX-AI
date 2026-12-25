@@ -4,7 +4,6 @@ import { Block, createStaticStyles, Flexbox, Icon, Switch, Text } from '@lobehub
 import type { GithubIntegrationPreference } from '@northcx/types';
 import {
   CircleXIcon,
-  GitMergeIcon,
   GlobeIcon,
   LockIcon,
   type LucideIcon,
@@ -52,7 +51,6 @@ type SwitchKey = keyof GithubIntegrationPreference;
 
 /** One glyph per switch, so a row reads at a glance before the title does. */
 const ICONS: Record<SwitchKey, LucideIcon> = {
-  acceptOnMerge: GitMergeIcon,
   commentOnPrivateRepositories: LockIcon,
   commentOnPublicRepositories: GlobeIcon,
   wakeOnCiFailure: CircleXIcon,
@@ -68,9 +66,9 @@ interface SwitchGroup {
 
 const GROUPS: SwitchGroup[] = [
   {
-    defaultOn: ['acceptOnMerge', 'wakeOnCiFailure', 'wakeOnReview'],
+    defaultOn: ['wakeOnCiFailure', 'wakeOnReview'],
     id: 'automation',
-    keys: ['acceptOnMerge', 'wakeOnCiFailure', 'wakeOnReview'],
+    keys: ['wakeOnCiFailure', 'wakeOnReview'],
   },
   {
     defaultOn: ['commentOnPrivateRepositories'],

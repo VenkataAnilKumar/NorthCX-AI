@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorkspace';
-import { useAgentDeliveriesSupported } from '@/business/client/useAgentDeliveriesSupported';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import { useShowAgentIdentity } from '@/features/AgentMail/useShowAgentIdentity';
 import { useAgentGraphSupported } from '@/features/AgentSettingsPage/useAgentGraphSupported';
@@ -53,7 +52,6 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
   const graphSupported = agentGraphSupported && !isMobileSurface();
   const openingSupported = !isMobileSurface();
   const permissionSupported = hasActiveWorkspace && !isMobileSurface();
-  const deliveriesSupported = useAgentDeliveriesSupported(agentId) && !isMobileSurface();
 
   return useMemo(
     () =>
@@ -61,14 +59,12 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
         active,
         automationsSupported: webhookSupported,
         canConfigure,
-        deliveriesSupported,
         environmentSupported,
         graphSupported,
         instructionSupported,
         labels: {
           'automations': t('tab.automations'),
           'credentials': t('creds.agent.title', { ns: 'setting' }),
-          'deliveries': t('tab.deliveries'),
           'engine': t('tab.engine'),
           'environment': t('tab.environment'),
           'graph': t('agentTab.graph', { ns: 'setting' }),
@@ -100,7 +96,6 @@ export const useAgentProfileTabOptions = (active: AgentProfileTab, agentId: stri
       active,
       canConfigure,
       canManageShare,
-      deliveriesSupported,
       environmentSupported,
       graphSupported,
       instructionSupported,

@@ -1,12 +1,11 @@
 'use client';
 
 import { Button, createStaticStyles, cssVar, cx, Icon } from '@lobehub/ui';
-import { BotIcon, ClipboardCheckIcon, FileSearchIcon, PlusIcon, ScaleIcon } from 'lucide-react';
+import { BotIcon, FileSearchIcon, PlusIcon, ScaleIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -108,11 +107,6 @@ const styles = createStaticStyles(({ css }) => ({
 
     background: ${cssVar.colorFillTertiary};
   `,
-  rowMeta: css`
-    flex: none;
-    font-size: ${cssVar.fontSizeSM};
-    color: ${cssVar.colorTextTertiary};
-  `,
   rowTitle: css`
     font-weight: 500;
     color: ${cssVar.colorText};
@@ -137,11 +131,10 @@ interface RowProps {
   action?: ReactNode;
   description: ReactNode;
   icon: typeof ScaleIcon;
-  meta?: ReactNode;
   title: string;
 }
 
-const Row = ({ action, description, icon, meta, title }: RowProps) => (
+const Row = ({ action, description, icon, title }: RowProps) => (
   <div className={styles.row}>
     <span className={styles.rowIcon}>
       <Icon icon={icon} size={ICON_SIZE.lg} />
@@ -150,7 +143,6 @@ const Row = ({ action, description, icon, meta, title }: RowProps) => (
       <span className={styles.rowTitle}>{title}</span>
       <span className={styles.rowDescription}>{description}</span>
     </span>
-    {meta && <span className={styles.rowMeta}>{meta}</span>}
     {action && <span className={styles.rowAction}>{action}</span>}
   </div>
 );
@@ -167,8 +159,6 @@ export interface RulesOnboardingAgents {
 interface RulesOnboardingProps {
   /** Present when agents have learned on their own, so there is something to look at already. */
   agents?: RulesOnboardingAgents;
-  /** Rejected rounds no rule has been distilled from yet. */
-  backlogRounds?: number;
   /** Inside the page under the part switcher, rather than as the whole page. */
   inline?: boolean;
   /** Read rules out of a material the reviewer already has. */
@@ -181,15 +171,8 @@ interface RulesOnboardingProps {
  * the one thing that can be done right here (write a rule — a sentence or a pasted guideline),
  * then the other places rules come from, each with the single action that gets there.
  */
-const RulesOnboarding = ({
-  agents,
-  backlogRounds,
-  inline,
-  onDistill,
-  onWrite,
-}: RulesOnboardingProps) => {
+const RulesOnboarding = ({ agents, inline, onDistill, onWrite }: RulesOnboardingProps) => {
   const { t } = useTranslation('memory');
-  const navigate = useWorkspaceAwareNavigate();
 
   return (
     <div className={cx(styles.shell, inline && styles.inline)}>
@@ -198,11 +181,7 @@ const RulesOnboarding = ({
           <Icon icon={ScaleIcon} size={ICON_SIZE.xxl} />
         </div>
         <h2 className={styles.title}>{t('rules.onboarding.title')}</h2>
-        <p className={styles.description}>
-          {t('rules.onboarding.description')}
-          <br />
-          {t('rules.onboarding.descriptionGrow')}
-        </p>
+        <p className={styles.description}>{t('rules.onboarding.description')}</p>
       </div>
 
       <div className={styles.actions}>
@@ -218,17 +197,6 @@ const RulesOnboarding = ({
           description={t('rules.onboarding.distill.description')}
           icon={FileSearchIcon}
           title={t('rules.onboarding.distill.title')}
-        />
-        <Row
-          description={t('rules.onboarding.reject.description')}
-          icon={ClipboardCheckIcon}
-          meta={backlogRounds ? t('rules.onboarding.backlog', { count: backlogRounds }) : undefined}
-          title={t('rules.onboarding.reject.title')}
-          action={
-            <Button onClick={() => navigate('/acceptance')}>
-              {t('rules.onboarding.reject.action')}
-            </Button>
-          }
         />
         {agents && (
           <Row

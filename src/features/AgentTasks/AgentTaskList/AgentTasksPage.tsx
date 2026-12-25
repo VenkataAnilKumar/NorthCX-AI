@@ -35,7 +35,6 @@ import {
 import { useHeaderActionSize } from '@/styles/density';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import { AgentGoalsAndTasksTabs } from '../AgentGoalsAndTasksTabs';
 import { createTaskModal } from '../CreateTaskModal';
 import { useTaskProjectList } from '../features/useTaskProjectList';
 import { ScheduledTaskTable } from '../ScheduledTaskTable';
@@ -49,6 +48,7 @@ import {
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { TaskListOriginContext } from '../shared/taskListOrigin';
 import TaskCalendar from '../TaskCalendar';
+import { TaskCollectionTabs } from '../TaskCollectionTabs';
 import CreateTaskInlineEntry from './CreateTaskInlineEntry';
 import EmptyState from './EmptyState';
 import {
@@ -646,19 +646,16 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
   // "Content contains" for the same condition.
   const showFind = !isMobile && (headerVisibility.showViewOptions || hasFilter);
 
-  // An agent's scheduled tasks are their own sidebar entry, not a tab beside goals.
-  const isAgentScheduledPage = !!agentId && isScheduledCollection;
-  const headerLeft = isAgentScheduledPage ? (
-    <Text weight={600}>{t('taskList.scheduled.title')}</Text>
+  // An agent's tasks and scheduled tasks are two sidebar entries, not tabs.
+  const headerLeft = agentId ? (
+    <Text weight={600}>{t(isScheduledCollection ? 'taskList.scheduled.title' : 'tab.tasks')}</Text>
   ) : (
     <Flexbox horizontal align={'center'} gap={8}>
       {projectId && headerVisibility.showBreadcrumb && <Breadcrumb />}
-      <AgentGoalsAndTasksTabs
-        agentId={agentId}
-        projectId={projectId}
+      <TaskCollectionTabs
         showMine={showMineCollection}
-        view={collection}
-        onTaskCollectionChange={handleCollectionChange}
+        value={collection}
+        onChange={handleCollectionChange}
       />
       {isMineCollection && (
         <TabsRoot size={'small'} value={myTaskScope} onValueChange={handleMyTaskScopeChange}>

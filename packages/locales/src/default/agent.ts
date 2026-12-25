@@ -386,7 +386,6 @@ export default {
   'transfer.confirm.warning': "Some links won't move:",
   'transfer.confirm.plugins': 'Custom connectors may not be available in the target workspace',
   'transfer.confirm.chatGroups': 'Multi-agent group associations will be removed',
-  'transfer.confirm.botChannels': 'Bot connections may need to be refreshed after moving',
   'transfer.success': 'Assistant moved successfully',
   'transfer.transferTo': 'Move to…',
   'transfer.transferToMember': 'Transfer to member...',

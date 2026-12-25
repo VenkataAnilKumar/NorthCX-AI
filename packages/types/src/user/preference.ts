@@ -294,18 +294,10 @@ export const UserLabSchema = z.object({
    */
   enableSelfLearning: z.boolean().optional(),
   /**
-   * enable the task delivery-acceptance (verify) config UI on the task detail
-   */
-  enableTaskVerify: z.boolean().optional(),
-  /**
    * show "Report a problem" in the topic menu, which sends where the topic is
    * (its ids and the client environment) to the support team
    */
   enableTopicBugReport: z.boolean().optional(),
-  /** @deprecated Legacy client preference. Goals are available to everyone. */
-  enableGoals: z.boolean().optional(),
-  /** @deprecated Legacy alias for the Goals lab preference. */
-  enableTopicAcceptance: z.boolean().optional(),
   /**
    * expose a port on the working device through a tunnel link, so a dev server
    * running there can be opened from this UI
@@ -318,9 +310,7 @@ export type UserLab = z.infer<typeof UserLabSchema>;
 
 /** Automation switches for the GitHub integration. Every switch defaults to on. */
 export interface GithubIntegrationPreference {
-  /** Merging a linked pull request accepts its acceptance. */
-  acceptOnMerge?: boolean;
-  /** Post a NorthCX comment (acceptance + conversation links) on pull requests in private repositories. Default on. */
+  /** Post a NorthCX comment (conversation links) on pull requests in private repositories. Default on. */
   commentOnPrivateRepositories?: boolean;
   /** Same for public repositories. Default off: a public thread is not the place for internal links. */
   commentOnPublicRepositories?: boolean;
@@ -335,7 +325,6 @@ export interface UserIntegrationPreference {
 }
 
 export const GithubIntegrationPreferenceSchema = z.object({
-  acceptOnMerge: z.boolean().optional(),
   commentOnPrivateRepositories: z.boolean().optional(),
   commentOnPublicRepositories: z.boolean().optional(),
   wakeOnCiFailure: z.boolean().optional(),
@@ -372,8 +361,9 @@ export interface UserPreference {
   /**
    * Keys of the cards this user closed for good (a delivered Coding Plan's sidebar card, say),
    * shared by every client of the account. Written only through
-   * `UserModel.addDismissedCards`; deliberately absent from {@link UserPreferenceSchema} for the
-   * same reason as `islandDismissals`.
+   * `UserModel.addDismissedCards`; deliberately absent from {@link UserPreferenceSchema},
+   * because `updatePreference` sends the whole object and replaces arrays, so a stale client
+   * would overwrite keys another client added.
    */
   dismissedCards?: string[];
   /**
@@ -381,7 +371,7 @@ export interface UserPreference {
    * personal space and every workspace: starring is the user's habit, and the panel lists only the
    * favorites the current space can use. Written only through `user.setFavoriteModel`;
    * deliberately absent from {@link UserPreferenceSchema} for the same reason as
-   * `islandDismissals`.
+   * `dismissedCards`.
    */
   favoriteModels?: FavoriteModel[];
   /**
@@ -412,15 +402,6 @@ export interface UserPreference {
    * opt-out.
    */
   integration?: UserIntegrationPreference;
-  /**
-   * Keys of the goal asks this user dismissed from the approval island, shared
-   * by every client of the account. Written only through
-   * `UserModel.addIslandDismissals`; deliberately absent from
-   * {@link UserPreferenceSchema}, because `updatePreference` sends the whole
-   * object and replaces arrays, so a stale client would overwrite keys
-   * another client added.
-   */
-  islandDismissals?: string[];
   lab?: UserLab;
   /**
    * Last active workspace id. Used on cloud to land the user back in the
@@ -450,7 +431,7 @@ export interface UserPreference {
    * Personal-mode order of the pinned Agents / chat groups at the top of the
    * sidebar, set by drag and drop. Written only through
    * `home.updatePinnedOrder`; deliberately absent from
-   * {@link UserPreferenceSchema} for the same reason as `islandDismissals`.
+   * {@link UserPreferenceSchema} for the same reason as `dismissedCards`.
    */
   sidebarPinnedOrder?: string[];
   /**
@@ -482,7 +463,7 @@ export interface UserPreference {
   /**
    * Personal-mode counterpart of {@link WorkspaceUserPreference.worktreeModeDirs}.
    * Written only through `user.setWorktreeModeDir`; deliberately absent from
-   * {@link UserPreferenceSchema} for the same reason as `islandDismissals` —
+   * {@link UserPreferenceSchema} for the same reason as `dismissedCards` —
    * `updatePreference` deep-merges arrays by index, which would scramble it.
    */
   worktreeModeDirs?: string[];

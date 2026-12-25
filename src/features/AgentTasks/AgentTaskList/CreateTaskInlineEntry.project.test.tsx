@@ -48,7 +48,6 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
 vi.mock('@/components/GeneratingBorder', () => ({
   default: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
-vi.mock('@/features/AgentGoals/CreateGoalModal', () => ({ createGoalModal: vi.fn() }));
 vi.mock('@/features/EditorCanvas', () => ({ EditorCanvas: () => null }));
 vi.mock('@/features/EditorCanvas/editorAttachments', () => ({
   getAttachmentFileIdsFromEditor: () => [],

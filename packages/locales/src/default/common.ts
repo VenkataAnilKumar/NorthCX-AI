@@ -186,10 +186,6 @@ export default {
 
   'cmdk.search.folders': 'Folders',
 
-  'cmdk.search.goal': 'Goal',
-
-  'cmdk.search.goals': 'Goals',
-
   'cmdk.search.knowledgeBase': 'Knowledge base',
 
   'cmdk.search.knowledgeBases': 'Knowledge bases',
@@ -605,7 +601,6 @@ export default {
   'tab.create': 'Create',
   'tab.discover': 'Discover',
   'tab.files': 'Files',
-  'tab.goals': 'Goals',
   'tab.home': 'Home',
   'tab.knowledgeBase': 'Knowledge base',
   'tab.marketplace': 'Marketplace',

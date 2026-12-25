@@ -19,17 +19,6 @@ vi.mock('@/server/services/taskRunner', () => ({
     };
   }),
 }));
-vi.mock('@/database/models/verifyRun', () => ({
-  VerifyRunModel: vi.fn(function () {
-    return { findByOperation: vi.fn().mockResolvedValue(undefined) };
-  }),
-}));
-// A Goal task, so the per-topic brief stays out of the way.
-vi.mock('@/database/models/goal', () => ({
-  GoalModel: vi.fn(function () {
-    return { findByGraphTask: vi.fn().mockResolvedValue({ id: 'goal-1' }) };
-  }),
-}));
 
 const report = `# Verification passed\n\n${'Every path reopened within 500 ms. '.repeat(20)}`;
 const remark =
@@ -86,7 +75,7 @@ describe('TaskLifecycleService handoff', () => {
       lastAssistantContent: remark,
       operationId: 'op-1',
       reason: 'done',
-      runTrigger: 'goal',
+      runTrigger: 'manual',
       taskId: 'task-1',
       taskIdentifier: 'T-1',
       topicId: 'topic-1',
@@ -94,9 +83,8 @@ describe('TaskLifecycleService handoff', () => {
 
   /**
    * Regression: a run delivered its report, then a finished
-   * background job woke it for one remark. The handoff (and so the Goal
-   * finding) said nothing was delivered, and the coordinator re-ran the whole
-   * verification as a new Task.
+   * background job woke it for one remark. The handoff said
+   * nothing was delivered.
    */
   it('keeps the earlier report as the run output when the last reply is a trailing remark', async () => {
     generateObject.mockResolvedValue({

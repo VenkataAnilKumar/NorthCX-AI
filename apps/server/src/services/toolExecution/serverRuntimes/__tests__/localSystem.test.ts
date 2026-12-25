@@ -710,13 +710,10 @@ describe('localSystemRuntime', () => {
       expect(parseArgs().env).not.toHaveProperty('NORTHCX_WORKSPACE_ID');
     });
 
-    // Regression: only the workspace scope travelled, so `lh goal plan` on the
-    // device failed with "Current manager operation ID required" and a goal
-    // managed from a device never left planning.
     it('passes the run id to the device, in personal runs too', async () => {
       const proxy = buildProxy({ operationId: 'op-1' });
       await proxy[LocalSystemApiName.runCommand]({
-        command: 'lh goal plan goal_1 --file plan.json',
+        command: 'lh task list',
       });
 
       expect(parseArgs().env).toEqual({

@@ -53,8 +53,6 @@ export default {
   'bedrock.unlock.customSessionToken': 'Custom session token',
   'bedrock.unlock.description':
     'Enter your Amazon Bedrock API key or AWS credentials to start the session. The app will not store your authentication configuration',
-  'bedrock.unlock.imageGenerationDescription':
-    'Enter your Amazon Bedrock API key or AWS credentials to start generating. The application will not store your authentication credentials.',
   'bedrock.unlock.title': 'Use custom Bedrock authentication information',
   'cloudflare.apiKey.desc': 'Please enter Cloudflare API key',
   'cloudflare.apiKey.placeholder': 'Cloudflare API key',

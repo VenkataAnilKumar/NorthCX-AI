@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { clientInterventionAudits } from './interventionAudits';
 
-vi.mock('@/services/dashboard', () => ({ dashboardService: {} }));
 vi.mock('@/services/electron/localFileService', () => ({ localFileService: {} }));
 vi.mock('@/store/user/store', () => ({ getUserStoreState: () => ({ settings: {} }) }));
 

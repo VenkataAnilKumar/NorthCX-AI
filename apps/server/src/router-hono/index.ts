@@ -5,7 +5,6 @@ import { Hono } from 'hono';
 import { honoExtensions } from '@/server/router-hono/extensions';
 
 import { requestScope } from '../utils/requestScope';
-import acceptanceReview from './acceptance-review';
 import agent from './agent';
 import composio from './composio';
 import device from './device';
@@ -42,7 +41,6 @@ export const routeModuleLoaders = Object.assign(
 export const routeTemplates = [
   '/health',
   '/api/agent/[[...route]]',
-  '/api/acceptance-review/[...route]',
   '/api/composio/[...route]',
   '/api/dev/[...route]',
   '/api/device/managed/[...route]',
@@ -78,7 +76,6 @@ for (const { app: mounted, path } of honoExtensions.mounts) {
 
 app.all('/api/agent', (c) => agent.fetch(c.req.raw));
 app.all('/api/agent/*', (c) => agent.fetch(c.req.raw));
-app.all('/api/acceptance-review/*', (c) => acceptanceReview.fetch(c.req.raw));
 app.all('/api/composio/*', (c) => composio.fetch(c.req.raw));
 app.all('/api/dev/*', (c) => devtools.fetch(c.req.raw));
 app.all('/api/device/managed/*', (c) => device.fetch(c.req.raw));

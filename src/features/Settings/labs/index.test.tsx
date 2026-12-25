@@ -131,12 +131,6 @@ describe('Labs settings page', () => {
     expect(screen.queryByText('features.integrations.title')).toBeNull();
   });
 
-  it('does not render released task verify as a lab toggle', () => {
-    renderPage();
-
-    expect(screen.queryByText('features.taskVerify.title')).toBeNull();
-  });
-
   it('does not render the released in-app browser as a lab toggle', () => {
     renderPage();
 

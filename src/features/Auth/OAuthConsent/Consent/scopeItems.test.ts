@@ -39,12 +39,6 @@ describe('scopeItemsFor', () => {
     expect(scopeItemsFor(['openid', 'email'])[0].detailKey).toBe('consent.item.identity.email');
     expect(scopeItemsFor(['openid', 'profile'])[0].detailKey).toBe('consent.item.identity.profile');
   });
-
-  it('keeps the site wording of the acceptance review scope', () => {
-    expect(scopeItemsFor(['acceptance:review'], 'site')[0].titleKey).toBe(
-      'consent.scope.acceptance-review-site',
-    );
-  });
 });
 
 describe('redirectHostOf', () => {

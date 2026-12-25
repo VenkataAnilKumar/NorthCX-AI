@@ -41,7 +41,6 @@ import { createDefaultSnapshotStore } from '@/server/services/agentRuntime/snaps
 import { releaseHeteroSteers } from '@/server/services/aiAgent/steerQueue/hetero';
 import { redisService } from '@/server/services/redis';
 import type { SteerQueueScope } from '@/server/services/redis/steerQueue';
-import { instantiateVerifyPlanOnStart } from '@/server/services/verify';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
 import { settleHeteroTrace, toOperationTotals, writePreparedHeteroTrace } from './finalizeTrace';
@@ -875,7 +874,7 @@ export class HeterogeneousAgentService {
       // Still read the assistant message for its content: the completion hooks carry it.
       let lastAssistantContent: string | undefined;
       // The row carries the model/provider the persistence handler backfilled from
-      // the stream, so the verify gate still has them when the trace has none.
+      // the stream, for a trace that has none.
       let assistantModel: string | undefined;
       let assistantProvider: string | undefined;
       if (assistantMessageId) {
@@ -932,54 +931,13 @@ export class HeterogeneousAgentService {
         }
       }
 
-      let goalContent: unknown = '';
-      if (completionReason === 'done') {
-        // Guarantee the task's verify plan is DURABLY persisted before the gate
-        // (dispatchHooks → runVerifyOnCompletion) reads it. The start-side
-        // instantiation in execAgent is fire-and-forget on a SEPARATE
-        // CompletionLifecycle instance, so its in-memory await (the homogeneous
-        // race guard) can't bridge to this finish — a different request/process.
-        // A fast hetero run could otherwise reach the gate before the plan lands
-        // and silently skip verify. instantiateVerifyPlanOnStart is idempotent
-        // (skips when a plan exists; verify_runs is unique on operationId), so
-        // awaiting it here creates the plan only when the start side hasn't yet,
-        // and is a no-op once it has. This is the durable handle the gate waits on.
-        try {
-          const op = await new AgentOperationModel(this.db, this.userId, this.workspaceId).findById(
-            operationId,
-          );
-          if (op?.taskId && !op.parentOperationId) {
-            await instantiateVerifyPlanOnStart(
-              this.db,
-              this.userId,
-              { operationId, taskId: op.taskId },
-              this.workspaceId,
-            );
-          }
-        } catch (err) {
-          log('heteroFinish: ensure verify plan failed (non-fatal): %O', err);
-        }
-
-        // Resolve the run goal (the task the run had to satisfy) for the delivery
-        // checker. `messages.find(role==='user')` mirrors the in-process runtime's
-        // goal extraction; pass the raw content through and let dispatchHooks
-        // extract text.
-        try {
-          const history = await this.messageModel.query({ pageSize: 50, topicId });
-          goalContent = history.find((m) => m.role === 'user')?.content ?? '';
-        } catch (err) {
-          log('heteroFinish: failed to resolve verify goal (non-fatal): %O', err);
-        }
-      }
-
       // Route the terminal transition through CompletionLifecycle's single entry —
       // the SAME owner the in-process runtime uses — instead of the stripped-down
       // dispatchTerminalHooks. This is what makes the hetero run a true lifecycle
       // peer: persistCompletion writes the terminal op row (model/provider backfilled
-      // from the CLI stream), onComplete/onError hooks fire through hookDispatcher,
-      // and on success the delivery-checker card + verify gate run against the task's
-      // plan. `completeOperation` owns the (formerly hand-rolled) synthetic-state
-      // build, so the goal+reply turns and trace aggregates are mapped in ONE place.
+      // from the CLI stream), and onComplete/onError hooks fire through hookDispatcher.
+      // `completeOperation` builds the synthetic state, so the reply turn and trace
+      // aggregates are mapped in ONE place.
       const lifecycle = new CompletionLifecycle(this.db, this.userId, this.workspaceId, {
         includeShareVisitor: !!this.shareVisitor,
       });
@@ -989,8 +947,6 @@ export class HeterogeneousAgentService {
         cost: { total: totals?.totalCost ?? null },
         deliverable: lastAssistantContent ?? '',
         error: error ?? undefined,
-        goal: goalContent,
-        // Backfilled executed model/provider — the verify gate bails when absent.
         model: totals?.model ?? assistantModel,
         operationId,
         orchestrationRole,

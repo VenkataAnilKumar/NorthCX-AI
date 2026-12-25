@@ -169,7 +169,7 @@ export const localSystemRuntime: ServerRuntimeRegistration = {
         // how a workspace agent ends up unable to find (or edit) itself. Set on
         // every command, so an `lh` reached indirectly (`bash -lc 'lh …'`, a
         // script, a Makefile) inherits the scope too. The run id travels with
-        // it: `lh goal plan` and the other run-attributed commands need it. The
+        // it: commands such as `lh doc` credit their work to that run. The
         // model's own `env` wins: it may be deliberately overriding the scope.
         if (api.name === LocalSystemApiName.runCommand && typeof finalArgs?.command === 'string') {
           // `sandboxRoot` moves the fence; like `sandbox` below it is host-owned

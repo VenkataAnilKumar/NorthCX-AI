@@ -66,8 +66,6 @@ export default {
   'slash.chart': 'Chart',
   'slash.compact': 'Compact context',
   'slash.footnote': 'Footnote',
-  'slash.goal': 'Goal',
-  'slash.goal.desc': 'Plan and start a goal with editable acceptance criteria',
   'slash.h1': 'Heading 1',
   'slash.h2': 'Heading 2',
   'slash.h3': 'Heading 3',

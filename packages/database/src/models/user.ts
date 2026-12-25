@@ -1,5 +1,4 @@
 import { mergeDismissedCards } from '@northcx/const/dismissedCards';
-import { mergeIslandDismissals } from '@northcx/const/goal';
 import type {
   FavoriteModel,
   HeteroPermissionMode,
@@ -579,30 +578,6 @@ export class UserModel {
     }));
   };
 
-  /** Keys of the goal asks this user dismissed from the approval island. */
-  getIslandDismissals = async (): Promise<string[]> => {
-    const user = await this.db.query.users.findFirst({
-      columns: { preference: true },
-      where: eq(users.id, this.userId),
-    });
-    return (user?.preference as UserPreference | null)?.islandDismissals ?? [];
-  };
-
-  /**
-   * Add keys to `preference.islandDismissals` and return the stored list. Done
-   * under the same row lock as every other preference writer, so neither two
-   * clients dismissing at once nor a concurrent preference save can drop a key.
-   */
-  addIslandDismissals = async (keys: string[]): Promise<string[]> =>
-    (await this.mutatePreference((prev) => {
-      const current = prev.islandDismissals ?? [];
-      const next = mergeIslandDismissals(current, keys);
-      return {
-        next: next === current ? prev : { ...prev, islandDismissals: next },
-        result: next,
-      };
-    })) ?? [];
-
   /**
    * Add keys to `preference.dismissedCards` and return the stored list. Same row lock as every
    * other preference writer, so neither two clients closing cards at once nor a concurrent
@@ -761,7 +736,7 @@ export class UserModel {
       // delete, where a SET NULL FK would orphan it.
       await tx.select({ id: users.id }).from(users).where(eq(users.id, id)).for('update');
       await applyRemainingTimeout();
-      // A goal decision can reference the same user that owns its parent goal.
+      // A stored goal decision can reference the same user that owns its goal.
       // Delete the graph first so its CASCADE completes before the user delete
       // runs the decision's SET NULL action on an already-deleted node.
       await tx.delete(goals).where(eq(goals.userId, id));

@@ -1,14 +1,7 @@
 import { type ExpertiseEnforcement } from '@northcx/types';
 import { and, asc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 
-import {
-  agents,
-  expertiseBindings,
-  expertiseLessons,
-  expertiseRuns,
-  projects,
-  verifyCheckResults,
-} from '../../schemas';
+import { agents, expertiseBindings, expertiseLessons, projects } from '../../schemas';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { type ExpertiseContext } from './context';
 import { listDomainsBoundTo } from './domains';
@@ -32,7 +25,7 @@ export type ExpertiseGroupOwner =
  * learned on its own — as groups with the lessons filed in them and where each takes effect.
  *
  * Reads the same binding arm the distillation writes through, so what this returns is exactly
- * what an acceptance without a project would add to. Rules come back in the reviewer's own
+ * what a correction outside a project would add to. Rules come back in the reviewer's own
  * order (`sortOrder`, then creation) because they told us the order matters; the page does not
  * re-rank them by hit count.
  *
@@ -41,7 +34,7 @@ export type ExpertiseGroupOwner =
  * mounted on both is the reviewer's — that is the wider of the two reaches.
  */
 export const listRules = async (ctx: ExpertiseContext) => {
-  // The reviewer's own groups, the ones distilled from a project's acceptances, and every
+  // The reviewer's own groups, the ones distilled from a project, and every
   // agent's self-learning domains — the same set the run context injects from.
   const bound = await listDomainsBoundTo(
     ctx,
@@ -221,39 +214,4 @@ export const listRules = async (ctx: ExpertiseContext) => {
           : { id: binding.boundUserId!, kind: 'user' as const, title: null };
       }),
   }));
-};
-
-/**
- * Rejected rounds no standard has been distilled from yet.
- *
- * Distillation only fires forward — a round is read when the NEXT one lands — so every round
- * rejected before the feature existed stays untouched unless something asks for it. This is
- * that backlog, and it is the only honest number to put on an empty standards page.
- */
-export const countUndistilledRejectionRounds = async (ctx: ExpertiseContext) => {
-  const [row] = await ctx.db
-    .select({
-      rounds: sql<number>`count(distinct ${verifyCheckResults.verifyRunId})::int`,
-    })
-    .from(verifyCheckResults)
-    .where(
-      and(
-        eq(verifyCheckResults.userId, ctx.userId),
-        // The page is either the personal view or one workspace's; count only that scope.
-        ctx.workspaceId
-          ? eq(verifyCheckResults.workspaceId, ctx.workspaceId)
-          : isNull(verifyCheckResults.workspaceId),
-        eq(verifyCheckResults.userDecision, 'rejected'),
-        isNotNull(verifyCheckResults.verifyRunId),
-        // A run's key ends in `:run:<verify run id>`. Comparing that tail for equality lets
-        // Postgres hash the keys once, instead of matching every key against every rejection.
-        sql`not exists (
-          select 1 from ${expertiseRuns}
-          where right(${expertiseRuns.reflectionKey}, 36) = ${verifyCheckResults.verifyRunId}::text
-            and ${expertiseRuns.reflectionKey} like '%:run:%'
-        )`,
-      ),
-    );
-
-  return row?.rounds ?? 0;
 };

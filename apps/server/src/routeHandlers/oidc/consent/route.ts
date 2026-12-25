@@ -3,31 +3,19 @@ import debug from 'debug';
 
 import { authorizeOIDCClientAccess } from '@/business/server/oidcClientAccess';
 import { getServerDB } from '@/database/core/db-adaptor';
-import { isAcceptanceReviewClient } from '@/libs/oidc-provider/acceptanceReview';
 import { restartAuthorizationUrl } from '@/libs/oidc-provider/restartAuthorization';
 import {
   clearCurrentOIDCSession,
   type OIDCSessionCookieContext,
 } from '@/libs/oidc-provider/session-cleanup';
-import { describeReviewTarget } from '@/server/services/acceptanceReview/reviewTarget';
 import { OIDCService } from '@/server/services/oidc';
 import { appendSetCookie, type RouteRequest } from '@/server/utils/routeRequest';
 
 const log = debug('northcx-oidc:consent');
 
-const reviewTargetOf = async (resource: unknown) => {
-  const { userId } = await getUserAuth();
-  return describeReviewTarget(await getServerDB(), userId, resource);
-};
-
 const accessCodeOf = (formData: FormData) => {
   const value = formData.get('accessCode');
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
-};
-
-const WRONG_ORIGIN = {
-  error: 'wrong_origin',
-  error_description: 'Open this acceptance from its preview address',
 };
 
 /**
@@ -94,19 +82,8 @@ export async function POST(request: RouteRequest) {
       throw error;
     }
 
-    const { prompt } = details;
-    const reviewTarget =
-      prompt.name === 'consent' && isAcceptanceReviewClient(details.params.client_id as string)
-        ? await reviewTargetOf(details.params.resource)
-        : undefined;
     let result;
-    if (
-      reviewTarget?.allowed === false &&
-      reviewTarget.kind === 'acceptance' &&
-      reviewTarget.reason === 'wrongOrigin'
-    ) {
-      result = WRONG_ORIGIN;
-    } else if (consent === 'accept') {
+    if (consent === 'accept') {
       log(`User accepted the request, Handling 'login' prompt`);
       const { userId } = await getUserAuth();
       log('Obtained userId: %s', userId);
@@ -121,18 +98,6 @@ export async function POST(request: RouteRequest) {
         };
       } else {
         log(`Handling 'consent' prompt`);
-
-        if (reviewTarget?.allowed === false) {
-          const denied = await oidcService.getInteractionResult(uid, {
-            error: 'access_denied',
-            error_description: 'No access to this acceptance',
-          });
-          const { pathname, search, hash } = new URL(denied);
-          return new Response(null, {
-            headers: { location: `${pathname}${search}${hash}` },
-            status: 303,
-          });
-        }
 
         // A gated client: without access, send the user back to the consent page to enter an
         // access code. The interaction stays open, so the client keeps waiting for the result.

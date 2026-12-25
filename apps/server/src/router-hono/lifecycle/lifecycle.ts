@@ -41,7 +41,6 @@ export const RESUMABLE_STREAM_PATHS = [
   '/webapi/document/events',
   '/webapi/northcx/live',
   '/webapi/topic-comment/events',
-  '/api/acceptance-review/v1/events',
 ];
 
 const LOG_PREFIX = '[lifecycle]';

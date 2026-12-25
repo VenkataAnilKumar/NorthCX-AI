@@ -1,7 +1,6 @@
 [
   "apps/share/app/root.tsx",
   "apps/share/src/entry.tsx",
-  "apps/workbench/app/root.tsx",
   "apps/workbench/src/entry.tsx",
   "packages/canvas-runtime/src/index.tsx",
   "src/initialize.ts",

@@ -93,29 +93,6 @@ describe('TaskTopicModel — handoff content, run cost rollup and review edges',
     expect(await topicModel.findWithHandoffByTaskIds([], 10)).toEqual([]);
   });
 
-  it('updateReview stores a failed verdict as 0', async () => {
-    const taskModel = new TaskModel(serverDB, userId);
-    const topicModel = new TaskTopicModel(serverDB, userId);
-    const task = await taskModel.create({ instruction: 'Test' });
-    await createTopic('tpc_review');
-
-    await topicModel.add(task.id, 'tpc_review', { seq: 1 });
-    await topicModel.updateReview(task.id, 'tpc_review', {
-      iteration: 2,
-      passed: false,
-      score: 12,
-      scores: [],
-    });
-
-    const [row] = await serverDB
-      .select()
-      .from(taskTopics)
-      .where(eq(taskTopics.taskId, task.id))
-      .limit(1);
-    expect(row.reviewPassed).toBe(0);
-    expect(row.reviewIteration).toBe(2);
-  });
-
   it('add rejects when the parent task does not exist', async () => {
     const topicModel = new TaskTopicModel(serverDB, userId);
     await createTopic('tpc_orphan');

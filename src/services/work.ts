@@ -1,6 +1,5 @@
 import { TaskApiName, TaskIdentifier } from '@northcx/builtin-tool-task';
 import type {
-  ListedWorkType,
   RegisterCanvasWorkParams,
   RegisterDocumentWorkParams,
   RegisterSkillToolResultWorkParams,
@@ -10,6 +9,7 @@ import type {
   WorkListItem,
   WorkSkillProvider,
   WorkSummaryItem,
+  WorkType,
   WorkVersionEventItem,
   WorkVersionEventMap,
   WorkVersionItem,
@@ -80,7 +80,7 @@ class WorkService {
     limit?: number;
     originAgentId?: string | null;
     provider?: WorkSkillProvider;
-    type?: ListedWorkType | null;
+    type?: WorkType | null;
     visibility?: WorkVisibility;
   }): Promise<WorkSummaryPage> =>
     lambdaClient.work.listByWorkspace.query({ ...params, ...WORK_TYPE_OPT_IN });

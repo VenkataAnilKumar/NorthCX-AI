@@ -219,11 +219,6 @@ export const ExecAgentFieldsSchema = z.object({
       taskId: z.string().nullish(),
       threadId: z.string().nullish(),
       topicId: z.string().nullish(),
-      /**
-       * The Goal the Goal page side conversation is opened on: the server
-       * builds the goal overview from it for built-in and external agents.
-       */
-      viewedGoal: z.object({ goalId: z.string() }).optional(),
     })
     .optional(),
   /** Whether to auto-start execution after creating operation */

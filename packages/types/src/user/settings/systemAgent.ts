@@ -36,25 +36,19 @@ export interface UserSystemAgentConfig {
    */
   fileEmbedding: SystemAgentItem;
   followUpAction: SystemAgentItem;
-  /** Model used to turn a persistent goal into its standing acceptance criteria. */
-  goal: SystemAgentItem;
   inputCompletion: SystemAgentItem;
   /** Model used to turn onboarding evidence into background-safe task recommendations. */
   onboardingTaskRecommender: SystemAgentItem;
   /** Model used to synthesize connector evidence into the onboarding understanding. */
   onboardingUnderstanding: SystemAgentItem;
   promptRewrite: PromptRewriteSystemAgent;
+  /** Model that reads a new task's request: its name, summary and open questions. */
+  taskDraft: SystemAgentItem;
   thread: SystemAgentItem;
   topic: SystemAgentItem;
   /** Background workflow that summarizes inactive topics into description/historySummary. */
   topicAutoSummary: SystemAgentItem;
   translation: SystemAgentItem;
-  /**
-   * Model the builtin verify agent judges task deliveries with. It reads
-   * screenshot evidence, so it must be vision-capable. A Task that pins its own
-   * verifier agent runs on that agent's model instead.
-   */
-  verify: SystemAgentItem;
 }
 
 export interface UserMemoryServiceModelConfig {
@@ -71,7 +65,7 @@ export interface UserServiceModelConfig
  * task slot follows one of them (see `SERVICE_MODEL_TIER_SLOTS`) unless the
  * user pins that slot to its own model.
  */
-export type ServiceModelTier = 'embedding' | 'flash' | 'main' | 'verify';
+export type ServiceModelTier = 'embedding' | 'flash' | 'main';
 
 export interface ServiceModelTierItem {
   model: string;

@@ -68,12 +68,16 @@ export function ProjectDirectoriesPage() {
       label: t('settings.environment'),
       render: () => <ProjectEnvironment canManage={canManage} projectId={detail.project.id} />,
     },
-    // Everyone sees Advanced for Sites; it hides its management settings from viewers.
-    {
-      key: 'advanced',
-      label: t('settings.advanced'),
-      render: () => <AdvancedSettings project={detail.project} />,
-    },
+    // Linear sync and deleting the project need edit permission.
+    ...(canManage
+      ? [
+          {
+            key: 'advanced',
+            label: t('settings.advanced'),
+            render: () => <AdvancedSettings project={detail.project} />,
+          },
+        ]
+      : []),
   ];
   const sectionKey = resolveProjectSettingsSection(section);
   const activeSection = sections.find((item) => item.key === sectionKey) ?? sections[0];

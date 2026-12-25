@@ -26,7 +26,6 @@ vi.mock('@/server/services/aiAgent', () => ({
 vi.mock('@/server/services/taskLifecycle', () => ({ TaskLifecycleService: vi.fn() }));
 vi.mock('./buildTaskPrompt', () => ({
   buildTaskPrompt: vi.fn().mockResolvedValue({
-    acceptanceEnabled: false,
     fileIds: [],
     prompt: 'do it',
   }),
@@ -57,7 +56,6 @@ describe('TaskRunnerService.runTask vs. a concurrent delete', () => {
     vi.clearAllMocks();
     taskModel = {
       getCheckpointConfig: vi.fn().mockReturnValue({}),
-      getReviewConfig: vi.fn().mockReturnValue(undefined),
       incrementTopicCount: vi.fn(),
       findById: vi
         .fn()
@@ -113,7 +111,7 @@ describe('TaskRunnerService.runTask vs. a concurrent delete', () => {
   });
 
   it('stops the run it just dispatched when the task was canceled meanwhile', async () => {
-    // e.g. a Goal retired the Task's node after the runner flipped it to
+    // e.g. someone removed the Task after the runner flipped it to
     // `running` but before this run's topic existed for retirement to stop.
     taskModel.findById.mockResolvedValue({ ...task, status: 'canceled' });
 

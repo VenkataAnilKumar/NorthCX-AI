@@ -343,8 +343,7 @@ export const takeOverSubtree = async (ctx: TaskModelContext, taskIds: string[]):
 
 /**
  * Delete the given tasks (owned child rows cascade through their FKs).
- * Acceptances belong to the verify aggregate; `TaskSubtreeRepository`
- * removes them in the same transaction.
+ * `TaskSubtreeRepository` removes the delivery checks stored for them in the same transaction.
  */
 export const deleteTasksByIds = async (
   ctx: TaskModelContext,

@@ -28,7 +28,7 @@ export const resolveTopicDrawerPortalHostViewType = ({
     showArtifactPortal &&
     currentViewType &&
     DRAWER_HOSTED_VIEW_TYPES.has(currentViewType) &&
-    (parentViewType === PortalViewType.TaskDetail || parentViewType === PortalViewType.TaskResult)
+    parentViewType === PortalViewType.TaskDetail
   ) {
     return parentViewType;
   }

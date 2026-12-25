@@ -25,8 +25,7 @@ import { taskDetailSelectors } from '@/store/task/selectors';
 
 import TaskSectionHeader from './TaskSectionHeader';
 
-// One bordered list with hairline rows, like the acceptance checklist, instead
-// of a stack of separately outlined cards.
+// One bordered list with hairline rows instead of a stack of separately outlined cards.
 const styles = stylex.create({
   divided: {
     borderBlockStartColor: sxVar.colorBorderSecondary,

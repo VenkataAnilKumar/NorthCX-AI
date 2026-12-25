@@ -1,6 +1,3 @@
-import { match } from '@northcx/eval-rubric';
-
-import { createJudgeContext } from './judge';
 import {
   buildReplayRequest,
   extractCompletionText,
@@ -9,13 +6,10 @@ import {
   type ModelTarget,
 } from './payload';
 
-const JUDGE_THRESHOLD = 0.6;
-
 export interface ReplayAttempt {
   content: string;
   durationMs: number;
   error?: string;
-  judge?: { passed: boolean; reason?: string; score: number };
   model: string;
   toolCalls: Array<{ arguments?: string; name: string }>;
   usage?: { completionTokens?: number; promptTokens?: number };
@@ -95,45 +89,4 @@ export const replayFrozenCall = async ({
       toolCalls: [],
     };
   }
-};
-
-export interface JudgeReplayParams {
-  actual: string;
-  connection: ReplayConnection;
-  criteria: string;
-  /** Reference output, shown to the judge as `[Expected]`. */
-  expected?: string;
-  judgeModel: ModelTarget;
-}
-
-/**
- * Score a replayed output through `eval-rubric`'s `llm-rubric` matcher, so a
- * score printed here means what the same score means in an eval run — only the
- * transport is local.
- */
-export const judgeReplay = async ({
-  actual,
-  connection,
-  criteria,
-  expected,
-  judgeModel,
-}: JudgeReplayParams): Promise<ReplayAttempt['judge']> => {
-  const result = await match(
-    {
-      actual,
-      expected,
-      input: '',
-      rubric: {
-        config: { criteria },
-        id: 'replay-judge',
-        name: 'replay-judge',
-        threshold: JUDGE_THRESHOLD,
-        type: 'llm-rubric',
-        weight: 1,
-      },
-    },
-    createJudgeContext({ ...connection, judgeModel }),
-  );
-
-  return { passed: result.passed, reason: result.reason, score: result.score };
 };

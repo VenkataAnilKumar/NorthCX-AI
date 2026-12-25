@@ -1,12 +1,10 @@
 // @vitest-environment node
 import { type NorthCXDatabase } from '@northcx/database';
 import {
-  acceptances,
   agents,
   projectAgents,
   projects,
   users,
-  verifyRuns,
   workspaceMembers,
   workspaces,
 } from '@northcx/database/schemas';
@@ -69,159 +67,6 @@ describe('ProjectReviewService', () => {
 
   afterEach(async () => {
     for (const id of [guestId, memberId, adminId, ownerId]) await cleanupTestUser(db, id);
-  });
-
-  describe('sites', () => {
-    it('creates a site with normalized origins and a private standing review for it', async () => {
-      const site = await as(ownerId).createSite(projectId, {
-        name: 'Marketing site',
-        origins: ['HTTPS://Fieldnotes.app/', 'https://*.fieldnotes.app'],
-      });
-
-      expect(site.origins).toEqual(['https://fieldnotes.app', 'https://*.fieldnotes.app']);
-      expect(site.workspaceId).toBe(workspaceId);
-
-      const [acceptance] = await db
-        .select()
-        .from(acceptances)
-        .where(eq(acceptances.id, site.acceptanceId!));
-      expect(acceptance).toMatchObject({
-        metadata: { title: 'Site review · Marketing site' },
-        projectId,
-        status: 'delivered',
-        subjectId: site.id,
-        subjectType: 'site',
-        visibility: 'private',
-        workspaceId,
-      });
-      const runs = await db
-        .select()
-        .from(verifyRuns)
-        .where(eq(verifyRuns.acceptanceId, acceptance.id));
-      expect(runs).toEqual([
-        expect.objectContaining({
-          metadata: { previewUrl: 'https://fieldnotes.app' },
-          roundIndex: 1,
-        }),
-      ]);
-    });
-
-    it('leaves the preview unset when every origin is a wildcard', async () => {
-      const site = await as(ownerId).createSite(projectId, {
-        name: 'Previews',
-        origins: ['https://*.fieldnotes.app'],
-      });
-      const runs = await db
-        .select()
-        .from(verifyRuns)
-        .where(eq(verifyRuns.acceptanceId, site.acceptanceId!));
-      expect(runs[0].metadata?.previewUrl).toBeUndefined();
-    });
-
-    it('rejects an invalid origin and says which one', async () => {
-      await expect(
-        as(ownerId).createSite(projectId, {
-          name: 'Bad',
-          origins: ['https://fieldnotes.app', 'https://*.vercel.app'],
-        }),
-      ).rejects.toMatchObject({
-        code: 'BAD_REQUEST',
-        message: 'invalidOrigin:1:sharedHostWildcard',
-      });
-    });
-
-    it('moves the standing preview with the registered origins', async () => {
-      const service = as(ownerId);
-      const site = await service.createSite(projectId, {
-        name: 'Marketing site',
-        origins: ['https://fieldnotes.app'],
-      });
-      const preview = async () => {
-        const [run] = await db
-          .select()
-          .from(verifyRuns)
-          .where(eq(verifyRuns.acceptanceId, site.acceptanceId!));
-        return run.metadata?.previewUrl;
-      };
-
-      await service.updateSite(site.id, { origins: ['https://www.fieldnotes.app'] });
-      expect(await preview()).toBe('https://www.fieldnotes.app');
-
-      await service.updateSite(site.id, { origins: ['https://*.fieldnotes.app'] });
-      expect(await preview()).toBeUndefined();
-
-      await service.updateSite(site.id, {
-        origins: ['https://*.fieldnotes.app', 'https://fieldnotes.app'],
-      });
-      expect(await preview()).toBe('https://fieldnotes.app');
-
-      await service.updateSite(site.id, { name: 'Landing pages' });
-      expect(await preview()).toBe('https://fieldnotes.app');
-    });
-
-    it('renames the standing review with the site and deletes both together', async () => {
-      const service = as(ownerId);
-      const site = await service.createSite(projectId, {
-        name: 'Marketing site',
-        origins: ['https://fieldnotes.app'],
-      });
-
-      await service.updateSite(site.id, { name: 'Landing pages' });
-      const [renamed] = await db
-        .select()
-        .from(acceptances)
-        .where(eq(acceptances.id, site.acceptanceId!));
-      expect(renamed.metadata).toMatchObject({ title: 'Site review · Landing pages' });
-
-      await service.deleteSite(site.id);
-      expect(await service.listSites(projectId)).toEqual([]);
-      expect(
-        await db.select().from(acceptances).where(eq(acceptances.id, site.acceptanceId!)),
-      ).toEqual([]);
-    });
-
-    it('lets writable members edit sites and keeps viewers read-only', async () => {
-      await expect(
-        as(adminId).createSite(projectId, { name: 'A', origins: ['https://a.fieldnotes.app'] }),
-      ).resolves.toBeTruthy();
-      await expect(
-        as(memberId).createSite(projectId, {
-          name: 'Member site',
-          origins: ['https://m.fieldnotes.app'],
-        }),
-      ).resolves.toBeTruthy();
-      await db
-        .update(workspaceMembers)
-        .set({ role: 'viewer' })
-        .where(eq(workspaceMembers.userId, memberId));
-      await expect(as(memberId).listSites(projectId)).resolves.toHaveLength(2);
-      await expect(
-        as(memberId).createSite(projectId, { name: 'B', origins: ['https://b.fieldnotes.app'] }),
-      ).rejects.toMatchObject({ code: 'FORBIDDEN' });
-    });
-
-    it("keeps a private project's sites to its creator", async () => {
-      await db.update(projects).set({ visibility: 'private' }).where(eq(projects.id, projectId));
-      const site = await as(ownerId).createSite(projectId, {
-        name: 'Marketing site',
-        origins: ['https://fieldnotes.app'],
-      });
-
-      for (const userId of [adminId, memberId]) {
-        const service = as(userId);
-        await expect(service.listSites(projectId)).rejects.toMatchObject({ code: 'FORBIDDEN' });
-        await expect(
-          service.createSite(projectId, { name: 'X', origins: ['https://x.fieldnotes.app'] }),
-        ).rejects.toMatchObject({ code: 'FORBIDDEN' });
-        await expect(
-          service.updateSite(site.id, { origins: ['https://elsewhere.example'] }),
-        ).rejects.toMatchObject({ code: 'FORBIDDEN' });
-        await expect(service.deleteSite(site.id)).rejects.toMatchObject({ code: 'FORBIDDEN' });
-      }
-      await expect(as(ownerId).listSites(projectId)).resolves.toEqual([
-        expect.objectContaining({ id: site.id, origins: ['https://fieldnotes.app'] }),
-      ]);
-    });
   });
 
   describe('members', () => {

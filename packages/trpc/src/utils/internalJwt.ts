@@ -43,7 +43,6 @@ export const HETERO_OPERATION_JWT_PURPOSE = 'hetero-operation';
  * the `northcx_search` / `northcx_exec` MCP tools, while the operation runs.
  */
 export type HeteroOperationCapability =
-  | 'acceptance:evidence'
   /** Post the run's own reply through `agentNotify.notify` (external agent runs). */
   | 'agent:notify'
   | 'caller:act'
@@ -56,7 +55,6 @@ export type HeteroOperationCapability =
   | 'channel:owner'
   | 'channel:post'
   | 'channel:read'
-  | 'goal:manage'
   | 'hetero:finish'
   | 'hetero:ingest'
   | 'hetero:intervention:read'
@@ -282,13 +280,11 @@ export const validateHeteroOperationClaims = (
     !Array.isArray(capabilities) ||
     !capabilities.every((capability) =>
       [
-        'acceptance:evidence',
         'agent:notify',
         'caller:act',
         'channel:message',
         'channel:post',
         'channel:read',
-        'goal:manage',
         'model:invoke',
         'model:relay',
         'hetero:ingest',
@@ -297,6 +293,9 @@ export const validateHeteroOperationClaims = (
         'tools:exec',
         'vault:request',
         'work:write',
+        // Retired: tokens minted before the upgrade still name them.
+        'acceptance:evidence',
+        'goal:manage',
       ].includes(capability as string),
     ) ||
     (payload.device_id !== undefined && typeof payload.device_id !== 'string') ||

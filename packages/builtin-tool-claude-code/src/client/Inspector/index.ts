@@ -35,8 +35,7 @@ import { WriteInspector } from './Write';
 // back verbatim. Keeps this package out of the plugin locale file.
 //
 // Glob / Grep can use the shared factories directly — they only need
-// `pattern`. Bash reads `lh goal` steps as goal progress, and Edit / Read /
-// Write need arg mapping (or synthesized plugin state for diff stats), so they
+// `pattern`. Bash, Edit, Read and Write need arg mapping (or synthesized plugin state for diff stats), so they
 // live in their own sibling files.
 const FixedClaudeCodeInspectors = {
   [ClaudeCodeApiName.Agent]: AgentInspector,

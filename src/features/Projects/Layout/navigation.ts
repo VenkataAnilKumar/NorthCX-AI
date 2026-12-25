@@ -29,8 +29,6 @@ export const getProjectLibraryPath = (projectId: string, libraryId: string) =>
 
 export const getProjectTasksPath = (projectId: string) => `/project/${projectId}/tasks`;
 
-export const getProjectGoalsPath = (projectId: string) => `/project/${projectId}/goals`;
-
 export type ProjectSettingsSection =
   'advanced' | 'environment' | 'environments' | 'general' | 'knowledge' | 'members';
 
@@ -40,7 +38,6 @@ export type ProjectSettingsSection =
  */
 const LEGACY_PROJECT_SETTINGS_SECTIONS: Record<string, ProjectSettingsSection> = {
   directories: 'environments',
-  sites: 'advanced',
 };
 
 export const resolveProjectSettingsSection = (section: string) =>
@@ -48,8 +45,6 @@ export const resolveProjectSettingsSection = (section: string) =>
 
 export const getProjectSettingsPath = (projectId: string, section: ProjectSettingsSection) =>
   `/project/${projectId}/settings/${section}`;
-
-export const getProjectAcceptancePath = (projectId: string) => `/project/${projectId}/acceptance`;
 
 /**
  * A workspace-scoped location carries the workspace slug (`/acme/project/…`)
@@ -60,6 +55,6 @@ export const toProjectPathname = (pathname: string) => {
   return index > 0 ? pathname.slice(index) : pathname;
 };
 
-/** A section stays active on its own pages too — a board, an acceptance record. */
+/** A section stays active on its own pages too. */
 export const isProjectSectionActive = (pathname: string, sectionPath: string) =>
   pathname === sectionPath || pathname.startsWith(`${sectionPath}/`);

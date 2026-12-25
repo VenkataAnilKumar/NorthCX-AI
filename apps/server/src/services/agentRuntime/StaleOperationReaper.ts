@@ -117,9 +117,7 @@ export interface ReapStaleOperationsResult {
  *
  * A serverless instance can be recycled while it owns a step. When that
  * happens nothing else notices: QStash already ACKed the delivery that started
- * the step (so it never redelivers), the step lock simply expires, and only
- * `services/goal` ever calls `settleStaleRunning` — a chat/bot/task operation
- * has no reaper at all. The row stays `running` forever and the conversation
+ * the step (so it never redelivers), and the step lock simply expires. The row stays `running` forever and the conversation
  * freezes with no error and no way to resume.
  *
  * This sweep closes that hole from the durable side, and prefers *resuming*

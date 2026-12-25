@@ -74,7 +74,7 @@ export interface UserSkillArchive extends UserSkillArchiveUpload {
   fileId: string;
 }
 
-/** Where a skill or a version came from, e.g. the goal batch that wrote it. */
+/** Where a skill or a version came from, e.g. the template it was made from. */
 export type UserSkillOrigin = Record<string, unknown>;
 
 export interface UserSkillVersion {
@@ -92,7 +92,7 @@ export interface UserSkillVersion {
 export interface UserSkillCatalogItem {
   description: string;
   /**
-   * Written by the system for one job (a goal batch's plan), not by the person.
+   * Written by the system for one job (a plan a removed goal left behind), not by the person.
    * Such skills are loaded where they are named, not listed to every run.
    */
   generated: boolean;
@@ -199,7 +199,7 @@ export class UserSkillModel {
       isNull(documents.parentId),
     );
 
-  /** A bundle a goal batch generated records the batch in its origin. */
+  /** A bundle one of the removed goals generated records its batch in its origin. */
   private generated = () =>
     sql<boolean>`COALESCE(jsonb_exists(${documents.metadata} -> 'userSkill' -> 'origin', 'batchNodeId'), false)`;
 
@@ -519,7 +519,7 @@ export class UserSkillModel {
   listCatalog = async ({ includeGenerated = true }: { includeGenerated?: boolean } = {}): Promise<
     UserSkillCatalogItem[]
   > => {
-    // A bundle a goal batch generated records the batch in its origin. Tested
+    // A bundle a removed goal generated records its batch in its origin. Tested
     // by key existence (never `IS NULL` on an extracted jsonb value), in the
     // query, so a run that lists only hand-made skills never reads the rest.
     const generated = this.generated();
@@ -559,9 +559,8 @@ export class UserSkillModel {
     { trustedGenerated = [] }: { trustedGenerated?: string[] } = {},
   ): Promise<UserSkillItem[]> => {
     if (!names.length) return [];
-    // A skill a goal batch generated is that goal's own plan — its units carry
-    // it in their brief anyway — so the run whose Task names it gets it even
-    // through a workspace-public agent. Only those exact names: a name the
+    // A skill a removed goal generated is the plan of its Tasks, so the run
+    // whose Task names it gets it even through a workspace-public agent. Only those exact names: a name the
     // model supplies never widens it, and the rest of the caller's private
     // library stays out of such a run.
     const trusted = trustedGenerated.filter((name) => names.includes(name));

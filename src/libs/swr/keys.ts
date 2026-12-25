@@ -147,14 +147,6 @@ export const topicKeys = {
   ),
 };
 
-// ---- acceptance collaboration -------------------------------------------
-export const acceptanceCollaborationKeys = {
-  conversation: def('acceptanceCollaboration:conversation', (acceptanceId: string) => [
-    'acceptanceCollaboration:conversation',
-    acceptanceId,
-  ]),
-};
-
 // ---- document comment ---------------------------------------------------
 export const documentCommentKeys = {
   anchors: def('documentComment:anchors', (workspaceId: string | null, documentId: string) => [
@@ -218,21 +210,6 @@ export const isDocumentCommentKeyForEvent = (
     return !event.rootCommentId || key[2] === event.rootCommentId;
   }
   return false;
-};
-
-/**
- * Goal reads that have no local-first projection: the pending queues are live
- * "what needs you" feeds, and the topic link is a discovery poll.
- *
- * The goal list, the home roll-up, the graph snapshot and the metric series
- * used to live here — they are `local-replica` resources now (see
- * `src/store/goal/projection.ts`), so their sync keys are not SWR cache keys.
- */
-export const goalKeys = {
-  /** Clarifications waiting on the user across every goal they own. */
-  pendingClarifications: def('goal:pendingClarifications', () => ['goal:pendingClarifications']),
-  /** Gates and sign-offs waiting on the user across every goal, for the approval island. */
-  pendingForIsland: def('goal:pendingForIsland', () => ['goal:pendingForIsland']),
 };
 
 // ---- work ---------------------------------------------------------------
@@ -448,19 +425,6 @@ export const scmKeys = {
   wakeTarget: def('scm:wakeTarget', (topicId: string) => ['scm:wakeTarget', topicId]),
 };
 
-// ---- verify (deliverable judging) ---------------------------------------
-export const verifyKeys = {
-  acceptancePurgePreview: def('verify:acceptancePurgePreview', (acceptanceId: string) => [
-    'verify:acceptancePurgePreview',
-    acceptanceId,
-  ]),
-  /** The acceptance round an old `/verify/:runId` link redirects to. */
-  runAcceptanceRound: def('verify:runAcceptanceRound', (verifyRunId: string) => [
-    'verify:runAcceptanceRound',
-    verifyRunId,
-  ]),
-};
-
 // ---- inbox / notifications ----------------------------------------------
 export const inboxKeys = {
   unreadCount: def('inbox:unreadCount', (workspaceId: string | null) => [
@@ -655,7 +619,6 @@ export const swrKeys = {
   device: deviceKeys,
   electron: electronKeys,
   gateway: gatewayKeys,
-  goal: goalKeys,
   global: globalKeys,
   image: imageKeys,
   imessage: imessageKeys,
@@ -671,12 +634,10 @@ export const swrKeys = {
   share: shareKeys,
   taskLabel: taskLabelKeys,
   topic: topicKeys,
-  acceptanceCollaboration: acceptanceCollaborationKeys,
   documentComment: documentCommentKeys,
   documentLike: documentLikeKeys,
   topicAction: topicActionKeys,
   user: userKeys,
   userMemory: userMemoryKeys,
-  verify: verifyKeys,
   video: videoKeys,
 };

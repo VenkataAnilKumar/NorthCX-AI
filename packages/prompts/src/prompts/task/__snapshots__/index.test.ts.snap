@@ -8,8 +8,6 @@ TASK-1 (id: task_test) 写一本书
 Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 帮我写一本 AI Agent 技术书籍
-
-Review: (not configured)
 </task>"
 `;
 
@@ -22,8 +20,6 @@ Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 帮我写一本 AI Agent 技术书籍，目标 8 章
 Description: 面向开发者的技术书籍
-
-Review: (not configured)
 </task>"
 `;
 
@@ -35,8 +31,6 @@ TASK-1 (id: task_test) 写一本书
 Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
-
-Review: (not configured)
 </task>"
 `;
 
@@ -59,8 +53,6 @@ Instruction: 写一本 AI Agent 书，目标 8 章
 Description: 面向开发者的 AI Agent 技术书籍
 Topics: 1
 
-Review: (not configured)
-
 Activities:
   💬 19h ago Topic #1 制定大纲 ✓ completed  tpc_001
       ↳ summary: 完成大纲
@@ -79,8 +71,6 @@ Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
 Topics: 2
-
-Review: (not configured)
 
 Activities:
   💬 19h ago Topic #1 制定大纲 ✓ completed  tpc_aaa
@@ -105,8 +95,6 @@ Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
 
-Review: (not configured)
-
 Activities:
   💭 3h ago 🤖 agent 大纲已完成，请确认
   💭 2h ago 👤 user 确认，开始写
@@ -122,8 +110,6 @@ Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 撰写第2章
 Parent: TASK-1
-
-Review: (not configured)
 
 <parentTask identifier="TASK-1" name="写一本书">
   Instruction: 写一本 AI Agent 书，目标 8 章
@@ -147,8 +133,6 @@ Instruction: 写书
 Subtasks:
   TASK-2 ✓ completed 第1章 Agent 概述
   TASK-3 ○ backlog 第2章 快速上手 ← blocks: TASK-2
-
-Review: (not configured)
 </task>"
 `;
 
@@ -165,8 +149,6 @@ Subtasks:
   TASK-2 ● running 第1章 AI Agent 概述
   TASK-3 ○ backlog 第2章 核心架构
   TASK-4 ○ backlog 第3章 手写 Agent
-
-Review: (not configured)
 </task>"
 `;
 
@@ -182,8 +164,6 @@ TASK-1 (id: task_test) 写一本书
 Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
-
-Review: (not configured)
 
 Activities:
   💭 2h ago 👤 user 用户反馈
@@ -208,8 +188,6 @@ Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
 
-Review: (not configured)
-
 Activities:
   💭 1h ago 👤 user 用户反馈
 </task>"
@@ -229,8 +207,6 @@ Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
 
-Review: (not configured)
-
 Activities:
   💭 2h ago 👤 user 第2章改为先上手再讲原理
   💭 1h ago 👤 user 增加评测章节
@@ -245,8 +221,6 @@ TASK-2 (id: task_test) 第2章
 Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写第2章
-
-Review: (not configured)
 
 Activities:
   ✅ 19h ago Brief [result] 第2章完成 ✏️ 第2章需要更多实例
@@ -265,8 +239,6 @@ TASK-1 (id: task_test) 写一本书
 Status: ● running     Priority: -
 When all deliverables are ready, request completion of this task (\`lh task complete <id>\` with a shell).
 Instruction: 写书
-
-Review: (not configured)
 
 Activities:
   💭 1h ago 👤 user AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...

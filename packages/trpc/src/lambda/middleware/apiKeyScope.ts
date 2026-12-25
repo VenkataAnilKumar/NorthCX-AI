@@ -9,7 +9,7 @@ import { trpc } from '../init';
 
 /** What a device run's caller token is told when its scopes do not cover a route. */
 const callerRunRefusal = (path: string) =>
-  `An agent run cannot access '${path}' with its own token: agent runs are limited to tasks, documents, files, acceptance, custom emojis, the device list, waking cloud devices, running commands on workspace devices the user may operate and traces. Ask the user to do this in NorthCX.`;
+  `An agent run cannot access '${path}' with its own token: agent runs are limited to tasks, documents, files, custom emojis, the device list, waking cloud devices, running commands on workspace devices the user may operate and traces. Ask the user to do this in NorthCX.`;
 
 /**
  * Global capability-scope guard for API-key-authenticated requests.

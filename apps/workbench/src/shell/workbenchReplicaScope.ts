@@ -18,7 +18,7 @@ import {
  * keeps what it persists apart from every main-SPA partition, while the user
  * part still isolates accounts sharing the browser.
  *
- * Public surfaces (acceptance / verify) stay network-only. A private route
+ * Nothing persists until a private route
  * calls `enableWorkbenchIdentity()`, which runs the same contract as the main
  * SPA: paint the last-known user's partition while the session check is in
  * flight, switch (and drop the painted rows) if the session belongs to someone

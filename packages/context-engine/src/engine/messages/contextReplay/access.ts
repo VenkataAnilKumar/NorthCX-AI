@@ -64,9 +64,6 @@ export const prepareContextReplay = async (
     TopicReferenceContextInjector: (params.topicReferences ?? []).map(
       (ref) => `topic:${ref.topicId}`,
     ),
-    GoalContextSyntheticInjector: initial?.goalOverview?.goalId
-      ? [`goal:${initial.goalOverview.goalId}`]
-      : [],
     KnowledgeInjector: knowledge,
     UserMemoryInjector: await memorySourceIds(params.userMemory),
     SkillContextProvider: (params.skillsConfig?.enabledSkills ?? []).map(
@@ -351,9 +348,6 @@ export const prepareContextReplay = async (
       }),
       ...(sources.ActiveTopicDocumentContextInjector.some((id) => !allowedProviderSource(id)) && {
         activeTopicDocument: undefined,
-      }),
-      ...(sources.GoalContextSyntheticInjector.some((id) => !allowed(id)) && {
-        goalOverview: undefined,
       }),
     },
     contextReplay: {

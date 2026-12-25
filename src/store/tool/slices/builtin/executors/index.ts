@@ -6,7 +6,6 @@
  * the store does not pull every tool runtime into the initial SPA graph.
  */
 
-import { GoalIdentifier, LegacyGoalIdentifier } from '@northcx/builtin-tool-goal';
 import { LegacySkillsIdentifier, SkillsIdentifier } from '@northcx/builtin-tool-skills';
 
 import type { BuiltinToolContext, BuiltinToolResult, IBuiltinToolExecutor } from '../types';
@@ -123,10 +122,7 @@ const registerExecutors = (executors: IBuiltinToolExecutor[]): void => {
     executorRegistry.set(executor.identifier, executor);
   }
 
-  // Goal calls approved after the rename still name the tool `northcx-goal`.
-  const goalExecutor = executorRegistry.get(GoalIdentifier);
-  if (goalExecutor) executorRegistry.set(LegacyGoalIdentifier, goalExecutor);
-  // And skills calls persisted before the rename from `northcx-skills`.
+  // Skills calls persisted before the rename still name the tool `northcx-skills`.
   const skillsExecutor = executorRegistry.get(SkillsIdentifier);
   if (skillsExecutor) executorRegistry.set(LegacySkillsIdentifier, skillsExecutor);
 };

@@ -309,10 +309,9 @@ export const buildOperationSkillSet = async (
       }));
 
     // The user's own skill library: listed to every run, and injected up front
-    // when the agent pins one or the run names it in its plugins — a goal
-    // batch's unit runs name the batch's plan skill that way.
+    // when the agent pins one or the run names it in its plugins.
     // The catalog carries no bodies; only the pinned / run-named skills read
-    // theirs, so a library that grows with every batch stays cheap to list.
+    // theirs, so a large library stays cheap to list.
     // A workspace-public agent never reads its caller's private skills — every
     // user skill is private — so its runs see none of them.
     const resolvedUserSkills =
@@ -323,7 +322,7 @@ export const buildOperationSkillSet = async (
         deps.workspaceId,
         await deps.agentModel.getAgentVisibility(resolvedAgentId),
       );
-    // The skills the run's own Task names (a goal batch's plan) load even
+    // The skills the run's own Task names load even
     // through a public agent — and only those; nothing the model or a picker
     // supplies widens that.
     const taskSkillIds = await taskSkillIdsPromise;
@@ -331,10 +330,9 @@ export const buildOperationSkillSet = async (
       [...injectedSkillIds, ...(agentPlugins ?? []), ...taskSkillIds],
       { trustedGenerated: taskSkillIds },
     );
-    // Skills the system generated for one job (a goal batch's plan) are not
-    // listed to every run — one accumulates per batch, so the query leaves them
-    // out — only joined where the run pins or names them, as that batch's units
-    // do. Those come in with their bodies.
+    // Skills the system wrote for one job (the plans the removed goals left
+    // behind) are not listed to every run; the query leaves them out. They are
+    // only joined where the run pins or names them, bodies included.
     const listed = listedPromise
       ? await listedPromise
       : await resolvedUserSkills.listCatalog({ includeGenerated: false });

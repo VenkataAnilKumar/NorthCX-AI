@@ -6,13 +6,9 @@ import { memo, type PropsWithChildren } from 'react';
 import WorkbenchLocale from './WorkbenchLocale';
 import WorkbenchTheme from './WorkbenchTheme';
 
-interface WorkbenchShellProps extends PropsWithChildren {
-  resources?: Record<string, unknown>;
-}
-
-const WorkbenchShell = memo<WorkbenchShellProps>(({ children, resources }) => {
+const WorkbenchShell = memo<PropsWithChildren>(({ children }) => {
   return (
-    <WorkbenchLocale resources={resources}>
+    <WorkbenchLocale>
       <WorkbenchTheme>
         <TooltipGroup layoutAnimation={false}>{children}</TooltipGroup>
         <ModalHost />

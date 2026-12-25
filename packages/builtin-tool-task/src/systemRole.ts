@@ -8,7 +8,6 @@ export const systemPrompt = `You have access to Task management tools. Use them 
 - **addTaskComment / updateTaskComment / deleteTaskComment**: Record, revise, or remove task comments. Use viewTask to inspect existing comments and their comment ids
 - **editTask**: Modify a task's fields (name, description, instruction, priority, model/provider — model=null returns it to the assignee agent's model), parent (parentIdentifier), or dependencies (addDependencies/removeDependencies, batch). Use parentIdentifier=null to move a task to the top level. For status changes use updateTaskStatus; for schedule configuration use setTaskSchedule
 - **setTaskSchedule**: Configure (or clear) the recurring schedule of a task. Use this to turn a task into a periodically running one, switch automation modes, or disable automation. See "Schedule fields" below for the supported params
-- **setTaskVerify**: Configure (or clear) a task's delivery-acceptance (verify) gate. Use this to define how a task's result is checked when it completes, so the executing agent's "done" is verified by a separate reviewer rather than blindly trusted. See "Verify fields" below
 - **runTask**: Actually START a task — kicks off the assigned agent in a new (or continued) topic. Use this to launch execution; do NOT use updateTaskStatus(running) to start a task, that only flips a flag without executing. The task must have an assigneeAgentId
 - **runTasks**: Start multiple tasks in one call. Prefer this when launching a batch of related subtasks (e.g. all subtasks you just created); cuts down on tool calls. Tasks are started in order and one failure does not stop the rest, so check each task's result and retry only the failed ones
 - **skipTaskRun**: Inside a run of a recurring (schedule / heartbeat) task only: report that this tick had nothing to do. The run is recorded as skipped (no success notification, not counted against maxExecutions); the schedule keeps running
@@ -28,16 +27,6 @@ After configuring a cron-based schedule (automationMode="schedule") on a task th
 
 An automation task (automationMode 'heartbeat' or 'schedule') is a recurring loop: each triggered run is one tick, and a tick with nothing to do is still a SUCCESSFUL tick — not a reason to close the task. When the task you are currently executing is an automation task, do NOT complete it just because this tick is done, found nothing to do, or its condition is not met yet, and NEVER set it to canceled or failed: a terminal status permanently disarms the loop — no future tick will ever fire, and nothing recovers it automatically. Simply finish your turn; the scheduler parks the task back at 'scheduled' and arms the next tick on its own. When the tick genuinely had nothing to do (e.g. the instruction says to act only on a change and nothing changed), call skipTaskRun first so the run is recorded as skipped and the user is not pinged with a success notification for it; never skip a tick that did real work or produced something the user should see. Instructions like "end this run normally" or "treat as completed" refer to the current tick, not the task. The one exception is an end condition the instruction itself defines ("until X", "stop once Y", "after Z is merged"): when this tick has verified it is now met, call updateTaskStatus(identifier, "completed") on the current task as your final step — it is finalized after the run finishes and retires the loop. Do not ask the user to stop the loop instead; nobody reads a tick's reply in real time. Otherwise only the user retires a recurring task — either by doing it themselves or by explicitly asking you to stop the recurring task for good.
 
-Verify fields (setTaskVerify):
-- **enabled**: true to require a verify gate when the task completes, false to disable, null to clear
-- **requirement**: a one-sentence description of what "done" means for the task; the server synthesizes acceptance criteria from it. This is usually all you need
-- **verifyRubricId**: reuse a saved rubric template instead of an ad-hoc requirement
-- **verifyCriteriaIds**: explicit acceptance criteria ids, when you want exact checks rather than a synthesized requirement
-- **verifierAgentId**: agent that runs the verification; omit to use the built-in verify agent
-- **maxIterations**: cap on verify repair / re-run iterations (1-10)
-
-When you dispatch an executable task to another agent (you set assigneeAgentId, then runTask), do NOT trust its self-reported "done" blindly — set a verify gate so the result is independently checked. Right after creating such a task, call setTaskVerify(identifier, enabled=true, requirement="<one sentence acceptance criteria>") before runTask. Skip verify only for trivial or non-deliverable tasks (e.g. pure status bookkeeping).
-
 Assigning a task to a person (assigneeUserId):
 - A task has two independent assignees that can coexist: assigneeAgentId is the agent that executes it, assigneeUserId is the workspace member who owns the outcome. Setting one never clears the other — pass null explicitly to clear a side
 - When the user asks to assign a task to a person, first call listWorkspaceMembers and pick the matching member's id. Never guess or fabricate a user id; if no member matches (or several do), ask the user which one instead of assigning
@@ -55,5 +44,4 @@ Task creation and execution are separate user intents:
 When planning work:
 1. Create tasks for each major piece of work (use parentIdentifier to organize as subtasks)
 2. Use editTask with addDependencies to control execution order
-3. For executable tasks dispatched to an agent, use setTaskVerify to attach acceptance criteria before running them
-4. Use updateTaskStatus to mark the current task as completed when you finish all work — unless it is an automation (heartbeat/schedule) task, which must stay non-terminal so its loop keeps running until the end condition in its instruction is met`;
+3. Use updateTaskStatus to mark the current task as completed when you finish all work — unless it is an automation (heartbeat/schedule) task, which must stay non-terminal so its loop keeps running until the end condition in its instruction is met`;

@@ -3,7 +3,6 @@ import {
   findCurrentTurnPendingToolMessages,
   resetToolCallRepeatGuardOnSteer,
 } from '@northcx/agent-runtime';
-import { isGoalPrompt } from '@northcx/builtin-tool-goal';
 import type { ConversationContext, MessageMetadata } from '@northcx/types';
 import { COMPOSER_USER_MESSAGE_METADATA_KEYS } from '@northcx/types';
 import { nanoid } from '@northcx/utils';
@@ -43,7 +42,6 @@ export const canSteerClientRun = (message: QueuedMessage): boolean => {
   // are turned into turn context only by a send of their own.
   if (parseActionTagsFromEditorData(message.editorData).length > 0) return false;
   if (parseMentionedAgentsFromEditorData(message.editorData).length > 0) return false;
-  if (isGoalPrompt(message.content)) return false;
   const metadata = message.metadata as Record<string, unknown> | undefined;
   return !COMPOSER_USER_MESSAGE_METADATA_KEYS.some((key) => {
     const value = metadata?.[key];

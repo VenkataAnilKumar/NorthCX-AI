@@ -55,7 +55,7 @@ export const useFetchChatTopics = () => {
 
 /**
  * Same canonical list, for the secondary conversation panels that carry their
- * own topic picker (goal chat, task manager, page copilot, agent builder).
+ * own topic picker (task manager, page copilot, agent builder).
  *
  * These share `topicDataMap[agent_<id>]` with the sidebar, so they must ask for
  * exactly the same list: fetching unfiltered here used to overwrite the

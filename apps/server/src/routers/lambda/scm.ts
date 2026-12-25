@@ -34,7 +34,7 @@ const scmProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
 });
 
 /**
- * The SCM integration for the settings page and acceptance views. Reads,
+ * The SCM integration for the settings page. Reads,
  * plus the writes a signed-in user makes in the app: connecting an
  * installation that reached the callback without our state (started on
  * github.com), and a pull request's Auto-fix switch. Everything else is

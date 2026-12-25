@@ -1,7 +1,7 @@
 import { Button, cssVar, Flexbox, Icon, Text, toast, Tooltip } from '@lobehub/ui';
 import { type BriefAction, DEFAULT_BRIEF_ACTIONS, type TaskStatus } from '@northcx/types';
-import { Check, SquarePen, Target, Workflow } from 'lucide-react';
-import { lazy, memo, type ReactNode, Suspense, useCallback, useState } from 'react';
+import { Check, SquarePen, Workflow } from 'lucide-react';
+import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { shallow } from 'zustand/shallow';
 
@@ -26,12 +26,6 @@ export interface BriefCardActionsProps {
   agentId?: string | null;
   briefId: string;
   briefType: string;
-  /**
-   * The brief's labels are already written in the reader's language for this
-   * brief (a goal gate's own answers), so they are shown as given instead of
-   * the generic copy for the same action key.
-   */
-  labelsLocalized?: boolean;
   /** Hook invoked after a comment is successfully posted. */
   onAfterAddComment?: () => void | Promise<void>;
   /** Hook invoked after the brief is successfully resolved. */
@@ -40,18 +34,12 @@ export interface BriefCardActionsProps {
   recommendedActionKey?: string;
   resolvedAction?: string | null;
   taskId?: string | null;
-  taskIdentifier?: string | null;
   /** Parent task's runtime status — `scheduled` flips the result action to a plain "Confirm" since approving must NOT terminate a task parked between automated runs. */
   taskStatus?: TaskStatus | null;
   /** When set together with taskId, renders a "View run" shortcut to the topic drawer. */
   topicId?: string | null;
   /** Drawer header title until the run's activity metadata loads. */
   topicTitle?: string | null;
-  /**
-   * A host-owned action drawn last in the answer group (e.g. a goal gate's
-   * "Open review"), so it shares the row instead of stacking above it.
-   */
-  trailingAction?: ReactNode;
 }
 
 type CommentMode = { type: 'feedback' } | { key: string; type: 'comment' };
@@ -69,17 +57,14 @@ const BriefCardActions = memo<BriefCardActionsProps>(
     agentId,
     briefId,
     briefType,
-    labelsLocalized,
     onAfterAddComment,
     recommendedActionKey,
     onAfterResolve,
     resolvedAction,
     taskId,
-    taskIdentifier,
     taskStatus,
     topicId,
     topicTitle,
-    trailingAction,
   }) => {
     const { t } = useTranslation('home');
     const [commentMode, setCommentMode] = useState<CommentMode | null>(null);
@@ -133,11 +118,9 @@ const BriefCardActions = memo<BriefCardActionsProps>(
     const configuredActions: BriefAction[] = isResult
       ? [{ key: 'approve', label: t(resultLabelKey), type: 'resolve' }]
       : (actionsProp ?? DEFAULT_BRIEF_ACTIONS[briefType] ?? []);
-    // A link only navigates; it does not resolve the brief. Goal-delivery
-    // decisions intentionally point at the acceptance workspace, but older and
-    // current rows would otherwise have no way to leave the "Needs you" queue
-    // without completing that separate workflow. Keep the link primary and add
-    // an explicit neutral escape hatch for any link-only decision payload.
+    // A link only navigates; it does not resolve the brief, so a decision with
+    // nothing but links would have no way to leave the "Needs you" queue. Keep
+    // the link primary and add an explicit neutral way out.
     const actions =
       briefType === 'decision' &&
       configuredActions.some((action) => action.type === 'link') &&
@@ -151,16 +134,14 @@ const BriefCardActions = memo<BriefCardActionsProps>(
     const getActionLabel = useCallback(
       (action: BriefAction) => {
         if (isResult && action.key === 'approve') return t(resultLabelKey);
-        if (labelsLocalized && action.label) return action.label;
         const i18nKey = `brief.action.${action.key}`;
         const translated = t(i18nKey, { defaultValue: '' });
         return !translated || translated === i18nKey ? action.label : translated;
       },
-      [isResult, labelsLocalized, resultLabelKey, t],
+      [isResult, resultLabelKey, t],
     );
 
-    const answerProps = (key: string) =>
-      answerButtonProps(key, { labelsLocalized, recommendedActionKey });
+    const answerProps = (key: string) => answerButtonProps(key, recommendedActionKey);
 
     /**
      * Run a brief mutation and report a rejection to the user, returning whether
@@ -272,20 +253,13 @@ const BriefCardActions = memo<BriefCardActionsProps>(
     }
 
     const commentActions = actions.find((a) => a.type === 'comment');
-    const primaryActions = actions.find(
-      (a) => a.type !== 'comment' && !(labelsLocalized && a.type === 'link'),
-    );
-    // A brief that writes its own answers keeps its navigation link apart from
-    // them, at the leading edge in the same quiet form as "View run", so "open
-    // the goal" sits in one place across every goal brief instead of wherever
-    // it fell among the answers.
-    const leadingLinks = labelsLocalized ? actions.filter((a) => a.type === 'link') : [];
+    const primaryActions = actions.find((a) => a.type !== 'comment');
     const otherActions = actions
-      .filter((a) => a.type !== 'comment' && !leadingLinks.includes(a))
+      .filter((a) => a.type !== 'comment')
       .slice(1)
       .reverse();
-    // A comment action off a task (a goal's "request changes") still needs its
-    // input box; on a task the same button doubles as free-form feedback.
+    // A comment action off a task still needs its input box; on a task the same
+    // button doubles as free-form feedback.
     const showEditButton = !!commentActions || (!!taskId && isResult);
     const editTooltip = isResult
       ? t('brief.editResult')
@@ -295,68 +269,31 @@ const BriefCardActions = memo<BriefCardActionsProps>(
 
     return (
       <Flexbox horizontal align={'center'} gap={8} justify={'space-between'} wrap={'wrap'}>
-        {viewRunButton ??
-          (leadingLinks.length > 0 ? (
-            <Flexbox horizontal align={'center'} gap={4}>
-              {leadingLinks.map((action) => (
-                <BriefActionLink
-                  agentId={agentId}
-                  icon={Target}
-                  key={action.key}
-                  taskId={taskId}
-                  taskIdentifier={taskIdentifier}
-                  url={action.url}
-                  variant={'quiet'}
-                >
-                  {getActionLabel(action)}
-                </BriefActionLink>
-              ))}
-            </Flexbox>
-          ) : (
-            <span />
-          ))}
+        {viewRunButton ?? <span />}
         <Flexbox horizontal align={'center'} gap={8}>
-          {labelsLocalized && commentActions ? (
-            // A brief that names its own answers ("Request changes") says so
-            // in words: an icon alone hid the only way to send a goal back.
-            <Button
-              {...answerProps(commentActions.key)}
-              onClick={() => setCommentMode({ key: commentActions.key, type: 'comment' })}
-            >
-              {getActionLabel(commentActions)}
-            </Button>
-          ) : (
-            showEditButton && (
-              <Tooltip title={editTooltip}>
-                <Button
-                  className={'brief-comment-btn'}
-                  icon={SquarePen}
-                  shape={'round'}
-                  style={{
-                    color: cssVar.colorTextSecondary,
-                  }}
-                  onClick={() =>
-                    setCommentMode(
-                      !taskId && commentActions
-                        ? { key: commentActions.key, type: 'comment' }
-                        : { type: 'feedback' },
-                    )
-                  }
-                />
-              </Tooltip>
-            )
+          {showEditButton && (
+            <Tooltip title={editTooltip}>
+              <Button
+                className={'brief-comment-btn'}
+                icon={SquarePen}
+                shape={'round'}
+                style={{
+                  color: cssVar.colorTextSecondary,
+                }}
+                onClick={() =>
+                  setCommentMode(
+                    !taskId && commentActions
+                      ? { key: commentActions.key, type: 'comment' }
+                      : { type: 'feedback' },
+                  )
+                }
+              />
+            </Tooltip>
           )}
           {otherActions.map((action) => {
             if (action.type === 'link') {
               return (
-                <BriefActionLink
-                  agentId={agentId}
-                  className={styles.actionBtn}
-                  key={action.key}
-                  taskId={taskId}
-                  taskIdentifier={taskIdentifier}
-                  url={action.url}
-                >
+                <BriefActionLink className={styles.actionBtn} key={action.key} url={action.url}>
                   {getActionLabel(action)}
                 </BriefActionLink>
               );
@@ -389,14 +326,7 @@ const BriefCardActions = memo<BriefCardActionsProps>(
               // A link primary (e.g. the budget-error "Upgrade" remedy) navigates
               // to its url instead of resolving the brief; render it as a filled
               // primary so the fix is the clear call to action.
-              <BriefActionLink
-                primary
-                agentId={agentId}
-                className={styles.actionBtnPrimary}
-                taskId={taskId}
-                taskIdentifier={taskIdentifier}
-                url={primaryActions.url}
-              >
+              <BriefActionLink primary className={styles.actionBtnPrimary} url={primaryActions.url}>
                 {getActionLabel(primaryActions)}
               </BriefActionLink>
             ) : (
@@ -409,7 +339,6 @@ const BriefCardActions = memo<BriefCardActionsProps>(
                 {getActionLabel(primaryActions)}
               </Button>
             ))}
-          {trailingAction}
         </Flexbox>
       </Flexbox>
     );

@@ -1,9 +1,7 @@
-import type { GoalStatus } from '@northcx/const/goal';
-
 import { defineReplica } from '@/libs/replica';
 
 /** Entities an internal link can name and preview (every reference type but `route`). */
-export type EntityPreviewType = 'acceptance' | 'agent' | 'document' | 'goal' | 'task' | 'verify';
+export type EntityPreviewType = 'agent' | 'document' | 'task';
 
 export interface EntityPreviewParams {
   id: string;
@@ -12,23 +10,13 @@ export interface EntityPreviewParams {
 
 /**
  * The compact preview of one linked entity: what the link label and its hover
- * card paint. Counts and statuses are kept raw, so the card formats them in
- * the current language instead of replaying the strings of an older session.
+ * card paint.
  */
 export interface EntityPreview {
-  acceptance?: { exceptions: number; passed: number; rounds: number; total: number };
   avatar?: string | null;
   backgroundColor?: string | null;
   description?: string | null;
-  goal?: { done: number; pendingDecisions: number; status: GoalStatus; total: number };
   title?: string | null;
-  verify?: {
-    branch?: string | null;
-    commit?: string | null;
-    counts?: { failed: number; passed: number; uncertain: number };
-    status?: string | null;
-    testedAt?: string | null;
-  };
 }
 
 /** Linked entities whose preview survives a reload, most recently used first. */

@@ -1,5 +1,5 @@
 import { isHeterogeneousAgentModelId } from '@northcx/const';
-import type { HeterogeneousProviderConfig, TaskDetailData, TaskVerifyConfig } from '@northcx/types';
+import type { HeterogeneousProviderConfig, TaskDetailData } from '@northcx/types';
 import { isTaskArchiveBlocked, resolveHeterogeneousRuntimeConfig } from '@northcx/types';
 
 import type { SaveStatus } from '@/types/saveState';
@@ -109,8 +109,6 @@ const activeTaskDependencies = (s: TaskStoreState) => activeTaskDetail(s)?.depen
 
 const activeTaskParent = (s: TaskStoreState) => activeTaskDetail(s)?.parent;
 
-const activeTaskGoal = (s: TaskStoreState) => activeTaskDetail(s)?.goal;
-
 // Periodic execution interval (seconds); 0 or undefined means not configured
 const activeTaskPeriodicInterval = (s: TaskStoreState) =>
   activeTaskDetail(s)?.heartbeat?.interval ?? 0;
@@ -137,14 +135,6 @@ const activeTaskScheduleNotifyOnSuccess = (s: TaskStoreState) => {
 };
 
 const activeTaskCheckpoint = (s: TaskStoreState) => activeTaskDetail(s)?.checkpoint;
-
-// Read the RESOLVED verify config that getTaskDetail populates via
-// TaskModel.getVerifyConfig (which includes the legacy `config.review` fallback
-// during migration) — not the raw `config.verify`. Reading raw config.verify
-// would return undefined for a legacy review-only task, so the panel would open
-// as unconfigured and the first autosave could clobber the old settings.
-const activeTaskVerifyConfig = (s: TaskStoreState): TaskVerifyConfig | undefined =>
-  activeTaskDetail(s)?.verify ?? undefined;
 
 const activeTaskWorkspace = (s: TaskStoreState) => activeTaskDetail(s)?.workspace ?? [];
 
@@ -220,7 +210,6 @@ export const taskDetailSelectors = {
   activeTaskInstruction,
   activeTaskInstructionRevision,
   activeTaskName,
-  activeTaskGoal,
   activeTaskParent,
   activeTaskPeriodicInterval,
   activeTaskPriority,
@@ -235,7 +224,6 @@ export const taskDetailSelectors = {
   activeTaskSubtaskCount,
   activeTaskSubtasks,
   activeTaskTopicCount,
-  activeTaskVerifyConfig,
   activeTaskVisibility,
   activeTaskWorkspace,
   activeTaskWorkspaceId,

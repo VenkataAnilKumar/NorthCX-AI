@@ -1,13 +1,3 @@
-import type {
-  AcceptanceReviewMarkContext,
-  AcceptanceReviewMarkKind,
-  AcceptanceReviewPageMeta,
-  AcceptanceReviewRect,
-  AcceptanceReviewRegionRefs,
-  AcceptanceReviewSketch,
-  AcceptanceReviewStatus,
-  AcceptanceReviewTargets,
-} from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import { index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
@@ -31,7 +21,7 @@ export const acceptanceReviews = pgTable(
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
     projectId: text('project_id').references(() => projects.id, { onDelete: 'set null' }),
 
-    status: text('status').$type<AcceptanceReviewStatus>().default('draft').notNull(),
+    status: text('status').default('draft').notNull(),
     taskId: text('task_id').references(() => tasks.id, { onDelete: 'set null' }),
     lastMarkSeq: integer('last_mark_seq').default(0).notNull(),
 
@@ -59,19 +49,19 @@ export const acceptanceReviewMarks = pgTable(
       .notNull(),
 
     seq: integer('seq').notNull(),
-    kind: text('kind').$type<AcceptanceReviewMarkKind>().notNull(),
+    kind: text('kind').notNull(),
     url: text('url').notNull(),
     routeKey: text('route_key').notNull(),
-    pageMeta: jsonb('page_meta').$type<AcceptanceReviewPageMeta>(),
-    rectDocument: jsonb('rect_document').$type<AcceptanceReviewRect>().notNull(),
-    rectViewport: jsonb('rect_viewport').$type<AcceptanceReviewRect>().notNull(),
+    pageMeta: jsonb('page_meta'),
+    rectDocument: jsonb('rect_document').notNull(),
+    rectViewport: jsonb('rect_viewport').notNull(),
     scroll: jsonb('scroll').$type<{ x: number; y: number }>().notNull(),
     viewport: jsonb('viewport').$type<{ dpr: number; height: number; width: number }>().notNull(),
-    regions: jsonb('regions').$type<AcceptanceReviewRect[]>(),
-    regionRefs: jsonb('region_refs').$type<AcceptanceReviewRegionRefs>(),
-    targets: jsonb('targets').$type<AcceptanceReviewTargets>(),
-    sketch: jsonb('sketch').$type<AcceptanceReviewSketch>(),
-    context: jsonb('context').$type<AcceptanceReviewMarkContext>(),
+    regions: jsonb('regions'),
+    regionRefs: jsonb('region_refs'),
+    targets: jsonb('targets'),
+    sketch: jsonb('sketch'),
+    context: jsonb('context'),
     screenshotFileId: text('screenshot_file_id').references(() => files.id, {
       onDelete: 'set null',
     }),

@@ -15,13 +15,7 @@ import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { useCurrentProjectDetail, useProjectByRef, useProjectStore } from '@/store/project';
 
 import { projectComposerAgents } from '../Workspace/projectComposerAgents';
-import {
-  getProjectGoalsPath,
-  getProjectHomePath,
-  getProjectTasksPath,
-  isProjectSectionActive,
-  toProjectPathname,
-} from './navigation';
+import { getProjectHomePath, getProjectTasksPath, toProjectPathname } from './navigation';
 import ProjectHeader from './ProjectHeader';
 import SidebarSections from './SidebarSections';
 
@@ -36,7 +30,6 @@ const ProjectSidebarContent = memo(() => {
   const project = useProjectByRef(projectId);
   const projectHomePath = getProjectHomePath(projectId!);
   const projectTasksPath = getProjectTasksPath(projectId!);
-  const projectGoalsPath = getProjectGoalsPath(projectId!);
 
   // The main agent leads the composer list; its meta names its topic group before any topic.
   const coordinatorAgent = useMemo(
@@ -67,9 +60,9 @@ const ProjectSidebarContent = memo(() => {
             title={t('sections.home')}
             onClick={() => navigate(projectHomePath)}
           />
-          {/* Goals and scheduled tasks are tabs of the task page, so one entry covers all three. */}
+          {/* Scheduled tasks are a tab of the task page, so one entry covers both. */}
           <NavItem
-            active={pathname === projectTasksPath || pathname === projectGoalsPath}
+            active={pathname === projectTasksPath}
             icon={ListTodoIcon}
             title={t('sections.tasks')}
             onClick={() => navigate(projectTasksPath)}

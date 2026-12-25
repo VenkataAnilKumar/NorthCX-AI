@@ -1,4 +1,3 @@
-import { siteReviewFromResource } from '@northcx/const';
 import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 import type { Configuration, CookiesSetOptions, KoaContextWithOIDC } from 'oidc-provider';
@@ -10,21 +9,10 @@ import { reusableGrantId } from '@/libs/oidc-provider/grantReuse';
 import { getJWKS } from '@/libs/oidc-provider/jwt';
 import { OIDC_ROUTES } from '@/libs/oidc-provider/routes';
 import { normalizeLocale } from '@/locales/resources';
-import { findSiteForOrigin } from '@/server/services/projectReview/sites';
 
-import {
-  defaultResourceFor,
-  expiresWithSession,
-  extensionCorsDecision,
-  extensionGrantScopes,
-  extensionResourceServer,
-  interactionPathFor,
-  isAcceptanceReviewClient,
-  issuesRefreshToken,
-  reviewResourceServer,
-} from './acceptanceReview';
 import { isOIDCUserBanned } from './access-control';
 import { DrizzleAdapter } from './adapter';
+import { interactionPathFor } from './appSignIn';
 import { businessResourceFor } from './businessResources';
 import { stampClientLastUsed } from './clientLastUsed';
 import { defaultClaims, defaultClients, defaultScopes } from './config';
@@ -141,13 +129,6 @@ export const createOIDCProvider = async (db: NorthCXDatabase): Promise<Provider>
 
     // Added: client-based CORS control logic
     clientBasedCORS(ctx, origin, client) {
-      // The acceptance toolbar runs on whatever origin the delivered product is
-      // previewed on; its token is scoped to one acceptance by audience.
-      if (isAcceptanceReviewClient(client?.clientId)) return true;
-
-      const extension = extensionCorsDecision(client?.clientId, origin);
-      if (extension !== null) return extension;
-
       // Check if the client allows this origin
       // A common strategy is to allow origins of all registered redirect_uris
       if (!client || !client.redirectUris) {
@@ -231,27 +212,11 @@ export const createOIDCProvider = async (db: NorthCXDatabase): Promise<Provider>
       introspection: { enabled: true },
       registration: createRegistrationFeature(db, openPlatform),
       resourceIndicators: {
-        defaultResource: (ctx, client) => defaultResourceFor(client?.clientId, API_AUDIENCE),
+        defaultResource: () => API_AUDIENCE,
         enabled: true,
 
         getResourceServerInfo: async (ctx, resourceIndicator) => {
           logProvider('getResourceServerInfo called with indicator: %s', resourceIndicator); // <-- Add this log line
-          const extension = extensionResourceServer(ctx.oidc.client?.clientId, resourceIndicator);
-          if (extension === 'reject') throw new errors.InvalidTarget();
-          if (extension) return extension;
-          const review = reviewResourceServer(
-            ctx.oidc.client?.clientId,
-            resourceIndicator,
-            ctx.oidc.params?.resource,
-            { grantType: ctx.oidc.params?.grant_type as string | undefined, route: ctx.oidc.route },
-          );
-          if (review === 'reject') throw new errors.InvalidTarget();
-          const site = review ? siteReviewFromResource(resourceIndicator) : undefined;
-          if (site && !(await findSiteForOrigin(db, site.siteId, site.origin))) {
-            throw new errors.InvalidTarget('site is not registered for this origin');
-          }
-          if (review) return review;
-
           // A deployment's own resource (e.g. its MCP endpoint), for any client that asks for it.
           const business = businessResourceFor(resourceIndicator);
           if (business) {
@@ -391,16 +356,12 @@ export const createOIDCProvider = async (db: NorthCXDatabase): Promise<Provider>
           logProvider('No ui_locales provided in authorization request');
         }
 
-        const interactionUrl = `${interactionPathFor(ctx.oidc?.client?.clientId, interaction.prompt.name, interaction.uid)}${query}`;
+        const interactionUrl = `${interactionPathFor(ctx.oidc?.client?.clientId, interaction.uid)}${query}`;
         logProvider('Generated interaction URL: %s', interactionUrl);
         // ---> End of added logs <---
         return interactionUrl;
       },
     },
-
-    expiresWithSession: async (_ctx, source) => expiresWithSession(source),
-
-    issueRefreshToken: async (_ctx, client, source) => issuesRefreshToken(client, source.scopes),
 
     // 6. Key configuration - using RS256 JWKS
     jwks: jwks as { keys: any[] },
@@ -415,18 +376,7 @@ export const createOIDCProvider = async (db: NorthCXDatabase): Promise<Provider>
         clientId: client!.clientId,
         grantId: session!.grantIdFor(client!.clientId),
       });
-      if (grantId) return provider.Grant.find(grantId);
-
-      const scopes = extensionGrantScopes(client?.clientId);
-      if (!scopes || !session?.accountId) return undefined;
-      const grant = new provider.Grant({
-        accountId: session.accountId,
-        clientId: client!.clientId,
-      });
-      grant.addOIDCScope(scopes.oidc);
-      grant.addResourceScope(scopes.resource, scopes.resourceScope);
-      await grant.save();
-      return grant;
+      return grantId ? provider.Grant.find(grantId) : undefined;
     },
 
     // 2. PKCE configuration

@@ -31,7 +31,6 @@ const createRsaKey = (kid: string) => {
 };
 
 describe('OIDC JWT key rotation', () => {
-  const acceptanceId = '7f0c9a7e-0000-4000-8000-000000000001';
   const keys = {
     new: createRsaKey('new-key'),
     old: createRsaKey('old-key'),
@@ -49,18 +48,6 @@ describe('OIDC JWT key rotation', () => {
       .setExpirationTime('5m')
       .sign(key.privateKey);
 
-  const signAcceptanceReviewToken = (
-    key: (typeof keys)[keyof typeof keys],
-    kid: string | null = key.kid,
-  ) =>
-    new SignJWT({ client_id: 'northcx-acceptance' })
-      .setProtectedHeader(kid === null ? { alg: 'RS256' } : { alg: 'RS256', kid })
-      .setAudience(`urn:northcx:acceptance:${acceptanceId}`)
-      .setSubject('user-1')
-      .setIssuedAt()
-      .setExpirationTime('5m')
-      .sign(key.privateKey);
-
   it.each(['old', 'new'] as const)('verifies a token signed with the %s key', async (name) => {
     const { validateOIDCJWT } = await import('./jwt');
 
@@ -68,17 +55,6 @@ describe('OIDC JWT key rotation', () => {
       userId: 'user-1',
     });
   });
-
-  it.each(['old', 'new'] as const)(
-    'verifies an acceptance review token signed with the %s key',
-    async (name) => {
-      const { verifyAcceptanceReviewJWT } = await import('./jwt');
-
-      await expect(
-        verifyAcceptanceReviewJWT(await signAcceptanceReviewToken(keys[name])),
-      ).resolves.toMatchObject({ acceptanceId, userId: 'user-1' });
-    },
-  );
 
   it('rejects a token whose kid is not in the configured JWKS', async () => {
     const { validateOIDCJWT } = await import('./jwt');
@@ -102,15 +78,12 @@ describe('OIDC JWT key rotation', () => {
   });
 
   it('verifies in-flight tokens without kid after a second key is added', async () => {
-    const { validateOIDCJWT, verifyAcceptanceReviewJWT } = await import('./jwt');
+    const { validateOIDCJWT } = await import('./jwt');
 
     authEnvMock.JWKS_KEY = JSON.stringify({ keys: [keys.old.privateJwk, keys.new.privateJwk] });
 
     await expect(validateOIDCJWT(await signToken(keys.old, null))).resolves.toMatchObject({
       userId: 'user-1',
     });
-    await expect(
-      verifyAcceptanceReviewJWT(await signAcceptanceReviewToken(keys.old, null)),
-    ).resolves.toMatchObject({ acceptanceId, userId: 'user-1' });
   });
 });

@@ -106,8 +106,8 @@ export const usePortalDocumentTitle = () => {
 
 /**
  * In-app path of the full-page view for the portal document. An agent-bound
- * document opens in its agent's docs route; any other document (goal
- * deliverables, notebook docs) has no agent route to land on — that route
+ * document opens in its agent's docs route; any other document
+ * (notebook docs) has no agent route to land on — that route
  * redirects unowned ids to the docs index — so it opens in the page editor.
  */
 export const resolvePortalDocumentPath = (

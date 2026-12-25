@@ -1,5 +1,4 @@
 import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
-import { AcceptanceEvidenceManifest } from '@northcx/builtin-tool-acceptance-evidence';
 import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { AgentBuilderManifest } from '@northcx/builtin-tool-agent-builder';
 import {
@@ -26,11 +25,6 @@ import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@northcx/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
 import { CredsManifest, resolveCredsRestrictedManifest } from '@northcx/builtin-tool-creds';
-import {
-  GoalManifest,
-  GoalReportManifest,
-  GoalSupervisorManifest,
-} from '@northcx/builtin-tool-goal';
 import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
@@ -54,7 +48,6 @@ import {
 } from '@northcx/builtin-tool-skills';
 import { TaskManifest } from '@northcx/builtin-tool-task';
 import { UserInteractionManifest } from '@northcx/builtin-tool-user-interaction';
-import { VerifyToolManifest } from '@northcx/builtin-tool-verify';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { WebhookDeliveryManifest, WebhookManifest } from '@northcx/builtin-tool-webhook';
 import { WorkManifest } from '@northcx/builtin-tool-work';
@@ -229,8 +222,6 @@ export const runtimeManagedToolIds = [
 export const AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS = new Set<string>([
   CalculatorManifest.identifier,
   WebBrowsingManifest.identifier,
-  VerifyToolManifest.identifier,
-  AcceptanceEvidenceManifest.identifier,
   NorthCXAgentManifest.identifier,
   // `northcx-cloud-sandbox`: allowed because a share-visitor run gets its own
   // fresh per-topic sandbox session, not the creator's. The `lh` CLI JWT
@@ -309,20 +300,6 @@ export const AGENT_SHARE_NO_DATA_GRANT_BUILTIN_IDENTIFIERS = new Set<string>([
 ]);
 
 const builtinToolRegistry: NorthCXBuiltinTool[] = [
-  {
-    discoverable: false,
-    hidden: true,
-    identifier: AcceptanceEvidenceManifest.identifier,
-    manifest: AcceptanceEvidenceManifest,
-    type: 'builtin',
-  },
-  {
-    discoverable: false,
-    hidden: true,
-    identifier: VerifyToolManifest.identifier,
-    manifest: VerifyToolManifest,
-    type: 'builtin',
-  },
   {
     discoverable: false,
     hidden: true,
@@ -565,29 +542,6 @@ const builtinToolRegistry: NorthCXBuiltinTool[] = [
     hidden: true,
     identifier: UserInteractionManifest.identifier,
     manifest: UserInteractionManifest,
-    type: 'builtin',
-  },
-  {
-    discoverable: false,
-    hidden: true,
-    identifier: GoalSupervisorManifest.identifier,
-    manifest: GoalSupervisorManifest,
-    type: 'builtin',
-  },
-  {
-    discoverable: false,
-    hidden: true,
-    identifier: GoalReportManifest.identifier,
-    manifest: GoalReportManifest,
-    type: 'builtin',
-  },
-  {
-    // Hidden from the Tools popover (a goal starts from `/goal`), but
-    // discoverable so the activator can enable it when the user asks for a goal
-    // in plain words or wants a rejected goal proposal redone.
-    hidden: true,
-    identifier: GoalManifest.identifier,
-    manifest: GoalManifest,
     type: 'builtin',
   },
   {

@@ -1,15 +1,10 @@
 export type OnboardingBasicKey = 'firstChat' | 'importTasks' | 'inviteMembers';
 
-export type OnboardingConnectKey = 'directory' | 'goal' | 'knowledge' | 'site';
-
-export type SiteConnectState = 'none' | 'seen' | 'waiting';
+export type OnboardingConnectKey = 'directory' | 'knowledge';
 
 export interface OnboardingFacts {
   directoryCount?: number;
-  goalCount?: number;
   knowledgeBaseCount?: number;
-  siteCount?: number;
-  sitesSeen?: boolean;
   taskCount?: number;
   topicCount?: number;
   workspaceMemberCount?: number;
@@ -24,7 +19,6 @@ export interface OnboardingConnection {
   count: number;
   done: boolean;
   key: OnboardingConnectKey;
-  site?: SiteConnectState;
 }
 
 export interface OnboardingChecklist {
@@ -49,20 +43,14 @@ const basicDone = (key: OnboardingBasicKey, facts: OnboardingFacts): boolean | u
   }
 };
 
-const siteState = ({ siteCount = 0, sitesSeen }: OnboardingFacts): SiteConnectState =>
-  sitesSeen ? 'seen' : siteCount > 0 ? 'waiting' : 'none';
-
-const connection = (
-  key: Exclude<OnboardingConnectKey, 'site'>,
-  count = 0,
-): OnboardingConnection => ({
+const connection = (key: OnboardingConnectKey, count = 0): OnboardingConnection => ({
   count,
   done: count > 0,
   key,
 });
 
 export const getOnboardingChecklist = (
-  { canReviewSites, inWorkspace }: { canReviewSites: boolean; inWorkspace: boolean },
+  { inWorkspace }: { inWorkspace: boolean },
   facts: OnboardingFacts,
 ): OnboardingChecklist => {
   const keys: OnboardingBasicKey[] = inWorkspace
@@ -70,18 +58,13 @@ export const getOnboardingChecklist = (
     : ['importTasks', 'firstChat'];
   const resolved = keys.map((key) => ({ done: basicDone(key, facts), key }));
   const basics = resolved.map(({ done, key }) => ({ done: done === true, key }));
-  const site = siteState(facts);
 
   return {
     basics,
     completed: basics.filter((step) => step.done).length,
     connect: [
       connection('directory', facts.directoryCount),
-      ...(canReviewSites
-        ? [{ count: facts.siteCount ?? 0, done: site === 'seen', key: 'site' as const, site }]
-        : []),
       connection('knowledge', facts.knowledgeBaseCount),
-      connection('goal', facts.goalCount),
     ],
     loading: resolved.some((step) => step.done === undefined),
     total: basics.length,

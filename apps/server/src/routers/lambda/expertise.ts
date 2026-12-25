@@ -255,16 +255,10 @@ export const expertiseRouter = router({
     }),
 
   /**
-   * The reviewer's own rules, grouped, plus how many rejected rounds are still waiting to be
-   * read. The backlog travels with the list because an empty page has to say *why* it is empty —
-   * distillation only fires when a later round lands, so old rejections never arrive on their own.
+   * The reviewer's own rules, grouped.
    */
   listRules: expertiseProcedure.query(async ({ ctx }) => {
-    const [groups, backlogRounds] = await Promise.all([
-      ctx.expertiseModel.listRules(),
-      ctx.expertiseModel.countUndistilledRejectionRounds(),
-    ]);
-    return { backlogRounds, groups };
+    return { groups: await ctx.expertiseModel.listRules() };
   }),
 
   /** The rejections one rule was distilled from, linked back to the acceptance round. */

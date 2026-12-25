@@ -1,8 +1,6 @@
 import {
   deriveOperationEditedFiles,
-  deriveOperationGoals,
   type OperationEditedFile,
-  type OperationGoal,
   withoutCoveredFiles,
 } from '@northcx/builtin-tools/operationArtifacts';
 import { LOADING_FLAT } from '@northcx/const';
@@ -46,7 +44,6 @@ export type TopicPreviewItem =
   | {
       blocks: AssistantContentBlock[];
       editedFiles: OperationEditedFile[];
-      goals: OperationGoal[];
       kind: ConversationTailKind;
       // The rows above the answer, sent only when this round is the whole topic:
       // the list then top-aligns them instead of filling the screen with history.
@@ -129,7 +126,6 @@ const readTopicPreview = async (
       deriveOperationEditedFiles(children, !!workRootOperationId),
       roundWorks,
     ),
-    goals: deriveOperationGoals(children),
     kind: tail.kind,
     leading: leading as UIChatMessage[] | null,
     message,

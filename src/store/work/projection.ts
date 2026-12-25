@@ -1,9 +1,9 @@
 import type {
-  ListedWorkType,
   TopicPullRequestItem,
   WorkListItem,
   WorkSkillProvider,
   WorkSummaryItem,
+  WorkType,
   WorkVersionItem,
   WorkVisibility,
 } from '@northcx/types';
@@ -21,7 +21,7 @@ export const AGENT_WORKS_LIMIT = 4;
 
 export interface WorkspaceWorksParams {
   provider?: WorkSkillProvider;
-  type?: ListedWorkType;
+  type?: WorkType;
   visibility?: WorkVisibility;
   /** Only shapes the SWR sync key; the replica scope already partitions by workspace. */
   workspaceId: string | null;

@@ -17,7 +17,7 @@ export interface UseConversationChatInputUiStateParams {
  *
  * Use when:
  * - A composer renders send / stop affordances inside a conversation. Every host
- *   (main chat, task run drawer, acceptance rail) has to react the same way to a
+ *   (main chat, task run drawer) has to react the same way to a
  *   run that is in flight: Stop, plus Send beside it for the queued follow-up —
  *   never a bare Send that reads as "the run has finished".
  *

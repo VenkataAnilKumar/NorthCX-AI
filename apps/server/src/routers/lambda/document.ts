@@ -59,7 +59,7 @@ const getFreeDocumentHistorySince = () => {
 
 /**
  * Credit a document written inside an agent run to that run as a Work version,
- * so run consumers (a Goal harvesting a Task's deliverables) can find it. Agents
+ * so the run's Works list it. Agents
  * that write through the `lh doc` CLI never pass through a tool runtime, which is
  * where document Work is otherwise registered.
  *

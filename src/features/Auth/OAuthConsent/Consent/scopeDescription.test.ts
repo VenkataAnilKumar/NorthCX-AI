@@ -13,15 +13,6 @@ describe('scopeDescriptionKey', () => {
     expect(scopeDescriptionKey('openid')).toBe('consent.scope.openid');
   });
 
-  it('describes a site review differently from an acceptance review', () => {
-    expect(scopeDescriptionKey('acceptance:review', 'site')).toBe(
-      'consent.scope.acceptance-review-site',
-    );
-    expect(scopeDescriptionKey('acceptance:review', 'acceptance')).toBe(
-      'consent.scope.acceptance-review',
-    );
-  });
-
   it('has a consent description for every API scope an OAuth client can request', () => {
     const missing = OAUTH_API_SCOPES.filter(
       (scope) => !(scopeDescriptionKey(scope) in (oauth as Record<string, string>)),

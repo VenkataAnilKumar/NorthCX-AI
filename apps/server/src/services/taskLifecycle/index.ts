@@ -43,20 +43,18 @@ import {
 import { notifyTaskRunFailed } from '@/business/server/task/notifyTaskRunFailed';
 import { onTaskRunCompleted } from '@/business/server/task/onTaskRunCompleted';
 import { BriefModel } from '@/database/models/brief';
-import { GoalModel } from '@/database/models/goal';
 import { MessageModel } from '@/database/models/message';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
-import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { taskRunSettleReason } from '@/server/services/agentRuntime/completionReason';
-import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 import { getLLMGenerationTracingService } from '@/server/services/llmGenerationTracing';
 import { SystemAgentService } from '@/server/services/systemAgent';
 import { postTaskRunToChannel } from '@/server/services/task/channelDelivery';
 import { TaskResultBridgeService } from '@/server/services/taskResultBridge';
+import { resolveFailedRunStatus } from '@/server/services/taskRunner/failedRunStatus';
 import { createTaskSchedulerModule } from '@/server/services/taskScheduler';
 
 import { cancelOnOwnRunEnd, hasRequest } from './ownRunRequests';
@@ -141,7 +139,7 @@ export class TaskLifecycleService {
   /**
    * Handle topic completion — the core lifecycle method.
    *
-   * Flow: updateHeartbeat → updateTopicStatus → handoff → review → checkpoint
+   * Flow: updateHeartbeat → updateTopicStatus → handoff → brief → checkpoint
    */
   async onTopicComplete(params: TopicCompleteParams): Promise<void> {
     const {
@@ -177,13 +175,6 @@ export class TaskLifecycleService {
     await this.taskModel.updateHeartbeat(taskId);
 
     const currentTask = await this.taskModel.findById(taskId);
-
-    // Whether a confirmed verify plan owns this run's delivery acceptance. Set in
-    // the 'done' branch; gates both the pause-for-review skip and (below) the
-    // creator callback — for verify-bound runs the callback is deferred to the
-    // verify settle path (driveTaskFromVerify) so the creator never consumes an
-    // output before verify has accepted it.
-    let verifyBound = false;
 
     if (reason === 'done') {
       // An automation tick whose agent reported it had nothing to do settles as
@@ -235,33 +226,15 @@ export class TaskLifecycleService {
         }
       }
 
-      // 3. Delivery acceptance now runs through Verify: the verify
-      //    run settles asynchronously (agent verifier) and drives the task to its
-      //    terminal state via `driveTaskFromVerify`. The legacy eval-rubric
-      //    auto-review is removed; this branch only lets the task go on to the
-      //    brief + post-tick transition, and the verify-bound check below makes it
-      //    "let go" so verify owns the completion decision.
-
       // 4. Synthesize a programmatic brief for the user (auto mode only).
       //    The agent-driven `createBrief` tool path stays the default until
       //    the GrowthBook flag flips. See for the rollout plan.
-      //
-      //    Goal Task rounds are deliberately silent. The coordinator can run
-      //    many attempts on one Task before it converges, and a card per round
-      //    buries the one moment that actually needs the user — the decision
-      //    gate the coordinator opens when the attempt budget runs out.
-      const isGoalLoopRound =
-        !!currentTask &&
-        !!(await new GoalModel(this.db, this.userId, this.workspaceId).findByGraphTask(
-          currentTask.id,
-        ));
       //
       //    A task that posts its results to a Channel writes its brief after the
       //    post (step 8) instead: a run whose answer landed there needs no inbox
       //    copy, and one the Channel refused falls back to the brief.
       const synthesizesBrief =
         !skipped &&
-        !isGoalLoopRound &&
         getBriefMode(currentTask) === 'auto' &&
         !!currentTask &&
         !!topicId &&
@@ -307,30 +280,12 @@ export class TaskLifecycleService {
       //      'scheduled' to wait for the next tick. They never auto-pause
       //      on success — only `reason === 'error'` below puts them in
       //      'paused' for human attention.
-      //    - Goal-owned root tasks complete immediately. The Goal coordinator
-      //      owns the broader delivery decision and cannot consume a task that
-      //      merely stays running after its topic has already finished.
       //    - Subtasks complete immediately. Their parent owns the broader
       //      delivery decision, so pausing every successful child for a second
       //      user review stalls an otherwise autonomous task graph. Completing
       //      the child also unlocks its downstream siblings.
       //    - Root non-automation tasks keep the legacy "pause for user review"
       //      behavior: their result is the user-facing delivery boundary.
-      // "Let go" for verify-bound runs: when a confirmed verify plan exists for
-      // this op, delivery acceptance is decided asynchronously by Verify
-      // (driveTaskFromVerify completes / pauses the task on settle), so we must
-      // NOT pause-for-review here — the task stays running until verify settles.
-      // Best-effort: a verify-read failure must never break the task lifecycle.
-      try {
-        const verifyRun = await new VerifyRunModel(
-          this.db,
-          this.userId,
-          this.workspaceId,
-        ).findByOperation(params.operationId);
-        verifyBound = Boolean(verifyRun?.planConfirmedAt);
-      } catch (error) {
-        log('verify-bound check failed for op=%s (non-fatal): %O', params.operationId, error);
-      }
 
       if (currentTask) {
         const completionRequestedByCurrentOperation = hasRequest(currentTask, params.operationId);
@@ -352,21 +307,16 @@ export class TaskLifecycleService {
           // failed — the live `error` alone would silently self-heal.
           await this.recordAutomationRecovery(currentTask);
           await this.taskModel.updateStatus(taskId, 'scheduled', { error: null });
-        } else if (!verifyBound && completionRequestedByCurrentOperation) {
-          // The request is consumed with the status write: a rejected acceptance
-          // delivery can withdraw it while the handoff / brief above runs, and
-          // then the run ends as an undelivered one, paused for review.
+        } else if (completionRequestedByCurrentOperation) {
+          // The request is consumed with the status write. A newer run can withdraw
+          // it while the handoff / brief above is written, and then this run ends
+          // paused for review.
           const completed = await this.completeTask(currentTask, params.operationId);
           if (!completed)
             await this.taskModel.updateStatusIfCurrent(taskId, 'running', 'paused', {
               error: null,
             });
-        } else if (!verifyBound && params.runTrigger === 'goal' && !currentTask.parentTaskId) {
-          await this.taskModel.updateStatusIfCurrent(taskId, 'running', 'completed', {
-            completedAt: new Date(),
-            error: null,
-          });
-        } else if (!verifyBound && currentTask.parentTaskId) {
+        } else if (currentTask.parentTaskId) {
           const checkpoint = this.taskModel.getCheckpointConfig(currentTask);
           if (checkpoint.topic?.after) {
             await this.taskModel.updateStatusIfCurrent(taskId, 'running', 'paused', {
@@ -375,7 +325,7 @@ export class TaskLifecycleService {
           } else {
             await this.completeTask(currentTask);
           }
-        } else if (!verifyBound && this.taskModel.shouldPauseOnTopicComplete(currentTask)) {
+        } else if (this.taskModel.shouldPauseOnTopicComplete(currentTask)) {
           await this.taskModel.updateStatus(taskId, 'paused', { error: null });
         }
       }
@@ -440,11 +390,10 @@ export class TaskLifecycleService {
 
       // 8. A task with a Channel delivery posts the run's answer (text and cards) there as its
       //    Agent's message, once per run. A Channel that refuses the post skips only this run.
-      //    A verify-bound run posts only once Verify accepts it (driveTaskFromVerify), so the
-      //    Channel never reads an output a later verdict rejects. A skipped tick
+      //    A skipped tick
       //    has no answer to post.
       let channelPost: Awaited<ReturnType<typeof postTaskRunToChannel>> | undefined;
-      if (currentTask && !verifyBound && !skipped)
+      if (currentTask && !skipped)
         channelPost = await postTaskRunToChannel(this.db, {
           operationId: params.operationId,
           scope: { userId: this.userId, workspaceId: this.workspaceId },
@@ -460,8 +409,8 @@ export class TaskLifecycleService {
 
       // 9. The brief step 4 left for after the Channel post. Skipped only when the
       //    Channel has the run's answer (`posted`) or the run chose to say nothing
-      //    (`silent`); a refused or failed post, and a verify-bound run whose post
-      //    waits on Verify, still brief in the inbox.
+      //    (`silent`); a refused or failed post
+      //    still briefs in the inbox.
       if (briefAfterChannelPost)
         await this.synthesizeTopicBrief(
           taskId,
@@ -590,18 +539,12 @@ export class TaskLifecycleService {
       // no-ops; a notification failure must never affect the task lifecycle).
       // Only the structured `errorCode` crosses the slot boundary; raw error
       // text stays on the task.
-      //  - A Goal Task's failed run is the coordinator's to recover: it retries,
-      //    reroutes or opens a decision gate, and that gate is what the person
-      //    gets. Only runs the coordinator dispatched count: a manual rerun of a
-      //    Task kept under a paused or finished goal has nobody recovering it.
       //  - Automation ticks report as automation health: heartbeat ticks can
       //    fire every few seconds, so they only notify at the fuse-stop moment;
       //    low-frequency scheduled ticks notify on every failure.
       //  - Everything else (manual runs, ad-hoc tasks) notifies once per run.
-      const coordinatedByGoal = runTrigger === 'goal';
-      if (coordinatedByGoal || !currentTask) {
-        // The goal coordinator owns recovery and the user-facing decision; a
-        // task deleted mid-run has no page left to link to.
+      if (!currentTask) {
+        // A task deleted mid-run has no page left to link to.
       } else if (currentTask.automationMode && isAutomationTick) {
         if (runTrigger === 'schedule' || pausedByFuse) {
           // Spread from a variable so an override slot without `failureCause` still type-checks.
@@ -656,12 +599,7 @@ export class TaskLifecycleService {
     // racing `on-topic-complete` could observe the pre-transition status and
     // silently drop the only callback for automation tasks that become terminal
     // in this path (e.g. a scheduled task hitting its execution cap).
-    //
-    // Verify-bound runs DEFER the callback to the verify settle path
-    // (driveTaskFromVerify): the delivery isn't accepted until verify settles, so
-    // the creator must not receive/act on the output here — if verify later fails,
-    // the unaccepted output would already have been consumed.
-    if (!verifyBound) await this.bridgeResultToCreator(params);
+    await this.bridgeResultToCreator(params);
 
     // Heartbeat re-arm: re-read task state (status / context may have just
     // been mutated by the branches above) and decide whether to publish the
@@ -1046,15 +984,10 @@ export class TaskLifecycleService {
     { reachedChannel = false }: { reachedChannel?: boolean } = {},
   ): Promise<void> {
     try {
-      const reviewConfig = this.taskModel.getReviewConfig(currentTask);
       const decisionInput = {
-        hasReviewConfigEnabled: !!reviewConfig?.enabled,
         isTrivialContent: isTrivialAssistantContent(lastAssistantContent),
         reachedChannel,
         reason,
-        // We've already returned upstream when reviewTerminated was true; the
-        // remaining decision lives in shouldEmitTopicBrief itself.
-        reviewTerminated: false,
         task: currentTask,
       };
 

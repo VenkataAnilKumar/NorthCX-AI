@@ -881,7 +881,6 @@ export const execAgentTurn = async (
     selectedSkillIds,
     selectedToolIds,
     topicBoundDeviceId: turn.topicBoundDeviceId,
-    viewedGoal: appContext?.viewedGoal,
   });
 
   // A plain chat send returns here and leaves the init to the step-0 worker.

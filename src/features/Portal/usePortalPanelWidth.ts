@@ -12,7 +12,7 @@ import {
 /**
  * Shared width state for every surface that hosts the Portal in a right-hand
  * panel: the same per-view min/default widths and drag persistence. Pass a
- * `scope` (e.g. 'goal') so the surface remembers its widths independently of
+ * `scope` (e.g. 'task') so the surface remembers its widths independently of
  * the chat conversation; scoped surfaces also ignore the chat legacy width.
  */
 export const usePortalPanelWidth = (viewType?: PortalViewType | null, scope?: string) => {

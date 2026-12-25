@@ -11,7 +11,6 @@ import pMap from 'p-map';
 
 import { AgentDocumentModel, canReadDocument } from '@/database/models/agentDocuments';
 import { FileModel } from '@/database/models/file';
-import { GoalModel } from '@/database/models/goal';
 import { ProjectModel } from '@/database/models/project';
 import { TaskModel } from '@/database/models/task';
 import { TopicModel } from '@/database/models/topic';
@@ -130,10 +129,6 @@ export const revokedContextSources = async (ctx: ReplayAccessContext, sourceIds:
           }
           case 'task': {
             return !!(await new TaskModel(ctx.db, ctx.userId, ctx.workspaceId).findById(id));
-          }
-          case 'goal': {
-            const goal = await new GoalModel(ctx.db, ctx.userId, ctx.workspaceId).findById(id);
-            return !!goal && (!goal.projectId || !!(await projects.findById(goal.projectId)));
           }
           case 'topic': {
             const topic = await new TopicModel(ctx.db, ctx.userId, ctx.workspaceId, undefined, {

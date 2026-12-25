@@ -25,8 +25,7 @@ const STORAGE_READ_CONCURRENCY = 5;
 
 /**
  * The user's own skill library: skills that belong to the user rather than to
- * one agent, so any agent or run can load them — a goal batch's execution plan
- * is one, and stays reusable after the goal ends.
+ * one agent, so any agent or run can load them.
  *
  * Every run lists the library (name and description) and can activate a skill
  * by name; a run that names a skill in its plugins — `user-skills:<name>` — gets
@@ -293,7 +292,7 @@ export class UserSkillService {
   /**
    * Bodies (and scripts) of just the skills a run pins or names.
    * `trustedGenerated` lists generated skills the run's own Task names: those
-   * load even through a workspace-public agent (it is the goal's own plan).
+   * load even through a workspace-public agent (it is the plan that Task was written from).
    */
   loadRuntimeSkills = async (
     identifiers: Iterable<string>,

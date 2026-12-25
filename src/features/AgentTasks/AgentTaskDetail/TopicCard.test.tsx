@@ -32,9 +32,6 @@ vi.mock('@/hooks/useActivityTime', () => ({
 // None of these render for this activity; they are stubbed only to keep the
 // reply editor's upload stack and the verify feature out of the module graph.
 vi.mock('./RunReplyEditor', () => ({ default: () => null }));
-vi.mock('./RunVerifyDetail', () => ({ default: () => null }));
-vi.mock('./RunVerifyTag', () => ({ default: () => null }));
-
 // The follow-up's own behaviour lives in useRunFollowUp.test.ts; this file only
 // covers the card's wiring to it.
 vi.mock('./useRunFollowUp', () => ({

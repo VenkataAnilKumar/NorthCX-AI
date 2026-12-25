@@ -16,7 +16,6 @@ import HomeInbox from '@/features/HomeInbox';
 import type { RailContentState } from '@/features/HomeInbox/railContentState';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
 import { useChatStore } from '@/store/chat';
-import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useTaskStore } from '@/store/task';
@@ -25,7 +24,6 @@ import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import { HOME_ENTITY_PORTAL_SCOPE, isAcceptancePortalView } from './acceptancePortalView';
 import { useHomeMinimalLayout } from './CustomizeModal/useHomeCustomization';
 import { useHomeSpacing } from './homeDensity';
 import HomeHeader from './HomeHeader';
@@ -48,7 +46,6 @@ import { RAIL_INBOX_PROPS, resolveRailEmpty, resolveRailVisibility } from './rai
 // no-op. Lazy so the home bundle doesn't pay for the chat stack until a run is
 // actually opened.
 const TopicChatDrawer = lazy(() => import('@/features/AgentTasks/AgentTaskDetail/TopicChatDrawer'));
-const AcceptancePortalDrawer = lazy(() => import('./AcceptancePortalDrawer'));
 
 /** Trailing gutter that keeps the rail's cards off the page's scroll lane. */
 const RAIL_GUTTER = 14;
@@ -414,14 +411,10 @@ const Home = memo(() => {
   const [inputValue, setInputValue] = useState('');
 
   const drawerTopicId = useTaskStore(taskDetailSelectors.activeTopicDrawerTopicId);
-  const portalViewType = useChatStore(chatPortalSelectors.currentViewType);
-  const acceptancePortalOpen = isAcceptancePortalView(portalViewType);
   // Mount the drawer on first open and keep it mounted afterwards, so its
   // close animation can play instead of the panel vanishing with the state.
   const [drawerMounted, setDrawerMounted] = useState(false);
   if (drawerTopicId && !drawerMounted) setDrawerMounted(true);
-  const [acceptanceDrawerMounted, setAcceptanceDrawerMounted] = useState(false);
-  if (acceptancePortalOpen && !acceptanceDrawerMounted) setAcceptanceDrawerMounted(true);
   const railVisible = resolveRailVisibility({ hiddenWidgets, isLogin, showHomeRail, usageActive });
   const railCollapsed = !railVisible;
   /**
@@ -476,11 +469,6 @@ const Home = memo(() => {
       {drawerMounted && (
         <Suspense fallback={null}>
           <TopicChatDrawer />
-        </Suspense>
-      )}
-      {acceptanceDrawerMounted && (
-        <Suspense fallback={null}>
-          <AcceptancePortalDrawer />
         </Suspense>
       )}
     </>
@@ -563,8 +551,8 @@ const Home = memo(() => {
           inert={contentCollapsed}
         >
           {/* The inbox reads assistant replies, which carry internal entity
-              links; only the acceptance drawer can show a detail here. */}
-          <EntityLinkHostProvider portal={HOME_ENTITY_PORTAL_SCOPE}>
+              links; Home has no side panel, so they open their own page. */}
+          <EntityLinkHostProvider portal={false}>
             <HomeInbox
               {...RAIL_INBOX_PROPS}
               variant={'rail'}

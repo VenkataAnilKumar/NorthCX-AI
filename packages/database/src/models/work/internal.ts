@@ -274,7 +274,7 @@ export const resourceDeletedField = sql<boolean>`case ${works.resourceType} when
  * the resource-page galleries. Those surfaces hide orphans instead of rendering
  * them as full-size cards that only a click reveals as gone; the Work row and
  * its version history stay untouched (removing them would also drop project
- * and goal references), so a restored resource brings its card back.
+ * references), so a restored resource brings its card back.
  *
  * Requires the same LEFT JOINs as {@link resourceDeletedField} plus the
  * {@link currentVersions} join:

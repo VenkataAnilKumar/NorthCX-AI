@@ -4,7 +4,6 @@ import { scopeDescriptionKey } from './scopeDescription';
 
 /** Scope families with their own icon; any other family falls back to `other`. */
 const ICON_FAMILIES = [
-  'acceptance',
   'agent',
   'artifact',
   'bot',
@@ -67,10 +66,7 @@ const iconFor = (scope: string): ScopeItemIcon => {
  * `offline_access` is the connection lasting until revoked, listed last. Every
  * other scope keeps its own row, in request order.
  */
-export const scopeItemsFor = (
-  scopes: string[],
-  reviewKind?: 'acceptance' | 'site',
-): ScopeItem[] => {
+export const scopeItemsFor = (scopes: string[]): ScopeItem[] => {
   const items: ScopeItem[] = [];
   const identity = scopes.filter((scope) => IDENTITY_SCOPES.has(scope));
 
@@ -98,7 +94,7 @@ export const scopeItemsFor = (
       code: isOAuthApiScope(scope) ? scope : undefined,
       icon: iconFor(scope),
       key: scope,
-      titleKey: scopeDescriptionKey(scope, reviewKind),
+      titleKey: scopeDescriptionKey(scope),
     });
   }
 

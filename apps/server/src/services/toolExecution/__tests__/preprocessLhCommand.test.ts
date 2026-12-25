@@ -496,9 +496,6 @@ describe('signDeviceRunToken', () => {
     expect(buildDeviceLhEnv({})).toBeUndefined();
   });
 
-  // Regression: only the workspace scope travelled to the device, so `lh goal
-  // plan` there failed with "Current manager operation ID required" and a goal
-  // whose manager ran on a device never left planning.
   it('passes the run id, in personal runs too', () => {
     expect(buildDeviceLhEnv({ operationId: 'op-1' })).toEqual({ NORTHCX_OPERATION_ID: 'op-1' });
     expect(buildDeviceLhEnv({ operationId: 'op-1', workspaceId: 'ws-1' })).toEqual({

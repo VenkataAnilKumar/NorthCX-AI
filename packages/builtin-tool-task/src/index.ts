@@ -27,7 +27,6 @@ export {
   selectAssignableMembers,
 } from './listWorkspaceMembers';
 export { TaskIdentifier, TaskManifest } from './manifest';
-export { normalizeSetTaskVerifyParams } from './setTaskVerify';
 export { systemPrompt } from './systemRole';
 export {
   describeTaskModelChange,
@@ -35,11 +34,5 @@ export {
   toTaskModelConfigPatch,
 } from './taskModel';
 export { resolveTaskOpenTarget, taskResultState } from './taskRef';
-export type {
-  CreateGoalParams,
-  CreateGoalState,
-  GoalCriterionDraft,
-  ListWorkspaceMembersParams,
-  ListWorkspaceMembersState,
-} from './types';
+export type { ListWorkspaceMembersParams, ListWorkspaceMembersState } from './types';
 export { TaskApiName } from './types';

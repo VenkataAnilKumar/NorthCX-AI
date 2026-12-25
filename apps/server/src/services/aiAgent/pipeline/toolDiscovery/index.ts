@@ -1,6 +1,5 @@
 import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
-import { GoalIdentifier, isGoalIdentifier, isGoalPrompt } from '@northcx/builtin-tool-goal';
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
 import { generateSystemPrompt, RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
@@ -104,16 +103,8 @@ export const discoverTools = async (
 ): Promise<ToolDiscoveryResult> => {
   /** Filled below when the run borrows connectors; returned as run context. */
   let connectorOwnershipNote: string | undefined;
-  const {
-    agentConfig,
-    appContext,
-    canUseDevice,
-    model,
-    prompt,
-    provider,
-    resolvedAgentId,
-    shareGate,
-  } = ctx;
+  const { agentConfig, appContext, canUseDevice, model, provider, resolvedAgentId, shareGate } =
+    ctx;
   const {
     additionalPluginIds,
     attachedFileIds,
@@ -189,12 +180,9 @@ export const discoverTools = async (
     historyMessagesCache ??= await loadHistoryMessages();
     return historyMessagesCache;
   };
-  const isGoalTurn = isGoalPrompt(prompt);
   const isInGroupMember = appContext?.orchestrationRole === 'member' && !appContext?.threadId;
   const historyMessages =
-    disableTools || exclusivePluginIds || isGoalTurn || isInGroupMember
-      ? []
-      : await readHistoryMessages();
+    disableTools || exclusivePluginIds || isInGroupMember ? [] : await readHistoryMessages();
   const effectiveSelectedToolIds = collectSelectedToolIds(historyMessages, selectedToolIds, {
     hasMentionedAgents,
     isGroupConversation: !!appContext?.groupId,
@@ -210,20 +198,16 @@ export const discoverTools = async (
   // one; agent configs already do so through `parsePluginEntry`.
   let agentPlugins: string[] = exclusivePluginIds
     ? [...new Set(exclusivePluginIds.map(normalizeBuiltinToolIdentifier))]
-    : isGoalTurn
-      ? [GoalIdentifier]
-      : [
-          ...new Set([
-            // An agent that enabled the goal or dashboard tool before its
-            // rename still carries the legacy id; resolve it to the current one.
-            ...configuredPluginIds.map((id) => (isGoalIdentifier(id) ? GoalIdentifier : id)),
-            ...[
-              ...(additionalPluginIds || []),
-              ...effectiveSelectedToolIds,
-              ...(shareGate ? getShareGrantActivatedPluginIds(shareGate) : []),
-            ].map(normalizeBuiltinToolIdentifier),
-          ]),
-        ];
+    : [
+        ...new Set([
+          ...configuredPluginIds,
+          ...[
+            ...(additionalPluginIds || []),
+            ...effectiveSelectedToolIds,
+            ...(shareGate ? getShareGrantActivatedPluginIds(shareGate) : []),
+          ].map(normalizeBuiltinToolIdentifier),
+        ]),
+      ];
 
   // Share allowlist runs EARLY, before connector resolution / credential
   // decryption / stale-tool refresh scheduling — otherwise an ungranted HTTP
@@ -239,27 +223,25 @@ export const discoverTools = async (
   }
 
   // Connected tools are discoverable by default in ordinary agent runs.
-  // An exact toolset (verify agent, goal supervisor) names
-  // its tools itself, so the agent's switches do not apply to it.
+  // An exact toolset names its tools itself, so the agent's switches do not apply to it.
   const optedInIds = [...getOptedInPluginIds(agentConfig?.plugins), ...(ctx.autoSkillIds ?? [])];
   const discoverByDefault = toolMode === 'agent';
-  const connectorActivationRequest =
-    exclusivePluginIds || isGoalTurn
-      ? undefined
-      : {
-          disabledIds: disabledPluginIds,
-          hasActivator: hasConnectorActivator(
-            agentConfig.chatConfig,
-            agentPlugins,
-            disabledPluginIds,
-          ),
-          optedInIds,
-          turnIds: [
-            ...(additionalPluginIds || []),
-            ...effectiveSelectedToolIds.filter((id) => id !== 'northcx-agent-management'),
-            ...(shareGate ? getShareGrantActivatedPluginIds(shareGate) : []),
-          ],
-        };
+  const connectorActivationRequest = exclusivePluginIds
+    ? undefined
+    : {
+        disabledIds: disabledPluginIds,
+        hasActivator: hasConnectorActivator(
+          agentConfig.chatConfig,
+          agentPlugins,
+          disabledPluginIds,
+        ),
+        optedInIds,
+        turnIds: [
+          ...(additionalPluginIds || []),
+          ...effectiveSelectedToolIds.filter((id) => id !== 'northcx-agent-management'),
+          ...(shareGate ? getShareGrantActivatedPluginIds(shareGate) : []),
+        ],
+      };
   const connectorActivation =
     connectorActivationRequest &&
     resolveConnectorActivation({ ...connectorActivationRequest, discoverByDefault });
@@ -305,7 +287,6 @@ export const discoverTools = async (
           (identifier) => !AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS.has(identifier),
         ),
         exclusivePluginIds,
-        isGoalTurn,
         // A share run reads what the share grants instead.
         disabledPluginIds,
         optedInIds: new Set(optedInIds),
@@ -641,9 +622,7 @@ export const discoverTools = async (
         ...activeDiscoverableConnectorManifests,
       ],
       agentConfig: {
-        chatConfig: isGoalTurn
-          ? { ...agentConfig.chatConfig, toolMode: 'custom' }
-          : (agentConfig.chatConfig ?? undefined),
+        chatConfig: agentConfig.chatConfig ?? undefined,
         plugins: agentPlugins,
       },
       allowedConnectorIds,
@@ -689,11 +668,7 @@ export const discoverTools = async (
     toolsResult = toolsEngine.generateToolsDetailed({
       model,
       provider,
-      ...initialToolSelection(
-        pluginIds,
-        isGoalTurn ? { toolMode: 'custom' } : agentConfig.chatConfig,
-        !!exclusivePluginIds,
-      ),
+      ...initialToolSelection(pluginIds, agentConfig.chatConfig, !!exclusivePluginIds),
     });
 
     tools = toolsResult.tools;
@@ -884,7 +859,7 @@ export const discoverTools = async (
     hasAgentDocuments,
     credentialFactsPromise,
     implicitBuiltinSkillIds:
-      !disableTools && !exclusivePluginIds && !isGoalTurn && !shareGate
+      !disableTools && !exclusivePluginIds && !shareGate
         ? getImplicitBuiltinSkillIds(agentConfig.createdAt, agentConfig.chatConfig)
         : [],
     hasEnabledKnowledgeBases,

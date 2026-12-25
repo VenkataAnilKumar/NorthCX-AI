@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import {
   appendParagraphsToEditorJson,
   buildConfirmedDraft,
-  buildGoalSeed,
   preserveOriginalInstruction,
   shouldConfirmIntent,
 } from './taskIntent';
@@ -12,7 +11,6 @@ import {
 const analysis = (patch: Partial<TaskIntentAnalysis> = {}): TaskIntentAnalysis => ({
   clarifications: [],
   confidence: 'high',
-  kind: 'task',
   refinedInstruction: 'Fix the typo in the README title.',
   summary: 'Fix a typo.',
   title: 'Fix README typo',
@@ -24,11 +22,10 @@ describe('shouldConfirmIntent', () => {
     expect(shouldConfirmIntent(analysis())).toBe(false);
   });
 
-  it('stops for a question, a goal, or a reading the model is unsure of', () => {
+  it('stops for a question or a reading the model is unsure of', () => {
     expect(shouldConfirmIntent(analysis({ clarifications: [{ question: 'Which repo?' }] }))).toBe(
       true,
     );
-    expect(shouldConfirmIntent(analysis({ kind: 'goal' }))).toBe(true);
     expect(shouldConfirmIntent(analysis({ confidence: 'medium' }))).toBe(true);
   });
 });
@@ -129,27 +126,5 @@ describe('buildConfirmedDraft', () => {
 
     expect(result.instruction).toBe('edited by hand');
     expect(result.editorData).toBe(reviewed);
-  });
-});
-
-describe('buildGoalSeed', () => {
-  it('carries the answers already given into the goal handoff', () => {
-    const seed = buildGoalSeed({
-      analysis: analysis({
-        clarifications: [{ question: 'Which metric?' }],
-        kind: 'goal',
-        refinedInstruction: 'Keep the p95 latency under the agreed bar.',
-        title: 'Hold p95 latency',
-      }),
-      answers: { 0: 'p95 API latency' },
-      heading: 'Clarifications',
-      instruction: 'keep latency low',
-    });
-
-    expect(seed.title).toBe('Hold p95 latency');
-    // The instruction handed over is the one the user reviewed, not the draft.
-    expect(seed.requirement).toBe(
-      'keep latency low\n\n## Clarifications\n- Which metric? p95 API latency',
-    );
   });
 });

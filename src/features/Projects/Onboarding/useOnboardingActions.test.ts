@@ -10,7 +10,6 @@ const mocks = vi.hoisted(() => ({
   dismissed: false,
   navigate: vi.fn(),
   openAddDirectoryModal: vi.fn(),
-  openSiteModal: vi.fn(),
 }));
 
 vi.mock('@/store/global', () => ({
@@ -24,7 +23,6 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => mocks.navigate,
 }));
 vi.mock('../KnowledgeBases/AddKnowledgeBaseModal', () => ({ openAddKnowledgeBaseModal: vi.fn() }));
-vi.mock('../Review/SiteFormModal', () => ({ openSiteModal: mocks.openSiteModal }));
 vi.mock('../WorkingDirectories/AddDirectoryModal', () => ({
   openAddDirectoryModal: mocks.openAddDirectoryModal,
 }));
@@ -57,22 +55,13 @@ describe('useOnboardingActions', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('sends Invite to the workspace member settings, where people are invited', () => {
-    const { result } = renderHook(() => useOnboardingActions(detail, vi.fn()));
+    const { result } = renderHook(() => useOnboardingActions(detail));
     result.current.inviteMembers();
     expect(mocks.navigate).toHaveBeenCalledWith('/settings/members');
   });
 
-  it('opens the add-site dialog when there is no site, and Advanced settings, where Sites live, once there is one', () => {
-    const { result } = renderHook(() => useOnboardingActions(detail, vi.fn()));
-    result.current.openConnection({ count: 0, done: false, key: 'site', site: 'none' });
-    expect(mocks.openSiteModal).toHaveBeenCalledTimes(1);
-
-    result.current.openConnection({ count: 1, done: false, key: 'site', site: 'waiting' });
-    expect(mocks.navigate).toHaveBeenCalledWith('/project/launch/settings/advanced');
-  });
-
   it('opens the add-folder dialog until a folder is connected', () => {
-    const { result } = renderHook(() => useOnboardingActions(detail, vi.fn()));
+    const { result } = renderHook(() => useOnboardingActions(detail));
     result.current.openConnection({ count: 0, done: false, key: 'directory' });
     expect(mocks.openAddDirectoryModal).toHaveBeenCalledWith('prj_1');
   });

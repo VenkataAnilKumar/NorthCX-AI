@@ -599,17 +599,6 @@ const RuleDocument = ({
                     {t('rules.sources.openMaterial')}
                   </a>
                 )}
-                {source.acceptanceId && (
-                  <a
-                    className={styles.link}
-                    href={`/acceptance/${source.acceptanceId}`}
-                    rel={'noreferrer'}
-                    target={'_blank'}
-                  >
-                    <Icon icon={ClipboardCheckIcon} />
-                    {t('rules.sources.open')}
-                  </a>
-                )}
               </Flexbox>
               {(source.reviewerComment || source.example) && (
                 <p className={styles.quote}>{source.reviewerComment || source.example}</p>

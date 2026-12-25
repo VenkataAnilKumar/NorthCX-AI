@@ -91,32 +91,4 @@ describe('TaskExecutor.onAfterCall — portal auto-open', () => {
 
     expect(mocks.openTaskDetail).not.toHaveBeenCalled();
   });
-
-  // Note: Work registration is no longer done inside the executor. It now runs
-  // at the tool-execution dispatch layer (`invokeExecutor`), driven by the
-  // manifest `work` config — covered by the dispatch-layer + shared-extractor
-  // tests instead.
-  it('applies verify config and refreshes the task detail', async () => {
-    const result = await taskExecutor.setTaskVerify(
-      {
-        enabled: true,
-        identifier: 'TASK-1',
-        requirement: 'Ship tested output',
-      },
-      { agentId: 'agent-1' } as any,
-    );
-
-    expect(result.success).toBe(true);
-    expect(mocks.updateVerifyConfig).toHaveBeenCalledWith({
-      id: 'TASK-1',
-      verify: {
-        enabled: true,
-        requirement: 'Ship tested output',
-      },
-    });
-    expect(mocks.internalRefreshTaskDetail).toHaveBeenCalledWith('TASK-1');
-    // The executor itself no longer registers Work or touches the work caches.
-    expect(mocks.registerTask).not.toHaveBeenCalled();
-    expect(mocks.refreshVersions).not.toHaveBeenCalled();
-  });
 });

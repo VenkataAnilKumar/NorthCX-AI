@@ -27,7 +27,6 @@ import northcxNotebook from './northcx-notebook';
 import northcxPageAgent from './northcx-page-agent';
 import northcxSkillStore from './northcx-skill-store';
 import northcxSkills from './northcx-skills';
-import northcxTask from './northcx-task';
 import northcxUserInteraction from './northcx-user-interaction';
 import northcxUserMemory from './northcx-user-memory';
 import northcxWebBrowsing from './northcx-web-browsing';
@@ -104,7 +103,6 @@ const toolsetModules: ToolsetFixtureModule[] = [
   northcxPageAgent,
   northcxSkillStore,
   northcxSkills,
-  northcxTask,
   northcxUserInteraction,
   northcxUserMemory,
   northcxWebBrowsing,

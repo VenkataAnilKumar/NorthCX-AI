@@ -3,9 +3,9 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { interactionPathFor } from './acceptanceReview';
 import {
   APP_SIGN_IN_STARTED_COOKIE,
+  interactionPathFor,
   markAppSignInStarted,
   signedInDuringAppAuthorization,
 } from './appSignIn';
@@ -197,9 +197,9 @@ describe('signedInDuringAppAuthorization', () => {
 });
 
 describe('interactionPathFor', () => {
-  it('routes both prompts of an app with its own sign-in pages to the app sign-in route', () => {
-    expect(interactionPathFor('example-desktop', 'login', 'u1')).toBe('/oidc/app-sign-in/u1');
-    expect(interactionPathFor('example-mobile', 'consent', 'u1')).toBe('/oidc/app-sign-in/u1');
-    expect(interactionPathFor('northcx-desktop', 'login', 'u1')).toBe('/oauth/consent/u1');
+  it('routes an app with its own sign-in pages to the app sign-in route', () => {
+    expect(interactionPathFor('example-desktop', 'u1')).toBe('/oidc/app-sign-in/u1');
+    expect(interactionPathFor('example-mobile', 'u1')).toBe('/oidc/app-sign-in/u1');
+    expect(interactionPathFor('northcx-desktop', 'u1')).toBe('/oauth/consent/u1');
   });
 });

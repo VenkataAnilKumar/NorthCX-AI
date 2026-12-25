@@ -57,7 +57,6 @@ import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
 import AssigneeAvatar from '../../features/AssigneeAvatar';
 import { useTopicDrawerArtifactPortal } from '../../hooks/useTopicDrawerArtifactPortal';
-import TaskAcceptanceWaitNotice from '../TaskAcceptanceWaitNotice';
 import FeedbackInput from './FeedbackInput';
 
 const SHARE_ICON_SIZE = { blockSize: 32, size: 16 } as const;
@@ -70,10 +69,6 @@ const EXPANDED_PANEL_WIDTH = 'min(960px, calc(100vw - 16px))';
 export interface TopicChatDrawerBodyProps {
   /** The assignee that owns this Topic's messages and runtime. */
   agentId: string;
-  /** Whether the follow-up composer starts expanded. @default false */
-  defaultInputExpanded?: boolean;
-  /** Whether to hide the collapse action once the composer is expanded. @default false */
-  disableInputCollapse?: boolean;
   /** Expand and focus the reply composer whenever this changes — bumped when the
       drawer is opened with conversational intent (e.g. the brief's "Continue
       chat"). */
@@ -100,14 +95,7 @@ export interface TopicChatDrawerBodyProps {
  * - The isolated conversation surface, reconnecting to its active gateway operation.
  */
 export const TopicChatDrawerBody = memo<TopicChatDrawerBodyProps>(
-  ({
-    agentId,
-    defaultInputExpanded,
-    disableInputCollapse,
-    inputFocusRequest,
-    runningOperation,
-    topicId,
-  }) => {
+  ({ agentId, inputFocusRequest, runningOperation, topicId }) => {
     const isLogin = useUserStore(authSelectors.isLogin);
     const useHydrateAgentConfig = useAgentStore((s) => s.useHydrateAgentConfig);
 
@@ -147,17 +135,7 @@ export const TopicChatDrawerBody = memo<TopicChatDrawerBodyProps>(
               <ChatList disableActionsBar itemContent={itemContent} />
             </Flexbox>
             <Flexbox gap={8} paddingBlock={'0 12px'} paddingInline={12} style={{ flexShrink: 0 }}>
-              {/* A run whose agent stopped but whose acceptance round has not
-                  settled still reads as running; say what it waits on. */}
-              <TaskAcceptanceWaitNotice
-                activity={drawerActivity}
-                runningOperation={currentRunningOperation}
-              />
-              <FeedbackInput
-                defaultExpanded={defaultInputExpanded}
-                disableCollapse={disableInputCollapse}
-                focusRequest={inputFocusRequest}
-              />
+              <FeedbackInput focusRequest={inputFocusRequest} />
             </Flexbox>
           </Flexbox>
         </TaskCardScopeProvider>
@@ -175,7 +153,7 @@ export interface TopicChatDrawerProps {
 }
 
 const TopicChatDrawer = memo<TopicChatDrawerProps>(({ defaultExpanded = false }) => {
-  const { t } = useTranslation(['chat', 'common', 'verify']);
+  const { t } = useTranslation(['chat', 'common']);
   const navigate = useWorkspaceAwareNavigate();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const topicId = useTaskStore(taskDetailSelectors.activeTopicDrawerTopicId);
@@ -413,7 +391,7 @@ const TopicChatDrawer = memo<TopicChatDrawerProps>(({ defaultExpanded = false })
         disabled={!topicPageUrl}
         icon={ExternalLink}
         size={SHARE_ICON_SIZE}
-        title={t('report.actions.openInBrowser', { ns: 'verify' })}
+        title={t('openInBrowser')}
         onClick={() => {
           if (!topicPageUrl) return;
           openTrustedExternalUrl(topicPageUrl);

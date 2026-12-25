@@ -21,18 +21,6 @@ vi.mock('@/server/services/taskScheduler', () => ({
   createTaskSchedulerModule: () => fakeScheduler,
 }));
 
-vi.mock('@/database/models/verifyRun', () => ({
-  VerifyRunModel: vi.fn(function () {
-    return { findByOperation: vi.fn().mockResolvedValue(undefined) };
-  }),
-}));
-
-vi.mock('@/database/models/goal', () => ({
-  GoalModel: vi.fn(function () {
-    return { findByGraphTask: vi.fn().mockResolvedValue(undefined) };
-  }),
-}));
-
 const notifyCompleted = vi.fn().mockResolvedValue(undefined);
 const notifyFailed = vi.fn().mockResolvedValue(undefined);
 vi.mock('@/business/server/task/notifyScheduledTaskResult', () => ({

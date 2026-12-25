@@ -3,11 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lambdaClient } from './lambda';
 
 /**
- * A shared topic page that renders a `role='verify'` message used to fire
- * `verify.getVerifyState` / `verify.listResults`. Those run on an authed
- * procedure, so an anonymous viewer got 401, and the global 401 handler then
- * sent the reader to /signin with reason=sessionExpired — or logged a signed-in
- * reader out. A public share page must never do either because of a side query
+ * A shared topic page can render something that asks for the reader's own
+ * tasks. That runs on an authed procedure, so an anonymous viewer gets 401, and
+ * the global 401 handler used to send the reader to /signin with
+ * reason=sessionExpired — or log a signed-in reader out. A public share page must never do either because of a side query
  * it cannot authorize.
  */
 
@@ -59,26 +58,22 @@ describe('lambdaClient 401 handling on a public share page', () => {
     fetchMock.mockReset();
   });
 
-  it('does not send an anonymous reader to /signin when verify.getVerifyState is 401', async () => {
+  it('does not send an anonymous reader to /signin when task.detail is 401', async () => {
     userState.isSignedIn = false;
-    fetchMock.mockResolvedValue(unauthorized('verify.getVerifyState'));
+    fetchMock.mockResolvedValue(unauthorized('task.detail'));
 
-    await expect(
-      lambdaClient.verify.getVerifyState.query({ operationId: 'op_r1018' }),
-    ).rejects.toBeDefined();
+    await expect(lambdaClient.task.detail.query({ id: 'T-1' })).rejects.toBeDefined();
     // the handler awaits dynamic imports before redirecting
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(openLogin).not.toHaveBeenCalled();
   });
 
-  it('does not log a signed-in non-owner out when verify.listResults is 401', async () => {
+  it('does not log a signed-in non-owner out when task.list is 401', async () => {
     userState.isSignedIn = true;
-    fetchMock.mockResolvedValue(unauthorized('verify.listResults'));
+    fetchMock.mockResolvedValue(unauthorized('task.list'));
 
-    await expect(
-      lambdaClient.verify.listResults.query({ operationId: 'op_r1018' }),
-    ).rejects.toBeDefined();
+    await expect(lambdaClient.task.list.query({})).rejects.toBeDefined();
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(logout).not.toHaveBeenCalled();
@@ -107,11 +102,9 @@ describe('lambdaClient 401 handling outside share pages', () => {
 
   it('asks a reader without a session to sign in, without the session-expired notice', async () => {
     userState.isSignedIn = false;
-    fetchMock.mockResolvedValue(unauthorized('verify.getVerifyState'));
+    fetchMock.mockResolvedValue(unauthorized('task.detail'));
 
-    await expect(
-      lambdaClient.verify.getVerifyState.query({ operationId: 'op_1' }),
-    ).rejects.toBeDefined();
+    await expect(lambdaClient.task.detail.query({ id: 'T-1' })).rejects.toBeDefined();
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(openLogin).toHaveBeenCalledTimes(1);
@@ -120,11 +113,9 @@ describe('lambdaClient 401 handling outside share pages', () => {
 
   it('still logs a signed-in user out with reason=sessionExpired', async () => {
     userState.isSignedIn = true;
-    fetchMock.mockResolvedValue(unauthorized('verify.listResults'));
+    fetchMock.mockResolvedValue(unauthorized('task.list'));
 
-    await expect(
-      lambdaClient.verify.listResults.query({ operationId: 'op_1' }),
-    ).rejects.toBeDefined();
+    await expect(lambdaClient.task.list.query({})).rejects.toBeDefined();
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(logout).toHaveBeenCalledTimes(1);

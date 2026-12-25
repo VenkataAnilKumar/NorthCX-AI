@@ -9,8 +9,7 @@ import { decisionModelProviders } from '../decisionModelProviders';
 import { type ModelRef } from '../serviceModelState';
 import ModelLabel from './ModelLabel';
 
-/** `vision` is the chat models that can read images. */
-export type ModelKind = 'asr' | 'chat' | 'decision' | 'embedding' | 'vision';
+export type ModelKind = 'asr' | 'chat' | 'decision' | 'embedding';
 
 // northcx-design-ignore DETAIL-NO-EMPTY: with no enabled model the picker still offers its follow item, so the list is never empty
 export const toOptionValue = ({ model, provider }: ModelRef) => `${provider}/${model}`;
@@ -41,14 +40,12 @@ export const useModelOptions = (kind: ModelKind) => {
       kind === 'decision'
         ? decisionModelProviders(decisionModels ?? [], enabledProviders ?? [], runtimeConfig)
         : providers;
-    const hideable = kind === 'chat' || kind === 'vision' || kind === 'decision';
+    const hideable = kind === 'chat' || kind === 'decision';
     const withModels = candidates
       .map((provider) => ({
         ...provider,
         children: provider.children.filter(
-          (model) =>
-            (kind !== 'vision' || model.abilities?.vision) &&
-            !(hideable && isModelHidden?.(model.id, provider.id)),
+          (model) => !(hideable && isModelHidden?.(model.id, provider.id)),
         ),
       }))
       .filter((provider) => provider.children.length > 0);

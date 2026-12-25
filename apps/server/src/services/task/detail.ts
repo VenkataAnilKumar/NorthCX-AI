@@ -15,18 +15,15 @@ import {
 import pMap from 'p-map';
 
 import { AgentModel } from '@/database/models/agent';
-import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { TaskLabelModel } from '@/database/models/taskLabel';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { UserModel } from '@/database/models/user';
-import { VerifyRunModel } from '@/database/models/verifyRun';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { NorthCXDatabase } from '@/database/type';
 
 import { extractFileIdsFromEditorData } from '../file/extractFileIdsFromEditorData';
 import { resolveAttachmentMetadata } from '../file/resolveAttachments';
-import { resolveTaskAcceptance } from '../verify/taskAcceptanceResolution';
 import { collapseActivityLog } from './collapseActivityLog';
 import { projectTaskDetailState } from './detailProjection';
 
@@ -125,8 +122,6 @@ export class TaskDetailService {
       comments,
       activityLogs,
       workspace,
-      acceptance,
-      goal,
       labels,
       descendantReads,
       depTasks,
@@ -140,11 +135,6 @@ export class TaskDetailService {
       commentsPromise,
       this.taskModel.getActivities(task.id, TASK_DETAIL_ACTIVITY_LIMIT).catch(() => []),
       this.taskModel.getTreePinnedDocuments(task.id).catch(() => emptyWorkspace),
-      resolveTaskAcceptance(this.db, this.userId, task.id, this.workspaceId).catch(() => undefined),
-      // The goal this task belongs to, so the page can link back to it
-      new GoalGraphModel(this.db, this.userId, this.workspaceId)
-        .findGoalByTaskId(task.id)
-        .catch(() => undefined),
       new TaskLabelModel(this.db, this.userId, this.workspaceId).getTaskLabels(task.id),
       descendantsPromise.then((descendants) => this.loadDescendantReads(descendants)),
       dependenciesPromise.then((deps) =>
@@ -344,9 +334,9 @@ export class TaskDetailService {
       for (const id of [log.payload?.fromId, log.payload?.toId]) if (id) target.add(id);
     }
 
-    // Authors, attachments and run verdicts only need what was read above, so
+    // Authors and attachments only need what was read above, so
     // they share the last round trip instead of taking one each.
-    const [authorMap, allFileMetadata, verifyByOperation] = await Promise.all([
+    const [authorMap, allFileMetadata] = await Promise.all([
       this.resolveAuthors(agentIds, userIds),
       resolveAttachmentMetadata({
         db: this.db,
@@ -354,14 +344,6 @@ export class TaskDetailService {
         userId: this.userId,
         workspaceId: this.workspaceId,
       }),
-      // Every run row answers "and did it pass?" on its own (with counts). Without this the
-      // activity feed lists rounds that all look alike, and the only way to learn
-      // a round's verdict is to leave for the acceptance page.
-      new VerifyRunModel(this.db, this.userId, this.workspaceId)
-        .findByOperations(
-          topics.map((t) => t.operationId).filter((id): id is string => Boolean(id)),
-        )
-        .catch(() => new Map()),
     ]);
     const fileById = new Map(allFileMetadata.map((f) => [f.id, f]));
     const taskFiles = taskFileIds.map((id) => fileById.get(id)).filter((f) => !!f);
@@ -381,7 +363,6 @@ export class TaskDetailService {
       ...topics.map((t) => {
         const handoff = t.handoff as TaskTopicHandoff | null;
         const topicAgentId = t.agentId ?? t.sourceTaskAssigneeAgentId ?? task.assigneeAgentId;
-        const verifyRun = t.operationId ? verifyByOperation.get(t.operationId) : undefined;
         return {
           author: topicAgentId ? authorMap.get(topicAgentId) : undefined,
           completedAt: toISO(t.completedAt),
@@ -401,19 +382,9 @@ export class TaskDetailService {
           time: toISO(t.createdAt),
           title: handoff?.title || t.title || UNTITLED_TOPIC_TITLE,
           // What opened this round. Without it the feed cannot distinguish a run
-          // the user started from one the goal coordinator / scheduler opened on its
+          // the user started from one the scheduler opened on its
           // own — they render identically apart from `#seq`.
           trigger: t.trigger ?? null,
-          verify: verifyRun
-            ? {
-                acceptanceId: verifyRun.acceptanceId,
-                passed: verifyRun.passed,
-                roundIndex: verifyRun.roundIndex,
-                runId: verifyRun.id,
-                status: verifyRun.status,
-                total: verifyRun.total,
-              }
-            : null,
           type: 'topic' as const,
         };
       }),
@@ -528,7 +499,6 @@ export class TaskDetailService {
       description: task.description,
       editorData: task.editorData ?? undefined,
       error: task.error,
-      goal: goal ?? null,
       files: taskFiles.length > 0 ? taskFiles : undefined,
       id: task.id,
       identifier: task.identifier,
@@ -541,9 +511,6 @@ export class TaskDetailService {
       startedAt: task.startedAt ? new Date(task.startedAt).toISOString() : undefined,
       status: task.status,
       userId: task.assigneeUserId,
-      verify: acceptance
-        ? { ...acceptance.config, requirement: acceptance.requirement }
-        : this.taskModel.getVerifyConfig(task),
       visibility: task.visibility,
       subtasks,
       activities: activities.length > 0 ? activities : undefined,

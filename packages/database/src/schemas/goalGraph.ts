@@ -1,15 +1,3 @@
-import type {
-  GoalDecisionAuthority,
-  GoalDecisionOption,
-  GoalDecisionStatus,
-  GoalEdgeKind,
-  GoalEventActorType,
-  GoalEventEntityType,
-  GoalEventType,
-  GoalNodeKind,
-  GoalNodeStatus,
-  GoalNodeWorkVersionRelation,
-} from '@northcx/types';
 import { isNotNull, sql } from 'drizzle-orm';
 import {
   check,
@@ -49,8 +37,8 @@ export const goalNodes = pgTable(
      * moves (`work` → `task`, and now `batch`), and a CHECK would pin it into
      * DDL and cost an ALTER on every rename.
      */
-    kind: text('kind').$type<GoalNodeKind>().notNull(),
-    status: text('status').$type<GoalNodeStatus>().default('proposed').notNull(),
+    kind: text('kind').notNull(),
+    status: text('status').default('proposed').notNull(),
     title: text('title').notNull(),
     description: text('description'),
     /** Responsible execution container. Valid only when kind is `task`. */
@@ -103,7 +91,7 @@ export const goalEdges = pgTable(
       .notNull(),
     sourceNodeId: uuid('source_node_id').notNull(),
     targetNodeId: uuid('target_node_id').notNull(),
-    kind: text('kind').$type<GoalEdgeKind>().notNull(),
+    kind: text('kind').notNull(),
     createdAt: createdAt(),
   },
   (t) => [
@@ -135,7 +123,7 @@ export const goalNodeWorkVersions = pgTable(
     workVersionId: uuid('work_version_id')
       .references(() => workVersions.id, { onDelete: 'cascade' })
       .notNull(),
-    relation: text('relation').$type<GoalNodeWorkVersionRelation>().notNull(),
+    relation: text('relation').notNull(),
     createdAt: createdAt(),
   },
   (t) => [
@@ -156,10 +144,10 @@ export const goalNodeDecisions = pgTable(
     nodeId: uuid('node_id')
       .references(() => goalNodes.id, { onDelete: 'cascade' })
       .notNull(),
-    authority: text('authority').$type<GoalDecisionAuthority>().notNull(),
-    status: text('status').$type<GoalDecisionStatus>().default('pending').notNull(),
+    authority: text('authority').notNull(),
+    status: text('status').default('pending').notNull(),
     question: text('question').notNull(),
-    options: jsonb('options').$type<GoalDecisionOption[]>(),
+    options: jsonb('options'),
     recommendedOptionId: text('recommended_option_id'),
     requestedUserId: text('requested_user_id').references(() => users.id, {
       onDelete: 'set null',
@@ -197,10 +185,10 @@ export const goalEvents = pgTable(
     goalId: text('goal_id')
       .references(() => goals.id, { onDelete: 'cascade' })
       .notNull(),
-    eventType: text('event_type').$type<GoalEventType>().notNull(),
-    entityType: text('entity_type').$type<GoalEventEntityType>().notNull(),
+    eventType: text('event_type').notNull(),
+    entityType: text('entity_type').notNull(),
     entityId: text('entity_id').notNull(),
-    actorType: text('actor_type').$type<GoalEventActorType>().notNull(),
+    actorType: text('actor_type').notNull(),
     actorId: text('actor_id'),
     taskId: text('task_id').references(() => tasks.id, { onDelete: 'set null' }),
     /** Root agent-runtime operation responsible for this transition, when applicable. */

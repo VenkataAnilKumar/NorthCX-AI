@@ -793,19 +793,16 @@ export default {
   'plans.features.earlyAccess': 'Early access to SOTA model',
   'plans.features.earlyAccessTooltip':
     'Some frontier models may only be open to subscribed users when the model is initially launched. This does not affect custom API keys.',
-  'plans.features.imageGeneration': 'Image generation',
   'plans.features.internet': 'Smart web search',
   'plans.features.plugins': 'Exclusive premium plugins',
   'plans.features.showAll': 'View all features',
   'plans.features.title': 'Premium features',
   'plans.features.unlimitedPages': 'Unlimited pages',
-  'plans.features.videoGeneration': 'Video generation',
   'plans.fileStorage.title': 'File storage',
   'plans.fileStorage.storagePayAsYouGo': 'Storage overages support pay-as-you-go billing',
   'plans.fileStorage.tooltip': 'File storage for storing files, images, and other data',
   'plans.free': 'Free',
   'plans.freeTrail': 'Register to get free trial of {{name}}, no credit card required',
-  'plans.image.count': 'Approximately {{number}} images',
   'plans.includes': 'Benefits include:',
   'plans.includesExtra': 'All benefits in {{name}}, plus:',
   'plans.knowledgeBase.desc': 'Use files and knowledge base in conversations',
@@ -924,9 +921,6 @@ export default {
   'plansModal.fileStorageLimit.desc':
     'Your file storage is full. Upgrade to keep uploading, or delete unused files on the <1>Library page</1> to free up space.',
   'plansModal.fileStorageLimit.title': 'Storage limit reached',
-  'plansModal.messengerWechat.desc':
-    'The WeChat System Bot is available on paid personal plans. Upgrade to connect and use it.',
-  'plansModal.messengerWechat.title': 'Connect WeChat after upgrading',
   'plansModal.modelAccess.desc':
     'This model is available on paid plans. Upgrade to use the full model lineup.',
   'plansModal.modelAccess.title': 'Unlock all models',

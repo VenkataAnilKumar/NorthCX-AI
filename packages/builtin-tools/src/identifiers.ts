@@ -1,5 +1,4 @@
 import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
-import { AcceptanceEvidenceManifest } from '@northcx/builtin-tool-acceptance-evidence';
 import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { AgentBuilderManifest } from '@northcx/builtin-tool-agent-builder';
 import { AgentDocumentsManifest } from '@northcx/builtin-tool-agent-documents';
@@ -18,11 +17,6 @@ import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@northcx/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
 import { CredsManifest } from '@northcx/builtin-tool-creds';
-import {
-  GoalManifest,
-  GoalReportManifest,
-  GoalSupervisorManifest,
-} from '@northcx/builtin-tool-goal';
 import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
@@ -37,7 +31,6 @@ import { selfFeedbackIntentManifest } from '@northcx/builtin-tool-self-iteration
 import { SkillStoreManifest } from '@northcx/builtin-tool-skill-store';
 import { SkillsManifest } from '@northcx/builtin-tool-skills';
 import { UserInteractionManifest } from '@northcx/builtin-tool-user-interaction';
-import { VerifyToolManifest } from '@northcx/builtin-tool-verify';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { WebhookDeliveryManifest, WebhookManifest } from '@northcx/builtin-tool-webhook';
 import { WorkManifest } from '@northcx/builtin-tool-work';
@@ -50,7 +43,6 @@ export const builtinToolIdentifiers: string[] = [
   WorkManifest.identifier,
   ...businessBuiltinTools.map((tool) => tool.identifier),
   A2uiManifest.identifier,
-  AcceptanceEvidenceManifest.identifier,
   AgentBuilderManifest.identifier,
   AgentDocumentsManifest.identifier,
   AgentManagementManifest.identifier,
@@ -63,9 +55,6 @@ export const builtinToolIdentifiers: string[] = [
   CredsManifest.identifier,
   GroupAgentBuilderManifest.identifier,
   GroupManagementManifest.identifier,
-  GoalManifest.identifier,
-  GoalSupervisorManifest.identifier,
-  GoalReportManifest.identifier,
   KnowledgeBaseManifest.identifier,
   BrowserManifest.identifier,
   LocalSystemManifest.identifier,
@@ -84,5 +73,4 @@ export const builtinToolIdentifiers: string[] = [
   WebBrowsingManifest.identifier,
   UserInteractionManifest.identifier,
   NorthCXAgentManifest.identifier,
-  VerifyToolManifest.identifier,
 ];

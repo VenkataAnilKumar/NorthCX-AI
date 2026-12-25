@@ -4,15 +4,7 @@ import { Icon, toast, Upload } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { validateVideoFileSize } from '@northcx/utils/client';
 import * as stylex from '@stylexjs/stylex';
-import {
-  CheckIcon,
-  FileUp,
-  LibraryBig,
-  PlusIcon,
-  Settings2Icon,
-  TargetIcon,
-  TypeIcon,
-} from 'lucide-react';
+import { CheckIcon, FileUp, LibraryBig, PlusIcon, Settings2Icon, TypeIcon } from 'lucide-react';
 import { memo, Suspense, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useInRouterContext, useLocation } from 'react-router';
@@ -33,7 +25,6 @@ import { useChatInputResourceAccess } from '../../hooks/useChatInputResourceAcce
 import { useChatInputUpload } from '../../hooks/useChatInputUpload';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
 import { useLargeFileLocalPath } from '../../hooks/useLargeFileLocalPath';
-import { insertGoalTag } from '../../InputEditor/ActionTag/goalTag';
 import { useChatInputStore } from '../../store';
 import { type ActionDropdownMenuItems } from '../components/ActionDropdown';
 import { ChatInputAction } from '../components/ChatInputAction';
@@ -113,7 +104,7 @@ const joinMenuGroups = (groups: ActionDropdownMenuItems[]): ActionDropdownMenuIt
 
 /**
  * Rows that act on the message being written and nothing else: attach a file,
- * mark the message as a goal, toggle the formatting toolbar. They work in any
+ * toggle the formatting toolbar. They work in any
  * composer, including one that has no conversation yet.
  */
 const useMessageMenuItems = (close: () => void) => {
@@ -170,22 +161,6 @@ const useMessageMenuItems = (close: () => void) => {
       },
     ];
 
-    // Goal creation has one canonical entry: drop the goal chip at the head of
-    // the composer. The agent then plans and calls builtin-goal.createGoal,
-    // regardless of whether this conversation already has a topic.
-    const goalItems: ActionDropdownMenuItems = [
-      {
-        icon: TargetIcon,
-        key: 'set-topic-goal',
-        // Same string as the chip it inserts: one label for the affordance,
-        // so the menu row and the chip can never drift apart.
-        label: tEditor('slash.goal'),
-        onClick: () => {
-          insertGoalTag(editor, tEditor('slash.goal'));
-        },
-      },
-    ];
-
     // Formatting toolbar toggle — trailing switch; toggle by clicking the switch or the whole row
     const typoItem: ActionDropdownMenuItems[number] = {
       checked: Boolean(showTypoBar),
@@ -196,7 +171,7 @@ const useMessageMenuItems = (close: () => void) => {
       type: 'switch',
     };
 
-    return { goalItems, typoItem, uploadItems };
+    return { typoItem, uploadItems };
   }, [
     agentId,
     canUploadAudio,
@@ -229,7 +204,7 @@ const useConversationPlusMenuItems = ({
   const { t: tSetting } = useTranslation('setting');
   const agentId = useAgentId();
   const { canConfigureResource } = useChatInputResourceAccess();
-  const { goalItems, typoItem, uploadItems } = useMessageMenuItems(close);
+  const { typoItem, uploadItems } = useMessageMenuItems(close);
 
   const { enableKnowledgeBase } = useServerConfigStore(featureFlagsSelectors);
 
@@ -338,13 +313,12 @@ const useConversationPlusMenuItems = ({
         ]
       : uploadItems;
 
-    // [attachments] | [tools · skills · vault] | [set goal] | [formatting · params]
-    return joinMenuGroups([attachmentsItems, coreItems, goalItems, formatItems]);
+    // [attachments] | [tools · skills · vault] | [formatting · params]
+    return joinMenuGroups([attachmentsItems, coreItems, formatItems]);
   }, [
     canConfigureResource,
     enableFC,
     enableKnowledgeBase,
-    goalItems,
     handleToggleParams,
     isAgentModeEnabled,
     isParamsPanelActive,
@@ -365,19 +339,16 @@ const useConversationPlusMenuItems = ({
  * The menu of a composer that starts a new conversation from outside one
  * (Home). There is no working sidebar to hand off to and no open agent whose
  * knowledge the picker would edit, so only the message rows remain:
- * [upload] | [set goal] | [formatting].
+ * [upload] | [formatting].
  */
 export const useLauncherPlusMenuItems = ({
   close,
 }: {
   close: () => void;
 }): ActionDropdownMenuItems => {
-  const { goalItems, typoItem, uploadItems } = useMessageMenuItems(close);
+  const { typoItem, uploadItems } = useMessageMenuItems(close);
 
-  return useMemo(
-    () => joinMenuGroups([uploadItems, goalItems, [typoItem]]),
-    [goalItems, typoItem, uploadItems],
-  );
+  return useMemo(() => joinMenuGroups([uploadItems, [typoItem]]), [typoItem, uploadItems]);
 };
 
 export const useMainPlusMenuItems = ({ close }: { close: () => void }): ActionDropdownMenuItems => {
@@ -463,7 +434,7 @@ const Plus = () => (
 );
 
 /**
- * The `+` of a composer that starts a new conversation (Home): upload, goal and
+ * The `+` of a composer that starts a new conversation (Home): upload and
  * formatting only. See `useLauncherPlusMenuItems`.
  */
 export const LauncherPlus = () => (

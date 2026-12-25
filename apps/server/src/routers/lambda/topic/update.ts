@@ -10,7 +10,6 @@ import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess'
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
 import { TopicRepository } from '@/database/repositories/topic';
 import { router } from '@/libs/trpc/lambda';
-import { GoalTopicHandoffService } from '@/server/services/goal/topicHandoff';
 import { TopicArchiveService } from '@/server/services/topicArchive';
 
 import { assertWorkspaceRowManageable } from '../_helpers/assertWorkspaceRowManageable';
@@ -164,23 +163,11 @@ export const updateRouter = router({
       // `assertCreatorTopicTargets` for why this guard sits at the RPC
       // boundary rather than in the model defaults.
       await assertCreatorTopicTargets(guardCtx(ctx), input.topicIds);
-      // A goal supervised from a moved topic follows it to the target agent;
-      // left on the previous agent it would keep dispatching there. The move
-      // and every handoff commit together, so a failed handoff never leaves a
-      // topic moved without its goal. Moving first locks the topic rows, and
-      // the goals bound to them are locked and checked after it.
-      const workspaceId = ctx.workspaceId ?? undefined;
-      return ctx.serverDB.transaction(async (tx) => {
-        await new TopicRepository(tx, ctx.userId, workspaceId).batchMoveToAgent(
-          input.topicIds,
-          input.targetAgentId,
-        );
-        const goalHandoff = new GoalTopicHandoffService(tx, ctx.userId, workspaceId);
-        const goals = await goalHandoff.lockFollowing(input.topicIds, input.targetAgentId);
-        for (const goal of goals)
-          assertWorkspaceRowManageable(ctx, goal.userId, 'goal', { allowAdmin: true });
-        return { movedGoalIds: await goalHandoff.handOver(goals, input.targetAgentId) };
-      });
+      await new TopicRepository(
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      ).batchMoveToAgent(input.topicIds, input.targetAgentId);
     }),
   cancelRateLimitContinuation: topicProcedure
     .use(withScopedPermission('topic:update'))

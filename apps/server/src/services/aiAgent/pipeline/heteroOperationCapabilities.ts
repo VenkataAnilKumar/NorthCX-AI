@@ -1,21 +1,7 @@
-import { isGoalPrompt } from '@northcx/builtin-tool-goal';
-
 import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
 
 /**
  * What a heterogeneous run's operation token may do.
- *
- * `goal:manage` lets the CLI create a goal the agent supervises from this
- * conversation (`lh goal create --conversation`), or bind an existing one to it
- * (`lh goal bind-topic`, which the `/goal` instructions route a named goal to). The token is exposed to the
- * always-installed CLI, so it follows who started the run, not what it says:
- * a turn the user sent (a chat message, or one they scheduled) gets it however
- * they word the ask, since users say "run a goal" as often as they type `/goal`.
- * Runs the server starts on its own — Task runs, goal planning and supervision
- * turns, background-result deliveries, cron, inbox and SCM wakeups — and
- * Channel or bot messages, whose sender may not be the owner, get it only from
- * an explicit `/goal`. That keeps a goal from spawning goals of its own. A goal
- * a user-sent run creates binds to that user's topic, where its tray shows it.
  *
  * `channel:read` and `channel:message` let a Channel dispatch read its own conversation
  * (`lh channel history|message`) and ask Agents in the requester's other Channels
@@ -24,12 +10,6 @@ import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
  *
  * `channel:post` gives a person's own Topic turn the directory and explicit-target text
  * posts as the running Agent. It grants no Channel history, progress updates or Agent asks.
- *
- * `acceptance:evidence` lets a Task run file evidence into its own verification
- * round (`lh acceptance run result submit|ingest --operation`). That round is
- * owned by the operation's creator, so on a device logged in as another member
- * the token is the only identity that can reach it. Only a Task run has a
- * round to file into.
  *
  * `work:write` lets every run register the files and links it produced as Work
  * cards under its reply (`lh work create|update`). The Work lands in the run's
@@ -50,7 +30,7 @@ import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
  * `vault:request` lets a run the user sent in their own conversation post a
  * credential card there (`lh vault request`): they save or allow the keys on it,
  * and the agent's next run in that conversation gets them in its environment.
- * Only that run gets it, for the same reason as `goal:manage`: a Task run, a
+ * Only that run gets it, because the token follows who started the run: a Task run, a
  * server-started run, a turn another agent sent and a share visitor's run do
  * not answer the owner's own words, and a Channel run asks on the Channel's own
  * card (`channel:read`).
@@ -58,7 +38,6 @@ import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
  * Renewal copies the minted claims, so a run never gains any of them later.
  */
 export const heteroOperationCapabilities = (
-  prompt: unknown,
   options: {
     /**
      * The turn answers a message another agent, a bot user or a provider event put in the
@@ -70,8 +49,7 @@ export const heteroOperationCapabilities = (
     /** Whether this deployment provides Channels to the requester. */
     channelsEnabled?: boolean;
     /**
-     * A share visitor drives the run. It gets only the run's own callbacks:
-     * a goal or acceptance round it created would belong to the creator.
+     * A share visitor drives the run. It gets only the run's own callbacks.
      */
     shareVisitor?: boolean;
     taskId?: string;
@@ -96,8 +74,6 @@ export const heteroOperationCapabilities = (
     ...(options.channel ? (['channel:read', 'channel:message'] as const) : []),
     'hetero:finish',
     'hetero:intervention:read',
-    ...(isGoalPrompt(prompt) || directUserTurn ? (['goal:manage'] as const) : []),
-    ...(options.taskId ? (['acceptance:evidence'] as const) : []),
     'tools:exec',
     ...(ownTopicTurn && options.channelsEnabled ? (['channel:post'] as const) : []),
     ...(ownTopicTurn ? (['vault:request'] as const) : []),

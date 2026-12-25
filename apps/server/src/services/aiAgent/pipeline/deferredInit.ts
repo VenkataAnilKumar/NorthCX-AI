@@ -124,7 +124,6 @@ const restoreRunContext = async (
       // The caller's own value, not the resolved topic: history is read from
       // it, so a turn that opened a new topic reads none.
       topicId: request.requestedTopicId,
-      viewedGoal: request.viewedGoal,
     } as ExecRunContext['appContext'],
     assistantMessageId: origin.assistantMessageId,
     autoSkillIds: state.world?.autoSkillIds ?? [],

@@ -13,7 +13,6 @@ import * as keyRegistry from './keys';
  * - You removed or migrated a key → delete its entry here too.
  */
 const LEGACY_SWR_KEYS = [
-  'acceptanceCollaborationKeys.conversation',
   'agentConfigKeys.search',
   'agentHomeKeys.topics',
   'authKeys.oidcClientMetadata',
@@ -50,8 +49,6 @@ const LEGACY_SWR_KEYS = [
   'gatewayKeys.reconnect',
   'globalKeys.serverVersion',
   'globalKeys.systemStatus',
-  'goalKeys.pendingClarifications',
-  'goalKeys.pendingForIsland',
   'imageKeys.generationStatus',
   'imessageKeys.bridgeStatus',
   'inboxKeys.unreadCount',
@@ -95,8 +92,6 @@ const LEGACY_SWR_KEYS = [
   'userMemoryKeys.preferences',
   'userMemoryKeys.retrieve',
   'userMemoryKeys.tags',
-  'verifyKeys.acceptancePurgePreview',
-  'verifyKeys.runAcceptanceRound',
   'videoKeys.generationStatus',
   'workKeys.conversation',
   'workKeys.versions',

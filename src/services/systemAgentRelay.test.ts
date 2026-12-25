@@ -1,4 +1,3 @@
-import { DEFAULT_VERIFY_PLAN_MODEL, DEFAULT_VERIFY_PLAN_PROVIDER } from '@northcx/business-const';
 import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,9 +6,7 @@ import { oneShotRelay } from '@/services/llmRelay';
 import { useUserStore } from '@/store/user';
 
 import { expertiseService } from './expertise';
-import { goalService } from './goal';
 import { taskService } from './task';
-import { verifyService } from './verify';
 
 vi.mock('@/libs/trpc/client', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -21,21 +18,9 @@ vi.mock('@/libs/trpc/client', async (importOriginal) => ({
       distillRules: { mutate: vi.fn(async () => ({})) },
       judgeRuleDirections: { mutate: vi.fn(async () => ({ judged: 0 })) },
     },
-    goal: {
-      advance: { mutate: vi.fn(async () => ({ data: {} })) },
-      tick: { mutate: vi.fn(async () => ({ data: {} })) },
-    },
     task: {
       analyzeIntent: { mutate: vi.fn(async () => ({})) },
-      runReview: { mutate: vi.fn(async () => ({ data: {} })) },
       synthesizeInstruction: { mutate: vi.fn(async () => ({})) },
-    },
-    verify: {
-      executeVerify: { mutate: vi.fn(async () => []) },
-      generateCriteria: { mutate: vi.fn(async () => []) },
-      generateDraftPlan: { mutate: vi.fn(async () => []) },
-      generateGoalCriteria: { mutate: vi.fn(async () => []) },
-      generateGoalPlan: { mutate: vi.fn(async () => undefined) },
     },
   },
 }));
@@ -67,14 +52,14 @@ describe('system-agent browser entries and the one-shot relay', () => {
         settings: {
           systemAgent: {
             expertise: { enabled: true, model: 'qwen3-1.7b', provider: 'lmstudio' },
-            goal: { enabled: true, model: 'qwen3:1.7b', provider: 'ollama' },
+            taskDraft: { enabled: true, model: 'qwen3:1.7b', provider: 'ollama' },
           },
         } as any,
       });
     });
   });
 
-  describe('goal model (task intent, goal criteria)', () => {
+  describe('task drafting model', () => {
     it('analyzeIntent', async () => {
       const params = { instruction: 'ship it' };
       await taskService.analyzeIntent(params);
@@ -89,47 +74,6 @@ describe('system-agent browser entries and the one-shot relay', () => {
 
       expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
       expect(lambdaClient.task.synthesizeInstruction.mutate).toHaveBeenCalledWith(
-        params,
-        RELAY_OPTIONS,
-      );
-    });
-
-    it('generateGoalCriteria', async () => {
-      const params = { goal: 'ship it' };
-      await verifyService.generateGoalCriteria(params);
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
-      expect(lambdaClient.verify.generateGoalCriteria.mutate).toHaveBeenCalledWith(
-        params,
-        RELAY_OPTIONS,
-      );
-    });
-
-    // `goal.advance` / `goal.tick` decompose and explore the goal inline, on
-    // the goal model, inside the request.
-    it('goal advance', async () => {
-      await goalService.advance('goal-1');
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
-      expect(lambdaClient.goal.advance.mutate).toHaveBeenCalledWith(
-        { id: 'goal-1' },
-        RELAY_OPTIONS,
-      );
-    });
-
-    it('goal tick', async () => {
-      await goalService.tick('goal-1');
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
-      expect(lambdaClient.goal.tick.mutate).toHaveBeenCalledWith({ id: 'goal-1' }, RELAY_OPTIONS);
-    });
-
-    it('generateGoalPlan', async () => {
-      const params = { goal: 'ship it' };
-      await verifyService.generateGoalPlan(params);
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
-      expect(lambdaClient.verify.generateGoalPlan.mutate).toHaveBeenCalledWith(
         params,
         RELAY_OPTIONS,
       );
@@ -182,65 +126,6 @@ describe('system-agent browser entries and the one-shot relay', () => {
 
       expect(oneShotRelay.run).toHaveBeenCalledWith('lmstudio', expect.any(Function));
       expect(lambdaClient.expertise.draftDomain.mutate).toHaveBeenCalledWith(params, RELAY_OPTIONS);
-    });
-  });
-
-  describe('verify', () => {
-    it('generateCriteria runs on the pinned plan model', async () => {
-      const params = { goal: 'ship it' };
-      await verifyService.generateCriteria(params);
-
-      expect(DEFAULT_VERIFY_PLAN_MODEL).toBeTruthy();
-      expect(oneShotRelay.run).toHaveBeenCalledWith(
-        DEFAULT_VERIFY_PLAN_PROVIDER,
-        expect.any(Function),
-      );
-      expect(lambdaClient.verify.generateCriteria.mutate).toHaveBeenCalledWith(
-        params,
-        RELAY_OPTIONS,
-      );
-    });
-
-    it('generateDraftPlan runs on the pinned plan model', async () => {
-      const params = { goal: 'ship it', operationId: 'op' };
-      await verifyService.generateDraftPlan(params);
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith(
-        DEFAULT_VERIFY_PLAN_PROVIDER,
-        expect.any(Function),
-      );
-      expect(lambdaClient.verify.generateDraftPlan.mutate).toHaveBeenCalledWith(
-        params,
-        RELAY_OPTIONS,
-      );
-    });
-
-    it('executeVerify runs on the model it names', async () => {
-      const params = {
-        deliverable: 'd',
-        goal: 'g',
-        modelConfig: { model: 'qwen3:1.7b', provider: 'ollama' },
-        operationId: 'op',
-      };
-      await verifyService.executeVerify(params);
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
-      expect(lambdaClient.verify.executeVerify.mutate).toHaveBeenCalledWith(params, RELAY_OPTIONS);
-    });
-  });
-
-  describe('task review', () => {
-    // The judge model is resolved on the server (task judge, else the topic
-    // model), so any device provider this tab runs is reason to stand by.
-    it('runReview stands by for every device provider this tab runs', async () => {
-      await taskService.runReview('task-1', { content: 'done' });
-
-      const providers = vi.mocked(oneShotRelay.run).mock.calls[0][0] as () => string[];
-      expect(providers()).toEqual(['ollama', 'lmstudio']);
-      expect(lambdaClient.task.runReview.mutate).toHaveBeenCalledWith(
-        { content: 'done', id: 'task-1' },
-        RELAY_OPTIONS,
-      );
     });
   });
 });

@@ -4,12 +4,7 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import type { ProjectDetail } from '@/store/project';
 
 import { openAddKnowledgeBaseModal } from '../KnowledgeBases/AddKnowledgeBaseModal';
-import {
-  getProjectGoalsPath,
-  getProjectSettingsPath,
-  getProjectTasksPath,
-} from '../Layout/navigation';
-import { openSiteModal } from '../Review/SiteFormModal';
+import { getProjectSettingsPath, getProjectTasksPath } from '../Layout/navigation';
 import { useCanManageProject } from '../useCanManageProject';
 import { openAddDirectoryModal } from '../WorkingDirectories/AddDirectoryModal';
 import type { OnboardingConnection } from './steps';
@@ -22,7 +17,7 @@ export const useOnboardingCardAllowed = (projectId: string) => {
   return canManage && !dismissed;
 };
 
-export const useOnboardingActions = (detail: ProjectDetail, refreshSites: () => void) => {
+export const useOnboardingActions = (detail: ProjectDetail) => {
   const navigate = useWorkspaceAwareNavigate();
   const { project } = detail;
   const routeId = project.slug ?? project.id;
@@ -35,11 +30,6 @@ export const useOnboardingActions = (detail: ProjectDetail, refreshSites: () => 
         else openAddDirectoryModal(project.id);
         return;
       }
-      case 'site': {
-        if (item.site === 'none') openSiteModal({ onSaved: refreshSites, projectId: project.id });
-        else navigate(getProjectSettingsPath(routeId, 'advanced'));
-        return;
-      }
       case 'knowledge': {
         if (item.done) {
           navigate(getProjectSettingsPath(routeId, 'knowledge'));
@@ -50,10 +40,6 @@ export const useOnboardingActions = (detail: ProjectDetail, refreshSites: () => 
           projectId: project.id,
           visibility: isShared ? 'public' : undefined,
         });
-        return;
-      }
-      case 'goal': {
-        navigate(getProjectGoalsPath(routeId));
       }
     }
   };

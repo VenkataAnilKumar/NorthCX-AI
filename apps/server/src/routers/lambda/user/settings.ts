@@ -1,6 +1,5 @@
 import { hasApiKeyScope, isFullAccessApiKey } from '@northcx/const/apiKeyScope';
 import { MAX_DISMISSED_CARD_KEY_LENGTH, MAX_DISMISSED_CARDS } from '@northcx/const/dismissedCards';
-import { MAX_ISLAND_DISMISSALS } from '@northcx/const/goal';
 import type { UserSettings } from '@northcx/types';
 import {
   HETERO_PERMISSION_MODES,
@@ -78,16 +77,6 @@ export const settingsRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => ctx.userModel.addDismissedCards(input.keys)),
-  /**
-   * Record goal asks the user waved off the approval island. Kept server-side
-   * so every client of the account stops showing them; the goal island reads
-   * leave these keys out. Append-only, so it never takes the whole preference.
-   */
-  addIslandDismissals: userProcedure
-    .input(
-      z.object({ keys: z.array(z.string().min(1).max(512)).min(1).max(MAX_ISLAND_DISMISSALS) }),
-    )
-    .mutation(async ({ ctx, input }) => ctx.userModel.addIslandDismissals(input.keys)),
   getNotificationSettings: userProcedure.query(async ({ ctx }) => {
     return ctx.userModel.getNotificationSetting();
   }),

@@ -1,39 +1,3 @@
-import {
-  acceptanceStatuses,
-  acceptanceSubjectTypes,
-  acceptanceVisibilities,
-  reviewAdjudications,
-  reviewPredictionActions,
-  reviewPredictionStatuses,
-  reviewProposalEdits,
-  verifierTypes,
-  verifyCheckResultStatuses,
-  verifyEvidenceCapturedBy,
-  verifyEvidenceTypes,
-  verifyOnFailStrategies,
-  verifyRunSources,
-  verifyRunStatuses,
-  verifyUserDecisions,
-  verifyVerdicts,
-  verifyVisibilities,
-} from '@northcx/const/verify';
-import type {
-  AcceptanceConfig,
-  AcceptanceMetadata,
-  AcceptanceReviewAnnotation,
-  AcceptanceVisualRender,
-  ToulminVerdict,
-  VerifyCheckDecisionDetail,
-  VerifyCheckDefinition,
-  VerifyCheckItem,
-  VerifyCheckResultMetadata,
-  VerifyFlowSnapshot,
-  VerifyRubricConfig,
-  VerifyRunContext,
-  VerifyRunDecisionDetail,
-  VerifyRunMetadata,
-  VerifyRunScenario,
-} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
@@ -80,20 +44,20 @@ export const verifyCriteria = pgTable(
     /** One-sentence summary of what this criterion verifies. */
     description: text('description'),
 
-    definition: jsonb('definition').$type<VerifyCheckDefinition>(),
+    definition: jsonb('definition'),
     tags: text('tags').array().notNull().default([]),
     archivedAt: timestamptz('archived_at'),
 
     /** Default blocking behaviour; a snapshot item may override it. */
     required: boolean('required').default(true).notNull(),
 
-    verifierType: text('verifier_type', { enum: verifierTypes }).notNull(),
+    verifierType: text('verifier_type').notNull(),
 
     /** Default verifier parameters used when instantiating a snapshot item. */
     verifierConfig: jsonb('verifier_config').$type<Record<string, unknown>>().default({}),
 
     /** Default action when this criterion fails. */
-    onFail: text('on_fail', { enum: verifyOnFailStrategies }).default('manual').notNull(),
+    onFail: text('on_fail').default('manual').notNull(),
 
     /**
      * The detailed judging instruction / rule body lives in a document; its edit /
@@ -136,7 +100,7 @@ export const verifyRubrics = pgTable(
     description: text('description'),
 
     /** Run-policy knobs applied to every run that mounts this rubric (e.g. maxRepairRounds). */
-    config: jsonb('config').$type<VerifyRubricConfig>().default({}),
+    config: jsonb('config').default({}),
 
     /** Workspace this rubric belongs to — scopes listing/reuse and cascades on workspace delete. */
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
@@ -235,7 +199,7 @@ export const verifyCheckResults = pgTable(
     checkItemIndex: integer('check_item_index'),
 
     // ---- Verifier snapshot (Toulmin Backing anchor) ----
-    verifierType: text('verifier_type', { enum: verifierTypes }).notNull(),
+    verifierType: text('verifier_type').notNull(),
     verifierConfigHash: text('verifier_config_hash'),
 
     /** Agent verifier → sub agent_operations (via parent_operation_id chain). */
@@ -247,31 +211,31 @@ export const verifyCheckResults = pgTable(
       onDelete: 'set null',
     }),
 
-    status: text('status', { enum: verifyCheckResultStatuses }).default('pending').notNull(),
+    status: text('status').default('pending').notNull(),
 
     // ---- Toulmin model ----
     /** Claim → drives the state machine / FP-FN / aggregation. */
-    verdict: text('verdict', { enum: verifyVerdicts }),
+    verdict: text('verdict'),
     /** Qualifier → 0-1 confidence. */
     confidence: numeric('confidence', { mode: 'number', precision: 3, scale: 2 }),
     /** Data / Warrant / Rebuttal narrative — read as a whole. */
-    toulmin: jsonb('toulmin').$type<ToulminVerdict>(),
+    toulmin: jsonb('toulmin'),
 
     /** Generic result extension bag. Shape is intentionally unknown until verifier payloads stabilize. */
-    metadata: jsonb('metadata').$type<VerifyCheckResultMetadata>(),
+    metadata: jsonb('metadata'),
 
     /** Forward-looking remediation hint, seeded into auto_repair. */
     suggestion: text('suggestion'),
 
     // ---- Data flywheel ----
-    userDecision: text('user_decision', { enum: verifyUserDecisions }),
+    userDecision: text('user_decision'),
     /**
      * Provenance + feedback behind the decision (note, circled evidence
      * regions, who/when) — the check-level mirror of
      * `verify_runs.decision_detail`. The `user_decision` verb stays the
      * queryable field; this bag is what the next verify round reads.
      */
-    userDecisionDetail: jsonb('user_decision_detail').$type<VerifyCheckDecisionDetail>(),
+    userDecisionDetail: jsonb('user_decision_detail'),
     isFalsePositive: boolean('is_false_positive'),
     isFalseNegative: boolean('is_false_negative'),
 
@@ -327,7 +291,7 @@ export const verifyEvidence = pgTable(
       .notNull(),
 
     /** Medium of the artifact (screenshot / gif / video / text / dom_snapshot / transcript). */
-    type: text('type', { enum: verifyEvidenceTypes }).notNull(),
+    type: text('type').notNull(),
 
     // ---- Payload: exactly one of inline content, document, or stored file ----
     /** Inline payload for small text evidence (dom snapshot / console log / transcript). */
@@ -348,7 +312,7 @@ export const verifyEvidence = pgTable(
 
     // ---- Provenance ----
     /** Who / what produced this artifact. */
-    capturedBy: text('captured_by', { enum: verifyEvidenceCapturedBy }),
+    capturedBy: text('captured_by'),
     capturedAt: timestamptz('captured_at'),
 
     /** Redundant ownership column — required for list queries / access control. */
@@ -395,11 +359,11 @@ export const acceptances = pgTable(
      * reshaping this aggregate.
      * Subject existence/ownership is validated in the service that creates it.
      */
-    subjectType: text('subject_type', { enum: acceptanceSubjectTypes }).notNull(),
+    subjectType: text('subject_type').notNull(),
     subjectId: text('subject_id').notNull(),
 
     /** User-facing acceptance lifecycle state. */
-    status: text('status', { enum: acceptanceStatuses }).default('pending').notNull(),
+    status: text('status').default('pending').notNull(),
 
     /**
      * Read visibility beyond the creator. The DB default matches the personal
@@ -407,13 +371,13 @@ export const acceptances = pgTable(
      * workspace-scoped creation overrides to `private` in the model, so org
      * data stays member-gated unless deliberately opened up.
      */
-    visibility: text('visibility', { enum: acceptanceVisibilities }).default('public').notNull(),
+    visibility: text('visibility').default('public').notNull(),
 
     /** One-sentence acceptance requirement the user configured for this subject. */
     requirement: text('requirement'),
 
     /** Policy/config snapshot used when instantiating verify rounds for this acceptance. */
-    config: jsonb('config').$type<AcceptanceConfig>().default({}),
+    config: jsonb('config').default({}),
 
     // No root/current/latest-report pointers: all three are derivable from the
     // round chain via the verify_runs (acceptance_id, round_index) unique index —
@@ -427,10 +391,10 @@ export const acceptances = pgTable(
      * model-produced: viewers MUST render it in a sandboxed iframe, never
      * inject it into the host document.
      */
-    visualRender: jsonb('visual_render').$type<AcceptanceVisualRender>(),
+    visualRender: jsonb('visual_render'),
 
     /** Generic aggregate extension bag for future subject-specific state. */
-    metadata: jsonb('metadata').$type<AcceptanceMetadata>(),
+    metadata: jsonb('metadata'),
 
     completedAt: timestamptz('completed_at'),
     ...timestamps,
@@ -489,7 +453,7 @@ export const verifyReports = pgTable(
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
 
     // ---- Summary verdict ----
-    verdict: text('verdict', { enum: verifyVerdicts }),
+    verdict: text('verdict'),
     overallConfidence: numeric('overall_confidence', { mode: 'number', precision: 3, scale: 2 }),
 
     // ---- Statistics snapshot ----
@@ -571,7 +535,7 @@ export const verifyRuns = pgTable(
     }),
 
     /** What produced this round — drives provenance + analytics filtering. */
-    source: text('source', { enum: verifyRunSources }).default('agent').notNull(),
+    source: text('source').default('agent').notNull(),
 
     /**
      * Read visibility of this round's report page beyond its creator. The DB
@@ -580,14 +544,14 @@ export const verifyRuns = pgTable(
      * the model, and attaching to an acceptance inherits the aggregate's
      * setting so rounds never leak past their umbrella.
      */
-    visibility: text('visibility', { enum: verifyVisibilities }).default('public').notNull(),
+    visibility: text('visibility').default('public').notNull(),
 
     /**
      * What kind of thing this round verifies (e.g. `coding`). Drives how the
      * report renders its scope header + scenario-specific detail. Null for
      * legacy/agent runs that predate scenarios.
      */
-    scenario: text('scenario').$type<VerifyRunScenario>(),
+    scenario: text('scenario'),
 
     /** Human-readable round title (report title / test name). */
     title: text('title'),
@@ -599,28 +563,28 @@ export const verifyRuns = pgTable(
      * for `coding`: branch / commit / surfaces / …), rendered as the report's
      * scope header. One bag so each scenario can enrich it without a migration.
      */
-    context: jsonb('context').$type<VerifyRunContext>(),
+    context: jsonb('context'),
 
     /**
      * Generic, scenario-agnostic extension bag — reserved for cross-scenario
      * metadata we don't model yet (the active scenario's input lives in
      * `context`). Kept open so future needs don't require a migration.
      */
-    metadata: jsonb('metadata').$type<VerifyRunMetadata>(),
+    metadata: jsonb('metadata'),
 
     /**
      * Immutable check-plan snapshot for this round (instantiated from rubrics /
      * criteria / agent-generated / ingested). Results relate to its items via
      * check_item_id. Moved here off `agent_operations.verify_plan`.
      */
-    plan: jsonb('plan').$type<VerifyCheckItem[]>(),
+    plan: jsonb('plan'),
     /** Frozen graphs for this round; historical views never resolve current graph rows. */
-    flowSnapshots: jsonb('flow_snapshots').$type<VerifyFlowSnapshot[]>(),
+    flowSnapshots: jsonb('flow_snapshots'),
     /** When the plan was confirmed (frozen). */
     planConfirmedAt: timestamptz('plan_confirmed_at'),
 
     /** Denormalized rollup of the round's verify pipeline state. */
-    status: text('status', { enum: verifyRunStatuses }),
+    status: text('status'),
 
     /**
      * The user's acceptance decision on THIS round — the human verdict that
@@ -639,7 +603,7 @@ export const verifyRuns = pgTable(
      * so the decision can carry richer evidence without new columns; the
      * `userDecision` verb stays the queryable field.
      */
-    decisionDetail: jsonb('decision_detail').$type<VerifyRunDecisionDetail>(),
+    decisionDetail: jsonb('decision_detail'),
 
     ...timestamps,
   },
@@ -721,13 +685,13 @@ export const verifyReviewPredictions = pgTable(
      * denominator, and a provider outage would be indistinguishable from the
      * model approving everything.
      */
-    status: text('status', { enum: reviewPredictionStatuses }).notNull(),
+    status: text('status').notNull(),
 
     /**
      * The verdict — NULL unless `status` is `judged`. Never `ignore`, which is a
      * statement about the reviewer's priorities rather than about the delivery.
      */
-    action: text('action', { enum: reviewPredictionActions }),
+    action: text('action'),
 
     /**
      * Why a `skipped` / `errored` attempt produced no verdict — and, on a
@@ -751,8 +715,8 @@ export const verifyReviewPredictions = pgTable(
     /** Full reasoning. Kept for training data, not surfaced in the collapsed card. */
     rationale: text('rationale'),
 
-    /** Circled regions, same shape as the human's `AcceptanceReviewAnnotation`. */
-    annotations: jsonb('annotations').$type<AcceptanceReviewAnnotation[]>(),
+    /** Circled regions, same shape as the reviewer's own. */
+    annotations: jsonb('annotations'),
 
     // ---- The reviewer's answer ----
     // Lives on the proposal, not on the check's decision detail, because two of
@@ -760,9 +724,9 @@ export const verifyReviewPredictions = pgTable(
     // nothing about whether the delivery passes, so there is no decision row to
     // hang it off. Keeping all three here also means one query returns the
     // full agreement picture per model version.
-    adjudication: text('adjudication', { enum: reviewAdjudications }),
+    adjudication: text('adjudication'),
     /** For a confirmed proposal: how much the reviewer changed before submitting. */
-    adjudicationEdit: text('adjudication_edit', { enum: reviewProposalEdits }),
+    adjudicationEdit: text('adjudication_edit'),
     adjudicatedAt: timestamptz('adjudicated_at'),
 
     // ---- Operational telemetry, for cost/latency tracking per model version ----

@@ -200,8 +200,8 @@ export const applyWebDefaultTarget = (
  * Two cases keep it:
  * - heterogeneous agents, where `none` is the pending selection a device-only
  *   provider shows until the user picks a local or connected device;
- * - a `fixed` selection policy, an author/system contract such as the goal
- *   supervisor, which must never touch a device.
+ * - a `fixed` selection policy, an author/system contract that must never
+ *   touch a device.
  *
  * Chat mode and a denied device policy are decided in `resolveExecutionPlan`
  * and still resolve to `none` there.

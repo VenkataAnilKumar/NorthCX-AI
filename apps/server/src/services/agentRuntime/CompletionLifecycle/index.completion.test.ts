@@ -2,7 +2,6 @@
 import { RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import * as verifyServices from '@/server/services/verify';
 import type * as WorkRegistrationModule from '@/server/services/workRegistration';
 
 import { hookDispatcher } from '../hooks';
@@ -28,142 +27,6 @@ vi.mock('@/server/services/workRegistration', async (importOriginal) => ({
 }));
 
 const buildLifecycle = () => new CompletionLifecycle({} as any, 'user-1');
-
-describe('CompletionLifecycle.dispatchHooks — verify plan race', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it('awaits the start-time verify-plan instantiation before running the completion gate', async () => {
-    const lifecycle = buildLifecycle();
-    vi.spyOn(lifecycle as any, 'persistCompletion').mockResolvedValue({});
-    vi.spyOn(lifecycle as any, 'createVerifyMessage').mockResolvedValue(undefined);
-    vi.spyOn(hookDispatcher, 'dispatch').mockResolvedValue(undefined as any);
-    vi.spyOn(hookDispatcher, 'unregister').mockImplementation(function () {});
-
-    // Control exactly when the fire-and-forget instantiation settles.
-    let settle: () => void = () => {};
-    const instantiation = new Promise<void>((resolve) => {
-      settle = resolve;
-    });
-    const instantiateSpy = vi
-      .spyOn(verifyServices, 'instantiateVerifyPlanOnStart')
-      .mockReturnValue(instantiation);
-    const runVerifySpy = vi
-      .spyOn(verifyServices, 'scheduleVerifyOnCompletion')
-      .mockResolvedValue(undefined);
-
-    // A top-level task op registers the (still-pending) instantiation at start.
-    await lifecycle.recordStart({ operationId: 'op-1', taskId: 'task-1' } as any);
-    expect(instantiateSpy).toHaveBeenCalledTimes(1);
-
-    // Completion fires while the plan instantiation is still in flight.
-    const doneState = { host: { hooks: [] }, origin: { agentId: 'a' }, status: 'done' };
-    const dispatch = lifecycle.dispatchHooks('op-1', doneState, 'done');
-
-    // The gate must stay blocked on the pending instantiation, not race past it.
-    await flushMicrotasks();
-    expect(runVerifySpy).not.toHaveBeenCalled();
-
-    // Once the plan lands, the gate proceeds against the now-confirmed plan.
-    settle();
-    await dispatch;
-    expect(runVerifySpy).toHaveBeenCalledTimes(1);
-  });
-
-  // T-14103: the Task settles a capped run as `done` and, with a confirmed plan,
-  // waits for verify to drive it on — so verify must run for capped runs too.
-  it.each(['tool_name_unresolved', 'max_steps'])(
-    'runs the verify plan when a run capped by %s completes',
-    async (reason) => {
-      const lifecycle = buildLifecycle();
-      vi.spyOn(lifecycle as any, 'persistCompletion').mockResolvedValue({});
-      vi.spyOn(lifecycle as any, 'createVerifyMessage').mockResolvedValue(undefined);
-      vi.spyOn(hookDispatcher, 'dispatch').mockResolvedValue(undefined as any);
-      vi.spyOn(hookDispatcher, 'unregister').mockImplementation(function () {});
-      vi.spyOn(verifyServices, 'instantiateVerifyPlanOnStart').mockResolvedValue(undefined);
-      const runVerifySpy = vi
-        .spyOn(verifyServices, 'scheduleVerifyOnCompletion')
-        .mockResolvedValue(undefined);
-
-      await lifecycle.recordStart({ operationId: 'op-1', taskId: 'task-1' } as any);
-      await lifecycle.dispatchHooks(
-        'op-1',
-        { host: { hooks: [] }, origin: { agentId: 'a' }, status: 'done' },
-        reason,
-      );
-
-      expect(runVerifySpy).toHaveBeenCalledTimes(1);
-    },
-  );
-
-  it('does not register an instantiation for a repair / verifier sub-op (parentOperationId set)', async () => {
-    const lifecycle = buildLifecycle();
-    const instantiateSpy = vi
-      .spyOn(verifyServices, 'instantiateVerifyPlanOnStart')
-      .mockResolvedValue(undefined);
-
-    await lifecycle.recordStart({
-      operationId: 'op-2',
-      parentOperationId: 'op-1',
-      taskId: 'task-1',
-    } as any);
-
-    expect(instantiateSpy).not.toHaveBeenCalled();
-  });
-});
-
-describe('CompletionLifecycle.waitForVerifyPlan', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-  });
-
-  const startWithPendingPlan = async () => {
-    const lifecycle = buildLifecycle();
-    let settle: () => void = () => {};
-    vi.spyOn(verifyServices, 'instantiateVerifyPlanOnStart').mockReturnValue(
-      new Promise<void>((resolve) => {
-        settle = resolve;
-      }),
-    );
-    await lifecycle.recordStart({ operationId: 'op-1', taskId: 'task-1' } as any);
-    return { lifecycle, settle };
-  };
-
-  const track = (promise: Promise<void>) => {
-    const state = { done: false };
-    void promise.then(() => {
-      state.done = true;
-    });
-    return state;
-  };
-
-  it('resolves once the plan has settled', async () => {
-    const { lifecycle, settle } = await startWithPendingPlan();
-    const wait = track(lifecycle.waitForVerifyPlan('op-1'));
-
-    await flushMicrotasks();
-    expect(wait.done).toBe(false);
-
-    settle();
-    await flushMicrotasks();
-    expect(wait.done).toBe(true);
-  });
-
-  it('stops waiting at the bound so a slow plan cannot hold the dispatch', async () => {
-    const { lifecycle } = await startWithPendingPlan();
-    vi.useFakeTimers();
-    const wait = lifecycle.waitForVerifyPlan('op-1', 1000);
-
-    await vi.advanceTimersByTimeAsync(1000);
-    await expect(wait).resolves.toBeUndefined();
-  });
-
-  it('returns at once for an operation with no plan in flight', async () => {
-    await expect(buildLifecycle().waitForVerifyPlan('op-none')).resolves.toBeUndefined();
-  });
-});
 
 describe('CompletionLifecycle.dispatchHooks — async-tool park', () => {
   afterEach(() => {
@@ -237,10 +100,8 @@ describe('CompletionLifecycle.dispatchHooks — completion notification', () => 
 
   const stubSideEffects = (lifecycle: CompletionLifecycle) => {
     vi.spyOn(lifecycle as any, 'persistCompletion').mockResolvedValue({});
-    vi.spyOn(lifecycle as any, 'createVerifyMessage').mockResolvedValue(undefined);
     vi.spyOn(hookDispatcher, 'dispatch').mockResolvedValue(undefined as any);
     vi.spyOn(hookDispatcher, 'unregister').mockImplementation(function () {});
-    vi.spyOn(verifyServices, 'scheduleVerifyOnCompletion').mockResolvedValue(undefined);
     // The recall gate falls back to the op row when metadata carries no trigger.
     (lifecycle as any).agentOperationModel = { findById: vi.fn(async () => null) };
   };

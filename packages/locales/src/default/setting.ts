@@ -2179,9 +2179,6 @@ export default {
   'serviceModel.tier.flash.title': 'Flash model',
   'serviceModel.tier.main.desc': 'Quality-sensitive tasks such as writing and reasoning',
   'serviceModel.tier.main.title': 'Main model',
-  'serviceModel.tier.verify.desc':
-    'Task and goal acceptance. It reads screenshot evidence, so only vision models are listed',
-  'serviceModel.tier.verify.title': 'Acceptance model',
   'serviceModel.voice.desc':
     'Turns voice messages into text for external agents that only accept text',
   'serviceModel.voice.title': 'Voice',
@@ -2494,9 +2491,6 @@ When I am ___, I need ___
   'systemAgent.fileEmbedding.title': 'File & knowledge base embedding',
   'systemAgent.fileEmbedding.workspaceDefault':
     'Team workspaces use the deployment default for file embedding and knowledge base search.',
-  'systemAgent.goal.modelDesc':
-    'Model used to turn a persistent goal into its standing acceptance criteria.',
-  'systemAgent.goal.title': 'Goal creation',
   'systemAgent.customPrompt.addPrompt': 'Add custom prompt',
   'systemAgent.customPrompt.desc':
     'Once filled out, the system assistant will use the custom prompt when generating content',
@@ -2538,11 +2532,11 @@ When I am ___, I need ___
     'Writes a short description and a reusable conversation summary after a topic becomes inactive.',
   'systemAgent.topicAutoSummary.promptPlaceholder':
     'Optional custom instructions. The conversation and required JSON output schema are added automatically.',
+  'systemAgent.taskDraft.title': 'Task drafting',
   'systemAgent.topicAutoSummary.title': 'Automatic topic summary',
   'systemAgent.translation.label': 'Model',
   'systemAgent.translation.modelDesc': 'Model used to translate messages',
   'systemAgent.translation.title': 'Message translation',
-  'systemAgent.verify.title': 'Task acceptance',
   'tab.about': 'About',
   'tab.advanced.toolsAndDiagnostics.title': 'Tools and diagnostics',
   'tab.addAgentSkill': 'Add assistant skill',
@@ -2580,7 +2574,6 @@ When I am ___, I need ___
   'tab.manualFill': 'Manually fill in',
   'tab.manualFill.desc': 'Configure a custom MCP connector manually',
   'tab.memory': 'Memory',
-  'tab.messenger': 'Messenger',
   'tab.notification': 'Notifications',
   'tab.profile': 'My account',
   'tab.provider': 'AI models',
@@ -3334,10 +3327,7 @@ When I am ___, I need ___
   'workspace.billingPage.usage.byTypeTitle': 'Spend by category',
   'workspace.billingPage.usage.categories.chat': 'Chat',
   'workspace.billingPage.usage.categories.embedding': 'Embedding',
-  'workspace.billingPage.usage.categories.imageGeneration': 'Image generation',
-  'workspace.billingPage.usage.categories.musicGeneration': 'Music generation',
   'workspace.billingPage.usage.categories.tts': 'Text to speech',
-  'workspace.billingPage.usage.categories.videoGeneration': 'Video generation',
   'workspace.billingPage.usage.empty':
     'No spend yet. Spend appears here once members start using models.',
   'workspace.billingPage.usage.logsTitle': 'Recent activity',

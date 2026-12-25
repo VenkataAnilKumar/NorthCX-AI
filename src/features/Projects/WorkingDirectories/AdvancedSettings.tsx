@@ -2,7 +2,6 @@
 // `help`/`validateStatus`, which this form uses for the slug field.
 
 import { Button, Flexbox, Form, Text, toast } from '@lobehub/ui';
-import { BRANDING_REVIEW_SCRIPT_URL } from '@northcx/business-const';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,25 +13,18 @@ import { useDensityTokens } from '@/styles/density';
 
 import { createDeleteProjectModal } from '../DeleteProjectModal';
 import { useProjectLinearSync } from '../LinearSync';
-import { SitesSettings } from '../Review/SitesSettings';
 import { useCanManageProject } from '../useCanManageProject';
 
 type Project = ProjectDetail['project'];
 
 /**
- * Sites follow the project review role (the server checks it), so every member
- * sees them here. Linear sync and deleting the project need edit permission and
- * stay hidden from viewers; the destructive action comes last.
+ * Linear sync and deleting the project. Both need edit permission and stay
+ * hidden from viewers; the destructive action comes last.
  */
 export function AdvancedSettings({ project }: { project: Project }) {
   const canManage = useCanManageProject();
 
-  return (
-    <Flexbox gap={32}>
-      {BRANDING_REVIEW_SCRIPT_URL && <SitesSettings projectId={project.id} />}
-      {canManage && <ManagementSettings project={project} />}
-    </Flexbox>
-  );
+  return canManage ? <ManagementSettings project={project} /> : null;
 }
 
 function ManagementSettings({ project }: { project: Project }) {

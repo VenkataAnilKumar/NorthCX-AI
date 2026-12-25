@@ -183,11 +183,7 @@ const dispatchHeteroAgentImpl = async (
     () => isDeferredHeteroDispatchEnabled(deps.userId),
   );
 
-  // Three independent waits, overlapped:
-  // - the verify plan: the builder runs elsewhere and this request ends once
-  //   it is dispatched, so the plan has to be in place before the dispatch or
-  //   the builder finds no criteria to file evidence against. It never throws,
-  //   and neither the preparation nor the routing reads the plan;
+  // Two independent waits, overlapped:
   // - the run preparation: resume session, operation JWT, topic repos, GitHub
   //   token (sandbox runs only, so it waits for the routing), recovery
   //   history, sandbox placement, system contexts and the CLI request (the
@@ -197,8 +193,7 @@ const dispatchHeteroAgentImpl = async (
   const routingPromise = traceHeteroStage('resolve_routing', () =>
     resolveHeteroRouting(deps, ctx, input),
   );
-  const [, prepared, routing] = await settleInOrder([
-    traceHeteroStage('wait_verify_plan', () => completionLifecycle.waitForVerifyPlan(operationId)),
+  const [prepared, routing] = await settleInOrder([
     traceHeteroStage('prepare', () =>
       prepareHeteroRun(deps, ctx, input, operationId, {
         runsInSandbox: routingPromise.then(

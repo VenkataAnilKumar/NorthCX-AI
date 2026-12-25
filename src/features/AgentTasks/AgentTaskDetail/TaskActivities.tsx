@@ -1,4 +1,4 @@
-import { Button, Collapsible, cssVar, Empty, Flexbox, Icon, Text } from '@lobehub/ui';
+import { Button, Collapsible, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import type {
   BriefType,
   TaskAutomationSnapshot,
@@ -36,7 +36,6 @@ import { resolveAssignmentActivityCopy } from './assignmentActivityCopy';
 import CommentCard from './CommentCard';
 import CommentInput from './CommentInput';
 import TaskBriefCard from './TaskBriefCard';
-import TaskRunReport from './TaskRunReport';
 import TaskSectionHeader from './TaskSectionHeader';
 import TopicCard from './TopicCard';
 import { useActivityPaging } from './useActivityPaging';
@@ -254,13 +253,6 @@ const AssignmentRow = memo<{ activity: TaskDetailActivity }>(({ activity }) => {
 });
 
 /** Activity types the result panel renders; everything else is lifecycle bookkeeping. */
-const RESULT_ACTIVITY_TYPES = new Set<TaskDetailActivity['type']>(['brief', 'comment', 'topic']);
-
-interface TaskActivitiesProps {
-  /** Result review leads with run output and leaves the reply composer after the evidence. */
-  variant?: 'activity' | 'result';
-}
-
 const PROPERTY_ICON: Record<'automation' | 'status', LucideIcon> = {
   automation: Timer,
   status: CircleDot,
@@ -398,7 +390,7 @@ const PropertyRow = memo<{ activity: TaskDetailActivity }>(({ activity }) => {
   );
 });
 
-const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
+const TaskActivities = memo(() => {
   const { t } = useTranslation('chat');
   const activities = useTaskStore(taskActivitySelectors.activeTaskActivities);
   const activeTaskId = useTaskStore(taskDetailSelectors.activeTaskId);
@@ -421,44 +413,12 @@ const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
     [activities],
   );
 
-  // A goal loop can produce many rounds; only the newest run opens by default so
+  // A task can run many times; only the newest run opens by default so
   // the latest result is not buried under older ones.
   const firstTopicIndex = items.findIndex(({ activity }) => activity.type === 'topic');
   const firstTopicKey = firstTopicIndex === -1 ? undefined : items[firstTopicIndex].key;
 
-  // The result panel drops lifecycle bookkeeping, so page over what it shows —
-  // otherwise a page of status flips would render as an empty page. Its newest
-  // run is the report the panel exists for, so it is pinned outside the pager
-  // rather than paged away behind a burst of newer comments.
-  const resultReport =
-    variant === 'result' && firstTopicIndex !== -1 ? items[firstTopicIndex] : null;
-  const pageableItems = useMemo(
-    () =>
-      variant === 'result'
-        ? items.filter(
-            ({ activity, key }) =>
-              RESULT_ACTIVITY_TYPES.has(activity.type) && key !== firstTopicKey,
-          )
-        : items,
-    [items, variant, firstTopicKey],
-  );
-  // The result panel's verdict and artifacts sit below the feed, so it pages
-  // on demand only — auto-loading would push them away as the reader scrolls
-  // toward them. The detail page's feed is its last section.
-  const {
-    autoLoad,
-    loadMore,
-    remaining,
-    sentinelRef,
-    visible: page,
-  } = useActivityPaging(pageableItems, activeTaskId, { autoLoad: variant !== 'result' });
-  // Put the pinned report back in timeline order among what is loaded: after
-  // the newer entries on screen, before older ones once they are loaded.
-  const visible = useMemo(() => {
-    if (!resultReport) return page;
-    const order = new Map(items.map(({ key }, i) => [key, i]));
-    return [...page, resultReport].sort((a, b) => order.get(a.key)! - order.get(b.key)!);
-  }, [page, resultReport, items]);
+  const { loadMore, remaining, sentinelRef, visible } = useActivityPaging(items, activeTaskId);
 
   const commentInput = activeTaskId ? <CommentInput taskId={activeTaskId} /> : null;
 
@@ -508,12 +468,6 @@ const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
             );
           }
           if (activity.type === 'topic') {
-            // The result panel's newest run is not a row in a list — it is the
-            // agent's report of what this task produced, so it gets its own
-            // presentation rather than the activity card's chrome.
-            if (variant === 'result' && key === firstTopicKey) {
-              return <TaskRunReport activity={activity} key={key} />;
-            }
             // The newest run opens so its result reads without a click; older
             // rounds stay folded under it.
             return (
@@ -523,10 +477,6 @@ const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
           if (activity.type === 'comment') {
             return <CommentCard activity={activity} key={key} />;
           }
-          // Lifecycle bookkeeping ("created the task", reassignments). It belongs
-          // to the activity timeline; in a result panel it is a row between the
-          // reader and the report.
-          if (variant === 'result') return null;
           if (activity.type === 'property') {
             return <PropertyRow activity={activity} key={key} />;
           }
@@ -536,12 +486,6 @@ const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
           return <ActivityRow activity={activity} key={key} />;
         }),
       )
-    ) : variant === 'result' ? (
-      <Empty
-        description={t('taskDetail.activitiesEmpty')}
-        icon={BotMessageSquare}
-        style={{ marginTop: 8 }}
-      />
     ) : (
       <Text color={cssVar.colorTextTertiary} fontSize={12} style={{ paddingInlineStart: 16 }}>
         {t('taskDetail.activitiesEmpty')}
@@ -551,34 +495,17 @@ const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
   const loadMoreFooter =
     remaining > 0 ? (
       <>
-        {autoLoad && (
-          <div
-            aria-hidden
-            data-testid={'activity-sentinel'}
-            ref={sentinelRef}
-            style={{ height: 1 }}
-          />
-        )}
+        <div
+          aria-hidden
+          data-testid={'activity-sentinel'}
+          ref={sentinelRef}
+          style={{ height: 1 }}
+        />
         <Button size={'small'} style={{ alignSelf: 'center' }} variant={'ghost'} onClick={loadMore}>
           {t('taskDetail.activitiesLoadMore', { count: remaining })}
         </Button>
       </>
     ) : null;
-
-  // The Portal header already names the task and the report is the only thing
-  // in this section, so a collapsible "运行结果" band above it labels a section
-  // of one and eats the top of the reading surface.
-  // No comment composer here: the result panel is for reading what came back.
-  // Leaving a note for the next run is one of the report's own actions, which
-  // opens the editor on demand instead of parking an empty box under every
-  // report.
-  if (variant === 'result')
-    return (
-      <Flexbox gap={12}>
-        {rows}
-        {loadMoreFooter}
-      </Flexbox>
-    );
 
   return (
     <Flexbox gap={8}>

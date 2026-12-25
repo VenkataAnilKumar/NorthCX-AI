@@ -95,20 +95,6 @@ describe('AgentOperationModel coverage', () => {
     });
   });
 
-  it('sums a NaN task cost as zero', async () => {
-    await serverDB.insert(tasks).values({
-      createdByUserId: userId,
-      id: 'task-cov-nan',
-      identifier: 'T-COV-NAN',
-      instruction: 'x',
-      seq: 1,
-    });
-    await model.recordStart({ operationId: 'op-cov-task', taskId: 'task-cov-nan' });
-    await setNaNCost('op-cov-task');
-
-    expect(await model.sumCostByTask('task-cov-nan')).toBe(0);
-  });
-
   it('reports a zero max duration when the aggregate yields no row', async () => {
     const proxied = new AgentOperationModel(
       createProxyTestDB(serverDB, () => []),

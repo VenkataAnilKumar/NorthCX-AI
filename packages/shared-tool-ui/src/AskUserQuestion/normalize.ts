@@ -39,7 +39,7 @@ const normalizeOption = (value: unknown): AskUserQuestionOption | undefined => {
   // "(Recommended)" stays verbatim rather than collapsing to an empty option.
   const suffixed = strippedLabel.length > 0 && strippedLabel !== rawLabel;
   const label = suffixed ? strippedLabel : rawLabel;
-  // Hosts that ask their own questions (a goal gate) know their pick and say
+  // Hosts that ask their own questions (task clarification) know their pick and say
   // so directly; only tool calls need the label convention.
   const recommended = suffixed || option?.recommended === true;
   const description = pickString(option?.description);

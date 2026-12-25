@@ -27,7 +27,6 @@ vi.mock('@/libs/swr/useCacheScope', () => ({
 const never = () => new Promise<never>(() => {});
 
 const sheet = (titles: string[]) => ({
-  backlogRounds: 0,
   groups: [
     {
       domain: { id: 'd1', title: 'Review' },
@@ -89,7 +88,7 @@ describe('useRules', () => {
   });
 
   it('treats a restored empty sheet as unconfirmed until the server answers', async () => {
-    services.listRules.mockResolvedValueOnce({ backlogRounds: 0, groups: [] });
+    services.listRules.mockResolvedValueOnce({ groups: [] });
     const { useRules } = await boot();
     const warm = renderHook(() => useRules(), { wrapper });
     await waitFor(() => expect(warm.result.current.isConfirmed).toBe(true));
@@ -104,12 +103,12 @@ describe('useRules', () => {
     await waitFor(() => expect(result.current.data?.groups).toEqual([]));
     expect(result.current.isConfirmed).toBe(false);
 
-    await act(async () => answer({ backlogRounds: 0, groups: [] }));
+    await act(async () => answer({ groups: [] }));
     await waitFor(() => expect(result.current.isConfirmed).toBe(true));
   });
 
   it('keeps a restored empty sheet unsettled, so the page shows loading and then the error', async () => {
-    services.listRules.mockResolvedValueOnce({ backlogRounds: 0, groups: [] });
+    services.listRules.mockResolvedValueOnce({ groups: [] });
     const { useRules } = await boot();
     const warm = renderHook(() => useRules(), { wrapper });
     await waitFor(() => expect(warm.result.current.isConfirmed).toBe(true));

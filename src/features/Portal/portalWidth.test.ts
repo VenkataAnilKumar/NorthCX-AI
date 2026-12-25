@@ -4,7 +4,6 @@ import {
   CHAT_PORTAL_MAX_WIDTH,
   CHAT_PORTAL_TASK_WIDTH,
   CHAT_PORTAL_TOOL_UI_WIDTH,
-  CHAT_PORTAL_WIDE_WIDTH,
   CHAT_PORTAL_WIDTH,
 } from '@/const/layoutTokens';
 import { PortalViewType } from '@/store/chat/slices/portal/initialState';
@@ -20,16 +19,9 @@ describe('getPortalViewMinWidth', () => {
 
   it('widens the views that render tool UI, code or nested conversations', () => {
     for (const viewType of [
-      PortalViewType.Acceptance,
-      PortalViewType.AcceptanceCheck,
       PortalViewType.AgentDetail,
       PortalViewType.Artifact,
-      PortalViewType.Goal,
-      PortalViewType.GoalMetric,
-      PortalViewType.GoalNode,
-      PortalViewType.GoalNorthStar,
       PortalViewType.TaskDetail,
-      PortalViewType.TaskResult,
       PortalViewType.Thread,
       PortalViewType.ToolUI,
     ]) {
@@ -39,28 +31,16 @@ describe('getPortalViewMinWidth', () => {
 });
 
 describe('getPortalViewWidth', () => {
-  it('opens acceptance wide even when the legacy shared width is narrow', () => {
+  it('opens task detail at the task width even when the legacy width is narrow', () => {
     expect(
-      getPortalViewWidth({ legacyWidth: CHAT_PORTAL_WIDTH, viewType: PortalViewType.Acceptance }),
-    ).toBe(CHAT_PORTAL_WIDE_WIDTH);
-  });
-
-  it('opens task and goal-node detail at the task width even when the legacy width is narrow', () => {
-    for (const viewType of [
-      PortalViewType.TaskDetail,
-      PortalViewType.TaskResult,
-      PortalViewType.GoalNode,
-    ]) {
-      expect(getPortalViewWidth({ legacyWidth: CHAT_PORTAL_WIDTH, viewType })).toBe(
-        CHAT_PORTAL_TASK_WIDTH,
-      );
-    }
+      getPortalViewWidth({ legacyWidth: CHAT_PORTAL_WIDTH, viewType: PortalViewType.TaskDetail }),
+    ).toBe(CHAT_PORTAL_TASK_WIDTH);
   });
 
   it('remembers the width per view instead of sharing one value', () => {
-    const widths = { [PortalViewType.Acceptance]: 1000, [PortalViewType.TaskDetail]: 620 };
+    const widths = { [PortalViewType.ToolUI]: 1000, [PortalViewType.TaskDetail]: 620 };
 
-    expect(getPortalViewWidth({ viewType: PortalViewType.Acceptance, widths })).toBe(1000);
+    expect(getPortalViewWidth({ viewType: PortalViewType.ToolUI, widths })).toBe(1000);
     expect(getPortalViewWidth({ viewType: PortalViewType.TaskDetail, widths })).toBe(620);
     // untouched views are unaffected by the two above
     expect(
@@ -68,17 +48,17 @@ describe('getPortalViewWidth', () => {
     ).toBe(480);
   });
 
-  it('keeps scoped surfaces (goal page) separate from the chat widths', () => {
-    const widths = { 'goal:taskDetail': 1000, [PortalViewType.TaskDetail]: 700 };
+  it('keeps scoped surfaces (task page) separate from the chat widths', () => {
+    const widths = { 'task:taskDetail': 1000, [PortalViewType.TaskDetail]: 700 };
 
     expect(getPortalViewWidth({ viewType: PortalViewType.TaskDetail, widths })).toBe(700);
-    expect(getPortalViewWidth({ scope: 'goal', viewType: PortalViewType.TaskDetail, widths })).toBe(
+    expect(getPortalViewWidth({ scope: 'task', viewType: PortalViewType.TaskDetail, widths })).toBe(
       1000,
     );
     // a scoped surface with no memory of its own ignores the chat memory
     expect(
       getPortalViewWidth({
-        scope: 'goal',
+        scope: 'task',
         viewType: PortalViewType.TaskDetail,
         widths: { [PortalViewType.TaskDetail]: 700 },
       }),
@@ -99,14 +79,14 @@ describe('getPortalViewWidth', () => {
     ).toBe(CHAT_PORTAL_TOOL_UI_WIDTH);
     expect(
       getPortalViewWidth({
-        viewType: PortalViewType.Acceptance,
-        widths: { [PortalViewType.Acceptance]: 300 },
+        viewType: PortalViewType.ToolUI,
+        widths: { [PortalViewType.ToolUI]: 300 },
       }),
     ).toBe(CHAT_PORTAL_TOOL_UI_WIDTH);
     expect(
       getPortalViewWidth({
-        viewType: PortalViewType.Acceptance,
-        widths: { [PortalViewType.Acceptance]: 9999 },
+        viewType: PortalViewType.ToolUI,
+        widths: { [PortalViewType.ToolUI]: 9999 },
       }),
     ).toBe(CHAT_PORTAL_MAX_WIDTH);
   });

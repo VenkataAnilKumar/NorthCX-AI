@@ -16,9 +16,8 @@ export enum FilesTabs {
 
 export enum FileSource {
   /**
-   * Evidence artifact backing an acceptance check — a screenshot, execution log
-   * or DOM snapshot produced by a verification run. Owned by the report, not by
-   * the user's library.
+   * Evidence (a screenshot, a log) stored by the removed delivery checks. Hidden
+   * from the library unless a person filters for it.
    */
   Acceptance = 'acceptance',
   /** Original upload owned by an agent's document tree rather than the resource library. */
@@ -50,10 +49,8 @@ export enum FileSource {
 /**
  * Sources whose files are attachments of some other surface rather than library
  * resources. They stay fully readable through the surface that owns them (an
- * acceptance report renders its evidence via `verify_evidence.file_id`, and an
  * agent document previews its original upload via `documents.file_id`), but
- * never show up in the resource library listings — a single verification run
- * uploads hundreds of artifacts and would otherwise bury real content.
+ * never show up in the resource library listings, where they would bury real content.
  *
  * The one way back in is an explicit `ResourceSourceFilter.Acceptance` request:
  * the user asked for evidence, so burying it no longer applies.

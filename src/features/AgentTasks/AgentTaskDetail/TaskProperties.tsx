@@ -1,6 +1,6 @@
 import { Block, cssVar, Icon, Text } from '@lobehub/ui';
 import type { TaskPriority, TaskStatus } from '@northcx/types';
-import { ArchiveIcon, Stamp, TagIcon } from 'lucide-react';
+import { ArchiveIcon, TagIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -30,7 +30,6 @@ import { taskDetailLayoutStyles as styles } from './taskDetailLayoutStyles';
 import TaskExecutionConfig from './TaskExecutionConfig';
 import TaskModelConfig from './TaskModelConfig';
 import TaskScheduleConfig from './TaskScheduleConfig';
-import { useTaskAcceptanceWait } from './useTaskAcceptanceWait';
 
 interface PriorityMeta {
   labelKey: string;
@@ -62,7 +61,6 @@ const TaskProperties = memo(() => {
   const scheduleTimezone = useTaskStore(taskDetailSelectors.activeTaskScheduleTimezone);
   const memberMeta = useUserDisplayMeta(assigneeUserId);
   const activeWorkspaceId = useActiveWorkspaceId();
-  const acceptanceWait = useTaskAcceptanceWait();
   const taskDatabaseId = useTaskStore(taskDetailSelectors.activeTaskDatabaseId);
   const labels = useTaskStore(taskDetailSelectors.activeTaskLabels);
   const setTaskLabels = useTaskStore((s) => s.setTaskLabels);
@@ -93,25 +91,17 @@ const TaskProperties = memo(() => {
             gap={8}
             variant={'borderless'}
           >
-            {/* `running` covers both an executing agent and a stopped one whose
-                acceptance round has yet to settle; only the first is "in progress". */}
             <span className={styles.propertyIcon}>
-              {acceptanceWait ? (
-                <Icon color={cssVar.colorWarning} icon={Stamp} size={ICON_SIZE.sm} />
-              ) : (
-                <TaskStatusTag
-                  disableDropdown
-                  scheduled={scheduled}
-                  size={ICON_SIZE.sm}
-                  status={status}
-                  taskIdentifier={taskId}
-                />
-              )}
+              <TaskStatusTag
+                disableDropdown
+                scheduled={scheduled}
+                size={ICON_SIZE.sm}
+                status={status}
+                taskIdentifier={taskId}
+              />
             </span>
             <Text style={{ fontSize: 'inherit' }} weight={500}>
-              {acceptanceWait
-                ? t('taskDetail.status.awaitingAcceptance')
-                : t(`taskDetail.${statusMeta.labelKey}` as never)}
+              {t(`taskDetail.${statusMeta.labelKey}` as never)}
             </Text>
           </Block>
         </TaskStatusTag>

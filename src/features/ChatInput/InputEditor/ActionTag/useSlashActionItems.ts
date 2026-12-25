@@ -4,7 +4,7 @@ import { isDesktop } from '@northcx/const';
 import { type ProjectSkillItem } from '@northcx/electron-client-ipc';
 import Fuse from 'fuse.js';
 import { $getSelection, $isRangeSelection } from 'lexical';
-import { ArchiveIcon, MessageSquarePlusIcon, TargetIcon } from 'lucide-react';
+import { ArchiveIcon, MessageSquarePlusIcon } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,8 +24,7 @@ import { useTopicId } from '../../hooks/useTopicId';
 import { useChatInputStore } from '../../store';
 import { type AgentSkillChoice, useAgentSkillChoices } from './agentSkillChoices';
 import { INSERT_ACTION_TAG_COMMAND, type InsertActionTagPayload } from './command';
-import { insertGoalTag } from './goalTag';
-import { type ActionTagData, BUILTIN_COMMANDS, GOAL_COMMAND_TYPE } from './types';
+import { type ActionTagData, BUILTIN_COMMANDS } from './types';
 import { useInstalledSkillsAndTools } from './useInstalledSkillsAndTools';
 
 type SlashItem = NonNullable<SlashOptions['items'] extends (infer U)[] ? U : never>;
@@ -230,19 +229,6 @@ export const useSlashActionItems = (): SlashOptions['items'] => {
 
       // Built-in commands — line-start only
       if (isAtLineStart) {
-        allItems.push({
-          icon: TargetIcon,
-          key: GOAL_COMMAND_TYPE,
-          label: t('slash.goal' as any),
-          metadata: {
-            category: 'command',
-            description: t('slash.goal.desc' as any, { defaultValue: '' }),
-            type: GOAL_COMMAND_TYPE,
-          },
-          // Unlike the other commands this one is not inserted at the caret —
-          // the chip has to lead the message. See `insertGoalTag`.
-          onSelect: (editor: IEditor) => insertGoalTag(editor, t('slash.goal' as any) as string),
-        } as SlashItem);
         for (const action of BUILTIN_COMMANDS) {
           if (action.type === 'newTopic' && !activeTopicId) continue;
           allItems.push(makeCommandItem(action) as SlashItem);

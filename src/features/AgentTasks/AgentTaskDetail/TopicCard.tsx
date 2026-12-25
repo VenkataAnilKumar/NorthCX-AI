@@ -42,12 +42,9 @@ import { isForbiddenError } from '@/utils/forbiddenError';
 
 import { styles } from '../shared/style';
 import RunReplyEditor from './RunReplyEditor';
-import RunVerifyDetail from './RunVerifyDetail';
-import RunVerifyTag from './RunVerifyTag';
 import { shouldShowRunFollowUp } from './shouldShowRunFollowUp';
 import TopicStatusIcon from './TopicStatusIcon';
 import { resolveRunAgentId, useRunFollowUp } from './useRunFollowUp';
-import { useRunAcceptanceWait } from './useTaskAcceptanceWait';
 
 // The run's last message (`content`) is the raw assistant output — markdown, and
 // often long. Render it as rich text, but keep it a bounded preview in the feed:
@@ -62,37 +59,25 @@ import { useRunAcceptanceWait } from './useTaskAcceptanceWait';
 // to. Anything added here that swallows clicks has to earn it again.
 const RUN_CONTENT_MAX_HEIGHT = 160;
 
-const RunContent = memo<{ content: string; unclamped?: boolean }>(({ content, unclamped }) =>
-  // The delivery is the reason the result panel exists. Clamping it a second
-  // time — the card already collapses — meant opening a task and meeting five
-  // lines behind a "show all", which is no way to review anything. Older runs
-  // keep the clamp: there the list is the point.
-  unclamped ? (
+const RunContent = memo<{ content: string }>(({ content }) => (
+  <CollapsibleContent key={content} maxHeight={RUN_CONTENT_MAX_HEIGHT}>
     <Markdown style={{ overflow: 'unset' }} variant={'chat'}>
       {content}
     </Markdown>
-  ) : (
-    <CollapsibleContent key={content} maxHeight={RUN_CONTENT_MAX_HEIGHT}>
-      <Markdown style={{ overflow: 'unset' }} variant={'chat'}>
-        {content}
-      </Markdown>
-    </CollapsibleContent>
-  ),
-);
+  </CollapsibleContent>
+));
 
 interface TopicCardProps {
   activity: TaskDetailActivity;
   /**
-   * Whether the run body starts open. A goal loop can produce many rounds, and
-   * an all-expanded feed buries the newest result under older ones — the list
+   * Whether the run body starts open. A task can run many times, and an
+   * all-expanded feed buries the newest result under older ones — the list
    * opens only the latest and collapses the rest.
    */
   defaultExpanded?: boolean;
-  /** The run the reader came to read: its delivery renders in full. */
-  primary?: boolean;
 }
 
-const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, primary }) => {
+const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true }) => {
   const { t } = useTranslation('chat');
   const [bodyExpanded, setBodyExpanded] = useState(defaultExpanded);
   const openTopicDrawer = useTaskStore((s) => s.openTopicDrawer);
@@ -102,16 +87,10 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
   const { allowed: canEditTask } = usePermission('create_content');
   const [commenting, setCommenting] = useState(false);
   const isRunning = activity.status === 'running';
-  const acceptanceWait = useRunAcceptanceWait(activity);
   // A run cannot be answered while it is still going: the follow-up is a turn
   // in the same conversation, so it would land mid-run.
   const showRunFollowUp = shouldShowRunFollowUp(canFollowUp, isRunning);
-  const hasBody = Boolean(
-    activity.summary || activity.content || showRunFollowUp || activity.verify?.total,
-  );
-  // A verdict with no results behind it has nothing to move down to, so it
-  // stays in the header no matter what the body is doing.
-  const verifyDetailOpen = bodyExpanded && Boolean(activity.verify?.total);
+  const hasBody = Boolean(activity.summary || activity.content || showRunFollowUp);
 
   const finalDuration =
     !isRunning && activity.time && activity.completedAt
@@ -280,17 +259,12 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
   );
 
   return (
-    // The primary result is not one card among many — it is the agent reporting
-    // what this task produced, and it should read like a document rather than a
-    // boxed activity row. The outline, the inner padding and the duplicated
-    // summary line all belong to the list presentation; a report drops them and
-    // lets the delivery own the surface.
     <Block
-      gap={primary ? 12 : 10}
-      paddingBlock={primary ? 0 : 10}
-      paddingInline={primary ? 0 : 12}
-      style={primary ? undefined : { borderRadius: cssVar.borderRadiusLG }}
-      variant={primary ? 'borderless' : 'outlined'}
+      gap={10}
+      paddingBlock={10}
+      paddingInline={12}
+      style={{ borderRadius: cssVar.borderRadiusLG }}
+      variant={'outlined'}
     >
       <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
         <Flexbox horizontal align={'center'} gap={8} style={{ minWidth: 0, overflow: 'hidden' }}>
@@ -305,12 +279,7 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
           ) : (
             avatarNode
           )}
-          <TopicStatusIcon
-            size={ICON_SIZE.sm}
-            // The topic of a verify-bound run is `completed` while its task
-            // stays running until the acceptance round settles.
-            status={acceptanceWait ? 'awaiting_acceptance' : activity.status}
-          />
+          <TopicStatusIcon size={ICON_SIZE.sm} status={activity.status} />
           {activity.sourceTaskIdentifier && (
             <Tag
               size={'small'}
@@ -353,9 +322,6 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
               · {durationText}
             </Text>
           )}
-          {/* The verdict rides the header only while the run is folded; once
-              open it moves down to sit on the checklist that justifies it. */}
-          {!verifyDetailOpen && <RunVerifyTag verify={activity.verify} />}
         </Flexbox>
 
         <Flexbox horizontal align={'center'} flex={'none'} gap={8}>
@@ -388,17 +354,13 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
 
       {hasBody && bodyExpanded && (
         <Flexbox
-          gap={primary ? 12 : 8}
-          style={
-            primary
-              ? undefined
-              : {
-                  borderBlockStart: `1px solid ${cssVar.colorBorderSecondary}`,
-                  paddingBlockStart: 10,
-                }
-          }
+          gap={8}
+          style={{
+            borderBlockStart: `1px solid ${cssVar.colorBorderSecondary}`,
+            paddingBlockStart: 10,
+          }}
         >
-          {activity.summary && !(primary && activity.content) && (
+          {activity.summary && (
             <Text
               fontSize={12}
               style={{ color: cssVar.colorTextSecondary, whiteSpace: 'pre-wrap' }}
@@ -406,17 +368,7 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
               {activity.summary}
             </Text>
           )}
-          {activity.content && <RunContent content={activity.content} unclamped={primary} />}
-          {/* The verdict's evidence, next to the delivery it judged — reading
-              one should never require leaving for the acceptance page. */}
-          {activity.verify && (
-            <Flexbox onClick={stopPropagation}>
-              <RunVerifyDetail
-                extra={<RunVerifyTag verify={activity.verify} />}
-                operationId={activity.operationId}
-              />
-            </Flexbox>
-          )}
+          {activity.content && <RunContent content={activity.content} />}
           {showRunFollowUp &&
             (commenting ? (
               <Flexbox onClick={stopPropagation}>

@@ -33,8 +33,8 @@ vi.mock('@/business/client/hooks/useBusinessModelListGuard', () => ({
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('./ModelLabel', () => ({ default: () => null }));
 
-const values = (kind: 'chat' | 'vision') => {
-  const { result } = renderHook(() => useModelOptions(kind));
+const values = () => {
+  const { result } = renderHook(() => useModelOptions('chat'));
   return (result.current.groups as { options: { value: string }[] }[]).flatMap((group) =>
     group.options.map((option) => option.value),
   );
@@ -46,15 +46,14 @@ describe('useModelOptions', () => {
   });
 
   it('offers every enabled chat model without a hiding policy', () => {
-    expect(values('chat')).toEqual(['northcx/mini', 'northcx/opus', 'openai/gpt']);
+    expect(values()).toEqual(['northcx/mini', 'northcx/opus', 'openai/gpt']);
   });
 
-  it('leaves out chat and vision models the business policy hides', () => {
+  it('leaves out models the business policy hides', () => {
     guard.current = {
       isModelHidden: (model, provider) => provider === 'northcx' && model === 'opus',
     };
 
-    expect(values('chat')).toEqual(['northcx/mini', 'openai/gpt']);
-    expect(values('vision')).toEqual(['northcx/mini']);
+    expect(values()).toEqual(['northcx/mini', 'openai/gpt']);
   });
 });

@@ -2,7 +2,7 @@ import { isDesktopOidcClient } from '@northcx/const';
 import debug from 'debug';
 import { interactionPolicy } from 'oidc-provider';
 
-import { needsWebSessionLogin } from './acceptanceReview';
+import { needsWebSessionLogin } from './appSignIn';
 
 const { base, Check } = interactionPolicy;
 const log = debug('northcx-oidc:interaction-policy');

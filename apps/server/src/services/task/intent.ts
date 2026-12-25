@@ -8,14 +8,19 @@ import {
   TASK_INTENT_JSON_SCHEMA,
   TASK_INTENT_PROMPT_VERSION,
 } from '@northcx/prompts';
-import type { TaskInstructionSynthesis, TaskIntentAnalysis } from '@northcx/types';
+import type {
+  TaskInstructionSynthesis,
+  TaskIntentAnalysis,
+  UserSystemAgentConfig,
+} from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 
+import { UserModel } from '@/database/models/user';
 import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
-import { resolveGoalModelConfig } from '@/server/services/goal/modelConfig';
+import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
 
 const log = debug('northcx-server:task-intent');
 
@@ -32,8 +37,6 @@ const analysisSchema = z.object({
     )
     .optional(),
   confidence: z.enum(['high', 'medium', 'low']).optional(),
-  kind: z.enum(['task', 'goal']).optional(),
-  kindReason: z.string().optional(),
   refinedInstruction: z.string().min(1),
   summary: z.string().min(1),
   title: z.string().min(1),
@@ -51,9 +54,8 @@ const synthesisSchema = z.object({
  * characters and hand the text straight to an agent, so a request that was
  * missing the one detail that decides the deliverable only surfaced as a wrong
  * result an autonomous run later. This service is the step in between: it
- * names the task, restates the outcome for the user to check, flags the
- * questions whose answers change the work, and says whether the request is
- * really a standing goal rather than a single task.
+ * names the task, restates the outcome for the user to check and flags the
+ * questions whose answers change the work.
  *
  * It answers only — the caller decides whether to create straight through or
  * stop for confirmation, and nothing here writes to the database.
@@ -65,11 +67,17 @@ export class TaskIntentService {
     private readonly workspaceId?: string,
   ) {}
 
+  private async resolveModelConfig() {
+    const settings = await new UserModel(this.db, this.userId).getUserSettings();
+    const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
+    return resolveSystemAgentModelConfig({
+      taskConfig: systemAgent?.taskDraft,
+      taskKey: 'taskDraft',
+    });
+  }
+
   async analyze(params: { context?: string; instruction: string }): Promise<TaskIntentAnalysis> {
-    // Intent reading is the same "structure the user's request" model role as
-    // goal criteria drafting, so it rides that assignment rather than adding a
-    // configurable model slot for a feature still behind a lab toggle.
-    const modelConfig = await resolveGoalModelConfig(this.db, this.userId);
+    const modelConfig = await this.resolveModelConfig();
     const ai = new AiGenerationService(this.db, this.userId, this.workspaceId);
 
     const raw = await ai.generateObject(
@@ -111,7 +119,7 @@ export class TaskIntentService {
     context?: string;
     instruction: string;
   }): Promise<TaskInstructionSynthesis> {
-    const modelConfig = await resolveGoalModelConfig(this.db, this.userId);
+    const modelConfig = await this.resolveModelConfig();
     const ai = new AiGenerationService(this.db, this.userId, this.workspaceId);
 
     const raw = await ai.generateObject(
@@ -201,8 +209,6 @@ export const normalizeIntent = (raw: RawIntent, instruction: string): TaskIntent
   return {
     clarifications,
     confidence,
-    kind: raw.kind ?? 'task',
-    kindReason: raw.kindReason?.trim() || undefined,
     refinedInstruction: raw.refinedInstruction.trim() || instruction,
     summary: raw.summary.trim(),
     title: raw.title.trim(),

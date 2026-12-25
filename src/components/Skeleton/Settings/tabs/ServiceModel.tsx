@@ -64,7 +64,7 @@ export const ServiceModelFormSkeleton = () => {
 
   return (
     <Flexbox aria-busy gap={16}>
-      {(['main', 'flash', 'verify', 'embedding'] as const).map((tier) => (
+      {(['main', 'flash', 'embedding'] as const).map((tier) => (
         <TierGroup
           advanced={tier === 'main' || tier === 'flash'}
           desc={`serviceModel.tier.${tier}.desc`}

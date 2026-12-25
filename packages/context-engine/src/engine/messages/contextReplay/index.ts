@@ -36,7 +36,6 @@ const sessionProviders = new Set([
   'ProjectContextInjector',
   'ActiveTopicDocumentContextInjector',
   'TaskManagerContextInjector',
-  'GoalContextSyntheticInjector',
   'TodoInjector',
   'RuntimeAdditionalContextProvider',
   'PlanInjector',

@@ -1,4 +1,3 @@
-import { isGoalPrompt } from '@northcx/builtin-tool-goal';
 import { AGENT_SKILLS_IDENTIFIER_PREFIX } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
@@ -97,17 +96,14 @@ describe('resolveActionTagFromMatch', () => {
 });
 
 describe('writeActionTagMarkdown', () => {
-  it('serializes the goal chip back to the `/goal` prefix the runtime detects', () => {
-    const markdown = writeActionTagMarkdown({
-      actionCategory: 'command',
-      actionLabel: '设定目标',
-      actionType: 'goal',
-    });
-
-    // The chip is structured state; `/goal` is the wire format both the client
-    // tool gate and the server system role key off.
-    expect(markdown).toBe('/goal ');
-    expect(isGoalPrompt(`${markdown}ship the homepage`)).toBe(true);
+  it('writes nothing for the retired goal chip', () => {
+    expect(
+      writeActionTagMarkdown({
+        actionCategory: 'command',
+        actionLabel: 'Set a goal',
+        actionType: 'goal',
+      }),
+    ).toBe('');
   });
 
   it('keeps the other categories on the XML wire format', () => {

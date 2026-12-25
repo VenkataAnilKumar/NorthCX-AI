@@ -267,19 +267,7 @@ vi.mock('../../features/AssigneeAvatar', () => ({
 }));
 
 vi.mock('./FeedbackInput', () => ({
-  default: ({
-    defaultExpanded,
-    disableCollapse,
-  }: {
-    defaultExpanded?: boolean;
-    disableCollapse?: boolean;
-  }) => (
-    <div
-      data-default-expanded={String(Boolean(defaultExpanded))}
-      data-disable-collapse={String(Boolean(disableCollapse))}
-      data-testid="feedback-input"
-    />
-  ),
+  default: () => <div data-testid="feedback-input" />,
 }));
 
 describe('TopicChatDrawer', () => {
@@ -382,13 +370,6 @@ describe('TopicChatDrawer', () => {
     render(<TopicChatDrawer />);
 
     expect(mocks.agentState.useHydrateAgentConfig).toHaveBeenCalledWith(true, 'agt_assignee');
-  });
-
-  it('keeps the floating drawer reply input collapsed by default', () => {
-    const { getByTestId } = render(<TopicChatDrawer />);
-
-    expect(getByTestId('feedback-input')).toHaveAttribute('data-default-expanded', 'false');
-    expect(getByTestId('feedback-input')).toHaveAttribute('data-disable-collapse', 'false');
   });
 
   it('disables topic sharing for workspace viewers', () => {
@@ -647,7 +628,7 @@ describe('TopicChatDrawer', () => {
     mocks.workspaceSlug = 'acme';
     const view = render(<TopicChatDrawer />);
 
-    fireEvent.click(view.getByTitle('report.actions.openInBrowser'));
+    fireEvent.click(view.getByTitle('openInBrowser'));
 
     expect(mocks.openTrustedExternalUrl).toHaveBeenCalledWith(
       'https://app.example.com/acme/agent/agt_assignee/topic-1',
@@ -658,7 +639,7 @@ describe('TopicChatDrawer', () => {
     mocks.appOrigin = '';
     const view = render(<TopicChatDrawer />);
 
-    expect(view.getByTitle('report.actions.openInBrowser')).toBeDisabled();
+    expect(view.getByTitle('openInBrowser')).toBeDisabled();
   });
 
   it('uses a resizable bottom-right floating panel', () => {

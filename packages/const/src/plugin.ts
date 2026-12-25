@@ -34,8 +34,6 @@ export const SKILL_TAG = 'skill';
 export const TASK_TAG = 'task';
 /** Provider activity (CI failure, review feedback) injected into a conversation by the SCM integration. */
 export const SCM_EVENT_TAG = 'scmEvent';
-/** One goal manager planning turn: why it started, what changed since the last one, and the standing contract. */
-export const GOAL_TURN_TAG = 'goalTurn';
 export const TOOL_TAG = 'tool';
 /** A saved vault credential attached to a user message by reference: `<credential key name />`. */
 export const CREDENTIAL_TAG = 'credential';

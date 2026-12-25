@@ -8,7 +8,6 @@ import { buildSignInRedirect } from '@/server/router-hono/signInRedirect';
 // needs one and sends a signed-out browser to sign in first.
 const PUBLIC_OIDC_PATHS = new Set([
   '/oidc/.well-known/openid-configuration',
-  '/oidc/acceptance/callback',
   '/oidc/device/auth',
   '/oidc/handoff',
   '/oidc/jwks',

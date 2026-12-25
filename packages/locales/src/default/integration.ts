@@ -1,7 +1,4 @@
 export default {
-  'github.automation.acceptOnMerge.description':
-    'When a pull request linked to an acceptance is merged, mark the acceptance as accepted and complete its task.',
-  'github.automation.acceptOnMerge.title': 'Accept deliveries on merge',
   'github.automation.description': 'What NorthCX does on its own when GitHub reports activity.',
   'github.automation.title': 'Automation',
   'github.automation.wakeOnCiFailure.description':
@@ -11,13 +8,13 @@ export default {
     'When a reviewer requests changes or comments, deliver the feedback to the assistant that opened the pull request.',
   'github.automation.wakeOnReview.title': 'Notify assistants on review feedback',
   'github.comments.commentOnPrivateRepositories.description':
-    'Post one comment linking the acceptance and the conversation behind the pull request.',
+    'Post one comment linking the conversation behind the pull request.',
   'github.comments.commentOnPrivateRepositories.title': 'Private repositories',
   'github.comments.commentOnPublicRepositories.description':
     'Off by default: a public thread is not the place for links into your workspace.',
   'github.comments.commentOnPublicRepositories.title': 'Public repositories',
   'github.comments.description':
-    'Leave a comment on pull requests with links back to the NorthCX acceptance and conversation.',
+    'Leave a comment on pull requests with a link back to the NorthCX conversation.',
   'github.comments.title': 'Comments in GitHub',
   'github.connections.allRepositories': 'All repositories',
   'github.connections.connect': 'Connect account',

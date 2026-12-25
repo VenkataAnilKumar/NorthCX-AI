@@ -44,15 +44,6 @@ describe('internal scopes', () => {
   it('can never be issued to an API key', () => {
     for (const scope of INTERNAL_API_KEY_SCOPES) expect(isValidApiKeyScope(scope)).toBe(false);
   });
-
-  it('gate the acceptance surfaces, which a caller token reaches and a restricted key does not', () => {
-    for (const path of ['acceptance.accept', 'acceptanceComment.create', 'verify.uploadEvidence']) {
-      expect(requiredApiKeyScopeForTrpc(path, 'mutation')).toEqual({
-        scopes: ['acceptance:write'],
-      });
-    }
-    expect(hasApiKeyScope([...HETERO_CALLER_SCOPES], 'acceptance:write')).toBe(true);
-  });
 });
 
 const reaches = (scopes: readonly string[], path: string, type: 'mutation' | 'query'): boolean => {

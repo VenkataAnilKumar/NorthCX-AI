@@ -153,8 +153,8 @@ export class TopicDocumentModel {
    *
    * The notebook surface and the agent-documents surface answer one intent with
    * two tools, and an agent that writes the same report through both used to
-   * leave two rows behind: two entries in the topic's document list and two
-   * deliverable cards on the goal graph, for one report. A matching title alone
+   * leave two rows behind: two entries in the topic's document list for one
+   * report. A matching title alone
    * is weak (two documents may share one), so the body has to match too —
    * byte-identical identity plus byte-identical content is the same document
    * written twice, and the second write reuses the row.

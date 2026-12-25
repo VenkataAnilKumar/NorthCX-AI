@@ -12,15 +12,15 @@ import { densityVars } from '@/styles/densityVars';
 import { TASK_DETAIL_PAGE_WIDTH, taskDetailLayoutStyles as layout } from './taskDetailLayoutStyles';
 
 const styles = createStaticStyles(({ css }) => ({
-  acceptance: css`
-    overflow: hidden;
-    border: 1px solid ${cssVar.colorBorderSecondary};
-    border-radius: ${cssVar.borderRadiusLG};
-  `,
   divider: css`
     width: 100%;
     height: 1px;
     background: ${cssVar.colorBorderSecondary};
+  `,
+  list: css`
+    overflow: hidden;
+    border: 1px solid ${cssVar.colorBorderSecondary};
+    border-radius: ${cssVar.borderRadiusLG};
   `,
 }));
 
@@ -64,7 +64,7 @@ const TaskDetailBodySkeleton = () => (
             <SkeletonBar height={16} radius={'50%'} width={16} />
             <SkeletonBar height={18} width={112} />
           </Flexbox>
-          <Flexbox className={styles.acceptance}>
+          <Flexbox className={styles.list}>
             {Array.from({ length: 3 }).map((_, index) => (
               <Flexbox key={index}>
                 {index > 0 && <div className={styles.divider} />}

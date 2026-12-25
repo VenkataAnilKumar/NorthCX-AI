@@ -112,9 +112,8 @@ export const findStuckTasks = async (db: NorthCXDatabase, scope?: SQL): Promise<
  * The terminal state of a run reaches `task_topics` / `tasks` through the
  * run's `onComplete` webhook, and that delivery is fire-and-forget: when it is
  * lost, the Task keeps a `running` run forever. Everything downstream then
- * believes a dead run is live — the Goal view reads its frozen heartbeat as
- * activity, and the coordinator parks on `waiting_external` instead of
- * recovering it. This finder is what lets a sweep settle those
+ * believes a dead run is live — the task page shows it as working, and a
+ * schedule skips its next run. This finder is what lets a sweep settle those
  * rows without depending on the lost delivery.
  *
  * The grace window is what keeps the sweep from racing the normal path: the

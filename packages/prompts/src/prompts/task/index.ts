@@ -1,8 +1,5 @@
 import type { TaskDetailData, TaskDetailWorkspaceNode, TaskStatus } from '@northcx/types';
 
-import { buildGoalMarksSection, type TaskRunPromptGoalMarks } from './goalMarks';
-import { buildGoalObjectiveSection, type TaskRunPromptGoalObjective } from './goalObjective';
-
 // ── Formatting helpers for Task tool responses ──
 
 const priorityLabel = (p?: number | null): string => {
@@ -564,32 +561,6 @@ export interface TaskRunPromptWorkspaceNode {
   title?: string;
 }
 
-/**
- * Goal-loop context for a round spawned by the outer verify-driven loop: what
- * the previous round left unresolved, so the new (fresh-context) topic can pick
- * up without re-discovering everything.
- */
-export interface TaskRunPromptGoalLoop {
-  /**
-   * Questions earlier rounds put to the owner, with what came back — their
-   * answer, or the notice that none arrived. Each round starts in a fresh
-   * conversation, so without this a round re-asked what the last one asked.
-   */
-  askedQuestions?: Array<{ answer?: string; questions: string[] }>;
-  /** Feedback from the automatic Acceptance review of the previous delivery. */
-  automaticReviewFeedback?: string;
-  /** Criteria a panel already ruled on after the builder disputed them. */
-  disputeRulings?: Array<{ outcome: 'overruled' | 'upheld'; title: string }>;
-  /** Checks that did not pass in the previous round, with the verifier's why/suggestion. */
-  failedChecks?: Array<{ title: string; why?: string }>;
-  /** Round budget. Null/undefined = uncapped. */
-  maxRounds?: number | null;
-  /** The user's reject comment on the previous delivery — highest-priority input. */
-  rejectComment?: string;
-  /** 1-based index of the round this prompt is for. */
-  round?: number;
-}
-
 export interface TaskRunPromptInput {
   /** Activity data (all optional) */
   activities?: {
@@ -600,12 +571,6 @@ export interface TaskRunPromptInput {
   };
   /** --prompt flag content */
   extraPrompt?: string;
-  /** Present only for rounds spawned by the goal outer loop. */
-  goalLoop?: TaskRunPromptGoalLoop;
-  /** Present only for runs of a Task that works for a Goal. */
-  goalMarks?: TaskRunPromptGoalMarks;
-  /** Present only for runs of a Task whose Goal has an objective. */
-  goalObjective?: TaskRunPromptGoalObjective;
   /** Parent task context (when current task is a subtask) */
   parentTask?: {
     id?: string;
@@ -631,26 +596,10 @@ export interface TaskRunPromptInput {
     parentIdentifier?: string | null;
     parentTaskId?: string | null;
     priority?: number | null;
-    review?: {
-      enabled?: boolean;
-      maxIterations?: number;
-      rubrics?: Array<{ name: string; threshold?: number; type: string }>;
-    } | null;
     schedulePattern?: string | null;
     scheduleTimezone?: string | null;
     status: string;
     subtasks?: Array<TaskSummary & { blockedBy?: string; blockedById?: string }>;
-    /** Delivery-acceptance criteria the builder must self-evidence while working. */
-    verify?: {
-      criteria?: Array<{
-        required?: boolean;
-        requiredEvidence?: Array<{ hint?: string; type: string }>;
-        title: string;
-      }>;
-      enabled?: boolean;
-      maxIterations?: number;
-      requirement?: string;
-    } | null;
   };
   /** Pinned documents (workspace) */
   workspace?: TaskRunPromptWorkspaceNode[];
@@ -711,16 +660,7 @@ const briefIcon = (type: string): string => {
  * 4. Original Task (instruction + description) — the base requirement
  */
 export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): string => {
-  const {
-    task,
-    activities,
-    extraPrompt,
-    goalLoop,
-    goalMarks,
-    goalObjective,
-    workspace,
-    parentTask,
-  } = input;
+  const { task, activities, extraPrompt, workspace, parentTask } = input;
   const sections: string[] = [];
 
   // ── 1. High Priority Instruction ──
@@ -762,7 +702,7 @@ export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): strin
     taskLines.push(
       `Automation: ${cadence} — this task is a recurring loop and this run is one tick of it. When the run ends, the next tick is armed automatically; a tick with nothing to do, or whose condition is not met yet, is still a successful run — NEVER end the loop for that, and never set it to canceled or failed. When this tick has nothing to do (e.g. it should act only on a change and nothing changed), report it with the skipTaskRun tool (or \`lh task skip <id>\` with a shell) and end with a one-line reason: the run is recorded as skipped and the user is not notified; do not skip a tick that did real work or has something to show. The only exception: when the Instruction defines an end condition (e.g. "until X", "stop once Y", "after Z is done") and this tick has verified that it is now met, request completion (\`lh task complete <id>\` with a shell) as your final step — that retires the loop once this run finishes. Do not ask the user to stop it instead.`,
     );
-  } else if (!task.verify?.enabled && !task.review?.enabled) {
+  } else {
     taskLines.push(
       'When all deliverables are ready, request completion of this task (`lh task complete <id>` with a shell).',
     );
@@ -802,140 +742,6 @@ export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): strin
         `  ${taskIdentity(s)} ${statusIcon(s.status)} ${s.status} ${s.name || '(unnamed)'}${dep}`,
       );
     }
-  }
-
-  // Review
-  taskLines.push('');
-  if (task.review?.enabled && task.review.rubrics && task.review.rubrics.length > 0) {
-    taskLines.push(`Review (maxIterations: ${task.review.maxIterations || 3}):`);
-    for (const r of task.review.rubrics) {
-      taskLines.push(
-        `  - ${r.name} [${r.type}]${r.threshold ? ` ≥ ${Math.round(r.threshold * 100)}%` : ''}`,
-      );
-    }
-  } else {
-    taskLines.push('Review: (not configured)');
-  }
-
-  // Verify — delivery acceptance (builder self-evidence)
-  //
-  // Gated on `enabled` alone: every Task that carries an Acceptance runs it
-  // in-Task. A criteria-less Acceptance still materializes a plan at run start,
-  // and the builder reads those criterion ids at runtime — so having nothing to
-  // print here is not a reason to withhold the instruction.
-  if (task.verify?.enabled) {
-    taskLines.push('');
-    taskLines.push(
-      `Verify — delivery acceptance (maxIterations: ${task.verify.maxIterations || 3}):`,
-    );
-    if (task.verify.requirement) {
-      taskLines.push(`  Requirement: ${task.verify.requirement}`);
-    }
-    if (task.verify.criteria && task.verify.criteria.length > 0) {
-      taskLines.push('  Criteria — capture the listed evidence while you work:');
-      for (const c of task.verify.criteria) {
-        const flag = c.required === false ? '' : ' (required)';
-        taskLines.push(`    - ${c.title}${flag}`);
-        for (const e of c.requiredEvidence ?? []) {
-          taskLines.push(`        · evidence: ${e.type}${e.hint ? ` — ${e.hint}` : ''}`);
-        }
-      }
-    }
-    taskLines.push(
-      '  Run the Acceptance inside this Task, not after it: drive the real product surface, capture each artifact as soon as the criterion it proves is provable, and publish before you finish.',
-    );
-    taskLines.push(
-      '  Criterion ids are minted when this run starts, so they are not listed above. Read them at runtime with `listCriteria`, or `lh acceptance plan state "$NORTHCX_OPERATION_ID" --json` if you have a shell.',
-    );
-    // Two builder shapes, two toolchains. The portable `acceptance` skill is
-    // pulled to disk by CLI builders and absent from `builtinSkills`, so only a
-    // shell builder is pointed at it — and given no inline commands, which let
-    // builders skip the skill's capture (chapters) and publishing rules.
-    taskLines.push(
-      "  With a shell: load the `acceptance` skill (`lh acceptance install` if it is not available) and follow its plan path for operation `$NORTHCX_OPERATION_ID`. It owns reading the criteria, capturing evidence — chapters on every recording included — writing the round report, and publishing it into this run's round.",
-    );
-    taskLines.push(
-      '  Without a shell: drive the product with your own tools and cite artifacts by id through `submitEvidence`.',
-    );
-    taskLines.push(
-      '  A criterion with a visible surface is proved by a screenshot or recording, and `screenshot`/`video` evidence must reference a real artifact by fileId. Never label prose as a visual artifact: if you could not capture one, say what you observed as `text` and name the blocker.',
-    );
-    taskLines.push(
-      '  Caption each artifact in the language this Task is written in, in 1–3 short sentences saying what it shows for that criterion. Never paste your final report into a criterion: it already reaches the verifier as the deliverable.',
-    );
-    taskLines.push(
-      '  Produce concrete evidence while you work, and include artifact paths, commands, and observed results in your final response.',
-    );
-    taskLines.push(
-      '  Do not judge the Acceptance — submit evidence only; an independent verifier decides whether this Task is complete.',
-    );
-    taskLines.push(
-      '  If a criterion is itself wrong — outside the requirement, contradicting it or another criterion, or impossible for any delivery — dispute it instead of bending the work to it: `disputeCriterion` with kind `invalid_criterion`, or `lh acceptance plan dispute "$NORTHCX_OPERATION_ID" --item <checkItemId> --kind invalid_criterion --reason <why>` with a shell. Three review models rule on it at once and the majority decides; an upheld criterion is waived, an overruled one stands and cannot be disputed again. "Too hard" or "no time" is overruled.',
-    );
-  }
-
-  // Goal loop — context handed over from the previous round of the outer loop
-  if (goalLoop) {
-    taskLines.push('');
-    const budget = typeof goalLoop.maxRounds === 'number' ? ` of ${goalLoop.maxRounds}` : '';
-    taskLines.push(
-      `Goal loop${goalLoop.round ? ` — round ${goalLoop.round}${budget}` : ''}: earlier rounds did not fully meet the acceptance criteria. Focus on closing the gaps below instead of redoing finished work.`,
-    );
-    taskLines.push(
-      '  This round is verified on its own: evidence from earlier rounds does not carry over. Submit evidence to this run for every required criterion, not only the unresolved ones; re-upload an earlier artifact when it still shows the current behavior.',
-    );
-    taskLines.push(
-      '  Your final response is read as the deliverable. Describe the complete delivery as it now stands, not only what changed in this round — "no code changed this round" without that context reads as missing work.',
-    );
-    const reviewFeedback = [
-      goalLoop.rejectComment,
-      goalLoop.automaticReviewFeedback &&
-        `Automatic Acceptance review:\n${goalLoop.automaticReviewFeedback}`,
-    ]
-      .filter(Boolean)
-      .join('\n\n');
-    if (reviewFeedback) {
-      taskLines.push('  Review feedback on the last delivery (address this first):');
-      taskLines.push(`    "${reviewFeedback}"`);
-      taskLines.push(
-        '  If a rejection is wrong because your evidence already proves the criterion, you may argue it instead of redoing the work: re-submit that evidence to this run, then dispute the criterion with kind `missed_evidence`, pointing at exactly what proves it. The next review reads your note next to the evidence; the note alone passes nothing.',
-      );
-    }
-    if (goalLoop.failedChecks && goalLoop.failedChecks.length > 0) {
-      taskLines.push('  Unresolved checks from the last round:');
-      for (const [i, check] of goalLoop.failedChecks.entries()) {
-        taskLines.push(`    ${i + 1}. ${check.title}${check.why ? ` — ${check.why}` : ''}`);
-      }
-    }
-    if (goalLoop.askedQuestions && goalLoop.askedQuestions.length > 0) {
-      taskLines.push('  Questions earlier rounds already asked the owner, and what came back:');
-      for (const [i, asked] of goalLoop.askedQuestions.entries()) {
-        taskLines.push(`    ${i + 1}. ${asked.questions.join(' / ')}`);
-        const answer = asked.answer?.replaceAll(/\s+/g, ' ').trim();
-        taskLines.push(`       → ${answer || '(nothing came back)'}`);
-      }
-    }
-    // Each round is a fresh conversation, and a run waits on nobody: a round
-    // that asked, timed out and delivered "awaiting your confirmation" failed
-    // Acceptance, and the next round asked the same thing again.
-    taskLines.push(
-      "  Do not ask the owner again about anything an earlier round already asked or that the owner's feedback answers: treat those answers as final. If an earlier question got no answer, do not ask it again or wait for one — go with the option you would recommend, state it in your delivery as an assumption the owner can overturn, and finish the work.",
-    );
-    if (goalLoop.disputeRulings && goalLoop.disputeRulings.length > 0) {
-      taskLines.push('  Disputed criteria already ruled on:');
-      for (const ruling of goalLoop.disputeRulings) {
-        taskLines.push(
-          ruling.outcome === 'upheld'
-            ? `    - ${ruling.title} — upheld. File the same \`invalid_criterion\` dispute in this run to carry the waiver; no new ruling is needed.`
-            : `    - ${ruling.title} — overruled. It stands; satisfy it.`,
-        );
-      }
-    }
-    taskLines.push(
-      '  To read a previous round in full, run: `lh task topic view ' +
-        task.identifier +
-        ' <seq>` (seq from the Activities list below).',
-    );
   }
 
   // Workspace
@@ -1063,8 +869,6 @@ export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): strin
 
   taskLines.push('</task>');
   sections.push(taskLines.join('\n'));
-  if (goalObjective) sections.push(buildGoalObjectiveSection(goalObjective));
-  if (goalMarks) sections.push(buildGoalMarksSection(goalMarks));
 
   return sections.join('\n\n');
 };
@@ -1075,7 +879,5 @@ export type { BuildTaskDetailPromptInput } from './buildTaskDetailPrompt';
 export { buildTaskDetailPrompt } from './buildTaskDetailPrompt';
 export type { BuildTaskListPromptInput } from './buildTaskListPrompt';
 export { buildTaskListPrompt } from './buildTaskListPrompt';
-export type { TaskRunPromptGoalMark, TaskRunPromptGoalMarks } from './goalMarks';
-export type { TaskRunPromptGoalObjective, TaskRunPromptObjectiveLane } from './goalObjective';
 export type { TaskManagerPromptDefaults } from './taskManagerDefaults';
 export { buildTaskManagerDefaultsPrompt } from './taskManagerDefaults';

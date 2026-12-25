@@ -9,7 +9,7 @@ import { apiKeyScopeGuard } from '../apiKeyScope';
 import {
   HETERO_CALLER_FALLBACK_ROUTES,
   HETERO_OPERATION_ROUTE_CAPABILITIES,
-} from '../heteroOperationEvidence';
+} from '../heteroOperationRoutes';
 import { oidcAuth } from '../oidcAuth';
 
 const { authorizeCaller, resolveOperation } = vi.hoisted(() => ({
@@ -41,7 +41,6 @@ const principal = ({
 });
 
 const testRouter = trpc.router({
-  acceptance: trpc.router({ accept: authed.mutation(() => 'accepted') }),
   agentNotify: trpc.router({ notify: authed.mutation(principal) }),
   apiKey: trpc.router({ createApiKey: authed.mutation(() => 'minted') }),
   agentTrace: trpc.router({ listOperations: authed.query(() => 'traces') }),
@@ -64,11 +63,6 @@ const testRouter = trpc.router({
   }),
   user: trpc.router({ getUserState: authed.query(principal) }),
   task: trpc.router({ run: authed.mutation(() => 'started') }),
-  verify: trpc.router({
-    getVerifyState: authed.query(principal),
-    submitCheckEvidence: authed.mutation(principal),
-    uploadEvidence: authed.mutation(principal),
-  }),
   workspace: trpc.router({
     delete: authed.mutation(() => 'deleted'),
     getById: authed.query(() => 'workspace'),
@@ -109,7 +103,6 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
   const caller = () => createCaller({ oidcAuth: callerToken, workspaceId: 'ws-team' } as any);
 
   it('reaches the work an agent does through lh', async () => {
-    await expect(caller().acceptance.accept()).resolves.toBe('accepted');
     await expect(caller().document.updateDocument()).resolves.toBe('updated');
     await expect(caller().task.run()).resolves.toBe('started');
     await expect(caller().workspace.getById()).resolves.toBe('workspace');
@@ -154,53 +147,6 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
   });
 
   /**
-   * Regression: a run without `acceptance:evidence` reached `verify.*` as its user,
-   * skipping the own-round and evidence-only checks, so it could write verdicts
-   * into the user's other verification rounds.
-   */
-  it('keeps verify on the run route, refused without the round capability', async () => {
-    await expect(caller().verify.submitCheckEvidence()).rejects.toMatchObject({
-      code: 'UNAUTHORIZED',
-    });
-    expect(authorizeCaller).not.toHaveBeenCalled();
-
-    const taskRun = createCaller({
-      oidcAuth: {
-        ...callerToken,
-        capabilities: [...callerToken.capabilities, 'acceptance:evidence'],
-      },
-      workspaceId: 'ws-team',
-    } as any);
-    await expect(taskRun.verify.submitCheckEvidence()).resolves.toEqual({
-      scope: 'op-1',
-      userId: 'user-initiator',
-    });
-  });
-
-  /**
-   * Regression: a chat or Channel run published its own acceptance round as the caller, then
-   * had every screenshot refused, leaving the round without evidence.
-   */
-  it('attaches evidence as the caller, and to its own round only for a Task run', async () => {
-    await expect(caller().verify.uploadEvidence()).resolves.toEqual({
-      scope: null,
-      userId: 'user-initiator',
-    });
-
-    const taskRun = createCaller({
-      oidcAuth: {
-        ...callerToken,
-        capabilities: [...callerToken.capabilities, 'acceptance:evidence'],
-      },
-      workspaceId: 'ws-team',
-    } as any);
-    await expect(taskRun.verify.uploadEvidence()).resolves.toEqual({
-      scope: 'op-1',
-      userId: 'user-initiator',
-    });
-  });
-
-  /**
    * A local CLI run's `lh notify` keeps posting as its user; an external agent run's token
    * (`agent:notify` without `caller:act`) is bound to its own operation, which notify enforces.
    */
@@ -226,38 +172,9 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
     await expect(neither.agentNotify.notify()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
   });
 
-  /**
-   * Regression: a chat or Channel run probing `lh acceptance plan state` hit
-   * `verify.getVerifyState` without `acceptance:evidence` and received a token refusal
-   * instead of falling back to the caller (where it reads `null` for non-Task runs).
-   */
-  it('reads verify state as the caller, and stays bound to its own round for a Task run', async () => {
-    await expect(caller().verify.getVerifyState()).resolves.toEqual({
-      scope: null,
-      userId: 'user-initiator',
-    });
-
-    const taskRun = createCaller({
-      oidcAuth: {
-        ...callerToken,
-        capabilities: [...callerToken.capabilities, 'acceptance:evidence'],
-      },
-      workspaceId: 'ws-team',
-    } as any);
-    await expect(taskRun.verify.getVerifyState()).resolves.toEqual({
-      scope: 'op-1',
-      userId: 'user-initiator',
-    });
-  });
-
   /** Adding a route widens what a run may do as its user: update this list deliberately. */
   it('lets only the listed routes fall back to the caller', () => {
-    expect([...HETERO_CALLER_FALLBACK_ROUTES].sort()).toEqual([
-      'agentNotify.notify',
-      'user.getUserState',
-      'verify.getVerifyState',
-      'verify.uploadEvidence',
-    ]);
+    expect([...HETERO_CALLER_FALLBACK_ROUTES]).toEqual(['agentNotify.notify']);
     for (const path of HETERO_CALLER_FALLBACK_ROUTES)
       expect(HETERO_OPERATION_ROUTE_CAPABILITIES.has(path)).toBe(true);
   });
@@ -281,7 +198,7 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
     });
   });
 
-  it('reads the user state as the caller unless the token holds the evidence capability', async () => {
+  it('reads the user state as the caller', async () => {
     await expect(caller().user.getUserState()).resolves.toEqual({
       scope: null,
       userId: 'user-initiator',
@@ -302,11 +219,10 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
     await expect(session.workspace.delete()).resolves.toBe('deleted');
   });
 
-  /** `acceptance:*` is internal, so granting it to caller tokens opens nothing to API keys. */
-  it('keeps acceptance closed to a restricted API key', async () => {
+  it('keeps deleting the workspace closed to a restricted API key', async () => {
     const apiKey = createCaller({ apiKeyScopes: ['agent:write', 'knowledge:write'] } as any);
 
-    await expect(apiKey.acceptance.accept()).rejects.toMatchObject({
+    await expect(apiKey.workspace.delete()).rejects.toMatchObject({
       code: 'FORBIDDEN',
       message: expect.stringContaining('This API key cannot access'),
     });

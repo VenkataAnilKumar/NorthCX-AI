@@ -20,7 +20,6 @@ const message = (id: string, topicId: string | null, createdAt: string, topicTit
 
 const createDeps = (overrides: Partial<RecallDependencies> = {}): RecallDependencies => ({
   searchEntities: vi.fn().mockResolvedValue([]),
-  searchGoals: vi.fn().mockResolvedValue([]),
   searchMessages: vi.fn().mockResolvedValue({ hasMore: false, items: [] }),
   ...overrides,
 });
@@ -32,7 +31,6 @@ describe('RecallService', () => {
     const result = await new RecallService(deps).recall({ query: '   ' });
 
     expect(result).toEqual({
-      goals: [],
       messages: { hasMore: false, items: [], truncated: false },
       pages: [],
       topics: [],
@@ -119,18 +117,6 @@ describe('RecallService', () => {
     expect(result.messages.items.map(({ id }) => id)).toEqual(['m0', 'm1']);
     expect(result.messages.hasMore).toBe(true);
     expect(result.topics).toHaveLength(2);
-  });
-
-  it('only runs the requested types', async () => {
-    const deps = createDeps({
-      searchGoals: vi.fn().mockResolvedValue([{ id: 'goal_1', type: 'goal' }]),
-    });
-
-    const result = await new RecallService(deps).recall({ query: 'x', types: ['goal'] });
-
-    expect(result.goals).toEqual([{ id: 'goal_1', type: 'goal' }]);
-    expect(deps.searchMessages).not.toHaveBeenCalled();
-    expect(deps.searchEntities).not.toHaveBeenCalled();
   });
 
   it('pushes the window into topic and page retrieval instead of trimming afterwards', async () => {

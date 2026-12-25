@@ -36,15 +36,13 @@ const isStoredObjectAvailable = async (fileService: FileService, url: string): P
 };
 
 /**
- * A run's operation token reaches `createFile` only to upload evidence into its
- * own acceptance round, or an image its tools returned (see
- * `authorizeHeteroOperationEvidence`). Keep what it creates out of the
+ * A run's operation token reaches `createFile` only to upload an image its tools
+ * returned (see `authorizeHeteroOperationRoute`). Keep what it creates out of the
  * creator's library: no folder or document parent, no knowledge base, never
  * public, and always filed under a source the resource listings hide.
  *
- * An upload that names no source is evidence when the token may file evidence
- * (the acceptance CLI sends none), and a tool-result image otherwise (so does
- * the image uploader of a CLI released before `ToolResult` existed).
+ * An upload that names no source is a tool-result image: the image uploader of a
+ * CLI released before `ToolResult` existed sends none.
  */
 const scopeOperationTokenUpload = <
   T extends {
@@ -57,22 +55,18 @@ const scopeOperationTokenUpload = <
   input: T,
   capabilities: HeteroOperationCapability[] = [],
 ): T => {
-  const allowed = [
-    ...(capabilities.includes('acceptance:evidence') ? [FileSource.Acceptance] : []),
-    ...(capabilities.includes('hetero:ingest') ? [FileSource.ToolResult] : []),
-  ];
-  const source = input.source === undefined ? allowed[0] : toFileSource(input.source);
+  const source = input.source === undefined ? FileSource.ToolResult : toFileSource(input.source);
 
   if (
     input.parentId ||
     input.knowledgeBaseId ||
     input.visibility === 'public' ||
-    !source ||
-    !allowed.includes(source)
+    source !== FileSource.ToolResult ||
+    !capabilities.includes('hetero:ingest')
   ) {
     throw new TRPCError({
       code: 'FORBIDDEN',
-      message: "This run's token can only upload acceptance evidence or tool-result images",
+      message: "This run's token can only upload tool-result images",
     });
   }
 

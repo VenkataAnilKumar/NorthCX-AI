@@ -1,5 +1,5 @@
 import { BRANDING_NAME } from '@northcx/business-const';
-import type { AcceptanceStatus, ScmProvider } from '@northcx/types';
+import type { ScmProvider } from '@northcx/types';
 
 /**
  * The comment NorthCX keeps on a tracked pull request. Modelled on Vercel's
@@ -11,7 +11,6 @@ import type { AcceptanceStatus, ScmProvider } from '@northcx/types';
 export const TRACKING_MARKER_LABEL = 'northcx';
 
 export interface TrackingCommentMarker {
-  acceptanceId?: string;
   changeRequestId: string;
   provider: ScmProvider;
   topicId?: string;
@@ -34,18 +33,6 @@ export const parseTrackingMarker = (body: string): TrackingCommentMarker | null 
   } catch {
     return null;
   }
-};
-
-const ACCEPTANCE_STATUS: Record<AcceptanceStatus, string> = {
-  accepted: '✅ Accepted',
-  closed: '⚫ Closed',
-  delivered: '🟡 Delivered',
-  errored: '⚠️ Errored',
-  pending: '⚪ Pending',
-  planned: '⚪ Planned',
-  rejected: '❌ Rejected',
-  repairing: '🔧 Repairing',
-  verifying: '🔄 Verifying',
 };
 
 const NOTIFICATION_REASON: Record<string, string> = {
@@ -82,7 +69,6 @@ const cell = (text: string) =>
 const label = (text: string) => cell(text.replaceAll(/[\\[\]()*_`~<>]/g, String.raw`\$&`));
 
 export interface TrackingCommentInput {
-  acceptance?: { id: string; status: AcceptanceStatus; url: string } | null;
   /** The pull request's Auto-fix switch; `false` means nobody is woken. Defaults to on. */
   autoFix?: boolean;
   conversation?: { title?: string | null; url: string } | null;
@@ -93,10 +79,8 @@ export interface TrackingCommentInput {
 }
 
 export const buildTrackingComment = (input: TrackingCommentInput): string => {
-  const { acceptance, autoFix = true, conversation, marker, notification, updatedAt } = input;
+  const { autoFix = true, conversation, marker, notification, updatedAt } = input;
 
-  const acceptanceCell = acceptance ? `[${acceptance.id.slice(0, 8)}](${acceptance.url})` : '—';
-  const statusCell = acceptance ? (ACCEPTANCE_STATUS[acceptance.status] ?? acceptance.status) : '—';
   const conversationCell = conversation
     ? `[${label(conversation.title?.trim() || 'Open conversation')} ↗︎](${conversation.url})`
     : '—';
@@ -112,17 +96,17 @@ export const buildTrackingComment = (input: TrackingCommentInput): string => {
     ? (countCell ?? '—')
     : `⏸ Auto-fix off${countCell ? ` · ${countCell}` : ''}`;
   const loop = autoFix
-    ? 'failing checks and review feedback reach the agent that opened it'
+    ? 'Failing checks and review feedback reach the agent that opened it'
     : 'Auto-fix is off, so failing checks and review feedback do not wake the agent';
 
   return [
     encodeTrackingMarker(marker),
     '',
-    `**${BRANDING_NAME} is tracking this pull request.** Merging accepts the delivery; ${loop}.`,
+    `**${BRANDING_NAME} is tracking this pull request.** ${loop}.`,
     '',
-    '| Acceptance | Status | Conversation | Notifications | Updated (UTC) |',
-    '| :--- | :--- | :--- | :--- | :--- |',
-    `| ${acceptanceCell} | ${statusCell} | ${conversationCell} | ${notificationCell} | ${formatUtc(updatedAt)} |`,
+    '| Conversation | Notifications | Updated (UTC) |',
+    '| :--- | :--- | :--- |',
+    `| ${conversationCell} | ${notificationCell} | ${formatUtc(updatedAt)} |`,
     '',
   ].join('\n');
 };

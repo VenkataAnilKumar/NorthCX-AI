@@ -5,25 +5,14 @@ import { getIdFromIdentifier } from '@/utils/identifier';
 /** Lets `new URL` parse a root-relative link when the caller knows no origin. */
 const PLACEHOLDER_ORIGIN = 'https://app.invalid';
 
-const ROUTE_ROOTS = new Set([
-  'acceptance',
-  'agent',
-  'goal',
-  'page',
-  'resource',
-  'task',
-  'tasks',
-  'verify',
-]);
+const ROUTE_ROOTS = new Set(['agent', 'page', 'resource', 'task', 'tasks']);
 const BUILTIN_AGENT_SLUG_SET = new Set<string>(Object.values(BUILTIN_AGENT_SLUGS));
 const NON_SPA_ROUTE_ROOTS = new Set(['_next', 'api', 'f', 'oidc', 'trpc', 'webapi']);
 const SPA_ROUTE_ROOTS = new Set([
   'agent',
-  'acceptance',
   'community',
   'marketplace',
   'apps',
-  'goal',
   'group',
   'image',
   'memory',
@@ -35,11 +24,9 @@ const SPA_ROUTE_ROOTS = new Set([
   'task',
   'tasks',
   'video',
-  'verify',
 ]);
 
 export type InternalLinkReference =
-  | { acceptanceId: string; pathname: string; type: 'acceptance'; workspaceSlug?: string }
   | { agentId: string; pathname: string; type: 'agent'; workspaceSlug?: string }
   | {
       agentId?: string;
@@ -48,9 +35,7 @@ export type InternalLinkReference =
       type: 'document';
       workspaceSlug?: string;
     }
-  | { agentId?: string; goalId: string; pathname: string; type: 'goal'; workspaceSlug?: string }
   | { pathname: string; type: 'route'; workspaceSlug?: string }
-  | { pathname: string; runId: string; type: 'verify'; workspaceSlug?: string }
   | {
       agentId?: string;
       pathname: string;
@@ -96,14 +81,6 @@ const isInternalHost = (url: URL, currentOrigin?: string) => {
  * merely looks like a URL and must survive.
  */
 export const isBareLinkLabel = (label: string, href: string) => label === href;
-
-/**
- * Whether a link's visible text only repeats the entity's own id. Agents link
- * the goal an `lh goal create` printed as `[goal_xxx](…/goal/goal_xxx)`; the id
- * says no more than the URL does, so it is resolved to the title like one.
- */
-export const isEntityIdLabel = (label: string, reference: InternalLinkReference) =>
-  reference.type === 'goal' && label === reference.goalId;
 
 /**
  * Parse a NorthCX route into a semantic entity reference.
@@ -172,24 +149,6 @@ const parseInternalLinkReference = (
 
   const { segments, workspaceSlug } = route;
 
-  if (segments[0] === 'acceptance' && segments[1]) {
-    return {
-      acceptanceId: segments[1],
-      pathname,
-      type: 'acceptance',
-      ...(workspaceSlug ? { workspaceSlug } : {}),
-    };
-  }
-
-  if (segments[0] === 'goal' && segments[1]) {
-    return {
-      goalId: segments[1],
-      pathname,
-      type: 'goal',
-      ...(workspaceSlug ? { workspaceSlug } : {}),
-    };
-  }
-
   if (segments[0] === 'page' && segments[1]) {
     return {
       documentId: getIdFromIdentifier(segments[1], 'docs'),
@@ -208,15 +167,6 @@ const parseInternalLinkReference = (
     };
   }
 
-  if (segments[0] === 'verify' && segments[1]) {
-    return {
-      pathname,
-      runId: segments[1],
-      type: 'verify',
-      ...(workspaceSlug ? { workspaceSlug } : {}),
-    };
-  }
-
   if (segments[0] === 'agent' && segments[1]) {
     if (BUILTIN_AGENT_SLUG_SET.has(segments[1])) return { pathname, type: 'route' };
 
@@ -228,16 +178,6 @@ const parseInternalLinkReference = (
         documentId: getIdFromIdentifier(segments[3], 'docs'),
         pathname,
         type: 'document',
-        ...(workspaceSlug ? { workspaceSlug } : {}),
-      };
-    }
-
-    if (segments[2] === 'goal' && segments[3]) {
-      return {
-        agentId,
-        goalId: segments[3],
-        pathname,
-        type: 'goal',
         ...(workspaceSlug ? { workspaceSlug } : {}),
       };
     }

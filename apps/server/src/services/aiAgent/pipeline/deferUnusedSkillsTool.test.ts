@@ -277,9 +277,8 @@ describe('deferUnusedSkillsTool', () => {
     );
   });
 
-  it('leaves the tool alone in custom mode, goal turns, or with exclusivePluginIds', () => {
+  it('leaves the tool alone in custom mode or with exclusivePluginIds', () => {
     expectUntouched(buildParams({ agentChatConfig: { toolMode: 'custom' } }));
-    expectUntouched(buildParams({ isGoalTurn: true }));
     expectUntouched(buildParams({ exclusivePluginIds: [SkillsIdentifier] }));
     expectUntouched(buildParams({ exclusivePluginIds: [LegacySkillsIdentifier] }));
   });

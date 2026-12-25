@@ -281,16 +281,6 @@ describe('dispatchHeteroAgent — caller tools', () => {
     expect(mocks.dispatchAgentRun.mock.calls[0]![0].systemContext).toContain('/repos/src-worktree');
   });
 
-  it('gives no lh goal instructions to an agent without a shell', async () => {
-    await dispatchHeteroAgent(
-      createDeps(),
-      { ...createCtx(deviceConfig), prompt: '/goal build a circuit' },
-      { ...input, runtimePrompt: undefined },
-    );
-
-    expect(mocks.dispatchAgentRun.mock.calls[0]![0].systemContext).not.toContain('lh goal');
-  });
-
   it('refuses a device whose lh cannot mount caller tools', async () => {
     mocks.readDeviceSystemInfo.mockResolvedValue({
       ok: true,

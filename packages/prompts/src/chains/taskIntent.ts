@@ -1,10 +1,7 @@
 import type { OpenAIChatMessage } from '@northcx/types';
 
 /** Bump when the create-task intent recognition prompt meaningfully changes. */
-export const TASK_INTENT_PROMPT_VERSION = 'v1';
-
-/** How the user's request is best carried out. */
-export const TASK_INTENT_KINDS = ['task', 'goal'] as const;
+export const TASK_INTENT_PROMPT_VERSION = 'v2';
 
 /** How sure the model is that it can hand the brief to an executor as-is. */
 export const TASK_INTENT_CONFIDENCES = ['high', 'medium', 'low'] as const;
@@ -31,21 +28,11 @@ export const TASK_INTENT_JSON_SCHEMA = {
         type: 'array',
       },
       confidence: { enum: [...TASK_INTENT_CONFIDENCES], type: 'string' },
-      kind: { enum: [...TASK_INTENT_KINDS], type: 'string' },
-      kindReason: { maxLength: 160, type: 'string' },
       refinedInstruction: { minLength: 1, type: 'string' },
       summary: { maxLength: 200, minLength: 1, type: 'string' },
       title: { maxLength: 80, minLength: 1, type: 'string' },
     },
-    required: [
-      'title',
-      'summary',
-      'refinedInstruction',
-      'kind',
-      'kindReason',
-      'confidence',
-      'clarifications',
-    ],
+    required: ['title', 'summary', 'refinedInstruction', 'confidence', 'clarifications'],
     type: 'object' as const,
   },
   strict: true,
@@ -80,8 +67,6 @@ export const chainTaskIntent = ({
         '- title: a short, specific task name in the imperative. Never a truncation of the request, never a restatement of the whole sentence.',
         '- summary: one sentence, addressed to the user, stating the outcome you understood they want. This is what they check before approving.',
         '- refinedInstruction: the request rewritten as a complete brief for an autonomous executor. Preserve every URL, identifier, file path, number, threshold, and named constraint from the original exactly. Never add scope, deliverables, or quality bars the user did not ask for.',
-        '- kind: "goal" when the request is a standing outcome pursued over many autonomous rounds against a durable acceptance bar (keep something at a level, drive a metric, iterate until reviewed and accepted). "task" when a single execution can deliver it. When in doubt, "task" — a goal commits the user to a budget of autonomous rounds.',
-        "- kindReason: one sentence justifying the kind, in the user's language.",
         '- confidence: "high" ONLY when the request already names a concrete deliverable AND a concrete target to act on. A short request that names an intent without a deliverable ("improve the homepage", "clean up the feedback", "make it faster") is never high — you cannot tell what would be handed back.',
         '- confidence: "medium" when the deliverable or the target is implied but recoverable from the wording; "low" when the request could reasonably produce materially different deliverables.',
         '- clarifications: the questions whose answers change what gets delivered.',
@@ -95,7 +80,7 @@ export const chainTaskIntent = ({
         '- impact states what changes depending on the answer, concretely.',
         '- options lists plausible concrete answers when they are enumerable, so the user can answer with one tap. Use [] when the answer is open-ended.',
         '',
-        'Write EVERY human-facing field — title, summary, kindReason, and every question, impact, and option — in the language the user wrote in. A single field in another language is a defect.',
+        'Write EVERY human-facing field — title, summary, and every question, impact, and option — in the language the user wrote in. A single field in another language is a defect.',
       ].join('\n'),
       role: 'system',
     },

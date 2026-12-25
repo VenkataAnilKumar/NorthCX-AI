@@ -52,10 +52,6 @@ vi.mock('@/server/services/task', () => ({
   TaskService: vi.fn(),
 }));
 
-vi.mock('@/server/services/verify/planGenerator', () => ({
-  VerifyPlanGeneratorService: vi.fn(),
-}));
-
 // runTask / runTasks resolve refs to stable task ids before dispatching.
 // `config` carries the task's own execution pin (readTaskExecutionConfig);
 // rows default to no pin so the plain cases keep the fresh-topic inheritance.

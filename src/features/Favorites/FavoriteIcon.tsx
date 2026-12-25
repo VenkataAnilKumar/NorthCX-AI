@@ -11,7 +11,6 @@ import {
   ListTodoIcon,
   type LucideIcon,
   PackageIcon,
-  TargetIcon,
   UsersIcon,
 } from 'lucide-react';
 import { memo } from 'react';
@@ -21,7 +20,6 @@ import { ICON_SIZE } from '@/const/iconSize';
 
 const TYPE_ICONS: Record<FavoriteType, LucideIcon> = {
   agent: BotIcon,
-  goal: TargetIcon,
   group: UsersIcon,
   library: LibraryBigIcon,
   page: FileTextIcon,

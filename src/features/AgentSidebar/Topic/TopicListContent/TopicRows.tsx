@@ -12,7 +12,6 @@ import TopicItem from '../List/Item';
 const OwnTopicItem = ({ topic }: { topic: ChatTopic }) => (
   <TopicItem
     fav={topic.favorite}
-    hasGoal={topic.hasGoal}
     id={topic.id}
     metadata={topic.metadata}
     runStartedAt={topic.runStartedAt}

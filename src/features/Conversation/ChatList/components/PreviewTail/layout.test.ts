@@ -12,7 +12,6 @@ import {
 const preview = (overrides: Partial<TopicPreview> = {}): TopicPreview =>
   ({
     editedFiles: [],
-    goals: [],
     kind: 'group',
     message: { content: 'the final answer', id: 'msg_final', role: 'assistant' },
     status: 'ok',
@@ -49,7 +48,6 @@ describe('resolvePreviewLayout', () => {
     const layout = resolvePreviewLayout(
       preview({
         editedFiles: [{ path: '/a.ts' }] as TopicPreview['editedFiles'],
-        goals: [{ goalId: 'goal_1' }] as TopicPreview['goals'],
         workRootOperationId: 'op_1',
         works: [{ id: 'work_1' }] as TopicPreview['works'],
       }),
@@ -57,7 +55,6 @@ describe('resolvePreviewLayout', () => {
 
     expect(layout.cardsBelow).toEqual({
       editedFiles: [{ path: '/a.ts' }],
-      goals: [{ goalId: 'goal_1' }],
       works: [{ id: 'work_1' }],
     });
     expect(layout.worksAfterActions).toBeUndefined();

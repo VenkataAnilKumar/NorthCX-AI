@@ -87,7 +87,7 @@ describe('AgentModel guards', () => {
   });
 
   describe('getBuiltinAgent', () => {
-    const slug = BUILTIN_AGENT_SLUGS.verifyAgent;
+    const slug = BUILTIN_AGENT_SLUGS.onboardingUnderstanding;
     const persistedChatConfig = getAgentPersistConfig(slug)!.chatConfig;
 
     it('has a persisted chat config to refresh (fixture precondition)', () => {
@@ -97,47 +97,49 @@ describe('AgentModel guards', () => {
     it('refreshes the chat config of an existing builtin row', async () => {
       await serverDB
         .insert(agents)
-        .values({ chatConfig: { searchMode: 'auto' } as any, id: 'agg-verify', slug, userId });
+        .values({ chatConfig: { searchMode: 'auto' } as any, id: 'agg-builtin', slug, userId });
 
       const result = await new AgentModel(serverDB, userId).getBuiltinAgent(slug);
 
-      expect(result?.id).toBe('agg-verify');
+      expect(result?.id).toBe('agg-builtin');
       expect(result?.chatConfig).toEqual(persistedChatConfig);
-      expect((await readAgent('agg-verify')).chatConfig).toEqual(persistedChatConfig);
+      expect((await readAgent('agg-builtin')).chatConfig).toEqual(persistedChatConfig);
     });
 
     it('falls back to the row it read when it is deleted before the refresh', async () => {
       const staleChatConfig = { searchMode: 'auto' } as any;
       await serverDB
         .insert(agents)
-        .values({ chatConfig: staleChatConfig, id: 'agg-verify', slug, userId });
-      commitAfterFirstAgentLookup(() => serverDB.delete(agents).where(eq(agents.id, 'agg-verify')));
-
-      const result = await new AgentModel(serverDB, userId).getBuiltinAgent(slug);
-
-      expect(result?.id).toBe('agg-verify');
-      expect(result?.chatConfig).toEqual(staleChatConfig);
-      expect(await readAgent('agg-verify')).toBeUndefined();
-    });
-
-    it('re-reads the winning row when a concurrent provision takes the slug first', async () => {
+        .values({ chatConfig: staleChatConfig, id: 'agg-builtin', slug, userId });
       commitAfterFirstAgentLookup(() =>
-        serverDB.insert(agents).values({ id: 'agg-verify-winner', slug, title: 'winner', userId }),
+        serverDB.delete(agents).where(eq(agents.id, 'agg-builtin')),
       );
 
       const result = await new AgentModel(serverDB, userId).getBuiltinAgent(slug);
 
-      expect(result?.id).toBe('agg-verify-winner');
+      expect(result?.id).toBe('agg-builtin');
+      expect(result?.chatConfig).toEqual(staleChatConfig);
+      expect(await readAgent('agg-builtin')).toBeUndefined();
+    });
+
+    it('re-reads the winning row when a concurrent provision takes the slug first', async () => {
+      commitAfterFirstAgentLookup(() =>
+        serverDB.insert(agents).values({ id: 'agg-builtin-winner', slug, title: 'winner', userId }),
+      );
+
+      const result = await new AgentModel(serverDB, userId).getBuiltinAgent(slug);
+
+      expect(result?.id).toBe('agg-builtin-winner');
       const rows = await serverDB
         .select({ id: agents.id })
         .from(agents)
         .where(eq(agents.userId, userId));
-      expect(rows).toEqual([{ id: 'agg-verify-winner' }]);
+      expect(rows).toEqual([{ id: 'agg-builtin-winner' }]);
     });
 
     it("returns null when a teammate's private row the caller cannot see holds the slug", async () => {
       await serverDB.insert(agents).values({
-        id: 'agg-verify-hidden',
+        id: 'agg-builtin-hidden',
         slug,
         userId: teammateId,
         visibility: 'private',
@@ -151,7 +153,7 @@ describe('AgentModel guards', () => {
         .select({ id: agents.id })
         .from(agents)
         .where(eq(agents.workspaceId, wsId));
-      expect(rows).toEqual([{ id: 'agg-verify-hidden' }]);
+      expect(rows).toEqual([{ id: 'agg-builtin-hidden' }]);
     });
   });
 

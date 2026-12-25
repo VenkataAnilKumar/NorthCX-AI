@@ -51,7 +51,6 @@ const portrait = () => ({
 });
 
 const sheet = () => ({
-  backlogRounds: 0,
   groups: [
     {
       domain: { id: 'g1' },

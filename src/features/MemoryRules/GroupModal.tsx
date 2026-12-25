@@ -118,7 +118,7 @@ interface GroupContentProps {
 }
 
 /**
- * Opening a group works like opening a goal: say what it is for, let the model draft the name and
+ * Say what the group is for, let the model draft the name and
  * the gate question, then correct either before it exists. Renaming skips the draft and lands on
  * the same review form.
  */

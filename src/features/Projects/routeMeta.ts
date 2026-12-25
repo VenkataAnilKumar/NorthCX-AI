@@ -1,10 +1,9 @@
-import { ClipboardCheckIcon, FolderClosedIcon } from 'lucide-react';
+import { FolderClosedIcon } from 'lucide-react';
 import { lazy } from 'react';
 
 import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
 import ProjectHomeSkeleton from '@/components/Skeleton/ProjectHome';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import { goalsRouteMeta } from '@/features/AgentGoals/routeMeta';
 import { tasksRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { routeMeta } from '@/spa/router/routeMeta';
 
@@ -48,23 +47,8 @@ export const projectConversationRouteMeta = routeMeta({
   titleKey: 'project:topics.title',
 });
 
-// The project acceptance section has no `:acceptanceId` param, so it cannot
-// reuse `acceptanceRouteMeta` — its DynamicMeta would pin the tab to the
-// generic fallback label.
-export const projectAcceptanceRouteMeta = routeMeta({
-  DynamicMeta: ProjectSectionDynamicMeta,
-  icon: ClipboardCheckIcon,
-  Skeleton: createSurfaceSkeleton('detail'),
-  titleKey: 'project:sections.acceptance',
-});
-
-// Shared list metas mounted inside a project take on the project's avatar like its other
-// sections, so two projects' Goals / Tasks are told apart in tabs and history.
-export const projectGoalsRouteMeta = routeMeta({
-  ...goalsRouteMeta,
-  DynamicMeta: ProjectSectionDynamicMeta,
-});
-
+// The shared task list mounted inside a project takes on the project's avatar like its
+// other sections, so two projects' Tasks are told apart in tabs and history.
 export const projectTasksRouteMeta = routeMeta({
   ...tasksRouteMeta,
   DynamicMeta: ProjectSectionDynamicMeta,

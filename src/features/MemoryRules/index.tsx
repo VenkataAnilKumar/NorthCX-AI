@@ -420,18 +420,12 @@ const MemoryRules = () => {
 
             <AsyncBoundary
               data={settled}
+              empty={<RulesOnboarding onDistill={distill} onWrite={() => compose()} />}
               error={error}
               errorVariant={'page'}
               isEmpty={isEmpty}
               isLoading={isLoading}
               loading={<MemoryRulesBodySkeleton />}
-              empty={
-                <RulesOnboarding
-                  backlogRounds={data?.backlogRounds}
-                  onDistill={distill}
-                  onWrite={() => compose()}
-                />
-              }
               onRetry={() => void refresh()}
             >
               <div>
@@ -474,7 +468,6 @@ const MemoryRules = () => {
                   <RulesOnboarding
                     inline
                     agents={onboardingAgents}
-                    backlogRounds={data?.backlogRounds}
                     onDistill={distill}
                     onWrite={() => compose()}
                   />

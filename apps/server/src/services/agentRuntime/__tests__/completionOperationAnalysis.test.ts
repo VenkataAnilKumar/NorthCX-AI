@@ -32,12 +32,6 @@ vi.mock('@/business/server/agent-run/notifyAgentRunCompleted', () => ({
   notifyAgentRunCompleted: vi.fn(async () => {}),
 }));
 vi.mock('@/server/services/workRegistration', () => ({ registerWorksForOperation: vi.fn() }));
-vi.mock('@/server/services/verify', () => ({
-  releaseUndeliveredRound: vi.fn(async () => {}),
-  runVerifyOnCompletion: vi.fn(async () => {}),
-  settleFailedRepair: vi.fn(async () => {}),
-}));
-
 const classification = {
   category: 'coding',
   model: 'm',
@@ -53,7 +47,6 @@ describe('CompletionLifecycle — operation classification', () => {
   const run = async (origin: Record<string, unknown>, reason: string) => {
     const lifecycle = new CompletionLifecycle({} as any, 'user-1', 'ws-1');
     vi.spyOn(lifecycle as any, 'persistCompletion').mockResolvedValue({});
-    vi.spyOn(lifecycle as any, 'createVerifyMessage').mockResolvedValue(undefined);
     vi.spyOn(lifecycle as any, 'notifyPendingAgentIntervention').mockResolvedValue(undefined);
     vi.spyOn(lifecycle as any, 'registerFileWorks').mockResolvedValue(undefined);
     await lifecycle.dispatchHooks('op-1', { host: { hooks: [] }, origin, status: reason }, reason);

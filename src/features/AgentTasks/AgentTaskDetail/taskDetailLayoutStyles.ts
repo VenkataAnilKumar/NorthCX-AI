@@ -41,7 +41,7 @@ export const taskDetailLayoutStyles = createStaticStyles(({ css }) => ({
   main: css`
     min-width: 0;
   `,
-  // Goal and parent links share one line above the title; with neither, the
+  // The parent link sits on its own line above the title; without one, the
   // row collapses instead of leaving the main column's gap behind.
   meta: css`
     display: flex;

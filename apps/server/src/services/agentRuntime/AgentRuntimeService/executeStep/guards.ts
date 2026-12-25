@@ -84,10 +84,10 @@ export async function runLockFreeDelivery(
 
   // Redis keeps the resumable step state, but the durable operation row is
   // the authority for cancellation/recovery. A queued QStash delivery can
-  // outlive a crashed process and arrive after Goal recovery has atomically
+  // outlive a crashed process and arrive after recovery has atomically
   // marked that operation interrupted. ACK it without touching the old
   // topic; otherwise the abandoned attempt can finish concurrently with its
-  // replacement and submit a second Acceptance run.
+  // replacement.
   const durableTerminalStatus = knownRunning
     ? undefined
     : await loadTerminalDurableStatus(deps.agentOperationModel, operationId, stepIndex);

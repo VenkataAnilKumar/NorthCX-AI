@@ -237,7 +237,7 @@ describe('describeShellCommandTitle', () => {
         expect(title(command), command).toBeUndefined();
     });
 
-    it('names issue, CI, API, deployment and acceptance steps', () => {
+    it('names issue, CI, API and deployment steps', () => {
       const cases: Array<[string, { action: string; subject?: string }]> = [
         ['cd ~/code/app && gh issue view 12 --comments', { action: 'issue.view', subject: '#12' }],
         [
@@ -271,12 +271,6 @@ describe('describeShellCommandTitle', () => {
         ],
         ['vc logs dpl_123', { action: 'vercel.logs', subject: 'dpl_123' }],
         ['vc env ls production', { action: 'vercel.envList', subject: 'production' }],
-        ['lh acceptance preflight --json', { action: 'acceptance.preflight' }],
-        ['lh acceptance view acc_1 --json', { action: 'acceptance.view', subject: 'acc_1' }],
-        [
-          'cd ~/code/app && lh acceptance run ingest --dir .records/x',
-          { action: 'acceptance.ingest' },
-        ],
       ];
       for (const [command, expected] of cases)
         expect(title(command), command).toMatchObject(expected);

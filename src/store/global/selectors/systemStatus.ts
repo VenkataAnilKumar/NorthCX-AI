@@ -281,18 +281,10 @@ export const getDefaultHiddenSections = (isWorkspaceMode: boolean): string[] =>
     ? [...DEFAULT_HIDDEN_SECTIONS, ...WORKSPACE_DEFAULT_HIDDEN_SECTIONS]
     : [...DEFAULT_HIDDEN_SECTIONS];
 
-/** Tasks and Goals share one sidebar entry, so one control hides both. */
 export const setSidebarSectionHidden = (hidden: string[], key: string, hide: boolean): string[] => {
-  const keys = key === 'tasks' ? ['tasks', 'goals'] : [key];
-  const remaining = hidden.filter((item) => !keys.includes(item));
-  return hide ? [...remaining, ...keys] : remaining;
+  const remaining = hidden.filter((item) => item !== key);
+  return hide ? [...remaining, key] : remaining;
 };
-
-// Keep the combined entry reachable if either destination was visible before the merge.
-const keepCombinedTasksEntry = (hidden: string[]): string[] =>
-  hidden.includes('tasks') && !hidden.includes('goals')
-    ? hidden.filter((key) => key !== 'tasks')
-    : hidden;
 
 const hiddenSidebarSections =
   (workspaceId: string | null) =>
@@ -301,7 +293,7 @@ const hiddenSidebarSections =
       const overlay = s.status.workspace?.hiddenSidebarSections;
       // Once the user touches sidebar visibility in this workspace the overlay
       // owns the list — including an explicit empty array meaning "show all".
-      if (overlay !== undefined) return keepCombinedTasksEntry(applySectionDefaults(overlay));
+      if (overlay !== undefined) return applySectionDefaults(overlay);
       // Untouched workspace: inherit any personal-mode hides and layer the
       // workspace defaults on top so `recents` starts collapsed.
       const personal = s.status.hiddenSidebarSections ?? DEFAULT_HIDDEN_SECTIONS;
@@ -309,11 +301,9 @@ const hiddenSidebarSections =
       for (const k of WORKSPACE_DEFAULT_HIDDEN_SECTIONS) {
         if (!merged.includes(k)) merged.push(k);
       }
-      return keepCombinedTasksEntry(merged);
+      return merged;
     }
-    return keepCombinedTasksEntry(
-      applySectionDefaults(s.status.hiddenSidebarSections ?? DEFAULT_HIDDEN_SECTIONS),
-    );
+    return applySectionDefaults(s.status.hiddenSidebarSections ?? DEFAULT_HIDDEN_SECTIONS);
   };
 
 const sidebarExpandedKeys =
@@ -338,7 +328,6 @@ export const SIDEBAR_RECENTS_LAST_MARKER = '__recents_last__';
 
 export const DEFAULT_SIDEBAR_ITEMS: string[] = [
   'tasks',
-  'goals',
   'resource',
   SKILLS_SECTION_KEY,
   MEMORY_SECTION_KEY,
@@ -672,7 +661,6 @@ const showHomePortrait = (s: GlobalState) =>
   s.status.showHomePortrait ?? HOME_CUSTOMIZE_DEFAULTS.showHomePortrait;
 const hiddenHomeWidgets = (s: GlobalState): string[] =>
   s.status.hiddenHomeWidgets ?? HOME_CUSTOMIZE_DEFAULTS.hiddenHomeWidgets;
-const homeGoalsCollapsed = (s: GlobalState): boolean => s.status.homeGoalsCollapsed ?? false;
 const teamBoardAttentionCollapsed = (s: GlobalState): boolean =>
   s.status.teamBoardAttentionCollapsed ?? false;
 const homeRecentsCount = (s: GlobalState): number =>
@@ -687,7 +675,6 @@ const showTerminalPanel = (s: GlobalState) => s.status.showTerminalPanel;
 const showDeviceGatewayIndicator = (s: GlobalState) => s.status.showDeviceGatewayIndicator ?? false;
 const terminalPanelHeight = (s: GlobalState) => s.status.terminalPanelHeight || 320;
 const showFilePanel = (s: GlobalState) => s.status.showFilePanel;
-const showVerifyReportPanel = (s: GlobalState) => s.status.showVerifyReportPanel ?? true;
 const hidePWAInstaller = (s: GlobalState) => s.status.hidePWAInstaller;
 const isShowCredit = (s: GlobalState) => s.status.isShowCredit;
 const modelDetailPanelExpandedKeys = (s: GlobalState): ModelDetailPanelExpandedKey[] => {
@@ -729,7 +716,6 @@ const agentListRecommendedSectionCollapsed = (s: GlobalState) =>
   s.status.agentListRecommendedSectionCollapsed ?? false;
 const agentListSidebarSectionCollapsed = (s: GlobalState) =>
   !s.status.agentListSidebarSectionExpanded;
-const verifyReportPanelWidth = (s: GlobalState) => s.status.verifyReportPanelWidth || 300;
 const wideScreen = (s: GlobalState) => !s.status.noWideScreen;
 const chatInputHeight = (s: GlobalState) => s.status.chatInputHeight || 64;
 const expandInputActionbar = (s: GlobalState) => s.status.expandInputActionbar;
@@ -798,7 +784,6 @@ export const systemStatusSelectors = {
   hiddenHomeWidgets,
   hiddenSidebarSections,
   hidePWAInstaller,
-  homeGoalsCollapsed,
   homeRailEmpty,
   homeRecentsCount,
   homeSelectedAgentId,
@@ -849,10 +834,8 @@ export const systemStatusSelectors = {
   showTaskAgentPanel,
   showWorkingOverview,
   showTerminalPanel,
-  showVerifyReportPanel,
   systemStatus,
   terminalPanelHeight,
-  verifyReportPanelWidth,
   tokenDisplayFormatShort,
   collapsedTopicGroupKeys,
   projectTopicSubGroupMode,

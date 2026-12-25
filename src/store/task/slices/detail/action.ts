@@ -10,12 +10,11 @@ import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
 
 import { type RealtimeTopic, useRealtimeTopic } from '@/libs/realtime';
-import { cacheScope, createReplicaSlice, recordLens, revalidateReplica } from '@/libs/replica';
+import { cacheScope, createReplicaSlice, recordLens } from '@/libs/replica';
 import { subscribeCacheScope } from '@/libs/replica/cacheScopeEvents';
 import { useClientDataSWR } from '@/libs/swr';
 import { taskService } from '@/services/task';
 import { workService } from '@/services/work';
-import { goalGraphResource } from '@/store/goal/projection';
 import type { StoreSetter } from '@/store/types';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
@@ -44,7 +43,6 @@ type DeletedTask = NonNullable<Awaited<ReturnType<typeof taskService.delete>>['d
 // config / heartbeatInterval / heartbeatTimeout are not exposed here:
 // - model/provider goes through configSlice.updateTaskModelConfig
 // - checkpoint goes through configSlice.updateCheckpoint
-// - review goes through configSlice.updateReview
 // - heartbeat config will get a dedicated action once the upstream task scheduler infra is complete
 export interface TaskUpdatePayload {
   assigneeAgentId?: string | null;
@@ -565,7 +563,6 @@ export class TaskDetailSliceActionImpl {
     createdByAgentId?: string;
     description?: string;
     editorData?: unknown;
-    /** Bind a goal entity (`goals` row) to the created task. */
     instruction: string;
     labelIds?: string[];
     name?: string;
@@ -965,15 +962,7 @@ export class TaskDetailSliceActionImpl {
       // refetch can add it to the lists of the project it moved into.
       data.projectId !== undefined
     ) {
-      await Promise.all([
-        this.#get().refreshTaskList(),
-        refreshPatchedTargets(),
-        // A goal page names each task's executor from its own graph snapshot,
-        // and only polls while the goal is advancing — a paused or finished
-        // goal would keep showing the old assignee. The task does not know its
-        // goal, so revalidate every goal graph; only mounted ones refetch.
-        assigneeAgentId !== undefined ? revalidateReplica(goalGraphResource) : undefined,
-      ]).catch(() => {});
+      await Promise.all([this.#get().refreshTaskList(), refreshPatchedTargets()]).catch(() => {});
     }
   };
 
@@ -1033,7 +1022,7 @@ export class TaskDetailSliceActionImpl {
           this.internal_dispatchTaskDetail({ id: taskId, type: 'deleteTaskDetail' });
       },
       // Not relaxed for push: a task's status also moves through steps that announce no run
-      // (scheduling, review, verification), so the poll stays the guarantee.
+      // (scheduling), so the poll stays the guarantee.
       refreshInterval: shouldPoll ? TASK_DETAIL_POLL_INTERVAL : 0,
     });
     // A run settling is shown at once instead of on the next poll. A subtask's run reports under

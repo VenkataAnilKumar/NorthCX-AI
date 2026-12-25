@@ -7,14 +7,12 @@
  * - Per-request runtimes (e.g., CloudSandbox - needs topicId, userId)
  */
 
-import { LegacyGoalIdentifier } from '@northcx/builtin-tool-goal';
 import { LegacySkillsIdentifier } from '@northcx/builtin-tool-skills';
 
 import { businessServerRuntimes } from '@/business/server/tool-runtimes';
 
 import type { ToolExecutionContext } from '../types';
 import { a2uiRuntime } from './a2ui';
-import { acceptanceEvidenceRuntime } from './acceptanceEvidence';
 import { activatorRuntime } from './activator';
 import { agentBuilderRuntime } from './agentBuilder';
 import { agentDocumentsRuntime } from './agentDocuments';
@@ -35,9 +33,6 @@ import { calculatorRuntime } from './calculator';
 import { canvasRuntime } from './canvas';
 import { cloudSandboxRuntime } from './cloudSandbox';
 import { credsRuntime } from './creds';
-import { goalRuntime } from './goal';
-import { goalReportRuntime } from './goalReport';
-import { goalSupervisorRuntime } from './goalSupervisor';
 import { groupAgentBuilderRuntime } from './groupAgentBuilder';
 import { groupManagementRuntime } from './groupManagement';
 import { knowledgeBaseRuntime } from './knowledgeBase';
@@ -56,7 +51,6 @@ import { skillStoreRuntime } from './skillStore';
 import { taskRuntime } from './task';
 import type { ServerRuntimeFactory, ServerRuntimeRegistration } from './types';
 import { userInteractionRuntime } from './userInteraction';
-import { verifyResultRuntime } from './verifyResult';
 import { webBrowsingRuntime } from './webBrowsing';
 import { webhookRuntime } from './webhook';
 import { webhookDeliveryRuntime } from './webhookDelivery';
@@ -82,7 +76,6 @@ registerRuntimes([
   webhookRuntime,
   webhookDeliveryRuntime,
   workRuntime,
-  acceptanceEvidenceRuntime,
   auvRuntime,
   agentEmailRuntime,
   agentBuilderRuntime,
@@ -109,9 +102,6 @@ registerRuntimes([
   canvasRuntime,
   groupAgentBuilderRuntime,
   groupManagementRuntime,
-  goalRuntime,
-  goalReportRuntime,
-  goalSupervisorRuntime,
   knowledgeBaseRuntime,
   attachmentsRuntime,
   northcxAgentRuntime,
@@ -122,15 +112,12 @@ registerRuntimes([
   agentSignalReflectionRuntime,
   agentSignalFeedbackIntentRuntime,
   pageAgentRuntime,
-  verifyResultRuntime,
 ]);
 
 // Builtin tools that ship outside the core set.
 registerRuntimes(businessServerRuntimes);
 
-// Goal calls approved after the rename still name the tool `northcx-goal`.
-serverRuntimeFactories.set(LegacyGoalIdentifier, goalRuntime.factory);
-// Same for skills calls persisted before the rename from `northcx-skills`.
+// Skills calls persisted before the rename from `northcx-skills`.
 serverRuntimeFactories.set(LegacySkillsIdentifier, skillsRuntime.factory);
 
 // ==================== Registry API ====================

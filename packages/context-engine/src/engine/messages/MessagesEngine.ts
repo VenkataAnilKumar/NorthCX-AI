@@ -54,7 +54,6 @@ import {
   DocumentReferenceContextInjector,
   ExpertiseContextInjector,
   ForceFinishSummaryInjector,
-  GoalContextSyntheticInjector,
   GroupAgentBuilderContextInjector,
   GroupContextInjector,
   HistorySummaryProvider,
@@ -301,7 +300,7 @@ export class MessagesEngine {
     const canReadDocuments =
       toolIds.includes(AGENT_DOCUMENTS_TOOL_ID) && !!canUseFC(model, provider);
     // Same gate for filesystem skills: only require `activateSkill` when it is sent. A Custom-mode
-    // agent or a goal turn that did not pin Skills still reaches them through readFile, and a run
+    // agent that did not pin Skills still reaches them through readFile, and a run
     // that deferred the skill APIs has Skills enabled with its sandbox shell only.
     const skillsManifest = toolsConfig?.manifests?.find(
       (manifest) => manifest.identifier === SKILLS_TOOL_ID,
@@ -580,13 +579,6 @@ export class MessagesEngine {
       // Inject high-churn runtime guidance at the tail to preserve stable prefix caching
       // =============================================
 
-      // Goal progress overview (goal detail page conversation) — a synthetic
-      // getGoalContext tool pair after the last user message: environment
-      // state arrives as machine-provided tool output, not as user words.
-      new GoalContextSyntheticInjector({
-        enabled: !!initialContext?.goalOverview,
-        overview: initialContext?.goalOverview,
-      }),
       // Todo list (standalone virtual tail message)
       new TodoInjector({
         enabled: isTodoEnabled && planTodo?.injectTodos !== false,
@@ -619,8 +611,7 @@ export class MessagesEngine {
       // messages — so this pass must run AFTER that conversion to catch
       // task-shaped residue too.
       new PlaceholderMessageFilterProcessor(),
-      // Verify (delivery-checker) cards: drop empty UI-only ones; surface
-      // auto-repair failure feedback as a user turn for the repair run
+      // Result-check cards kept in older conversations: 'verify' is not a model role
       new VerifyMessageProcessor(),
       // Task-callback cards: surface a finished task's handoff as a user turn
       // so the creator agent reads it and continues

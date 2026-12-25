@@ -41,9 +41,8 @@ const uploadSizeSchema = z
 const CONTENT_ADDRESSED_PATHNAME = /^files\/\d{4}-\d{2}-\d{2}\/[\da-f]{64}(?:\.[\w-]{1,16})?$/;
 
 /**
- * A run's operation token reaches this router only to upload acceptance
- * evidence or an image its tools returned. It must sign a sized PUT through the reservation, which charges
- * quota, bounds the length and refuses a key that already holds an object, and
+ * A run's operation token reaches this router only to upload an image its
+ * tools returned. It must sign a sized PUT through the reservation, which charges quota, bounds the length and refuses a key that already holds an object, and
  * only under a content-addressed key, never a pathname of its choosing.
  */
 const assertOperationTokenUpload = (

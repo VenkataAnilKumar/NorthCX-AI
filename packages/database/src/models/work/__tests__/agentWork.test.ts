@@ -4,15 +4,7 @@ import { AGENT_WORK_CLI_TOOL_IDENTIFIER } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import {
-  goalNodes,
-  goalNodeWorkVersions,
-  topics,
-  works,
-  workspaces,
-  workVersions,
-} from '../../../schemas';
-import { GoalModel } from '../../goal';
+import { topics, works, workspaces, workVersions } from '../../../schemas';
 import { TaskModel } from '../../task';
 import { AgentWorkError, WorkModel } from '..';
 import { linkWorkResourceId } from '../agentWork';
@@ -341,29 +333,6 @@ describe('WorkModel · agent-created Works', () => {
     } finally {
       await serverDB.delete(workspaces).where(eq(workspaces.id, workspaceId));
     }
-  });
-
-  it('refuses to delete a Work a goal node holds', async () => {
-    const created = await workModel().createAgentWork(run, {
-      title: 'Preview',
-      type: 'link',
-      url: 'https://preview.example.com',
-    });
-    const goal = await new GoalModel(serverDB, userId).create({
-      subjectType: 'standalone',
-      title: 'Ship the landing page',
-    });
-    const [node] = await serverDB
-      .insert(goalNodes)
-      .values({ goalId: goal.id, kind: 'task', title: 'Build preview' })
-      .returning();
-    const [version] = await workModel().listVersions(created.id);
-    await serverDB
-      .insert(goalNodeWorkVersions)
-      .values({ nodeId: node.id, relation: 'produced', workVersionId: version.id });
-
-    await expectAgentWorkError(workModel().deleteAgentWork(run, created.id), 'CONFLICT');
-    expect(await serverDB.select().from(works).where(eq(works.id, created.id))).toHaveLength(1);
   });
 
   it("stamps a sub-agent run's versions with the root operation", async () => {

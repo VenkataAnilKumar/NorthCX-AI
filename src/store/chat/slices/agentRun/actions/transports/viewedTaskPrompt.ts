@@ -1,13 +1,6 @@
-import { withConversationGoalPrompt } from '@northcx/builtin-tool-goal';
-import {
-  buildGoalOverviewPrompt,
-  buildTaskDetailPrompt,
-  buildTaskListPrompt,
-} from '@northcx/prompts';
+import { buildTaskDetailPrompt, buildTaskListPrompt } from '@northcx/prompts';
 import type { ConversationContext } from '@northcx/types';
-import { buildGoalOverviewContext } from '@northcx/types';
 
-import { getGoalStoreState } from '@/store/goal';
 import { getTaskStoreState } from '@/store/task';
 
 /**
@@ -43,33 +36,12 @@ export const buildViewedTaskPrompt = (
 };
 
 /**
- * Goal overview for the Goal page side conversation, from the graph snapshot
- * the page renders. Returns undefined outside a Goal page or before it loads.
- */
-export const buildViewedGoalPrompt = (
-  context: Pick<ConversationContext, 'viewedGoal'> | undefined,
-): string | undefined => {
-  const goalId = context?.viewedGoal?.goalId;
-  if (!goalId) return;
-
-  const snapshot = getGoalStoreState().goalGraphById[goalId];
-  if (snapshot) return buildGoalOverviewPrompt(buildGoalOverviewContext(snapshot));
-};
-
-/**
- * Static instructions for a local hetero agent: its own system context, the
- * `/goal` instructions (it plans through `lh` in the same run, not a tool) and
- * the Tasks or Goal page it was asked from.
+ * Static instructions for a local hetero agent: its own system context and the
+ * Tasks page it was asked from.
  */
 export const withHeteroContext = (
   agentSystemContext: string | undefined,
-  message: string,
-  context: Pick<ConversationContext, 'defaultTaskAssigneeAgentId' | 'viewedGoal' | 'viewedTask'>,
-): string | undefined => {
-  const systemContext =
-    [agentSystemContext?.trim(), buildViewedTaskPrompt(context), buildViewedGoalPrompt(context)]
-      .filter(Boolean)
-      .join('\n\n') || undefined;
-
-  return withConversationGoalPrompt(systemContext, message);
-};
+  context: Pick<ConversationContext, 'defaultTaskAssigneeAgentId' | 'viewedTask'>,
+): string | undefined =>
+  [agentSystemContext?.trim(), buildViewedTaskPrompt(context)].filter(Boolean).join('\n\n') ||
+  undefined;

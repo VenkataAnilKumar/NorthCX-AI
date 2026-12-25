@@ -7,10 +7,9 @@ import EntityLinkElement from './element';
 
 /**
  * Markdown props for surfaces that read NorthCX-authored content outside the
- * conversation — a goal's delivered document, a deliverable reader, a report
- * chapter.
+ * conversation, such as an opened document.
  *
- * Internal links (acceptance / task / goal / document / agent / verify) render
+ * Internal links (task / document / agent) render
  * as inline chips carrying the entity's own title, with the hover preview and
  * the same click destination the conversation uses, instead of a raw URL that
  * navigates the reader away.

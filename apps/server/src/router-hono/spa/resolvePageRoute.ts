@@ -2,7 +2,7 @@ import { UAParser } from 'ua-parser-js';
 
 import { authSpaRoutes } from '@/libs/next/nextjsOnlyRoutes';
 import { isShareSpaRoute } from '@/libs/next/shareRoutes';
-import { isAlwaysWorkbenchSpaRoute, isWorkbenchSpaRoute } from '@/libs/next/workbenchRoutes';
+import { isWorkbenchSpaRoute } from '@/libs/next/workbenchRoutes';
 
 export type SpaApp = 'auth' | 'main' | 'share' | 'workbench';
 
@@ -18,7 +18,7 @@ const GATEWAY_PREFIX = /^\/spa\/([^/]+)(\/.*)?$/;
 const isUnder = (pathname: string, route: string) =>
   pathname === route || pathname.startsWith(`${route}/`);
 
-const DESKTOP_ONLY_ROUTES = ['/share', '/acceptance', '/u'];
+const DESKTOP_ONLY_ROUTES = ['/share', '/u'];
 
 const isAuthSpaRoute = (pathname: string) =>
   authSpaRoutes.some((route) => isUnder(pathname, route));
@@ -26,9 +26,7 @@ const isAuthSpaRoute = (pathname: string) =>
 const resolveApp = (pathname: string, isMobile: boolean): SpaApp => {
   if (isAuthSpaRoute(pathname)) return 'auth';
   if (isShareSpaRoute(pathname)) return 'share';
-  if (isAlwaysWorkbenchSpaRoute(pathname) || (isMobile && isWorkbenchSpaRoute(pathname))) {
-    return 'workbench';
-  }
+  if (isMobile && isWorkbenchSpaRoute(pathname)) return 'workbench';
   return 'main';
 };
 

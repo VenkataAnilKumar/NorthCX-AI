@@ -745,8 +745,7 @@ export const deferCliDeviceDispatch = (
  * `waitForManagedDeviceOnline`) and the dispatch run after the response, like
  * the timed-out dispatch confirmation. If the device does not come online in
  * time, the dispatch still runs. The gateway refuses it as offline, and the
- * existing offline handling (the device error on the run, the goal's device
- * wait) takes over. A run stopped during the wait is not dispatched.
+ * existing offline handling (the device error on the run) takes over. A run stopped during the wait is not dispatched.
  *
  * If the provider refuses the wake, the device will not come online. The run
  * then dispatches at once, with no wait, and the offline handling takes over

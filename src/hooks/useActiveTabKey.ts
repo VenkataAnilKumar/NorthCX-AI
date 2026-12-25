@@ -8,7 +8,6 @@ import { ProfileTabs, SettingsTabs, SidebarTabKey } from '@/store/global/initial
  * `/task/:id` highlights Tasks.
  */
 const TAB_KEY_ALIASES: Record<string, string> = {
-  goal: SidebarTabKey.Goals,
   project: 'projects',
   task: SidebarTabKey.Tasks,
 };

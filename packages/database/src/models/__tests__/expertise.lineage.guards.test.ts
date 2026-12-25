@@ -240,13 +240,4 @@ describe('ExpertiseModel rule listing', () => {
       ['expertise-lineage-d-b', 'expertise-lineage-agent-b'],
     ]);
   });
-
-  it('counts the undistilled backlog as zero when the aggregate returns no row', async () => {
-    const db = createProxyTestDB(serverDB, (query, result) =>
-      /count\(distinct/.test(query) ? [] : result.rows,
-    );
-
-    expect(await new ExpertiseModel(db, userId).countUndistilledRejectionRounds()).toBe(0);
-    expect(await model().countUndistilledRejectionRounds()).toBe(0);
-  });
 });

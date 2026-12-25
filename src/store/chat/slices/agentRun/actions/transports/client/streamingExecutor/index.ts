@@ -20,7 +20,6 @@ import { type ToolsEngine } from '@northcx/context-engine';
 import { initialToolSelection } from '@northcx/mecha';
 import { FILE_PREVIEW_CHARS, isOversizedFileContent } from '@northcx/prompts';
 import {
-  buildGoalOverviewContext,
   type ConversationContext,
   type ConversationMode,
   type MessageMetadata,
@@ -60,7 +59,6 @@ import { type ChatStore } from '@/store/chat/store';
 import { notifyDesktopHumanApprovalRequired } from '@/store/chat/utils/desktopNotification';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getElectronStoreState } from '@/store/electron';
-import { getGoalStoreState } from '@/store/goal';
 import { getServerConfigStoreState, serverConfigSelectors } from '@/store/serverConfig';
 import { getToolStoreState } from '@/store/tool';
 import { type StoreSetter } from '@/store/types';
@@ -398,22 +396,6 @@ export class StreamingExecutorActionImpl {
         }
       } catch (error) {
         log('[internal_createAgentState] Failed to build task manager context: %o', error);
-      }
-    }
-
-    const viewedGoal = operation?.context.viewedGoal;
-    if (viewedGoal) {
-      try {
-        const snapshot = getGoalStoreState().goalGraphById[viewedGoal.goalId];
-        if (snapshot) {
-          runtimeInitialContext = {
-            ...runtimeInitialContext,
-            goalOverview: buildGoalOverviewContext(snapshot),
-          };
-          log('[internal_createAgentState] injected goal overview context (%s)', viewedGoal.goalId);
-        }
-      } catch (error) {
-        log('[internal_createAgentState] Failed to build goal overview context: %o', error);
       }
     }
 

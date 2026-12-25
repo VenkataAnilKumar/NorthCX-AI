@@ -6,13 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ScmChangeRequestModel, ScmInstallationModel } from '@/database/models/scm';
 import {
-  acceptances,
   agents,
   scmChangeRequests,
   scmWebhookDeliveries,
   topics,
   users,
-  verifyRuns,
   works,
   workspaceMembers,
   workspaces,
@@ -49,10 +47,6 @@ vi.mock('../github/app', () => ({
   updateGitHubPullRequestComment: mocks.updateComment,
 }));
 vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.test/' } }));
-vi.mock('@/server/workflows/expertiseRejection', () => ({
-  ExpertiseRejectionWorkflow: { trigger: vi.fn(async () => {}) },
-}));
-
 const control = () => new ScmControlService(serverDB);
 
 const baseRow = {
@@ -142,79 +136,20 @@ const userInstallationInput = (
 });
 
 describe('ScmControlService — merge', () => {
-  it('accepts the linked acceptance, stamps the round, and flips the Work', async () => {
-    const [acceptance] = await serverDB
-      .insert(acceptances)
-      .values({ status: 'verifying', subjectId: 's', subjectType: 'standalone', userId })
-      .returning();
-    const [run] = await serverDB
-      .insert(verifyRuns)
-      .values({ acceptanceId: acceptance.id, roundIndex: 1, userId })
-      .returning();
+  it('flips the linked Work to merged', async () => {
     const [work] = await serverDB.insert(works).values(privatePullRequestWork(userId)).returning();
     const row = await ScmChangeRequestModel.upsert(serverDB, {
       ...baseRow,
-      links: { acceptanceId: acceptance.id, workId: work.id },
-      mergedByExternalId: '42',
+      links: { workId: work.id },
       state: 'merged',
     });
 
-    const outcome = await control().handle({
-      event: changeRequestEvent('merged'),
-      kind: 'merged',
-      row,
-    });
-    expect(outcome).toEqual({ acceptanceId: acceptance.id, outcome: 'accepted' });
-
-    const [after] = await serverDB
-      .select()
-      .from(acceptances)
-      .where(eq(acceptances.id, acceptance.id));
-    expect(after.status).toBe('accepted');
-    expect(after.completedAt).not.toBeNull();
-
-    const [decided] = await serverDB.select().from(verifyRuns).where(eq(verifyRuns.id, run.id));
-    expect(decided.userDecision).toBe('accept');
-    expect(decided.decisionDetail).toMatchObject({
-      changeRequest: { number: 5, repoFullName: 'arvinxx/sandbox' },
-      source: 'scm_merge',
-    });
+    expect(
+      await control().handle({ event: changeRequestEvent('merged'), kind: 'merged', row }),
+    ).toEqual({ detail: 'merge recorded', outcome: 'skipped' });
 
     const [flipped] = await serverDB.select().from(works).where(eq(works.id, work.id));
     expect(flipped.status).toBe('merged');
-  });
-
-  it('waits for every linked pull request of a stack before accepting', async () => {
-    const [acceptance] = await serverDB
-      .insert(acceptances)
-      .values({ subjectId: 's', subjectType: 'standalone', userId })
-      .returning();
-    const merged = await ScmChangeRequestModel.upsert(serverDB, {
-      ...baseRow,
-      links: { acceptanceId: acceptance.id },
-      state: 'merged',
-    });
-    await ScmChangeRequestModel.upsert(serverDB, {
-      ...baseRow,
-      links: { acceptanceId: acceptance.id },
-      number: 6,
-      url: 'https://github.com/arvinxx/sandbox/pull/6',
-    });
-
-    const outcome = await control().handle({
-      event: changeRequestEvent('merged'),
-      kind: 'merged',
-      row: merged,
-    });
-    expect(outcome).toMatchObject({
-      outcome: 'skipped',
-      detail: expect.stringContaining('still open'),
-    });
-    const [after] = await serverDB
-      .select()
-      .from(acceptances)
-      .where(eq(acceptances.id, acceptance.id));
-    expect(after.status).toBe('pending');
   });
 });
 
@@ -453,20 +388,14 @@ describe('ScmControlService — wake', () => {
 
   it('respects the automation switches of the user who connected the installation', async () => {
     const topic = await createTopic();
-    const [acceptance] = await serverDB
-      .insert(acceptances)
-      .values({ subjectId: 's', subjectType: 'standalone', userId })
-      .returning();
     const row = await ScmChangeRequestModel.upsert(serverDB, {
       ...baseRow,
-      links: { acceptanceId: acceptance.id, topicId: topic.id },
+      links: { topicId: topic.id },
     });
     await serverDB
       .update(users)
       .set({
-        preference: {
-          integration: { github: { acceptOnMerge: false, wakeOnCiFailure: false } },
-        } as any,
+        preference: { integration: { github: { wakeOnCiFailure: false } } } as any,
       })
       .where(eq(users.id, userId));
 
@@ -474,19 +403,7 @@ describe('ScmControlService — wake', () => {
       outcome: 'skipped',
       detail: 'wakeOnCiFailure is off',
     });
-    expect(
-      await control().handle({
-        event: changeRequestEvent('merged'),
-        kind: 'merged',
-        row: { ...row, state: 'merged' },
-      }),
-    ).toMatchObject({ outcome: 'skipped', detail: 'acceptOnMerge is off' });
     expect(mocks.execAgent).not.toHaveBeenCalled();
-    const [after] = await serverDB
-      .select()
-      .from(acceptances)
-      .where(eq(acceptances.id, acceptance.id));
-    expect(after.status).toBe('pending');
 
     // wakeOnReview was left unset, so review feedback still wakes the agent.
     expect(
@@ -612,27 +529,6 @@ describe('ScmControlService — wake', () => {
     expect((await ScmChangeRequestModel.findById(serverDB, row.id))?.wakeCount).toBe(SCM_MAX_WAKES);
   });
 
-  it('flips the Work to merged even when accepting on merge is off', async () => {
-    const [work] = await serverDB.insert(works).values(privatePullRequestWork(userId)).returning();
-    const row = await ScmChangeRequestModel.upsert(serverDB, {
-      ...baseRow,
-      links: { workId: work.id },
-      state: 'merged',
-    });
-    await serverDB
-      .update(users)
-      .set({ preference: { integration: { github: { acceptOnMerge: false } } } as any })
-      .where(eq(users.id, userId));
-
-    expect(
-      await control().handle({ event: changeRequestEvent('merged'), kind: 'merged', row }),
-    ).toMatchObject({ outcome: 'skipped', detail: 'acceptOnMerge is off' });
-
-    // The switch only governs the verdict; the Work row mirrors GitHub.
-    const [flipped] = await serverDB.select().from(works).where(eq(works.id, work.id));
-    expect(flipped.status).toBe('merged');
-  });
-
   it('stops acting on an author-routed row once the author cannot write there', async () => {
     const [workspace] = await serverDB
       .insert(workspaces)
@@ -682,12 +578,12 @@ describe('ScmControlService — wake', () => {
   });
 
   it("reads the switches of whoever connected the installation, not the author's", async () => {
-    // The org owner connected the installation and turned accepting on
-    // merge off; the author routed to never touched their switches.
+    // The org owner connected the installation and turned waking on a failed
+    // check off; the author routed to never touched their switches.
     const installer = 'scm-control-installer';
     await serverDB.insert(users).values({
       id: installer,
-      preference: { integration: { github: { acceptOnMerge: false } } } as any,
+      preference: { integration: { github: { wakeOnCiFailure: false } } } as any,
     });
     const installation = await ScmInstallationModel.bind(serverDB, {
       accountExternalId: '1',
@@ -698,25 +594,18 @@ describe('ScmControlService — wake', () => {
       repositorySelection: 'all',
       userId: installer,
     });
-    const [acceptance] = await serverDB
-      .insert(acceptances)
-      .values({ status: 'delivered', subjectId: 's', subjectType: 'standalone', userId })
-      .returning();
+    const topic = await createTopic();
     const row = await ScmChangeRequestModel.upsert(serverDB, {
       ...baseRow,
-      links: { acceptanceId: acceptance.id, installationId: installation.id },
+      links: { installationId: installation.id, topicId: topic.id },
       metadata: { routedBy: 'author' },
-      state: 'merged',
     });
 
-    expect(
-      await control().handle({ event: changeRequestEvent('merged'), kind: 'merged', row }),
-    ).toMatchObject({ detail: 'acceptOnMerge is off', outcome: 'skipped' });
-    const [after] = await serverDB
-      .select()
-      .from(acceptances)
-      .where(eq(acceptances.id, acceptance.id));
-    expect(after.status).toBe('delivered');
+    expect(await control().handle({ event: checksEvent, kind: 'ci_failed', row })).toMatchObject({
+      detail: 'wakeOnCiFailure is off',
+      outcome: 'skipped',
+    });
+    expect(mocks.execAgent).not.toHaveBeenCalled();
 
     await serverDB.delete(users).where(eq(users.id, installer));
   });
@@ -896,13 +785,9 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
   const bindAndOpen = async (extra: Record<string, unknown>) => {
     const topic = await createTopic();
     const installation = await ScmInstallationModel.bind(serverDB, userInstallationInput(userId));
-    const [acceptance] = await serverDB
-      .insert(acceptances)
-      .values({ status: 'delivered', subjectId: 's', subjectType: 'standalone', userId })
-      .returning();
     return ScmChangeRequestModel.upsert(serverDB, {
       ...baseRow,
-      links: { acceptanceId: acceptance.id, installationId: installation.id, topicId: topic.id },
+      links: { installationId: installation.id, topicId: topic.id },
       ...extra,
     });
   };
@@ -922,13 +807,9 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
       repositorySelection: 'all',
       userId: installer,
     });
-    const [acceptance] = await serverDB
-      .insert(acceptances)
-      .values({ status: 'delivered', subjectId: 's', subjectType: 'standalone', userId })
-      .returning();
     const row = await ScmChangeRequestModel.upsert(serverDB, {
       ...baseRow,
-      links: { acceptanceId: acceptance.id, installationId: installation.id, topicId: topic.id },
+      links: { installationId: installation.id, topicId: topic.id },
       metadata: { repoPrivate: true, routedBy: 'author' },
     });
 
@@ -937,7 +818,6 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     const body = mocks.postComment.mock.calls[0][0].body as string;
     expect(body).not.toContain('PR topic');
     expect(body).not.toContain(`/agent/agt_control/${topic.id}`);
-    expect(body).toContain(`https://app.test/acceptance/${acceptance.id}`);
 
     await serverDB.delete(users).where(eq(users.id, installer));
   });
@@ -954,15 +834,12 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     expect(mocks.postComment).toHaveBeenCalledTimes(1);
     const body = mocks.postComment.mock.calls[0][0].body as string;
     expect(parseTrackingMarker(body)).toEqual({
-      acceptanceId: row.acceptanceId,
       changeRequestId: row.id,
       provider: 'github',
       topicId: row.topicId,
       v: 1,
     });
-    expect(body).toContain(`https://app.test/acceptance/${row.acceptanceId}`);
     expect(body).toContain(`https://app.test/agent/agt_control/${row.topicId}`);
-    expect(body).toContain('| 🟡 Delivered |');
     expect(body).toContain('[PR topic ↗︎]');
 
     const stored = await ScmChangeRequestModel.findById(serverDB, row.id);
@@ -993,7 +870,7 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     // And when another delivery already holds the claim, nothing is posted.
     const unclaimed = await ScmChangeRequestModel.upsert(serverDB, {
       ...baseRow,
-      links: { acceptanceId: row.acceptanceId, installationId: row.installationId },
+      links: { installationId: row.installationId, topicId: row.topicId },
       metadata: { repoPrivate: true },
       number: 6,
       url: 'https://github.com/arvinxx/sandbox/pull/6',
@@ -1038,7 +915,7 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     const merged = await ScmChangeRequestModel.upsert(serverDB, { ...baseRow, state: 'merged' });
     await control().handle({ event: changeRequestEvent('merged'), kind: 'merged', row: merged });
     expect(mocks.updateComment).toHaveBeenCalledTimes(2);
-    expect(mocks.updateComment.mock.calls[1][0].body).toContain('| ✅ Accepted |');
+    expect(mocks.updateComment.mock.calls[1][0].body).toContain('| 1/3 · CI failed |');
   });
 
   it('stays quiet on public repositories unless opted in, and without links', async () => {

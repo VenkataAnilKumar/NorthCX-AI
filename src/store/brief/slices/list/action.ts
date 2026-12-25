@@ -8,15 +8,11 @@ import {
   linkReplicaEntity,
   recordLens,
   type ReplicaSyncResult,
-  revalidateReplica,
 } from '@/libs/replica';
-import { mutate } from '@/libs/swr';
-import { goalKeys } from '@/libs/swr/keys';
 import { briefService } from '@/services/brief';
 import { taskService } from '@/services/task';
 import { type BriefStore } from '@/store/brief/store';
 import { type BriefItem } from '@/store/brief/types';
-import { goalGraphResource, homeGoalListResource } from '@/store/goal/projection';
 import { type StoreSetter } from '@/store/types';
 import { setNamespace } from '@/utils/storeDebug';
 
@@ -152,7 +148,6 @@ export class BriefListActionImpl {
 
   resolveBrief = async (id: string, action?: string, comment?: string) => {
     const target = this.#get().briefListMap[BRIEF_LIST_KEY]?.find((brief) => brief.id === id);
-    const goal = target?.metadata?.goal;
     await this.#briefs.optimistic(
       id,
       (brief) => ({
@@ -166,17 +161,6 @@ export class BriefListActionImpl {
     // returns to holds its own unresolved copy — refresh it so the handled brief
     // does not come back there as unread once it leaves the unresolved feed.
     if (target && NEWS_BRIEF_TYPES.includes(target.type)) void this.#briefNews.revalidate();
-    // A goal brief answered the goal itself: the island and the goal views
-    // asking the same question have to drop it too.
-    if (goal)
-      void Promise.all([
-        mutate((key) => Array.isArray(key) && key[0] === goalKeys.pendingForIsland()[0]),
-        // The goal's own reads are replicas now: their sync entries live outside
-        // the `goal:` / `task:` SWR cache, so they are refreshed through the
-        // resource rather than a key prefix match.
-        revalidateReplica(homeGoalListResource),
-        revalidateReplica(goalGraphResource, goal.goalId),
-      ]);
   };
 
   // Free-form feedback from the brief card: resolve the brief with the

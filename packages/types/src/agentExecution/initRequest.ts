@@ -116,6 +116,4 @@ export interface AgentRunInitRequest {
   /** The Task this run executes, when it runs inside the Task system. */
   taskId?: string;
   topicBoundDeviceId?: string | null;
-  /** The goal the user was viewing when they sent the turn. */
-  viewedGoal?: { goalId: string };
 }

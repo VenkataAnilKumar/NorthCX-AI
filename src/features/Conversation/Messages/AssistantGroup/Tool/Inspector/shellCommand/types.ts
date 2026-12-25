@@ -53,15 +53,8 @@ export type ShellCommandAction =
   | 'vercel.list'
   | 'vercel.logs'
   | 'vercel.promote'
-  | 'vercel.redeploy'
-  // NorthCX CLI
-  | 'acceptance.feedback'
-  | 'acceptance.ingest'
-  | 'acceptance.linkPr'
-  | 'acceptance.list'
-  | 'acceptance.preflight'
-  | 'acceptance.publish'
-  | 'acceptance.view';
+  | 'vercel.redeploy';
+// NorthCX CLI;
 
 /**
  * The collapsed title of a shell command no description explains:

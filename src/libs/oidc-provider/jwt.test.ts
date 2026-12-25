@@ -108,36 +108,6 @@ describe('acceptance review tokens', () => {
     const { validateOIDCJWT } = await import('./jwt');
     await expect(validateOIDCJWT('t')).resolves.toMatchObject({ userId: 'user-1' });
   });
-
-  it('are read back as the acceptance and user they were issued for', async () => {
-    jwtVerifyMock.mockResolvedValueOnce({
-      payload: {
-        aud: REVIEW_AUD,
-        client_id: 'northcx-acceptance',
-        exp: 1_800_000_000,
-        sub: 'user-1',
-      },
-    });
-    const { verifyAcceptanceReviewJWT } = await import('./jwt');
-    await expect(verifyAcceptanceReviewJWT('t')).resolves.toEqual({
-      acceptanceId: '7f0c9a7e-0000-4000-8000-000000000001',
-      clientId: 'northcx-acceptance',
-      expiresAt: 1_800_000_000,
-      userId: 'user-1',
-    });
-  });
-
-  it('reject any other token as a review token', async () => {
-    const { verifyAcceptanceReviewJWT } = await import('./jwt');
-    jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: 'urn:northcx:chat', client_id: 'northcx-desktop', sub: 'user-1' },
-    });
-    await expect(verifyAcceptanceReviewJWT('t')).rejects.toThrow();
-    jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: REVIEW_AUD, client_id: 'northcx-cli', sub: 'user-1' },
-    });
-    await expect(verifyAcceptanceReviewJWT('t')).rejects.toThrow();
-  });
 });
 
 describe('scoped OAuth tokens', () => {

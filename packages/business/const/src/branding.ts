@@ -41,12 +41,6 @@ export const BRANDING_EMAIL = {
  */
 export const BRANDING_CLI_PACKAGE: string = '';
 
-/**
- * Address of the script a reviewed website loads to show the review toolbar. NorthCX does not
- * host one, so this is empty and projects do not offer website review.
- */
-export const BRANDING_REVIEW_SCRIPT_URL: string = '';
-
 export const BRANDING_PROVIDER = 'northcx';
 
 /**

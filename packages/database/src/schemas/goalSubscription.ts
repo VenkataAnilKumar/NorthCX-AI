@@ -1,9 +1,3 @@
-import type {
-  GoalSubscriptionCursor,
-  GoalSubscriptionFreshnessPolicy,
-  GoalSubscriptionSemanticBinding,
-  GoalSubscriptionWakeCondition,
-} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
@@ -47,10 +41,10 @@ export const goalSubscriptions = pgTable(
       .notNull(),
     /** Compare-and-set fence against callbacks from an obsolete binding. */
     bindingRevision: integer('binding_revision').default(1).notNull(),
-    binding: jsonb('binding').$type<GoalSubscriptionSemanticBinding>().notNull(),
-    wakeCondition: jsonb('wake_condition').$type<GoalSubscriptionWakeCondition>().notNull(),
-    freshnessPolicy: jsonb('freshness_policy').$type<GoalSubscriptionFreshnessPolicy>().notNull(),
-    cursor: jsonb('cursor').$type<GoalSubscriptionCursor>().default({}).notNull(),
+    binding: jsonb('binding').notNull(),
+    wakeCondition: jsonb('wake_condition').notNull(),
+    freshnessPolicy: jsonb('freshness_policy').notNull(),
+    cursor: jsonb('cursor').default({}).notNull(),
     ...timestamps,
   },
   (t) => [

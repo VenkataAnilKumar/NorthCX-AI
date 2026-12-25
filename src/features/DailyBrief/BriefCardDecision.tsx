@@ -113,7 +113,7 @@ const RefRow = memo<{ refItem: BriefDecisionRef }>(({ refItem }) => {
     typeof window === 'undefined' ? undefined : window.location.origin,
     workspaces.map((workspace) => workspace.slug),
   );
-  const isInApp = !!reference && !(isDesktop && reference.type === 'acceptance');
+  const isInApp = !!reference;
 
   const handleClick = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {

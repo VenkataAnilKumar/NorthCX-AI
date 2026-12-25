@@ -3,8 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createTaskRuntime, taskRuntime } from '../task';
 
-const verifyMocks = vi.hoisted(() => ({ createCriteriaFromDrafts: vi.fn() }));
-
 const memberMocks = vi.hoisted(() => ({
   getDisplayInfoByIds: vi.fn(),
   getEmailsByIds: vi.fn(),
@@ -60,12 +58,6 @@ vi.mock('@/envs/app', () => ({
 // taskService instance per test, so a stubbed class is all we need here.
 vi.mock('@/server/services/task', () => ({
   TaskService: vi.fn(),
-}));
-
-vi.mock('@/server/services/verify/planGenerator', () => ({
-  VerifyPlanGeneratorService: vi.fn().mockImplementation(function () {
-    return verifyMocks;
-  }),
 }));
 
 const scheduledTaskInput = (taskCaller: unknown, taskModel: unknown) => ({
@@ -814,7 +806,7 @@ describe('createTaskRuntime', () => {
     });
   });
 
-  describe('setTaskSchedule / setTaskVerify / updateTaskStatus', () => {
+  describe('setTaskSchedule / updateTaskStatus', () => {
     it('applies schedule changes and succeeds', async () => {
       const taskCaller = {
         update: vi.fn().mockResolvedValue({}),
@@ -911,54 +903,6 @@ describe('createTaskRuntime', () => {
 
       expect(result.success).toBe(true);
       expect(result.content).toContain('next runs (Europe/Moscow) →');
-    });
-
-    it('applies verify config changes and succeeds', async () => {
-      const taskCaller = {
-        updateVerifyConfig: vi.fn().mockResolvedValue({}),
-      };
-      const taskModel = {
-        resolve: vi.fn().mockResolvedValue({ id: 'task-1', identifier: 'T-1' }),
-      };
-      const runtime = createTaskRuntime({
-        agentModel: { existsById: vi.fn() } as any,
-        taskCaller: taskCaller as any,
-        taskModel: taskModel as any,
-        taskService: {} as any,
-        toolCallId: 'tool-call-verify',
-      });
-
-      const result = await runtime.setTaskVerify({
-        enabled: true,
-        identifier: 'T-1',
-        requirement: 'The output must include a working demo.',
-      });
-
-      expect(result.success).toBe(true);
-      expect(taskCaller.updateVerifyConfig).toHaveBeenCalledWith({
-        id: 'task-1',
-        verify: {
-          enabled: true,
-          requirement: 'The output must include a working demo.',
-        },
-      });
-    });
-
-    it('accepts verify booleans and numbers a model sent as strings', async () => {
-      const taskCaller = { updateVerifyConfig: vi.fn().mockResolvedValue({}) };
-      const runtime = createTaskRuntime(resolvedTaskInput(taskCaller));
-
-      const result = await runtime.setTaskVerify({
-        enabled: 'true' as any,
-        identifier: 'T-1',
-        maxIterations: '3' as any,
-      });
-
-      expect(result.success).toBe(true);
-      expect(taskCaller.updateVerifyConfig).toHaveBeenCalledWith({
-        id: 'task-1',
-        verify: { enabled: true, maxIterations: 3 },
-      });
     });
 
     it('handles status-only updates', async () => {

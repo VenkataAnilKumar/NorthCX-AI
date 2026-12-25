@@ -89,8 +89,7 @@ export interface GeneratingBorderProps {
  * The flowing rainbow ring that marks "a model is writing this for you".
  *
  * It reads as one product gesture, so it is one component: every surface that
- * hands an input over to a generation — drafting a goal's acceptance contract,
- * naming a self-learning domain, reading a task draft — lights the same ring at
+ * hands an input over to a generation — naming a self-learning domain, reading a task draft — lights the same ring at
  * the same speed. Written per call site it drifts, and each copy also has to
  * remember the `@property` registration that makes the sweep animate at all.
  */

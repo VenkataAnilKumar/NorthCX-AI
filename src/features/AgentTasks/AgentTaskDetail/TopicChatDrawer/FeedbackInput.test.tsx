@@ -118,7 +118,7 @@ describe('FeedbackInput', () => {
   });
 
   it('holds the follow-up while a pasted image is still uploading', async () => {
-    render(<FeedbackInput defaultExpanded />);
+    render(<FeedbackInput focusRequest={1} />);
     setDoc(UPLOADING_DOC);
 
     expect(screen.getByTestId('send')).toHaveProperty('disabled', true);
@@ -132,7 +132,7 @@ describe('FeedbackInput', () => {
   });
 
   it('sends once the image has finished uploading', async () => {
-    render(<FeedbackInput defaultExpanded />);
+    render(<FeedbackInput focusRequest={1} />);
     setDoc(UPLOADING_DOC);
     setDoc(UPLOADED_DOC);
 

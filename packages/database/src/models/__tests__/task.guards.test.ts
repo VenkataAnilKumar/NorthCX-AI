@@ -89,20 +89,6 @@ describe('TaskModel.create guards', () => {
   });
 });
 
-describe('TaskModel.findByRepairRequest', () => {
-  it('finds the task carrying the repair request id, and null otherwise', async () => {
-    const model = new TaskModel(serverDB, userId);
-    const task = await model.create({
-      config: { acceptanceRepair: { requestId: 'repair-1' } },
-      instruction: 'repair',
-    });
-
-    expect((await model.findByRepairRequest('repair-1'))?.id).toBe(task.id);
-    expect(await model.findByRepairRequest('repair-2')).toBeNull();
-    expect(await new TaskModel(serverDB, userId2).findByRepairRequest('repair-1')).toBeNull();
-  });
-});
-
 describe('TaskModel update guards', () => {
   it('returns null when reassigning a task that is not visible', async () => {
     const task = await new TaskModel(serverDB, userId).create({ instruction: 'mine' });
@@ -120,45 +106,6 @@ describe('TaskModel update guards', () => {
     const updated = await model.updateContext(task.id, { scheduler: { tickMessageId: 'm1' } });
 
     expect(updated?.context).toEqual({ scheduler: { tickMessageId: 'm1' } });
-  });
-
-  it('patches verify config onto a null config and skips undefined keys', async () => {
-    const model = new TaskModel(serverDB, userId);
-    const task = await model.create({ instruction: 'verify' });
-    await model.update(task.id, { config: null });
-
-    const updated = await model.updateVerifyConfig(task.id, {
-      enabled: true,
-      maxIterations: undefined,
-    });
-
-    expect(updated?.config).toEqual({ verify: { enabled: true } });
-  });
-
-  it('resolves no verify config for a missing task', async () => {
-    expect(
-      await new TaskModel(serverDB, userId).resolveVerifyConfig('task_missing'),
-    ).toBeUndefined();
-  });
-
-  it('stops walking at an ancestor the caller cannot see', async () => {
-    const owner = new TaskModel(serverDB, userId, workspaceId);
-    await createWorkspaces();
-    const parent = await owner.create({
-      config: { verify: { enabled: true } },
-      instruction: 'private parent',
-      visibility: 'private',
-    });
-    const child = await owner.create({
-      instruction: 'public child',
-      parentTaskId: parent.id,
-      visibility: 'public',
-    });
-
-    expect(await owner.resolveVerifyConfig(child.id)).toEqual({ enabled: true });
-    expect(
-      await new TaskModel(serverDB, userId2, workspaceId).resolveVerifyConfig(child.id),
-    ).toBeUndefined();
   });
 });
 

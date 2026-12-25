@@ -241,20 +241,13 @@ export default {
   'rules.onboarding.agents.descriptionMany':
     '{{agents}} assistants have learned {{count}} on their own',
   'rules.onboarding.agents.title': 'What assistants learned',
-  'rules.onboarding.backlog': '{{count}} rounds not read yet',
   'rules.onboarding.description':
-    'Say one thing you expect from a delivery; it becomes a rule that can be checked.',
-  'rules.onboarding.descriptionGrow':
-    'Reasons you write when sending an acceptance back grow into rules here too.',
+    'Say one thing you expect from an assistant’s work; it becomes a rule it reads before it starts.',
   'rules.onboarding.distill.action': 'Distill',
   'rules.onboarding.distill.description':
     'A guideline, document, file or conversation you already have',
   'rules.onboarding.distill.title': 'Distill from material',
   'rules.onboarding.listTitle': 'Rules also come from',
-  'rules.onboarding.reject.action': 'Open',
-  'rules.onboarding.reject.description':
-    'Reject a check and say why; it is distilled when the next round lands',
-  'rules.onboarding.reject.title': 'Send back an acceptance',
   'rules.onboarding.title': 'Write your first rule',
   'rules.onboarding.write': 'Write a rule',
   'rules.origin.authored': 'You wrote it',
@@ -267,7 +260,7 @@ export default {
   'rules.origin.learned': 'Learned from your work',
   'rules.origin.observed': 'Learned from conversations, where it came up {{hits}} times',
   'rules.origin.oneOff':
-    'Looks like a request about that one delivery; it becomes a standing rule once another delivery is sent back for it',
+    'Looks like a request about one piece of work; it becomes a standing rule once it comes up again',
   'rules.origin.overSpecific': 'Looks tied to one page; may belong in a broader rule',
   'rules.origin.taught': 'You taught it to this assistant',
   'rules.owner.agents': 'Assistants',
@@ -296,7 +289,7 @@ export default {
   'rules.severity.high': 'severe',
   'rules.severity.low': 'minor',
   'rules.severity.mid': 'moderate',
-  'rules.sources.acceptance': 'Acceptance',
+  'rules.sources.acceptance': 'Work you sent back',
   'rules.sources.agreed': 'you confirmed it learned this right',
   'rules.sources.authoredEmpty': 'Written by you; no rejections on record yet.',
   'rules.sources.conversation': 'Conversation',
@@ -306,7 +299,6 @@ export default {
   'rules.sources.material.file': 'File',
   'rules.sources.material.text': 'Pasted',
   'rules.sources.material.topic': 'Topic',
-  'rules.sources.open': 'Open',
   'rules.sources.openMaterial': 'Open',
   'rules.sources.openMessage': 'Go to message',
   'rules.sources.openTopic': 'Open topic',

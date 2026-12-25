@@ -26,7 +26,6 @@ vi.mock('@/config/db', () => ({ serverDBEnv: { KEY_VAULTS_SECRET: 'test-secret-k
 vi.mock('@/envs/app', () => ({
   appEnv: { APP_URL: 'http://localhost:3010', MARKET_BASE_URL: 'https://market.example.com' },
 }));
-vi.mock('@/server/services/projectReview/sites', () => ({ findSiteForOrigin: vi.fn() }));
 vi.mock('@/database/models/user', () => ({
   UserModel: {
     findById: vi.fn(async () => ({ banExpires: null, banned: false, id: USER_ID })),

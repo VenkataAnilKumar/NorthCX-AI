@@ -517,17 +517,14 @@ export const createMainAreaRouteFactory = (options: MainAreaRouteOptions = {}) =
 
 export interface SharedDesktopRouteOptions {
   mainAreaChildren: RouteObject[];
-  /** Runtime-only routes, such as Web `/verify-im` or Electron `/desktop-onboarding`. */
-  platformRoutes?: RouteObject[];
 }
 
 /**
  * Builds the common Web/Electron top-level route tree. Platform entry files
- * supply only the root children and runtime-only routes.
+ * supply only the root children.
  */
 export const createSharedDesktopRoutes = ({
   mainAreaChildren,
-  platformRoutes = [],
 }: SharedDesktopRouteOptions): RouteObject[] => [
   {
     children: withSegmentFallback(mainAreaChildren),
@@ -541,6 +538,5 @@ export const createSharedDesktopRoutes = ({
     path: '/',
   },
   ...BusinessDesktopRoutesWithoutMainLayout,
-  ...platformRoutes,
   onboardingRoute,
 ];

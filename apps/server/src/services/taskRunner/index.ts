@@ -1,4 +1,3 @@
-import { AcceptanceEvidenceIdentifier } from '@northcx/builtin-tool-acceptance-evidence';
 import { BriefIdentifier } from '@northcx/builtin-tool-brief';
 import { INBOX_SESSION_ID } from '@northcx/const';
 import type {
@@ -25,13 +24,13 @@ import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '@/server/services/aiAgent';
-import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 import { taskChannelDeliveryRun } from '@/server/services/task/channelDelivery';
 import { resolveMissingTaskModelConfig } from '@/server/services/task/modelSnapshot';
 import { createTaskRunHooks } from '@/server/services/task/runHooks';
 import { readTaskSkillIds } from '@/server/services/userSkill';
 
 import { buildTaskPrompt } from './buildTaskPrompt';
+import { resolveFailedRunStatus } from './failedRunStatus';
 import {
   isSameTopicExecution,
   resolveRunDeviceId,
@@ -53,21 +52,15 @@ interface TopicRetarget {
 }
 
 export interface RunTaskParams {
-  /** Extra builtin tools this run mounts for the task, e.g. the Goal report tool. */
-  additionalPluginIds?: string[];
   continueTopicId?: string;
   /** Explicit device target for this run only. The Task itself does not retain the binding. */
   deviceId?: string;
   extraPrompt?: string;
-  /** Optional per-operation cap. Omitted means the agent runtime remains uncapped. */
-  maxSteps?: number;
   /**
    * Replaces the Task's pinned model once the run starts. Persisted on the Task, so
    * retries, continued runs and scheduled ticks stay on it instead of the old pin.
    */
   model?: string;
-  /** Persist the dispatch owner's operation link before any execution starts. */
-  onOperationCreated?: (operationId: string) => Promise<void>;
   /** Provider for `model`. Omitted means it resolves like a model-only Task override. */
   provider?: string;
   taskId: string;
@@ -173,14 +166,11 @@ export class TaskRunnerService {
 
   async runTask(params: RunTaskParams): Promise<RunTaskResult> {
     const {
-      additionalPluginIds,
       taskId,
       continueTopicId,
       deviceId,
       extraPrompt,
-      maxSteps,
       model,
-      onOperationCreated,
       provider,
       trigger = 'manual',
     } = params;
@@ -190,7 +180,7 @@ export class TaskRunnerService {
       throw new TRPCError({ code: 'NOT_FOUND', message: 'Task not found' });
     }
     // Archived tasks are hidden from every list, so a run would go unseen.
-    // Every execution path (manual, tick, dependency unlock, goal) lands here.
+    // Every execution path (manual, tick, dependency unlock) lands here.
     if (task.archivedAt) {
       throw new TRPCError({
         code: 'PRECONDITION_FAILED',
@@ -279,11 +269,7 @@ export class TaskRunnerService {
         }
       }
 
-      const {
-        acceptanceEnabled,
-        fileIds: attachmentFileIds,
-        prompt,
-      } = await buildTaskPrompt(
+      const { fileIds: attachmentFileIds, prompt } = await buildTaskPrompt(
         task,
         {
           briefModel: this.briefModel,
@@ -331,7 +317,7 @@ export class TaskRunnerService {
       const isSlug = !agentRef.startsWith('agt_');
 
       // A Task run executes server-side and nobody streams it from the result,
-      // so no caller (`task.run`, the REST runs route, ticks, goals) needs the
+      // so no caller (`task.run`, the REST runs route, ticks) needs the
       // gateway token `execAgent` would otherwise sign and hand back.
       const aiAgentService = new AiAgentService(this.db, this.userId, {
         withholdGatewayToken: true,
@@ -340,7 +326,6 @@ export class TaskRunnerService {
       const taskIdentifier = task.identifier;
 
       const checkpoint = this.taskModel.getCheckpointConfig(task);
-      const reviewConfig = this.taskModel.getReviewConfig(task);
       // Default mode is 'auto' — brief synthesis happens programmatically in
       // TaskLifecycleService.synthesizeTopicBrief. 'agent' is an explicit
       // escape hatch that re-mounts the legacy createBrief tool surface.
@@ -353,19 +338,12 @@ export class TaskRunnerService {
       // Mount BriefIdentifier (createBrief + requestCheckpoint) only in the
       // legacy 'agent' path; in 'auto' the agent must not also call
       // createBrief or we'd double up.
-      if (briefMode === 'agent' && !reviewConfig?.enabled && checkpoint.onAgentRequest !== false) {
+      if (briefMode === 'agent' && checkpoint.onAgentRequest !== false) {
         pluginIds.push(BriefIdentifier);
       }
-      // The Acceptance runs inside the Task, so the builder needs listCriteria +
-      // submitEvidence for the whole run — not only in the post-run evidence
-      // turn, which mounts this tool exclusively and therefore can only ever
-      // restate text it already wrote.
-      if (acceptanceEnabled) pluginIds.push(AcceptanceEvidenceIdentifier);
-      if (additionalPluginIds) pluginIds.push(...additionalPluginIds);
 
       const taskConfig = (task.config ?? {}) as Record<string, unknown>;
-      // Skills the task itself names for every run — a goal batch's units name
-      // the batch's plan skill — so a re-run or a manual run loads them too.
+      // Skills the task itself names, so every run loads them.
       pluginIds.push(...readTaskSkillIds(taskConfig));
       // A task whose results post to a Channel is told so, and may answer with a card.
       const channelDelivery = taskChannelDeliveryRun(taskConfig);
@@ -443,7 +421,6 @@ export class TaskRunnerService {
             operationId,
             taskRunMetadata(task.id, trigger),
           );
-          await onOperationCreated?.(operationId);
         },
         ...(isSlug ? { slug: agentRef } : { agentId: agentRef }),
         additionalPluginIds: pluginIds,
@@ -458,7 +435,6 @@ export class TaskRunnerService {
           workspaceId: this.workspaceId,
         }),
         ...(attachmentFileIds.length > 0 ? { fileIds: attachmentFileIds } : {}),
-        ...(maxSteps ? { maxSteps } : {}),
         ...(channelDelivery && { instructions: channelDelivery.instructions }),
         prompt,
         taskId: task.id,
@@ -491,8 +467,7 @@ export class TaskRunnerService {
         // than a throw (`startOperation`, `heteroDispatch`): the assistant
         // bubble already carries the error and the run's lifecycle hooks have
         // fired. Booking that dead operation as a running topic would leave
-        // the Task looking in flight — a goal coordinator would even record a
-        // `started_run` for it — with nothing left to ever settle it. Keep the
+        // the Task looking in flight with nothing left to ever settle it. Keep the
         // attempt visible as a failed run, then fail the kickoff like any other.
         if (result.topicId && !continueTopicId) {
           await this.taskModel.incrementTopicCount(task.id);
@@ -526,12 +501,9 @@ export class TaskRunnerService {
       if (result.topicId) {
         const topicId = result.topicId;
         // Record the run under the task's row lock (see TaskService.deleteTask).
-        // If the task was deleted — or canceled, e.g. by a Goal retiring its
-        // node — while this run was being dispatched, whoever did it found no
+        // If the task was deleted — or canceled — while this run was being dispatched, whoever did it found no
         // topic to stop yet. Nobody else will stop it, so stop it here instead
         // of recording an operation that keeps running behind the cancellation.
-        // A claim withdrawn mid-startup is the same case: closing or restarting
-        // a goal puts a claimed Task with no recorded run back to `backlog`.
         const recorded = await this.db.transaction(async (tx) => {
           const taskModel = new TaskModel(tx, this.userId, this.workspaceId);
           const taskTopicModel = new TaskTopicModel(tx, this.userId, this.workspaceId);

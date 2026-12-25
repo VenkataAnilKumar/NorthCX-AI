@@ -1,15 +1,7 @@
 import { ActionIcon, Block, Button, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import {
-  FolderGit2Icon,
-  GlobeIcon,
-  LibraryIcon,
-  type LucideIcon,
-  TargetIcon,
-  XIcon,
-} from 'lucide-react';
-import { useState } from 'react';
+import { FolderGit2Icon, LibraryIcon, type LucideIcon, XIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useLinearIntegration } from '@/features/Integrations/useLinearIntegration';
@@ -53,9 +45,7 @@ const styles = stylex.create({
 
 const CONNECT_ICONS: Record<OnboardingConnection['key'], LucideIcon> = {
   directory: FolderGit2Icon,
-  goal: TargetIcon,
   knowledge: LibraryIcon,
-  site: GlobeIcon,
 };
 
 interface ProjectOnboardingCardProps {
@@ -69,12 +59,8 @@ const OnboardingChecklistCard = ({ detail, onComposerRequest }: ProjectOnboardin
   const { project } = detail;
   const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);
   const linear = useLinearIntegration();
-  const [waitingForScript, setWaitingForScript] = useState(false);
-  const { checklist, refreshSites } = useOnboardingChecklist(detail, waitingForScript);
-  const { inviteMembers, openConnection, openTasks } = useOnboardingActions(detail, refreshSites);
-
-  const siteWaiting = checklist.connect.some((item) => item.site === 'waiting');
-  if (siteWaiting !== waitingForScript) setWaitingForScript(siteWaiting);
+  const checklist = useOnboardingChecklist(detail);
+  const { inviteMembers, openConnection, openTasks } = useOnboardingActions(detail);
 
   if (!getOnboardingCardVisible(checklist, { canManage: true, dismissed: false })) return null;
 
@@ -105,11 +91,6 @@ const OnboardingChecklistCard = ({ detail, onComposerRequest }: ProjectOnboardin
 
   const connectStatus = (item: OnboardingConnection) => {
     switch (item.key) {
-      case 'site': {
-        if (item.site === 'seen') return t('onboarding.connect.site.seen');
-        if (item.site === 'waiting') return t('onboarding.connect.site.waiting');
-        return t('onboarding.connect.site.description');
-      }
       case 'directory': {
         return item.done
           ? t('onboarding.connect.directory.count', { count: item.count })
@@ -119,11 +100,6 @@ const OnboardingChecklistCard = ({ detail, onComposerRequest }: ProjectOnboardin
         return item.done
           ? t('onboarding.connect.knowledge.count', { count: item.count })
           : t('onboarding.connect.knowledge.description');
-      }
-      case 'goal': {
-        return item.done
-          ? t('onboarding.connect.goal.count', { count: item.count })
-          : t('onboarding.connect.goal.description');
       }
     }
   };
@@ -178,7 +154,6 @@ const OnboardingChecklistCard = ({ detail, onComposerRequest }: ProjectOnboardin
               key={item.key}
               status={connectStatus(item)}
               title={t(`onboarding.connect.${item.key}.title`)}
-              waiting={item.site === 'waiting'}
               onClick={() => openConnection(item)}
             />
           ))}
