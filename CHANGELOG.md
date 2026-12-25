@@ -12,6 +12,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **A customer's data:** an admin downloads a copy of everything NorthCX holds about a customer, or deletes it, with a written reason. One conversation can be deleted on its own.
 - **Agents:** change an agent's instructions and actions, try it, and make a version live.
 - **New agent from a template:** 15 ready-made agents, 11 for customers and 4 for the team. Fill in a few words, choose the actions it works with, and the app saves a first version and runs its tests. Agents that are not live yet are listed too. Before, this needed the API.
+- **Policies:** one rule for every customer agent: a limit on an action, words to avoid or to add, no personal details, or a longest reply. Each comes with examples that show what it allows and stops, and a second person approves it. Before, this needed the API. Trying an agent in the app now follows the policies too.
 - **A second person for releases:** when `NORTHCX_RELEASE_APPROVALS` is set, one person asks to make an agent version live and another has to approve it.
 - **Knowledge:** the documents customer agents answer from: written, uploaded or read from a website.
 - **Simulations:** test conversations, runs, and the check before a release.

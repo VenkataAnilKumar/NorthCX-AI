@@ -15,6 +15,7 @@ export const PINNED_KEYS = new Set([
   'knowledge',
   'simulations',
   'automations',
+  'policies',
   'quality',
   'alerts',
   'analytics',

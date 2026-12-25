@@ -1,6 +1,8 @@
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { PINNED_KEYS } from '@/features/HomeSidebar/Header/headerItems';
+
 interface GlobalStateMock {
   toggleCommandMenu: () => void;
 }
@@ -107,6 +109,15 @@ describe('useNavLayout', () => {
     const { result } = renderHook(() => useNavLayout());
 
     expect(result.current.bottomMenuItems.map((item) => item.key)).toEqual(['community']);
+  });
+
+  it('gives every NorthCX page its place in the side menu', async () => {
+    const { useNavLayout } = await import('./useNavLayout');
+    const { result } = renderHook(() => useNavLayout());
+    const pages = result.current.topNavItems.filter((item) => item.group).map((item) => item.key);
+
+    expect(pages).toContain('policies');
+    expect(pages.filter((key) => !PINNED_KEYS.has(key))).toEqual([]);
   });
 
   it('shows each page for admins only to someone who may use it', async () => {

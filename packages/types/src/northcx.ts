@@ -417,3 +417,28 @@ export type NorthCXAutomationCatalog = Pick<
 
 export type NorthCXAutomationAction =
   'approve' | 'pause' | 'propose' | 'reject' | 'resume' | 'retire';
+
+export type NorthCXPolicy = AgentServer.PolicyWithVersions;
+
+export type NorthCXPolicyCase = AgentServer.PolicyCase;
+
+export type NorthCXPolicyProof = Pick<AgentServer.PolicyProof, 'passed' | 'results'>;
+
+/** An action a policy can limit, and its inputs that are a number. */
+export interface NorthCXPolicyAction {
+  inputs: string[];
+  name: string;
+}
+
+/** What a policy says. Without an id it is new; the name and the kind of rule stay as they were first saved. */
+export interface NorthCXPolicyDraft {
+  /** Empty for every customer agent. */
+  appliesTo: string[];
+  cases: NorthCXPolicyCase[];
+  config: Record<string, unknown>;
+  id?: string;
+  name: string;
+  policy: string;
+}
+
+export type NorthCXPolicyDecision = 'approve' | 'propose' | 'reject' | 'retire';

@@ -11,6 +11,7 @@ import {
   InboxIcon,
   MessagesSquareIcon,
   PlugIcon,
+  ScaleIcon,
   ScrollTextIcon,
   SearchIcon,
   UsersIcon,
@@ -138,6 +139,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Automations,
           title: 'Automations',
           url: '/automations',
+        },
+        {
+          group: 'Build',
+          icon: ScaleIcon,
+          key: SidebarTabKey.Policies,
+          title: 'Policies',
+          url: '/policies',
         },
         {
           group: 'Improve',

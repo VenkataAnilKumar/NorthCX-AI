@@ -480,6 +480,8 @@ export interface CatalogTool {
   fingerprint: string;
   inputs: string[];
   name: string;
+  /** The inputs that are a number, so that a company policy can limit them. */
+  numericInputs: string[];
   source: string;
 }
 
@@ -1193,8 +1195,28 @@ export interface OrderMatches {
   windowDays: number;
 }
 
+export interface OrgPolicyBody {
+  appliesTo?: string[] | null;
+  cases?: Record<string, unknown>[];
+  config?: Record<string, unknown>;
+  name: string;
+  policy: string;
+}
+
 export interface OrgPolicyDecisionBody {
   note?: string | null;
+}
+
+export interface OrgPolicyEditBody {
+  appliesTo?: string[] | null;
+  cases?: Record<string, unknown>[] | null;
+  config?: Record<string, unknown> | null;
+}
+
+export interface OrgPolicyProveBody {
+  cases?: Record<string, unknown>[];
+  config?: Record<string, unknown>;
+  policy: string;
 }
 
 export interface Overview {
@@ -1248,6 +1270,90 @@ export interface PhoneSettings {
   verifyToken: string | null;
   /** Where the service has to send messages: the admin enters it there. */
   webhook: string;
+}
+
+/** One version of a policy. */
+export interface Policy {
+  /** Null for every customer agent. */
+  appliesTo: string[] | null;
+  cases: PolicyCase[];
+  config: Record<string, unknown>;
+  createdAt: number;
+  createdBy: string;
+  decidedBy: string | null;
+  decisionNote: string | null;
+  id: string;
+  /** It is in force. */
+  locked: boolean;
+  name: string;
+  /** The kind of rule. */
+  policy: string;
+  proof: PolicyProof;
+  proposedBy: string | null;
+  status: 'active' | 'draft' | 'proposed' | 'rejected' | 'retired' | 'superseded';
+  updatedAt: number;
+  version: number;
+}
+
+/** One example that shows what the policy lets through or stops. */
+export interface PolicyCase {
+  expected: 'allowed' | 'blocked';
+  /** The words of a reply, or for an action `{tool, input}`. */
+  input: unknown;
+  on: 'reply' | 'tool';
+}
+
+export interface PolicyCaseResult {
+  expected: string | null;
+  /** Null when the example could not be read. */
+  got: 'allowed' | 'blocked' | null;
+  input: unknown;
+  ok: boolean;
+  on: string | null;
+  reason: string | null;
+}
+
+export interface PolicyList {
+  policies: PolicyWithVersions[];
+}
+
+export interface PolicyProof {
+  passed: boolean;
+  problems: string[];
+  ranAt: number;
+  results: PolicyCaseResult[];
+}
+
+export interface PolicyVersion {
+  createdBy: string;
+  decidedBy: string | null;
+  status: 'active' | 'draft' | 'proposed' | 'rejected' | 'retired' | 'superseded';
+  version: number;
+}
+
+/** The newest version, with the one that is in force. */
+export interface PolicyWithVersions {
+  /** Null for every customer agent. */
+  appliesTo: string[] | null;
+  cases: PolicyCase[];
+  config: Record<string, unknown>;
+  createdAt: number;
+  createdBy: string;
+  decidedBy: string | null;
+  decisionNote: string | null;
+  id: string;
+  inForce: Policy | null;
+  /** It is in force. */
+  locked: boolean;
+  name: string;
+  /** The kind of rule. */
+  policy: string;
+  proof: PolicyProof;
+  proposedBy: string | null;
+  status: 'active' | 'draft' | 'proposed' | 'rejected' | 'retired' | 'superseded';
+  updatedAt: number;
+  version: number;
+  versions: PolicyVersion[];
 }
 
 export interface PricePerMillion {

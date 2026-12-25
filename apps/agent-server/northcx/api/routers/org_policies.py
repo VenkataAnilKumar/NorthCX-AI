@@ -10,6 +10,7 @@ from northcx.access import Identity
 from northcx.api.common import _err
 from northcx.api.deps import AppDeps
 from northcx.api.models import OrgPolicyBody, OrgPolicyDecisionBody, OrgPolicyEditBody, OrgPolicyProveBody
+from northcx.api.policy_responses import Policy, PolicyList, PolicyProof
 from northcx.org_policies import OrgPolicyError, OrgPolicyService, prove
 from northcx.release_requests import principal
 
@@ -23,7 +24,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
     def fail(e: OrgPolicyError) -> JSONResponse:
         return _err(e.status, {400: "bad_request", 403: "forbidden", 404: "not_found", 409: "conflict"}.get(e.status, "error"), str(e))
 
-    @app.get("/v1/org-policies")
+    @app.get("/v1/org-policies", responses={200: {"model": PolicyList}})
     async def list_policies() -> Any:
         s = svc()
         if isinstance(s, JSONResponse):
@@ -31,10 +32,11 @@ def register(app: FastAPI, d: AppDeps) -> None:
         out = []
         for p in await s.repo.list():
             vs = await s.repo.versions(p.id)
-            out.append({**p.to_dict(), "versions": [{"version": v.version, "status": v.status, "createdBy": v.created_by, "decidedBy": v.decided_by} for v in vs]})
+            out.append({**p.to_dict(), "versions": [{"version": v.version, "status": v.status, "createdBy": v.created_by, "decidedBy": v.decided_by} for v in vs],
+                        "inForce": next((v.to_dict() for v in vs if v.locked), None)})
         return {"policies": out}
 
-    @app.post("/v1/org-policies/prove")
+    @app.post("/v1/org-policies/prove", responses={200: {"model": PolicyProof}})
     async def prove_policy(body: OrgPolicyProveBody) -> Any:
         """Run cases against a policy setting without saving anything (for the editor)."""
         try:
@@ -42,7 +44,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         except OrgPolicyError as e:
             return fail(e)
 
-    @app.post("/v1/org-policies", status_code=201)
+    @app.post("/v1/org-policies", status_code=201, responses={201: {"model": Policy}})
     async def create_policy(body: OrgPolicyBody, request: Request) -> Any:
         s = svc()
         if isinstance(s, JSONResponse):
@@ -54,7 +56,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "org_policy.create", p.name, id=p.id, policy=p.policy, proofPassed=p.proof.get("passed"))
         return p.to_dict()
 
-    @app.put("/v1/org-policies/{policy_id}")
+    @app.put("/v1/org-policies/{policy_id}", responses={200: {"model": Policy}})
     async def edit_policy(policy_id: str, body: OrgPolicyEditBody, request: Request) -> Any:
         """Edit the draft; if the latest version is in force, this starts a new draft version and the one in force stays in force."""
         s = svc()
@@ -71,7 +73,7 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "org_policy.edit", p.name, id=p.id, version=p.version, proofPassed=p.proof.get("passed"))
         return p.to_dict()
 
-    @app.post("/v1/org-policies/{policy_id}/propose")
+    @app.post("/v1/org-policies/{policy_id}/propose", responses={200: {"model": Policy}})
     async def propose_policy(policy_id: str, request: Request) -> Any:
         s = svc()
         if isinstance(s, JSONResponse):
@@ -96,15 +98,15 @@ def register(app: FastAPI, d: AppDeps) -> None:
         await record(request, "org_policy.approve" if approve else "org_policy.reject", p.name, id=p.id, version=p.version, proposedBy=p.proposed_by)
         return p.to_dict()
 
-    @app.post("/v1/org-policies/{policy_id}/approve")
+    @app.post("/v1/org-policies/{policy_id}/approve", responses={200: {"model": Policy}})
     async def approve_policy(policy_id: str, body: OrgPolicyDecisionBody, request: Request) -> Any:
         return await decide(policy_id, request, True, body.note)
 
-    @app.post("/v1/org-policies/{policy_id}/reject")
+    @app.post("/v1/org-policies/{policy_id}/reject", responses={200: {"model": Policy}})
     async def reject_policy(policy_id: str, body: OrgPolicyDecisionBody, request: Request) -> Any:
         return await decide(policy_id, request, False, body.note)
 
-    @app.post("/v1/org-policies/{policy_id}/retire")
+    @app.post("/v1/org-policies/{policy_id}/retire", responses={200: {"model": Policy}})
     async def retire_policy(policy_id: str, body: OrgPolicyDecisionBody, request: Request) -> Any:
         """Take a locked policy out of force. Deliberate, and recorded."""
         s = svc()

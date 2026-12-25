@@ -15,6 +15,10 @@ const REASONS: Record<string, string> = {
   supervisor_rejections: 'Your team kept rejecting the agent’s actions',
 };
 
+/** A company policy counts under its own name. */
+export const checkLabel = (name: string) =>
+  name.startsWith('org:') ? `Policy “${name.slice(4)}”` : humanize(name);
+
 export const reasonLabel = (trigger: string) => REASONS[trigger] ?? humanize(trigger);
 
 interface ChangeOptions {

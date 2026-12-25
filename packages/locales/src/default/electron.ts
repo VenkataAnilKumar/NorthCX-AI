@@ -88,6 +88,7 @@ export default {
   'navigation.quality': 'Quality',
   'navigation.alerts': 'Alerts',
   'navigation.analytics': 'Analytics',
+  'navigation.policies': 'Policies',
   'navigation.people': 'People and keys',
   'navigation.connections': 'Connections',
   'navigation.costs': 'AI costs',

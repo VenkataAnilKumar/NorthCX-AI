@@ -219,6 +219,12 @@ class BuildContext:
 TOOL_SOURCES = ("registry", "connectors", "mcp", "verification", "knowledge", "memory", "staff", "shop")  # where a tool can come from; shown on each tool
 
 
+def _is_number(schema: dict[str, Any]) -> bool:
+    """An input that is a number, also one that may be left out."""
+    kinds = [s.get("type") for s in schema.get("anyOf", [schema]) if s.get("type") != "null"]
+    return bool(kinds) and all(k in ("number", "integer") for k in kinds)
+
+
 class Registry:
     def __init__(self) -> None:
         self._tools: dict[str, Tool] = {}
@@ -228,7 +234,7 @@ class Registry:
         self._output_guardrails: dict[str, OutputFactory] = {}
         self._skills: dict[str, Skill] = {}
         self.hidden: set[str] = set()  # tools that cannot work yet, such as a shop's before one is connected: an editor does not offer them
-        self._catalog: dict[str, tuple[Tool, list[str], str]] = {}  # per tool: its input names and fingerprint, worked out once (building a schema is slow)
+        self._catalog: dict[str, tuple[Tool, dict[str, bool], str]] = {}  # per tool: its inputs (and whether each is a number) and fingerprint, worked out once (building a schema is slow)
 
     def tool(self, tool: Tool) -> Tool:
         if tool.name in self._tools:
@@ -316,9 +322,9 @@ class Registry:
             t = self._tools[n]
             cached = self._catalog.get(n)
             if cached is None or cached[0] is not t:
-                cached = self._catalog[n] = (t, list(t.input_model.model_json_schema().get("properties", {})), tool_fingerprint(t))
+                cached = self._catalog[n] = (t, {k: _is_number(v) for k, v in t.input_model.model_json_schema().get("properties", {}).items()}, tool_fingerprint(t))
             tools.append({"name": n, "description": t.description, "effect": t.effect, "source": t.source, "audience": t.audience, "connection": n.split("__", 1)[0] if t.source == "mcp" else None, "fingerprint": cached[2], "approval": t.requires_approval is not None,
-                          "inputs": cached[1]})
+                          "inputs": list(cached[1]), "numericInputs": [k for k, number in cached[1].items() if number]})
         return {"tools": tools,
                 "guardrails": [{"name": n, "description": DESCRIPTIONS.get(n, ""), "example": examples.get(n)} for n in self.guardrail_names()],
                 "inputGuardrails": [{"name": n} for n in self.input_guardrail_names()],

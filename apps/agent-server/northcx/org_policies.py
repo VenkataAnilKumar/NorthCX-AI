@@ -149,7 +149,7 @@ class OrgPolicyService:
         if cur.status in ("draft", "proposed"):
             raise OrgPolicyError(409, f"Version {cur.version} is still {cur.status}; finish or reject it first")
         n = OrgPolicy(policy_id, cur.version + 1, cur.name, cur.policy, config if config is not None else cur.config, cases if cases is not None else cur.cases,
-                      applies_to if applies_to is not None else cur.applies_to, created_by=by)
+                      (applies_to or None) if applies_to is not None else cur.applies_to, created_by=by)
         n.proof = await prove(n.policy, n.config, n.cases)
         await self.repo.save(n)
         return n

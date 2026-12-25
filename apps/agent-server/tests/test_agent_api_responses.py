@@ -133,7 +133,7 @@ class HeaderClient:
 def configured_service_flows(models, seen):
     """The routes that answer only when a service or a model is configured, driven through the harnesses of the tests that already cover them."""
     import httpx
-    from tests import test_collab, test_events, test_hub, test_improve, test_journeys, test_qualification, test_scenario_editor, test_try
+    from tests import test_collab, test_events, test_hub, test_improve, test_journeys, test_org_policies, test_qualification, test_scenario_editor, test_try
 
     client, *_ = test_try.setup([tool_call("lookup_order", {"order_id": "1042"}, "a"), text("Order 1042 was delivered.")])
     make_caller(HeaderClient(client, test_try.H()), models, seen)("POST", "/v1/agents/support/try", "/v1/agents/{agent_id}/try", json={"spec": test_try.SPEC, "message": "where is order 1042?"})
@@ -153,6 +153,22 @@ def configured_service_flows(models, seen):
     call = make_caller(client, models, seen)
     call("POST", "/v1/agents/support/qualifications", "/v1/agents/{agent_id}/qualifications", json={"model": test_qualification.M, "runId": "r1"})
     call("GET", "/v1/agents/support/qualifications", "/v1/agents/{agent_id}/qualifications")
+
+    client, _, key, _ = test_org_policies.world()
+    ann, ben = (make_caller(HeaderClient(client, key(name)), models, seen) for name in ("ann", "ben"))
+    limit = test_org_policies.REFUND_LIMIT
+    ann("POST", "/v1/org-policies/prove", json={k: limit[k] for k in ("policy", "config", "cases")})
+    policy = ann("POST", "/v1/org-policies", json=limit)["id"]
+    url, route = f"/v1/org-policies/{policy}", "/v1/org-policies/{policy_id}"
+    ann("PUT", url, route, json={"cases": limit["cases"]})
+    for decision in ("reject", "approve"):
+        ann("POST", f"{url}/propose", f"{route}/propose")
+        ben("POST", f"{url}/{decision}", f"{route}/{decision}", json={"note": "seen"})
+        if decision == "reject":
+            ann("PUT", url, route, json={})
+    ann("PUT", url, route, json={})
+    assert ann("GET", "/v1/org-policies")["policies"][0]["inForce"]
+    ben("POST", f"{url}/retire", f"{route}/retire", json={})
 
     client, *_ = test_hub.world()
     call = make_caller(HeaderClient(client, test_hub.H), models, seen)
