@@ -76,12 +76,12 @@ describe('deriveSidebarTopicListQuery', () => {
         'channel',
         'cron',
         'document',
+        'eval',
         'goal_supervision',
         'onboarding',
         'webhook',
         'api',
         'task',
-        'eval',
       ],
       sortBy: undefined,
     });
