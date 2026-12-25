@@ -71,12 +71,14 @@ export const DEFAULT_SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = ['chat', 'cha
 /**
  * Triggers that never show in the agent sidebar whatever sources are picked:
  * they have a home of their own (Channel UI, document panel, goal page,
- * onboarding metadata, scheduled-task page).
+ * onboarding metadata, scheduled-task page), or come from the removed test
+ * benches (`eval`), whose stored conversations nothing creates any more.
  */
 export const SIDEBAR_HIDDEN_TRIGGERS: string[] = [
   TopicTrigger.Channel,
   TopicTrigger.Cron,
   TopicTrigger.Document,
+  TopicTrigger.Eval,
   TopicTrigger.GoalSupervision,
   TopicTrigger.Onboarding,
 ];
