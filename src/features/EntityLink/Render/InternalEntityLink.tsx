@@ -8,7 +8,6 @@ import {
   BotIcon,
   CheckCircleIcon,
   CheckSquareIcon,
-  DraftingCompassIcon,
   ExternalLinkIcon,
   FileTextIcon,
   TargetIcon,
@@ -19,7 +18,6 @@ import { useTranslation } from 'react-i18next';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
-import { openArtboard } from '@/features/Artboard/openArtboard';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { shouldHardNavigateToWorkbench } from '@/libs/next/workbenchNavigation';
@@ -91,7 +89,6 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
 const ENTITY_ICONS = {
   acceptance: BadgeCheckIcon,
   agent: BotIcon,
-  artboard: DraftingCompassIcon,
   document: FileTextIcon,
   goal: TargetIcon,
   task: CheckSquareIcon,
@@ -224,11 +221,7 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
       // The mobile portal is a modal over the chat, too cramped to read or edit
       // a page or a board in — open the standalone route instead, so back
       // returns here.
-      if (
-        (reference.type === 'document' || reference.type === 'artboard') &&
-        typeof __MOBILE__ !== 'undefined' &&
-        __MOBILE__
-      ) {
+      if (reference.type === 'document' && typeof __MOBILE__ !== 'undefined' && __MOBILE__) {
         navigate(reference.pathname);
         return;
       }
@@ -260,12 +253,6 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
         }
         case 'agent': {
           openAgentDetail(reference.agentId);
-          break;
-        }
-        case 'artboard': {
-          // Its own conversation docks it in the working sidebar; anywhere else
-          // with a side panel shows it there instead of leaving the chat.
-          void openArtboard(reference.artboardId, { portal: true });
           break;
         }
         case 'goal': {
@@ -334,7 +321,7 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
   );
 
   const preview =
-    reference.type === 'route' || reference.type === 'artboard' || reference.workspaceSlug ? (
+    reference.type === 'route' || reference.workspaceSlug ? (
       link
     ) : (
       <InternalEntityPreview fallbackTitle={displayLabel} reference={reference}>

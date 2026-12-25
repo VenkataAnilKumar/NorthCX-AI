@@ -28,7 +28,6 @@ export const sandboxDrivePath = (drive?: 'personal' | 'public') =>
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
 export const WORKS_PATH = '/resource/works';
-export { ARTBOARD_LIST_PATH as ARTBOARDS_PATH } from '@northcx/types';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */
 export const DRIVE_CATEGORY_BY_SEGMENT: Record<string, FilesTabs> = {
@@ -136,7 +135,7 @@ export const resolveResourceRoute = (
   return { kind: 'redirect', to: RESOURCE_HOME_PATH };
 };
 
-export type DocsSection = 'artboards' | 'drive' | 'home' | 'library' | 'works';
+export type DocsSection = 'drive' | 'home' | 'library' | 'works';
 
 /**
  * Which top-level Docs section a pathname belongs to. Business routes under
@@ -152,7 +151,6 @@ export const resolveDocsSection = (
   if (!section) return 'home';
   if (section === 'drive') return 'drive';
   if (section === 'library') return 'library';
-  if (section === 'artboards') return 'artboards';
   if (section === 'works') return 'works';
   if (worksPaths.includes(`${RESOURCE_HOME_PATH}/${section}`)) return 'works';
   return null;

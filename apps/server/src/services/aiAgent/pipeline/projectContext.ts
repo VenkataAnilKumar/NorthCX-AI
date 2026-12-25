@@ -1,9 +1,5 @@
 import type { NorthCXDatabase } from '@northcx/database';
-import {
-  buildCoordinatorHandoffPrompt,
-  buildProjectContextPrompt,
-  HETERO_ARTBOARD_RULES,
-} from '@northcx/prompts';
+import { buildCoordinatorHandoffPrompt, buildProjectContextPrompt } from '@northcx/prompts';
 import debug from 'debug';
 
 import { ProjectModel } from '@/database/models/project';
@@ -120,8 +116,7 @@ export const buildCoordinatorHandoffContext = async (
 /**
  * The same project context for a heterogeneous (CLI) agent's system context,
  * which has no context engine to wrap it and no NorthCX task tools to follow
- * delegation rules with. It carries the artboard rules instead: a CLI agent
- * reaches the project's artboard only through `lh artboard`.
+ * delegation rules with.
  */
 export const buildHeteroProjectContext = async (
   deps: ProjectContextDeps,
@@ -131,5 +126,5 @@ export const buildHeteroProjectContext = async (
   const prompt = await buildRunProjectContextPrompt(deps, projectId, agentId, {
     coordinationRules: false,
   });
-  return prompt && `<project_context>\n${prompt}\n${HETERO_ARTBOARD_RULES}\n</project_context>`;
+  return prompt && `<project_context>\n${prompt}\n</project_context>`;
 };

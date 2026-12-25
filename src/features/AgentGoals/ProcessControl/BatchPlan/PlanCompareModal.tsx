@@ -16,7 +16,6 @@ import { useTranslation } from 'react-i18next';
 
 import AsyncError from '@/components/AsyncError';
 import Loading from '@/components/Loading/CircleLoading';
-import { DIFF_OPTIONS, withTrailingNewline } from '@/features/Dashboard/WidgetDetail/diffContent';
 import { densityVars } from '@/styles/densityVars';
 import { parseSkillMarkdownFrontmatter } from '@/utils/skillMarkdown';
 
@@ -47,6 +46,13 @@ const styles = createStaticStyles(({ css }) => ({
     background: ${cssVar.colorBgContainer};
   `,
 }));
+
+/** Every line is shown: the renderer's collapsed-lines label cannot be translated. */
+const DIFF_OPTIONS = { expandUnchanged: true };
+
+/** A diff reads as a change to the text, not to a missing trailing newline. */
+const withTrailingNewline = (value: string) =>
+  value === '' || value.endsWith('\n') ? value : `${value}\n`;
 
 interface PlanCompareProps {
   /** Compared with by default; the version before `target` when omitted. */

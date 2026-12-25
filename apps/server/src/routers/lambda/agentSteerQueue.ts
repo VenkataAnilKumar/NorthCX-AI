@@ -15,7 +15,6 @@ import type { SteerQueueScope } from '@/server/services/redis/steerQueue';
 import { ExecAgentFieldsSchema, foldLegacyUserMessageFields } from './aiAgent/execSchemas';
 import { assertCanUseAgentRunConversation } from './aiAgent/guards';
 import {
-  acceptsArtboardWorksOf,
   acceptsFileWorksOf,
   acceptsImageToolErrorCardOf,
   acceptsMemberRuntimeEndOf,
@@ -156,7 +155,6 @@ export const agentSteerQueueRouter = router({
         request: {
           // A client from before `userMessage` sends the top-level selection fields.
           ...foldLegacyUserMessageFields(request),
-          acceptsArtboardWorks: acceptsArtboardWorksOf(streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(streamFeatures),
           acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(streamFeatures),

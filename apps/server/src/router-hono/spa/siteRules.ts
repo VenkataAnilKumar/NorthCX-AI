@@ -43,7 +43,7 @@ const headerRules = (env: Record<string, string | undefined>): HeaderRule[] => [
             'Content-Security-Policy': "frame-ancestors 'none';",
             'X-Frame-Options': 'DENY',
           },
-          source: /^\/(?!artboard-files\/).*$/,
+          source: /^\/.*$/,
         },
       ]
     : []),

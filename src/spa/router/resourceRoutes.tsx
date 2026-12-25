@@ -6,7 +6,6 @@ import {
   FilesIcon,
   FileText,
   FolderIcon,
-  FrameIcon,
   HardDriveIcon,
   ImageIcon,
   LibraryBigIcon,
@@ -22,7 +21,6 @@ import ResourceHomeSkeleton from '@/components/Skeleton/ResourceHome';
 import { createResourcePermissionSkeleton } from '@/components/Skeleton/ResourcePermission';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { skillPageRouteMeta } from '@/features/AgentOwnedSkillModal/routeMeta';
-import { artboardPageRouteMeta } from '@/features/Artboard/Library/routeMeta';
 import ResourceCategorySkeleton from '@/features/ResourceHome/Skeleton';
 import {
   createDocsItemRouteMeta,
@@ -104,27 +102,6 @@ export const resourceRoute: RouteObject = {
           },
           loader: worksLoader,
           path: 'works',
-        },
-        // Artboards: every board the user can reach, each on its own page.
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/artboards'),
-            'Desktop > Resource > Artboards',
-            { preloadId: 'resource' },
-          ),
-          handle: {
-            meta: routeMeta({ icon: FrameIcon, titleKey: 'navigation.resourceArtboards' }),
-          },
-          path: 'artboards',
-        },
-        // A board opens on its own page (`/artboards/:id`); old links forward there.
-        {
-          element: dynamicElement(
-            () => import('@/features/Artboard/Library/LegacyPathRedirect'),
-            'Desktop > Resource > Artboard > Redirect',
-          ),
-          handle: { legacyRedirect: true },
-          path: 'artboards/:id',
         },
         // Library gallery: every library as a cover card; a library itself
         // opens under `library/:id` with its own sidebar.
@@ -288,12 +265,6 @@ export const resourceRoute: RouteObject = {
 };
 
 /**
- * An artboard's own page (`/artboards/:id`): a full-width canvas without the
- * Docs sidebar, the link replies and the CLI hand out. The list stays in Docs
- * (`/resource/artboards`), where a bare `/artboards` lands. Shared by the
- * root, workspace and mobile route trees.
- */
-/**
  * An agent-owned skill's own page (`/skills/:id`), the link skill authoring
  * hands out; the bare `/skills` opens the first one. Its layout owns the sidebar listing every agent's skills (a
  * drawer on mobile, which reuses this route).
@@ -322,25 +293,4 @@ export const skillPageRoute: RouteObject = {
   errorElement: <ErrorBoundary />,
   handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('detail') }) },
   path: 'skills',
-};
-
-export const artboardRoute: RouteObject = {
-  children: [
-    {
-      element: dynamicElement(
-        () => import('@/features/Artboard/Library/LegacyPathRedirect'),
-        'Desktop > Artboards > Redirect',
-      ),
-      handle: { legacyRedirect: true },
-      index: true,
-    },
-    {
-      element: dynamicElement(() => import('@/routes/(main)/artboards/[id]'), 'Desktop > Artboard'),
-      handle: { meta: artboardPageRouteMeta },
-      path: ':id',
-    },
-  ],
-  errorElement: <ErrorBoundary />,
-  handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('detail') }) },
-  path: 'artboards',
 };

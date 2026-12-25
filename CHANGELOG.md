@@ -100,6 +100,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Removed
 
+- **Artboards and dashboards:** the hidden drawing boards and their public pages, the dashboards and their widgets, and the assistant tools for both. Shared artboard links stop working and widgets no longer refresh. An old message that mentions an artboard shows its text. What was saved is still in the database but no longer shown. Canvases, the home page and **Analytics** have not changed.
 - **Test benches for assistants:** the hidden Eval Lab with its benchmarks, datasets, runs and leaderboards, "Save as eval case" on a message, and the memory benchmark. Test runs an earlier version saved are still in the database but no longer shown, and their conversations stay out of history, search and memory. Customer agents are tested under **Simulations**, which has not changed.
 - The 17 other languages of the app's screens, and the language picker. Everyone now sees English, whatever they had chosen before. An assistant can still reply in 18 languages, and a message can still be translated to them. The language of replies to customers is not affected: the agent server decides it.
 - A second copy of the sign-in pages (`apps/auth`), made for another way of hosting. The build never used it. The sign-in pages people see are unchanged.

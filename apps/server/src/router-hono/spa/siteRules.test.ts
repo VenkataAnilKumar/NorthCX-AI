@@ -43,13 +43,10 @@ describe('siteRules headers', () => {
     expect((await appWith().request('/settings')).headers.get('x-robots-tag')).toBe('all');
   });
 
-  it('lets the app frame artboard files while every other page refuses to be framed', async () => {
+  it('refuses to be framed only when the policy is on', async () => {
     const app = appWith({ ENABLED_CSP: '1' });
 
     expect((await app.request('/settings')).headers.get('x-frame-options')).toBe('DENY');
-    expect(
-      (await app.request('/artboard-files/t/index.html')).headers.get('x-frame-options'),
-    ).toBeNull();
     expect((await appWith().request('/settings')).headers.get('x-frame-options')).toBeNull();
   });
 

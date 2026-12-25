@@ -4,10 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useOpenWork } from './useOpenWork';
 
-const { createModal, getVersion, openArtboard } = vi.hoisted(() => ({
+const { createModal, getVersion } = vi.hoisted(() => ({
   createModal: vi.fn(),
   getVersion: vi.fn(),
-  openArtboard: vi.fn(),
 }));
 
 vi.mock('@lobehub/ui', () => ({ createModal }));
@@ -15,13 +14,9 @@ vi.mock('@/services/canvas', () => ({ canvasService: { getVersion } }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => vi.fn(),
 }));
-vi.mock('@/features/Artboard/openArtboard', () => ({ openArtboard }));
 vi.mock('@/features/Work/descriptors', () => ({
   getWorkTypeDescriptor: () => ({
-    getOpenTarget: (item: WorkSummaryItem) =>
-      item.type === 'artboard'
-        ? { artboardId: item.resourceId, kind: 'artboard' }
-        : { canvasId: item.resourceId, kind: 'canvas' },
+    getOpenTarget: (item: WorkSummaryItem) => ({ canvasId: item.resourceId, kind: 'canvas' }),
   }),
   isSafeExternalUrl: () => true,
 }));
@@ -47,16 +42,5 @@ describe('useOpenWork Canvas entry', () => {
 
     await waitFor(() => expect(createModal).toHaveBeenCalledOnce());
     expect(window.open).not.toHaveBeenCalled();
-  });
-});
-
-describe('useOpenWork Artboard entry', () => {
-  it('hands the board to the artboard opener', () => {
-    const { result } = renderHook(() => useOpenWork());
-    act(() => {
-      result.current({ resourceId: 'art_1', type: 'artboard' } as WorkSummaryItem);
-    });
-
-    expect(openArtboard).toHaveBeenCalledWith('art_1');
   });
 });

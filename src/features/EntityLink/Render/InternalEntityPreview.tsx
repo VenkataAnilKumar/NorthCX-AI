@@ -164,8 +164,7 @@ export const formatPreviewMeta = (
 
 interface InternalEntityPreviewProps extends PropsWithChildren {
   fallbackTitle: string;
-  // Artboard links have no preview service yet: they render as a plain link.
-  reference: Exclude<InternalLinkReference, { type: 'artboard' | 'route' }>;
+  reference: Exclude<InternalLinkReference, { type: 'route' }>;
 }
 
 export const InternalEntityPreview = memo<InternalEntityPreviewProps>(

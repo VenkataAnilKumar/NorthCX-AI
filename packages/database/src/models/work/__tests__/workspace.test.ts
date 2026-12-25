@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { documents, files, topics, works, workspaces } from '../../../schemas';
 import { AgentDocumentModel } from '../../agentDocuments';
-import { ArtboardModel } from '../../artboard';
 import { TaskModel } from '../../task';
 import { WorkModel } from '..';
 import {
@@ -231,41 +230,23 @@ describe('WorkModel · listByWorkspace', () => {
     expect((await memberWorks.listByWorkspace({})).items).toHaveLength(0);
   });
 
-  it('shows a workspace artboard Work to members unless its task is private', async () => {
-    const workspaceId = 'work-test-artboard-workspace';
-    await serverDB.insert(workspaces).values({
-      id: workspaceId,
-      name: 'Artboard Work Test Workspace',
-      primaryOwnerId: userId,
-      slug: workspaceId,
+  it('leaves out Works of the removed artboard kind', async () => {
+    await serverDB.insert(works).values({
+      resourceId: 'art_1',
+      resourceType: 'artboard' as never,
+      title: 'Old board',
+      toolIdentifier: 'builtin-artboard',
+      toolName: 'createArtboard',
+      type: 'artboard' as never,
+      userId,
+      visibility: 'public',
     });
 
-    const taskModel = new TaskModel(serverDB, userId, workspaceId);
-    const artboardModel = new ArtboardModel(serverDB, userId, workspaceId);
-    const ownerWorks = new WorkModel(serverDB, userId, workspaceId);
-    const memberWorks = new WorkModel(serverDB, userId2, workspaceId);
-    const register = async (visibility: 'private' | 'public') => {
-      const task = await taskModel.create({ instruction: visibility, visibility });
-      const board = await artboardModel.create({ taskId: task.id, title: `${visibility} board` });
-      return ownerWorks.registerArtboard({
-        artboardId: board.id,
-        changeType: 'created',
-        title: board.title,
-        toolIdentifier: 'builtin-artboard',
-        toolName: 'createArtboard',
-      });
-    };
-    const publicWork = await register('public');
-    const privateWork = await register('private');
-
-    const listIds = async (model: WorkModel) =>
-      (await model.listByWorkspace({ includeArtboardWorks: true, type: 'artboard' })).items.map(
-        (work) => work.id,
-      );
-    const ownerIds = await listIds(ownerWorks);
-    const memberIds = await listIds(memberWorks);
-    expect(ownerIds.sort()).toEqual([privateWork.id, publicWork.id].sort());
-    expect(memberIds).toEqual([publicWork.id]);
+    const { items } = await new WorkModel(serverDB, userId).listByWorkspace({
+      includeFileWorks: true,
+      includeLiveReportWorks: true,
+    });
+    expect(items).toEqual([]);
   });
 
   it('separates private and public Works for the Resources mode switch', async () => {

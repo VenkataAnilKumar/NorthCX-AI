@@ -4,13 +4,10 @@ import {
   agentEmailOutboundAudit,
 } from '@northcx/builtin-tool-agent-email';
 import { CLOUD_SANDBOX_DELETE_AUDIT, deleteFilesAudit } from '@northcx/builtin-tool-cloud-sandbox';
-import { createDryRunAudit, DASHBOARD_DRY_RUN_AUDIT } from '@northcx/builtin-tool-dashboard';
 import { createPathScopeAudit } from '@northcx/builtin-tool-local-system';
 import { isDesktop } from '@northcx/const';
 
-import { dashboardService } from '@/services/dashboard';
 import { localFileService } from '@/services/electron/localFileService';
-import { getUserStoreState } from '@/store/user/store';
 
 /**
  * Dynamic intervention audits for runs driven by this client: each reads what
@@ -18,10 +15,6 @@ import { getUserStoreState } from '@/store/user/store';
  * user's settings.
  */
 export const clientInterventionAudits = {
-  [DASHBOARD_DRY_RUN_AUDIT]: createDryRunAudit({
-    loadGrants: () => getUserStoreState().settings.tool?.widgetDryRunGrants,
-    loadVersion: (widgetId, versionId) => dashboardService.getVersion(widgetId, versionId),
-  }),
   [ACTIVATE_TOOLS_AUDIT]: activateToolsAudit,
   [AGENT_EMAIL_OUTBOUND_AUDIT]: agentEmailOutboundAudit,
   // Without it a client-driven run falls back to the manifest's `never` and

@@ -5,11 +5,11 @@ import { interventionTabLabelKey, numberDuplicateLabels } from './tabLabel';
 describe('interventionTabLabelKey', () => {
   it('names builtin calls by their localized action, not the raw API name', () => {
     expect(
-      interventionTabLabelKey({ apiName: 'dryRunWidget', identifier: 'builtin-dashboard' }),
-    ).toBe('builtins.builtin-dashboard.apiName.dryRunWidget');
+      interventionTabLabelKey({ apiName: 'createWebhook', identifier: 'builtin-webhook' }),
+    ).toBe('builtins.builtin-webhook.apiName.createWebhook');
     expect(
-      interventionTabLabelKey({ apiName: 'requestPublish', identifier: 'builtin-dashboard' }),
-    ).toBe('builtins.builtin-dashboard.apiName.requestPublish');
+      interventionTabLabelKey({ apiName: 'deleteWebhook', identifier: 'builtin-webhook' }),
+    ).toBe('builtins.builtin-webhook.apiName.deleteWebhook');
   });
 
   it('keeps the API name for tools that are not builtin', () => {
@@ -21,17 +21,17 @@ describe('interventionTabLabelKey', () => {
 
 describe('numberDuplicateLabels', () => {
   it('numbers labels that repeat so their tabs can be told apart', () => {
-    expect(numberDuplicateLabels(['Dry-run widget', 'Dry-run widget', 'Publish widget'])).toEqual([
-      'Dry-run widget 1',
-      'Dry-run widget 2',
-      'Publish widget',
+    expect(numberDuplicateLabels(['Create webhook', 'Create webhook', 'Delete webhook'])).toEqual([
+      'Create webhook 1',
+      'Create webhook 2',
+      'Delete webhook',
     ]);
   });
 
   it('leaves unique labels untouched', () => {
-    expect(numberDuplicateLabels(['Search', 'Publish widget'])).toEqual([
+    expect(numberDuplicateLabels(['Search', 'Delete webhook'])).toEqual([
       'Search',
-      'Publish widget',
+      'Delete webhook',
     ]);
   });
 });

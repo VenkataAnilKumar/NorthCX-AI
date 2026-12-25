@@ -77,7 +77,6 @@ import {
   usesGatewayMessagePatch,
 } from './messages';
 import {
-  acceptsArtboardWorks,
   acceptsFileWorks,
   acceptsImageToolErrorCard,
   acceptsMemberRuntimeEnd,
@@ -352,7 +351,6 @@ export class AgentRuntimeService {
       get messageService() {
         return self.messageService;
       },
-      acceptsArtboardWorks: (...args) => self.acceptsArtboardWorks(...args),
       acceptsFileWorks: (...args) => self.acceptsFileWorks(...args),
       acceptsImageToolErrorCard: (...args) => self.acceptsImageToolErrorCard(...args),
       acceptsMemberRuntimeEnd: (...args) => self.acceptsMemberRuntimeEnd(...args),
@@ -440,10 +438,6 @@ export class AgentRuntimeService {
 
   interruptOperation(...args: MethodArgs<typeof interruptOperation>) {
     return interruptOperation(this.context, ...args);
-  }
-
-  acceptsArtboardWorks(...args: MethodArgs<typeof acceptsArtboardWorks>) {
-    return acceptsArtboardWorks(this.context, ...args);
   }
 
   acceptsFileWorks(...args: MethodArgs<typeof acceptsFileWorks>) {

@@ -2,7 +2,6 @@ import type { WorkSummaryItem } from '@northcx/types';
 import { useCallback } from 'react';
 
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
-import { openArtboard } from '@/features/Artboard/openArtboard';
 import { openCanvasModal } from '@/features/CanvasModal/loader';
 import { openCollectionModal } from '@/features/CollectionModal/loader';
 import { openDocumentModal } from '@/features/DocumentModal/loader';
@@ -23,10 +22,6 @@ export const useOpenWork = () => {
       if (!openTarget) return;
 
       switch (openTarget.kind) {
-        case 'artboard': {
-          void openArtboard(openTarget.artboardId);
-          return;
-        }
         case 'canvas': {
           void openCanvasModal(openTarget.canvasId, openTarget.version);
           return;

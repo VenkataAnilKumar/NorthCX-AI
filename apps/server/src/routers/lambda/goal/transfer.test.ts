@@ -20,7 +20,6 @@ vi.mock('@/business/server/trpc-middlewares/workspaceAuth', async (importOrigina
 });
 
 vi.mock('@/server/services/goal', () => ({ GoalService: vi.fn() }));
-vi.mock('@/server/services/goal/subscriptions', () => ({ GoalSubscriptionService: vi.fn() }));
 vi.mock('@/database/models/goal', () => ({ GoalModel: vi.fn() }));
 
 const mockHasPermission = vi.fn();

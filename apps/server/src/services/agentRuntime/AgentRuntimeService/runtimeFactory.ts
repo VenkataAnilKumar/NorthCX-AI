@@ -9,7 +9,6 @@ import {
   AGENT_EMAIL_OUTBOUND_AUDIT,
   createAgentEmailOutboundAudit,
 } from '@northcx/builtin-tool-agent-email';
-import { DASHBOARD_DRY_RUN_AUDIT } from '@northcx/builtin-tool-dashboard';
 import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { dynamicInterventionAudits } from '@northcx/builtin-tools/dynamicInterventionAudits';
 import { getModelPropertyWithFallback } from '@northcx/model-runtime';
@@ -24,7 +23,6 @@ import {
 } from '@/server/modules/AgentRuntime/RuntimeExecutors';
 import { LocalQueueServiceImpl } from '@/server/services/queue/impls';
 import { archiveToolResultIfNeeded } from '@/server/services/toolExecution/archiveToolResult';
-import { createWidgetDryRunAudit } from '@/server/services/widget/dryRunAudit';
 import { stateHasEntityFileEdits } from '@/server/services/workRegistration';
 
 import { hookDispatcher } from '../hooks';
@@ -303,11 +301,6 @@ export async function createAgentRuntime(
       [AGENT_EMAIL_OUTBOUND_AUDIT]: createAgentEmailOutboundAudit({
         holdEverySend: () => holdsMailFromOutside(deps.serverDB, origin),
       }),
-      [DASHBOARD_DRY_RUN_AUDIT]: createWidgetDryRunAudit(
-        deps.serverDB,
-        origin?.userId ?? deps.userId,
-        deps.workspaceId,
-      ),
     },
     modelRuntimeConfig,
     operationId,

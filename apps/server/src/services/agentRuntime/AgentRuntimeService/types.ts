@@ -74,7 +74,6 @@ import type {
   usesGatewayMessagePatch,
 } from './messages';
 import type {
-  acceptsArtboardWorks,
   acceptsFileWorks,
   acceptsImageToolErrorCard,
   acceptsMemberRuntimeEnd,
@@ -299,7 +298,6 @@ type Bound<F> = F extends (svc: any, ...args: infer A) => infer R ? (...args: A)
  * module picks the members it uses), so the members stay private on the class.
  */
 export interface AgentRuntimeServiceContext {
-  acceptsArtboardWorks: Bound<typeof acceptsArtboardWorks>;
   acceptsFileWorks: Bound<typeof acceptsFileWorks>;
   acceptsImageToolErrorCard: Bound<typeof acceptsImageToolErrorCard>;
   acceptsMemberRuntimeEnd: Bound<typeof acceptsMemberRuntimeEnd>;

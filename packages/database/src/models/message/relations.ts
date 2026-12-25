@@ -309,7 +309,7 @@ export class MessageRelationQueries extends MessageScope {
    */
   queryMessageWorkSummaries = async (
     rows: { id: unknown; metadata: unknown }[],
-    optIn: { includeArtboardWorks?: boolean; includeFileWorks?: boolean } = {},
+    optIn: { includeFileWorks?: boolean } = {},
     timing?: ModelTimingContext,
     workAccessScope?: WorkAccessScope,
   ): Promise<Record<string, WorkSummaryItem[]>> => {

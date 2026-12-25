@@ -5,8 +5,7 @@ import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
-import { WidgetModel } from '../../../models/widget';
-import { goalSubscriptions, users } from '../../../schemas';
+import { goalSubscriptions, users, widgets, widgetVersions } from '../../../schemas';
 import { GoalRepository } from '../index';
 
 const db = await getTestDB();
@@ -22,22 +21,29 @@ afterEach(async () => {
 it('rolls back the Goal transition if disabling its subscriptions fails, then fences on retry', async () => {
   const repo = new GoalRepository(db, owner);
   const goal = await repo.create({ title: 'Atomic pause', status: 'running' });
-  const widget = await new WidgetModel(db, owner).create({ title: 'Shared' });
-  const version = await new WidgetModel(db, owner).createVersion(widget.id, {
-    script: 'console.log(1)',
-    runtime: 'node',
-    sourceType: 'agent',
-    outputType: 'stat',
-  });
+  const [widget] = await db.insert(widgets).values({ title: 'Shared', userId: owner }).returning();
+  const [version] = await db
+    .insert(widgetVersions)
+    .values({
+      contentHash: 'hash',
+      outputType: 'stat',
+      runtime: 'node',
+      script: 'console.log(1)',
+      sourceType: 'agent',
+      userId: owner,
+      version: 1,
+      widgetId: widget.id,
+    })
+    .returning();
   const [sub] = await db
     .insert(goalSubscriptions)
     .values({
       goalId: goal.id,
       userId: owner,
       widgetId: widget.id,
-      confirmedVersionId: version!.id,
+      confirmedVersionId: version.id,
       enabled: true,
-      binding: { semanticsHash: version!.contentHash },
+      binding: { semanticsHash: version.contentHash },
       freshnessPolicy: { maxAgeMs: 60000, maxFutureSkewMs: 0 },
       wakeCondition: { type: 'each_valid_run' },
       cursor: { pendingWake: true },

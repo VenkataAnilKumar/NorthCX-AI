@@ -55,7 +55,6 @@ export const listByRootOperation = async (
   ctx: WorkContext,
   params: {
     /** Opt-in gates for newer work types; see {@link resolveAllowedWorkTypes}. */
-    includeArtboardWorks?: boolean;
     includeFileWorks?: boolean;
     includeLiveReportWorks?: boolean;
     limit?: number;
@@ -65,7 +64,6 @@ export const listByRootOperation = async (
   if (!params.rootOperationId) return [];
 
   const map = await listByRootOperations(ctx, {
-    includeArtboardWorks: params.includeArtboardWorks,
     includeFileWorks: params.includeFileWorks,
     includeLiveReportWorks: params.includeLiveReportWorks,
     limit: params.limit,
@@ -80,7 +78,6 @@ export const existsByRootOperation = async (
   ctx: WorkContext,
   params: {
     /** Opt-in gates for newer work types; see {@link resolveAllowedWorkTypes}. */
-    includeArtboardWorks?: boolean;
     includeFileWorks?: boolean;
     rootOperationId?: string | null;
   },
@@ -108,7 +105,6 @@ export const listByRootOperations = async (
   ctx: WorkContext,
   params: {
     /** Opt-in gates for newer work types; see {@link resolveAllowedWorkTypes}. */
-    includeArtboardWorks?: boolean;
     includeFileWorks?: boolean;
     includeLiveReportWorks?: boolean;
     limit?: number;
@@ -202,7 +198,6 @@ export const listSummariesByRootOperations = async (
   ctx: WorkContext,
   params: {
     /** Opt-in gates for newer work types; see {@link resolveAllowedWorkTypes}. */
-    includeArtboardWorks?: boolean;
     includeFileWorks?: boolean;
     includeLiveReportWorks?: boolean;
     limit?: number;
@@ -284,7 +279,6 @@ export const listByConversation = async (
   ctx: WorkContext,
   params: {
     /** Opt-in gates for newer work types; see {@link resolveAllowedWorkTypes}. */
-    includeArtboardWorks?: boolean;
     includeFileWorks?: boolean;
     includeLiveReportWorks?: boolean;
     limit?: number;
@@ -345,7 +339,6 @@ const WORKSPACE_WORK_LIMIT = 30;
 export interface ListByWorkspaceParams {
   cursor?: string | null;
   /** Opt-in gates for newer work types; see {@link resolveAllowedWorkTypes}. */
-  includeArtboardWorks?: boolean;
   includeFileWorks?: boolean;
   includeLiveReportWorks?: boolean;
   limit?: number;

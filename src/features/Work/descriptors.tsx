@@ -22,7 +22,6 @@ import {
   ClipboardCheckIcon,
   ClipboardListIcon,
   CodeIcon,
-  DraftingCompassIcon,
   FileBoxIcon,
   FileSpreadsheetIcon,
   FileTextIcon,
@@ -60,7 +59,6 @@ const PROVIDER_ICONS: Record<WorkSkillProvider, WorkIcon> = {
 
 /** What a `link` Work opens, as its registrar named it (`lh work create --kind`). */
 const LINK_KIND_ICONS = new Map<string, WorkIcon>([
-  ['artboard', PanelsTopLeftIcon],
   ['checklist', ClipboardCheckIcon],
   ['document', FileTextIcon],
   ['report', ChartBarIcon],
@@ -149,7 +147,6 @@ export interface WorkBranch {
  * only names the destination, it never reaches into a store or the DOM itself.
  */
 export type WorkOpenTarget =
-  | { artboardId: string; kind: 'artboard' }
   | { agentDocumentId?: string; documentId: string; kind: 'document' }
   | { taskId: string; identifier?: string; kind: 'task'; name?: string | null }
   | { kind: 'external'; url: string }
@@ -323,14 +320,6 @@ export const getCollectionImageCount = (item: WorkItemOfType<'collection'>): num
 export const WORK_TYPE_DESCRIPTORS: {
   [T in ListedWorkType]: WorkTypeDescriptor<WorkItemOfType<T>>;
 } = {
-  artboard: {
-    getDescription: (item) => item.description?.trim() ?? null,
-    getIcon: () => DraftingCompassIcon,
-    getIdentifier: () => null,
-    getOpenTarget: (item) =>
-      item.resourceId ? { artboardId: item.resourceId, kind: 'artboard' } : null,
-    getTitle: (item) => item.title,
-  },
   canvas: {
     getDescription: (item) => item.description?.trim() ?? null,
     getIcon: () => PanelsTopLeftIcon,

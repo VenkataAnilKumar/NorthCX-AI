@@ -81,29 +81,12 @@ export const FeatureFlagsSchema = z.object({
   agent_runtime_state_parts: FeatureFlagValue.optional(),
 
   /**
-   * Dashboards: monitoring widgets built by the `builtin-dashboard` agent tool,
-   * the home / project dashboard pages, the widget Portal and in-chat widget
-   * previews. Off: none of it is reachable and the tool is never offered;
-   * already-published widgets keep refreshing on their schedule. Array values
-   * are user ids.
-   */
-  dashboard: FeatureFlagValue.optional(),
-
-  /**
    * MCP Apps: a tool result that declares an interactive `ui://` view renders
    * that view (third-party HTML in a sandboxed iframe) in the conversation and
    * stays on screen when the turn folds. Off: such results render as plain
    * tool results. Array values are user ids.
    */
   mcp_apps: FeatureFlagValue.optional(),
-
-  /**
-   * Artboard: the agent's builtin-artboard tool in project conversations, the
-   * board card and side panel, and the Artboard Works tab. Off: the tool is
-   * never offered and artboard Works are not requested. Array values are user
-   * ids.
-   */
-  artboard: FeatureFlagValue.optional(),
 
   /**
    * Inbound webhooks wake Agents: MCP Events subscriptions, generic webhooks (the Agent Profile
@@ -265,12 +248,6 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   agent_runtime_state_parts: false,
 
   // Off until an admin publishes a user allowlist or flips it to true.
-  dashboard: false,
-
-  // On in development only; production needs an explicit allowlist.
-  artboard: isDev,
-
-  // Off until an admin publishes a user allowlist or flips it to true.
   mcp_apps: false,
   webhook: false,
   agent_knowledge_space: false,
@@ -330,7 +307,6 @@ export const mapFeatureFlagsEnvToState = (
     // Deprecated compatibility field for released NorthCX Mobile clients; see IFeatureFlagsState.
     enableGatewayMuxMobile: ENABLE_BUSINESS_FEATURES,
     enableLlmRelay: evaluateFeatureFlag(config.agent_llm_relay, userId, 'agent_llm_relay'),
-    enableArtboard: evaluateFeatureFlag(config.artboard, userId, 'artboard'),
     enableDeferredInit: evaluateFeatureFlag(
       config.agent_deferred_init,
       userId,
@@ -351,7 +327,6 @@ export const mapFeatureFlagsEnvToState = (
       userId,
       'agent_runtime_state_parts',
     ),
-    enableDashboard: evaluateFeatureFlag(config.dashboard, userId, 'dashboard'),
     enableMcpApps: evaluateFeatureFlag(config.mcp_apps, userId, 'mcp_apps'),
     enableWebhook: evaluateFeatureFlag(config.webhook, userId, 'webhook'),
     enableAgentKnowledgeSpace: evaluateFeatureFlag(

@@ -33,7 +33,6 @@ const log = debug('northcx-server:agent-runtime-service');
 /** What this module reads off the service. */
 export type CreateOperationDeps = Pick<
   AgentRuntimeServiceContext,
-  | 'acceptsArtboardWorks'
   | 'acceptsFileWorks'
   | 'acceptsImageToolErrorCard'
   | 'agentOperationModel'
@@ -54,7 +53,6 @@ export async function createOperation(
   params: OperationCreationParams,
 ): Promise<OperationCreationResult> {
   const {
-    acceptsArtboardWorks,
     acceptsFileWorks,
     acceptsImageToolErrorCard,
     acceptsMemberRuntimeEnd,
@@ -243,12 +241,6 @@ export async function createOperation(
         ? await deps.acceptsFileWorks(parentOperationId)
         : undefined);
 
-    const artboardWorksAccepted =
-      acceptsArtboardWorks ??
-      (parentOperationId && appContext?.orchestrationRole === 'member'
-        ? await deps.acceptsArtboardWorks(parentOperationId)
-        : undefined);
-
     const imageToolErrorCardAccepted =
       acceptsImageToolErrorCard ??
       (parentOperationId && appContext?.orchestrationRole === 'member'
@@ -293,7 +285,6 @@ export async function createOperation(
       : appContext?.agentId;
 
     const preInitState = buildPreInitState(params, {
-      artboardWorksAccepted,
       fileWorksAccepted,
       imageToolErrorCardAccepted,
       llmExecutor,

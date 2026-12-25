@@ -2,7 +2,7 @@ import { builtinToolIdentifiers } from '@northcx/builtin-tools/identifiers';
 
 /**
  * The `plugin` key naming a pending call's tab the way its card names it: two
- * steps of one flow (a widget's dry run, then its publish) must not read as
+ * steps of one flow (a check, then its publish) must not read as
  * one raw API name repeated. Tools that are not builtin have none and keep
  * their API name.
  */
@@ -19,7 +19,7 @@ export const interventionTabLabelKey = ({
 
 /**
  * Tell apart tabs that would read the same: two calls of one action (two
- * widget dry runs) get "Dry-run widget 1" / "Dry-run widget 2"; a label that
+ * emails) get "Send email 1" / "Send email 2"; a label that
  * appears once stays as is.
  */
 export const numberDuplicateLabels = (labels: string[]) => {

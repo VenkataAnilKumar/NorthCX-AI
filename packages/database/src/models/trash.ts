@@ -33,13 +33,11 @@ import {
   channels,
   channelThreads,
   chatGroups,
-  dashboards,
   messages,
   projects,
   tasks,
   topics,
   trashItems,
-  widgets,
 } from '../schemas';
 import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
@@ -86,11 +84,9 @@ const ROOT_TABLES: Record<TrashResourceType, { id: any; isDeleted: any; table: a
     isDeleted: channelThreads.isDeleted,
     table: channelThreads,
   },
-  dashboard: { id: dashboards.id, isDeleted: dashboards.isDeleted, table: dashboards },
   message: { id: messages.id, isDeleted: messages.isDeleted, table: messages },
   task: { id: tasks.id, isDeleted: tasks.isDeleted, table: tasks },
   topic: { id: topics.id, isDeleted: topics.isDeleted, table: topics },
-  widget: { id: widgets.id, isDeleted: widgets.isDeleted, table: widgets },
 };
 
 const privateAgent = (id: AnyPgColumn) =>
@@ -115,14 +111,6 @@ const privateTopic = (id: AnyPgColumn) =>
 const privateChannel = (id: AnyPgColumn) =>
   sql`EXISTS (SELECT 1 FROM ${channels} WHERE ${channels.id} = ${id} AND (${channels.visibility} = 'private' OR ${privateAgent(channels.agentId)} OR ${privateProject(channels.projectId)}))`;
 
-/**
- * `resource_id` as the uuid key of widgets and dashboards. The CASE confines
- * the cast to rows of that type — other roots hold ids that are not uuids —
- * and keeps the source table's primary-key index usable.
- */
-const uuidResourceId = (type: TrashResourceType) =>
-  sql`(CASE WHEN ${trashItems.resourceType} = ${type} THEN ${trashItems.resourceId}::uuid END)`;
-
 /** The root's source row is gone. */
 const missingSourceWhere = (): SQL =>
   or(
@@ -131,9 +119,7 @@ const missingSourceWhere = (): SQL =>
     ).map(([type, source]) =>
       and(
         eq(trashItems.resourceType, type),
-        type === 'widget' || type === 'dashboard'
-          ? sql`NOT EXISTS (SELECT 1 FROM ${source.table} WHERE ${source.id} = ${uuidResourceId(type)})`
-          : sql`NOT EXISTS (SELECT 1 FROM ${source.table} WHERE ${source.id} = ${trashItems.resourceId})`,
+        sql`NOT EXISTS (SELECT 1 FROM ${source.table} WHERE ${source.id} = ${trashItems.resourceId})`,
       ),
     ),
   ) as SQL;
@@ -162,14 +148,6 @@ const livePrivateWhere = (): SQL =>
     and(
       eq(trashItems.resourceType, 'task'),
       sql`EXISTS (SELECT 1 FROM ${tasks} WHERE ${tasks.id} = ${trashItems.resourceId} AND (${tasks.visibility} = 'private' OR ${privateProject(tasks.projectId)}))`,
-    ),
-    and(
-      eq(trashItems.resourceType, 'widget'),
-      sql`EXISTS (SELECT 1 FROM ${widgets} WHERE ${widgets.id} = ${uuidResourceId('widget')} AND (${widgets.visibility} = 'private' OR ${privateAgent(widgets.agentId)} OR ${privateProject(widgets.projectId)}))`,
-    ),
-    and(
-      eq(trashItems.resourceType, 'dashboard'),
-      sql`EXISTS (SELECT 1 FROM ${dashboards} WHERE ${dashboards.id} = ${uuidResourceId('dashboard')} AND (${dashboards.visibility} = 'private' OR ${privateAgent(dashboards.agentId)} OR ${privateProject(dashboards.projectId)}))`,
     ),
   ) as SQL;
 

@@ -1,6 +1,5 @@
 import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
-import { DashboardIdentifier, isDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
 import { GoalIdentifier, isGoalIdentifier, isGoalPrompt } from '@northcx/builtin-tool-goal';
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
@@ -221,13 +220,7 @@ export const discoverTools = async (
           ...new Set([
             // An agent that enabled the goal or dashboard tool before its
             // rename still carries the legacy id; resolve it to the current one.
-            ...configuredPluginIds.map((id) =>
-              isGoalIdentifier(id)
-                ? GoalIdentifier
-                : isDashboardIdentifier(id)
-                  ? DashboardIdentifier
-                  : id,
-            ),
+            ...configuredPluginIds.map((id) => (isGoalIdentifier(id) ? GoalIdentifier : id)),
             ...[
               ...(additionalPluginIds || []),
               ...effectiveSelectedToolIds,

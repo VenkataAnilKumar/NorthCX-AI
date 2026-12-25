@@ -5,7 +5,6 @@ import { browserExecutor } from '@northcx/builtin-tool-browser/client/executor';
 import { calculatorExecutor } from '@northcx/builtin-tool-calculator/executor';
 import { cloudSandboxExecutor } from '@northcx/builtin-tool-cloud-sandbox/executor';
 import { credsExecutor } from '@northcx/builtin-tool-creds/executor';
-import { dashboardExecutor } from '@northcx/builtin-tool-dashboard/client/executor';
 import { goalExecutor } from '@northcx/builtin-tool-goal/client/executor';
 import { groupAgentBuilderExecutor } from '@northcx/builtin-tool-group-agent-builder/executor';
 import { groupManagementExecutor } from '@northcx/builtin-tool-group-management/executor';
@@ -18,7 +17,6 @@ import { videoGenerationExecutor } from '@northcx/builtin-tool-video-generation/
 
 import type { IBuiltinToolExecutor } from '../types';
 import { a2uiExecutor } from './a2ui';
-import { artboardHookExecutor } from './artboard';
 import {
   ampExecutor,
   antigravityExecutor,
@@ -68,7 +66,6 @@ export const builtinToolExecutors = [
   qoderExecutor,
   traeExecutor,
   agentBuilderExecutor,
-  artboardHookExecutor,
   agentDocumentsExecutor,
   agentManagementExecutor,
   attachmentsExecutor,
@@ -92,7 +89,6 @@ export const builtinToolExecutors = [
   skillStoreExecutor,
   withPageEditHooks(skillsExecutor),
   taskExecutor,
-  dashboardExecutor,
   videoGenerationExecutor,
   activatorExecutor,
   userInteractionExecutor,

@@ -33,7 +33,7 @@ const styles = createStaticStyles(({ css }) => ({
  * with the technical message dumped in.
  */
 export const ErrorLine = memo<{ detail?: ReactNode; summary: ReactNode }>(({ summary, detail }) => {
-  const { t } = useTranslation('dashboard');
+  const { t } = useTranslation('plugin');
   const [open, setOpen] = useState(false);
 
   return (
@@ -45,7 +45,7 @@ export const ErrorLine = memo<{ detail?: ReactNode; summary: ReactNode }>(({ sum
         </Text>
         {detail && (
           <Button size={'small'} variant={'ghost'} onClick={() => setOpen((value) => !value)}>
-            {open ? t('error.hideDetails') : t('error.showDetails')}
+            {open ? t('mcpInstall.errorDetails.hideDetails') : t('mcpInstall.errorDetails.showDetails')}
           </Button>
         )}
       </Flexbox>
@@ -58,4 +58,4 @@ export const ErrorLine = memo<{ detail?: ReactNode; summary: ReactNode }>(({ sum
   );
 });
 
-ErrorLine.displayName = 'DashboardErrorLine';
+ErrorLine.displayName = 'MCPErrorLine';

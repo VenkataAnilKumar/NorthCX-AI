@@ -18,8 +18,6 @@ export const TRASH_RESOURCE_TYPES = [
   'agent',
   'topic',
   'message',
-  'widget',
-  'dashboard',
   'channel',
   'channelThread',
   'task',

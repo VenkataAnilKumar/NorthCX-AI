@@ -14,7 +14,6 @@ import {
   topics,
   trashItems,
   users,
-  widgets,
   workspaces,
 } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
@@ -319,22 +318,13 @@ describe('TrashModel', () => {
         { content: 'secret', id: 'msg_private', role: 'user', topicId: 'tpc_private', userId },
         { content: 'shared', id: 'msg_public', role: 'user', topicId: 'tpc_public', userId },
       ]);
-      const [privateWidget, publicWidget] = await serverDB
-        .insert(widgets)
-        .values([
-          { title: 'mine', userId, visibility: 'private', workspaceId },
-          { title: 'shared', userId, visibility: 'public', workspaceId },
-        ])
-        .returning();
       await serverDB.insert(channels).values([
         { id: 'chn_private', title: 'members only', userId, visibility: 'private', workspaceId },
         { id: 'chn_public', title: 'open', userId, visibility: 'public', workspaceId },
       ]);
-      const roots: [string, 'agent' | 'channel' | 'message' | 'topic' | 'widget'][] = [
+      const roots: [string, 'agent' | 'channel' | 'message' | 'topic'][] = [
         ['chn_private', 'channel'],
         ['chn_public', 'channel'],
-        [privateWidget.id, 'widget'],
-        [publicWidget.id, 'widget'],
         ['agt_private', 'agent'],
         ['agt_public', 'agent'],
         ['tpc_private', 'topic'],
@@ -352,17 +342,16 @@ describe('TrashModel', () => {
       const sideIds = async (visibility: 'private' | 'public') =>
         (await wsModel.list({ visibility })).items.map((item) => item.resourceId).sort();
       expect(await sideIds('private')).toEqual(
-        ['agt_private', 'chn_private', 'msg_private', 'tpc_private', privateWidget.id].sort(),
+        ['agt_private', 'chn_private', 'msg_private', 'tpc_private'].sort(),
       );
       expect(await sideIds('public')).toEqual(
-        ['agt_public', 'chn_public', 'msg_public', 'tpc_public', publicWidget.id].sort(),
+        ['agt_public', 'chn_public', 'msg_public', 'tpc_public'].sort(),
       );
       expect(await wsModel.countByType({ visibility: 'private' })).toEqual({
         agent: 1,
         channel: 1,
         message: 1,
         topic: 1,
-        widget: 1,
       });
 
       const all = await wsModel.list();
@@ -372,9 +361,7 @@ describe('TrashModel', () => {
           .filter((item) => privateIds.has(item.id))
           .map((item) => item.resourceId)
           .sort(),
-      ).toEqual(
-        ['agt_private', 'chn_private', 'msg_private', 'tpc_private', privateWidget.id].sort(),
-      );
+      ).toEqual(['agt_private', 'chn_private', 'msg_private', 'tpc_private'].sort());
     });
 
     it('keeps the side a root had when it was trashed', async () => {
@@ -633,28 +620,13 @@ describe('TrashModel', () => {
       expect(left.map((r) => r.resourceId)).toEqual(['tpc_stamped']);
     });
 
-    it('pruneOrphans matches uuid-keyed widget roots against their text registry ids', async () => {
-      const deletedAt = at('2026-08-01T00:00:00Z');
-      const [stamped, live] = await serverDB
-        .insert(widgets)
-        .values([
-          { deletedAt, isDeleted: true, title: 'still trashed', userId },
-          { title: 'restored elsewhere', userId },
-        ])
-        .returning();
+    it('pruneOrphans keeps rows of a kind that has no source table here', async () => {
       await model.register({
-        deletedAt,
-        root: { projectId: null, resourceId: stamped.id, resourceType: 'widget' },
-      });
-      await model.register({
-        deletedAt,
-        root: { projectId: null, resourceId: live.id, resourceType: 'widget' },
+        deletedAt: at('2026-08-01T00:00:00Z'),
+        root: { projectId: null, resourceId: 'old_1', resourceType: 'widget' as never },
       });
 
-      const pruned = await TrashModel.pruneOrphans(serverDB);
-      expect(pruned).toBe(1);
-      const left = await serverDB.select().from(trashItems).where(eq(trashItems.userId, userId));
-      expect(left.map((r) => r.resourceId)).toEqual([stamped.id]);
+      expect(await TrashModel.pruneOrphans(serverDB)).toBe(0);
     });
   });
 

@@ -3,12 +3,10 @@ import type { TrashResourceType } from '@northcx/types';
 import { businessTrashHandlers } from '@/business/server/trash-handlers';
 
 import { agentHandler } from './agent';
-import { dashboardHandler } from './dashboard';
 import { messageHandler } from './message';
 import { taskHandler } from './task';
 import { topicHandler } from './topic';
 import type { TrashHandler } from './types';
-import { widgetHandler } from './widget';
 
 /**
  * One handler per trashable kind. `Partial` on purpose: `TrashResourceType`
@@ -20,10 +18,8 @@ import { widgetHandler } from './widget';
 export const TRASH_HANDLERS: Partial<Record<TrashResourceType, TrashHandler>> = {
   agent: agentHandler,
   message: messageHandler,
-  dashboard: dashboardHandler,
   task: taskHandler,
   topic: topicHandler,
-  widget: widgetHandler,
   ...businessTrashHandlers,
 };
 

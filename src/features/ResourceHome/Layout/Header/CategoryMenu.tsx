@@ -3,7 +3,6 @@
 import { Flexbox } from '@lobehub/ui';
 import {
   ClipboardListIcon,
-  FrameIcon,
   HardDriveIcon,
   HouseIcon,
   LibraryBigIcon,
@@ -15,7 +14,6 @@ import { Link } from 'react-router';
 
 import { useBusinessResourceCategories } from '@/business/client/features/ResourceCategories';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { useArtboardFeature } from '@/features/Artboard/useArtboardFeature';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -23,7 +21,6 @@ import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 
 import {
-  ARTBOARDS_PATH,
   type DocsSection,
   DRIVE_PATH,
   LIBRARY_INDEX_PATH,
@@ -41,7 +38,7 @@ interface SectionItem {
 
 /**
  * The Docs sections. Each owns a clearly separate pool — recent activity,
- * every uploaded file, libraries, artboards, Agent output — instead of one
+ * every uploaded file, libraries, Agent output — instead of one
  * mixed list of file types, libraries and business entities.
  */
 const CategoryMenu = memo(() => {
@@ -58,7 +55,6 @@ const CategoryMenu = memo(() => {
     location.pathname,
     businessCategories.map((category) => category.url),
   );
-  const { enabled: showArtboards } = useArtboardFeature();
 
   const items = useMemo<SectionItem[]>(
     () => [
@@ -70,19 +66,9 @@ const CategoryMenu = memo(() => {
         title: t('docs.section.library'),
         url: LIBRARY_INDEX_PATH,
       },
-      ...(showArtboards
-        ? [
-            {
-              icon: FrameIcon,
-              key: 'artboards' as const,
-              title: t('docs.section.artboards'),
-              url: ARTBOARDS_PATH,
-            },
-          ]
-        : []),
       { icon: ClipboardListIcon, key: 'works', title: t('docs.section.works'), url: WORKS_PATH },
     ],
-    [showArtboards, t],
+    [t],
   );
 
   return (

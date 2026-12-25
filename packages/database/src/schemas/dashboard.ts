@@ -1,4 +1,3 @@
-import type { DashboardItemLayout, DashboardVisibility } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
@@ -8,6 +7,9 @@ import { projects } from './project';
 import { users } from './user';
 import { widgets } from './widget';
 import { workspaces } from './workspace';
+
+// The feature that wrote these tables was removed; they stay so that stored rows are
+// kept on an upgrade. Nothing writes to them.
 
 // ── Dashboards ───────────────────────────────────────────
 //
@@ -47,7 +49,7 @@ export const dashboards = pgTable(
      */
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
 
-    visibility: text('visibility').$type<DashboardVisibility>().notNull().default('public'),
+    visibility: text('visibility').$type<'private' | 'public'>().notNull().default('public'),
     /** Recycle bin — see `schemas/trash.ts`. */
     ...softDeleteColumns(),
     ...timestamps,
@@ -102,7 +104,7 @@ export const dashboardItems = pgTable(
       .notNull(),
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
 
-    layout: jsonb('layout').$type<DashboardItemLayout>(),
+    layout: jsonb('layout').$type<{ h: number; w: number; x: number; y: number }>(),
     sortOrder: integer('sort_order').notNull().default(0),
 
     ...timestamps,

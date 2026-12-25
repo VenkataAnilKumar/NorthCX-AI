@@ -4,7 +4,6 @@ import {
   FilePenIcon,
   FolderKanbanIcon,
   Image,
-  LayoutDashboardIcon,
   LayoutGridPlus,
   LibraryBigIcon,
   ListTodoIcon,
@@ -140,15 +139,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
     keywords: ['goals', 'objective', 'target', 'agent'],
     path: '/goals',
     pathPrefix: '/goals',
-  },
-  {
-    cmdkKey: 'tab.dashboard',
-    electronKey: 'navigation.dashboard',
-    icon: LayoutDashboardIcon,
-    id: 'dashboard',
-    keywords: ['dashboard', 'monitor', 'metrics', 'widget'],
-    path: '/dashboard',
-    pathPrefix: '/dashboard',
   },
   {
     cmdkKey: 'cmdk.settings',

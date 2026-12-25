@@ -1,4 +1,3 @@
-import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
 import { GoalIdentifier } from '@northcx/builtin-tool-goal';
 import { ProjectIdentifier } from '@northcx/builtin-tool-project';
 import { describe, expect, it, vi } from 'vitest';
@@ -42,7 +41,7 @@ describe('resolveTurnScopedPluginIds goal follow-up', () => {
   });
 });
 
-describe('resolveTurnScopedPluginIds artboard', () => {
+describe('resolveTurnScopedPluginIds project', () => {
   const resolveIn = (isProjectConversation: boolean) =>
     resolveTurnScopedPluginIds({
       attachedFileTypes: [],
@@ -52,9 +51,9 @@ describe('resolveTurnScopedPluginIds artboard', () => {
       modelMediaCapabilities: { audio: true, video: true, vision: true },
     });
 
-  it('offers the artboard tool only in a project conversation', async () => {
-    expect(await resolveIn(true)).toContain(ArtboardIdentifier);
-    expect(await resolveIn(false)).not.toContain(ArtboardIdentifier);
+  it('offers the project tool only in a project conversation', async () => {
+    expect(await resolveIn(true)).toContain(ProjectIdentifier);
+    expect(await resolveIn(false)).not.toContain(ProjectIdentifier);
   });
 
   it('offers the project tool only in a project conversation', async () => {

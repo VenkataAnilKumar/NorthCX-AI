@@ -50,7 +50,6 @@ import { aiAgentRouter } from './aiAgent';
 import { aiChatRouter } from './aiChat';
 import { aiModelRouter } from './aiModel';
 import { aiProviderRouter } from './aiProvider';
-import { artboardRouter } from './artboard';
 import { asrRouter } from './asr';
 import { authRouter } from './auth';
 import { botMessageRouter } from './botMessage';
@@ -61,7 +60,6 @@ import { comfyuiRouter } from './comfyui';
 import { composioRouter } from './composio';
 import { configRouter } from './config';
 import { connectorRouter } from './connector';
-import { dashboardRouter } from './dashboard';
 import { deviceRouter } from './device';
 import { deviceMetricRouter } from './deviceMetric';
 import { documentRouter } from './document';
@@ -131,7 +129,6 @@ import { vaultRouter } from './vault';
 import { verifyRouter } from './verify';
 import { videoRouter } from './video';
 import { webBrowsingRouter } from './webBrowsing';
-import { widgetRouter } from './widget';
 import { workRouter } from './work';
 import { workspaceUserSettingsRouter } from './workspaceUserSettings';
 
@@ -158,7 +155,6 @@ export const lambdaRouter = router({
   agentSignal: agentSignalRouter,
   agentSteerQueue: agentSteerQueueRouter,
   a2ui: a2uiRouter,
-  artboard: artboardRouter,
   canvas: canvasRouter,
   channel: channelRouter,
   contact: contactRouter,
@@ -177,7 +173,6 @@ export const lambdaRouter = router({
   comfyui: comfyuiRouter,
   config: configRouter,
   connector: connectorRouter,
-  dashboard: dashboardRouter,
   device: deviceRouter,
   deviceMetric: deviceMetricRouter,
   document: documentRouter,
@@ -247,7 +242,6 @@ export const lambdaRouter = router({
   verify: verifyRouter,
   video: videoRouter,
   webBrowsing: webBrowsingRouter,
-  widget: widgetRouter,
   work: workRouter,
   workspace: workspaceRouter,
   workspaceAuditLog: workspaceAuditLogRouter,

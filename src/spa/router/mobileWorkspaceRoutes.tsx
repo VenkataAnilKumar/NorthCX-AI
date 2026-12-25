@@ -7,7 +7,6 @@ import type { RouteObject } from 'react-router';
 import GenerationSkeleton from '@/components/Skeleton/Generation';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
-import { dashboardRouteMeta, dashboardsRouteMeta } from '@/features/Dashboard/routeMeta';
 import { pagePermissionRouteMeta, pageRouteMeta } from '@/features/Pages/routeMeta';
 import { projectsRouteMeta } from '@/features/Projects/routeMeta';
 import { topicConversationRouteMeta } from '@/features/TopicConversation/routeMeta';
@@ -16,7 +15,6 @@ import { northcxRoutes } from '@/spa/router/northcxRoutes';
 import { pageListLoader } from '@/spa/router/pageListLoader';
 import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
 import {
-  artboardRoute as desktopArtboardRoute,
   resourceRoute as desktopResourceRoute,
   skillPageRoute as desktopSkillPageRoute,
 } from '@/spa/router/resourceRoutes';
@@ -29,7 +27,7 @@ import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@
 
 /**
  * The desktop workspace surfaces (tasks, goals, projects, resources, memory,
- * pages, generation, dashboards) mounted on mobile. Every page reuses its
+ * pages, generation) mounted on mobile. Every page reuses its
  * desktop segment; desktop layouts that only paint a sidebar are kept because
  * the sidebar they register opens from the mobile page header as a drawer.
  * Mounted under both `/` and `/:workspaceSlug` by `mobileRouter.config.tsx`.
@@ -88,7 +86,7 @@ const projectRoutes: RouteObject[] = [
     path: 'projects',
   },
   // The desktop project workspace (home, topics, tasks, settings, goals,
-  // dashboards, acceptance) inside the mobile page layout. Its layout gates on
+  // acceptance) inside the mobile page layout. Its layout gates on
   // `enableProjects`, loads the project and registers the project sidebar,
   // which mobile opens as a drawer.
   {
@@ -144,14 +142,6 @@ const resourceRoute: RouteObject = {
   ),
   errorElement: <ErrorBoundary />,
   path: 'resource',
-};
-
-// An artboard's own page, reused from desktop inside the mobile page layout.
-const artboardRoute: RouteObject = {
-  children: [{ ...desktopArtboardRoute, path: undefined }],
-  element: pageLayout('Mobile > Artboard > Page Layout'),
-  errorElement: <ErrorBoundary />,
-  path: 'artboards',
 };
 
 // An agent-owned skill's own page, reused from desktop inside the mobile page layout.
@@ -270,36 +260,6 @@ const generationRoute = (kind: GenerationKind): RouteObject => ({
   path: kind,
 });
 
-const dashboardRoute: RouteObject = {
-  children: [
-    {
-      children: [
-        {
-          element: dynamicElement(() => import('@/routes/(main)/dashboard'), 'Mobile > Dashboards'),
-          handle: { meta: dashboardsRouteMeta },
-          index: true,
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/dashboard/[dashboardId]'),
-            'Mobile > Dashboard Detail',
-          ),
-          handle: { meta: dashboardRouteMeta },
-          path: ':dashboardId',
-        },
-      ],
-      // Personal-only, and off unless the `dashboard` feature flag is on.
-      element: dynamicLayout(
-        () => import('@/routes/(main)/dashboard/_layout'),
-        'Mobile > Dashboards > Gate',
-      ),
-    },
-  ],
-  element: pageLayout('Mobile > Dashboards > Page Layout'),
-  errorElement: <ErrorBoundary resetPath=".." />,
-  path: 'dashboard',
-};
-
 /**
  * Desktop keeps the Home sidebar beside `/topic/:topicId`; mobile opens the owning chat. Optional
  * like desktop's, so a desktop Home send's draft link (`/topic?agent=`) is not read as a workspace.
@@ -319,14 +279,12 @@ export const mobileWorkspaceRoutes: RouteObject[] = [
   topicRoute,
   ...projectRoutes,
   resourceRoute,
-  artboardRoute,
   skillPageRoute,
   memoryRoute,
   pageRoute,
   generationRoute('image'),
   generationRoute('video'),
   generationRoute('music'),
-  dashboardRoute,
 ];
 
 /** Desktop-only surfaces (no mobile entry on desktop either) leave for home instead of being read as a workspace slug. */

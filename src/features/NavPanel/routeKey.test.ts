@@ -39,10 +39,6 @@ describe('resolveNavPanelKey', () => {
     // An agent-owned skill's page lists every skill beside it, not the home sidebar.
     ['/skills/skill-1', null, 'skills'],
     ['/northcx-team/skills/skill-1', 'northcx-team', 'skills'],
-    // An artboard's own page is full screen; the bare path only redirects.
-    ['/artboards/art-1', null, 'fullscreen'],
-    ['/northcx-team/artboards/art-1', 'northcx-team', 'fullscreen'],
-    ['/artboards', null, 'home'],
   ])('maps %s to %s', (pathname, activeWorkspaceSlug, expected) => {
     expect(resolveNavPanelKey(pathname, activeWorkspaceSlug)).toBe(expected);
   });

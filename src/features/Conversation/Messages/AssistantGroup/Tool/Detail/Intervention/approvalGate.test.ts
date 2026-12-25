@@ -128,39 +128,37 @@ describe('canRememberViaAllowList', () => {
 describe('approveChoiceLabelKeys', () => {
   it('lets each tool name its own approval so consecutive steps of one flow read differently', () => {
     const dryRun = approveChoiceLabelKeys({
-      apiName: 'dryRunWidget',
+      apiName: 'tryRun',
       choice: 'approve',
-      identifier: 'builtin-dashboard',
+      identifier: 'some-tool',
     });
     const publish = approveChoiceLabelKeys({
       apiName: 'requestPublish',
       choice: 'approve',
-      identifier: 'builtin-dashboard',
+      identifier: 'some-tool',
     });
-    expect(dryRun.tool).toBe('builtins.builtin-dashboard.approve.dryRunWidget');
-    expect(publish.tool).toBe('builtins.builtin-dashboard.approve.requestPublish');
+    expect(dryRun.tool).toBe('builtins.some-tool.approve.tryRun');
+    expect(publish.tool).toBe('builtins.some-tool.approve.requestPublish');
     expect(dryRun.shared).toBe('tool.intervention.optionApprove');
   });
 
   it('keys the remember choice apart from the plain approve', () => {
     expect(
       approveChoiceLabelKeys({
-        apiName: 'dryRunWidget',
+        apiName: 'tryRun',
         choice: 'approve-remember',
-        identifier: 'builtin-dashboard',
+        identifier: 'some-tool',
       }),
     ).toEqual({
       shared: 'tool.intervention.optionApproveRemember',
-      tool: 'builtins.builtin-dashboard.approveRemember.dryRunWidget',
+      tool: 'builtins.some-tool.approveRemember.tryRun',
     });
   });
 });
 
 describe('dynamicAuditType', () => {
   it('reads the audit type of a dynamic config only', () => {
-    expect(dynamicAuditType({ dynamic: { type: 'dashboardDryRunAudit' } })).toBe(
-      'dashboardDryRunAudit',
-    );
+    expect(dynamicAuditType({ dynamic: { type: 'tryRunAudit' } })).toBe('tryRunAudit');
     expect(dynamicAuditType('always')).toBeUndefined();
     expect(dynamicAuditType(undefined)).toBeUndefined();
   });

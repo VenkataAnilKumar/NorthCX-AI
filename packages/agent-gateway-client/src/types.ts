@@ -17,7 +17,7 @@ import type { UIChatMessage } from '@northcx/types';
  *   terminal account/workspace errors instead of running a follow-up LLM step.
  */
 export type AgentStreamClientFeature =
-  'artboard_works' | 'file_works' | 'image_tool_error_card' | 'member_runtime_end';
+  'file_works' | 'image_tool_error_card' | 'member_runtime_end';
 
 export type AgentStreamEventType =
   | 'agent_runtime_init'

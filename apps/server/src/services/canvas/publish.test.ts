@@ -19,11 +19,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('resolvePublicRuntimeUrl', () => {
   it('points at the named file of the published revision', async () => {
-    serveManifest('http://static.localhost/artboard-viewer');
+    serveManifest('http://static.localhost/page-viewer');
 
     await expect(
-      resolvePublicRuntimeUrl(1, 'http://static.localhost/artboard-viewer/', 'artboard-viewer.js'),
-    ).resolves.toBe(`http://static.localhost/artboard-viewer/v1/${revision}/artboard-viewer.js`);
+      resolvePublicRuntimeUrl(1, 'http://static.localhost/page-viewer/', 'page-viewer.js'),
+    ).resolves.toBe(`http://static.localhost/page-viewer/v1/${revision}/page-viewer.js`);
   });
 
   it('keeps the canvas runtime file name for canvases', async () => {

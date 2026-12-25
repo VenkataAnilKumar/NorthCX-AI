@@ -1,6 +1,5 @@
 import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
 import { AuvManifest } from '@northcx/builtin-tool-auv';
-import { DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import { WebhookManifest } from '@northcx/builtin-tool-webhook';
 import type * as ConstModule from '@northcx/const';
 import { type ToolManifest } from '@northcx/types';
@@ -41,11 +40,6 @@ vi.mock('@/store/tool', () => ({
     },
     builtinTools: [
       { identifier: AuvManifest.identifier, manifest: AuvManifest, type: 'builtin' as const },
-      {
-        identifier: DashboardManifest.identifier,
-        manifest: DashboardManifest,
-        type: 'builtin' as const,
-      },
       {
         identifier: AttachmentsManifest.identifier,
         manifest: AttachmentsManifest,
@@ -212,7 +206,7 @@ vi.mock('@/store/tool/selectors', () => ({
 }));
 
 let mockServerConfig: { toolNameMaxLength?: number } = {};
-let mockFeatureFlags: { enableDashboard?: boolean; enableWebhook?: boolean } = {};
+let mockFeatureFlags: { enableWebhook?: boolean } = {};
 
 vi.mock('@/store/serverConfig', () => ({
   getServerConfigStoreState: () => ({
@@ -314,29 +308,6 @@ describe('toolEngineering', () => {
     mockFeatureFlags = {};
     mockConnectors = [];
     mockCurrentAgentVisibility = undefined;
-  });
-
-  describe('feature-flagged tools', () => {
-    const generate = (explicit = false) =>
-      createAgentToolsEngine({ model: 'gpt-4', provider: 'openai' }).generateToolsDetailed({
-        context: { isExplicitActivation: explicit },
-        toolIds: [DashboardManifest.identifier],
-        model: 'gpt-4',
-        provider: 'openai',
-      });
-
-    it('never offers builtin-dashboard while the dashboard flag is off, even when pinned', () => {
-      mockCurrentAgentPlugins = [DashboardManifest.identifier];
-      mockFeatureFlags = { enableDashboard: false };
-      expect(generate().enabledToolIds).not.toContain(DashboardManifest.identifier);
-    });
-
-    it('offers the previously pinned dashboard only after activation once the flag is on', () => {
-      mockCurrentAgentPlugins = [DashboardManifest.identifier];
-      mockFeatureFlags = { enableDashboard: true };
-      expect(generate().enabledToolIds).not.toContain(DashboardManifest.identifier);
-      expect(generate(true).enabledToolIds).toContain(DashboardManifest.identifier);
-    });
   });
 
   describe('server-only tools', () => {

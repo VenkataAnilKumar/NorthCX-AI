@@ -9,7 +9,6 @@ interface GlobalStateMock {
 
 const mocks = vi.hoisted(() => ({
   activeWorkspaceSlug: null as string | null,
-  enableDashboard: false,
   permissions: [] as string[],
   showMarket: true,
 }));
@@ -29,14 +28,9 @@ vi.mock('@/store/global', () => ({
     selector({ toggleCommandMenu: vi.fn() }),
 }));
 
-const ENABLE_DASHBOARD = 'enableDashboard';
 vi.mock('@/store/serverConfig', () => ({
   featureFlagsSelectors: 'featureFlags',
-  serverConfigSelectors: { enableDashboard: ENABLE_DASHBOARD },
-  useServerConfigStore: (selector: unknown) =>
-    selector === ENABLE_DASHBOARD
-      ? mocks.enableDashboard
-      : { hideGitHub: false, showMarket: mocks.showMarket },
+  useServerConfigStore: () => ({ hideGitHub: false, showMarket: mocks.showMarket }),
 }));
 
 vi.mock('@/store/user', () => ({
@@ -55,26 +49,8 @@ describe('useNavLayout', () => {
   beforeEach(() => {
     mocks.activeWorkspaceSlug = null;
     mocks.showMarket = true;
-    mocks.enableDashboard = false;
     mocks.permissions = [];
   });
-
-  const dashboardItem = async () => {
-    const { useNavLayout } = await import('./useNavLayout');
-    const { result } = renderHook(() => useNavLayout());
-    return result.current.topNavItems.find((item) => item.key === 'dashboard');
-  };
-
-  // Boards stay reachable at /dashboard and from widget links; the home
-  // sidebar no longer carries an entry for them.
-  it.each([null, 'northcx-team'])(
-    'keeps Dashboards out of the home sidebar even with the flag on (workspace: %s)',
-    async (slug) => {
-      mocks.enableDashboard = true;
-      mocks.activeWorkspaceSlug = slug as typeof mocks.activeWorkspaceSlug;
-      expect(await dashboardItem()).toBeUndefined();
-    },
-  );
 
   const goalsItem = async () => {
     const { useNavLayout } = await import('./useNavLayout');

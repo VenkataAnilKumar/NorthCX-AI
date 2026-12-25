@@ -67,12 +67,6 @@ export const createShareRrConfig = ({
     ...extraSsrStubs,
   };
 
-  // Artboards are private to signed-in projects, and their canvas frames need the
-  // main SPA's `virtual:canvas-runtime` plugin, which the Share build lacks.
-  const appOnlyStubs: Record<string, string> = {
-    '@/features/Artboard/Gallery/loader': stub('artboardLoader.ts'),
-  };
-
   // A shared topic is read-only: it never runs a model or a builtin tool executor.
   // These two modules carry the model runtime and every tool's executor stack, and
   // with them a rebuild for most PRs. Matched by resolved file, because their
@@ -94,14 +88,6 @@ export const createShareRrConfig = ({
 
       const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
       return (resolved && clientRuntimeStubs[resolved.id.split('?')[0]!]) ?? null;
-    },
-  });
-
-  const shareAppOnlyStubs = (): Plugin => ({
-    enforce: 'pre',
-    name: 'share-app-only-stubs',
-    resolveId(source) {
-      return appOnlyStubs[source];
     },
   });
 
@@ -222,7 +208,6 @@ export const createShareRrConfig = ({
     plugins: [
       process.env.SHARE_CHUNK_REPORT ? ssrChunkReport() : undefined,
       process.env.SHARE_TRACE_MODULE ? ssrModuleTrace(process.env.SHARE_TRACE_MODULE) : undefined,
-      shareAppOnlyStubs(),
       shareClientRuntimeStubs(),
       shareSsrStubs(),
       shareClientOnlyStub(),

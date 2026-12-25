@@ -8,14 +8,7 @@
  * so new subject kinds are a type-only change. Goals are the first consumer;
  * the metrics layer itself never special-cases any of these.
  */
-export const METRIC_SUBJECT_TYPES = [
-  'goal',
-  'task',
-  'agent',
-  'project',
-  'workspace',
-  'widget',
-] as const;
+export const METRIC_SUBJECT_TYPES = ['goal', 'task', 'agent', 'project', 'workspace'] as const;
 export type MetricSubjectType = (typeof METRIC_SUBJECT_TYPES)[number];
 
 /**

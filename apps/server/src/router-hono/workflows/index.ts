@@ -14,7 +14,6 @@ import taskApp from './task';
 import topicAutoSummaryApp from './topic-auto-summary';
 import trashApp from './trash';
 import verifyApp from './verify';
-import widgetApp from './widget';
 
 const app = new Hono().basePath('/api/workflows');
 
@@ -33,6 +32,5 @@ app.route('/task', taskApp);
 app.route('/topic-auto-summary', topicAutoSummaryApp);
 app.route('/trash', trashApp);
 app.route('/verify', verifyApp);
-app.route('/widget', widgetApp);
 
 export default app;

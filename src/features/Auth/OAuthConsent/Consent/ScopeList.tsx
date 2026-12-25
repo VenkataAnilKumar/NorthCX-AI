@@ -16,7 +16,6 @@ import {
   FolderIcon,
   FolderKanbanIcon,
   KeyRoundIcon,
-  LayoutDashboardIcon,
   LayoutGridIcon,
   type LucideIcon,
   MessageSquareIcon,
@@ -41,11 +40,9 @@ import type { ScopeItem, ScopeItemIcon } from './scopeItems';
 const ICONS: Record<ScopeItemIcon, LucideIcon> = {
   acceptance: CheckCheckIcon,
   agent: BotIcon,
-  artboard: PaletteIcon,
   artifact: LayoutGridIcon,
   bot: MessageSquareIcon,
   chat: MessageSquareIcon,
-  dashboard: LayoutDashboardIcon,
   device: MonitorIcon,
   document: FileTextIcon,
   file: FolderIcon,
@@ -66,7 +63,6 @@ const ICONS: Record<ScopeItemIcon, LucideIcon> = {
   trash: Trash2Icon,
   usage: BarChart3Icon,
   user: UserRoundIcon,
-  widget: LayoutGridIcon,
   workspace: UsersRoundIcon,
 };
 

@@ -67,7 +67,6 @@ export class MessagePageQueries extends MessageScope {
       where,
       before,
       current = 0,
-      includeArtboardWorks,
       includeFileWorks,
       omitOversizedToolContent,
       omitReasoningContent,
@@ -313,7 +312,7 @@ export class MessagePageQueries extends MessageScope {
         ? ({} as Record<string, WorkSummaryItem[]>)
         : this.relations.queryMessageWorkSummaries(
             result,
-            { includeArtboardWorks, includeFileWorks },
+            { includeFileWorks },
             timing,
             workAccessScope,
           ),

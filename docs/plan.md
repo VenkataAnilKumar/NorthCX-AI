@@ -217,7 +217,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | Step | Area                                                 | Errors | Status |
 | ---- | ---------------------------------------------------- | ------ | ------ |
 | 6.1  | Test benches for assistants                          | 160    | Done   |
-| 6.2  | Artboards and dashboards                             | 239    |        |
+| 6.2  | Artboards and dashboards                             | 239    | Done   |
 | 6.3  | Picture, video and music making                      | 401    |        |
 | 6.4  | Chat-app bots for assistants                         | 461    |        |
 | 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    |        |
@@ -227,6 +227,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | 6.9  | Unused packages and database tables                  | -      |        |
 
 - **What 6.1 left on purpose:** the scoring that Tasks use to check a result, the stored rows until 6.9, and the filters that keep those rows out of history, search, memory and tool lists.
+- **What 6.2 left on purpose:** canvases, which are a separate tool, the stored rows until 6.9, and the code that ends a goal's old widget subscriptions, which goes with goals in 6.5.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
 - **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.

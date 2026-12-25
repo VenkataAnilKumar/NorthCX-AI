@@ -15,14 +15,11 @@ export const serverConfigSelectors = {
   environmentsAvailable: (s: ServerConfigStore) =>
     devicesAvailable(s) || s.serverConfig.sandbox === 'onlyboxes',
   disableEmailPassword: (s: ServerConfigStore) => s.serverConfig.disableEmailPassword || false,
-  enableArtboard: (s: ServerConfigStore) => s.featureFlags.enableArtboard === true,
   enableBusinessFeatures: (s: ServerConfigStore) => s.serverConfig.enableBusinessFeatures || false,
   enableEmailVerification: (s: ServerConfigStore) =>
     s.serverConfig.enableEmailVerification || false,
   enableComposio: (s: ServerConfigStore) => s.serverConfig.enableComposio || false,
-  /** Runtime flag `dashboard`: dashboards, widget previews and the builtin-dashboard tool. */
   enableChannels: (s: ServerConfigStore) => s.featureFlags.enableChannels === true,
-  enableDashboard: (s: ServerConfigStore) => s.featureFlags.enableDashboard === true,
   /** Runtime flag `managed_cloud_device`: the entry that creates a managed cloud device. */
   enableManagedCloudDevice: (s: ServerConfigStore) =>
     s.featureFlags.enableManagedCloudDevice === true,

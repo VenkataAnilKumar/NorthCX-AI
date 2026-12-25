@@ -31,7 +31,6 @@ vi.mock('@/server/services/goal', () => ({
     return { updateTitle: mockUpdateTitle };
   }),
 }));
-vi.mock('@/server/services/goal/subscriptions', () => ({ GoalSubscriptionService: vi.fn() }));
 vi.mock('@/server/services/goal/scheduler', () => ({ scheduleGoalAdvance: vi.fn() }));
 
 const { configurationRouter } = await import('./configuration');

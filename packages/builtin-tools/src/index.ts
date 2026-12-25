@@ -18,7 +18,6 @@ import {
   agentSignalSkillCuratorManifest,
   agentSignalSkillManagementManifest,
 } from '@northcx/builtin-tool-agent-signal';
-import { ArtboardManifest } from '@northcx/builtin-tool-artboard';
 import { AttachmentsManifest } from '@northcx/builtin-tool-attachments';
 import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { BriefManifest } from '@northcx/builtin-tool-brief';
@@ -27,7 +26,6 @@ import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@northcx/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
 import { CredsManifest, resolveCredsRestrictedManifest } from '@northcx/builtin-tool-creds';
-import { DashboardManifest } from '@northcx/builtin-tool-dashboard';
 import {
   GoalManifest,
   GoalReportManifest,
@@ -635,27 +633,11 @@ const builtinToolRegistry: NorthCXBuiltinTool[] = [
     type: 'builtin',
   },
   {
-    // Server tool discovery adds it to project conversations only; it has no
-    // client executor, so it must never be pinned or discovered.
-    discoverable: false,
-    hidden: true,
-    identifier: ArtboardManifest.identifier,
-    manifest: ArtboardManifest,
-    type: 'builtin',
-  },
-  {
     // Project conversations only: server-side discovery injects it there.
     discoverable: false,
     hidden: true,
     identifier: ProjectManifest.identifier,
     manifest: ProjectManifest,
-    type: 'builtin',
-  },
-  {
-    // Opt-in: pin it in the Tools popover, or the activator enables it when a
-    // user asks for monitoring — not a default so ordinary turns stay lean.
-    identifier: DashboardManifest.identifier,
-    manifest: DashboardManifest,
     type: 'builtin',
   },
   {

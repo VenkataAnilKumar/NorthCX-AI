@@ -813,7 +813,6 @@ export const executeHeterogeneousAgent = async (
     flush: messageWriteBatcher.flush,
   });
   const shellWorkScan = createShellWorkScan({
-    persist: pendingCreateLedger.ensureParentPersisted,
     refresh: workService.refreshConversation,
     register: workService.registerShellWorksForRun,
     topicId: context.topicId,
@@ -1505,7 +1504,6 @@ export const executeHeterogeneousAgent = async (
           });
           toolMsgIdByCallId.set(x.payload.id, x.toolMessageId);
           mainToolCallIds.add(x.payload.id);
-          shellWorkScan.track(x.payload.id, intent.assistantMessageId, x.payload.arguments);
           createClientRow(x.toolMessageId, toolMsg, { operationId });
         }
 
@@ -1538,7 +1536,6 @@ export const executeHeterogeneousAgent = async (
           intent.pluginState,
         );
         const toolMsgId = toolMsgIdByCallId.get(intent.toolCallId);
-        shellWorkScan.resolve(intent.toolCallId, toolMsgId, intent.isError);
         if (toolMsgId && mainToolCallIds.has(intent.toolCallId)) {
           const update: Partial<UIChatMessage> = { content: intent.content };
           if (intent.pluginState) (update as any).pluginState = intent.pluginState;

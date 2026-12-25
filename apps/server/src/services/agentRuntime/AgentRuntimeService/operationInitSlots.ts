@@ -41,7 +41,6 @@ export type OperationInitSlots = Pick<
 export const buildPreInitState = (
   params: OperationCreationParams,
   {
-    artboardWorksAccepted,
     fileWorksAccepted,
     imageToolErrorCardAccepted,
     llmExecutor,
@@ -49,7 +48,6 @@ export const buildPreInitState = (
   }: {
     /** The client's `file` Works declaration, inherited by a group member. */
     fileWorksAccepted?: boolean;
-    artboardWorksAccepted?: boolean;
     /** The client's `image_tool_error_card` declaration, inherited by a group member. */
     imageToolErrorCardAccepted?: boolean;
     llmExecutor?: NonNullable<AgentState['host']>['llmExecutor'];
@@ -95,7 +93,6 @@ export const buildPreInitState = (
     // What the host needs to deliver and retry the run. Hooks are stamped
     // right after creation once the dispatcher has serialized them.
     host: {
-      ...(artboardWorksAccepted === true && { acceptsArtboardWorks: true }),
       ...(fileWorksAccepted === true && { acceptsFileWorks: true }),
       ...(imageToolErrorCardAccepted === true && { acceptsImageToolErrorCard: true }),
       ...(params.clientProtocol === 2 && { clientProtocol: 2 as const }),

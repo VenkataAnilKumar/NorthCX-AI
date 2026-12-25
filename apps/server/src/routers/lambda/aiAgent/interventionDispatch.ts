@@ -464,7 +464,6 @@ export const dispatchClaimedAgentIntervention = async (
    * the same rule.
    */
   options: {
-    acceptsArtboardWorks?: boolean;
     acceptsFileWorks?: boolean;
     acceptsImageToolErrorCard?: boolean;
     acceptsMemberRuntimeEnd?: boolean;
@@ -538,7 +537,6 @@ export const dispatchClaimedAgentIntervention = async (
           const [singleDecision] = runtimeAction.decisions;
           execution = await ctx.aiAgentService.execAgent({
             agentId: runtimeAction.agentId,
-            acceptsArtboardWorks: options.acceptsArtboardWorks,
             acceptsFileWorks: options.acceptsFileWorks,
             acceptsImageToolErrorCard: options.acceptsImageToolErrorCard,
             acceptsMemberRuntimeEnd: options.acceptsMemberRuntimeEnd,
@@ -563,7 +561,6 @@ export const dispatchClaimedAgentIntervention = async (
         case 'resume_tool_result': {
           execution = await ctx.aiAgentService.execAgent({
             agentId: runtimeAction.agentId,
-            acceptsArtboardWorks: options.acceptsArtboardWorks,
             acceptsFileWorks: options.acceptsFileWorks,
             acceptsImageToolErrorCard: options.acceptsImageToolErrorCard,
             acceptsMemberRuntimeEnd: options.acceptsMemberRuntimeEnd,

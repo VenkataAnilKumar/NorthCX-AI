@@ -44,12 +44,6 @@ const testRouter = trpc.router({
   acceptance: trpc.router({ accept: authed.mutation(() => 'accepted') }),
   agentNotify: trpc.router({ notify: authed.mutation(principal) }),
   apiKey: trpc.router({ createApiKey: authed.mutation(() => 'minted') }),
-  artboard: trpc.router({
-    create: authed.mutation(() => 'created'),
-    list: authed.query(() => 'artboards'),
-    publish: authed.mutation(() => 'published'),
-    unpublish: authed.mutation(() => 'unpublished'),
-  }),
   agentTrace: trpc.router({ listOperations: authed.query(() => 'traces') }),
   botMessage: trpc.router({ sendMessage: authed.mutation(() => 'sent') }),
   device: trpc.router({
@@ -159,17 +153,6 @@ describe('a device run caller token is limited to HETERO_CALLER_SCOPES', () => {
       code: 'FORBIDDEN',
       message: expect.stringContaining('running commands on workspace devices'),
     });
-  });
-
-  /**
-   * Regression: the guide sends device runs to `lh artboard`, and the caller scopes refused
-   * every artboard route.
-   */
-  it('reaches artboards, publishing included', async () => {
-    await expect(caller().artboard.list()).resolves.toBe('artboards');
-    await expect(caller().artboard.create()).resolves.toBe('created');
-    await expect(caller().artboard.publish()).resolves.toBe('published');
-    await expect(caller().artboard.unpublish()).resolves.toBe('unpublished');
   });
 
   /**

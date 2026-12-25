@@ -23,8 +23,6 @@ import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';
 import { createWorkspaceLambdaClient, lambdaClient } from '@/libs/trpc/client';
 import { buildLlmExecutorDeclaration } from '@/services/llmRelay';
 
-import { workTypeOptIn } from './workTypeOptIn';
-
 export type { ExecAgentResult, ScheduleAgentRunParams, ScheduleAgentRunResult };
 
 /** Gateway stream features every run started from this client handles. */
@@ -32,7 +30,6 @@ const streamFeatures = (): AgentStreamClientFeature[] => [
   'file_works',
   'image_tool_error_card',
   'member_runtime_end',
-  ...(workTypeOptIn().includeArtboardWorks ? ['artboard_works' as const] : []),
 ];
 
 /** An older server's strict input schema rejected the `streamFeatures` key. */

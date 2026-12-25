@@ -6,12 +6,9 @@ import { z } from 'zod';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
 import { goals } from '@/database/schemas/goal';
-import { goalSubscriptions } from '@/database/schemas/goalSubscription';
 import type { NorthCXDatabase } from '@/database/type';
 
 import { scheduleGoalAdvance } from './scheduler';
-import { planningInterval } from './subscriptionPolicy';
-import { GoalSubscriptionService } from './subscriptions';
 
 export const goalWaitSchema = z.object({
   until: z.string().datetime(),
@@ -48,46 +45,24 @@ export class GoalWaitService {
 
   // The sweep also recovers lost callbacks after the deadline.
   schedule = async (goalId: string, delay: number) => {
-    const bounded = await this.db.transaction(async (tx) => {
+    await this.db.transaction(async (tx) => {
       const db = tx as unknown as NorthCXDatabase;
       const goal = await new GoalRepository(db, this.userId, this.workspaceId).lockById(goalId);
-      if (!goal || !['planning', 'running'].includes(goal.status)) return delay;
-      const subs = await db
-        .select()
-        .from(goalSubscriptions)
-        .where(and(eq(goalSubscriptions.goalId, goalId), eq(goalSubscriptions.enabled, true)));
-      const now = Date.now();
-      const windows = subs.flatMap((sub) =>
-        sub.wakeCondition.type === 'observation_window'
-          ? [
-              Math.max(
-                1,
-                Math.ceil(
-                  ((sub.cursor.lastWakeAt ? Date.parse(sub.cursor.lastWakeAt) : now) +
-                    Math.max(sub.wakeCondition.intervalMs, planningInterval(sub.wakeCondition)) -
-                    now) /
-                    1000,
-                ),
-              ),
-            ]
-          : [],
-      );
-      const nextDelay = Math.min(delay, ...windows);
+      if (!goal || !['planning', 'running'].includes(goal.status)) return;
       const state = goal.config?.managerState;
       if (state?.wait && !state.wait.wake) {
         await this.save(db, goalId, {
           ...state,
-          wait: { ...state.wait, armedUntil: new Date(now + nextDelay * 1000).toISOString() },
+          wait: { ...state.wait, armedUntil: new Date(Date.now() + delay * 1000).toISOString() },
         });
       }
-      return nextDelay;
     });
     return scheduleGoalAdvance({
       goalId,
       userId: this.userId,
       workspaceId: this.workspaceId,
       trigger: 'wake',
-      delay: bounded,
+      delay,
     });
   };
 
@@ -102,8 +77,7 @@ export class GoalWaitService {
   };
 
   advance = async (graph: GoalGraphSnapshot): Promise<GoalTickResult | null> => {
-    await GoalSubscriptionService.forGoal(this.db, graph.goal.id);
-    // Re-read after the start-of-wait scan may have durably installed a wake.
+    // Re-read: a wake may have been delivered since the graph was loaded.
     const currentGoal = await new GoalRepository(this.db, this.userId, this.workspaceId).findById(
       graph.goal.id,
     );
@@ -116,7 +90,7 @@ export class GoalWaitService {
         : {
             goalId: graph.goal.id,
             outcome: 'advanced',
-            message: 'Widget observation woke this wait',
+            message: 'An event woke this wait',
           };
     if (Date.parse(wait.until) > Date.now()) {
       await this.rearm(graph.goal.id, state.token);

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   getProjectAcceptancePath,
   getProjectAgentPath,
-  getProjectDashboardPath,
   getProjectDraftPath,
   getProjectGoalsPath,
   getProjectHomePath,
@@ -25,11 +24,6 @@ describe('project workspace navigation', () => {
     expect(getProjectGoalsPath('prj_1')).toBe('/project/prj_1/goals');
     expect(getProjectAcceptancePath('prj_1')).toBe('/project/prj_1/acceptance');
     expect(getProjectSettingsPath('prj_1', 'members')).toBe('/project/prj_1/settings/members');
-  });
-
-  it('builds the project dashboard list and board routes', () => {
-    expect(getProjectDashboardPath('prj_1')).toBe('/project/prj_1/dashboard');
-    expect(getProjectDashboardPath('prj_1', 'd-1')).toBe('/project/prj_1/dashboard/d-1');
   });
 
   it('builds new and existing conversation routes inside the project', () => {

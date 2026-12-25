@@ -55,7 +55,6 @@ import type { AgentInterventionDispatchContext } from './interventionDispatch';
 import { dispatchClaimedAgentIntervention } from './interventionDispatch';
 import { aiAgentWriteProcedure } from './procedures';
 import {
-  acceptsArtboardWorksOf,
   acceptsFileWorksOf,
   acceptsImageToolErrorCardOf,
   acceptsMemberRuntimeEndOf,
@@ -117,7 +116,6 @@ export const bridgeLegacyResumeToSourceIntervention = async (
   ctx: AgentInterventionDispatchContext,
   /** Forwarded to {@link dispatchClaimedAgentIntervention}; see its `options`. */
   options: {
-    acceptsArtboardWorks?: boolean;
     acceptsFileWorks?: boolean;
     acceptsImageToolErrorCard?: boolean;
     acceptsMemberRuntimeEnd?: boolean;
@@ -305,7 +303,6 @@ export const execRouter = router({
         },
         ctx,
         {
-          acceptsArtboardWorks: acceptsArtboardWorksOf(input.streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
           acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),
@@ -326,7 +323,6 @@ export const execRouter = router({
         },
         {
           ...request,
-          acceptsArtboardWorks: acceptsArtboardWorksOf(input.streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
           acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),
@@ -593,7 +589,6 @@ export const execRouter = router({
           workspaceId: ctx.workspaceId,
         });
         const result = await ctx.aiAgentService.execAgent({
-          acceptsArtboardWorks: acceptsArtboardWorksOf(task.streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(task.streamFeatures),
           acceptsImageToolErrorCard: acceptsImageToolErrorCardOf(task.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(task.streamFeatures),

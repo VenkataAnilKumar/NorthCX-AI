@@ -208,7 +208,7 @@ describe('createLambdaContext', () => {
 
     const context = await createLambdaContext(request);
 
-    expect(context.workTypeOptIn).toEqual({ includeArtboardWorks: true, includeFileWorks: true });
+    expect(context.workTypeOptIn).toEqual({ includeFileWorks: true });
   });
 
   it('leaves the Work opt-in empty when the client sent none', async () => {

@@ -8,9 +8,8 @@ const worksKey = (message: UIChatMessage) =>
 /**
  * Work summaries are server-derived: a scan stamps `metadata.work` on an anchor
  * row and the read attaches `works`. The stream never writes either, so a fetch
- * that lands while a run streams can carry them onto the streamed rows — that
- * is how a CLI agent's artboard card shows up while the agent is still writing
- * its boards — without touching any streamed content.
+ * that lands while a run streams can carry them onto the streamed rows without
+ * touching any streamed content.
  */
 export const applyStreamingWorks = (local: UIChatMessage[], incoming: UIChatMessage[]) => {
   const incomingById = new Map(incoming.map((message) => [message.id, message]));

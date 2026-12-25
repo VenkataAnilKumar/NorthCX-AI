@@ -10,9 +10,6 @@ vi.mock('@/database/server', () => ({ getServerDB: vi.fn().mockResolvedValue({})
 vi.mock('@/envs/app', () => ({ appEnv: { enableQueueAgentRuntime: true } }));
 vi.mock('@/libs/qstash', () => ({ qstashClient: { publishJSON: mocks.publishJSON } }));
 vi.mock('@/server/services/goal/advanceGoal', () => ({ advanceGoal: vi.fn() }));
-vi.mock('@/server/services/goal/subscriptions', () => ({
-  GoalSubscriptionService: { reconcile: vi.fn().mockResolvedValue(undefined) },
-}));
 
 const { sweep, SWEEP_SPREAD_SECONDS } = await import('./sweep');
 
