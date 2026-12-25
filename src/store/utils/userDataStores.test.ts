@@ -75,7 +75,7 @@ describe('stores.reset', () => {
     stores.reset();
 
     expect(resetGatewayMuxRegistry).toHaveBeenCalledTimes(1);
-    expect(storeResets).toHaveLength(19);
+    expect(storeResets).toHaveLength(18);
     // MCP App views, panels and pending model context belong to the old user
     expect(mcpAppReset).toHaveBeenCalledTimes(1);
     expect(pageReset).toHaveBeenCalledTimes(1);
