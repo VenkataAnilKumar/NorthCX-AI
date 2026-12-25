@@ -13,17 +13,8 @@ import type {
 } from '@northcx/context-engine';
 import { buildExpertiseContextSnapshot } from '@northcx/context-engine';
 import type { NorthCXDatabase } from '@northcx/database';
-import type {
-  EvalMemoryReference,
-  NorthCXAgentAgencyConfig,
-  UIChatMessage,
-  WorkspaceInitResult,
-} from '@northcx/types';
-import {
-  getWorkingDirEffectivePath,
-  isWorkingDirectorySelectionFixed,
-  RequestTrigger,
-} from '@northcx/types';
+import type { NorthCXAgentAgencyConfig, UIChatMessage, WorkspaceInitResult } from '@northcx/types';
+import { getWorkingDirEffectivePath, isWorkingDirectorySelectionFixed } from '@northcx/types';
 import debug from 'debug';
 
 import type { AgentModel } from '@/database/models/agent';
@@ -34,7 +25,6 @@ import type { TopicModel } from '@/database/models/topic';
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
 import type { ServerUserMemoryConfig } from '@/server/modules/Mecha/ContextEngineering/types';
 import type { AgentDocumentsService } from '@/server/services/agentDocuments';
-import { AgentEvalMemoryService } from '@/server/services/agentEvalMemory';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { isDesktopChannel } from '@/server/services/deviceGateway/deviceChannels';
 import { FileService } from '@/server/services/file';
@@ -42,7 +32,6 @@ import { resolveMessageFileUrls } from '@/server/services/message/resolveMessage
 import { redisService } from '@/server/services/redis';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
-import { applyEvalGateToToolSet } from '../evalGate';
 import { pruneRegeneratedBranch } from '../pruneRegeneratedBranch';
 import { resolveDeviceWorkingDirectoryConfig } from '../resolveDeviceWorkingDirectory';
 import { applyShareGateToToolSet } from '../shareGate';
@@ -215,10 +204,6 @@ export interface OperationPrepInput {
   disabledPluginIds: string[];
   discovery: ToolDiscoveryResult;
   ephemeralUserMessage?: string;
-  /** The only tools an eval attempt may see or call (case environment + infrastructure). */
-  evalAllowedTools?: string[];
-  /** Isolated Memory scope of an eval trial; persona is read from it, never the caller. */
-  evalMemory?: EvalMemoryReference;
   /** Exact toolset requested by the caller (e.g. verify agent, goal supervisor). */
   exclusivePluginIds?: string[];
   globalMemoryEnabled: boolean;
@@ -597,33 +582,20 @@ export const prepareOperation = async (
 
   const deviceSystemInfoPromise = started(fetchDeviceSystemInfoForTemplate(activeDeviceId));
 
-  // An eval attempt reads its persona from its own Memory entries (the case
-  // fixture's), never the caller's. Checking the reference sits outside the
-  // best-effort persona fetch: a foreign reference must fail the attempt.
-  const evalPersonaPromise = input.evalMemory
+  // The caller's persona is independent too; its failure stays
+  // non-fatal (the await below logs and moves on, as before).
+  const userPersonaPromise = globalMemoryEnabled
     ? started(
-        new AgentEvalMemoryService(deps.db, deps.userId, deps.workspaceId).getPersonaDocument(
-          input.evalMemory,
-          { threadId: appContext?.threadId, topicId },
-        ),
+        (async () => {
+          try {
+            return await new UserPersonaModel(deps.db, deps.userId).getLatestPersonaDocument();
+          } catch (error) {
+            log('execAgent: failed to fetch user persona: %O', error);
+            return undefined;
+          }
+        })(),
       )
     : undefined;
-
-  // The caller's own persona is independent too; its failure stays
-  // non-fatal (the await below logs and moves on, as before).
-  const userPersonaPromise =
-    globalMemoryEnabled && !input.evalMemory
-      ? started(
-          (async () => {
-            try {
-              return await new UserPersonaModel(deps.db, deps.userId).getLatestPersonaDocument();
-            } catch (error) {
-              log('execAgent: failed to fetch user persona: %O', error);
-              return undefined;
-            }
-          })(),
-        )
-      : undefined;
 
   const historyPromise = started(loadHistoryMessages());
 
@@ -695,28 +667,18 @@ export const prepareOperation = async (
 
   // Resolve learned expertise once so every step in this operation uses the exact same snapshot.
   // ContextEngine owns the Lab-controlled injection decision via enableExpertise.
-  // Learned expertise is the caller's account state. An eval attempt sees only
-  // what its case declares, so it is left out (its write side, Agent Signal,
-  // is suppressed on eval turns as well).
   const expertiseAgentId = appContext?.agentSignal?.agentId ?? resolvedAgentId;
-  const expertisePromise =
-    ctx.trigger !== RequestTrigger.Eval
-      ? started(
-          (async () => {
-            try {
-              const expertiseModel = new ExpertiseModel(deps.db, deps.userId, deps.workspaceId);
-              return await buildExpertiseContextSnapshot(expertiseModel, expertiseAgentId);
-            } catch (error) {
-              console.error(
-                'Failed to build expertise snapshot for agent:',
-                expertiseAgentId,
-                error,
-              );
-              return undefined;
-            }
-          })(),
-        )
-      : undefined;
+  const expertisePromise = started(
+    (async () => {
+      try {
+        const expertiseModel = new ExpertiseModel(deps.db, deps.userId, deps.workspaceId);
+        return await buildExpertiseContextSnapshot(expertiseModel, expertiseAgentId);
+      } catch (error) {
+        console.error('Failed to build expertise snapshot for agent:', expertiseAgentId, error);
+        return undefined;
+      }
+    })(),
+  );
 
   const deviceSystemInfo = await deviceSystemInfoPromise;
 
@@ -729,11 +691,9 @@ export const prepareOperation = async (
   // 10. Fetch user persona for memory injection (reuses globalMemoryEnabled from step 8)
   let userMemory: ServerUserMemoryConfig | undefined;
 
-  const evalPersona = evalPersonaPromise ? await evalPersonaPromise : undefined;
-
   if (globalMemoryEnabled) {
     try {
-      const persona = input.evalMemory ? evalPersona : await userPersonaPromise;
+      const persona = await userPersonaPromise;
 
       if (persona?.persona) {
         userMemory = {
@@ -833,26 +793,6 @@ export const prepareOperation = async (
       shareGate,
     );
   }
-
-  // Eval attempts stay inside the case's environment the same way: whatever
-  // discovery merged in (always-on builtins, every plugin the account holds
-  // for other cases) is pruned to the attempt's allowlist here, so neither the
-  // first step nor a later `northcx-activator` call can reach past it.
-  if (input.evalAllowedTools) {
-    applyEvalGateToToolSet(
-      {
-        activatableToolIds,
-        enabledToolIds: toolsResult.enabledToolIds,
-        executorMap: discovery.toolExecutorMap,
-        manifestMap: discovery.toolManifestMap,
-        sourceMap: discovery.toolSourceMap,
-        tools,
-      },
-      input.evalAllowedTools,
-    );
-  }
-
-  log('execAgent: prepared evalContext for executor');
 
   await throwIfExecutionAborted('operation preparation');
 
@@ -1012,7 +952,6 @@ export const prepareOperation = async (
     deferUnusedSkillsTool({
       agentChatConfig: agentConfig.chatConfig,
       allMessages,
-      evalAllowedTools: input.evalAllowedTools,
       exclusivePluginIds: input.exclusivePluginIds,
       isGoalTurn: isGoalPrompt(prompt),
       isShareRun: Boolean(shareGate),

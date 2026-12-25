@@ -22,7 +22,6 @@ type LabFeatureI18nKey =
   | 'desktopSplitView'
   | 'deviceStreaming'
   | 'deviceTunnel'
-  | 'evalCapture'
   | 'imessage'
   | 'nightlyReview'
   | 'oauthApps'
@@ -94,12 +93,6 @@ const ALL_LAB_FEATURES: LabFeatureItem[] = [
     noteI18nKey: 'nightlyReview',
     searchKeywords: ['nightly review', 'self-evolving', 'skills', 'workflow'],
     stage: 'beta',
-  },
-  {
-    flag: 'enableEvalCapture',
-    i18nKey: 'evalCapture',
-    searchKeywords: ['eval', 'test case', 'capture', 'regression', 'benchmark'],
-    stage: 'alpha',
   },
   {
     businessOnly: true,

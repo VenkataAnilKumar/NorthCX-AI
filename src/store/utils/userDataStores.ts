@@ -10,7 +10,6 @@ import { resetGatewayMuxRegistry } from '@/store/chat/slices/agentRun/actions/tr
 import { useDiscoverStore } from '@/store/discover';
 import { useDocumentStore } from '@/store/document';
 import { documentCommentActions } from '@/store/documentComment';
-import { useEvalStore } from '@/store/eval';
 import { expertiseActions } from '@/store/expertise';
 import { useFileStore } from '@/store/file';
 import { useHomeStore } from '@/store/home';
@@ -46,7 +45,6 @@ const resetableStores: ResetableStoreApi[] = [
   useChatStore,
   useDiscoverStore,
   useDocumentStore,
-  useEvalStore,
   useFileStore,
   useHomeStore,
   useImageStore,

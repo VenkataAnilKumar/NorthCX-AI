@@ -5,14 +5,9 @@ import { and, asc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import pMap from 'p-map';
 
 import type { ConnectorCredentials, NewUserConnector, UserConnectorItem } from '../schemas';
-import { agentEvalDatasets, ConnectorStatus, userConnectors, userConnectorTools } from '../schemas';
+import { ConnectorStatus, userConnectors, userConnectorTools } from '../schemas';
 import type { NorthCXDatabase, Transaction } from '../type';
-import {
-  buildWorkspacePayload,
-  buildWorkspaceWhere,
-  normalizeWorkspaceId,
-} from '../utils/workspace';
-import { EvalConnectorUpdateError, normalizeEvalConnectorPatch } from './connectorEval';
+import { buildWorkspacePayload, normalizeWorkspaceId } from '../utils/workspace';
 import {
   type BaseIdentifierScope,
   changeBaseVisibilityUnlessHeld,
@@ -23,7 +18,11 @@ import {
   sameBaseVisibility,
 } from './connectorIdentifierClaim';
 import { ConnectorLinkModel, isConnectorOAuthAccounts } from './connectorLink';
-import { deleteIfMetadataContains, updateMetadataIfContains } from './connectorMetadataGuard';
+import {
+  deleteIfMetadataContains,
+  updateMetadataIfContains,
+  withoutEvalConnectorMarker,
+} from './connectorMetadataGuard';
 import { countPrivateConnectorBindings } from './connectorPrivateBindings';
 import {
   connectorAccessScope,
@@ -123,21 +122,6 @@ export class ConnectorModel {
   private db: NorthCXDatabase;
   private gateKeeper?: GateKeeper;
   private workspaceId?: string;
-  private evaluationDatasetId?: string;
-
-  static forEvaluation(
-    db: NorthCXDatabase,
-    userId: string,
-    datasetId: string,
-    workspaceId?: string,
-    gateKeeper?: GateKeeper,
-  ) {
-    if (!datasetId)
-      throw new EvalConnectorUpdateError('A Dataset is required for evaluation connections');
-    const model = new ConnectorModel(db, userId, workspaceId, gateKeeper);
-    model.evaluationDatasetId = datasetId;
-    return model;
-  }
 
   constructor(db: NorthCXDatabase, userId: string, workspaceId?: string, gateKeeper?: GateKeeper) {
     this.db = db;
@@ -163,7 +147,6 @@ export class ConnectorModel {
         connector.workspaceId === null ? undefined : this.workspaceId,
         this.gateKeeper,
       );
-      model.evaluationDatasetId = this.evaluationDatasetId;
       const [row] = await tx
         .select()
         .from(userConnectors)
@@ -173,11 +156,7 @@ export class ConnectorModel {
     });
 
   private ownership = () =>
-    connectorAccessScope(
-      this.db,
-      { userId: this.userId, workspaceId: this.workspaceId },
-      this.evaluationDatasetId,
-    );
+    connectorAccessScope({ userId: this.userId, workspaceId: this.workspaceId });
 
   /**
    * Base (non-agent) scope: the current user/workspace scope restricted to rows
@@ -198,9 +177,7 @@ export class ConnectorModel {
    */
   private sharedBaseScope = () =>
     and(
-      this.evaluationDatasetId
-        ? this.ownership()
-        : connectorRunScope(this.db, { userId: this.userId, workspaceId: this.workspaceId }, {}),
+      connectorRunScope(this.db, { userId: this.userId, workspaceId: this.workspaceId }, {}),
       isNull(userConnectors.agentId),
     );
 
@@ -243,18 +220,10 @@ export class ConnectorModel {
    * A base row mounted (locked) by *another* agent is excluded, so a mounted
    * connector can serve only its one agent. Without an agent, only free base
    * rows are candidates.
-   *
-   * An evaluation model keeps its own Dataset scope ({@link ownership}).
    */
   private scopePredicate = (target: ConnectorRunTarget) =>
     this.agentNarrowing(
-      this.evaluationDatasetId
-        ? this.ownership()
-        : connectorRunScope(
-            this.db,
-            { userId: this.userId, workspaceId: this.workspaceId },
-            target,
-          ),
+      connectorRunScope(this.db, { userId: this.userId, workspaceId: this.workspaceId }, target),
       target.agentId,
     );
 
@@ -304,7 +273,6 @@ export class ConnectorModel {
     gateKeeper: GateKeeper | undefined = this.gateKeeper,
   ): ConnectorModel => {
     if (
-      !this.evaluationDatasetId &&
       normalizeWorkspaceId(this.workspaceId) &&
       row.workspaceId === null &&
       row.userId === this.userId
@@ -389,44 +357,6 @@ export class ConnectorModel {
     params: CreateConnectorParams,
     gateKeeper: GateKeeper | undefined,
   ): Promise<UserConnectorItem> => {
-    if (!this.evaluationDatasetId && params.metadata?.agentEval) {
-      throw new EvalConnectorUpdateError(
-        'Use the Dataset connection API for evaluation connections',
-      );
-    }
-    if (this.evaluationDatasetId) {
-      const [dataset] = await tx
-        .select({ id: agentEvalDatasets.id })
-        .from(agentEvalDatasets)
-        .where(
-          and(
-            eq(agentEvalDatasets.id, this.evaluationDatasetId),
-            buildWorkspaceWhere(
-              { userId: this.userId, workspaceId: this.workspaceId },
-              agentEvalDatasets,
-            ),
-          ),
-        )
-        .for('share');
-      if (!dataset) throw new EvalConnectorUpdateError('Dataset not found');
-      if (params.credentials && !gateKeeper)
-        throw new EvalConnectorUpdateError('Secure connection storage is unavailable');
-      if (params.agentId || params.metadata?.mountedByAgentId)
-        throw new EvalConnectorUpdateError(
-          'Evaluation connections cannot be assigned to a normal Agent',
-        );
-      const marker = params.metadata?.agentEval;
-      params = {
-        ...params,
-        metadata: {
-          ...params.metadata,
-          agentEval: {
-            ...(marker && typeof marker === 'object' && !Array.isArray(marker) ? marker : {}),
-            datasetId: this.evaluationDatasetId,
-          },
-        },
-      };
-    }
     const credentials = params.credentials
       ? await encryptCredentials(params.credentials, gateKeeper)
       : null;
@@ -436,7 +366,7 @@ export class ConnectorModel {
       .values(
         buildWorkspacePayload(
           { userId: this.userId, workspaceId: this.workspaceId },
-          { ...params, credentials },
+          { ...params, credentials, metadata: withoutEvalConnectorMarker(params.metadata) },
         ),
       )
       .returning();
@@ -458,7 +388,7 @@ export class ConnectorModel {
       .from(userConnectors)
       .where(and(eq(userConnectors.id, sourceId), this.ownership()))
       .limit(1);
-    if (!source || source.metadata?.agentEval) return null;
+    if (!source) return null;
 
     const { id: _id, createdAt: _c, updatedAt: _u, metadata, ...rest } = source;
     const cleanedMetadata = metadata
@@ -686,13 +616,11 @@ export class ConnectorModel {
    * validate a configuration, never to run a tool.
    */
   queryAvailableForAgent = async (agentId?: string): Promise<ConfigurableConnector[]> => {
-    const base = this.evaluationDatasetId
-      ? this.ownership()
-      : connectorAgentConfigScope(
-          this.db,
-          { userId: this.userId, workspaceId: this.workspaceId },
-          agentId,
-        );
+    const base = connectorAgentConfigScope(
+      this.db,
+      { userId: this.userId, workspaceId: this.workspaceId },
+      agentId,
+    );
     const rows = await this.db
       .select()
       .from(userConnectors)
@@ -1017,11 +945,10 @@ export class ConnectorModel {
         .limit(1)
         .for('update');
       if (!current) return false;
-      const normalized = await normalizeEvalConnectorPatch(
-        current,
-        patch,
-        gateKeeper?.decrypt.bind(gateKeeper),
-      );
+      const normalized = { ...patch };
+      if (patch.metadata !== undefined) {
+        normalized.metadata = withoutEvalConnectorMarker(patch.metadata);
+      }
       if (
         normalized.credentials !== undefined &&
         normalized.oidcConfig === undefined &&
@@ -1031,18 +958,9 @@ export class ConnectorModel {
         // stale client configuration presenting this as an OAuth connector.
         normalized.oidcConfig = null;
       }
-      if (current.metadata?.agentEval && normalized.credentials && !gateKeeper) {
-        throw new EvalConnectorUpdateError('Secure connection storage is unavailable');
-      }
       let credentials: string | undefined;
       if (normalized.credentials !== undefined && normalized.credentials !== null) {
-        try {
-          credentials = await encryptCredentials(normalized.credentials, gateKeeper);
-        } catch (error) {
-          if (current.metadata?.agentEval)
-            throw new EvalConnectorUpdateError('Could not securely store the mock connection');
-          throw error;
-        }
+        credentials = await encryptCredentials(normalized.credentials, gateKeeper);
       }
       if (
         !('credentials' in normalized) &&

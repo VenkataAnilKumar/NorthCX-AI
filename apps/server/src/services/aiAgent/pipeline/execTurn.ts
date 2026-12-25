@@ -2,7 +2,6 @@ import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 import { getLegacyDisabledBuiltinToolIds } from '@northcx/builtin-tools';
 import type { NorthCXDatabase } from '@northcx/database';
 import { getLegacyDisabledBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
-import { buildSentAt } from '@northcx/prompts';
 import type {
   AgentSenderMetadata,
   ExecAgentResult,
@@ -150,7 +149,6 @@ export const execAgentTurn = async (
     hooks,
     instructions,
     chatConfigOverride,
-    preserveThinkingOverride,
     toolModeOverride,
     model: modelOverride,
     provider: providerOverride,
@@ -164,8 +162,6 @@ export const execAgentTurn = async (
     extensions,
     taskId,
     additionalContexts,
-    evalContext,
-    evalRuntime,
     runtimePrompt,
     toolChoice,
     maxSteps,
@@ -327,7 +323,6 @@ export const execAgentTurn = async (
       {
         appContext,
         chatConfigOverride,
-        preserveThinkingOverride,
         agentConfigSnapshot: params.agentConfigSnapshot,
         snapshotFollowsCallerDevice: params.snapshotFollowsCallerDevice,
         identifier,
@@ -575,11 +570,8 @@ export const execAgentTurn = async (
   const hasMentionedAgents = !appContext?.groupId && !!mentionedAgents?.length;
 
   // When the user sent this turn, in the timezone of whoever is conversing (a
-  // share visitor's own, not the creator's). An eval attempt is sent at its
-  // case clock, in the case timezone.
-  const sentAt = evalContext?.sessionDate
-    ? Promise.resolve(buildSentAt(new Date(evalContext.sessionDate), evalContext.timezone ?? 'UTC'))
-    : resolveSentAt(() => runFacts.userSettings(shareGate?.visitorUserId), sentAtClock);
+  // share visitor's own, not the creator's).
+  const sentAt = resolveSentAt(() => runFacts.userSettings(shareGate?.visitorUserId), sentAtClock);
 
   // A continuation (an approval, an answered question) carries on the run it
   // replaces, so it stays on that run's machine. The request names no device
@@ -720,7 +712,7 @@ export const execAgentTurn = async (
   };
 
   // Every caller that is not the plain composer (bots, group members,
-  // sub-agents, evals, share visitors, …): only a plain send may answer before
+  // sub-agents, share visitors, …): only a plain send may answer before
   // its init (`agent_deferred_init`) or device dispatch
   // (`agent_deferred_hetero_dispatch`) has run.
   const hasOrchestration = !!(
@@ -731,8 +723,6 @@ export const execAgentTurn = async (
     botPlatformContext ||
     continuationOperationId ||
     discordContext ||
-    evalContext ||
-    evalRuntime ||
     params.reservedOperationId ||
     params.topicStartOwnerOperationId ||
     parentOperationId ||
@@ -878,9 +868,6 @@ export const execAgentTurn = async (
     disableSelfFeedbackIntentTool: params.disableSelfFeedbackIntentTool,
     disableTools: params.disableTools,
     ephemeralUserMessage,
-    evalAllowedTools: evalRuntime?.allowedTools,
-    evalConnectorSnapshots: evalRuntime?.connectorSnapshots,
-    evalMemory: evalRuntime?.memory,
     exclusivePluginIds,
     existingMessageIds,
     files,
@@ -1036,8 +1023,6 @@ export const execAgentTurn = async (
         discordContext,
         enableExpertise,
         additionalContexts,
-        evalContext,
-        evalRuntime,
         runtimePrompt,
         toolChoice,
         hooks,

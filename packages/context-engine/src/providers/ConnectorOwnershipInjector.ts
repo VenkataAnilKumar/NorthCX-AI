@@ -16,8 +16,7 @@ export interface ConnectorOwnershipInjectorConfig {
   /**
    * The rendered note. Unlike project instructions this arrives pre-rendered,
    * because naming the authorizers needs a user lookup the engine has no way
-   * to perform — the same split as `EvalContextSystemInjector` and its
-   * `envPrompt`.
+   * to perform.
    */
   note?: string;
 }

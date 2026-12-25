@@ -8,7 +8,6 @@ import type {
   BotPlatformContext,
   DiscordContext,
   DocumentReferenceItem,
-  EvalContext,
   FileContent,
   GroupAgentBuilderContext,
   KnowledgeBaseInfo,
@@ -129,11 +128,8 @@ export interface ServerMessagesEngineParams {
   workspaceContext?: WorkspaceContext;
   /** Discord context for injecting channel/guild info */
   discordContext?: DiscordContext;
-  // ========== Eval context ==========
-  /** Eval context for injecting environment prompts into system message */
   /** Borrowed-connector attribution, injected into the system message. */
   connectorOwnershipNote?: string;
-  evalContext?: EvalContext;
   /** A project's root instruction files, injected into the system message. */
   projectInstructions?: ProjectInstructionFile[];
   runtimePrompt?: 'none';
@@ -231,7 +227,6 @@ export {
   type AgentManagementContext,
   type BotPlatformContext,
   type DiscordContext,
-  type EvalContext,
   type FileContent,
   type KnowledgeBaseInfo,
   type TopicReferenceItem,

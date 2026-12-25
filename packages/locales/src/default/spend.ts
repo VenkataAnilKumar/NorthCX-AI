@@ -28,7 +28,6 @@ export default {
   'table.columns.trigger.enums.cli': 'CLI',
   'table.columns.trigger.enums.context_compression': 'Context compression',
   'table.columns.trigger.enums.cron': 'Scheduled',
-  'table.columns.trigger.enums.eval': 'Benchmark eval',
   'table.columns.trigger.enums.expertise': 'Assistant self-evolution',
   'table.columns.trigger.enums.file_embedding': 'File embedding',
   'table.columns.trigger.enums.follow_up': 'Follow-up suggestions',

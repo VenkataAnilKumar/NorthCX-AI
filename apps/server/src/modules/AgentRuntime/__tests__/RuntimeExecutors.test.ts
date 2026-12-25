@@ -2882,23 +2882,6 @@ describe('RuntimeExecutors', { timeout: 60_000 }, () => {
         expect(hasForceFinishMessage).toBe(true);
       });
 
-      it('should pass evalContext to serverMessagesEngine', async () => {
-        const evalContext = { expectedOutput: 'test answer', evalMode: true };
-        const ctxWithEval: RuntimeExecutorContext = {
-          ...ctx,
-        };
-        const executors = createRuntimeExecutors(ctxWithEval);
-        const state = createMockState({
-          world: { agent: { plugins: [], systemRole: 'test' }, eval: evalContext as any },
-        });
-
-        const instruction = createCallLlmInstruction();
-
-        await executors.call_llm!(instruction, state);
-
-        expect(engineSpy).toHaveBeenCalledWith(expect.objectContaining({ evalContext }));
-      });
-
       it('forwards the bot-originated agent identity snapshot to serverMessagesEngine', async () => {
         // The bot/group member roster is resolved once at op creation
         // (AiAgentService.execAgent → buildBotConversationGroupContext) and

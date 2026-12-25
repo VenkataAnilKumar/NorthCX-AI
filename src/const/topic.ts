@@ -54,7 +54,7 @@ export const MAIN_SIDEBAR_EXCLUDE_TRIGGERS: string[] = [
  * so picking it appends `# channel` groups after the list instead of widening
  * the list's own query.
  */
-export type SidebarTopicSource = 'chat' | 'channel' | 'bot' | 'webhook' | 'api' | 'task' | 'eval';
+export type SidebarTopicSource = 'chat' | 'channel' | 'bot' | 'webhook' | 'api' | 'task';
 
 export const SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = [
   'chat',
@@ -63,7 +63,6 @@ export const SIDEBAR_TOPIC_SOURCES: SidebarTopicSource[] = [
   'webhook',
   'api',
   'task',
-  'eval',
 ];
 
 /** What the sidebar shows until the user picks other sources. */

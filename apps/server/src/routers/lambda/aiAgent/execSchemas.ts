@@ -348,7 +348,7 @@ export const ExecAgentFieldsSchema = z.object({
    * What initiated this operation, persisted to `agent_operations.trigger`.
    * Defaults to `'chat'` when omitted — first-party SPA / desktop user
    * messages are the dominant caller. Pass a more specific value (`'cli'`,
-   * `'openapi'`, `'eval'`, …) to override.
+   * `'openapi'`, …) to override.
    */
   /**
    * The send directly steered the turn it replaces (an interrupting "send

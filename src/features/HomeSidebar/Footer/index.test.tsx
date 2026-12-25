@@ -112,7 +112,6 @@ const renderFooter = async ({
       footer: {
         hideGitHub,
         layout: 'compact',
-        showEvalEntry: false,
         showSettingsEntry: true,
       },
       topNavItems: [],

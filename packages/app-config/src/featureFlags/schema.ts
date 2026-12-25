@@ -33,8 +33,6 @@ export const FeatureFlagsSchema = z.object({
   market: FeatureFlagValue.optional(),
   knowledge_base: FeatureFlagValue.optional(),
 
-  rag_eval: FeatureFlagValue.optional(),
-
   /**
    * Rollout gate for relaying LLM calls to the user's device: a model provider
    * only that device can reach (a local Ollama / LM Studio, a private-network
@@ -258,7 +256,6 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   token_counter: true,
 
   knowledge_base: true,
-  rag_eval: false,
 
   // Off until the client executor ships everywhere; allowlist first.
   agent_llm_relay: false,
@@ -379,7 +376,6 @@ export const mapFeatureFlagsEnvToState = (
     showWelcomeSuggest: evaluateFeatureFlag(config.welcome_suggest, userId, 'welcome_suggest'),
 
     enableKnowledgeBase: evaluateFeatureFlag(config.knowledge_base, userId, 'knowledge_base'),
-    enableRAGEval: evaluateFeatureFlag(config.rag_eval, userId, 'rag_eval'),
     enableDevDock: evaluateFeatureFlag(config.dev_dock, userId, 'dev_dock'),
     enableAuthCaptcha: evaluateFeatureFlag(config.auth_captcha, userId, 'auth_captcha'),
     enableOnboardingV2: evaluateFeatureFlag(config.onboarding_v2, userId, 'onboarding_v2'),

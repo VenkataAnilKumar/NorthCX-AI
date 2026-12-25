@@ -31,8 +31,7 @@ export function createToolActivationResolver(
   if (input.contextReplay) return async () => replayToolActivationContext(canonicalMessages);
   const initial = state.operationToolSet;
   if (!initial || !resolved.enabledToolIds.includes(NorthCXActivatorIdentifier)) return;
-  // Keep evaluation runs using their session clock on the canonical, hydrated prompt.
-  if (!state.activatedStepTools?.length || input.evalContext?.sessionDate) return;
+  if (!state.activatedStepTools?.length) return;
   // The same step can be retried on another provider route; share its lazy reconstruction.
   let pending: ReturnType<ResolveToolActivationContext> | undefined;
   const resolve: ResolveToolActivationContext = async () => {

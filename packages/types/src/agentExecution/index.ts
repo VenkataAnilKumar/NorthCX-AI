@@ -4,8 +4,6 @@ import type { NorthCXAgentChatConfig } from '../agent/chatConfig';
 import type { CreateThreadWithMessageParams } from '../aiChat';
 import type { DeviceUnavailableErrorData } from '../device';
 import { workingDirConfigSchema } from '../device';
-import type { EvalToolForwardingConfig } from '../eval/agentEval';
-import type { EvalMemoryReference } from '../eval/evalMemory';
 import { HETERO_PERMISSION_MODES } from '../heteroPermissionMode';
 import type { ComposerUserMessage, TaskDetail, UIChatMessage } from '../message';
 import type { ChatTopic, ChatTopicBotContext } from '../topic';
@@ -712,28 +710,6 @@ export interface ExecVirtualSubAgentParams {
    * runs instead of re-routing through the agent-level `boundDeviceId`.
    */
   deviceId?: string;
-  /**
-   * What the child inherits when the parent runs inside an eval attempt: the
-   * attempt's prompt context (session clock), its runtime (tool forwarding,
-   * Memory scope), its step cap and the contender's choice on replaying
-   * reasoning. Without these the child leaves the sandbox:
-   * it reaches real services, the caller's own Memory and the wall clock, and
-   * runs with no step limit.
-   */
-  eval?: {
-    context?: { envPrompt?: string; sessionDate?: string; timezone?: string };
-    maxSteps?: number;
-    /** The contender's choice on replaying reasoning; `null` sends none. */
-    preserveThinkingOverride?: boolean | null;
-    runtime?: {
-      /** The parent's tool allowlist; the child may not reach past it either. */
-      allowedTools?: string[];
-      attemptId?: string;
-      caseId?: string;
-      memory?: EvalMemoryReference;
-      toolForwarding?: EvalToolForwardingConfig;
-    };
-  };
   /** The Group ID inherited from the parent operation, when present */
   groupId?: string;
   /** Instruction/prompt for the virtual sub-agent */

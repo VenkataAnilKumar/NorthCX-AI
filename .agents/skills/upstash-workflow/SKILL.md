@@ -40,7 +40,7 @@ Layer 3: Single Task Execution (execute-* / generate-*)
   └─ Performs actual business logic for ONE item
 ```
 
-**Real examples in this codebase:** `topicAutoSummary`, `agentEvalRun` — see [`references/examples.md`](./references/examples.md).
+**Real example in this codebase:** `topicAutoSummary` — see [`references/examples.md`](./references/examples.md).
 
 ---
 
@@ -140,7 +140,7 @@ Pick the reference that matches what you're doing:
 | -------------------------------------------------- | ---------------------------------------------------------------- |
 | Write the Workflow class + 3 routes from scratch   | [`references/implementation.md`](./references/implementation.md) |
 | Tune flowControl, error handling, logging, testing | [`references/best-practices.md`](./references/best-practices.md) |
-| See two real workflows end-to-end                  | [`references/examples.md`](./references/examples.md)             |
+| See a real workflow end-to-end                     | [`references/examples.md`](./references/examples.md)             |
 
 ---
 

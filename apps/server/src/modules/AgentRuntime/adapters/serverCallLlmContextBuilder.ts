@@ -388,7 +388,6 @@ export const buildServerCallLlmContext = async ({
     enableExpertise: selectEnableExpertise(state),
     enableHistoryCount: agentConfig.chatConfig?.enableHistoryCount ?? undefined,
     enableStaleToolResultTrim: agentConfig.chatConfig?.enableStaleToolResultTrim ?? undefined,
-    evalContext: state.world?.eval,
     runtimePrompt: state.world?.runtimePrompt,
     expertise: selectExpertise(state),
     forceFinish: state.forceFinish,

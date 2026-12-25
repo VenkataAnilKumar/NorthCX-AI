@@ -8,10 +8,10 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { FILE_PARSE_WORKER_PATH_ENV } from './artifact';
 import { createFileParseRunner } from './runner';
 
-// `content` of the dataset job is "busy:<ms>"; real processes run it.
+// `content` of the chunk job is "busy:<ms>"; real processes run it.
 const SCENARIOS = `
 const job = await new Promise(resolve => process.once('message', resolve));
-const end = Date.now() + Number(String(job.content).split(':')[1] ?? 0);
+const end = Date.now() + Number(Buffer.from(job.content).toString().split(':')[1] ?? 0);
 while (Date.now() < end);
 process.send({ type: 'result', value: 'done' });
 `;
@@ -39,6 +39,8 @@ afterAll(async () => {
   await rm(dir, { force: true, recursive: true });
 });
 
+const bytes = (text: string) => new TextEncoder().encode(text);
+
 const loadCopy = async () => {
   vi.resetModules();
   return import('./index');
@@ -50,10 +52,10 @@ describe('queue limits across module copies', () => {
     const copyA = await loadCopy();
     const copyB = await loadCopy();
 
-    const parses = [copyA.parseDatasetInWorker('busy:200')];
+    const parses = [copyA.chunkContentInWorker('job.txt', bytes('busy:200'))];
     // The rest of the upload arrives alternately through the two copies.
     for (let i = 1; i < MAX_UPLOAD_FILE_COUNT; i += 1) {
-      parses.push((i % 2 ? copyA : copyB).parseDatasetInWorker('busy:0'));
+      parses.push((i % 2 ? copyA : copyB).chunkContentInWorker('job.txt', bytes('busy:0')));
     }
     expect(copyA.getSharedFileParseRunner().stats()).toEqual({
       active: 1,
@@ -61,7 +63,9 @@ describe('queue limits across module copies', () => {
     });
 
     for (const copy of [copyA, copyB]) {
-      expect(await copy.parseDatasetInWorker('busy:0').catch((e) => e)).toMatchObject({
+      expect(
+        await copy.chunkContentInWorker('job.txt', bytes('busy:0')).catch((e) => e),
+      ).toMatchObject({
         code: 'QUEUE_FULL',
       });
     }
@@ -78,16 +82,18 @@ describe('queue limits across module copies', () => {
     const copyA = await loadCopy();
     const copyB = await loadCopy();
 
-    const running = copyA.parseDatasetInWorker('busy:200'); // 8 bytes, runs at once
-    const fromA = copyA.parseDatasetInWorker('busy:0'); // 6 bytes queued
-    const fromB = copyB.parseDatasetInWorker('busy:0'); // 6 bytes queued, 12 of 20
-    const tooMuch = await copyB.parseDatasetInWorker('busy:0:padding!!').catch((e) => e); // 16 bytes
+    const running = copyA.chunkContentInWorker('job.txt', bytes('busy:200')); // 8 bytes, runs at once
+    const fromA = copyA.chunkContentInWorker('job.txt', bytes('busy:0')); // 6 bytes queued
+    const fromB = copyB.chunkContentInWorker('job.txt', bytes('busy:0')); // 6 bytes queued, 12 of 20
+    const tooMuch = await copyB
+      .chunkContentInWorker('job.txt', bytes('busy:0:padding!!'))
+      .catch((e) => e); // 16 bytes
     expect(tooMuch).toMatchObject({ code: 'QUEUE_FULL' });
 
     await Promise.all([running, fromA, fromB]);
     // Everything left the queue, so the budget is whole again: a 16-byte task fits behind a runner.
-    const next = copyA.parseDatasetInWorker('busy:150');
-    const fits = copyB.parseDatasetInWorker('busy:0:padding!!');
+    const next = copyA.chunkContentInWorker('job.txt', bytes('busy:150'));
+    const fits = copyB.chunkContentInWorker('job.txt', bytes('busy:0:padding!!'));
     expect(copyA.getSharedFileParseRunner().stats()).toEqual({ active: 1, queued: 1 });
     await Promise.all([next, fits]);
   });

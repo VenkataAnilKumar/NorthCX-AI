@@ -20,7 +20,6 @@ import debug from 'debug';
 import { LocalQueueServiceImpl } from '@/server/services/queue/impls';
 import { createStepObservation, recordStepToolUsage } from '@/server/utils/agentLoopObservation';
 
-import { hookDispatcher } from '../../hooks';
 import {
   type AgentExecutionParams,
   type AgentExecutionResult,
@@ -577,8 +576,6 @@ export async function executeStep(
       }),
     );
   } finally {
-    // Per-worker interceptors are recreated on the next step; retain unrelated callbacks.
-    hookDispatcher.unregisterRuntimeToolHooks(operationId);
     invokeAgentSpan.end();
     logSlowStepPhases(
       operationId,

@@ -70,7 +70,6 @@ async function readRouterSources() {
       'memoryRoutes.tsx',
       'onboardingRoute.tsx',
       'collaborationRoutes.tsx',
-      'evalRoutes.tsx',
       'marketplaceRoutes.tsx',
       'legacySettingsRoutes.tsx',
       'northcxRoutes.tsx',

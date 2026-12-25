@@ -3,9 +3,7 @@
 // that can hold the CPU for tens of seconds, which is why it is not on the request thread.
 // Keep the imports to parsing libraries: no document service, database or auth code.
 
-import { detectFormat, parseDataset } from '@northcx/eval-dataset-parser';
 import { isFileParseBudgetError, loadFile, UnsupportedFileTypeError } from '@northcx/file-loaders';
-import { preflightXlsxZip } from '@northcx/file-loaders/src/xlsxBudget';
 
 import { ChunkingLoader } from '@/libs/document-loaders';
 
@@ -20,20 +18,6 @@ import {
 } from './protocol';
 
 /**
- * Same format decision `parseDataset` makes (explicit format, else file name, else the bytes),
- * so an xlsx cannot reach SheetJS without the zip preflight by naming or auto-detecting around it.
- */
-const runDataset = async (job: Extract<FileParseJob, { kind: 'dataset' }>) => {
-  const { content, options } = job;
-  const format =
-    options?.format && options.format !== 'auto'
-      ? options.format
-      : detectFormat(content, options?.filename);
-  if (format === 'xlsx' && typeof content !== 'string') await preflightXlsxZip(content);
-  return parseDataset(content, options);
-};
-
-/**
  * The knowledge-base splitter, on the raw loader: never the wrapper that sends the job here (that
  * would queue the job behind itself). An xlsx passes the zip preflight inside `ExcelLoader`, before
  * exceljs inflates anything. The result is measured, not cut: it is copied back to the request
@@ -45,7 +29,6 @@ const runChunk = async (job: Extract<FileParseJob, { kind: 'chunk' }>) =>
   );
 
 const runJob = async (job: FileParseJob) => {
-  if (job.kind === 'dataset') return runDataset(job);
   if (job.kind === 'chunk') return runChunk(job);
 
   const loaded = assertFileLoaded(await loadFile(job.filePath));

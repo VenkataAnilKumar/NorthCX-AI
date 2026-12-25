@@ -31,8 +31,6 @@ describe('resolveNavPanelKey', () => {
     ['/northcx-team/resource/library/kb-1', 'northcx-team', 'resourceLibrary'],
     ['/resource/library/kb-1/folder', null, 'resourceLibrary'],
     ['/northcx-team/memory', 'northcx-team', 'memory'],
-    ['/northcx-team/eval', 'northcx-team', 'eval'],
-    ['/northcx-team/eval/bench/benchmark-1', 'northcx-team', 'evalBench'],
     ['/northcx-team/page/page-1', 'northcx-team', 'page'],
     ['/project/project-1', null, 'project'],
     ['/northcx-team/project/project-1/library/kb-1', 'northcx-team', 'project'],

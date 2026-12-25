@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { LayersEnum, MemorySourceType } from '@/types/userMemory';
 
 const SOURCE_ALIAS_MAP: Record<string, MemorySourceType> = {
-  benchmark_locomo: MemorySourceType.BenchmarkLocomo,
   chatTopic: MemorySourceType.ChatTopic,
   chatTopics: MemorySourceType.ChatTopic,
   chat_topic: MemorySourceType.ChatTopic,
@@ -42,7 +41,6 @@ export interface MemoryExtractionNormalizedPayload {
    * - `direct` processes the extraction within the webhook request itself.
    */
   mode: 'workflow' | 'direct';
-  sourceIds?: string[];
   sources: MemorySourceType[];
   to?: Date;
   topicCursor?: TopicWorkflowCursor;
@@ -66,7 +64,6 @@ export const memoryExtractionPayloadSchema = z.object({
   identityCursor: z.coerce.number().int().nonnegative().optional(),
   layers: z.array(z.nativeEnum(LayersEnum)).optional(),
   mode: z.enum(['workflow', 'direct']).optional(),
-  sourceIds: z.array(z.string()).optional(),
   sources: z.array(z.string()).optional(),
   toDate: z.coerce.date().optional(),
   topicCursor: z
@@ -133,7 +130,6 @@ export const normalizeMemoryExtractionPayload = (
     identityCursor: parsed.identityCursor ?? 0,
     layers: normalizeLayers(parsed.layers),
     mode: parsed.mode ?? 'workflow',
-    sourceIds: Array.from(new Set(parsed.sourceIds || [])).filter(Boolean),
     sources: normalizeSources(parsed.sources),
     to: parsed.toDate,
     topicCursor: parsed.topicCursor,
@@ -169,7 +165,6 @@ export const buildWorkflowPayloadInput = (
   identityCursor: payload.identityCursor,
   layers: payload.layers,
   mode: payload.mode,
-  sourceIds: payload.sourceIds,
   sources: payload.sources,
   toDate: payload.to,
   topicCursor: payload.topicCursor,

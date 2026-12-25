@@ -640,20 +640,6 @@ describe('AgentRuntimeService', () => {
       );
     });
 
-    it('should place evalContext on the world snapshot when provided', async () => {
-      mockQueueService.scheduleMessage.mockResolvedValueOnce('message-123');
-
-      const evalContext = { envPrompt: 'You are in a test environment' };
-      await service.createOperation({ ...mockParams, evalContext });
-
-      expect(mockCoordinator.saveAgentState).toHaveBeenCalledWith(
-        'test-operation-1',
-        expect.objectContaining({
-          world: expect.objectContaining({ eval: evalContext }),
-        }),
-      );
-    });
-
     it('should persist the system-message context on the world snapshot', async () => {
       mockQueueService.scheduleMessage.mockResolvedValueOnce('message-123');
 

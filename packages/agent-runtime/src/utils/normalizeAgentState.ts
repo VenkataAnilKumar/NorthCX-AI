@@ -35,7 +35,6 @@ const LEGACY_KEY_PATHS: Record<string, readonly string[]> = {
   deviceAccessPolicy: ['principal', 'policy', 'deviceAccess'],
   userAgent: ['principal', 'audit', 'userAgent'],
   // --- plan (the model config folds into the top-level slot it duplicated) ---
-  evalRuntime: ['plan', 'eval'],
   executionPlan: ['plan', 'execution'],
   modelRuntimeConfig: ['modelRuntimeConfig'],
   operationSkillSet: ['plan', 'skills'],
@@ -51,7 +50,6 @@ const LEGACY_KEY_PATHS: Record<string, readonly string[]> = {
   botPlatformContext: ['world', 'channel', 'botPlatform'],
   connectorOwnershipNote: ['world', 'connectorOwnershipNote'],
   discordContext: ['world', 'channel', 'discord'],
-  evalContext: ['world', 'eval'],
   projectInstructions: ['world', 'projectInstructions'],
   searchDecision: ['world', 'searchDecision'],
   userMemory: ['world', 'userMemory'],

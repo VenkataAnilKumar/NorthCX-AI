@@ -27,7 +27,6 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'customer-agents',
   'customers',
   'dashboard',
-  'eval',
   'goal',
   'goals',
   'group',

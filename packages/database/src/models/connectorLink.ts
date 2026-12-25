@@ -179,8 +179,8 @@ export class ConnectorLinkModel {
     private gateKeeper?: GateKeeper,
   ) {}
 
-  private scope = (db: NorthCXDatabase = this.db) =>
-    connectorAccessScope(db, { userId: this.userId, workspaceId: this.workspaceId });
+  private scope = () =>
+    connectorAccessScope({ userId: this.userId, workspaceId: this.workspaceId });
 
   /**
    * Decrypt a connector's stored credentials. `strict` throws on a value that
@@ -224,7 +224,7 @@ export class ConnectorLinkModel {
       const [row] = await tx
         .select(rowColumns)
         .from(userConnectors)
-        .where(and(eq(userConnectors.id, connectorId), this.scope(tx)))
+        .where(and(eq(userConnectors.id, connectorId), this.scope()))
         .for('update');
       if (!row) throw new ConnectorLinkNotFoundError('Connector not found');
 

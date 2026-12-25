@@ -123,7 +123,6 @@ import type {
 } from './types';
 import { createStepLockOwner } from './utils';
 
-export { createEvalToolGateHook, EVAL_TOOL_BLOCKED_ERROR } from './evalToolGateHook';
 export type { AgentRuntimeDelegate, AgentRuntimeServiceOptions } from './types';
 
 /**

@@ -38,7 +38,6 @@ import AppShellSkeleton, { APP_SHELL_FALLBACK_ID } from '@/spa/BootShell/AppShel
 import { loadRouteWithBuiltinToolSurfaces } from '@/spa/initialize/toolSurfaces';
 import { agentChatTopicListLoader } from '@/spa/router/agentChatTopicListLoader';
 import { agentPageChildren } from '@/spa/router/agentPageRoutes';
-import { evalRoute } from '@/spa/router/evalRoutes';
 import { homeInboxLoader } from '@/spa/router/homeInboxLoader';
 import {
   legacyCommunityRoutes,
@@ -302,9 +301,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
   },
 
   ...BusinessDesktopRoutesWithMainLayout,
-
-  // Eval routes
-  evalRoute,
 
   ...collaborationRoutes,
 

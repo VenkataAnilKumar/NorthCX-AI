@@ -14,7 +14,6 @@ import discover from './discover';
 import editor from './editor';
 import electron from './electron';
 import error from './error';
-import eval_ from './eval';
 import file from './file';
 import fileShare from './fileShare';
 import home from './home';
@@ -42,7 +41,6 @@ import plugin from './plugin';
 import portal from './portal';
 import project from './project';
 import providers from './providers';
-import ragEval from './ragEval';
 import selfLearning from './selfLearning';
 import setting from './setting';
 import spend from './spend';
@@ -73,7 +71,6 @@ const resources = {
   editor,
   electron,
   error,
-  'eval': eval_,
   file,
   fileShare,
   home,
@@ -101,7 +98,6 @@ const resources = {
   portal,
   providers,
   project,
-  ragEval,
   selfLearning,
   setting,
   spend,

@@ -21,7 +21,6 @@ export default {
   'createNew.name.placeholder': 'Knowledge base name',
   'createNew.name.required': 'Please enter a knowledge base name',
   'createNew.title': 'Create new knowledge base',
-  'tab.evals': 'Evaluations',
   'tab.files': 'Files',
   'tab.settings': 'Settings',
   'tab.testing': 'Recall testing',

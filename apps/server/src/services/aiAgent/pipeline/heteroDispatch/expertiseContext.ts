@@ -1,7 +1,6 @@
 import type { NorthCXDatabase } from '@northcx/database';
 import type { ExpertisePromptDomain, ExpertisePromptLesson } from '@northcx/prompts';
 import { promptExpertise } from '@northcx/prompts';
-import { RequestTrigger } from '@northcx/types';
 import pMap from 'p-map';
 
 import { ExpertiseModel } from '@/database/models/expertise';
@@ -109,7 +108,6 @@ export interface HeteroExpertiseContextDeps {
  * of which a hetero run never reaches (it is dispatched before them), so the
  * same gates are repeated here:
  * - the run user turned Self-evolving on in Labs;
- * - not an eval attempt, which sees only what its case declares;
  * - a share visitor reads the creator's learned expertise only when the share
  *   allows reading memory.
  *
@@ -121,11 +119,9 @@ export const buildHeteroExpertiseContext = async (
   params: {
     agentId: string;
     shareGate?: Pick<AgentShareGate, 'shareConfig'>;
-    trigger?: string;
   },
 ): Promise<string | undefined> => {
-  const { agentId, shareGate, trigger } = params;
-  if (trigger === RequestTrigger.Eval) return;
+  const { agentId, shareGate } = params;
   if (shareGate && !shareGate.shareConfig.allowReadMemory) return;
 
   try {

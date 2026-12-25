@@ -469,7 +469,6 @@ describe('prepareHeteroRun — overlapping reads', () => {
       expect(mocks.buildHeteroExpertiseContext).toHaveBeenCalledWith(deps, {
         agentId: 'agent-1',
         shareGate: undefined,
-        trigger: 'chat',
       });
       // The device dispatch builds its own context from this.
       expect(prepared.expertiseContext).toBe(expertise);

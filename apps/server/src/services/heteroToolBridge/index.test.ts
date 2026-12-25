@@ -474,15 +474,6 @@ describe('HeteroToolBridge.resolveRun', () => {
     expect(tooDeep.billingAgentId).toBeUndefined();
   });
 
-  it('refuses an eval run, which must not reach the user’s real memory', async () => {
-    await expect(
-      HeteroToolBridge.resolveRun(dbWith([{ ...operation, trigger: 'eval' }]), {
-        operationId: 'op_1',
-        userId: 'u_1',
-      }),
-    ).rejects.toThrow('eval runs');
-  });
-
   it('refuses a bot run, whose sender may not be the owner', async () => {
     const params = { operationId: 'op_1', userId: 'u_1' };
     await expect(

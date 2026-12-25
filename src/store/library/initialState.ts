@@ -1,11 +1,5 @@
-import { type KnowledgeBaseState } from '../library/slices/crud';
-import { initialKnowledgeBaseState } from '../library/slices/crud';
-import { type RAGEvalState } from '../library/slices/ragEval';
-import { initialDatasetState } from '../library/slices/ragEval';
+import { initialKnowledgeBaseState, type KnowledgeBaseState } from './slices/crud';
 
-export type KnowledgeBaseStoreState = KnowledgeBaseState & RAGEvalState;
+export type KnowledgeBaseStoreState = KnowledgeBaseState;
 
-export const initialState: KnowledgeBaseStoreState = {
-  ...initialKnowledgeBaseState,
-  ...initialDatasetState,
-};
+export const initialState: KnowledgeBaseStoreState = initialKnowledgeBaseState;

@@ -29,7 +29,6 @@ vi.mock('@/store/agentQuota', () => ({ useAgentQuotaStore: fakeStore() }));
 vi.mock('@/store/chat', () => ({ useChatStore: fakeStore() }));
 vi.mock('@/store/discover', () => ({ useDiscoverStore: fakeStore() }));
 vi.mock('@/store/document', () => ({ useDocumentStore: fakeStore() }));
-vi.mock('@/store/eval', () => ({ useEvalStore: fakeStore() }));
 vi.mock('@/store/expertise', () => ({ expertiseActions: { reset: expertiseReset } }));
 vi.mock('@/store/file', () => ({ useFileStore: fakeStore() }));
 vi.mock('@/store/home', () => ({ useHomeStore: fakeStore() }));

@@ -7,7 +7,6 @@ import type {
   BotPlatformContext,
   DiscordContext,
   DocumentReferenceItem,
-  EvalContext,
   FileContextConfig,
   GroupAgentBuilderContext,
   KnowledgeConfig,
@@ -131,7 +130,6 @@ export interface ContextWorldSnapshot {
   botPlatformContext?: BotPlatformContext;
   connectorOwnershipNote?: string;
   discordContext?: DiscordContext;
-  evalContext?: EvalContext;
   group?: AgentGroupConfig;
   inlineVisuals?: boolean;
   projectInstructions?: ProjectInstructionFile[];

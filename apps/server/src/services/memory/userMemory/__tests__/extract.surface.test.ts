@@ -8,7 +8,6 @@ import * as extractModule from '../extract';
 import { MemoryExtractionExecutor, MemoryExtractionWorkflowService } from '../extract';
 
 const privateConfig: MemoryExtractionPrivateConfig = {
-  agentBenchmarkLoCoMo: { model: 'benchmark-1', provider: 'provider-b' },
   agentConsolidation: { model: 'persona-1', provider: 'provider-s' },
   agentGateKeeper: { model: 'gate-1', provider: 'provider-g' },
   agentLayerExtractor: {
@@ -25,7 +24,6 @@ const privateConfig: MemoryExtractionPrivateConfig = {
   agentPersonaWriter: { model: 'persona-1', provider: 'provider-s' },
   concurrency: 1,
   embedding: { model: 'embed-1', provider: 'provider-e' },
-  featureFlags: { enableBenchmarkLoCoMo: false },
   observabilityS3: { enabled: false },
   webhook: {},
 };
@@ -101,7 +99,6 @@ describe('MemoryExtractionExecutor.runDirect', () => {
     forceAll: false,
     forceTopics: false,
     layers: [LayersEnum.Context],
-    sourceIds: [],
     sources: [MemorySourceType.ChatTopic],
     topicIds: ['topic-1', 'topic-2'],
     userIds: ['user-1'],
@@ -110,10 +107,6 @@ describe('MemoryExtractionExecutor.runDirect', () => {
   it.each([
     [{ userIds: [] }, 'Direct execution requires at least one user id.'],
     [{ topicIds: [] }, 'Direct chat_topic execution requires topicIds.'],
-    [
-      { sources: [MemorySourceType.BenchmarkLocomo], topicIds: [] },
-      'Direct benchmark_locomo execution requires sourceIds.',
-    ],
   ])('rejects %o', async (override, message) => {
     await expect(createExecutor().runDirect({ ...basePayload, ...override })).rejects.toThrow(
       message,

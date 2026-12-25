@@ -34,7 +34,6 @@ describe('normalizeAgentState', () => {
         devicePlatform: 'darwin',
         deviceSystemInfo: { workingDirectory: '/tmp' },
         discordContext: { guildId: 'g' },
-        evalContext: { caseId: 'c' },
         projectInstructions: [{ content: 'x', source: 'AGENTS.md' }],
         searchDecision: { enabledSearch: true },
         userId: 'u1',
@@ -52,7 +51,6 @@ describe('normalizeAgentState', () => {
         discord: { guildId: 'g' },
       },
       connectorOwnershipNote: 'note',
-      eval: { caseId: 'c' },
       group: { agentMap: {} },
       projectInstructions: [{ content: 'x', source: 'AGENTS.md' }],
       searchDecision: { enabledSearch: true },
@@ -145,7 +143,6 @@ describe('normalizeAgentState', () => {
         botContext: { applicationId: 'app-1', isOwner: true, platform: 'discord' },
         clientIp: '10.0.0.1',
         deviceAccessPolicy: { canUseDevice: false, reason: 'external-bot' },
-        evalRuntime: { caseId: 'case-1' },
         executionPlan: { kind: 'sandbox', target: 'sandbox' },
         modelRuntimeConfig: { model: 'gpt-4', provider: 'openai' },
         operationSkillSet: { enabledSkillIds: [], skills: [] },
@@ -169,7 +166,6 @@ describe('normalizeAgentState', () => {
       policy: { deviceAccess: { canUseDevice: false, reason: 'external-bot' } },
     });
     expect(normalized.plan).toEqual({
-      eval: { caseId: 'case-1' },
       execution: { kind: 'sandbox', target: 'sandbox' },
       skills: { enabledSkillIds: [], skills: [] },
       stream: false,

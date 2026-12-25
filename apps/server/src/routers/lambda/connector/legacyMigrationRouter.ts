@@ -3,7 +3,7 @@ import type { ConnectorVisibility } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import { withoutEvalConnectorMarker } from '@/database/models/connectorEval';
+import { withoutEvalConnectorMarker } from '@/database/models/connectorMetadataGuard';
 import { ConnectorSourceType, ConnectorStatus } from '@/database/schemas';
 import { router } from '@/libs/trpc/lambda';
 import { withServerOwnedMetadata } from '@/server/utils/connectorAttribution';

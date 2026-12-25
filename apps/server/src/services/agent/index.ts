@@ -90,8 +90,6 @@ export type AgentConfigWithId = NorthCXAgentConfig &
      * sub-agent reasoning choices over the user's model-instance defaults.
      */
     subAgentChatConfigOverride?: Partial<NorthCXAgentChatConfig>;
-    /** The run's own choice over the user's model setting; see `InternalExecAgentParams`. */
-    preserveThinkingOverride?: boolean | null;
   };
 
 interface AgentWelcomeData {

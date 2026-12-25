@@ -948,21 +948,6 @@ describe('serverMessagesEngine', () => {
       expect(result).toBeDefined();
     });
 
-    it('should forward evalContext when provided', async () => {
-      const messages = createBasicMessages();
-
-      const { messages: result } = await serverMessagesEngine({
-        evalContext: {
-          envPrompt: 'This is an evaluation environment',
-        },
-        messages,
-        model: 'gpt-4',
-        provider: 'openai',
-      });
-
-      expect(result).toBeDefined();
-    });
-
     it('should forward agentManagementContext when provided', async () => {
       const messages = createBasicMessages();
 

@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildFileParseWorker } from '../../../../../scripts/buildFileParseWorker.mjs';
 import { PARSED_FILE_CONTENT_MAX_CHARS } from '../document/parsedFileCap';
 import { FILE_PARSE_WORKER_PATH_ENV } from './artifact';
-import { FileParseError, parseDatasetInWorker, parseFileInWorker } from './index';
+import { FileParseError, parseFileInWorker } from './index';
 
 // The real build artifact in real processes: this is what a deployment runs. A 100k-row sparse range keeps
 // a worker busy for ~1.5s, which on the request thread would stall every timer for as long.
@@ -96,36 +96,6 @@ describe('file parse worker artifact', () => {
     },
     SPARSE_PARSE_TEST_TIMEOUT_MS,
   );
-
-  it(
-    'parses an eval dataset spreadsheet in the same bounded worker',
-    async () => {
-      const content = new Uint8Array(await readFile(SPARSE_XLSX));
-      const stop = trackTimerProgress();
-      let ticks = 0;
-
-      const result = await parseDatasetInWorker<{ totalCount: number }>(content, {
-        filename: 'sparse.xlsx',
-        preview: 50,
-      }).finally(() => {
-        ticks = stop();
-      });
-
-      expect(ticks).toBeGreaterThan(0);
-      expect(result.totalCount).toBeGreaterThan(0);
-    },
-    SPARSE_PARSE_TEST_TIMEOUT_MS,
-  );
-
-  it('parses CSV datasets and reports a broken JSON dataset as a parse failure', async () => {
-    await expect(
-      parseDatasetInWorker<{ totalCount: number }>('a,b\n1,2\n3,4\n', { format: 'csv' }),
-    ).resolves.toMatchObject({ totalCount: 2 });
-
-    const error = await parseDatasetInWorker('{not json', { format: 'json' }).catch((e) => e);
-    expect(error).toBeInstanceOf(FileParseError);
-    expect(error).toMatchObject({ code: 'PARSE_FAILED' });
-  });
 
   it('strips page wrappers for the page editor but keeps them for parseFile', async () => {
     const file = await write(

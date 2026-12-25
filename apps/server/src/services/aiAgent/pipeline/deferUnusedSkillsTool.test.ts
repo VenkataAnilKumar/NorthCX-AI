@@ -277,15 +277,11 @@ describe('deferUnusedSkillsTool', () => {
     );
   });
 
-  it('leaves the tool alone in custom mode, goal turns, exclusivePluginIds, or evalAllowedTools', () => {
+  it('leaves the tool alone in custom mode, goal turns, or with exclusivePluginIds', () => {
     expectUntouched(buildParams({ agentChatConfig: { toolMode: 'custom' } }));
     expectUntouched(buildParams({ isGoalTurn: true }));
     expectUntouched(buildParams({ exclusivePluginIds: [SkillsIdentifier] }));
     expectUntouched(buildParams({ exclusivePluginIds: [LegacySkillsIdentifier] }));
-    expectUntouched(
-      buildParams({ evalAllowedTools: [`${LegacySkillsIdentifier}____activateSkill`] }),
-    );
-    expectUntouched(buildParams({ evalAllowedTools: [skillsTool(SkillsApiName.activateSkill)] }));
   });
 
   it('drops builtin-skills completely on share runs with 0 surviving skills and updates activator', () => {

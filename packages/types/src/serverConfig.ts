@@ -95,7 +95,6 @@ export type IFeatureFlagsState = {
    */
   enableAgentStateParts: boolean | undefined;
   enableOnboardingV2: boolean | undefined;
-  enableRAGEval: boolean | undefined;
   enableSTT: boolean | undefined;
   /**
    * Leave copies of the operation tool set (and the deprecated top-level

@@ -288,7 +288,7 @@ describe('CompletionLifecycle.dispatchHooks — completion notification', () => 
   });
 
   // 'task' is TopicTrigger.RunTask (the task-runner funnel), not a RequestTrigger member.
-  it.each(['task', RequestTrigger.Bot, RequestTrigger.Eval, RequestTrigger.Api])(
+  it.each(['task', RequestTrigger.Bot, RequestTrigger.Api])(
     'does not notify for background %s-triggered completions',
     async (trigger) => {
       const lifecycle = buildLifecycle();

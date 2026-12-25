@@ -33,7 +33,6 @@ export const toContextSnapshot = ({
   enableMcpAppContext,
   enableHistoryCount,
   enableStaleToolResultTrim,
-  evalContext,
   expertise,
   forceFinish,
   formatHistorySummary,
@@ -127,7 +126,6 @@ export const toContextSnapshot = ({
     botPlatformContext,
     connectorOwnershipNote,
     discordContext,
-    evalContext,
     group: agentGroup,
     inlineVisuals,
     projectInstructions,
@@ -157,7 +155,6 @@ export const serverMessagesEngine = async (
 // Re-export types
 export type {
   BotPlatformContext,
-  EvalContext,
   ServerKnowledgeConfig,
   ServerMessagesEngineParams,
   ServerModelCapabilities,

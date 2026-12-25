@@ -1,5 +1,5 @@
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
-import type { MessagesEngineParams, NorthCXToolManifest } from '@northcx/context-engine';
+import type { MessagesEngineParams } from '@northcx/context-engine';
 import { ModelProvider } from 'model-bank/modelProvider';
 
 import type { ContextSnapshot } from './types';
@@ -18,31 +18,6 @@ const toolAnchoringProviders = new Set<string>([
   ModelProvider.NorthCX,
 ]);
 
-const CURRENT_DATE_LINE = /Current date: \d{4}-\d{2}-\d{2}/g;
-
-/**
- * A tool prompt that states the current date (web browsing does, from the
- * wall clock at load time) is rewritten to the attempt's clock, so the model
- * sees one consistent "today".
- */
-const pinManifestDates = (
-  manifests: NorthCXToolManifest[] | undefined,
-  clock: Date,
-  timezone: string,
-): NorthCXToolManifest[] | undefined => {
-  if (!manifests) return manifests;
-  const date = new Intl.DateTimeFormat('en-CA', {
-    day: '2-digit',
-    month: '2-digit',
-    timeZone: timezone,
-    year: 'numeric',
-  }).format(clock);
-  return manifests.map((manifest) => {
-    const systemRole = manifest.systemRole?.replaceAll(CURRENT_DATE_LINE, `Current date: ${date}`);
-    return systemRole === manifest.systemRole ? manifest : { ...manifest, systemRole };
-  });
-};
-
 /**
  * Turn a {@link ContextSnapshot} into the parameters the messages engine runs
  * on. Pure: the same snapshot always yields the same parameters, so hosts
@@ -53,17 +28,7 @@ export const buildMessagesEngineParams = (snapshot: ContextSnapshot): MessagesEn
 
   const enabledToolIds = tools?.enabledToolIds;
 
-  // An eval attempt runs on its case clock: every "today" the model sees —
-  // `{{date}}`, a tool prompt's current date — renders
-  // from the session date in the case timezone (UTC when none), never from the
-  // wall clock or the caller's timezone.
-  const evalClock = world?.evalContext?.sessionDate
-    ? new Date(world.evalContext.sessionDate)
-    : undefined;
-  const timezone = evalClock ? (world?.evalContext?.timezone ?? 'UTC') : world?.userTimezone;
-  const manifests = evalClock
-    ? pinManifestDates(tools?.manifests, evalClock, timezone!)
-    : tools?.manifests;
+  const timezone = world?.userTimezone;
   // The page agent's system role is only meaningful while a page is being
   // edited; hide it unless the run enabled the tool explicitly.
   const disabledToolIdentifiers =
@@ -129,7 +94,7 @@ export const buildMessagesEngineParams = (snapshot: ContextSnapshot): MessagesEn
         toolAnchoringProviders.has(model.provider) ||
         !builtInProviders.has(model.provider),
       disabledToolIdentifiers,
-      manifests: withRuntimePrompt ? manifests : [],
+      manifests: withRuntimePrompt ? tools?.manifests : [],
       tools: enabledToolIds,
     },
     ...(withRuntimePrompt &&
@@ -139,7 +104,6 @@ export const buildMessagesEngineParams = (snapshot: ContextSnapshot): MessagesEn
     fileContext: fileContext ?? { enabled: true, includeFileUrl: true },
     variableGenerators: createVariableGenerators({
       model: model.model,
-      now: evalClock ? () => evalClock : undefined,
       provider: model.provider,
       timezone,
       variables,
@@ -151,7 +115,6 @@ export const buildMessagesEngineParams = (snapshot: ContextSnapshot): MessagesEn
       botPlatformContext: world?.botPlatformContext,
       connectorOwnershipNote: world?.connectorOwnershipNote,
       discordContext: world?.discordContext,
-      evalContext: world?.evalContext,
       inlineVisuals: world?.inlineVisuals,
       projectInstructions: world?.projectInstructions,
       userMemory: withRuntimePrompt ? world?.userMemory : undefined,

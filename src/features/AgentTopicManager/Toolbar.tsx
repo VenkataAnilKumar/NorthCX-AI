@@ -31,7 +31,6 @@ import {
   MoreHorizontal,
   Plus,
   Share2,
-  TestTubeIcon,
   Webhook,
   X,
 } from 'lucide-react';
@@ -179,7 +178,6 @@ const TRIGGER_OPTIONS: TriggerFilter[] = [
   'webhook',
   'api',
   'task',
-  'eval',
 ];
 
 const TRIGGER_ICON: Record<TriggerFilter, LucideIcon> = {
@@ -187,7 +185,6 @@ const TRIGGER_ICON: Record<TriggerFilter, LucideIcon> = {
   bot: Bot,
   channel: Hash,
   chat: MessageCircle,
-  eval: TestTubeIcon,
   share: Share2,
   task: ListTodoIcon,
   webhook: Webhook,

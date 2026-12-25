@@ -266,7 +266,6 @@
     "@northcx/editor-runtime": "workspace:*",
     "@northcx/electron-client-ipc": "workspace:*",
     "@northcx/env": "workspace:*",
-    "@northcx/eval-dataset-parser": "workspace:*",
     "@northcx/eval-rubric": "workspace:*",
     "@northcx/fetch-sse": "workspace:*",
     "@northcx/file-loaders": "workspace:*",

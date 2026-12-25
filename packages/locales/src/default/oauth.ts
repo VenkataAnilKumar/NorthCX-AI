@@ -58,8 +58,6 @@ export default {
   'consent.scope.agent-write': 'Create, edit and delete your assistants',
   'consent.scope.chat-read': 'Read your conversations, topics and messages',
   'consent.scope.chat-write': 'Send messages and manage your conversations',
-  'consent.scope.eval-read': 'View your evaluations and their results',
-  'consent.scope.eval-write': 'Create and run evaluations',
   'consent.scope.file-read': 'View and download your files',
   'consent.scope.file-write': 'Upload, edit and delete your files',
   'consent.scope.knowledge-read': 'Read your knowledge bases and documents',

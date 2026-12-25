@@ -18,11 +18,9 @@ import type {
   WorkspaceInitResult,
 } from '@northcx/types';
 
-import type { EvalContext } from '@/server/modules/Mecha/ContextEngineering/types';
 import type { AgentConfigWithId } from '@/server/services/agent';
 import type { ClientRunSnapshot } from '@/server/services/agentRuntime/foregroundOperation';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
-import type { EvalRuntimeContext } from '@/server/services/agentRuntime/types';
 import type {
   WebhookRouteGrant,
   webhookRouteGrantKey,
@@ -190,11 +188,11 @@ export interface InternalExecAgentParams extends ExecAgentParams {
   createdThreadId?: string;
   /** Cron job ID that triggered this execution (if trigger is 'cron') */
   cronJobId?: string;
-  /** Disable only local-system while preserving other tools. Useful for signal-only evals. */
+  /** Disable only local-system while preserving other tools. */
   disableLocalSystem?: boolean;
   /** Disable the self-iteration declaration tool for reviewer/runtime paths. */
   disableSelfFeedbackIntentTool?: boolean;
-  /** Disable all tools (no plugins, no system manifests). Useful for eval/benchmark scenarios. */
+  /** Disable all tools (no plugins, no system manifests). */
   disableTools?: boolean;
   /** Discord context for injecting channel/guild info into agent system message */
   discordContext?: any;
@@ -206,10 +204,6 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    * Requires `suppressUserMessage` (the turn runs off existing history).
    */
   ephemeralUserMessage?: string;
-  /** Eval context for injecting environment prompts into system message */
-  evalContext?: EvalContext;
-  /** Eval execution controls, such as fixture tool forwarding. */
-  evalRuntime?: EvalRuntimeContext;
   /**
    * Restrict this orchestration turn to exactly these plugins. Unlike
    * `additionalPluginIds`, this excludes the agent's pinned and default tools
@@ -283,11 +277,6 @@ export interface InternalExecAgentParams extends ExecAgentParams {
   parentMessageId?: string;
   /** User turn already saved and verified by a trusted server dispatcher. */
   persistedUserMessageId?: string;
-  /**
-   * This run's own choice on replaying historical reasoning, over the user's
-   * setting for the model; `null` means none is sent. Set by evals only.
-   */
-  preserveThinkingOverride?: boolean | null;
   /**
    * A server-started turn that takes over where a finished run left off (the
    * server-side drain of queued follow-ups). Non-interactive thread starts

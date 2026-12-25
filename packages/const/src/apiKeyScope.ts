@@ -40,8 +40,6 @@ export const API_KEY_SCOPES = [
    * required alongside `agent:write`, so it only ever narrows.
    */
   'agent:transfer',
-  'eval:read',
-  'eval:write',
   'chat:read',
   'chat:write',
   'model:invoke',
@@ -424,8 +422,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // bot lookup as agentBotProvider
   agentBotWake: 'blocked',
   agentDocument: rw('knowledge:read', 'knowledge:write'),
-  agentEval: 'blocked',
-  agentEvalExternal: 'blocked',
   // the owner's inbox page lists the agent's inbox keys beside its queued runs; keys are
   // managed like `apiKey`, so restricted API keys must not read them (the agent itself uses
   // the REST inbox, `/api/v1/agent/inbox`)
@@ -559,7 +555,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // project environments and working directories: same agent domain as `project`
   projectWorkingDirectory: rw('agent:read', 'agent:write'),
   pushToken: 'blocked',
-  ragEval: 'blocked',
   recent: rw('chat:read', null),
   referral: 'blocked',
   resourcePermission: 'blocked',

@@ -29,8 +29,6 @@ import { stateHasEntityFileEdits } from '@/server/services/workRegistration';
 
 import { hookDispatcher } from '../hooks';
 import { completeDeferredShell } from './asyncShellResult';
-import { createEvalConnectorHook } from './evalConnectorHook';
-import { createEvalToolGateHook } from './evalToolGateHook';
 import { DurableStatusUnavailableError } from './executionErrors';
 import { withGraphSteerReopen } from './graphSteerReopen';
 import type { AgentRuntimeServiceContext } from './types';
@@ -315,30 +313,6 @@ export async function createAgentRuntime(
     operationId,
     userId: origin?.userId,
   };
-
-  // The gate registers first so a refused call never reaches the forwarder.
-  if (origin?.trigger === RequestTrigger.Eval && plan?.eval?.allowedTools) {
-    hookDispatcher.registerRuntimeToolHooks(operationId, [
-      createEvalToolGateHook(plan.eval.allowedTools),
-    ]);
-  }
-
-  if (
-    origin?.trigger === RequestTrigger.Eval &&
-    (plan?.eval?.connectorSnapshots || plan?.eval?.toolForwarding)
-  ) {
-    hookDispatcher.registerRuntimeToolHooks(operationId, [
-      createEvalConnectorHook(
-        { db: deps.serverDB, userId: deps.userId, workspaceId: deps.workspaceId },
-        plan.eval.connectorSnapshots ?? {},
-        {
-          attemptId: plan.eval.attemptId,
-          caseId: plan.eval.caseId,
-          legacyIdentifiers: Object.keys(plan.eval.toolForwarding ?? {}),
-        },
-      ),
-    ]);
-  }
 
   const agent = deps.agentFactory
     ? deps.agentFactory(generalConfig)

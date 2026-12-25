@@ -294,18 +294,6 @@ export const serverConfigKeys = {
   get: 'serverConfig:get' as const,
 };
 
-// ---- RAG eval -----------------------------------------------------------
-export const ragEvalKeys = {
-  datasetList: def('ragEval:datasetList', (knowledgeBaseId?: string) => [
-    'ragEval:datasetList',
-    knowledgeBaseId,
-  ]),
-  evaluationList: def('ragEval:evaluationList', (knowledgeBaseId?: string) => [
-    'ragEval:evaluationList',
-    knowledgeBaseId,
-  ]),
-};
-
 // ---- device -------------------------------------------------------------
 export const deviceKeys = {
   cliUpdateState: def('device:cliUpdateState', (workspaceId: string | null, deviceId: string) => [
@@ -709,7 +697,6 @@ export const swrKeys = {
   ollama: ollamaKeys,
   onboarding: onboardingKeys,
   openInApp: openInAppKeys,
-  ragEval: ragEvalKeys,
   recommendations: recommendationsKeys,
   serverConfig: serverConfigKeys,
   share: shareKeys,
