@@ -38,7 +38,17 @@ export const useConversation = (sessionId: string) =>
     REFRESH,
   );
 
-export const useCustomerAgents = () => useClientDataSWR(['northcx', 'agents'], sharedApi.agents);
+/** Every agent that is live, also the ones that work for the team. */
+export const useAgents = () => useClientDataSWR(['northcx', 'agents'], sharedApi.agents);
+
+/** Only the live agents that answer customers. */
+export const useCustomerAgents = () => {
+  const { data, error } = useAgents();
+  return {
+    data: useMemo(() => data?.filter(({ audience }) => audience === 'customer'), [data]),
+    error,
+  };
+};
 
 export const useAutomations = () =>
   useClientDataSWR(['northcx', 'automations'], sharedApi.automations, {

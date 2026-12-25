@@ -26,6 +26,20 @@ export interface AccessKeyList {
   roles: Record<string, string[]>;
 }
 
+/** An agent that has versions, but none that is live. */
+export interface AgentDraft {
+  audience: 'customer' | 'staff';
+  author: string;
+  createdAt: number;
+  id: string;
+  /** Its newest version. */
+  version: number;
+}
+
+export interface AgentDraftList {
+  drafts: AgentDraft[];
+}
+
 export interface AgentList {
   agents: AgentSummary[];
 }
@@ -37,6 +51,8 @@ export interface AgentScore {
 }
 
 export interface AgentSummary {
+  /** A staff assistant works for the team and never answers customers. */
+  audience: 'customer' | 'staff';
   /** Names the exact definition. */
   digest: string | null;
   forcedTopics: string[];
@@ -49,6 +65,27 @@ export interface AgentSummary {
   outputGuardrails: string[];
   tools: AgentTool[];
   version: number | null;
+}
+
+/** A ready-made agent, to fill in and save as a first version. */
+export interface AgentTemplate {
+  audience: 'customer' | 'staff';
+  category: string;
+  channels: string[];
+  description: string;
+  does: string[];
+  id: string;
+  intent: string;
+  needs: Record<string, unknown>;
+  notes: string;
+  parameters: TemplateParameter[];
+  provenance: Record<string, unknown>;
+  requiresTools: string[];
+  /** How many tests come with it. */
+  scenarios: number;
+  sees: string[];
+  title: string;
+  version: string;
 }
 
 export interface AgentTool {
@@ -902,6 +939,15 @@ export interface HandoffReply {
   sent: boolean;
 }
 
+export interface HubBody {
+  agentId: string;
+  by?: string | null;
+  /** Refuse if there is already an agent with this id, instead of adding a version to it. */
+  mustBeNew?: boolean;
+  note?: string | null;
+  params?: Record<string, unknown>;
+}
+
 export interface JudgeBody {
   sessionId: string;
 }
@@ -1022,6 +1068,8 @@ export interface LimitsSaved {
 
 export interface LiveAgent {
   agentId: string;
+  /** The server has its own file for this agent, which is used when no version is live. */
+  baseline: boolean;
   digest: string | null;
   environment: string;
   /** Null while the server's own file is used and nothing was ever released. */
@@ -1747,6 +1795,36 @@ export interface TagAdded {
 export interface TagRemoved {
   removed: boolean;
   tags: string[];
+}
+
+export interface TemplateInstalled {
+  agent: string;
+  install: Record<string, unknown>;
+  live: boolean;
+  requirements: Record<string, unknown>;
+  scenariosSaved: string[];
+  tests: TemplateTests;
+  version: number;
+}
+
+export interface TemplateList {
+  templates: AgentTemplate[];
+}
+
+export interface TemplateParameter {
+  default: string | null;
+  description: string;
+  name: string;
+  required: boolean;
+}
+
+export interface TemplateTests {
+  counts?: Record<string, number> | null;
+  passed?: boolean | null;
+  ran: boolean;
+  /** Why they did not run. */
+  reason?: string | null;
+  runId?: string | null;
 }
 
 export interface TokenUse {

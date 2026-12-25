@@ -7,6 +7,12 @@ export const useOverview = () =>
 
 export const useActions = () => useClientDataSWR(['northcx', 'actions'], api.actions);
 
+/** Agents that nobody can reach yet. */
+export const useAgentDrafts = () => useClientDataSWR(['northcx', 'agentDrafts'], api.agentDrafts);
+
+export const useAgentTemplates = () =>
+  useClientDataSWR(['northcx', 'agentTemplates'], api.agentTemplates);
+
 export const useLiveAgent = (id: string) =>
   useClientDataSWR(['northcx', 'liveAgent', id], () => api.liveAgent(id));
 

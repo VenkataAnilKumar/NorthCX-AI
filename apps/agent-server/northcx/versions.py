@@ -90,6 +90,7 @@ class VersionRepo(Protocol):
     async def get(self, version_id: str) -> AgentVersion | None: ...
     async def get_number(self, agent_id: str, number: int) -> AgentVersion | None: ...
     async def list(self, agent_id: str) -> list[AgentVersion]: ...
+    async def latest(self) -> list[AgentVersion]: ...                                    # the newest version of every agent
 
 
 class ReleaseRepo(Protocol):
@@ -119,6 +120,10 @@ class InMemoryVersions:
 
     async def list(self, agent_id: str) -> list[AgentVersion]:
         return sorted((v for v in self._items if v.agent_id == agent_id), key=lambda v: v.number, reverse=True)
+
+    async def latest(self) -> list[AgentVersion]:
+        newest = {v.agent_id: v for v in sorted(self._items, key=lambda v: v.number)}
+        return [newest[k] for k in sorted(newest)]
 
 
 class InMemoryReleases:

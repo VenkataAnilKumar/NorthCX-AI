@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   answer,
+  expectPosted,
   fetchMock,
   KEY,
   mockAgentServer,
@@ -30,6 +31,31 @@ describe('AgentsApi', () => {
       status: 'completed',
       toolsCalled: [],
     });
+  });
+
+  it('gives nothing for an agent that is not live, and still fails when the server does', async () => {
+    answer({ error: { message: "Unknown agent 'returns'" } }, 404);
+    expect(await service.liveAgent('returns')).toBeNull();
+    answer({ error: { message: 'down' } }, 503);
+    await expect(service.liveAgent('returns')).rejects.toThrow('down');
+  });
+
+  it('makes a new agent from a template, never a version of one that exists', async () => {
+    answer({ agent: 'returns', tests: { passed: true, ran: true }, version: 1 }, 201);
+    const input = {
+      id: 'returns',
+      params: { company_name: 'Acme' },
+      template: 'returns-and-refunds',
+    };
+    expect(await service.createAgent(input)).toEqual({ passed: true, version: 1 });
+    expectPosted('/v1/templates/returns-and-refunds/install', {
+      agentId: 'returns',
+      mustBeNew: true,
+      params: { company_name: 'Acme' },
+    });
+
+    answer({ agent: 'returns', tests: { ran: false, reason: 'busy' }, version: 1 }, 201);
+    expect(await service.createAgent(input)).toEqual({ passed: null, version: 1 });
   });
 
   describe('releases that need a second person', () => {

@@ -44,6 +44,7 @@
   "GET /scim/v2/Users": "/scim/v2/Users -> list_users",
   "GET /scim/v2/Users/x": "/scim/v2/Users/{user_id} -> get_user",
   "GET /sdk/x": "/sdk/{name} -> sdk_file",
+  "GET /v1/agent-drafts": "/v1/agent-drafts -> agent_drafts",
   "GET /v1/agents": "/v1/agents -> list_agents",
   "GET /v1/agents/x/environments": "/v1/agents/{agent_id}/environments -> agent_environments",
   "GET /v1/agents/x/live": "/v1/agents/{agent_id}/live -> live",
@@ -541,6 +542,11 @@
    "GET",
    "/sdk/{name}",
    "sdk_file"
+  ],
+  [
+   "GET",
+   "/v1/agent-drafts",
+   "agent_drafts"
   ],
   [
    "GET",

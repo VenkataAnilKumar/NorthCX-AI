@@ -34,7 +34,7 @@ NorthCX-AI is the app where your team works alongside customer-service agents. T
 
 **Build**
 
-- **Agents:** change an agent's instructions and actions, try it, and make a version live.
+- **Agents:** start from one of 15 ready-made agents, change an agent's instructions and actions, try it, and make a version live.
 - **Knowledge:** keep the documents agents answer from, and see which are out of date.
 - **Simulations:** test an agent on sample conversations, including attacks.
 - **Automations:** set up jobs that run on a schedule, when something happens, when another system calls or when someone starts them.

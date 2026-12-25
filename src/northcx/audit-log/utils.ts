@@ -61,6 +61,7 @@ export const ACTIONS: Record<string, string> = {
   'handoff.assist': 'Asked for a suggested reply',
   'handoff.reply': 'Replied to a customer',
   'handoff.resolve': 'Finished a conversation',
+  'hub.install': 'Made an agent from a template',
   'key.create': 'Added an access key',
   'key.revoke': 'Removed an access key',
   'knowledge.crawl.start': 'Read a website',

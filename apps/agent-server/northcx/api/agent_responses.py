@@ -16,6 +16,7 @@ class AgentTool(Response):
 
 class AgentSummary(Response):
     id: str
+    audience: Literal["customer", "staff"] = Field(description="A staff assistant works for the team and never answers customers.")
     version: int | None
     digest: str | None = Field(description="Names the exact definition.")
     instructions: str
@@ -30,6 +31,68 @@ class AgentSummary(Response):
 
 class AgentList(Response):
     agents: list[AgentSummary]
+
+
+class AgentDraft(Response):
+    """An agent that has versions, but none that is live."""
+    id: str
+    audience: Literal["customer", "staff"]
+    version: int = Field(description="Its newest version.")
+    author: str
+    createdAt: float
+
+
+class AgentDraftList(Response):
+    drafts: list[AgentDraft]
+
+
+class TemplateParameter(Response):
+    name: str
+    description: str
+    default: str | None
+    required: bool
+
+
+class AgentTemplate(Response):
+    """A ready-made agent, to fill in and save as a first version."""
+    id: str
+    title: str
+    description: str
+    intent: str
+    parameters: list[TemplateParameter]
+    requiresTools: list[str]
+    scenarios: int = Field(description="How many tests come with it.")
+    audience: Literal["customer", "staff"]
+    category: str
+    channels: list[str]
+    version: str
+    notes: str
+    sees: list[str]
+    does: list[str]
+    provenance: dict[str, Any]
+    needs: dict[str, Any]
+
+
+class TemplateList(Response):
+    templates: list[AgentTemplate]
+
+
+class TemplateTests(Response):
+    ran: bool
+    runId: str | None = None
+    passed: bool | None = None
+    counts: dict[str, int] | None = None
+    reason: str | None = Field(default=None, description="Why they did not run.")
+
+
+class TemplateInstalled(Response):
+    agent: str
+    version: int
+    live: bool
+    requirements: dict[str, Any]
+    scenariosSaved: list[str]
+    tests: TemplateTests
+    install: dict[str, Any]
 
 
 class Version(Response):
@@ -146,6 +209,7 @@ class LiveAgent(Response):
     environment: str
     servedFrom: str
     source: str
+    baseline: bool = Field(description="The server has its own file for this agent, which is used when no version is live.")
     version: int | None
     digest: str | None
     release: Release | None = Field(description="Null while the server's own file is used and nothing was ever released.")

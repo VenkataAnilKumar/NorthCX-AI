@@ -1,8 +1,10 @@
 import type {
   AgentServer,
   NorthCXAgentSpec,
+  NorthCXAgentTemplate,
   NorthCXAgentVersionDetail,
   NorthCXLiveAgent,
+  NorthCXNewAgent,
   NorthCXReleaseDecision,
   NorthCXReleaseOutcome,
   NorthCXReleaseRequests,
@@ -10,7 +12,7 @@ import type {
   NorthCXTryTurn,
 } from '@northcx/types';
 
-import { MODEL_TIMEOUT_MS, NorthCXClient } from '@/server/northcx/shared/client';
+import { MODEL_TIMEOUT_MS, NorthCXClient, NorthCXError } from '@/server/northcx/shared/client';
 
 const SIGNED_IN = 'sso: ';
 
@@ -27,7 +29,39 @@ export class AgentsApi extends NorthCXClient {
   /** Everything this agent server lets an agent do. */
   actions = async () => (await this.request<AgentServer.Catalog>('/v1/catalog')).tools;
 
-  liveAgent = (id: string) => this.request<NorthCXLiveAgent>(`${agentPath(id)}/live`);
+  /** Nothing, if no version of it is live. */
+  liveAgent = (id: string) =>
+    this.request<NorthCXLiveAgent>(`${agentPath(id)}/live`).catch((error: unknown) => {
+      if (error instanceof NorthCXError && error.status === 404) return null;
+      throw error;
+    });
+
+  /** Agents that have versions, but none that is live. */
+  agentDrafts = async () =>
+    (await this.request<AgentServer.AgentDraftList>('/v1/agent-drafts')).drafts;
+
+  /** Ready-made agents to start from. */
+  agentTemplates = async (): Promise<NorthCXAgentTemplate[]> => {
+    const { templates } = await this.request<AgentServer.TemplateList>('/v1/templates');
+    return templates.map(({ audience, description, id, parameters, requiresTools, title }) => ({
+      audience,
+      description,
+      id,
+      parameters,
+      requiresTools,
+      title,
+    }));
+  };
+
+  /** Saves the template's first version and its tests, and runs them. Nobody gets the agent until it is released. */
+  createAgent = async ({ id, params, template }: NorthCXNewAgent) => {
+    const { tests, version } = await this.request<AgentServer.TemplateInstalled>(
+      `/v1/templates/${encodeURIComponent(template)}/install`,
+      { agentId: id, mustBeNew: true, params } satisfies AgentServer.HubBody,
+      { timeout: MODEL_TIMEOUT_MS },
+    );
+    return { passed: tests.ran ? tests.passed === true : null, version };
+  };
 
   agentVersions = async (id: string) =>
     (await this.request<AgentServer.VersionList>(`${agentPath(id)}/versions`)).versions;

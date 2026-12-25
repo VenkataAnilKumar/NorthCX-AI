@@ -27,7 +27,7 @@ import { agentDraft, requestsOn, specOf } from './utils';
 
 interface VersionProps {
   actions: NorthCXAction[];
-  live: NorthCXLiveAgent;
+  live: NorthCXLiveAgent | null;
   number: number | null;
   spec: NorthCXAgentSpec;
   written?: { author: string; createdAt: number; note: string | null };
@@ -43,9 +43,9 @@ const Version = ({ actions, live, number, spec, written }: VersionProps) => (
         {written.note && <Hint>“{written.note}”</Hint>}
       </Flexbox>
     )}
-    {number !== live.version && (
+    {live && number !== live.version && (
       <Flexbox gap={10}>
-        <Heading>What changes for customers</Heading>
+        <Heading>What changes when it goes live</Heading>
         <AgentChanges after={spec} before={live.spec} />
       </Flexbox>
     )}
@@ -66,7 +66,7 @@ interface AgentPageProps {
   onOpen: (version?: number) => void;
   /** What is live has changed. */
   onReleased: () => Promise<unknown>;
-  /** The version to show; without one, what is live. */
+  /** The version to show; without one, what is live, or else the newest. */
   version?: number;
 }
 
@@ -76,14 +76,23 @@ export const AgentPage = memo<AgentPageProps>((props) => {
   const actions = useActions();
   const live = useLiveAgent(id);
   const versions = useAgentVersions(id);
-  const shown = useAgentVersion(id, version);
-  const all = [actions, live, versions, ...(version ? [shown] : [])];
+  const number = version ?? (live.data === null ? versions.data?.[0]?.number : undefined);
+  const shown = useAgentVersion(id, number);
+  const all = [actions, live, versions, ...(number ? [shown] : [])];
   const failed = all.find(({ data, error }) => error && !data);
 
   if (failed)
     return <LoadError error={failed.error} onRetry={() => all.map(({ mutate }) => mutate())} />;
-  if (!actions.data || !live.data || !versions.data || (version && !shown.data))
+  if (!actions.data || live.data === undefined || !versions.data || (number && !shown.data))
     return <Loading debugId={'NorthCXAgent'} />;
+  const spec = shown.data?.spec ?? live.data?.spec;
+  if (!spec)
+    return (
+      <LoadError
+        error={new Error('There is no agent with this name.')}
+        onRetry={() => all.map(({ mutate }) => mutate())}
+      />
+    );
 
   return (
     <LoadedAgent
@@ -91,7 +100,7 @@ export const AgentPage = memo<AgentPageProps>((props) => {
       actions={actions.data}
       key={`${id} ${version} ${props.editing}`}
       live={live.data}
-      spec={shown.data?.spec ?? live.data.spec}
+      spec={spec}
       versions={versions.data}
       onReleased={() => Promise.all([live.mutate(), versions.mutate(), props.onReleased()])}
       onSaved={() => versions.mutate()}
@@ -101,7 +110,7 @@ export const AgentPage = memo<AgentPageProps>((props) => {
 
 interface LoadedAgentProps extends AgentPageProps {
   actions: NorthCXAction[];
-  live: NorthCXLiveAgent;
+  live: NorthCXLiveAgent | null;
   onSaved: () => Promise<unknown>;
   spec: NorthCXAgentSpec;
   versions: NonNullable<ReturnType<typeof useAgentVersions>['data']>;
@@ -126,9 +135,9 @@ const LoadedAgent = memo<LoadedAgentProps>(
     const canTry = useCan('simulations:run') && spec.audience !== 'staff';
     const requests = useReleaseRequests(id).data?.requests ?? [];
     const [draft, setDraft] = useState(() => agentDraft(spec));
-    const number = version ?? live.version;
+    const number = version ?? (live ? live.version : versions[0].number);
     const summary = versions.find((item) => item.number === number);
-    const isLive = number === live.version;
+    const isLive = !!live && number === live.version;
     const form = editing && canChange;
     // Someone may have saved a version after the one being changed, and never made it live.
     const newer = versions[0]?.number > (number ?? 0) && !versions[0].everReleased && versions[0];
@@ -144,7 +153,7 @@ const LoadedAgent = memo<LoadedAgentProps>(
         list={
           <Rows>
             {versions.map((item) => {
-              const current = item.number === live.version;
+              const current = item.number === live?.version;
               const waits = !current && requestsOn(requests, item.number).waiting.length > 0;
               return (
                 <Row
@@ -169,7 +178,7 @@ const LoadedAgent = memo<LoadedAgentProps>(
                 </Row>
               );
             })}
-            {live.version === null && (
+            {live?.version === null && (
               <Row
                 actor={'agent'}
                 icon={FileTextIcon}
@@ -187,10 +196,18 @@ const LoadedAgent = memo<LoadedAgentProps>(
             canTry && (
               <AgentTry spec={draft.instructions.trim() ? specOf(spec, draft) : undefined} />
             )
-          ) : isLive ? (
+          ) : live && isLive ? (
             <LivePanel id={id} live={live} onReleased={onReleased} />
           ) : (
-            summary && <ReleasePanel id={id} version={summary} onReleased={onReleased} />
+            summary && (
+              <ReleasePanel
+                id={id}
+                isServed={!!live}
+                spec={spec}
+                version={summary}
+                onReleased={onReleased}
+              />
+            )
           )
         }
         tools={

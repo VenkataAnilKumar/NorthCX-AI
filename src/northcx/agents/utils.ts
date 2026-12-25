@@ -1,6 +1,7 @@
 import type {
   NorthCXAction,
   NorthCXAgentSpec,
+  NorthCXAgentTemplate,
   NorthCXChecklist,
   NorthCXReleaseRequest,
   NorthCXTryAnswer,
@@ -9,6 +10,7 @@ import type {
 import { diffWordsWithSpace } from 'diff';
 import isEqual from 'fast-deep-equal';
 
+import { humanize, idFrom } from '@/northcx/shared/format';
 import { testTitle } from '@/northcx/shared/testing';
 
 /** The parts of an agent the form can change. The rest of its definition is kept as it is. */
@@ -57,6 +59,38 @@ export const actionsFor = (spec: NorthCXAgentSpec, catalog: NorthCXAction[]) => 
   missing: spec.tools.filter((name) => !catalog.some((action) => action.name === name)),
   offered: catalog.filter(({ audience }) => audience === (spec.audience ?? 'customer')),
 });
+
+type TemplateParameter = NorthCXAgentTemplate['parameters'][number];
+
+/** The template asks for the name of an action rather than for words. */
+export const picksAction = ({ name }: TemplateParameter) => name.endsWith('_tool');
+
+export const describeParameter = ({ description, name }: TemplateParameter) =>
+  description ? description.replaceAll(/\btool\b/g, 'action') : humanize(name);
+
+/** Templates decide by themselves when to act, so an action nothing would hold back is not offered. */
+export const actionsForTemplate = ({ audience }: NorthCXAgentTemplate, catalog: NorthCXAction[]) =>
+  catalog.filter((action) => action.audience === audience && !isUnsupervised(action, []));
+
+/** Actions the template cannot do without and that nobody can choose. */
+export const missingFor = (
+  { parameters, requiresTools }: NorthCXAgentTemplate,
+  catalog: NorthCXAction[],
+) => {
+  const chosen = new Set(parameters.filter(picksAction).map((one) => one.default));
+  return requiresTools.filter(
+    (name) => name && !chosen.has(name) && !catalog.some((action) => action.name === name),
+  );
+};
+
+/** The server takes 2 to 40 characters, starting with a letter. */
+export const agentIdFrom = (name: string) => {
+  const id = idFrom(name, '')
+    .replace(/^[^a-z]+/, '')
+    .slice(0, 40)
+    .replace(/-+$/, '');
+  return id.length > 1 ? id : undefined;
+};
 
 const SHOWN = new Set(['approvals', 'instructions', 'tools']);
 
@@ -151,6 +185,10 @@ export const requestsOn = (requests: NorthCXReleaseRequest[], version: number) =
     waiting: [latest, ...older].filter((request) => request?.status === 'pending'),
   };
 };
+
+/** Who gets an agent once it is live, as the start of a sentence. */
+export const usersOf = ({ audience }: Pick<NorthCXAgentSpec, 'audience'>) =>
+  audience === 'staff' ? 'Your team' : 'Customers';
 
 export interface Exchange {
   answer: NorthCXTryAnswer;

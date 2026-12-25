@@ -16,6 +16,20 @@ const agentSpec = z.looseObject({
 export const agentsRoutes = {
   actions: connectedProcedure.query(({ ctx }) => call(ctx.northcx.actions)),
 
+  agentDrafts: connectedProcedure.query(({ ctx }) => call(ctx.northcx.agentDrafts)),
+
+  agentTemplates: connectedProcedure.query(({ ctx }) => call(ctx.northcx.agentTemplates)),
+
+  createAgent: personProcedure
+    .input(
+      z.object({
+        id: z.string().regex(/^[a-z][\d_a-z-]{1,39}$/),
+        params: z.record(z.string().max(100), z.string().max(1000)),
+        template: id,
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.createAgent(input))),
+
   agentVersion: connectedProcedure
     .input(z.object({ id, version }))
     .query(({ ctx, input }) => call(() => ctx.northcx.agentVersion(input.id, input.version))),

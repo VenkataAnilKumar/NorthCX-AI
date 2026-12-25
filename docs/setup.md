@@ -90,6 +90,12 @@ The fourth line prints your access key once. Keep it for the next step.
 2. Open **Inbox** and paste your access key. Then add one for each person under **People and keys**, because the audit log records the key's name. The app shows a new key once.
 3. The key's role decides what each person can do: `admin`, `release_manager`, `developer`, `reviewer`, `auditor` or `viewer`. With a viewer key you can look but not decide.
 
+### Make a new agent
+
+Under **Agents**, press **New agent** and choose one of the 15 ready-made agents. Fill in a few words, choose the actions it works with, and press **Make the agent**. The app saves a first version and runs its tests. Nobody can use it before you make it live, and after that you can take it offline again.
+
+Agents "For your team" never answer customers. An automation can ask one of them, for example to read what another system sent.
+
 ### Answer customers' email
 
 Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Email** with an `admin` key and enter the address, the mail servers and the password. NorthCX signs in to both servers before it saves anything, then looks for new mail every 30 seconds and answers in the same thread.

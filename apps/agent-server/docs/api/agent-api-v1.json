@@ -95,6 +95,13 @@
                   "id": {
                     "type": "string"
                   },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "customer",
+                      "staff"
+                    ]
+                  },
                   "version": {
                     "anyOf": [
                       {
@@ -180,6 +187,7 @@
                 "type": "object",
                 "required": [
                   "id",
+                  "audience",
                   "version",
                   "digest",
                   "instructions",
@@ -278,6 +286,9 @@
             },
             "source": {
               "type": "string"
+            },
+            "baseline": {
+              "type": "boolean"
             },
             "version": {
               "anyOf": [
@@ -406,6 +417,7 @@
             "environment",
             "servedFrom",
             "source",
+            "baseline",
             "version",
             "digest",
             "release",

@@ -1,12 +1,21 @@
-import type { NorthCXAction, NorthCXAgentSpec, NorthCXReleaseRequest } from '@northcx/types';
+import type {
+  NorthCXAction,
+  NorthCXAgentSpec,
+  NorthCXAgentTemplate,
+  NorthCXReleaseRequest,
+} from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {
   actionsFor,
+  actionsForTemplate,
   agentDraft,
+  agentIdFrom,
   changesBetween,
+  describeParameter,
   historyOf,
   isUnchanged,
+  missingFor,
   releaseChecks,
   requestsOn,
   specOf,
@@ -199,4 +208,57 @@ it('does not call settings changed when only their order differs', () => {
   expect(changesBetween(before, { ...spec, input_guardrails: [] }).other).toEqual([
     'input_guardrails',
   ]);
+});
+
+describe('starting from a template', () => {
+  const orderTool = {
+    default: 'lookup_order',
+    description: 'The tool that looks up an order',
+    name: 'order_tool',
+    required: true,
+  };
+  const template: NorthCXAgentTemplate = {
+    audience: 'customer',
+    description: '',
+    id: 'returns',
+    parameters: [orderTool],
+    requiresTools: ['lookup_order', 'search_knowledge'],
+    title: 'Returns',
+  };
+
+  it('offers no action that would change something without a person', () => {
+    const catalog = [
+      action('find_order'),
+      action('refund', { approval: true, effect: 'write' }),
+      action('delete_order', { effect: 'write' }),
+      action('list_handoffs', { audience: 'staff' }),
+    ];
+    expect(actionsForTemplate(template, catalog).map(({ name }) => name)).toEqual([
+      'find_order',
+      'refund',
+    ]);
+  });
+
+  it('counts as missing only what nobody can choose another action for', () => {
+    expect(missingFor(template, [action('find_order')])).toEqual(['search_knowledge']);
+    expect(missingFor(template, [action('search_knowledge')])).toEqual([]);
+  });
+
+  it('asks in the words the app uses', () => {
+    expect(describeParameter(orderTool)).toBe('The action that looks up an order');
+    expect(describeParameter({ ...orderTool, description: '' })).toBe('Order tool');
+  });
+
+  it.each([
+    ['Returns and refunds', 'returns-and-refunds'],
+    ['24/7 Help', 'help'],
+    ['A', undefined],
+    ['退款', undefined],
+    [
+      'Returns and refunds for everyone in Europe and Asia',
+      'returns-and-refunds-for-everyone-in-euro',
+    ],
+  ])('makes an id the server takes from “%s”', (name, id) => {
+    expect(agentIdFrom(name)).toBe(id);
+  });
 });

@@ -2,16 +2,16 @@
 
 One plan in seven phases. Every numbered step is merged into `main` on its own, and the app works after each one.
 
-| Phase | What it gives                                                          | Steps      | Status      |
-| ----- | ---------------------------------------------------------------------- | ---------- | ----------- |
-| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done        |
-| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done        |
-| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done        |
-| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | 4.1 done    |
-| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started |
-| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started |
-| 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started |
-| -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started |
+| Phase | What it gives                                                          | Steps      | Status        |
+| ----- | ---------------------------------------------------------------------- | ---------- | ------------- |
+| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done          |
+| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done          |
+| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done          |
+| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | 4.5 under way |
+| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started   |
+| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started   |
+| 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started   |
+| -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started   |
 
 Features come before the deep cleanup because phase 1 already hides what that cleanup removes. Nobody using the product is waiting for it.
 
@@ -154,9 +154,18 @@ What another system sent used to be stored with every run and was never deleted.
 
 An assistant that reads what was sent sees no email addresses, phone numbers or card numbers.
 
-Tested in a test copy with signed calls from the command line. Not tried: a real shop or form as the caller. A step that reads what was sent needs a staff assistant, and until step 4.5 brings the templates into the app, a staff assistant can be made only through the API. Without one, such an automation can still label a conversation, raise an alert, run tests or make a report.
+Tested in a test copy with signed calls from the command line. Not tried: a real shop or form as the caller. A step that reads what was sent needs an assistant for the team, which **New agent** under **Agents** makes. Without one, such an automation can still label a conversation, raise an alert, run tests or make a report.
 
-**4.5 Agent templates, company policies and reviewing draft replies.**
+**4.5 Agent templates, company policies and reviewing draft replies.** The agent server can do all three, but the app does not show them. Three parts, one pull request each.
+
+1. **Agent templates (done).** For someone who may change agents and wants a new one without writing it from nothing. **New agent** lists 15 ready-made agents: 11 for customers and 4 for the team. They fill in a few words and choose the actions it works with. The app saves a first version, runs the tests that come with it and opens the agent. Nobody can use it until it is made live.
+   - A template whose action the server does not have says so, and cannot be started.
+   - An action that would change something without a person is not offered.
+   - A name that is taken is refused. No version is added to the agent that has it.
+   - Agents that are not live, and assistants for the team, have their own places in the list. An assistant for the team is not offered where customers are answered.
+   - An agent whose first version went live can be taken offline again.
+2. **Company policies.** For an admin who wants one rule to hold for every customer agent, whatever its own setup says. Done when a policy can be written, tried against past conversations, approved by a second person and retired in the app, and a customer agent that breaks it is stopped.
+3. **Reviewing draft replies.** For a team that wants an agent to write but a person to send. Done when a version can be set to write drafts only, each draft shows in the Inbox next to its conversation, and nothing reaches the customer before a person sends it.
 
 ## Phase 5. Architecture
 

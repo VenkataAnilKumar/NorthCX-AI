@@ -12,11 +12,11 @@ from northcx.runtime import Runtime
 from northcx.server import create_app
 from northcx.simulation import InMemorySimRuns, SimulationService
 from northcx.simulation.managed import InMemoryScenarios
-from northcx.spec import BuildContext
+from northcx.spec import AgentSpec, BuildContext
 from northcx.store import InMemoryStore
 from northcx.templates import LIBRARY, load_templates, parse_template
 from northcx.trace import TraceStore
-from northcx.versions import InMemoryReleases, InMemoryVersions, ReleaseService
+from northcx.versions import InMemoryReleases, InMemoryVersions, LiveAgents, ReleaseService
 from tests.test_templates import reg
 
 KEY = "boot" * 10
@@ -30,7 +30,8 @@ def world(templates=None):
     rt = Runtime(ScriptedLLM([]), InMemoryStore(), TraceStore())
     ac = AccessControl(bootstrap_key=KEY)
     tpl = templates or load_templates(LIBRARY)
-    return TestClient(create_app(rt, rt.traces, {"support": support_agent()}, access=ac, releases=svc, simulations=sim, templates=tpl)), tpl, svc
+    agents = LiveAgents({"support": support_agent()}, svc, lambda spec: r.build(spec, BuildContext(llm=rt.llm)))
+    return TestClient(create_app(rt, rt.traces, agents, access=ac, releases=svc, simulations=sim, templates=tpl)), tpl, svc
 
 
 def test_the_library_has_the_seven_predefined_customer_agents_each_with_at_least_five_scenarios():
@@ -74,7 +75,7 @@ def test_install_creates_a_draft_saves_and_runs_its_scenarios_and_records_where_
     assert len(body["scenariosSaved"]) == 6 and body["tests"]["ran"] is True and body["tests"]["passed"] is True and body["tests"]["counts"]["total"] == 6
     installed = c.get("/v1/hub/installs", headers=H).json()["installs"]
     assert [(i["agent"], i["template"], i["templateVersion"], i["updateAvailable"]) for i in installed] == [("late-parcels", "delivery-problems", "1", False)]
-    assert c.get("/v1/agents/late-parcels/live", headers=H).json().get("version") in (None, 0) or True   # not live
+    assert c.get("/v1/agents/late-parcels/live", headers=H).status_code == 404                           # not live
     assert c.post("/v1/agents/late-parcels/releases", headers=H, json={"version": 1}).status_code in (200, 409)
     audit = [e["action"] for e in c.get("/v1/audit?limit=20", headers=H).json()["entries"]]
     assert "hub.install" in audit
@@ -149,3 +150,52 @@ async def test_install_records_survive_the_database_and_stay_in_their_tenant(app
         assert (await repo.get("bills")).template_version == "1"
     with as_tenant("nobody"):
         assert await repo.get("bills") is None and await repo.list() == []
+
+
+def test_a_new_agent_never_adds_a_version_to_one_that_exists():
+    c, _, svc = world()
+    svc.baselines["house"] = AgentSpec.model_validate({"id": "house", "instructions": "Help."})
+    new = {"agentId": "late-parcels", "mustBeNew": True}
+    assert c.post("/v1/templates/delivery-problems/install", json=new, headers=H).status_code == 201
+    for taken in ("late-parcels", "house"):                                                            # one with a version, one from the server's own file
+        r = c.post("/v1/templates/delivery-problems/install", json={**new, "agentId": taken}, headers=H)
+        assert r.status_code == 409 and "already an agent" in r.json()["error"]["message"]
+    assert len(asyncio.run(svc.versions.list("late-parcels"))) == 1
+    assert c.post("/v1/templates/delivery-problems/install", json={"agentId": "late-parcels"}, headers=H).json()["version"] == 2
+
+
+def test_the_refusal_names_the_action_that_is_missing():
+    c, _, _ = world()
+    r = c.post("/v1/templates/delivery-problems/install", json={"agentId": "late-parcels", "params": {"order_tool": "nope"}}, headers=H)
+    assert r.status_code == 400 and "Tool 'nope'" in r.json()["error"]["message"]
+
+
+def test_an_agent_that_is_not_live_is_listed_as_a_draft_until_it_goes_live():
+    c, _, svc = world()
+    assert c.get("/v1/agent-drafts", headers=H).json() == {"drafts": []}
+    c.post("/v1/templates/delivery-problems/install", json={"agentId": "late-parcels"}, headers=H)
+    c.post("/v1/templates/shift-briefing/install", json={"agentId": "briefing"}, headers=H)
+    drafts = c.get("/v1/agent-drafts", headers=H).json()["drafts"]
+    assert [(x["id"], x["audience"], x["version"]) for x in drafts] == [("briefing", "staff", 1), ("late-parcels", "customer", 1)]
+    assert [a["id"] for a in c.get("/v1/agents", headers=H).json()["agents"]] == ["support"]
+    assert c.post("/v1/agents/briefing/releases", headers=H, json={"version": 1}).status_code == 200
+    assert [x["id"] for x in c.get("/v1/agent-drafts", headers=H).json()["drafts"]] == ["late-parcels"]
+    assert {a["id"]: a["audience"] for a in c.get("/v1/agents", headers=H).json()["agents"]} == {"briefing": "staff", "support": "customer"}
+    live = c.get("/v1/agents/briefing/live", headers=H).json()
+    assert live["version"] == 1 and live["baseline"] is False                                            # going back from here takes it offline
+    assert c.post("/v1/agents/briefing/rollback", headers=H, json={}).status_code == 200
+    assert "briefing" in [x["id"] for x in c.get("/v1/agent-drafts", headers=H).json()["drafts"]]
+
+
+async def test_the_newest_version_of_every_agent_comes_from_the_database_too(app_engine):
+    from northcx.db import PgVersions
+    from northcx.tenancy import TENANT
+    for repo in (InMemoryVersions(), PgVersions(app_engine)):
+        for agent, note in (("returns", "one"), ("returns", "two"), ("faq", "one")):
+            await repo.create(agent, {"id": agent}, note, "ann", note)
+        assert [(v.agent_id, v.number, v.note) for v in await repo.latest()] == [("faq", 1, "one"), ("returns", 2, "two")]
+    token = TENANT.set("another")
+    try:
+        assert await repo.latest() == []
+    finally:
+        TENANT.reset(token)

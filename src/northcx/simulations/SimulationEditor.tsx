@@ -8,7 +8,7 @@ import { type FormEvent, memo, useState } from 'react';
 
 import { Loading, nanoid } from '@/northcx/shared/app';
 import { useClientDataSWR } from '@/northcx/shared/client';
-import { useCan, useCustomerAgents } from '@/northcx/shared/data';
+import { useAgents, useCan } from '@/northcx/shared/data';
 import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from '@/northcx/shared/Form';
 import { agentName, humanize, idFrom } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
@@ -206,7 +206,7 @@ interface TestFormProps {
 
 const TestForm = memo<TestFormProps>(({ editing, initial, onCancel, onSaved, warnings }) => {
   const canRequire = useCan('scenarios:require');
-  const { data: agents } = useCustomerAgents();
+  const { data: agents } = useAgents();
   const [title, setTitle] = useState(initial.name ? testTitle({ name: initial.name }) : '');
   const [chosenAgent, setAgent] = useState(initial.agent);
   const [description, setDescription] = useState(initial.description ?? '');

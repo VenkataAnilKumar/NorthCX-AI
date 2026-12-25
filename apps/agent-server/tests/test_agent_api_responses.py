@@ -133,7 +133,7 @@ class HeaderClient:
 def configured_service_flows(models, seen):
     """The routes that answer only when a service or a model is configured, driven through the harnesses of the tests that already cover them."""
     import httpx
-    from tests import test_collab, test_events, test_improve, test_journeys, test_qualification, test_scenario_editor, test_try
+    from tests import test_collab, test_events, test_hub, test_improve, test_journeys, test_qualification, test_scenario_editor, test_try
 
     client, *_ = test_try.setup([tool_call("lookup_order", {"order_id": "1042"}, "a"), text("Order 1042 was delivered.")])
     make_caller(HeaderClient(client, test_try.H()), models, seen)("POST", "/v1/agents/support/try", "/v1/agents/{agent_id}/try", json={"spec": test_try.SPEC, "message": "where is order 1042?"})
@@ -153,6 +153,12 @@ def configured_service_flows(models, seen):
     call = make_caller(client, models, seen)
     call("POST", "/v1/agents/support/qualifications", "/v1/agents/{agent_id}/qualifications", json={"model": test_qualification.M, "runId": "r1"})
     call("GET", "/v1/agents/support/qualifications", "/v1/agents/{agent_id}/qualifications")
+
+    client, *_ = test_hub.world()
+    call = make_caller(HeaderClient(client, test_hub.H), models, seen)
+    call("GET", "/v1/templates")
+    call("POST", "/v1/templates/delivery-problems/install", "/v1/templates/{template_id}/install", json={"agentId": "late-parcels"})
+    assert call("GET", "/v1/agent-drafts")["drafts"]
 
     client, _ = test_events.api_with_webhook(lambda req: httpx.Response(200))
     client.headers.update(test_events.H)
