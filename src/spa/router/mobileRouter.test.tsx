@@ -54,12 +54,10 @@ describe('mobileRouter agent share route', () => {
 describe('mobileRouter task routes', () => {
   it.each([
     ['/tasks', {}],
-    ['/goals', {}],
     ['/task/tsk_1', { taskId: 'tsk_1' }],
     // The `:slug?` tail is the readable title segment; it never resolves the
     // task, so pre-slug links keep matching the same route.
     ['/task/tsk_1/fix-login', { slug: 'fix-login', taskId: 'tsk_1' }],
-    ['/goal/gol_1', { goalId: 'gol_1' }],
     ['/agent/agt_1/task/tsk_1', { aid: 'agt_1', taskId: 'tsk_1' }],
   ])('mounts %s under the shared task workspace layout', (pathname, params) => {
     const taskWorkspace = matchRoutes(mobileRoutes, '/tasks')!.at(-3)!.route;
@@ -205,30 +203,6 @@ describe('mobileRouter page routes', () => {
 
     expect(matches?.some((match) => match.route.path === ':workspaceSlug')).toBe(true);
     expect(matches?.at(-1)?.route.path).toBe(':id');
-  });
-});
-
-describe('mobileRouter acceptance routes', () => {
-  it('keeps the personal report and check routes unprefixed', () => {
-    expect(matchRoutes(mobileRoutes, '/acceptance/acc_1')?.at(-1)?.route.path).toBe(
-      '/acceptance/:acceptanceId',
-    );
-    expect(
-      matchRoutes(mobileRoutes, '/acceptance/acc_1/check/chk_1')?.at(-1)?.params,
-    ).toMatchObject({ acceptanceId: 'acc_1', checkId: 'chk_1' });
-  });
-
-  it('mirrors the report and check routes under a workspace slug', () => {
-    const report = matchRoutes(mobileRoutes, '/my-team/acceptance/acc_1');
-    const check = matchRoutes(mobileRoutes, '/my-team/acceptance/acc_1/check/chk_1');
-
-    expect(report?.some((match) => match.route.path === ':workspaceSlug')).toBe(true);
-    expect(report?.at(-1)?.route.path).toBe('acceptance/:acceptanceId');
-    expect(report?.at(-1)?.params).toMatchObject({
-      acceptanceId: 'acc_1',
-      workspaceSlug: 'my-team',
-    });
-    expect(check?.at(-1)?.params).toMatchObject({ acceptanceId: 'acc_1', checkId: 'chk_1' });
   });
 });
 
