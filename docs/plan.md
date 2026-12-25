@@ -2,16 +2,16 @@
 
 One plan in seven phases. Every numbered step is merged into `main` on its own, and the app works after each one.
 
-| Phase | What it gives                                                          | Steps      | Status        |
-| ----- | ---------------------------------------------------------------------- | ---------- | ------------- |
-| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done          |
-| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done          |
-| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done          |
-| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | 4.5 under way |
-| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started   |
-| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started   |
-| 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started   |
-| -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started   |
+| Phase | What it gives                                                          | Steps      | Status               |
+| ----- | ---------------------------------------------------------------------- | ---------- | -------------------- |
+| 1     | **Cleanup:** the unused parts gone, the menu tidy                      | 1.1 to 1.5 | Done                 |
+| 2     | **Structure:** one folder per tab                                      | 2.1 to 2.3 | Done                 |
+| 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done                 |
+| 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Done, except Shopify |
+| 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Not started          |
+| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Not started          |
+| 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started          |
+| -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started          |
 
 Features come before the deep cleanup because phase 1 already hides what that cleanup removes. Nobody using the product is waiting for it.
 
@@ -169,7 +169,11 @@ Tested in a test copy with signed calls from the command line. Not tried: a real
    - A customer agent that breaks it is stopped: the action is not done, or the reply is written again and in the end a person takes over.
    - While a change waits, the version in force stays in force. A policy can be taken out of force.
    - Trying an agent in the app follows the policies. Tests under Simulations do not yet.
-3. **Reviewing draft replies.** For a team that wants an agent to write but a person to send. Done when a version can be set to write drafts only, each draft shows in the Inbox next to its conversation, and nothing reaches the customer before a person sends it.
+3. **Reviewing draft replies (done).** For a team that wants an agent to write but a person to send. A version can be set to **A person sends every reply**. Each reply then waits in the Inbox next to its conversation, and nothing reaches the customer before a person sends it.
+   - The person sends it as it is, changes it, or sends nothing. Changed words go through the agent's own checks first.
+   - The conversation shows a waiting reply as a draft, and says when none was sent.
+   - Nobody decides in time: a person is asked to take over and the customer is told once. If a person has the conversation already, no second one is asked.
+   - The agent's page shows how many replies were sent unchanged in the last 30 days.
 
 ## Phase 5. Architecture
 

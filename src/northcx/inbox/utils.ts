@@ -1,4 +1,4 @@
-import type { NorthCXApproval } from '@northcx/types';
+import type { NorthCXApproval, NorthCXDraftDecision } from '@northcx/types';
 
 /** Why an approved action failed, in the action's own words. */
 export const failureOf = ({ result, state }: Pick<NorthCXApproval, 'result' | 'state'>) => {
@@ -22,3 +22,23 @@ export const checkOf = ({ result }: Pick<NorthCXApproval, 'result'>) => {
     ? { by: checkedBy, note: checkNote }
     : undefined;
 };
+
+/** The words for the reasons NorthCX knows. */
+export const DRAFT_REASONS: Record<string, string> = {
+  incomplete: 'Something is missing',
+  other: 'Something else',
+  tone: 'The tone is off',
+  unsafe: 'It should never be said',
+  wrong: 'It is wrong',
+};
+
+/** What sending does: words that are the agent's own go out as they are, anything else as the person's version. */
+export const sendingOf = (
+  draft: string,
+  text: string,
+  reasons: string[],
+  note: string,
+): NorthCXDraftDecision =>
+  text.trim() === draft.trim()
+    ? { action: 'send' }
+    : { action: 'edit', note: note.trim() || undefined, reasons, text: text.trim() };

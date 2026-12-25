@@ -10,6 +10,7 @@ import { lambdaClient } from '@/northcx/shared/client';
 export const api = {
   overview: () => lambdaClient.northcx.overview.query(),
   actions: () => lambdaClient.northcx.actions.query(),
+  draftSummary: (id: string) => lambdaClient.northcx.draftSummary.query({ id }),
   agentDrafts: () => lambdaClient.northcx.agentDrafts.query(),
   agentTemplates: () => lambdaClient.northcx.agentTemplates.query(),
   createAgent: (input: NorthCXNewAgent) => lambdaClient.northcx.createAgent.mutate(input),

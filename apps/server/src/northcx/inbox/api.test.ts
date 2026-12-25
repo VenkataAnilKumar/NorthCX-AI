@@ -43,6 +43,11 @@ describe('InboxApi', () => {
     ],
     ['/v1/handoffs/h1/reply', () => service.reply('h1', 'Hello'), { text: 'Hello' }],
     [
+      '/v1/shadow/drafts/d1/decision',
+      () => service.decideDraft('d1', { action: 'edit', reasons: ['tone'], text: 'Hello Ana' }),
+      { action: 'edit', reasons: ['tone'], text: 'Hello Ana' },
+    ],
+    [
       '/v1/handoffs/h1/resolve',
       () => service.resolve('h1', 'Called them', false),
       { note: 'Called them', returnToAgent: false },
@@ -63,8 +68,11 @@ describe('InboxApi', () => {
   it('never passes on the identifier of a customer who is waiting', async () => {
     const approval = { customer_id: 'ana@shop.test', id: 'a1' };
     const handoff = { customerId: 'ana@shop.test', id: 'h1' };
+    const draft = { customerId: 'ana@shop.test', id: 'd1' };
     fetchMock.mockImplementation(async (url) => {
       const path = String(url);
+      if (path.includes('/v1/shadow/drafts?')) return Response.json({ drafts: [draft] });
+      if (path.includes('/v1/shadow/drafts/')) return Response.json(draft);
       if (path.endsWith('/approvals')) return Response.json({ approvals: [approval] });
       if (path.endsWith('/decision')) return Response.json(approval);
       if (path.endsWith('/resolve')) return Response.json(handoff);
@@ -76,11 +84,13 @@ describe('InboxApi', () => {
       ...(await service.handoffs()),
       await service.decide('a1', true),
       await service.resolve('h1', 'Called them', false),
+      ...(await service.drafts()),
+      await service.decideDraft('d1', { action: 'send' }),
     ];
 
     // The name NorthCX itself gives this customer, so that Inbox, Customers and the audit log agree.
     expect(results.map(({ customerRef }) => customerRef)).toEqual(
-      Array.from({ length: 4 }).fill('cust_293e908238b6ff50'),
+      Array.from({ length: 6 }).fill('cust_293e908238b6ff50'),
     );
     expect(JSON.stringify(results)).not.toContain('ana@');
   });
@@ -100,6 +110,27 @@ describe('InboxApi', () => {
     });
 
     expect((await service.handoffs()).map(({ id }) => id)).toEqual(['old', 'both', 'done']);
+  });
+
+  it('lists every reply that waits and the newest others, as they are now', async () => {
+    fetchMock.mockImplementation(async (url) => {
+      const drafts = String(url).includes('state=pending')
+        ? [
+            { id: 'old', state: 'pending' },
+            { id: 'both', state: 'pending' },
+          ]
+        : [
+            { id: 'both', state: 'sent' },
+            { id: 'done', state: 'rejected' },
+          ];
+      return Response.json({ drafts });
+    });
+
+    expect((await service.drafts()).map(({ id, state }) => [id, state])).toEqual([
+      ['old', 'pending'],
+      ['both', 'sent'],
+      ['done', 'rejected'],
+    ]);
   });
 
   it('carries the status and the message NorthCX gave', async () => {

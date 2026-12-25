@@ -182,6 +182,19 @@ Open **Policies** with a `developer` or `admin` key and press **New policy**. Ch
 - **A change** is a new draft. The rule in force stays until the change is approved.
 - **Tests under Simulations do not follow policies.** To see an agent and the policies together, open the agent, press **Change it** and use **Try it** beside the form.
 
+### Send every reply yourself
+
+Let an agent write while a person sends, for example in its first weeks. Open the agent with a `developer` or `admin` key, press **Change it**, tick **A person sends every reply**, save, and make the new version live.
+
+- **In the Inbox:** each reply waits there with the customer's message. People with a `reviewer` or `admin` key send it as it is, change it first, or send nothing. Changed words go through the agent's own checks before they are sent.
+- **The customer** gets nothing until then, on the website, by email and in texts. Someone has to watch the Inbox.
+- **Actions** that change something, such as a refund, wait for a person as well. Looking something up does not.
+- **Nobody decides:** after 30 minutes the conversation goes to a person, and the customer is told so once. `NORTHCX_SHADOW_TTL_MINUTES` in the agent server's settings changes the time.
+- **Phone calls:** an agent set up this way cannot take them.
+- **Simulations and Try it** show the reply right away, as the agent would answer by itself.
+
+The agent's page shows how many of its replies were sent unchanged in the last 30 days. To let it answer by itself, take the tick away and make that version live.
+
 ### Let another system start an automation
 
 Your shop, a form or a help desk can start an automation by calling its address. Each call needs an access key, and a signature that proves nobody changed what was sent.

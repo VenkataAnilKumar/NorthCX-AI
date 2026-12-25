@@ -496,6 +496,7 @@ describe('northcxRouter with a key', () => {
     for (const run of [
       () => agent.connect({ key: BEN }),
       () => agent.decide({ approved: true, id: 'a1' }),
+      () => agent.decideDraft({ action: 'send', id: 'd1' }),
       () => agent.reply({ id: 'h1', text: 'Hello' }),
       () => agent.resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
       () => agent.tag({ on: true, sessionId: 's1', tag: 'late' }),

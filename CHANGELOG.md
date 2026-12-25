@@ -13,6 +13,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Agents:** change an agent's instructions and actions, try it, and make a version live.
 - **New agent from a template:** 15 ready-made agents, 11 for customers and 4 for the team. Fill in a few words, choose the actions it works with, and the app saves a first version and runs its tests. Agents that are not live yet are listed too. Before, this needed the API.
 - **Policies:** one rule for every customer agent: a limit on an action, words to avoid or to add, no personal details, or a longest reply. Each comes with examples that show what it allows and stops, and a second person approves it. Before, this needed the API. Trying an agent in the app now follows the policies too.
+- **A person sends every reply:** set it on an agent, and each reply it writes waits in the Inbox. A person sends it, changes it or holds it back, and the customer gets nothing before that. Before, this needed the API.
 - **A second person for releases:** when `NORTHCX_RELEASE_APPROVALS` is set, one person asks to make an agent version live and another has to approve it.
 - **Knowledge:** the documents customer agents answer from: written, uploaded or read from a website.
 - **Simulations:** test conversations, runs, and the check before a release.
@@ -61,6 +62,8 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- With shadow mode on, a reply nobody had sent yet was shown as said by the agent, in the app and in what a helpdesk received. It is now marked as a draft.
+- A draft that ran out of time called a second person and told the customer to wait, also when a person had already answered. Two drafts that ran out together told the customer twice.
 - The daily AI limits counted only the agents' own answers. They now also count safety checks, summaries, suggested replies, drafting, research tasks and simulations with the real model, so an existing limit is reached sooner.
 - A restart of the agent server gave the whole daily AI limit back, because the count was kept in memory. It is now kept in the database whenever there is one.
 - With `NORTHCX_MASTER_KEY` set, the agent server reported that no AI provider was set up and refused every spending limit.

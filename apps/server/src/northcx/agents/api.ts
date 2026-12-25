@@ -26,6 +26,14 @@ const agentPath = (id: string) => `/v1/agents/${encodeURIComponent(id)}`;
 export class AgentsApi extends NorthCXClient {
   overview = () => this.request<AgentServer.Overview>('/v1/insights/overview');
 
+  /** How often people sent an agent's drafts without a change. */
+  draftSummary = async (agent: string) =>
+    (
+      await this.request<AgentServer.DraftSummary>(
+        `/v1/shadow/summary?${new URLSearchParams({ agent, days: '30' })}`,
+      )
+    ).agreement;
+
   /** Everything this agent server lets an agent do. */
   actions = async () => (await this.request<AgentServer.Catalog>('/v1/catalog')).tools;
 

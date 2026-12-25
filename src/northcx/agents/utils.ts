@@ -18,17 +18,20 @@ export interface AgentDraft {
   /** Actions whose every use waits for a person. */
   always: string[];
   instructions: string;
+  /** The agent writes drafts, and a person sends every reply. */
+  reviewed: boolean;
   tools: string[];
 }
 
 export const agentDraft = (spec: NorthCXAgentSpec): AgentDraft => ({
   always: spec.approvals?.always ?? [],
   instructions: spec.instructions,
+  reviewed: spec.shadow ?? false,
   tools: spec.tools,
 });
 
 export const specOf = (original: NorthCXAgentSpec, draft: AgentDraft): NorthCXAgentSpec => {
-  const { approvals, ...rest } = original;
+  const { approvals, shadow: _shadow, ...rest } = original;
   const { always: _, ...otherApprovals } = approvals ?? {};
   const always = draft.always.filter((name) => draft.tools.includes(name));
   const next = { ...otherApprovals, ...(always.length > 0 && { always }) };
@@ -36,6 +39,7 @@ export const specOf = (original: NorthCXAgentSpec, draft: AgentDraft): NorthCXAg
     ...rest,
     ...(Object.keys(next).length > 0 && { approvals: next }),
     instructions: draft.instructions,
+    ...(draft.reviewed && { shadow: true }),
     tools: draft.tools,
   };
 };
@@ -92,7 +96,7 @@ export const agentIdFrom = (name: string) => {
   return id.length > 1 ? id : undefined;
 };
 
-const SHOWN = new Set(['approvals', 'instructions', 'tools']);
+const SHOWN = new Set(['approvals', 'instructions', 'shadow', 'tools']);
 
 /** What differs between two definitions of one agent. */
 export const changesBetween = (before: NorthCXAgentSpec, after: NorthCXAgentSpec) => {
@@ -115,11 +119,15 @@ export const changesBetween = (before: NorthCXAgentSpec, after: NorthCXAgentSpec
       .filter((key) => !SHOWN.has(key) && !same(key))
       .sort(),
     removed: before.tools.filter((name) => !after.tools.includes(name)),
+    /** Whether a person sends every reply from now on, if that changes. */
+    reviewed:
+      (before.shadow ?? false) === (after.shadow ?? false) ? undefined : (after.shadow ?? false),
   };
 };
 
 export const isUnchanged = (changes: ReturnType<typeof changesBetween>) =>
   !changes.instructions &&
+  changes.reviewed === undefined &&
   [changes.added, changes.held, changes.loosened, changes.other, changes.removed].every(
     (names) => names.length === 0,
   );

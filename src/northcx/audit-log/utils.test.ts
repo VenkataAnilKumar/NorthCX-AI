@@ -25,6 +25,10 @@ describe('ACTIONS', () => {
       // Made from a variable there: how the automation was started.
       'automation.manual',
       'automation.webhook',
+      // And what a person did with a draft reply.
+      'shadow.edit',
+      'shadow.reject',
+      'shadow.send',
     ]);
 
     expect(Object.keys(ACTIONS).filter((action) => !known.has(action))).toEqual([]);

@@ -63,6 +63,8 @@ export interface AgentSummary {
   maxSteps: number;
   model: string | null;
   outputGuardrails: string[];
+  /** It writes drafts: a person sends every reply and approves every action that changes something. */
+  shadow: boolean;
   tools: AgentTool[];
   version: number | null;
 }
@@ -92,6 +94,7 @@ export interface AgentTool {
   /** The action has its own rule that can hold a use of it for a person. */
   approval: boolean;
   description: string;
+  effect: 'read' | 'write';
   name: string;
 }
 
@@ -805,6 +808,45 @@ export interface DocumentBody {
   text: string;
   title: string;
   url?: string | null;
+}
+
+/** A reply an agent wrote, and what a person did with it. */
+export interface Draft {
+  agentId: string;
+  agentVersion: number | null;
+  createdAt: number;
+  customerId: string | null;
+  customerMessage: string;
+  decidedAt: number | null;
+  decidedBy: string | null;
+  draft: string;
+  /** What the customer got. Null when nothing was sent. */
+  finalText: string | null;
+  id: string;
+  note: string | null;
+  reasons: string[];
+  sessionId: string;
+  state: 'edited' | 'expired' | 'pending' | 'rejected' | 'sent';
+  traceId: string;
+}
+
+export interface DraftList {
+  drafts: Draft[];
+}
+
+export interface DraftSummary {
+  /** Drafts sent unchanged, out of those decided. */
+  agreement: Rate;
+  days: number;
+  decided: number;
+  edited: number;
+  expired: number;
+  note: string;
+  pending: number;
+  rejected: number;
+  rejectReasons: Record<string, number>;
+  sent: number;
+  total: number;
 }
 
 export interface EmailChannelBody {
@@ -1703,6 +1745,14 @@ export interface SettleBody {
   by?: string | null;
   happened: boolean;
   note: string;
+}
+
+export interface ShadowDecisionBody {
+  action: 'edit' | 'reject' | 'send';
+  by?: string | null;
+  note?: string | null;
+  reasons?: string[];
+  text?: string | null;
 }
 
 export interface ShopAction {

@@ -28,7 +28,7 @@ NorthCX-AI is the app where your team works alongside customer-service agents. T
 
 **Work**
 
-- **Inbox:** approve or reject what agents want to do, and answer customers who ask for a person.
+- **Inbox:** approve or reject what agents want to do, answer customers who ask for a person, and check an agent's replies before they are sent, if you choose that for an agent.
 - **Conversations:** search what was said and see how each conversation ended.
 - **Customers:** open one customer's record by their reference or an order number. An admin can download a copy of their data or delete it.
 

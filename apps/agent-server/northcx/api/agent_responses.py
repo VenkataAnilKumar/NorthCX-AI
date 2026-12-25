@@ -12,11 +12,13 @@ class AgentTool(Response):
     name: str
     description: str
     approval: bool = Field(description="The action has its own rule that can hold a use of it for a person.")
+    effect: Literal["read", "write"]
 
 
 class AgentSummary(Response):
     id: str
     audience: Literal["customer", "staff"] = Field(description="A staff assistant works for the team and never answers customers.")
+    shadow: bool = Field(description="It writes drafts: a person sends every reply and approves every action that changes something.")
     version: int | None
     digest: str | None = Field(description="Names the exact definition.")
     instructions: str

@@ -11,13 +11,13 @@ import { Loading } from '@/northcx/shared/app';
 import { useCan, useTests } from '@/northcx/shared/data';
 import { Fact, Facts } from '@/northcx/shared/Facts';
 import { Heading, Hint } from '@/northcx/shared/Form';
-import { agentName, formatTime } from '@/northcx/shared/format';
+import { agentName, formatTime, outOf } from '@/northcx/shared/format';
 import LoadError from '@/northcx/shared/LoadError';
 import { RunTests } from '@/northcx/shared/RunTests';
 import { Verdict } from '@/northcx/shared/Verdict';
 
 import { api } from './api';
-import { useReleaseChecklist, useReleaseRequests } from './data';
+import { useDraftSummary, useReleaseChecklist, useReleaseRequests } from './data';
 import { ReleaseRequest } from './ReleaseRequest';
 import { releaseChecks, requestsOn, usersOf } from './utils';
 
@@ -88,6 +88,8 @@ export const LivePanel = memo<LivePanelProps>(({ id, live, onReleased }) => {
   const isFirst = release?.previousVersion === null && !live.baseline;
   const previous = isFirst ? 'It was not live' : versionName(release?.previousVersion ?? null);
   const users = usersOf(live.spec);
+  const canReview = useCan('shadow:review');
+  const unchanged = useDraftSummary(live.spec.shadow && canReview ? id : undefined).data;
 
   const goBack = () =>
     confirmRelease(
@@ -113,7 +115,11 @@ export const LivePanel = memo<LivePanelProps>(({ id, live, onReleased }) => {
     <Flexbox gap={20}>
       <Flexbox gap={8}>
         <Verdict good>Live now</Verdict>
-        <Hint>This is what {users === 'Customers' ? 'customers get' : 'your team gets'}.</Hint>
+        <Hint>
+          {live.spec.shadow
+            ? 'It writes replies, and customers get those a person sends.'
+            : `This is what ${users === 'Customers' ? 'customers get' : 'your team gets'}.`}
+        </Hint>
       </Flexbox>
       {release ? (
         <Facts>
@@ -125,6 +131,22 @@ export const LivePanel = memo<LivePanelProps>(({ id, live, onReleased }) => {
         <Hint>
           It comes from a file on the agent server. Nobody has made another version live yet.
         </Hint>
+      )}
+      {unchanged && (
+        <Flexbox gap={6}>
+          <Facts>
+            <Fact
+              name={'Sent unchanged in 30 days'}
+              value={
+                unchanged.denominator ? `${outOf(unchanged)} replies` : 'No replies decided yet'
+              }
+            />
+          </Facts>
+          <Hint>
+            This is how often people sent what it wrote as it was. Read some of the changed ones
+            before you let it answer by itself.
+          </Hint>
+        </Flexbox>
       )}
       {release && canGoBack && (
         <div>

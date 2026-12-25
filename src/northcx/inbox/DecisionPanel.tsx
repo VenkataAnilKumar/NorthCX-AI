@@ -4,10 +4,8 @@ import { Button, Flexbox, Switch, TextArea, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
-import { Link } from 'react-router';
 
 import { ActorTag } from '@/northcx/shared/actor';
-import { customerPath, shortRef } from '@/northcx/shared/customers';
 import { useCan } from '@/northcx/shared/data';
 import { Fact, Facts } from '@/northcx/shared/Facts';
 import { formatValue, humanize } from '@/northcx/shared/format';
@@ -15,6 +13,7 @@ import type { QueueItem } from '@/northcx/shared/queue';
 
 import { api } from './api';
 import { checkOf, failureOf, interruptionOf } from './utils';
+import { WhoFacts } from './WhoFacts';
 
 const styles = stylex.create({
   label: { fontSize: '13px', color: cssVar.colorTextSecondary },
@@ -23,13 +22,12 @@ const styles = stylex.create({
 });
 
 interface DecisionPanelProps {
-  item: QueueItem;
+  item: Exclude<QueueItem, { kind: 'draft' }>;
   onDone: () => Promise<unknown>;
 }
 
 const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
   const allowed = useCan(item.kind === 'approval' ? 'approvals:decide' : 'handoffs:resolve');
-  const canOpenCustomer = useCan('customers:read');
   const [note, setNote] = useState('');
   const [returnToAgent, setReturnToAgent] = useState(true);
   const [busy, setBusy] = useState<'approve' | 'happened' | 'notHappened' | 'reject' | 'resolve'>();
@@ -79,24 +77,6 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
     </p>
   );
 
-  const common = (
-    <>
-      <Fact name={'Agent'} value={item.agentId ? humanize(item.agentId) : 'Not given'} />
-      <Fact
-        name={'Customer'}
-        value={
-          item.customerRef && canOpenCustomer ? (
-            <Link to={customerPath(item.sessionId)}>{shortRef(item.customerRef)}</Link>
-          ) : item.customerRef ? (
-            shortRef(item.customerRef)
-          ) : (
-            'Not identified'
-          )
-        }
-      />
-    </>
-  );
-
   if (item.kind === 'approval') {
     const { approval } = item;
     const interruption = interruptionOf(approval);
@@ -122,7 +102,7 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
             name={interruption ? 'Why it needed approval' : 'Why it waits'}
             value={approval.reason}
           />
-          {common}
+          <WhoFacts item={item} />
           {approval.decided_by && <Fact name={'Decided by'} value={approval.decided_by} />}
           {failureOf(approval) && <Fact name={'What went wrong'} value={failureOf(approval)!} />}
           {approval.note && <Fact name={'Note'} value={approval.note} />}
@@ -211,7 +191,7 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
       </Flexbox>
       <Facts>
         {handoff.queue && <Fact name={'Queue'} value={humanize(handoff.queue)} />}
-        {common}
+        <WhoFacts item={item} />
         {handoff.resolvedBy && <Fact name={'Finished by'} value={handoff.resolvedBy} />}
         {handoff.note && <Fact name={'What was done'} value={handoff.note} />}
       </Facts>

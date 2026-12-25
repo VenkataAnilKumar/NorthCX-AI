@@ -174,6 +174,66 @@ def test_a_draft_nobody_reviews_expires_and_the_conversation_goes_to_a_person():
     assert decide(c, did, "send").status_code == 409
 
 
+def expire(rt):
+    return run(ShadowFlow(rt).expire_stale({"support": shadow_agent()}, 3600, now=__import__("time").time() + 7200))
+
+
+def test_a_draft_that_expires_adds_no_second_hand_off_when_a_person_has_the_conversation():
+    c, _, rt = setup([tool_call("handoff_to_human", {"reason": "asked for a person"}, "h1"), text("I am passing you on.")])
+    chat(c, "a person please")
+    (open_one,) = run(rt.handoffs.list("open", "s1", 5))
+    expire(rt)
+    assert [h.id for h in run(rt.handoffs.list(None, "s1", 5))] == [open_one.id]
+    (m,) = run(rt.outbox.list("s1"))
+    assert m.payload["handoffId"] == open_one.id   # nobody has answered yet, so the customer is told to wait
+
+
+@pytest.mark.parametrize("finish", [False, True])
+def test_a_draft_that_expires_after_a_person_answered_tells_the_customer_nothing(finish):
+    c, _, rt = setup([tool_call("handoff_to_human", {"reason": "asked for a person"}, "h1"), text("I am passing you on.")])
+    chat(c, "a person please")
+    (h,) = run(rt.handoffs.list("open", "s1", 5))
+    path, body = (("resolve", {"note": "Called them", "returnToAgent": False}) if finish else ("reply", {"text": "Hi, this is Sam."}))
+    assert c.post(f"/v1/handoffs/{h.id}/{path}", json=body, headers=H()).status_code == 200
+    before = [m.kind for m in run(rt.outbox.list("s1"))]
+    assert expire(rt)[0].state == "expired"
+    assert [m.kind for m in run(rt.outbox.list("s1"))] == before
+    assert len(run(rt.handoffs.list(None, "s1", 5))) == 1
+
+
+def test_two_drafts_that_expire_together_tell_the_customer_once():
+    c, _, rt = setup([text("First."), text("Second.")])
+    chat(c, "one")
+    chat(c, "two")
+    assert len(expire(rt)) == 2
+    assert [m.kind for m in run(rt.outbox.list("s1"))] == ["shadow_expired"]
+    assert len(run(rt.handoffs.list(None, "s1", 5))) == 1
+
+
+# ---- what people read of the conversation ----
+def test_a_transcript_says_what_is_a_draft_and_what_was_not_sent():
+    c, _, rt = setup([text("Same words."), text("Same words.")])
+
+    def lines():
+        return [(m["from"], m["text"]) for m in c.get("/v1/sessions/s1/transcript", headers=H()).json()["transcript"]]
+
+    chat(c, "one")
+    assert lines()[-1] == ("draft", "Same words.")
+    decide(c, drafts(c)[0]["id"], "send")
+    assert lines()[-1] == ("agent", "Same words.")
+    chat(c, "two")
+    assert [who for who, _ in lines()] == ["customer", "agent", "customer", "draft"]   # the one that was sent stays the agent's
+    decide(c, drafts(c)[0]["id"], "reject")
+    assert lines()[-1] == ("platform", "No reply was sent for this message.")
+
+
+def test_the_package_of_a_hand_off_does_not_show_a_draft_as_said():
+    c, _, rt = setup([tool_call("handoff_to_human", {"reason": "asked for a person"}, "h1"), text("I am passing you on.")])
+    chat(c, "a person please")
+    (h,) = run(rt.handoffs.list("open", "s1", 5))
+    assert "agent" not in {m["from"] for m in h.package["transcript"]}
+
+
 # ---- S9: the agreement figure ----
 def test_the_summary_counts_decisions_with_the_denominator_and_gives_no_figure_without_any():
     c, _, rt = setup([text("one"), text("two"), text("three"), text("four")])
@@ -256,6 +316,14 @@ async def test_two_people_deciding_at_once_send_only_once(repo):
     d = await _add(repo)
     results = await asyncio.gather(*[repo.decide(d.id, "sent", f"p{i}", "hello", [], None) for i in range(5)], return_exceptions=True)
     assert sum(isinstance(r, Exception) for r in results) == 4 and (await repo.get(d.id)).state == "sent"
+
+
+async def test_the_newest_drafts_can_be_listed_first(repo):
+    for i, words in enumerate(("old", "middle", "new")):
+        await repo.add(session_id="s1", agent_id="a", trace_id="t", customer_message="m", draft=words, created_at=100.0 + i)
+    assert [d.draft for d in await repo.list(limit=2)] == ["old", "middle"]
+    assert [d.draft for d in await repo.list(limit=2, newest=True)] == ["new", "middle"]
+    assert await repo.unsent("s1") == ["old", "middle", "new"] and await repo.unsent("s2") == []
 
 
 async def test_erasing_a_session_removes_its_drafts_only(repo):

@@ -10848,7 +10848,7 @@
     "/v1/shadow/drafts": {
       "get": {
         "summary": "List Drafts",
-        "description": "Replies waiting for a person, oldest first. `state` is pending, sent, edited, rejected or expired.",
+        "description": "Replies an agent wrote for a person to send, oldest first, or newest first with `newest`. `state` is pending, sent, edited, rejected or expired.",
         "operationId": "list_drafts_v1_shadow_drafts_get",
         "parameters": [
           {
@@ -10892,6 +10892,16 @@
               "default": 100,
               "title": "Limit"
             }
+          },
+          {
+            "name": "newest",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Newest"
+            }
           }
         ],
         "responses": {
@@ -10900,7 +10910,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response List Drafts V1 Shadow Drafts Get"
+                  "title": "Response List Drafts V1 Shadow Drafts Get",
+                  "$ref": "#/components/schemas/DraftList"
                 }
               }
             }
@@ -10954,7 +10965,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Decide V1 Shadow Drafts  Draft Id  Decision Post"
+                  "title": "Response Decide V1 Shadow Drafts  Draft Id  Decision Post",
+                  "$ref": "#/components/schemas/Draft"
                 }
               }
             }
@@ -11015,7 +11027,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Response Summary V1 Shadow Summary Get"
+                  "title": "Response Summary V1 Shadow Summary Get",
+                  "$ref": "#/components/schemas/DraftSummary"
                 }
               }
             }
@@ -14752,6 +14765,11 @@
             "title": "Audience",
             "description": "A staff assistant works for the team and never answers customers."
           },
+          "shadow": {
+            "type": "boolean",
+            "title": "Shadow",
+            "description": "It writes drafts: a person sends every reply and approves every action that changes something."
+          },
           "version": {
             "anyOf": [
               {
@@ -14835,6 +14853,7 @@
         "required": [
           "id",
           "audience",
+          "shadow",
           "version",
           "digest",
           "instructions",
@@ -14974,6 +14993,14 @@
             "type": "boolean",
             "title": "Approval",
             "description": "The action has its own rule that can hold a use of it for a person."
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ],
+            "title": "Effect"
           }
         },
         "additionalProperties": true,
@@ -14981,7 +15008,8 @@
         "required": [
           "name",
           "description",
-          "approval"
+          "approval",
+          "effect"
         ],
         "title": "AgentTool"
       },
@@ -19168,6 +19196,228 @@
           "text"
         ],
         "title": "DocumentBody"
+      },
+      "Draft": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "agentVersion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agentversion"
+          },
+          "customerId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customerid"
+          },
+          "traceId": {
+            "type": "string",
+            "title": "Traceid"
+          },
+          "customerMessage": {
+            "type": "string",
+            "title": "Customermessage"
+          },
+          "draft": {
+            "type": "string",
+            "title": "Draft"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "sent",
+              "edited",
+              "rejected",
+              "expired"
+            ],
+            "title": "State"
+          },
+          "finalText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finaltext",
+            "description": "What the customer got. Null when nothing was sent."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "agentId",
+          "agentVersion",
+          "customerId",
+          "traceId",
+          "customerMessage",
+          "draft",
+          "state",
+          "finalText",
+          "reasons",
+          "note",
+          "decidedBy",
+          "decidedAt",
+          "createdAt"
+        ],
+        "title": "Draft",
+        "description": "A reply an agent wrote, and what a person did with it."
+      },
+      "DraftList": {
+        "properties": {
+          "drafts": {
+            "items": {
+              "$ref": "#/components/schemas/Draft"
+            },
+            "type": "array",
+            "title": "Drafts"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "drafts"
+        ],
+        "title": "DraftList"
+      },
+      "DraftSummary": {
+        "properties": {
+          "days": {
+            "type": "number",
+            "title": "Days"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "pending": {
+            "type": "integer",
+            "title": "Pending"
+          },
+          "sent": {
+            "type": "integer",
+            "title": "Sent"
+          },
+          "edited": {
+            "type": "integer",
+            "title": "Edited"
+          },
+          "rejected": {
+            "type": "integer",
+            "title": "Rejected"
+          },
+          "expired": {
+            "type": "integer",
+            "title": "Expired"
+          },
+          "decided": {
+            "type": "integer",
+            "title": "Decided"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/Rate",
+            "description": "Drafts sent unchanged, out of those decided."
+          },
+          "rejectReasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Rejectreasons"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "days",
+          "total",
+          "pending",
+          "sent",
+          "edited",
+          "rejected",
+          "expired",
+          "decided",
+          "agreement",
+          "rejectReasons",
+          "note"
+        ],
+        "title": "DraftSummary"
       },
       "EmailChannelBody": {
         "properties": {

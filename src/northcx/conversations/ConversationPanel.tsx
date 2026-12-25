@@ -110,6 +110,12 @@ const Tags = memo<TagsProps>(({ onChanged, onSelect, sessionId, tags }) => {
   );
 });
 
+const IN_INBOX = {
+  approval: 'Decide this in the Inbox',
+  draft: 'Check the reply in the Inbox',
+  handoff: 'Answer this in the Inbox',
+};
+
 interface ConversationPanelProps {
   onErased: () => void;
   onTagged: () => Promise<unknown>;
@@ -171,7 +177,7 @@ const ConversationPanel = memo<ConversationPanelProps>(
             type={'primary'}
             onClick={() => navigate(`/inbox?item=${encodeURIComponent(waiting.id)}`)}
           >
-            {waiting.kind === 'approval' ? 'Decide this in the Inbox' : 'Answer this in the Inbox'}
+            {IN_INBOX[waiting.kind]}
           </Button>
         )}
         <Facts>
