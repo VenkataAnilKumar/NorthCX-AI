@@ -965,7 +965,6 @@ describe('LinearIssueSyncService archived issues (real PostgreSQL, Linear over f
       archived: true,
     });
 
-
     it('archives the task of a picked archived issue at the time Linear did', async () => {
       linearIssues = [archivedIssue('1')];
 
