@@ -8,7 +8,6 @@ import Header from './index';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),
-  marketSubmission: { isSubmitting: false, isUnderReview: false, open: vi.fn(), revision: 0 },
   agentState: {
     activeAgentId: 'agent-1',
     authorId: undefined as string | undefined,
@@ -159,10 +158,6 @@ vi.mock('@/features/AgentBreadcrumb', () => ({
   default: () => null,
 }));
 
-vi.mock('@/features/AgentMarketSubmission/useAgentMarketSubmission', () => ({
-  useAgentMarketSubmission: () => mocks.marketSubmission,
-}));
-
 vi.mock('@/business/client/hooks/useHasActiveWorkspace', () => ({
   useHasActiveWorkspace: () => mocks.hasActiveWorkspace,
 }));
@@ -280,7 +275,6 @@ vi.mock('@/services/marketApi', () => ({
 
 describe('Agent profile Header', () => {
   beforeEach(() => {
-    mocks.marketSubmission.isUnderReview = false;
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
     vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:agent-profile');
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
@@ -301,52 +295,6 @@ describe('Agent profile Header', () => {
     mocks.serverConfigState.featureFlags.enableAgentShare = undefined;
     mocks.serverConfigState.serverConfig.enableBusinessFeatures = true;
     vi.stubGlobal('__MOBILE__', false);
-  });
-
-  describe('Market review entry', () => {
-    it('replaces the unpublished status with under review after submission', () => {
-      const { rerender } = render(<Header />);
-      expect(screen.getByText('Unpublished')).toBeVisible();
-      expect(screen.queryByText('Under Review')).toBeNull();
-
-      mocks.marketSubmission.isUnderReview = true;
-      rerender(<Header key="submitted" />);
-
-      expect(screen.getByText('Under Review')).toBeVisible();
-      expect(screen.queryByText('Unpublished')).toBeNull();
-    });
-
-    it('keeps publishing inside the collapsed actions menu, not directly in the header', () => {
-      render(<Header />);
-
-      const entry = screen.getByRole('button', { name: 'marketSubmission.entry' });
-      expect(screen.getByTestId('agent-profile-menu')).toContainElement(entry);
-      expect(entry).toBeVisible();
-    });
-
-    it('offers submission independently of the share rollout flag', () => {
-      mocks.serverConfigState.featureFlags.enableAgentShare = false;
-      render(<Header />);
-      expect(screen.getByText('marketSubmission.entry')).toBeEnabled();
-    });
-
-    it.each(['builtin', 'heterogeneous'] as const)('hides submission for %s agents', (kind) => {
-      mocks.agentState.isBuiltinAgent = kind === 'builtin';
-      mocks.agentState.isCurrentAgentHeterogeneous = kind === 'heterogeneous';
-      render(<Header />);
-      expect(screen.queryByText('marketSubmission.entry')).toBeNull();
-    });
-
-    it.each(['role', 'resource', 'lock'] as const)(
-      'disables submission when blocked by %s',
-      (kind) => {
-        mocks.permission.allowed = kind !== 'role';
-        mocks.resourceAccess.canManageResource = kind !== 'resource';
-        mocks.profileState.lockState.lockedByOther = kind === 'lock';
-        render(<Header />);
-        expect(screen.getByText('marketSubmission.entry')).toBeDisabled();
-      },
-    );
   });
 
   describe('share entry', () => {

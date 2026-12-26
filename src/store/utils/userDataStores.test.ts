@@ -27,7 +27,6 @@ vi.mock('@/store/agent', () => ({ useAgentStore: fakeStore() }));
 vi.mock('@/store/agentGroup', () => ({ useAgentGroupStore: fakeStore() }));
 vi.mock('@/store/agentQuota', () => ({ useAgentQuotaStore: fakeStore() }));
 vi.mock('@/store/chat', () => ({ useChatStore: fakeStore() }));
-vi.mock('@/store/discover', () => ({ useDiscoverStore: fakeStore() }));
 vi.mock('@/store/document', () => ({ useDocumentStore: fakeStore() }));
 vi.mock('@/store/expertise', () => ({ expertiseActions: { reset: expertiseReset } }));
 vi.mock('@/store/file', () => ({ useFileStore: fakeStore() }));
@@ -73,7 +72,7 @@ describe('stores.reset', () => {
     stores.reset();
 
     expect(resetGatewayMuxRegistry).toHaveBeenCalledTimes(1);
-    expect(storeResets).toHaveLength(16);
+    expect(storeResets).toHaveLength(15);
     // MCP App views, panels and pending model context belong to the old user
     expect(mcpAppReset).toHaveBeenCalledTimes(1);
     expect(pageReset).toHaveBeenCalledTimes(1);
