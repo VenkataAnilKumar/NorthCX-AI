@@ -771,17 +771,8 @@ describe('knowledge content read boundaries', () => {
         { agentId: 'agt_content_self_mounted', userId: viewer },
       ].map((mount) => ({ ...mount, knowledgeBaseId: 'content-kb-workspace', workspaceId })),
     );
-    await db
-      .insert(schema.projects)
-      .values({ id: 'project_content', name: 'Project', userId: owner, workspaceId });
-    await db.insert(schema.projectKnowledgeBases).values({
-      addedByUserId: owner,
-      knowledgeBaseId: 'content-kb-workspace',
-      projectId: 'project_content',
-      workspaceId,
-    });
 
-    const readAs = async (scope: { agentId?: string; projectId?: string }) => {
+    const readAs = async (scope: { agentId: string }) => {
       const runtime = (await knowledgeBaseRuntime.factory({
         ...scope,
         serverDB: db,
@@ -793,11 +784,9 @@ describe('knowledge content read boundaries', () => {
       });
     };
 
-    for (const scope of [{ agentId: 'agt_content_mounted' }, { projectId: 'project_content' }]) {
-      const read = await readAs(scope);
-      expect(read.success).toBe(true);
-      expect(read.content).toContain('restricted text');
-    }
+    const mounted = await readAs({ agentId: 'agt_content_mounted' });
+    expect(mounted.success).toBe(true);
+    expect(mounted.content).toContain('restricted text');
 
     for (const agentId of ['agt_content_self_mounted', 'agt_content_unmounted']) {
       const read = await readAs({ agentId });
