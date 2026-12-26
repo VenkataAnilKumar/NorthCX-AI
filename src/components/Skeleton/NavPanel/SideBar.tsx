@@ -79,14 +79,12 @@ const SkeletonRows = ({
   count,
   seed = 0,
   paddingBlock = 1,
-  gap = 1,
 }: {
   count: number;
-  gap?: number;
   paddingBlock?: number;
   seed?: number;
 }) => (
-  <Flexbox gap={gap} paddingBlock={paddingBlock}>
+  <Flexbox gap={1} paddingBlock={paddingBlock}>
     {Array.from({ length: count }).map((_, index) => (
       <SkeletonNavItem key={index} width={ITEM_WIDTHS[(seed * 3 + index) % ITEM_WIDTHS.length]} />
     ))}

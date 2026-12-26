@@ -277,7 +277,7 @@ describe('SideBarLayout scroll restoration', () => {
     fireEvent.scroll(viewport);
     first.unmount();
 
-    pathname = '/memory';
+    pathname = '/resource';
     const second = render(<SideBarLayout body={<div>body</div>} />);
     expect(getViewport(second.container).scrollTop).toBe(0);
   });
