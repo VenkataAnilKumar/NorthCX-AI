@@ -129,10 +129,6 @@ vi.mock('./Agent', () => ({
   default: ({ itemKey }: { itemKey: string }) => <div data-testid={`sidebar-item-${itemKey}`} />,
 }));
 
-vi.mock('./Projects', () => ({
-  default: ({ itemKey }: { itemKey: string }) => <div data-testid={`sidebar-item-${itemKey}`} />,
-}));
-
 vi.mock('./MoreNavItem', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   default: ({ items }: { items: MockNavItem[] }) => (
@@ -186,8 +182,8 @@ describe('Home sidebar body', () => {
   });
 
   it('persists sidebar accordion expanded changes', () => {
-    mocks.globalState.status.sidebarExpandedKeys = ['project', 'agent'];
-    mocks.globalState.status.sidebarItems = ['recents', 'project', 'agent'];
+    mocks.globalState.status.sidebarExpandedKeys = ['favorites', 'agent'];
+    mocks.globalState.status.sidebarItems = ['recents', 'favorites', 'agent'];
 
     render(<Body />);
 
@@ -199,12 +195,12 @@ describe('Home sidebar body', () => {
   });
 
   it('keeps Recent out of the collapsible accordion', () => {
-    mocks.globalState.status.sidebarItems = ['recents', 'project', 'agent'];
+    mocks.globalState.status.sidebarItems = ['recents', 'agent'];
 
     render(<Body />);
 
     expect(accordionOf('recents')).toBeNull();
-    expect(accordionOf('agent')).toContainElement(screen.getByTestId('sidebar-item-project'));
+    expect(accordionOf('agent')).not.toBeNull();
   });
 
   it('renders items strictly in sidebarItems order as one continuous list', () => {
@@ -391,29 +387,12 @@ describe('Home sidebar body', () => {
     expect(screen.getByTestId('sidebar-item-agent')).toBeInTheDocument();
   });
 
-  it('renders Projects as a collapsible section in the accordion, not a link', () => {
-    mocks.navLayout.topNavItems = [
-      { activeTab: 'projects', key: 'project', title: 'Projects', url: '/projects' },
-    ];
+  it('skips the Projects section a saved layout still lists', () => {
     mocks.globalState.status.sidebarItems = ['recents', 'project', 'agent'];
 
     render(<Body />);
 
-    expect(accordionOf('project')).toContainElement(screen.getByTestId('sidebar-item-agent'));
-    expect(screen.queryByText('Projects')).toBeNull();
-  });
-
-  // The section is keyed `project` like the nav link, so hiding it still leaves the page in More.
-  it('keeps the project list reachable from More once the section is hidden', () => {
-    mocks.navLayout.topNavItems = [
-      { activeTab: 'projects', key: 'project', title: 'Projects', url: '/projects' },
-    ];
-    mocks.globalState.status.sidebarItems = ['recents', 'project', 'agent'];
-    mocks.globalState.status.hiddenSidebarSections = ['project'];
-
-    render(<Body />);
-
-    expect(screen.queryByTestId('sidebar-item-project')).toBeNull();
-    expect(screen.getByTestId('sidebar-more')).toHaveTextContent('Projects');
+    expect(screen.getByTestId('sidebar-sections').children).toHaveLength(3);
+    expect(screen.getByTestId('sidebar-more')).not.toHaveTextContent('Projects');
   });
 });
