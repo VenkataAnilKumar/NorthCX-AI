@@ -50,18 +50,6 @@ describe('projectReviewRouter', () => {
     await cleanupTestUser(testDB, ownerId);
   });
 
-  it('creates and lists sites for a manager', async () => {
-    const site = await caller(ownerId).createSite({
-      name: 'Marketing site',
-      origins: ['https://fieldnotes.app'],
-      projectId,
-    });
-    expect(site.id).toMatch(/^psite_/);
-    expect(await caller(ownerId).listSites({ projectId })).toEqual([
-      expect.objectContaining({ id: site.id }),
-    ]);
-  });
-
   it('sets and clears a workspace member project role', async () => {
     await caller(ownerId).setMemberRole({ userId: memberId, projectId, role: 'viewer' });
     expect(await caller(ownerId).listMembers({ projectId })).toMatchObject({
@@ -77,12 +65,6 @@ describe('projectReviewRouter', () => {
     await expect(
       caller(ownerId).setMemberRole({ userId: strangerId, projectId, role: 'member' }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-  });
-
-  it('refuses a stranger', async () => {
-    await expect(caller(strangerId).listSites({ projectId })).rejects.toMatchObject({
-      code: 'FORBIDDEN',
-    });
   });
 
   it('rejects an unknown role', async () => {

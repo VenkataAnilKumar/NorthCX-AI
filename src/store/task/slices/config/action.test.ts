@@ -13,12 +13,9 @@ vi.mock('@/services/task', () => ({
     find: vi.fn(),
     markBriefRead: vi.fn(),
     resolveBrief: vi.fn(),
-    runReview: vi.fn(),
     update: vi.fn(),
     updateCheckpoint: vi.fn(),
     updateConfig: vi.fn(),
-    updateReview: vi.fn(),
-    updateVerifyConfig: vi.fn(),
   },
 }));
 
@@ -142,128 +139,6 @@ describe('TaskConfigSliceAction', () => {
       expect(toast.error).toHaveBeenCalled();
       const refreshes = taskDetailRefreshes('T-1');
       expect(refreshes).toHaveLength(0);
-    });
-  });
-
-  describe('updateReview', () => {
-    it('should call service and refresh detail', async () => {
-      vi.mocked(taskService.updateReview).mockResolvedValue({ success: true } as any);
-
-      const review = { enabled: true, rubrics: [] };
-      await useTaskStore.getState().updateReview('T-1', review as any);
-
-      expect(taskService.updateReview).toHaveBeenCalledWith({ id: 'T-1', review });
-      expect(taskDetailRefreshes('T-1')).not.toHaveLength(0);
-    });
-  });
-
-  describe('review / verify writes', () => {
-    const flush = () => new Promise((r) => setTimeout(r, 0));
-
-    it.each([
-      [
-        'updateReview',
-        () => useTaskStore.getState().updateReview('T-1', { enabled: true } as any),
-        () => taskService.updateReview,
-      ],
-      [
-        'updateVerifyConfig',
-        () => useTaskStore.getState().updateVerifyConfig('T-1', { enabled: true }),
-        () => taskService.updateVerifyConfig,
-      ],
-    ] as const)(
-      '%s queues behind an in-flight run-location write on the same config column',
-      async (_name, write, service) => {
-        // The server merges `tasks.config` read-modify-write, and this writer's
-        // follow-up refetch would otherwise land on top of the run-location
-        // chip's optimistic state while its PUT is still in flight.
-        let settleExecution!: () => void;
-        vi.mocked(taskService.updateConfig).mockImplementation(
-          () =>
-            new Promise((resolve) => {
-              settleExecution = () => resolve({ success: true } as any);
-            }),
-        );
-        vi.mocked(service()).mockResolvedValue({ success: true } as any);
-
-        const store = useTaskStore.getState();
-        const p1 = store.updateTaskExecution('T-1', { boundDeviceId: 'device-a' });
-        const p2 = write();
-
-        await flush();
-        expect(taskService.updateConfig).toHaveBeenCalledTimes(1);
-        expect(service()).not.toHaveBeenCalled();
-
-        settleExecution();
-        await Promise.all([p1, p2]);
-        expect(service()).toHaveBeenCalledTimes(1);
-      },
-    );
-
-    it('keeps an edit queued behind a review write when the review refetch lands', async () => {
-      const { mutate } = await import('@/libs/swr');
-      let settleReview!: () => void;
-      vi.mocked(taskService.updateReview).mockImplementation(
-        () =>
-          new Promise((resolve) => {
-            settleReview = () => resolve({ success: true } as any);
-          }),
-      );
-      vi.mocked(taskService.updateCheckpoint).mockResolvedValue({ success: true } as any);
-      // The refetch returns server data that predates the queued checkpoint edit.
-      vi.mocked(mutate).mockImplementation(async () => {
-        useTaskStore.setState({
-          taskDetailMap: {
-            'T-1': { ...mockDetail, checkpoint: { onAgentRequest: false } },
-          },
-        });
-      });
-
-      const store = useTaskStore.getState();
-      const review = store.updateReview('T-1', { enabled: true } as any);
-      await flush();
-      const checkpoint = store.updateCheckpoint('T-1', { onAgentRequest: true });
-      settleReview();
-      await Promise.all([review, checkpoint]);
-
-      expect(taskService.updateCheckpoint).toHaveBeenCalledOnce();
-      expect(useTaskStore.getState().taskDetailMap['T-1'].checkpoint).toEqual({
-        onAgentRequest: true,
-      });
-      vi.mocked(mutate).mockReset();
-    });
-
-    it('updateVerifyConfig still rejects so multi-step callers can abort', async () => {
-      vi.mocked(taskService.updateVerifyConfig).mockRejectedValue(new Error('fail'));
-
-      await expect(
-        useTaskStore.getState().updateVerifyConfig('T-1', { enabled: true }),
-      ).rejects.toThrow('fail');
-      expect(useTaskStore.getState().taskSaveStatusMap['T-1']).toBe('failed');
-    });
-  });
-
-  describe('runReview', () => {
-    it('should call service and refresh detail', async () => {
-      const mockResult = { overallScore: 85, passed: true };
-      vi.mocked(taskService.runReview).mockResolvedValue({
-        data: mockResult,
-        success: true,
-      } as any);
-
-      const result = await useTaskStore.getState().runReview('T-1', { content: 'Test output' });
-
-      expect(taskService.runReview).toHaveBeenCalledWith('T-1', { content: 'Test output' });
-      expect(taskDetailRefreshes('T-1')).not.toHaveLength(0);
-      expect(result).toEqual({ data: mockResult, success: true });
-    });
-
-    it('should throw on error', async () => {
-      vi.mocked(taskService.runReview).mockRejectedValue(new Error('review failed'));
-
-      await expect(useTaskStore.getState().runReview('T-1', { content: 'Test' })).rejects.toThrow(
-        'review failed',
-      );
     });
   });
 

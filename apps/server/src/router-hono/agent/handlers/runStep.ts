@@ -14,7 +14,6 @@ import {
   type AgentStepContinuation,
   scheduleOpportunisticInterventionExpirySweep,
   scheduleOpportunisticStaleSweep,
-  scheduleOpportunisticVerifySweep,
 } from '@/server/services/agentRuntime';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { scheduleInboundWebhookSweep } from '@/server/services/inboundWebhook/sweep';
@@ -265,9 +264,6 @@ async function executeRunStep(c: Context): Promise<Response> {
     // inactivity watchdog. Fire-and-forget: it is background repair and must
     // not add latency to, or fail, this delivery.
     scheduleOpportunisticStaleSweep();
-    // Same for verification rounds stranded in `verifying`: their sweep route
-    // expects a QStash Schedule no deployment registers.
-    scheduleOpportunisticVerifySweep();
     // And for runs parked on a question nobody answers, which nothing else ends.
     scheduleOpportunisticInterventionExpirySweep();
     scheduleInboundWebhookSweep();

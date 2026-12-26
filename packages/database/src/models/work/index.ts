@@ -45,11 +45,6 @@ import {
   normalizeGithubShellToolResult,
   normalizeGithubToolResult,
 } from './githubToolResult';
-import {
-  findLatestGoalReportVersion,
-  registerGoalReportWork,
-  type RegisterGoalReportWorkParams,
-} from './goalReport';
 import { normalizeLinearToolResult } from './linearToolResult';
 import { registerLiveReportWork, type RegisterLiveReportWorkParams } from './liveReport';
 import {
@@ -157,11 +152,6 @@ export class WorkModel {
 
   listCanvases = (params: { agentId?: string | null; limit?: number }) =>
     listCanvasWorks(this.ctx, params);
-
-  registerGoalReport = (params: RegisterGoalReportWorkParams): Promise<WorkItem> =>
-    registerGoalReportWork(this.ctx, params);
-
-  findLatestGoalReport = (goalId: string) => findLatestGoalReportVersion(this.ctx, goalId);
 
   /**
    * Existence probe for a file Work's one-version-per-operation dedup key, so

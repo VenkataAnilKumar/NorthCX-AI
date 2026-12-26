@@ -1,8 +1,8 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import type { ComponentType, ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { PortalViewType } from '@/store/chat/slices/portal/initialState';
+import type { PortalViewType } from '@/store/chat/slices/portal/initialState';
 
 interface RenderHomeOptions {
   hiddenWidgets?: string[];
@@ -62,7 +62,6 @@ const renderHome = async ({
   vi.doMock('../HomePortrait', () => stub('home-portrait'));
   vi.doMock('../InputArea', () => inputAreaStub);
   vi.doMock('../PortraitBubble', () => portraitBubbleStub);
-  vi.doMock('../AcceptancePortalDrawer', () => stub('acceptance-portal-drawer'));
   vi.doMock('@/business/client/features/useHomePromoLine', () => ({
     useHomePromoLine: vi.fn(() => promo),
   }));
@@ -110,7 +109,6 @@ afterEach(() => {
   vi.doUnmock('../HomePortrait');
   vi.doUnmock('../InputArea');
   vi.doUnmock('../PortraitBubble');
-  vi.doUnmock('../AcceptancePortalDrawer');
   vi.doUnmock('@/business/client/features/useHomePromoLine');
   vi.doUnmock('@/features/HomeInbox');
   vi.doUnmock('@/libs/swr/useCacheScope');
@@ -181,7 +179,7 @@ describe('Home portrait visibility', () => {
   /** @example Minimal with the portrait fell back to the dashboard grid, top-aligned over an empty page. */
   it('keeps the portrait and its bubble inside the centered Minimal block', async () => {
     await renderHome({
-      hiddenWidgets: ['goals', 'needsYou', 'unread', 'running', 'news', 'suggestions', 'recents'],
+      hiddenWidgets: ['needsYou', 'unread', 'running', 'news', 'suggestions', 'recents'],
       promo: <span>Campaign</span>,
       showHomePortrait: true,
     });
@@ -194,7 +192,7 @@ describe('Home portrait visibility', () => {
 
   it('centers an empty Minimal page for a signed-out visitor without the portrait', async () => {
     await renderHome({
-      hiddenWidgets: ['goals', 'needsYou', 'unread', 'running', 'news', 'suggestions', 'recents'],
+      hiddenWidgets: ['needsYou', 'unread', 'running', 'news', 'suggestions', 'recents'],
       isLogin: false,
       showHomePortrait: true,
     });
@@ -208,18 +206,6 @@ describe('Home portrait visibility', () => {
 
     expect(screen.queryByTestId('home-portrait')).not.toBeInTheDocument();
     expect(screen.queryByTestId('portrait-bubble')).not.toBeInTheDocument();
-  }, 20000);
-
-  it('loads the acceptance drawer only after an acceptance portal opens', async () => {
-    await renderHome({ portalViewType: PortalViewType.Acceptance });
-
-    expect(await screen.findByTestId('acceptance-portal-drawer')).toBeInTheDocument();
-  }, 20000);
-
-  it('does not load the acceptance drawer for unrelated portal views', async () => {
-    await renderHome({ portalViewType: PortalViewType.TaskDetail });
-
-    expect(screen.queryByTestId('acceptance-portal-drawer')).not.toBeInTheDocument();
   }, 20000);
 });
 

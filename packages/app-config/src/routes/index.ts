@@ -7,7 +7,6 @@ import {
   LibraryBigIcon,
   ListTodoIcon,
   Settings,
-  TargetIcon,
 } from 'lucide-react';
 
 export interface NavigationRoute {
@@ -108,15 +107,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
     keywords: ['projects', 'workspace', 'team'],
     path: '/projects',
     pathPrefix: '/project',
-  },
-  {
-    cmdkKey: 'tab.goals',
-    electronKey: 'navigation.goals',
-    icon: TargetIcon,
-    id: 'goals',
-    keywords: ['goals', 'objective', 'target', 'agent'],
-    path: '/goals',
-    pathPrefix: '/goals',
   },
   {
     cmdkKey: 'cmdk.settings',

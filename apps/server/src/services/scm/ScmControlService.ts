@@ -7,12 +7,11 @@ import { isFailingCheck, ScmChangeRequestModel, ScmInstallationModel } from '@/d
 import { TopicModel } from '@/database/models/topic';
 import { UserModel } from '@/database/models/user';
 import type { ScmChangeRequestItem } from '@/database/schemas';
-import { acceptances, works, workspaces } from '@/database/schemas';
+import { works, workspaces } from '@/database/schemas';
 import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { AiAgentService } from '@/server/services/aiAgent';
-import { AcceptanceService } from '@/server/services/verify/acceptanceService';
 
 import type { GitHubReviewFeedback } from './github/app';
 import {
@@ -50,7 +49,6 @@ export interface ScmControlEvent {
 }
 
 export type ScmControlOutcome =
-  | { detail?: string; outcome: 'accepted'; acceptanceId: string }
   | { commentId: string; outcome: 'commented'; updated: boolean }
   | { detail?: string; outcome: 'skipped' }
   | { operationId: string; outcome: 'woken'; reason: ScmWakeReason };
@@ -60,12 +58,9 @@ export type ScmControlOutcome =
  * `ScmIngestService.onChangeRequestEvent`. Two behaviours:
  *
  * - **opened / synchronized / …** → one tracking comment on the pull request,
- *   linking the acceptance and the conversation, rewritten in place as the
+ *   linking the conversation, rewritten in place as the
  *   loop moves.
- * - **merged** → the linked acceptance is accepted (merging is the strongest
- *   signal a user can give) and the registered Work flips to merged. With
- *   stacked pull requests, every linked open PR must be merged or closed
- *   before the acceptance closes.
+ * - **merged** → the registered Work flips to merged.
  * - **ci_failed / review_changes_requested / review_commented** → the agent
  *   that opened the PR is woken in its conversation with the failing checks
  *   (plus job log tails) or the review feedback. Capped at
@@ -80,8 +75,8 @@ export class ScmControlService {
     // An author-routed row points into whatever scope the author's records
     // live in, and that was decided when the pull request opened. Checks and
     // reviews reuse the stored row, so without asking again a member who
-    // has since left — or been made a viewer — would still get merges
-    // accepting and failures waking runs in that workspace.
+    // has since left — or been made a viewer — would still get failures
+    // waking runs in that workspace.
     if (!(await this.ownerCanStillWrite(params.row))) {
       // The gate is for what we do on the author's behalf. The Work row only
       // records what GitHub reported, and a merge left unmirrored would sit
@@ -95,27 +90,6 @@ export class ScmControlService {
     // event, whatever that event was.
     if (outcome.outcome !== 'woken') await this.flushPendingWake(params.row.id);
     return outcome;
-  };
-
-  /**
-   * A change request just got its acceptance from a hand link, outside any
-   * provider event. Catch it up on what it missed: a PR already merged
-   * accepts now, an open one gets its tracking comment.
-   */
-  onAcceptanceLinked = async (row: ScmChangeRequestItem): Promise<ScmControlOutcome> => {
-    if (!(await this.ownerCanStillWrite(row))) {
-      return { detail: 'owner can no longer write to this workspace', outcome: 'skipped' };
-    }
-    if (row.state === 'merged') {
-      if (!(await this.isEnabled(row, 'acceptOnMerge'))) {
-        return { detail: 'acceptOnMerge is off', outcome: 'skipped' };
-      }
-      const outcome = await this.onMerged(row);
-      await this.refreshComment(row.id);
-      return outcome;
-    }
-    if (row.state === 'open') return this.syncComment(row);
-    return { detail: `${row.state} needs no action`, outcome: 'skipped' };
   };
 
   /**
@@ -136,16 +110,9 @@ export class ScmControlService {
         return this.syncComment(row);
       }
       case 'merged': {
-        // The Work row mirrors what GitHub says about the pull request, so
-        // it follows the merge whatever the automation switches say; only
-        // the acceptance verdict is opt-out.
         await this.mirrorMerge(row);
-        if (!(await this.isEnabled(row, 'acceptOnMerge'))) {
-          return { detail: 'acceptOnMerge is off', outcome: 'skipped' };
-        }
-        const outcome = await this.onMerged(row);
         await this.refreshComment(row.id);
-        return outcome;
+        return { detail: 'merge recorded', outcome: 'skipped' };
       }
       case 'ci_failed': {
         if (!(await this.isEnabled(row, WAKE_PREFERENCE[kind]))) {
@@ -247,16 +214,14 @@ export class ScmControlService {
   // --------------- tracking comment ---------------
 
   /**
-   * One comment per pull request, kept current: it links the acceptance it
-   * delivers and the conversation that opened it, and its status table is
-   * rewritten as the acceptance moves and the agent gets notified. Posted
-   * only when at least one link exists (a bare "tracked" comment says
+   * One comment per pull request, kept current: it links the conversation
+   * that opened it, and its status table is rewritten as the agent gets
+   * notified. Posted only when there is a conversation (a bare "tracked" comment says
    * nothing) and only for the repository visibility the user allowed; once
    * posted, later events update it in place.
    */
   private syncComment = async (row: ScmChangeRequestItem): Promise<ScmControlOutcome> => {
-    if (!row.acceptanceId && !row.topicId)
-      return { detail: 'no links to share', outcome: 'skipped' };
+    if (!row.topicId) return { detail: 'no links to share', outcome: 'skipped' };
     if (!row.installationId) return { detail: 'no installation', outcome: 'skipped' };
     if (row.metadata.northcxCommentId)
       return this.updateComment(row, row.metadata.northcxCommentId);
@@ -342,19 +307,6 @@ export class ScmControlService {
   private buildCommentBody = async (row: ScmChangeRequestItem): Promise<string> => {
     const origin = appEnv.APP_URL.replace(/\/$/, '');
 
-    let acceptance: {
-      id: string;
-      status: (typeof acceptances.$inferSelect)['status'];
-      url: string;
-    } | null = null;
-    if (row.acceptanceId) {
-      const [found] = await this.db
-        .select({ id: acceptances.id, status: acceptances.status })
-        .from(acceptances)
-        .where(eq(acceptances.id, row.acceptanceId));
-      if (found) acceptance = { ...found, url: `${origin}/acceptance/${found.id}` };
-    }
-
     let conversation: { title?: string | null; url: string } | null = null;
     // An author-routed pull request can link someone's personal
     // conversation, while the comment is posted under the installer's
@@ -369,8 +321,7 @@ export class ScmControlService {
         row.workspaceId ?? undefined,
       ).findById(row.topicId);
       if (topic?.agentId) {
-        // A workspace agent only resolves under its workspace prefix; the
-        // acceptance link stays global.
+        // A workspace agent only resolves under its workspace prefix.
         const slug = row.workspaceId ? await this.workspaceSlug(row.workspaceId) : null;
         conversation = {
           title: topic.title,
@@ -380,10 +331,8 @@ export class ScmControlService {
     }
 
     return buildTrackingComment({
-      acceptance,
       conversation,
       marker: {
-        acceptanceId: row.acceptanceId ?? undefined,
         changeRequestId: row.id,
         provider: row.provider,
         topicId: row.topicId ?? undefined,
@@ -396,47 +345,6 @@ export class ScmControlService {
           : null,
       updatedAt: new Date(),
     });
-  };
-
-  // --------------- merge → accepted ---------------
-
-  private onMerged = async (row: ScmChangeRequestItem): Promise<ScmControlOutcome> => {
-    if (!row.acceptanceId) return { detail: 'no linked acceptance', outcome: 'skipped' };
-
-    // Stacked PRs: the acceptance closes when the last linked PR lands.
-    const siblings = await ScmChangeRequestModel.listByAcceptance(this.db, row.acceptanceId);
-    const pending = siblings.filter((s) => s.state === 'open');
-    if (pending.length > 0) {
-      return {
-        detail: `${pending.length} linked pull request(s) still open`,
-        outcome: 'skipped',
-      };
-    }
-
-    // Bound to the acceptance's owner, not the row's: a hand link joins a PR
-    // to a teammate's delivery, and a private one is invisible to a service
-    // bound to the PR author. The author is still who the merge is credited to.
-    const [acceptance] = await this.db
-      .select({ userId: acceptances.userId, workspaceId: acceptances.workspaceId })
-      .from(acceptances)
-      .where(eq(acceptances.id, row.acceptanceId));
-    if (!acceptance) return { detail: 'acceptance no longer exists', outcome: 'skipped' };
-
-    const service = new AcceptanceService(
-      this.db,
-      acceptance.userId,
-      acceptance.workspaceId ?? undefined,
-      { actorUserId: row.userId },
-    );
-    const accepted = await service.acceptFromScmMerge(row.acceptanceId, {
-      mergedByExternalId: row.mergedByExternalId ?? undefined,
-      number: row.number,
-      provider: row.provider,
-      repoFullName: row.repoFullName,
-      url: row.url,
-    });
-    if (!accepted) return { detail: 'acceptance no longer exists', outcome: 'skipped' };
-    return { acceptanceId: accepted.id, outcome: 'accepted' };
   };
 
   // --------------- CI / review → wake ---------------

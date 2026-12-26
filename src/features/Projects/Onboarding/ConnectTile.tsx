@@ -42,12 +42,6 @@ const styles = stylex.create({
     fontWeight: 500,
     gap: 8,
   },
-  waitingDot: {
-    backgroundColor: cssVar.colorWarning,
-    borderRadius: '50%',
-    height: 6,
-    width: 6,
-  },
 });
 
 interface ConnectTileProps {
@@ -56,10 +50,9 @@ interface ConnectTileProps {
   onClick: () => void;
   status: string;
   title: string;
-  waiting?: boolean;
 }
 
-const ConnectTile = ({ done, icon, onClick, status, title, waiting }: ConnectTileProps) => (
+const ConnectTile = ({ done, icon, onClick, status, title }: ConnectTileProps) => (
   <button type="button" {...stylex.props(styles.tile, done && styles.done)} onClick={onClick}>
     <span {...stylex.props(styles.title)}>
       <Icon color={cssVar.colorTextSecondary} icon={icon} />
@@ -68,7 +61,6 @@ const ConnectTile = ({ done, icon, onClick, status, title, waiting }: ConnectTil
     <Text ellipsis fontSize={12} type={done ? undefined : 'secondary'}>
       <span {...stylex.props(styles.status, done && styles.doneStatus)}>
         {done ? <Icon icon={CheckIcon} /> : null}
-        {waiting ? <span {...stylex.props(styles.waitingDot)} /> : null}
         {status}
       </span>
     </Text>

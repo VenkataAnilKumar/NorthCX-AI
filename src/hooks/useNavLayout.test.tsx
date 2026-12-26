@@ -52,20 +52,12 @@ describe('useNavLayout', () => {
     mocks.permissions = [];
   });
 
-  const goalsItem = async () => {
-    const { useNavLayout } = await import('./useNavLayout');
-    const { result } = renderHook(() => useNavLayout());
-    return result.current.topNavItems.find((item) => item.key === 'goals');
-  };
-
-  it.each([null, 'acme'])('merges Goals into Tasks (workspace: %s)', async (slug) => {
+  it.each([null, 'acme'])('keeps a task page under Tasks (workspace: %s)', async (slug) => {
     mocks.activeWorkspaceSlug = slug as typeof mocks.activeWorkspaceSlug;
-    expect(await goalsItem()).toBeUndefined();
-
     const { useNavLayout } = await import('./useNavLayout');
     const { result } = renderHook(() => useNavLayout());
     const tasks = result.current.topNavItems.find((item) => item.key === 'tasks');
-    expect(tasks?.additionalActiveTabs).toEqual(['goals', 'goal', 'task']);
+    expect(tasks?.additionalActiveTabs).toEqual(['task']);
   });
 
   it('does not list Pages, which now lives in Docs', async () => {

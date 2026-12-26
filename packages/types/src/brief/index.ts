@@ -77,25 +77,6 @@ export interface BriefAgentSignalMetadata {
   nightlySelfReview?: unknown;
 }
 
-/**
- * Goal-owned Brief metadata: what a goal brief stands for, so answering it from
- * the inbox acts on the goal and the goal settles it when answered elsewhere.
- */
-export interface BriefGoalMetadata {
-  /** Present on a decision brief — the gate it mirrors. */
-  decisionId?: string;
-  goalId: string;
-  goalTitle: string;
-  /** What the brief is for. */
-  kind: 'decision' | 'signOff';
-  /** The action the goal advises — set apart among the brief's buttons. */
-  recommendedAction?: string;
-  /** Present on a held batch release: the review report the decision is made in. */
-  reviewAcceptanceId?: string;
-  /** Present on a sign-off brief — the Goal-level acceptance to sign. */
-  signOffAcceptanceId?: string;
-}
-
 /** Freeform Brief metadata namespaced by feature owner. */
 export interface BriefMetadata {
   /** Other feature namespaces remain possible without schema churn. */
@@ -104,7 +85,6 @@ export interface BriefMetadata {
   agentSignal?: BriefAgentSignalMetadata;
   /** A decision brief's advice, evidence and outward draft (see `normalizeBriefDecisionMetadata`). */
   decision?: BriefDecisionMetadata;
-  goal?: BriefGoalMetadata;
   /**
    * `llm_generation_tracing` row id of the generation that produced this brief's
    * title/summary. Set for LLM-synthesized briefs so the user's resolve action

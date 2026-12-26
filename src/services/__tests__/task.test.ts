@@ -37,7 +37,6 @@ vi.mock('@/libs/trpc/client', () => ({
       reorderSubtasks: { mutate: vi.fn() },
       run: { mutate: vi.fn() },
       runReadySubtasks: { mutate: vi.fn() },
-      runReview: { mutate: vi.fn() },
       unpinDocument: { mutate: vi.fn() },
       update: { mutate: vi.fn() },
       updateComment: { mutate: vi.fn() },

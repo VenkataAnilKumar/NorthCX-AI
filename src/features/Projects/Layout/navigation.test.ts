@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  getProjectAcceptancePath,
   getProjectAgentPath,
   getProjectDraftPath,
-  getProjectGoalsPath,
   getProjectHomePath,
   getProjectLibraryPath,
   getProjectSettingsPath,
@@ -21,8 +19,6 @@ describe('project workspace navigation', () => {
     expect(getProjectLibraryPath('prj_1', 'kb_1')).toBe('/project/prj_1/library/kb_1');
     expect(getProjectHomePath('prj_1')).toBe('/project/prj_1');
     expect(getProjectTasksPath('prj_1')).toBe('/project/prj_1/tasks');
-    expect(getProjectGoalsPath('prj_1')).toBe('/project/prj_1/goals');
-    expect(getProjectAcceptancePath('prj_1')).toBe('/project/prj_1/acceptance');
     expect(getProjectSettingsPath('prj_1', 'members')).toBe('/project/prj_1/settings/members');
   });
 
@@ -34,7 +30,6 @@ describe('project workspace navigation', () => {
 
 describe('resolveProjectSettingsSection', () => {
   it('opens folded-in tabs where their content now lives', () => {
-    expect(resolveProjectSettingsSection('sites')).toBe('advanced');
     expect(resolveProjectSettingsSection('directories')).toBe('environments');
   });
 
@@ -45,19 +40,15 @@ describe('resolveProjectSettingsSection', () => {
 });
 
 describe('isProjectSectionActive', () => {
-  /** @example Acceptance: opening a record un-highlighted the Acceptance nav item. */
   it('keeps a section active on its own record pages', () => {
-    const section = getProjectAcceptancePath('prj_1');
+    const section = getProjectTasksPath('prj_1');
 
     expect(isProjectSectionActive(section, section)).toBe(true);
-    expect(isProjectSectionActive(`${section}/acc_1`, section)).toBe(true);
-    expect(isProjectSectionActive(`${section}/acc_1/check/chk_1`, section)).toBe(true);
+    expect(isProjectSectionActive(`${section}/T-1`, section)).toBe(true);
   });
 
   it('does not match a sibling path that only shares the prefix', () => {
-    expect(
-      isProjectSectionActive('/project/prj_1/acceptance-old', '/project/prj_1/acceptance'),
-    ).toBe(false);
+    expect(isProjectSectionActive('/project/prj_1/tasks-old', '/project/prj_1/tasks')).toBe(false);
   });
 });
 
@@ -65,7 +56,7 @@ describe('toProjectPathname', () => {
   it('drops the workspace slug so section paths compare equal', () => {
     expect(toProjectPathname('/acme/project/prj_1')).toBe('/project/prj_1');
     expect(toProjectPathname('/acme/project/prj_1/tasks')).toBe('/project/prj_1/tasks');
-    expect(toProjectPathname('/project/prj_1/goals')).toBe('/project/prj_1/goals');
+    expect(toProjectPathname('/project/prj_1/topic')).toBe('/project/prj_1/topic');
   });
 });
 

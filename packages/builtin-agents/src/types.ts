@@ -23,7 +23,6 @@ export const BUILTIN_AGENT_SLUGS = {
   skillCurator: 'skill-curator',
   skillManagement: 'skill-management',
   taskAgent: 'task-agent',
-  verifyAgent: 'verify-agent',
   webOnboarding: 'web-onboarding',
 } as const;
 

@@ -1,4 +1,3 @@
-import type { AcceptanceFlowNodeOverrides } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
@@ -43,7 +42,7 @@ export const acceptanceFlowNodes = pgTable(
     /** A subflow occurrence; check results remain scoped to this graph position. */
     subFlowId: uuid('sub_flow_id').references(() => acceptanceFlows.id, { onDelete: 'no action' }),
     isEntry: boolean('is_entry').notNull().default(false),
-    overrides: jsonb('overrides').$type<AcceptanceFlowNodeOverrides>(),
+    overrides: jsonb('overrides'),
   },
   (t) => [
     check(

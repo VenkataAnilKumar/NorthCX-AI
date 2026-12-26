@@ -47,7 +47,6 @@ import { useDensity } from '@/styles/density';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import { SidebarRowSkeleton } from '../DeferredSkeleton';
-import GoalSection from '../GoalSection';
 import ProgressSection from '../ProgressSection';
 import { toLinkedPullRequest } from '../PullRequest/useSidebarPullRequests';
 import { BackgroundTasksSection } from './BackgroundTasks';
@@ -528,7 +527,6 @@ const Overview = memo<OverviewProps>(
           </Center>
         )}
 
-        <GoalSection className={sectionProps(showEmptyWorkspace).className} />
         <ProgressSection className={sectionProps(showEmptyWorkspace).className} />
 
         {visibleWorks.length > 0 && (

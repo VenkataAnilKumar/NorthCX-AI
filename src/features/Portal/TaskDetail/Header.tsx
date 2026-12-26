@@ -18,7 +18,7 @@ import { useForeignTaskDetail } from './useForeignTaskDetail';
 
 const TaskDetailHeader = memo<{ onClose?: () => void }>(({ onClose }) => {
   const headerActionSize = useHeaderActionSize(true);
-  const { t } = useTranslation('verify');
+  const { t } = useTranslation('chat');
   const appOrigin = useAppOrigin();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
   const taskId = useChatStore(chatPortalSelectors.taskDetailId);
@@ -47,7 +47,7 @@ const TaskDetailHeader = memo<{ onClose?: () => void }>(({ onClose }) => {
           disabled={!pageUrl}
           icon={ExternalLink}
           size={headerActionSize}
-          title={t('report.actions.openInBrowser')}
+          title={t('openInBrowser')}
           onClick={() => {
             if (!pageUrl) return;
             openTrustedExternalUrl(pageUrl);

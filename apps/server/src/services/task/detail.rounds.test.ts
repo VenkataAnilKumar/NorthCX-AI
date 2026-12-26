@@ -39,19 +39,9 @@ vi.mock('@/database/models/taskTopic', () => ({
     return mocks.taskTopic;
   }),
 }));
-vi.mock('@/database/models/goalGraph', () => ({
-  GoalGraphModel: vi.fn(function () {
-    return { findGoalByTaskId: vi.fn().mockResolvedValue(undefined) };
-  }),
-}));
 vi.mock('@/database/models/taskLabel', () => ({
   TaskLabelModel: vi.fn(function () {
     return { getTaskLabels: vi.fn().mockResolvedValue([]) };
-  }),
-}));
-vi.mock('@/database/models/verifyRun', () => ({
-  VerifyRunModel: vi.fn(function () {
-    return { findByOperations: vi.fn().mockResolvedValue(new Map()) };
   }),
 }));
 vi.mock('@/database/models/user', () => ({
@@ -64,10 +54,6 @@ vi.mock('../file/extractFileIdsFromEditorData', () => ({
 vi.mock('../file/resolveAttachments', () => ({
   resolveAttachmentMetadata: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('../verify/taskAcceptanceResolution', () => ({
-  resolveTaskAcceptance: vi.fn().mockResolvedValue(undefined),
-}));
-
 const root = {
   assigneeAgentId: 'agt_root',
   config: null,

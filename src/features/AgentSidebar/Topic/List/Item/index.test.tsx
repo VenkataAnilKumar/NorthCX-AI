@@ -682,20 +682,6 @@ describe('TopicItem active state', () => {
     expect(screen.getByTestId('topic-unread-dot')).toBeInTheDocument();
   });
 
-  describe('goal marker', () => {
-    it('marks a topic that has a goal', () => {
-      render(<TopicItem hasGoal id="tpc_test" title="Topic" />);
-
-      expect(screen.getByLabelText('metaCard.goal')).toBeInTheDocument();
-    });
-
-    it('keeps the execution status ahead of the goal marker', () => {
-      render(<TopicItem hasGoal id="tpc_test" status="failed" title="Topic" />);
-
-      expect(screen.queryByLabelText('metaCard.goal')).not.toBeInTheDocument();
-    });
-  });
-
   describe('webhook marker', () => {
     it('marks a topic a webhook call started', () => {
       render(<TopicItem id="tpc_test" title="Topic" trigger="webhook" />);

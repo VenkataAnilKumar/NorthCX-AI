@@ -17,7 +17,6 @@ import ContentBlock from '../../../Messages/AssistantGroup/components/ContentBlo
 import ProcessFold from '../../../Messages/AssistantGroup/components/ProcessFold';
 import { formatReasoningDuration } from '../../../Messages/AssistantGroup/toolDisplayNames';
 import EditedFilesCard from '../../../Messages/EditedFilesCard';
-import GoalTaskCard from '../../../Messages/GoalTaskCard';
 import { MessageWorkList } from '../../../Messages/MessageWorks';
 import {
   groupAnswerProps,
@@ -53,7 +52,6 @@ const PreviewAnswer = memo<{ preview: TopicPreview }>(({ preview }) => {
             {cardsBelow.editedFiles.length > 0 && (
               <EditedFilesCard entries={cardsBelow.editedFiles} />
             )}
-            {cardsBelow.goals.length > 0 && <GoalTaskCard goals={cardsBelow.goals} />}
             {cardsBelow.works.length > 0 && <MessageWorkList items={cardsBelow.works} />}
           </Flexbox>
         )

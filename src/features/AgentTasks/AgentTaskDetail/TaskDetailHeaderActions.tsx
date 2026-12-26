@@ -33,7 +33,6 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import { getArchiveErrorKey } from '../features/archiveErrorKey';
 import { useTaskArchiveGate } from '../features/useTaskArchiveGate';
 import { useTaskListCrumbTarget } from '../shared/taskListOrigin';
 import { useTaskCopyActions } from './useTaskCopyActions';
@@ -88,8 +87,8 @@ const TaskDetailHeaderActions = memo(() => {
     }
     try {
       await archiveTask(taskId, !isArchived);
-    } catch (error) {
-      toast.error(t(getArchiveErrorKey(error)));
+    } catch {
+      toast.error(t('taskList.contextMenu.archiveFailed'));
       return;
     }
     toast.success(

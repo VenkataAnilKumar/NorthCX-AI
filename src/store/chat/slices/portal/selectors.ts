@@ -269,21 +269,6 @@ const taskDetailId = (s: ChatStoreState): string | undefined => {
 const taskDetailWorkspace = (s: ChatStoreState) =>
   getStackViewData(s, PortalViewType.TaskDetail)?.workspace;
 
-const taskResultId = (s: ChatStoreState): string | undefined => {
-  const view = getStackViewData(s, PortalViewType.TaskResult);
-  return view?.taskId;
-};
-
-// Goal detail drill-down selectors
-const goalPortalId = (s: ChatStoreState): string | undefined =>
-  getViewData(s, PortalViewType.Goal)?.goalId;
-const goalNodeView = (s: ChatStoreState) => getViewData(s, PortalViewType.GoalNode);
-const goalMetricView = (s: ChatStoreState) => getViewData(s, PortalViewType.GoalMetric);
-const goalNorthStarView = (s: ChatStoreState) => getViewData(s, PortalViewType.GoalNorthStar);
-const goalReportView = (s: ChatStoreState) => getViewData(s, PortalViewType.GoalReport);
-const goalReportChapterView = (s: ChatStoreState) =>
-  getViewData(s, PortalViewType.GoalReportChapter);
-
 // Topic chat selectors — the second, side-by-side topic opened in the portal
 const portalTopicId = (s: ChatStoreState): string | undefined => {
   const view = getViewData(s, PortalViewType.Topic);
@@ -309,13 +294,6 @@ const toolMessageId = (s: ChatStoreState) => currentToolUI(s)?.messageId;
 const toolUIIdentifier = (s: ChatStoreState) => currentToolUI(s)?.identifier;
 const toolUIParams = (s: ChatStoreState) => currentToolUI(s)?.params;
 
-const currentVerifyResult = (s: ChatStoreState) => getViewData(s, PortalViewType.VerifyResult);
-const verifyResultOperationId = (s: ChatStoreState) => currentVerifyResult(s)?.operationId;
-const verifyResultCheckItemId = (s: ChatStoreState) => currentVerifyResult(s)?.checkItemId;
-const verifyReportRunId = (s: ChatStoreState) => getViewData(s, PortalViewType.VerifyReport)?.runId;
-const acceptancePortalId = (s: ChatStoreState) =>
-  getViewData(s, PortalViewType.Acceptance)?.acceptanceId;
-const acceptanceCheckPortal = (s: ChatStoreState) => getViewData(s, PortalViewType.AcceptanceCheck);
 const browserPortal = (s: ChatStoreState) => getViewData(s, PortalViewType.Browser);
 const deviceStreamPortal = (s: ChatStoreState) => getViewData(s, PortalViewType.DeviceStream);
 const isPluginUIOpen = (id: string) => (s: ChatStoreState) =>
@@ -368,14 +346,6 @@ export const chatPortalSelectors = {
   previewFileSourceTopicId,
   chunkText,
 
-  // Goal drill-down data
-  goalMetricView,
-  goalNorthStarView,
-  goalNodeView,
-  goalPortalId,
-  goalReportChapterView,
-  goalReportView,
-
   // Local file data
   activeLocalFileId,
   activeLocalFilePath,
@@ -397,7 +367,6 @@ export const chatPortalSelectors = {
   // Task detail data
   taskDetailId,
   taskDetailWorkspace,
-  taskResultId,
 
   // Topic chat data
   portalTopicId,
@@ -412,15 +381,6 @@ export const chatPortalSelectors = {
   toolUIIdentifier,
   toolUIParams,
   isPluginUIOpen,
-
-  // Verify result detail data
-  verifyResultOperationId,
-  verifyResultCheckItemId,
-  verifyReportRunId,
-
-  // Acceptance data
-  acceptanceCheckPortal,
-  acceptancePortalId,
 
   // Browser data
   browserPortal,

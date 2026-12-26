@@ -11,23 +11,12 @@ import { cacheScope, createReplicaState } from '@/libs/replica';
 import { mutate, useClientDataSWR } from '@/libs/swr';
 import { taskService } from '@/services/task';
 import { workService } from '@/services/work';
-import { goalGraphResource } from '@/store/goal/projection';
 import { taskDetailSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';
 
 import { useTaskStore } from '../../store';
 import { taskDetailResource } from './projection';
 import { taskDetailRefreshes } from './testUtils';
-
-/** A goal graph's replica sync key, as the refresh matcher has to recognise it. */
-const goalGraphSyncKey = (goalId: string) => [
-  'replica:sync',
-  goalGraphResource.name,
-  goalGraphResource.version,
-  goalGraphResource.scope.get(),
-  goalId,
-  {},
-];
 
 vi.mock('@/services/task', () => ({
   taskService: {
@@ -581,48 +570,6 @@ describe('TaskDetailSliceAction', () => {
           useTaskStore.getState().taskDetailMap['T-1'].config as Record<string, unknown>,
         )?.repos,
       ).toEqual(['northcx/northcx']);
-    });
-
-    it('revalidates goal graphs when the assignee changes, so a goal page shows the new executor', async () => {
-      useTaskStore.setState({
-        taskDetailMap: {
-          'T-1': { id: 'T-1', identifier: 'T-1', instruction: 'x', status: 'backlog' },
-        },
-      });
-      vi.mocked(taskService.update).mockResolvedValue({ success: true } as any);
-      const { mutate } = await import('@/libs/swr');
-
-      await useTaskStore.getState().updateTask('T-1', { assigneeAgentId: 'agt_2' });
-
-      // A paused goal does not poll, so without this its page kept the old avatar.
-      const matchers = vi
-        .mocked(mutate)
-        .mock.calls.map(([key]) => key)
-        .filter((key): key is (key: unknown) => boolean => typeof key === 'function');
-      const matchesGoalGraph = (key: unknown) => matchers.some((match) => match(key));
-      // The goal graph is a replica: its sync keys live outside the SWR `goal:`
-      // cache, so the refresh matches through the resource.
-      expect(matchesGoalGraph(goalGraphSyncKey('goal-1'))).toBe(true);
-      expect(matchesGoalGraph(['goal:graph', 'goal-1'])).toBe(false);
-      expect(matchesGoalGraph(['task:detail', 'T-1'])).toBe(false);
-    });
-
-    it('leaves goal graphs alone when the assignee does not change', async () => {
-      useTaskStore.setState({
-        taskDetailMap: {
-          'T-1': { id: 'T-1', identifier: 'T-1', instruction: 'x', status: 'backlog' },
-        },
-      });
-      vi.mocked(taskService.update).mockResolvedValue({ success: true } as any);
-      const { mutate } = await import('@/libs/swr');
-
-      await useTaskStore.getState().updateTask('T-1', { priority: 2 });
-
-      const matchers = vi
-        .mocked(mutate)
-        .mock.calls.map(([key]) => key)
-        .filter((key): key is (key: unknown) => boolean => typeof key === 'function');
-      expect(matchers.some((match) => match(goalGraphSyncKey('goal-1')))).toBe(false);
     });
 
     it('should clear stale editorData for instruction-only optimistic updates', async () => {

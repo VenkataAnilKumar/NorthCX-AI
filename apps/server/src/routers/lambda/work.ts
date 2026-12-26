@@ -391,7 +391,7 @@ export const workRouter = router({
 
   // User-initiated removal of an orphaned Work card. The Work is polymorphic,
   // so this takes the general `agent:update` workspace-write gate (the same one
-  // Work, project and goal mutations use) rather than a per-resource gate; the
+  // Work and project mutations use) rather than a per-resource gate; the
   // model further restricts the delete to the caller's own rows whose backing
   // task / document is already gone, so a live Work cannot be removed here.
   deleteWork: skillWorkProcedureWrite

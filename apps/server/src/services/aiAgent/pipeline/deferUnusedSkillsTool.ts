@@ -15,7 +15,6 @@ export interface DeferUnusedSkillsToolParams {
   agentChatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null;
   allMessages: UIChatMessage[];
   exclusivePluginIds?: readonly string[];
-  isGoalTurn?: boolean;
   isShareRun?: boolean;
   /** `undefined` when the skill set could not be built, which never defers. */
   operationSkillSet?: OperationSkillSet;
@@ -48,7 +47,6 @@ export const deferUnusedSkillsTool = (params: DeferUnusedSkillsToolParams): bool
     agentChatConfig,
     allMessages,
     exclusivePluginIds,
-    isGoalTurn = false,
     isShareRun = false,
     operationSkillSet,
     toolSet,
@@ -56,7 +54,6 @@ export const deferUnusedSkillsTool = (params: DeferUnusedSkillsToolParams): bool
   const { enabledToolIds } = toolSet;
 
   if (!enabledToolIds?.includes(SkillsIdentifier)) return false;
-  if (isGoalTurn) return false;
   if (exclusivePluginIds?.some(isSkillsIdentifier)) return false;
   if (toolSet.activatableToolIds.includes(SkillsIdentifier)) return false;
   if (

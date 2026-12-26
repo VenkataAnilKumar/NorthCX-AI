@@ -15,7 +15,6 @@ import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '../aiAgent';
 import { removeByTopics } from '../inboundWebhook/lifecycle';
 import { displaySubtaskPlan, type SubtaskGraphPlan, TaskGraphService } from '../taskGraph';
-import { type ReviewResult, TaskReviewService } from '../taskReview';
 import { TaskRunnerService } from '../taskRunner';
 import { trashTasksInTransaction } from '../trash';
 import { writeKeepingArchivedIdle } from './archiveGuard';
@@ -457,63 +456,6 @@ export class TaskService {
       }
     }
     return task;
-  }
-
-  /**
-   * Run the configured review on `content`, persist the result onto the
-   * target topic, and return the review outcome.
-   */
-  async runReview(input: {
-    content?: string;
-    id: string;
-    topicId?: string;
-  }): Promise<ReviewResult> {
-    const task = await this.findOrThrow(input.id);
-
-    const reviewConfig = this.taskModel.getReviewConfig(task);
-    if (!reviewConfig?.enabled) {
-      throw new TRPCError({
-        code: 'BAD_REQUEST',
-        message: 'Review is not enabled for this task',
-      });
-    }
-
-    const content = input.content;
-    if (!content) {
-      throw new TRPCError({
-        code: 'BAD_REQUEST',
-        message: 'Content is required for review. Pass --content or run after a topic completes.',
-      });
-    }
-
-    const topicId = input.topicId || task.currentTopicId;
-
-    let iteration = 1;
-    if (topicId) {
-      const topics = await this.taskTopicModel.findByTaskId(task.id);
-      const target = topics.find((t) => t.topicId === topicId);
-      if (target?.reviewIteration) iteration = target.reviewIteration + 1;
-    }
-
-    const reviewService = new TaskReviewService(this.db, this.userId, this.workspaceId);
-    const result = await reviewService.review({
-      content,
-      iteration,
-      judge: reviewConfig.judge,
-      rubrics: reviewConfig.rubrics,
-      taskName: task.name || task.identifier,
-    });
-
-    if (topicId) {
-      await this.taskTopicModel.updateReview(task.id, topicId, {
-        iteration,
-        passed: result.passed,
-        score: result.overallScore,
-        scores: result.rubricResults,
-      });
-    }
-
-    return result;
   }
 
   /**

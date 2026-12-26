@@ -4,5 +4,3 @@ export {
   deriveOperationEditedFiles,
   withoutCoveredFiles,
 } from './editedFiles';
-export type { OperationGoal } from './goals';
-export { deriveOperationGoals } from './goals';

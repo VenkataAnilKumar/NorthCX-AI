@@ -3,7 +3,6 @@ import { z } from 'zod';
 
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { MessageModel } from '@/database/models/message';
-import { GoalSearchRepo } from '@/database/repositories/goalSearch';
 import { TaskSearchRepo } from '@/database/repositories/taskSearch';
 import { router } from '@/libs/trpc/lambda';
 import { resolveMarketUserContext, serverDatabase } from '@/libs/trpc/lambda/middleware';
@@ -98,11 +97,6 @@ export const searchRouter = router({
          * always queries the marketplace, other types never do.
          */
         includeMarketplace: z.boolean().optional(),
-        /**
-         * Whether an untyped search also returns goals (default false). The
-         * command menu and the CLI opt in. `type: 'goal'` always searches goals.
-         */
-        includeGoals: z.boolean().optional(),
         limitPerType: z.number().optional(),
         locale: z.string().optional(),
         offset: z.number().optional(),
@@ -122,7 +116,6 @@ export const searchRouter = router({
             'communityAgent',
             'knowledgeBase',
             'task',
-            'goal',
           ])
           .optional(),
       }),
@@ -175,16 +168,6 @@ export const searchRouter = router({
       if (!type || type === 'task') {
         searchPromises.push(
           new TaskSearchRepo(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined).search({
-            limit: limitPerType,
-            query,
-          }),
-        );
-      }
-
-      // Goals are not in the full-text index either; untyped searches opt in.
-      if (type === 'goal' || (!type && input.includeGoals)) {
-        searchPromises.push(
-          new GoalSearchRepo(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined).search({
             limit: limitPerType,
             query,
           }),
@@ -319,7 +302,7 @@ export const searchRouter = router({
     }),
 
   /**
-   * History recall for agents and the CLI: messages, topics, goals and pages
+   * History recall for agents and the CLI: messages, topics and pages
    * matching a query inside an optional time window, grouped by type. Never
    * reaches the marketplace.
    */
@@ -337,7 +320,7 @@ export const searchRouter = router({
     )
     .query(async ({ input, ctx }) => {
       const workspaceId = ctx.workspaceId ?? undefined;
-      // Dependencies resolve on first use, so a goal-only recall never needs
+      // Dependencies resolve on first use, so a recall never needs
       // the full-text provider (or the restricted-KB lookup) to be available.
       const entitySearch = once(async () => {
         const [excludeKnowledgeBaseIds, repo] = await Promise.all([
@@ -365,14 +348,12 @@ export const searchRouter = router({
             }),
           ),
       );
-      const goalSearchRepo = new GoalSearchRepo(ctx.serverDB, ctx.userId, workspaceId);
 
       return new RecallService({
         searchEntities: async (options) => {
           const { excludeKnowledgeBaseIds, repo } = await entitySearch();
           return repo.search({ ...options, excludeKnowledgeBaseIds });
         },
-        searchGoals: goalSearchRepo.search,
         searchMessages: async (params) => {
           const result = await (await messageModel()).searchByKeyword(params);
           // Workspace ownership matches every member's messages; keep the

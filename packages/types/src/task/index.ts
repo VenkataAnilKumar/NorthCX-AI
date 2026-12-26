@@ -105,9 +105,6 @@ export interface TaskIntentAnalysis {
   clarifications: TaskIntentClarification[];
   /** How sure the reader is the brief can go to an executor as-is. */
   confidence: 'high' | 'medium' | 'low';
-  /** Whether this is a single delivery or a standing goal. */
-  kind: 'task' | 'goal';
-  kindReason?: string;
   /** The request rewritten as a full brief, without added scope. */
   refinedInstruction: string;
   /** One sentence, addressed to the user: the outcome that was understood. */
@@ -147,42 +144,6 @@ export interface CheckpointConfig {
     after?: boolean;
     before?: boolean;
   };
-}
-
-/**
- * Legacy Task-level delivery-acceptance gate config persisted under
- * `tasks.config.verify`. New flows persist this policy on the Task's Acceptance;
- * this shape remains for API compatibility and lazy migration. It is *not*
- * unioned with any agent-level mount
- * (`agencyConfig.verifyRubricId`) — the task config is authoritative and never
- * field-level merged with the agent-level rubric.
- *
- * Subtasks inherit with whole-config override semantics: a subtask uses its own
- * config when present, otherwise the nearest ancestor's config in full (never a
- * field-level merge). Resolved at runtime via `TaskModel.resolveVerifyConfig`.
- */
-export interface TaskVerifyConfig {
-  /** Whether the verify gate runs on topic completion. */
-  enabled?: boolean;
-  /** Task-level cap on verify repair / re-run iterations. */
-  maxIterations?: number;
-  /**
-   * The one-sentence acceptance requirement the user typed — the source the
-   * acceptance criteria were AI-generated from. Kept so the UI can show it and
-   * offer "regenerate", distinct from the resolved criteria themselves.
-   */
-  requirement?: string;
-  /**
-   * Which agent executes the verify run (the Push-model review agent). When
-   * omitted, falls back to the built-in verify agent. The execution target /
-   * bound device is inherited from the chosen agent's `agencyConfig`, not
-   * written here.
-   */
-  verifierAgentId?: string;
-  /** One-off ad-hoc criteria ids (references `verify_criteria.id`). */
-  verifyCriteriaIds?: string[];
-  /** Reuse a rubric template (references `verify_rubrics.id`). */
-  verifyRubricId?: string;
 }
 
 export interface WorkspaceDocNode {
@@ -730,28 +691,10 @@ export interface TaskDetailActivity {
   time?: string;
   title?: string;
   topicId?: string | null;
-  /** Topic-only: what opened this round — `goal` marks a coordinator-started attempt. */
+  /** Topic-only: what started this run. */
   trigger?: TaskRunTrigger | null;
   type: TaskActivityType;
   userId?: string | null;
-  /**
-   * Topic-only: the verification bound to this run. Present as soon as a
-   * verify session exists — `status` is null while it is still being planned,
-   * so the row can say "verifying" before there is a verdict.
-   */
-  verify?: TaskRunVerifySummary | null;
-}
-
-export interface TaskRunVerifySummary {
-  /** The aggregate this round is chained onto — the link target. */
-  acceptanceId: string | null;
-  /** Checks that returned a passing verdict in this round. */
-  passed: number;
-  roundIndex: number | null;
-  runId: string;
-  status: string | null;
-  /** Checks this round produced a result for; 0 while the plan is unexecuted. */
-  total: number;
 }
 
 export interface TaskDetailData {
@@ -783,8 +726,6 @@ export interface TaskDetailData {
    * when the account owner has to act, why. Absent for any other pause.
    */
   fusePause?: { cause: TaskAutomationPauseCause | null; consecutiveFailures: number } | null;
-  /** The goal this task (or its nearest goal-bound ancestor) belongs to; null when none. */
-  goal?: { id: string; title: string } | null;
   // heartbeat.interval: periodic execution interval | heartbeat.timeout+lastAt: watchdog monitoring (detects stuck tasks)
   heartbeat?: {
     interval?: number | null;
@@ -793,7 +734,6 @@ export interface TaskDetailData {
     scheduledAt?: string | null;
     timeout?: number | null;
   };
-  /** Stable database identity used by subject-bound aggregates such as Acceptance. */
   id?: string;
   identifier: string;
   instruction: string;
@@ -821,8 +761,6 @@ export interface TaskDetailData {
   topicCount?: number;
   updatedAt?: string;
   userId?: string | null;
-  /** Task Acceptance policy, exposed in the legacy TaskVerifyConfig API shape. */
-  verify?: TaskVerifyConfig | null;
   /** Visibility within a workspace. 'public' is workspace-shared (default);
    *  'private' is only visible to the creator. Ignored in personal mode. */
   visibility?: 'private' | 'public';

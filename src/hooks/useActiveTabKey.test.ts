@@ -8,7 +8,6 @@ describe('getActiveTabKey', () => {
   it.each([
     ['/', SidebarTabKey.Home],
     ['/tasks', SidebarTabKey.Tasks],
-    ['/goals', SidebarTabKey.Goals],
     ['/resource/library', SidebarTabKey.Resource],
     ['/settings/profile', SidebarTabKey.Setting],
   ])('reads the first segment of personal route %s', (pathname, expected) => {
@@ -19,7 +18,6 @@ describe('getActiveTabKey', () => {
     ['/northcx', SidebarTabKey.Home],
     ['/northcx/', SidebarTabKey.Home],
     ['/northcx/tasks', SidebarTabKey.Tasks],
-    ['/northcx/goals', SidebarTabKey.Goals],
     ['/northcx/projects', 'projects'],
     ['/northcx/resource', SidebarTabKey.Resource],
     ['/northcx/community/agent', SidebarTabKey.Community],
@@ -30,7 +28,6 @@ describe('getActiveTabKey', () => {
   it.each([
     ['/task/T-1', SidebarTabKey.Tasks],
     ['/northcx/task/T-1', SidebarTabKey.Tasks],
-    ['/goal/goal_1', SidebarTabKey.Goals],
     ['/northcx/project/proj_1/tasks', 'projects'],
   ])('maps detail and sibling route %s to its sidebar tab', (pathname, expected) => {
     expect(getActiveTabKey(pathname)).toBe(expected);

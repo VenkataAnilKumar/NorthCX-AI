@@ -83,15 +83,7 @@ export const useNextRunCountdown = (): CountdownDisplay | null => {
   ]);
 };
 
-interface TaskDetailRunPauseActionProps {
-  /**
-   * Whether Run is the page's primary action. It steps back when the status
-   * strip already holds a more urgent one (reviewing a delivery).
-   */
-  emphasis?: 'default' | 'primary';
-}
-
-const TaskDetailRunPauseAction = memo<TaskDetailRunPauseActionProps>(({ emphasis = 'primary' }) => {
+const TaskDetailRunPauseAction = memo(() => {
   const { t } = useTranslation('chat');
   const { allowed: canEditTask, reason } = usePermission('create_content');
   const taskId = useTaskStore(taskDetailSelectors.activeTaskId);
@@ -250,7 +242,7 @@ const TaskDetailRunPauseAction = memo<TaskDetailRunPauseActionProps>(({ emphasis
       disabled={!canEditTask}
       icon={runIcon}
       title={canEditTask ? undefined : reason}
-      variant={emphasis === 'primary' && !isRerun ? 'primary' : 'outline'}
+      variant={!isRerun ? 'primary' : 'outline'}
       onClick={handleRunOrPause}
     >
       {runLabel}

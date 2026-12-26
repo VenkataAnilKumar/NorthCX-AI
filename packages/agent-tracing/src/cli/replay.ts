@@ -1,7 +1,6 @@
 import type { Command } from 'commander';
 
 import {
-  judgeReplay,
   listReplayableSteps,
   type ModelTarget,
   parseModelTargets,
@@ -14,7 +13,6 @@ import {
 import { loadSnapshot } from '../store/loadSnapshot';
 import type { ExecutionSnapshot } from '../types';
 
-const DEFAULT_JUDGE_MODEL = 'openai/gpt-4o-mini';
 const DEFAULT_SERVER_URL = 'http://localhost:3010';
 
 /**
@@ -62,8 +60,6 @@ export function registerReplayCommand(program: Command) {
     .option('-m, --model <list>', 'Comma-separated provider/model targets')
     .option('--all-steps', 'Replay every call of the operation against its own recorded payload')
     .option('--concurrency <n>', 'How many calls to replay at once with --all-steps')
-    .option('--judge <criteria>', 'Score every replayed output with an llm-rubric criteria')
-    .option('--judge-model <model>', 'Judge model as provider/model', DEFAULT_JUDGE_MODEL)
     .option('--no-tools', 'Drop tool definitions from the replayed payload')
     .option('--temperature <n>', 'Override temperature')
     .option('--max-tokens <n>', 'Override max output tokens')
@@ -75,8 +71,6 @@ export function registerReplayCommand(program: Command) {
           allSteps?: boolean;
           concurrency?: string;
           json?: boolean;
-          judge?: string;
-          judgeModel: string;
           maxTokens?: string;
           model?: string;
           step?: string;
@@ -110,13 +104,11 @@ export function registerReplayCommand(program: Command) {
         }
 
         let targets: ModelTarget[];
-        let judgeModel: ModelTarget | undefined;
         let connection: ReplayConnection;
         try {
           targets = opts.model
             ? parseModelTargets(opts.model, snapshot.provider)
             : originalTarget(snapshot);
-          judgeModel = opts.judge || allSteps ? parseModelTargets(opts.judgeModel)[0] : undefined;
           connection = resolveConnection();
         } catch (error) {
           console.error(error instanceof Error ? error.message : String(error));
@@ -139,7 +131,6 @@ export function registerReplayCommand(program: Command) {
                         ? `  ${node.divergence.field}: recorded ${node.divergence.recorded || '(final answer)'} / replayed ${node.divergence.replayed || '(final answer)'}`
                         : ''),
                   ),
-            verdictJudge: judgeModel ? { criteria: opts.judge, judgeModel } : undefined,
             snapshot,
             target: targets[0],
             temperature:
@@ -150,10 +141,7 @@ export function registerReplayCommand(program: Command) {
           console.log(
             opts.json
               ? JSON.stringify({ ...result, operationId: snapshot.operationId }, null, 2)
-              : (result.verdict
-                  ? `\n${result.verdict.passed ? 'PASS' : 'FAIL'} ${result.verdict.score.toFixed(2)}  ${result.verdict.reason ?? ''}`
-                  : '\nno verdict — pass a judge model to get pass / fail') +
-                  `\n${result.totalNodes} calls, ` +
+              : `\n${result.totalNodes} calls, ` +
                   `${result.nodes.filter((node) => !node.divergence && !node.attempt.error).length}` +
                   ` took the recorded tool route`,
           );
@@ -183,15 +171,6 @@ export function registerReplayCommand(program: Command) {
             withTools: opts.tools,
           });
 
-          if (opts.judge && judgeModel && !attempt.error) {
-            attempt.judge = await judgeReplay({
-              actual: attempt.content,
-              connection,
-              criteria: opts.judge,
-              judgeModel,
-            });
-          }
-
           attempts.push(attempt);
 
           if (!opts.json) {
@@ -201,11 +180,6 @@ export function registerReplayCommand(program: Command) {
               continue;
             }
             console.log(`  ${attempt.durationMs}ms`);
-            if (attempt.judge) {
-              console.log(
-                `  ${attempt.judge.passed ? 'PASS' : 'FAIL'} ${attempt.judge.score.toFixed(2)} ${attempt.judge.reason ?? ''}`,
-              );
-            }
             for (const toolCall of attempt.toolCalls) {
               console.log(`  → ${toolCall.name}(${toolCall.arguments ?? ''})`);
             }

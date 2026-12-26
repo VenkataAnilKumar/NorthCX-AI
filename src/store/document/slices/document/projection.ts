@@ -24,7 +24,7 @@ export const MAX_PERSISTED_DOCUMENT_DETAILS = 50;
  * projection and the network only confirms it. The "not found" marker is never
  * persisted — it is a page state, not a document.
  *
- * Read-only views (portal, goal deliverables, resource preview) share these
+ * Read-only views (portal, resource preview) share these
  * rows, so the persisted set is bounded: the least recently used documents
  * beyond {@link MAX_PERSISTED_DOCUMENT_DETAILS} are evicted (open ones are
  * pinned by their mounted sync) and simply refetch on the next visit.

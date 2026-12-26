@@ -1,7 +1,6 @@
 // Inspector components (customized tool call headers)
 export {
   AddTaskCommentInspector,
-  CreateGoalInspector,
   CreateTaskInspector,
   CreateTasksInspector,
   DeleteTaskCommentInspector,
@@ -20,13 +19,11 @@ export { TaskInterventions } from './Intervention';
 
 // Render components (read-only snapshots)
 export {
-  CreateGoalRender,
   CreateTaskRender,
   CreateTasksRender,
   EditTaskRender,
   RunTaskRender,
   RunTasksRender,
-  SetTaskVerifyRender,
   TaskRenders,
 } from './Render';
 

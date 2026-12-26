@@ -20,9 +20,5 @@ export interface CommandHandlerContext {
 
 export type CommandHandler = (ctx: CommandHandlerContext) => CommandSendOverrides | void;
 
-/**
- * Partial on purpose: not every command tag is intercepted here. `goal` has no
- * client handler — it serializes back into the prompt as `/goal ` and is read by
- * the runtime (see `writeActionTagMarkdown` / `isGoalPrompt`).
- */
+/** Partial on purpose: not every command tag is intercepted here. */
 export type CommandRegistry = Partial<Record<CommandType, CommandHandler>>;

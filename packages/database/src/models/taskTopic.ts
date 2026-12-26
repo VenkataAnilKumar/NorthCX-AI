@@ -2,7 +2,7 @@ import {
   DEVICE_OFFLINE_RUN_STATUS,
   QUOTA_LIMITED_RUN_STATUS,
   TRANSIENT_FAILED_RUN_STATUS,
-} from '@northcx/const/goal';
+} from '@northcx/const/taskRun';
 import type {
   BriefDecision,
   TaskCalendarRun,
@@ -290,28 +290,6 @@ export class TaskTopicModel {
       .update(taskTopics)
       .set({
         handoff: sql`jsonb_set(COALESCE(${taskTopics.handoff}, '{}'::jsonb), '{content}', ${JSON.stringify(content)}::jsonb)`,
-      })
-      .where(and(eq(taskTopics.taskId, taskId), eq(taskTopics.topicId, topicId), this.ownership()));
-  }
-
-  async updateReview(
-    taskId: string,
-    topicId: string,
-    review: {
-      iteration: number;
-      passed: boolean;
-      score: number;
-      scores: any[];
-    },
-  ): Promise<void> {
-    await this.db
-      .update(taskTopics)
-      .set({
-        reviewIteration: review.iteration,
-        reviewPassed: review.passed ? 1 : 0,
-        reviewScore: review.score,
-        reviewScores: review.scores,
-        reviewedAt: new Date(),
       })
       .where(and(eq(taskTopics.taskId, taskId), eq(taskTopics.topicId, topicId), this.ownership()));
   }
@@ -723,11 +701,6 @@ export class TaskTopicModel {
         id: topics.id,
         metadata: topics.metadata,
         operationId: taskTopics.operationId,
-        reviewIteration: taskTopics.reviewIteration,
-        reviewPassed: taskTopics.reviewPassed,
-        reviewScore: taskTopics.reviewScore,
-        reviewScores: taskTopics.reviewScores,
-        reviewedAt: taskTopics.reviewedAt,
         seq: taskTopics.seq,
         status: taskTopics.status,
         title: topics.title,
@@ -768,11 +741,6 @@ export class TaskTopicModel {
   /**
    * Usage for one or more Tasks in one aggregate: how many runs they produced,
    * their tokens, and what they cost.
-   *
-   * The Goal page renders these numbers and the coordinator enforces the budget
-   * against them, so both read them from here — a second definition of "what
-   * this goal has spent" would let the header disagree with the move that
-   * parks the goal on `budget_exhausted`.
    *
    * `topics.totalCost` is NULL for a run that has not settled yet; those count
    * as a round but contribute nothing to the sum.

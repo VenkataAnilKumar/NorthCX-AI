@@ -26,7 +26,7 @@ export const skillPrompt = (skill: SkillItem) => {
 export interface SkillsPromptOptions {
   /**
    * Whether this run was sent the `activateSkill` tool. A run without it (a
-   * Custom-mode agent or a goal turn that did not pin Skills) can still open a
+   * Custom-mode agent that did not pin Skills) can still open a
    * filesystem skill by reading its SKILL.md. Defaults to true.
    */
   canActivateSkill?: boolean;

@@ -151,8 +151,7 @@ export const resolveSkillActivationResources = async (
   const resolveDeviceWorkspaceId = () => (runWorkspaceIdPromise ??= resolveRunWorkspaceId(context));
 
   // The user's own skill library is read per call, for the one name asked
-  // for — it grows with every goal batch, and this factory runs per tool
-  // call. Read under the recovered workspace (a dispatched or resumed run may
+  // for, because this factory runs per tool call. Read under the recovered workspace (a dispatched or resumed run may
   // not carry it on the context).
   const loadUserSkill = async (requested: string): Promise<UserRuntimeSkill | undefined> => {
     // Models vary the casing of a name, as the preloaded lookup tolerates.

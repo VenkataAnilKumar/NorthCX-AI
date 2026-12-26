@@ -2,7 +2,6 @@
 // main column's standalone block (recents) is rendered by HomeModeContent
 // rather than HomeInbox.
 export const HOME_INBOX_WIDGET_KEYS = [
-  'goals',
   'needsYou',
   'unread',
   'running',
@@ -24,8 +23,8 @@ export type HomeWidgetKey = (typeof HOME_WIDGET_KEYS)[number];
  * it rather than by recalling a category name.
  *
  * That makes membership a fact about the page, not a taste call: the main
- * column carries the agent feeds, and the rail carries
- * goals, news and suggestions (`RAIL_INBOX_PROPS` hides needs-you, running and
+ * column carries the agent feeds, and the rail carries news and suggestions
+ * (`RAIL_INBOX_PROPS` hides needs-you, running and
  * unread from the rail; `ownsRailSections` decides the rest). A widget that
  * moves columns must move groups with it.
  *
@@ -34,7 +33,7 @@ export type HomeWidgetKey = (typeof HOME_WIDGET_KEYS)[number];
  */
 export const HOME_WIDGET_GROUPS = [
   { key: 'agent', widgets: ['unread', 'needsYou', 'running', 'recents'] },
-  { key: 'rail', widgets: ['goals', 'news', 'usage', 'suggestions'] },
+  { key: 'rail', widgets: ['news', 'usage', 'suggestions'] },
 ] as const satisfies ReadonlyArray<{ key: string; widgets: readonly HomeWidgetKey[] }>;
 
 export type HomeWidgetGroupKey = (typeof HOME_WIDGET_GROUPS)[number]['key'];
@@ -123,6 +122,20 @@ const HOME_DEFAULTS_HISTORY: readonly (typeof HOME_CUSTOMIZE_DEFAULTS)[] = [
     homeRecentsCount: 5,
     showHomePortrait: true,
   },
+  // 3: the same without `goals`, which Home no longer has.
+  {
+    hiddenHomeWidgets: [
+      'needsYou',
+      'unread',
+      'running',
+      'news',
+      'usage',
+      'suggestions',
+      'recents',
+    ],
+    homeRecentsCount: 5,
+    showHomePortrait: true,
+  },
 ];
 
 // What a browser showed before Minimal became the default. A stored status
@@ -177,7 +190,8 @@ export const isUntouchedHomeDefault = (stored: StoredHomeCustomization): boolean
 
 /**
  * Moves untouched Home pages onto the current defaults once per defaults
- * version (version 1: Full → Minimal; version 2: portrait back on Minimal).
+ * version (version 1: Full → Minimal; version 2: portrait back on Minimal;
+ * version 3: `goals` gone from the hidden list).
  *
  * The stored data cannot tell "never configured, just persisted the default"
  * apart from "picked the same values", so a status that still equals the
@@ -221,8 +235,8 @@ export const effectiveHomeWidgetKeys = (usageActive: boolean): readonly HomeWidg
 
 /**
  * Stored lists can carry keys of sections Home no longer has (the task blocks
- * left with Task mode); only the current keys are ever asked about, so those
- * leftovers are inert rather than counted.
+ * left with Task mode, `goals` with the removed Goals); only the current keys
+ * are ever asked about, so those leftovers are inert rather than counted.
  */
 export const isHomeWidgetHidden = (key: HomeWidgetKey, hiddenWidgets: string[]): boolean =>
   hiddenWidgets.includes(key);
@@ -264,8 +278,6 @@ export const isHomeMinimalLayout = (hiddenWidgets: string[], usageActive = false
 // fetch powers needsYou AND news. Narrowing either pair back to one key lets a
 // hidden widget silence a failure that explains the other's absence.
 const HOME_SECTION_WIDGET_COVERAGE: Record<string, HomeWidgetKey[]> = {
-  'goals': ['goals'],
-  'goals-error': ['goals'],
   'needsYou': ['needsYou'],
   'needsYou-error': ['needsYou', 'news'],
   'needsYou-loading': ['needsYou'],

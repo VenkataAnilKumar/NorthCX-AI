@@ -309,9 +309,8 @@ describe('systemStatusSelectors', () => {
         status: { sidebarItems: stored },
       });
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
-        // Defaults missing from a saved layout (here the newer `goals` and
-        // `favorites`) are backfilled; Projects join the block right above Agents.
-        'goals',
+        // Defaults missing from a saved layout (here the newer `favorites`)
+        // are backfilled; Projects join the block right above Agents.
         'skills',
         'memories',
         'favorites',
@@ -332,7 +331,6 @@ describe('systemStatusSelectors', () => {
     it('should preserve a canonically-positioned spacer', () => {
       const stored = [
         'pages',
-        'goals',
         'project',
         'dashboard',
         'favorites',
@@ -355,7 +353,6 @@ describe('systemStatusSelectors', () => {
       // The sections then follow a former default, so Recents moves to the bottom.
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         'pages',
-        'goals',
         'dashboard',
         'skills',
         'memories',
@@ -394,7 +391,6 @@ describe('systemStatusSelectors', () => {
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         'tasks',
         'pages',
-        'goals',
         'resource',
         'skills',
         'memories',
@@ -412,7 +408,6 @@ describe('systemStatusSelectors', () => {
     it('should backfill favorites at the head of a saved accordion block', () => {
       const stored = [
         'tasks',
-        'goals',
         'dashboard',
         'resource',
         'recents',
@@ -429,7 +424,6 @@ describe('systemStatusSelectors', () => {
       });
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         'tasks',
-        'goals',
         'dashboard',
         'resource',
         // Untouched former bottom links move above the accordion.
@@ -524,7 +518,6 @@ describe('systemStatusSelectors', () => {
 
     it('should keep projects where the user placed them inside the accordion', () => {
       const stored = [
-        'goals',
         'favorites',
         'project',
         'recents',
@@ -550,7 +543,6 @@ describe('systemStatusSelectors', () => {
     it('should move projects saved outside the accordion into the block above Agents', () => {
       const stored = [
         'tasks',
-        'goals',
         'dashboard',
         'resource',
         'favorites',
@@ -629,7 +621,6 @@ describe('systemStatusSelectors', () => {
       // the legacy state was saved) is backfilled at the head of the block.
       expect(items).toEqual([
         'tasks',
-        'goals',
         'resource',
         'skills',
         'memories',
@@ -652,7 +643,6 @@ describe('systemStatusSelectors', () => {
       // recents/agent keep their legacy order.
       expect(items).toEqual([
         'tasks',
-        'goals',
         'resource',
         'skills',
         'memories',
@@ -695,7 +685,6 @@ describe('systemStatusSelectors', () => {
       });
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         'tasks',
-        'goals',
         'resource',
         'skills',
         'memories',
@@ -942,23 +931,14 @@ describe('systemStatusSelectors', () => {
         ]);
       });
 
-      it('keeps the merged entry visible in a workspace if either old entry was visible', () => {
-        const workspaceHidden = (keys: string[]) =>
-          systemStatusSelectors.hiddenSidebarSections('ws-1')(
-            merge(initialState, { status: { workspace: { hiddenSidebarSections: keys } } }),
-          );
-        expect(workspaceHidden(['tasks'])).not.toContain('tasks');
-        expect(workspaceHidden(['tasks', 'goals'])).toContain('tasks');
-      });
-
-      it('keeps the merged personal entry visible if either old entry was visible', () => {
+      it('hides and shows Tasks, whatever an old layout says about the retired goals entry', () => {
         const personalHidden = (keys: string[]) =>
           systemStatusSelectors.hiddenSidebarSections(null)(
             merge(initialState, {
               status: { hiddenSidebarSections: keys },
             }),
           );
-        expect(personalHidden(['tasks'])).not.toContain('tasks');
+        expect(personalHidden(['tasks'])).toContain('tasks');
         expect(personalHidden(['goals'])).not.toContain('tasks');
         const hidden = setSidebarSectionHidden(['recents'], 'tasks', true);
         expect(personalHidden(hidden)).toContain('tasks');
@@ -1131,22 +1111,6 @@ describe('systemStatusSelectors', () => {
     it('shows it once the user turns it on', () => {
       const s: GlobalState = merge(initialState, { status: { showDeviceGatewayIndicator: true } });
       expect(systemStatusSelectors.showDeviceGatewayIndicator(s)).toBe(true);
-    });
-  });
-
-  describe('homeGoalsCollapsed', () => {
-    // The goals card opens by default: a first-time viewer must see the goals,
-    // not an unexplained folded header.
-    it('reads as open when the viewer has never folded the card', () => {
-      const s: GlobalState = merge(initialState, { status: {} });
-
-      expect(systemStatusSelectors.homeGoalsCollapsed(s)).toBe(false);
-    });
-
-    it('keeps the card folded once the viewer put it away', () => {
-      const s: GlobalState = merge(initialState, { status: { homeGoalsCollapsed: true } });
-
-      expect(systemStatusSelectors.homeGoalsCollapsed(s)).toBe(true);
     });
   });
 

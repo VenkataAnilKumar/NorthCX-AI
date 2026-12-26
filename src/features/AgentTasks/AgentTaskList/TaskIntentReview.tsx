@@ -2,7 +2,7 @@
 
 import { Button, createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import type { TaskIntentAnalysis } from '@northcx/types';
-import { ArrowLeft, Sparkles, Target } from 'lucide-react';
+import { ArrowLeft, Sparkles } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,13 +32,6 @@ const styles = createStaticStyles(({ css }) => ({
     padding-block: 8px;
     padding-inline: 8px 16px;
     border-block-start: 1px solid ${cssVar.colorBorderSecondary};
-  `,
-  goalCallout: css`
-    padding-block: 10px;
-    padding-inline: ${densityVars.contentGap};
-    border: 1px solid ${cssVar.colorBorderSecondary};
-    border-radius: ${cssVar.borderRadiusLG};
-    font-size: 13px;
   `,
   head: css`
     padding-block: ${densityVars.contentGap} 0;
@@ -93,8 +86,6 @@ export interface TaskIntentReviewProps {
   onConfirm: (answers?: ClarificationAnswers) => void;
   /** Create without answering: exactly the task the composer would have created. */
   onSkip: () => void;
-  /** Omitted when goals are unavailable — the exit is then simply not offered. */
-  onSwitchToGoal?: () => void;
   onTitleChange: (title: string) => void;
   title: string;
 }
@@ -117,22 +108,13 @@ const toIndexedAnswers = (answers: ClarificationAnswer[]): ClarificationAnswers 
  *
  * It only ever renders for a draft the reader could not settle on its own, so
  * everything here is something the user is the only one able to answer. The
- * questions are asked with the same form agents and goals use, and stay
+ * questions are asked with the same form agents use, and stay
  * optional: skipping them creates exactly the task the composer would have
  * created before, which keeps this a checkpoint rather than a form to fill in.
  */
 const TaskIntentReview = memo<TaskIntentReviewProps>((props) => {
-  const {
-    analysis,
-    isCreating,
-    onAnswersChange,
-    onBack,
-    onConfirm,
-    onSkip,
-    onSwitchToGoal,
-    onTitleChange,
-    title,
-  } = props;
+  const { analysis, isCreating, onAnswersChange, onBack, onConfirm, onSkip, onTitleChange, title } =
+    props;
   const { t } = useTranslation('chat');
   const [actionsTarget, setActionsTarget] = useState<HTMLDivElement | null>(null);
 
@@ -153,7 +135,6 @@ const TaskIntentReview = memo<TaskIntentReviewProps>((props) => {
     [onAnswersChange],
   );
 
-  const showGoalExit = analysis.kind === 'goal' && Boolean(onSwitchToGoal);
   const hasQuestions = questions.length > 0;
 
   return (
@@ -177,23 +158,6 @@ const TaskIntentReview = memo<TaskIntentReviewProps>((props) => {
         <Text fontSize={13} type={'secondary'}>
           {analysis.summary}
         </Text>
-
-        {showGoalExit && (
-          <Flexbox horizontal align={'center'} className={styles.goalCallout} gap={12}>
-            <Icon color={cssVar.colorTextSecondary} icon={Target} />
-            <Flexbox flex={1} gap={2}>
-              <Text fontSize={13} weight={500}>
-                {t('taskIntent.goalCallout.title')}
-              </Text>
-              <Text fontSize={12} type={'secondary'}>
-                {analysis.kindReason || t('taskIntent.goalCallout.desc')}
-              </Text>
-            </Flexbox>
-            <Button size={'small'} variant={'secondary'} onClick={onSwitchToGoal}>
-              {t('taskIntent.goalCallout.action')}
-            </Button>
-          </Flexbox>
-        )}
 
         {hasQuestions && (
           <ClarificationQuestions

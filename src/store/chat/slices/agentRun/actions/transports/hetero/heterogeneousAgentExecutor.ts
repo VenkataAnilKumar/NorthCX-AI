@@ -1,6 +1,5 @@
 import { toast } from '@lobehub/ui';
 import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
-import { stripGoalCommand } from '@northcx/builtin-tool-goal';
 import type { HeterogeneousAgentSessionError } from '@northcx/electron-client-ipc';
 import {
   appendAttachedFilesToPrompt,
@@ -2302,8 +2301,8 @@ export const executeHeterogeneousAgent = async (
       get().messagesMap?.[messageMapKey(context)]) as UIChatMessage[] | undefined;
 
     const systemContext = buildLocalHeterogeneousSystemContext({
-      // `/goal` and the viewed Tasks page reach a hetero agent as instructions.
-      agentSystemContext: withHeteroContext(heterogeneousProvider.systemContext, message, context),
+      // The viewed Tasks page reaches a hetero agent as instructions.
+      agentSystemContext: withHeteroContext(heterogeneousProvider.systemContext, context),
       contextSelections,
       pageSelections,
       // Only a topic whose history has no native session here (a Codex edit copy, a machine
@@ -2357,9 +2356,7 @@ export const executeHeterogeneousAgent = async (
       workspaceId: workspaceId ?? undefined,
       operationId,
       permissionMode: resolveRunPermissionMode(adapterType, runTopicMetadata),
-      // `/goal` travels as system-context instructions; the CLI gets only the
-      // request so its own `/goal` command does not take the message over.
-      prompt: appendAttachedFilesToPrompt(stripGoalCommand(message), attachedFiles),
+      prompt: appendAttachedFilesToPrompt(message, attachedFiles),
       ...(replayTranscript
         ? { replayTranscript: true, replayTranscriptConfigDir, replayTranscriptStartedAt }
         : {}),

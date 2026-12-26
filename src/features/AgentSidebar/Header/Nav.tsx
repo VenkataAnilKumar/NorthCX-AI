@@ -123,9 +123,9 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
         />
       )}
       <NavItem
-        active={taskNavEntry === 'goalsAndTasks'}
+        active={taskNavEntry === 'tasks'}
         icon={ListTodoIcon}
-        title={t('tab.goalsAndTasks')}
+        title={t('tab.tasks')}
         onClick={() => {
           switchTopic(null, { skipRefreshMessage: true });
           // push() carries the current query over; drop the scheduled collection

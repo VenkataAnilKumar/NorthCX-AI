@@ -1,7 +1,6 @@
 import type { AgentRuntimeContext } from '@northcx/agent-runtime';
 import { extractActivatedToolIdsFromMessages } from '@northcx/agent-runtime';
 import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
-import { isGoalPrompt } from '@northcx/builtin-tool-goal';
 import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import { ChannelIdentifier } from '@northcx/const';
@@ -47,7 +46,6 @@ import { persistSelectedContext } from './persistSelectedContext';
 import { buildCoordinatorHandoffContext, buildRunProjectContextPrompt } from './projectContext';
 import type { RunAttachments } from './runAttachments';
 import type { ToolDiscoveryResult } from './toolDiscovery';
-import { buildViewedGoalOverview } from './viewedGoalContext';
 import { buildViewedTaskContextPrompt } from './viewedTaskContext';
 
 const log = debug('northcx-server:ai-agent-service');
@@ -201,7 +199,7 @@ export interface OperationPrepInput {
   disabledPluginIds: string[];
   discovery: ToolDiscoveryResult;
   ephemeralUserMessage?: string;
-  /** Exact toolset requested by the caller (e.g. verify agent, goal supervisor). */
+  /** Exact toolset requested by the caller . */
   exclusivePluginIds?: string[];
   globalMemoryEnabled: boolean;
   hasMentionedAgents: boolean;
@@ -611,12 +609,11 @@ export const prepareOperation = async (
       )
     : undefined;
 
-  // Page-scoped context (the viewed task or goal) and the project the run is in.
+  // Page-scoped context (the viewed task) and the project the run is in.
   // Delegation rules name the task tool, so they follow its presence in the final set.
   const pageContextPromise = started(
     Promise.all([
       buildViewedTaskContextPrompt(deps, appContext, input.taskId),
-      buildViewedGoalOverview(deps, appContext),
       appContext?.projectId
         ? buildRunProjectContextPrompt(deps, appContext.projectId, resolvedAgentId, {
             channelMessaging: !!toolsResult.enabledToolIds?.includes(ChannelIdentifier),
@@ -823,14 +820,13 @@ export const prepareOperation = async (
     };
   }
 
-  const [taskManagerPrompt, goalOverview, projectOverview] = await pageContextPromise;
+  const [taskManagerPrompt, projectOverview] = await pageContextPromise;
   const projectPrompt = projectOverview || undefined;
-  if (taskManagerPrompt || goalOverview || projectPrompt) {
+  if (taskManagerPrompt || projectPrompt) {
     initialContext = {
       ...initialContext,
       initialContext: {
         ...initialContext.initialContext,
-        ...(goalOverview && { goalOverview }),
         ...(projectPrompt && { projectContext: { contextPrompt: projectPrompt } }),
         ...(taskManagerPrompt && { taskManager: { contextPrompt: taskManagerPrompt } }),
       },
@@ -934,7 +930,6 @@ export const prepareOperation = async (
       agentChatConfig: agentConfig.chatConfig,
       allMessages,
       exclusivePluginIds: input.exclusivePluginIds,
-      isGoalTurn: isGoalPrompt(prompt),
       isShareRun: Boolean(shareGate),
       operationSkillSet,
       toolSet: skillsToolSet,

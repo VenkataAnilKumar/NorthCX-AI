@@ -1,4 +1,4 @@
-import type { GoalShareConfig, ShareVisibility } from '@northcx/types';
+import type { ShareVisibility } from '@northcx/types';
 import { index, integer, jsonb, pgTable, text, uniqueIndex } from 'drizzle-orm/pg-core';
 
 import { generateShareToken } from '../utils/idGenerator';
@@ -29,8 +29,8 @@ export const goalShares = pgTable(
 
     pageViewCount: integer('page_view_count').default(0).notNull(),
 
-    /** Owner-controlled share settings; see `GoalShareConfig`. */
-    config: jsonb('config').$type<GoalShareConfig>(),
+    /** Owner-controlled share settings. */
+    config: jsonb('config'),
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
 
     visibility: text('visibility').$type<ShareVisibility>().default('private').notNull(),

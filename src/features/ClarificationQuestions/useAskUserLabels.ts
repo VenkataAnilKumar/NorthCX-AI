@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
  * The AskUserQuestion form's strings, or `undefined` until they can be shown.
  *
  * They live in the `tool` namespace, which the conversation loads early but a
- * task or goal page may be the first to ask for; rendering before it arrives
+ * task page may be the first to ask for; rendering before it arrives
  * shows raw keys, so the form waits the moment it takes to load.
  */
 export const useAskUserLabels = (overrides: {

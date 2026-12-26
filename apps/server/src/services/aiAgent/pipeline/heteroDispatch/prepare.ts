@@ -1,4 +1,3 @@
-import { stripGoalCommand, withConversationGoalPrompt } from '@northcx/builtin-tool-goal';
 import { LOADING_FLAT } from '@northcx/const';
 import {
   appendAttachedFilesToPrompt,
@@ -43,7 +42,6 @@ import type { ExecRunContext } from '../../types';
 import { heteroOperationCapabilities } from '../heteroOperationCapabilities';
 import { buildHeteroProjectContext } from '../projectContext';
 import { traceHeteroStage } from '../sendTracing';
-import { buildViewedGoalContextPrompt } from '../viewedGoalContext';
 import { buildViewedTaskContextPrompt, joinSystemContext } from '../viewedTaskContext';
 import { planHeteroCallerTools } from './callerTools';
 import { resolveDispatchCollaborationMode } from './codexCollaboration';
@@ -124,11 +122,9 @@ export const prepareHeteroRun = async (
     (ctx.trigger === RequestTrigger.Chat && !!ctx.userMessageId) ||
     ctx.trigger === RequestTrigger.Scheduled;
 
-  // A run the user sent also gets `goal:manage` so it can create the goal the
-  // agent supervises, and `vault:request` to ask for keys on a card; the server
+  // A run the user sent also gets `vault:request` to ask for keys on a card; the server
   // still derives the agent and topic from this operation, never from the CLI.
-  // A Task run also gets `acceptance:evidence` for its own verification round.
-  const capabilities = heteroOperationCapabilities(prompt, {
+  const capabilities = heteroOperationCapabilities({
     // Words another agent, a bot user or a provider event put in the owner's topic.
     agentSent: !!(
       userMessageMetadata?.agentSender ||
@@ -330,8 +326,7 @@ export const prepareHeteroRun = async (
   // read it. Never throws — a failed lookup is the ephemeral sandbox.
   //
   // Primary context omits history (a failed native resume retries with the full
-  // fallback). `/goal`, the task viewed in a Tasks side chat, the goal viewed in
-  // a Goal page side chat and the content the user attached to this message
+  // fallback). The task viewed in a Tasks side chat and the content the user attached to this message
   // ride along — the same selection context the desktop's in-process run hands
   // its CLI. These reads are independent of each other and of the history, so
   // they overlap too.
@@ -339,7 +334,7 @@ export const prepareHeteroRun = async (
     githubToken,
     { conversationHistory, unansweredUserTurns },
     sandbox,
-    [viewedTaskContext, viewedGoalContext, projectContext, expertiseContext],
+    [viewedTaskContext, projectContext, expertiseContext],
     inlineImages,
   ] = await settleInOrder([
     githubTokenPromise,
@@ -358,8 +353,6 @@ export const prepareHeteroRun = async (
     traceHeteroStage('system_context', () =>
       Promise.all([
         buildViewedTaskContextPrompt(deps, appContext, operationTaskId),
-        // A share visitor must not read the owner's goal graph.
-        ctx.shareGate ? undefined : buildViewedGoalContextPrompt(deps, appContext),
         buildHeteroProjectContext(deps, appContext?.projectId, agentConfig.id),
         // The agent's learned expertise, which an in-app run gets from the
         // context engine; a hetero run is dispatched before that is built.
@@ -408,14 +401,13 @@ export const prepareHeteroRun = async (
       : undefined;
   // A share visitor's turn opens by saying who is writing, so the agent stops
   // treating the visitor as the machine's owner and delivers files as Works.
-  const baseSystemContext = bareRuntime
+  const agentSystemContext = bareRuntime
     ? joinSystemContext(providerContext, callerToolPlan.turnContext)
     : joinSystemContext(
         shareGate ? shareVisitorContextPrompt : undefined,
         providerContext,
         projectContext,
         viewedTaskContext,
-        viewedGoalContext,
         selectionContext,
         // When the user sent this turn, in their timezone: the CLI's own clock is
         // the machine's, which need not be where the user is.
@@ -427,12 +419,6 @@ export const prepareHeteroRun = async (
           : undefined,
         callerToolPlan.turnContext,
       );
-  // A share visitor gets no goal capability (see `heteroOperationCapabilities`),
-  // so a `/goal` prompt must not add goal instructions either.
-  const agentSystemContext =
-    shareGate || bareRuntime || callerToolPlan.builtinTools === 'none'
-      ? baseSystemContext
-      : withConversationGoalPrompt(baseSystemContext, prompt);
   // Learned expertise opens only a session that starts fresh (like the
   // recovery history): a resumed CLI session keeps the copy its first turn
   // received, so sending it every turn would stack one copy per turn in the
@@ -511,14 +497,9 @@ export const prepareHeteroRun = async (
     jwt: operationJwt,
     operationId,
     permissionMode,
-    // The CLI receives only the request: `/goal` is already in the system
-    // context, and Claude Code's own `/goal` command would otherwise take it.
     // Non-image attachments have no content block a CLI accepts, so they ride
     // in the prompt as download links — otherwise the agent never sees them.
-    prompt: appendAttachedFilesToPrompt(
-      stripGoalCommand(prompt),
-      collectHeteroAttachedFiles(runAttachments),
-    ),
+    prompt: appendAttachedFilesToPrompt(prompt, collectHeteroAttachedFiles(runAttachments)),
     repos: topicRepos,
     resumeFallbackSystemContext,
     resumeSessionId,

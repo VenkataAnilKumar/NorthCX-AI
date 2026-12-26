@@ -3,7 +3,6 @@ import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { ProjectRepository } from '@/database/repositories/project';
@@ -78,14 +77,6 @@ vi.mock('@/server/services/taskLifecycle', () => ({
 }));
 
 // Mock TaskReviewService
-vi.mock('@/server/services/taskReview', () => ({
-  TaskReviewService: vi.fn().mockImplementation(function () {
-    return {
-      review: vi.fn(),
-    };
-  }),
-}));
-
 // Mock initModelRuntimeFromDB
 vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: vi.fn(),
@@ -647,168 +638,6 @@ describe('Task Router Integration', () => {
 
       expect(richTextUpdate.data.content).toBe('Rich comment');
       expect(richTextUpdate.data.editorData).toEqual(nextEditorData);
-    });
-  });
-
-  describe('review config', () => {
-    it('should set and retrieve review rubrics', async () => {
-      const task = await caller.create({ instruction: 'Test' });
-
-      await caller.updateReview({
-        id: task.data.id,
-        review: {
-          autoRetry: true,
-          enabled: true,
-          maxIterations: 3,
-          rubrics: [
-            {
-              config: { criteria: '内容准确性' },
-              id: 'r1',
-              name: '准确性',
-              threshold: 0.8,
-              type: 'llm-rubric',
-              weight: 1,
-            },
-            {
-              config: { value: '```' },
-              id: 'r2',
-              name: '包含代码',
-              type: 'contains',
-              weight: 1,
-            },
-          ],
-        },
-      });
-
-      const review = await caller.getReview({ id: task.data.id });
-      expect(review.data!.enabled).toBe(true);
-      expect(review.data!.rubrics).toHaveLength(2);
-      expect(review.data!.rubrics[0].type).toBe('llm-rubric');
-    });
-  });
-
-  describe('verify config', () => {
-    it('moves verify config supplied at task creation into Acceptance', async () => {
-      const task = await caller.create({
-        config: {
-          model: 'test-model',
-          verify: { enabled: true, maxIterations: 2, requirement: 'Ship the artifact' },
-        },
-        instruction: 'Test',
-      });
-
-      const storedTask = await new TaskModel(serverDB, userId).findById(task.data.id);
-      const acceptance = await new AcceptanceModel(serverDB, userId).findBySubject(
-        'task',
-        task.data.id,
-      );
-
-      expect(storedTask?.config).toEqual({ model: 'test-model' });
-      expect(acceptance).toMatchObject({
-        config: { enabled: true, maxIterations: 2 },
-        requirement: 'Ship the artifact',
-      });
-    });
-
-    it('should set and retrieve verify config (round-trip)', async () => {
-      const task = await caller.create({ instruction: 'Test' });
-
-      await caller.updateVerifyConfig({
-        id: task.data.id,
-        verify: {
-          enabled: true,
-          maxIterations: 3,
-          verifierAgentId: 'agt_codex',
-          verifyCriteriaIds: ['c1', 'c2'],
-          verifyRubricId: 'rub_1',
-        },
-      });
-
-      const verify = await caller.getVerifyConfig({ id: task.data.id });
-      expect(verify.data).toEqual({
-        enabled: true,
-        maxIterations: 3,
-        verifierAgentId: 'agt_codex',
-        verifyCriteriaIds: ['c1', 'c2'],
-        verifyRubricId: 'rub_1',
-      });
-
-      // task.detail must surface the saved verify config (not leave it undefined).
-      const detail = await caller.detail({ id: task.data.id });
-      expect(detail.data!.verify).toEqual({
-        enabled: true,
-        maxIterations: 3,
-        verifierAgentId: 'agt_codex',
-        verifyCriteriaIds: ['c1', 'c2'],
-        verifyRubricId: 'rub_1',
-      });
-
-      const storedTask = await new TaskModel(serverDB, userId).findById(task.data.id);
-      const acceptance = await new AcceptanceModel(serverDB, userId).findBySubject(
-        'task',
-        task.data.id,
-      );
-      expect(storedTask?.config).not.toHaveProperty('verify');
-      expect(acceptance).toMatchObject({
-        config: {
-          enabled: true,
-          maxIterations: 3,
-          verifierAgentId: 'agt_codex',
-          verifyCriteriaIds: ['c1', 'c2'],
-          verifyRubricId: 'rub_1',
-        },
-      });
-    });
-
-    it('should clear a saved field when passed null', async () => {
-      const task = await caller.create({ instruction: 'Test' });
-
-      await caller.updateVerifyConfig({
-        id: task.data.id,
-        verify: { enabled: true, verifierAgentId: 'agt_codex', verifyRubricId: 'rub_1' },
-      });
-
-      // Switch the verifier back to default + drop the rubric.
-      await caller.updateVerifyConfig({
-        id: task.data.id,
-        verify: { verifierAgentId: null, verifyRubricId: null },
-      });
-
-      const verify = await caller.getVerifyConfig({ id: task.data.id });
-      expect(verify.data).toEqual({ enabled: true });
-    });
-
-    it('getVerifyConfig falls back to the legacy review key', async () => {
-      const task = await caller.create({ instruction: 'Test' });
-
-      await caller.updateReview({
-        id: task.data.id,
-        review: { autoRetry: true, enabled: true, maxIterations: 4, rubrics: [] },
-      });
-
-      const verify = await caller.getVerifyConfig({ id: task.data.id });
-      expect(verify.data).toEqual({ enabled: true, maxIterations: 4 });
-    });
-
-    it('preserves legacy verify fields when applying a partial Acceptance patch', async () => {
-      const task = await caller.create({ instruction: 'Test' });
-      await new TaskModel(serverDB, userId).updateVerifyConfig(task.data.id, {
-        enabled: true,
-        maxIterations: 4,
-        verifierAgentId: 'legacy-verifier',
-      });
-
-      await caller.updateVerifyConfig({
-        id: task.data.id,
-        verify: { maxIterations: 2 },
-      });
-
-      const verify = await caller.getVerifyConfig({ id: task.data.id });
-      expect(verify.data).toEqual({
-        enabled: true,
-        maxIterations: 2,
-        verifierAgentId: 'legacy-verifier',
-      });
     });
   });
 

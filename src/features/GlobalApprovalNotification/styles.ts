@@ -15,28 +15,11 @@ export const styles = createStaticStyles(({ css, cssVar }) => ({
       display: none;
     }
   `,
-  // Goal cards' footer: the dismiss text button on the left, the form's own
-  // actions (portal target) filling the rest.
-  goalActions: css`
-    display: flex;
-    gap: 8px;
-    align-items: center;
-
-    padding-block: 8px 12px;
-    padding-inline: ${densityVars.contentGap};
-    border-block-start: 1px solid ${cssVar.colorBorderSecondary};
-
-    background: color-mix(in srgb, ${cssVar.colorBgElevated} 92%, ${cssVar.colorFillSecondary});
-  `,
   reviewSummary: css`
     padding-block: 4px 8px;
     font-size: ${densityVars.fontSize};
     line-height: 1.6;
     color: ${cssVar.colorTextSecondary};
-  `,
-  goalActionsSlot: css`
-    flex: 1;
-    min-width: 0;
   `,
   card: css`
     pointer-events: auto;

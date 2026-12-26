@@ -2,13 +2,11 @@ import type { BriefType, TaskItem } from '@northcx/types';
 
 /** Inputs for the brief-emission rule. Pure data, no I/O. */
 export interface ShouldEmitTopicBriefInput {
-  hasReviewConfigEnabled: boolean;
   /** True when content is empty / whitespace-only / a trivial acknowledgement. */
   isTrivialContent: boolean;
   /** The run's answer reached the task's Channel delivery (posted, or the run chose silence). */
   reachedChannel?: boolean;
   reason: string;
-  reviewTerminated: boolean;
   task: Pick<TaskItem, 'automationMode'> | null;
 }
 
@@ -39,16 +37,15 @@ export interface ShouldEmitTopicBriefResult {
  *   into `synthesizeTopicBrief`. The verdict is correct ahead of time.
  * - `'no'` — the run's answer reached the task's Channel delivery
  *   (`reachedChannel`), so a result brief would only repeat it in the inbox (a
- *   refused post or a failed run still briefs);
- *   review-judge already produced a brief upstream; review is configured
- *   (judge owns the next run); or trivial content on a manual tick. Heartbeat used to be `'no'` here too, but is now deferred to the
+ *   refused post or a failed run still briefs); or trivial content on a
+ *   manual tick. Heartbeat used to be `'no'` here too, but is now deferred to the
  *   judge: most heartbeat ticks are mid-loop noise, but the occasional one
  *   surfaces something the user would want to see, and that judgment
  *   requires reading the content.
  *
  * Non-conclusive branch:
  * - `'unknown'` — heartbeat tick, OR non-trivial content on a manual /
- *   non-scheduled task with no review configured. Caller defers to
+ *   non-scheduled task. Caller defers to
  *   `chainJudgeBriefEmit`.
  */
 export const shouldEmitTopicBrief = (
@@ -56,10 +53,6 @@ export const shouldEmitTopicBrief = (
 ): ShouldEmitTopicBriefResult => {
   if (input.reason === 'error') return { emit: 'yes', reason: 'execution-error' };
   if (input.reachedChannel) return { emit: 'no', reason: 'channel-delivery' };
-  if (input.reviewTerminated) return { emit: 'no', reason: 'judge-handled' };
-  // The judge path may not have terminated (e.g. review disabled or threw),
-  // but if review is configured we still defer to it on subsequent runs.
-  if (input.hasReviewConfigEnabled) return { emit: 'no', reason: 'review-config-enabled' };
   if (input.task?.automationMode === 'heartbeat') {
     return { emit: 'unknown', reason: 'heartbeat-needs-judge' };
   }

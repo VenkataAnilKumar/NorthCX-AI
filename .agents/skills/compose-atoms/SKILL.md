@@ -14,7 +14,7 @@ Do not use this skill to slice one component into smaller files. That is `react`
 
 ## When
 
-The folder is a product surface (Conversation, Acceptance, Document, Verify, Task, …) and at least one of these is true:
+The folder is a product surface (Conversation, Document, Task, …) and at least one of these is true:
 
 - One entry owns read + write + workflow + host integration.
 - A second host already exists or is the next change (page, portal, share, mobile, popup, micro-app).
@@ -165,22 +165,10 @@ The feature barrel may export the **full** assembler for in-app use. Light hosts
 
 ```bash
 # example: light host must not import a write atom
-WORKBENCH_TRACE_MODULE=features/Acceptance/Viewer/Review/AcceptanceDecision bun run build:rr
+WORKBENCH_TRACE_MODULE=features/MyDomain/WriteAtom bun run build:rr
 ```
 
 If the light assembler appears on the importer chain, a static import still exists — usually a barrel, a leftover flag, or actions left on the page.
-
-## Example
-
-`src/features/Acceptance/Viewer/` is one application of this kit, not the template to copy file-for-file.
-
-| Host                          | Mounts                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------- |
-| In-app `Acceptance/index.tsx` | Identity, goal, inventory, decision, focus workflow, ledger + write slots |
-| Workbench public detail       | Identity, goal, inventory, discussion with sign-in guidance               |
-| Portal                        | Full assembler + `OriginConversationProvider`                             |
-
-Read `AcceptanceGoal` (read + `editSlot`) and `AcceptanceGoalEdit` (write) for the slot cut. Read `originConversation.tsx` for a host seam. Read workbench `AcceptanceDetail.tsx` for a light assembler.
 
 ## Related skills
 

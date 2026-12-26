@@ -1,4 +1,4 @@
-import { and, eq, inArray, ne, type SQL, sql } from 'drizzle-orm';
+import { and, inArray, ne, type SQL, sql } from 'drizzle-orm';
 
 import { tasks } from '../schemas/task';
 import type { NorthCXDatabase } from '../type';
@@ -54,7 +54,7 @@ export class TaskArchiveModel {
   async archiveMany(
     ids: string[],
     options: {
-      /** The archive time to stamp instead of now — a goal archiving its Tasks shares its own. */
+      /** The archive time to stamp instead of now, e.g. when the synced issue was archived. */
       at?: SQL;
       onlyStatuses?: string[];
     } = {},
@@ -86,23 +86,13 @@ export class TaskArchiveModel {
     return task ?? null;
   }
 
-  /**
-   * {@link unarchive} for many tasks in one statement. `onlyArchivedAt` restores
-   * only the Tasks stamped with that archive time — the ones a goal archived
-   * with itself — and leaves any archived on their own alone.
-   */
-  async unarchiveMany(ids: string[], options: { onlyArchivedAt?: SQL } = {}) {
+  /** {@link unarchive} for many tasks in one statement. */
+  async unarchiveMany(ids: string[]) {
     if (ids.length === 0) return [];
     return this.db
       .update(tasks)
       .set({ archivedAt: null, updatedAt: new Date() })
-      .where(
-        and(
-          inArray(tasks.id, ids),
-          this.ownership(),
-          options.onlyArchivedAt ? eq(tasks.archivedAt, options.onlyArchivedAt) : undefined,
-        ),
-      )
+      .where(and(inArray(tasks.id, ids), this.ownership()))
       .returning();
   }
 }

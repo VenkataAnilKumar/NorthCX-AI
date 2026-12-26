@@ -1,10 +1,3 @@
-import type {
-  AgentDeliveryFriction,
-  AgentDeliveryOutcome,
-  AgentDeliveryOutcomeSource,
-  AgentDeliverySubjectType,
-  AgentDeliveryWorkRole,
-} from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import {
@@ -54,7 +47,7 @@ export const agentDeliveries = pgTable(
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
 
     /** The carrier this delivery settled on. Polymorphic, so `subjectId` carries no FK. */
-    subjectType: text('subject_type').$type<AgentDeliverySubjectType>().notNull(),
+    subjectType: text('subject_type').notNull(),
     subjectId: text('subject_id').notNull(),
     /** The container delivery (e.g. a task's) this atomic delivery rolls up into. */
     parentDeliveryId: uuid('parent_delivery_id').references((): AnyPgColumn => agentDeliveries.id, {
@@ -74,8 +67,8 @@ export const agentDeliveries = pgTable(
     /** Same taxonomy as `topic_analyses.category`, so both read on one axis. */
     category: text('category'),
 
-    outcome: text('outcome').$type<AgentDeliveryOutcome>().default('unknown').notNull(),
-    outcomeSource: text('outcome_source').$type<AgentDeliveryOutcomeSource>(),
+    outcome: text('outcome').default('unknown').notNull(),
+    outcomeSource: text('outcome_source'),
     /** 0–1. */
     outcomeConfidence: real('outcome_confidence'),
 
@@ -85,7 +78,7 @@ export const agentDeliveries = pgTable(
      * confirmation or a small touch-up.
      */
     shots: integer('shots'),
-    frictions: jsonb('frictions').$type<AgentDeliveryFriction[]>(),
+    frictions: jsonb('frictions'),
 
     /** Total spend in USD across the delivery's runs. */
     totalCost: amountNumeric('total_cost'),
@@ -146,7 +139,7 @@ export const agentDeliveryWorks = pgTable(
 
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
 
-    role: text('role').$type<AgentDeliveryWorkRole>().notNull(),
+    role: text('role').notNull(),
     /** The Work's version when the delivery settled. */
     workVersionId: uuid('work_version_id').references(() => workVersions.id, {
       onDelete: 'set null',

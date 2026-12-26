@@ -39,7 +39,7 @@ const styles = stylex.create({
   },
 });
 
-// Every portal view (artifacts, documents, tasks, goals…) ships with the router,
+// Every portal view (artifacts, documents, tasks…) ships with the router,
 // about 1MB gzipped, for a panel that starts collapsed. Loading it on first open
 // keeps it off the download the transcript waits for.
 const PortalContent = lazy(() =>

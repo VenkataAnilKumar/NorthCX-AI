@@ -4,7 +4,7 @@
  * `rootSegments.test.ts` derives both sets from the Web, Electron and mobile
  * route tables and fails when a root route is added without updating them.
  * A root missing here is read as a workspace slug: in-app navigation to it
- * keeps the previous workspace scope and its requests 404 (`/goal/:id` did).
+ * keeps the previous workspace scope and its requests 404.
  */
 
 /**
@@ -12,7 +12,6 @@
  * A few, like `billing`, exist only there.
  */
 export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
-  'acceptance',
   'agent',
   'agents',
   'audit-log',
@@ -24,8 +23,6 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'conversations',
   'customer-agents',
   'customers',
-  'goal',
-  'goals',
   'group',
   'inbox',
   'knowledge',
@@ -54,12 +51,16 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
 
 /**
  * Roots outside the SPA route table: Next.js pages, the share micro-app, Cloud
- * business routes, and the retired `/verify` that persisted tabs may still hold.
+ * business routes, and the retired `/verify`, `/acceptance`, `/goal` and `/goals`
+ * that bookmarks and persisted tabs may still hold.
  */
 export const OFF_TABLE_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'a',
+  'acceptance',
   'devtools',
   'embed',
+  'goal',
+  'goals',
   'invite',
   'share',
   'subscription',

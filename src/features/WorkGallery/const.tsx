@@ -1,4 +1,4 @@
-import type { ListedWorkType, WorkSkillProvider } from '@northcx/types';
+import type { WorkSkillProvider, WorkType } from '@northcx/types';
 
 /**
  * `?works=` values: the per-type keys (task / document / canvas) plus the per-PROVIDER
@@ -16,7 +16,7 @@ export type WorkGalleryKey = 'all' | 'canvas' | 'document' | 'github' | 'linear'
  */
 export interface WorkGalleryFilter {
   provider?: WorkSkillProvider;
-  type?: ListedWorkType;
+  type?: WorkType;
 }
 
 const FILTER_BY_KEY = new Map<WorkGalleryKey, WorkGalleryFilter>([

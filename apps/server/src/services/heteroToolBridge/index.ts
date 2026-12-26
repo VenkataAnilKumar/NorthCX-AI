@@ -530,8 +530,7 @@ export class HeteroToolBridge {
       return builtinTools
         .filter(
           (tool) =>
-            // Undiscoverable builtins belong to NorthCX's own runs (self-review, goal supervisor,
-            // verifier, …), which inject them explicitly; no agent picks them up by itself.
+            // Undiscoverable builtins belong to NorthCX's own runs (self-review, …), which inject them explicitly; no agent picks them up by itself.
             tool.discoverable !== false &&
             !EXCLUDED_BUILTIN_IDS.has(tool.identifier) &&
             !disabledIds.has(tool.identifier) &&

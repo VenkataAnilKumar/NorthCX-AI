@@ -13,7 +13,7 @@ web page. Users find their Works on the reply and in the resource library.
   Add a new version to a Work you created. Options left out keep their values. A link
   keeps its URL: register a new link with \`lh work create --url <url> --title <title>\` instead.
 - \`lh work delete <work-id> [--json]\` - Delete a Work you created by mistake. Its card and
-  versions go; uploaded files stay. A Work a goal, delivery or project already holds cannot
+  versions go; uploaded files stay. A Work a project already holds cannot
   be deleted: update it instead.
 - \`lh work lookup <github-pr-url>\` - Find the conversations linked to a GitHub pull request.
 

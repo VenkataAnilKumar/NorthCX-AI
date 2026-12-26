@@ -74,15 +74,14 @@ export interface AuthContext {
   /**
    * Set with `heteroOperationScope`: what the operation token was minted for,
    * so a route open to several capabilities can tell which of its writes this
-   * token may make (`file.createFile` files acceptance evidence only for a
-   * Task run).
+   * token may make.
    */
   heteroOperationCapabilities?: HeteroOperationCapability[];
   /**
    * Set only when a `hetero-operation` token was let through to one of its
-   * routes (acceptance evidence, or tool-result image upload): the operation
-   * it was minted for. Those routes must keep their writes and reads on this
-   * operation — see `authorizeHeteroOperationEvidence`.
+   * routes (e.g. a tool-result image upload): the operation it was minted for.
+   * Those routes must keep their writes and reads on this operation — see
+   * `authorizeHeteroOperationRoute`.
    */
   heteroOperationScope?: string;
   jwtPayload?: ClientSecretPayload | null;

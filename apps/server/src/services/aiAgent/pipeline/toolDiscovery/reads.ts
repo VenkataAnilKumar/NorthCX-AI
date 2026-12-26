@@ -71,7 +71,6 @@ export interface ToolReadsContext {
   candidateIds: string[];
   disabledPluginIds?: string[];
   exclusivePluginIds?: string[];
-  isGoalTurn: boolean;
   /**
    * Explicit connector allowlist for custom toolsets. Ordinary agents use their
    * scoped connections, and shared agents use their grants.
@@ -208,7 +207,7 @@ const resolveConnectorRows = async (
   const target = { agentId: ctx.resolvedAgentId, topicId: ctx.topicId };
   const discoverableIds = ctx.shareGrantedExtensionIds ?? ctx.optedInExtensionIds;
   const unresolvedIds =
-    !ctx.exclusivePluginIds && !ctx.isGoalTurn && discoverableIds
+    !ctx.exclusivePluginIds && discoverableIds
       ? [...discoverableIds].filter((identifier) => !ctx.candidateIds.includes(identifier))
       : undefined;
   // The main resolution failing fails the turn (its caller always saw that);
@@ -220,7 +219,7 @@ const resolveConnectorRows = async (
     ctx.candidateIds.length > 0
       ? deps.connectorModel.resolveToolSets(target, ctx.candidateIds, gateKeeper)
       : Promise.resolve<RunConnector[]>([]),
-    ctx.exclusivePluginIds || ctx.isGoalTurn || unresolvedIds?.length === 0
+    ctx.exclusivePluginIds || unresolvedIds?.length === 0
       ? Promise.resolve<RunConnector[]>([])
       : deps.connectorModel.resolveToolSets(
           target,
@@ -336,7 +335,7 @@ const readDiscoverableConnectors = async (
   tools: UserConnectorToolItem[];
 }> => {
   const none = { connectorsMcp: [], manifests: [], tools: [] };
-  if (ctx.exclusivePluginIds || ctx.isGoalTurn) return none;
+  if (ctx.exclusivePluginIds) return none;
   try {
     const candidates = new Set(ctx.candidateIds);
     // Both cuts name what the run may discover: a share's grants, or the
@@ -640,12 +639,11 @@ export const startToolReads = (deps: ToolDiscoveryDeps, ctx: ToolReadsContext) =
   );
   // Composio resolves every scope row by identifier. The wave's two
   // resolutions cover the whole scope only when nothing carves rows out of
-  // them: no share grant, no exact toolset or goal turn, no opt-in cut, and
+  // them: no share grant, no exact toolset, no opt-in cut, and
   // no agent-disabled identifier (which the discoverable read excludes).
   const shareConnectorRowsWithComposio =
     !ctx.shareGate &&
     !ctx.exclusivePluginIds &&
-    !ctx.isGoalTurn &&
     !ctx.optedInExtensionIds &&
     !ctx.disabledPluginIds?.length;
   return {

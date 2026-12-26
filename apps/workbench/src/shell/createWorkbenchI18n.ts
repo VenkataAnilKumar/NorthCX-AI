@@ -6,43 +6,29 @@ import { DEFAULT_LANG } from '@/const/locale';
 import { unwrapESMModule } from '@/utils/esm/unwrapESMModule';
 import { loadI18nNamespaceModule } from '@/utils/i18n/loadI18nNamespaceModule';
 
-export const workbenchNamespaces = ['verify'] as const;
-
-export const loadWorkbenchNamespace = async (ns: string) =>
-  unwrapESMModule(await loadI18nNamespaceModule(ns));
-
-export const loadWorkbenchResources = async () => {
-  const entries = await Promise.all(
-    workbenchNamespaces.map(async (ns) => [ns, await loadWorkbenchNamespace(ns)] as const),
-  );
-
-  return Object.fromEntries(entries) as Record<string, unknown>;
-};
-
-export const createWorkbenchI18n = (bundledResources?: Record<string, unknown>) => {
-  const resources = bundledResources ? { [DEFAULT_LANG]: bundledResources } : undefined;
-
+export const createWorkbenchI18n = () => {
   const instance = i18next
     .createInstance()
     .use(initReactI18next)
-    .use(resourcesToBackend((_lng: string, ns: string) => loadWorkbenchNamespace(ns)));
+    .use(
+      resourcesToBackend(async (_lng: string, ns: string) =>
+        unwrapESMModule(await loadI18nNamespaceModule(ns)),
+      ),
+    );
 
   return {
-    init: (params: { initAsync?: boolean } = {}) =>
+    init: () =>
       instance.init({
-        defaultNS: 'verify',
+        defaultNS: 'common',
         fallbackLng: DEFAULT_LANG,
-        initAsync: params.initAsync ?? true,
         interpolation: { escapeValue: false },
         keySeparator: false,
         lng: DEFAULT_LANG,
         ns: [],
-        partialBundledLanguages: true,
         react: {
           bindI18nStore: 'added',
           useSuspense: false,
         },
-        resources,
         showSupportNotice: false,
       }),
     instance,

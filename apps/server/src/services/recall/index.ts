@@ -3,17 +3,12 @@ import type {
   MessageKeywordSearchParams,
   MessageKeywordSearchResult,
 } from '@/database/models/message';
-import type {
-  FtsSearchGoalResult,
-  FtsSearchResult,
-  FtsSearchTimeRange,
-} from '@/database/repositories/ftsSearch';
-import type { GoalSearchOptions } from '@/database/repositories/goalSearch';
+import type { FtsSearchResult, FtsSearchTimeRange } from '@/database/repositories/ftsSearch';
 
 /** A message hit as recall returns it. */
 type RecallMessageItem = Omit<MessageKeywordSearchItem, 'topic'>;
 
-export const RECALL_TYPES = ['message', 'topic', 'goal', 'page'] as const;
+export const RECALL_TYPES = ['message', 'topic', 'page'] as const;
 export type RecallType = (typeof RECALL_TYPES)[number];
 
 export const RECALL_MAX_LIMIT_PER_TYPE = 50;
@@ -52,7 +47,6 @@ export interface RecallPage {
 }
 
 export interface RecallResult {
-  goals: FtsSearchGoalResult[];
   messages: { hasMore: boolean; items: RecallMessageItem[]; truncated: boolean };
   pages: RecallPage[];
   topics: RecallTopic[];
@@ -66,7 +60,6 @@ export interface RecallDependencies {
     timeRange?: FtsSearchTimeRange;
     type: 'page' | 'topic';
   }) => Promise<FtsSearchResult[]>;
-  searchGoals: (options: GoalSearchOptions) => Promise<FtsSearchGoalResult[]>;
   /** Hits the caller may view, without the `topic` access fields the filter consumed. */
   searchMessages: (
     params: MessageKeywordSearchParams,
@@ -74,8 +67,8 @@ export interface RecallDependencies {
 }
 
 /**
- * "What did I do about X in this period": one query across messages, topics,
- * goals and pages, each scoped to the caller and to the time window. Topics
+ * "What did I do about X in this period": one query across messages, topics
+ * and pages, each scoped to the caller and to the time window. Topics
  * merge title matches with the conversations whose messages matched, so a
  * topic named differently from the query still surfaces.
  */
@@ -92,7 +85,6 @@ export class RecallService {
     types,
   }: RecallInput): Promise<RecallResult> => {
     const empty: RecallResult = {
-      goals: [],
       messages: { hasMore: false, items: [], truncated: false },
       pages: [],
       topics: [],
@@ -107,7 +99,7 @@ export class RecallService {
     const timeRange: FtsSearchTimeRange | undefined =
       startDate || endDate ? { end: endDate, field: 'updatedAt', start: startDate } : undefined;
 
-    const [messagePool, topicHits, goals, pageHits] = await Promise.all([
+    const [messagePool, topicHits, pageHits] = await Promise.all([
       wantsMessagePool
         ? this.deps.searchMessages({
             endDate,
@@ -121,7 +113,6 @@ export class RecallService {
       wanted.has('topic')
         ? this.deps.searchEntities({ limitPerType: limit, query: text, timeRange, type: 'topic' })
         : [],
-      wanted.has('goal') ? this.deps.searchGoals({ endDate, limit, query: text, startDate }) : [],
       wanted.has('page')
         ? this.deps.searchEntities({ limitPerType: limit, query: text, timeRange, type: 'page' })
         : [],
@@ -130,7 +121,6 @@ export class RecallService {
     const poolItems = messagePool?.items ?? [];
 
     return {
-      goals,
       messages: wanted.has('message')
         ? {
             hasMore: poolItems.length > limit || Boolean(messagePool?.hasMore),

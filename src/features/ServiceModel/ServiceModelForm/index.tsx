@@ -66,8 +66,6 @@ type RowKey = typeof DEFAULT_AGENT_ROW | DisplaySlot;
 const TIERS: { key: ServiceModelTier; modelKind: ModelKind; rows: RowKey[] }[] = [
   { key: 'main', modelKind: 'chat', rows: [DEFAULT_AGENT_ROW, ...SERVICE_MODEL_TIER_SLOTS.main] },
   { key: 'flash', modelKind: 'chat', rows: SERVICE_MODEL_TIER_SLOTS.flash },
-  // The verifier reads screenshot evidence; a text-only model cannot judge it.
-  { key: 'verify', modelKind: 'vision', rows: SERVICE_MODEL_TIER_SLOTS.verify },
   { key: 'embedding', modelKind: 'embedding', rows: SERVICE_MODEL_TIER_SLOTS.embedding },
 ] as { key: ServiceModelTier; modelKind: ModelKind; rows: RowKey[] }[];
 

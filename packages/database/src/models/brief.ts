@@ -111,6 +111,8 @@ export class BriefModel {
           this.ownership(),
           isNull(briefs.resolvedAt),
           notInArray(briefs.type, HOME_FEED_EXCLUDED_BRIEF_TYPES),
+          // Goals were removed: a question an old goal left open has nothing to act on.
+          sql`NOT COALESCE(jsonb_exists(${briefs.metadata}, 'goal'), false)`,
           // Briefs hide with their task while it sits in the recycle bin
           // (a brief without a task joins NULL, which passes).
           notTrashed(tasks.isDeleted),

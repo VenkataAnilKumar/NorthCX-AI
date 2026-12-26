@@ -28,8 +28,6 @@ import { publicProcedure, router } from '@/libs/trpc/lambda';
 import { northcxRouter } from '@/server/northcx';
 
 import { a2uiRouter } from './a2ui';
-import { acceptanceRouter } from './acceptance';
-import { acceptanceCommentRouter } from './acceptanceComment';
 import { agentRouter } from './agent';
 import { agentAccountRouter } from './agentAccount';
 import { agentAvailabilityRouter } from './agentAvailability';
@@ -67,8 +65,6 @@ import { exporterRouter } from './exporter';
 import { favoriteRouter } from './favorite';
 import { fileRouter } from './file';
 import { followUpActionRouter } from './followUpAction';
-import { goalRouter } from './goal';
-import { goalShareRouter } from './goalShare';
 import { homeRouter } from './home';
 import { importerRouter } from './importer';
 import { inboundWebhookRouter } from './inboundWebhook';
@@ -83,7 +79,6 @@ import { marketRouter } from './market';
 import { mcpElicitationRouter } from './mcpElicitation';
 import { meetingRouter } from './meeting';
 import { messageRouter } from './message';
-import { metricRouter } from './metric';
 import { notebookRouter } from './notebook';
 import { notificationRouter } from './notification';
 import { oauthAppRouter } from './oauthApp';
@@ -116,15 +111,12 @@ import { userMemoriesRouter } from './userMemories';
 import { userMemoryRouter } from './userMemory';
 import { userSkillRouter } from './userSkill';
 import { vaultRouter } from './vault';
-import { verifyRouter } from './verify';
 import { webBrowsingRouter } from './webBrowsing';
 import { workRouter } from './work';
 import { workspaceUserSettingsRouter } from './workspaceUserSettings';
 
 export const lambdaRouter = router({
   mcpElicitation: mcpElicitationRouter,
-  acceptance: acceptanceRouter,
-  acceptanceComment: acceptanceCommentRouter,
   agent: agentRouter,
   agentAccount: agentAccountRouter,
   agentNotify: agentNotifyRouter,
@@ -166,8 +158,6 @@ export const lambdaRouter = router({
   exporter: exporterRouter,
   file: fileRouter,
   followUpAction: followUpActionRouter,
-  goal: goalRouter,
-  goalShare: goalShareRouter,
   group: agentGroupRouter,
   healthcheck: publicProcedure.query(() => "i'm live!"),
   home: homeRouter,
@@ -185,7 +175,6 @@ export const lambdaRouter = router({
   market: marketRouter,
   meeting: meetingRouter,
   message: messageRouter,
-  metric: metricRouter,
   northcx: northcxRouter,
   notebook: notebookRouter,
   notification: notificationRouter,
@@ -218,7 +207,6 @@ export const lambdaRouter = router({
   userMemory: userMemoryRouter,
   userSkill: userSkillRouter,
   vault: vaultRouter,
-  verify: verifyRouter,
   webBrowsing: webBrowsingRouter,
   work: workRouter,
   workspace: workspaceRouter,

@@ -20,7 +20,7 @@ Use it to report back to a conversation after background work finishes.
 
 - To read one conversation's messages in order, including tool calls, use \`lh topic view <topicId> --json\` (see \`references/topic\`)
 - \`message search\` hides system-written prompts of task and cron runs; \`--include-system\` shows them
-- For "what happened around X this week", prefer \`lh recall\` (see \`references/search\`): it also covers topics, goals and pages
+- For "what happened around X this week", prefer \`lh recall\` (see \`references/search\`): it also covers topics and pages
 `;
 
 export default content;

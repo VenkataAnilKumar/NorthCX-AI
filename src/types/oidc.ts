@@ -1,5 +1,3 @@
-import type { ProjectMemberRole } from '@northcx/types';
-
 import type { OIDCClientAccess } from '@/business/server/oidcClientAccess';
 
 export interface OidcClientMetadata {
@@ -11,16 +9,6 @@ export interface OidcClientMetadata {
 }
 
 export interface OidcInteractionDetailsResponse {
-  acceptanceReview?: {
-    allowed: boolean;
-    kind: 'acceptance' | 'site';
-    origin?: string;
-    projectName?: string;
-    reason?: 'noAccess' | 'unregistered' | 'wrongOrigin';
-    role?: ProjectMemberRole | null;
-    siteName?: string;
-    title?: string;
-  };
   /**
    * Whether the page may offer "Use another account". False for device-flow sign-ins, whose
    * authorization cannot be restarted after signing out.

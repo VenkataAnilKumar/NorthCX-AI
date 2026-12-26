@@ -8,16 +8,9 @@ import {
   type RecordOperationStartParams,
 } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
-import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { NorthCXDatabase } from '@/database/type';
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
 import { recordShareRunResult } from '@/server/services/aiAgent/shareGate/runMetrics';
-import {
-  instantiateVerifyPlanOnStart,
-  releaseUndeliveredRound,
-  scheduleVerifyOnCompletion,
-  settleFailedRepair,
-} from '@/server/services/verify';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
 import { isSuccessLikeCompletionReason } from '../completionReason';
@@ -33,7 +26,7 @@ import {
   notifyPendingAgentIntervention,
 } from './intervention';
 import { buildLifecycleEvent, extractErrorMessage } from './lifecycleEvent';
-import { extractOutboundAttachments, extractTextFromMessageContent } from './messageContent';
+import { extractOutboundAttachments } from './messageContent';
 import { scheduleOperationClassification } from './operationAnalysis';
 import { type CompletionTransition, persistCompletion, settleRunThread } from './persistence';
 import { recallUserOnCompletion } from './recall';
@@ -131,20 +124,10 @@ const recordShareRunCompletion = (
  * no-fallback webhook failures are rethrown after terminal persistence so a
  * queue execution can retry the control-flow handoff.
  */
-/** Above the p99 of planning a task run (41 s in production). */
-const VERIFY_PLAN_DISPATCH_WAIT_MS = 45_000;
-
 export class CompletionLifecycle {
   private readonly messageModel: MessageModel;
   private readonly agentOperationModel: AgentOperationModel;
   private readonly workspaceId?: string;
-  /**
-   * In-flight verify-plan instantiations started in {@link recordStart}, keyed by
-   * operationId. `dispatchHooks` awaits the matching one before running the
-   * completion gate so a very short / no-op task run can't race past its own plan
-   * (instantiation is fire-and-forget at start and may not have settled yet).
-   */
-  private readonly verifyPlanInstantiations = new Map<string, Promise<void>>();
   /**
    * Agent Signal marker read from the operation tree `registerFileWorks`
    * already loaded for this turn. `emitSignalEvents` consumes it so ordinary
@@ -215,52 +198,7 @@ export class CompletionLifecycle {
       else log('[%s] Failed to record operation start (non-fatal): %O', params.operationId, error);
     }
 
-    // Auto-instantiate the task's verify plan at run start so the completion gate
-    // fires. Only for a top-level task operation — repair / verifier sub-agents
-    // (which carry a parentOperationId) get their plan from the repair path, not
-    // here. Fire-and-forget; never blocks startup. We keep the promise (instead of
-    // void-ing it) so `dispatchHooks` can await it before the completion gate runs
-    // — a fast run can otherwise complete first and the gate would no-op on a plan
-    // that lands moments later. (instantiateVerifyPlanOnStart never rejects.)
-    if (params.taskId && !params.parentOperationId) {
-      this.verifyPlanInstantiations.set(
-        params.operationId,
-        instantiateVerifyPlanOnStart(
-          this.serverDB,
-          this.userId,
-          { operationId: params.operationId, taskId: params.taskId },
-          this.workspaceId,
-        ),
-      );
-    }
-
     return persisted;
-  }
-
-  /**
-   * Wait, within a bound, for the verify plan {@link recordStart} began. A
-   * dispatched run keeps working on another machine while this request ends, so
-   * work left in flight here can be dropped with the function. Waiting also
-   * means the builder can read its criteria from its first command.
-   *
-   * The bound only keeps a slow plan call from holding the dispatch: past it the
-   * run starts anyway and the finish path still creates the plan.
-   */
-  async waitForVerifyPlan(
-    operationId: string,
-    timeoutMs = VERIFY_PLAN_DISPATCH_WAIT_MS,
-  ): Promise<void> {
-    const instantiation = this.verifyPlanInstantiations.get(operationId);
-    if (!instantiation) return;
-
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([
-      instantiation,
-      new Promise<void>((resolve) => {
-        timer = setTimeout(resolve, timeoutMs);
-      }),
-    ]);
-    clearTimeout(timer);
   }
 
   /**
@@ -315,67 +253,17 @@ export class CompletionLifecycle {
   }
 
   /**
-   * Insert a `role='verify'` message that renders the Agent Run delivery-checker
-   * card (plan + results, read off `metadata.verifyOperationId`). Only created
-   * when the run actually has a verify plan. Self-guarded — failures never affect
-   * the run; the card is purely additive UI.
-   */
-  private async createVerifyMessage(
-    operationId: string,
-    assistantMessageId: string | undefined,
-    userId: string,
-  ): Promise<Awaited<ReturnType<VerifyRunModel['findByOperation']>> | null | undefined> {
-    try {
-      const run = await new VerifyRunModel(this.serverDB, userId, this.workspaceId).findByOperation(
-        operationId,
-      );
-      if (!run?.plan?.length) return null;
-
-      const op = await new AgentOperationModel(this.serverDB, userId).findById(operationId);
-      if (!op?.topicId) return run;
-
-      const messageModel = new MessageModel(this.serverDB, userId, undefined, undefined, {
-        includeShareVisitor: this.includeShareVisitor,
-      });
-      // One card per run. A producer that retries its terminal call (a
-      // heterogeneous `heteroFinish` the edge timed out) re-enters here for
-      // the same operation, and each pass used to stack another card.
-      if (await messageModel.findVerifyMessageByOperationId(operationId, op.topicId)) return run;
-
-      await messageModel.create({
-        agentId: op.agentId ?? undefined,
-        content: '',
-        groupId: op.chatGroupId ?? undefined,
-        metadata: { verifyOperationId: operationId },
-        parentId: assistantMessageId,
-        role: 'verify',
-        threadId: op.threadId ?? undefined,
-        topicId: op.topicId,
-      });
-      return run;
-    } catch (error) {
-      log('createVerifyMessage failed for op %s (non-fatal): %O', operationId, error);
-      return undefined;
-    }
-  }
-
-  /**
    * Expand a normalized {@link OperationCompletionInput} into the runtime `state`
    * shape `dispatchHooks` consumes. The SINGLE place that mirrors the runtime
-   * state for non-in-process paths — goal/deliverable become the user/assistant
-   * turns the gate reads, model/provider backfill the op row, hooks ride on
-   * `host.hooks`. Replaces the per-caller hand-rolled synthetic state that
-   * previously drifted (e.g. a verify field added here was missed by heteroFinish).
+   * state for non-in-process paths — the deliverable becomes the assistant turn,
+   * model/provider backfill the op row, hooks ride on `host.hooks`.
    */
   private buildStateFromInput(input: OperationCompletionInput) {
     return {
       cost: input.cost ?? { total: null },
       createdAt: input.startedAt,
       error: input.error ?? undefined,
-      messages: [
-        { content: input.goal ?? '', role: 'user' },
-        { content: input.deliverable ?? '', role: 'assistant' },
-      ],
+      messages: [{ content: input.deliverable ?? '', role: 'assistant' }],
       host: { hooks: input.serializedHooks },
       metadata: {
         assistantMessageId: input.assistantMessageId,
@@ -421,8 +309,7 @@ export class CompletionLifecycle {
    * (`heteroFinish`), remote-agent done signal (`agentNotify`), and synchronous
    * dispatch failure (`finalizeHeteroDispatchError`). Builds the synthetic state
    * once and runs the SAME pipeline the in-process runtime uses — persist the
-   * terminal op row, fire onComplete/onError hooks, and (on `done`) run the
-   * delivery-checker verify gate. This is what makes those paths true lifecycle
+   * terminal op row and fire onComplete/onError hooks. This is what makes those paths true lifecycle
    * peers instead of firing a stripped-down hooks-only funnel.
    */
   async completeOperation(
@@ -614,66 +501,6 @@ export class CompletionLifecycle {
         });
       }
 
-      // Delivery checker: on a successful completion, run the confirmed verify
-      // plan against the deliverable. Fire-and-forget and self-guarded — a run
-      // without an opted-in plan is a no-op, and failures never affect the run.
-      // A capped run delivered too, and its Task settles it as `done` and
-      // waits for this verify, so gating on `done` alone would strand it.
-      if (isSuccessLikeCompletionReason(reason)) {
-        // The task's verify plan is instantiated fire-and-forget at run start; a
-        // fast or no-op run can reach completion before it settles. Await the
-        // in-flight instantiation (if any) so the gate sees the confirmed plan
-        // instead of racing past it and leaving a planned run with no results/card.
-        await this.verifyPlanInstantiations.get(operationId);
-
-        const messages: any[] = Array.isArray(state?.messages) ? state.messages : [];
-        const firstUserMessage = messages.find((m) => m?.role === 'user');
-        const goal = firstUserMessage
-          ? (extractTextFromMessageContent(firstUserMessage.content) ?? '')
-          : '';
-        // Surface the delivery-checker card first (a role='verify' message that
-        // renders the run's plan + results). Awaited before verification so
-        // auto-repair can persist its failure feedback onto this card (the
-        // VerifyMessageProcessor then surfaces it into the repair run's context).
-        // Self-guarded — failures never affect the run.
-        const verifyRun = await this.createVerifyMessage(
-          operationId,
-          metadata?.assistantMessageId,
-          runOrigin.userId || this.userId,
-        );
-        // `null` means the run was read and had no plan, so the gate has
-        // nothing to judge; `undefined` means the card setup failed and the
-        // schedule should still perform its own read.
-        if (verifyRun !== null) {
-          // Judging is minutes of LLM calls and must not ride this request:
-          // entering `verifying` is a durable write, so a gate cut off with the
-          // request (proxy timeout, function limit) leaves the round claimed and
-          // never judged. The gate runs in its own QStash delivery instead, which
-          // also collapses a producer's retried completions into one gate.
-          await scheduleVerifyOnCompletion(
-            this.serverDB,
-            runOrigin.userId || this.userId,
-            {
-              deliverable: event.lastAssistantContent ?? '',
-              goal,
-              operationId,
-            },
-            this.workspaceId,
-          );
-        }
-      }
-
-      if (reason === 'error' || reason === 'interrupted') {
-        after(async () => {
-          const userId = runOrigin.userId || this.userId;
-          await settleFailedRepair(this.serverDB, userId, operationId, this.workspaceId);
-          // A task run that failed before delivering leaves the round opened at
-          // its start with nothing to verify. When planning is still under way,
-          // `instantiateVerifyPlanOnStart` releases the round once it lands.
-          await releaseUndeliveredRound(this.serverDB, userId, operationId, this.workspaceId);
-        });
-      }
-
       // Register entity files edited this round as `file` Works. On the
       // gateway/queue path this already ran BEFORE the terminal snapshot (see
       // `registerFileWorks`) and no-ops via the state marker; here it is the
@@ -743,10 +570,6 @@ export class CompletionLifecycle {
       // failures likewise keep them until the provider redelivery settles.
       if (!isAsyncToolPark && !shouldRetainHooksForRetry) {
         hookDispatcher.unregister(operationId);
-        // The instantiation has settled (awaited above) or this op never opted in
-        // — drop the entry so the map doesn't grow across the service's lifetime.
-        // Kept across an async-tool park: the op resumes under the same id.
-        this.verifyPlanInstantiations.delete(operationId);
       }
     }
   }

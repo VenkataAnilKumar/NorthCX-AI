@@ -129,7 +129,7 @@ const Render = memo<MarkdownElementProps<FileLinkProperties>>(({ node }) => {
   // A share reader previews and copies the public proxy, not the owner's page.
   const isShareVisitor = useConversationStore((s) => isShareVisitorContext(s.context));
   const { t } = useTranslation('common');
-  const { t: tVerify } = useTranslation('verify');
+  const { t: tChat } = useTranslation('chat');
   const label = linkLabel || linkHref || '';
   const isBareLink = !linkLabel || linkLabel === linkHref || linkLabel === fileId;
   const targetHref = getFileLinkTargetHref({ isShareVisitor, linkHref, proxyHref });
@@ -217,9 +217,9 @@ const Render = memo<MarkdownElementProps<FileLinkProperties>>(({ node }) => {
           {/* Outside the anchor: the desktop preload claims clicks via
               `closest('a')`, so a nested button would never fire. */}
           <button
-            aria-label={tVerify('report.actions.openInBrowser')}
+            aria-label={tChat('openInBrowser')}
             {...stylex.props(stylesAtomic['action'])}
-            title={tVerify('report.actions.openInBrowser')}
+            title={tChat('openInBrowser')}
             type={'button'}
             onClick={handleOpenInBrowser}
           >

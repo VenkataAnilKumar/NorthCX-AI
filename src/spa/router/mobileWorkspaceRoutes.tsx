@@ -25,7 +25,7 @@ import { createTaskWorkspaceChildren } from '@/spa/router/taskWorkspaceRoutes';
 import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';
 
 /**
- * The desktop workspace surfaces (tasks, goals, projects, resources, memory,
+ * The desktop workspace surfaces (tasks, projects, resources, memory,
  * pages, generation) mounted on mobile. Every page reuses its
  * desktop segment; desktop layouts that only paint a sidebar are kept because
  * the sidebar they register opens from the mobile page header as a drawer.
@@ -84,8 +84,8 @@ const projectRoutes: RouteObject[] = [
     errorElement: <ErrorBoundary resetPath=".." />,
     path: 'projects',
   },
-  // The desktop project workspace (home, topics, tasks, settings, goals,
-  // acceptance) inside the mobile page layout. Its layout gates on
+  // The desktop project workspace (home, topics, tasks and
+  // settings) inside the mobile page layout. Its layout gates on
   // `enableProjects`, loads the project and registers the project sidebar,
   // which mobile opens as a drawer.
   {

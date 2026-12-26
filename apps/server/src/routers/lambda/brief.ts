@@ -14,8 +14,6 @@ import { BriefService } from '@/server/services/brief';
 import { resolveTaskOrThrow } from '@/server/services/task/utils';
 import { notifyUsers } from '@/server/services/user/notify';
 
-import { applyGoalBriefAction } from './_helpers/goalBriefAction';
-
 const briefProcedure = wsCompatProcedure.use(serverDatabase);
 
 /**
@@ -237,14 +235,6 @@ export const briefRouter = router({
         const model = new BriefModel(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);
         const currentBrief = await model.findById(input.id);
         if (!currentBrief) throw new TRPCError({ code: 'NOT_FOUND', message: 'Brief not found' });
-
-        // A goal brief carries a question the goal owns: answering it here
-        // answers the goal, and that write settles the brief.
-        if (await applyGoalBriefAction(ctx, currentBrief, input.action, input.comment)) {
-          const settled = await model.findById(input.id);
-          if (!settled) throw new TRPCError({ code: 'NOT_FOUND', message: 'Brief not found' });
-          return { data: settled, message: 'Brief resolved', success: true };
-        }
 
         const resolveOptions = {
           action: input.action,

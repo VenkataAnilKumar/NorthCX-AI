@@ -53,11 +53,10 @@ const IMAGE_EXT_BY_MEDIA_TYPE: Record<string, string> = {
  * a vision model real `image_url` parts. Proxying the device's `dataUrl`
  * verbatim left this runtime as the only image-producing tool with no file
  * behind it: the model could not see its own screenshot, and nothing
- * downstream — Acceptance evidence included — had an id to cite.
+ * downstream had an id to cite.
  *
  * The stored id is also named in `content`: `state` reaches the model as image
- * parts, not as text, so a builder that has to cite the artifact (Acceptance
- * evidence) would otherwise be able to see the screenshot without ever learning
+ * parts, not as text, so a builder that has to cite the artifact would otherwise be able to see the screenshot without ever learning
  * its id. It doubles as the only signal a non-vision model gets, since the
  * device returns an empty `content` for this api.
  *

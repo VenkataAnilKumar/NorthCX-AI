@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isBareLinkLabel, isEntityIdLabel, parseInternalLink } from './internalLink';
+import { isBareLinkLabel, parseInternalLink } from './internalLink';
 
 const ORIGIN = 'https://app.example.com';
 
@@ -54,61 +54,6 @@ describe('parseInternalLink', () => {
       pathname: '/agent/agent-1/task/T-199/%E9%A3%9E%E4%B9%A6%E9%80%82%E9%85%8D%E5%99%A8',
       taskId: 'T-199',
       type: 'task',
-    });
-  });
-
-  it('parses verification report links', () => {
-    expect(parseInternalLink('https://app.example.com/verify/run-1', ORIGIN)).toEqual({
-      pathname: '/verify/run-1',
-      runId: 'run-1',
-      type: 'verify',
-    });
-    expect(parseInternalLink('/northcx-team/verify/run-2', undefined, ['northcx-team'])).toEqual({
-      pathname: '/northcx-team/verify/run-2',
-      runId: 'run-2',
-      type: 'verify',
-      workspaceSlug: 'northcx-team',
-    });
-  });
-
-  it('parses acceptance links as dedicated entities', () => {
-    expect(parseInternalLink('https://app.example.com/acceptance/acceptance-1', ORIGIN)).toEqual({
-      acceptanceId: 'acceptance-1',
-      pathname: '/acceptance/acceptance-1',
-      type: 'acceptance',
-    });
-    expect(
-      parseInternalLink('/northcx-team/acceptance/acceptance-2', undefined, ['northcx-team']),
-    ).toEqual({
-      acceptanceId: 'acceptance-2',
-      pathname: '/northcx-team/acceptance/acceptance-2',
-      type: 'acceptance',
-      workspaceSlug: 'northcx-team',
-    });
-    expect(parseInternalLink('https://app.example.com/acceptance/acceptance-3', ORIGIN)).toEqual({
-      acceptanceId: 'acceptance-3',
-      pathname: '/acceptance/acceptance-3',
-      type: 'acceptance',
-    });
-  });
-
-  it('parses goal links, global and agent-scoped, as dedicated entities', () => {
-    expect(parseInternalLink('https://app.example.com/goal/goal_JekDW3il7s4H', ORIGIN)).toEqual({
-      goalId: 'goal_JekDW3il7s4H',
-      pathname: '/goal/goal_JekDW3il7s4H',
-      type: 'goal',
-    });
-    expect(parseInternalLink('/agent/agt_1/goal/goal_abc')).toEqual({
-      agentId: 'agt_1',
-      goalId: 'goal_abc',
-      pathname: '/agent/agt_1/goal/goal_abc',
-      type: 'goal',
-    });
-    expect(parseInternalLink('/northcx-team/goal/goal_abc', undefined, ['northcx-team'])).toEqual({
-      goalId: 'goal_abc',
-      pathname: '/northcx-team/goal/goal_abc',
-      type: 'goal',
-      workspaceSlug: 'northcx-team',
     });
   });
 
@@ -236,24 +181,16 @@ describe('parseInternalLink', () => {
   });
 });
 
-describe('isEntityIdLabel', () => {
-  it('treats a goal id label as saying no more than the URL', () => {
-    const reference = parseInternalLink('/goal/goal_abc')!;
-    expect(isEntityIdLabel('goal_abc', reference)).toBe(true);
-    expect(isEntityIdLabel('the fix goal', reference)).toBe(false);
-  });
-});
-
 describe('isBareLinkLabel', () => {
   it('treats a label that IS the address as bare', () => {
-    expect(isBareLinkLabel('/acceptance/acc_1', '/acceptance/acc_1')).toBe(true);
+    expect(isBareLinkLabel('/task/T-1', '/task/T-1')).toBe(true);
     expect(
       isBareLinkLabel('https://app.example.com/task/tsk_1', 'https://app.example.com/task/tsk_1'),
     ).toBe(true);
   });
 
   it('treats authored text as not bare, even when it looks like a URL', () => {
-    expect(isBareLinkLabel('验收报告', '/acceptance/acc_1')).toBe(false);
+    expect(isBareLinkLabel('Release notes', '/task/T-1')).toBe(false);
     // A URL-shaped authored label must survive: the author chose it.
     expect(isBareLinkLabel('https://docs.example', '/task/T-198')).toBe(false);
     expect(isBareLinkLabel('/project plan', '/task/T-198')).toBe(false);

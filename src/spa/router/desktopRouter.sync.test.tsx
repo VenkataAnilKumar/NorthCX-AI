@@ -12,8 +12,6 @@ import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/
 import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
 import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
 import DelayedFallback from '@/components/Skeleton/Delayed';
-import GoalSkeleton from '@/components/Skeleton/Goal';
-import GoalDetailSkeleton from '@/components/Skeleton/GoalDetail';
 import MemorySkeleton from '@/components/Skeleton/Memory';
 import ProfileSkeleton, { GroupProfileRouteSkeleton } from '@/components/Skeleton/Profile';
 import ProjectHomeSkeleton from '@/components/Skeleton/ProjectHome';
@@ -202,7 +200,7 @@ describe('desktop router shared definition', () => {
   });
 
   it.each(mainAreaVariants)(
-    '%s exposes project task, goal, and acceptance workspaces',
+    '%s exposes the project home, topics, tasks and settings',
     (_, factory) => {
       const projectRoute = factory().find((route) => route.path === 'project/:projectId');
       const projectIndexRoute = projectRoute?.children?.find((route) => route.index);
@@ -215,8 +213,6 @@ describe('desktop router shared definition', () => {
         'conversation/:topicId?',
         'tasks',
         'settings/:section?',
-        'goals',
-        'acceptance',
       ]);
       for (const section of ['general', 'members', 'knowledge', 'environments', 'directories']) {
         const matches = matchRoutes(
@@ -230,23 +226,6 @@ describe('desktop router shared definition', () => {
         (projectIndexRoute?.element as ReactElement<{ to?: string }> | undefined)?.props.to,
       ).toBeUndefined();
       expect(projectIndexRoute?.handle?.meta?.titleKey).toBe('project:sections.home');
-    },
-  );
-
-  it.each(mainAreaVariants)(
-    '%s opens a project acceptance record inside the project section',
-    (_, factory) => {
-      const list = matchRoutes(createMainAreaRoutes(factory), '/project/prj_1/acceptance');
-      const record = matchRoutes(createMainAreaRoutes(factory), '/project/prj_1/acceptance/acc_1');
-      const check = matchRoutes(
-        createMainAreaRoutes(factory),
-        '/project/prj_1/acceptance/acc_1/check/chk_1',
-      );
-
-      expect(list?.at(-1)?.route.index).toBe(true);
-      expect(record?.at(-1)?.route.path).toBe(':acceptanceId');
-      expect(record?.at(-1)?.params.acceptanceId).toBe('acc_1');
-      expect(check?.at(-1)?.params.checkId).toBe('chk_1');
     },
   );
 
@@ -374,15 +353,9 @@ describe('desktop router shared definition', () => {
     // `BusinessDesktopRoutesWithoutMainLayout`.
     expect(webPaths).not.toContain('/a/:slugOrId/:topicId?');
     expect(webPaths).not.toContain('/verify');
-    // Acceptance sits under a pathless layout that owns its workspace context,
-    // personal at `/acceptance` and mirrored at `/:workspaceSlug/acceptance`.
-    const acceptanceLayout = desktopRoutes.find((route) =>
-      route.children?.some((child) => child.path === '/acceptance'),
-    );
-    expect(acceptanceLayout?.path).toBeUndefined();
     expect(
-      acceptanceLayout?.children?.find((child) => child.path === ':workspaceSlug')?.children,
-    ).toMatchObject([{ path: 'acceptance' }]);
+      desktopRoutes.some((route) => route.children?.some((child) => child.path === '/acceptance')),
+    ).toBe(false);
     expect(webPaths).toContain('/onboarding');
   });
 
@@ -497,8 +470,6 @@ describe('desktop router shared definition', () => {
         ['/agent/agent-1/topics', TopicsSkeleton],
         ['/agent/agent-1/tasks', TasksSkeleton],
         ['/agent/agent-1/task/task-1', TaskDetailSkeleton],
-        ['/agent/agent-1/goals', GoalSkeleton],
-        ['/agent/agent-1/goal/goal-1', GoalDetailSkeleton],
         ['/agent/agent-1/profile', ProfileSkeleton],
         ['/agent/agent-1/topic-1', AgentConversationLayoutSkeleton],
         ['/group/group-1/profile', GroupProfileRouteSkeleton],

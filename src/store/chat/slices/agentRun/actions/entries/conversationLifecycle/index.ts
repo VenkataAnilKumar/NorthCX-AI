@@ -1,7 +1,6 @@
 // Disable the auto sort key eslint rule to make the code more logic and readable
 import { toast } from '@lobehub/ui';
 import { createCallAgentManifest } from '@northcx/builtin-tool-agent-management';
-import { GoalIdentifier, isGoalPrompt } from '@northcx/builtin-tool-goal';
 import { isDesktop, isHeterogeneousAgentModelId, LOADING_FLAT } from '@northcx/const';
 import { collectHeteroAttachedFiles } from '@northcx/heterogeneous-agents';
 import type {
@@ -346,12 +345,6 @@ export class ConversationLifecycleActionImpl {
     const selectedSkills = parseSelectedSkillsFromEditorData(editorData);
     const selectedSkillIds = parseGatewaySkillIdsFromEditorData(editorData);
     const selectedTools = parseSelectedToolsFromEditorData(editorData);
-    if (
-      isGoalPrompt(message) &&
-      !selectedTools.some(({ identifier }) => identifier === GoalIdentifier)
-    ) {
-      selectedTools.push({ identifier: GoalIdentifier, name: 'Goal' });
-    }
     const mentionedAgents = parseMentionedAgentsFromEditorData(editorData);
 
     const localFileReferences = mergeLocalFileReferences(

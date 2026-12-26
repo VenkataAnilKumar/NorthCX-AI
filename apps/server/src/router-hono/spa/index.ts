@@ -29,7 +29,6 @@ const PUBLIC_PAGE_PATTERNS = [
   '/oauth/consent/(.*)',
   '/market-auth-callback',
   '/share(.*)',
-  '/acceptance/(.*)',
 ].map(
   (pattern) =>
     new RegExp(
@@ -58,9 +57,6 @@ const resolvePublicFile = async (pathname: string): Promise<PublicFile | undefin
   const stats = await stat(filePath).catch(() => undefined);
   return stats?.isFile() ? { filePath, mtimeMs: stats.mtimeMs, size: stats.size } : undefined;
 };
-
-// The Workbench shell handles a signed-out verify run itself; the main app has no such page.
-const VERIFY_RUN_PAGE = /^\/verify\/.*$/;
 
 const renderShell = (route: PageRoute, request: Request, isPublic: boolean) => {
   switch (route.app) {
@@ -138,9 +134,7 @@ app.on(['GET', 'HEAD'], '*', async (c) => {
     !(await hasMicroAppShell(resolved.app))
       ? { ...resolved, app: 'main' }
       : resolved;
-  const isPublic =
-    isPublicPage(route.pathname) ||
-    (route.app === 'workbench' && VERIFY_RUN_PAGE.test(route.pathname));
+  const isPublic = isPublicPage(route.pathname);
 
   // The gateway already ran its session gate before rewriting to /spa/<variants>.
   if (!route.gatewayResolved && !isPublic) {

@@ -1,13 +1,11 @@
-import { Block, Button, createStaticStyles, cssVar, cx, Flexbox, Icon, Text } from '@lobehub/ui';
+import { Block, createStaticStyles, cssVar, cx, Flexbox, Text } from '@lobehub/ui';
 import { INBOX_SESSION_ID } from '@northcx/const';
 import { agentDisplayName } from '@northcx/types';
-import { Target } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AgentAvatar from '@/components/AgentAvatar';
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';
-import { openGateReportModal } from '@/features/Acceptance/Viewer/Gate';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
 import BriefCardActions from '@/features/DailyBrief/BriefCardActions';
 import BriefCardArtifacts from '@/features/DailyBrief/BriefCardArtifacts';
@@ -67,24 +65,14 @@ const InboxBriefCard = memo<InboxBriefCardProps>(({ bare, brief }) => {
   const canNavigate = Boolean(brief.taskId);
 
   // Error briefs carry their title + human, localized summary from the server
-  // (taskLifecycle / verify / watchdog / agent-signal each own their copy), so
+  // (taskLifecycle / watchdog / agent-signal each own their copy), so
   // the card renders them verbatim — no client-side title override or string
   // munging. `isError` only drives the severity glyph below.
   const isError = brief.type === 'error';
 
   const hasTaskMeta = Boolean(brief.taskStatus || brief.taskIdentifier || brief.taskName);
-  // A goal brief has no task of its own; the goal it speaks for takes the
-  // meta row, and a click there lands on the goal.
-  const goal = brief.metadata?.goal;
   // A decision brief's own advice, evidence and draft, laid out under its summary.
   const decision = brief.type === 'decision' ? brief.metadata?.decision : undefined;
-  const openGoal = () => {
-    if (!goal) return;
-    navigate(
-      brief.agentId ? `/agent/${brief.agentId}/goal/${goal.goalId}` : `/goal/${goal.goalId}`,
-    );
-  };
-
   const openTask = () => {
     if (!brief.taskId) return;
     navigate(
@@ -101,21 +89,6 @@ const InboxBriefCard = memo<InboxBriefCardProps>(({ bare, brief }) => {
       {/* A brief raised outside a task has no status / ref / name to show, which
           left the meta row as an empty band with a lone timestamp. Drop the row
           entirely in that case and let the title line carry the time. */}
-      {!hasTaskMeta && goal && (
-        <Flexbox
-          horizontal
-          align={'center'}
-          className={styles.meta}
-          gap={7}
-          style={{ fontSize: 12 }}
-          onClick={openGoal}
-        >
-          <Icon color={cssVar.colorTextTertiary} icon={Target} />
-          <span className={cx(homeType.meta, styles.taskName)}>{goal.goalTitle}</span>
-          <Flexbox flex={1} />
-          <Time date={brief.createdAt} />
-        </Flexbox>
-      )}
       {hasTaskMeta && (
         <Flexbox
           horizontal
@@ -165,7 +138,7 @@ const InboxBriefCard = memo<InboxBriefCardProps>(({ bare, brief }) => {
             <Text ellipsis className={homeType.itemTitle} style={{ flex: 1, minWidth: 0 }}>
               {selfReview?.title ?? brief.title}
             </Text>
-            {!hasTaskMeta && !goal && <Time date={brief.createdAt} />}
+            {!hasTaskMeta && <Time date={brief.createdAt} />}
           </Flexbox>
           {selfReview ? (
             <SelfReviewBriefDetails
@@ -189,25 +162,12 @@ const InboxBriefCard = memo<InboxBriefCardProps>(({ bare, brief }) => {
         agentId={brief.agentId ?? brief.agent?.id}
         briefId={brief.id}
         briefType={brief.type}
-        labelsLocalized={!!goal}
-        recommendedActionKey={goal?.recommendedAction ?? decision?.recommendedAction}
+        recommendedActionKey={decision?.recommendedAction}
         resolvedAction={brief.resolvedAction}
         taskId={brief.taskId}
-        taskIdentifier={brief.taskIdentifier}
         taskStatus={brief.taskStatus}
         topicId={brief.topicId}
         topicTitle={brief.taskName}
-        trailingAction={
-          // A held batch release is decided in its report, opened right here.
-          goal?.reviewAcceptanceId && (
-            <Button
-              variant={'primary'}
-              onClick={() => openGateReportModal({ acceptanceId: goal.reviewAcceptanceId! })}
-            >
-              {t('goalProcess.gate.openReview', { ns: 'chat' })}
-            </Button>
-          )
-        }
       />
     </>
   );

@@ -26,7 +26,7 @@ export interface AskUserQuestionOption {
 export interface AskUserQuestionItem {
   /**
    * Why the question matters — shown under it. Tool calls do not send one;
-   * hosts that ask their own questions (goal / task clarification) do.
+   * hosts that ask their own questions (task clarification) do.
    */
   description?: string;
   header: string;

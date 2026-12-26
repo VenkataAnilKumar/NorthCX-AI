@@ -55,6 +55,22 @@ describe('FavoriteModel', () => {
     expect(items[2]).toMatchObject({ icon: null, path: '/agent/agt_a/tpc_1', type: 'topic' });
   });
 
+  it('leaves out stored favorites of a kind that was removed, without deleting them', async () => {
+    await personalModel.add(topic('tpc_1'));
+    await serverDB.insert(userFavorites).values(
+      ['goal', 'dashboard'].map((type) => ({
+        path: `/${type}/old`,
+        targetId: `${type}_old`,
+        title: `Old ${type}`,
+        type: type as any,
+        userId,
+      })),
+    );
+
+    expect((await personalModel.query()).map((item) => item.targetId)).toEqual(['tpc_1']);
+    expect(await serverDB.select().from(userFavorites)).toHaveLength(3);
+  });
+
   it('keeps a dragged order and still puts the next favorite on top', async () => {
     const a = await personalModel.add(topic('tpc_a'));
     const b = await personalModel.add(topic('tpc_b'));

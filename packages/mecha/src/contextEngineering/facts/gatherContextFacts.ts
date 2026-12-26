@@ -629,7 +629,7 @@ export const gatherContextFacts = async (
       attempt('agentAccountContext', async () => {
         const context = await providers.listAgentAccountContext?.(request.agentId);
         // Whether this step can actually read or answer mail is decided by the
-        // final tool set (custom / goal / chat modes can exclude the account
+        // final tool set (custom / chat modes can exclude the account
         // tool), so the identity block must not promise a tool that is absent.
         return context
           ? {

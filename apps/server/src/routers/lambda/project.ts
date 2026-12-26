@@ -26,7 +26,6 @@ import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { FileService } from '@/server/services/file';
-import { GoalService } from '@/server/services/goal';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
 
 import { rethrowDuplicateProjectField } from './_helpers/projectConstraintErrors';
@@ -357,9 +356,6 @@ export const projectRouter = router({
 
   // Keep the released API contract so old clients receive a clear business error.
   // Project moves are paused while project-scoped task numbering is redesigned.
-  // Re-enabling them must also move the task's acceptances (and those of its
-  // run topics): `acceptances.project_id` is copied from the task when filed,
-  // unless the publisher named another project explicitly.
   /** Folder-card content for every visible project, in one batch. */
   listOverviews: projectProcedure.query(async ({ ctx }) => {
     try {
@@ -506,7 +502,6 @@ export const projectRouter = router({
     )
     .mutation(async ({ ctx, input: { id, ...input } }) => {
       try {
-        let previousVisibility: string | undefined;
         if (input.visibility !== undefined) {
           const project = requireResult(await ctx.projectModel.findById(id));
           if (project.userId !== ctx.userId) {
@@ -515,20 +510,12 @@ export const projectRouter = router({
               message: 'Only the project creator can change its visibility',
             });
           }
-          previousVisibility = project.visibility;
         }
         const updated = requireResult(await ctx.projectModel.update(id, input));
         // The environment is named after the project and not editable on its
         // own, so a rename carries over at once rather than on its next read.
         if (input.name !== undefined)
           await ProjectEnvironmentRepository.ensure(ctx.serverDB, updated);
-        // Members can no longer see the project, so they must not keep opening its goals.
-        if (input.visibility === 'private' && previousVisibility === 'public')
-          await new GoalService(
-            ctx.serverDB,
-            ctx.userId,
-            ctx.workspaceId ?? undefined,
-          ).privatizeProjectGoals(id);
         return {
           data: await withMainAgent(ctx.projectModel, updated),
           message: 'Project updated',

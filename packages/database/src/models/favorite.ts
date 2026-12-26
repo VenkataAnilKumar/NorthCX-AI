@@ -1,6 +1,7 @@
 import {
   type AddFavoriteParams,
   FAVORITE_LIMIT,
+  FAVORITE_TYPES,
   type FavoriteItem,
   type FavoriteType,
   type TaskStatus,
@@ -87,7 +88,9 @@ export class FavoriteModel {
       .select({ favorite: userFavorites, status: tasks.status })
       .from(userFavorites)
       .leftJoin(tasks, this.taskJoin())
-      .where(this.scope())
+      // A favorite of a removed kind (a goal, a dashboard) stays stored but has
+      // no page to open any more.
+      .where(and(inArray(userFavorites.type, [...FAVORITE_TYPES]), this.scope()))
       .orderBy(asc(userFavorites.sortOrder), asc(userFavorites.createdAt));
 
     return rows.map((row) => toFavoriteItem(row.favorite, row.status));

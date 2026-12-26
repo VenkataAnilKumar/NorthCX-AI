@@ -24,7 +24,6 @@
     "@northcx/builtin-tool-notebook": "workspace:*",
     "@northcx/builtin-tool-task": "workspace:*",
     "@northcx/builtin-tool-user-interaction": "workspace:*",
-    "@northcx/builtin-tool-verify": "workspace:*",
     "@northcx/business-const": "workspace:*",
     "@northcx/const": "workspace:*"
   },

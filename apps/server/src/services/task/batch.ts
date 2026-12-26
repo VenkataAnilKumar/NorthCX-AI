@@ -14,7 +14,7 @@ import { AiAgentService } from '../aiAgent';
 import { removeByTopics } from '../inboundWebhook/lifecycle';
 import { TaskRunnerService } from '../taskRunner';
 import { trashTasksInTransaction } from '../trash';
-import { assertArchivedTaskStaysIdle, findTasksInOpenGoals } from './archiveGuard';
+import { assertArchivedTaskStaysIdle } from './archiveGuard';
 import { notifyAssignedBestEffort } from './assignmentNotification';
 import type { TaskBatchStatus } from './batchLimits';
 import { isTaskRunStarting, TaskService } from './index';
@@ -27,8 +27,6 @@ const FINISHED_STATUSES = new Set(['canceled', 'completed']);
 const BATCH_SIDE_EFFECT_CONCURRENCY = 5;
 
 export type TaskBatchSkipReason =
-  /** The task is part of an open goal and cannot be archived. */
-  | 'inGoal'
   /** Another member is editing the task. */
   | 'locked'
   /** Not found, or not visible to the caller. */
@@ -534,8 +532,7 @@ export class TaskBatchService {
 
   /**
    * Archive or restore many tasks. Archiving keeps the single-task guards:
-   * tasks in an open goal are refused, and the not-running / no-live-automation
-   * rule is part of the one UPDATE, so a run starting concurrently still wins.
+   * the not-running / no-live-automation rule is part of the one UPDATE, so a run starting concurrently still wins.
    */
   async archive(ids: string[], archived: boolean): Promise<TaskBatchResult> {
     const { result, tasks } = await this.loadSelection(ids);
@@ -560,21 +557,9 @@ export class TaskBatchService {
       return result;
     }
 
-    // One bulk lookup for the whole selection, not one goal probe per task.
-    const inGoal = await findTasksInOpenGoals(
-      this.db,
-      { userId: this.userId, workspaceId: this.workspaceId },
-      candidates,
-    );
-    const eligible = candidates.filter((task) => {
-      if (!inGoal.has(task.id)) return true;
-      result.skipped.push({ id: task.id, reason: 'inGoal' });
-      return false;
-    });
-
-    const archivedRows = await archiveModel.archiveMany(eligible.map((task) => task.id));
+    const archivedRows = await archiveModel.archiveMany(candidates.map((task) => task.id));
     const done = new Set(archivedRows.map((task) => task.id));
-    for (const task of eligible) {
+    for (const task of candidates) {
       if (!done.has(task.id)) result.skipped.push({ id: task.id, reason: 'running' });
     }
     result.updated = [...done];

@@ -3,7 +3,6 @@ import debug from 'debug';
 import { recoverChannels } from '@/business/server/channel/recover';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
-import { sweepStuckVerifyRuns } from '@/server/services/verify/sweep';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
 import { ParkedInterventionExpiry } from './ParkedInterventionExpiry';
@@ -27,16 +26,6 @@ export const OPPORTUNISTIC_SWEEP_INTERVAL_MS = 60_000;
  * claim again until the TTL expires.
  */
 export const OPPORTUNISTIC_SWEEP_SLOT_KEY = 'agent_runtime:stale_sweep:slot';
-
-/**
- * Spacing between two opportunistic verify sweeps, cluster-wide. The verify
- * sweep acts on rounds stalled for minutes (its shortest bound is five), so a
- * tighter tick would only repeat the same scan.
- */
-export const OPPORTUNISTIC_VERIFY_SWEEP_INTERVAL_MS = 5 * 60_000;
-
-/** The Redis slot that decides which caller runs the verify sweep. */
-export const OPPORTUNISTIC_VERIFY_SWEEP_SLOT_KEY = 'agent_runtime:verify_sweep:slot';
 
 /**
  * Spacing between two parked-intervention expiry sweeps, cluster-wide. Expiry
@@ -166,28 +155,6 @@ export const scheduleOpportunisticStaleSweep = (): void => {
         recoverChannels(db),
       ]);
       log('sweep: %O', result);
-    },
-  );
-};
-
-/**
- * Recover verification rounds stranded in `verifying` (see
- * `sweepStuckVerifyRuns`), on the same always-exercised path as the stale
- * operation sweep.
- *
- * Its dedicated route, `/api/workflows/verify/sweep`, expects a QStash
- * Schedule that no deployment registers, so a round whose judging died after
- * claiming `verifying` stayed there for good, and with it the acceptance and
- * the task waiting on its verdict.
- */
-export const scheduleOpportunisticVerifySweep = (): void => {
-  scheduleSlottedSweep(
-    'opportunistic-verify-sweep',
-    OPPORTUNISTIC_VERIFY_SWEEP_SLOT_KEY,
-    OPPORTUNISTIC_VERIFY_SWEEP_INTERVAL_MS,
-    async () => {
-      const result = await sweepStuckVerifyRuns(await getServerDB());
-      log('verify sweep: %O', result);
     },
   );
 };

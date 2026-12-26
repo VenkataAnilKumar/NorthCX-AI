@@ -17,18 +17,6 @@ describe('resolvePageRoute', () => {
     expect(resolve('/oauth-preview-e2e-20260716/settings/oauth-apps').app).toBe('main');
   });
 
-  it('routes verify through Workbench for every user agent', () => {
-    expect(resolve('/verify/run-1').app).toBe('workbench');
-    expect(resolve('/verify/run-1', { 'user-agent': MOBILE_USER_AGENT }).app).toBe('workbench');
-  });
-
-  it('keeps acceptance on the main SPA', () => {
-    expect(resolve('/acceptance/acceptance-1').app).toBe('main');
-    expect(resolve('/acceptance/acceptance-1', { 'user-agent': MOBILE_USER_AGENT }).app).toBe(
-      'main',
-    );
-  });
-
   it('sends a mobile agent document to Workbench and keeps the docs index in the main SPA', () => {
     const mobile = { 'user-agent': MOBILE_USER_AGENT };
     expect(resolve('/agent/agt_1/docs/doc_1', mobile).app).toBe('workbench');
@@ -60,7 +48,7 @@ describe('resolvePageRoute', () => {
     expect(resolve('/spa/en-US__0')).toMatchObject({ app: 'main', pathname: '/' });
   });
 
-  it.each(['/share/t/topic-1', '/acceptance/acc-1', '/u/someone', '/u'])(
+  it.each(['/share/t/topic-1', '/u/someone', '/u'])(
     'keeps %s on the desktop bundle for a phone',
     (pathname) => {
       const route = resolvePageRoute(

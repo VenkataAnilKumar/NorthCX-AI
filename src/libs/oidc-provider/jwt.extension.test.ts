@@ -25,84 +25,23 @@ beforeAll(() => {
   authEnvMock.JWKS_KEY = JSON.stringify({ keys: [privateJwk] });
 });
 
+// The website review extension is gone, but tokens it was given before the upgrade may still arrive.
 describe('extension-issued review tokens', () => {
-  it('are minted for one site and read back as an extension-client review token', async () => {
-    const { signAcceptanceReviewToken, verifyAcceptanceReviewJWT } = await import('./jwt');
-    const now = Math.floor(Date.now() / 1000);
-
-    const { expiresAt, token } = await signAcceptanceReviewToken({
-      resource: SITE,
-      userId: 'user-1',
-    });
-    const claims = await verifyAcceptanceReviewJWT(token);
-
-    expect(claims).toMatchObject({
-      clientId: 'northcx-acceptance-extension',
-      site: { origin: 'https://fieldnotes.app', siteId: 'psite_7f3k9q2mAbCd' },
-      userId: 'user-1',
-    });
-    expect(claims.expiresAt).toBe(expiresAt);
-    expect(expiresAt - now).toBeGreaterThanOrEqual(8 * 60 * 60 - 5);
-    expect(expiresAt - now).toBeLessThanOrEqual(8 * 60 * 60 + 5);
-  });
-
-  it('report the page client for tokens the toolbar signed in for itself', async () => {
-    const { verifyAcceptanceReviewJWT } = await import('./jwt');
-    const token = await sign({ client_id: 'northcx-acceptance' }, SITE);
-
-    expect((await verifyAcceptanceReviewJWT(token)).clientId).toBe('northcx-acceptance');
-  });
-
   it('are refused as an app session', async () => {
-    const { signAcceptanceReviewToken, validateOIDCJWT } = await import('./jwt');
-    const { token } = await signAcceptanceReviewToken({ resource: SITE, userId: 'user-1' });
+    const { validateOIDCJWT } = await import('./jwt');
+    const token = await sign({ client_id: 'northcx-acceptance-extension' }, SITE);
 
-    await expect(validateOIDCJWT(token)).rejects.toThrow('not accepted');
-  });
-});
-
-describe('origin-bound acceptance tokens', () => {
-  it('read back the preview origin they were issued for', async () => {
-    const { verifyAcceptanceReviewJWT } = await import('./jwt');
-    const id = '7f0c9a7e-0000-4000-8000-000000000001';
-    const token = await sign(
-      { client_id: 'northcx-acceptance' },
-      `urn:northcx:acceptance:${id}:https%3A%2F%2Fpr-12.preview.app`,
-    );
-
-    expect(await verifyAcceptanceReviewJWT(token)).toMatchObject({
-      acceptanceId: id,
-      acceptanceOrigin: 'https://pr-12.preview.app',
-    });
+    await expect(validateOIDCJWT(token)).rejects.toThrow('a review tool that no longer exists');
   });
 });
 
 describe('extension access tokens', () => {
   const AUDIENCE = 'urn:northcx:acceptance-extension';
 
-  it('are accepted for the extension audience and client', async () => {
-    const { verifyAcceptanceExtensionJWT } = await import('./jwt');
-    const token = await sign({ client_id: 'northcx-acceptance-extension' }, AUDIENCE);
-
-    await expect(verifyAcceptanceExtensionJWT(token)).resolves.toEqual({ userId: 'user-1' });
-  });
-
-  it('reject review tokens, app tokens and other clients', async () => {
-    const { verifyAcceptanceExtensionJWT } = await import('./jwt');
-
-    for (const token of [
-      await sign({ client_id: 'northcx-acceptance-extension' }, SITE),
-      await sign({ client_id: 'northcx-desktop' }, 'urn:northcx:chat'),
-      await sign({ client_id: 'northcx-desktop' }, AUDIENCE),
-    ]) {
-      await expect(verifyAcceptanceExtensionJWT(token)).rejects.toThrow();
-    }
-  });
-
   it('are refused as an app session', async () => {
     const { validateOIDCJWT } = await import('./jwt');
     const token = await sign({ client_id: 'northcx-acceptance-extension' }, AUDIENCE);
 
-    await expect(validateOIDCJWT(token)).rejects.toThrow('not accepted');
+    await expect(validateOIDCJWT(token)).rejects.toThrow('a review tool that no longer exists');
   });
 });

@@ -1,6 +1,5 @@
 import { Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { getGoalCommand, isGoalCommandFailed } from '@northcx/shared-tool-ui/goal-command';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronRight } from 'lucide-react';
@@ -67,8 +66,6 @@ interface ToolTitleProps {
   isAborted?: boolean;
   isLoading?: boolean;
   partialArgs?: Record<string, unknown>;
-  /** The settled tool result, so a failed goal command is not titled as done. */
-  result?: { error?: unknown; state?: any };
 }
 
 const isCJK = (value: string) => /[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/.test(value);
@@ -81,7 +78,7 @@ const isCJK = (value: string) => /[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/.tes
  * keep the "<label> <keyword>" shape in the smaller code font.
  */
 const ToolTitle = memo<ToolTitleProps>(
-  ({ identifier, apiName, args, partialArgs, isLoading, isAborted, result }) => {
+  ({ identifier, apiName, args, partialArgs, isLoading, isAborted }) => {
     const { t } = useTranslation('plugin');
     const { compact } = useDensity();
     const labelCompact = compact && !isAborted && styles.labelCompact;
@@ -111,33 +108,6 @@ const ToolTitle = memo<ToolTitleProps>(
       !!keyword &&
       isCJK(keyword) &&
       keyword === extractToolKeyword({ description: effectiveArgs?.description });
-
-    // `/goal` in a CLI agent conversation creates and plans the goal through
-    // `lh` — that step reads as the goal step, not "执行命令 <description>".
-    const goalCommand = useMemo(
-      () =>
-        typeof effectiveArgs?.command === 'string'
-          ? getGoalCommand(effectiveArgs.command)
-          : undefined,
-      [effectiveArgs],
-    );
-    if (goalCommand) {
-      const goalTitle = goalCommand.kind === 'create' ? goalCommand.title : undefined;
-      // Same rule as the expanded GoalCommandInspector, so the collapsed row
-      // never says "Goal created" next to a failed status.
-      const failed = !isLoading && isGoalCommandFailed(result);
-      const status = isLoading ? 'loading' : failed ? 'failed' : 'completed';
-      return (
-        <div {...stylex.props(styles.root, isAborted && styles.aborted)}>
-          <span
-            {...sx(styles.label, labelCompact, isLoading ? shinyTextStyles.shinyText : undefined)}
-          >
-            {t(`builtins.goalCommand.${goalCommand.kind}.${status}`)}
-          </span>
-          {goalTitle && <span {...stylex.props(styles.standalone)}>{goalTitle}</span>}
-        </div>
-      );
-    }
 
     // An undescribed shell command reads as what it does ("读取 app.ts"); the
     // exact command line stays one click away in the expanded row.

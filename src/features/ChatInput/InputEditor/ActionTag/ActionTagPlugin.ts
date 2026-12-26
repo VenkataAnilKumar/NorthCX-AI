@@ -14,7 +14,7 @@ import {
 } from './ActionTagNode';
 import { registerActionTagCommand } from './command';
 import { registerActionTagSelectionObserver } from './selectionObserver';
-import { type ActionTagCategory, type ActionTagType, GOAL_COMMAND_TYPE } from './types';
+import { type ActionTagCategory, type ActionTagType, RETIRED_GOAL_COMMAND } from './types';
 
 type IEditorKernel = ReturnType<typeof getKernelFromEditor>;
 
@@ -134,12 +134,8 @@ export const resolveActionTagFromMatch = (
  *                round-trip preserves via the category-aware <projectSkill>
  *                save format.
  * Tools        → <tool name="..." label="..." />
- * Goal         → `/goal ` — the one command the model is meant to read: both the
- *                client tool gate and the server system role detect a goal turn
- *                from the message's literal `/goal` prefix (`isGoalPrompt`), so
- *                the chip serializes back to the prefix it stands for. The
- *                trailing space keeps `/goal ship it` from collapsing into
- *                `/goalship it` when text follows the chip directly.
+ * Goal         → nothing: the command no longer exists, so an old message sent
+ *                again carries only its text.
  * Credential   → <credential key="..." name="..." /> — a saved vault credential by
  *                reference. The value never enters the message; the credentials
  *                tool's system role tells the model how to use the key.
@@ -152,7 +148,7 @@ export const writeActionTagMarkdown = (node: {
 }): string => {
   const cat = node.actionCategory;
 
-  if (cat === 'command' && node.actionType === GOAL_COMMAND_TYPE) return `/${GOAL_COMMAND_TYPE} `;
+  if (cat === 'command' && node.actionType === RETIRED_GOAL_COMMAND) return '';
   if (cat === 'skill' || cat === 'agentSkill' || cat === 'projectSkill')
     return `<skill name="${node.actionType}" label="${node.actionLabel}" />`;
   if (cat === 'tool') return `<tool name="${node.actionType}" label="${node.actionLabel}" />`;

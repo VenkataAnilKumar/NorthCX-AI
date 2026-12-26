@@ -15,15 +15,15 @@ const log = debug('context-engine:processor:VerifyMessageProcessor');
 /**
  * Verify Message Processor
  *
- * `role='verify'` messages are the Agent Run delivery-checker cards. `verify` is
- * not a valid model role, so they never reach the model as-is. Two cases:
+ * `role='verify'` messages are result-check cards that older conversations still
+ * hold; none are written anymore. `verify` is not a valid model role, so they
+ * never reach the model as-is. Two cases:
  *
- * - **UI-only card** (empty content): a plain pass/fail card — removed from the
- *   model context (still persisted + rendered in the conversation).
- * - **Repair feedback** (non-empty content): auto-repair persisted the failure
- *   feedback onto the card (see VerifyRepairService). Surface it as a `user`
+ * - **UI-only card** (empty content): removed from the model context.
+ * - **Repair feedback** (non-empty content): the failure feedback a
+ *   later turn already answered. Surface it as a `user`
  *   turn — wrapped in a `<delivery_check_feedback>` tag so the model reads it as
- *   the checker's instruction, not human input — so the repair run acts on it.
+ *   the checker's instruction, not human input — so that answer still makes sense.
  */
 export class VerifyMessageProcessor extends BaseProcessor {
   readonly name = 'VerifyMessageProcessor';

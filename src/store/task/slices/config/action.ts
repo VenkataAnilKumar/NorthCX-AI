@@ -66,8 +66,7 @@ export class TaskConfigSliceActionImpl {
   readonly #set: Setter;
   // Lazily-initialized engine shared by every action that mutates a task's
   // `taskDetailMap` entry (setAutomationMode, updateSchedule, updateCheckpoint,
-  // updateReview, updateVerifyConfig, updateTaskExecution, updateTaskModelConfig). Per-task path conflicts
-  // serialize rapid edits for the same task while different tasks stay parallel.
+  // updateTaskExecution, updateTaskModelConfig). Per-task path conflicts serialize rapid edits for the same task while different tasks stay parallel.
   #detailWriteEngine?: OptimisticEngine<TaskDetailWriteState>;
 
   constructor(set: Setter, get: () => TaskStore, _api?: unknown) {
@@ -104,9 +103,7 @@ export class TaskConfigSliceActionImpl {
    *
    * The optimistic patch is applied synchronously and a failure replays exactly
    * its inverse, so there is deliberately NO refetch: a refresh is an async SWR
-   * write that can land after the user's next edit and replace it. The writers
-   * whose detail is derived server-side (review, verify) refetch INSIDE `mutate`,
-   * which keeps that refresh serialized with the other writes too.
+   * write that can land after the user's next edit and replace it.
    *
    * Resolves on failure unless `rethrow` is set, for multi-step callers that
    * must abort when the write did not land.
@@ -143,18 +140,6 @@ export class TaskConfigSliceActionImpl {
     }
   };
 
-  /**
-   * Refetch a task's detail from inside a serialized config write. Edits queued
-   * behind this write (run location, model, checkpoint) have already applied
-   * their optimistic patch but not reached the server, so the refetch predates
-   * them; re-apply their patches on top, since none of them refetches when it
-   * lands.
-   */
-  #refreshDetailKeepingQueuedEdits = async (id: string): Promise<void> => {
-    await this.#get().internal_refreshTaskDetail(id);
-    this.#getDetailWriteEngine().reapplyPending();
-  };
-
   markBriefRead = async (briefId: string): Promise<void> => {
     await taskService.markBriefRead(briefId);
     const { activeTaskId, internal_refreshTaskDetail } = this.#get();
@@ -168,17 +153,6 @@ export class TaskConfigSliceActionImpl {
     await taskService.resolveBrief(briefId, opts);
     const { activeTaskId, internal_refreshTaskDetail } = this.#get();
     if (activeTaskId) await internal_refreshTaskDetail(activeTaskId);
-  };
-
-  runReview = async (id: string, params?: { content?: string; topicId?: string }) => {
-    try {
-      const result = await taskService.runReview(id, params);
-      await this.#get().internal_refreshTaskDetail(id);
-      return result;
-    } catch (error) {
-      console.error('[TaskStore] Failed to run review:', error);
-      throw error;
-    }
   };
 
   updateCheckpoint = async (id: string, checkpoint: CheckpointConfig): Promise<void> => {
@@ -201,62 +175,7 @@ export class TaskConfigSliceActionImpl {
     });
   };
 
-  updateReview = async (
-    id: string,
-    review: Parameters<typeof taskService.updateReview>[0]['review'],
-  ): Promise<void> => {
-    // Same column as the run location / model / checkpoint writers, so it goes
-    // through the same serialized path; the refetch stays inside the mutation
-    // (the review detail is derived server-side) so it cannot land on top of a
-    // later write's optimistic state.
-    await this.#commitConfigWrite(id, {
-      mutate: async () => {
-        await taskService.updateReview({ id, review });
-        await this.#refreshDetailKeepingQueuedEdits(id);
-      },
-      name: 'updateReview',
-      onError: async (error) => {
-        console.error('[TaskStore] Failed to update review:', error);
-        await this.#get().internal_refreshTaskDetail(id);
-      },
-      optimistic: (draft) => {
-        const target = draft.taskDetailMap[id];
-        if (!target) return;
-        target.config = { ...target.config, review };
-      },
-    });
-  };
-
-  updateVerifyConfig = async (
-    id: string,
-    verify: Parameters<typeof taskService.updateVerifyConfig>[0]['verify'],
-  ): Promise<void> => {
-    // Serialized with every other `config` writer — see `updateReview`.
-    await this.#commitConfigWrite(id, {
-      mutate: async () => {
-        await taskService.updateVerifyConfig({ id, verify });
-        await this.#refreshDetailKeepingQueuedEdits(id);
-      },
-      name: 'updateVerifyConfig',
-      onError: async (error) => {
-        console.error('[TaskStore] Failed to update verify config:', error);
-        await this.#get().internal_refreshTaskDetail(id);
-      },
-      // The server applies `verify` as a per-key patch (`null` clears), which the
-      // refetch reflects; the optimistic write only has to claim the task's slot
-      // so this write queues behind — and ahead of — the other config writers.
-      optimistic: (draft) => {
-        const target = draft.taskDetailMap[id];
-        if (!target) return;
-        target.config = { ...target.config };
-      },
-      // Multi-step callers (e.g. acceptance removal) abort instead of proceeding
-      // as if the config write landed.
-      rethrow: true,
-    });
-  };
-
-  // Safely merges model/provider into config via task.updateConfig without overwriting checkpoint/review.
+  // Safely merges model/provider into config via task.updateConfig without overwriting checkpoint.
   // `null` clears a key, so the next run snapshots the assignee agent's model again.
   updateTaskModelConfig = async (
     id: string,
@@ -291,7 +210,7 @@ export class TaskConfigSliceActionImpl {
    *
    * Written through `task.updateConfig`, which DEEP MERGES, and never through
    * `task.update`: that one replaces the whole `config` column and would take
-   * model / brief / review / checkpoint down with it. `toTaskExecutionConfigPatch`
+   * model / brief / checkpoint down with it. `toTaskExecutionConfigPatch`
    * therefore writes every axis explicitly, `null` for a cleared one — under a
    * merge an omitted key keeps its previous value, which would leave the old
    * device or directory in place while the control reads "follow the agent".

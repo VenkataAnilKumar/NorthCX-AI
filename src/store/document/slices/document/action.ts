@@ -529,8 +529,8 @@ export class DocumentActionImpl {
 
   /**
    * Read one document's server row without mounting an editor — the portal
-   * header / body switch, the agent-document breadcrumb, goal deliverables and
-   * the resource preview. It shares the editor's replica entry, so every view of
+   * header / body switch, the agent-document breadcrumb and the resource
+   * preview. It shares the editor's replica entry, so every view of
    * a document paints from the same persisted projection on a reload and one
    * network sync confirms them all.
    *

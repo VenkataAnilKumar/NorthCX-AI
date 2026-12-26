@@ -30,7 +30,6 @@ const synthesizeInstructionMock = vi.hoisted(() => vi.fn());
 const navigateMock = vi.hoisted(() => vi.fn());
 const toastSuccessMock = vi.hoisted(() => vi.fn());
 const toastErrorMock = vi.hoisted(() => vi.fn());
-const createGoalModalMock = vi.hoisted(() => vi.fn());
 const activeWorkspaceMock = vi.hoisted(() => ({
   id: 'workspace-1' as string | undefined,
 }));
@@ -128,10 +127,6 @@ vi.mock('@/services/task', () => ({
     analyzeIntent: analyzeIntentMock,
     synthesizeInstruction: synthesizeInstructionMock,
   },
-}));
-
-vi.mock('@/features/AgentGoals/CreateGoalModal', () => ({
-  createGoalModal: createGoalModalMock,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
@@ -302,7 +297,6 @@ vi.mock('../shared/useAgentVisibility', () => ({
 const clearReading = {
   clarifications: [],
   confidence: 'high' as const,
-  kind: 'task' as const,
   refinedInstruction: 'Write a project plan for Q3.',
   summary: 'You want a project plan.',
   title: 'Write the Q3 project plan',
@@ -323,7 +317,6 @@ describe('CreateTaskInlineEntry', () => {
     locationMock.state = undefined;
     toastSuccessMock.mockReset();
     toastErrorMock.mockReset();
-    createGoalModalMock.mockReset();
     activeWorkspaceMock.id = 'workspace-1';
     workspaceMembersMock.isLoading = false;
     workspaceMembersMock.members = [{ role: 'member', userId: 'user-1' }];
@@ -991,20 +984,6 @@ describe('CreateTaskInlineEntry', () => {
 
       expect(instruction).toBe('Write the Q3 plan for northcx.');
       expect(editorData).toBeUndefined();
-    });
-
-    it('offers the goal handoff only for a request read as a standing goal', async () => {
-      analyzeIntentMock.mockResolvedValue({ ...clearReading, kind: 'goal' });
-
-      render(<CreateTaskInlineEntry variant="hero" />);
-      fireEvent.keyDown(screen.getByTestId('task-editor'), { key: 'Enter', metaKey: true });
-
-      fireEvent.click(await screen.findByText('taskIntent.goalCallout.action'));
-
-      expect(createGoalModalMock).toHaveBeenCalledWith(
-        expect.objectContaining({ initialTitle: 'Write the Q3 project plan' }),
-      );
-      expect(createTaskMock).not.toHaveBeenCalled();
     });
 
     it('still creates the task when the reading itself fails', async () => {

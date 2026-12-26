@@ -23,24 +23,6 @@ vi.mock('@/server/services/taskScheduler', () => ({
   createTaskSchedulerModule: () => fakeScheduler,
 }));
 
-// onTopicComplete reads the op's verify run to decide whether to "let go" for
-// async Verify-driven completion. Mock it; default = no verify run.
-const verifyFindByOperation = vi.fn().mockResolvedValue(undefined);
-vi.mock('@/database/models/verifyRun', () => ({
-  VerifyRunModel: vi.fn(function () {
-    return { findByOperation: verifyFindByOperation };
-  }),
-}));
-
-// Goal-loop rounds suppress the per-topic brief; onTopicComplete asks the
-// goals table whether this task carries a goal. Default = plain task.
-const goalFindByGraphTask = vi.fn().mockResolvedValue(undefined);
-vi.mock('@/database/models/goal', () => ({
-  GoalModel: vi.fn(function () {
-    return { findByGraphTask: goalFindByGraphTask };
-  }),
-}));
-
 // Scheduled-task result notifications go through the `@/business` slot
 // (default impl is a no-op). Mock both hooks so the tests can assert exactly
 // when the lifecycle recalls the user.
@@ -116,7 +98,6 @@ describe('TaskLifecycleService.onTopicComplete', () => {
   let updateHeartbeat: ReturnType<typeof vi.fn>;
   let updateTopicStatus: ReturnType<typeof vi.fn>;
   let createBrief: ReturnType<typeof vi.fn>;
-  let getReviewConfig: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     fakeScheduler.scheduleNextTopic.mockClear().mockResolvedValue('msg-new');
@@ -138,8 +119,6 @@ describe('TaskLifecycleService.onTopicComplete', () => {
     updateHeartbeat = vi.fn().mockResolvedValue(undefined);
     updateTopicStatus = vi.fn().mockResolvedValue(undefined);
     createBrief = vi.fn().mockResolvedValue(undefined);
-    getReviewConfig = vi.fn().mockReturnValue(undefined);
-    verifyFindByOperation.mockReset().mockResolvedValue(undefined);
 
     const taskModel = (service as any).taskModel;
     taskModel.updateStatus = updateStatus;
@@ -149,7 +128,6 @@ describe('TaskLifecycleService.onTopicComplete', () => {
     taskModel.updateContext = updateContext;
     taskModel.findById = findById;
     taskModel.updateHeartbeat = updateHeartbeat;
-    taskModel.getReviewConfig = getReviewConfig;
     taskModel.getCheckpointConfig = vi.fn().mockReturnValue({});
     // Default checkpoint behavior: pause after topic complete
     taskModel.shouldPauseOnTopicComplete = vi.fn().mockReturnValue(true);
@@ -345,7 +323,7 @@ describe('TaskLifecycleService.onTopicComplete', () => {
     });
 
     it('pauses for review when the request was withdrawn while the topic was settling', async () => {
-      // A rejected acceptance delivery withdrew the request after the task was first read.
+      // Something withdrew the request after the task was first read.
       const task = baseTask({
         automationMode: null,
         context: { completion: { requestedByOperationId: 'op-1' } },
@@ -503,27 +481,6 @@ describe('TaskLifecycleService.onTopicComplete', () => {
       expect(updateStatus).not.toHaveBeenCalled();
     });
 
-    it('goal-owned root task completes instead of remaining running', async () => {
-      const task = baseTask({ automationMode: null, parentTaskId: null });
-      findById.mockResolvedValue(task);
-      (service as any).taskModel.shouldPauseOnTopicComplete = vi.fn().mockReturnValue(false);
-
-      await service.onTopicComplete({
-        operationId: 'op-1',
-        reason: 'done',
-        runTrigger: 'goal',
-        taskId: 'task-1',
-        taskIdentifier: 'TASK-1',
-        topicId: 'topic-1',
-      });
-
-      expect(updateStatusIfCurrent).toHaveBeenCalledWith('task-1', 'running', 'completed', {
-        completedAt: expect.any(Date),
-        error: null,
-      });
-      expect(updateStatus).not.toHaveBeenCalledWith('task-1', 'paused', expect.anything());
-    });
-
     // T-14103: capped runs reach the hook under their own completion reason.
     // They delivered, so they settle like `done`; otherwise no branch matched,
     // the run row stayed `running`, and the orphan sweep later failed it.
@@ -587,34 +544,9 @@ describe('TaskLifecycleService.onTopicComplete', () => {
       expect(synthesize).not.toHaveBeenCalled();
     });
 
-    it('verify-bound task → does NOT pause-for-review (lets Verify drive completion async)', async () => {
+    it('fires the creator callback when a run completes', async () => {
       const task = baseTask({ automationMode: null });
       findById.mockResolvedValue(task);
-      // A confirmed verify run exists for this op → onTopicComplete "lets go".
-      verifyFindByOperation.mockResolvedValue({ planConfirmedAt: new Date() });
-      vi.spyOn(service as any, 'synthesizeTopicBrief').mockResolvedValue(undefined);
-      vi.spyOn(service as any, 'generateHandoff').mockResolvedValue(undefined);
-      const bridge = vi.spyOn(service as any, 'bridgeResultToCreator').mockResolvedValue(undefined);
-
-      await service.onTopicComplete({
-        lastAssistantContent: 'enough content to count as substantive output',
-        operationId: 'op-1',
-        reason: 'done',
-        taskId: 'task-1',
-        taskIdentifier: 'TASK-1',
-        topicId: 'topic-1',
-      });
-
-      // Did not pause — driveTaskFromVerify will complete/pause the task on settle.
-      expect(updateStatus).not.toHaveBeenCalledWith('task-1', 'paused', expect.anything());
-      // The creator callback is DEFERRED to the verify settle path, not fired here.
-      expect(bridge).not.toHaveBeenCalled();
-    });
-
-    it('non-verify-bound task → fires the creator callback at onTopicComplete', async () => {
-      const task = baseTask({ automationMode: null });
-      findById.mockResolvedValue(task);
-      verifyFindByOperation.mockResolvedValue(undefined); // no verify run
       vi.spyOn(service as any, 'synthesizeTopicBrief').mockResolvedValue(undefined);
       vi.spyOn(service as any, 'generateHandoff').mockResolvedValue(undefined);
       const bridge = vi.spyOn(service as any, 'bridgeResultToCreator').mockResolvedValue(undefined);
@@ -861,22 +793,7 @@ describe('TaskLifecycleService.onTopicComplete', () => {
       });
     });
 
-    // A Goal Task's failed run is the coordinator's to recover, and the gate it
-    // opens is what the person gets — a failure notification per run would ask
-    // them to act on something the goal was already handling.
-    it('leaves a Goal Task failure to the coordinator', async () => {
-      findById.mockResolvedValue(baseTask({ automationMode: null }));
-
-      await service.onTopicComplete(createErrorParams('goal'));
-
-      expect(createBrief).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }));
-      expect(notifyRunFailed).not.toHaveBeenCalled();
-      expect(notifyFailed).not.toHaveBeenCalled();
-    });
-
-    // Only the coordinator's own runs are recovered by it: a manual rerun of a
-    // Task kept under a paused or finished goal has nobody watching it.
-    it('still notifies for a manual rerun of a Goal Task', async () => {
+    it('notifies when a manually started run fails', async () => {
       findById.mockResolvedValue(baseTask({ automationMode: null }));
 
       await service.onTopicComplete(createErrorParams('manual'));
@@ -1017,17 +934,6 @@ describe('TaskLifecycleService.onTopicComplete', () => {
       });
     });
 
-    it('defers a verify-bound run to the verify settle path', async () => {
-      findById.mockResolvedValue(
-        baseTask({ config: { delivery: { channelId: 'chn_1' } } } as Partial<TaskItem>),
-      );
-      verifyFindByOperation.mockResolvedValueOnce({ planConfirmedAt: new Date() });
-
-      await service.onTopicComplete(createDoneParams());
-
-      expect(postToChannel).not.toHaveBeenCalled();
-    });
-
     it('posts nothing for a failed run', async () => {
       findById.mockResolvedValue(baseTask());
       await service.onTopicComplete(createErrorParams('schedule'));
@@ -1081,16 +987,6 @@ describe('TaskLifecycleService.onTopicComplete', () => {
 
         const synthesize = await run();
 
-        expect(synthesize.mock.calls[0][6]).toEqual({ reachedChannel: false });
-      });
-
-      it('briefs a verify-bound run, whose post waits on Verify', async () => {
-        findById.mockResolvedValue(delivered());
-        verifyFindByOperation.mockResolvedValueOnce({ planConfirmedAt: new Date() });
-
-        const synthesize = await run();
-
-        expect(postToChannel).not.toHaveBeenCalled();
         expect(synthesize.mock.calls[0][6]).toEqual({ reachedChannel: false });
       });
     });

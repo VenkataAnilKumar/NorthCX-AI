@@ -7,9 +7,7 @@ import { PRE_PAINT_HYDRATE_TIMEOUT, settleWithin } from '@/libs/replica/prePaint
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
-import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { useDeviceStore } from '@/store/device';
-import { useVerifyStore } from '@/store/verify';
 
 const builtinAgentSlugs = new Set<string>(Object.values(BUILTIN_AGENT_SLUGS));
 
@@ -67,22 +65,10 @@ export const preHydrateMessagesForRoute = async (
   if (!agentId || !topicId) return;
 
   const context = { agentId, scope: 'main' as const, topicId };
-  const seed = async () => {
-    await useChatStore.getState().preHydrateMessages(context);
-
-    // Verify cards render from their own replica: seed the cards of the seeded
-    // transcript before the route commits, so a settled card paints in the same
-    // frame as its message instead of after its own mount-time storage read.
-    const messages = useChatStore.getState().dbMessagesMap[messageMapKey(context)] ?? [];
-    const verifyOperationIds = messages.flatMap((message) =>
-      message.role === 'verify' && message.metadata?.verifyOperationId
-        ? [message.metadata.verifyOperationId]
-        : [],
-    );
-    await useVerifyStore.getState().preHydrateVerifyRuns(verifyOperationIds);
-  };
-
-  await settleWithin(seed(), PRE_PAINT_HYDRATE_TIMEOUT);
+  await settleWithin(
+    useChatStore.getState().preHydrateMessages(context),
+    PRE_PAINT_HYDRATE_TIMEOUT,
+  );
 };
 
 /**

@@ -34,15 +34,6 @@ vi.mock('@/database/models/task', () => ({
   }),
 }));
 
-const { findGoalByTaskId } = vi.hoisted(() => ({
-  findGoalByTaskId: vi.fn().mockResolvedValue(undefined),
-}));
-vi.mock('@/database/models/goalGraph', () => ({
-  GoalGraphModel: vi.fn().mockImplementation(function () {
-    return { findGoalByTaskId };
-  }),
-}));
-
 vi.mock('@/database/models/taskTopic', () => ({
   TaskTopicModel: vi.fn(),
 }));
@@ -72,12 +63,6 @@ vi.mock('@/database/models/taskLabel', () => ({
 vi.mock('@/database/models/user', () => ({
   UserModel: { findByIds: vi.fn().mockResolvedValue([]) },
 }));
-
-const { resolveTaskAcceptance } = vi.hoisted(() => ({
-  resolveTaskAcceptance: vi.fn(),
-}));
-
-vi.mock('@/server/services/verify/taskAcceptanceResolution', () => ({ resolveTaskAcceptance }));
 
 // AiAgentService pulls in ~14 sub-dependencies in its constructor; mock it so
 // the running-status branch in updateStatus doesn't drag them in.
@@ -134,8 +119,6 @@ describe('TaskService', () => {
     getCommentFileIdsMap: vi.fn().mockResolvedValue({}),
     getDependencies: vi.fn(),
     getDependenciesByTaskIds: vi.fn().mockResolvedValue([]),
-    getReviewConfig: vi.fn(),
-    getVerifyConfig: vi.fn(),
     getTaskFileIds: vi.fn().mockResolvedValue([]),
     getTreeAgentIdsForTaskIds: vi.fn().mockResolvedValue({}),
     getTreePinnedDocuments: vi.fn(),
@@ -177,7 +160,6 @@ describe('TaskService', () => {
     interruptTaskMock.mockReset().mockResolvedValue({ success: true });
     cancelScheduled.mockResolvedValue(undefined);
     scheduleNextTopic.mockResolvedValue('tick-new');
-    resolveTaskAcceptance.mockResolvedValue(undefined);
     mockTaskTopicModel.findRunningByTaskIds.mockResolvedValue([]);
     mockTaskModel.getActivities.mockResolvedValue([]);
     mockTopicModel.batchDeleteIncludingTrashed.mockResolvedValue(undefined);
@@ -347,7 +329,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -367,49 +348,6 @@ describe('TaskService', () => {
       expect(result?.activities).toBeUndefined();
       expect(result?.workspace).toBeUndefined();
       expect(result?.parent).toBeNull();
-      expect(result?.goal).toBeNull();
-      expect(findGoalByTaskId).toHaveBeenCalledWith('task_001');
-
-      findGoalByTaskId.mockResolvedValueOnce({ id: 'goal_1', title: 'G' });
-      const withGoal = await service.getTaskDetail('TASK-1');
-      expect(withGoal?.goal).toEqual({ id: 'goal_1', title: 'G' });
-    });
-
-    it('surfaces the effective inherited Acceptance policy', async () => {
-      const task = {
-        createdAt: null,
-        heartbeatInterval: null,
-        heartbeatTimeout: null,
-        id: 'task_001',
-        identifier: 'TASK-1',
-        instruction: 'Do something',
-        lastHeartbeatAt: null,
-        parentTaskId: 'task_parent',
-        priority: 'normal',
-        status: 'todo',
-      };
-      mockTaskModel.findById.mockResolvedValueOnce(task);
-      mockTaskModel.findAllDescendants.mockResolvedValue([]);
-      mockTaskModel.getDependencies.mockResolvedValue([]);
-      mockTaskTopicModel.findWithHandoff.mockResolvedValue([]);
-      mockTaskModel.getComments.mockResolvedValue([]);
-      mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
-      mockTaskModel.findByIds.mockResolvedValue([]);
-      mockTaskModel.findById.mockResolvedValue(null);
-      mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      resolveTaskAcceptance.mockResolvedValue({
-        acceptance: { id: 'acceptance-child' },
-        config: { enabled: true, maxIterations: 2 },
-        requirement: 'Inherited contract',
-      });
-
-      const result = await new TaskService(db, userId, 'workspace-1').getTaskDetail('TASK-1');
-
-      expect(result?.verify).toEqual({
-        enabled: true,
-        maxIterations: 2,
-        requirement: 'Inherited contract',
-      });
     });
 
     it('should resolve parent task info when parentTaskId is set', async () => {
@@ -449,7 +387,6 @@ describe('TaskService', () => {
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.findById.mockResolvedValue(parentTask);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-2');
@@ -492,7 +429,6 @@ describe('TaskService', () => {
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.findById.mockResolvedValue(null);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-2');
@@ -552,7 +488,6 @@ describe('TaskService', () => {
       mockTaskModel.getDependenciesByTaskIds.mockResolvedValue(subtaskDeps);
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -627,7 +562,6 @@ describe('TaskService', () => {
       mockTaskModel.getDependenciesByTaskIds.mockResolvedValue([]);
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -697,7 +631,6 @@ describe('TaskService', () => {
       mockTaskModel.getDependenciesByTaskIds.mockResolvedValue([]);
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -756,7 +689,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue(depTasks);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-3');
@@ -797,7 +729,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-3');
@@ -867,7 +798,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -923,7 +853,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -983,7 +912,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       // Mock model methods to return agent and user data
       mockAgentModel.getAgentAvatarsByIds.mockResolvedValue([
@@ -1049,7 +977,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1139,7 +1066,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
       mockAgentModel.getAgentAvatarsByIds.mockResolvedValue([
         { avatar: null, id: 'agt_parent', title: 'Parent Agent' },
         { avatar: null, id: 'agt_child', title: 'Child Agent' },
@@ -1219,7 +1145,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1262,7 +1187,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1327,7 +1251,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue(workspace);
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1375,7 +1298,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1418,7 +1340,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockRejectedValue(new Error('DB error'));
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1476,7 +1397,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -1534,7 +1454,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
 
       const service = new TaskService(db, userId);
       const result = await service.getTaskDetail('TASK-1');
@@ -2002,7 +1921,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
       mockTaskModel.getActivities.mockResolvedValue([
         {
           actorAgentId: null,
@@ -2048,7 +1966,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
       mockTaskModel.getActivities.mockResolvedValue([
         // The actor columns are ON DELETE SET NULL: after the member is
         // deleted only the payload remembers a person did this.
@@ -2101,7 +2018,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
       mockTaskModel.getActivities.mockResolvedValue([
         {
           actorAgentId: 'agt_private_to_someone_else',
@@ -2293,7 +2209,6 @@ describe('TaskService', () => {
       mockTaskModel.getTreePinnedDocuments.mockResolvedValue({ nodeMap: {}, tree: [] });
       mockTaskModel.findByIds.mockResolvedValue([]);
       mockTaskModel.getCheckpointConfig.mockReturnValue({});
-      mockTaskModel.getVerifyConfig.mockReturnValue(undefined);
       mockTaskModel.getActivities.mockResolvedValue([
         {
           actorAgentId: null,

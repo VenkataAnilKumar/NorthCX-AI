@@ -10,7 +10,6 @@ import {
 import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
 import { MarketplaceCatalogSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import { acceptanceRouteMeta } from '@/features/Acceptance/routeMeta';
 import { MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
 import { communityDetailRouteMeta } from '@/features/RouteMeta/communityRouteMeta';
 import {
@@ -326,7 +325,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
     path: 'agents',
   },
 
-  // Tasks, goals, projects, resources, memory, pages, generation
+  // Tasks, projects, resources, memory, pages
   ...mobileWorkspaceRoutes,
   ...mobileUnsupportedRoutes,
 
@@ -504,61 +503,4 @@ export const mobileRoutes: RouteObject[] = [
     path: '/onboarding',
   },
   ...BusinessMobileRoutesWithoutMainLayout,
-
-  {
-    element: dynamicElement(
-      () => import('@/routes/acceptance/[acceptanceId]'),
-      'Mobile > AcceptanceReport',
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: acceptanceRouteMeta },
-    path: '/acceptance/:acceptanceId',
-  },
-  {
-    element: dynamicElement(
-      () => import('@/routes/acceptance/[acceptanceId]'),
-      'Mobile > AcceptanceCheck',
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: acceptanceRouteMeta },
-    path: '/acceptance/:acceptanceId/check/:checkId',
-  },
-  // Workspace-scoped report links (`/:workspaceSlug/acceptance/...`) are what
-  // in-app navigation produces inside a workspace; mirror them like desktop.
-  {
-    children: [
-      {
-        children: [
-          {
-            element: dynamicElement(
-              () => import('@/routes/acceptance/[acceptanceId]'),
-              'Mobile > Workspace > AcceptanceReport',
-            ),
-            errorElement: <ErrorBoundary />,
-            handle: { meta: acceptanceRouteMeta },
-            path: 'acceptance/:acceptanceId',
-          },
-          {
-            element: dynamicElement(
-              () => import('@/routes/acceptance/[acceptanceId]'),
-              'Mobile > Workspace > AcceptanceCheck',
-            ),
-            errorElement: <ErrorBoundary />,
-            handle: { meta: acceptanceRouteMeta },
-            path: 'acceptance/:acceptanceId/check/:checkId',
-          },
-        ],
-        element: dynamicLayout(
-          () => import('@/routes/(main)/[workspaceSlug]/_layout'),
-          'Mobile > Workspace > Acceptance Layout',
-        ),
-        errorElement: <ErrorBoundary />,
-        path: ':workspaceSlug',
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/acceptance/_layout'),
-      'Mobile > Acceptance Layout',
-    ),
-  },
 ];

@@ -9,12 +9,12 @@ import type {
 } from '@northcx/types';
 
 import { createWorkspaceLambdaClient, lambdaClient, withLlmRelay } from '@/libs/trpc/client';
-import { buildLlmExecutorDeclaration, oneShotRelay } from '@/services/llmRelay';
+import { oneShotRelay } from '@/services/llmRelay';
 import { useUserStore } from '@/store/user';
 import { systemAgentSelectors } from '@/store/user/selectors';
 
-/** The `goal` system agent's provider: task intent runs on it server-side. */
-const goalModelProvider = () => systemAgentSelectors.goal(useUserStore.getState()).provider;
+/** The task drafting model's provider: task intent runs on it server-side. */
+const draftModelProvider = () => systemAgentSelectors.taskDraft(useUserStore.getState()).provider;
 
 class TaskService {
   // ── Queries ──
@@ -100,23 +100,19 @@ class TaskService {
 
   getCheckpoint = async (id: string) => lambdaClient.task.getCheckpoint.query({ id });
 
-  getReview = async (id: string) => lambdaClient.task.getReview.query({ id });
-
-  getVerifyConfig = async (id: string) => lambdaClient.task.getVerifyConfig.query({ id });
-
   // ── Mutations ──
 
   /**
    * Read a composer draft and report what it means. A mutation on the wire
    * (it spends a model call), but it creates nothing — the caller decides
-   * whether to act on the reading. A `goal` model only this device reaches is
+   * whether to act on the reading. A drafting model only this device reaches is
    * relayed back to this tab (one-shot relay).
    */
   analyzeIntent = async (params: {
     context?: string;
     instruction: string;
   }): Promise<TaskIntentAnalysis> =>
-    oneShotRelay.run(goalModelProvider(), (relay) =>
+    oneShotRelay.run(draftModelProvider(), (relay) =>
       lambdaClient.task.analyzeIntent.mutate(params, withLlmRelay(relay)),
     );
 
@@ -130,7 +126,7 @@ class TaskService {
     context?: string;
     instruction: string;
   }): Promise<TaskInstructionSynthesis> =>
-    oneShotRelay.run(goalModelProvider(), (relay) =>
+    oneShotRelay.run(draftModelProvider(), (relay) =>
       lambdaClient.task.synthesizeInstruction.mutate(params, withLlmRelay(relay)),
     );
 
@@ -304,30 +300,12 @@ class TaskService {
     ...args: Parameters<typeof lambdaClient.task.checkChannelDelivery.mutate>
   ) => lambdaClient.task.checkChannelDelivery.mutate(...args);
 
-  // Safely merges config without overwriting other config fields such as checkpoint/review
+  // Safely merges config without overwriting other config fields such as checkpoint
   updateConfig = async (id: string, config: Record<string, unknown>) =>
     lambdaClient.task.updateConfig.mutate({ config, id });
 
   updateCheckpoint = async (id: string, checkpoint: CheckpointConfig) =>
     lambdaClient.task.updateCheckpoint.mutate({ checkpoint, id });
-
-  updateReview = async (...args: Parameters<typeof lambdaClient.task.updateReview.mutate>) =>
-    lambdaClient.task.updateReview.mutate(...args);
-
-  updateVerifyConfig = async (
-    ...args: Parameters<typeof lambdaClient.task.updateVerifyConfig.mutate>
-  ) => lambdaClient.task.updateVerifyConfig.mutate(...args);
-
-  /**
-   * Judge the task's output against its rubrics. The server picks the judge
-   * model (the task's own judge, else the topic model), so any device provider
-   * this tab runs is reason to stand by as its executor.
-   */
-  runReview = async (id: string, params?: { content?: string; topicId?: string }) =>
-    oneShotRelay.run(
-      () => buildLlmExecutorDeclaration()?.providers ?? [],
-      (relay) => lambdaClient.task.runReview.mutate({ id, ...params }, withLlmRelay(relay)),
-    );
 
   pinDocument = async (taskId: string, documentId: string, pinnedBy?: string) =>
     lambdaClient.task.pinDocument.mutate({ documentId, pinnedBy, taskId });

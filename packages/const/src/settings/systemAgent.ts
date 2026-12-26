@@ -5,8 +5,6 @@ import {
   DEFAULT_EMBEDDING_PROVIDER,
   DEFAULT_MINI_PROVIDER,
   DEFAULT_PROVIDER,
-  DEFAULT_VERIFY_MODEL,
-  DEFAULT_VERIFY_PROVIDER,
 } from '@northcx/business-const';
 import type {
   PromptRewriteSystemAgent,
@@ -70,14 +68,6 @@ export const DEFAULT_USER_MEMORY_EMBEDDING_SYSTEM_AGENT_ITEM: SystemAgentItem = 
   provider: DEFAULT_EMBEDDING_PROVIDER,
 };
 
-// Verification is the quality gate and reads screenshot evidence, so it has its
-// own vision-capable tier instead of following 主模型 / Flash. Deployments can
-// repoint it with `SYSTEM_AGENT=verify=<provider>/<model>`.
-export const DEFAULT_VERIFY_SYSTEM_AGENT_ITEM: SystemAgentItem = {
-  model: DEFAULT_VERIFY_MODEL,
-  provider: DEFAULT_VERIFY_PROVIDER,
-};
-
 // Distribution overlays can deploy separately from the core. Read the new defaults
 // optionally so an older overlay can still build with the self-hosted fallback.
 const channelRoutingModel: unknown = Reflect.get(businessDefaults, 'DEFAULT_CHANNEL_ROUTING_MODEL');
@@ -99,7 +89,6 @@ export const DEFAULT_SYSTEM_AGENT_CONFIG: UserServiceModelConfig = {
   // The deployment default comes from `DEFAULT_FILES_CONFIG`, not `SYSTEM_AGENT`.
   fileEmbedding: DEFAULT_FILE_EMBEDDING_MODEL_ITEM,
   followUpAction: DEFAULT_FOLLOW_UP_ACTION_SYSTEM_AGENT_ITEM,
-  goal: DEFAULT_SYSTEM_AGENT_ITEM,
   inputCompletion: DEFAULT_INPUT_COMPLETION_SYSTEM_AGENT_ITEM,
   memoryAnalysisAgentConfig: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
   onboardingTaskRecommender: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
@@ -107,11 +96,11 @@ export const DEFAULT_SYSTEM_AGENT_CONFIG: UserServiceModelConfig = {
   userMemoryEmbedding: DEFAULT_USER_MEMORY_EMBEDDING_SYSTEM_AGENT_ITEM,
   userMemoryPersonaWriter: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
   promptRewrite: DEFAULT_PROMPT_REWRITE_SYSTEM_AGENT_ITEM,
+  taskDraft: DEFAULT_SYSTEM_AGENT_ITEM,
   thread: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
   topic: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
   topicAutoSummary: DEFAULT_TOPIC_AUTO_SUMMARY_SYSTEM_AGENT_ITEM,
   translation: DEFAULT_MINI_SYSTEM_AGENT_ITEM,
-  verify: DEFAULT_VERIFY_SYSTEM_AGENT_ITEM,
 };
 
 /**
@@ -136,9 +125,7 @@ export const SERVICE_MODEL_TIER_SLOTS: Record<ServiceModelTier, UserServiceModel
     'followUpAction',
     'contextCompression',
   ],
-  main: ['agentMeta', 'expertise', 'goal', 'topicAutoSummary'],
-  // Must stay vision-capable: the picker for this tier lists only vision models.
-  verify: ['verify'],
+  main: ['agentMeta', 'expertise', 'taskDraft', 'topicAutoSummary'],
 };
 
 /**

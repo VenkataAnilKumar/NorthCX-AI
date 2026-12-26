@@ -81,23 +81,6 @@ export const findByIds = async (ctx: TaskModelContext, ids: string[]): Promise<T
     .where(and(inArray(tasks.id, ids), taskOwnership(ctx)));
 };
 
-/**
- * Only the assignee of each task. For callers on a polling path (the goal
- * graph re-reads every few seconds while a goal advances) that would
- * otherwise pull full rows — instruction, editor data, context, config — for
- * up to hundreds of tasks just to read one column.
- */
-export const findAssigneesByIds = async (
-  ctx: TaskModelContext,
-  ids: string[],
-): Promise<{ assigneeAgentId: string | null; id: string }[]> => {
-  if (ids.length === 0) return [];
-  return ctx.db
-    .select({ assigneeAgentId: tasks.assigneeAgentId, id: tasks.id })
-    .from(tasks)
-    .where(and(inArray(tasks.id, ids), taskOwnership(ctx)));
-};
-
 /** The column write itself — the assignee rule lives in `update`. */
 export const writeRow = async (
   ctx: TaskModelContext,

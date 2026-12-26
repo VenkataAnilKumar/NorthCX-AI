@@ -8,11 +8,9 @@ describe('resolveAgentTaskNavEntry', () => {
   it.each([
     [`${base}/tasks`, ''],
     [`${base}/tasks`, '?collection=all'],
-    [`${base}/goals`, ''],
-    [`${base}/goal/goal_1`, ''],
     [`${base}/task/task_1`, ''],
-  ])('assigns %s%s to tasks and goals', (pathname, search) => {
-    expect(resolveAgentTaskNavEntry({ pathname, search })).toBe('goalsAndTasks');
+  ])('assigns %s%s to tasks', (pathname, search) => {
+    expect(resolveAgentTaskNavEntry({ pathname, search })).toBe('tasks');
   });
 
   it('assigns the scheduled collection to the scheduled entry', () => {
@@ -21,13 +19,13 @@ describe('resolveAgentTaskNavEntry', () => {
     ).toBe('scheduled');
   });
 
-  it('keeps a task detail under tasks and goals', () => {
+  it('keeps a task detail under tasks', () => {
     expect(
       resolveAgentTaskNavEntry({
         pathname: `${base}/task/task_1`,
         search: '?collection=scheduled',
       }),
-    ).toBe('goalsAndTasks');
+    ).toBe('tasks');
   });
 
   it('leaves other routes to other entries', () => {

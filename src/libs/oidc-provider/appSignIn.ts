@@ -42,6 +42,20 @@ interface AppSignInStarted {
 
 export const hasAppSignIn = (clientId: unknown) => !!findAppSignIn(clientId);
 
+export const interactionPathFor = (clientId: string | undefined, uid: string) =>
+  hasAppSignIn(clientId) ? `${APP_SIGN_IN_PATH}/${uid}` : `/oauth/consent/${uid}`;
+
+/**
+ * Whether this authorization must pass the login interaction even though the provider already has
+ * a session. An app with sign-in pages of its own needs it: its interaction route finishes a
+ * sign-in made for this authorization on the server and shows everyone else the confirmation page
+ * with the signed-in account and "Use another account". A remembered provider session plus a
+ * reused grant would skip that interaction entirely, so signing in to the app a second time (say,
+ * after signing out of it) would land in the last account without asking.
+ */
+export const needsWebSessionLogin = (clientId: string | undefined, loggedIn: boolean) =>
+  hasAppSignIn(clientId) && !loggedIn;
+
 const sign = (payload: string, secret: string) =>
   createHmac('sha256', secret).update(payload).digest('base64url');
 

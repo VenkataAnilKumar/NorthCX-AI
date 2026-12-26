@@ -11,12 +11,6 @@ vi.mock('@/business/server/agent-run/notifyAgentRunCompleted', () => ({
   notifyAgentRunCompleted: vi.fn(async () => {}),
 }));
 vi.mock('@/server/services/workRegistration', () => ({ registerWorksForOperation: vi.fn() }));
-vi.mock('@/server/services/verify', () => ({
-  releaseUndeliveredRound: vi.fn(async () => {}),
-  runVerifyOnCompletion: vi.fn(async () => {}),
-  settleFailedRepair: vi.fn(async () => {}),
-}));
-
 /**
  * A topic's own run settling is when work waiting on that topic — background
  * sub-agent results — may be handed over. Child runs, approval parks and user
@@ -30,7 +24,6 @@ describe('CompletionLifecycle — topic run settled', () => {
       onTopicRunSettled,
     });
     vi.spyOn(lifecycle as any, 'persistCompletion').mockResolvedValue({});
-    vi.spyOn(lifecycle as any, 'createVerifyMessage').mockResolvedValue(undefined);
     vi.spyOn(lifecycle as any, 'notifyPendingAgentIntervention').mockResolvedValue(undefined);
     vi.spyOn(lifecycle as any, 'registerFileWorks').mockResolvedValue(undefined);
     await lifecycle.dispatchHooks('op-1', { host: { hooks: [] }, origin, status: reason }, reason);

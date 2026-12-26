@@ -39,9 +39,6 @@ export default {
   'consent.error.unknown.message': 'An unknown error occurred while loading authorization details.',
   'consent.error.unsupportedInteraction.message': 'Unsupported interaction type: {{promptName}}',
   'consent.error.unsupportedInteraction.title': 'Unsupported interaction type',
-  'consent.acceptanceReview.denied':
-    'You do not have access to this acceptance, so it cannot be checked from this page.',
-  'consent.acceptanceReview.target': 'Acceptance: {{title}}',
   'consent.item.identity.email': 'Read your email address',
   'consent.item.identity.profile': 'Read your name and avatar',
   'consent.item.identity.profileAndEmail': 'Read your name, avatar and email address',
@@ -72,8 +69,6 @@ export default {
   'consent.scope.user-write': 'Update your profile and preferences',
   'consent.scope.workspace-read': 'View your workspaces and their members',
   'consent.scope.workspace-write': 'Manage your workspaces and their members',
-  'consent.scope.acceptance-review':
-    'Comment on this acceptance and accept or send it back from its preview page',
   'consent.scope.agent-transfer':
     'Move your assistants to another workspace or hand them to another member',
   'consent.scope.artifact-publish': 'Publish HTML pages to a public link',
@@ -83,9 +78,8 @@ export default {
   'consent.scope.document-read': 'Read your documents and pages',
   'consent.scope.document-write': 'Create, edit and delete your documents and pages',
   'consent.scope.email': 'Access your email address',
-  'consent.scope.generation-read': 'View your generated images, videos and audio',
-  'consent.scope.generation-write':
-    'Generate images, videos and audio and delete the results, using your quota',
+  'consent.scope.generation-read': 'Read the results of text and speech requests',
+  'consent.scope.generation-write': 'Generate text and speech, using your quota',
   'consent.scope.oauth_app-read': 'View your OAuth apps',
   'consent.scope.oauth_app-write':
     'Create, edit and delete your OAuth apps and rotate their secrets',
@@ -155,18 +149,4 @@ export default {
   'success.subTitle':
     'You have successfully authorized the application to access your account. You may now close this page.',
   'success.title': 'Authorization successful',
-  'consent.acceptanceReview.registered': 'Registered',
-  'consent.acceptanceReview.siteDenied':
-    'You’re not a member of this project, so you can’t run acceptance on this site. Ask a project maintainer to invite you, or switch accounts.',
-  'consent.acceptanceReview.siteProject': 'Project {{project}}',
-  'consent.acceptanceReview.siteProjectRole': 'Project {{project}} · Your role: {{role}}',
-  'consent.acceptanceReview.siteTarget': 'Acceptance site: {{site}}',
-  'consent.acceptanceReview.unregisteredHint':
-    'Nothing was shared. If this address is yours, add it under project settings › Sites.',
-  'consent.acceptanceReview.unregisteredTitle': 'This address isn’t registered for the site',
-  'consent.scope.acceptance-review-site':
-    'Comment on this site’s acceptance from the site itself, for 8 hours',
-  'consent.acceptanceReview.role.viewer': 'Read-only',
-  'consent.acceptanceReview.role.member': 'Can edit',
-  'consent.acceptanceReview.role.admin': 'Administrator',
 };

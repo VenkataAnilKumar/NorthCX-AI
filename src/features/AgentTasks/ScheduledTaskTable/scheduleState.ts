@@ -2,7 +2,7 @@ import {
   DEVICE_OFFLINE_RUN_STATUS,
   QUOTA_LIMITED_RUN_STATUS,
   TRANSIENT_FAILED_RUN_STATUS,
-} from '@northcx/const/goal';
+} from '@northcx/const/taskRun';
 import type { TaskAutomationPauseCause, TaskContext, TaskRecentRun } from '@northcx/types';
 import { TASK_AUTOMATION_FAILURE_FUSE, TASK_RUN_SKIPPED_STATUS } from '@northcx/types';
 import { DEFAULT_SCHEDULE_GRACE_MINUTES, validateCronPattern } from '@northcx/utils/cronEval';

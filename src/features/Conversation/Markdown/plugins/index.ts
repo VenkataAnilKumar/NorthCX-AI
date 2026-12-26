@@ -1,6 +1,5 @@
 import Credential from './Credential';
 import FileLink from './FileLink';
-import GoalTurn from './GoalTurn';
 import ImageSearchRef from './ImageSearchRef';
 import Link from './Link';
 import LocalFile from './LocalFile';
@@ -40,7 +39,6 @@ export const markdownElements: MarkdownElement[] = [
   ScmEvent,
   McpEvent,
   WebhookEvent,
-  GoalTurn,
   UserFeedback,
   ImageSearchRef,
   NorthCXAgents,

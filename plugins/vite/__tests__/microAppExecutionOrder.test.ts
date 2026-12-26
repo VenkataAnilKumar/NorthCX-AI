@@ -10,22 +10,15 @@ import { build } from 'vite';
 import { expect, it, vi } from 'vitest';
 
 import { createShareRrConfig } from '../../../apps/share/vite.config.shared.mjs';
-import workbenchConfig from '../../../apps/workbench/vite.config.rr.mjs';
 
-// These deployment plugins are not used by the fixture build. Workbench's
-// standalone toolchain is not installed in every host workspace.
+// These deployment plugins are not used by the fixture build.
 vi.mock('@cloudflare/vite-plugin', () => ({ cloudflare: () => ({ name: 'cloudflare-test' }) }));
 vi.mock('@react-router/dev/vite', () => ({ reactRouter: () => ({ name: 'react-router-test' }) }));
 
 const repoRoot = path.resolve(import.meta.dirname, '../../..');
 
-it.each([
-  {
-    config: createShareRrConfig({ appRoot: path.join(repoRoot, 'apps/share'), repoRoot }),
-    name: 'Share',
-  },
-  { config: workbenchConfig, name: 'Workbench' },
-])('$name initializes editor plugins before a shared chunk consumes them', async ({ config }) => {
+it('initializes editor plugins before a shared chunk consumes them', async () => {
+  const config = createShareRrConfig({ appRoot: path.join(repoRoot, 'apps/share'), repoRoot });
   const root = await mkdtemp(path.join(os.tmpdir(), 'micro-app-chunk-order-'));
 
   try {

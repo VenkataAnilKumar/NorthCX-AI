@@ -49,17 +49,10 @@ export interface OperationCompletionInput {
   /** Final assistant message row id — anchors the verify card / error bubble. */
   assistantMessageId?: string;
   cost?: { total?: number | null } | null;
-  /** Final assistant deliverable text — the verify gate's input + bot rendering. */
+  /** The run's final assistant text. */
   deliverable?: string;
   /** Terminal error payload (error path only). */
   error?: unknown;
-  /**
-   * The user goal (first user turn) — the verify gate judges against it. Typed
-   * `unknown` because message content is polymorphic (string or multimodal part
-   * array); `dispatchHooks` normalizes it to text the same way it does the
-   * in-process path's user turn.
-   */
-  goal?: unknown;
   /** User-facing LLM-call count for the run (derived from `usage` when omitted). */
   llmCalls?: number | null;
   /** Executed model — the verify gate keys off `op.model`, so hetero backfills it. */

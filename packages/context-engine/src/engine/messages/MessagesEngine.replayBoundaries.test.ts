@@ -23,25 +23,6 @@ const answer = (id: string, snapshot: ContextReplaySnapshot) =>
   }) as UIChatMessage;
 afterEach(() => vi.useRealTimers());
 
-it('keeps a Goal pair at its original position and appends only a changed overview', async () => {
-  const overview = {
-    findings: [],
-    goal: { title: 'Goal', status: 'running' },
-    pendingDecisions: [],
-    tasks: [],
-  };
-  const first = await run('a1', [user('u1')], { initialContext: { goalOverview: overview } });
-  const history = [user('u1'), answer('a1', first.metadata.contextReplaySnapshot!), user('u2')];
-  const next = await run('a2', history, { initialContext: { goalOverview: overview } });
-  expect(next.messages.slice(0, first.messages.length)).toEqual(first.messages);
-  expect(next.metadata.contextReplaySnapshot!.changes).toHaveLength(0);
-  const changed = await run('a2', history, {
-    initialContext: { goalOverview: { ...overview, findings: ['new finding'] } },
-  });
-  expect(changed.messages.slice(0, first.messages.length)).toEqual(first.messages);
-  expect(JSON.stringify(changed.messages.slice(first.messages.length))).toContain('new finding');
-});
-
 it('adds one state update after a complete parallel tool batch without a new user message', async () => {
   const withDir = (dir: string): Partial<MessagesEngineParams> => ({
     toolsConfig: {

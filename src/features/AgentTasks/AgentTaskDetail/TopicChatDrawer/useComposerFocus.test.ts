@@ -6,21 +6,9 @@ import { useComposerFocus } from './useComposerFocus';
 const createEditor = () => ({ focus: vi.fn() });
 
 describe('useComposerFocus', () => {
-  it('should start expanded without taking focus when the host only pins it open', () => {
-    const editor = createEditor();
-    const { result } = renderHook(() => useComposerFocus({ defaultExpanded: true, editor }));
-
-    act(() => result.current.handleEditorInit(editor));
-
-    expect(result.current.expanded).toBe(true);
-    expect(editor.focus).not.toHaveBeenCalled();
-  });
-
   it('should start expanded and focus once the editor is ready when opened with a focus request', () => {
     const editor = createEditor();
-    const { result } = renderHook(() =>
-      useComposerFocus({ defaultExpanded: false, editor, focusRequest: 1 }),
-    );
+    const { result } = renderHook(() => useComposerFocus({ editor, focusRequest: 1 }));
     editor.focus.mockClear();
 
     act(() => result.current.handleEditorInit(editor));
@@ -31,7 +19,7 @@ describe('useComposerFocus', () => {
 
   it('should focus after the user expands the collapsed composer', () => {
     const editor = createEditor();
-    const { result } = renderHook(() => useComposerFocus({ defaultExpanded: false, editor }));
+    const { result } = renderHook(() => useComposerFocus({ editor }));
     expect(result.current.expanded).toBe(false);
 
     act(() => result.current.expand());
@@ -44,8 +32,7 @@ describe('useComposerFocus', () => {
   it('should expand and focus a mounted composer when a focus request arrives', () => {
     const editor = createEditor();
     const { rerender, result } = renderHook(
-      ({ focusRequest }: { focusRequest?: number }) =>
-        useComposerFocus({ defaultExpanded: false, editor, focusRequest }),
+      ({ focusRequest }: { focusRequest?: number }) => useComposerFocus({ editor, focusRequest }),
       { initialProps: {} },
     );
     expect(result.current.expanded).toBe(false);
@@ -59,8 +46,7 @@ describe('useComposerFocus', () => {
   it('should re-expand and refocus on a repeated request after the user collapsed it', () => {
     const editor = createEditor();
     const { rerender, result } = renderHook(
-      ({ focusRequest }: { focusRequest?: number }) =>
-        useComposerFocus({ defaultExpanded: false, editor, focusRequest }),
+      ({ focusRequest }: { focusRequest?: number }) => useComposerFocus({ editor, focusRequest }),
       { initialProps: { focusRequest: 1 } },
     );
     act(() => result.current.collapse());

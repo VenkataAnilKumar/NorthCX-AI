@@ -7,7 +7,6 @@ import type { TaskStatus } from './task';
  */
 export const FAVORITE_TYPES = [
   'agent',
-  'goal',
   'group',
   'library',
   'page',

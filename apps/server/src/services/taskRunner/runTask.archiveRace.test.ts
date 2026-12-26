@@ -26,7 +26,6 @@ vi.mock('@/server/services/aiAgent', () => ({
 vi.mock('@/server/services/taskLifecycle', () => ({ TaskLifecycleService: vi.fn() }));
 vi.mock('./buildTaskPrompt', () => ({
   buildTaskPrompt: vi.fn().mockResolvedValue({
-    acceptanceEnabled: false,
     fileIds: [],
     prompt: 'do it',
   }),
@@ -55,7 +54,6 @@ describe('TaskRunnerService.runTask vs. archiving', () => {
     vi.clearAllMocks();
     taskModel = {
       getCheckpointConfig: vi.fn().mockReturnValue({}),
-      getReviewConfig: vi.fn().mockReturnValue(undefined),
       incrementTopicCount: vi.fn(),
       getUnlockedTasksForMany: vi.fn().mockResolvedValue([]),
       lockForUpdate: vi.fn().mockResolvedValue(true),

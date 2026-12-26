@@ -13,14 +13,9 @@ and the context it ran with. Use it to explain a past run instead of guessing.
   - \`--msg <n>\` / \`--msg-input <n>\` full content of message N in the final payload / engine input
 - \`lh trace op replay [target] [-s <n>] [-m <provider/model,...>] [--all-steps] [--json]\` - Re-issue a recorded LLM call, optionally against other models (this spends tokens)
 
-## Goals (\`lh trace goal\`)
-
-- \`lh trace goal list [--server] [-l <n>] [-j]\` - List recorded goal trajectories
-- \`lh trace goal inspect <target> [-a <n>] [-j]\` - Show a goal's advances and the decision behind each tick
-
 ## Tips
 
-- Without \`--topic\` / \`--server\`, \`list\` only shows snapshots saved on this machine. To find the runs of a conversation, use \`lh trace op list --topic <topicId>\`
+- Without \`--topic\`, \`list\` only shows snapshots saved on this machine. To find the runs of a conversation, use \`lh trace op list --topic <topicId>\`
 - Start with the overview, then drill into the step that went wrong with \`-s <n> -t\`
 `;
 

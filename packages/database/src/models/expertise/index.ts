@@ -79,16 +79,7 @@ export class ExpertiseModel {
     });
   };
 
-  /**
-   * Lists the expertise mounted on one project, plus the caller's own always-on domains.
-   *
-   * Deliberately does not verify the project row: the caller reaches this through an acceptance
-   * it already owns, and `scopeWhere` still confines the result to domains in scope.
-   */
-  listDomainsForProject = async (projectId: string) =>
-    this.listDomainsBoundTo(eq(expertiseBindings.projectId, projectId));
-
-  /** The caller's always-on domains only — the scope an acceptance without a project falls back to. */
+  /** The caller's always-on domains only. */
   listDomainsForOwner = async () => this.listDomainsBoundTo();
 
   private listDomainsBoundTo = (...args: ExpertiseArgs<typeof domains.listDomainsBoundTo>) =>
@@ -147,10 +138,6 @@ export class ExpertiseModel {
 
   listLessonSources = (...args: ExpertiseArgs<typeof lineage.listLessonSources>) =>
     lineage.listLessonSources(this.ctx, ...args);
-
-  countUndistilledRejectionRounds = (
-    ...args: ExpertiseArgs<typeof rules.countUndistilledRejectionRounds>
-  ) => rules.countUndistilledRejectionRounds(this.ctx, ...args);
 
   /**
    * Active lessons for the portrait, each with its most recent hit outcomes (newest last).

@@ -38,7 +38,6 @@ const { authEnvMock } = vi.hoisted(() => {
 
 vi.mock('@/envs/auth', () => ({ authEnv: authEnvMock }));
 vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'http://localhost:3010' } }));
-vi.mock('@/server/services/projectReview/sites', () => ({ findSiteForOrigin: vi.fn() }));
 vi.mock('@/database/models/user', () => ({
   UserModel: {
     findById: vi.fn(async () => ({ banExpires: null, banned: false, id: OWNER_ID })),

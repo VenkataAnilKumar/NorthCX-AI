@@ -23,7 +23,6 @@ export enum SidebarTabKey {
   Costs = 'costs',
   CustomerAgents = 'customer-agents',
   Customers = 'customers',
-  Goals = 'goals',
   Home = 'home',
   Inbox = 'inbox',
   Knowledge = 'knowledge',
@@ -313,12 +312,6 @@ export interface SystemStatus {
    * so dismissing the current one does not hide future ones.
    */
   dismissedBannerIds?: string[];
-  /**
-   * @deprecated Island dismissals live on the server now (`addIslandDismissals`),
-   * shared by every client. Read once to upload what this client dismissed
-   * before, then ignored; see `islandDismissalsUploaded`.
-   */
-  dismissedIslandItemKeys?: string[];
   dismissedProjectOnboarding?: Record<string, boolean>;
   /**
    * List options of each Docs sidebar page section, kept apart so narrowing
@@ -372,12 +365,6 @@ export interface SystemStatus {
    */
   homeDefaultsVersion?: number;
   /**
-   * Home rail: the goals card folded to its title. Persisted, because a card
-   * you deliberately put away must stay away across reloads — otherwise the
-   * affordance is only a scroll trick.
-   */
-  homeGoalsCollapsed?: boolean;
-  /**
    * Whether the home rail last settled with no card, keyed by cache scope
    * (`${userId}:${workspaceId}`). Restored before the first render so a rail
    * that is usually empty starts in one column, instead of showing loading
@@ -400,8 +387,6 @@ export interface SystemStatus {
    * agent list loaded.
    */
   homeSelectedAgentIdByScope?: Record<string, string>;
-  /** This client's legacy `dismissedIslandItemKeys` have been uploaded to the server. */
-  islandDismissalsUploaded?: boolean;
   isShowCredit?: boolean;
   knowledgeBaseModalViewMode?: 'list' | 'masonry';
   latestChangelogId?: string;
@@ -521,11 +506,6 @@ export interface SystemStatus {
    * Visibility of the chat bottom terminal panel (desktop-only, Labs gated).
    */
   showTerminalPanel?: boolean;
-  /**
-   * Visibility of the Verify workspace left-side report-list panel.
-   * Independent from the nav rail so collapsing the report list does not affect other pages.
-   */
-  showVerifyReportPanel?: boolean;
   /** Visibility of the lightweight chat overview card. Independent from the workspace panel. */
   showWorkingOverview?: boolean;
   /**
@@ -619,10 +599,6 @@ export interface SystemStatus {
    * number of topics to display per page
    */
   topicPageSize?: number;
-  /**
-   * Width of the Verify workspace left-side report-list panel.
-   */
-  verifyReportPanelWidth: number;
   /**
    * One-shot navigation request for the WorkingSidebar browser tab, so external
    * triggers (e.g. web-browsing search results) can open a URL in the in-app
@@ -756,7 +732,6 @@ export const INITIAL_STATUS = {
   hideThreadLimitAlert: false,
   hideTopicSharePrivacyWarning: false,
   homeDefaultsVersion: HOME_DEFAULTS_VERSION,
-  homeGoalsCollapsed: false,
   homeRecentsCount: HOME_CUSTOMIZE_DEFAULTS.homeRecentsCount,
   knowledgeBaseModalViewMode: 'list' as const,
   leftPanelWidth: 280,
@@ -788,14 +763,12 @@ export const INITIAL_STATUS = {
   showSystemRole: false,
   showTaskAgentPanel: false,
   showTerminalPanel: false,
-  showVerifyReportPanel: true,
   sidebarExpandedKeys: [...DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS],
   sidebarProjectPageSize: DEFAULT_SIDEBAR_PROJECT_PAGE_SIZE,
   systemRoleExpandedMap: {},
   terminalPanelHeight: 320,
   tokenDisplayFormatShort: true,
   topicPageSize: 20,
-  verifyReportPanelWidth: 300,
   workingSidebarWidth: 360,
 } satisfies SystemStatus;
 

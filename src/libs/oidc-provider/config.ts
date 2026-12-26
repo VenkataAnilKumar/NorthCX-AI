@@ -1,10 +1,5 @@
 import { BRANDING_NAME, BUSINESS_OIDC_CLIENTS } from '@northcx/business-const';
 import {
-  ACCEPTANCE_CLIENT_ID,
-  ACCEPTANCE_EXTENSION_CLIENT_ID,
-  ACCEPTANCE_EXTENSION_IDS,
-  ACCEPTANCE_EXTENSION_SCOPE,
-  ACCEPTANCE_REVIEW_SCOPE,
   API_KEY_FULL_ACCESS_SCOPE,
   API_KEY_SCOPES,
   NORTHCX_DESKTOP_CLIENT_ID,
@@ -52,19 +47,6 @@ const desktopClient = (
   ...client,
 });
 
-const extensionClient: ClientMetadata = {
-  application_type: 'web',
-  client_id: ACCEPTANCE_EXTENSION_CLIENT_ID,
-  client_name: `${BRANDING_NAME} Acceptance Extension`,
-  grant_types: ['authorization_code', 'refresh_token'],
-  logo_uri: appIconUrl,
-  post_logout_redirect_uris: [],
-  redirect_uris: ACCEPTANCE_EXTENSION_IDS.map((id) => `https://${id}.chromiumapp.org/oidc`),
-  response_types: ['code'],
-  scope: `openid profile offline_access ${ACCEPTANCE_EXTENSION_SCOPE}`,
-  token_endpoint_auth_method: 'none',
-};
-
 /** The marketplace service defines this client id and these paths. */
 const marketClient = (baseUrl: string): ClientMetadata => ({
   application_type: 'web',
@@ -100,18 +82,6 @@ const builtinClients: ClientMetadata[] = [
     response_types: [],
     token_endpoint_auth_method: 'none',
   },
-  {
-    application_type: 'web',
-    client_id: ACCEPTANCE_CLIENT_ID,
-    client_name: `${BRANDING_NAME} Acceptance`,
-    grant_types: ['urn:ietf:params:oauth:grant-type:device_code', 'authorization_code'],
-    scope: ACCEPTANCE_REVIEW_SCOPE,
-    logo_uri: appIconUrl,
-    redirect_uris: [urlJoin(appUrl, '/oidc/acceptance/callback')],
-    response_types: ['code'],
-    token_endpoint_auth_method: 'none',
-  },
-  ...(ACCEPTANCE_EXTENSION_IDS.length > 0 ? [extensionClient] : []),
   ...(marketBaseUrl ? [marketClient(marketBaseUrl)] : []),
 ];
 
@@ -162,8 +132,6 @@ export const buildDefaultScopes = (apiScopesEnabled: boolean): string[] => [
   'profile',
   'email',
   'offline_access', // Allows obtaining refresh_token
-  ACCEPTANCE_REVIEW_SCOPE,
-  ACCEPTANCE_EXTENSION_SCOPE,
   ...(apiScopesEnabled ? apiScopesWhenEnabled : []),
 ];
 

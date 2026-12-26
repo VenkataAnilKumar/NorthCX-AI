@@ -29,7 +29,6 @@ import { indicatorStyles, useCollapsedIndicators } from './ByProjectMode/Collaps
 export const renderSubGroupTopic = (topic: ChatTopic, suppressAgentAvatar?: boolean) => (
   <TopicItem
     fav={topic.favorite}
-    hasGoal={topic.hasGoal}
     id={topic.id}
     key={topic.id}
     metadata={topic.metadata}

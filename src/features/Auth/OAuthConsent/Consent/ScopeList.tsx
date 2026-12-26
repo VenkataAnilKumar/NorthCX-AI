@@ -10,7 +10,6 @@ import {
   BarChart3Icon,
   BookOpenIcon,
   BotIcon,
-  CheckCheckIcon,
   CpuIcon,
   FileTextIcon,
   FolderIcon,
@@ -20,7 +19,6 @@ import {
   type LucideIcon,
   MessageSquareIcon,
   MonitorIcon,
-  PaletteIcon,
   PlayIcon,
   PlugIcon,
   RefreshCwIcon,
@@ -38,7 +36,6 @@ import { useTranslation } from 'react-i18next';
 import type { ScopeItem, ScopeItemIcon } from './scopeItems';
 
 const ICONS: Record<ScopeItemIcon, LucideIcon> = {
-  acceptance: CheckCheckIcon,
   agent: BotIcon,
   artifact: LayoutGridIcon,
   bot: MessageSquareIcon,

@@ -1,5 +1,4 @@
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
-import { GoalIdentifier, hasUnfinishedGoalProposal } from '@northcx/builtin-tool-goal';
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { ProjectIdentifier } from '@northcx/builtin-tool-project';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
@@ -161,10 +160,7 @@ export const collectSelectedToolIds = (
  * Turn-scoped builtin tools to append to the candidate plugin ids: the IM
  * the task tool for a project coordinator
  * (it delegates by creating and assigning tasks), and multimodal understanding
- * when this turn or its history carries media the model cannot read itself,
- * and the goal tool while the conversation's latest goal proposal has not
- * created a goal (rejected with feedback, pending, or failed), so the resumed
- * turn or a plain "try again" can revise and resubmit it without `/goal`.
+ * when this turn or its history carries media the model cannot read itself.
  * The project tool belongs to project conversations only; this server-side
  * discovery is its only way in, since it has no client executor.
  */
@@ -207,9 +203,7 @@ export const resolveTurnScopedPluginIds = async (params: {
   const shouldEnableMultimodalUnderstanding =
     multimodalUnderstandingConfigured &&
     (needsAudioUnderstanding || needsImageUnderstanding || needsVideoUnderstanding);
-  const continuesGoalProposal = hasUnfinishedGoalProposal(await loadHistoryMessages());
   return [
-    ...(continuesGoalProposal ? [GoalIdentifier] : []),
     ...(isProjectCoordinator ? [TaskIdentifier] : []),
     ...(isProjectConversation ? [ProjectIdentifier] : []),
     ...(shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : []),

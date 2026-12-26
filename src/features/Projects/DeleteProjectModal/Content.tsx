@@ -23,7 +23,7 @@ const styles = stylex.create({
 
 // Keep in sync with the `projects.id` foreign keys in `packages/database/src/schemas`
 // and `ProjectModel.delete`: `ON DELETE CASCADE` rows go with the project, while
-// tasks, goals, topics and channels are `SET NULL` and survive unlinked.
+// tasks, topics and channels are `SET NULL` and survive unlinked.
 const REMOVED_ITEMS = ['settings', 'bindings', 'automation'] as const;
 const KEPT_ITEMS = ['work', 'files'] as const;
 

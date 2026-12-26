@@ -407,7 +407,7 @@ const ProjectRow = memo<ProjectRowProps>(({ draggable, project, showMember, time
           </Text>
           {/* Backlog is where every project starts; only a status that moved is worth a mark. */}
           {status !== 'backlog' && (
-            <Tooltip title={t(`acceptance.status.${status}`)}>
+            <Tooltip title={t(`projectStatus.${status}`)}>
               <Icon color={statusVisual.color} icon={statusVisual.icon} size={ICON_SIZE.sm} />
             </Tooltip>
           )}

@@ -40,7 +40,7 @@ export enum RequestTrigger {
   FollowUp = 'follow_up',
   /** Image / video generation topic title summaries. */
   GenerationTopicTitle = 'generation_topic_title',
-  /** Goal planning: exploration, acceptance criteria drafts and decomposition. */
+  /** Runs of the removed goals; kept so stored runs keep their label. */
   Goal = 'goal',
   /** Rolling history summary stored on a topic. */
   HistorySummary = 'history_summary',
@@ -97,7 +97,7 @@ export enum RequestTrigger {
   Translate = 'translate',
   /** Text-to-speech synthesis, e.g. `lh generate tts`. */
   Tts = 'tts',
-  /** Acceptance verification: plan generation, judging, review prediction and reports. */
+  /** Runs of the removed delivery checks; kept so stored runs keep their label. */
   Verify = 'verify',
   Video = 'video',
   /** An Agent run a generic inbound webhook call started. */

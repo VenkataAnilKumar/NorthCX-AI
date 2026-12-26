@@ -26,7 +26,6 @@ function expected(): Array<
 > {
   return [
     ['addDismissedCards', 'mutation', 11],
-    ['addIslandDismissals', 'mutation', 11],
     ['confirmOnboardingUnderstanding', 'mutation', 14],
     ['createOnboardingTasks', 'mutation', 13],
     ['finishOnboarding', 'mutation', 11],

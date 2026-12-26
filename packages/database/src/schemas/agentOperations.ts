@@ -1,9 +1,4 @@
-import { verifyRunStatuses } from '@northcx/const/verify';
-import type {
-  AgentOperationCompletionReason,
-  AgentOperationStatus,
-  VerifyCheckItem,
-} from '@northcx/types';
+import type { AgentOperationCompletionReason, AgentOperationStatus } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 import { bigint, boolean, index, integer, jsonb, pgTable, text } from 'drizzle-orm/pg-core';
 
@@ -76,9 +71,9 @@ export const agentOperations = pgTable(
     // single `verifyRunStatuses` set from `@northcx/const/verify` so it can't drift
     // from `verify_runs.status`.
     /** @deprecated read from verify_runs.status */
-    verifyStatus: text('verify_status', { enum: verifyRunStatuses }),
+    verifyStatus: text('verify_status'),
     /** @deprecated read from verify_runs.plan */
-    verifyPlan: jsonb('verify_plan').$type<VerifyCheckItem[]>(),
+    verifyPlan: jsonb('verify_plan'),
     /** @deprecated read from verify_runs.plan_confirmed_at */
     verifyPlanConfirmedAt: timestamptz('verify_plan_confirmed_at'),
 

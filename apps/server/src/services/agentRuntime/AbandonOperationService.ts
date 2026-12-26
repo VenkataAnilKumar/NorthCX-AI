@@ -1,6 +1,6 @@
 import type { ISnapshotStore } from '@northcx/agent-tracing';
 import { LOADING_FLAT } from '@northcx/const';
-import { ABANDONED_OPERATION_ERROR_PREFIX } from '@northcx/const/goal';
+import { ABANDONED_OPERATION_ERROR_PREFIX } from '@northcx/const/taskRun';
 import type { ChatMessageError } from '@northcx/types';
 import { AgentRuntimeErrorType, isAgentOperationSettled } from '@northcx/types';
 import debug from 'debug';
@@ -33,8 +33,7 @@ const log = debug('northcx-server:abandon-operation');
  * Everything on this path is best-effort, but some of it is not optional:
  * when the durable row, the run row or the terminal hook fails here, the run
  * ends with a row still claiming to be `running` and nothing left to report it
- * — a Task that never settles, a Goal that waits on it, and a user looking at a
- * spinner. Those failures get a real log line; the ones that only
+ * — a Task that never settles and a user looking at a spinner. Those failures get a real log line; the ones that only
  * cost a retry stay on `debug`.
  */
 const reportSettleFailure = (message: string, context: unknown): void => {
@@ -275,7 +274,7 @@ export class AbandonOperationService {
     const message = `${ABANDONED_OPERATION_ERROR_PREFIX} ${reason}`;
     // Every abandonment here is a run that stopped making progress (gateway watchdog, a stale
     // lease, an orphaned running row), so it carries its own code rather than the catch-all;
-    // the message keeps the prefix and reason that goal / task recovery match on.
+    // the message keeps the prefix and reason that task recovery matches on.
     const error: ChatMessageError = {
       body: { message, reason },
       message,
@@ -402,8 +401,8 @@ export class AbandonOperationService {
     // `origin.userId`, or a state whose `status` is not one of
     // running/waiting_* (e.g. a step boundary persisted as `idle`) all skip it
     // silently, and a throw inside it is swallowed as non-fatal. Any of those
-    // used to leave the operation `running` forever — nothing else retires a
-    // non-Goal op, so it stayed live on the dashboard and blocked its own
+    // used to leave the operation `running` forever — nothing else retires it,
+    // so it stayed live on the dashboard and blocked its own
     // recovery. `settleLive` is idempotent and only matches rows still live, so
     // it cannot overwrite the richer outcome when the dispatch did happen. It
     // also covers a parked row (`waiting_for_human` / `waiting_for_async_tool`):
@@ -619,7 +618,7 @@ export class AbandonOperationService {
     const message = `${ABANDONED_OPERATION_ERROR_PREFIX} ${reason}`;
     // Every abandonment here is a run that stopped making progress (gateway watchdog, a stale
     // lease, an orphaned running row), so it carries its own code rather than the catch-all;
-    // the message keeps the prefix and reason that goal / task recovery match on.
+    // the message keeps the prefix and reason that task recovery matches on.
     const error: ChatMessageError = {
       body: { message, reason },
       message,
@@ -710,7 +709,7 @@ export class AbandonOperationService {
       // Heterogeneous and device runs never have coordinator state, so this is
       // the only terminal they get when the process dies silently. Their hooks
       // (task lifecycle, bot callbacks) must still hear about it — otherwise the
-      // Task keeps a `running` topic forever and a Goal waits on it indefinitely.
+      // Task keeps a `running` topic forever.
       // A newer operation owning the topic means this callback cannot prove which
       // run the hooks belong to, the same rule `heteroFinish` applies.
       if (settled.ownershipUnproven) return;

@@ -3,10 +3,8 @@ import type { NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 
-import { acceptanceRouter } from '../../acceptance';
 import { briefRouter } from '../../brief';
 import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestContext, createTestUser } from './setup';
@@ -70,21 +68,6 @@ describe('task ref boundaries', () => {
     await expect(
       caller.reorderSubtasks({ id: parent.id, order: [a.id, a.identifier] }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-  });
-
-  it('maps acceptance statuses back to requested refs and includes historical identifier subjects', async () => {
-    const task = await model.create({ instruction: 'task' });
-    const acceptances = new AcceptanceModel(testDB, userId);
-    await acceptances.ensureForSubject('task', task.identifier);
-    const caller = acceptanceRouter.createCaller(createTestContext(userId));
-    const result = await caller.listStatusesBySubjects({
-      subjectType: 'task',
-      subjectIds: [task.id, task.identifier.toLowerCase()],
-    });
-    expect(result).toEqual([
-      { status: 'pending', subjectId: task.id },
-      { status: 'pending', subjectId: task.identifier.toLowerCase() },
-    ]);
   });
 
   it('dual-writes checkpoint identifiers and stable pairs, collapsing aliases', async () => {

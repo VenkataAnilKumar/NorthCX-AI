@@ -5,7 +5,7 @@ import { TaskService } from './index';
 
 /**
  * Task detail reads that change state or decorate rows: the heartbeat-timeout
- * auto-pause, clearing its stale error, and the verify verdict on run rows.
+ * auto-pause and clearing its stale error.
  */
 const mocks = vi.hoisted(() => ({
   findByOperations: vi.fn(),
@@ -33,16 +33,6 @@ vi.mock('@/database/models/taskLabel', () => ({
 vi.mock('@/database/models/user', () => ({
   UserModel: { findByIds: vi.fn().mockResolvedValue([]) },
 }));
-vi.mock('@/database/models/goalGraph', () => ({
-  GoalGraphModel: vi.fn(function () {
-    return { findGoalByTaskId: vi.fn().mockResolvedValue(undefined) };
-  }),
-}));
-vi.mock('@/database/models/verifyRun', () => ({
-  VerifyRunModel: vi.fn(function () {
-    return { findByOperations: mocks.findByOperations };
-  }),
-}));
 vi.mock('@/database/models/taskTopic', () => ({
   TaskTopicModel: vi.fn(function () {
     return {
@@ -62,15 +52,11 @@ vi.mock('@/database/models/task', () => ({
       getComments: vi.fn().mockResolvedValue([]),
       getDependencies: vi.fn().mockResolvedValue([]),
       getTreePinnedDocuments: vi.fn().mockResolvedValue({ nodeMap: {}, tree: [] }),
-      getVerifyConfig: vi.fn().mockReturnValue(undefined),
       findById: mocks.findById,
       update: mocks.update,
       updateStatus: mocks.updateStatus,
     };
   }),
-}));
-vi.mock('@/server/services/verify/taskAcceptance', () => ({
-  resolveTaskAcceptance: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('@/server/services/aiAgent', () => ({ AiAgentService: vi.fn() }));
 vi.mock('@/server/services/file/resolveAttachments', () => ({
@@ -158,58 +144,5 @@ describe('TaskService.getTaskDetail state', () => {
 
     expect(mocks.updateStatus).not.toHaveBeenCalled();
     expect(mocks.update).not.toHaveBeenCalled();
-  });
-
-  it("decorates each run row with its verify round's verdict", async () => {
-    mocks.findById.mockResolvedValue(baseTask);
-    mocks.findWithHandoff.mockResolvedValue([
-      {
-        createdAt: new Date('2024-01-02T00:00:00Z'),
-        operationId: 'op-1',
-        seq: 1,
-        status: 'completed',
-        topicId: 'topic-1',
-      },
-      {
-        createdAt: new Date('2024-01-03T00:00:00Z'),
-        operationId: null,
-        seq: 2,
-        status: 'running',
-        topicId: 'topic-2',
-      },
-    ]);
-    mocks.findByOperations.mockResolvedValue(
-      new Map([
-        [
-          'op-1',
-          {
-            acceptanceId: 'acc-1',
-            id: 'run-1',
-            passed: 3,
-            roundIndex: 2,
-            status: 'passed',
-            total: 4,
-          },
-        ],
-      ]),
-    );
-
-    const detail = await service().getTaskDetail('T-1');
-
-    expect(mocks.findByOperations).toHaveBeenCalledWith(['op-1']);
-    expect(detail?.activities?.map((activity) => [activity.id, activity.verify])).toEqual([
-      [
-        'topic-1',
-        {
-          acceptanceId: 'acc-1',
-          passed: 3,
-          roundIndex: 2,
-          runId: 'run-1',
-          status: 'passed',
-          total: 4,
-        },
-      ],
-      ['topic-2', null],
-    ]);
   });
 });

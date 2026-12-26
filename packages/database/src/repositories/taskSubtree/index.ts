@@ -1,9 +1,11 @@
 import type { TaskItem } from '@northcx/types';
+import { and, eq, inArray } from 'drizzle-orm';
 
-import { AcceptanceModel } from '../../models/acceptance';
 import { TaskModel } from '../../models/task';
 import { WorkModel } from '../../models/work';
+import { acceptances } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
+import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /** Why a takeover was refused; checked under the subtree lock. */
 export class TaskTakeOverError extends Error {
@@ -123,10 +125,19 @@ export class TaskSubtreeRepository {
 
     return this.db.transaction(async (tx) => {
       const db = tx as NorthCXDatabase;
-      await new AcceptanceModel(db, this.userId, this.workspaceId).deleteBySubjects(
-        'task',
-        taskIds,
-      );
+      // Checks stored before result checks were removed go with their task.
+      await db
+        .delete(acceptances)
+        .where(
+          and(
+            eq(acceptances.subjectType, 'task'),
+            inArray(acceptances.subjectId, taskIds),
+            buildWorkspaceWhere(
+              { userId: this.userId, workspaceId: this.workspaceId },
+              acceptances,
+            ),
+          ),
+        );
       return this.taskModel(db).deleteByIds(taskIds);
     });
   }

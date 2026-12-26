@@ -1,12 +1,4 @@
 import {
-  ACCEPTANCE_EXTENSION_CLIENT_ID,
-  ACCEPTANCE_EXTENSION_RESOURCE,
-  ACCEPTANCE_REVIEW_SCOPE,
-  ACCEPTANCE_REVIEW_TOKEN_TTL_SECONDS,
-  acceptanceReviewFromResource,
-  siteReviewFromResource,
-} from '@northcx/const';
-import {
   DEVICE_EXEC_JWT_PURPOSE,
   MANAGED_DEVICE_JWT_PURPOSE,
   TUNNEL_ACCESS_JWT_PURPOSE,
@@ -19,11 +11,6 @@ import { calculateJwkThumbprint } from 'jose';
 
 import { authEnv } from '@/envs/auth';
 
-import {
-  isAcceptanceExtensionClient,
-  isAcceptanceReviewClient,
-  isAcceptanceReviewIssued,
-} from './acceptanceReview';
 import { isAudienceAllowedOn } from './businessResources';
 import {
   CLIENT_CREDENTIALS_OWNER_CLAIM,
@@ -40,6 +27,24 @@ const DEVICE_GATEWAY_ONLY_PURPOSES = new Set<unknown>([
   TUNNEL_ACCESS_JWT_PURPOSE,
   WORKSPACE_DEVICE_CONNECT_JWT_PURPOSE,
 ]);
+
+const RETIRED_REVIEW_CLIENTS = new Set<unknown>([
+  'northcx-acceptance',
+  'northcx-acceptance-extension',
+]);
+const RETIRED_REVIEW_AUDIENCE = /^urn:northcx:(?:acceptance[:-]|site:)/;
+
+/**
+ * Tokens given to the removed review toolbar and browser extension. They lived on third-party
+ * preview pages and lasted up to eight hours, so one can outlive the upgrade that removed them; it
+ * must still never pass as an app session.
+ */
+const isRetiredReviewToken = (payload: { aud?: unknown; client_id?: unknown }) => {
+  const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+  return [payload.client_id, ...audiences].some(
+    (value) => RETIRED_REVIEW_CLIENTS.has(value) || RETIRED_REVIEW_AUDIENCE.test(String(value)),
+  );
+};
 
 /**
  * Get JWKS key string from environment
@@ -258,11 +263,10 @@ export const validateOIDCJWT = async (token: string, options: ValidateOIDCJWTOpt
       });
     }
 
-    // Review tokens live on third-party preview pages; they only open the review API.
-    if (isAcceptanceReviewIssued(payload)) {
+    if (isRetiredReviewToken(payload)) {
       throw new TRPCError({
         code: 'UNAUTHORIZED',
-        message: 'Acceptance review tokens are not accepted here',
+        message: 'This token is for a review tool that no longer exists',
       });
     }
 
@@ -313,67 +317,4 @@ export const validateOIDCJWT = async (token: string, options: ValidateOIDCJWTOpt
       message: `JWT token validation failed: ${(error as Error).message}`,
     });
   }
-};
-
-export const verifyAcceptanceReviewJWT = async (token: string) => {
-  const publicKeys = await getVerificationKeys();
-  const { payload } = await verifyJwt(token, publicKeys);
-  const acceptance = acceptanceReviewFromResource(payload.aud);
-  const acceptanceId = acceptance?.acceptanceId;
-  const site = siteReviewFromResource(payload.aud);
-  const clientId = payload.client_id as string | undefined;
-  if (
-    !(isAcceptanceReviewClient(clientId) || isAcceptanceExtensionClient(clientId)) ||
-    (!acceptanceId && !site) ||
-    !payload.sub
-  )
-    throw new Error('Not an acceptance review token');
-  return {
-    acceptanceId,
-    acceptanceOrigin: acceptance?.origin,
-    clientId,
-    expiresAt: payload.exp,
-    site,
-    userId: payload.sub,
-  };
-};
-
-export const verifyAcceptanceExtensionJWT = async (token: string) => {
-  const publicKeys = await getVerificationKeys();
-  const { payload } = await verifyJwt(token, publicKeys);
-  if (
-    !isAcceptanceExtensionClient(payload.client_id as string | undefined) ||
-    payload.aud !== ACCEPTANCE_EXTENSION_RESOURCE ||
-    !payload.sub
-  )
-    throw new Error('Not an acceptance extension token');
-  return { userId: payload.sub };
-};
-
-// The extension trades its own access token for these, so the review API sees
-// the same short-lived, single-target token the page client would get.
-export const signAcceptanceReviewToken = async ({
-  resource,
-  userId,
-}: {
-  resource: string;
-  userId: string;
-}) => {
-  const jwks = getJWKS() as JSONWebKeySet;
-  const signingKey = jwks.keys.find((key) => key.alg === 'RS256' && key.kty === 'RSA')!;
-  const { importJWK, SignJWT } = await import('jose');
-  const kid = signingKey.kid ?? (await calculateJwkThumbprint(signingKey));
-  const expiresAt = Math.floor(Date.now() / 1000) + ACCEPTANCE_REVIEW_TOKEN_TTL_SECONDS;
-  const token = await new SignJWT({
-    client_id: ACCEPTANCE_EXTENSION_CLIENT_ID,
-    scope: ACCEPTANCE_REVIEW_SCOPE,
-  })
-    .setProtectedHeader({ alg: 'RS256', kid, typ: 'at+jwt' })
-    .setAudience(resource)
-    .setSubject(userId)
-    .setIssuedAt()
-    .setJti(crypto.randomUUID())
-    .setExpirationTime(expiresAt)
-    .sign(await importJWK(signingKey, 'RS256'));
-  return { expiresAt, token };
 };

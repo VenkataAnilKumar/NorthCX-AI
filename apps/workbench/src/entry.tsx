@@ -13,7 +13,7 @@ import { workbenchReplicaScope } from './shell/workbenchReplicaScope';
 
 // The Workbench runtime never mounts the user store, so the main SPA's scope
 // would stay the last-known user's partition with nothing to verify it. Its own
-// source keeps public surfaces network-only and lets a private route opt into
+// source persists nothing until a private route opts into
 // hydrate-then-verify by running the session check (`enableWorkbenchIdentity`).
 setReplicaScopeSource(workbenchReplicaScope);
 

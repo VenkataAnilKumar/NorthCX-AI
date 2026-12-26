@@ -7,16 +7,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { AppOriginContext } from './appOriginContext';
 import { useAppOrigin } from './useAppOrigin';
 
-// Use the actual Workbench server adapter: it deliberately has no desktop config.
-vi.mock('@/store/electron', () => import('../../apps/workbench/app/stubs/electronStore'));
+// A server render has no desktop config.
+vi.mock('@/store/electron', () => ({
+  useElectronStore: (selector: (state: object) => unknown) => selector({}),
+}));
 
-const ShareLink = () =>
-  createElement('a', { href: `${useAppOrigin()}/acceptance/report` }, 'Report');
+const ShareLink = () => createElement('a', { href: `${useAppOrigin()}/share/t/report` }, 'Report');
 
 describe('useAppOrigin during SSR', () => {
   it('renders a report link without browser globals or desktop state', () => {
     expect(renderToStaticMarkup(createElement(ShareLink))).toBe(
-      '<a href="/acceptance/report">Report</a>',
+      '<a href="/share/t/report">Report</a>',
     );
   });
 
@@ -27,13 +28,13 @@ describe('useAppOrigin during SSR', () => {
       );
 
     expect(render('https://example.com')).toBe(
-      '<a href="https://example.com/acceptance/report">Report</a>',
+      '<a href="https://example.com/share/t/report">Report</a>',
     );
     expect(render('https://self-hosted.example')).toBe(
-      '<a href="https://self-hosted.example/acceptance/report">Report</a>',
+      '<a href="https://self-hosted.example/share/t/report">Report</a>',
     );
     expect(renderToStaticMarkup(createElement(ShareLink))).toBe(
-      '<a href="/acceptance/report">Report</a>',
+      '<a href="/share/t/report">Report</a>',
     );
   });
 });

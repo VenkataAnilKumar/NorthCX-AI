@@ -91,7 +91,7 @@ interface ComposeContentProps {
 }
 
 /**
- * Writing a rule works like creating a goal: say it in a sentence or paste a document, let the
+ * Say the rule in a sentence or paste a document, let the
  * model draft the rule and its fields, then correct anything before it is saved. "Write it
  * myself" skips the draft and lands on the same review form.
  */

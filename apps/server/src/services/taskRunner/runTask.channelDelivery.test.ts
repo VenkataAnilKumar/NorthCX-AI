@@ -30,7 +30,6 @@ vi.mock('@/server/services/aiAgent', () => ({
 vi.mock('@/server/services/taskLifecycle', () => ({ TaskLifecycleService: vi.fn() }));
 vi.mock('./buildTaskPrompt', () => ({
   buildTaskPrompt: vi.fn().mockResolvedValue({
-    acceptanceEnabled: false,
     fileIds: [],
     prompt: 'do it',
   }),
@@ -57,7 +56,6 @@ describe('TaskRunnerService.runTask Channel delivery', () => {
         .mockResolvedValueOnce({ ...task })
         .mockResolvedValue({ ...task, status: 'running' }),
       getCheckpointConfig: vi.fn().mockReturnValue({}),
-      getReviewConfig: vi.fn().mockReturnValue(undefined),
       incrementTopicCount: vi.fn(),
       lockForUpdate: vi.fn().mockResolvedValue(true),
       update: vi.fn(),

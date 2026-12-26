@@ -44,7 +44,7 @@ export const resolveActiveHeteroOperationPrincipal = async (params: {
    * Every other check still runs, and neither callback can write anything to a
    * terminal operation: the service refuses them on the same status, which is
    * exactly the answer they exist to deliver. Live-work capabilities
-   * (`model:invoke`, token renewal, goal mutations) must never set this.
+   * (`model:invoke`, token renewal) must never set this.
    */
   allowTerminalOperation?: boolean;
   capability: HeteroOperationCapability;

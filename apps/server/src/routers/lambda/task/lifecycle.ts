@@ -6,7 +6,6 @@ import { TaskArchiveModel } from '@/database/models/taskArchive';
 import { TaskLabelError, TaskLabelModel } from '@/database/models/taskLabel';
 import { router } from '@/libs/trpc/lambda';
 import { markSilentTRPCErrorLog } from '@/libs/trpc/utils/errorLogger';
-import { assertNotInOpenGoal } from '@/server/services/task/archiveGuard';
 import { notifyAssignedBestEffort } from '@/server/services/task/assignmentNotification';
 import { checkTaskDeliveryConfig } from '@/server/services/task/channelDelivery';
 import {
@@ -20,11 +19,10 @@ import {
   scheduleTimezoneSchema,
 } from '@/server/services/task/scheduleValidation';
 import { normalizeTaskConfig, resolveTaskOrThrow } from '@/server/services/task/utils';
-import { AcceptanceService } from '@/server/services/verify/acceptanceService';
 import { hasWorkspaceScopedPermission } from '@/server/services/workspacePermission';
 import { TransferErrorCode } from '@/types/transferError';
 
-import { idInput, taskProcedureWrite, taskVerifyConfigPatchSchema } from './procedures';
+import { idInput, taskProcedureWrite } from './procedures';
 
 // Priority: 0=None, 1=Urgent, 2=High, 3=Normal, 4=Low
 // Unknown fields are stripped, including the removed identifierPrefix. Released
@@ -57,18 +55,12 @@ const createSchema = z.object({
   // assignee agent's visibility (private agent → private task). UI surfaces
   // such as the top-level "Tasks" create form pass it explicitly.
   visibility: z.enum(['private', 'public']).optional(),
-  // Removed contract, kept so the server can recognise it. A task no longer
-  // carries a goal — the Goal Graph owns execution and dispatches its own Work
-  // Tasks — and silently dropping this field would let a released client report
-  // that a goal started when only an ordinary task exists.
-  goal: z.unknown().optional(),
 });
 
 export const lifecycleRouter = router({
   /**
    * Read a composer draft and report what it means — a name, the outcome as
-   * understood, the questions that would change the deliverable, and whether
-   * it is really a standing goal. Returns a reading only; nothing is created.
+   * understood and the questions that would change the deliverable. Returns a reading only; nothing is created.
    */
   analyzeIntent: taskProcedureWrite
     .input(
@@ -130,14 +122,7 @@ export const lifecycleRouter = router({
       }
     }),
   create: taskProcedureWrite.input(createSchema).mutation(async ({ input, ctx }) => {
-    const { context, goal: legacyGoal, labelIds, ...createInput } = input;
-    if (legacyGoal !== undefined) {
-      throw new TRPCError({
-        code: 'BAD_REQUEST',
-        message:
-          'Creating a goal through task.create is no longer supported. Reload the app, then create the goal again.',
-      });
-    }
+    const { context, labelIds, ...createInput } = input;
     assertResultingScheduleValid(null, createInput);
     await assertPreciseScheduleAllowed(
       { userId: ctx.userId, workspaceId: ctx.workspaceId },
@@ -171,38 +156,17 @@ export const lifecycleRouter = router({
       createInput.config,
     );
     try {
-      const parsedVerify = taskVerifyConfigPatchSchema.safeParse(createInput.config?.verify);
-      const { verify: _legacyVerify, ...taskConfig } = createInput.config ?? {};
       const task = await ctx.taskService.createTask({
         ...createInput,
         ...(origin && { context: { origin } }),
         parentTaskId: createInput.parentTaskId
           ? (await resolveTaskOrThrow(ctx.taskModel, createInput.parentTaskId)).id
           : undefined,
-        config: await normalizeTaskConfig(
-          ctx.taskModel,
-          parsedVerify.success ? taskConfig : createInput.config,
-        ),
+        config: await normalizeTaskConfig(ctx.taskModel, createInput.config),
       });
       try {
-        // Labels first: their links cascade with the task on rollback, while an
-        // acceptance (no FK to its subject) would outlive a later failure here.
         if (labelIds?.length) {
           task.labels = await labelModel.addTaskLabels(task.id, labelIds);
-        }
-        if (parsedVerify.success) {
-          const { requirement, ...rawConfig } = parsedVerify.data;
-          const config = Object.fromEntries(
-            Object.entries(rawConfig).filter(([, value]) => value != null),
-          );
-          await new AcceptanceService(
-            ctx.serverDB,
-            ctx.userId,
-            ctx.workspaceId ?? undefined,
-          ).ensureForSubject('task', task.id, {
-            config,
-            requirement: requirement ?? undefined,
-          });
         }
       } catch (error) {
         await ctx.taskModel.delete(task.id).catch(() => {});
@@ -265,13 +229,6 @@ export const lifecycleRouter = router({
       try {
         const task = await resolveTaskOrThrow(ctx.taskModel, input.id);
         // Same scope as delete: any member who can edit tasks, whoever created it.
-        if (input.archived) {
-          await assertNotInOpenGoal(
-            ctx.serverDB,
-            { userId: ctx.userId, workspaceId: ctx.workspaceId ?? undefined },
-            task,
-          );
-        }
         const archiveModel = new TaskArchiveModel(
           ctx.serverDB,
           ctx.userId,

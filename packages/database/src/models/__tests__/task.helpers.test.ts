@@ -1,13 +1,9 @@
 // @vitest-environment node
-import type { TaskItem } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { isUniqueViolation } from '../../utils/uniqueViolation';
 import { checkpointTaskMatcher, checkpointTaskPairsMatch } from '../task/checkpoint';
-import { getVerifyConfig } from '../task/config';
 import { isTaskIdentifierUniqueViolation, withStaleReposCleared } from '../task/utils';
-
-const asTask = (config: unknown) => ({ config }) as TaskItem;
 
 describe('task checkpoint helpers', () => {
   it('treats missing legacy ids as an empty label list', () => {
@@ -19,19 +15,6 @@ describe('task checkpoint helpers', () => {
     const matches = checkpointTaskMatcher(undefined, undefined);
 
     expect(matches({ id: 'task_a', identifier: 'T-1' })).toBe(false);
-  });
-});
-
-describe('task getVerifyConfig', () => {
-  it('carries a legacy review that only sets maxIterations', () => {
-    expect(getVerifyConfig(asTask({ review: { maxIterations: 3 } }))).toEqual({
-      enabled: undefined,
-      maxIterations: 3,
-    });
-  });
-
-  it('ignores a legacy review without gate fields', () => {
-    expect(getVerifyConfig(asTask({ review: { rubrics: [] } }))).toBeUndefined();
   });
 });
 

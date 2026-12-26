@@ -37,7 +37,6 @@ vi.mock('@/server/services/brief', () => ({
     return service;
   }),
 }));
-vi.mock('../_helpers/goalBriefAction', () => ({ applyGoalBriefAction: vi.fn(async () => false) }));
 vi.mock('@/server/services/user/notify', () => ({ notifyUsers: mockNotifyUsers }));
 
 const { briefRouter } = await import('../brief');

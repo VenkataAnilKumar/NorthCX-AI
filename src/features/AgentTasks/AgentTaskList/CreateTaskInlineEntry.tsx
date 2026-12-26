@@ -24,7 +24,6 @@ import GeneratingBorder from '@/components/GeneratingBorder';
 import InlineErrorText from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { ICON_SIZE } from '@/const/iconSize';
-import { createGoalModal } from '@/features/AgentGoals/CreateGoalModal';
 import { EditorCanvas } from '@/features/EditorCanvas';
 import {
   getAttachmentFileIdsFromEditor,
@@ -77,7 +76,6 @@ import {
 import {
   answeredClarifications,
   buildConfirmedDraft,
-  buildGoalSeed,
   type ClarificationAnswers,
   shouldConfirmIntent,
 } from './taskIntent';
@@ -722,39 +720,6 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
   // what was picked before the user chose to skip.
   const handleSkipIntent = useCallback(() => confirmIntentWith({}), [confirmIntentWith]);
 
-  // Hands the draft (and any answers already given) to the goal modal, then
-  // drops back to composing: the goal flow owns the outcome from here, and the
-  // untouched draft is still in the editor if the user backs out of it.
-  const handleSwitchToGoal = useCallback(() => {
-    const draft = readDraft();
-    if (!analysis || !draft) return;
-
-    const seed = buildGoalSeed({
-      analysis,
-      answers: intentAnswers,
-      heading: t('taskIntent.answersHeading'),
-      instruction: draft.instruction,
-    });
-
-    createGoalModal({
-      agentId: assigneeAgentId,
-      initialRequirement: seed.requirement,
-      initialTitle: intentTitle.trim() || seed.title,
-      onCreated: resetComposer,
-      projectId: createProjectId,
-    });
-    setAnalysis(null);
-  }, [
-    analysis,
-    assigneeAgentId,
-    createProjectId,
-    intentAnswers,
-    intentTitle,
-    readDraft,
-    resetComposer,
-    t,
-  ]);
-
   const isReviewing = Boolean(analysis);
 
   // Cmd+Enter means "the primary action of what is on screen": submit the
@@ -800,7 +765,6 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
             onBack={() => setAnalysis(null)}
             onConfirm={handleConfirmIntent}
             onSkip={handleSkipIntent}
-            onSwitchToGoal={handleSwitchToGoal}
             onTitleChange={setIntentTitle}
           />
         )}

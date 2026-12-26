@@ -58,11 +58,10 @@ run commands.
 | \`lh work\` | Show files and links you produced as Work cards under your reply (create, update) | \`references/work\` |
 | \`lh memory\` | User memory management (identity, activity, preference) | \`references/memory\` |
 | \`lh search\` / \`lh recall\` | Search local resources or the web / recall past work in a time window | \`references/search\` |
-| \`lh gen\` | Content generation (text, image, video, TTS, ASR) | \`references/generate\` |
+| \`lh gen\` | Generate text or JSON, turn text into speech and speech into text | \`references/generate\` |
 | \`lh emoji\` | The user's custom emojis / stickers: draw one or a set, add images, list, remove | \`references/emoji\` |
 | \`lh project\` | Projects | \`references/project\` |
 | \`lh task\` | Tasks, dependencies and task documents | \`references/task\` |
-| \`lh goal\` | Long-running goal graphs | \`references/goal\` |
 | \`lh trace\` | Inspect and replay recorded agent runs | \`references/trace\` |
 | \`lh skill\` | Skill management (install, create, manage) | \`references/skill\` |
 | \`lh model\` | AI model management | \`references/model\` |
@@ -74,8 +73,6 @@ run commands.
 | \`lh quota\` | Subscription quota (5h / weekly windows) of the Claude Code / Codex / Kimi Code accounts agents run on | \`references/quota\` |
 | \`lh device\` | The user's connected machines: list them, run commands on one (\`lh device exec\`) | \`references/device\` |
 | \`lh whoami\` / \`lh usage\` / \`lh user\` / \`lh notification\` / \`lh migrate\` | Account, usage, settings, notification settings and imports (top-level commands, not a \`config\` module) | \`references/config\` |
-
-For \`lh acceptance\`, activate the \`acceptance\` skill instead of reading a reference here.
 
 # Workspace scope
 
@@ -114,11 +111,11 @@ lh kb create-doc <kbId> -t "Meeting Notes" -c "..."
 # Search messages
 lh message search "deployment issue" --since 7d
 
-# Recall everything about a topic from last week (messages, topics, goals, pages)
+# Recall everything about a topic from last week (messages, topics, pages)
 lh recall "replica" --since 2026-10-12 --until 2026-10-18
 
-# Generate an image (omit -m/-p to use the same default model as the web image page)
-lh gen image "a sunset over mountains"
+# Turn text into speech
+lh gen tts "Your order is on its way" -o order.mp3
 
 # Run an agent
 lh agent run -a <agentId> -p "Summarize today's tasks"

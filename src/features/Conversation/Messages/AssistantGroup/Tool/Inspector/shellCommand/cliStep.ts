@@ -285,49 +285,16 @@ const vercelStep = (arguments_: readonly string[]): ShellCommandTitle | null => 
   }
 };
 
-const northcxHubStep = (arguments_: readonly string[]): ShellCommandTitle | null => {
-  const [group = '', verb = '', ...rest] = positionals(arguments_);
-  if (group !== 'acceptance') return null;
-  switch (verb) {
-    case 'preflight': {
-      return step('acceptance.preflight');
-    }
-    case 'view':
-    case 'get': {
-      return step('acceptance.view', rest.at(0));
-    }
-    case 'feedback': {
-      return step('acceptance.feedback', rest.at(0));
-    }
-    case 'list': {
-      return step('acceptance.list');
-    }
-    case 'publish': {
-      return step('acceptance.publish');
-    }
-    case 'run': {
-      return rest[0] === 'ingest' ? step('acceptance.ingest') : null;
-    }
-    case 'link-pr': {
-      return step('acceptance.linkPr', numberReference(rest.at(1)) ?? rest.at(1));
-    }
-    default: {
-      return null;
-    }
-  }
-};
-
 const CLI_STEPS: Readonly<
   Record<string, ((arguments_: readonly string[]) => ShellCommandTitle | null) | undefined>
 > = {
   gh: ghStep,
-  lh: northcxHubStep,
   vc: vercelStep,
   vercel: vercelStep,
 };
 
 /**
- * Reads one unwrapped command of `gh`, `vc`, or `lh`. `'other'` for a
+ * Reads one unwrapped command of `gh` or `vc`. `'other'` for a
  * subcommand this module does not name, which still titles as the command
  * line; `null` for anything else.
  */

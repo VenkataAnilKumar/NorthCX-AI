@@ -1,4 +1,4 @@
-import { ABANDONED_OPERATION_ERROR_PREFIX, LEASE_EXPIRED_ERROR } from '@northcx/const/goal';
+import { ABANDONED_OPERATION_ERROR_PREFIX, LEASE_EXPIRED_ERROR } from '@northcx/const/taskRun';
 import { extractErrorMessage } from '@northcx/model-runtime/errors';
 import debug from 'debug';
 
@@ -8,7 +8,7 @@ import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TaskRunClaimRepo } from '@/database/repositories/taskRunClaim';
 import type { NorthCXDatabase } from '@/database/type';
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
-import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
+import { resolveFailedRunStatus } from '@/server/services/taskRunner/failedRunStatus';
 
 import { TaskLifecycleService } from './index';
 
@@ -20,9 +20,7 @@ const log = debug('task-lifecycle:reconcile');
  *
  * The operation is settled *before* its `onComplete` hook is dispatched, so this
  * window is what keeps the sweep from racing the normal path — including a hook
- * whose first delivery fails and is retried. It is deliberately the same order
- * of magnitude as the goal sweep's own stale window: both are looking for the
- * same class of lost delivery, just from opposite ends of the graph.
+ * whose first delivery fails and is retried.
  */
 export const ORPHANED_RUN_GRACE_MS = 15 * 60 * 1000;
 
@@ -55,14 +53,12 @@ export interface ReconcileOrphanedRunsResult {
  * `onComplete` webhook. That delivery is fire-and-forget, so when it is lost —
  * the watchdog abandoning a run is the common case — nothing settles the rows
  * and the Task keeps a `running` run forever. Downstream, that
- * stale row reads as a live run: the Goal view shows the dead attempt's frozen
- * heartbeat, and the coordinator parks on it instead of recovering.
+ * stale row reads as a live run and blocks the next one.
  *
  * This is the second entry point into the same `TaskLifecycleService`, not a
  * parallel implementation of it: the converge drives `onTopicComplete` with the
  * outcome the run actually had, so every Task kind keeps the behaviour it would
- * have got from the hook — automation fuse arithmetic, the goal retry for a lost
- * run, the error brief, the verify boundary.
+ * have got from the hook — automation fuse arithmetic, the failure notice.
  */
 export const reconcileOrphanedTaskRuns = async (
   db: NorthCXDatabase,
@@ -191,14 +187,11 @@ const handBackClaimedRun = async (
  *
  * The operation's own recorded failure is preferred, so a device-offline run or
  * a watchdog abandonment keeps its specific classification — `resolveFailedRunStatus`
- * reads this text for the run row, and the Goal coordinator's `isLostRunError`
- * decides retry-versus-human-gate from it.
+ * reads this text for the run row.
  *
  * With nothing recorded, the run is settled as a lost run rather than as a
  * judged failure: no delivery ever happened, nobody judged the work, and
- * `LEASE_EXPIRED_ERROR` is the existing vocabulary for exactly that. Settling it
- * as an unrecoverable failure instead would open a decision gate for work that
- * only needs another attempt.
+ * `LEASE_EXPIRED_ERROR` is the existing vocabulary for exactly that.
  *
  * The runner reuses it for a leftover run that blocks a new one (see
  * `taskRunner/runConflict`), so both paths classify a dead run the same way.

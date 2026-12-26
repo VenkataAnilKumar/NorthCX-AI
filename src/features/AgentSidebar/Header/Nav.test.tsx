@@ -64,7 +64,6 @@ const permissionMock = vi.hoisted(() => ({
 }));
 const labMock = vi.hoisted(() => ({
   enableSelfLearning: true,
-  enableGoals: true,
 }));
 const resourceAccessMock = vi.hoisted(() => ({ canEditResource: true, isAccessResolved: true }));
 vi.mock('@/features/ResourcePermission/useResourceAccess', () => ({
@@ -205,7 +204,6 @@ describe('Agent sidebar header nav', () => {
     permissionMock.create_content = true;
     permissionMock.edit_own_content = true;
     labMock.enableSelfLearning = true;
-    labMock.enableGoals = true;
     resourceAccessMock.canEditResource = true;
     resourceAccessMock.isAccessResolved = true;
     platformMock.isMacDesktop = true;
@@ -345,12 +343,11 @@ describe('Agent sidebar header nav', () => {
     expect(screen.getByRole('button', { name: 'title' })).toBeInTheDocument();
   });
 
-  it('opens the combined entry even when a previous Goals preference is false', () => {
-    labMock.enableGoals = false;
+  it('opens the task list from the tasks entry', () => {
     usePathnameMock.mockReturnValue('/agent/agt_eH4zL98zBx5u');
 
     render(<Nav />);
-    fireEvent.click(screen.getByRole('button', { name: 'tab.goalsAndTasks' }));
+    fireEvent.click(screen.getByRole('button', { name: 'tab.tasks' }));
 
     expect(switchTopicMock).toHaveBeenCalledWith(null, { skipRefreshMessage: true });
     expect(pushMock).toHaveBeenCalledWith('/agent/agt_eH4zL98zBx5u/tasks', {
@@ -358,31 +355,27 @@ describe('Agent sidebar header nav', () => {
     });
   });
 
-  it.each([
-    '/agent/agt_eH4zL98zBx5u/goals',
-    '/agent/agt_eH4zL98zBx5u/goal/example',
-    '/agent/agt_eH4zL98zBx5u/tasks',
-    '/agent/agt_eH4zL98zBx5u/task/task_2FCHvjS7d4CA',
-  ])('keeps the tasks entry active on %s', (pathname) => {
-    usePathnameMock.mockReturnValue(pathname);
+  it.each(['/agent/agt_eH4zL98zBx5u/tasks', '/agent/agt_eH4zL98zBx5u/task/task_2FCHvjS7d4CA'])(
+    'keeps the tasks entry active on %s',
+    (pathname) => {
+      usePathnameMock.mockReturnValue(pathname);
 
-    render(<Nav />);
+      render(<Nav />);
 
-    expect(screen.getByRole('button', { name: 'tab.goalsAndTasks' })).toHaveAttribute(
-      'data-active',
-      'true',
-    );
-  });
+      expect(screen.getByRole('button', { name: 'tab.tasks' })).toHaveAttribute(
+        'data-active',
+        'true',
+      );
+    },
+  );
 
-  it('opens scheduled tasks from their own entry below tasks and goals', () => {
+  it('opens scheduled tasks from their own entry below tasks', () => {
     usePathnameMock.mockReturnValue('/agent/agt_eH4zL98zBx5u');
 
     render(<Nav />);
 
     const labels = screen.getAllByRole('button').map((button) => button.textContent);
-    expect(labels.indexOf('taskList.scheduled.title')).toBe(
-      labels.indexOf('tab.goalsAndTasks') + 1,
-    );
+    expect(labels.indexOf('taskList.scheduled.title')).toBe(labels.indexOf('tab.tasks') + 1);
     fireEvent.click(screen.getByRole('button', { name: 'taskList.scheduled.title' }));
 
     expect(switchTopicMock).toHaveBeenCalledWith(null, { skipRefreshMessage: true });
@@ -429,7 +422,7 @@ describe('Agent sidebar header nav', () => {
       'data-active',
       'true',
     );
-    expect(screen.getByRole('button', { name: 'tab.goalsAndTasks' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'tab.tasks' })).toHaveAttribute(
       'data-active',
       'false',
     );
@@ -510,9 +503,7 @@ describe('Agent sidebar header nav', () => {
     expect(screen.getByRole('banner')).toContainElement(
       screen.getByRole('button', { name: 'tab.profile' }),
     );
-    expect(labels).not.toContain('goalList.title');
-    expect(labels).not.toContain('tab.tasks');
-    fireEvent.click(screen.getByRole('button', { name: 'tab.goalsAndTasks' }));
+    fireEvent.click(screen.getByRole('button', { name: 'tab.tasks' }));
     expect(pushMock).toHaveBeenCalledWith('/agent/agt_eH4zL98zBx5u/tasks', {
       query: { collection: null },
     });

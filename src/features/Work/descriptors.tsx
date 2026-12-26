@@ -4,7 +4,6 @@ import { classifyEditedFile, getBasename } from '@northcx/builtin-tools/fileEdit
 import {
   type CollectionWorkItem,
   type ExternalWorkResourceType,
-  type ListedWorkType,
   type WorkListItem,
   workProviderOfResourceType,
   type WorkSkillProvider,
@@ -318,7 +317,7 @@ export const getCollectionImageCount = (item: WorkItemOfType<'collection'>): num
   getCollectionItems(item)?.length ?? null;
 
 export const WORK_TYPE_DESCRIPTORS: {
-  [T in ListedWorkType]: WorkTypeDescriptor<WorkItemOfType<T>>;
+  [T in WorkType]: WorkTypeDescriptor<WorkItemOfType<T>>;
 } = {
   canvas: {
     getDescription: (item) => item.description?.trim() ?? null,

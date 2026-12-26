@@ -2,9 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { normalizeIntent, normalizeSynthesis, TaskIntentService } from './intent';
 
-const { generateObject, resolveGoalModelConfig } = vi.hoisted(() => ({
+const { generateObject, getUserSettings } = vi.hoisted(() => ({
   generateObject: vi.fn(),
-  resolveGoalModelConfig: vi.fn(),
+  getUserSettings: vi.fn(),
+}));
+
+vi.mock('@/database/models/user', () => ({
+  UserModel: vi.fn(function () {
+    return { getUserSettings };
+  }),
 }));
 
 vi.mock('@/server/services/aiGeneration', () => ({
@@ -13,13 +19,9 @@ vi.mock('@/server/services/aiGeneration', () => ({
   }),
 }));
 
-vi.mock('@/server/services/goal/modelConfig', () => ({ resolveGoalModelConfig }));
-
 const wellFormed = {
   clarifications: [],
   confidence: 'high',
-  kind: 'task',
-  kindReason: 'A single deliverable.',
   refinedInstruction: 'Fix the typo in the README title.',
   summary: 'You want the README typo fixed.',
   title: 'Fix README typo',
@@ -28,7 +30,9 @@ const wellFormed = {
 describe('TaskIntentService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    resolveGoalModelConfig.mockResolvedValue({ model: 'mini', provider: 'openai' });
+    getUserSettings.mockResolvedValue({
+      systemAgent: { taskDraft: { model: 'mini', provider: 'openai' } },
+    });
     generateObject.mockResolvedValue(wellFormed);
   });
 
@@ -46,7 +50,7 @@ describe('TaskIntentService', () => {
       }),
       expect.objectContaining({
         tracing: {
-          promptVersion: 'v1',
+          promptVersion: 'v2',
           scenario: 'task_intent',
           schemaName: 'task_intent',
         },

@@ -33,14 +33,10 @@ vi.mock('@/libs/swr', async (importOriginal) => {
 const wrapper = ({ children }: PropsWithChildren) =>
   createElement(SWRConfig, { value: { dedupingInterval: 0, provider: () => new Map() } }, children);
 
-const GOAL: InternalLinkReference = { goalId: 'goal_1', pathname: '/goal/goal_1', type: 'goal' };
-const graph = (title: string, status = 'running') => ({
-  decisions: [],
-  goal: { requirement: 'Ship the replica migration', status, title },
-  nodes: [
-    { kind: 'task', status: 'resolved' },
-    { kind: 'task', status: 'running' },
-  ],
+const TASK: InternalLinkReference = { pathname: '/task/T-1', taskId: 'T-1', type: 'task' };
+const detail = (name: string, description = 'Ship the replica migration') => ({
+  data: { description, identifier: 'T-1', name },
+  success: true,
 });
 
 const pending = () => new Promise<never>(() => {});
@@ -49,23 +45,23 @@ const pending = () => new Promise<never>(() => {});
 const reload = async () => {
   cleanup();
   vi.resetModules();
-  const [{ useEntityPreview }, { goalService }, { useGoalStore }] = await Promise.all([
+  const [{ useEntityPreview }, { taskService }, { useTaskStore }] = await Promise.all([
     import('./useEntityPreview'),
-    import('@/services/goal'),
-    import('@/store/goal'),
+    import('@/services/task'),
+    import('@/store/task'),
   ]);
-  const getGraph = vi.spyOn(goalService, 'getGraph');
-  const renderPreview = () => renderHook(() => useEntityPreview(GOAL, true), { wrapper });
+  const getDetail = vi.spyOn(taskService, 'getDetail');
+  const renderPreview = () => renderHook(() => useEntityPreview(TASK, true), { wrapper });
   /** The link label and its hover card (or the same entity linked twice) on one screen. */
   const renderTwo = () =>
     renderHook(
       () => {
-        useEntityPreview(GOAL, true);
-        return useEntityPreview(GOAL, true);
+        useEntityPreview(TASK, true);
+        return useEntityPreview(TASK, true);
       },
       { wrapper },
     );
-  return { getGraph, renderPreview, renderTwo, useGoalStore };
+  return { getDetail, renderPreview, renderTwo, useTaskStore };
 };
 
 /** Let the server answer reach the persisted copy before the next reload. */
@@ -77,7 +73,7 @@ const settle = () =>
 /** Persist one server answer in the current scope. */
 const remember = async (title: string) => {
   const first = await reload();
-  first.getGraph.mockResolvedValue(graph(title) as never);
+  first.getDetail.mockResolvedValue(detail(title) as never);
   const { result } = first.renderPreview();
   await waitFor(() => expect(result.current.title).toBe(title));
   await settle();
@@ -97,7 +93,7 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
     await remember('Replica migration');
 
     const second = await reload();
-    second.getGraph.mockImplementation(pending);
+    second.getDetail.mockImplementation(pending);
     const { result } = second.renderPreview();
     await settle();
 
@@ -105,12 +101,12 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
     expect(result.current.preview?.description).toBe('Ship the replica migration');
   });
 
-  it('treats remembered statuses as unconfirmed until the server answers', async () => {
+  it('treats a remembered preview as unconfirmed until the server answers', async () => {
     await remember('Replica migration');
 
     const second = await reload();
     let answer!: (value: unknown) => void;
-    second.getGraph.mockImplementation(
+    second.getDetail.mockImplementation(
       () =>
         new Promise((resolve) => {
           answer = resolve;
@@ -121,19 +117,19 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
     expect(result.current.isConfirmed).toBe(false);
 
     await act(async () => {
-      answer(graph('Replica migration', 'achieved'));
+      answer(detail('Replica migration', 'The migration is live'));
     });
     await waitFor(() => expect(result.current.isConfirmed).toBe(true));
-    expect(result.current.preview?.goal?.status).toBe('achieved');
+    expect(result.current.preview?.description).toBe('The migration is live');
   });
 
   it('keeps the remembered preview when the refresh fails', async () => {
     await remember('Replica migration');
 
     const second = await reload();
-    second.getGraph.mockRejectedValue(new Error('offline'));
+    second.getDetail.mockRejectedValue(new Error('offline'));
     const { result } = second.renderPreview();
-    await waitFor(() => expect(second.getGraph).toHaveBeenCalled());
+    await waitFor(() => expect(second.getDetail).toHaveBeenCalled());
     await settle();
 
     expect(result.current.title).toBe('Replica migration');
@@ -143,16 +139,16 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
     await remember('Replica migration');
 
     const second = await reload();
-    // `goal.graph` rejects a deleted goal with NOT_FOUND.
-    second.getGraph.mockRejectedValue(
-      Object.assign(new Error('Goal not found'), { data: { code: 'NOT_FOUND' } }),
+    // `task.detail` rejects a deleted task with NOT_FOUND.
+    second.getDetail.mockRejectedValue(
+      Object.assign(new Error('Task not found'), { data: { code: 'NOT_FOUND' } }),
     );
     const { result } = second.renderPreview();
     await waitFor(() => expect(result.current.preview).toBeUndefined());
     await settle();
 
     const third = await reload();
-    third.getGraph.mockImplementation(pending);
+    third.getDetail.mockImplementation(pending);
     const reloaded = third.renderPreview();
     await settle();
 
@@ -162,15 +158,15 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
 
   it('drops the title another surface loaded once the server says the entity is gone', async () => {
     const first = await reload();
-    // The goal was opened earlier in the session, so its graph is still in the goal store.
-    first.useGoalStore.setState({
-      goalGraphById: { goal_1: { goal: { title: 'Stale goal title' } } as never },
+    // The task was opened earlier in the session, so its detail is still in the task store.
+    first.useTaskStore.setState({
+      taskDetailMap: { 'T-1': { identifier: 'T-1', name: 'Stale task title' } as never },
     });
-    first.getGraph.mockRejectedValue(
-      Object.assign(new Error('Goal not found'), { data: { code: 'NOT_FOUND' } }),
+    first.getDetail.mockRejectedValue(
+      Object.assign(new Error('Task not found'), { data: { code: 'NOT_FOUND' } }),
     );
     const { result } = first.renderPreview();
-    await waitFor(() => expect(first.getGraph).toHaveBeenCalled());
+    await waitFor(() => expect(first.getDetail).toHaveBeenCalled());
     await settle();
 
     expect(result.current.title).toBeUndefined();
@@ -180,7 +176,7 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
     await remember('Replica migration');
 
     const second = await reload();
-    second.getGraph.mockImplementation(pending);
+    second.getDetail.mockImplementation(pending);
     scope.current = `entity-preview-user-${randomUUID()}:ws-2`;
     const { result } = second.renderPreview();
     await settle();
@@ -191,10 +187,10 @@ describe('useEntityPreview across a reload', { timeout: 60_000 }, () => {
 
   it('asks the server once for the same entity mounted twice', async () => {
     const first = await reload();
-    first.getGraph.mockResolvedValue(graph('Replica migration') as never);
+    first.getDetail.mockResolvedValue(detail('Replica migration') as never);
     first.renderTwo();
     await settle();
 
-    expect(first.getGraph).toHaveBeenCalledTimes(1);
+    expect(first.getDetail).toHaveBeenCalledTimes(1);
   });
 });

@@ -3,13 +3,11 @@ import { memo } from 'react';
 
 import { densityVars } from '@/styles/densityVars';
 
-import TaskAcceptance from './TaskAcceptance';
 import TaskActivities from './TaskActivities';
 import TaskArtifacts from './TaskArtifacts';
 import { taskDetailLayoutStyles as styles } from './taskDetailLayoutStyles';
 import TaskDetailTitleInput from './TaskDetailTitleInput';
 import { TaskFusePauseNotice } from './TaskFusePauseNotice';
-import TaskGoalBar from './TaskGoalBar';
 import TaskInstruction from './TaskInstruction';
 import TaskParentBar from './TaskParentBar';
 import TaskProperties from './TaskProperties';
@@ -28,7 +26,6 @@ const TaskDetailSections = memo(() => {
       <div className={styles.grid}>
         <Flexbox className={styles.main} gap={12}>
           <div className={styles.meta}>
-            <TaskGoalBar />
             <TaskParentBar />
           </div>
           <TaskDetailTitleInput />
@@ -40,7 +37,6 @@ const TaskDetailSections = memo(() => {
         </div>
         <Flexbox className={styles.body} gap={densityVars.space4xl}>
           <TaskInstruction />
-          <TaskAcceptance />
           <TaskSubtasks />
           <TaskArtifacts />
           <TaskActivities />

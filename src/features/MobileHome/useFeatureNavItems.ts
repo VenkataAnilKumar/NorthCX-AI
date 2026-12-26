@@ -16,8 +16,7 @@ const HIDDEN_KEYS = new Set<string>([
 ]);
 
 /**
- * The desktop sidebar's destinations (tasks, goals, resources, pages, memory,
- * generation, …) for the mobile home shortcuts. Built from `useNavLayout`, so
+ * The desktop sidebar's destinations (tasks, resources, pages, memory, …) for the mobile home shortcuts. Built from `useNavLayout`, so
  * the lab, feature-flag and workspace rules that hide an item on desktop hide
  * it here too.
  */

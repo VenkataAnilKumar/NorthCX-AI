@@ -30,7 +30,7 @@ vi.mock('@/server/services/document', () => ({ DocumentService: vi.fn() }));
 vi.mock('@/database/models/file', () => ({
   FileModel: vi.fn(function () {
     // The file its upload settled into, under the same content hash.
-    const findById = vi.fn().mockResolvedValue({ fileHash: 'evidence-hash' });
+    const findById = vi.fn().mockResolvedValue({ fileHash: 'image-hash' });
     return { checkHash: mocks.checkHash, create: mocks.create, findById };
   }),
 }));
@@ -54,20 +54,15 @@ vi.mock('@/server/services/fileUpload', () => ({
 
 const upload = {
   fileType: 'image/png',
-  hash: 'evidence-hash',
+  hash: 'image-hash',
   metadata: {},
-  name: 'R11-ENV-recheck.png',
+  name: 'chart.png',
   size: 100,
-  url: 'files/2026-10-21/evidence-hash.png',
+  url: 'files/2026-10-21/image-hash.png',
 };
 
 const operationCaller = (
-  capabilities = [
-    'hetero:ingest',
-    'hetero:finish',
-    'hetero:intervention:read',
-    'acceptance:evidence',
-  ],
+  capabilities = ['hetero:ingest', 'hetero:finish', 'hetero:intervention:read'],
 ) =>
   uploadRouter.createCaller({
     heteroOperationCapabilities: capabilities,
@@ -76,26 +71,28 @@ const operationCaller = (
     workspaceId: 'workspace-1',
   } as any);
 
-const chatRunCaller = () =>
-  operationCaller(['hetero:ingest', 'hetero:finish', 'hetero:intervention:read']);
-
 describe('uploadRouter.createFile with a run operation token', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.checkHash.mockResolvedValue({ isExist: false });
-    mocks.create.mockResolvedValue({ id: 'evidence-file' });
+    mocks.create.mockResolvedValue({ id: 'tool-image' });
   });
 
-  it('files the upload as private acceptance evidence', async () => {
-    // The acceptance CLI uploads evidence with no source or visibility. Under the
-    // run's token it must not land in the creator's resource library.
-    await operationCaller().createFile(upload);
+  it.each([
+    ['names it', { source: FileSource.ToolResult }],
+    // The image uploader of a CLI already on a device sends no source.
+    ['names no source', {}],
+  ])('files a private tool-result image when the upload %s', async (_label, extra) => {
+    await expect(operationCaller().createFile({ ...upload, ...extra })).resolves.toEqual({
+      id: 'tool-image',
+      url: 'https://example.com/f/tool-image',
+    });
 
     expect(mocks.create).toHaveBeenCalledWith(
       expect.objectContaining({
         knowledgeBaseId: undefined,
         parentId: undefined,
-        source: FileSource.Acceptance,
+        source: FileSource.ToolResult,
         visibility: 'private',
       }),
       true,
@@ -107,9 +104,18 @@ describe('uploadRouter.createFile with a run operation token', () => {
     ['a document parent', { parentId: 'docs_owner_folder' }],
     ['a knowledge base', { knowledgeBaseId: 'kb_owner' }],
     ['public visibility', { visibility: 'public' as const }],
-    ['another source', { source: FileSource.PageEditor }],
+    ['a library source', { source: FileSource.PageEditor }],
+    ['a source of the removed deliveries', { source: FileSource.Acceptance }],
+    ['an unknown source', { source: 'not-a-source' }],
   ])('refuses %s', async (_label, extra) => {
     await expect(operationCaller().createFile({ ...upload, ...extra })).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it('refuses a token that may not add to its run', async () => {
+    await expect(operationCaller(['hetero:finish']).createFile(upload)).rejects.toMatchObject({
       code: 'FORBIDDEN',
     });
     expect(mocks.create).not.toHaveBeenCalled();
@@ -122,54 +128,6 @@ describe('uploadRouter.createFile with a run operation token', () => {
 
     expect(mocks.create).toHaveBeenCalledWith(
       expect.objectContaining({ source: FileSource.PageEditor, visibility: 'public' }),
-      true,
-      mocks.transaction,
-    );
-  });
-});
-
-describe('uploadRouter.createFile with a chat run operation token', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.checkHash.mockResolvedValue({ isExist: false });
-    mocks.create.mockResolvedValue({ id: 'tool-image' });
-  });
-
-  it.each([
-    ['names it', { source: FileSource.ToolResult }],
-    // The image uploader of a CLI already on a device sends no source.
-    ['names no source', {}],
-  ])('files a tool-result image when the upload %s', async (_label, extra) => {
-    await expect(chatRunCaller().createFile({ ...upload, ...extra })).resolves.toEqual({
-      id: 'tool-image',
-      url: 'https://example.com/f/tool-image',
-    });
-
-    expect(mocks.create).toHaveBeenCalledWith(
-      expect.objectContaining({ source: FileSource.ToolResult, visibility: 'private' }),
-      true,
-      mocks.transaction,
-    );
-  });
-
-  it.each([
-    ['acceptance evidence', { source: FileSource.Acceptance }],
-    ['a library source', { source: FileSource.PageEditor }],
-    ['an unknown source', { source: 'not-a-source' }],
-    ['a knowledge base', { knowledgeBaseId: 'kb_owner', source: FileSource.ToolResult }],
-    ['public visibility', { source: FileSource.ToolResult, visibility: 'public' as const }],
-  ])('refuses %s', async (_label, extra) => {
-    await expect(chatRunCaller().createFile({ ...upload, ...extra })).rejects.toMatchObject({
-      code: 'FORBIDDEN',
-    });
-    expect(mocks.create).not.toHaveBeenCalled();
-  });
-
-  it('lets a Task run name a tool-result image alongside its evidence', async () => {
-    await operationCaller().createFile({ ...upload, source: FileSource.ToolResult });
-
-    expect(mocks.create).toHaveBeenCalledWith(
-      expect.objectContaining({ source: FileSource.ToolResult, visibility: 'private' }),
       true,
       mocks.transaction,
     );

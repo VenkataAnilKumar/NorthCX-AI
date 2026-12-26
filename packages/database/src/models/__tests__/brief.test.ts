@@ -214,6 +214,26 @@ describe('BriefModel', () => {
       expect(rows.map((row) => row.brief.title)).toEqual(['Decide']);
     });
 
+    // Goals were removed; a question one left open stays stored but cannot be acted on.
+    it('should leave the open questions of old goals out of the home feed', async () => {
+      const model = new BriefModel(serverDB, userId);
+      const old = await model.create({
+        priority: 'urgent',
+        summary: 'x',
+        title: 'Goal question',
+        type: 'decision',
+      });
+      await serverDB
+        .update(briefs)
+        .set({ metadata: { goal: { signOffAcceptanceId: 'acc-1' } } as any })
+        .where(eq(briefs.id, old.id));
+      await model.create({ priority: 'normal', summary: 'y', title: 'Decide', type: 'decision' });
+
+      const rows = await model.listUnresolvedEnriched();
+      expect(rows.map((row) => row.brief.title)).toEqual(['Decide']);
+      expect(await model.findById(old.id)).toMatchObject({ resolvedAt: null });
+    });
+
     it('should join the producing agent and parent task status in one query', async () => {
       await serverDB.insert(agents).values({
         avatar: '🤖',

@@ -41,7 +41,7 @@ describe('createPreferenceSlice', () => {
         useUserStore.setState({
           preference: {
             ...useUserStore.getState().preference,
-            lab: { enableTopicAcceptance: true },
+            lab: { enableSelfLearning: true },
           },
         });
       });
@@ -52,11 +52,11 @@ describe('createPreferenceSlice', () => {
 
       expect(useUserStore.getState().preference.lab).toMatchObject({
         enableProjects: false,
-        enableTopicAcceptance: true,
+        enableSelfLearning: true,
       });
       expect(updatePreferenceSpy).toHaveBeenCalledWith(
         expect.objectContaining({
-          lab: expect.objectContaining({ enableProjects: false, enableTopicAcceptance: true }),
+          lab: expect.objectContaining({ enableProjects: false, enableSelfLearning: true }),
         }),
       );
     });

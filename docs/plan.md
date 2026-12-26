@@ -220,7 +220,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | 6.2  | Artboards and dashboards                             | 239    | Done   |
 | 6.3  | Picture, video and music making                      | 401    | Done   |
 | 6.4  | Chat-app bots for assistants                         | 461    | Done   |
-| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    |        |
+| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    | Done   |
 | 6.6  | Code projects, GitHub and Linear                     | 614    |        |
 | 6.7  | Marketplace, after separating it from Skills         | 644    |        |
 | 6.8  | Coding agents and devices                            | 2,125  |        |
@@ -230,6 +230,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 - **What 6.2 left on purpose:** canvases, which are a separate tool, the stored rows until 6.9, and the code that ends a goal's old widget subscriptions, which goes with goals in 6.5.
 - **What 6.3 left on purpose:** reading pictures and videos people attach, pictures a chat model puts in its answer, and the stored rows until 6.9. Links to a shared file keep opening until the file is deleted, but no new ones can be made. Settings saved for the four removed providers stay stored and are not listed.
 - **What 6.4 left on purpose:** the filters and labels that show old bot conversations as what they are, the checks that do not trust them, and the stored rows until 6.9.
+- **What 6.5 left on purpose:** the delivery of assistants' answers to channels, web addresses and parent tasks, which only shares the word. The labels that show old goal runs and goal costs as what they are, the file filter for old delivery evidence, the refusal of sign-in tokens the review tools were given, and the links between pull requests and old deliveries, which go in 6.6. Deleting a person or a task still deletes the goals and deliveries stored with it. The stored rows stay until 6.9.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
 - **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.

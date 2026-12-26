@@ -35,9 +35,7 @@ vi.mock('@/server/services/aiAgent', () => ({
 }));
 vi.mock('@/server/services/taskLifecycle', () => ({ TaskLifecycleService: vi.fn() }));
 vi.mock('./buildTaskPrompt', () => ({
-  buildTaskPrompt: vi
-    .fn()
-    .mockResolvedValue({ acceptanceEnabled: false, fileIds: [], prompt: 'do it' }),
+  buildTaskPrompt: vi.fn().mockResolvedValue({ fileIds: [], prompt: 'do it' }),
 }));
 
 describe('TaskRunnerService.runTask run provenance', () => {
@@ -60,7 +58,6 @@ describe('TaskRunnerService.runTask run provenance', () => {
         .mockResolvedValueOnce({ ...task })
         .mockResolvedValue({ ...task, status: 'running' }),
       getCheckpointConfig: vi.fn().mockReturnValue({}),
-      getReviewConfig: vi.fn().mockReturnValue(undefined),
       incrementTopicCount: vi.fn(),
       lockForUpdate: vi.fn().mockResolvedValue(true),
       update: vi.fn(),
@@ -103,30 +100,15 @@ describe('TaskRunnerService.runTask run provenance', () => {
   });
 
   it.each([['schedule'], ['manual']] as const)(
-    'records what started the run on its operation before the caller hook: %s',
+    'records what started the run on its operation: %s',
     async (trigger) => {
-      const order: string[] = [];
-      mocks.mergeMetadata.mockImplementation(async () => {
-        order.push('stamp');
-        return true;
-      });
-      const onOperationCreated = vi.fn(async () => {
-        order.push('caller');
-      });
-
-      await new TaskRunnerService(db, 'user-1').runTask({
-        onOperationCreated,
-        taskId: 'T-1',
-        trigger,
-      });
+      await new TaskRunnerService(db, 'user-1').runTask({ taskId: 'T-1', trigger });
       const [params] = mocks.execAgent.mock.calls[0];
       await params.onOperationCreated('op-1');
 
       const [operationId, metadata] = mocks.mergeMetadata.mock.calls[0];
       expect(operationId).toBe('op-1');
       expect(readTaskRun(metadata)).toEqual({ taskId: 'task-1', trigger });
-      expect(onOperationCreated).toHaveBeenCalledWith('op-1');
-      expect(order).toEqual(['stamp', 'caller']);
     },
   );
 });

@@ -4,10 +4,9 @@ import type {
   TaskActivityLogPayload,
   TaskActivityLogType,
   TaskItem,
-  TaskVerifyConfig,
   WorkspaceData,
 } from '@northcx/types';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 
 import { merge } from '@/utils/merge';
 
@@ -104,30 +103,8 @@ export class TaskModel {
     return rows.findById(this.ctx, id);
   }
 
-  /** Recover creation when a repair request lost its response before linking the Task. */
-  async findByRepairRequest(requestId: string): Promise<TaskItem | null> {
-    const [task] = await this.db
-      .select()
-      .from(tasks)
-      .where(
-        and(
-          taskOwnership(this.ctx),
-          eq(tasks.createdByUserId, this.userId),
-          sql`${tasks.config}->'acceptanceRepair'->>'requestId' = ${requestId}`,
-        ),
-      )
-      .limit(1);
-    return (task as TaskItem) ?? null;
-  }
-
   async findByIds(ids: string[]): Promise<TaskItem[]> {
     return rows.findByIds(this.ctx, ids);
-  }
-
-  async findAssigneesByIds(
-    ids: string[],
-  ): Promise<{ assigneeAgentId: string | null; id: string }[]> {
-    return rows.findAssigneesByIds(this.ctx, ids);
   }
 
   async resolveRefs(refs: string[]) {
@@ -250,7 +227,7 @@ export class TaskModel {
 
   /**
    * Delete the given tasks (task aggregate only). Use
-   * `TaskSubtreeRepository.deleteSubtree` to also drop their acceptances.
+   * `TaskSubtreeRepository.deleteSubtree` to also drop the delivery checks stored for them.
    */
   async deleteByIds(taskIds: string[]): Promise<number> {
     return tree.deleteTasksByIds(this.ctx, taskIds);
@@ -393,7 +370,7 @@ export class TaskModel {
    * Reads the current config, deep-merges the incoming partial, and writes back.
    *
    * The read is taken under a row lock: several independent writers merge into
-   * this one column (model, run location, checkpoint, review, verify), and two
+   * this one column (model, run location, checkpoint), and two
    * of them reading the same snapshot would let the later whole-column write
    * silently drop the other's key.
    */
@@ -425,53 +402,6 @@ export class TaskModel {
 
   async updateCheckpointConfig(id: string, checkpoint: CheckpointConfig): Promise<TaskItem | null> {
     return this.updateTaskConfig(id, { checkpoint });
-  }
-
-  // ========== Review Config ==========
-
-  getReviewConfig(task: TaskItem): Record<string, any> | undefined {
-    return config.getReviewConfig(task);
-  }
-
-  async updateReviewConfig(id: string, review: Record<string, any>): Promise<TaskItem | null> {
-    return this.updateTaskConfig(id, { review });
-  }
-
-  // ========== Verify Config ==========
-
-  getVerifyConfig(task: TaskItem): TaskVerifyConfig | undefined {
-    return config.getVerifyConfig(task);
-  }
-
-  /**
-   * Resolve the effective verify config for a task, honoring subtask
-   * inheritance. Whole-config override semantics: the task uses its own config
-   * when it has one, otherwise it walks up `parentTaskId` and adopts the
-   * nearest ancestor's config in full (never a field-level merge of the two).
-   * Returns `undefined` when no task in the chain has a verify config.
-   */
-  async resolveVerifyConfig(taskId: string): Promise<TaskVerifyConfig | undefined> {
-    const seen = new Set<string>();
-    let currentId: string | null = taskId;
-
-    while (currentId && !seen.has(currentId)) {
-      seen.add(currentId);
-      const task = await this.findById(currentId);
-      if (!task) break;
-
-      const config = this.getVerifyConfig(task);
-      if (config) return config;
-
-      currentId = task.parentTaskId;
-    }
-    return undefined;
-  }
-
-  async updateVerifyConfig(
-    id: string,
-    patch: { [K in keyof TaskVerifyConfig]?: TaskVerifyConfig[K] | null },
-  ): Promise<TaskItem | null> {
-    return config.updateVerifyConfig(this.ctx, id, patch);
   }
 
   // Check if a task should pause after a topic completes

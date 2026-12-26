@@ -14,7 +14,6 @@ import doc from './references/doc';
 import emoji from './references/emoji';
 import file from './references/file';
 import generate from './references/generate';
-import goal from './references/goal';
 import kb from './references/kb';
 import memory from './references/memory';
 import message from './references/message';
@@ -49,7 +48,6 @@ export const NorthCXSkill: BuiltinSkill = {
     'references/emoji': emoji,
     'references/file': file,
     'references/generate': generate,
-    'references/goal': goal,
     'references/kb': kb,
     'references/memory': memory,
     'references/message': message,

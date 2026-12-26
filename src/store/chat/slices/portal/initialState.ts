@@ -10,20 +10,12 @@ export enum ArtifactDisplayMode {
 // ============== Portal View Stack Types ==============
 
 export enum PortalViewType {
-  Acceptance = 'acceptance',
-  AcceptanceCheck = 'acceptanceCheck',
   AgentDetail = 'agentDetail',
   Artifact = 'artifact',
   Browser = 'browser',
   DeviceStream = 'deviceStream',
   Document = 'document',
   FilePreview = 'filePreview',
-  Goal = 'goal',
-  GoalMetric = 'goalMetric',
-  GoalNode = 'goalNode',
-  GoalNorthStar = 'goalNorthStar',
-  GoalReport = 'goalReport',
-  GoalReportChapter = 'goalReportChapter',
   GroupThread = 'groupThread',
   Home = 'home',
   LocalFile = 'localFile',
@@ -31,14 +23,11 @@ export enum PortalViewType {
   MessageDetail = 'messageDetail',
   Notebook = 'notebook',
   TaskDetail = 'taskDetail',
-  TaskResult = 'taskResult',
   Thread = 'thread',
   ToolUI = 'toolUI',
   Topic = 'topic',
   TopicComments = 'topicComments',
   TopicCommentThread = 'topicCommentThread',
-  VerifyReport = 'verifyReport',
-  VerifyResult = 'verifyResult',
 }
 
 /**
@@ -84,14 +73,6 @@ export interface OpenLocalFileEntry extends OpenLocalFileParams {
   topicId?: string;
 }
 
-/**
- * Which header metric of the goal detail page a drill-down inspects. Every
- * value is derivable from the `goal.graph` snapshot the page already holds —
- * none of these views require server work.
- */
-export type GoalMetricKind =
-  'budget' | 'duration' | 'findings' | 'lifecycle' | 'liveness' | 'tasks';
-
 export interface PortalTaskWorkspace {
   id: string;
   slug: string;
@@ -99,15 +80,6 @@ export interface PortalTaskWorkspace {
 
 export type PortalViewData =
   | { type: PortalViewType.Home }
-  | { goalId: string; type: PortalViewType.Goal }
-  | { goalId: string; metric: GoalMetricKind; type: PortalViewType.GoalMetric }
-  | { goalId: string; nodeId: string; type: PortalViewType.GoalNode }
-  /** One declared north-star clause of a goal, keyed by its metric series key. */
-  | { goalId: string; metricKey: string; type: PortalViewType.GoalNorthStar }
-  | { goalId: string; type: PortalViewType.GoalReport }
-  | { chapterIndex: number; goalId: string; type: PortalViewType.GoalReportChapter }
-  | { acceptanceId: string; type: PortalViewType.Acceptance }
-  | { acceptanceId: string; checkId: string; type: PortalViewType.AcceptanceCheck }
   | { agentId: string; type: PortalViewType.AgentDetail }
   | { artifact: PortalArtifact; type: PortalViewType.Artifact }
   /**
@@ -160,7 +132,6 @@ export type PortalViewData =
        */
       workspace?: PortalTaskWorkspace;
     }
-  | { taskId: string; type: PortalViewType.TaskResult }
   | {
       focusCommentId?: string;
       initialReplyCount?: number;
@@ -169,9 +140,7 @@ export type PortalViewData =
       topicId: string;
       type: PortalViewType.TopicCommentThread;
     }
-  | { messageId?: string; topicId: string; type: PortalViewType.TopicComments }
-  | { runId: string; type: PortalViewType.VerifyReport }
-  | { checkItemId: string; operationId: string; type: PortalViewType.VerifyResult };
+  | { messageId?: string; topicId: string; type: PortalViewType.TopicComments };
 
 // ============== Portal State ==============
 

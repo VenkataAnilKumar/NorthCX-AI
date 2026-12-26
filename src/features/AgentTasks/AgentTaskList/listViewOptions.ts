@@ -669,7 +669,7 @@ export interface TaskRow {
  * Drop the sub-tasks a listed parent already stands for.
  *
  * Membership — not `parentTaskId` alone — is what decides: a task whose parent
- * is absent from this list (a goal's child, a parent on another page) has no
+ * is absent from this list (a parent on another page) has no
  * row representing it, so hiding it would drop it from the page entirely.
  */
 export const collapseSubTasks = (items: TaskListItem[]): TaskListItem[] => {

@@ -1,8 +1,8 @@
 /**
- * Which agent sidebar entry owns the current route: "Tasks and goals" or
- * "Scheduled tasks". Scheduled tasks stay a collection of the tasks route
- * (`/tasks?collection=scheduled`) so existing links keep resolving. Task and
- * goal details stay under "Tasks and goals".
+ * Which agent sidebar entry owns the current route: "Tasks" or "Scheduled
+ * tasks". Scheduled tasks stay a collection of the tasks route
+ * (`/tasks?collection=scheduled`) so existing links keep resolving. Task
+ * details stay under "Tasks".
  */
 export const resolveAgentTaskNavEntry = ({
   pathname,
@@ -10,16 +10,12 @@ export const resolveAgentTaskNavEntry = ({
 }: {
   pathname: string;
   search: string;
-}): 'goalsAndTasks' | 'scheduled' | undefined => {
+}): 'scheduled' | 'tasks' | undefined => {
   if (pathname.endsWith('/tasks')) {
-    return new URLSearchParams(search).get('collection') === 'scheduled'
-      ? 'scheduled'
-      : 'goalsAndTasks';
+    return new URLSearchParams(search).get('collection') === 'scheduled' ? 'scheduled' : 'tasks';
   }
 
-  if (pathname.includes('/task/') || pathname.endsWith('/goals') || pathname.includes('/goal/')) {
-    return 'goalsAndTasks';
-  }
+  if (pathname.includes('/task/')) return 'tasks';
 
   return undefined;
 };

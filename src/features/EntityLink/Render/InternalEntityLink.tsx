@@ -1,20 +1,11 @@
 'use client';
 
-import { ActionIcon, createStaticStyles, Icon } from '@lobehub/ui';
+import { createStaticStyles, Icon } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
 import { RENDERER_HANDLED_LINK_ATTR } from '@northcx/desktop-bridge';
-import {
-  BadgeCheckIcon,
-  BotIcon,
-  CheckCircleIcon,
-  CheckSquareIcon,
-  ExternalLinkIcon,
-  FileTextIcon,
-  TargetIcon,
-} from 'lucide-react';
+import { BotIcon, CheckSquareIcon, FileTextIcon } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { memo, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
@@ -28,23 +19,13 @@ import {
   useAgentDocumentStore,
 } from '@/store/agentDocument';
 import { useChatStore } from '@/store/chat';
-import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
-import { useEntityLinkHostDismiss, useEntityLinkPortal } from '../host';
-import { type InternalLinkReference, isBareLinkLabel, isEntityIdLabel } from '../internalLink';
+import { useEntityLinkPortal } from '../host';
+import { type InternalLinkReference, isBareLinkLabel } from '../internalLink';
 import { InternalEntityPreview } from './InternalEntityPreview';
-import { useAcceptanceBrowserUrl } from './useAcceptanceBrowserUrl';
 import { useEntityPreview } from './useEntityPreview';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
-  browser: css`
-    color: ${cssVar.colorTextTertiary};
-    transition: color 0.15s;
-
-    &:hover {
-      color: ${cssVar.colorText};
-    }
-  `,
   icon: css`
     margin-inline-end: 4px;
     color: ${cssVar.colorTextSecondary};
@@ -79,20 +60,12 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
       outline-offset: 2px;
     }
   `,
-  wrapper: css`
-    display: inline-flex;
-    gap: 2px;
-    align-items: center;
-  `,
 }));
 
 const ENTITY_ICONS = {
-  acceptance: BadgeCheckIcon,
   agent: BotIcon,
   document: FileTextIcon,
-  goal: TargetIcon,
   task: CheckSquareIcon,
-  verify: CheckCircleIcon,
 } as const;
 
 interface InternalEntityLinkProps {
@@ -102,26 +75,14 @@ interface InternalEntityLinkProps {
 }
 
 export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, reference }) => {
-  const { t: tVerify } = useTranslation('verify');
   const navigate = useWorkspaceAwareNavigate();
   const activeAgentId = useAgentStore((s) => s.activeAgentId);
   const portalAvailable = useEntityLinkPortal(reference.type);
-  const dismissHost = useEntityLinkHostDismiss();
   const workspaces = useWorkspaces();
-  const [
-    openAcceptance,
-    openAgentDetail,
-    openDocument,
-    openGoal,
-    openTaskDetail,
-    openVerifyReport,
-  ] = useChatStore((s) => [
-    s.openAcceptance,
+  const [openAgentDetail, openDocument, openTaskDetail] = useChatStore((s) => [
     s.openAgentDetail,
     s.openDocument,
-    s.openGoal,
     s.openTaskDetail,
-    s.openVerifyReport,
   ]);
   // A pasted URL says nothing about what it points to, so resolve the entity's
   // own title and show that instead — the same preview replica the hover card
@@ -133,20 +94,9 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
   // workspace-unique id like T-198 can name a different entity entirely.
   // Authored link text is never replaced; a failed read just leaves the URL.
   const shouldResolveTitle =
-    reference.type !== 'route' &&
-    !reference.workspaceSlug &&
-    (isBareLinkLabel(label, href) || isEntityIdLabel(label, reference));
+    reference.type !== 'route' && !reference.workspaceSlug && isBareLinkLabel(label, href);
   const { title: entityTitle } = useEntityPreview(reference, shouldResolveTitle);
   const displayLabel = (shouldResolveTitle && entityTitle) || label;
-  // A click on the link opens the acceptance in the side panel, which another
-  // surface (a session overlay) can cover; this one-click way out to the full
-  // browser page needs no hover on the preview first. Mobile opens it in a
-  // modal on top of everything, and a small icon right beside the link would
-  // be a mis-tap target there, so the action stays off the mobile build.
-  const isMobile = typeof __MOBILE__ !== 'undefined' && __MOBILE__;
-  const acceptanceBrowserUrl = useAcceptanceBrowserUrl(reference);
-  const browserUrl = isMobile ? undefined : acceptanceBrowserUrl;
-
   const linkedAgentId = reference.type === 'document' ? reference.agentId : undefined;
   const shouldResolveAgentDocument = !!linkedAgentId && linkedAgentId === activeAgentId;
   // Shares the agent's document-list replica with the documents panel, so the
@@ -170,12 +120,7 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
 
       event.preventDefault();
 
-      if (
-        (reference.type === 'acceptance' ||
-          reference.type === 'document' ||
-          reference.type === 'verify') &&
-        shouldHardNavigateToWorkbench(reference.pathname)
-      ) {
+      if (reference.type === 'document' && shouldHardNavigateToWorkbench(reference.pathname)) {
         // A workspace-prefixed path is already scoped; an unprefixed one (or one
         // whose active slug was normalized away) is scoped like `navigate` does.
         window.location.assign(
@@ -197,14 +142,7 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
         }
       }
 
-      // Portal-backed entities (verify / acceptance) open in-context regardless
-      // of workspace scope — their reads are id-addressed and scope-independent.
-      if (
-        'workspaceSlug' in reference &&
-        reference.workspaceSlug &&
-        reference.type !== 'verify' &&
-        reference.type !== 'acceptance'
-      ) {
+      if ('workspaceSlug' in reference && reference.workspaceSlug) {
         navigate(reference.pathname, { escape: true });
         return;
       }
@@ -231,32 +169,13 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
       // does nothing. The entity's own route is the destination that works
       // there — never a new browser tab for our own content.
       if (!portalAvailable) {
-        // Electron registers no standalone acceptance route, so navigating
-        // there lands on a dead destination. An overlay over a portal-capable
-        // page can close and let that page's panel show the report instead.
-        if (isDesktop && reference.type === 'acceptance' && dismissHost) {
-          dismissHost();
-          openAcceptance(reference.acceptanceId);
-          return;
-        }
         navigate(reference.pathname);
         return;
       }
 
       switch (reference.type) {
-        case 'acceptance': {
-          // The conversation is the working surface — the acceptance opens
-          // beside it in the portal, same as a verify report, never a
-          // full-page navigation away from the chat.
-          openAcceptance(reference.acceptanceId);
-          break;
-        }
         case 'agent': {
           openAgentDetail(reference.agentId);
-          break;
-        }
-        case 'goal': {
-          openGoal(reference.goalId);
           break;
         }
         case 'document': {
@@ -275,10 +194,6 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
           openTaskDetail(reference.taskId);
           break;
         }
-        case 'verify': {
-          openVerifyReport(reference.runId);
-          break;
-        }
         case 'route': {
           navigate(reference.pathname);
           break;
@@ -288,14 +203,10 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
     [
       activeAgentId,
       agentDocuments,
-      dismissHost,
       navigate,
-      openAcceptance,
       openAgentDetail,
       openDocument,
-      openGoal,
       openTaskDetail,
-      openVerifyReport,
       portalAvailable,
       reference,
       linkedAgentId,
@@ -320,32 +231,12 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
     </a>
   );
 
-  const preview =
-    reference.type === 'route' || reference.workspaceSlug ? (
-      link
-    ) : (
-      <InternalEntityPreview fallbackTitle={displayLabel} reference={reference}>
-        {link}
-      </InternalEntityPreview>
-    );
-
-  if (!browserUrl) return preview;
-
-  return (
-    <span className={styles.wrapper}>
-      {preview}
-      {/* Outside the anchor, like the side-browser action: the desktop preload
-          claims clicks via `closest('a')`, so a nested button would never fire. */}
-      <ActionIcon
-        data-acceptance-browser
-        aria-label={tVerify('report.actions.openInBrowser')}
-        className={styles.browser}
-        icon={ExternalLinkIcon}
-        size={'small'}
-        title={tVerify('report.actions.openInBrowser')}
-        onClick={() => openTrustedExternalUrl(browserUrl)}
-      />
-    </span>
+  return reference.type === 'route' || reference.workspaceSlug ? (
+    link
+  ) : (
+    <InternalEntityPreview fallbackTitle={displayLabel} reference={reference}>
+      {link}
+    </InternalEntityPreview>
   );
 });
 

@@ -5,7 +5,6 @@ import { collectionWorkAdapter } from './collection';
 import { documentWorkAdapter } from './document';
 import { externalWorkAdapter } from './external';
 import { fileWorkAdapter } from './file';
-import { goalReportWorkAdapter } from './goalReport';
 import type { WorkTypeAdapter } from './internal';
 import { liveReportWorkAdapter } from './liveReport';
 import { taskWorkAdapter } from './task';
@@ -22,17 +21,11 @@ export const WORK_TYPE_ADAPTERS = {
   external: externalWorkAdapter,
   file: fileWorkAdapter,
   collection: collectionWorkAdapter,
-  goal_report: goalReportWorkAdapter,
   live_report: liveReportWorkAdapter,
   task: taskWorkAdapter,
 } satisfies Record<WorkType, WorkTypeAdapter>;
 
-/** Work types read only through their owner (the goal graph), never through Work lists. */
-const UNLISTED_WORK_TYPES = new Set<WorkType>(['goal_report']);
-
-export const WORK_TYPES = (Object.keys(WORK_TYPE_ADAPTERS) as WorkType[]).filter(
-  (type) => !UNLISTED_WORK_TYPES.has(type),
-);
+export const WORK_TYPES = Object.keys(WORK_TYPE_ADAPTERS) as WorkType[];
 
 /** Type-erased adapter list for uniform iteration in the aggregate queries. */
 export const workTypeAdapters = WORK_TYPES.map(

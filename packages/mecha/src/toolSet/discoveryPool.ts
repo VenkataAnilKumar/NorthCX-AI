@@ -27,7 +27,7 @@ export interface InvocationToolIdsRequest {
   composioIds?: readonly string[];
   connectorIds?: readonly string[];
   disableLocalSystem?: boolean;
-  /** An exact toolset (verify agent, goal supervisor): nothing is added. */
+  /** An exact toolset: nothing is added. */
   exclusivePluginIds?: readonly string[];
   northcxSkillIds?: readonly string[];
 }

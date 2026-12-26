@@ -10,7 +10,7 @@ interface OperationLink {
  *
  * Work versions are keyed by the ROOT operation (`work_versions.root_operation_id`),
  * so a document written from a sub-operation has to be credited to the run that
- * contains it — that is the id a Goal harvests deliverables by. Every ancestor
+ * contains it. Every ancestor
  * must be owned by the caller too, otherwise a write could claim someone else's run.
  */
 export const resolveRootOperation = async <T extends OperationLink>(

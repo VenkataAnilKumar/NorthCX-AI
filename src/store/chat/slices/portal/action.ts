@@ -4,7 +4,6 @@ import { projectFileService } from '@/services/projectFile';
 import { type ChatStore } from '@/store/chat/store';
 import { useGlobalStore } from '@/store/global';
 import { canvasTabKey } from '@/store/global/initialState';
-import { getServerConfigStoreState } from '@/store/serverConfig';
 import { type StoreSetter } from '@/store/types';
 import { type PortalArtifact } from '@/types/artifact';
 
@@ -16,7 +15,6 @@ import {
   getLocalFileTabId,
 } from './helpers';
 import {
-  type GoalMetricKind,
   type OpenLocalFileParams,
   type PortalFile,
   type PortalTaskWorkspace,
@@ -689,10 +687,6 @@ export class ChatPortalActionImpl {
     return buffer;
   };
 
-  openAcceptance = (acceptanceId: string): void => {
-    this.#get().pushPortalView({ acceptanceId, type: PortalViewType.Acceptance });
-  };
-
   openBrowser = (sessionId: string, url: string): void => {
     this.#get().pushPortalView({
       request: { nonce: Date.now(), url },
@@ -703,10 +697,6 @@ export class ChatPortalActionImpl {
 
   openDeviceStream = (params: { deviceId?: string; deviceName?: string; udid?: string }): void => {
     this.#get().pushPortalView({ ...params, type: PortalViewType.DeviceStream });
-  };
-
-  openAcceptanceCheck = (acceptanceId: string, checkId: string): void => {
-    this.#get().pushPortalView({ acceptanceId, checkId, type: PortalViewType.AcceptanceCheck });
   };
 
   openMessageDetail = (messageId: string): void => {
@@ -737,53 +727,6 @@ export class ChatPortalActionImpl {
       type: PortalViewType.TaskDetail,
       ...(workspace ? { workspace } : {}),
     });
-  };
-
-  openTaskResult = (taskId: string): void => {
-    this.#get().pushPortalView({ taskId, type: PortalViewType.TaskResult });
-  };
-
-  /** The whole goal's progress, opened beside the conversation that planned it. */
-  openGoal = (goalId: string): void => {
-    this.#get().pushPortalView({ goalId, type: PortalViewType.Goal });
-  };
-
-  openGoalNode = (goalId: string, nodeId: string): void => {
-    this.#get().pushPortalView({ goalId, nodeId, type: PortalViewType.GoalNode });
-  };
-
-  /** Follow graph provenance without replacing the experiment being inspected. */
-  drillIntoGoalNode = (goalId: string, nodeId: string): void => {
-    const { portalStack } = this.#get();
-    const existing = portalStack.findIndex(
-      (view) =>
-        view.type === PortalViewType.GoalNode && view.goalId === goalId && view.nodeId === nodeId,
-    );
-    this.#set(
-      {
-        portalStack:
-          existing >= 0
-            ? portalStack.slice(0, existing + 1)
-            : [...portalStack, { goalId, nodeId, type: PortalViewType.GoalNode }],
-        showPortal: true,
-      },
-      false,
-      'drillIntoGoalNode',
-    );
-  };
-
-  /** The wrap-up report's full text, read beside the result page. */
-  openGoalReport = (goalId: string): void => {
-    this.#get().pushPortalView({ goalId, type: PortalViewType.GoalReport });
-  };
-
-  /** One storyline chapter's local map: its main path and the detours off it. */
-  openGoalReportChapter = (goalId: string, chapterIndex: number): void => {
-    this.#get().pushPortalView({ chapterIndex, goalId, type: PortalViewType.GoalReportChapter });
-  };
-
-  openGoalMetric = (goalId: string, metric: GoalMetricKind): void => {
-    this.#get().pushPortalView({ goalId, metric, type: PortalViewType.GoalMetric });
   };
 
   openTopicCommentThread = (
@@ -821,14 +764,6 @@ export class ChatPortalActionImpl {
     if (getCurrentViewType(portalStack) === PortalViewType.Topic) {
       this.#get().popPortalView();
     }
-  };
-
-  openVerifyResult = (operationId: string, checkItemId: string): void => {
-    this.#get().pushPortalView({ checkItemId, operationId, type: PortalViewType.VerifyResult });
-  };
-
-  openVerifyReport = (runId: string): void => {
-    this.#get().pushPortalView({ runId, type: PortalViewType.VerifyReport });
   };
 
   popPortalView = (): void => {

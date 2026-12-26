@@ -2,25 +2,14 @@ import { getUserAuth } from '@northcx/utils/server';
 import debug from 'debug';
 
 import { getOIDCClientAccess } from '@/business/server/oidcClientAccess';
-import { getServerDB } from '@/database/core/db-adaptor';
 import { authEnv } from '@/envs/auth';
-import { isAcceptanceReviewClient } from '@/libs/oidc-provider/acceptanceReview';
 import { canRestartAuthorization } from '@/libs/oidc-provider/restartAuthorization';
 import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
-import { describeReviewTarget } from '@/server/services/acceptanceReview/reviewTarget';
 import { OIDCService } from '@/server/services/oidc';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 import type { OidcInteractionDetailsResponse, OidcInteractionErrorResponse } from '@/types/oidc';
 
 const log = debug('northcx-oidc:interaction');
-
-// Site and acceptance details are only revealed once the signed-in reviewer may review them.
-const acceptanceReviewOf = async (
-  resource: unknown,
-): Promise<OidcInteractionDetailsResponse['acceptanceReview']> => {
-  const { userId } = await getUserAuth();
-  return describeReviewTarget(await getServerDB(), userId, resource);
-};
 
 const clientAccessOf = async (
   clientId: string,
@@ -63,17 +52,12 @@ async function interaction(request: RouteRequest, props: { params: Promise<{ uid
     const scopes = (details.params.scope as string)?.split(' ') || [];
 
     const clientMetadata = await oidcService.getConsentClientMetadata(clientId);
-    const acceptanceReview =
-      details.prompt.name === 'consent' && isAcceptanceReviewClient(clientId)
-        ? await acceptanceReviewOf(details.params.resource)
-        : undefined;
     const clientAccess =
       details.prompt.name === 'consent' ? await clientAccessOf(clientId) : undefined;
     const signInConfirmed =
       details.prompt.name === 'consent' && Boolean(details.lastSubmission?.login);
 
     return Response.json({
-      acceptanceReview,
       canSwitchAccount: canRestartAuthorization(details),
       clientAccess,
       clientId,

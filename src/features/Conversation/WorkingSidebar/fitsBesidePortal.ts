@@ -9,7 +9,7 @@ interface SidebarWidthBudgetParams {
 
 /**
  * The conversation, the portal and the working sidebar share one row. A wide
- * portal (an acceptance report opens at 840) plus the sidebar can consume the
+ * portal (a wide view opens at 840) plus the sidebar can consume the
  * whole row and leave the conversation at zero width, so the sidebar yields
  * first: this is the widest the sidebar may render while the conversation
  * keeps its share of the row.

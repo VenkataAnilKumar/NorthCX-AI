@@ -50,8 +50,6 @@ import {
 import CredentialRequests from '../CredentialRequests';
 import EditedFilesCard from '../EditedFilesCard';
 import { useOperationEditedFiles } from '../EditedFilesCard/useOperationEditedFiles';
-import GoalTaskCard from '../GoalTaskCard';
-import { useOperationGoals } from '../GoalTaskCard/useOperationGoals';
 import MessageWorks from '../MessageWorks';
 import SignalCallbacks from '../SignalCallbacks';
 import FileListViewer from '../User/components/FileListViewer';
@@ -246,17 +244,6 @@ const GroupMessage = memo<GroupMessageProps>(
       () => withoutCoveredFiles(operationEditedFiles, roundWorks),
       [operationEditedFiles, roundWorks],
     );
-    const derivedGoals = useOperationGoals(allChildren);
-    // A goal a CLI agent creates with `lh` gets its card as soon as it exists:
-    // `/goal` keeps the same run going to plan it, and the card is how the user
-    // sees the goal while that happens. A builtin createGoal call already renders
-    // live inline, so its card stays a turn-end artifact like edited files.
-    const operationGoals = useMemo(
-      () =>
-        isGroupGenerating ? derivedGoals.filter((goal) => goal.source === 'command') : derivedGoals,
-      [derivedGoals, isGroupGenerating],
-    );
-
     const isInbox = useAgentStore(builtinAgentSelectors.isInboxAgent);
     const [toggleSystemRole] = useGlobalStore((s) => [s.toggleSystemRole]);
     const openChatSettings = useOpenChatSettings();
@@ -407,17 +394,16 @@ const GroupMessage = memo<GroupMessageProps>(
           </>
         }
         belowMessage={
-          // Virtual round artifacts (edited files / Goal handoffs) are derived
+          // Virtual round artifacts (edited files) are derived
           // from the group's tool calls and stay visible after the tool steps
           // collapse. They sit above the action row — they are the round's
           // result, while the action row is chrome about the message. Only
           // mount the wrapper when one exists: a work anchor can be present
           // while `MessageWorks` itself resolves to null.
           <>
-            {editedFiles.length > 0 || operationGoals.length > 0 ? (
+            {editedFiles.length > 0 ? (
               <Flexbox gap={8}>
-                {editedFiles.length > 0 && <EditedFilesCard entries={editedFiles} />}
-                {operationGoals.length > 0 && <GoalTaskCard goals={operationGoals} />}
+                <EditedFilesCard entries={editedFiles} />
                 {workRootOperationId && <MessageWorks rootOperationId={workRootOperationId} />}
               </Flexbox>
             ) : workRootOperationId ? (

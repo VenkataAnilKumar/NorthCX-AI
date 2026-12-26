@@ -48,9 +48,6 @@ export default {
   'features.projects.desc':
     'Organize long-running goals into dedicated workspaces with their own assistants, knowledge bases, and tasks.',
   'features.projects.title': 'Project workspaces',
-  'features.taskVerify.desc':
-    'Add an Acceptance section to the task detail: describe acceptance in one sentence and let AI generate editable verify criteria.',
-  'features.taskVerify.title': 'Acceptance',
   'features.nightlyReview.desc':
     'Each night, assistants look back at the day and save tool workflows they repeated across conversations as skills. On by default.',
   'features.nightlyReview.note':

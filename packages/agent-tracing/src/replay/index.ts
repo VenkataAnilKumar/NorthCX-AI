@@ -1,4 +1,3 @@
-export { createJudgeContext, parseJudgeResponse } from './judge';
 export {
   buildReplayRequest,
   type BuildReplayRequestParams,
@@ -13,8 +12,6 @@ export {
   selectFrozenCall,
 } from './payload';
 export {
-  judgeReplay,
-  type JudgeReplayParams,
   type ReplayAttempt,
   type ReplayConnection,
   replayFrozenCall,

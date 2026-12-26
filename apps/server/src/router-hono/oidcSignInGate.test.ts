@@ -37,7 +37,6 @@ describe('oidcSignInGate', () => {
     '/oidc/.well-known/openid-configuration',
     '/oidc/jwks',
     '/oidc/me',
-    '/oidc/acceptance/callback?error=invalid_target&state=s',
     '/oidc/token/revocation',
     '/oidc/token/introspection',
     '/oidc/reg',

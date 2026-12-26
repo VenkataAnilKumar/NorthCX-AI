@@ -4,11 +4,9 @@ import { projectChannelRoutes } from '@/business/client/channel/routes';
 import {
   projectConversationRouteMeta,
   projectDirectoriesRouteMeta,
-  projectGoalsRouteMeta,
   projectHomeRouteMeta,
   projectTasksRouteMeta,
 } from '@/features/Projects/routeMeta';
-import { projectAcceptanceRoute } from '@/spa/router/projectAcceptanceRoutes';
 import { taskListLoader } from '@/spa/router/taskListLoader';
 import { dynamicElement, dynamicLayout, ErrorBoundary } from '@/utils/router';
 
@@ -22,8 +20,8 @@ const LegacyProjectConversationRedirect = () => {
 };
 
 /**
- * One project's workspace under `/project/:projectId`: its home, channels, topics, tasks,
- * settings, goals and acceptance. Mounted under the workspace
+ * One project's workspace under `/project/:projectId`: its home, channels, topics, tasks
+ * and settings. Mounted under the workspace
  * layout in `desktopRouter.shared.tsx`.
  */
 export const projectWorkspaceRoute: RouteObject = {
@@ -66,15 +64,6 @@ export const projectWorkspaceRoute: RouteObject = {
       handle: { meta: projectDirectoriesRouteMeta },
       path: 'settings/:section?',
     },
-    {
-      element: dynamicElement(
-        () => import('@/routes/(main)/project/[projectId]/goals'),
-        'Desktop > Project Goals',
-      ),
-      handle: { meta: projectGoalsRouteMeta },
-      path: 'goals',
-    },
-    projectAcceptanceRoute,
   ],
   element: dynamicLayout(
     () => import('@/routes/(main)/project/_layout'),

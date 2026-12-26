@@ -32,7 +32,6 @@ import { authSelectors, userProfileSelectors } from '@/store/user/slices/auth/se
 import { useDensity, useDensityTokens } from '@/styles/density';
 import { markdownToTxt } from '@/utils/markdownToTxt';
 
-import { HOME_ENTITY_PORTAL_SCOPE } from './acceptancePortalView';
 import GroupBlock from './components/GroupBlock';
 import { homeType } from './components/homeType';
 import Time from './components/Time';
@@ -83,9 +82,9 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
 
 interface HomeModeContentProps {
   /**
-   * The rail is folded away, so this column carries the sections it owns: goals
-   * and reports stay visible, while suggestions — nothing that happened, only
-   * what you could do — land after the recent topics.
+   * The rail is folded away, so this column carries the sections it owns:
+   * reports stay visible, while suggestions — nothing that happened, only what
+   * you could do — land after the recent topics.
    */
   inlineRail?: boolean;
   onSuggestionSelect: (prompt: string) => void;
@@ -331,7 +330,7 @@ const HomeModeContent = memo<HomeModeContentProps>(({ inlineRail, onSuggestionSe
     return (
       <Flexbox gap={blockGap}>
         {starters}
-        <EntityLinkHostProvider portal={HOME_ENTITY_PORTAL_SCOPE}>
+        <EntityLinkHostProvider portal={false}>
           <HomeInbox inlineRail variant={'main'} />
         </EntityLinkHostProvider>
         <Recommendations variant={'main'} />
@@ -341,7 +340,7 @@ const HomeModeContent = memo<HomeModeContentProps>(({ inlineRail, onSuggestionSe
 
   return (
     <Flexbox gap={blockGap}>
-      <EntityLinkHostProvider portal={HOME_ENTITY_PORTAL_SCOPE}>
+      <EntityLinkHostProvider portal={false}>
         <HomeInbox inlineRail={inlineRail} variant={'main'} />
       </EntityLinkHostProvider>
       {!recentsHidden && (state !== 'ready' || topicRecents.length > 0) && (

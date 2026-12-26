@@ -2,8 +2,6 @@ import { type IEditor } from '@lobehub/editor';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface UseComposerFocusParams {
-  /** Start expanded without taking focus — a host that pins the composer open. */
-  defaultExpanded: boolean;
   editor?: Pick<IEditor, 'focus'> | null;
   /**
    * Expand and focus whenever this changes to a truthy value — bumped each time
@@ -15,15 +13,10 @@ interface UseComposerFocusParams {
 
 /**
  * Decides when the reply composer expands and when it takes focus. Only an
- * explicit request to write (the expand click or a focus request) takes focus;
- * a host that merely pins the composer open must not steal it.
+ * explicit request to write (the expand click or a focus request) takes focus.
  */
-export const useComposerFocus = ({
-  defaultExpanded,
-  editor,
-  focusRequest,
-}: UseComposerFocusParams) => {
-  const [expanded, setExpanded] = useState(defaultExpanded || !!focusRequest);
+export const useComposerFocus = ({ editor, focusRequest }: UseComposerFocusParams) => {
+  const [expanded, setExpanded] = useState(!!focusRequest);
   const focusOnInitRef = useRef(!!focusRequest);
 
   // Focus from the editor's own init callback: a mount-time `editor.focus()`

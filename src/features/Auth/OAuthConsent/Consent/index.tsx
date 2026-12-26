@@ -15,12 +15,10 @@ import ConsentActions from './ConsentActions';
 import ConsentHeader from './ConsentHeader';
 import { consentViewFor } from './consentView';
 import DesktopConsent from './DesktopConsent';
-import ReviewTarget from './ReviewTarget';
 import { redirectHostOf, scopeItemsFor } from './scopeItems';
 import ScopeList from './ScopeList';
 
 interface ClientProps {
-  acceptanceReview?: OidcInteractionDetailsResponse['acceptanceReview'];
   clientAccess?: OidcInteractionDetailsResponse['clientAccess'];
   clientId: string;
   clientMetadata: OidcClientMetadata;
@@ -31,16 +29,7 @@ interface ClientProps {
 }
 
 const ConsentClient = memo<ClientProps>(
-  ({
-    acceptanceReview,
-    clientAccess,
-    uid,
-    clientId,
-    redirectUri,
-    scopes,
-    clientMetadata,
-    signInConfirmed,
-  }) => {
+  ({ clientAccess, uid, clientId, redirectUri, scopes, clientMetadata, signInConfirmed }) => {
     const { t } = useTranslation('oauth');
 
     const [isLoading, setIsLoading] = useState(false);
@@ -48,7 +37,6 @@ const ConsentClient = memo<ClientProps>(
     const consentInputRef = useRef<HTMLInputElement>(null);
 
     const clientDisplayName = clientMetadata?.clientName || clientId;
-    const reviewDenied = acceptanceReview?.allowed === false;
 
     // Checked before the built-in auto-submit: a gated client must not authorize on mount.
     if (clientAccess?.allowed === false) {
@@ -86,11 +74,7 @@ const ConsentClient = memo<ClientProps>(
             uid={uid}
             onSwitch={() => setIsSwitching(true)}
           />
-          {acceptanceReview && <ReviewTarget review={acceptanceReview} />}
-          <ScopeList
-            clientDisplayName={clientDisplayName}
-            items={scopeItemsFor(scopes, acceptanceReview?.kind)}
-          />
+          <ScopeList clientDisplayName={clientDisplayName} items={scopeItemsFor(scopes)} />
           {isThirdParty && (
             <Text fontSize={12} style={{ lineHeight: 1.6 }} type={'secondary'}>
               {t('consent.thirdParty.footnote', {
@@ -121,23 +105,21 @@ const ConsentClient = memo<ClientProps>(
             <input name="uid" type="hidden" value={uid} />
             <input defaultValue="accept" name="consent" ref={consentInputRef} type="hidden" />
             <Flexbox gap={8}>
-              {!reviewDenied && (
-                <Button
-                  block
-                  data-testid="oauth-consent-accept"
-                  disabled={isSwitching}
-                  htmlType="submit"
-                  loading={isLoading}
-                  size={'large'}
-                  variant="primary"
-                  onClick={() => {
-                    if (consentInputRef.current) consentInputRef.current.value = 'accept';
-                    setIsLoading(true);
-                  }}
-                >
-                  {t('consent.buttons.accept')}
-                </Button>
-              )}
+              <Button
+                block
+                data-testid="oauth-consent-accept"
+                disabled={isSwitching}
+                htmlType="submit"
+                loading={isLoading}
+                size={'large'}
+                variant="primary"
+                onClick={() => {
+                  if (consentInputRef.current) consentInputRef.current.value = 'accept';
+                  setIsLoading(true);
+                }}
+              >
+                {t('consent.buttons.accept')}
+              </Button>
               <Button
                 block
                 data-testid="oauth-consent-deny"

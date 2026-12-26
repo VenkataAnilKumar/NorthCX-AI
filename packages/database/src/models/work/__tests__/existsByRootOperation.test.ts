@@ -1,13 +1,9 @@
 // @vitest-environment node
-import {
-  agentShareWorkAccessScope,
-  type CollectionWorkItem,
-  type GoalReportMetadata,
-} from '@northcx/types';
+import { agentShareWorkAccessScope, type CollectionWorkItem } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { agents, documents, projects, tasks, topics, works, workspaces } from '../../../schemas';
+import { agents, documents, tasks, topics, works, workspaces } from '../../../schemas';
 import { AgentDocumentModel } from '../../agentDocuments';
 import { TaskModel } from '../../task';
 import { WorkModel } from '..';
@@ -37,13 +33,6 @@ const listHasWorks = async (
         : {}),
     })
   ).length > 0;
-
-const goalMetadata: GoalReportMetadata = {
-  chapters: [],
-  graphCursor: 'exists-goal-cursor',
-  headline: 'Goal report',
-  nextSteps: [],
-};
 
 describe('WorkModel · existsByRootOperation', () => {
   it('matches listByRootOperation for every listable Work type in one query', async () => {
@@ -182,7 +171,7 @@ describe('WorkModel · existsByRootOperation', () => {
     expect(await model.existsByRootOperation({ rootOperationId: null })).toBe(false);
   });
 
-  it('hides gated and unlisted Work types exactly like listByRootOperation', async () => {
+  it('hides gated Work types exactly like listByRootOperation', async () => {
     const model = new WorkModel(serverDB, userId);
 
     await model.registerFile({
@@ -206,24 +195,6 @@ describe('WorkModel · existsByRootOperation', () => {
       false,
     );
     expect(await listHasWorks(model, { rootOperationId: 'op-exists-gated-file' })).toBe(false);
-
-    await model.registerGoalReport({
-      content: '# Goal',
-      goalId: 'exists-goal',
-      metadata: goalMetadata,
-      rootOperationId: 'op-exists-goal-report',
-      title: 'Goal report',
-      toolCallId: 'op:op-exists-goal-report',
-      toolIdentifier: 'builtin-goal',
-      toolName: 'submitGoalReport',
-      topicId,
-    });
-    expect(
-      await model.existsByRootOperation({
-        includeFileWorks: true,
-        rootOperationId: 'op-exists-goal-report',
-      }),
-    ).toBe(false);
   });
 
   it("does not see another user's Work under the same root operation", async () => {

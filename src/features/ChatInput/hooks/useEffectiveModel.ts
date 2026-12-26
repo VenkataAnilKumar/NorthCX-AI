@@ -23,8 +23,7 @@ interface ModelAndProvider {
  *
  * Also the single place the composer loads its topic by id. A topic that never
  * reaches the loaded lists (a document's chat panel runs on a
- * `trigger='document'` system topic, a goal's supervision topic is excluded from
- * the sidebar) still has a persisted pin and summary the run uses, and not every
+ * `trigger='document'` system topic) still has a persisted pin and summary the run uses, and not every
  * route mounts `useFetchActiveTopicDetail`. Doing it here, rather than in a
  * leaf like the token tag, means every consumer of the model (and the gates that
  * decide whether such a leaf mounts at all) triggers the load; the by-id fetch

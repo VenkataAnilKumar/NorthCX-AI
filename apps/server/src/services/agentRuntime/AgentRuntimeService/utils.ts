@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { ABANDONED_OPERATION_ERROR_PREFIX } from '@northcx/const/goal';
+import { ABANDONED_OPERATION_ERROR_PREFIX } from '@northcx/const/taskRun';
 import { ChatErrorType } from '@northcx/types';
 
 import type { emitAgentSignalSourceEvent } from '@/server/services/agentSignal';

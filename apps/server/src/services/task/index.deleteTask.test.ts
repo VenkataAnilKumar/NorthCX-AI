@@ -34,15 +34,6 @@ vi.mock('@/database/models/task', () => ({
   }),
 }));
 
-const { findGoalByTaskId } = vi.hoisted(() => ({
-  findGoalByTaskId: vi.fn().mockResolvedValue(undefined),
-}));
-vi.mock('@/database/models/goalGraph', () => ({
-  GoalGraphModel: vi.fn().mockImplementation(function () {
-    return { findGoalByTaskId };
-  }),
-}));
-
 vi.mock('@/database/models/taskTopic', () => ({
   TaskTopicModel: vi.fn(),
 }));
@@ -66,12 +57,6 @@ vi.mock('@/database/models/workspaceMember', () => ({
 vi.mock('@/database/models/user', () => ({
   UserModel: { findByIds: vi.fn().mockResolvedValue([]) },
 }));
-
-const { resolveTaskAcceptance } = vi.hoisted(() => ({
-  resolveTaskAcceptance: vi.fn(),
-}));
-
-vi.mock('@/server/services/verify/taskAcceptanceResolution', () => ({ resolveTaskAcceptance }));
 
 // AiAgentService pulls in ~14 sub-dependencies in its constructor; mock it so
 // the running-status branch in updateStatus doesn't drag them in.
@@ -128,7 +113,6 @@ describe('TaskService.deleteTask', () => {
     getCommentFileIdsMap: vi.fn().mockResolvedValue({}),
     getDependencies: vi.fn(),
     getDependenciesByTaskIds: vi.fn().mockResolvedValue([]),
-    getReviewConfig: vi.fn(),
     getVerifyConfig: vi.fn(),
     getTaskFileIds: vi.fn().mockResolvedValue([]),
     getTreeAgentIdsForTaskIds: vi.fn().mockResolvedValue({}),
@@ -171,7 +155,6 @@ describe('TaskService.deleteTask', () => {
     interruptTaskMock.mockReset().mockResolvedValue({ success: true });
     cancelScheduled.mockResolvedValue(undefined);
     scheduleNextTopic.mockResolvedValue('tick-new');
-    resolveTaskAcceptance.mockResolvedValue(undefined);
     mockTaskTopicModel.findRunningByTaskIds.mockResolvedValue([]);
     mockTaskModel.getActivities.mockResolvedValue([]);
     mockTopicModel.batchDeleteIncludingTrashed.mockResolvedValue(undefined);

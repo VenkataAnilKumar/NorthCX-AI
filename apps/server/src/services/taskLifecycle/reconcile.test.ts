@@ -2,7 +2,7 @@ import {
   ABANDONED_OPERATION_ERROR_PREFIX,
   DEVICE_OFFLINE_RUN_STATUS,
   LEASE_EXPIRED_ERROR,
-} from '@northcx/const/goal';
+} from '@northcx/const/taskRun';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { OrphanedRunningTopic } from '@/database/models/task';
@@ -64,7 +64,7 @@ const orphanedRun = (overrides: Partial<OrphanedRunningTopic> = {}): OrphanedRun
   taskId: 'task-1',
   taskIdentifier: 'T-1',
   topicId: 'tpc-1',
-  trigger: 'goal',
+  trigger: 'schedule',
   userId: 'user-1',
   workspaceId: null,
   ...overrides,
@@ -102,7 +102,7 @@ describe('reconcileOrphanedTaskRuns', () => {
       errorMessage: `${ABANDONED_OPERATION_ERROR_PREFIX} lease_expired`,
       operationId: 'op-1',
       reason: 'error',
-      runTrigger: 'goal',
+      runTrigger: 'schedule',
       taskId: 'task-1',
       taskIdentifier: 'T-1',
       topicId: 'tpc-1',
@@ -122,9 +122,7 @@ describe('reconcileOrphanedTaskRuns', () => {
     await reconcileOrphanedTaskRuns(db);
 
     // `resolveFailedRunStatus` reads the message, so a device-offline run stays
-    // an offline run — worth-not-charging-to-the-attempt-budget behaviour that
-    // the goal recovery keys on, rather than being flattened into a plain
-    // failure.
+    // an offline run rather than being flattened into a plain failure.
     expect(claimRun).toHaveBeenCalledWith('tpc-1', 'op-1', DEVICE_OFFLINE_RUN_STATUS);
     expect(onTopicComplete).toHaveBeenCalledWith(
       expect.objectContaining({ errorMessage: 'DEVICE_OFFLINE' }),
@@ -134,8 +132,8 @@ describe('reconcileOrphanedTaskRuns', () => {
   it('reads a provider failure nested in the raw runtime error payload', async () => {
     // Regression: `agent_operations.error` stores the raw `state.error`, whose
     // message sits under `error`. Reading only the top-level `message` turned a
-    // real quota failure into a lost run — retried by the Goal coordinator as if
-    // nothing had judged it, and briefed without its "Upgrade plan" remedy.
+    // real quota failure into a lost run, and
+    // briefed it without its "Upgrade plan" remedy.
     findOrphanedRunningTopics.mockResolvedValue([
       orphanedRun({
         completionReason: 'error',
@@ -184,9 +182,8 @@ describe('reconcileOrphanedTaskRuns', () => {
 
     await reconcileOrphanedTaskRuns(db);
 
-    // Nothing judged the work, so the recovery is another attempt — the goal
-    // coordinator reads `lease expired` as exactly that. A made-up failure text
-    // here would open a decision gate on a human instead.
+    // Nothing judged the work, so the recovery is another attempt, not a
+    // made-up failure text.
     expect(onTopicComplete).toHaveBeenCalledWith(
       expect.objectContaining({ errorMessage: LEASE_EXPIRED_ERROR }),
     );

@@ -79,7 +79,7 @@ describe('useFollowUpQueue', () => {
   it('keeps the composer open after Edit takes the last queued follow-up out', () => {
     mocks.queuedCount = 1;
     const { result, rerender } = renderHook(() => {
-      const focus = useComposerFocus({ defaultExpanded: false, editor });
+      const focus = useComposerFocus({ editor });
       return useFollowUpQueue({
         editor,
         enabled: true,

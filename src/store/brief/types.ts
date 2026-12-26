@@ -23,7 +23,7 @@ export interface BriefItem {
   createdAt: Date | string;
   cronJobId: string | null;
   id: string;
-  /** Feature-owned payload; a goal brief names its goal here. */
+  /** Feature-owned payload. */
   metadata?: BriefMetadata | null;
   priority: string | null;
   readAt: Date | string | null;

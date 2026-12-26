@@ -5,10 +5,10 @@ import type { HeteroOperationJwtClaims } from '../../utils/internalJwt';
 import { validateHeteroOperationClaims } from '../../utils/internalJwt';
 import { trpc } from '../init';
 import {
-  authorizeHeteroOperationEvidence,
+  authorizeHeteroOperationRoute,
   HETERO_CALLER_FALLBACK_ROUTES,
   HETERO_OPERATION_ROUTE_CAPABILITIES,
-} from './heteroOperationEvidence';
+} from './heteroOperationRoutes';
 
 /**
  * Let a device run's `caller:act` token act as its `sub`, or throw.
@@ -56,7 +56,7 @@ const authorizeHeteroCaller = async (
  * on those too.
  * `file.createFile` into a library destination (a knowledge base or a folder)
  * is ordinary user work and acts as the caller under `file:write`; any other
- * upload stays a private acceptance or tool-result attachment.
+ * upload stays a private tool-result attachment.
  */
 const staysOnOperationRoute = (
   path: string,
@@ -84,7 +84,7 @@ export const oidcAuth = trpc.middleware(async (opts) => {
     // while the run lasts, limited to HETERO_CALLER_SCOPES like a restricted API
     // key (`apiKeyScopeGuard`, `assertReachableByCaller`). Any other operation token is scoped to heteroIngest /
     // heteroFinish and the run's own routes in HETERO_OPERATION_ROUTE_CAPABILITIES
-    // (acceptance evidence, tool-result file store), and is rejected on every
+    // (the tool-result file store), and is rejected on every
     // other route so a leaked sandbox JWT cannot be replayed against it.
     if (ctx.oidcAuth.purpose === 'hetero-operation') {
       const claims = validateHeteroOperationClaims(ctx.oidcAuth as Record<string, unknown>);
@@ -95,7 +95,7 @@ export const oidcAuth = trpc.middleware(async (opts) => {
         !actsAsCaller ||
         staysOnOperationRoute(path, claims.capabilities, await getRawInput())
       ) {
-        const scope = await authorizeHeteroOperationEvidence({
+        const scope = await authorizeHeteroOperationRoute({
           oidcAuth: ctx.oidcAuth,
           path,
           workspaceId: ctx.workspaceId,
@@ -145,7 +145,7 @@ export const publicOidcAuth = trpc.middleware(async (opts) => {
     !!claims && staysOnOperationRoute(path, claims.capabilities, await getRawInput());
 
   if (staysOnOperation) {
-    const scope = await authorizeHeteroOperationEvidence({
+    const scope = await authorizeHeteroOperationRoute({
       oidcAuth: ctx.oidcAuth,
       path,
       workspaceId: ctx.workspaceId,

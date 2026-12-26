@@ -555,13 +555,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     tab: SettingsTabs.ServiceModel,
   },
   {
-    anchor: 'service-model-verify',
-    descKey: 'serviceModel.tier.verify.desc',
-    keywords: ['acceptance', 'verify', 'verifier', 'vision', 'multimodal'],
-    labelKey: 'serviceModel.tier.verify.title',
-    tab: SettingsTabs.ServiceModel,
-  },
-  {
     anchor: 'service-model-fileEmbedding',
     descKey: 'systemAgent.fileEmbedding.modelDesc',
     keywords: ['embedding', 'file', 'knowledge base', 'vector', 'DEFAULT_FILES_CONFIG'],

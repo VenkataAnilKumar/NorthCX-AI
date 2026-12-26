@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { failStuckTasks } from '@/server/services/taskLifecycle/failStuckTasks';
 
-import { createTaskExecutionRouter } from './execution';
+import { executionRouter } from './execution';
 
 const mocks = vi.hoisted(() => ({ runTask: vi.fn() }));
 
@@ -24,7 +24,7 @@ vi.mock('./procedures', async () => {
 });
 
 describe('task.run model override', () => {
-  const caller = createTaskExecutionRouter().createCaller({
+  const caller = executionRouter.createCaller({
     taskModel: { resolve: async (id: string) => ({ id }) },
     userId: 'user-1',
   } as never);
@@ -66,7 +66,7 @@ describe('task.watchdog', () => {
   });
 
   it("sweeps only the caller's own tasks", async () => {
-    const caller = createTaskExecutionRouter().createCaller({
+    const caller = executionRouter.createCaller({
       serverDB: 'db',
       userId: 'user-1',
     } as never);
@@ -77,7 +77,7 @@ describe('task.watchdog', () => {
   });
 
   it('keeps the sweep inside the active workspace', async () => {
-    const caller = createTaskExecutionRouter().createCaller({
+    const caller = executionRouter.createCaller({
       serverDB: 'db',
       userId: 'user-1',
       workspaceId: 'ws-1',

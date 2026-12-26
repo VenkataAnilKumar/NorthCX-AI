@@ -20,13 +20,12 @@ export const AGENT_SHARE_SETTINGS_WIDTH = 1280;
 export const CHAT_PORTAL_WIDTH = 400;
 export const CHAT_PORTAL_MAX_WIDTH = 1280;
 export const CHAT_PORTAL_TOOL_UI_WIDTH = 600;
-/** Opening width for task / goal-node detail panes — one column of status + activity. */
+/** Opening width for task detail panes — one column of status + activity. */
 export const CHAT_PORTAL_TASK_WIDTH = 640;
-/** For portal views that read as a document (acceptance report, evidence, screenshots) */
+/** For portal views that read as a document (a document, an image) */
 export const CHAT_PORTAL_WIDE_WIDTH = 840;
 /**
- * Drag ceiling for a side conversation hosted in the portal panel (e.g. the
- * goal page's "ask about progress" chat). A conversation column must never
+ * Drag ceiling for a side conversation hosted in the portal panel. A conversation column must never
  * grow into a work surface, so it caps far below the work-view 1280.
  */
 export const CHAT_PORTAL_CONVERSATION_MAX_WIDTH = 560;

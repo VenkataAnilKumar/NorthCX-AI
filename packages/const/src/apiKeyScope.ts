@@ -143,7 +143,6 @@ export const API_KEY_SCOPES = [
  * `isValidApiKeyScope` rejects them, so a restricted key still cannot reach
  * the namespaces they gate.
  *
- * - `acceptance:*` — the acceptance and verify surfaces
  * - `device:exec` — minting the per-device ticket `lh device exec` opens a
  *   workspace device's remote shell with
  * - `device:wake` — starting one of the user's sleeping cloud devices
@@ -154,8 +153,6 @@ export const API_KEY_SCOPES = [
  * which also carries the issuable `device:read` to pick a device for a run.
  */
 export const INTERNAL_API_KEY_SCOPES = [
-  'acceptance:read',
-  'acceptance:write',
   'device:exec',
   'device:wake',
   'emoji:write',
@@ -168,7 +165,7 @@ export type ApiKeyScope =
 /**
  * The scopes of a device run's `caller:act` token, which acts as the user who
  * started the run (`oidcAuth`). Limited to the work an agent does through `lh`
- * — tasks, documents, files, acceptance, custom
+ * — tasks, documents, files, custom
  * emojis, picking a device, waking a sleeping cloud device, running commands on
  * a workspace device the user may operate and reading traces —
  * so the run cannot reach the account's high-risk surfaces: workspace ownership
@@ -177,7 +174,6 @@ export type ApiKeyScope =
  * namespace when an agent needs more.
  */
 export const HETERO_CALLER_SCOPES: readonly ApiKeyScope[] = [
-  'acceptance:write',
   'agent:write',
   'chat:write',
   'device:exec',
@@ -366,11 +362,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // stores nothing, so it follows the Agent's own read/write scopes
   a2ui: rw('agent:read', 'agent:write'),
   accountDeletion: 'blocked',
-  // `acceptance:*` is internal (`INTERNAL_API_KEY_SCOPES`), so restricted keys
-  // stay out; a device run's caller token holds it
-  acceptance: rw('acceptance:read', 'acceptance:write'),
-  // the discussion on an acceptance follows the acceptance itself
-  acceptanceComment: rw('acceptance:read', 'acceptance:write'),
   agent: rw('agent:read', 'agent:write'),
   // an agent's identity assets (mail / wallet / service). Reading and
   // managing accounts is ordinary agent read/write; installing a *credential*
@@ -448,10 +439,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // as the file itself
   fileShare: rw('file:read', 'file:write'),
   followUpAction: rw('chat:read', 'chat:write'),
-  goal: rw('agent:read', 'agent:write'),
-  // a share link publishes the goal's wrap-up to anyone holding it; restricted
-  // API keys must not flip it (full-access keys still can)
-  goalShare: 'blocked',
   group: rw('agent:read', 'agent:write'),
   healthcheck: 'open',
   home: rw('chat:read', 'chat:write'),
@@ -479,7 +466,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // recorded meetings: transcripts and minutes are conversation content
   meeting: rw('chat:read', 'chat:write'),
   message: rw('chat:read', 'chat:write'),
-  // numeric telemetry attached to a goal / agent / task / project — same
+  // numeric telemetry attached to an agent / task / project — same
   // domain as the subjects that own it
   metric: rw('agent:read', 'agent:write'),
   northcx: 'blocked',
@@ -543,8 +530,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // (`requestCredential`, outside this guard), and only the person's own browser or NorthCX app
   // session answers it, so no API key, and no run's `caller:act` token, ever reaches it
   vault: 'blocked',
-  // an acceptance's verification runs and evidence
-  verify: rw('acceptance:read', 'acceptance:write'),
   waitlist: 'blocked',
   webBrowsing: { any: 'model:invoke' },
   work: rw('agent:read', 'agent:write'),
@@ -645,11 +630,9 @@ export const TRPC_PROCEDURE_EXTRA_SCOPES: Record<string, ApiKeyScope[]> = {
   'home.getSidebarAgentList': ['agent:read'],
   'home.searchAgents': ['agent:read'],
   'home.updateAgentSessionGroupId': ['agent:write'],
-  // task orchestration starts `execAgent` runs (run/runReadySubtasks) or calls
-  // `generateObject` judges (runReview) — same boundary as `aiAgent.*`
+  // task orchestration starts `execAgent` runs — same boundary as `aiAgent.*`
   'task.run': AGENT_RUN_SCOPES,
   'task.runReadySubtasks': AGENT_RUN_SCOPES,
-  'task.runReview': ['model:invoke'],
   // deletes the whole settings row, including stored provider credentials —
   // same bar as the `updateSettings` keyVaults guard
   'user.resetSettings': ['model:write'],
