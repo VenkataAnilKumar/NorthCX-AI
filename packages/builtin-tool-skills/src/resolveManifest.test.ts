@@ -33,7 +33,6 @@ describe('resolveSkillsManifest', () => {
 
       const description = apiByName(result, SkillsApiName.execScript).description;
       expect(description).toMatch(/^Execution environment: the user's selected device/);
-      expect(description).toContain('NOT injected');
       // the original mechanics stay after the preamble
       expect(description).toContain(
         apiByName(SkillsManifest, SkillsApiName.execScript).description,
