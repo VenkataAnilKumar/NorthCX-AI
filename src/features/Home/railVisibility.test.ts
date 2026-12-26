@@ -25,16 +25,14 @@ describe('resolveRailVisibility', () => {
   });
 
   it('keeps the rail while one of the widgets it hosts is still on', () => {
-    expect(resolveRailVisibility({ ...signedIn, hiddenWidgets: ['news', 'suggestions'] })).toBe(
-      true,
-    );
+    expect(resolveRailVisibility({ ...signedIn, hiddenWidgets: ['news'] })).toBe(true);
   });
 
   it('hides the rail once every widget it hosts is off, even with the preference on', () => {
     expect(
       resolveRailVisibility({
         ...signedIn,
-        hiddenWidgets: ['goals', 'running', 'news', 'suggestions'],
+        hiddenWidgets: ['news', 'suggestions'],
       }),
     ).toBe(false);
   });
@@ -43,7 +41,7 @@ describe('resolveRailVisibility', () => {
     expect(
       resolveRailVisibility({
         ...signedIn,
-        hiddenWidgets: ['goals', 'running', 'news', 'suggestions'],
+        hiddenWidgets: ['news', 'suggestions'],
       }),
     ).toBe(false);
     expect(RAIL_INBOX_PROPS).toEqual({
@@ -60,7 +58,7 @@ describe('canHostRail', () => {
   });
 
   it('goes false exactly when the rail has no widget left to show', () => {
-    expect(canHostRail(['goals', 'news', 'suggestions'])).toBe(false);
+    expect(canHostRail(['news', 'suggestions'])).toBe(false);
   });
 
   it('stays true while needs-you and unread are the only ones off', () => {
