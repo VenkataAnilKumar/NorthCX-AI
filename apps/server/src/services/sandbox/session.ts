@@ -14,16 +14,13 @@ import debug from 'debug';
 
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';
 import { AgentModel } from '@/database/models/agent';
-import { EnvironmentModel } from '@/database/models/environment';
 import { EnvironmentInstanceModel } from '@/database/models/environmentInstance';
 import { TopicModel } from '@/database/models/topic';
 import type { TopicItem } from '@/database/schemas';
-import { resolveScmCloneCredentials } from '@/server/services/scm/cloneCredential';
 
 import { sandboxStorageBinding } from './binding';
-import { driveFolderExists, ensureDriveFolder } from './driveFolder';
+import { driveFolderExists } from './driveFolder';
 import { resolveSandboxStorageClaim } from './entitlement';
-import { type SandboxInitialization, toSandboxInitialization } from './environmentInit';
 import { SandboxExecutionBlockedError } from './errors';
 import type { SandboxSessionSpecification } from './types';
 
@@ -86,13 +83,6 @@ export interface SandboxSessionConfig {
    *   folders live under, is not a folder anyone may work in.
    */
   fallback?: SandboxPlacementFallback;
-  /**
-   * The environment to initialize the working directory from — a project
-   * conversation's, its project's: applied once to a folder on the drive, and
-   * once per sandbox in a temporary one. Never set outside a project, nor on a
-   * legacy instance's folder.
-   */
-  initialization?: SandboxInitialization;
   mode: SandboxMode;
   /**
    * What the instance was built from, for the execution plane to act on while
@@ -374,21 +364,10 @@ const resolvePlacement = async (
 
     // Deleted since it was picked — by this member in another tab, or by a
     // colleague on the public drive. Recreating it silently would bring back
-    // an empty folder under a name someone chose to remove. A repository's
-    // checkout is the exception: the environment fills the folder, so a
-    // project conversation's checkout is made on its first run, and made
-    // again — a fresh clone — after someone removes it. Only a project
-    // conversation is set up from an environment (see `resolveInitialization`).
+    // an empty folder under a name someone chose to remove.
     if ((await driveFolderExists({ claim, path: folder, userId, workspaceId })) === false) {
-      const checkout = !!topic?.projectId && !!topic.metadata?.sandboxEnvironmentId;
-      if (
-        !checkout ||
-        !(await ensureDriveFolder({ claim, path: folder, topicId, userId, workspaceId }))
-      ) {
-        log('Folder %o on topic %s is no longer on the drive', folder, topicId);
-        return fallBack('directoryMissing');
-      }
-      log('Created checkout folder %o for topic %s', folder, topicId);
+      log('Folder %o on topic %s is no longer on the drive', folder, topicId);
+      return fallBack('directoryMissing');
     }
 
     log('Drive for topic %s: cwd=%o drive=%s', topicId, folder, drive);
@@ -404,127 +383,9 @@ const resolvePlacement = async (
 };
 
 /**
- * The topic's environment as an initialization, or `undefined` when it picked
- * none, picked one the caller cannot read (deleted, or another member's
- * private one), or one that asks for nothing.
- *
- * Only a project conversation is set up from an environment: its project's,
- * configured on the project. The cloud sandbox is not otherwise a place for
- * coding, so an environment any other conversation still carries from before
- * is ignored — the run goes ahead as if it had none.
- */
-const resolveInitialization = async ({
-  placement,
-  readTopic,
-  serverDB,
-  topicId,
-  userId,
-  workspaceId,
-}: Required<Pick<SandboxSessionConfigInput, 'serverDB' | 'topicId'>> &
-  Pick<SandboxSessionConfigInput, 'userId' | 'workspaceId'> & {
-    /** Where the run works, as {@link resolvePlacement} decided. */
-    placement: Pick<SandboxSessionConfig, 'drive' | 'mode'>;
-    readTopic: () => Promise<TopicItem | undefined>;
-  }): Promise<SandboxInitialization | undefined> => {
-  try {
-    const topic = await readTopic();
-    const environmentId = topic?.metadata?.sandboxEnvironmentId;
-    if (!environmentId) return undefined;
-    // A legacy environment directory runs as a plain folder, without any
-    // environment — not even its project's: setting one up there would clone
-    // or bootstrap into a folder that already holds that conversation's work.
-    if (topic.metadata?.sandboxInstanceId) {
-      log('Not initializing legacy instance folder on topic %s', topicId);
-      return undefined;
-    }
-    if (!topic.projectId) {
-      log(
-        'Ignoring sandboxEnvironmentId outside a project on topic %s: %s',
-        topicId,
-        environmentId,
-      );
-      return undefined;
-    }
-
-    const environment = await new EnvironmentModel(
-      serverDB,
-      userId,
-      workspaceId ?? undefined,
-    ).findById(environmentId);
-    if (!environment) {
-      log('Ignoring unreadable sandboxEnvironmentId on topic %s: %s', topicId, environmentId);
-      return undefined;
-    }
-
-    // The same boundary legacy instances keep: a workspace-public agent runs
-    // on its caller's session, and a private environment's variables, setup
-    // and checkout are that caller's — so a shared agent applies published
-    // environments only.
-    if (workspaceId && topic.agentId && environment.visibility !== 'public') {
-      const agentVisibility = await new AgentModel(
-        serverDB,
-        userId,
-        workspaceId,
-      ).getAgentVisibility(topic.agentId);
-      if (agentVisibility === 'public') {
-        log(
-          'Not applying private environment %s for shared agent %s',
-          environmentId,
-          topic.agentId,
-        );
-        return undefined;
-      }
-    }
-
-    // Every member can browse the workspace's public drive, so a private
-    // environment's checkout and setup output must not land in a folder there:
-    // it is applied on a personal drive or in a temporary sandbox only.
-    if (
-      workspaceId &&
-      placement.mode === 'drive' &&
-      placement.drive === 'public' &&
-      environment.visibility !== 'public'
-    ) {
-      log(
-        'Not applying private environment %s in a public-drive folder on topic %s',
-        environmentId,
-        topicId,
-      );
-      return undefined;
-    }
-
-    const initialization = toSandboxInitialization(environment);
-    if (!initialization || initialization.sources.length === 0) return initialization;
-
-    // The same credential a build used to get, so a private repository the
-    // picker offered still clones. Never throws: without one, a public
-    // repository clones and a private one fails in the report, by name.
-    const cloneCredentials = await resolveScmCloneCredentials({
-      configuration: environment.configuration ?? undefined,
-      db: serverDB,
-      userId,
-      workspaceId,
-    });
-
-    if (cloneCredentials.length === 0) return initialization;
-    // One repository keeps the single host-wide credential it always had.
-    return cloneCredentials.length === 1
-      ? { ...initialization, cloneCredential: cloneCredentials[0] }
-      : { ...initialization, cloneCredentials };
-  } catch (error) {
-    log('Failed to read the environment for topic %s: %O', topicId, error);
-    return undefined;
-  }
-};
-
-/**
- * Everything the sandbox layer needs to know about one run: where it works
- * ({@link resolvePlacement}) and, for a project conversation, what that working
- * directory is initialized from. The environment is independent of the
- * placement — a temporary sandbox is initialized as readily as a folder.
- *
- * Never throws; a failed lookup degrades to the ephemeral sandbox every session
- * uses today, without an environment.
+ * Where one run works, see {@link resolvePlacement}. A failed lookup degrades
+ * to the ephemeral sandbox every session uses today; only a drive that may no
+ * longer be written throws, and only when the run is about to execute there.
  */
 export const resolveSandboxSessionConfig = async (
   input: SandboxSessionConfigInput,
@@ -547,20 +408,8 @@ export const resolveSandboxSessionConfig = async (
   };
 
   const config = await resolvePlacement(input, readTopic);
-  if (config.executionBlocked) {
-    if (input.forExecution) throw new SandboxExecutionBlockedError(config.executionBlocked);
-    return config;
-  }
-  const { topicId } = input;
-  if (!serverDB || !topicId) return config;
+  if (config.executionBlocked && input.forExecution)
+    throw new SandboxExecutionBlockedError(config.executionBlocked);
 
-  const initialization = await resolveInitialization({
-    ...input,
-    placement: config,
-    readTopic,
-    serverDB,
-    topicId,
-  });
-
-  return initialization ? { ...config, initialization } : config;
+  return config;
 };

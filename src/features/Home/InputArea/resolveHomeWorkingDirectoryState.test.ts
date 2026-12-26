@@ -28,16 +28,6 @@ describe('resolveHomeWorkingDirectoryState', () => {
     ).toBe('hidden');
   });
 
-  it('hides the picker when a project directory is already staged', () => {
-    expect(
-      resolveHomeWorkingDirectoryState({
-        canConfigureResource: true,
-        stagedDirectoryId: 'project-dir-1',
-        surfaces: ['workingDirectory'],
-      }),
-    ).toBe('hidden');
-  });
-
   it('falls back to readonly when user lacks edit access on the shared agent', () => {
     expect(
       resolveHomeWorkingDirectoryState({

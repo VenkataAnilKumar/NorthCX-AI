@@ -1,5 +1,5 @@
 import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
-import { CalendarClock, FolderXIcon, HeartPulse, TagIcon, UserRound } from 'lucide-react';
+import { CalendarClock, HeartPulse, TagIcon, UserRound } from 'lucide-react';
 import { memo } from 'react';
 
 import { ICON_SIZE } from '@/const/iconSize';
@@ -13,7 +13,6 @@ import PriorityLowIcon from '../features/icons/PriorityLowIcon';
 import PriorityMediumIcon from '../features/icons/PriorityMediumIcon';
 import PriorityNoneIcon from '../features/icons/PriorityNoneIcon';
 import PriorityUrgentIcon from '../features/icons/PriorityUrgentIcon';
-import TaskProjectChip from '../features/TaskProjectChip';
 import TaskStatusIcon from '../features/TaskStatusIcon';
 import { useAgentDisplayMeta } from '../shared/useAgentDisplayMeta';
 import { useUserDisplayMeta } from '../shared/useUserDisplayMeta';
@@ -59,12 +58,6 @@ const TaskGroupPrefix = ({ group, listHeader }: { group: TaskGroupMeta; listHead
   if (group.groupBy === 'member') {
     if (group.assigneeUserId) return <AssigneeUserAvatar size={18} userId={group.assigneeUserId} />;
     return <Icon icon={UserRound} />;
-  }
-
-  // A named project's header is its badge alone — see `TaskGroupLabel`.
-  if (group.groupBy === 'project') {
-    if (group.projectId) return null;
-    return <Icon color={cssVar.colorTextDescription} icon={FolderXIcon} />;
   }
 
   if (group.groupBy === 'priority') {
@@ -125,23 +118,19 @@ const TaskGroupLabel = memo<TaskGroupLabelProps>(({ group, listHeader }) => {
       style={{ fontSize: listHeader ? fontSize : undefined, overflow: 'hidden' }}
     >
       <TaskGroupPrefix group={group} listHeader={listHeader} />
-      {group.groupBy === 'project' && group.projectId ? (
-        <TaskProjectChip projectId={group.projectId} />
-      ) : (
-        <Text
-          ellipsis
-          style={listHeader ? { lineHeight: `${lineHeight}px` } : undefined}
-          weight={500}
-        >
-          {group.groupBy === 'assignee' && group.assigneeId ? (
-            <AssigneeLabel agentId={group.assigneeId} />
-          ) : group.groupBy === 'member' && group.assigneeUserId ? (
-            <AssigneeUserLabel userId={group.assigneeUserId} />
-          ) : (
-            group.label
-          )}
-        </Text>
-      )}
+      <Text
+        ellipsis
+        style={listHeader ? { lineHeight: `${lineHeight}px` } : undefined}
+        weight={500}
+      >
+        {group.groupBy === 'assignee' && group.assigneeId ? (
+          <AssigneeLabel agentId={group.assigneeId} />
+        ) : group.groupBy === 'member' && group.assigneeUserId ? (
+          <AssigneeUserLabel userId={group.assigneeUserId} />
+        ) : (
+          group.label
+        )}
+      </Text>
     </Flexbox>
   );
 });

@@ -7,7 +7,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import type { TrashItem, TrashListParams, TrashProjectFilter } from '@northcx/types';
+import type { TrashItem, TrashListParams } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';
@@ -82,10 +82,7 @@ const pending = () => new Promise<never>(() => {}) as never;
 
 /** Route `trashService.list` by the requested filter. */
 const listFor = (
-  byType: (
-    resourceType: TrashItem['resourceType'] | undefined,
-    projectId: TrashProjectFilter,
-  ) => {
+  byType: (resourceType: TrashItem['resourceType'] | undefined) => {
     items: TrashItem[];
     nextCursor: string | null;
   },
@@ -95,22 +92,12 @@ const listFor = (
     .mockImplementation(
       (params?: Omit<TrashListParams, 'deletedByUserId'>) =>
         Promise.resolve<Awaited<ReturnType<typeof trashService.list>>>(
-          byType(params?.resourceType, params?.projectId),
+          byType(params?.resourceType),
         ) as ReturnType<typeof trashService.list>,
     );
 
-const itemIds = (resourceType?: TrashItem['resourceType'], projectId?: TrashProjectFilter) =>
-  useTrashStore
-    .getState()
-    .trashListMap[trashListKey({ projectId, resourceType })]?.items.map((i) => i.id);
-
-const deferred = <T>() => {
-  let resolve!: (value: T) => void;
-  const promise = new Promise<T>((r) => {
-    resolve = r;
-  });
-  return { promise, resolve };
-};
+const itemIds = (resourceType?: TrashItem['resourceType']) =>
+  useTrashStore.getState().trashListMap[trashListKey({ resourceType })]?.items.map((i) => i.id);
 
 describe('trash replicas', () => {
   const scopes = new Set<string>();
@@ -125,7 +112,6 @@ describe('trash replicas', () => {
 
   const storageKeyOf = (resourceType?: TrashItem['resourceType']) =>
     trashListResource.storageKey({ resourceType });
-  const projectKeys: TrashProjectFilter[] = [undefined, null, 'proj_a', 'proj_b'];
 
   beforeEach(() => {
     useScope(`trash-user-${randomUUID()}:personal`);
@@ -136,22 +122,14 @@ describe('trash replicas', () => {
 
   afterEach(async () => {
     await Promise.all(
-      [...scopes].flatMap((value) =>
-        projectKeys.flatMap((projectId) => [
-          trashListResource.storage!.remove({
-            queryKey: trashListKey({ projectId }),
-            scope: value,
-          }),
-          trashListResource.storage!.remove({
-            queryKey: trashListKey({ projectId, resourceType: 'topic' }),
-            scope: value,
-          }),
-          trashCountResource.storage!.remove({
-            queryKey: trashCountKey({ projectId }),
-            scope: value,
-          }),
-        ]),
-      ),
+      [...scopes].flatMap((value) => [
+        trashListResource.storage!.remove({ queryKey: trashListKey(), scope: value }),
+        trashListResource.storage!.remove({
+          queryKey: trashListKey({ resourceType: 'topic' }),
+          scope: value,
+        }),
+        trashCountResource.storage!.remove({ queryKey: trashCountKey(), scope: value }),
+      ]),
     );
     scopes.clear();
     vi.restoreAllMocks();
@@ -220,7 +198,6 @@ describe('trash replicas', () => {
 
     expect(trashService.list).toHaveBeenLastCalledWith({
       cursor: 'cursor-1',
-      projectId: undefined,
       resourceType: undefined,
     });
     expect(itemIds()).toEqual(['t1', 't2', 't3']);
@@ -334,95 +311,5 @@ describe('trash replicas', () => {
     await waitFor(() =>
       expect(useTrashStore.getState().trashListMap[trashListKey()]).toBeUndefined(),
     );
-  });
-
-  it('keys every project filter as its own view and asks the server for it', async () => {
-    listFor((_, projectId) => ({
-      items: [item(projectId === undefined ? 'all' : projectId === null ? 'none' : projectId)],
-      nextCursor: null,
-    }));
-
-    renderHook(
-      () => {
-        useTrashStore((s) => s.useFetchTrash)(true, {});
-        useTrashStore((s) => s.useFetchTrash)(true, { projectId: null });
-        useTrashStore((s) => s.useFetchTrash)(true, { projectId: 'proj_a' });
-      },
-      { wrapper },
-    );
-
-    await waitFor(() => expect(itemIds(undefined, 'proj_a')).toEqual(['proj_a']));
-    expect(itemIds(undefined, null)).toEqual(['none']);
-    expect(itemIds()).toEqual(['all']);
-    expect(vi.mocked(trashService.list).mock.calls.map(([params]) => params?.projectId)).toEqual(
-      expect.arrayContaining([undefined, null, 'proj_a']),
-    );
-  });
-
-  it('a late response for the previous project never repaints the current one', async () => {
-    const slow = deferred<{ items: TrashItem[]; nextCursor: string | null }>();
-    listFor((_, projectId) =>
-      projectId === 'proj_a' ? (slow.promise as never) : { items: [item('b1')], nextCursor: null },
-    );
-
-    const { rerender } = renderHook(
-      ({ projectId }: { projectId: TrashProjectFilter }) =>
-        useTrashStore((s) => s.useFetchTrash)(true, { projectId }),
-      { initialProps: { projectId: 'proj_a' as TrashProjectFilter }, wrapper },
-    );
-    rerender({ projectId: 'proj_b' });
-    await waitFor(() => expect(itemIds(undefined, 'proj_b')).toEqual(['b1']));
-
-    await act(async () => {
-      slow.resolve({ items: [item('a1')], nextCursor: null });
-      await slow.promise;
-    });
-
-    // The late page belongs to project A's own entry; B's view is untouched.
-    expect(itemIds(undefined, 'proj_b')).toEqual(['b1']);
-    expect(itemIds(undefined, 'proj_a') ?? []).not.toContain('b1');
-  });
-
-  describe('selectors', () => {
-    it('totalCount sums the per-type counts of one project filter', async () => {
-      vi.mocked(trashService.countByType).mockImplementation(
-        (filter) =>
-          Promise.resolve<Awaited<ReturnType<typeof trashService.countByType>>>(
-            filter?.projectId === 'proj_a' ? { topic: 4 } : { agent: 1, topic: 2 },
-          ) as ReturnType<typeof trashService.countByType>,
-      );
-      renderHook(
-        () => {
-          useTrashStore((s) => s.useFetchTrashCount)(true, {});
-          useTrashStore((s) => s.useFetchTrashCount)(true, { projectId: 'proj_a' });
-        },
-        { wrapper },
-      );
-
-      await waitFor(() =>
-        expect(useTrashStore.getState().trashCountMap[trashCountKey()]).toEqual({
-          agent: 1,
-          topic: 2,
-        }),
-      );
-      await waitFor(() =>
-        expect(
-          useTrashStore.getState().trashCountMap[trashCountKey({ projectId: 'proj_a' })],
-        ).toEqual({
-          topic: 4,
-        }),
-      );
-      const state = useTrashStore.getState();
-      expect(trashSelectors.totalCount()(state)).toBe(3);
-      // Each side of a workspace bin keeps its own counts.
-      expect(trashSelectors.countByType({ visibility: 'public' })(state)).toBeUndefined();
-      expect(trashSelectors.countByType()(state)).toEqual({ agent: 1, topic: 2 });
-      expect(trashSelectors.filterCount({ projectId: 'proj_a' })(state)).toBe(4);
-      expect(
-        trashSelectors.filterCount({ projectId: 'proj_a', resourceType: 'agent' })(state),
-      ).toBe(0);
-      // Not loaded yet: unknown, never a confident zero.
-      expect(trashSelectors.filterCount({ projectId: null })(state)).toBeUndefined();
-    });
   });
 });

@@ -43,10 +43,7 @@ export const editInNewTopicAction = defineAction({
     const isMainConversation = useComposerDraftBus(
       (s) => s.attached && s.contextKey === composerKey,
     );
-    const [setPendingNewTopicDirectory, switchTopic] = useChatStore((s) => [
-      s.setPendingNewTopicDirectory,
-      s.switchTopic,
-    ]);
+    const switchTopic = useChatStore((s) => s.switchTopic);
 
     const { agentId, groupId, scope, threadId, topicId } = context;
     const eligible =
@@ -98,17 +95,12 @@ export const editInNewTopicAction = defineAction({
             },
           );
 
-          if (topicId) {
-            // Same as the "+" button: a plain topic, not one staged inside a
-            // project directory.
-            setPendingNewTopicDirectory();
-            await switchTopic(null);
-          }
+          if (topicId) await switchTopic(null);
         },
         icon: SquarePen,
         key: 'editInNewTopic',
         label: t('editInNewTopic'),
       };
-    }, [eligible, t, ctx.data, agentId, topicId, setPendingNewTopicDirectory, switchTopic]);
+    }, [eligible, t, ctx.data, agentId, topicId, switchTopic]);
   },
 });

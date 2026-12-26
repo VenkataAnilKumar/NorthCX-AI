@@ -9,7 +9,7 @@ import type { SwitcherItem } from '@/features/NavPanel/switcher/switcherItems';
 
 import SwitchPanel from './SwitchPanel';
 
-const captured = vi.hoisted(() => ({ items: [] as SwitcherItem[], kind: '' as string }));
+const captured = vi.hoisted(() => ({ items: [] as SwitcherItem[] }));
 const rows = vi.hoisted(() => ({
   private: [] as Array<Record<string, unknown>>,
   workspace: [] as Array<Record<string, unknown>>,
@@ -53,9 +53,8 @@ vi.mock('@/features/NavPanel/SidebarHeaderSelect', () => ({
   ),
 }));
 vi.mock('@/features/NavPanel/switcher/SwitcherMenu', () => ({
-  default: ({ items, kind }: { items: SwitcherItem[]; kind: string }) => {
+  default: ({ items }: { items: SwitcherItem[] }) => {
     captured.items = items;
-    captured.kind = kind;
     return null;
   },
 }));
@@ -76,7 +75,6 @@ describe('AgentSidebar SwitchPanel', () => {
   it('hands agents without an avatar to the agent switcher by id', () => {
     render(<SwitchPanel />);
 
-    expect(captured.kind).toBe('agent');
     expect(captured.items.map((item) => [item.id, item.avatar])).toEqual([
       ['a1', undefined],
       ['a2', undefined],

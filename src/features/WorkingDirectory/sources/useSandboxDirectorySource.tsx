@@ -8,11 +8,11 @@ import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { describeError } from '@/features/EnvironmentManager/errorMessage';
 import { sandboxStorageService } from '@/services/sandboxStorage';
 
 import type { DirectoryEntry, DirectoryListing, DirectorySource } from '../directorySource';
 import { openRenameFolderModal } from '../RenameFolderModal';
+import { describeDriveError } from './driveErrorMessage';
 import { displayDrivePath, driveParentPath, joinDrivePath } from './driveFolders';
 
 const FOLDERS_KEY = 'sandbox-drive-folders';
@@ -33,29 +33,23 @@ export interface UseSandboxDirectorySourceOptions {
  * `sandboxStorage.listFiles` and written through `createDirectory`.
  *
  * Every folder is an ordinary folder: browsed, picked, created, renamed and
- * deleted alike. One a code environment initialized is no different — an
- * environment is a one-time initializer, and what it leaves is a checkout —
- * so the only thing said about a folder is whether it is a git repository.
+ * deleted alike. The only thing said about one is whether it is a git
+ * repository.
  */
 export const useSandboxDirectorySource = ({
   drive,
   isWorkspace,
 }: UseSandboxDirectorySourceOptions): DirectorySource => {
-  const { t } = useTranslation(['device', 'setting', 'common']);
+  const { t } = useTranslation(['device', 'common']);
   const workspaceId = useActiveWorkspaceId();
   const { mutate: globalMutate } = useSWRConfig();
 
   return useMemo(() => {
     const isSharedDrive = isWorkspace && drive === 'public';
-    const tSetting = (key: string, options?: Record<string, unknown>) =>
-      (t as (key: string, options?: Record<string, unknown>) => string)(key, {
-        ...options,
-        ns: 'setting',
-      });
     const refreshFolders = () =>
       globalMutate((key) => Array.isArray(key) && key[0] === FOLDERS_KEY);
     const failed = (error: unknown) =>
-      toast.error(describeError(error, tSetting, t('workingDirectory.drive.actionFailed')));
+      toast.error(describeDriveError(error, t, t('workingDirectory.drive.actionFailed')));
 
     const renameFolder = (entry: { name: string; path: string }) =>
       openRenameFolderModal({
@@ -69,7 +63,7 @@ export const useSandboxDirectorySource = ({
             });
             await refreshFolders();
           } catch (error) {
-            return describeError(error, tSetting, t('workingDirectory.drive.renameFailed'));
+            return describeDriveError(error, t, t('workingDirectory.drive.renameFailed'));
           }
         },
       });
@@ -135,10 +129,6 @@ export const useSandboxDirectorySource = ({
       },
       displayPath: displayDrivePath,
       editablePath: false,
-      folderErrorKey: (error) => {
-        const code = (error as { message?: string })?.message;
-        if (code === 'FOLDER_NOT_EMPTY') return 'workingDirectory.drive.folderNotEmpty';
-      },
       listErrorKey: 'workingDirectory.drive.foldersLoadFailed',
       selectBlockedReason: (path) =>
         isSharedDrive && !path ? t('workingDirectory.drive.rootNotAllowed') : undefined,

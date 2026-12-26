@@ -199,7 +199,7 @@ describe('TrashAction', () => {
         hasMore: false,
         purged: 2,
       });
-      const filter = { projectId: 'proj_a', resourceType: 'topic' } as const;
+      const filter = { resourceType: 'topic', visibility: 'private' } as const;
       seed([buildItem({ id: 'topic_only', resourceType: 'topic' })], filter);
       await useTrashStore.getState().emptyTrash(filter);
       // `null`: the personal scope (no active workspace in the community build).
@@ -218,21 +218,19 @@ describe('TrashAction', () => {
     });
 
     it('emptyTrash keeps every batch on the view it started with when the view switches', async () => {
-      const started = { projectId: 'proj_a' } as const;
+      const started = { visibility: 'private' } as const;
       useTrashStore.setState({
         trashListMap: {
           [trashListKey(started)]: view([buildItem({ id: 'in_a' })]),
-          // The same root also sits under "All"; an unrelated project's row stays.
+          // The same root also sits under "All"; the other side's row stays.
           [trashListKey()]: view([buildItem({ id: 'in_a' }), buildItem({ id: 'in_b' })]),
-          [trashListKey({ projectId: 'proj_b' })]: view([buildItem({ id: 'in_b' })]),
+          [trashListKey({ visibility: 'public' })]: view([buildItem({ id: 'in_b' })]),
         },
       });
       vi.mocked(trashService.emptyTrash)
         .mockImplementationOnce(() => {
-          // The user switches to another project (and type) while batches run.
-          useTrashStore
-            .getState()
-            .setFilter({ projectId: null, resourceType: 'agent' }, 'u1:personal');
+          // The user switches to the other side (and type) while batches run.
+          useTrashStore.getState().setFilter({ resourceType: 'agent', visibility: 'public' });
           return Promise.resolve<Awaited<ReturnType<typeof trashService.emptyTrash>>>({
             blocked: 0,
             hasMore: true,
@@ -250,16 +248,16 @@ describe('TrashAction', () => {
       // No view keeps rows the sweep may have reached; each reloads when shown.
       expect(ids(started)).toEqual([]);
       expect(ids()).toEqual([]);
-      expect(ids({ projectId: 'proj_b' })).toEqual([]);
+      expect(ids({ visibility: 'public' })).toEqual([]);
     });
 
     it('drops the cached counts of other views after a write, and their rows after a sweep', async () => {
-      const active = { projectId: 'proj_a' } as const;
-      const other = { projectId: 'proj_b' } as const;
+      // A personal bin is on screen; the two workspace sides were loaded before.
+      const active = {} as const;
+      const other = { visibility: 'private' } as const;
       useTrashStore.setState({
-        projectSelection: { projectId: 'proj_a', scope: 'u1:personal' },
         trashCountMap: {
-          [trashCountKey()]: { topic: 9 },
+          [trashCountKey({ visibility: 'public' })]: { topic: 9 },
           [trashCountKey(active)]: { topic: 1 },
           [trashCountKey(other)]: { topic: 4 },
         },
@@ -287,7 +285,7 @@ describe('TrashAction', () => {
     it('emptyTrash stops, without touching the new scope, when the scope switches mid-sweep', async () => {
       let scope = 'u1:personal';
       vi.spyOn(cacheScope, 'get').mockImplementation(() => scope);
-      seed([buildItem()], { projectId: null });
+      seed([buildItem()]);
       vi.mocked(trashService.emptyTrash).mockImplementationOnce(() => {
         scope = 'u1:ws_2';
         return Promise.resolve<Awaited<ReturnType<typeof trashService.emptyTrash>>>({
@@ -297,7 +295,7 @@ describe('TrashAction', () => {
         }) as ReturnType<typeof trashService.emptyTrash>;
       });
 
-      await expect(useTrashStore.getState().emptyTrash({ projectId: null })).rejects.toBeInstanceOf(
+      await expect(useTrashStore.getState().emptyTrash({})).rejects.toBeInstanceOf(
         TrashEmptyScopeChangedError,
       );
       expect(trashService.emptyTrash).toHaveBeenCalledTimes(1);
@@ -308,17 +306,17 @@ describe('TrashAction', () => {
 
   describe('filter / refresh', () => {
     it('setFilter switches the view without dropping the other loaded views', () => {
-      useTrashStore.getState().setFilter({ resourceType: 'agent' }, 'u1:personal');
+      useTrashStore.getState().setFilter({ resourceType: 'agent' });
       expect(useTrashStore.getState().activeType).toBe('agent');
       // The previous view's page is still there — switching back is instant.
       expect(ids()).toEqual(['trash_1', 'trash_2']);
     });
 
     it('setFilter restarts the view it switches to from its head page', () => {
-      const project = { projectId: 'proj_a' } as const;
+      const agents = { resourceType: 'agent' } as const;
       useTrashStore.setState({
         trashListMap: {
-          [trashListKey(project)]: {
+          [trashListKey(agents)]: {
             currentPage: 1,
             hasMore: false,
             items: [buildItem({ id: 'head' }), buildItem({ id: 'older' })],
@@ -332,9 +330,9 @@ describe('TrashAction', () => {
         },
       });
 
-      useTrashStore.getState().setFilter(project, 'u1:personal');
+      useTrashStore.getState().setFilter(agents);
 
-      const list = useTrashStore.getState().trashListMap[trashListKey(project)];
+      const list = useTrashStore.getState().trashListMap[trashListKey(agents)];
       expect(list?.items.map((item) => item.id)).toEqual(['head']);
       expect(list?.currentPage).toBe(0);
       expect(list?.nextCursor).toBe('cursor-1');
@@ -346,24 +344,13 @@ describe('TrashAction', () => {
       );
       expect(trashSelectors.activeVisibility(true)(useTrashStore.getState())).toBe('public');
 
-      useTrashStore.getState().setFilter({ visibility: 'private' }, 'u1:ws-1');
+      useTrashStore.getState().setFilter({ visibility: 'private' });
       expect(trashSelectors.activeVisibility(true)(useTrashStore.getState())).toBe('private');
 
       // A personal view has no side and leaves the workspace side as it was.
-      useTrashStore.getState().setFilter({}, 'u1:personal');
+      useTrashStore.getState().setFilter({});
       expect(trashSelectors.activeVisibility(false)(useTrashStore.getState())).toBeUndefined();
       expect(trashSelectors.activeVisibility(true)(useTrashStore.getState())).toBe('private');
-    });
-
-    it('binds a project filter to the scope it was chosen in', () => {
-      useTrashStore.getState().setFilter({ projectId: 'proj_a' }, 'u1:personal');
-      const state = useTrashStore.getState();
-      expect(trashSelectors.activeProjectId('u1:personal')(state)).toBe('proj_a');
-      // Another workspace (or account) starts on every project, not on a foreign id.
-      expect(trashSelectors.activeProjectId('u1:ws_2')(state)).toBeUndefined();
-
-      useTrashStore.getState().setFilter({ projectId: null }, 'u1:personal');
-      expect(trashSelectors.activeProjectId('u1:personal')(useTrashStore.getState())).toBeNull();
     });
 
     it('refresh revalidates the list(s) and the counts', async () => {

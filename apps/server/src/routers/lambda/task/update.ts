@@ -2,7 +2,6 @@ import { TASK_STATUSES } from '@northcx/builtin-tool-task';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import { TaskTreeProjectMoveError } from '@/database/models/task';
 import { TaskTakeOverError } from '@/database/repositories/taskSubtree';
 import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
@@ -14,11 +13,7 @@ import {
   checkTaskDeliveryConfig,
   checkTaskDeliveryInput,
 } from '@/server/services/task/channelDelivery';
-import {
-  assertProjectReadable,
-  projectMoveRefused,
-  resolveTaskPatchInvariants,
-} from '@/server/services/task/patchValidation';
+import { resolveTaskPatchInvariants } from '@/server/services/task/patchValidation';
 import {
   schedulePatternSchema,
   scheduleTimezoneSchema,
@@ -54,8 +49,6 @@ const updateSchema = z.object({
   name: z.string().optional(),
   parentTaskId: z.string().nullish(),
   priority: z.number().min(0).max(4).optional(),
-  // `null` takes the task out of its project; omitted leaves it untouched.
-  projectId: z.string().nullish(),
   schedulePattern: schedulePatternSchema.nullish(),
   scheduleTimezone: scheduleTimezoneSchema.nullish(),
   status: z.enum(TASK_STATUSES).optional(),
@@ -188,53 +181,6 @@ export const updateRouter = router({
           cause: error,
           code: 'INTERNAL_SERVER_ERROR',
           message: 'Failed to update task',
-        });
-      }
-    }),
-  /**
-   * File a root task without a project, with all its subtasks, under a project.
-   * `update` moves one row and refuses to split a task from its subtasks, so a
-   * task tree could otherwise never enter a project; see
-   * `TaskModel.moveUnfiledTreeToProject` for which trees can move.
-   */
-  moveTreeToProject: taskProcedureWrite
-    .input(idInput.extend({ projectId: z.string().trim().min(1) }))
-    .mutation(async ({ input, ctx }) => {
-      try {
-        const resolved = await resolveTaskOrThrow(ctx.taskModel, input.id);
-        await assertProjectReadable(
-          {
-            serverDB: ctx.serverDB,
-            userId: ctx.userId,
-            workspaceId: ctx.workspaceId ?? undefined,
-          },
-          input.projectId,
-        );
-        // Same edit-lock contract as `update`.
-        if (ctx.workspaceId) {
-          const blockedBy = await ctx.editLockService.getBlockingHolder('task', resolved.id);
-          if (blockedBy) {
-            throw new TRPCError({
-              cause: { data: { code: 'DocumentLocked' } },
-              code: 'CONFLICT',
-              message: 'Task is being edited by another user',
-            });
-          }
-        }
-
-        const task = await ctx.taskModel.moveUnfiledTreeToProject(resolved.id, input.projectId);
-        if (!task) throw new TRPCError({ code: 'NOT_FOUND', message: 'Task not found' });
-        return { data: task, message: 'Task tree moved', success: true };
-      } catch (error) {
-        if (error instanceof TaskTreeProjectMoveError) {
-          throw projectMoveRefused(error.reason, error.message);
-        }
-        if (error instanceof TRPCError) throw error;
-        console.error('[task:moveTreeToProject]', error);
-        throw new TRPCError({
-          cause: error,
-          code: 'INTERNAL_SERVER_ERROR',
-          message: 'Failed to move task tree',
         });
       }
     }),

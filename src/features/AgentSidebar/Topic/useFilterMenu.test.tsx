@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useTopicFilterDropdownMenu } from './useFilterMenu';
 
-const scopeMock = vi.hoisted(() => ({ scope: null as null | { projectId: string } }));
 const groupModeMock = vi.hoisted(() => ({ mode: 'byTime' as string }));
 const preferenceMock = vi.hoisted(() => ({
   topicSortBy: 'updatedAt',
@@ -41,20 +40,6 @@ vi.mock('@/business/client/hooks/useHasActiveWorkspace', () => ({
   useHasActiveWorkspace: () => workspaceMock.hasActiveWorkspace,
 }));
 
-vi.mock('./TopicListScope', () => ({
-  useTopicListScope: () => scopeMock.scope,
-}));
-
-vi.mock('./useProjectTopicFilterItems', () => ({
-  useProjectTopicFilterItems: () => () =>
-    scopeMock.scope
-      ? [
-          { key: 'filter-status', type: 'submenu' },
-          { key: 'filter-device', type: 'submenu' },
-        ]
-      : [],
-}));
-
 vi.mock('./hooks/useAgentTopicGroupMode', () => ({
   useAgentTopicGroupMode: () => ({
     topicGroupMode: groupModeMock.mode,
@@ -85,13 +70,12 @@ const filterGroup = (items: any[]) => items.find((item) => item.key === 'filter'
 
 describe('useTopicFilterDropdownMenu group modes', () => {
   beforeEach(() => {
-    scopeMock.scope = null;
     groupModeMock.mode = 'byTime';
     vi.clearAllMocks();
   });
 
   /** @example A single agent's own sidebar groups by device but never by agent. */
-  it('offers by device but hides by agent in an unscoped agent sidebar', () => {
+  it('offers by folder and by device, but never by agent', () => {
     const { result } = renderHook(() => useTopicFilterDropdownMenu());
 
     expect(organizeLabels(result.current())).toEqual([
@@ -100,34 +84,6 @@ describe('useTopicFilterDropdownMenu group modes', () => {
       'filter.groupMode.byProject',
       'filter.groupMode.byDevice',
       'filter.groupMode.flat',
-    ]);
-  });
-
-  /** @example The project sidebar offers by agent and by device, and drops by project because it is already one project. */
-  it('offers by agent first, then by device but not by project inside a project-scoped list', () => {
-    scopeMock.scope = { projectId: 'prj-1' };
-
-    const { result } = renderHook(() => useTopicFilterDropdownMenu());
-
-    expect(organizeLabels(result.current())).toEqual([
-      'filter.groupMode.byAgent',
-      'filter.groupMode.byStatus',
-      'filter.groupMode.byTime',
-      'filter.groupMode.byDevice',
-      'filter.groupMode.flat',
-    ]);
-  });
-
-  it('puts the status and device filters ahead of the archived toggle inside a project, without the agent-level source filter', () => {
-    scopeMock.scope = { projectId: 'prj-1' };
-
-    const { result } = renderHook(() => useTopicFilterDropdownMenu());
-    const filter = result.current().find((item: any) => item.key === 'filter') as any;
-
-    expect(filter.children.map((child: any) => child.key)).toEqual([
-      'filter-status',
-      'filter-device',
-      'showCompleted',
     ]);
   });
 
@@ -203,7 +159,6 @@ describe('useTopicFilterDropdownMenu group modes', () => {
 
 describe('useTopicFilterDropdownMenu only-mine filter', () => {
   beforeEach(() => {
-    scopeMock.scope = null;
     workspaceMock.hasActiveWorkspace = false;
     workspaceMock.topicOnlyMine = false;
     workspaceMock.ownerId = 'agent-1';

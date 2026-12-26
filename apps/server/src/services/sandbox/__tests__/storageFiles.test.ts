@@ -43,24 +43,6 @@ describe('createSandboxStorageClient', () => {
     expect(error.message).toBe('Workspace request failed with status 500');
   });
 
-  it('should send a build its specification as JSON', async () => {
-    // Without the content type the market parses no body at all and answers
-    // every build with "specification: Required".
-    respond(200, { data: { buildId: 'build-1' } });
-
-    await client.buildInstance({
-      instanceDir: 'app-dev',
-      name: 'env-1',
-      specification: { sources: [{ kind: 'git', url: 'https://github.com/a/b' }] },
-    });
-
-    const [url, init] = (fetch as any).mock.calls[0];
-    expect(url).toBe('http://market.test/api/v1/sandbox/storages/current/instances/env-1/build');
-    expect(init.headers['Content-Type']).toBe('application/json');
-    expect(JSON.parse(init.body).specification.sources[0].url).toBe('https://github.com/a/b');
-    expect(JSON.parse(init.body).instanceDir).toBe('app-dev');
-  });
-
   it('should rename through the storage rename endpoint without overwriting', async () => {
     respond(200, { data: { path: 'archive/q3' } });
 
@@ -80,22 +62,5 @@ describe('createSandboxStorageClient', () => {
     const error = await client.renameFile({ newPath: 'b', path: 'a' }).catch((e) => e);
 
     expect(error.status).toBe(409);
-  });
-
-  it('should read one environment run history from the control plane', async () => {
-    const page = { nextBefore: null, sessions: [] };
-    respond(200, { data: page });
-
-    const result = await client.listEnvironmentSessions({
-      before: '2026-09-01T00:00:00.000Z',
-      limit: 5,
-      name: 'env id',
-    });
-
-    expect(result).toEqual(page);
-    const [url] = (fetch as any).mock.calls[0];
-    expect(url).toBe(
-      'http://market.test/api/v1/sandbox/storages/current/instances/env%20id/sessions?limit=5&before=2026-09-01T00%3A00%3A00.000Z',
-    );
   });
 });

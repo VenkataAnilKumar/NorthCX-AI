@@ -1,10 +1,9 @@
-import type { TrashProjectFilter, TrashRootFilter, TrashVisibility } from '@northcx/types';
+import type { TrashRootFilter, TrashVisibility } from '@northcx/types';
 import { TRASH_RESOURCE_TYPES, TRASH_VISIBILITIES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
-import { ProjectModel } from '@/database/models/project';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { TrashService } from '@/server/services/trash';
@@ -14,15 +13,12 @@ const trashProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =>
   const wsId = ctx.workspaceId ?? undefined;
   return opts.next({
     ctx: {
-      projectModel: new ProjectModel(ctx.serverDB, ctx.userId, wsId),
       trashService: new TrashService(ctx.serverDB, ctx.userId, wsId),
     },
   });
 });
 
 const resourceTypeSchema = z.enum(TRASH_RESOURCE_TYPES);
-/** `undefined` = every project, `null` = roots without a project, a string = that project. */
-const projectFilterSchema = z.string().min(1).nullable().optional();
 /** Side of a workspace bin; ignored in personal mode. */
 const visibilitySchema = z.enum(TRASH_VISIBILITIES).optional();
 
@@ -41,20 +37,15 @@ const visibilitySchema = z.enum(TRASH_VISIBILITIES).optional();
  */
 export const trashRouter = router({
   countByType: trashProcedure
-    .input(z.object({ projectId: projectFilterSchema, visibility: visibilitySchema }).optional())
+    .input(z.object({ visibility: visibilitySchema }).optional())
     .query(async ({ input, ctx }) => {
-      await assertProjectFilterReadable(ctx, input?.projectId);
-      return ctx.trashService.countByType({
-        ...sideFilter(ctx, input?.visibility),
-        projectId: input?.projectId,
-      });
+      return ctx.trashService.countByType(sideFilter(ctx, input?.visibility));
     }),
 
   emptyTrash: trashProcedure
     .input(
       z
         .object({
-          projectId: projectFilterSchema,
           resourceType: resourceTypeSchema.optional(),
           visibility: visibilitySchema,
           /**
@@ -75,12 +66,10 @@ export const trashRouter = router({
         });
       }
       if (ctx.workspaceId && input?.visibility === 'public') assertWorkspaceManager(ctx);
-      await assertProjectFilterReadable(ctx, input?.projectId);
       // The side filter is pushed into the query rather than applied to a
       // page of results, so a bin larger than one page is still emptied.
       return ctx.trashService.emptyTrash({
         ...sideFilter(ctx, input?.visibility),
-        projectId: input?.projectId,
         resourceType: input?.resourceType,
       });
     }),
@@ -91,19 +80,16 @@ export const trashRouter = router({
         .object({
           cursor: z.string().nullish(),
           limit: z.number().int().min(1).max(200).optional(),
-          projectId: projectFilterSchema,
           resourceType: resourceTypeSchema.optional(),
           visibility: visibilitySchema,
         })
         .optional(),
     )
     .query(async ({ input, ctx }) => {
-      await assertProjectFilterReadable(ctx, input?.projectId);
       return ctx.trashService.list({
         ...sideFilter(ctx, input?.visibility),
         cursor: input?.cursor,
         limit: input?.limit,
-        projectId: input?.projectId,
         resourceType: input?.resourceType,
       });
     }),
@@ -122,23 +108,6 @@ export const trashRouter = router({
       return ctx.trashService.restore(input.ids);
     }),
 });
-
-/**
- * A project filter must name a project the caller can read in the current
- * scope — the same visibility the project list applies (scope, private
- * projects of other members, deleted projects). Filtering by any other id
- * would let the caller probe which roots belong to a project they cannot see,
- * or sweep by it; a deleted or revoked project is reported as `NOT_FOUND` so
- * the client can tell "project unavailable" from "nothing in it".
- */
-const assertProjectFilterReadable = async (
-  ctx: { projectModel: ProjectModel },
-  projectId: TrashProjectFilter,
-) => {
-  if (typeof projectId !== 'string') return;
-  if (await ctx.projectModel.findById(projectId)) return;
-  throw new TRPCError({ code: 'NOT_FOUND', message: 'Project not found' });
-};
 
 interface TrashCallerCtx {
   userId: string;

@@ -4,8 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   getSandboxStorageAccess: vi.fn(),
   driveFolderExists: vi.fn(),
-  ensureDriveFolder: vi.fn(),
-  findEnvironmentById: vi.fn(),
   EnvironmentInstanceModel: vi.fn(),
   listStorageDirectories: vi.fn(),
   TopicModel: vi.fn(),
@@ -13,19 +11,9 @@ const mocks = vi.hoisted(() => ({
   getAgentVisibility: vi.fn(),
   findInstanceById: vi.fn(),
   resolveSandboxStorageClaim: vi.fn(),
-  resolveScmCloneCredential: vi.fn(),
 }));
 
 const { findById, findInstanceById, getAgentVisibility, resolveSandboxStorageClaim } = mocks;
-
-vi.mock('@/server/services/scm/cloneCredential', () => ({
-  resolveScmCloneCredential: mocks.resolveScmCloneCredential,
-  // One repository: the single host-wide credential, as a list.
-  resolveScmCloneCredentials: async (params: unknown) => {
-    const credential = await mocks.resolveScmCloneCredential(params);
-    return credential ? [credential] : [];
-  },
-}));
 
 vi.mock('@/business/server/sandboxStorageAccess', () => ({
   getSandboxStorageAccess: mocks.getSandboxStorageAccess,
@@ -45,19 +33,12 @@ vi.mock('@/database/models/agent', () => ({
   }),
 }));
 
-vi.mock('@/database/models/environment', () => ({
-  EnvironmentModel: vi.fn(function () {
-    return { findById: mocks.findEnvironmentById };
-  }),
-}));
-
 vi.mock('@/database/models/environmentInstance', () => ({
   EnvironmentInstanceModel: mocks.EnvironmentInstanceModel,
 }));
 
 vi.mock('../driveFolder', () => ({
   driveFolderExists: mocks.driveFolderExists,
-  ensureDriveFolder: mocks.ensureDriveFolder,
 }));
 
 const { resolveSandboxSessionConfig } = await import('../session');
@@ -107,8 +88,6 @@ describe('resolveSandboxSessionConfig', () => {
     });
     mocks.driveFolderExists.mockReset();
     mocks.driveFolderExists.mockResolvedValue(true);
-    mocks.ensureDriveFolder.mockReset();
-    mocks.ensureDriveFolder.mockResolvedValue(true);
     mocks.listStorageDirectories.mockReset();
     mocks.listStorageDirectories.mockResolvedValue([]);
     resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
@@ -227,7 +206,6 @@ describe('resolveSandboxSessionConfig', () => {
     expect(mocks.driveFolderExists).toHaveBeenCalledWith(
       expect.objectContaining({ claim: CLAIM, path: 'projects/atlas' }),
     );
-    expect(mocks.ensureDriveFolder).not.toHaveBeenCalled();
   });
 
   // Neither the definition the instance was built from, nor its snapshot, nor
@@ -409,63 +387,6 @@ describe('resolveSandboxSessionConfig', () => {
         fallback: 'directoryMissing',
         mode: 'ephemeral',
       });
-      expect(mocks.ensureDriveFolder).not.toHaveBeenCalled();
-    });
-
-    // A repository's checkout is filled by its environment, so bringing the
-    // folder back is a fresh clone — which is how a project conversation's
-    // checkout is made on its first run.
-    it("creates a repository checkout's folder the drive does not have yet", async () => {
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: {
-          sandboxEnvironmentId: 'env-1',
-          sandboxWorkingDirectory: 'projects/atlas/repo',
-        },
-      });
-      mocks.driveFolderExists.mockResolvedValue(false);
-
-      await expect(resolve()).resolves.toMatchObject({
-        cwd: 'projects/atlas/repo',
-        mode: 'drive',
-      });
-      expect(mocks.ensureDriveFolder).toHaveBeenCalledWith(
-        expect.objectContaining({ claim: CLAIM, path: 'projects/atlas/repo', topicId: 'topic-1' }),
-      );
-    });
-
-    it('falls back when a checkout folder cannot be created', async () => {
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: {
-          sandboxEnvironmentId: 'env-1',
-          sandboxWorkingDirectory: 'projects/atlas/repo',
-        },
-      });
-      mocks.driveFolderExists.mockResolvedValue(false);
-      mocks.ensureDriveFolder.mockResolvedValue(false);
-
-      await expect(resolve()).resolves.toMatchObject({
-        fallback: 'directoryMissing',
-        mode: 'ephemeral',
-      });
-    });
-
-    // A drive that could not be asked is not a folder that is gone.
-    // T-14825: only a project conversation is set up from an environment, so
-    // only its checkout is brought back. Anywhere else a missing folder is
-    // missing, whatever environment the topic still carries.
-    it('does not recreate a missing folder for an environment outside a project', async () => {
-      findById.mockResolvedValue({
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'projects/atlas/repo' },
-      });
-      mocks.driveFolderExists.mockResolvedValue(false);
-
-      await expect(resolve()).resolves.toMatchObject({
-        fallback: 'directoryMissing',
-        mode: 'ephemeral',
-      });
-      expect(mocks.ensureDriveFolder).not.toHaveBeenCalled();
     });
 
     it('keeps the folder when the drive cannot answer', async () => {
@@ -616,7 +537,6 @@ describe('resolveSandboxSessionConfig', () => {
       mode: 'ephemeral',
     });
     expect(findById).toHaveBeenCalledTimes(1);
-    expect(mocks.findEnvironmentById).not.toHaveBeenCalled();
   });
 
   it('degrades to ephemeral when the instance lookup throws', async () => {
@@ -660,285 +580,6 @@ describe('resolveSandboxSessionConfig', () => {
       drive: 'personal',
       fallback: 'instanceUnavailable',
       mode: 'ephemeral',
-    });
-  });
-
-  // Only a project conversation is set up from an environment: its project's.
-  describe('initializing from an environment', () => {
-    const environment = {
-      configuration: {
-        bootstrapCommand: 'pnpm install',
-        sources: [{ kind: 'git', url: 'https://github.com/octocat/Hello-World' }],
-      },
-      id: 'env-1',
-      name: 'Hello',
-    };
-
-    beforeEach(() => {
-      mocks.resolveScmCloneCredential.mockReset().mockResolvedValue(null);
-      mocks.findEnvironmentById.mockReset().mockResolvedValue(environment);
-    });
-
-    it('reads the topic once when placement and initialization both need it', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'app' },
-      });
-
-      await expect(resolve()).resolves.toMatchObject({
-        initialization: { environmentId: 'env-1' },
-        mode: 'drive',
-      });
-      expect(findById).toHaveBeenCalledTimes(1);
-    });
-
-    it('reads the topic again for a second session resolution', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'app' },
-      });
-
-      await resolve();
-      await resolve();
-
-      expect(findById).toHaveBeenCalledTimes(2);
-    });
-
-    it('uses a supplied topic read once for placement and initialization', async () => {
-      const readTopic = vi.fn().mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'app' },
-      });
-
-      await expect(resolve({ topic: readTopic })).resolves.toMatchObject({
-        initialization: { environmentId: 'env-1' },
-        mode: 'drive',
-      });
-      expect(readTopic).toHaveBeenCalledTimes(1);
-      expect(findById).not.toHaveBeenCalled();
-    });
-
-    it('keeps the placement fallback when the supplied topic read fails', async () => {
-      const readTopic = vi.fn().mockRejectedValue(new Error('db down'));
-
-      await expect(resolve({ topic: readTopic })).resolves.toEqual({
-        claim: CLAIM,
-        drive: 'personal',
-        mode: 'ephemeral',
-      });
-      expect(readTopic).toHaveBeenCalledTimes(1);
-      expect(mocks.findEnvironmentById).not.toHaveBeenCalled();
-    });
-
-    it('initializes a folder on the drive from the environment the topic picked', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      mocks.driveFolderExists.mockResolvedValue(true);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'app' },
-      });
-
-      await expect(resolve()).resolves.toMatchObject({
-        cwd: 'app',
-        initialization: {
-          bootstrapCommand: 'pnpm install',
-          environmentId: 'env-1',
-          sources: [{ url: 'https://github.com/octocat/Hello-World' }],
-        },
-        mode: 'drive',
-      });
-    });
-
-    it('carries the clone credential a private repository needs, resolved for this run', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(null);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1' },
-      });
-      const credential = { header: 'Authorization: Basic eA==', urlPrefix: 'https://github.com/' };
-      mocks.resolveScmCloneCredential.mockResolvedValue(credential);
-
-      await expect(resolve()).resolves.toMatchObject({
-        initialization: { cloneCredential: credential, environmentId: 'env-1' },
-      });
-      expect(mocks.resolveScmCloneCredential).toHaveBeenCalledWith(
-        expect.objectContaining({ configuration: environment.configuration, userId: 'user_1' }),
-      );
-    });
-
-    it('initializes without a credential when none is granted, so a public repository still clones', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(null);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1' },
-      });
-
-      const config = await resolve();
-
-      expect(config.initialization).toMatchObject({ environmentId: 'env-1' });
-      expect(config.initialization).not.toHaveProperty('cloneCredential');
-    });
-
-    it('initializes a temporary sandbox too, which has no drive at all', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(null);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1' },
-      });
-
-      await expect(resolve()).resolves.toMatchObject({
-        initialization: { environmentId: 'env-1' },
-        mode: 'ephemeral',
-      });
-    });
-
-    it("keeps a member's private environment out of a workspace-public agent", async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(null);
-      mocks.findEnvironmentById.mockResolvedValue({ ...environment, visibility: 'private' });
-      findById.mockResolvedValue({
-        agentId: 'agent-shared',
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1' },
-      });
-      getAgentVisibility.mockResolvedValue('public');
-
-      const config = await resolve({ workspaceId: 'ws-1' });
-
-      expect(getAgentVisibility).toHaveBeenCalledWith('agent-shared');
-      expect(config).not.toHaveProperty('initialization');
-    });
-
-    it('applies a published environment for a workspace-public agent', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(null);
-      mocks.findEnvironmentById.mockResolvedValue({ ...environment, visibility: 'public' });
-      findById.mockResolvedValue({
-        agentId: 'agent-shared',
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1' },
-      });
-      getAgentVisibility.mockResolvedValue('public');
-
-      await expect(resolve({ workspaceId: 'ws-1' })).resolves.toMatchObject({
-        initialization: { environmentId: 'env-1' },
-      });
-    });
-
-    // T-14791: a folder and an environment can now be picked together, so a
-    // private environment could otherwise be checked out where every member
-    // of the workspace can browse it.
-    it("keeps a private environment out of a folder on the workspace's public drive", async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      mocks.driveFolderExists.mockResolvedValue(true);
-      mocks.findEnvironmentById.mockResolvedValue({ ...environment, visibility: 'private' });
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'team' },
-      });
-
-      const config = await resolve({ workspaceId: 'ws-1' });
-
-      expect(config).toMatchObject({ cwd: 'team', drive: 'public', mode: 'drive' });
-      expect(config).not.toHaveProperty('initialization');
-    });
-
-    it("applies a private environment in a folder on the member's personal drive", async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      mocks.driveFolderExists.mockResolvedValue(true);
-      mocks.findEnvironmentById.mockResolvedValue({ ...environment, visibility: 'private' });
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: {
-          sandboxDrive: 'personal',
-          sandboxEnvironmentId: 'env-1',
-          sandboxWorkingDirectory: 'mine',
-        },
-      });
-
-      await expect(resolve({ workspaceId: 'ws-1' })).resolves.toMatchObject({
-        drive: 'personal',
-        initialization: { environmentId: 'env-1' },
-        mode: 'drive',
-      });
-    });
-
-    it('applies a published environment in a folder on the public drive', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      mocks.driveFolderExists.mockResolvedValue(true);
-      mocks.findEnvironmentById.mockResolvedValue({ ...environment, visibility: 'public' });
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxWorkingDirectory: 'team' },
-      });
-
-      await expect(resolve({ workspaceId: 'ws-1' })).resolves.toMatchObject({
-        drive: 'public',
-        initialization: { environmentId: 'env-1' },
-      });
-    });
-
-    it('runs without one when the environment is no longer readable', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(null);
-      mocks.findEnvironmentById.mockResolvedValue(undefined);
-      findById.mockResolvedValue({
-        projectId: 'project-1',
-        metadata: { sandboxEnvironmentId: 'env-gone' },
-      });
-
-      const config = await resolve();
-
-      expect(config.mode).toBe('ephemeral');
-      expect(config).not.toHaveProperty('initialization');
-    });
-
-    // T-14825: the cloud sandbox is not set up from an environment outside a
-    // project any more. One a conversation still carries from before is
-    // ignored — the run goes ahead without it, rather than failing.
-    it.each([
-      ['a temporary sandbox', {}, 'ephemeral'],
-      ['a folder on the drive', { sandboxWorkingDirectory: 'app' }, 'drive'],
-    ])('ignores an environment outside a project in %s', async (_, placement, mode) => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      findById.mockResolvedValue({ metadata: { sandboxEnvironmentId: 'env-1', ...placement } });
-
-      const config = await resolve();
-
-      expect(config.mode).toBe(mode);
-      expect(config).not.toHaveProperty('initialization');
-      expect(mocks.findEnvironmentById).not.toHaveBeenCalled();
-    });
-
-    it('runs a legacy instance outside a project without any environment', async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      findInstanceById.mockResolvedValue({ id: INSTANCE_ID, workingDirectory: 'atlas' });
-      findById.mockResolvedValue({
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxInstanceId: INSTANCE_ID },
-      });
-
-      const config = await resolve();
-
-      expect(config).toMatchObject({ cwd: 'atlas', mode: 'drive' });
-      expect(config).not.toHaveProperty('initialization');
-      expect(mocks.findEnvironmentById).not.toHaveBeenCalled();
-    });
-
-    // A project conversation keeps its project's environment, but a legacy
-    // instance's folder already holds that conversation's work: cloning or
-    // bootstrapping into it is not "running without the environment".
-    it("never initializes a legacy instance's folder, even in a project", async () => {
-      resolveSandboxStorageClaim.mockResolvedValue(CLAIM);
-      findInstanceById.mockResolvedValue({ id: INSTANCE_ID, workingDirectory: 'atlas' });
-      findById.mockResolvedValue({
-        metadata: { sandboxEnvironmentId: 'env-1', sandboxInstanceId: INSTANCE_ID },
-        projectId: 'project-1',
-      });
-
-      const config = await resolve();
-
-      expect(config).toMatchObject({ cwd: 'atlas', mode: 'drive' });
-      expect(config).not.toHaveProperty('initialization');
-      expect(mocks.findEnvironmentById).not.toHaveBeenCalled();
     });
   });
 });

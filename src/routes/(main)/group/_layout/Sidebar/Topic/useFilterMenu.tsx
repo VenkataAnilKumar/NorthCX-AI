@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useOnlyMineFilterItem } from '@/features/AgentSidebar/Topic/useOnlyMineFilterItem';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
-import type { TopicGroupMode, TopicSortBy } from '@/types/topic';
+import type { TopicSortBy } from '@/types/topic';
 
 export const useTopicFilterDropdownMenu = (): DropdownItem[] => {
   const { t } = useTranslation('topic');
@@ -23,7 +23,7 @@ export const useTopicFilterDropdownMenu = (): DropdownItem[] => {
   );
 
   return useMemo(() => {
-    const groupModes: TopicGroupMode[] = ['byTime', 'byProject', 'flat'];
+    const groupModes = ['byTime', 'byProject', 'flat'] as const;
     const sortByOptions: TopicSortBy[] = ['createdAt', 'updatedAt'];
 
     return [

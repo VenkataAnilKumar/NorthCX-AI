@@ -1,14 +1,5 @@
 import type { NorthCXDatabase } from '@northcx/database';
 
-export interface DefaultChannelParams {
-  /** The main Agent of the new workspace or project. */
-  agentId: string;
-  db: NorthCXDatabase;
-  projectId?: string;
-  userId: string;
-  workspaceId?: string;
-}
-
 export interface AgentDirectChannelParams {
   /** The Agent its creator just made. */
   agentId: string;
@@ -24,29 +15,3 @@ export interface AgentDirectChannelParams {
 export const createAgentDirectChannel = async (
   _params: AgentDirectChannelParams,
 ): Promise<void> => {};
-
-/**
- * Opens the conversation a new workspace or project starts with. Best-effort: a failure is
- * reported and never fails the creation. The default does nothing.
- */
-export const createDefaultChannel = async (_params: DefaultChannelParams): Promise<void> => {};
-
-/**
- * Removes an Agent that leaves a project from the conversations of that project. The default does
- * nothing.
- */
-export const leaveProjectChannels = async (
-  _db: NorthCXDatabase,
-  _projectId: string,
-  _agentId: string,
-): Promise<void> => {};
-
-/**
- * Deletes a project through `remove` while keeping the conversations that belonged to it. Returns
- * what `remove` returned. The default only calls `remove`.
- */
-export const deleteProjectKeepingChannels = <T>(
-  _db: NorthCXDatabase,
-  _projectId: string,
-  remove: () => Promise<T | null>,
-): Promise<T | null> => remove();

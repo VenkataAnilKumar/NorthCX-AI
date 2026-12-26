@@ -463,13 +463,6 @@ export interface ChatTopicMetadata {
    * cannot move the conversation under it. Server-only; cleared once applied.
    */
   pendingProjectWorkingDirectoryId?: string;
-  /**
-   * A project conversation of a heterogeneous agent with a device of its own
-   * (Claude Code, Codex) whose first run found that device offline, so it runs
-   * in the cloud sandbox — and keeps running there, where its session lives.
-   * Written by the server on that run (`withProjectSandboxFallback`).
-   */
-  projectSandboxFallback?: boolean;
   /** Measured dominant provider by token volume — see {@link ChatTopicMetadata.model}. */
   provider?: string;
   /**
@@ -578,56 +571,12 @@ export interface ChatTopicMetadata {
    */
   sandboxDrive?: 'personal' | 'public';
   /**
-   * The code environment this topic's sandbox is initialized from: its
-   * repository is cloned and its setup command run once in the working
-   * directory, whichever that is. In a temporary sandbox that is once per
-   * sandbox; in a drive folder, once for the folder — a marker the script
-   * leaves behind keeps it from running again. Nothing is tracked beyond that:
-   * the folder is an ordinary folder afterwards.
-   */
-  sandboxEnvironmentId?: string;
-  /**
-   * Which CLOUD-SANDBOX INSTANCE this topic runs in — an **environment
-   * directory**: a folder on the drive together with the packages its build
-   * installed, restored into every session. Takes precedence over
-   * {@link ChatTopicMetadata.sandboxWorkingDirectory}; a picker writes one and
-   * clears the other.
-   *
-   * Two conversations that must not overwrite each other's files take two
-   * instances of one environment rather than two directories under one, because
-   * what was installed follows the directory — separating them at the directory
-   * alone would leave both sharing, and overwriting, the same captured state.
-   *
-   * A preference, not a security boundary: the directory it resolves to is
-   * composed onto the drive the signed entitlement names and fenced there, so
-   * a value pointing outside is rejected by the execution plane rather than
-   * trusted here. Ignored entirely when the run has no drive, which is why it
-   * survives a downgrade — resubscribing puts the conversation back where it
-   * was.
-   *
-   * Fixed for the life of a session — the execution plane binds the session on
-   * its first call and refuses a snapshot under a different name — so a change
-   * takes effect the next time the sandbox starts.
-   *
-   * The desktop counterpart is {@link ChatTopicMetadata.workingDirectory}; the
-   * two never interact, one addresses the user's machine and the other a
-   * directory inside a remote volume.
+   * A folder on the drive an old conversation was bound to by id rather than by
+   * path. Takes precedence over {@link ChatTopicMetadata.sandboxWorkingDirectory};
+   * never written for a new conversation, and any new pick clears it. Ignored
+   * when the run has no drive.
    */
   sandboxInstanceId?: string;
-  /**
-   * Creation-time only, never stored: the placement this topic is created with
-   * is the plan's default, filled in by the composer rather than chosen. A
-   * project conversation is given the project's repository checkout in its
-   * place. The server reads it and drops it.
-   */
-  sandboxSeeded?: boolean;
-  /**
-   * Creation-time only, never stored: the composer explicitly chose a
-   * temporary sandbox before the topic existed. Without it that choice looks
-   * the same as no choice at all, and the server would apply a project's
-   * repository checkout over it. The server reads it and drops it.
-   */
-  sandboxTemporary?: boolean;
   /**
    * The folder on the user's drive this topic's cloud sandbox works in,
    * relative to the drive's root; `'.'` is the root itself. Choosing a folder
@@ -895,8 +844,8 @@ export const chatTopicMetadataUpdateSchema = z.object({
     })
     .nullable()
     .optional(),
-  // The topic's own sandbox choices: which folder on the drive it works in, or
-  // which instance (environment directory). Client-writable on purpose — the
+  // The topic's own sandbox choices: which folder on the drive it works in, by
+  // path or, for an old conversation, by id. Client-writable on purpose — the
   // execution plane fences both against the entitlement it was issued, so they
   // are preferences rather than boundaries.
   //
@@ -906,7 +855,6 @@ export const chatTopicMetadataUpdateSchema = z.object({
   // the interface and this schema are two declarations the type checker never
   // compares.
   sandboxDrive: z.enum(['personal', 'public']).optional(),
-  sandboxEnvironmentId: z.string().max(255).optional(),
   sandboxInstanceId: z.string().optional(),
   sandboxWorkingDirectory: z.string().max(1024).optional(),
   scheduledRun: topicScheduledRunSchema.nullish(),
@@ -979,8 +927,6 @@ export interface ChatTopic extends Omit<BaseDataModel, 'meta'> {
    * `metadata.model` (measured dominant model from the usage roll-up).
    */
   model?: string | null;
-  projectId?: string | null;
-  projectWorkingDirectoryId?: string | null;
   provider?: string | null;
   /**
    * Start time of the topic's current run — the latest top-level running
@@ -1053,20 +999,6 @@ export interface CreateTopicParams {
   metadata?: ChatTopicMetadata;
   /** Pinned model snapshot for the new topic (see `ChatTopic.model`). */
   model?: string;
-  /**
-   * Bind the new topic to a project without a directory (conversation-only).
-   * Ignored when `projectWorkingDirectoryId` resolves — the directory carries
-   * its own project.
-   */
-  projectId?: string;
-  /**
-   * Bind the new topic to a project working directory. The server resolves the
-   * directory and pins its project, device and paths onto the topic — the same
-   * binding `projectWorkingDirectory.startTopic` writes. Carried by the first
-   * message of a conversation started from a project group's "+", so deferring
-   * the topic creation does not drop the project membership.
-   */
-  projectWorkingDirectoryId?: string;
   provider?: string;
   sessionId?: string | null;
   title: string;

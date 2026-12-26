@@ -79,14 +79,13 @@ export interface TaskListFilterOptions {
   closedAfter?: Date;
   /** Only tasks created by this user. */
   createdByUserId?: string;
-  /** The Tasks page filter (status, priority, agent, member, project, dates, content). */
+  /** The Tasks page filter (status, priority, agent, member, dates, content). */
   filter?: TaskListFilter;
   /** Archived tasks are user-closed and hidden from every list unless asked for. */
   includeArchived?: boolean;
   /** Clock the filter's relative date windows resolve against; tests pin it. */
   now?: number;
   parentTaskId?: string | null;
-  projectId?: string;
   visibility?: 'private' | 'public';
 }
 
@@ -116,7 +115,6 @@ export const buildTaskListFilters = ({
   includeArchived,
   now,
   parentTaskId,
-  projectId,
   visibility,
 }: TaskListFilterOptions): SQL[] => {
   const conditions: SQL[] = [];
@@ -137,7 +135,6 @@ export const buildTaskListFilters = ({
       )!,
     );
   }
-  if (projectId) conditions.push(eq(tasks.projectId, projectId));
   if (visibility) conditions.push(eq(tasks.visibility, visibility));
 
   if (parentTaskId === null) {
@@ -263,7 +260,6 @@ export const buildTaskFilterConditions = (filter: TaskListFilter, now?: number):
     buildSetCondition(tasks.assigneeAgentId, filter.agent),
     buildSetCondition(tasks.assigneeUserId, filter.assignee),
     buildCreatorCondition(filter.creator),
-    buildSetCondition(tasks.projectId, filter.project),
     buildLabelCondition(filter.label),
     buildDateCondition(tasks.createdAt, filter.createdAt, now),
     buildDateCondition(tasks.updatedAt, filter.updatedAt, now),

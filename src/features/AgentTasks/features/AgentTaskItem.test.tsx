@@ -220,20 +220,6 @@ describe('AgentTaskItem', () => {
       projectId,
     });
 
-    it.each([['default'], ['compact']] as const)(
-      'shows the project icon and name on a %s row, unless the surface hides it',
-      (variant) => {
-        const { rerender } = render(
-          <AgentTaskItem task={withProject('proj_a')} variant={variant} />,
-        );
-        expect(screen.getByTestId('task-project-chip')).toHaveTextContent('Alpha');
-        expect(screen.getByTestId('project-avatar')).toBeInTheDocument();
-
-        rerender(<AgentTaskItem hideProject task={withProject('proj_a')} variant={variant} />);
-        expect(screen.queryByTestId('task-project-chip')).not.toBeInTheDocument();
-      },
-    );
-
     it.each([
       ['no project', null],
       ['an undefined project', undefined],

@@ -14,50 +14,29 @@ const createTopic = (id: string, overrides: Partial<ChatTopic> = {}): ChatTopic 
     ...overrides,
   }) as ChatTopic;
 
-const directoryDevices: Record<string, string> = { 'dir-a': 'mac', 'dir-b': 'linux' };
-const resolveDeviceId = (topic: ChatTopic) =>
-  (topic.projectWorkingDirectoryId && directoryDevices[topic.projectWorkingDirectoryId]) ||
-  topic.metadata?.boundDeviceId;
-
 const ids = (groups: ReturnType<typeof groupProjectTopics>) =>
   groups?.map((group) => [group.id, group.children.map((topic) => topic.id)]);
 
 describe('groupProjectTopics', () => {
   it('keeps the plain list for none', () => {
-    expect(
-      groupProjectTopics([createTopic('a')], 'none', { field: 'updatedAt', resolveDeviceId }),
-    ).toBeUndefined();
+    expect(groupProjectTopics([createTopic('a')], 'none', { field: 'updatedAt' })).toBeUndefined();
   });
 
   it('sections by device in sidebar order, with unresolved machines last', () => {
     const groups = groupProjectTopics(
       [
-        createTopic('t1', { projectWorkingDirectoryId: 'dir-b' }),
+        createTopic('t1', { metadata: { boundDeviceId: 'linux' } }),
         createTopic('t2'),
-        createTopic('t3', { projectWorkingDirectoryId: 'dir-a' }),
+        createTopic('t3', { metadata: { boundDeviceId: 'mac' } }),
         createTopic('t4', { metadata: { boundDeviceId: 'linux' } }),
       ],
       'byDevice',
-      { field: 'updatedAt', resolveDeviceId },
+      { field: 'updatedAt' },
     );
 
     expect(ids(groups)).toEqual([
       ['device:linux', ['t1', 't4']],
       ['device:mac', ['t3']],
-      [UNKNOWN_DEVICE_SUB_GROUP_ID, ['t2']],
-    ]);
-  });
-
-  it('lists available devices without topics as empty sections before the unknown one', () => {
-    const groups = groupProjectTopics(
-      [createTopic('t1', { projectWorkingDirectoryId: 'dir-b' }), createTopic('t2')],
-      'byDevice',
-      { availableDeviceIds: ['mac', 'linux'], field: 'updatedAt', resolveDeviceId },
-    );
-
-    expect(ids(groups)).toEqual([
-      ['device:linux', ['t1']],
-      ['device:mac', []],
       [UNKNOWN_DEVICE_SUB_GROUP_ID, ['t2']],
     ]);
   });
@@ -70,7 +49,7 @@ describe('groupProjectTopics', () => {
         createTopic('failed', { status: 'failed' }),
       ],
       'byStatus',
-      { field: 'updatedAt', loadingTopicIds: new Set(['streaming']), resolveDeviceId },
+      { field: 'updatedAt', loadingTopicIds: new Set(['streaming']) },
     );
 
     expect(ids(groups)).toEqual([
@@ -88,7 +67,7 @@ describe('groupProjectTopics', () => {
         createTopic('fresh-update', { createdAt: now - 400 * 86_400_000, updatedAt: now }),
       ],
       'byTime',
-      { field: 'updatedAt', resolveDeviceId },
+      { field: 'updatedAt' },
     );
 
     expect(groups?.[0]).toMatchObject({ id: 'today' });

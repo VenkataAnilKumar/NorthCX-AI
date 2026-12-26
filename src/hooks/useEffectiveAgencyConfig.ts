@@ -3,7 +3,6 @@ import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { applicableAgentDeviceOverride, resolveAgentAgencyConfig } from '@northcx/types';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
-import { getAgentOwnDevice, projectTopicFallsBackToSandbox } from '@/helpers/agentOwnDevice';
 import {
   applyTopicDeviceBinding,
   applyWebDefaultTarget,
@@ -164,13 +163,6 @@ export const useEffectiveAgencyConfig = (
       agentId,
     ),
   );
-  // A project-directory topic runs in its bound directory, so its execution
-  // target is owned by the binding rather than the picker.
-  const isProjectDirectoryTopic = useChatStore(
-    (s) =>
-      !!bindingTopicId &&
-      !!topicSelectors.getTopicById(bindingTopicId)(s)?.projectWorkingDirectoryId,
-  );
   const topicDeviceUnknown = useChatStore((s) =>
     isTopicDeviceUnknown(
       bindingTopicId ? topicSelectors.getTopicById(bindingTopicId)(s) : undefined,
@@ -178,23 +170,8 @@ export const useEffectiveAgencyConfig = (
       agentAgencyConfig,
     ),
   );
-  // A project conversation its agent fell back to the sandbox for runs there.
-  const ownDeviceId = getAgentOwnDevice(agentAgencyConfig)?.deviceId;
-  const ownDeviceOnline = useDeviceStore((s) => {
-    const device = ownDeviceId
-      ? deviceSelectors.deviceList(s).find((item) => item.deviceId === ownDeviceId)
-      : undefined;
-    return !device || device.onlineUnknown ? undefined : !!device.online;
-  });
-  const projectSandboxTopic = useChatStore((s) =>
-    projectTopicFallsBackToSandbox(
-      agentAgencyConfig,
-      bindingTopicId ? topicSelectors.getTopicById(bindingTopicId)(s) : undefined,
-      ownDeviceOnline,
-    ),
-  );
   const currentDeviceId = useElectronStore((s) => s.gatewayDeviceInfo?.deviceId);
-  const { agencyConfig: boundAgencyConfig, workspaceScoped } = applyTopicDeviceBinding(
+  const { agencyConfig, workspaceScoped } = applyTopicDeviceBinding(
     {
       agencyConfig: agentAgencyConfig,
       workspaceScoped: resolveWorkspaceScoped(usesWorkspaceMemberSelection, override),
@@ -202,9 +179,6 @@ export const useEffectiveAgencyConfig = (
     topicDeviceId,
     currentDeviceId,
   );
-  const agencyConfig = projectSandboxTopic
-    ? { ...boundAgencyConfig, executionTarget: 'sandbox' as const }
-    : boundAgencyConfig;
   // Managers and private-agent owners also keep their `local` pick in the
   // per-user override, so any workspace agent must wait for the preference
   // fetch — not just the member-selection case.
@@ -214,10 +188,7 @@ export const useEffectiveAgencyConfig = (
     agencyConfig,
     canDisplayExecutionTarget: !!agentId && !isPreferenceLoading,
     canSelectExecutionTarget:
-      !!agentId &&
-      !isProjectDirectoryTopic &&
-      !isPreferenceLoading &&
-      agencyConfig?.executionTargetSelectionPolicy !== 'fixed',
+      !!agentId && !isPreferenceLoading && agencyConfig?.executionTargetSelectionPolicy !== 'fixed',
     executionTargetOverridden,
     isPreferenceLoading,
     topicDeviceUnknown,

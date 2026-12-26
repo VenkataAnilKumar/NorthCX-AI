@@ -40,17 +40,6 @@ export interface ShellWorkScanner {
     toolIdentifier: string;
     toolName: string;
     topicId: string;
-    /**
-     * Every text the run left (stdout, stderr, combined output, message body)
-     * joined. `data.output` is the stdout-first pick the gh normalizer wants;
-     * git writes its push report to stderr, so a push needs all of it.
-     */
-    transcript: string;
     workModel: WorkModel;
   }) => Promise<unknown | null>;
-  /**
-   * Runs only when the scan carries {@link ShellPullRequestLinking}; without
-   * it (a share visitor's run) the scanner is skipped.
-   */
-  requiresPullRequestLinking?: boolean;
 }

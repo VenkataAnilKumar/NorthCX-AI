@@ -58,8 +58,6 @@ export interface DirectorySource {
   displayPath?: (path: string) => string;
   /** Whether a path can be typed in by hand. A device's can; the drive is browsed. */
   editablePath: boolean;
-  /** Translation key for an error the source's create threw, or `undefined` for the generic one. */
-  folderErrorKey?: (error: unknown) => string | undefined;
   /**
    * Translation key for a listing that failed, when the generic one — which
    * speaks of a device connection and a typed path — does not fit the source.

@@ -6,13 +6,7 @@ import {
 } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
-import {
-  buildMarketplaceApps,
-  getAppFacts,
-  getInlineConnectTool,
-  hasAppConnection,
-  isAppCategory,
-} from './catalog';
+import { buildMarketplaceApps, getAppFacts, getInlineConnectTool, isAppCategory } from './catalog';
 
 const inputs = {
   isToolConnected: () => false,
@@ -21,15 +15,6 @@ const inputs = {
 };
 
 describe('marketplace apps', () => {
-  it.each(['github', 'linear'])('counts a %s integration independently of tool OAuth', (id) => {
-    const app = buildMarketplaceApps({
-      ...inputs,
-      integrationConnected: (provider) => provider === id,
-    }).find((app) => app.id === id)!;
-    expect(app.toolConnected).toBe(false);
-    expect(hasAppConnection(app)).toBe(true);
-  });
-
   it('chooses the connect action by provider availability', () => {
     const apps = buildMarketplaceApps(inputs);
     const byId = (id: string) => apps.find((app) => app.id === id)!;
@@ -57,7 +42,7 @@ describe('marketplace apps', () => {
     const sentry = apps.find((app) => app.id === 'sentry')!;
     expect(sentry).toMatchObject({ category: 'coding', toolConnected: true });
     expect(sentry.tool).toBeUndefined();
-    expect(hasAppConnection(sentry)).toBe(true);
+    expect(sentry.toolConnected).toBe(true);
     expect(getInlineConnectTool(sentry, true)).toBeUndefined();
   });
 
@@ -80,10 +65,10 @@ describe('marketplace apps', () => {
     });
     expect(feishu.tool).toBeUndefined();
     expect(feishu.officialMcp).toBeUndefined();
-    expect(hasAppConnection(feishu)).toBe(false);
+    expect(feishu.toolConnected).toBe(false);
     // Its `+` opens the app page and its own connect flow, not a tool OAuth.
     expect(getInlineConnectTool(feishu, true)).toBeUndefined();
-    expect(hasAppConnection(build(true)[0])).toBe(true);
+    expect(build(true)[0].toolConnected).toBe(true);
   });
 
   it('keeps official MCP identifiers unique and clear of the existing catalogs', () => {

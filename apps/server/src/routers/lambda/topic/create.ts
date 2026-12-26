@@ -8,8 +8,6 @@ import pMap from 'p-map';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
-import { ProjectModel } from '@/database/models/project';
-import { ProjectWorkingDirectoryModel } from '@/database/models/projectWorkingDirectory';
 import { router } from '@/libs/trpc/lambda';
 import { type BatchTaskResult } from '@/types/service';
 
@@ -156,12 +154,6 @@ export const createRouter = router({
           // The topic's pinned model snapshot, persisted to the top-level
           // `topics.model`/`provider` columns (config source of truth).
           model: z.string().optional(),
-          // Bind the new row to a project, conversation-only — a project "+"
-          // with no directory the agent can run in. A directory wins.
-          projectId: z.string().optional(),
-          // Bind the new row to a project working directory. Resolved and
-          // pinned below, mirroring `projectWorkingDirectory.startTopic`.
-          projectWorkingDirectoryId: z.string().optional(),
           provider: z.string().optional(),
           title: z.string(),
           trigger: z.string().optional(),
@@ -169,7 +161,7 @@ export const createRouter = router({
         .extend(basicContextSchema.shape),
     )
     .mutation(async ({ input, ctx }) => {
-      const { agentId, projectId, projectWorkingDirectoryId, ...rest } = input;
+      const { agentId, ...rest } = input;
       const resolved = await resolveContextWithAgentId(
         { agentId, groupId: rest.groupId, sessionId: rest.sessionId },
         ctx.serverDB,
@@ -182,55 +174,10 @@ export const createRouter = router({
       // See batchCreateTopics — reparenting a visitor message would leak it.
       await assertCreatorMessageTargets(guardCtx(ctx), rest.messages ?? []);
 
-      // A topic started from a project group's "+" defers its row to the first
-      // message. Pin the directory here so the row is born inside the project —
-      // list, sidebar group and execution routing — instead of dropping into a
-      // path-only conversation. A directory that can no longer be resolved
-      // (deleted, unlinked from its environment, or another user's) is logged
-      // and skipped: losing the binding must not fail the user's first send.
-      const directory = projectWorkingDirectoryId
-        ? await new ProjectWorkingDirectoryModel(
-            ctx.serverDB,
-            ctx.userId,
-            ctx.workspaceId ?? undefined,
-          )
-            .resolve(projectWorkingDirectoryId)
-            .catch((error) => {
-              console.error(
-                '[topic.createTopic] Failed to resolve the project directory binding:',
-                error,
-              );
-              return undefined;
-            })
-        : undefined;
-
-      // Read access is enough: everyone who can read a project collaborates in it.
-      if (
-        !directory &&
-        projectId &&
-        !(await new ProjectModel(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined).findById(
-          projectId,
-        ))
-      )
-        throw new TRPCError({ code: 'NOT_FOUND', message: 'Project not found' });
-
       const data = await ctx.topicRepo.create({
         ...rest,
-        ...(!directory && projectId && { projectId }),
         agentId: resolved.agentId,
         sessionId: resolved.sessionId,
-        ...(directory
-          ? {
-              metadata: {
-                ...rest.metadata,
-                boundDeviceId: directory.deviceId,
-                workingDirectory: directory.path,
-                workingDirectoryConfig: { path: directory.path },
-              },
-              projectId: directory.projectId,
-              projectWorkingDirectoryId: directory.id,
-            }
-          : {}),
       });
 
       return data.id;

@@ -309,9 +309,6 @@ export const buildServerCallLlmContext = async ({
         executionBinding: executionBinding || undefined,
 
         sourceIdsByProvider: {
-          ProjectContextInjector: state.origin?.projectId
-            ? [`project:${state.origin.projectId}`]
-            : [],
           TaskManagerContextInjector: state.origin?.taskId ? [`task:${state.origin.taskId}`] : [],
         },
         validateSources: (ids: string[]) =>

@@ -9,7 +9,7 @@ import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import { agents, projects, tasks, users } from '../../schemas';
+import { agents, tasks, users } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { TaskModel } from '../task';
 
@@ -36,26 +36,20 @@ afterEach(async () => {
 
 /**
  * Five tasks spread over every filterable dimension:
- * - `alpha`  backlog, urgent, agent A, member self, project P, created 2 days ago
- * - `beta`   running, high, agent B, member other, no project, created 20 days ago
- * - `gamma`  completed 3 days ago, priority NULL, no agent, no member, project P
+ * - `alpha`  backlog, urgent, agent A, member self, created 2 days ago
+ * - `beta`   running, high, agent B, member other, created 20 days ago
+ * - `gamma`  completed 3 days ago, priority NULL, no agent, no member
  * - `delta`  completed 60 days ago, low, agent A, created 120 days ago by agent A
  * - `literal` backlog, no priority, its name holds `100%_done`
  */
 const seed = async () => {
   const model = new TaskModel(serverDB, userId);
-  const [project] = await serverDB
-    .insert(projects)
-    .values({ name: 'P', userId })
-    .returning({ id: projects.id });
-
   const alpha = await model.create({
     assigneeAgentId: 'agt_filter_a',
     assigneeUserId: userId,
     instruction: 'Build the alpha filter menu',
     name: 'Alpha',
     priority: 1,
-    projectId: project.id,
   });
   const beta = await model.create({
     assigneeAgentId: 'agt_filter_b',
@@ -67,7 +61,6 @@ const seed = async () => {
   const gamma = await model.create({
     instruction: 'Gamma work',
     name: 'Gamma',
-    projectId: project.id,
   });
   const delta = await model.create({
     assigneeAgentId: 'agt_filter_a',
@@ -106,14 +99,14 @@ const seed = async () => {
     })
     .where(eq(tasks.id, delta.id));
 
-  return { alpha, beta, delta, gamma, literal, model, projectId: project.id };
+  return { alpha, beta, delta, gamma, literal, model };
 };
 
 const ids = (rows: { id: string }[]) => rows.map((row) => row.id).sort();
 
 describe('TaskModel list filter', () => {
   it('narrows by each field and agrees with the JS mirror', async () => {
-    const { alpha, beta, delta, gamma, literal, model, projectId } = await seed();
+    const { alpha, beta, delta, gamma, literal, model } = await seed();
     const all = [alpha, beta, gamma, delta, literal];
 
     const cases: Array<[TaskListFilter, { id: string }[]]> = [
@@ -154,8 +147,6 @@ describe('TaskModel list filter', () => {
         },
         all,
       ],
-      [{ project: { operator: 'is', values: [projectId] } }, [alpha, gamma]],
-      [{ project: { operator: 'isNot', values: [projectId, TASK_LIST_FILTER_NONE] } }, []],
       [{ createdAt: { operator: 'within', window: 'week' } }, [alpha, gamma, literal]],
       [{ createdAt: { operator: 'before', window: 'quarter' } }, [delta]],
       [{ updatedAt: { operator: 'before', window: 'week' } }, [beta, delta]],

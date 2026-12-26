@@ -16,7 +16,6 @@ import { sql } from 'drizzle-orm';
 
 import { DeviceModel } from '@/database/models/device';
 import { MessageModel } from '@/database/models/message';
-import { ProjectWorkingDirectoryModel } from '@/database/models/projectWorkingDirectory';
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations } from '@/database/schemas/agentOperations';
 import { issueWorktreeReceipt } from '@/server/services/worktreeCleanup/receipt';
@@ -27,7 +26,6 @@ import type { InternalExecAgentParams } from '../types';
 import { resolveNewTopicExtensions } from './newTopicExtensions';
 import { resolveTopicOpenedBy } from './newTopicMetadata';
 import { type PrecreatedTopicDeps, resolvePrecreatedTopicSnapshot } from './precreatedTopic';
-import { resolveTurnProjectId } from './topicProject';
 
 export interface SubmitWorktreeTurnInput {
   agentId: string;
@@ -40,8 +38,6 @@ export interface SubmitWorktreeTurnInput {
   model?: string;
   /** The conversation this topic is opened from, recorded as `metadata.openedBy`. */
   openedByTopicId?: string;
-  projectId?: string;
-  projectWorkingDirectoryId?: string;
   prompt: string;
   /** Provider of {@link SubmitWorktreeTurnInput.model}. */
   provider?: string;
@@ -114,20 +110,6 @@ export const submitWorktreeTurn = async (
       message: 'This agent uses a provider binding that requires local Desktop execution.',
     });
   }
-  const directory = input.projectWorkingDirectoryId
-    ? await new ProjectWorkingDirectoryModel(db, userId, workspaceId).resolve(
-        input.projectWorkingDirectoryId,
-      )
-    : undefined;
-  if (directory && directory.deviceId !== worktree.deviceId)
-    throw new TRPCError({
-      code: 'PRECONDITION_FAILED',
-      message: 'The worktree must use the project directory’s device.',
-    });
-  const projectId = await resolveTurnProjectId(deps, {
-    directoryProjectId: directory?.projectId,
-    requestedProjectId: input.projectId,
-  });
   if (
     config?.executionTargetSelectionPolicy === 'fixed' &&
     (config.executionTarget !== 'device' || config.boundDeviceId !== worktree.deviceId)
@@ -240,8 +222,6 @@ export const submitWorktreeTurn = async (
           ...(openedBy && { openedBy }),
           scheduledRun,
         },
-        projectId,
-        projectWorkingDirectoryId: directory?.id,
         status: 'scheduled',
         title,
         trigger,

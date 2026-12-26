@@ -1,10 +1,5 @@
 import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
-import {
-  getConnectorCatalog,
-  getNorthCXSkillProviderById,
-  RECOMMENDED_SKILLS,
-  RecommendedSkillType,
-} from '@northcx/const';
+import { getConnectorCatalog, RECOMMENDED_SKILLS, RecommendedSkillType } from '@northcx/const';
 import type { TFunction } from 'i18next';
 
 export type IntegrationItem =
@@ -25,11 +20,6 @@ export interface BuildIntegrationItemsParams {
   connectorAvailability: { composio: boolean; northcx: boolean };
   isComposioActive: (identifier: string) => boolean;
   isNorthCXConnected: (providerId: string) => boolean;
-  /**
-   * Providers listed even where NorthCX connectors are off, because their page
-   * also manages an integration the deployment may have configured on its own.
-   */
-  pageOnlyProviderIds?: readonly string[];
   /** Defaults to the app's `RECOMMENDED_SKILLS`; injectable for tests. */
   recommendedSkills?: typeof RECOMMENDED_SKILLS;
 }
@@ -53,7 +43,6 @@ export const buildIntegrationItems = (params: BuildIntegrationItemsParams): Inte
   const {
     connectorAvailability,
     isComposioActive,
-    pageOnlyProviderIds = [],
     recommendedSkills = RECOMMENDED_SKILLS,
   } = params;
   const recommended = recommendedSkills
@@ -64,13 +53,7 @@ export const buildIntegrationItems = (params: BuildIntegrationItemsParams): Inte
     const index = recommended.indexOf(id);
     return index < 0 ? recommended.length : index;
   };
-  const pageOnlyItems: IntegrationItem[] = connectorAvailability.northcx
-    ? []
-    : pageOnlyProviderIds.flatMap((id) => {
-        const provider = getNorthCXSkillProviderById(id);
-        return provider ? [{ provider, type: 'northcx' as const }] : [];
-      });
-  return [...getConnectorCatalog(connectorAvailability), ...pageOnlyItems]
+  return getConnectorCatalog(connectorAvailability)
     .filter(
       (item) =>
         recommendedSkills.length > 0 ||

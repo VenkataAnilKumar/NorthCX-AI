@@ -43,13 +43,7 @@ export const initialTopicMetadataSchema = z.object({
    */
   /** Which workspace drive the placement is on; see `ChatTopicMetadata.sandboxDrive`. */
   sandboxDrive: z.enum(['personal', 'public']).optional(),
-  /** The environment to initialize the sandbox from; see `ChatTopicMetadata.sandboxEnvironmentId`. */
-  sandboxEnvironmentId: z.string().max(255).optional(),
   sandboxInstanceId: z.string().optional(),
-  /** A default nobody picked; see `ChatTopicMetadata.sandboxSeeded`. */
-  sandboxSeeded: z.boolean().optional(),
-  /** An explicit temporary-sandbox pick; see `ChatTopicMetadata.sandboxTemporary`. */
-  sandboxTemporary: z.boolean().optional(),
   sandboxWorkingDirectory: z.string().max(1024).optional(),
   workingDirectory: z.string().optional(),
   workingDirectoryConfig: workingDirConfigSchema.optional(),
@@ -200,20 +194,6 @@ export interface ExecAgentAppContext {
    * `metadata.orchestrationRole` so the role snapshot persists for rendering.
    */
   orchestrationRole?: 'supervisor' | 'member';
-  /**
-   * Project the run belongs to. On a NEW topic it is written onto the row, so
-   * a conversation started from the project home is born inside the project
-   * even without a working directory. For an existing topic the server
-   * resolves it from the topic (or the run's task) and fills it in here, so
-   * every downstream stage reads one value.
-   */
-  projectId?: string;
-  /**
-   * Project working directory a NEW topic is born in — the blank conversation a
-   * project group's "+" opened. The topic is bound to it and the run routes to
-   * the directory's device. Ignored when a topicId is already provided.
-   */
-  projectWorkingDirectoryId?: string;
   /** Scope identifier */
   scope?: string | null;
   /** Session ID */

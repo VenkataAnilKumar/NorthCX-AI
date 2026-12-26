@@ -19,7 +19,6 @@ import { preferenceSelectors } from '@/store/user/selectors';
 import { useScrollActiveTopicIntoView } from '../../hooks/useScrollActiveTopicIntoView';
 import { useSidebarChannelRunTopics } from '../../hooks/useSidebarChannelRunTopics';
 import { useNavigateToAgentTopics } from '../../hooks/useTopicNavigation';
-import { useScopedSidebarTopics } from '../../useScopedTopics';
 import TopicRows from '../TopicRows';
 
 const FlatMode = memo(() => {
@@ -29,28 +28,25 @@ const FlatMode = memo(() => {
   const topicSortBy = useUserStore(preferenceSelectors.topicSortBy);
   const topicIncludeCompleted = useUserStore(preferenceSelectors.topicIncludeCompleted);
 
-  const [hasMore, isExpandingPageSize, activeAgentId, agentActiveTopicId] = useChatStore((s) => [
+  const [hasMore, isExpandingPageSize, activeAgentId, activeTopicId] = useChatStore((s) => [
     topicSelectors.hasMoreTopicsForSidebar(s),
     topicSelectors.isExpandingPageSize(s),
     s.activeAgentId,
     s.activeTopicId,
   ]);
 
-  const agentTopicList = useChatStore(
+  const activeTopicList = useChatStore(
     topicSelectors.displayTopicsForSidebar(topicPageSize, topicSortBy, topicIncludeCompleted),
     isEqual,
   );
-  const scoped = useScopedSidebarTopics(topicPageSize, topicSortBy, 'flat', topicIncludeCompleted);
-  const activeTopicList = scoped.scope ? scoped.topics : agentTopicList;
-  const activeTopicId = scoped.scope ? scoped.activeTopicId : agentActiveTopicId;
   // With the 「Channel」 source picked, the Agent's Channel runs sit among its own topics by time.
   const { topics: channelRunTopics } = useSidebarChannelRunTopics();
   const rows = useMemo(
     () =>
-      !scoped.scope && channelRunTopics.length > 0
+      channelRunTopics.length > 0
         ? mergeChannelRunTopicsIntoList(activeTopicList ?? [], channelRunTopics, topicSortBy)
         : undefined,
-    [activeTopicList, channelRunTopics, scoped.scope, topicSortBy],
+    [activeTopicList, channelRunTopics, topicSortBy],
   );
   const renderedTopicIds = useMemo(
     () => activeTopicList?.map((topic) => topic.id).join(':') ?? '',
@@ -61,11 +57,8 @@ const FlatMode = memo(() => {
   return (
     <Flexbox gap={1} ref={listRef}>
       <TopicRows rows={rows} topics={activeTopicList} />
-      {scoped.scope && scoped.hasMore && (
-        <NavItem icon={MoreHorizontal} title={t('topic.viewAll')} onClick={scoped.loadMore} />
-      )}
-      {!scoped.scope && isExpandingPageSize && <SkeletonList rows={3} />}
-      {!scoped.scope && hasMore && !isExpandingPageSize && activeAgentId && (
+      {isExpandingPageSize && <SkeletonList rows={3} />}
+      {hasMore && !isExpandingPageSize && activeAgentId && (
         <NavItem
           icon={MoreHorizontal}
           title={t('topic.viewAll')}

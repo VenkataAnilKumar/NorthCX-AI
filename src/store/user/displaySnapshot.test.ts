@@ -18,12 +18,12 @@ describe('user display snapshot', () => {
   it('keeps the avatar and preference isolated by exact user id', () => {
     writeUserDisplaySnapshot('user-a', {
       avatar: '',
-      preference: { lab: { enableProjects: true } },
+      preference: { lab: { enableOAuthApps: true } },
     });
 
     expect(readUserDisplaySnapshot('user-a')).toEqual({
       avatar: '',
-      preference: { lab: { enableProjects: true } },
+      preference: { lab: { enableOAuthApps: true } },
     });
     expect(readUserDisplaySnapshot('user-b')).toBeUndefined();
   });
@@ -33,12 +33,12 @@ describe('user display snapshot', () => {
       avatar: 'avatar-a',
     });
     writeUserDisplaySnapshot('user-a', {
-      preference: { lab: { enableProjects: true } },
+      preference: { lab: { enableOAuthApps: true } },
     });
 
     expect(readUserDisplaySnapshot('user-a')).toEqual({
       avatar: 'avatar-a',
-      preference: { lab: { enableProjects: true } },
+      preference: { lab: { enableOAuthApps: true } },
     });
   });
 

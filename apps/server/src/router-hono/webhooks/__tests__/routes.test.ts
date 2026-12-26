@@ -105,25 +105,12 @@ describe('webhooks hono routes', () => {
 
     expect([...new Set(paths)].sort()).toEqual([
       '/api/webhooks/casdoor',
-      '/api/webhooks/github',
       '/api/webhooks/inbound/:id',
       '/api/webhooks/logto',
       '/api/webhooks/memory-extraction',
       '/api/webhooks/memory-user-memory/consolidation',
       '/api/webhooks/memory-user-memory/persona/update-writing',
       '/api/webhooks/memory-user-memory/pipelines/extract/chat-topic/cancel',
-    ]);
-  });
-
-  it('serves the GitHub App and Linear install and OAuth redirects as GET', () => {
-    const paths = app.routes.filter((route) => route.method === 'GET').map((route) => route.path);
-
-    expect([...new Set(paths)].sort()).toEqual([
-      '/api/webhooks/github/install',
-      '/api/webhooks/github/oauth/callback',
-      '/api/webhooks/github/setup',
-      '/api/webhooks/linear/install',
-      '/api/webhooks/linear/oauth/callback',
     ]);
   });
 });

@@ -12,7 +12,7 @@ import {
   rememberedSandboxDirectoryKey,
   rememberSandboxSelection,
 } from './rememberedSandboxDirectory';
-import { useSeedDefaultSelection, useSeedTemporaryRepository } from './useSeedDefaultSelection';
+import { useSeedDefaultSelection } from './useSeedDefaultSelection';
 
 const getEntitlement = vi.hoisted(() => vi.fn());
 
@@ -154,63 +154,5 @@ describe('useSeedDefaultSelection', () => {
     );
 
     expect(getPendingSandboxSelection(AGENT)).toEqual({ workingDirectory: 'projects/demo' });
-  });
-});
-
-describe('useSeedTemporaryRepository — the first-send default', () => {
-  const pane = (hasTopic: boolean, environmentId: string) => ({
-    eligible: true,
-    hasTopic,
-    project: { environmentId },
-    temporary: true,
-  });
-
-  it("registers a project draft's environment for its first send", async () => {
-    renderHook(() => useSeedTemporaryRepository(AGENT, pane(false, 'env-project')));
-    consumePendingSandboxSelection(AGENT);
-
-    await expect(resolvePendingSandboxSelection(AGENT)).resolves.toEqual({
-      environmentId: 'env-project',
-    });
-  });
-
-  // The entry is the agent's: a split pane already on another project's topic
-  // handed its environment to this pane's first send, or cleared it on unmount.
-  it("is neither replaced nor cleared by another pane's existing topic", async () => {
-    renderHook(() => useSeedTemporaryRepository(AGENT, pane(false, 'env-project')));
-    const topicPane = renderHook(() => useSeedTemporaryRepository(AGENT, pane(true, 'env-other')));
-    consumePendingSandboxSelection(AGENT);
-
-    await expect(resolvePendingSandboxSelection(AGENT)).resolves.toEqual({
-      environmentId: 'env-project',
-    });
-
-    consumePendingSandboxSelection(AGENT);
-    topicPane.unmount();
-    await expect(resolvePendingSandboxSelection(AGENT)).resolves.toEqual({
-      environmentId: 'env-project',
-    });
-  });
-
-  it('clears an environment left as the default by an earlier render', () => {
-    const { rerender } = renderHook(
-      ({ project }: { project?: { environmentId: string } }) =>
-        useSeedTemporaryRepository(AGENT, {
-          eligible: true,
-          hasTopic: false,
-          project,
-          temporary: true,
-        }),
-      {
-        initialProps: { project: { environmentId: 'env-project' } } as {
-          project?: { environmentId: string };
-        },
-      },
-    );
-    expect(getPendingSandboxSelection(AGENT)?.environmentId).toBe('env-project');
-
-    rerender({ project: undefined });
-
-    expect(getPendingSandboxSelection(AGENT)?.environmentId).toBeUndefined();
   });
 });

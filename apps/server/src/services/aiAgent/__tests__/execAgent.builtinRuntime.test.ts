@@ -926,44 +926,6 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     );
   });
 
-  describe('project context', () => {
-    const runCoordinator = async () => {
-      mockGetAgentConfig.mockResolvedValue({
-        chatConfig: {},
-        id: 'agent-coordinator',
-        model: 'gpt-4',
-        plugins: [],
-        provider: 'openai',
-        systemRole: '',
-      });
-      await service.execAgent({
-        agentId: 'agent-coordinator',
-        appContext: { projectId: 'project-1' },
-        prompt: 'Split the launch into tasks',
-      });
-      return mockCreateOperation.mock.calls[0][0].initialContext.initialContext.projectContext
-        .contextPrompt as string;
-    };
-
-    it('gives the coordinator its delegation rules when the task tool is in its tool set', async () => {
-      mockToolState.enabledToolIds = ['northcx-task'];
-
-      const prompt = await runCoordinator();
-
-      expect(prompt).toContain('Apollo');
-      expect(prompt).toContain('<coordination_rules>');
-    });
-
-    it('leaves the delegation rules out when the final tool set has no task tool', async () => {
-      // e.g. an exclusive continuation: the rules would name createTask / runTask,
-      // which the model cannot call.
-      const prompt = await runCoordinator();
-
-      expect(prompt).toContain('Apollo');
-      expect(prompt).not.toContain('<coordination_rules>');
-    });
-  });
-
   it('should inject northcx-agent when history has audio and model lacks native audio support', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},

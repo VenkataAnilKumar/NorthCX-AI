@@ -10,27 +10,6 @@ const state = (patch: Partial<TrashState> = {}): TrashState => ({ ...initialStat
 const emptyPage = (items: unknown[] = []) => ({ items }) as unknown as TrashListData;
 
 describe('trashSelectors', () => {
-  describe('activeProjectId', () => {
-    it('returns the selection made in the same scope', () => {
-      const s = state({ projectSelection: { projectId: 'p1', scope: 'u1:w1' } });
-      expect(trashSelectors.activeProjectId('u1:w1')(s)).toBe('p1');
-    });
-
-    it('keeps an explicit "no project" selection as null', () => {
-      const s = state({ projectSelection: { projectId: null, scope: 'u1:w1' } });
-      expect(trashSelectors.activeProjectId('u1:w1')(s)).toBeNull();
-    });
-
-    it('ignores a selection made in another scope', () => {
-      const s = state({ projectSelection: { projectId: 'p1', scope: 'u1:w1' } });
-      expect(trashSelectors.activeProjectId('u1:w2')(s)).toBeUndefined();
-    });
-
-    it('is undefined when nothing is selected', () => {
-      expect(trashSelectors.activeProjectId('u1:w1')(state())).toBeUndefined();
-    });
-  });
-
   describe('activeVisibility', () => {
     it('is undefined in a personal bin even when a side was stored', () => {
       expect(trashSelectors.activeVisibility(false)(state({ activeVisibility: 'private' }))).toBe(
@@ -50,7 +29,7 @@ describe('trashSelectors', () => {
   });
 
   describe('countByType / totalCount', () => {
-    const filter = { projectId: 'p1', visibility: 'public' as const };
+    const filter = { visibility: 'public' as const };
     const loaded = state({
       trashCountMap: { [trashCountKey(filter)]: { agent: 2, topic: 3 } },
     });
@@ -72,34 +51,30 @@ describe('trashSelectors', () => {
       expect(trashSelectors.totalCount()(sparse)).toBe(4);
     });
 
-    it('does not mix counts of another side or project', () => {
-      expect(trashSelectors.totalCount({ projectId: 'p1', visibility: 'private' })(loaded)).toBe(0);
-      expect(trashSelectors.totalCount({ visibility: 'public' })(loaded)).toBe(0);
+    it('does not mix counts of another side', () => {
+      expect(trashSelectors.totalCount({ visibility: 'private' })(loaded)).toBe(0);
+      expect(trashSelectors.totalCount()(loaded)).toBe(0);
     });
   });
 
   describe('filterCount', () => {
     const counts = { agent: 2, topic: 3 };
-    const loaded = state({ trashCountMap: { [trashCountKey({ projectId: 'p1' })]: counts } });
+    const loaded = state({ trashCountMap: { [trashCountKey()]: counts } });
 
     it('is undefined before the counts load', () => {
-      expect(trashSelectors.filterCount({ projectId: 'p1' })(state())).toBeUndefined();
+      expect(trashSelectors.filterCount({})(state())).toBeUndefined();
     });
 
     it('sums all types without a resource type', () => {
-      expect(trashSelectors.filterCount({ projectId: 'p1' })(loaded)).toBe(5);
+      expect(trashSelectors.filterCount({})(loaded)).toBe(5);
     });
 
     it('counts only the selected resource type', () => {
-      expect(trashSelectors.filterCount({ projectId: 'p1', resourceType: 'agent' })(loaded)).toBe(
-        2,
-      );
+      expect(trashSelectors.filterCount({ resourceType: 'agent' })(loaded)).toBe(2);
     });
 
     it('is 0 for a type missing from loaded counts', () => {
-      expect(trashSelectors.filterCount({ projectId: 'p1', resourceType: 'message' })(loaded)).toBe(
-        0,
-      );
+      expect(trashSelectors.filterCount({ resourceType: 'message' })(loaded)).toBe(0);
     });
   });
 

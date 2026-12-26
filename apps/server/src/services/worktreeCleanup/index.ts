@@ -533,7 +533,6 @@ export class WorktreeCleanupService {
     const patch: Partial<ChatTopicMetadata> = {
       workingDirectory: entry.sourcePath,
       workingDirectoryConfig: {
-        ...(config?.environmentId && { environmentId: config.environmentId }),
         path: entry.sourcePath,
         ...(config?.repoType && { repoType: config.repoType }),
       },

@@ -36,16 +36,13 @@ type Setter = StoreSetter<TrashStore>;
  */
 const RESTORE_AFFECTED_KEY_PREFIXES = [
   'agent:',
-  'image:',
   // Replicas (agent sidebar, topic list, documents, tasks, recents, …) sync
   // through `replica:sync` keys (`local-replica`).
   'replica:',
   // conversation transcripts — a restored message must reappear in its thread
   'message:',
   'page',
-  'project',
   'topic:',
-  'video:',
 ];
 
 /**
@@ -110,17 +107,15 @@ export class TrashActionImpl {
    * Switch the view. Each view is its own keyed entry, so a late response for
    * the previous one lands in that entry and never repaints this one; the
    * entry switched to starts again from its head page instead of the pages
-   * loaded on an earlier visit. `scope` binds the project to the scope it was
-   * chosen in (see `trashSelectors.activeProjectId`).
+   * loaded on an earlier visit.
    */
-  setFilter = (filter: TrashViewFilter, scope: string) => {
-    const { projectId, resourceType, visibility } = filter;
+  setFilter = (filter: TrashViewFilter) => {
+    const { resourceType, visibility } = filter;
     this.#set(
       {
         activeType: resourceType,
         // A personal view has no side; keep the workspace side for the next visit.
         ...(visibility ? { activeVisibility: visibility } : {}),
-        projectSelection: { projectId, scope },
       },
       false,
       n('setFilter'),
@@ -169,14 +164,13 @@ export class TrashActionImpl {
   #dropOtherViews = ({ rows }: { rows: boolean }) => {
     const state = this.#get();
     const { activeType, trashCountMap, trashListMap } = state;
-    const projectId = trashSelectors.activeProjectId(cacheScope.get())(state);
     const visibility = trashSelectors.activeVisibility(!!getActiveWorkspaceId())(state);
-    const countKey = trashCountKey({ projectId, visibility });
+    const countKey = trashCountKey({ visibility });
     for (const key of Object.keys(trashCountMap)) {
       if (key !== countKey) this.#trashCount.remove(key);
     }
     if (!rows) return;
-    const listKey = trashListKey({ projectId, resourceType: activeType, visibility });
+    const listKey = trashListKey({ resourceType: activeType, visibility });
     for (const key of Object.keys(trashListMap)) {
       if (key !== listKey) this.#trashList.remove(key);
     }
@@ -272,7 +266,7 @@ export class TrashActionImpl {
         // follows instead of collapsing the view to empty.
         if (cacheScope.get() !== scope || blocked > 0) return;
         // Its rows are gone from every other loaded view too (the same root can
-        // sit under "All", its type and its project).
+        // sit under "All" and its type).
         this.#dropRows(ids);
         // The view is swept server-side across every page, so it collapses to an
         // empty head page rather than dropping only loaded rows.
@@ -303,7 +297,7 @@ export class TrashActionImpl {
   useFetchTrash = (enabled: boolean, filter: TrashViewFilter): ReplicaSyncResult =>
     this.#trashList.useSync(enabled ? filter : null);
 
-  /** Fetch orchestration for one side and project filter's per-type counts; read them via `trashSelectors`. */
+  /** Fetch orchestration for one side's per-type counts; read them via `trashSelectors`. */
   useFetchTrashCount = (enabled: boolean, filter: TrashCountFilter): ReplicaSyncResult =>
     this.#trashCount.useSync(enabled ? filter : null);
 }

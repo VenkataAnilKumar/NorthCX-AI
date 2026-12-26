@@ -90,7 +90,6 @@ export const listSchema = z.object({
   parentIdentifier: z.string().trim().min(1).optional(),
   parentTaskId: z.string().trim().min(1).nullish(),
   priorities: z.array(z.number().min(0).max(4)).max(5).optional(),
-  projectId: z.string().optional(),
   // Attach each row's latest N runs (`recentRuns`) and whether an unresolved
   // urgent brief holds its automation back (`awaitingHuman`). Opt-in: only the
   // scheduled tasks table reads them, and they cost two extra queries.
@@ -116,7 +115,7 @@ export const groupListSchema = z
     completedWithin: z.enum(TASK_COMPLETED_WINDOWS).optional(),
     excludeStatuses: z.array(z.enum(TASK_STATUSES)).max(10).optional(),
     filter: taskListFilterSchema.optional(),
-    groupBy: z.enum(['agent', 'assignee', 'label', 'member', 'priority', 'project']).optional(),
+    groupBy: z.enum(['agent', 'assignee', 'label', 'member', 'priority']).optional(),
     groups: z
       .array(
         z.object({
@@ -136,7 +135,6 @@ export const groupListSchema = z
     labelGroupId: z.string().min(1).max(64).optional(),
     parentIdentifier: z.string().trim().min(1).optional(),
     parentTaskId: z.string().trim().min(1).nullish(),
-    projectId: z.string().optional(),
     // Same "My tasks" narrowing as `listSchema.scope`, so the board renders the
     // exact set its list view does. Always resolved against `ctx.userId`.
     scope: z.enum(['assigned', 'created']).optional(),

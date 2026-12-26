@@ -29,7 +29,6 @@ import {
   appUrl,
   CATEGORY_PREVIEW_COUNT,
   getInlineConnectTool,
-  hasAppConnection,
   isAppCategory,
 } from './catalog';
 import OfficialMcpItem from './OfficialMcpItem';
@@ -61,7 +60,7 @@ export default function AppCatalog() {
   const useFetchConnectors = useToolStore((s) => s.useFetchConnectors);
   const connectorsSync = useFetchConnectors(!!workspace);
   const rows = apps
-    .filter((app) => !connected || hasAppConnection(app))
+    .filter((app) => !connected || app.toolConnected)
     .filter((app) => !category || app.category === category)
     .map((app) => ({ ...app, summary: summaryOf(app) }))
     .filter(
@@ -76,7 +75,7 @@ export default function AppCatalog() {
     );
   const renderRows = (items: typeof rows) =>
     items.map((app) => {
-      const isConnected = hasAppConnection(app);
+      const isConnected = app.toolConnected;
       const home = marketplaceAppPath(app.id);
       const open = () => navigate(home);
       const inlineTool = getInlineConnectTool(app, northcxEnabled);

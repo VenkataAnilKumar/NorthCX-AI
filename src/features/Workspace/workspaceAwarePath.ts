@@ -60,7 +60,6 @@ export const WORKSPACE_SETTINGS_TABS: ReadonlySet<string> = new Set([
   'credits',
   'devices',
   'drive',
-  'environments',
   'general',
   'hotkey',
   // Legacy alias: integrations moved to `/marketplace/connector`; the routers

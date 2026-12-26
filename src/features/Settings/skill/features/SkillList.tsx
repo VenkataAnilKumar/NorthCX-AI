@@ -15,7 +15,6 @@ import { useTranslation } from 'react-i18next';
 
 import AsyncError from '@/components/AsyncError';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
-import { CONNECTOR_PAGE_IDS, hasConnectorPage } from '@/features/Integrations/connectorPage';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
 import {
   featureFlagsSelectors,
@@ -238,7 +237,6 @@ const SkillList = memo<SkillListProps>(
         ? []
         : buildIntegrationItems({
             ...connectionState,
-            pageOnlyProviderIds: CONNECTOR_PAGE_IDS,
             connectorAvailability: { composio: isComposioEnabled, northcx: isNorthCXSkillEnabled },
           });
 
@@ -421,7 +419,6 @@ const SkillList = memo<SkillListProps>(
               connectable={isNorthCXSkillEnabled}
               isSelected={selectedIdentifier === item.provider.id}
               key={item.provider.id}
-              openWhenDisconnected={hasConnectorPage(item.provider.id)}
               provider={item.provider}
               server={getNorthCXSkillServerByProvider(item.provider.id)}
               onDelete={onDeleteSelected}

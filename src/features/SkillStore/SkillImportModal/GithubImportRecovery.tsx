@@ -84,7 +84,7 @@ export const GithubImportRecovery = ({ recovery, onConnected }: GithubImportReco
                 loading={isConnecting}
                 onClick={authorize}
               >
-                {t('environments.github.connect')}
+                {t('agentSkillModal.github.connect')}
               </Button>
             </Tooltip>
           )

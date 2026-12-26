@@ -35,7 +35,6 @@ import opStatusTray from './opStatusTray';
 import pageShare from './pageShare';
 import plugin from './plugin';
 import portal from './portal';
-import project from './project';
 import providers from './providers';
 import selfLearning from './selfLearning';
 import setting from './setting';
@@ -87,7 +86,6 @@ const resources = {
   plugin,
   portal,
   providers,
-  project,
   selfLearning,
   setting,
   spend,

@@ -102,7 +102,6 @@ import {
   PageAgentRenders,
   PageAgentStreamings,
 } from '@northcx/builtin-tool-page-agent/client';
-import { ProjectInspectors, ProjectManifest } from '@northcx/builtin-tool-project/client';
 import {
   RemoteDeviceInspectors,
   RemoteDeviceManifest,
@@ -369,7 +368,6 @@ export const registerBuiltinToolSurfaces = (): void => {
     [SkillStoreManifest.identifier]: SkillStoreInspectors as Record<string, BuiltinInspector>,
     [SkillsManifest.identifier]: SkillsInspectors as Record<string, BuiltinInspector>,
     [LegacySkillsIdentifier]: SkillsInspectors as Record<string, BuiltinInspector>,
-    [ProjectManifest.identifier]: ProjectInspectors,
     [CanvasManifest.identifier]: CanvasInspectors,
     [TaskManifest.identifier]: TaskInspectors as Record<string, BuiltinInspector>,
     [UserInteractionIdentifier]: UserInteractionInspectors as Record<string, BuiltinInspector>,

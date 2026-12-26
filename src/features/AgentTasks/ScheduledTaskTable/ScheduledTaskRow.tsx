@@ -20,7 +20,6 @@ import {
 } from '../AgentTaskDetail/scheduler/helpers';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
 import { TaskAssigneeCell } from '../features/TaskAssigneeCell';
-import TaskProjectChip from '../features/TaskProjectChip';
 import { useTaskItemContextMenu } from '../features/useTaskItemContextMenu';
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';
@@ -59,8 +58,6 @@ const toTaskStatus = (status: string): TaskStatus =>
 const FLEX_MIN_WIDTH_0 = { minWidth: 0 };
 
 interface ScheduledTaskRowProps {
-  /** The surface already belongs to one project, so its rows do not repeat it. */
-  hideProject?: boolean;
   now: Date;
   routeScope: TaskItemRouteScope;
   state: ScheduleState;
@@ -72,13 +69,7 @@ interface ScheduledTaskRowProps {
  * often it runs, when it runs next (or why it will not), how its last runs
  * went, and who runs it.
  */
-export const ScheduledTaskRow = ({
-  hideProject,
-  now,
-  routeScope,
-  state,
-  task,
-}: ScheduledTaskRowProps) => {
+export const ScheduledTaskRow = ({ now, routeScope, state, task }: ScheduledTaskRowProps) => {
   const { t, i18n } = useTranslation('chat');
   const { fontSize, listRowHeight } = useDensityTokens();
   const navigate = useWorkspaceAwareNavigate();
@@ -150,7 +141,6 @@ export const ScheduledTaskRow = ({
               {name || task.identifier}
             </Text>
             <TaskLabelChips labels={task.labels} max={2} />
-            {!hideProject && <TaskProjectChip projectId={task.projectId} />}
           </Flexbox>
         </div>
         <div {...stylex.props(scheduleTableStyles.cadenceCell)}>

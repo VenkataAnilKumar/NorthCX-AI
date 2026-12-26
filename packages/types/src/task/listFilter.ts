@@ -12,7 +12,7 @@ import type { TaskLabelRef } from './label';
  * leaves the list before the refetch lands. Keep the two in step.
  */
 
-/** Stands for "no value" (no agent / no member / no project) inside a value set. */
+/** Stands for "no value" (no agent / no member) inside a value set. */
 export const TASK_LIST_FILTER_NONE = '__none__';
 
 /**
@@ -62,7 +62,6 @@ export const TASK_LIST_FILTER_SET_FIELDS = [
   'agent',
   'assignee',
   'creator',
-  'project',
   'label',
 ] as const;
 export type TaskListFilterSetField = (typeof TASK_LIST_FILTER_SET_FIELDS)[number];
@@ -94,8 +93,6 @@ export interface TaskListFilter {
   label?: TaskListFilterSet<string>;
   /** `priority`, a missing one counting as 0 ("no priority"). */
   priority?: TaskListFilterSet<number>;
-  /** `projectId`; may hold `TASK_LIST_FILTER_NONE`. */
-  project?: TaskListFilterSet<string>;
   status?: TaskListFilterSet<TaskStatus>;
   updatedAt?: TaskListFilterDate;
 }
@@ -146,7 +143,6 @@ export const normalizeTaskListFilter = (
     creator: normalizeSet(filter.creator),
     label: normalizeSet(filter.label),
     priority: normalizeSet(filter.priority),
-    project: normalizeSet(filter.project),
     status: normalizeSet(filter.status),
     updatedAt: normalizeDate(filter.updatedAt),
   };
@@ -178,7 +174,6 @@ export interface TaskListFilterTarget {
   labels?: Pick<TaskLabelRef, 'id' | 'parentId'>[] | null;
   name?: string | null;
   priority?: number | null;
-  projectId?: string | null;
   status: string;
   updatedAt?: Date | string | null;
 }
@@ -270,7 +265,6 @@ export const matchesTaskListFilter = (
     matchesSet(filter.agent, task.assigneeAgentId, TASK_LIST_FILTER_NONE) &&
     matchesSet(filter.assignee, task.assigneeUserId, TASK_LIST_FILTER_NONE) &&
     matchesCreator(filter.creator, task) &&
-    matchesSet(filter.project, task.projectId, TASK_LIST_FILTER_NONE) &&
     matchesLabels(filter.label, task) &&
     matchesDate(filter.createdAt, task.createdAt, now) &&
     matchesDate(filter.updatedAt, task.updatedAt, now) &&

@@ -18,7 +18,6 @@ const mocks = vi.hoisted(() => ({
   draftEntry: undefined as undefined | { json: object; updatedAt: number },
   isThreadMode: false,
   stagedFiles: [] as { id: string }[],
-  setPendingNewTopicDirectory: vi.fn(),
   switchTopic: vi.fn(),
 }));
 
@@ -31,7 +30,6 @@ vi.mock('../../../../store', () => ({
 vi.mock('@/store/chat', () => ({
   useChatStore: (selector: (s: unknown) => unknown) =>
     selector({
-      setPendingNewTopicDirectory: mocks.setPendingNewTopicDirectory,
       switchTopic: mocks.switchTopic,
     }),
 }));
@@ -122,7 +120,6 @@ describe('editInNewTopicAction', () => {
       target: { agentId: 'agt_1' },
       text: 'look at this',
     });
-    expect(mocks.setPendingNewTopicDirectory).toHaveBeenCalledWith();
     expect(mocks.switchTopic).toHaveBeenCalledWith(null);
   });
 

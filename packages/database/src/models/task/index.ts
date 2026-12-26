@@ -19,7 +19,6 @@ import type {
 import { taskDependencies, tasks } from '../../schemas/task';
 import type { NorthCXDatabase } from '../../type';
 import type { SoftDeleteOptions } from '../../utils/softDelete';
-import { ProjectModel } from '../project';
 import type { TaskListFilterOptions, TaskListOptions } from '../taskListFilters';
 import * as activities from './activities';
 import { checkpointTaskMatcher } from './checkpoint';
@@ -46,7 +45,6 @@ import {
 } from './utils';
 
 export type { InterruptedRunningTopic, OrphanedRunningTopic } from './scheduling';
-export { TaskTreeProjectMoveError } from './tree';
 export { isTaskIdentifierUniqueViolation, taskActivityActor } from './utils';
 
 export class TaskModel {
@@ -77,26 +75,14 @@ export class TaskModel {
     if (createData.parentTaskId) {
       const parent = await this.findById(createData.parentTaskId);
       if (!parent) throw new Error('Task not found');
-      if (createData.projectId && createData.projectId !== parent.projectId) {
-        throw new Error('Subtask must belong to the same project as its parent');
-      }
-      createData.projectId ??= parent.projectId;
     }
 
-    // A prefix is derived from placement, never accepted as a creation field.
-    // Anyone who can see a project may file work in it; project settings stay
-    // with its creator. A project without its own identifier keeps the scope's
-    // default prefix.
-    let identifierPrefix = DEFAULT_TASK_IDENTIFIER_PREFIX;
-    if (createData.projectId) {
-      const project = await new ProjectModel(this.db, this.userId, this.workspaceId).findById(
-        createData.projectId,
-      );
-      if (!project) throw new Error('Project not found');
-      identifierPrefix = project.identifier ?? DEFAULT_TASK_IDENTIFIER_PREFIX;
-    }
-
-    return rows.insertWithNextSeq(this.ctx, createData, identifierPrefix, options.maxRetries ?? 5);
+    return rows.insertWithNextSeq(
+      this.ctx,
+      createData,
+      DEFAULT_TASK_IDENTIFIER_PREFIX,
+      options.maxRetries ?? 5,
+    );
   }
 
   async findById(id: string): Promise<TaskItem | null> {
@@ -238,7 +224,7 @@ export class TaskModel {
   async groupList(
     options: TaskListFilterOptions & {
       excludeStatuses?: string[];
-      groupBy?: 'agent' | 'assignee' | 'label' | 'member' | 'priority' | 'project';
+      groupBy?: 'agent' | 'assignee' | 'label' | 'member' | 'priority';
       groups?: Array<{
         key: string;
         limit?: number;
@@ -257,7 +243,6 @@ export class TaskModel {
       limit: number;
       offset: number;
       priority?: number;
-      projectId?: string | null;
       tasks: TaskItem[];
       total: number;
     }>
@@ -279,18 +264,6 @@ export class TaskModel {
 
   async findAllDescendants(rootTaskId: string): Promise<TaskItem[]> {
     return tree.findAllDescendants(this.ctx, rootTaskId);
-  }
-
-  async hasSubtaskOutsideProject(taskId: string, projectId: string | null): Promise<boolean> {
-    return tree.hasSubtaskOutsideProject(this.ctx, taskId, projectId);
-  }
-
-  /**
-   * File an unfiled root task and all its descendants under `projectId` at once.
-   * Throws `TaskTreeProjectMoveError` when the tree cannot move as a whole.
-   */
-  async moveUnfiledTreeToProject(rootId: string, projectId: string): Promise<TaskItem | null> {
-    return tree.moveUnfiledTreeToProject(this.ctx, rootId, projectId);
   }
 
   async getTaskTree(rootTaskId: string): Promise<TaskItem[]> {
@@ -483,9 +456,6 @@ export class TaskModel {
     const task = dependencyTasks.find(({ id }) => id === taskId);
     const dependsOn = dependencyTasks.find(({ id }) => id === dependsOnId);
     if (!task || !dependsOn) throw new Error('Task not found');
-    if (task.projectId !== dependsOn.projectId && (task.projectId || dependsOn.projectId)) {
-      throw new Error('Task dependencies cannot cross project boundaries');
-    }
 
     const visibility = await getTaskVisibility(this.ctx, taskId);
     await this.db
@@ -503,10 +473,6 @@ export class TaskModel {
 
   async removeDependency(taskId: string, dependsOnId: string): Promise<void> {
     return dependencies.removeDependency(this.ctx, taskId, dependsOnId);
-  }
-
-  async hasDependencyOutsideProject(taskId: string, projectId: string | null): Promise<boolean> {
-    return dependencies.hasDependencyOutsideProject(this.ctx, taskId, projectId);
   }
 
   async getDependencies(taskId: string) {

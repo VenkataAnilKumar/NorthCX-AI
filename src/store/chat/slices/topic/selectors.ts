@@ -14,13 +14,11 @@ import {
 } from '@/types/topic';
 import {
   getTopicSortTime,
-  groupTopicsByAgent,
   groupTopicsByDevice,
   groupTopicsByProject,
   groupTopicsByStatus,
   groupTopicsByTime,
   groupTopicsByUpdatedTime,
-  type TopicDeviceDirectory,
 } from '@/utils/client/topic';
 
 import { type ChatStoreState } from '../../initialState';
@@ -411,7 +409,6 @@ const getGroupFn = (
   groupMode: TopicGroupMode,
   sortBy: TopicSortBy,
   loadingTopicIds?: ReadonlySet<string>,
-  directories?: ReadonlyArray<TopicDeviceDirectory>,
   localDeviceIds?: readonly string[],
 ) => {
   const field: 'createdAt' | 'updatedAt' = sortBy === 'createdAt' ? 'createdAt' : 'updatedAt';
@@ -430,17 +427,9 @@ const getGroupFn = (
         title: t(`groupTitle.byStatus.${group.id}` as any, { ns: 'topic' }),
       }));
   }
-  if (groupMode === 'byAgent') {
-    // Agent names come from row metadata (project feeds join them per topic);
-    // buckets without attribution stay title-less and the group item names
-    // them from its agent context.
-    return (topics: ChatTopic[]) => groupTopicsByAgent(topics, field);
-  }
   if (groupMode === 'byDevice') {
-    // Device names resolve at render time from the directory and device
-    // registries, so groups stay title-less here.
-    return (topics: ChatTopic[]) =>
-      groupTopicsByDevice(topics, field, directories, { localDeviceIds });
+    // Device names resolve at render time, so groups stay title-less here.
+    return (topics: ChatTopic[]) => groupTopicsByDevice(topics, field, { localDeviceIds });
   }
   return sortBy === 'updatedAt' ? groupTopicsByUpdatedTime : groupTopicsByTime;
 };
@@ -475,14 +464,9 @@ export const groupSidebarTopics = (
   groupMode: TopicGroupMode,
   sortBy: TopicSortBy,
   loadingTopicIds?: ReadonlySet<string>,
-  directories?: ReadonlyArray<TopicDeviceDirectory>,
   /** This machine's device identities (`useLocalMachineDeviceIds`), merged in byProject. */
   localDeviceIds?: readonly string[],
-) =>
-  buildGroupedTopics(
-    topics,
-    getGroupFn(groupMode, sortBy, loadingTopicIds, directories, localDeviceIds),
-  );
+) => buildGroupedTopics(topics, getGroupFn(groupMode, sortBy, loadingTopicIds, localDeviceIds));
 
 const groupedTopicsSelector =
   (groupFn: typeof groupTopicsByTime = groupTopicsByTime) =>
@@ -499,8 +483,6 @@ const groupedTopicsForSidebar =
     groupMode: TopicGroupMode = 'byTime',
     includeCompleted = true,
     localDeviceIds?: readonly string[],
-    /** Project directories, so byDevice can place a topic by its directory's device. */
-    directories?: ReadonlyArray<TopicDeviceDirectory>,
   ) =>
   (s: ChatStoreState): GroupedTopic[] => {
     const limitedTopics = displayTopicsForSidebar(pageSize, sortBy, includeCompleted)(s);
@@ -511,14 +493,7 @@ const groupedTopicsForSidebar =
     // buckets straight from `topic.status`.
     const loadingTopicIds =
       groupMode === 'byStatus' ? operationSelectors.visiblyRunningTopicIds(s) : undefined;
-    return groupSidebarTopics(
-      limitedTopics,
-      groupMode,
-      sortBy,
-      loadingTopicIds,
-      directories,
-      localDeviceIds,
-    );
+    return groupSidebarTopics(limitedTopics, groupMode, sortBy, loadingTopicIds, localDeviceIds);
   };
 
 const hasMoreTopics = (s: ChatStoreState): boolean => {

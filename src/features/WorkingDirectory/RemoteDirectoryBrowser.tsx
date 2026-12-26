@@ -1,7 +1,5 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
 import { DirectoryBrowser } from './DirectoryBrowser';
 import { useDeviceDirectorySource } from './sources/useDeviceDirectorySource';
 
@@ -13,7 +11,6 @@ interface RemoteDirectoryBrowserProps {
   onCancel: () => void;
   onManual: (path: string) => void;
   onSelect: (path: string) => void;
-  pickExtra?: ReactNode;
 }
 
 /** {@link DirectoryBrowser} over a connected device's folders. */

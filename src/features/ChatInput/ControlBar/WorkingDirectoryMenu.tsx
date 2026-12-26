@@ -123,7 +123,7 @@ const styles = stylex.create({
 const isValidWorkingDirEntry = (entry: WorkingDirEntry): boolean =>
   !!getWorkingDirectoryPathString(entry.path);
 
-type FolderEntry = { environmentId?: string; path: string; repoType?: 'git' | 'github' };
+type FolderEntry = { path: string; repoType?: 'git' | 'github' };
 
 /** This machine: browse the filesystem via the native Electron folder dialog. */
 const ChooseLocalFolderRow = memo<{
@@ -162,20 +162,16 @@ const AddRemoteFolderRow = memo<{
   defaultCwd?: string;
   deviceId?: string;
   onBeforeOpen: () => void;
-  withEnvironment: boolean;
   onPick: (entry: FolderEntry) => void;
-}>(({ defaultCwd, deviceId, onBeforeOpen, onPick, withEnvironment }) => {
+}>(({ defaultCwd, deviceId, onBeforeOpen, onPick }) => {
   const { t } = useTranslation('device');
 
   const handleClick = () => {
     onBeforeOpen();
-    // A folder picked on a device may go with a code environment. Only the
-    // association is kept — nothing clones or sets up on the device.
     openPickWorkingDirModal({
       defaultPath: defaultCwd || undefined,
       deviceId,
       onPick,
-      withEnvironment,
     });
   };
   return (
@@ -440,7 +436,6 @@ export const WorkingDirectoryMenu = ({
           // (topic / agent override first), not the bare home folder.
           defaultCwd={selectedDir || deviceDefaultCwd}
           deviceId={targetDeviceId}
-          withEnvironment={variant === 'chip'}
           onBeforeOpen={() => changeOpen(false)}
           onPick={pick}
         />

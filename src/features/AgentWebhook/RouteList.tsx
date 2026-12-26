@@ -253,7 +253,7 @@ const RouteList = (props: RouteListProps) => {
                   ) : (
                     <WorkspaceLink
                       title={label}
-                      to={CHANNEL_URL(route.channelId, route.threadId, route.projectId)}
+                      to={CHANNEL_URL(route.channelId, route.threadId)}
                       {...stylex.props(styles.link, !enabled && styles.linkPaused)}
                     >
                       {label}

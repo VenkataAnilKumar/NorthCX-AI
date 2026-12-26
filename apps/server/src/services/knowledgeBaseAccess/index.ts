@@ -8,9 +8,7 @@ import {
   documents,
   knowledgeBaseFiles,
   knowledgeBases,
-  projectKnowledgeBases,
   resourcePermissions,
-  tasks,
   workspaceMembers,
 } from '@/database/schemas';
 import type { NorthCXDatabase } from '@/database/type';
@@ -173,8 +171,8 @@ export const assertFileNotInRestrictedKnowledgeBase = async (
 export type UsableKnowledgeBaseResolver = (restrictedIds: string[]) => Promise<string[]>;
 
 /**
- * Of `knowledgeBaseIds`, the ones mounted on the agent (or on its project,
- * directly or through the task) by a user who may browse them.
+ * Of `knowledgeBaseIds`, the ones mounted on the agent by a user who may
+ * browse them.
  *
  * "No access" keeps a knowledge base usable on the agents it is mounted on, so
  * an agent may read its full content for a member who cannot browse it. The
@@ -184,58 +182,28 @@ export type UsableKnowledgeBaseResolver = (restrictedIds: string[]) => Promise<s
  */
 export const getKnowledgeBaseIdsMountedByBrowsers = async (
   ctx: Pick<KnowledgeBaseAccessCtx, 'serverDB' | 'workspaceId'>,
-  scope: { agentId?: string; projectId?: string; taskId?: string },
+  agentId: string | undefined,
   knowledgeBaseIds: string[],
 ): Promise<string[]> => {
   const { serverDB: db, workspaceId } = ctx;
   if (!workspaceId || knowledgeBaseIds.length === 0) return [];
 
-  let projectId = scope.projectId;
-  if (!projectId && scope.taskId) {
-    const [task] = await db
-      .select({ projectId: tasks.projectId })
-      .from(tasks)
-      .where(and(eq(tasks.id, scope.taskId), eq(tasks.workspaceId, workspaceId)))
-      .limit(1);
-    projectId = task?.projectId ?? undefined;
-  }
-
-  const [agentMounts, projectMounts] = await Promise.all([
-    scope.agentId
-      ? db
-          .select({
-            knowledgeBaseId: agentsKnowledgeBases.knowledgeBaseId,
-            mountedBy: agentsKnowledgeBases.userId,
-          })
-          .from(agentsKnowledgeBases)
-          .where(
-            and(
-              eq(agentsKnowledgeBases.agentId, scope.agentId),
-              eq(agentsKnowledgeBases.workspaceId, workspaceId),
-              eq(agentsKnowledgeBases.enabled, true),
-              inArray(agentsKnowledgeBases.knowledgeBaseId, knowledgeBaseIds),
-            ),
-          )
-      : [],
-    projectId
-      ? db
-          .select({
-            knowledgeBaseId: projectKnowledgeBases.knowledgeBaseId,
-            mountedBy: projectKnowledgeBases.addedByUserId,
-          })
-          .from(projectKnowledgeBases)
-          .where(
-            and(
-              eq(projectKnowledgeBases.projectId, projectId),
-              eq(projectKnowledgeBases.workspaceId, workspaceId),
-              eq(projectKnowledgeBases.enabled, true),
-              inArray(projectKnowledgeBases.knowledgeBaseId, knowledgeBaseIds),
-            ),
-          )
-      : [],
-  ]);
-
-  const mounts = [...agentMounts, ...projectMounts];
+  const mounts = agentId
+    ? await db
+        .select({
+          knowledgeBaseId: agentsKnowledgeBases.knowledgeBaseId,
+          mountedBy: agentsKnowledgeBases.userId,
+        })
+        .from(agentsKnowledgeBases)
+        .where(
+          and(
+            eq(agentsKnowledgeBases.agentId, agentId),
+            eq(agentsKnowledgeBases.workspaceId, workspaceId),
+            eq(agentsKnowledgeBases.enabled, true),
+            inArray(agentsKnowledgeBases.knowledgeBaseId, knowledgeBaseIds),
+          ),
+        )
+    : [];
   const mountAuthors = [
     ...new Set(mounts.flatMap(({ mountedBy }) => (mountedBy ? [mountedBy] : []))),
   ];

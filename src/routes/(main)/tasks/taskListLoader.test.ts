@@ -52,21 +52,9 @@ describe('taskListLoader', () => {
       agentId: 'agt_1',
       limit: 50,
       offset: 0,
-      projectId: undefined,
       // The page asks for the same rows; a different key would miss the seed.
       recentRuns: 5,
     });
-  });
-
-  it('passes the project scope through', async () => {
-    await taskListLoader({
-      params: { projectId: 'proj_1' },
-      request: request('/project/proj_1/tasks?collection=scheduled'),
-    });
-
-    expect(preHydrateScheduledTaskList).toHaveBeenCalledWith(
-      expect.objectContaining({ projectId: 'proj_1' }),
-    );
   });
 
   it('reads nothing for the ordinary list', async () => {
@@ -138,12 +126,8 @@ describe('taskListLoader', () => {
       expect(preHydrateMyTaskList).not.toHaveBeenCalled();
     });
 
-    it('reads nothing on agent and project pages, which have no "My tasks" tab', async () => {
+    it(`reads nothing on an assistant's page, which has no "My tasks" tab`, async () => {
       await taskListLoader({ params: { aid: 'agt_1' }, request: request('/agent/agt_1/tasks') });
-      await taskListLoader({
-        params: { projectId: 'proj_1' },
-        request: request('/project/proj_1/tasks'),
-      });
 
       expect(preHydrateMyTaskList).not.toHaveBeenCalled();
     });

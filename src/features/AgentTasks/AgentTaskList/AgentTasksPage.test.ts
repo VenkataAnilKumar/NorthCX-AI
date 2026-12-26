@@ -9,7 +9,6 @@ import {
 } from '../shared/taskCollection';
 import {
   clampCollectionPage,
-  collectionGroupsByProject,
   getMyTaskViewOptions,
   getScheduledTaskViewOptions,
   getTaskCreateActionBehavior,
@@ -159,26 +158,6 @@ describe('AgentTasksPage', () => {
       const newer = taskUpdatedAt('a', '2026-02-01');
       const older = taskUpdatedAt('b', '2026-01-01');
       expect(compareTaskItems(newer, older, options)).toBeLessThan(0);
-    });
-  });
-
-  describe('collectionGroupsByProject', () => {
-    const project = { ...DEFAULT_TASK_LIST_VIEW_OPTIONS, groupBy: 'project' as const };
-
-    it('ignores a stored project grouping on the scheduled tab, which is ungrouped', () => {
-      expect(collectionGroupsByProject('scheduled', project)).toBe(false);
-      expect(
-        collectionGroupsByProject('scheduled', {
-          ...DEFAULT_TASK_LIST_VIEW_OPTIONS,
-          subGroupBy: 'project',
-        }),
-      ).toBe(false);
-    });
-
-    it('counts it on the tabs that render the stored grouping', () => {
-      expect(collectionGroupsByProject('tasks', project)).toBe(true);
-      expect(collectionGroupsByProject('mine', project)).toBe(true);
-      expect(collectionGroupsByProject('tasks', DEFAULT_TASK_LIST_VIEW_OPTIONS)).toBe(false);
     });
   });
 
@@ -342,7 +321,7 @@ describe('AgentTasksPage', () => {
     it('opens "My tasks" only where the tab is offered', () => {
       const params = new URLSearchParams('collection=mine');
       expect(resolveTaskCollection(params, { allowMine: true })).toBe('mine');
-      // Agent/project scopes and personal mode have no member assignment, so a
+      // Agent scopes and personal mode have no member assignment, so a
       // deep link into the tab lands on ordinary tasks instead of a blank view.
       expect(resolveTaskCollection(params, { allowMine: false })).toBe('tasks');
       expect(resolveTaskCollection(params)).toBe('tasks');
@@ -397,7 +376,6 @@ describe('AgentTasksPage', () => {
       expect(
         getTaskPageHeaderVisibility({ agentId: undefined, isEmptyHero: true, isMobile: false }),
       ).toEqual({
-        showBreadcrumb: false,
         showTaskAgentPanelToggle: false,
         showViewOptions: false,
       });
@@ -407,48 +385,6 @@ describe('AgentTasksPage', () => {
       expect(
         getTaskPageHeaderVisibility({ agentId: 'agent-1', isEmptyHero: true, isMobile: false }),
       ).toEqual({
-        showBreadcrumb: true,
-        showTaskAgentPanelToggle: true,
-        showViewOptions: true,
-      });
-    });
-
-    it('drops the scoped breadcrumb on the mobile surface, where back and the drawer lead to the scope', () => {
-      expect(
-        getTaskPageHeaderVisibility({
-          agentId: 'agent-1',
-          isEmptyHero: false,
-          isMobile: true,
-          mobileSurface: true,
-        }).showBreadcrumb,
-      ).toBe(false);
-      expect(
-        getTaskPageHeaderVisibility({
-          isEmptyHero: false,
-          isMobile: true,
-          mobileSurface: true,
-          projectId: 'p-1',
-        }).showBreadcrumb,
-      ).toBe(false);
-    });
-
-    it('keeps the scoped breadcrumb in a narrow desktop window, which has no mobile back button', () => {
-      expect(
-        getTaskPageHeaderVisibility({ agentId: 'agent-1', isEmptyHero: false, isMobile: true })
-          .showBreadcrumb,
-      ).toBe(true);
-    });
-
-    it('keeps the breadcrumb for a project scope and drops it for the global list', () => {
-      expect(
-        getTaskPageHeaderVisibility({ isEmptyHero: false, isMobile: false, projectId: 'p-1' }),
-      ).toEqual({
-        showBreadcrumb: true,
-        showTaskAgentPanelToggle: true,
-        showViewOptions: true,
-      });
-      expect(getTaskPageHeaderVisibility({ isEmptyHero: false, isMobile: false })).toEqual({
-        showBreadcrumb: false,
         showTaskAgentPanelToggle: true,
         showViewOptions: true,
       });

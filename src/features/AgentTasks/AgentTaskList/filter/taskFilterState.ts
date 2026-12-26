@@ -22,21 +22,18 @@ export interface TaskListFilterEntry {
 export const MAX_STORED_TASK_LIST_FILTERS = 50;
 
 /**
- * Which list a filter belongs to. Each agent / project page keeps its own, and
- * the workspace is part of the key because the values (members, agents,
- * projects) only exist inside one workspace.
+ * Which list a filter belongs to. Each agent page keeps its own, and
+ * the workspace is part of the key because the values (members, agents) only
+ * exist inside one workspace.
  */
 export const taskListFilterScopeKey = ({
   agentId,
-  projectId,
   workspaceId,
 }: {
   agentId?: string;
-  projectId?: string;
   workspaceId?: string | null;
 }): string => {
   const space = workspaceId || 'personal';
-  if (projectId) return `${space}:project:${projectId}`;
   if (agentId) return `${space}:agent:${agentId}`;
   return `${space}:global`;
 };

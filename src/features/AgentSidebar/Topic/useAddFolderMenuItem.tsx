@@ -24,7 +24,7 @@ import { buildPrefixedAgentRoutePath, parseAgentPathname } from '../utils/agentP
 /**
  * Topics menu action for heterogeneous agents: pick (or create) a folder on
  * the agent's target device and open a new conversation in it — the menu
- * counterpart of a project group's "+". The folder becomes the agent's default
+ * counterpart of a folder group's "+". The folder becomes the agent's default
  * for that device and joins the device's recent list; the topic row (and so
  * the folder group) appears once the first message is sent.
  *
@@ -56,9 +56,7 @@ export const useAddFolderMenuItem = (): DropdownItem | null => {
 
   const startInFolder = async (entry: PickedWorkingDir) => {
     await commit(entry, { rethrow: true, showErrorMessage: false });
-    const chat = useChatStore.getState();
-    chat.setPendingNewTopicDirectory();
-    chat.switchTopic(null, { skipRefreshMessage: true });
+    useChatStore.getState().switchTopic(null, { skipRefreshMessage: true });
     router.push(
       buildPrefixedAgentRoutePath(AGENT_CHAT_URL(agentId), agentRoute, activeWorkspaceSlug),
     );

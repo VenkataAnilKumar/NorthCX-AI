@@ -5,14 +5,12 @@ import type * as ConversationResourceGuard from '@/server/routers/lambda/_helper
 import {
   type DeviceReportedPullRequest,
   linkPushedPullRequests,
-  listTopicPullRequestsWithStatus,
-  listTopicsPullRequestsWithStatus,
+  listLinkedTopicPullRequests,
+  listLinkedTopicsPullRequests,
 } from './topicPullRequests';
 
-const { createConversationViewFilter, listByIdentities, listOpenByHeadRefs } = vi.hoisted(() => ({
+const { createConversationViewFilter } = vi.hoisted(() => ({
   createConversationViewFilter: vi.fn(),
-  listByIdentities: vi.fn(),
-  listOpenByHeadRefs: vi.fn(),
 }));
 
 vi.mock('@/server/routers/lambda/_helpers/conversationResourceGuard', async (importOriginal) => ({
@@ -30,10 +28,6 @@ const viewFilterHiding =
 beforeEach(() => {
   createConversationViewFilter.mockReset().mockImplementation(viewFilterHiding());
 });
-
-vi.mock('@/database/models/scm', () => ({
-  ScmChangeRequestModel: { listByIdentities, listOpenByHeadRefs },
-}));
 
 const db = {} as any;
 const topicModelWith = (pullRequests?: unknown, visibleTopics: Record<string, unknown>[] = []) => {
@@ -66,14 +60,14 @@ const workItem = (number: number, repoFullName = 'northcx/northcx') => ({
   workId: `wk-${number}`,
 });
 
-describe('listTopicPullRequestsWithStatus', () => {
+describe('listLinkedTopicPullRequests', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('reads nothing for a topic the viewer cannot view', async () => {
     createConversationViewFilter.mockImplementation(viewFilterHiding('t1'));
     const workModel = workModelWith({ t1: [workItem(1)] });
 
-    const items = await listTopicPullRequestsWithStatus({
+    const items = await listLinkedTopicPullRequests({
       db,
       topicId: 't1',
       topicModel: topicModelWith(),
@@ -90,143 +84,7 @@ describe('listTopicPullRequestsWithStatus', () => {
     );
   });
 
-  it('leaves unnamed the conversation Auto-fix wakes when the viewer cannot view it', async () => {
-    createConversationViewFilter.mockImplementation(viewFilterHiding('other'));
-    listByIdentities.mockResolvedValue([
-      {
-        id: 'scr-1',
-        isDraft: false,
-        metadata: {},
-        number: 1,
-        repoFullName: 'northcx/northcx',
-        state: 'open',
-        topicId: 'other',
-        updatedAt: new Date(),
-        wakeCount: 0,
-      },
-    ]);
-
-    const items = await listTopicPullRequestsWithStatus({
-      db,
-      topicId: 't1',
-      topicModel: topicModelWith(undefined, [
-        { agentId: 'agt-private', id: 'other', title: 'Private conversation' },
-      ]),
-      userId: 'u1',
-      workModel: workModelWith({ t1: [workItem(1)] }),
-      workspaceId: 'ws1',
-    });
-
-    expect(items.map((item) => item.scm?.autoFix)).toEqual([
-      expect.objectContaining({ ownerTopic: null, ownerTopicId: 'other' }),
-    ]);
-  });
-
-  it('attaches the GitHub App state where a row is visible, null elsewhere', async () => {
-    const workModel = workModelWith({ t1: [workItem(1), workItem(2)] });
-    const updatedAt = new Date('2026-11-17T01:00:00Z');
-    listByIdentities.mockResolvedValue([
-      {
-        ciStatus: 'failure',
-        id: 'scr-1',
-        isDraft: false,
-        mergedAt: null,
-        metadata: {},
-        number: 1,
-        repoFullName: 'NorthCX/NorthCX',
-        reviewDecision: 'approved',
-        state: 'open',
-        title: 'From the App',
-        topicId: 't1',
-        updatedAt,
-        wakeCount: 1,
-      },
-    ]);
-
-    const items = await listTopicPullRequestsWithStatus({
-      db,
-      topicId: 't1',
-      topicModel: topicModelWith(),
-      userId: 'u1',
-      workModel,
-      workspaceId: 'ws1',
-    });
-
-    expect(listByIdentities).toHaveBeenCalledWith(db, { userId: 'u1', workspaceId: 'ws1' }, [
-      { number: 1, repoFullName: 'northcx/northcx' },
-      { number: 2, repoFullName: 'northcx/northcx' },
-    ]);
-    expect(items[0].scm).toEqual({
-      autoFix: {
-        changeRequestId: 'scr-1',
-        enabled: true,
-        maxWakes: 3,
-        ownerTopic: null,
-        ownerTopicId: 't1',
-        wakeCount: 1,
-      },
-      ciStatus: 'failure',
-      isDraft: false,
-      mergedAt: null,
-      reviewDecision: 'approved',
-      state: 'open',
-      title: 'From the App',
-      updatedAt,
-    });
-    expect(items[1].scm).toBeNull();
-    expect(items.every((item) => item.vouched)).toBe(true);
-  });
-
-  it('reports Auto-fix off and names the other conversation it wakes, when visible', async () => {
-    const workModel = workModelWith({ t1: [workItem(1), workItem(2), workItem(3)] });
-    const row = (number: number, extra: Record<string, unknown>) => ({
-      id: `scr-${number}`,
-      isDraft: false,
-      metadata: {},
-      number,
-      repoFullName: 'northcx/northcx',
-      state: 'open',
-      topicId: null,
-      updatedAt: new Date(),
-      wakeCount: 0,
-      ...extra,
-    });
-    listByIdentities.mockResolvedValue([
-      row(1, { metadata: { autoFix: false }, topicId: 'other' }),
-      row(2, { topicId: 'hidden' }),
-      row(3, {}),
-    ]);
-    const topicModel = topicModelWith(undefined, [
-      { agentId: 'agt-2', id: 'other', title: 'Other conversation' },
-    ]);
-
-    const items = await listTopicPullRequestsWithStatus({
-      db,
-      topicId: 't1',
-      topicModel,
-      userId: 'u1',
-      workModel,
-    });
-
-    expect(topicModel.findByIds).toHaveBeenLastCalledWith(['other', 'hidden']);
-    expect(items.map((item) => item.scm?.autoFix)).toEqual([
-      {
-        changeRequestId: 'scr-1',
-        enabled: false,
-        maxWakes: 3,
-        ownerTopic: { agentId: 'agt-2', id: 'other', title: 'Other conversation' },
-        ownerTopicId: 'other',
-        wakeCount: 0,
-      },
-      // Woken elsewhere, but not a conversation this viewer can open.
-      expect.objectContaining({ enabled: true, ownerTopic: null, ownerTopicId: 'hidden' }),
-      // Tracked, but no conversation to wake.
-      expect.objectContaining({ ownerTopic: null, ownerTopicId: null }),
-    ]);
-  });
-
   it('adds the topic links, hides removed PRs, and keeps the latest link first', async () => {
-    listByIdentities.mockResolvedValue([]);
     const workModel = workModelWith({ t1: [workItem(1), workItem(2)] });
     const topicModel = topicModelWith({
       dismissed: ['NorthCX/northcx#2'],
@@ -250,7 +108,7 @@ describe('listTopicPullRequestsWithStatus', () => {
       ],
     });
 
-    const items = await listTopicPullRequestsWithStatus({
+    const items = await listLinkedTopicPullRequests({
       db,
       topicId: 't1',
       topicModel,
@@ -269,7 +127,7 @@ describe('listTopicPullRequestsWithStatus', () => {
     const workModel = workModelWith({});
 
     expect(
-      await listTopicPullRequestsWithStatus({
+      await listLinkedTopicPullRequests({
         db,
         topicId: 't1',
         topicModel: topicModelWith(),
@@ -277,30 +135,17 @@ describe('listTopicPullRequestsWithStatus', () => {
         workModel,
       }),
     ).toEqual([]);
-    expect(listByIdentities).not.toHaveBeenCalled();
   });
 });
 
-describe('listTopicsPullRequestsWithStatus', () => {
+describe('listLinkedTopicsPullRequests', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('reads many topics with one scm lookup and leaves out topics the viewer cannot see', async () => {
-    listByIdentities.mockResolvedValue([
-      {
-        id: 'scr-1',
-        isDraft: false,
-        mergedAt: new Date('2026-11-18T00:00:00Z'),
-        metadata: {},
-        number: 1,
-        repoFullName: 'northcx/northcx',
-        state: 'merged',
-        topicId: 't2',
-        updatedAt: new Date(),
-        wakeCount: 0,
-      },
-    ]);
+  it('reads many topics at once and leaves out topics the viewer cannot see', async () => {
+    createConversationViewFilter.mockImplementation(viewFilterHiding('hidden'));
     const topicModel = topicModelWith(undefined, [
       { agentId: 'agt-1', id: 't2', metadata: {}, title: 'Second' },
+      { id: 'hidden', metadata: {} },
     ]);
     const workModel = workModelWith({
       hidden: [workItem(9)],
@@ -308,7 +153,7 @@ describe('listTopicsPullRequestsWithStatus', () => {
       t2: [workItem(1), workItem(2)],
     });
 
-    const byTopic = await listTopicsPullRequestsWithStatus({
+    const byTopic = await listLinkedTopicsPullRequests({
       db,
       topicIds: ['t1', 't2', 'hidden', 't1'],
       topicModel,
@@ -318,29 +163,16 @@ describe('listTopicsPullRequestsWithStatus', () => {
 
     expect(workModel.listTopicsPullRequests).toHaveBeenCalledWith(['t1', 't2']);
     expect([...byTopic.keys()]).toEqual(['t1', 't2']);
-    expect(listByIdentities).toHaveBeenCalledTimes(1);
-    expect(listByIdentities.mock.calls[0][2]).toEqual([
-      { number: 1, repoFullName: 'northcx/northcx' },
-      { number: 2, repoFullName: 'northcx/northcx' },
-    ]);
-    // The owner conversation is in the batch already: named without another read.
     expect(topicModel.findByIds).toHaveBeenCalledTimes(1);
-    expect(byTopic.get('t1')?.[0].scm).toMatchObject({
-      autoFix: { ownerTopic: { agentId: 'agt-1', id: 't2', title: 'Second' } },
-      state: 'merged',
-    });
-    expect(byTopic.get('t2')?.map((item) => item.scm?.autoFix.ownerTopic ?? null)).toEqual([
-      null,
-      null,
-    ]);
-    expect(byTopic.get('t2')?.[1].scm).toBeNull();
+    expect(byTopic.get('t1')?.map((item) => item.number)).toEqual([1]);
+    expect(byTopic.get('t2')?.map((item) => item.number)).toEqual([1, 2]);
   });
 
   it('reads nothing for an empty list', async () => {
     const topicModel = topicModelWith();
     expect(
       (
-        await listTopicsPullRequestsWithStatus({
+        await listLinkedTopicsPullRequests({
           db,
           topicIds: [],
           topicModel,
@@ -385,38 +217,14 @@ describe('linkPushedPullRequests', () => {
     devicePullRequests: DeviceReportedPullRequest[] = [devicePR],
   ) =>
     linkPushedPullRequests({
-      db,
       devicePullRequests,
       toolCallId: 'toolu_1',
       topicId: 't1',
-      userId: 'u1',
       ...models,
     });
 
   beforeEach(() => {
     vi.clearAllMocks();
-    listOpenByHeadRefs.mockResolvedValue([]);
-  });
-
-  it('prefers the GitHub App rows for the pushed branch', async () => {
-    listOpenByHeadRefs.mockResolvedValue([
-      {
-        headRef: 'feat/x',
-        number: 30,
-        repoFullName: 'northcx/northcx',
-        title: 'Tracked',
-        url: 'https://github.com/northcx/northcx/pull/30',
-      },
-    ]);
-    const models = createModels();
-
-    expect(await link(models)).toEqual({ linked: ['northcx/northcx#30'], status: 'linked' });
-    expect(listOpenByHeadRefs).toHaveBeenCalledWith(
-      db,
-      { userId: 'u1', workspaceId: null },
-      'northcx/northcx',
-      ['feat/x'],
-    );
   });
 
   it('accepts the device answer only for the pushed repository and branch', async () => {

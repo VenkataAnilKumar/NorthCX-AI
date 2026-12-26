@@ -30,31 +30,6 @@ describe('countConnectorTabItems', () => {
 });
 
 describe('buildIntegrationItems', () => {
-  const pageOnly = {
-    connectorAvailability: noConnectors,
-    isComposioActive: () => false,
-    isNorthCXConnected: () => false,
-    pageOnlyProviderIds: ['github', 'linear'],
-  };
-  const ids = (items: ReturnType<typeof buildIntegrationItems>) =>
-    items.map((item) => (item.type === 'northcx' ? item.provider.id : item.serverType.identifier));
-
-  it('keeps pages for integrations on a deployment without NorthCX connectors', () => {
-    expect(ids(buildIntegrationItems(pageOnly))).toEqual(['github', 'linear']);
-  });
-
-  it('does not list a page twice when NorthCX connectors are on', () => {
-    const listed = ids(
-      buildIntegrationItems({
-        ...pageOnly,
-        connectorAvailability: { composio: false, northcx: true },
-      }),
-    );
-
-    expect(listed.filter((id) => id === 'github')).toHaveLength(1);
-    expect(listed.filter((id) => id === 'linear')).toHaveLength(1);
-  });
-
   it('omits builtin recommendations from the connector catalog', () => {
     const fixtures = {
       connectorAvailability: noConnectors,

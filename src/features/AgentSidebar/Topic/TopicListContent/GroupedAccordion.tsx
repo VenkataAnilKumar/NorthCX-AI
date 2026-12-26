@@ -29,16 +29,15 @@ interface GroupedAccordionProps {
 const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
   const { t } = useTranslation('chat');
   const navigateToAgentTopics = useNavigateToAgentTopics();
-  const { groups: groupTopics, scoped, topicGroupMode } = useSidebarTopicGroups();
+  const { groups: groupTopics, topicGroupMode } = useSidebarTopicGroups();
 
-  const [hasMore, isExpandingPageSize, activeAgentId, agentActiveTopicId] = useChatStore((s) => [
+  const [hasMore, isExpandingPageSize, activeAgentId, activeTopicId] = useChatStore((s) => [
     topicSelectors.hasMoreTopicsForSidebar(s),
     topicSelectors.isExpandingPageSize(s),
     s.activeAgentId,
     s.activeTopicId,
   ]);
 
-  const activeTopicId = scoped.scope ? scoped.activeTopicId : agentActiveTopicId;
   const groupIds = useMemo(() => groupTopics.map((group) => group.id), [groupTopics]);
   const { expandedKeys, setExpandedKeys } = useTopicGroupCollapse(topicGroupMode, groupIds);
   const activeGroupId = useMemo(
@@ -81,11 +80,8 @@ const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
           <GroupItem expanded={expandedKeys.includes(group.id)} group={group} key={group.id} />
         ))}
       </AccordionRoot>
-      {scoped.scope && scoped.hasMore && (
-        <NavItem icon={MoreHorizontal} title={t('topic.viewAll')} onClick={scoped.loadMore} />
-      )}
-      {!scoped.scope && isExpandingPageSize && <SkeletonList rows={3} />}
-      {!scoped.scope && hasMore && !isExpandingPageSize && activeAgentId && (
+      {isExpandingPageSize && <SkeletonList rows={3} />}
+      {hasMore && !isExpandingPageSize && activeAgentId && (
         <NavItem
           icon={MoreHorizontal}
           title={t('topic.viewAll')}

@@ -14,8 +14,6 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { useDeviceStore } from '@/store/device';
 import { getElectronStoreState, useElectronStore } from '@/store/electron';
 
-import { stagedProjectDirectoryIdSelector } from './useProjectTopicDirectory';
-
 export interface CommitWorkingDirectoryOptions extends CommitAgentDefaultOptions {
   /**
    * Persist against the `local` execution target on this machine, regardless of
@@ -63,9 +61,6 @@ const normalizeWorkingDirEntry = (entry: WorkingDirEntry): WorkingDirEntry | und
 };
 
 const toAgentWorkingDirConfig = (entry: WorkingDirEntry): WorkingDirConfig => ({
-  // Metadata only: the code environment the folder was picked with. Nothing
-  // runs it on a device yet; it travels so the association is not lost.
-  ...(entry.environmentId ? { environmentId: entry.environmentId } : {}),
   ...(entry.git ? { git: entry.git } : {}),
   path: entry.path,
   ...(entry.repoType ? { repoType: entry.repoType } : {}),
@@ -92,7 +87,7 @@ const toAgentWorkingDirConfig = (entry: WorkingDirEntry): WorkingDirConfig => ({
  * the same metadata write — same as the legacy pickers.
  */
 export const useCommitWorkingDirectory = (agentId: string, routeTopicId?: string | null) => {
-  const { t } = useTranslation(['plugin', 'chat', 'project']);
+  const { t } = useTranslation(['plugin', 'chat']);
 
   // The RAW shared config identifies agent-owned state. Directory writes patch
   // only their target device, never the member's effective device override.
@@ -124,9 +119,6 @@ export const useCommitWorkingDirectory = (agentId: string, routeTopicId?: string
   const activeTopic = useChatStore((s) =>
     activeTopicId ? topicSelectors.getTopicById(activeTopicId)(s) : undefined,
   );
-  // A blank conversation staged in a project directory has no topic to record
-  // a pick on, and the agent default is not where it will run.
-  const stagedDirectoryId = useChatStore(stagedProjectDirectoryIdSelector(agentId, activeTopicId));
   const updateTopicMetadata = useChatStore((s) => s.updateTopicMetadata);
 
   const updateDeviceCwd = useDeviceStore((s) => s.updateDeviceCwd);
@@ -269,8 +261,6 @@ export const useCommitWorkingDirectory = (agentId: string, routeTopicId?: string
   // Clear whichever precedence level currently supplies the cwd, so the picker
   // falls back to the next level (agent default → device default → "not set").
   const clearCwd = useCallback(async () => {
-    if (activeTopic?.projectWorkingDirectoryId)
-      throw new Error(t('directories.boundRoot', { ns: 'project' }));
     // A topic override (when present) is the effective source — drop it first so
     // we fall back to the agent default rather than nuking everything.
     if (activeTopicId && activeTopic?.metadata?.workingDirectory) {
@@ -310,7 +300,6 @@ export const useCommitWorkingDirectory = (agentId: string, routeTopicId?: string
     updateAgentConfigById,
     updateAgentRuntimeEnvConfigById,
     updateTopicMetadata,
-    t,
   ]);
 
   /** Pick a directory (with the CC-session-reset guard). */
@@ -320,14 +309,6 @@ export const useCommitWorkingDirectory = (agentId: string, routeTopicId?: string
       const effectivePath = getWorkingDirEffectivePath(normalizedEntry);
       if (!normalizedEntry || !effectivePath) return;
 
-      if (stagedDirectoryId) throw new Error(t('directories.boundRoot', { ns: 'project' }));
-      if (activeTopic?.projectWorkingDirectoryId) {
-        const source = getWorkingDirSourcePath(
-          activeTopic.metadata?.workingDirectoryConfig ?? activeTopic.metadata?.workingDirectory,
-        );
-        if (getWorkingDirSourcePath(normalizedEntry) !== source)
-          throw new Error(t('directories.boundRoot', { ns: 'project' }));
-      }
       const run = () => writeCwd(normalizedEntry, options);
 
       // Warn about losing the CLI session only when the SESSION cwd changes.
@@ -351,7 +332,7 @@ export const useCommitWorkingDirectory = (agentId: string, routeTopicId?: string
       }
       await run();
     },
-    [activeTopic, isHetero, stagedDirectoryId, t, writeCwd],
+    [activeTopic, isHetero, t, writeCwd],
   );
 
   /**

@@ -50,6 +50,6 @@ export {
   type DeviceReportedPullRequest,
   linkPushedPullRequests,
   type LinkPushedPullRequestsResult,
-  listTopicPullRequestsWithStatus,
-  listTopicsPullRequestsWithStatus,
+  listLinkedTopicPullRequests,
+  listLinkedTopicsPullRequests,
 } from './topicPullRequests';

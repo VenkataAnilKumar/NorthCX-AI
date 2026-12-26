@@ -1,18 +1,15 @@
 'use client';
 
 import { FilePenIcon } from 'lucide-react';
-import { lazy } from 'react';
 import type { RouteObject } from 'react-router';
 
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { pagePermissionRouteMeta, pageRouteMeta } from '@/features/Pages/routeMeta';
-import { projectsRouteMeta } from '@/features/Projects/routeMeta';
 import { topicConversationRouteMeta } from '@/features/TopicConversation/routeMeta';
 import { memoryChildren } from '@/spa/router/memoryRoutes';
 import { northcxRoutes } from '@/spa/router/northcxRoutes';
 import { pageListLoader } from '@/spa/router/pageListLoader';
-import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
 import {
   resourceRoute as desktopResourceRoute,
   skillPageRoute as desktopSkillPageRoute,
@@ -25,15 +22,12 @@ import { createTaskWorkspaceChildren } from '@/spa/router/taskWorkspaceRoutes';
 import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';
 
 /**
- * The desktop workspace surfaces (tasks, projects, resources, memory,
+ * The desktop workspace surfaces (tasks, resources, memory,
  * pages, generation) mounted on mobile. Every page reuses its
  * desktop segment; desktop layouts that only paint a sidebar are kept because
  * the sidebar they register opens from the mobile page header as a drawer.
  * Mounted under both `/` and `/:workspaceSlug` by `mobileRouter.config.tsx`.
  */
-
-// Reads the project store, so keep it out of the router's entry graph.
-const ProjectMobileShellTitle = lazy(() => import('@/features/Projects/MobileShellTitle'));
 
 const pageLayout = (name: string) =>
   dynamicLayout(() => import('@/routes/(mobile)/_page-layout'), name);
@@ -70,62 +64,6 @@ const taskWorkspaceRoute: RouteObject = {
     { preloadId: 'mobile-tasks' },
   ),
 };
-
-const projectRoutes: RouteObject[] = [
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/projects'), 'Mobile > Projects'),
-        handle: { meta: projectsRouteMeta },
-        index: true,
-      },
-    ],
-    element: pageLayout('Mobile > Projects > Layout'),
-    errorElement: <ErrorBoundary resetPath=".." />,
-    path: 'projects',
-  },
-  // The desktop project workspace (home, topics, tasks and
-  // settings) inside the mobile page layout. Its layout gates on
-  // `enableProjects`, loads the project and registers the project sidebar,
-  // which mobile opens as a drawer.
-  {
-    children: [
-      {
-        ...projectWorkspaceRoute,
-        children: [
-          ...overlayRoutes(
-            // Like `/channels/*` below: Channels have no mobile layout yet.
-            (projectWorkspaceRoute.children ?? []).filter(
-              (route) => !route.path?.startsWith('channels/'),
-            ),
-            {
-              'index': withHandle({
-                mobileShellHeader: true,
-                mobileShellTitle: ProjectMobileShellTitle,
-              }),
-              // The settings page opens with its own "Project settings" heading.
-              'settings/:section?': withHandle({ mobileShellHeader: 'untitled' }),
-              'topic/:topicId?': (route) => ({
-                ...route,
-                element: dynamicElement(
-                  () => import('@/routes/(mobile)/project/[projectId]/topic'),
-                  'Mobile > Project Topic',
-                ),
-              }),
-            },
-          ),
-          // A project's Channel links open the project home.
-          { element: redirectElement('..'), path: 'channels/*' },
-        ],
-        errorElement: undefined,
-        path: undefined,
-      } as RouteObject,
-    ],
-    element: pageLayout('Mobile > Project > Page Layout'),
-    errorElement: <ErrorBoundary resetPath=".." />,
-    path: 'project/:projectId',
-  },
-];
 
 // The shared Docs subtree (home, drive, works, library gallery, libraries)
 // wrapped in the mobile page layout with the drag context its rows need. Reused
@@ -221,7 +159,6 @@ export const mobileWorkspaceRoutes: RouteObject[] = [
   taskWorkspaceRoute,
   ...northcxRoutes,
   topicRoute,
-  ...projectRoutes,
   resourceRoute,
   skillPageRoute,
   memoryRoute,

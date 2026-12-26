@@ -1,18 +1,14 @@
-import { toast } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
 import { isExternalAgentType } from '@northcx/heterogeneous-agents';
 import type {
   ChatTopic,
-  ConversationContext,
   HeterogeneousProviderConfig,
   NorthCXAgentAgencyConfig,
   NorthCXAgentChatConfig,
   WorkingDirConfig,
 } from '@northcx/types';
 import { getWorkingDirEffectivePath, getWorkingDirSessionPath } from '@northcx/types';
-import { t } from 'i18next';
 
-import { ownDeviceNoticeKey, OwnDeviceUnavailableError } from '@/helpers/agentOwnDevice';
 import {
   resolveAgentWorkingDirectory,
   resolveAgentWorkingDirectoryConfig,
@@ -21,17 +17,11 @@ import {
 import { resolveExecutionTarget, resolveToolMode } from '@/helpers/executionTarget';
 import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
 import { deviceService } from '@/services/device';
-import type { PendingNewTopicDirectory } from '@/store/chat/slices/topic/initialState';
 import { deviceSelectors, getDeviceStoreState } from '@/store/device';
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 
-import { resolveProjectDirectoryRun } from '../resolveProjectDirectoryRun';
-
 /** The part of a handoff's source topic a new topic continues in. */
-export type SourceTopicDirectory = Pick<
-  ChatTopic,
-  'metadata' | 'projectId' | 'projectWorkingDirectoryId'
->;
+export type SourceTopicDirectory = Pick<ChatTopic, 'metadata'>;
 
 /** The machine a run's cwd lives on, and the execution target that picked it. */
 export interface RunMachine {
@@ -61,96 +51,6 @@ const isKnownMissingDirectory = async (path: string, machine: RunMachine): Promi
   } catch (error) {
     console.warn('[sendMessage] Could not verify the source working directory:', error);
     return false;
-  }
-};
-
-/**
- * Route a send into the project directory it runs in (`resolveProjectDirectoryRun`).
- *
- * A blank conversation opened from a project "+" runs in the directory (or just
- * the project) it staged; the new topic is born bound to it. A handoff's new
- * topic continues in its source topic's directory (or project) instead. The
- * receiving agent may be unable to run there (gateway off, fixed to another
- * device, directory unresolvable); it still takes the handoff, falling back to
- * the source's bare cwd (see {@link resolveRunCwd}) or — when the directory is
- * gone from its device — its own default.
- */
-const resolveProjectRun = async <T extends { boundDeviceId?: string }>(params: {
-  agencyConfig: T | undefined;
-  /** The open conversation, whose project binding the send follows. */
-  boundTopic: Pick<ChatTopic, 'metadata' | 'projectId' | 'projectWorkingDirectoryId'> | undefined;
-  context: ConversationContext;
-  directMentionRoute: boolean;
-  isGatewayMode: boolean;
-  ownerAgentId: string;
-  pendingDirectory: PendingNewTopicDirectory | undefined;
-  sourceTopic: SourceTopicDirectory | undefined;
-}) => {
-  const { boundTopic, context, directMentionRoute, ownerAgentId, pendingDirectory, sourceTopic } =
-    params;
-  const createsTopic = !context.topicId && !context.groupId && !directMentionRoute;
-  const inheritedTopic = createsTopic ? sourceTopic : undefined;
-  const runParams = {
-    agencyConfig: params.agencyConfig,
-    boundDirectoryId: boundTopic?.projectWorkingDirectoryId,
-    boundTopic: boundTopic && {
-      boundDeviceId: boundTopic.metadata?.boundDeviceId,
-      projectId: boundTopic.projectId,
-      projectSandboxFallback: boundTopic.metadata?.projectSandboxFallback,
-      projectWorkingDirectoryId: boundTopic.projectWorkingDirectoryId,
-    },
-    isGatewayMode: params.isGatewayMode,
-    staged:
-      createsTopic && !context.isolatedTopic && pendingDirectory?.agentId === ownerAgentId
-        ? pendingDirectory
-        : undefined,
-  };
-  const inherited: PendingNewTopicDirectory | undefined = inheritedTopic?.projectWorkingDirectoryId
-    ? { agentId: ownerAgentId, projectWorkingDirectoryId: inheritedTopic.projectWorkingDirectoryId }
-    : inheritedTopic?.projectId
-      ? { agentId: ownerAgentId, projectId: inheritedTopic.projectId }
-      : undefined;
-  if (!inherited) return { ...(await resolveProjectDirectoryRun(runParams)), inheritedTopic };
-
-  try {
-    const run = await resolveProjectDirectoryRun({ ...runParams, staged: inherited });
-    const directory = run.stagedDirectory;
-    // The server only checks the device is online on send; the source's bare cwd
-    // is this same path, so a gone directory drops the inheritance entirely.
-    // Project directories run through the gateway on their device, even this one.
-    const machine = { deviceId: directory?.deviceId ?? undefined, target: 'device' };
-    if (directory && (await isKnownMissingDirectory(directory.path, machine))) {
-      return { ...(await resolveProjectDirectoryRun(runParams)), inheritedTopic: undefined };
-    }
-    return { ...run, inheritedTopic };
-  } catch (error) {
-    console.warn('[sendMessage] Source project directory unavailable:', error);
-    return { ...(await resolveProjectDirectoryRun(runParams)), inheritedTopic };
-  }
-};
-
-/**
- * {@link resolveProjectRun}, with the agent's own device said out loud: a
- * fallback from it to the sandbox is noted, and a device-only agent its device
- * cannot take resolves to `undefined` once the person is told why — the caller
- * hands the draft back instead of running it anywhere else.
- */
-export const resolveSendProjectRun = async <T extends { boundDeviceId?: string }>(
-  params: Parameters<typeof resolveProjectRun<T>>[0],
-) => {
-  try {
-    const run = await resolveProjectRun(params);
-    if (run.ownDeviceFallback)
-      toast.info(
-        t(ownDeviceNoticeKey({ blocked: false, reason: run.ownDeviceFallback }), {
-          ns: 'project',
-        }),
-      );
-    return run;
-  } catch (error) {
-    if (!(error instanceof OwnDeviceUnavailableError)) throw error;
-    toast.error(t(ownDeviceNoticeKey({ blocked: true, reason: error.reason }), { ns: 'project' }));
-    return undefined;
   }
 };
 
@@ -219,7 +119,6 @@ export const resolveSendRunCwd = async ({
   inheritedTopic,
   isGatewayMode,
   legacyAgentWorkingDirectory,
-  stagedDirectoryPath,
   workspaceScoped,
 }: {
   agencyConfig: NorthCXAgentAgencyConfig | undefined;
@@ -231,8 +130,6 @@ export const resolveSendRunCwd = async ({
   inheritedTopic: SourceTopicDirectory | undefined;
   isGatewayMode: boolean;
   legacyAgentWorkingDirectory: string | undefined;
-  /** A project's staged directory, which a blank conversation runs in. */
-  stagedDirectoryPath: string | undefined;
   workspaceScoped: boolean | undefined;
 }) => {
   // Resolve the cwd for every run that lands on a MACHINE — a hetero CLI
@@ -284,8 +181,6 @@ export const resolveSendRunCwd = async ({
           deviceSelectors.getDeviceDefaultCwd(runCwdDeviceId)(getDeviceStoreState()),
         fallback: heteroCwdContext?.desktopPath ?? heteroCwdContext?.homePath,
         legacyAgentWorkingDirectory,
-        // A project's staged directory, not the agent default, is the new topic's cwd.
-        topicWorkingDirectory: stagedDirectoryPath,
         topicWorkingDirectoryConfig: existingTopic ? undefined : draftWorkingDirectory,
         workspaceScoped,
       }
@@ -311,8 +206,7 @@ export const resolveSendRunCwd = async ({
     agentWorkingDirectory,
     agentWorkingDirectoryConfig,
     existingTopic,
-    inheritedTopic:
-      !draftWorkingDirectory && !stagedDirectoryPath && resolvesRunCwd ? inheritedTopic : undefined,
+    inheritedTopic: !draftWorkingDirectory && resolvesRunCwd ? inheritedTopic : undefined,
     resolvePath: resolveWorkingDirPath,
     runMachine: { deviceId: runCwdDeviceId, target: runEffectiveTarget },
   });

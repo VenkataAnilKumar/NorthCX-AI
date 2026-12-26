@@ -4,7 +4,6 @@ import { useChannelRunTopics } from '@/features/ChannelRunTopics/useChannelRunTo
 import { useChannelSidebarEnabled } from '@/hooks/useChannelSidebarEnabled';
 import { useChatStore } from '@/store/chat';
 
-import { useTopicListScope } from '../TopicListScope';
 import { useAgentTopicGroupMode } from './useAgentTopicGroupMode';
 import { useAgentTopicSources } from './useAgentTopicSources';
 
@@ -16,8 +15,8 @@ const EMPTY: ChannelRunTopic[] = [];
 /**
  * Where the Agent's Channel runs show while the topic filter's 「Channel」 source is picked:
  * - `inline`: among its own topics by time, in the time and flat modes of the Agent's list;
- * - `groups`: as `# channel` groups after the list, in modes with no time axis (project, status,
- *   agent, device) and in a project-scoped list;
+ * - `groups`: as `# channel` groups after the list, in modes with no time axis (folder, status,
+ *   device);
  * - `none`: the source is not picked, or Channels are off in the outer sidebar.
  *
  * `topics` is filled only for `inline`; the trailing groups read their own list.
@@ -27,12 +26,11 @@ export const useSidebarChannelRunTopics = () => {
   const { sources } = useAgentTopicSources();
   const channelsEnabled = useChannelSidebarEnabled();
   const { topicGroupMode } = useAgentTopicGroupMode();
-  const scope = useTopicListScope();
 
   const picked = channelsEnabled && !!agentId && sources.includes('channel');
   const placement: 'groups' | 'inline' | 'none' = !picked
     ? 'none'
-    : !scope && INLINE_GROUP_MODES.has(topicGroupMode)
+    : INLINE_GROUP_MODES.has(topicGroupMode)
       ? 'inline'
       : 'groups';
 

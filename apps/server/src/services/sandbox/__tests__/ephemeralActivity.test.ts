@@ -266,40 +266,6 @@ describe('SandboxMiddlewareService — temporary sandbox activity', () => {
     });
   });
 
-  it('does not prepare the sandbox for work on a viewer read', async () => {
-    const { callTool, service } = serviceWith(ok, {
-      activity: 'viewer',
-      sandboxInitialization: {
-        environmentId: 'env-1',
-        name: 'Hello',
-        sources: [{ url: 'https://github.com/octocat/Hello-World' }],
-      },
-    });
-
-    await service.callTool('runCommand', { command: 'ls' });
-
-    expect(callTool).toHaveBeenCalledTimes(1);
-    expect(callTool).toHaveBeenCalledWith('runCommand', { command: 'ls' });
-  });
-
-  it('still prepares a folder on the drive on a viewer read, as before', async () => {
-    const { callTool, service } = serviceWith(ok, {
-      activity: 'viewer',
-      sandboxInitialization: {
-        environmentId: 'env-1',
-        name: 'Hello',
-        sources: [{ url: 'https://github.com/octocat/Hello-World' }],
-      },
-      sandboxMode: 'drive',
-    });
-
-    await service.callTool('runCommand', { command: 'ls' });
-
-    expect(callTool).toHaveBeenCalledTimes(2);
-    const [, firstParams] = callTool.mock.calls[0] as unknown as [string, { command: string }];
-    expect(firstParams.command).toContain('git clone');
-  });
-
   it('finishes the record before the call returns, so a request ending here keeps it', async () => {
     let written = false;
     redis.recordAgentActivity.mockImplementationOnce(

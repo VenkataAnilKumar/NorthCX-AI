@@ -284,10 +284,6 @@ export const UserLabSchema = z.object({
    */
   enableOAuthApps: z.boolean().optional(),
   /**
-   * enable the project workspace experiment
-   */
-  enableProjects: z.boolean().optional(),
-  /**
    * self-evolving: inject what was learned (the user's rules and each agent's own lessons) into
    * runs, and show it under memory and on each agent's self-learning page. The former separate
    * "my rules" switch (`enableMemoryRules`) is folded into this one.
@@ -410,12 +406,6 @@ export interface UserPreference {
    */
   lastWorkspaceId?: string | null;
   /**
-   * How a project's topic sidebar groups its topics. Kept apart from
-   * `topicGroupMode` because a project spans agents and devices: it defaults to
-   * grouping by agent, and its choice must not leak into single-agent lists.
-   */
-  projectTopicGroupMode?: TopicGroupMode;
-  /**
    * Personal-mode counterpart of
    * {@link WorkspaceUserPreference.sidebarHiddenAgentIds}: agents/chat-groups
    * removed from the personal sidebar via the View All page.
@@ -527,9 +517,6 @@ export const UserPreferenceSchema = z
     integration: UserIntegrationPreferenceSchema.optional(),
     lab: UserLabSchema.optional(),
     lastWorkspaceId: z.string().nullish(),
-    projectTopicGroupMode: z
-      .enum(['byTime', 'byProject', 'flat', 'byStatus', 'byAgent', 'byDevice'])
-      .optional(),
     sidebarHiddenAgentIds: z.array(z.string()).optional(),
     sidebarHiddenGroupIds: z.array(z.string()).optional(),
     terminalFontFamily: z.string().optional(),

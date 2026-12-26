@@ -116,8 +116,6 @@ interface ScheduledTaskTableProps {
    * edited out of it leaves at once.
    */
   filter?: TaskListFilter;
-  /** The table already belongs to one project, so its rows do not repeat it. */
-  hideProject?: boolean;
   /** First load or retry in flight. */
   isLoading?: boolean;
   onRetry?: () => void;
@@ -139,7 +137,6 @@ export const ScheduledTaskTable = ({
   emptyDescription,
   error,
   filter,
-  hideProject,
   isLoading,
   onRetry,
   routeScope,
@@ -231,7 +228,6 @@ export const ScheduledTaskTable = ({
                         order={getSelectionOrder}
                       >
                         <ScheduledTaskRow
-                          hideProject={hideProject}
                           now={now}
                           routeScope={routeScope}
                           state={state}

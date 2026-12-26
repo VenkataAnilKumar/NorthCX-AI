@@ -79,9 +79,6 @@ export interface ExecuteGatewayAgentParams {
    * without issuing a second legacy resume request.
    */
   precreatedResult?: ExecAgentResult;
-  /** Directory, else project, a project "+" staged the NEW topic in (read before adopt clears it). */
-  projectId?: string;
-  projectWorkingDirectoryId?: string;
   /** Server operation whose visible output ended before this fresh turn. */
   replacesOperationId?: string;
   /**

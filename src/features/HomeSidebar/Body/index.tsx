@@ -32,28 +32,20 @@ import Channels from './Channels';
 import { openCustomizeSidebarModal } from './CustomizeSidebarModal';
 import Favorites from './Favorites';
 import MoreNavItem, { isNavItemActive } from './MoreNavItem';
-import Projects from './Projects';
 import { useSyncWorkspaceSidebarPreference } from './useSyncWorkspaceSidebarPreference';
 
 export enum GroupKey {
   Agent = 'agent',
   Channels = 'channels',
   Favorites = 'favorites',
-  Project = 'project',
   Recents = 'recents',
 }
 
-const ACCORDION_KEYS = new Set<string>([
-  GroupKey.Favorites,
-  GroupKey.Project,
-  GroupKey.Agent,
-  GroupKey.Channels,
-]);
+const ACCORDION_KEYS = new Set<string>([GroupKey.Favorites, GroupKey.Agent, GroupKey.Channels]);
 
 const accordionComponents: Record<string, (key: string) => ReactElement> = {
   [GroupKey.Agent]: (key) => <Agent itemKey={key} key={key} />,
   [GroupKey.Favorites]: (key) => <Favorites itemKey={key} key={key} />,
-  [GroupKey.Project]: (key) => <Projects itemKey={key} key={key} />,
 };
 
 const mergeSidebarExpandedKeys = (

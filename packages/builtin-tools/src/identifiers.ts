@@ -26,7 +26,6 @@ import { MemoryManifest } from '@northcx/builtin-tool-memory';
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { NotebookManifest } from '@northcx/builtin-tool-notebook';
 import { PageAgentManifest } from '@northcx/builtin-tool-page-agent';
-import { ProjectManifest } from '@northcx/builtin-tool-project';
 import { selfFeedbackIntentManifest } from '@northcx/builtin-tool-self-iteration';
 import { SkillStoreManifest } from '@northcx/builtin-tool-skill-store';
 import { SkillsManifest } from '@northcx/builtin-tool-skills';
@@ -46,7 +45,6 @@ export const builtinToolIdentifiers: string[] = [
   AgentBuilderManifest.identifier,
   AgentDocumentsManifest.identifier,
   AgentManagementManifest.identifier,
-  ProjectManifest.identifier,
   AttachmentsManifest.identifier,
   AuvManifest.identifier,
   CalculatorManifest.identifier,

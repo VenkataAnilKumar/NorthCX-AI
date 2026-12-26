@@ -15,7 +15,6 @@ const SCOPE = `user-1::${AGENT}`;
 
 interface Props {
   agentId?: string;
-  enabled?: boolean;
   hasTopic: boolean;
   scopeKey?: string;
   temporary: boolean;
@@ -23,8 +22,8 @@ interface Props {
 
 const renderFollow = (temporary: boolean, hasTopic = false) =>
   renderHook(
-    ({ agentId = AGENT, enabled = true, scopeKey = SCOPE, ...rest }: Props) =>
-      useFollowSandboxModePreference(agentId, { enabled, scopeKey, ...rest }),
+    ({ agentId = AGENT, scopeKey = SCOPE, ...rest }: Props) =>
+      useFollowSandboxModePreference(agentId, { scopeKey, ...rest }),
     { initialProps: { hasTopic, temporary } as Props },
   );
 
@@ -51,9 +50,8 @@ describe('useFollowSandboxModePreference', () => {
     expect(getPendingSandboxSelection(AGENT)).toEqual({ workingDirectory: 'notes' });
   });
 
-  // T-14791: the temporary default now carries the agent's environment too.
   it('drops the seeded temporary default when the agent turns persistent', () => {
-    seedPendingSandboxSelection(AGENT, { environmentId: 'env-1' });
+    seedPendingSandboxSelection(AGENT, {});
     const { rerender } = renderFollow(true);
 
     rerender({ hasTopic: false, temporary: false });
@@ -68,15 +66,6 @@ describe('useFollowSandboxModePreference', () => {
     rerender({ hasTopic: false, temporary: false });
 
     expect(getPendingSandboxSelection(AGENT)).toEqual({});
-  });
-
-  it('keeps a repository picked for this conversation', () => {
-    setPendingSandboxSelection(AGENT, { environmentId: 'env-1' });
-    const { rerender } = renderFollow(true);
-
-    rerender({ hasTopic: false, temporary: false });
-
-    expect(getPendingSandboxSelection(AGENT)).toEqual({ environmentId: 'env-1' });
   });
 
   it('changes nothing on mount, or for a conversation already started', () => {
@@ -97,15 +86,6 @@ describe('useFollowSandboxModePreference', () => {
 
     rerender({ hasTopic: false, scopeKey: 'user-1::other-agent', temporary: false });
     rerender({ hasTopic: false, scopeKey: SCOPE, temporary: true });
-
-    expect(getPendingSandboxSelection(AGENT)).toEqual({});
-  });
-
-  it('leaves a member who cannot pick the mode where they are', () => {
-    setPendingSandboxSelection(AGENT, {});
-    const { rerender } = renderFollow(true);
-
-    rerender({ enabled: false, hasTopic: false, temporary: false });
 
     expect(getPendingSandboxSelection(AGENT)).toEqual({});
   });

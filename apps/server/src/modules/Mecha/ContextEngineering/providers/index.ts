@@ -506,7 +506,7 @@ export const createServerContextFactProviders = ({
       // scope only when both ids and workspaces agree.
       const shareRunTopic =
         !!sandboxTopicId && sandboxTopicId === runTopicId && workspaceId === ctx.workspaceId;
-      const { mode, cwd, claim, initialization, workingDir } = await resolveSandboxSessionConfig({
+      const { mode, cwd, claim, workingDir } = await resolveSandboxSessionConfig({
         isShareVisitorRun: Boolean(ctx.agentShareVisitor),
         serverDB: db,
         ...(shareRunTopic && { topic: readRunTopic }),
@@ -520,19 +520,7 @@ export const createServerContextFactProviders = ({
         workspaceId,
       });
 
-      // What the topic's environment checks out, for the model to be told where
-      // each repository is — on any sandbox, persistent or not.
-      const repositories = (initialization?.sources ?? []).map((source) => ({
-        ...(source.path && source.path !== '.' && { folder: source.path }),
-        ...(source.ref && { ref: source.ref }),
-        repository: source.url
-          .replace(/^https:\/\/(www\.)?github\.com\//, '')
-          .replace(/\.git$/, '')
-          .replace(/\/$/, ''),
-      }));
-
-      if (claim) return { cwd, mode, workingDir, ...(repositories.length && { repositories }) };
-      return repositories.length ? { mode: 'ephemeral' as const, repositories } : undefined;
+      return claim ? { cwd, mode, workingDir } : undefined;
     },
 
     listTopicMessages: async (topic) => {

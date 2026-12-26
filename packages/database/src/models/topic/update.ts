@@ -3,7 +3,6 @@ import { and, eq, or, sql } from 'drizzle-orm';
 import { translateLegacyReasoningConfig } from 'model-bank/aiModel';
 
 import { messages, type TopicItem, topics } from '../../schemas';
-import { joinTopicAgentsToProjects } from '../../utils/projectTopicAgents';
 import { recomputeTopicUsage } from '../topicUsage';
 import type { TopicModelContext } from './context';
 import { carriedOwnedWorktrees, withOwnedWorktreeClaim } from './ownedWorktree';
@@ -146,11 +145,6 @@ export const update = async (
       ),
     )
     .returning();
-
-  // Moving a topic into a project, or handing it to another agent, makes that
-  // agent a project member.
-  if ((data.projectId || data.agentId) && updated.some((topic) => topic.projectId && topic.agentId))
-    await joinTopicAgentsToProjects(ctx.db, { topicIds: updated.map((topic) => topic.id) });
 
   return updated;
 };

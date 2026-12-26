@@ -55,17 +55,6 @@ describe('rememberedSandboxDirectory', () => {
     expect(getRememberedSandboxDirectory({ workspaceId: 'ws_1' }, 'agent-1')).toBeUndefined();
   });
 
-  // T-14825: the cloud sandbox is not set up from an environment, so only the
-  // folder is remembered; picking a temporary sandbox leaves it alone.
-  it('remembers the folder alone, whatever environment the pick carried', () => {
-    rememberSandboxSelection(ME, 'agent-1', { environmentId: 'env_1', workingDirectory: 'code' });
-    rememberSandboxSelection(ME, 'agent-1', { environmentId: 'env_1' });
-
-    const key = rememberedSandboxDirectoryKey(ME, 'agent-1')!;
-    expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ workingDirectory: 'code' });
-    expect(localStorage.length).toBe(1);
-  });
-
   it('changes nothing for a legacy environment directory', () => {
     rememberSandboxSelection(ME, 'agent-1', { workingDirectory: 'code' });
     rememberSandboxSelection(ME, 'agent-1', { instanceId: 'inst_1' });

@@ -24,11 +24,7 @@ import {
   marketplaceInstalledSkillsRouteMeta,
 } from '@/features/Marketplace/routeMeta';
 import { communityDetailRouteMeta } from '@/features/RouteMeta/communityRouteMeta';
-import {
-  LegacyCommunityRedirect,
-  LegacyIntegrationRedirect,
-  LegacyPathRedirect,
-} from '@/spa/router/legacyPathRedirect';
+import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/legacyPathRedirect';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { dynamicElement, ErrorBoundary } from '@/utils/router';
@@ -384,24 +380,17 @@ export const legacyCommunityRoutes: RouteObject[] = [
  * workspace `/:workspaceSlug/settings` routes (desktop and mobile); the redirect
  * re-applies the slug and keeps `?open=` / `?skill=` deep links.
  */
-const legacySettingsLibraryRedirects: RouteObject[] = [
+export const legacySettingsMarketplaceRedirects: RouteObject[] = [
   ['skill', MARKETPLACE_INSTALLED_SKILLS_PATH],
   ['skill/:sub', MARKETPLACE_INSTALLED_SKILLS_PATH],
   ['connector', MARKETPLACE_INSTALLED_CONNECTORS_PATH],
   ['connector/:sub', MARKETPLACE_INSTALLED_CONNECTORS_PATH],
   // Chat-app bots had their settings here before they were removed.
   ['messenger/:sub?', MARKETPLACE_APPS_PATH],
+  // So did the GitHub App and Linear integrations.
+  ['integrations/:sub?', MARKETPLACE_APPS_PATH],
 ].map(([path, to]) => ({
   element: <LegacyPathRedirect to={to} />,
   handle: LEGACY_REDIRECT_HANDLE,
   path,
 }));
-
-export const legacySettingsMarketplaceRedirects: RouteObject[] = [
-  ...legacySettingsLibraryRedirects,
-  {
-    element: <LegacyIntegrationRedirect />,
-    handle: LEGACY_REDIRECT_HANDLE,
-    path: 'integrations/:sub?',
-  },
-];

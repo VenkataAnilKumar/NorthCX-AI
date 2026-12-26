@@ -1,32 +1,11 @@
-import { ProjectIdentifier } from '@northcx/builtin-tool-project';
 import { describe, expect, it, vi } from 'vitest';
 
-import { collectSelectedToolIds, resolveTurnScopedPluginIds } from './turnContext';
+import { collectSelectedToolIds } from './turnContext';
 
 vi.mock('../../helpers/mediaAvailability', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   isMultimodalUnderstandingConfigured: () => false,
 }));
-
-describe('resolveTurnScopedPluginIds project', () => {
-  const resolveIn = (isProjectConversation: boolean) =>
-    resolveTurnScopedPluginIds({
-      attachedFileTypes: [],
-      isProjectConversation,
-      loadHistoryMessages: async () => [],
-      modelMediaCapabilities: { audio: true, video: true, vision: true },
-    });
-
-  it('offers the project tool only in a project conversation', async () => {
-    expect(await resolveIn(true)).toContain(ProjectIdentifier);
-    expect(await resolveIn(false)).not.toContain(ProjectIdentifier);
-  });
-
-  it('offers the project tool only in a project conversation', async () => {
-    expect(await resolveIn(true)).toContain(ProjectIdentifier);
-    expect(await resolveIn(false)).not.toContain(ProjectIdentifier);
-  });
-});
 
 describe('collectSelectedToolIds', () => {
   it('selects the credentials tool for a turn that attached a vault credential', () => {

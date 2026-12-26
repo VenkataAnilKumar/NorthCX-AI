@@ -10,9 +10,7 @@ import { resolveComposerHandoff } from '@/features/ChatInput/ControlBar/DraftGit
 import { removeDraftIfContent } from '@/features/ChatInput/draftStorage';
 import { type SendButtonHandler } from '@/features/ChatInput/store/initialState';
 import { buildMessageContextSelections } from '@/features/ChatInput/utils/contextSelections';
-import { checkProjectExecution } from '@/features/Projects/WorkingDirectories/checkExecution';
 import { useChatStore } from '@/store/chat';
-import { topicSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 import { useUserStore } from '@/store/user';
@@ -49,8 +47,7 @@ export interface ComposerSendDeps {
  *
  * Returns:
  * - Resolves once the send is handed to the runtime, parked as scheduled, or
- *   abandoned. A send waits before it dispatches (project preflight, a git
- *   step, a scheduling request) while the composer stays live, so everything
+ *   abandoned. A send waits before it dispatches (a git step, a scheduling request) while the composer stays live, so everything
  *   it sends is captured up front and nothing it waits on may retarget it.
  */
 export const sendComposerDraft = async (
@@ -119,20 +116,6 @@ export const sendComposerDraft = async (
       return handoff;
     };
     const dropLeftBehindDraft = () => removeDraftIfContent(contextKey, editorData);
-
-    // A rejected preflight has no persisted message to recover from. Keep the
-    // composer and attachments intact until the target is usable.
-    const chatState = useChatStore.getState();
-    const topic = sendContext.topicId
-      ? topicSelectors.getTopicById(sendContext.topicId)(chatState)
-      : undefined;
-    try {
-      await checkProjectExecution(topic, chatState.isGatewayModeEnabled(sendContext.agentId));
-    } catch (error) {
-      console.error('Project execution preflight failed', error);
-      toast.error(error instanceof Error ? error.message : String(error));
-      return;
-    }
 
     notifyFailedUploads();
 

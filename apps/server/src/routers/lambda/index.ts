@@ -59,7 +59,6 @@ import { deviceMetricRouter } from './deviceMetric';
 import { documentRouter } from './document';
 import { documentCommentRouter } from './documentComment';
 import { documentLikeRouter } from './documentLike';
-import { environmentRouter } from './environment';
 import { expertiseRouter } from './expertise';
 import { exporterRouter } from './exporter';
 import { favoriteRouter } from './favorite';
@@ -71,7 +70,6 @@ import { inboundWebhookRouter } from './inboundWebhook';
 import { klavisRouter } from './klavis';
 import { knowledgeRouter } from './knowledge';
 import { knowledgeBaseRouter } from './knowledgeBase';
-import { linearRouter } from './linear';
 import { linkPreviewRouter } from './linkPreview';
 import { liveSurfaceRouter } from './liveSurface';
 import { llmGenerationTracingRouter } from './llmGenerationTracing';
@@ -84,15 +82,11 @@ import { notificationRouter } from './notification';
 import { oauthAppRouter } from './oauthApp';
 import { oauthDeviceFlowRouter } from './oauthDeviceFlow';
 import { pluginRouter } from './plugin';
-import { projectRouter } from './project';
-import { projectReviewRouter } from './projectReview';
-import { projectWorkingDirectoryRouter } from './projectWorkingDirectory';
 import { pushTokenRouter } from './pushToken';
 import { recentRouter } from './recent';
 import { resourcePermissionRouter } from './resourcePermission';
 import { resourceTransferRequestRouter } from './resourceTransferRequest';
 import { sandboxStorageRouter } from './sandboxStorage';
-import { scmRouter } from './scm';
 import { searchRouter } from './search';
 import { sessionRouter } from './session';
 import { sessionGroupRouter } from './sessionGroup';
@@ -124,7 +118,6 @@ export const lambdaRouter = router({
   agentLabel: agentLabelRouter,
   agentSkillRegistry: agentSkillRegistryRouter,
   agentSkills: agentSkillsRouter,
-  environment: environmentRouter,
   favorite: favoriteRouter,
   sandboxStorage: sandboxStorageRouter,
   agentTrace: agentTraceRouter,
@@ -168,7 +161,6 @@ export const lambdaRouter = router({
   klavis: klavisRouter,
   knowledge: knowledgeRouter,
   knowledgeBase: knowledgeBaseRouter,
-  linear: linearRouter,
   linkPreview: linkPreviewRouter,
   liveSurface: liveSurfaceRouter,
   llmGenerationTracing: llmGenerationTracingRouter,
@@ -181,15 +173,11 @@ export const lambdaRouter = router({
   oauthApp: oauthAppRouter,
   oauthDeviceFlow: oauthDeviceFlowRouter,
   plugin: pluginRouter,
-  project: projectRouter,
-  projectReview: projectReviewRouter,
-  projectWorkingDirectory: projectWorkingDirectoryRouter,
   pushToken: pushTokenRouter,
   recent: recentRouter,
   resourcePermission: resourcePermissionRouter,
   resourceTransferRequest: resourceTransferRequestRouter,
   search: searchRouter,
-  scm: scmRouter,
   session: sessionRouter,
   sessionGroup: sessionGroupRouter,
   share: shareRouter,

@@ -124,11 +124,8 @@ describe('legacy URL redirects', () => {
     ],
     ['/settings/connector/legacy#section', '/marketplace/connector/installed#section'],
     ['/settings/integrations', '/marketplace/app'],
-    ['/settings/integrations/github?pending=claim', '/marketplace/app/github?pending=claim'],
-    [
-      '/acme/settings/integrations/linear?installed=ok#done',
-      '/acme/marketplace/app/linear?installed=ok#done',
-    ],
+    ['/settings/integrations/github', '/marketplace/app'],
+    ['/acme/settings/integrations/linear', '/acme/marketplace/app'],
     ['/settings/messenger', '/marketplace/app'],
     ['/settings/messenger/slack', '/marketplace/app'],
     ['/acme/settings/messenger/telegram', '/acme/marketplace/app'],

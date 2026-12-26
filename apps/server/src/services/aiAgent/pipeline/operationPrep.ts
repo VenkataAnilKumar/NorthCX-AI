@@ -2,8 +2,6 @@ import type { AgentRuntimeContext } from '@northcx/agent-runtime';
 import { extractActivatedToolIdsFromMessages } from '@northcx/agent-runtime';
 import { CloudSandboxIdentifier } from '@northcx/builtin-tool-cloud-sandbox';
 import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
-import { TaskIdentifier } from '@northcx/builtin-tool-task';
-import { ChannelIdentifier } from '@northcx/const';
 import type {
   NorthCXToolManifest,
   OperationSkillSet,
@@ -43,7 +41,6 @@ import { isWorkspaceCacheFresh, upsertWorkspaceScan } from '../workspaceInitCach
 import { deferUnusedSkillsTool, type DeferUnusedSkillsToolParams } from './deferUnusedSkillsTool';
 import { buildOperationSkillSet, collectSelectedSkillIds } from './operationSkillSet';
 import { persistSelectedContext } from './persistSelectedContext';
-import { buildCoordinatorHandoffContext, buildRunProjectContextPrompt } from './projectContext';
 import type { RunAttachments } from './runAttachments';
 import type { ToolDiscoveryResult } from './toolDiscovery';
 import { buildViewedTaskContextPrompt } from './viewedTaskContext';
@@ -609,22 +606,8 @@ export const prepareOperation = async (
       )
     : undefined;
 
-  // Page-scoped context (the viewed task) and the project the run is in.
-  // Delegation rules name the task tool, so they follow its presence in the final set.
-  const pageContextPromise = started(
-    Promise.all([
-      buildViewedTaskContextPrompt(deps, appContext, input.taskId),
-      appContext?.projectId
-        ? buildRunProjectContextPrompt(deps, appContext.projectId, resolvedAgentId, {
-            channelMessaging: !!toolsResult.enabledToolIds?.includes(ChannelIdentifier),
-            coordinationRules: !!toolsResult.enabledToolIds?.includes(TaskIdentifier),
-          })
-        : // A coordinator in a Channel outside its project still relays hand-offs there.
-          toolsResult.enabledToolIds?.includes(ChannelIdentifier)
-          ? buildCoordinatorHandoffContext(deps, resolvedAgentId, shareGate)
-          : undefined,
-    ]),
-  );
+  // Page-scoped context (the viewed task).
+  const pageContextPromise = started(buildViewedTaskContextPrompt(deps, appContext, input.taskId));
 
   // On device runs, workspace init discovers home-directory skills. A bound directory
   // also contributes project skills + AGENTS.md up to the repository root;
@@ -820,15 +803,13 @@ export const prepareOperation = async (
     };
   }
 
-  const [taskManagerPrompt, projectOverview] = await pageContextPromise;
-  const projectPrompt = projectOverview || undefined;
-  if (taskManagerPrompt || projectPrompt) {
+  const taskManagerPrompt = await pageContextPromise;
+  if (taskManagerPrompt) {
     initialContext = {
       ...initialContext,
       initialContext: {
         ...initialContext.initialContext,
-        ...(projectPrompt && { projectContext: { contextPrompt: projectPrompt } }),
-        ...(taskManagerPrompt && { taskManager: { contextPrompt: taskManagerPrompt } }),
+        taskManager: { contextPrompt: taskManagerPrompt },
       },
     };
   }

@@ -334,43 +334,6 @@ describe('AiAgentService.execAgent - Codex device runtime', () => {
     vi.clearAllMocks();
   });
 
-  // ROOT CAUSE (T-14984):
-  // A project conversation the composer left without a directory because the
-  // agent's own device was offline was routed to that device anyway.
-  /** @example A Codex agent's project conversation runs in the sandbox while its device is offline. */
-  it('runs a project conversation in the sandbox when its own device is offline', async () => {
-    Object.assign(heteroAgentConfig.agencyConfig, {
-      boundDeviceId: 'device-1',
-      executionTarget: 'device',
-      heterogeneousProvider: { type: 'codex' },
-    });
-    await service.execAgent({
-      agentId: 'agent-1',
-      appContext: { projectId: 'project-1' },
-      prompt: 'device is offline',
-      trigger: 'chat',
-    });
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalled();
-    expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-  });
-
-  /** @example A project channel's run without a picked device stays on the agent's own device. */
-  it('keeps a project channel run on the agent device', async () => {
-    Object.assign(heteroAgentConfig.agencyConfig, {
-      boundDeviceId: 'device-1',
-      executionTarget: 'device',
-      heterogeneousProvider: { type: 'codex' },
-    });
-    await service.execAgent({
-      agentId: 'agent-1',
-      appContext: { projectId: 'project-1' },
-      prompt: 'channel message',
-      trigger: 'channel',
-    });
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
-    expect(mockDispatchAgentRun).toHaveBeenCalled();
-  });
-
   // ROOT CAUSE:
   // Sending a new wrapper flag to every Codex device broke installed CLIs.
   // Native mode must come from the live connection.

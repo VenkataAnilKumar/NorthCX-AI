@@ -16,7 +16,6 @@ export interface MarketplaceApp {
   /** Connected through the vendor's CLI in the sandbox, with its own QR connect flow. */
   cliConnector?: CliConnectorType;
   id: string;
-  integrationConnected: boolean;
   name: string;
   /** A vendor's official remote MCP server, connected as a regular connector. */
   officialMcp?: OfficialMcpServerType;
@@ -103,11 +102,8 @@ export const getAppFacts = (
   };
 };
 
-export const hasAppConnection = (app: MarketplaceApp) =>
-  app.toolConnected || app.integrationConnected;
-
 export const getInlineConnectTool = (app: MarketplaceApp, northcxEnabled: boolean) => {
-  if (hasAppConnection(app)) return;
+  if (app.toolConnected) return;
   if (app.tool?.type === 'northcx' && !northcxEnabled) return;
   return app.tool;
 };
@@ -116,7 +112,6 @@ export const buildMarketplaceApps = ({
   cliConnectors = [],
   isCliConnectorConnected = () => false,
   isToolConnected,
-  integrationConnected,
   officialMcpServers = [],
   isOfficialMcpConnected = () => false,
   tools,
@@ -124,7 +119,6 @@ export const buildMarketplaceApps = ({
   cliConnectors?: readonly CliConnectorType[];
   isCliConnectorConnected?: (identifier: string) => boolean;
   isToolConnected: (tool: ConnectorCatalogItem) => boolean;
-  integrationConnected: (id: string) => boolean;
   isOfficialMcpConnected?: (identifier: string) => boolean;
   officialMcpServers?: readonly OfficialMcpServerType[];
   tools: readonly ConnectorCatalogItem[];
@@ -137,7 +131,6 @@ export const buildMarketplaceApps = ({
       category: getConnectorCategory(id),
       id,
       name,
-      integrationConnected: integrationConnected(id),
       tool,
       toolConnected: isToolConnected(tool),
     });
@@ -149,7 +142,6 @@ export const buildMarketplaceApps = ({
     apps.set(server.identifier, {
       category: server.category,
       id: server.identifier,
-      integrationConnected: false,
       name: server.label,
       officialMcp: server,
       toolConnected: isOfficialMcpConnected(server.identifier),
@@ -162,7 +154,6 @@ export const buildMarketplaceApps = ({
       category: connector.category,
       cliConnector: connector,
       id: connector.identifier,
-      integrationConnected: false,
       name: connector.label,
       toolConnected: isCliConnectorConnected(connector.identifier),
     });

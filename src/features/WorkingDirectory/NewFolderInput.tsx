@@ -14,7 +14,7 @@ interface NewFolderInputProps {
   onCreated: (path: string) => void;
   parentPath: string;
   /** Only how a folder is made — what a picker and a file manager have in common. */
-  source: Pick<DirectorySource, 'createFolder' | 'folderErrorKey'>;
+  source: Pick<DirectorySource, 'createFolder'>;
 }
 
 /** Inline row that names and creates a folder inside the folder being browsed. */
@@ -28,7 +28,6 @@ export const NewFolderInput = ({
   const { t: tCommon } = useTranslation('common');
   const { error, name, pending, setName, submit } = useCreateFolder({
     create: source.createFolder,
-    errorMessageKey: source.folderErrorKey,
     onCreated,
     parentPath,
   });

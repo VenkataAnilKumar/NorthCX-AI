@@ -8,7 +8,6 @@ import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { deleteTestUsers, getTestDB } from '../../../tests/test-utils';
-import { ProjectRepository } from '../../repositories/project';
 import {
   agents,
   briefs,
@@ -568,21 +567,6 @@ describe('TaskModel', () => {
       expect((await model.list()).total).toBe(3);
     });
 
-    it('should filter by projectId', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const project = await new ProjectRepository(serverDB, userId).create({
-        identifier: 'TLIST',
-        name: 'Scoped project',
-      });
-      await model.create({ instruction: 'Project task', projectId: project.id });
-      await model.create({ instruction: 'Unrelated task' });
-
-      const result = await model.list({ projectId: project.id });
-
-      expect(result.total).toBe(1);
-      expect(result.tasks[0].instruction).toBe('Project task');
-    });
-
     it('should aggregate recursive subtask progress for the returned page', async () => {
       const model = new TaskModel(serverDB, userId);
       const root = await model.create({ instruction: 'Root task' });
@@ -856,24 +840,6 @@ describe('TaskModel', () => {
 
       expect(group.tasks.map((task) => task.id)).toEqual([manual.id]);
       expect(group.total).toBe(1);
-    });
-
-    it('should group only tasks from the requested project', async () => {
-      const model = new TaskModel(serverDB, userId);
-      const project = await new ProjectRepository(serverDB, userId).create({
-        identifier: 'TGRP',
-        name: 'Scoped project',
-      });
-      await model.create({ instruction: 'Project task', projectId: project.id });
-      await model.create({ instruction: 'Unrelated task' });
-
-      const [group] = await model.groupList({
-        groups: [{ key: 'backlog', statuses: ['backlog'] }],
-        projectId: project.id,
-      });
-
-      expect(group.total).toBe(1);
-      expect(group.tasks[0].instruction).toBe('Project task');
     });
 
     it('should aggregate run cost and duration for the returned task batch', async () => {

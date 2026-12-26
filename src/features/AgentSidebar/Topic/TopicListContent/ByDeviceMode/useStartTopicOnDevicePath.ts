@@ -16,7 +16,7 @@ import { setPendingTopicRepos } from '@/store/chat/pendingTopicRepos';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 
-import { type useStartTopicInDirectory } from '../useStartTopicInDirectory';
+import { type useStartTopicDraft } from '../useStartTopicDraft';
 
 /**
  * Whether a plain folder on a device can start a topic for this agent:
@@ -29,9 +29,8 @@ import { type useStartTopicInDirectory } from '../useStartTopicInDirectory';
 export type DevicePathStartAvailability = 'noEditAccess' | 'ok' | 'unavailable';
 
 /**
- * The by-device sidebar's "start a topic in this folder" action for a plain
- * folder (one no project directory stands for). Nothing pins the device the
- * way a project directory does, so the agent itself is pointed there: its
+ * The by-device sidebar's "start a topic in this folder" action. Nothing pins
+ * the device for a blank conversation, so the agent itself is pointed there: its
  * execution target moves to the folder's device (when it runs elsewhere), the
  * folder becomes its working directory on that device, and a blank composer
  * opens — the first send creates the topic with both.
@@ -39,7 +38,7 @@ export type DevicePathStartAvailability = 'noEditAccess' | 'ok' | 'unavailable';
 export const useStartTopicOnDevicePath = ({
   agentId,
   openDraft,
-}: Pick<ReturnType<typeof useStartTopicInDirectory>, 'agentId' | 'openDraft'>) => {
+}: Pick<ReturnType<typeof useStartTopicDraft>, 'agentId' | 'openDraft'>) => {
   const { t } = useTranslation('common');
   const id = agentId ?? '';
   // `null`: the "+" starts a new conversation, never the open topic's device.

@@ -27,10 +27,6 @@ describe('taskListFilterScopeKey', () => {
     expect(taskListFilterScopeKey({ agentId: 'agt_1', workspaceId: 'ws_1' })).toBe(
       'ws_1:agent:agt_1',
     );
-    // A project page is scoped by the project even when an agent is known.
-    expect(taskListFilterScopeKey({ agentId: 'agt_1', projectId: 'proj_1' })).toBe(
-      'personal:project:proj_1',
-    );
   });
 });
 

@@ -31,8 +31,6 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'memory',
   'page',
   'people',
-  'project',
-  'projects',
   'quality',
   'alerts',
   'analytics',
@@ -51,8 +49,8 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
 
 /**
  * Roots outside the SPA route table: Next.js pages, the share micro-app, Cloud
- * business routes, and the retired `/verify`, `/acceptance`, `/goal` and `/goals`
- * that bookmarks and persisted tabs may still hold.
+ * business routes, and the retired `/verify`, `/acceptance`, `/goal`, `/goals`,
+ * `/project` and `/projects` that bookmarks and persisted tabs may still hold.
  */
 export const OFF_TABLE_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'a',
@@ -62,6 +60,8 @@ export const OFF_TABLE_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'goal',
   'goals',
   'invite',
+  'project',
+  'projects',
   'share',
   'subscription',
   'verify',

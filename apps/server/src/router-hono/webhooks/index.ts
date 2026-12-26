@@ -2,12 +2,7 @@ import { Hono } from 'hono';
 
 import { noStore } from '../middlewares/noStore';
 import { casdoorWebhook } from './handlers/casdoor';
-import { githubWebhook } from './handlers/github';
-import { githubInstall } from './handlers/githubInstall';
-import { githubSetup } from './handlers/githubSetup';
 import { inboundWebhook, inboundWebhookBodyLimit } from './handlers/inbound';
-import { linearCallback } from './handlers/linearCallback';
-import { linearInstall } from './handlers/linearInstall';
 import { logtoWebhook } from './handlers/logto';
 import { memoryExtractionWebhook } from './handlers/memoryExtraction';
 import { memoryUserMemoryChatTopicCancel } from './handlers/memoryUserMemoryChatTopicCancel';
@@ -37,17 +32,5 @@ app.post(
   memoryWebhookAuth(),
   memoryUserMemoryChatTopicCancel,
 );
-
-// GitHub App: signed event ingress plus the install / setup redirects GitHub
-// sends the user through. The GET routes share the prefix because the App's
-// Callback URL and Setup URL are registered on GitHub next to the webhook URL.
-app.post('/github', githubWebhook);
-app.get('/github/install', githubInstall);
-app.get('/github/setup', githubSetup);
-app.get('/github/oauth/callback', githubSetup);
-
-// Linear OAuth application: the connect redirect and its OAuth callback.
-app.get('/linear/install', linearInstall);
-app.get('/linear/oauth/callback', linearCallback);
 
 export default app;

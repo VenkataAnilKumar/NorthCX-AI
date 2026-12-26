@@ -1,8 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { createElement, type PropsWithChildren } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { TopicListScopeContext } from '@/features/AgentSidebar/Topic/TopicListScope';
 
 import { useSetTopicOnlyMine, useTopicOnlyMine, useTopicOnlyMineOwnerId } from './useTopicOnlyMine';
 
@@ -24,9 +21,6 @@ vi.mock('@/store/chat', () => ({
 vi.mock('@/store/global', () => ({
   useGlobalStore: (selector: (s: typeof mocks.global) => unknown) => selector(mocks.global),
 }));
-
-const projectScope = ({ children }: PropsWithChildren) =>
-  createElement(TopicListScopeContext, { value: { projectId: 'project-a' } }, children);
 
 describe('useTopicOnlyMine', () => {
   beforeEach(() => {
@@ -60,12 +54,9 @@ describe('useTopicOnlyMine', () => {
     expect(renderHook(() => useTopicOnlyMine()).result.current).toBe(false);
   });
 
-  it('keys a project sidebar by project and a group by group', () => {
+  it('keys a group sidebar by its group, not by the active agent', () => {
     mocks.chat.activeGroupId = 'grp-1';
     expect(renderHook(() => useTopicOnlyMineOwnerId()).result.current).toBe('grp-1');
-    expect(
-      renderHook(() => useTopicOnlyMineOwnerId(), { wrapper: projectScope }).result.current,
-    ).toBe('project-a');
   });
 
   it('stores the choice locally under its owner', () => {

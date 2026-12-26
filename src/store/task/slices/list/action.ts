@@ -71,14 +71,13 @@ export interface ScheduledTaskListOptions {
   filter?: TaskListFilter;
   limit?: number;
   offset?: number;
-  projectId?: string;
   /** Rows carry their latest N runs and `awaitingHuman`; Home's roll-up asks for none. */
   recentRuns?: number;
 }
 
 /**
- * The task-list query of one scheduled roll-up page. `agentId`/`projectId`
- * narrow it to a scoped Tasks page and are part of the key, so an agent's
+ * The task-list query of one scheduled roll-up page. `agentId`
+ * narrows it to a scoped Tasks page and is part of the key, so an agent's
  * schedules never render under another scope.
  */
 export const scheduledTaskListQuery = ({
@@ -86,16 +85,14 @@ export const scheduledTaskListQuery = ({
   filter,
   limit,
   offset,
-  projectId,
   recentRuns,
 }: ScheduledTaskListOptions): TaskListQuery => ({
-  agentId: projectId ? undefined : agentId,
+  agentId,
   automated: true,
   filter: normalizeTaskListFilter(filter),
   limit,
   offset,
   orderBy: 'updatedAt',
-  projectId,
   // Left out of the query (and its key) when unset, so Home's roll-up keeps its entry.
   ...(recentRuns ? { recentRuns } : {}),
   visibility: 'all',
@@ -241,7 +238,6 @@ export class TaskListSliceActionImpl {
       get,
       merge: (incoming, _confirmed, query) => ({
         items: incoming.data,
-        ...(query.projectId && { projectId: query.projectId }),
         ...(query.statuses && { statuses: query.statuses }),
         total: incoming.total,
       }),
@@ -262,7 +258,6 @@ export class TaskListSliceActionImpl {
         ...(query.excludeStatuses && { excludeStatuses: query.excludeStatuses }),
         groupBy: query.groupBy,
         groups: incoming.data,
-        ...(query.projectId && { projectId: query.projectId }),
       }),
       set,
       stateKey: 'taskGroupListReplica',
@@ -278,7 +273,6 @@ export class TaskListSliceActionImpl {
       ...(query.filter && { filter: query.filter }),
       includeArchived: query.includeArchived,
       orderBy: query.orderBy,
-      projectId: query.projectId,
       ...(query.recentRuns && { recentRuns: query.recentRuns }),
       ...(query.scope && { scope: query.scope }),
       statuses: query.statuses,
@@ -300,9 +294,8 @@ export class TaskListSliceActionImpl {
         ? { groups: DEFAULT_KANBAN_GROUPS }
         : query.groupBy.startsWith('label:')
           ? { groupBy: 'label' as const, labelGroupId: query.groupBy.slice('label:'.length) }
-          : { groupBy: query.groupBy as 'assignee' | 'member' | 'priority' | 'project' }),
+          : { groupBy: query.groupBy as 'assignee' | 'member' | 'priority' }),
       includeArchived: query.includeArchived,
-      projectId: query.projectId,
       scope: query.scope,
       visibility: filterToServerVisibility(query.visibility),
     });
@@ -550,7 +543,6 @@ export class TaskListSliceActionImpl {
       filter?: TaskListFilter;
       groupBy?: TaskKanbanGroupBy;
       includeArchived?: boolean;
-      projectId?: string;
       /**
        * "My tasks" board: the caller's own slice of the workspace, narrowed
        * server-side exactly like `useFetchMyTaskList` narrows its list.
@@ -570,13 +562,12 @@ export class TaskListSliceActionImpl {
       filter,
       groupBy = 'status',
       includeArchived,
-      projectId,
       scope,
       visibility,
     } = options;
     // Subscribed, so flipping the visibility chip re-keys the board query.
     const listVisibility = useTaskStore((s) => s.listVisibility);
-    const hasScope = !!(scope || projectId || allAgents || agentId);
+    const hasScope = !!(scope || allAgents || agentId);
     const query: TaskGroupListQuery | undefined = hasScope
       ? {
           agentId: allAgents || scope ? undefined : agentId,
@@ -586,7 +577,6 @@ export class TaskListSliceActionImpl {
           filter: normalizeTaskListFilter(filter),
           groupBy,
           includeArchived: includeArchived || undefined,
-          projectId,
           scope,
           // "My tasks" is not offered the visibility chip and its list view
           // (`useFetchMyTaskList`) sends no visibility at all, so its board
@@ -685,7 +675,6 @@ export class TaskListSliceActionImpl {
        * `tasks` field and must not serve each other's ordering.
        */
       orderBy?: 'createdAt' | 'updatedAt';
-      projectId?: string;
       /**
        * Server-side status narrowing (include-list). Home's recent block uses
        * it to drop finished work; the Tasks page omits it. Same key/scope
@@ -705,22 +694,20 @@ export class TaskListSliceActionImpl {
       filter,
       includeArchived,
       orderBy,
-      projectId,
       statuses,
       visibility,
     } = options;
     // Subscribed, so flipping the visibility chip re-keys the list query.
     const listVisibility = useTaskStore((s) => s.listVisibility);
-    const hasScope = !!(projectId || allAgents || agentId);
+    const hasScope = !!(allAgents || agentId);
     const query: TaskListQuery | undefined = hasScope
       ? {
-          agentId: allAgents || projectId ? undefined : agentId,
+          agentId: allAgents ? undefined : agentId,
           automated,
           complete: complete || undefined,
           filter: normalizeTaskListFilter(filter),
           includeArchived: includeArchived || undefined,
           orderBy,
-          projectId,
           statuses: statuses?.length ? [...statuses].sort() : undefined,
           visibility: visibility ?? listVisibility,
         }

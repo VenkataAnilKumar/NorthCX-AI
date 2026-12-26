@@ -50,7 +50,7 @@ import {
   resolvePendingSandboxSelection,
   toSandboxTopicMetadata,
 } from '@/store/chat/pendingSandboxSelection';
-import { consumePendingTopicRepos, getPendingTopicRepos } from '@/store/chat/pendingTopicRepos';
+import { getPendingTopicRepos } from '@/store/chat/pendingTopicRepos';
 import {
   dbMessageSelectors,
   displayMessageSelectors,
@@ -134,7 +134,7 @@ import { type ContextCompressionOptions, executeContextCompression } from './com
 import { getOptimisticMessageMedia } from './optimisticMessageMedia';
 import { buildPersistedSelectionContent } from './persistedSelectionContent';
 import { findRunningBlockingOp } from './queueBlockingOp';
-import { resolveSendProjectRun, resolveSendRunCwd, type SourceTopicDirectory } from './runCwd';
+import { resolveSendRunCwd, type SourceTopicDirectory } from './runCwd';
 import { getSendConversationMode } from './sendConversationMode';
 import { showSendErrorInContext } from './sendErrorNotice';
 import { submitFirstSendWorktree } from './submitFirstSendWorktree';
@@ -427,25 +427,14 @@ export class ConversationLifecycleActionImpl {
       ),
       getElectronStoreState().gatewayDeviceInfo?.deviceId,
     );
-    const { workspaceScoped } = topicBinding;
-    let { agencyConfig } = topicBinding;
+    const { agencyConfig, workspaceScoped } = topicBinding;
     const isGatewayMode =
       this.#get().isGatewayModeEnabled(agentId) || pageConversationNeedsGateway(context);
-    const pendingDirectory = this.#get().pendingNewTopicDirectory;
-    const projectRun = await resolveSendProjectRun({
-      agencyConfig,
-      boundTopic: topicSelectors.getTopicById(context.topicId ?? '')(this.#get()), // none: no id
-      context,
-      directMentionRoute: !!directMentionRoute && !(agentId === ownerAgentId && firstSendWorktree),
-      isGatewayMode,
-      ownerAgentId,
-      pendingDirectory,
-      sourceTopic,
-    });
-    if (!projectRun) return void onPreflightFailure?.(); // own device refused it (toasted)
-    ({ agencyConfig } = projectRun);
-    const { inheritedTopic, newTopicProject, stagedDirectory, stagedProjectId } = projectRun;
-    if (stagedDirectory) consumePendingTopicRepos(ownerAgentId); // a cloud repo pick conflicts
+    // A handoff's new topic continues in its source topic's directory.
+    const directMentionRouted =
+      !!directMentionRoute && !(agentId === ownerAgentId && firstSendWorktree);
+    const inheritedTopic =
+      !context.topicId && !context.groupId && !directMentionRouted ? sourceTopic : undefined;
 
     // Legacy agents may only carry `model: '<cli-type>'`. Keep gateway routing
     // unchanged when it is available. Recover the provider when gateway mode is
@@ -1003,8 +992,6 @@ export class ConversationLifecycleActionImpl {
           value: {
             id: mintedTopicId,
             ...newTopicModel.snapshot,
-            // Shown under its project group from the first frame.
-            ...newTopicProject,
             ...(operationContext.groupId ? {} : { sessionId: operationContext.agentId }),
             title: newTopicTitle,
           },
@@ -1052,7 +1039,6 @@ export class ConversationLifecycleActionImpl {
         inheritedTopic,
         isGatewayMode,
         legacyAgentWorkingDirectory: agentState.localAgentWorkingDirectoryMap[agentId],
-        stagedDirectoryPath: stagedDirectory?.path,
         workspaceScoped,
       });
     // Record which machine a new conversation runs on, so its next turn — and
@@ -1167,8 +1153,7 @@ export class ConversationLifecycleActionImpl {
           if (sendError) showSendErrorInContext(this.#get(), blankContext, sendError);
         }
         void this.#get().switchTopic(null, { skipRefreshMessage: true });
-        // The topic never came to be: the blank conversation keeps the directory and model it staged.
-        if (newTopicProject) this.#get().setPendingNewTopicDirectory(pendingDirectory);
+        // The topic never came to be: the blank conversation keeps the model it staged.
         if (newTopicModel.pending) this.#get().setPendingNewTopicModel(newTopicModel.pending);
       }
       this.#get().internal_dispatchTopic(
@@ -1217,7 +1202,6 @@ export class ConversationLifecycleActionImpl {
         onTopicCreated: context.isolatedTopic ? onTopicCreated : undefined,
         operationId,
         request: () => ({
-          ...newTopicProject,
           agentId,
           assistantMessageId: tempAssistantId,
           fileIds: fileIdList,
@@ -1271,7 +1255,6 @@ export class ConversationLifecycleActionImpl {
                   id: optimisticTopic?.id,
                   metadata: optimisticTopicMetadata,
                   ...newTopicModel.snapshot,
-                  projectId: stagedProjectId,
                   title: newTopicTitle,
                   topicMessageIds: messages.map((m) => m.id),
                 }
@@ -1617,7 +1600,6 @@ export class ConversationLifecycleActionImpl {
           optimisticTopic,
           // An isolated handoff topic has no optimistic row to carry its cwd.
           newTopicMetadata: sourceTopic && !optimisticTopic ? workingDirectoryMetadata : undefined,
-          ...newTopicProject,
           newTopicModel: newTopicModel.carried, // the server creates the topic here
           // Forward @-mentioned tool ids so the server runtime enables them for
           // this run — the gateway/server path otherwise never sees the mention
@@ -1799,7 +1781,6 @@ export class ConversationLifecycleActionImpl {
                 // ever write the cwd back (the server-side binding only exists
                 // on the gateway path).
                 metadata: optimisticTopicMetadata,
-                projectId: stagedProjectId,
                 topicMessageIds: forceNewTopicFromExisting ? [] : messages.map((m) => m.id),
                 title: newTopicTitle,
               }

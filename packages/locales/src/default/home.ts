@@ -127,8 +127,6 @@ export default {
   'dashboard.rail.hide': 'Hide activity',
   'dashboard.rail.show': 'Show activity',
   'dashboard.submitFailed': 'Could not submit. Your draft has been kept.',
-  'dashboard.task.attachmentsNotReady':
-    'Wait for attachments to finish uploading, or retry failed uploads. Your draft has been kept.',
   'inbox.author.scheduled': 'Scheduled',
   'inbox.needsYou.title': 'Needs you',
   'inbox.news.continueChat': 'Continue chat',
@@ -155,7 +153,6 @@ export default {
   'inbox.unread.title': 'Unread',
   'inbox.unread.viewChat': 'View chat',
   'inbox.usage.title': 'Usage & quota',
-  'project.create': 'New project',
   'project.deleteConfirm':
     "This project will be deleted and can't be recovered. Confirm to continue.",
   'recommendations.heteroAgent.cta': 'Add assistant',

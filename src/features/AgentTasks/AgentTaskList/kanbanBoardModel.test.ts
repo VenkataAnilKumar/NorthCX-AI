@@ -234,13 +234,9 @@ describe('kanbanBoardModel', () => {
       expect(query).toEqual({ excludeStatuses: undefined, groupBy: 'status', scope: 'assigned' });
     });
 
-    it('keeps excluding automation on the project, agent and all-agents boards', () => {
-      // Those three do belong to the scheduled roll-up, so their columns stay
+    it('keeps excluding automation on the agent and all-agents boards', () => {
+      // Both belong to the scheduled roll-up, so their columns stay
       // free of self-firing tasks.
-      expect(buildKanbanGroupQuery({ groupBy: 'status', projectId: 'proj_1' })).toMatchObject({
-        automated: false,
-        projectId: 'proj_1',
-      });
       expect(buildKanbanGroupQuery({ agentId: 'agt_1', groupBy: 'status' })).toMatchObject({
         agentId: 'agt_1',
         automated: false,
@@ -256,7 +252,6 @@ describe('kanbanBoardModel', () => {
         agentId: 'agt_1',
         groupBy: 'status',
         myTaskScope: 'created',
-        projectId: 'proj_1',
       });
 
       expect(query).toEqual({
@@ -280,11 +275,10 @@ describe('kanbanBoardModel', () => {
 
   describe('getKanbanCreateTaskModalProps', () => {
     it('prefills the column priority in the create task modal', () => {
-      expect(getKanbanCreateTaskModalProps({ priority: 4 }, { projectId: 'project-1' })).toEqual({
+      expect(getKanbanCreateTaskModalProps({ priority: 4 }, {})).toEqual({
         agentId: undefined,
         defaultPriority: 4,
         lockAssignee: false,
-        projectId: 'project-1',
         showInlineToggle: false,
       });
     });

@@ -214,12 +214,10 @@ export class TrashModel {
    * The roots one recycle-bin view covers. The list, its counts and "empty
    * trash" all build on this, so a filter can never show one set of rows and
    * count or purge another. Children are never matched on their own: a
-   * cascade is listed, counted and purged through its root, whatever project
-   * its children were recorded under.
+   * cascade is listed, counted and purged through its root.
    */
   private rootsWhere = ({
     deletedByUserId,
-    projectId,
     resourceType,
     resourceTypes,
     visibility,
@@ -236,11 +234,6 @@ export class TrashModel {
         : visibility === 'private'
           ? privateRootWhere()
           : not(privateRootWhere()),
-      projectId === undefined
-        ? undefined
-        : projectId === null
-          ? isNull(trashItems.projectId)
-          : eq(trashItems.projectId, projectId),
     );
 
   // ─────────────────────────── writes ───────────────────────────
@@ -533,7 +526,6 @@ export class TrashModel {
       .where(
         this.rootsWhere({
           deletedByUserId: filter.deletedByUserId,
-          projectId: filter.projectId,
           resourceTypes: filter.resourceTypes,
           visibility: filter.visibility,
         }),

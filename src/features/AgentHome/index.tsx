@@ -11,7 +11,6 @@ import { agentSelectors } from '@/store/agent/selectors';
 
 import AgentInfo from './AgentInfo';
 import OpeningQuestions from './OpeningQuestions';
-import StagedProjectHint from './StagedProjectHint';
 import { useWelcomeExtra } from './WelcomeExtraContext';
 
 const AgentHome = memo(() => {
@@ -24,7 +23,6 @@ const AgentHome = memo(() => {
       <Flexbox gap={32} style={{ paddingBottom: 'max(4vh, 16px)' }} width={'100%'}>
         <Flexbox gap={16}>
           <AgentInfo />
-          <StagedProjectHint />
           <AgentHomeGuide />
         </Flexbox>
         {extra}

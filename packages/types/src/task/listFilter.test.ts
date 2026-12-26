@@ -24,7 +24,6 @@ const task = (overrides: Partial<TaskListFilterTarget> = {}): TaskListFilterTarg
   instruction: 'Ship the filter menu',
   name: 'Task filter',
   priority: 2,
-  projectId: 'proj_a',
   status: 'backlog',
   updatedAt: daysAgo(1),
   ...overrides,
@@ -123,7 +122,7 @@ describe('matchesTaskListFilter', () => {
   });
 
   it('matches the "none" sentinel against missing ids', () => {
-    const unassigned = task({ assigneeAgentId: null, projectId: null });
+    const unassigned = task({ assigneeAgentId: null });
     expect(
       matchesTaskListFilter(
         unassigned,
@@ -139,7 +138,7 @@ describe('matchesTaskListFilter', () => {
     expect(
       matchesTaskListFilter(
         unassigned,
-        { project: { operator: 'isNot', values: [TASK_LIST_FILTER_NONE] } },
+        { agent: { operator: 'isNot', values: [TASK_LIST_FILTER_NONE] } },
         NOW,
       ),
     ).toBe(false);

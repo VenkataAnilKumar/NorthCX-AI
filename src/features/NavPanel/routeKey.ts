@@ -46,10 +46,6 @@ export const resolveNavPanelKey = (
       return 'page';
     }
 
-    case 'project': {
-      return 'project';
-    }
-
     case 'resource': {
       // `/resource/library` is the library gallery under the Docs sidebar; only
       // a concrete library (`/resource/library/:id`) owns the library sidebar.

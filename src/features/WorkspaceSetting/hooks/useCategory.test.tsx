@@ -158,7 +158,6 @@ describe('workspace settings useCategory', () => {
     );
     for (const hidden of [
       WorkspaceSettingsTabs.Devices,
-      WorkspaceSettingsTabs.Environments,
       WorkspaceSettingsTabs.Labs,
       WorkspaceSettingsTabs.SubscriptionAccounts,
     ])
@@ -182,7 +181,6 @@ describe('workspace settings useCategory', () => {
       (group) => group.key === WorkspaceSettingsGroupKey.Connection,
     );
 
-    expect(connectionGroup?.items.map((item) => item.key)).not.toContain('integrations');
     expect(connectionGroup?.items.map((item) => item.key)).not.toContain(
       WorkspaceSettingsTabs.Creds,
     );

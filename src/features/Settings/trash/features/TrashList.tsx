@@ -20,7 +20,6 @@ import { TRASH_RETENTION_DAYS } from '@northcx/const';
 import type {
   TrashCountByType,
   TrashItem,
-  TrashProjectFilter,
   TrashResourceType,
   TrashVisibility,
 } from '@northcx/types';
@@ -29,7 +28,7 @@ import { useSize } from 'ahooks';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { Trash2Icon } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { loadTrashPurgeNotice } from '@/business/client/loadTrashPurgeNotice';
@@ -38,24 +37,16 @@ import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
-import { useCacheScope } from '@/libs/swr/useCacheScope';
 import type { TrashViewFilter } from '@/services/trash';
-import { useLoadedProjectList, useProjectStore } from '@/store/project';
 import { trashSelectors, useTrashStore } from '@/store/trash';
 import { TrashEmptyScopeChangedError } from '@/store/trash/action';
 import { useUserStore } from '@/store/user';
-import { labPreferSelectors, userProfileSelectors } from '@/store/user/selectors';
+import { userProfileSelectors } from '@/store/user/selectors';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
 import DeletedByCell, { DELETED_BY_TEXT_INSET } from './DeletedByCell';
-import { ProjectFilter } from './ProjectFilter';
-import {
-  canEmptyTrashView,
-  isProjectRefusedError,
-  isScopeChangedError,
-  resolveProjectAvailability,
-} from './projectFilterState';
+import { canEmptyTrashView, isScopeChangedError } from './emptyTrashView';
 import { TRASH_TYPE_ICON, TRASH_TYPE_ORDER } from './typeMeta';
 
 dayjs.extend(relativeTime);
@@ -72,9 +63,9 @@ const CARD_LAYOUT_QUERY = `@container (max-width: ${TRASH_LIST_BREAKPOINT}px)`;
 /**
  * Type chips on the small control height: with the track's 3px padding and
  * 1px border the whole Segmented is `controlHeight.middle` tall, level with
- * the side switch, the project picker and the empty button beside it.
+ * the side switch and the empty button beside it.
  * Loose only: in compact the global small-Segmented rule (20px chips, 28px
- * track) already lines up with the 28px picker and button.
+ * track) already lines up with the 28px button.
  */
 const segmentedStyles = { item: { height: controlHeight.small } };
 
@@ -170,14 +161,9 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
     s.useFetchTrashCount,
   ]);
 
-  // Projects are a Labs feature: without it the bin is not filtered by project.
-  const scope = useCacheScope();
-  const projectsEnabled = useUserStore(labPreferSelectors.enableProjects);
-  const selectedProjectId = useTrashStore(trashSelectors.activeProjectId(scope));
-  const projectId: TrashProjectFilter = projectsEnabled ? selectedProjectId : undefined;
   const visibility = useTrashStore(trashSelectors.activeVisibility(isWorkspace));
-  const filter: TrashViewFilter = { projectId, resourceType: activeType, visibility };
-  const countFilter = { projectId, visibility };
+  const filter: TrashViewFilter = { resourceType: activeType, visibility };
+  const countFilter = { visibility };
 
   // The public side lists every member's deletions: each row is managed by
   // whoever deleted it, and by owners and admins, who alone may empty it.
@@ -187,48 +173,23 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
   const canManageItem = (item: TrashItem) =>
     !isPublicSide || isManager || (item.deletedByUserId ?? item.userId) === userId;
 
-  // The live project list of this scope is the only source of project options.
-  const projectSync = useProjectStore((s) => s.useFetchProjectList)(projectsEnabled);
-  const refreshProjectList = useProjectStore((s) => s.refreshProjectList);
-  const projects = useLoadedProjectList();
-  const listedAvailability = resolveProjectAvailability({ projectId, projects });
-  // A project the live list no longer holds is not asked for at all.
-  const canFetch = listedAvailability !== 'unavailable';
-
   // The active view's local-first page: first frame paints from storage.
   const list = useTrashStore(trashSelectors.currentList(filter));
   const isEmpty = useTrashStore(trashSelectors.isEmpty(filter));
   const counts = useTrashStore(trashSelectors.countByType(countFilter));
-  const storedFilterCount = useTrashStore(trashSelectors.filterCount(filter));
-  const storedTotal = useTrashStore(trashSelectors.totalCount(countFilter));
+  const filterCount = useTrashStore(trashSelectors.filterCount(filter));
+  const total = useTrashStore(trashSelectors.totalCount(countFilter));
 
-  const { error, isValidating, revalidate } = useFetchTrash(canFetch, filter);
-  const countSync = useFetchTrashCount(canFetch, countFilter);
+  const { error, isValidating, revalidate } = useFetchTrash(true, filter);
+  const countSync = useFetchTrashCount(true, countFilter);
 
-  // The server refuses a project that was deleted or whose access was revoked;
-  // re-read the project list so the picker drops it as well.
-  const refused = isProjectRefusedError(error) || isProjectRefusedError(countSync.error);
-  useEffect(() => {
-    if (refused) void refreshProjectList();
-  }, [refused, refreshProjectList]);
-
-  const availability = resolveProjectAvailability({ projectId, projects, refused });
-  const projectUnavailable = availability === 'unavailable';
-  const listError = refused ? undefined : error;
-
-  // Counts cached for a project that is gone describe nothing the user can act on.
-  const countByType = (!projectUnavailable && counts) || EMPTY_COUNTS;
-  const filterCount = projectUnavailable ? undefined : storedFilterCount;
-  const total = projectUnavailable ? 0 : storedTotal;
-
-  // An unavailable project keeps the view restricted to it, showing nothing.
-  const items = (!projectUnavailable && list?.items) || EMPTY_ITEMS;
-  const nextCursor = projectUnavailable ? null : (list?.nextCursor ?? null);
+  const countByType = counts || EMPTY_COUNTS;
+  const items = list?.items || EMPTY_ITEMS;
+  const nextCursor = list?.nextCursor ?? null;
   const isLoadingMore = !!list?.isLoadingMore;
-  const isLoading = !isEmpty && items.length === 0 && isValidating && !projectUnavailable;
+  const isLoading = !isEmpty && items.length === 0 && isValidating;
 
   const canEmpty = canEmptyTrashView({
-    availability,
     countsSettled: !countSync.isValidating,
     filterCount,
     hasError: !!error || !!countSync.error,
@@ -236,26 +197,10 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
   });
 
   const typeLabel = (type: TrashResourceType) => t(`trash.type.${type}` as const);
-  const projectLabel = (id: TrashProjectFilter) => {
-    if (id === undefined) return t('trash.filter.project.all');
-    if (id === null) return t('trash.filter.project.none');
-    const project = projects?.find((item) => item.id === id);
-    return project
-      ? `${project.name} (${project.identifier})`
-      : t('trash.filter.project.unavailable');
-  };
-  const emptyLabel = (view: TrashViewFilter, count?: number) => {
-    if (view.projectId !== undefined)
-      // Never a confident zero while the counts are still unknown.
-      return count === undefined
-        ? t('trash.actions.emptyFilteredPending')
-        : t('trash.actions.emptyFiltered', { count });
-    if (view.resourceType)
-      return t('trash.actions.emptyType', { type: typeLabel(view.resourceType) });
-    return t('trash.actions.empty');
-  };
-
-  const changeFilter = (next: TrashViewFilter) => setFilter(next, scope);
+  const emptyLabel = (view: TrashViewFilter) =>
+    view.resourceType
+      ? t('trash.actions.emptyType', { type: typeLabel(view.resourceType) })
+      : t('trash.actions.empty');
 
   // A rejected call (network / server) must not end in a silent spinner stop:
   // the user has to know whether the row was restored or deleted.
@@ -319,7 +264,6 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
     // Fixed for the whole sweep: switching the view while it runs never widens it.
     const view: TrashViewFilter = { ...filter };
     const count = filterCount ?? 0;
-    const filtered = view.projectId !== undefined || !!view.resourceType;
     let notice: Awaited<ReturnType<typeof loadTrashPurgeNotice>>;
     try {
       notice = await loadTrashPurgeNotice({ isWorkspace, target: { view } });
@@ -332,19 +276,16 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
       content: (
         <Flexbox gap={8}>
           <span>{t('trash.emptyConfirm.content', { count })}</span>
-          {filtered && (
+          {view.resourceType && (
             <Text type={'secondary'}>
-              {t('trash.emptyConfirm.scope', {
-                project: projectLabel(view.projectId),
-                type: view.resourceType ? typeLabel(view.resourceType) : t('trash.filter.type.all'),
-              })}
+              {t('trash.emptyConfirm.scope', { type: typeLabel(view.resourceType) })}
             </Text>
           )}
           {notice}
         </Flexbox>
       ),
       okButtonProps: { danger: true },
-      okText: emptyLabel(view, count),
+      okText: emptyLabel(view),
       onOk: async () => {
         let blocked: number;
         try {
@@ -352,9 +293,6 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         } catch (error) {
           if (error instanceof TrashEmptyScopeChangedError || isScopeChangedError(error)) {
             toast.error(t('trash.emptyStopped.scopeChanged'));
-          } else if (isProjectRefusedError(error)) {
-            toast.error(t('trash.projectUnavailable.title'));
-            void refreshProjectList();
           } else {
             reportFailure();
           }
@@ -366,7 +304,9 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         }
         toast.success(t('trash.purge.success'));
       },
-      title: filtered ? t('trash.emptyConfirm.filteredTitle') : t('trash.emptyConfirm.title'),
+      title: view.resourceType
+        ? t('trash.emptyConfirm.filteredTitle')
+        : t('trash.emptyConfirm.title'),
     });
   };
 
@@ -513,7 +453,6 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
   ];
 
   const emptyDescription = () => {
-    if (filter.projectId !== undefined) return t('trash.emptyFilter.desc');
     if (activeType) return t('trash.emptyType.desc', { type: typeLabel(activeType) });
     return t('trash.empty.desc', { days: TRASH_RETENTION_DAYS });
   };
@@ -533,7 +472,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
               ]}
               onChange={(value) =>
                 // Each side has its own types, so the type filter starts over.
-                changeFilter({ projectId, visibility: value as TrashVisibility })
+                setFilter({ visibility: value as TrashVisibility })
               }
             />
           )}
@@ -544,27 +483,12 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             styles={compact ? undefined : segmentedStyles}
             value={activeType ?? 'all'}
             onChange={(value) =>
-              changeFilter({
-                projectId,
+              setFilter({
                 resourceType: value === 'all' ? undefined : (value as TrashResourceType),
                 visibility,
               })
             }
           />
-          {projectsEnabled && (
-            <ProjectFilter
-              error={projectSync.error}
-              isValidating={projectSync.isValidating}
-              projects={projects}
-              unavailable={projectUnavailable}
-              value={projectId}
-              onOpen={() => void refreshProjectList()}
-              onRetry={() => void refreshProjectList()}
-              onChange={(next) =>
-                changeFilter({ projectId: next, resourceType: activeType, visibility })
-              }
-            />
-          )}
         </Flexbox>
         {(!isPublicSide || isManager) && (
           <Button
@@ -574,7 +498,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             size={mobile ? 'small' : undefined}
             onClick={() => void handleEmpty()}
           >
-            {emptyLabel(filter, filterCount)}
+            {emptyLabel(filter)}
           </Button>
         )}
       </div>
@@ -588,12 +512,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         tableLayout={'fixed'}
         emptyText={
           <Center height={240} width={'100%'}>
-            {projectUnavailable ? (
-              <Empty
-                description={t('trash.projectUnavailable.desc')}
-                title={t('trash.projectUnavailable.title')}
-              />
-            ) : listError ? (
+            {error ? (
               <Empty
                 description={t('trash.loadFailed.desc')}
                 title={t('trash.loadFailed.title')}
@@ -606,9 +525,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             ) : (
               <Empty
                 description={emptyDescription()}
-                title={
-                  activeType || filter.projectId !== undefined ? undefined : t('trash.empty.title')
-                }
+                title={activeType ? undefined : t('trash.empty.title')}
               />
             )}
           </Center>

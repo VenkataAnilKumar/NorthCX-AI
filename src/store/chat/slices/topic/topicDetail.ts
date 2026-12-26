@@ -1,11 +1,6 @@
 import isEqual from 'fast-deep-equal';
 
-import {
-  liveRefreshInterval,
-  RUN_LIVE_REFRESH_MS,
-  useRealtimeStatus,
-  useRealtimeTopic,
-} from '@/libs/realtime';
+import { useRealtimeTopic } from '@/libs/realtime';
 import {
   createReplicaSlice,
   recordLens,
@@ -27,14 +22,11 @@ const topicOperations = (state: ChatStore, topicId: string) =>
     (op) => op.context.topicId === topicId && INPUT_LOADING_OPERATION_TYPES.includes(op.type),
   );
 
-/** Background run discovery cadence; armed only while SCM can wake the topic. */
-export const RUN_WATCH_INTERVAL = 15_000;
-
 /** Include terminal bookkeeping: its stream still owns the conversation. */
 export const hasLocalTopicRun = (state: ChatStore, topicId: string) =>
   topicOperations(state, topicId).some((op) => op.status === 'running');
 
-/** Topic details also discover runs started by SCM, schedules, or another client. */
+/** Topic details also discover runs started by schedules, or another client. */
 export const createTopicDetailSlice = ({
   get,
   set,
@@ -116,24 +108,17 @@ export const createTopicDetailSlice = ({
 };
 
 /**
- * How a view discovers runs started elsewhere. `notices` listens on the user's gateway socket,
- * which already carries every run of theirs, so it costs no requests. `poll` also polls while
- * push is down, for topics that something is expected to wake.
+ * By-id detail sync, optionally following runs started elsewhere. Following listens on the
+ * user's gateway socket, which already carries every run of theirs, so it costs no requests.
  */
-export type RunWatch = 'notices' | 'poll';
-
-/** By-id detail sync, optionally following runs started elsewhere. */
 export const useTopicDetailSync = (
   slice: ReturnType<typeof createTopicDetailSlice>,
   topicId: string | null | undefined,
-  watch?: RunWatch,
+  watch?: boolean,
 ): ReplicaSyncResult => {
-  const realtime = useRealtimeStatus();
   const sync = slice.useSync(topicId || null, {
     dedupingInterval: 1000,
     focusThrottleInterval: 5000,
-    refreshInterval:
-      watch === 'poll' ? liveRefreshInterval(realtime, RUN_WATCH_INTERVAL, RUN_LIVE_REFRESH_MS) : 0,
     refreshWhenHidden: false,
     refreshWhenOffline: false,
   });

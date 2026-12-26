@@ -2,7 +2,6 @@ import type { RouteObject } from 'react-router';
 
 import { channelRoutes } from '@/business/client/channel/routes';
 import { agentsRouteMeta } from '@/features/AgentViewAll/routeMeta';
-import { projectsRouteMeta } from '@/features/Projects/routeMeta';
 import { dynamicElement, ErrorBoundary } from '@/utils/router';
 
 export const collaborationRoutes: RouteObject[] = [
@@ -19,21 +18,6 @@ export const collaborationRoutes: RouteObject[] = [
     ],
     errorElement: <ErrorBoundary resetPath=".." />,
     path: 'agents',
-  },
-
-  // Projects view-all route
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/projects'), 'Desktop > Projects', {
-          preloadId: 'projects',
-        }),
-        handle: { meta: projectsRouteMeta },
-        index: true,
-      },
-    ],
-    errorElement: <ErrorBoundary resetPath=".." />,
-    path: 'projects',
   },
 
   ...channelRoutes,

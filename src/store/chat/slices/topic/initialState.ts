@@ -3,16 +3,6 @@ import { type ChatTopic, type TopicQuerySortBy } from '@/types/topic';
 
 import type { TopicShareEntry } from './projection';
 
-/** The project (and directory, when there is one) a blank conversation was opened in. */
-/**
- * `auto`: nothing was picked by hand — the draft sits on the first runner in
- * the project's order that can take it, and follows that order (see
- * `useBlankProjectAuto`). Client-only; never sent.
- */
-export type PendingNewTopicDirectory =
-  | { agentId: string; auto?: boolean; projectId?: undefined; projectWorkingDirectoryId: string }
-  | { agentId: string; auto?: boolean; projectId: string; projectWorkingDirectoryId?: undefined };
-
 /**
  * The model a blank conversation was opened with: continuing a conversation in a new topic
  * carries the model that conversation ran on, including one the user switched it to.
@@ -104,22 +94,8 @@ export interface ChatTopicState {
    */
   justArchivedTopicId?: string;
   /**
-   * Project working directory the *next* topic creation should bind to.
-   *
-   * Set when a project group's "+" opens a blank conversation and cleared by
-   * any later switch to a real topic (or by the creation itself), so it can
-   * only ever describe that one pending new topic. `internal_createTopic` folds
-   * it into the create call, which is what keeps the deferred row inside the
-   * project instead of dropping it into a path-only conversation. The agent id
-   * is part of the value: switching agents must not let one agent's pending
-   * directory land on another agent's topic. A project without a directory the
-   * agent can run in stages the project alone: the topic is born
-   * conversation-only inside it.
-   */
-  pendingNewTopicDirectory?: PendingNewTopicDirectory;
-  /**
    * Model the *next* topic creation should pin instead of the agent's, staged when a conversation
-   * continues in a new topic. Like `pendingNewTopicDirectory` it describes only that one blank
+   * continues in a new topic. It describes only that one blank
    * conversation: any other way to a blank conversation, a switch to a real topic, or the send
    * that creates the topic clears it (a send whose topic rolls back restores it). Keyed by agent
    * so it never lands on another agent's topic.

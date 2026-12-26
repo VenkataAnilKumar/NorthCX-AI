@@ -57,15 +57,8 @@ describe('isTopicDeviceUnknown', () => {
     expect(isTopicDeviceUnknown(undefined, 'agt', deviceTarget)).toBe(false);
   });
 
-  it('leaves project-directory topics, other owners and fixed targets alone', () => {
+  it('leaves other owners and fixed targets alone', () => {
     const metadata = { workingDirectory: '/repo' };
-    expect(
-      isTopicDeviceUnknown(
-        { agentId: 'agt', metadata, projectWorkingDirectoryId: 'dir' },
-        'agt',
-        deviceTarget,
-      ),
-    ).toBe(false);
     expect(isTopicDeviceUnknown({ agentId: 'other', metadata }, 'agt', deviceTarget)).toBe(false);
     expect(isTopicDeviceUnknown({ groupId: 'grp', metadata }, 'agt', deviceTarget)).toBe(false);
     expect(

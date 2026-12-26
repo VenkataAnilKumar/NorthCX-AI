@@ -2,7 +2,6 @@ import { type DropdownItem } from '@lobehub/ui';
 import { copyToClipboard, Icon, toast } from '@lobehub/ui';
 import { AGENT_CHAT_TOPIC_URL } from '@northcx/const';
 import type { ChatTopicStatus } from '@northcx/types';
-import { useLatest, useUnmountedRef } from 'ahooks';
 import {
   Archive,
   ArchiveRestore,
@@ -35,15 +34,12 @@ import { createTopicForwardModal } from '@/features/Conversation/MessageForward/
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
 import { useFavoriteMenuItem } from '@/features/Favorites';
 import { usePrivateAgentLinkNotice } from '@/features/PrivateAgentLinkNotice';
-import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
 import { openShareModal } from '@/features/ShareModal';
 import { openTopicDoctorModal } from '@/features/TopicDoctorModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
-import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { usePermission } from '@/hooks/usePermission';
-import { topicService } from '@/services/topic';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
@@ -53,7 +49,6 @@ import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 import { isForbiddenError } from '@/utils/forbiddenError';
 
-import { useScopedTopic, useScopedTopics } from '../../useScopedTopics';
 import { buildTopicPrompt } from './buildTopicPrompt';
 import { useRenameTopic } from './useRenameTopic';
 
@@ -82,12 +77,6 @@ export const useTopicItemDropdownMenu = ({
 
   const navigate = useWorkspaceAwareNavigate();
   const activeWorkspaceId = useActiveWorkspaceId();
-  const { pathname } = useActiveLocation();
-  const routeTopicId = pathname.match(/\/project\/[^/]+\/topic\/([^/]+)\/?$/)?.[1];
-  // Read after awaits: the user may open another topic, or leave the project
-  // (unmounting this sidebar), while an archive is in flight.
-  const routeTopicIdRef = useLatest(routeTopicId);
-  const unmountedRef = useUnmountedRef();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
   const notifyPrivateAgentLink = usePrivateAgentLinkNotice();
   const { allowed: canCreateTopic } = usePermission('create_content');
@@ -95,17 +84,11 @@ export const useTopicItemDropdownMenu = ({
 
   const openTopicInNewWindow = useGlobalStore((s) => s.openTopicInNewWindow);
   const openTopicInPortal = useChatStore((s) => s.openTopicInPortal);
-  const scopedTopic = useScopedTopic(id);
-  const { scope, refresh } = useScopedTopics();
-  const fallbackAgentId = useAgentStore((s) => s.activeAgentId);
-  const activeAgentId = scopedTopic?.agentId ?? fallbackAgentId;
-  // Project rows carry their agent's provider type, since a cold project visit
-  // never loads each row agent's config into the store.
+  const activeAgentId = useAgentStore((s) => s.activeAgentId);
   const isHeterogeneous = useAgentStore(
     (s) =>
-      !!scopedTopic?.agentHeterogeneousProviderType ||
-      (!!activeAgentId &&
-        !!agentSelectors.getAgentConfigById(activeAgentId)(s)?.agencyConfig?.heterogeneousProvider),
+      !!activeAgentId &&
+      !!agentSelectors.getAgentConfigById(activeAgentId)(s)?.agencyConfig?.heterogeneousProvider,
   );
   const addTab = useElectronStore((s) => s.addTab);
   const appOrigin = useAppOrigin();
@@ -142,22 +125,7 @@ export const useTopicItemDropdownMenu = ({
     if (!id) return;
     if (isCompleted) await unmarkTopicCompleted(id);
     else await markTopicCompleted(id);
-    if (scope) {
-      if (!isCompleted && !unmountedRef.current && routeTopicIdRef.current === id)
-        navigate(`/project/${scope.projectId}`);
-      await refresh();
-    }
-  }, [
-    id,
-    isCompleted,
-    markTopicCompleted,
-    unmarkTopicCompleted,
-    scope,
-    routeTopicIdRef,
-    unmountedRef,
-    navigate,
-    refresh,
-  ]);
+  }, [id, isCompleted, markTopicCompleted, unmarkTopicCompleted]);
 
   const handleOpenShareModal = useCallback(() => {
     if (!id) return;
@@ -186,7 +154,6 @@ export const useTopicItemDropdownMenu = ({
         label: fav ? t('actions.unpin') : t('actions.pin'),
         onClick: async () => {
           await favoriteTopic(id, !fav);
-          if (scope) await refresh();
         },
         sfSymbol: fav ? 'pin.slash' : 'pin',
       },
@@ -296,21 +263,7 @@ export const useTopicItemDropdownMenu = ({
         icon: <Icon icon={LucideCopy} />,
         key: 'duplicate',
         label: t('actions.duplicate'),
-        onClick: async () => {
-          if (!scope) return duplicateTopic(id);
-          const loadingToast = toast.loading(t('duplicateLoading', { ns: 'topic' }));
-          try {
-            const newId = await topicService.cloneTopic(
-              id,
-              t('duplicateTitle', { ns: 'chat', title }),
-            );
-            await refresh();
-            navigate(getProjectTopicPath(scope.projectId, newId));
-            toast.success(t('duplicateSuccess', { ns: 'topic' }));
-          } finally {
-            loadingToast.close();
-          }
-        },
+        onClick: () => duplicateTopic(id),
       },
       {
         disabled: !canEditTopic,
@@ -367,10 +320,6 @@ export const useTopicItemDropdownMenu = ({
             onConfirm: async (removeFiles) => {
               try {
                 await removeTopic(id, removeFiles);
-                if (scope) {
-                  if (routeTopicId === id) navigate(`/project/${scope.projectId}`);
-                  await refresh();
-                }
               } catch (error) {
                 toast.error(
                   isForbiddenError(error)
@@ -386,9 +335,6 @@ export const useTopicItemDropdownMenu = ({
       },
     ].filter(Boolean) as DropdownItem[];
   }, [
-    routeTopicId,
-    scope,
-    refresh,
     id,
     fav,
     isCompleted,

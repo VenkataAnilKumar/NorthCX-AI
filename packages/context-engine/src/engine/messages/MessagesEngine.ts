@@ -62,7 +62,6 @@ import {
   LocalSystemToolSnapshotInjector,
   ModelInfoProvider,
   PlanInjector,
-  ProjectContextInjector,
   ProjectInstructionsInjector,
   RuntimeAdditionalContextProvider,
   SandboxChangesInjector,
@@ -552,11 +551,6 @@ export class MessagesEngine {
       new SourceDeviceInjector({ enabled: true }),
       // Local-system file snapshots (replay send-time @file reads as real tool results)
       new LocalSystemToolSnapshotInjector({ enabled: true }),
-      // Project context (members, linked knowledge, open tasks) for a run inside a project
-      new ProjectContextInjector({
-        contextPrompt: initialContext?.projectContext?.contextPrompt,
-        enabled: !!initialContext?.projectContext?.contextPrompt,
-      }),
       // Task Manager page context (inject current tasks list/detail to last user message)
       new TaskManagerContextInjector({
         contextPrompt: initialContext?.taskManager?.contextPrompt,

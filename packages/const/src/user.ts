@@ -11,7 +11,6 @@ export const DEFAULT_PREFERENCE: UserPreference = {
     enableAgentGraphConfig: false,
     enableOAuthApps: false,
   },
-  projectTopicGroupMode: 'byAgent',
   topicGroupMode: 'byTime',
   topicIncludeCompleted: false,
   topicShowRunningTime: true,

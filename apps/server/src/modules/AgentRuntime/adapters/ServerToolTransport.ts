@@ -370,7 +370,6 @@ export class ServerToolTransport implements ToolTransport {
               messageId: context.state.origin?.sourceMessageId,
               model: context.state.modelRuntimeConfig?.model,
               operationId,
-              projectId: context.state.origin?.projectId,
               provider: context.state.modelRuntimeConfig?.provider,
               projectSkills: resolveRunProjectSkills(
                 context.state.plan,

@@ -16,6 +16,9 @@ const withholdableSourceTypes = new Set([
   'document-read',
   'memory',
   'memory-persona',
+  // Projects are gone. A conversation that was in one keeps its history; only the text about
+  // the project is withheld.
+  'project',
   'unverified-memory',
   'skill',
   'tool',
@@ -320,9 +323,6 @@ export const prepareContextReplay = async (
       agentDocumentChanges: undefined,
       skillChanges: undefined,
     }),
-    ...(sources.ProjectContextInjector?.some((id) => !allowed(id)) && {
-      projectInstructions: undefined,
-    }),
     agentDocuments: params.agentDocuments?.filter(
       (doc) => !doc.id || allowedProviderSource(`document:${doc.id}`),
     ),
@@ -340,9 +340,6 @@ export const prepareContextReplay = async (
     },
     initialContext: {
       ...initial,
-      ...(sources.ProjectContextInjector?.some((id) => !allowed(id)) && {
-        projectContext: undefined,
-      }),
       ...(sources.TaskManagerContextInjector?.some((id) => !allowed(id)) && {
         taskManager: undefined,
       }),

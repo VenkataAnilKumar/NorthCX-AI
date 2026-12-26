@@ -20,10 +20,8 @@ import {
   type WorkType,
   type WorkVisibility,
 } from '@northcx/types';
-import debug from 'debug';
 
 import type { NorthCXDatabase } from '../../type';
-import { ScmChangeRequestModel } from '../scm';
 import { createAgentWork, deleteAgentWork, fillAgentWorkCost, updateAgentWork } from './agentWork';
 import {
   findCanvasIdByWorkId,
@@ -36,7 +34,7 @@ import {
   recordCanvasPublish,
   registerCanvasWork,
 } from './canvas';
-import { resolveWorkAccessScope, type WorkContext } from './context';
+import { type WorkContext } from './context';
 import { registerDocumentWork } from './document';
 import { registerExternalWork } from './external';
 import { findFileWorkVersionByToolCall, registerFileWork } from './file';
@@ -70,8 +68,6 @@ const SKILL_TOOL_RESULT_NORMALIZERS = {
   WorkSkillProvider,
   (input: SkillToolResultWorkInput) => ExternalToolWorkOperation | null
 >;
-
-const log = debug('northcx-database:work-model');
 
 /**
  * Facade over the per-type Work modules. Holds the `WorkContext` (db + owner
@@ -107,21 +103,8 @@ export class WorkModel {
   registerDocument = (params: RegisterDocumentWorkParams): Promise<WorkItem | null> =>
     registerDocumentWork(this.ctx, params);
 
-  registerExternal = async (params: RegisterExternalWorkParams): Promise<WorkItem | null> => {
-    const work = await registerExternalWork(this.ctx, params);
-
-    // A pull-request Work is also a link the provider row resolves from.
-    // `pull_request` deliveries only re-resolve when the next one arrives, so
-    // a Work registered after the last one leaves the row linkless — and a
-    // review or a failing check in between finds no conversation to wake.
-    if (work && params.resourceType === 'github_pull_request') {
-      await this.backfillChangeRequest(work, params.topicId).catch((error) =>
-        log('change-request backfill for %s failed: %O', work.resourceId, error),
-      );
-    }
-
-    return work;
-  };
+  registerExternal = (params: RegisterExternalWorkParams): Promise<WorkItem | null> =>
+    registerExternalWork(this.ctx, params);
 
   registerFile = (params: RegisterFileWorkParams): Promise<WorkItem> =>
     registerFileWork(this.ctx, params);
@@ -222,25 +205,6 @@ export class WorkModel {
    * out: their Works are fenced off from the creator's surfaces and must not
    * steer the owner's automation.
    */
-  private backfillChangeRequest = async (
-    work: WorkItem,
-    topicId?: string | null,
-  ): Promise<void> => {
-    if (resolveWorkAccessScope(this.ctx).type === 'agentShare' || !work.resourceId) return;
-
-    const separator = work.resourceId.lastIndexOf('#');
-    const number = Number(work.resourceId.slice(separator + 1));
-    if (separator <= 0 || !Number.isInteger(number)) return;
-
-    await ScmChangeRequestModel.attachPullRequestWork(this.ctx.db, {
-      number,
-      repoFullName: work.resourceId.slice(0, separator),
-      scope: { userId: this.ctx.userId, workspaceId: this.ctx.workspaceId ?? null },
-      topicId: work.originTopicId ?? topicId,
-      workId: work.id,
-    });
-  };
-
   deleteDocumentWork = (params: DeleteDocumentWorkParams): Promise<void> =>
     writes.deleteDocumentWork(this.ctx, params);
 

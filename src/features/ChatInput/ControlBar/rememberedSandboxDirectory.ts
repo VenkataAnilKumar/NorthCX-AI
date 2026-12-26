@@ -60,9 +60,8 @@ export const getRememberedSandboxDirectory = (
 /**
  * Remember a pick so the next conversation starts where this one was put: a
  * folder on the drive is remembered as the folder, and switching the drive off
- * leaves that memory alone, for the next time it is switched on. A legacy
- * environment directory changes nothing. The cloud sandbox is not set up from
- * an environment, so none is remembered.
+ * leaves that memory alone, for the next time it is switched on. A folder
+ * bound by id changes nothing.
  *
  * Storage unavailable (private mode, quota) is ignored: the next conversation
  * starts at the plan's default, as it did before anything was remembered.

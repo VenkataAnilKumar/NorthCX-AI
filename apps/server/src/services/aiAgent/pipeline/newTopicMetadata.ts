@@ -1,5 +1,4 @@
-import type { TopicOpenedBy, WorkingDirConfig } from '@northcx/types';
-import { normalizeDirectoryPath } from '@northcx/types';
+import type { TopicOpenedBy } from '@northcx/types';
 
 import type { TopicModel } from '@/database/models/topic';
 
@@ -14,29 +13,10 @@ export interface NewTopicMetadataInput {
   editingAgentId?: string;
   /** The topic this one was opened from (a sub-topic); see `resolveTopicOpenedBy`. */
   openedBy?: TopicOpenedBy;
-  /** Working directory the topic is born in; overrides the client-supplied one. */
-  projectDirectory?: { path: string };
   taskId?: string;
   topicBoundDeviceId?: string;
   webhookThread?: InternalExecAgentParams['webhookThread'];
 }
-
-/**
- * The worktree the composer created for this topic on its first send
- * ("New worktree"), when it was cut from the project
- * directory the topic is born in. The project directory still names the
- * source; the worktree is where the topic runs, so it must survive the
- * project override below.
- */
-const preparedProjectWorktree = (
-  supplied: WorkingDirConfig | undefined,
-  projectPath: string,
-): WorkingDirConfig | undefined =>
-  supplied?.git?.autoCreated &&
-  supplied.git.activeWorktree &&
-  normalizeDirectoryPath(supplied.path) === normalizeDirectoryPath(projectPath)
-    ? supplied
-    : undefined;
 
 /**
  * Metadata a NEW topic is written with: cronJobId, taskId, the
@@ -52,26 +32,11 @@ export const buildNewTopicMetadata = ({
   deviceBindingPinned,
   editingAgentId,
   openedBy,
-  projectDirectory,
   taskId,
   topicBoundDeviceId,
   webhookThread,
 }: NewTopicMetadataInput) => {
-  const preparedWorktree = projectDirectory
-    ? preparedProjectWorktree(
-        appContext?.initialTopicMetadata?.workingDirectoryConfig,
-        projectDirectory.path,
-      )
-    : undefined;
-  const initialTopicMeta = projectDirectory
-    ? {
-        ...appContext?.initialTopicMetadata,
-        workingDirectory: preparedWorktree?.git?.activeWorktree ?? projectDirectory.path,
-        workingDirectoryConfig: preparedWorktree
-          ? { ...preparedWorktree, path: projectDirectory.path }
-          : { path: projectDirectory.path },
-      }
-    : appContext?.initialTopicMetadata;
+  const initialTopicMeta = appContext?.initialTopicMetadata;
   // Builder conversations are owned by a builtin builder agent and get no
   // `groupId` / `sessionId` (those columns mark the target's own chat), so
   // without this the row keeps no trace of what it was configuring. The
