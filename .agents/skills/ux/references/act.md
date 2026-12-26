@@ -91,7 +91,7 @@ triggers is a lie the user waits on.
 > callback shows "Auto-closing in 3s…" that never fires when `window.opener` is null; the
 > consent `ClientError` (409 / 400 / network) offers no retry or back-to-sign-in
 > (`OAuthCallback/Social.tsx`, `OAuthCallback/Success.tsx`, `OAuthConsent/ClientError.tsx`).
-> ✅ Mirror `MarketAuthCallback`: an `extra` **Close** button on the error state, a real
+> ✅ Give it an `extra` **Close** button on the error state, a real
 > loading / success / error machine, countdown copy only on the path that auto-closes.
 > ❌ The Pages sidebar fires `createNewPage` / `renamePage` / `duplicatePage` as
 > fire-and-forget store actions; on failure the store rolls the optimistic item back (or

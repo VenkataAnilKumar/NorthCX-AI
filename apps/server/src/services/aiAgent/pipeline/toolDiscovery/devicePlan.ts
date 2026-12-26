@@ -6,16 +6,14 @@ import debug from 'debug';
 import {
   isDeviceCapablePlan,
   isDeviceLockedPlan,
-  isSandboxDefaultAvailable,
   resolveExecutionPlan,
   resolveToolMode,
 } from '@/helpers/executionTarget';
-import { isTrustedClientEnabled } from '@/libs/trusted-client';
 import {
   findWakeableManagedDevices,
   wakeManagedDevice,
 } from '@/server/services/deviceGateway/managedDeviceWake';
-import { getSandboxDeployment } from '@/server/services/sandbox/deployment';
+import { isSandboxConfigured } from '@/server/services/sandbox/deployment';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
 import { shareGateGrantsCloudSandbox } from '../../shareGate';
@@ -41,7 +39,7 @@ const log = debug('northcx-server:ai-agent-service');
  * target still takes the platform default by request origin: `local` for a
  * desktop request (it carries `localDeviceId`); for everything else the user's
  * only own device (`soleOwnDeviceId`) when there is exactly one, else the
- * cloud sandbox when the deployment offers it (`isSandboxDefaultAvailable`,
+ * cloud sandbox when the deployment offers it (`isSandboxConfigured`,
  * the same check the browser makes from server config), else `none`. Share visitors and
  * other callers without device rights never take the sandbox default: their
  * sandbox access comes only from an explicit grant (`sandboxFallback`).
@@ -109,10 +107,7 @@ export const resolveDevicePlan = async (
         )
       : [];
 
-  const defaultSandboxAvailable =
-    canUseDevice &&
-    !shareGate &&
-    isSandboxDefaultAvailable(getSandboxDeployment(), isTrustedClientEnabled());
+  const defaultSandboxAvailable = canUseDevice && !shareGate && isSandboxConfigured();
 
   const executionPlan = resolveExecutionPlan({
     agencyConfig: agentConfig.agencyConfig,

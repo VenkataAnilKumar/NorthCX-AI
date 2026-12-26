@@ -210,7 +210,7 @@ export class HookDispatcher {
         event,
         {},
         { hookId: hook.id, hookType: type },
-        { preserveToolResult: true, signal },
+        { signal },
       );
       if (!payload || signal?.aborted) return { status: 'cancelled' };
       const response = await executeToolCallWebhook(hook.webhook, payload, { signal });

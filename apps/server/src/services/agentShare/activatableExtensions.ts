@@ -8,36 +8,31 @@ import type { NorthCXDatabase } from '@/database/type';
 /**
  * The creator's connected extensions an Agent's model could activate on
  * demand: enabled, connected MCP and Composio connectors the Agent loads,
- * installed plugins, and NorthCX connections. In agent mode the Agent's
- * 工具与连接 page shows each as on unless turned off, so `autoGrantAgentTools`
+ * and installed plugins. In agent mode the Agent's
+ * tools and connections page shows each as on unless turned off, so `autoGrantAgentTools`
  * reads this list to open the same set to visitors. A user-defined MCP is on
  * only where the Agent turned it on (or inherited it before the opt-in rollout),
  * so an opt-in MCP is left to the caller's opted-in identifiers instead of
  * being listed here.
  *
- * Reads identifiers only, never credentials. `listNorthCXSkillProviderIds`
- * asks the Market for the creator's connections; a failure there drops those
- * connections instead of failing the run.
+ * Reads identifiers only, never credentials.
  */
 export const listShareActivatableExtensionIds = async ({
   agentCreatedAt,
   agentId,
   db,
-  listNorthCXSkillProviderIds,
   userId,
   workspaceId,
 }: {
   agentCreatedAt?: Date | string | null;
   agentId: string;
   db: NorthCXDatabase;
-  listNorthCXSkillProviderIds?: () => Promise<string[]>;
   userId: string;
   workspaceId?: string;
 }): Promise<string[]> => {
-  const [connectors, plugins, northcxSkillIds] = await Promise.all([
+  const [connectors, plugins] = await Promise.all([
     new ConnectorModel(db, userId, workspaceId).queryAvailableForAgent(agentId),
     new PluginModel(db, userId, workspaceId).query(),
-    listNorthCXSkillProviderIds?.().catch(() => []) ?? [],
   ]);
 
   return [
@@ -53,7 +48,6 @@ export const listShareActivatableExtensionIds = async ({
       ...plugins
         .filter((plugin) => !isOptInCustomPlugin(plugin, agentCreatedAt))
         .map((plugin) => plugin.identifier),
-      ...northcxSkillIds,
     ]),
   ].filter((identifier) => !isBuiltinToolIdentifier(identifier));
 };

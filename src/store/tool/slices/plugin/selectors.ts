@@ -50,10 +50,10 @@ const getInstalledPluginById = (id?: string) => (s: ToolStoreState) => {
 };
 
 /**
- * Marketplace `PluginManifest` shape (`@lobehub/market-types`): flat
- * `name` / `description` / `icon` and no `meta` object. The server-side agent
- * builder install path stores this shape verbatim in `user_installed_plugins`,
- * so a community MCP row can reach the client without `manifest.meta`.
+ * The shape a plugin installed from the former marketplace was stored in: flat
+ * `name` / `description` / `icon` and no `meta` object. Rows in
+ * `user_installed_plugins` still hold it, so an MCP row can reach the client
+ * without `manifest.meta`.
  */
 interface MarketShapedManifest {
   description?: string;

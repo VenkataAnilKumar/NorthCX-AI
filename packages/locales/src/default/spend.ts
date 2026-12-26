@@ -9,7 +9,6 @@ export default {
   'table.columns.TTFT.tooltip': 'Time to first token, unit: seconds',
   'table.billableSeconds': '{{count}} s',
   'table.columns.billableDuration': 'Billable duration',
-  'table.columns.duration': 'Duration',
   'table.columns.model': 'Model',
   'table.columns.spend': 'Cost',
   'table.columns.time': 'Time',

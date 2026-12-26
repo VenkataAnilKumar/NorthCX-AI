@@ -30,7 +30,7 @@ const DisconnectButton = memo<DisconnectButtonProps>(
             cancelText: t('cancel', { ns: 'common' }),
             content: t('connector.feishuCli.disconnectDesc', { ns: 'tool' }),
             okButtonProps: { danger: true },
-            okText: t('tools.northcxSkill.disconnect'),
+            okText: t('tools.connection.disconnect'),
             onOk: async () => {
               setLoading(true);
               try {
@@ -47,11 +47,11 @@ const DisconnectButton = memo<DisconnectButtonProps>(
                 setLoading(false);
               }
             },
-            title: t('tools.northcxSkill.disconnectConfirm.title', { name }),
+            title: t('tools.connection.disconnectConfirm.title', { name }),
           })
         }
       >
-        {t('tools.northcxSkill.disconnect')}
+        {t('tools.connection.disconnect')}
       </Button>
     );
   },

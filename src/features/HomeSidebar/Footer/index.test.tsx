@@ -75,10 +75,6 @@ const renderFooter = async ({
   vi.doMock('@/libs/analytics/client', () => ({
     useAnalytics: createAnalyticsApi,
   }));
-  vi.doMock('@/components/ChangelogModal', () => ({
-    default: vi.fn(),
-    openChangelogModal: vi.fn(),
-  }));
   vi.doMock('@/components/FeedbackModal', () => ({
     default: vi.fn(),
     openFeedbackModal: vi.fn(),
@@ -156,7 +152,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.doUnmock('@northcx/const');
   vi.doUnmock('@/libs/analytics/client');
-  vi.doUnmock('@/components/ChangelogModal');
   vi.doUnmock('@/components/FeedbackModal');
   vi.doUnmock('@/business/client/hooks/useHelpMenuBugReportItem');
   vi.doUnmock('@/features/Billboard');

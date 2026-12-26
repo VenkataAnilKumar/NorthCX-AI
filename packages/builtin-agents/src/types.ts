@@ -15,15 +15,12 @@ export const BUILTIN_AGENT_SLUGS = {
   groupSupervisor: 'group-supervisor',
   inbox: 'inbox',
   nightlyReview: 'nightly-review',
-  onboardingUnderstanding: 'onboarding-understanding',
-  onboardingTaskRecommender: 'onboarding-task-recommender',
   pageAgent: 'page-agent',
   selfFeedbackIntent: 'self-feedback-intent',
   selfReflection: 'self-reflection',
   skillCurator: 'skill-curator',
   skillManagement: 'skill-management',
   taskAgent: 'task-agent',
-  webOnboarding: 'web-onboarding',
 } as const;
 
 export type BuiltinAgentSlug = (typeof BUILTIN_AGENT_SLUGS)[keyof typeof BUILTIN_AGENT_SLUGS];
@@ -32,8 +29,6 @@ export type BuiltinAgentSlug = (typeof BUILTIN_AGENT_SLUGS)[keyof typeof BUILTIN
  * Persist Config - these fields will be stored in the database
  */
 export interface BuiltinAgentPersistConfig {
-  /** Default chat configuration */
-  chatConfig?: Partial<NorthCXAgentChatConfig>;
   /** Default model */
   model?: string;
   /** Default provider */

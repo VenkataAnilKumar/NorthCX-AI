@@ -5,18 +5,15 @@ import {
   type DeleteDocumentWorkParams,
   type DeleteTaskWorkParams,
   type DeleteWorkParams,
-  isWorkSkillProvider,
   type RegisterCanvasWorkParams,
   type RegisterDocumentWorkParams,
   type RegisterExternalWorkParams,
   type RegisterFileWorkParams,
-  type RegisterSkillToolResultWorkParams,
   type RegisterTaskWorkParams,
-  type SkillToolResultWorkInput,
+  type ShellToolResultWorkInput,
   type UpdateAgentWorkInput,
   type WorkAccessScope,
   type WorkItem,
-  type WorkSkillProvider,
   type WorkType,
   type WorkVisibility,
 } from '@northcx/types';
@@ -41,9 +38,7 @@ import { findFileWorkVersionByToolCall, registerFileWork } from './file';
 import {
   type GithubShellNormalizeOptions,
   normalizeGithubShellToolResult,
-  normalizeGithubToolResult,
 } from './githubToolResult';
-import { normalizeLinearToolResult } from './linearToolResult';
 import { registerLiveReportWork, type RegisterLiveReportWorkParams } from './liveReport';
 import {
   listTopicPullRequests,
@@ -52,22 +47,7 @@ import {
 } from './pullRequests';
 import * as queries from './queries';
 import { registerTaskWork } from './task';
-import type { ExternalToolWorkOperation } from './toolResultParsing';
 import * as writes from './writes';
-
-/**
- * Skill provider → tool-result normalizer. Keyed by `WorkSkillProvider`, so the
- * `satisfies` turns a provider added to `WORK_SKILL_PROVIDERS` without a
- * normalizer here into a compile error. Adding a provider = extend
- * `WORK_SKILL_PROVIDERS` + `WORK_PROVIDER_RESOURCE_TYPES` + one entry here.
- */
-const SKILL_TOOL_RESULT_NORMALIZERS = {
-  github: normalizeGithubToolResult,
-  linear: normalizeLinearToolResult,
-} satisfies Record<
-  WorkSkillProvider,
-  (input: SkillToolResultWorkInput) => ExternalToolWorkOperation | null
->;
 
 /**
  * Facade over the per-type Work modules. Holds the `WorkContext` (db + owner
@@ -164,31 +144,14 @@ export class WorkModel {
   fillAgentWorkCost = (params: Parameters<typeof fillAgentWorkCost>[1]) =>
     fillAgentWorkCost(this.ctx, params);
 
-  handleSkillToolResult = async (
-    params: RegisterSkillToolResultWorkParams,
-  ): Promise<WorkItem | null> => {
-    const { provider, ...rest } = params;
-    if (!isWorkSkillProvider(provider)) return null;
-
-    const operation = SKILL_TOOL_RESULT_NORMALIZERS[provider](rest);
-    if (!operation) return null;
-
-    // The skill provider is the producing tool identifier (github / linear);
-    // the DB layer stamps it here rather than plumbing it through transports.
-    return this.registerExternal({ ...operation.params, toolIdentifier: provider });
-  };
-
   /**
    * Register a github Work from a heterogeneous / device SHELL tool result
    * (codex `command_execution`, claude-code `Bash`, northcx-local-system
-   * `runCommand`) that ran `gh issue|pr create/edit`. Unlike
-   * {@link handleSkillToolResult} the version keeps the REAL producing tool as
-   * its identifier (codex / claude-code / …) instead of a skill provider —
-   * the github identity still lands on the same `owner/repo#number` Work row,
-   * so both surfaces dedupe together.
+   * `runCommand`) that ran `gh issue|pr create/edit`. The
+   * version keeps the producing tool as its identifier (codex / claude-code / …).
    */
   registerShellGithubResult = async (
-    params: SkillToolResultWorkInput & { toolIdentifier: string },
+    params: ShellToolResultWorkInput & { toolIdentifier: string },
     options?: GithubShellNormalizeOptions,
   ): Promise<WorkItem | null> => {
     const { toolIdentifier, ...rest } = params;

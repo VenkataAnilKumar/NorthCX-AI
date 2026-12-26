@@ -365,7 +365,7 @@ export interface BuiltinRestrictedManifestResolveContext {
    * Policy boundary responsible for the reduced API surface. `unattended`: a run nobody can
    * answer while it waits (headless or unattended) drops the APIs that always wait for a person.
    */
-  restriction: 'agentShare' | 'toolSelection' | 'unattended';
+  restriction: 'agentShare' | 'toolSelection';
 }
 
 /** Resolve a builtin-owned manifest for a known restricted API surface. */

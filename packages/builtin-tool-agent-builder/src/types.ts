@@ -154,10 +154,6 @@ export interface InstallPluginState {
    */
   isComposio?: boolean;
   /**
-   * Whether the plugin is a NorthCXSkill provider that needs OAuth connection
-   */
-  isNorthCXSkill?: boolean;
-  /**
    * Plugin identifier
    */
   pluginId: string;
@@ -174,7 +170,7 @@ export interface InstallPluginState {
    */
   serverName?: string;
   /**
-   * Server status (for Composio tools and NorthCXSkill providers)
+   * Server status (for Composio tools)
    */
   serverStatus?: 'connected' | 'pending_auth' | 'error' | 'not_connected';
   /**

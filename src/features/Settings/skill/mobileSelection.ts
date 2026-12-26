@@ -12,7 +12,6 @@ const DETAIL_TYPES = new Set<ToolDetailType>([
   'agent-skill',
   'builtin',
   'builtin-skill',
-  'northcx-connector',
   'mcp-connector',
   'plugin',
 ]);

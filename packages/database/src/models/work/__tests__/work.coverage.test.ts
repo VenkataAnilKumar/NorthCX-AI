@@ -209,16 +209,6 @@ describe('WorkModel coverage · file and task', () => {
 });
 
 describe('WorkModel coverage · facade', () => {
-  it('ignores a skill tool result from an unknown provider', async () => {
-    expect(
-      await model().handleSkillToolResult({
-        data: { id: 'x' },
-        provider: 'notion',
-        toolName: 'save_page',
-      }),
-    ).toBeNull();
-  });
-
   it('registers a shell gh result under the producing tool identifier', async () => {
     const work = await model().registerShellGithubResult({
       data: {

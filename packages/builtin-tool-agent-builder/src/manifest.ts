@@ -30,7 +30,7 @@ export const AgentBuilderManifest: BuiltinToolManifest = {
     // ==================== Write Operations ====================
     {
       description:
-        'Install a plugin for the agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. It turns on a builtin tool, a connector the user added, or an installed plugin. For Composio tools and NorthCXSkill providers that need OAuth, it will initiate the connection flow and wait for user to complete authorization.',
+        'Install a plugin for the agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. It turns on a builtin tool, a connector the user added, or an installed plugin. For Composio tools that need OAuth, it will initiate the connection flow and wait for user to complete authorization.',
       // An install adds a third-party endpoint the agent's later runs call
       humanIntervention: 'always',
       name: AgentBuilderApiName.installPlugin,

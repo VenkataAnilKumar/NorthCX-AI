@@ -1,4 +1,3 @@
-import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 import { getLegacyDisabledBuiltinToolIds } from '@northcx/builtin-tools';
 import type { NorthCXDatabase } from '@northcx/database';
 import { getLegacyDisabledBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
@@ -35,8 +34,6 @@ import {
   WEBHOOK_ROUTE_TOOL_UNAVAILABLE,
   webhookRouteGrantKey,
 } from '@/server/services/inboundWebhook/routeGrant';
-import { approvedCredentialReferences } from '@/server/services/managedDeviceCredential/approval';
-import type { MarketService } from '@/server/services/market';
 
 import { createRunFacts, type RunFacts } from '../runFacts';
 import { resolveSentAt } from '../sentAt';
@@ -81,10 +78,6 @@ export interface ExecAgentTurnDeps {
   connectorModel: ConnectorModel;
   connectorToolModel: ConnectorToolModel;
   db: NorthCXDatabase;
-  getMarketService: (
-    runFacts?: RunFacts,
-    options?: { sandboxStorage: SandboxStorageClaim },
-  ) => Promise<MarketService>;
   messageModel: MessageModel;
   pluginModel: PluginModel;
   resolveAgentConfigOrThrow: (
@@ -365,8 +358,6 @@ export const execAgentTurn = async (
           plugins: agentConfig.plugins,
         },
         db: deps.db,
-        listNorthCXSkillProviderIds: async () =>
-          (await deps.getMarketService()).listNorthCXSkillProviderIds(),
         userId: deps.userId,
         workspaceId: deps.workspaceId,
       })
@@ -463,32 +454,6 @@ export const execAgentTurn = async (
   );
 
   const onOperationCreated = async (id: string) => {
-    // A person approved these exact source rows on the card. A call the approval
-    // policy lets through never parks, so it never reaches this continuation;
-    // `authorizeDeviceCredential` records that grant itself after re-resolving it.
-    const refs = shareGate
-      ? []
-      : await approvedCredentialReferences(
-          approvedToolEntries,
-          deps.userId,
-          deps.workspaceId,
-          approvalSourceOperationId,
-          async (sourceId) => {
-            const source = await deps.agentOperationModel.findOwnOperationById(sourceId);
-            if (
-              source?.topicId === appContext?.topicId &&
-              source?.userId === deps.userId &&
-              source.workspaceId === (deps.workspaceId ?? null)
-            )
-              return source.metadata;
-          },
-        );
-    if (
-      refs.length &&
-      !(await deps.agentOperationModel.mergeMetadata(id, { managedCredentialApprovals: refs }))
-    ) {
-      throw new Error('Could not record managed credential approval');
-    }
     // Approval continuations execute tools owned by an earlier assistant. Persist
     // those exact sources before dispatch; provider IDs and client operation IDs
     // alone cannot authorize an elicitation checkpoint.
@@ -725,7 +690,6 @@ export const execAgentTurn = async (
           bindTopicWorkingDirectory: (p) =>
             bindTopicWorkingDirectory({ topicModel: deps.topicModel }, p),
           db: deps.db,
-          getMarketService: (options) => deps.getMarketService(runFacts, options),
           includeShareVisitor: !!runContext.shareGate || !!deps.topicModel.includesShareVisitors,
           messageModel: deps.messageModel,
           resolveDeviceWorkspaceId: deps.resolveDeviceWorkspaceId,
@@ -902,7 +866,6 @@ export const execAgentTurn = async (
             connectorModel: deps.connectorModel,
             connectorToolModel: deps.connectorToolModel,
             db: deps.db,
-            getMarketService: () => deps.getMarketService(runFacts),
             loadHistoryMessages,
             messageModel: deps.messageModel,
             pluginModel: deps.pluginModel,

@@ -27,7 +27,6 @@ export default {
   'navigation.instruction': 'Assistant instructions',
   'navigation.knowledge': 'Assistant knowledge base',
   'navigation.tools': 'Assistant tools',
-  'navigation.credentials': 'Assistant Credentials',
   'navigation.skills': 'Assistant Skills',
   'navigation.automations': 'Automations',
   'navigation.mail': 'Mail',

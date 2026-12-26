@@ -29,14 +29,14 @@ const metadataMergeCases: MetadataMergeCase[] = [
   },
   {
     expectedMetadata: {
-      onboardingUnderstanding: { sessionId: 'session-1' },
+      source: { sessionId: 'session-1' },
       preference: { concise: true },
     },
     expectedVersion: 2,
     initialMetadata: { preference: { concise: true } },
     name: 'preserves existing metadata when metadata is null and applies the patch',
     updateMetadata: null,
-    updatePatch: { onboardingUnderstanding: { sessionId: 'session-1' } },
+    updatePatch: { source: { sessionId: 'session-1' } },
   },
   {
     expectedMetadata: null,
@@ -157,7 +157,7 @@ describe('UserPersonaModel', () => {
     const { diff, document } = await personaModel.upsertPersona({
       diffPersona: '- captured onboarding understanding',
       metadataPatch: {
-        onboardingUnderstanding: {
+        source: {
           sessionId: 'session-1',
           sourceFingerprint: 'github@1',
         },
@@ -166,7 +166,7 @@ describe('UserPersonaModel', () => {
     });
 
     const expectedMetadata = {
-      onboardingUnderstanding: {
+      source: {
         sessionId: 'session-1',
         sourceFingerprint: 'github@1',
       },
@@ -212,7 +212,7 @@ describe('UserPersonaModel', () => {
   it('does not create a new version when an identical metadata patch is repeated', async () => {
     const params = {
       metadataPatch: {
-        onboardingUnderstanding: {
+        source: {
           sessionId: 'session-1',
           sourceFingerprint: 'github@1',
         },

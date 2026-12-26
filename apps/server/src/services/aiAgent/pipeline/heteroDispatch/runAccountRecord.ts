@@ -24,7 +24,6 @@ export interface RunAccountInput {
   deviceId?: string;
   devicePlan?: DeviceRunPlan | null;
   plan?: RunAccountPlanAccount;
-  sandbox?: boolean;
   scheduledAt: Date;
 }
 
@@ -34,7 +33,6 @@ export const buildRunAccountRecord = (input: RunAccountInput): RunAccountRecord 
     ...(input.deviceId && { deviceId: input.deviceId }),
     scheduledAt: input.scheduledAt.toISOString(),
   };
-  if (input.sandbox) return { scheduledAt: base.scheduledAt, source: 'sandbox' };
 
   if (plan?.applied)
     return {

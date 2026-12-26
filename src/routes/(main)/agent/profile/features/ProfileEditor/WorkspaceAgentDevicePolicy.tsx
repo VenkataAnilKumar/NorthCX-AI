@@ -2,7 +2,6 @@
 
 import type { SelectOption, SelectOptions } from '@lobehub/ui';
 import { Select } from '@lobehub/ui';
-import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import type { DeviceListItem, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { MonitorSmartphone } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
@@ -17,9 +16,9 @@ import {
   parseExecutionTargetValue,
   resolveExecutionTargetSelection,
 } from '@/features/ExecutionTargetPicker';
-import { isHeterogeneousSandboxExecutionAvailable } from '@/helpers/executionTarget';
 import { useAgentStore } from '@/store/agent';
 import { useDeviceList } from '@/store/device';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import { WorkspaceAgentPolicyCard } from './WorkspaceAgentPolicyCard';
 
@@ -51,9 +50,10 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
       config?.visibility !== 'private'
         ? t('settingAgent.devicePolicy.privateDevicePublicAgent')
         : undefined;
-    const heterogeneousType = agencyConfig?.heterogeneousProvider?.type;
-    const isHeterogeneous = !!heterogeneousType;
-    const supportsSandbox = isHeterogeneousSandboxExecutionAvailable(heterogeneousType);
+    const isHeterogeneous = !!agencyConfig?.heterogeneousProvider?.type;
+    // Coding agents never run in the cloud sandbox (`canUseCloudSandbox`).
+    const enableSandbox = useServerConfigStore(serverConfigSelectors.enableSandbox);
+    const offersSandbox = !isHeterogeneous && enableSandbox;
 
     const targetLabels = useMemo(
       () => ({
@@ -62,18 +62,11 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
           label: t('chat:heteroAgent.executionTarget.auto'),
         },
         sandbox: {
-          description: t(
-            supportsSandbox
-              ? 'chat:heteroAgent.executionTarget.sandboxDesc'
-              : 'chat:heteroAgent.executionTarget.sandboxUnsupported',
-            {
-              name: heterogeneousType ? HETEROGENEOUS_TYPE_LABELS[heterogeneousType] : undefined,
-            },
-          ),
+          description: t('chat:heteroAgent.executionTarget.sandboxDesc'),
           label: t('chat:heteroAgent.executionTarget.sandbox'),
         },
       }),
-      [heterogeneousType, supportsSandbox, t],
+      [t],
     );
 
     const renderTargetLabel = useCallback(
@@ -119,12 +112,15 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
               },
             ]
           : []),
-        {
-          disabled: !supportsSandbox,
-          label: renderTargetLabel('sandbox'),
-          title: targetLabels.sandbox.label,
-          value: executionTargetValue('sandbox'),
-        },
+        ...(offersSandbox
+          ? [
+              {
+                label: renderTargetLabel('sandbox'),
+                title: targetLabels.sandbox.label,
+                value: executionTargetValue('sandbox'),
+              },
+            ]
+          : []),
       ];
 
       // Until the server confirms the list, the stored copy may hold devices that
@@ -204,7 +200,7 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
       publicWorkspaceDevices,
       renderDeviceLabel,
       renderTargetLabel,
-      supportsSandbox,
+      offersSandbox,
       t,
       targetLabels,
     ]);

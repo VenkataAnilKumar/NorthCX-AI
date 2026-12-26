@@ -1,5 +1,3 @@
-import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
-import { getHeterogeneousAgentConfig } from '@northcx/heterogeneous-agents';
 import { ChatErrorType, type ErrorType } from '@northcx/types';
 
 /**
@@ -155,9 +153,3 @@ export const resolveHeteroDispatchErrorType = (raw?: string): ErrorType => {
 
   return (code && HETERO_DISPATCH_ERROR_TYPES[code]) || ChatErrorType.ServerAgentRuntimeError;
 };
-
-export const supportsCloudHeterogeneousSandbox = (type: HeterogeneousAgentType): boolean =>
-  type === 'claude-code' || type === 'codex';
-
-export const getHeterogeneousAgentTitle = (type: HeterogeneousAgentType): string =>
-  getHeterogeneousAgentConfig(type)?.title ?? type;

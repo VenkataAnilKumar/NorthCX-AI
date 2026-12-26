@@ -778,9 +778,8 @@ describe('applyShareGateToToolSet — northcx-activator', () => {
 
     const { systemRole } = toolSet.manifestMap[NorthCXActivatorIdentifier];
     expect(systemRole).toBe(getActivatorSystemPromptForShareVisitor({ withSkills: false }));
-    // Both are denied to visitors, so the prompt must not send the model there.
+    // Denied to visitors, so the prompt must not send the model there.
     expect(systemRole).not.toContain('northcx-skill-store');
-    expect(systemRole).not.toContain('northcx-creds');
     // A tool-only share has no `builtin-skills`, so no `activateSkill` either.
     expect(systemRole).not.toContain('activateSkill');
   });

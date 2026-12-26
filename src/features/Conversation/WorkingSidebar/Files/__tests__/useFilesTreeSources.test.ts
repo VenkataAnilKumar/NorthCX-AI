@@ -86,7 +86,7 @@ describe('useFilesTreeSources', () => {
     });
 
     const { result } = renderHook(
-      () => useFilesTreeSources(undefined, '', { instanceId: 'instance-1' }),
+      () => useFilesTreeSources(undefined, '', { topicId: 'topic-1' }),
       { wrapper },
     );
 

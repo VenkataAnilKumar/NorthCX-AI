@@ -1,7 +1,6 @@
 import {
   type RegisterCanvasWorkParams,
   type RegisterDocumentWorkParams,
-  type RegisterSkillToolResultWorkParams,
   type RegisterTaskWorkParams,
   WORK_SKILL_PROVIDERS,
   type WorkVersionCumulativeUsage,
@@ -110,21 +109,6 @@ const registerTaskSchema = z.object({
   toolName: z.string().min(1),
   topicId: z.string().nullable().optional(),
 }) satisfies z.ZodType<RegisterTaskWorkParams>;
-
-const registerSkillToolResultSchema = z.object({
-  agentId: z.string().nullable().optional(),
-  args: z.record(z.string(), z.unknown()).optional(),
-  cumulativeCost: z.number().nullable().optional(),
-  cumulativeUsage: cumulativeUsageSchema.nullable().optional(),
-  data: z.unknown().optional(),
-  messageId: z.string().nullable().optional(),
-  provider: z.string().min(1),
-  rootOperationId: z.string().nullable().optional(),
-  threadId: z.string().nullable().optional(),
-  toolCallId: z.string().nullable().optional(),
-  toolName: z.string().min(1),
-  topicId: z.string().nullable().optional(),
-}) satisfies z.ZodType<RegisterSkillToolResultWorkParams>;
 
 const registerCanvasSchema = z.object({
   agentId: z.string().nullable().optional(),
@@ -434,10 +418,6 @@ export const workRouter = router({
   registerDocument: documentWorkProcedureWrite
     .input(registerDocumentSchema)
     .mutation(async ({ ctx, input }) => ctx.workModel.registerDocument(input)),
-
-  handleSkillToolResult: skillWorkProcedureWrite
-    .input(registerSkillToolResultSchema)
-    .mutation(async ({ ctx, input }) => ctx.workModel.handleSkillToolResult(input)),
 
   // Completion-time shell Work scan for desktop-LOCAL hetero runs (Claude
   // Code / Codex with execution target `local`). Those runs create no

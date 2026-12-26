@@ -5,7 +5,7 @@ import { gatherContextFacts } from '@northcx/mecha';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  applySandboxFact,
+  applyUploadedFiles,
   chooseSandboxContextBase,
   createSandboxContextResolver,
   formatSandboxChanges,
@@ -21,13 +21,11 @@ vi.mock('@/server/services/redis', () => ({
 const TTL = 5 * 60 * 1000;
 const at = (minute: number) => `2026-12-01T10:${String(minute).padStart(2, '0')}:00.000Z`;
 const now = new Date(at(30));
-const drive = { cwd: 'projects/site', mode: 'drive' as const };
 const report = { name: 'report.csv', size: 10 };
 
 const snapshot = (overrides: Partial<SandboxContextSnapshot> = {}): SandboxContextSnapshot => ({
-  placement: { notes: [], value: drive },
   takenAt: at(0),
-  uploadedFiles: { notes: [], value: [] },
+  uploadedFiles: { notes: [], value: [report] },
   ...overrides,
 });
 
@@ -63,7 +61,7 @@ describe('chooseSandboxContextBase', () => {
   });
 
   it('takes a fresh snapshot when the stored one has a malformed fact', () => {
-    const stored = { placement: { value: drive }, takenAt: at(0) };
+    const stored = { takenAt: at(0), uploadedFiles: { value: [report] } };
     expect(chooseSandboxContextBase({ cacheTtlMs: TTL, messages: turn2, now, stored })).toEqual({
       pin: true,
       snapshot: { takenAt: now.toISOString() },
@@ -78,39 +76,36 @@ describe('chooseSandboxContextBase', () => {
   });
 });
 
-describe('applySandboxFact', () => {
+describe('applyUploadedFiles', () => {
   const visibleIds = new Set(['u1', 'u2']);
 
-  it('adds a fact the snapshot has not seen, rendering it live', () => {
-    const applied = applySandboxFact({ takenAt: at(0) }, 'placement', drive, { visibleIds });
-    expect(applied.rendered).toEqual(drive);
-    expect(applied.snapshot.placement).toEqual({ notes: [], value: drive });
+  it('adds a list the snapshot has not seen, rendering it live', () => {
+    const applied = applyUploadedFiles({ takenAt: at(0) }, [report], { visibleIds });
+    expect(applied.rendered).toEqual([report]);
+    expect(applied.snapshot.uploadedFiles).toEqual({ notes: [], value: [report] });
     expect(applied.tail).toBeUndefined();
   });
 
   it('keeps the snapshot value and sends the change to the tail mid-run', () => {
     const start = snapshot();
-    const applied = applySandboxFact(start, 'placement', null, { visibleIds });
-    expect(applied.rendered).toEqual(drive);
+    const applied = applyUploadedFiles(start, [], { visibleIds });
+    expect(applied.rendered).toEqual([report]);
     expect(applied.snapshot).toBe(start);
-    expect(applied.tail).toEqual({ value: null });
+    expect(applied.tail).toEqual({ value: [] });
   });
 
   it('notes the change on the continuing turn instead of the tail', () => {
-    const applied = applySandboxFact(snapshot(), 'placement', null, {
-      continuingOn: 'u2',
-      visibleIds,
-    });
-    expect(applied.rendered).toEqual(drive);
-    expect(applied.snapshot.placement?.notes).toEqual([{ messageId: 'u2', value: null }]);
+    const applied = applyUploadedFiles(snapshot(), [], { continuingOn: 'u2', visibleIds });
+    expect(applied.rendered).toEqual([report]);
+    expect(applied.snapshot.uploadedFiles?.notes).toEqual([{ messageId: 'u2', value: [] }]);
     expect(applied.tail).toBeUndefined();
   });
 
   it('does not repeat a change an earlier visible note already states', () => {
     const start = snapshot({
-      placement: { notes: [{ messageId: 'u1', value: null }], value: drive },
+      uploadedFiles: { notes: [{ messageId: 'u1', value: [] }], value: [report] },
     });
-    const applied = applySandboxFact(start, 'placement', null, { continuingOn: 'u2', visibleIds });
+    const applied = applyUploadedFiles(start, [], { continuingOn: 'u2', visibleIds });
     expect(applied.snapshot).toBe(start);
     expect(applied.tail).toBeUndefined();
   });
@@ -118,36 +113,28 @@ describe('applySandboxFact', () => {
   it('ignores a reordered file list', () => {
     const other = { name: 'a.txt' };
     const start = snapshot({ uploadedFiles: { notes: [], value: [report, other] } });
-    const applied = applySandboxFact(start, 'uploadedFiles', [other, report], { visibleIds });
-    expect(applied.tail).toBeUndefined();
+    expect(applyUploadedFiles(start, [other, report], { visibleIds }).tail).toBeUndefined();
   });
 
   it('ignores a reordered file list with repeated names', () => {
     const small = { name: 'image.png', size: 1 };
     const large = { name: 'image.png', size: 2 };
     const start = snapshot({ uploadedFiles: { notes: [], value: [small, large] } });
-    const applied = applySandboxFact(start, 'uploadedFiles', [large, small], { visibleIds });
-    expect(applied.tail).toBeUndefined();
+    expect(applyUploadedFiles(start, [large, small], { visibleIds }).tail).toBeUndefined();
   });
 });
 
 describe('sandboxChangesByMessage', () => {
-  it('renders both facts noted on one message into one note', () => {
+  it('renders the files noted on a message', () => {
     const notes = sandboxChangesByMessage(
-      snapshot({
-        placement: { notes: [{ messageId: 'u2', value: null }], value: drive },
-        uploadedFiles: { notes: [{ messageId: 'u2', value: [report] }], value: [] },
-      }),
+      snapshot({ uploadedFiles: { notes: [{ messageId: 'u2', value: [report] }], value: [] } }),
     );
     expect(Object.keys(notes!)).toEqual(['u2']);
-    expect(notes!.u2).toContain('Files created here are temporary');
     expect(notes!.u2).toContain('/mnt/data/report.csv');
   });
 
   it('says when every uploaded file is gone', () => {
-    expect(formatSandboxChanges({ uploadedFiles: { value: [] } })).toContain(
-      'No user-uploaded files',
-    );
+    expect(formatSandboxChanges([])).toContain('No user-uploaded files');
   });
 });
 
@@ -170,12 +157,10 @@ describe('createSandboxContextResolver', () => {
     files,
     messages: turnMessages = messages,
     pinned,
-    placement,
   }: {
     files: { name: string; size?: number; url?: string }[];
     messages?: typeof messages;
     pinned?: SandboxContextSnapshot;
-    placement: typeof drive | undefined;
   }) => {
     const bindSandboxContext = vi.fn();
     const resolver = createSandboxContextResolver({
@@ -187,36 +172,29 @@ describe('createSandboxContextResolver', () => {
     });
     const facts = await gatherContextFacts(
       request as never,
-      resolver.wrap({
-        listSandboxFiles: async () => files,
-        resolveSandboxPersistence: async () => placement,
-      }),
+      resolver.wrap({ listSandboxFiles: async () => files }),
     );
     return { bindSandboxContext, facts, outcome: await resolver.finish() };
   };
 
   it('pins and stores the snapshot on the first step', async () => {
-    const { bindSandboxContext } = await step({ files: [], placement: drive });
+    const { bindSandboxContext } = await step({ files: [report] });
     const pinned = bindSandboxContext.mock.calls[0][0];
-    expect(pinned.placement).toEqual({ notes: [], value: drive });
+    expect(pinned.uploadedFiles).toEqual({ notes: [], value: [report] });
     expect(redisSet).toHaveBeenCalledWith({ agentId: 'agent-1', topicId: 't1' }, pinned);
   });
 
-  it('keeps the system-prompt variables when the folder is cleared and a file uploaded mid-run', async () => {
-    const first = await step({ files: [], placement: drive });
+  it('keeps the system-prompt list when a file is uploaded mid-run', async () => {
+    const first = await step({ files: [] });
     const pinned = first.bindSandboxContext.mock.calls[0][0];
 
-    const second = await step({ files: [report], pinned, placement: undefined });
-    expect(second.facts.variables.sandbox_workspace).toBe(first.facts.variables.sandbox_workspace);
+    const second = await step({ files: [report], pinned });
     expect(second.facts.variables.sandbox_uploaded_files).toBe('');
     expect(second.bindSandboxContext).not.toHaveBeenCalled();
     expect(redisGet).toHaveBeenCalledTimes(1);
     expect(second.outcome.tail?.wrapper.tag).toBe('sandbox_changes');
     expect(second.outcome.tail?.content).toEqual({
-      text: formatSandboxChanges({
-        placement: { value: null },
-        uploadedFiles: { value: [report] },
-      }),
+      text: formatSandboxChanges([report]),
       type: 'text',
     });
   });
@@ -224,7 +202,6 @@ describe('createSandboxContextResolver', () => {
   it('keeps only the rendered file fields, so a re-signed url is not a change', async () => {
     const first = await step({
       files: [{ ...report, url: 'https://s3/report.csv?sig=1' }],
-      placement: drive,
     });
     const pinned = first.bindSandboxContext.mock.calls[0][0];
     expect(pinned.uploadedFiles).toEqual({ notes: [], value: [report] });
@@ -232,7 +209,6 @@ describe('createSandboxContextResolver', () => {
     const second = await step({
       files: [{ ...report, url: 'https://s3/report.csv?sig=2' }],
       pinned,
-      placement: drive,
     });
     expect(second.outcome.tail).toBeUndefined();
   });
@@ -247,9 +223,8 @@ describe('createSandboxContextResolver', () => {
     ];
 
     const { bindSandboxContext, outcome } = await step({
-      files: [],
+      files: [report],
       messages: warmTurn,
-      placement: drive,
     });
 
     expect(bindSandboxContext).toHaveBeenCalledWith(stored);

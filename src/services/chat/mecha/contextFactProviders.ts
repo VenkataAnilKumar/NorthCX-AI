@@ -1,14 +1,12 @@
 import { AGENT_PLAN_FILE_TYPE, isDesktop } from '@northcx/const';
 import type { AvailablePluginInfo } from '@northcx/context-engine';
-import type { ContextFactProviders, ContextFactRequest, CredentialSummary } from '@northcx/mecha';
+import type { ContextFactProviders, ContextFactRequest } from '@northcx/mecha';
 import { type AgentShareVisitorContext, getOptedInPluginIds } from '@northcx/types';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { lambdaClient } from '@/libs/trpc/client';
 import { agentDocumentService } from '@/services/agentDocument';
 import { messageService } from '@/services/message';
 import { notebookService } from '@/services/notebook';
-import { sandboxStorageService } from '@/services/sandboxStorage';
 import { getAgentStoreState } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { getChatGroupStoreState } from '@/store/agentGroup';
@@ -21,11 +19,7 @@ import { electronSyncSelectors } from '@/store/electron/selectors';
 import { getServerConfigStoreState } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { getToolStoreState } from '@/store/tool';
-import {
-  composioStoreSelectors,
-  northcxSkillStoreSelectors,
-  pluginSelectors,
-} from '@/store/tool/selectors';
+import { composioStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import { getUserStoreState } from '@/store/user';
@@ -57,10 +51,9 @@ interface StoredTopicOwnership {
 /** Which connector families this deployment offers, as the server config reports. */
 export const resolveBrowserConnectorFeatures = (): ContextFactRequest['features'] => {
   const serverConfig = getServerConfigStoreState();
-  if (!serverConfig) return { composio: false, northcxSkill: false };
+  if (!serverConfig) return { composio: false };
   return {
     composio: serverConfigSelectors.enableComposio(serverConfig),
-    northcxSkill: serverConfigSelectors.enableNorthCXSkill(serverConfig),
   };
 };
 
@@ -206,18 +199,7 @@ export const createBrowserContextFactProviders = ({
     for (const server of composioStoreSelectors.getServers(toolState)) {
       if (server.status === ComposioServerStatus.ACTIVE) connected.add(server.identifier);
     }
-    for (const server of northcxSkillStoreSelectors.getServers(toolState)) {
-      connected.add(server.identifier);
-    }
     return connected;
-  },
-
-  // The server resolves the scope from the verified workspace header: the
-  // workspace's shared organization creds inside a workspace, personal
-  // creds otherwise — the same rule the server runtime applies.
-  listCredentials: async () => {
-    const result = await lambdaClient.market.creds.listForContext.query();
-    return result.data as CredentialSummary[];
   },
 
   // Custom connectors (every install now) and the custom plugin rows older
@@ -270,16 +252,6 @@ export const createBrowserContextFactProviders = ({
     chatSelectors
       .currentUserFiles(getChatStoreState())
       .map((file) => ({ name: file.name, size: file.size })),
-
-  // Asked of the server, because the placement follows an entitlement only it
-  // can resolve. Left unimplemented, the prompt described a disposable sandbox
-  // to a run that had a persistent directory, and the model — told its files
-  // would not survive — cloned into /tmp.
-  resolveSandboxPersistence: async () => {
-    const topicId = getChatStoreState().activeTopicId ?? undefined;
-    const placement = await sandboxStorageService.resolveSessionPlacement({ topicId });
-    return placement ?? undefined;
-  },
 
   listTopicMessages: async (topic) => {
     const msgs = await messageService.getMessages({

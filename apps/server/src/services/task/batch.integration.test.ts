@@ -2,7 +2,6 @@
 import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import {
-  applyTaskReposSelection,
   readTaskExecutionConfig,
   type TaskActivityLogType,
   toTaskExecutionConfigPatch,
@@ -92,9 +91,11 @@ describe('TaskBatchService (real PostgreSQL)', () => {
       for (const task of withRepos) {
         await model.updateTaskConfig(task.id, {
           checkpoint: { onAgentRequest: true },
-          execution: toTaskExecutionConfigPatch(
-            applyTaskReposSelection(undefined, ['northcx/northcx']),
-          ),
+          execution: toTaskExecutionConfigPatch({
+            repos: ['northcx/northcx'],
+            workingDirectory: 'northcx/northcx',
+            workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+          }),
         });
       }
       const [unassigned] = await createTasks(1, {

@@ -7,7 +7,6 @@ import AutomationsSkeleton from './Automations';
 import BillingSkeleton from './Billing';
 import ConversationSkeleton from './Conversation';
 import CreditsSkeleton from './Credits';
-import CredsSkeleton from './Creds';
 import DevicesSkeleton from './Devices';
 import HotkeySkeleton from './Hotkey';
 import LabelsSkeleton from './Labels';
@@ -43,7 +42,6 @@ export const SETTINGS_TAB_SKELETONS: Partial<Record<SettingsTabs, SettingsTabSke
   [SettingsTabs.Billing]: BillingSkeleton,
   [SettingsTabs.Conversation]: ConversationSkeleton,
   [SettingsTabs.Credits]: CreditsSkeleton,
-  [SettingsTabs.Creds]: CredsSkeleton,
   [SettingsTabs.Devices]: DevicesSkeleton,
   [SettingsTabs.Hotkey]: HotkeySkeleton,
   [SettingsTabs.Labels]: LabelsSkeleton,

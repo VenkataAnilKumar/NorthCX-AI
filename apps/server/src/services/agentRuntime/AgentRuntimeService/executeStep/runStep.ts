@@ -6,7 +6,6 @@ import type { MessageRowCache } from '@/database/models/message';
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
 
 import { isSuccessLikeCompletionReason } from '../../CompletionLifecycle';
-import { stepChangedCredentials } from '../../credentialFacts';
 import { logToolCallPc } from '../../formalObservation';
 import { buildStepPresentation, formatTokenCount } from '../../stepPresentation';
 import type { DeferredMessagePatch } from '../../types';
@@ -273,15 +272,6 @@ export async function saveAndPublishStep(
         });
       }
     }
-  }
-
-  // A credential the run just saved or connected changes the list the next
-  // step must show, so the snapshot frozen at creation no longer holds.
-  // Dropped before the save below — that write is what the next step
-  // reloads, and nothing else persists the state on a plain step.
-  if (stepChangedCredentials(stepResult.nextContext) && stepResult.newState.operationCredentials) {
-    stepResult.newState.operationCredentials = undefined;
-    log('[%s][%d] Credentials changed in-run; dropped the snapshot', operationId, stepIndex);
   }
 
   // Save state, coordinator will handle event sending automatically. This is

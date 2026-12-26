@@ -3,11 +3,7 @@ import { applicableAgentDeviceOverride } from '@northcx/types';
 import { useState } from 'react';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
-import {
-  applyWebDefaultTarget,
-  isSandboxDefaultAvailable,
-  resolveExecutionTarget,
-} from '@/helpers/executionTarget';
+import { applyWebDefaultTarget, resolveExecutionTarget } from '@/helpers/executionTarget';
 import { getGatewayServerConfig, useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
@@ -66,10 +62,7 @@ export const useExecutionScope = (agentId: string): ExecutionScopeView => {
     !isDesktop &&
     deviceRoutingAvailable &&
     !!serverConfig?.deviceGatewayConfigured &&
-    isSandboxDefaultAvailable(
-      serverConfig?.sandbox ?? 'market',
-      !!serverConfig?.enableMarketTrustedClient,
-    );
+    !!serverConfig.enableSandbox;
   const followerConfig = applyWebDefaultTarget(sharedAgencyConfig, {
     isHetero: isModelOnlyHetero,
     sandboxAvailable: webSandboxDefaultAvailable,

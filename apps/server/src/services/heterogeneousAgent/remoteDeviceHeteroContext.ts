@@ -1,18 +1,14 @@
-import type { ConversationHistoryEntry } from './cloudHeteroContext';
 import type { UnansweredUserTurn } from './unansweredUserTurns';
 import { formatUnansweredUserTurns } from './unansweredUserTurns';
 
+export interface ConversationHistoryEntry {
+  content: string;
+  role: 'assistant' | 'user';
+}
+
 /**
  * Builds the system context injected before every user prompt for hetero runs
- * dispatched to a **remote device** (`lh connect`), as opposed to a cloud
- * sandbox.
- *
- * Unlike {@link buildCloudHeteroContext}, this deliberately strips all the
- * cloud-sandbox boilerplate (ephemeral `/workspace`, pre-cloned repo list,
- * "commit-or-lose-your-work" warnings, injected GITHUB_TOKEN). None of that
- * applies to a device run, so injecting it would actively mislead the agent.
- *
- * What remains is only what's genuinely useful on a device:
+ * dispatched to a **remote device** (`lh connect`):
  * - the agent-level static context (workspace conventions / rules),
  * - the agent's learned expertise, when the session starts fresh,
  * - the selected git worktree, which is not the process cwd,
@@ -40,7 +36,8 @@ export function buildRemoteDeviceHeteroContext(params: {
   conversationHistory?: ConversationHistoryEntry[];
   /**
    * The agent's learned expertise (`buildHeteroExpertiseContext`). Only for a
-   * session that starts fresh, as with {@link buildCloudHeteroContext}.
+   * session that starts fresh: a resumed CLI session already carries it from
+   * its first turn, and repeating it would add a copy every turn.
    */
   expertiseContext?: string;
   /** Repositories selected on the topic, not paths on the device. */
@@ -88,7 +85,7 @@ export function buildRemoteDeviceHeteroContext(params: {
   }
 
   // --- Previous conversation context (injected when session was reset) ---
-  // Mirrors buildCloudHeteroContext truncation: user 1 KB, assistant 2 KB.
+  // Truncated per message: user 1 KB, assistant 2 KB.
   if (conversationHistory && conversationHistory.length > 0) {
     const USER_MAX = 1024;
     const ASST_MAX = 2048;

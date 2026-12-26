@@ -33,32 +33,6 @@ export default defineFixtures({
         serverStatus: 'active',
       },
     }),
-    searchMarketTools: single({
-      pluginState: {
-        query: 'browser',
-        tools: [
-          {
-            author: 'NorthCX',
-            description: 'Search and crawl web pages with configurable engines.',
-            icon: '🌐',
-            identifier: 'northcx-web-browsing',
-            installed: true,
-            name: 'Web Browsing',
-            tags: ['search', 'crawl'],
-          },
-          {
-            author: 'NorthCX',
-            description: 'Run code and inspect local files inside a sandbox.',
-            icon: '🧪',
-            identifier: 'northcx-cloud-sandbox',
-            installed: false,
-            name: 'Cloud Sandbox',
-            tags: ['files', 'code'],
-          },
-        ],
-        totalCount: 2,
-      },
-    }),
     updateAgentConfig: single({
       pluginState: {
         config: {

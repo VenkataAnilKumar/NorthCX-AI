@@ -3,7 +3,6 @@
 import type { TaskExecutionConfig, WorkingDirConfig } from '@northcx/types';
 import {
   applyTaskDirectorySelection,
-  applyTaskReposSelection,
   applyTaskTargetSelection,
   hasTaskExecutionSelection,
 } from '@northcx/types';
@@ -60,7 +59,7 @@ export const useTaskExecutionSelection = ({
   const target = useTaskRunTarget(agentId, value?.boundDeviceId, { canPinPrivateDevices });
   const { deviceId, devices, inheritedDeviceId, inheritedDirectory } = target;
 
-  // "Not following" with nothing picked yet — a cloud agent before any repo, or
+  // "Not following" with nothing picked yet — an agent with no computer, or
   // a pin just removed — stores nothing, which is indistinguishable from
   // following. Held here so the pickers stay open until the user switches back:
   // only the switch returns a task to the agent, never clearing a picker.
@@ -79,7 +78,7 @@ export const useTaskExecutionSelection = ({
 
   // A picker is only on screen while the task is off the agent, so every pick
   // keeps it there — including one that clears the last selection of a task
-  // restored with a saved device or repo, which would otherwise read as
+  // restored with a saved device, which would otherwise read as
   // "following" and hide the very picker being used.
   const emitPick = useCallback(
     (next?: TaskExecutionConfig) => {
@@ -113,13 +112,6 @@ export const useTaskExecutionSelection = ({
     [emitPick, value],
   );
 
-  const changeRepos = useCallback(
-    (repos?: string[]) => {
-      emitPick(applyTaskReposSelection(value, repos));
-    },
-    [emitPick, value],
-  );
-
   const changeDirectory = useCallback(
     (config?: WorkingDirConfig) => {
       // The path lives on the run's machine; pin it so the directory never
@@ -129,5 +121,5 @@ export const useTaskExecutionSelection = ({
     [deviceId, emitPick, value],
   );
 
-  return { changeDevice, changeDirectory, changeFollowing, changeRepos, following, target };
+  return { changeDevice, changeDirectory, changeFollowing, following, target };
 };

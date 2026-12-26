@@ -192,8 +192,8 @@ const ApprovalActions = memo<ApprovalActionsProps>(
           ?.api?.find((api) => api.name === apiName)?.humanIntervention,
     );
     const allowListRememberable = useMemo(
-      () => canRememberViaAllowList({ apiName, config: interventionConfig, identifier, toolArgs }),
-      [apiName, identifier, interventionConfig, toolArgs],
+      () => canRememberViaAllowList({ config: interventionConfig, toolArgs }),
+      [interventionConfig, toolArgs],
     );
     const hasToolRemember = !!rememberOption;
     // Ordered choices drive both the numbered rows and the 1/2/3 shortcuts.
@@ -275,10 +275,8 @@ const ApprovalActions = memo<ApprovalActionsProps>(
                 editedArguments,
                 isCovered: (sibling) =>
                   isCoveredByRemember({
-                    apiName: sibling.apiName,
                     audit,
                     config: interventionConfig,
-                    identifier: sibling.identifier,
                     rememberAction,
                     toolArgs: safeParseJSON(sibling.requestArgs) ?? {},
                   }),
@@ -335,9 +333,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
           editedArguments,
           isCovered: async (sibling) =>
             canRememberViaAllowList({
-              apiName: sibling.apiName,
               config: interventionConfig,
-              identifier: sibling.identifier,
               toolArgs: safeParseJSON(sibling.requestArgs) ?? {},
             }),
         });

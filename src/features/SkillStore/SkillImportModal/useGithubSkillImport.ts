@@ -9,7 +9,8 @@ import { useToolStore } from '@/store/tool';
 export interface GithubSkillImportFailure {
   /** Raw message from the server, folded behind "Show details". */
   details?: string;
-  recovery?: 'access' | 'connect';
+  /** The repository or branch does not exist, or is private. */
+  notFound?: boolean;
   stage: 'find' | 'import' | 'refresh';
 }
 
@@ -17,14 +18,13 @@ const detailsOf = (err: unknown) => (err instanceof Error ? err.message : String
 
 const importFailure = (error: unknown, stage: 'find' | 'import'): GithubSkillImportFailure => {
   const { code } = normalizeAsyncError(error);
-  if (code === 'PRECONDITION_FAILED') return { recovery: 'connect', stage };
   const details = detailsOf(error);
   // Older discovery endpoints return this GitHub error as an internal error.
   if (
     code === 'NOT_FOUND' ||
     (stage === 'find' && details === 'GitHub repository or ref not found')
   )
-    return { recovery: 'access', stage };
+    return { notFound: true, stage };
   return { details, stage };
 };
 
@@ -73,12 +73,6 @@ export const useGithubSkillImport = () => {
     }
   };
 
-  const resumeAfterConnect = () => {
-    if (failure?.stage === 'find') return discover();
-    // A batch still needs an explicit import. Keep its pinned commit and selection.
-    setFailure(undefined);
-  };
-
   const refreshLibrary = async () => {
     setPending('refresh');
     setFailure(undefined);
@@ -125,7 +119,6 @@ export const useGithubSkillImport = () => {
     query,
     refreshLibrary,
     results,
-    resumeAfterConnect,
     scan,
     selected,
     setQuery,

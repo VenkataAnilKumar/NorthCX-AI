@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { TaskExecutionConfig } from './execution';
 import {
   applyTaskDirectorySelection,
-  applyTaskReposSelection,
   applyTaskTargetSelection,
   clearTaskDirectorySelection,
   clearTaskReposSelection,
@@ -95,15 +95,6 @@ describe('toTaskExecutionConfigPatch', () => {
 });
 
 describe('directory axis', () => {
-  it('a repo selection writes the directory as a github repo', () => {
-    expect(applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['northcx/northcx'])).toEqual({
-      boundDeviceId: 'device-a',
-      repos: ['northcx/northcx'],
-      workingDirectory: 'northcx/northcx',
-      workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
-    });
-  });
-
   it('a directory selection drops the repo — a path is not a repo', () => {
     // The bug this guards: pinning a machine while keeping a repo selection
     // stores a repo identifier as the run's directory on that machine.
@@ -158,7 +149,12 @@ describe('directory axis', () => {
 
 describe('applyTaskTargetSelection', () => {
   it('clears the directory when the target really changes', () => {
-    const pinnedA = applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['northcx/northcx']);
+    const pinnedA: TaskExecutionConfig = {
+      boundDeviceId: 'device-a',
+      repos: ['northcx/northcx'],
+      workingDirectory: 'northcx/northcx',
+      workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+    };
 
     expect(applyTaskTargetSelection(pinnedA, 'device-b')).toEqual({
       boundDeviceId: 'device-b',
@@ -204,9 +200,12 @@ describe('clearTaskReposSelection', () => {
     // Reassigning a task must not carry the previous agent's repos into the new
     // agent's runs — the identifier is resolved by that agent's provider env.
     expect(
-      clearTaskReposSelection(
-        applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['northcx/northcx']),
-      ),
+      clearTaskReposSelection({
+        boundDeviceId: 'device-a',
+        repos: ['northcx/northcx'],
+        workingDirectory: 'northcx/northcx',
+        workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+      }),
     ).toEqual({
       boundDeviceId: 'device-a',
       repos: undefined,

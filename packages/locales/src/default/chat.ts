@@ -320,21 +320,6 @@ export default {
   'confirmRemoveSessionItemAlertWithOthersCount_other':
     'This assistant has {{count}} topics started by other members. Deleting the assistant moves those topics and their comments to the trash too, not just your own. They can be restored within 30 days.',
   'confirmRemoveSessionSuccess': 'Assistant removed successfully',
-  'credentialRequest.allow': 'Allow',
-  'credentialRequest.allowedHint':
-    'Allowed: the assistant has these in its environment from its next run in this conversation.',
-  'credentialRequest.continueMessage': 'I allowed {{keys}}. Please continue.',
-  'credentialRequest.dismiss': 'Not now',
-  'credentialRequest.dismissedHint': 'Closed without allowing.',
-  'credentialRequest.failed': "Couldn't update this request. Try again",
-  'credentialRequest.hint':
-    'Save each key to your vault, then allow it. The assistant never sees the values; they are in its environment from its next run here.',
-  'credentialRequest.reopen': 'Reopen',
-  'credentialRequest.revoke': 'Take back',
-  'credentialRequest.revokedHint': 'Taken back: the assistant no longer gets these here.',
-  'credentialRequest.save': 'Save',
-  'credentialRequest.saved': 'Saved',
-  'credentialRequest.title': 'The assistant needs keys',
   'defaultAgent': 'Default assistant',
   'defaultGroupChat': 'Group',
   'defaultList': 'Default list',
@@ -855,10 +840,6 @@ export default {
     'The assistant session is kept in the current working directory. After switching, the previous context is restored when you send the first message in the new directory, but the restore may be lossy. Paths mentioned earlier still point to the previous directory.',
   'heteroAgent.switchCwd.ok': 'Switch directory',
   'heteroAgent.switchCwd.title': 'Switch working directory?',
-  'heteroAgent.cloudNotConfigured.action': 'Configure',
-  'heteroAgent.cloudNotConfigured.desc':
-    'Configure your Claude Code token in assistant profile to start sending messages.',
-  'heteroAgent.cloudNotConfigured.title': 'Cloud credentials required',
   'heteroAgent.apiMode.agentUnsupported': '{{name}} does not support NorthCX provider binding.',
   'heteroAgent.apiMode.configMissing':
     'Provider binding requires a provider and model. Open the assistant profile to configure it.',
@@ -885,15 +866,11 @@ export default {
     'The provider "{{providerId}}" does not expose a protocol supported by {{agentType}}.',
   'heteroAgent.apiMode.providerUnavailable':
     'The provider "{{providerId}}" is disabled or no longer available.',
-  'heteroAgent.cloudRepo.sectionTitle': 'Repositories',
-  'heteroAgent.cloudRepo.notSet': 'No repo selected',
-  'heteroAgent.cloudRepo.noRepos': 'No repositories configured. Add them in assistant settings.',
-  'heteroAgent.cloudRepo.multiSelected': '{{count}} repos selected',
   'heteroAgent.executionTarget.selectRequired.desc':
     'Choose where this assistant runs in the environment menu below, then send.',
   'heteroAgent.executionTarget.selectRequired.title': 'No execution environment selected',
   'heteroAgent.executionTarget.unselected': 'Not selected',
-  'heteroAgent.executionTarget.sandboxUnsupported':
+  'heteroAgent.executionTarget.deviceOnly':
     '{{name}} currently runs only on a local or connected device',
   'heteroAgent.executionTarget.scope.fixedNote': 'Admins fixed the environment for everyone.',
   'heteroAgent.executionTarget.scope.ownPickNote':
@@ -948,7 +925,6 @@ export default {
   'heteroAgent.executionTarget.personalGroup': 'Private devices',
   'heteroAgent.executionTarget.sandbox': 'Cloud sandbox',
   'heteroAgent.executionTarget.sandboxDesc': 'Runs in the cloud, no machine needed',
-  'heteroAgent.executionTarget.sandboxFreeTag': 'Free for now',
   'heteroAgent.executionTarget.workspaceGroup': 'Workspace devices',
   'heteroAgent.executionTarget.myDevicesGroup': 'Personal devices',
   'heteroAgent.executionTarget.cloudMachineCardDesc':
@@ -1366,18 +1342,15 @@ export default {
   'codeBuddyInstallGuide.reason': 'NorthCX could not start CodeBuddy: {{message}}',
   'codeBuddyInstallGuide.title': 'Install CodeBuddy CLI',
   'cliAuthGuide.actions.openDocs': 'Open sign-in guide',
-  'cliAuthGuide.actions.openCloudCredentials': 'Update cloud token',
   'cliAuthGuide.actions.openSystemTools': 'Open System tools',
   'cliAuthGuide.afterLogin':
     'After signing in again or refreshing credentials, retry your message. You can also re-detect in System tools.',
-  'cliAuthGuide.cloudAfterUpdate':
-    'Claude Code rejected the cloud credential. Generate a new token with `claude setup-token`, update it in the assistant profile, then retry your message.',
-  'cliAuthGuide.cloudAfterUpdateOther':
-    '{{name}} rejected the cloud credential. Update it in the assistant profile, then retry your message.',
+  'cliAuthGuide.afterLoginOnComputer': 'After signing in on that computer, retry your message.',
   'cliAuthGuide.desc':
     '{{name}} could not continue because its sign-in session expired or the credentials are invalid.',
   'cliAuthGuide.errorDetails': 'Error details',
   'cliAuthGuide.runCommand': 'Run this in terminal',
+  'cliAuthGuide.runCommandOnComputer': 'Run this in a terminal on the computer the assistant uses',
   'cliAuthGuide.title': 'Sign in to {{name}}',
   'cliOverloadedGuide.actions.retry': 'Retry',
   'cliOverloadedGuide.autoRetry.actions.cancel': 'Stop auto-retry',
@@ -1797,62 +1770,6 @@ export default {
   'memory.on.desc': 'Allow AI to actively search and manage your memories during conversation.',
   'memory.on.title': 'Enable memory tool',
   'memory.title': 'Memory',
-  'sandboxStorage.persistentUpsell': 'Persistent working directory',
-  'sandboxStorage.setUpEnvironmentDesc': 'A persistent directory lives in an environment',
-  'sandboxStorage.setUpEnvironment': 'Set up an environment',
-  'sandboxStorage.manage': 'Manage',
-  'sandboxStorage.kind.files': 'Files',
-  'sandboxStorage.kind.code': 'Code',
-  'sandboxStorage.copies': 'Copies',
-  'sandboxStorage.copyCount_one': '{{count}} copy',
-  'sandboxStorage.copyCount_other': '{{count}} copies',
-  'sandboxStorage.defaultCopy': 'Default',
-  'sandboxStorage.showCopies': 'Show copies',
-  'sandboxStorage.allCopiesBusy': 'Every copy is in use',
-  // An environment from before every environment got a default copy. Its
-  // creator gets the copy made on first pick; a colleague cannot make one.
-  'sandboxStorage.noCopyYetDesc': 'A copy is created the first time you pick it',
-  'sandboxStorage.noCopyColleagueDesc': 'Its creator has not set it up yet',
-  'sandboxStorage.createCopyFailed': 'This environment could not be prepared',
-  // Built from the environment's specification rather than copied from the
-  // copy that is busy: that one is held by a run, and its state is that run's.
-  'sandboxStorage.reopenCopy': 'Open another copy',
-  'sandboxStorage.reopenCopyDesc': 'Rebuilt from the environment configuration',
-  'sandboxStorage.reopenCopyFailed': 'Another copy could not be opened',
-  'sandboxStorage.environmentsUnavailable': 'Environments could not be loaded',
-  // One conversation at a time per instance: the execution plane takes a
-  // lease and answers the second writer with 409 INSTANCE_IN_USE, because
-  // two runs snapshotting one folder means whichever ends last silently
-  // discards the other's work. The tag says which rows that applies to before
-  // the first message meets the refusal.
-  'sandboxStorage.running': 'Running',
-  'sandboxStorage.runningHint':
-    'Something else is still running in this copy, so it cannot be picked here. It is released on its own roughly 15 minutes after that run goes quiet.',
-  'sandboxStorage.runningOwnHint': "This conversation's own run is using this copy.",
-  'sandboxStorage.runningHintStoppable':
-    'Something else is still running in this copy, so it cannot be picked here. It is released on its own roughly 15 minutes after that run goes quiet, or you can stop it now.',
-  'sandboxStorage.stop': 'Stop',
-  // A build holds the same single-writer lease a run does, so it is refused
-  // for the same reason — but it is not a conversation, and saying "running"
-  // would send someone looking for one.
-  'sandboxStorage.building': 'Building',
-  'sandboxStorage.buildFailed': 'Not built',
-  'sandboxStorage.instanceBusy':
-    '{{name}} is running in another conversation. This one keeps it, and picks it up when that run ends.',
-  // Pool captions inside a workspace, in the execution-target menu's words:
-  // which pool an environment is in decides who else can reach what a run
-  // leaves behind. A personal account has one pool and needs neither.
-  'sandboxStorage.privateGroup': 'Private environments',
-  'sandboxStorage.workspaceGroup': 'Workspace environments',
-  // Says where the hidden ones went. Dropped from the list rather than
-  // dimmed, the way the execution-target menu drops a workspace agent's
-  // personal devices, so this is the only place they are accounted for.
-  'sandboxStorage.publicAgentHint_one':
-    '{{count}} private environment is hidden — a public assistant can only use workspace environments. Publish it to use it here.',
-  'sandboxStorage.publicAgentHint_other':
-    '{{count}} private environments are hidden — a public assistant can only use workspace environments. Publish one to use it here.',
-  'sandboxStorage.privateInstanceBlocked':
-    '“{{name}}” is in a private environment, which a public assistant cannot use. This topic runs in a temporary working directory instead.',
   'search.grounding.imageSearchQueries': 'Image search keywords',
   'search.grounding.imageTitle': 'Found {{count}} images',
   'chatMode.agent': 'Assistant',
@@ -1864,13 +1781,6 @@ export default {
   'plus.search.off': 'Off',
   'plus.search.offDesc': '',
   'plus.addAttachments': 'Attachments',
-  'plus.vault.empty': 'No saved credentials yet',
-  'plus.vault.loadFailed': 'Couldn’t load credentials. Retry',
-  'plus.vault.loading': 'Loading…',
-  'plus.vault.new': 'New credential…',
-  'plus.vault.sharedBy': 'Shared by {{name}}',
-  'plus.vault.title': 'Vault',
-  'plus.vault.workspace': 'Workspace',
   'plus.title': 'Add',
   'plus.contextTooltip': 'Add files, tools, and more context…',
   'chatMode.agentCap.env': 'Runtime env',
@@ -2583,7 +2493,6 @@ export default {
   'taskList.breadcrumb.task': 'Task',
   'taskList.empty': 'No tasks yet',
   'taskList.emptyHero.greeting': 'What should we tackle today?',
-  'taskList.emptyHero.templatesTitle': 'Templates picked for you',
   'taskList.filter.add': 'Add filter',
   'taskList.filter.clear': 'Clear',
   'taskList.filter.clearAll': 'Clear filters',
@@ -2869,7 +2778,6 @@ export default {
     "When tools aren't authorized or configured, they won't work, and the assistant's capabilities may be limited or run into errors.",
   'task.title': 'Tasks',
   'toolAuth.remove': 'Remove',
-  'toolAuth.signIn': 'Sign in',
   'toolAuth.title': 'Authorize tools for this assistant',
   'topic.checkOpenNewTopic': 'Start a new topic?',
   'topic.checkSaveCurrentMessages': 'Do you want to save the current conversation as a topic?',
@@ -3501,8 +3409,6 @@ export default {
   'workingPanel.skills.manage.noneEnabled': 'No user skills enabled.',
   'workingPanel.skills.manage.title': 'Open assistant skill settings',
   'workingPanel.skills.title': 'Skills',
-  'workingPanel.files.openNeedsTopic':
-    'Send a message first — this environment’s files open once the conversation has a session.',
   'workingPanel.files.copyAbsolutePath': 'Copy path',
   'workingPanel.files.copyRelativePath': 'Copy relative path',
   'workingPanel.files.actions.copy': 'Copy',
@@ -3779,7 +3685,6 @@ export default {
     'The worktree is still being cleaned up. Try sending again in a moment.',
   'worktreeRestore.waiting': 'Waiting for the worktree cleanup to finish before restoring it…',
   'you': 'You',
-  'sandboxDrive.root': 'Root',
   'input.costEstimate.hintUsd': 'Estimated cost: about {{amount}}',
   'input.costEstimate.usdPerMillionTokens': '{{amount}} / 1M tokens',
   'resource.artifacts.history.restoreFailedRetry':

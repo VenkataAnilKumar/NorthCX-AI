@@ -1,4 +1,3 @@
-import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import {
   UserInteractionApiName,
@@ -7,10 +6,8 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import {
-  isApprovalBackedInteraction,
   isCustomInteractionIdentifier,
   prepareCustomInteractionSubmit,
-  toApprovalDecision,
 } from './customInteractionHandlers';
 
 describe('customInteractionHandlers', () => {
@@ -41,36 +38,4 @@ describe('customInteractionHandlers', () => {
       expect(isCustomInteractionIdentifier(type, 'askUserQuestion')).toBe(true);
     },
   );
-
-  describe('approval-backed forms (northcx-creds requestCredsInput)', () => {
-    it('renders as a custom form', () => {
-      expect(isApprovalBackedInteraction(CredsIdentifier, CredsApiName.requestCredsInput)).toBe(
-        true,
-      );
-      expect(isCustomInteractionIdentifier(CredsIdentifier, CredsApiName.requestCredsInput)).toBe(
-        true,
-      );
-      expect(isApprovalBackedInteraction(CredsIdentifier, CredsApiName.injectCredsToSandbox)).toBe(
-        false,
-      );
-    });
-
-    it('turns submit into a plain approval that drops the payload', () => {
-      const decision = toApprovalDecision({
-        payload: { OPENAI_API_KEY: 'sk-test-secret-value' },
-        type: 'submit',
-      });
-
-      expect(decision).toEqual({ type: 'approve' });
-      expect(JSON.stringify(decision)).not.toContain('sk-test-secret-value');
-    });
-
-    it('turns skip and cancel into reject-and-continue', () => {
-      expect(toApprovalDecision({ reason: 'not now', type: 'skip' })).toEqual({
-        reason: 'not now',
-        type: 'reject',
-      });
-      expect(toApprovalDecision({ type: 'cancel' })).toEqual({ reason: undefined, type: 'reject' });
-    });
-  });
 });

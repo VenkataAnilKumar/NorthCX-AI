@@ -32,7 +32,6 @@ import { browserRuntime } from './browser';
 import { calculatorRuntime } from './calculator';
 import { canvasRuntime } from './canvas';
 import { cloudSandboxRuntime } from './cloudSandbox';
-import { credsRuntime } from './creds';
 import { groupAgentBuilderRuntime } from './groupAgentBuilder';
 import { groupManagementRuntime } from './groupManagement';
 import { knowledgeBaseRuntime } from './knowledgeBase';
@@ -96,7 +95,6 @@ registerRuntimes([
   briefRuntime,
   taskRuntime,
   userInteractionRuntime,
-  credsRuntime,
   canvasRuntime,
   groupAgentBuilderRuntime,
   groupManagementRuntime,

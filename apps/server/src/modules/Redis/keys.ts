@@ -163,8 +163,6 @@ export const RedisKeys = {
    * Run lease scope — see {@link RedisKeyNamespace.AGENT_RUN}.
    */
   agentRun: {
-    managedCredentialCommand: (digest: string): string => `managed_credential_command:v2:${digest}`,
-    managedCredentialRun: (digest: string): string => `managed_credential_run:v1:${digest}`,
     /**
      * One user's in-flight run leases (field = holder id, value = expiry in ms).
      * Full key: agentRun:run_slots:v1:{userId}
@@ -385,12 +383,6 @@ export const RedisKeys = {
      */
     mcpRelayTarget: (userId: string, pool: string, connectorId: string, deviceId: string): string =>
       `mcp_relay_target:v1:${userId}:${pool}:${connectorId}:${deviceId}`,
-    /**
-     * One connected NorthCX skill's live tool list, per connection identity.
-     * Full key: sendPathCache:northcx_skill_tools:v1:{userId}:{providerId}:{identity}
-     */
-    northcxSkillTools: (userId: string, providerId: string, identity: string): string =>
-      `northcx_skill_tools:v1:${userId}:${providerId}:${identity}`,
     /**
      * Claim held by the one background rescan of a bound directory.
      * Full key: sendPathCache:workspace_rescan_claim:v1:{userId}:{pool}:{deviceId}:{cwd}

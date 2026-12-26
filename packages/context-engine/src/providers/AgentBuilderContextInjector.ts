@@ -37,8 +37,8 @@ export interface OfficialToolItem {
   installed?: boolean;
   /** Tool display name */
   name: string;
-  /** Tool type: 'builtin' for built-in tools, 'composio' for NorthCX Mcp servers, 'northcx-skill' for NorthCX Skill providers */
-  type: 'builtin' | 'composio' | 'northcx-skill';
+  /** Tool type: 'builtin' for built-in tools, 'composio' for NorthCX Mcp servers */
+  type: 'builtin' | 'composio';
 }
 
 /**
@@ -66,7 +66,7 @@ export interface AgentBuilderContext {
     tags?: string[];
     title?: string;
   };
-  /** Available official tools (builtin tools, Composio integrations, and NorthCXSkill providers) */
+  /** Available official tools (builtin tools and Composio integrations) */
   officialTools?: OfficialToolItem[];
 }
 
@@ -163,7 +163,6 @@ const defaultFormatAgentContext = (context: AgentBuilderContext): string => {
   if (context.officialTools && context.officialTools.length > 0) {
     const builtinTools = context.officialTools.filter((t) => t.type === 'builtin');
     const composioTools = context.officialTools.filter((t) => t.type === 'composio');
-    const northcxSkillTools = context.officialTools.filter((t) => t.type === 'northcx-skill');
 
     const toolsSections: string[] = [];
 
@@ -193,21 +192,6 @@ const defaultFormatAgentContext = (context: AgentBuilderContext): string => {
         })
         .join('\n');
       toolsSections.push(`  <composio_tools>\n${composioItems}\n  </composio_tools>`);
-    }
-
-    if (northcxSkillTools.length > 0) {
-      const northcxSkillItems = northcxSkillTools
-        .map((t) => {
-          const attrs = [
-            `id="${t.identifier}"`,
-            `installed="${t.installed ? 'true' : 'false'}"`,
-            `enabled="${t.enabled ? 'true' : 'false'}"`,
-          ].join(' ');
-          const desc = t.description ? ` - ${escapeXml(t.description)}` : '';
-          return `    <tool ${attrs}>${escapeXml(t.name)}${desc}</tool>`;
-        })
-        .join('\n');
-      toolsSections.push(`  <northcx_skill_tools>\n${northcxSkillItems}\n  </northcx_skill_tools>`);
     }
 
     if (toolsSections.length > 0) {

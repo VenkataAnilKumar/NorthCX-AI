@@ -152,7 +152,7 @@ export const registerWorkFromIntent = async ({
   sourceToolCallId?: string;
   /** Tool/plugin identifier supplied by the runtime event that produced this version. */
   sourceToolIdentifier: string;
-  /** Runtime event's concrete tool name; skills may override it with their own toolName. */
+  /** Runtime event's concrete tool name. */
   sourceToolName: string;
   state: Pick<AgentState, 'cost' | 'usage'>;
   threadId?: string | null;
@@ -172,7 +172,6 @@ export const registerWorkFromIntent = async ({
       {
         deleteDocumentWork: (params) => workModel.deleteDocumentWork(params),
         deleteTaskWork: (params) => workModel.deleteTaskWork(params),
-        handleSkillToolResult: (params) => workModel.handleSkillToolResult(params),
         registerCanvas: (params) => workModel.registerCanvas(params),
         registerDocument: (params) => workModel.registerDocument(params),
         registerTask: (params) => workModel.registerTask(params),

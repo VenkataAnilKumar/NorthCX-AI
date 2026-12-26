@@ -26,15 +26,8 @@ function expected(): Array<
 > {
   return [
     ['addDismissedCards', 'mutation', 11],
-    ['addIslandDismissals', 'mutation', 11],
-    ['confirmOnboardingUnderstanding', 'mutation', 14],
-    ['createOnboardingTasks', 'mutation', 13],
     ['finishOnboarding', 'mutation', 11],
     ['getNotificationSettings', 'query', 10],
-    ['getOnboardingTaskRecommendations', 'query', 13],
-    ['getOnboardingUnderstanding', 'query', 14],
-    ['getOrCreateOnboardingState', 'query', 10],
-    ['getSupportedUnderstandingProviders', 'query', 13],
     ['getUserActivitySummary', 'query', 10],
     ['getUserRegistrationDuration', 'query', 10],
     ['getUserSSOProviders', 'query', 10],
@@ -42,15 +35,12 @@ function expected(): Array<
     ['listSessions', 'query', 10],
     ['makeUserOnboarded', 'mutation', 10],
     ['resetSettings', 'mutation', 10],
-    ['retryOnboardingUnderstandingSource', 'mutation', 14],
-    ['reviseOnboardingUnderstanding', 'mutation', 14],
     ['revokeSession', 'mutation', 11],
     ['setFavoriteModel', 'mutation', 11],
     ['setHeteroPermissionModeDir', 'mutation', 11],
     ['setHeteroPlanModeDir', 'mutation', 11],
     ['setWorktreeModeDir', 'mutation', 11],
     ['signOutAllDevices', 'mutation', 10],
-    ['startOnboardingUnderstanding', 'mutation', 14],
     ['updateAvatar', 'mutation', 11],
     ['updateFullName', 'mutation', 11],
     ['updateGuide', 'mutation', 11],
@@ -64,6 +54,5 @@ function expected(): Array<
     ['updateToolIntervention', 'mutation', 11],
     ['updateUninstalledBuiltinTools', 'mutation', 11],
     ['updateUsername', 'mutation', 11],
-    ['watchOnboardingGenerationProgress', 'subscription', 13],
   ];
 }

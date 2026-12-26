@@ -26,17 +26,9 @@ export class ProjectFilePrivateAction {
       actionPrefix: 'projectFile/projectIndex',
       // An absent result is a terminal "nothing to read there", not a dropped
       // response: the engine skips `isMissing` for `undefined` heads.
-      fetcher: async ({
-        deviceId,
-        dirPath,
-        sandboxEphemeral,
-        sandboxInstanceId,
-        sandboxTopicId,
-      }) => {
+      fetcher: async ({ deviceId, dirPath, sandboxTopicId }) => {
         const result = await projectFileService.getProjectFileIndex({
           deviceId,
-          sandboxEphemeral,
-          sandboxInstanceId,
           sandboxTopicId,
           scope: dirPath,
         });
@@ -44,7 +36,7 @@ export class ProjectFilePrivateAction {
         // confirmed empty directory: the device router collapses offline /
         // timeout to `null`. Throw so the replica keeps its cached tree and
         // exposes the refresh error instead of deleting the saved row.
-        if (deviceId && !sandboxInstanceId && !sandboxTopicId && !result) {
+        if (deviceId && !sandboxTopicId && !result) {
           throw new Error('The device did not return a project index');
         }
         return result ?? null;

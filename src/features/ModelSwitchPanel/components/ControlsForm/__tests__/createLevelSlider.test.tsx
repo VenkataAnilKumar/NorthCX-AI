@@ -10,18 +10,6 @@ vi.mock('@/store/agent', () => ({
   }),
 }));
 
-vi.mock('../../../hooks/useAgentId', () => ({
-  useAgentId: vi.fn(() => {
-    throw new Error('useAgentId should not be called in controlled mode');
-  }),
-}));
-
-vi.mock('../../../hooks/useUpdateAgentConfig', () => ({
-  useUpdateAgentConfig: vi.fn(() => {
-    throw new Error('useUpdateAgentConfig should not be called in controlled mode');
-  }),
-}));
-
 const TEST_LEVELS = ['low', 'medium', 'high'] as const;
 type TestLevel = (typeof TEST_LEVELS)[number];
 

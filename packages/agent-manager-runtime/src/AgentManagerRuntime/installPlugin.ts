@@ -1,5 +1,5 @@
-import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
-import { resolveConnectorCatalogItem } from '@northcx/const';
+import type { ComposioAppType } from '@northcx/const';
+import { getComposioAppByIdentifier } from '@northcx/const';
 import {
   type BuiltinToolResult,
   parsePluginEntry,
@@ -13,19 +13,16 @@ import { getToolStoreState } from '@/store/tool';
 import {
   builtinToolSelectors,
   composioStoreSelectors,
-  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import type { ComposioServer } from '@/store/tool/slices/composioStore/types';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import type { NorthCXSkillServer } from '@/store/tool/slices/northcxSkillStore/types';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 import { getUserStoreState } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
 import type { IAgentService, InstallPluginParams, InstallPluginState } from '../types';
 import { handleErrorWithState } from './errors';
-import { openComposioOAuthWindowAndWait, openNorthCXSkillOAuthWindowAndWait } from './oauthWindow';
+import { openComposioOAuthWindowAndWait } from './oauthWindow';
 
 /**
  * Turn on a builtin tool, a connector or an installed plugin for an agent,
@@ -47,15 +44,9 @@ export const installPlugin = async (
     const isComposioEnabled =
       typeof window !== 'undefined' &&
       window.global_serverConfigStore?.getState()?.serverConfig?.enableComposio;
-    const isNorthCXSkillEnabled =
-      typeof window !== 'undefined' &&
-      window.global_serverConfigStore?.getState()?.serverConfig?.enableNorthCXSkill;
-    const connector = resolveConnectorCatalogItem(identifier, {
-      composio: Boolean(isComposioEnabled),
-      northcx: Boolean(isNorthCXSkillEnabled),
-    });
+    const composioApp = isComposioEnabled ? getComposioAppByIdentifier(identifier) : undefined;
 
-    if (connector?.type === 'composio') {
+    if (composioApp) {
       const composioServer = composioStoreSelectors
         .getServers(toolState)
         .find((s) => s.identifier === identifier);
@@ -63,21 +54,8 @@ export const installPlugin = async (
         agentService,
         agentId,
         identifier,
-        connector.serverType,
+        composioApp,
         composioServer,
-      );
-    }
-
-    if (connector?.type === 'northcx') {
-      const northcxSkillServer = northcxSkillStoreSelectors
-        .getServers(toolState)
-        .find((s) => s.identifier === identifier);
-      return await handleNorthCXSkillInstall(
-        agentService,
-        agentId,
-        identifier,
-        connector.provider,
-        northcxSkillServer,
       );
     }
 
@@ -288,86 +266,6 @@ const handleComposioInstall = async (
     state: {
       installed: false,
       pluginId: identifier,
-      success: false,
-    } as InstallPluginState,
-    success: false,
-  };
-};
-
-const handleNorthCXSkillInstall = async (
-  agentService: IAgentService,
-  agentId: string,
-  identifier: string,
-  providerInfo: NorthCXSkillProviderType,
-  server?: NorthCXSkillServer,
-): Promise<BuiltinToolResult> => {
-  if (server?.status === NorthCXSkillStatus.CONNECTED) {
-    await enablePluginForAgent(agentService, agentId, identifier);
-    return {
-      content: `Successfully enabled NorthCXSkill provider: ${providerInfo.label}`,
-      state: {
-        installed: true,
-        isNorthCXSkill: true,
-        pluginId: identifier,
-        pluginName: providerInfo.label,
-        serverStatus: 'connected',
-        success: true,
-      } as InstallPluginState,
-      success: true,
-    };
-  }
-
-  // Need OAuth authorization
-  // Skip redirectUri on desktop (app:// protocol) since the system browser can't navigate to it
-  const redirectUri =
-    typeof window !== 'undefined' && window.location.protocol.startsWith('http')
-      ? `${window.location.origin}/oauth/callback/success?provider=${encodeURIComponent(identifier)}`
-      : undefined;
-  const authInfo = await getToolStoreState().getNorthCXSkillAuthorizeUrl(identifier, {
-    redirectUri,
-  });
-
-  if (!authInfo.authorizeUrl) {
-    return {
-      content: `NorthCXSkill provider "${providerInfo.label}" requires OAuth authorization but no authorization URL is available.`,
-      state: {
-        installed: false,
-        isNorthCXSkill: true,
-        pluginId: identifier,
-        pluginName: providerInfo.label,
-        serverStatus: 'not_connected',
-        success: false,
-      } as InstallPluginState,
-      success: false,
-    };
-  }
-
-  const authResult = await openNorthCXSkillOAuthWindowAndWait(authInfo.authorizeUrl, identifier);
-
-  if (authResult.success) {
-    await enablePluginForAgent(agentService, agentId, identifier);
-    return {
-      content: `Successfully connected and enabled NorthCXSkill provider: ${providerInfo.label}`,
-      state: {
-        installed: true,
-        isNorthCXSkill: true,
-        pluginId: identifier,
-        pluginName: providerInfo.label,
-        serverStatus: 'connected',
-        success: true,
-      } as InstallPluginState,
-      success: true,
-    };
-  }
-
-  return {
-    content: `OAuth authorization was cancelled or failed for NorthCXSkill provider: ${providerInfo.label}. Please try again.`,
-    state: {
-      installed: false,
-      isNorthCXSkill: true,
-      pluginId: identifier,
-      pluginName: providerInfo.label,
-      serverStatus: 'not_connected',
       success: false,
     } as InstallPluginState,
     success: false,

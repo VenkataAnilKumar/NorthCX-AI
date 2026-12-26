@@ -45,7 +45,6 @@ import { pageListLoader } from '@/spa/router/pageListLoader';
 import { agentAccessLoader, agentGroupAccessLoader } from '@/spa/router/resourceAccessLoader';
 import { resourceRoute, skillPageRoute } from '@/spa/router/resourceRoutes';
 import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { settingsTabLoader } from '@/spa/router/statsPageLoader';
 import { taskWorkspaceChildren } from '@/spa/router/taskWorkspaceRoutes';
 import { createToolSettingsRoutes, legacyMarketplaceRoutes } from '@/spa/router/toolSettingsRoutes';
@@ -337,13 +336,9 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
         ],
         path: 'memory',
       },
-      // Old address of the vault.
-      { element: redirectElement('/settings/credential'), path: 'creds' },
       ...createToolSettingsRoutes((tab, Skeleton) =>
         createSettingsRouteMeta({ Skeleton, tab: tab as SettingsTabs }),
       ),
-      // Sandbox storage moved to Docs (`/resource/sandbox-storage`).
-      { element: <LegacySandboxStorageRedirect />, path: 'drive' },
       // Retired tab keys (`agent`, `image`, `common`, …) open their replacement.
       ...legacySettingsTabRedirects,
       // Devices list and detail are explicit routes so the page title resolves

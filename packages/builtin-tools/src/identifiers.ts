@@ -16,7 +16,6 @@ import { BrowserManifest } from '@northcx/builtin-tool-browser';
 import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@northcx/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
-import { CredsManifest } from '@northcx/builtin-tool-creds';
 import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
@@ -50,7 +49,6 @@ export const builtinToolIdentifiers: string[] = [
   CalculatorManifest.identifier,
   CanvasManifest.identifier,
   CloudSandboxManifest.identifier,
-  CredsManifest.identifier,
   GroupAgentBuilderManifest.identifier,
   GroupManagementManifest.identifier,
   KnowledgeBaseManifest.identifier,

@@ -306,20 +306,6 @@ describe('ThreadModel', () => {
 
       expect(await threadModel.queryByTopicId(topicId)).toEqual([]);
     });
-
-    it('hides marked onboarding Understanding writing threads from topic thread lists', async () => {
-      await serverDB.insert(threads).values({
-        id: 'understanding-thread',
-        metadata: { onboardingUnderstanding: { kind: 'writing' } },
-        status: ThreadStatus.Pending,
-        topicId,
-        type: ThreadType.Isolation,
-        userId,
-      });
-
-      expect(await threadModel.queryByTopicId(topicId)).toEqual([]);
-      expect(await threadModel.findById('understanding-thread')).toBeDefined();
-    });
   });
 
   describe('findById', () => {

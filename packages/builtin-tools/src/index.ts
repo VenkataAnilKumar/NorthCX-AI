@@ -24,7 +24,6 @@ import { BrowserManifest } from '@northcx/builtin-tool-browser';
 import { CalculatorManifest } from '@northcx/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@northcx/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
-import { CredsManifest, resolveCredsRestrictedManifest } from '@northcx/builtin-tool-creds';
 import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
@@ -210,7 +209,7 @@ export const runtimeManagedToolIds = [
  * Every entry was verified against its actual server runtime
  * (`apps/server/src/services/toolExecution/serverRuntimes/*`), not just its
  * manifest. For the rationale behind every DENIED identifier
- * (`northcx-agent-management`, `northcx-task`, `northcx-creds`,
+ * (`northcx-agent-management`, `northcx-task`,
  * `northcx-skill-store`, `northcx-agent-builder`,
  * `northcx-group-agent-builder`, `northcx-group-management`, `agent-signal-review`,
  * `northcx-user-interaction`,
@@ -226,8 +225,7 @@ export const AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS = new Set<string>([
   // fresh per-topic sandbox session, not the creator's. The `lh` CLI JWT
   // shim that would otherwise mint a creator-scoped token inside the shell
   // is skipped for visitor runs (see `cloudSandbox.ts` /
-  // `preprocessLhCommand.ts`), and `northcx-creds` stays denied so
-  // `~/.creds/env` is never written into that session either. See the
+  // `preprocessLhCommand.ts`). See the
   // allowed-builtins section of `shareGate/README.md` for the full rationale.
   CloudSandboxManifest.identifier,
   // Data-bearing tools whose whole-identifier grant AND per-API write/always-
@@ -420,12 +418,6 @@ const builtinToolRegistry: NorthCXBuiltinTool[] = [
     identifier: AgentDocumentsManifest.identifier,
     manifest: AgentDocumentsManifest,
     resolveRestrictedManifest: resolveAgentDocumentsRestrictedManifest,
-    type: 'builtin',
-  },
-  {
-    identifier: CredsManifest.identifier,
-    manifest: CredsManifest,
-    resolveRestrictedManifest: resolveCredsRestrictedManifest,
     type: 'builtin',
   },
   {

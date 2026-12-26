@@ -11,7 +11,6 @@ export const getSandboxConfig = () => {
       ONLYBOXES_JIT_SIGNING_KEY: process.env.ONLYBOXES_JIT_SIGNING_KEY,
       ONLYBOXES_JIT_TTL_SEC: process.env.ONLYBOXES_JIT_TTL_SEC,
       ONLYBOXES_LEASE_TTL_SEC: process.env.ONLYBOXES_LEASE_TTL_SEC,
-      SANDBOX_PROVIDER: process.env.SANDBOX_PROVIDER,
     },
     server: {
       ONLYBOXES_BASE_URL: z.preprocess(emptyStringToUndefined, z.string().url().optional()),
@@ -22,10 +21,6 @@ export const getSandboxConfig = () => {
         z.coerce.number().int().positive().optional(),
       ),
       ONLYBOXES_LEASE_TTL_SEC: z.preprocess(emptyStringToUndefined, z.coerce.number().optional()),
-      SANDBOX_PROVIDER: z.preprocess(
-        emptyStringToUndefined,
-        z.enum(['market', 'onlyboxes']).optional(),
-      ),
     },
   });
 };

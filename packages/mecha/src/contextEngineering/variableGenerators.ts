@@ -1,4 +1,7 @@
-import { formatSandboxStoragePromptVariables } from '@northcx/builtin-tool-cloud-sandbox';
+import {
+  SANDBOX_SESSION_FILES_PROMPT,
+  SANDBOX_WORKSPACE_PROMPT,
+} from '@northcx/builtin-tool-cloud-sandbox';
 import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
 import type { VariableGenerators } from '@northcx/context-engine';
 
@@ -67,16 +70,6 @@ export const createVariableGenerators = ({
     weekday: () => clock().toLocaleDateString('en-US', { timeZone: tz, weekday: 'long' }),
     year: () => timeParts().year,
 
-    // The creds tool's session context renders the calendar date.
-    session_date: () =>
-      new Intl.DateTimeFormat('en-US', {
-        day: 'numeric',
-        month: 'long',
-        timeZone: tz,
-        weekday: 'long',
-        year: 'numeric',
-      }).format(clock()),
-
     // --- model ---
     model: () => model ?? '',
     provider: () => provider ?? '',
@@ -98,13 +91,8 @@ export const createVariableGenerators = ({
     userDataPath: () => '(not reported)',
     videosPath: () => '(not reported)',
     workingDirectory: () => '(not specified, use user Home directory as default)',
-    // Leak-guards for the cloud-sandbox `{{sandbox_workspace}}` /
-    // `{{sandbox_session_files}}` sections. The persistent-workspace wording
-    // arrives through `variables` only for a run that actually got one
-    // (entitlement claim AND persistent mode); every other run renders the
-    // original ephemeral-session text rather than leaking the literal tokens.
-    sandbox_session_files: () => formatSandboxStoragePromptVariables().sandbox_session_files,
-    sandbox_workspace: () => formatSandboxStoragePromptVariables().sandbox_workspace,
+    sandbox_session_files: () => SANDBOX_SESSION_FILES_PROMPT,
+    sandbox_workspace: () => SANDBOX_WORKSPACE_PROMPT,
   };
 
   return {

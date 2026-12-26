@@ -51,7 +51,6 @@ describe('A2uiExecutionRuntime live surfaces', () => {
       sandbox: {
         allowedNetworkDomains: [],
         command: ['node', 'fetch.mjs'],
-        credentialKeys: [],
         entryFile: 'fetch.mjs',
         files: { 'fetch.mjs': '' },
       },
@@ -93,7 +92,6 @@ describe('A2uiExecutionRuntime live surfaces', () => {
               sandbox: {
                 allowedNetworkDomains: [],
                 command: ['node', 'fetch.mjs'],
-                credentialKeys: [],
                 entryFile: 'fetch.mjs',
                 files: { 'fetch.mjs': '' },
                 runtime: 'cloud_sandbox',
@@ -116,7 +114,6 @@ describe('A2uiExecutionRuntime live surfaces', () => {
             sandbox: {
               allowedNetworkDomains: [],
               command: ['node', 'fetch.mjs'],
-              credentialKeys: [],
               entryFile: 'fetch.mjs',
               files: { 'fetch.mjs': '' },
               runtime: 'cloud_sandbox',
@@ -141,7 +138,6 @@ describe('A2uiExecutionRuntime live surfaces', () => {
       sandbox: {
         allowedNetworkDomains: [],
         command: ['node', 'fetch.mjs'],
-        credentialKeys: [],
         entryFile: 'fetch.mjs',
         files: { 'fetch.mjs': '' },
       },
@@ -155,7 +151,6 @@ describe('A2uiExecutionRuntime live surfaces', () => {
       sandbox: {
         allowedNetworkDomains: [],
         command: ['node', 'fetch.mjs'],
-        credentialKeys: [],
         entryFile: 'fetch.mjs',
         files: { 'fetch.mjs': '' },
       },

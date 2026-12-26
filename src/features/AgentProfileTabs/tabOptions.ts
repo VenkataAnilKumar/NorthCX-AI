@@ -2,7 +2,6 @@ import urlJoin from 'url-join';
 
 export type AgentProfileTab =
   | 'automations'
-  | 'credentials'
   | 'engine'
   | 'environment'
   | 'graph'
@@ -36,7 +35,7 @@ export const buildAgentProfileTabPath = (agentId: string, tab: AgentProfileTab) 
   urlJoin('/agent', agentId, tab);
 
 const AGENT_PROFILE_ROUTE =
-  /^(?:\/[^/]+)?\/agent\/[^/]+\/(profile|instruction|knowledge|engine|environment|tools|skills|credentials|opening|graph|mail(?:\/[^/]+)?|channel(?:\/[^/]+)?|automations|webhook|self-evolving(?:\/[^/]+)*|statistics|permission|share)\/?$/;
+  /^(?:\/[^/]+)?\/agent\/[^/]+\/(profile|instruction|knowledge|engine|environment|tools|skills|opening|graph|mail(?:\/[^/]+)?|channel(?:\/[^/]+)?|automations|webhook|self-evolving(?:\/[^/]+)*|statistics|permission|share)\/?$/;
 
 /**
  * The profile-group tab a URL belongs to, if any. Anchored on Agent subroutes,
@@ -119,7 +118,6 @@ export const buildAgentProfileTabOptions = ({
   const showEnvironment = (canConfigure && environmentSupported) || active === 'environment';
   const showTools = (canConfigure && !heterogeneous) || active === 'tools';
   const showSkills = (canConfigure && !heterogeneous) || active === 'skills';
-  const showCredentials = (canConfigure && !heterogeneous) || active === 'credentials';
   const showOpening = (canConfigure && openingSupported) || active === 'opening';
   const showGraph = (canConfigure && graphSupported) || active === 'graph';
   const showMail = (canConfigure && mailSupported) || active === 'mail';
@@ -145,7 +143,6 @@ export const buildAgentProfileTabOptions = ({
     showEnvironment ? { label: labels.environment, value: 'environment' as const } : null,
     showTools ? { label: labels.tools, value: 'tools' as const } : null,
     showSkills ? { label: labels.skills, value: 'skills' as const } : null,
-    showCredentials ? { label: labels.credentials, value: 'credentials' as const } : null,
     showMail ? { label: labels.mail, value: 'mail' as const } : null,
     showAutomations ? { label: labels.automations, value: 'automations' as const } : null,
     showWebhook ? { label: labels.webhook, value: 'webhook' as const } : null,
@@ -164,7 +161,7 @@ const AGENT_PROFILE_TAB_GROUPS: { key: AgentProfileTabGroupKey; tabs: AgentProfi
   { key: 'connections', tabs: ['mail'] },
   {
     key: 'advanced',
-    tabs: ['automations', 'environment', 'credentials', 'webhook', 'graph'],
+    tabs: ['automations', 'environment', 'webhook', 'graph'],
   },
   { key: 'growth', tabs: ['self-evolving', 'statistics'] },
   { key: 'general', tabs: ['permission', 'share'] },

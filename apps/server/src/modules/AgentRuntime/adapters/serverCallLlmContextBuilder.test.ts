@@ -12,13 +12,12 @@ const getInfoForAIGenerationMock = vi.hoisted(() => vi.fn());
 const getUserSettingsMock = vi.hoisted(() => vi.fn());
 const resolveServerCallLlmContextHintsMock = vi.hoisted(() => vi.fn());
 const serverMessagesEngineMock = vi.hoisted(() => vi.fn());
-const marketCredsListMock = vi.hoisted(() => vi.fn());
 const workspaceFindByIdMock = vi.hoisted(() => vi.fn());
 const runContextGetMock = vi.hoisted(() => vi.fn());
-const resolveSandboxSessionConfigMock = vi.hoisted(() => vi.fn());
 const sandboxContextGetMock = vi.hoisted(() => vi.fn());
 const loadContextReplaysMock = vi.hoisted(() => vi.fn());
 const topicFindByIdMock = vi.hoisted(() => vi.fn());
+const findSandboxFilesMock = vi.hoisted(() => vi.fn());
 const getCurrentExecutionBindingMock = vi.hoisted(() => vi.fn());
 
 vi.mock('@/database/models/agent', () => ({
@@ -40,6 +39,12 @@ vi.mock('@/database/models/workspace', () => ({
   },
 }));
 
+vi.mock('@/database/models/file', () => ({
+  FileModel: class {
+    findFilesToInitInSandbox = findSandboxFilesMock;
+  },
+}));
+
 vi.mock('@/database/models/topic', () => ({
   TopicModel: class {
     findById = topicFindByIdMock;
@@ -52,15 +57,6 @@ vi.mock('@/server/services/contextReplay/toolDispatch', () => ({
 
 vi.mock('@/envs/app', () => ({
   appEnv: { APP_URL: 'https://app.example.com' },
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: class {
-    market = {
-      creds: { list: marketCredsListMock },
-      organizations: { creds: () => ({ list: marketCredsListMock }) },
-    };
-  },
 }));
 
 vi.mock('@/config/composio', () => ({
@@ -77,10 +73,6 @@ vi.mock('@/server/services/redis', () => ({
 vi.mock('@/server/services/contextReplay', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   loadContextReplays: loadContextReplaysMock,
-}));
-
-vi.mock('@/server/services/sandbox', () => ({
-  resolveSandboxSessionConfig: resolveSandboxSessionConfigMock,
 }));
 
 vi.mock('./serverCallLlmContextHints', () => ({
@@ -135,11 +127,10 @@ beforeEach(() => {
     userName: 'Some Name',
   });
   getUserSettingsMock.mockResolvedValue({});
-  marketCredsListMock.mockResolvedValue({ data: [] });
   workspaceFindByIdMock.mockResolvedValue(undefined);
   runContextGetMock.mockResolvedValue(undefined);
-  resolveSandboxSessionConfigMock.mockResolvedValue({ claim: null, mode: 'ephemeral' });
   sandboxContextGetMock.mockResolvedValue(undefined);
+  findSandboxFilesMock.mockResolvedValue([]);
   serverMessagesEngineMock.mockResolvedValue({ messages: [], metadata: {} });
   resolveServerCallLlmContextHintsMock.mockResolvedValue({
     capabilities: {
@@ -561,8 +552,8 @@ describe('buildServerCallLlmContext - run additional contexts', () => {
   });
 });
 
-describe('buildServerCallLlmContext - cloud-sandbox prompt blocks stay on the snapshot', () => {
-  const drive = { cwd: 'projects/site', mode: 'drive' as const };
+describe('buildServerCallLlmContext - the uploaded-files list stays on the snapshot', () => {
+  const report = { name: 'report.csv', size: 10 };
   const at = (minute: number) => `2026-12-01T10:${String(minute).padStart(2, '0')}:00.000Z`;
   const sandboxTooling = {
     ...tooling,
@@ -593,22 +584,20 @@ describe('buildServerCallLlmContext - cloud-sandbox prompt blocks stay on the sn
       shouldReplayAssistantReasoning: false,
     });
 
-  it('keeps the system prompt on the pinned folder and notes the change at the tail when the folder is cleared mid-run', async () => {
-    resolveSandboxSessionConfigMock.mockResolvedValue({ claim: {}, ...drive });
+  it('keeps the system prompt on the pinned list and notes an upload made mid-run at the tail', async () => {
     const bindFirst = vi.fn();
     await build(createCtx({ bindSandboxContext: bindFirst }));
-    const firstStepWorkspace = engineInput().additionalVariables.sandbox_workspace;
-    expect(firstStepWorkspace).toContain('projects/site');
+    expect(engineInput().additionalVariables.sandbox_uploaded_files).toBe('');
     const pinned = bindFirst.mock.calls[0][0];
 
-    // The user clears the topic's folder while the run streams.
-    resolveSandboxSessionConfigMock.mockResolvedValue({ claim: null, mode: 'ephemeral' });
+    // The user uploads a file while the run streams.
+    findSandboxFilesMock.mockResolvedValue([report]);
     const bindSecond = vi.fn();
     await build(createCtx({ bindSandboxContext: bindSecond }), {
       binding: { sandboxContext: pinned },
     });
 
-    expect(engineInput().additionalVariables.sandbox_workspace).toBe(firstStepWorkspace);
+    expect(engineInput().additionalVariables.sandbox_uploaded_files).toBe('');
     expect(bindSecond).not.toHaveBeenCalled();
     expect(engineInput().additionalContexts).toEqual([
       expect.objectContaining({ placement: 'virtual_tail', wrapper: { tag: 'sandbox_changes' } }),
@@ -617,10 +606,9 @@ describe('buildServerCallLlmContext - cloud-sandbox prompt blocks stay on the sn
 
   it('continues the stored snapshot on the next warm turn and notes the change on its user message', async () => {
     sandboxContextGetMock.mockResolvedValue({
-      placement: { notes: [], value: drive },
       takenAt: at(0),
+      uploadedFiles: { notes: [], value: [report] },
     });
-    resolveSandboxSessionConfigMock.mockResolvedValue({ claim: null, mode: 'ephemeral' });
     withMessages([
       { createdAt: at(0), id: 'u1', role: 'user' },
       { createdAt: at(1), id: 'a1', role: 'assistant' },
@@ -629,16 +617,18 @@ describe('buildServerCallLlmContext - cloud-sandbox prompt blocks stay on the sn
 
     await build(createCtx());
 
-    expect(engineInput().additionalVariables.sandbox_workspace).toContain('projects/site');
+    expect(engineInput().additionalVariables.sandbox_uploaded_files).toContain('report.csv');
     expect(Object.keys(engineInput().sandboxChanges)).toEqual(['u2']);
-    expect(engineInput().sandboxChanges.u2).toContain('Files created here are temporary');
+    expect(engineInput().sandboxChanges.u2).toContain('No user-uploaded files');
     expect(engineInput().additionalContexts).toBeUndefined();
   });
 
-  it('adds no note while the live placement matches the snapshot', async () => {
-    resolveSandboxSessionConfigMock.mockResolvedValue({ claim: {}, ...drive });
+  it('adds no note while the uploaded files match the snapshot', async () => {
+    findSandboxFilesMock.mockResolvedValue([report]);
     await build(createCtx(), {
-      binding: { sandboxContext: { placement: { notes: [], value: drive }, takenAt: at(0) } },
+      binding: {
+        sandboxContext: { takenAt: at(0), uploadedFiles: { notes: [], value: [report] } },
+      },
     });
 
     expect(engineInput().additionalContexts).toBeUndefined();

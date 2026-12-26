@@ -12,9 +12,6 @@ import type {
 import type { NightlyReviewWorkflowDependencies } from '../nightlyReview';
 import { executeNightlyReviewUser, paginateNightlyReviewUsers } from '../nightlyReview';
 
-// The real retro service pulls in the document editor stack; the workflow only orchestrates it.
-vi.mock('@/server/services/agentSignal/services/botRetro', () => ({ BotRetroService: class {} }));
-
 const createContext = <TPayload>(payload: TPayload): WorkflowContext<TPayload> => {
   const run = vi.fn(async (_stepName: string, handler: () => Promise<unknown>) => {
     const result = await handler();

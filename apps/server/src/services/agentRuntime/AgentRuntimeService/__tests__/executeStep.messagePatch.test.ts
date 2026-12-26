@@ -19,10 +19,6 @@ vi.mock('@northcx/model-runtime', (...args) =>
 
 vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: vi.fn() }));
 
-vi.mock('@/libs/trusted-client', (...args) =>
-  import('./testUtils').then((m) => (m.libsTrustedClientModule as (...a: any[]) => any)(...args)),
-);
-
 vi.mock('@/server/services/file', (...args) =>
   import('./testUtils').then((m) => (m.serverServicesFileModule as (...a: any[]) => any)(...args)),
 );

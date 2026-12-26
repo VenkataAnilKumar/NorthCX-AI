@@ -36,9 +36,7 @@ export class SkillImportError extends Error {
       | 'NOT_FOUND'
       | 'DOWNLOAD_FAILED'
       | 'FILE_NOT_FOUND'
-      | 'FORBIDDEN'
-      | 'CONNECT_GITHUB'
-      | 'GITHUB_ACCESS',
+      | 'FORBIDDEN',
   ) {
     super(message);
     this.name = 'SkillImportError';

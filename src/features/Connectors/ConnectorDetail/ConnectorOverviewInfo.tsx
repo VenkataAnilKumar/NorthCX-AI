@@ -1,17 +1,13 @@
 import { Avatar, Flexbox, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { ConnectorSourceType, ConnectorStatus } from '@/database/schemas';
-import { useNorthCXSkillScope } from '@/features/Settings/skill/features/useNorthCXSkillScope';
-import { useToolStore } from '@/store/tool';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
-import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { isCliConnectorRow } from '../FeishuCliConnect/flow';
@@ -41,12 +37,9 @@ export const getConnectorKind = (
   if (connector.agentId) return 'agent';
   if (connector.sourceType === ConnectorSourceType.builtin) return 'builtin';
   if (connector.sourceType === ConnectorSourceType.custom) return 'custom';
-  // Marketplace rows also back plain community plugins; only Composio / NorthCX
-  // providers authorize through OAuth.
-  const isOAuth =
-    !!getComposioAppByIdentifier(connector.identifier) ||
-    !!getNorthCXSkillProviderById(connector.identifier);
-  return isOAuth ? 'oauth' : 'community';
+  // Marketplace rows also back plain community plugins; only Composio apps
+  // authorize through OAuth.
+  return getComposioAppByIdentifier(connector.identifier) ? 'oauth' : 'community';
 };
 
 const Row = ({ children, label }: { children: ReactNode; label: string }) => (
@@ -57,34 +50,6 @@ const Row = ({ children, label }: { children: ReactNode; label: string }) => (
     </Flexbox>
   </Flexbox>
 );
-
-/**
- * Who authorized the connector, as the overview names it. A NorthCX Skill
- * connection is held on Market, not by the connector row: inside a workspace it
- * is the workspace's own grant or a member's personal authorization it
- * borrows, so the row's creator (often the viewer) would be wrong. Name the
- * borrowed member, and nobody for the workspace's own grant.
- */
-const useConnectorAuthorizer = (
-  connector: ConnectorWithTools,
-): { avatar?: string | null; name?: string | null } => {
-  const isNorthCXSkill = !!getNorthCXSkillProviderById(connector.identifier);
-  const server = useToolStore(
-    northcxSkillStoreSelectors.getServerByIdentifier(connector.identifier),
-  );
-  const workspaceId = useActiveWorkspaceId();
-  const scope = useNorthCXSkillScope(
-    isNorthCXSkill ? server : undefined,
-    connector.name || connector.identifier,
-  );
-
-  if (!isNorthCXSkill) {
-    return { avatar: connector.authorizedByAvatar, name: connector.authorizedByName };
-  }
-  if (scope.sourceName) return { name: scope.sourceName };
-  if (workspaceId) return {};
-  return { avatar: connector.authorizedByAvatar, name: connector.authorizedByName };
-};
 
 interface ConnectorOverviewInfoProps {
   connector: ConnectorWithTools;
@@ -98,7 +63,6 @@ interface ConnectorOverviewInfoProps {
 const ConnectorOverviewInfo = memo<ConnectorOverviewInfoProps>(({ connector }) => {
   const { t } = useTranslation('tool');
 
-  const authorizer = useConnectorAuthorizer(connector);
   const kind = getConnectorKind(connector);
   const isBuiltin = kind === 'builtin';
   const isCli = isCliConnectorRow(connector);
@@ -123,7 +87,7 @@ const ConnectorOverviewInfo = memo<ConnectorOverviewInfoProps>(({ connector }) =
   // own authorizer under Accounts. A connector-wide "Authorized by" would name
   // only the creator — even before anyone has authorized an account.
   const showAuthorizer =
-    !!authorizer.name && connector.authKind !== 'oauth2' && !connector.links?.length;
+    !!connector.authorizedByName && connector.authKind !== 'oauth2' && !connector.links?.length;
 
   return (
     <div {...stylex.props(styles.list)}>
@@ -132,8 +96,10 @@ const ConnectorOverviewInfo = memo<ConnectorOverviewInfoProps>(({ connector }) =
       </Row>
       {showAuthorizer && (
         <Row label={t('connector.overview.authorizedBy')}>
-          {authorizer.avatar && <Avatar avatar={authorizer.avatar} shape={'circle'} size={20} />}
-          <Text ellipsis>{authorizer.name}</Text>
+          {connector.authorizedByAvatar && (
+            <Avatar avatar={connector.authorizedByAvatar} shape={'circle'} size={20} />
+          )}
+          <Text ellipsis>{connector.authorizedByName}</Text>
         </Row>
       )}
     </div>

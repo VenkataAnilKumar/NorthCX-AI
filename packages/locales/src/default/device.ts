@@ -259,16 +259,9 @@ export default {
   'streaming.unlock.notAllowed':
     'This Mac can’t be unlocked from here. Allow viewing its desktop, and allow NorthCX under Privacy & Security → Accessibility on that Mac.',
   'streaming.unlock.placeholder': 'Login password of {{name}}',
-  'streaming.unlock.remember': 'Remember in Vault',
-  'streaming.unlock.saveFailed': 'Unlocked, but the password couldn’t be saved to Vault',
-  'streaming.unlock.saved': 'Password saved to Vault',
   'streaming.unlock.stillLocked': 'The Mac is still locked. Check the password and try again.',
   'streaming.unlock.submit': 'Unlock',
   'streaming.unlock.title': '{{name}} is locked',
-  'streaming.unlock.usingVault': 'Unlocking with the password saved in Vault…',
-  'streaming.unlock.vaultName': 'Mac login password · {{name}}',
-  'streaming.unlock.vaultStale':
-    'The password saved in Vault no longer unlocks this Mac. Enter it again.',
   'streaming.window.desktop': 'Whole desktop',
   'streaming.window.empty': 'No windows on screen',
   'streaming.window.loading': 'Listing windows…',
@@ -421,37 +414,10 @@ export default {
   'workingDirectory.worktreesEmpty': 'No worktrees found',
   'workingDirectory.worktreesHeading': 'Worktrees',
   'workingDirectory.worktreesNoMatch': 'No matching worktrees',
-  'workingDirectory.drive.pickFailed': 'Could not switch to this folder. Try again.',
-  'workingDirectory.drive.title': 'Choose a folder on your drive',
-  'workingDirectory.drive.rootNotAllowed': 'The drive’s root can’t be a working folder',
-  'workingDirectory.drive.browseDescription': 'Choose a folder on your drive.',
-  'workingDirectory.drive.gitRepository': 'Git',
-  'workingDirectory.drive.pickFolderFirst': 'Choose a folder first',
-  'workingDirectory.drive.folderInUse':
-    'A conversation is using this folder. Try again once its run ends.',
-  'workingDirectory.drive.holdsHidden':
-    'This folder holds a private one that isn’t shown here, so it can’t be changed or deleted.',
-  'workingDirectory.drive.invalidPath': 'Choose a name without slashes that go outside this drive.',
-  'workingDirectory.drive.notFound': 'That folder doesn’t exist.',
-  'workingDirectory.drive.rename': 'Rename',
-  'workingDirectory.drive.renameTitle': 'Rename folder',
-  'workingDirectory.drive.renameFailed': 'The folder couldn’t be renamed',
-  'workingDirectory.drive.delete': 'Delete',
-  'workingDirectory.drive.moreActions': 'More actions',
-  'workingDirectory.drive.deleteConfirmTitle': 'Delete “{{name}}”?',
-  'workingDirectory.drive.deleteConfirmContent':
-    'Everything in this folder is deleted from the drive, for everyone who can see it. Conversations working in it fall back to a temporary sandbox.',
-  'workingDirectory.drive.actionFailed': 'That didn’t work. Try again.',
-  'workingDirectory.drive.foldersLoadFailed':
-    'Could not load this folder on your drive. Retry, or go back to the drive’s top level.',
-  'workingDirectory.drive.drives.public': 'Public drive',
-  'workingDirectory.drive.drives.personal': 'Personal drive',
   // Branch picked for a new topic, switched or forked on send.
   'workingDirectory.branchCheckedOutHere': 'Checked out here',
   'workingDirectory.deviceOutdated':
     'The NorthCX app or lh CLI on this device is too old for this. Update it and try again.',
-  'workingDirectory.drive.pickFailedRetry':
-    "Couldn't switch to this folder. Check your network and try again.",
   'workingDirectory.occupiedBranchConfirm': 'Create branch and send',
   'workingDirectory.occupiedBranchDesc':
     '{{branch}} is checked out in worktree {{name}}, so it cannot be checked out here. A new branch will be created from it instead.',

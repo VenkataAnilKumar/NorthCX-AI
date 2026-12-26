@@ -261,18 +261,6 @@ vi.mock('../store', () => ({
     selector(mocks.profileState),
 }));
 
-vi.mock('./AgentForkTag', () => ({
-  default: () => null,
-}));
-
-vi.mock('./AgentStatusTag', () => ({
-  default: () => <span>Unpublished</span>,
-}));
-
-vi.mock('@/services/marketApi', () => ({
-  marketApiService: { getAgentDetail: vi.fn().mockResolvedValue({ status: 'unpublished' }) },
-}));
-
 describe('Agent profile Header', () => {
   beforeEach(() => {
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});

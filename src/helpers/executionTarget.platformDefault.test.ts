@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import {
   applyTopicDeviceBinding,
   applyWebDefaultTarget,
-  isSandboxDefaultAvailable,
   resolveExecutionPlan,
   resolveExecutionTarget,
   resolveSoleOwnDeviceId,
@@ -32,7 +31,7 @@ describe('unset execution target takes the platform default', () => {
     expect(resolveExecutionTarget(cfg({ executionTarget: 'auto' }), web)).toBe('auto');
     expect(resolveExecutionTarget(cfg({ executionTarget: 'none' }), desktop)).toBe('auto');
     // hetero agents keep their own fallbacks
-    expect(resolveExecutionTarget(cfg(), { ...web, isHetero: true })).toBe('sandbox');
+    expect(resolveExecutionTarget(cfg(), { ...web, isHetero: true })).toBe('none');
   });
 
   describe('server plan', () => {
@@ -157,14 +156,6 @@ describe('unset execution target takes the platform default', () => {
         resolveExecutionPlan({ ...gateway, agencyConfig: cfg({ boundDeviceId: 'device-a' }) }),
       ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'local' });
     });
-  });
-
-  it('defaults to the sandbox only where the deployment offers it to every user', () => {
-    expect(isSandboxDefaultAvailable('onlyboxes', false)).toBe(true);
-    expect(isSandboxDefaultAvailable('market', true)).toBe(true);
-    expect(isSandboxDefaultAvailable('market', false)).toBe(false);
-    expect(isSandboxDefaultAvailable('unconfigured', true)).toBe(false);
-    expect(isSandboxDefaultAvailable(undefined, true)).toBe(false);
   });
 
   describe('applyWebDefaultTarget', () => {

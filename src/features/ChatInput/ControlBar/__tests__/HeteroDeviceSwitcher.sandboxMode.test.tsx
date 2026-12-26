@@ -16,9 +16,8 @@ const state = vi.hoisted(() => ({
   isDesktop: false,
   localSandboxEntryEnabled: false,
   revalidateCapability: vi.fn(),
-  sandboxSelection: {} as Record<string, unknown>,
+  sandboxAvailable: true,
   selectTarget: vi.fn(),
-  toTemporary: vi.fn(),
   useLocalSandboxCapability: vi.fn(),
 }));
 
@@ -112,15 +111,16 @@ vi.mock('@/store/electron', () => ({
   useElectronStore: (selector: (s: object) => unknown) =>
     selector({ gatewayDeviceInfo: undefined, useFetchGatewayDeviceInfo: () => () => undefined }),
 }));
+vi.mock('@/store/serverConfig', () => ({
+  serverConfigSelectors: { enableSandbox: () => state.sandboxAvailable },
+  useServerConfigStore: (selector: (s: object) => unknown) => selector({}),
+}));
 vi.mock('../../hooks/useTopicId', () => ({ useTopicId: () => 'topic-1' }));
 // A device group is one row here; its submenu has tests of its own.
 vi.mock('../DeviceGroupSubmenu', () => ({
   default: ({ label }: { label: string }) => <div>{label}</div>,
 }));
 vi.mock('../useSandboxNetworkToggle', () => ({ useSandboxNetworkToggle: () => vi.fn() }));
-vi.mock('../useSandboxOptions', () => ({
-  useSandboxOptions: () => ({ selection: state.sandboxSelection, toTemporary: state.toTemporary }),
-}));
 vi.mock('../useTopicAwareTargetSelect', () => ({
   useTopicAwareTargetSelect: () => ({ selectTarget: state.selectTarget, topicDeviceId: undefined }),
 }));
@@ -145,82 +145,35 @@ beforeEach(() => {
   state.isDesktop = false;
   state.localSandboxEntryEnabled = false;
   state.revalidateCapability.mockReset();
-  state.sandboxSelection = {};
+  state.sandboxAvailable = true;
   state.selectTarget.mockReset().mockResolvedValue(undefined);
   state.selectExecutionTarget.mockReset().mockResolvedValue(true);
-  state.toTemporary.mockReset().mockResolvedValue(undefined);
   state.useLocalSandboxCapability.mockReset();
 });
 
-// T-14791: one cloud sandbox, picked directly. The drive is gone, so the row
-// opens no second level with a temporary / folder choice any more.
 describe('HeteroDeviceSwitcher — cloud sandbox', () => {
   it('names only the cloud sandbox on the chip and offers it as one row', () => {
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
     expect(screen.getAllByTestId('chip')[0].textContent).toBe(SANDBOX);
     expect(screen.getByTestId('cloud-sandbox-row')).toBeInTheDocument();
-    expect(screen.queryByText('heteroAgent.executionTarget.persistentSandbox')).toBeNull();
-    expect(screen.queryByText('heteroAgent.executionTarget.temporarySandbox')).toBeNull();
-    expect(screen.queryByTestId('sandbox-group')).toBeNull();
   });
 
-  it('marks the cloud sandbox row as free for a limited time', () => {
+  it('offers no cloud sandbox where this installation has none', () => {
+    state.sandboxAvailable = false;
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
-    expect(screen.getByTestId('cloud-sandbox-row').textContent).toContain(
-      'heteroAgent.executionTarget.sandboxFreeTag',
-    );
+    expect(screen.queryByTestId('cloud-sandbox-row')).toBeNull();
   });
 
-  it('selects the cloud sandbox on click without a second level', async () => {
+  it('selects the cloud sandbox on click', async () => {
     state.agencyConfig = { executionTarget: 'none' };
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
-    expect(screen.queryByText('sandboxOptions.temporary')).toBeNull();
     fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
     await Promise.resolve();
 
-    expect(state.selectTarget).toHaveBeenCalledWith('sandbox', undefined, undefined, undefined);
-  });
-
-  // A conversation bound to a folder on a retired drive is refused by the
-  // server until the placement is gone; the pick is the way out, as the old
-  // "Temporary" option was.
-  it('clears a drive placement the conversation still carries once the sandbox is saved', async () => {
-    state.agencyConfig = { executionTarget: 'none' };
-    state.sandboxSelection = { workingDirectory: 'projects/demo' };
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).toHaveBeenCalledTimes(1);
-    const afterApply = state.selectTarget.mock.calls[0][3] as () => Promise<void>;
-    expect(state.toTemporary).not.toHaveBeenCalled();
-    await afterApply();
-    expect(state.toTemporary).toHaveBeenCalledTimes(1);
-  });
-
-  it('clears the drive placement in place when the conversation already runs in the sandbox', async () => {
-    state.sandboxSelection = { instanceId: 'inst-1' };
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).not.toHaveBeenCalled();
-    expect(state.toTemporary).toHaveBeenCalledTimes(1);
-  });
-
-  it('leaves a temporary conversation alone when it is already in the sandbox', async () => {
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).not.toHaveBeenCalled();
-    expect(state.toTemporary).not.toHaveBeenCalled();
+    expect(state.selectTarget).toHaveBeenCalledWith('sandbox', undefined, undefined);
   });
 });
 
@@ -401,7 +354,7 @@ describe('HeteroDeviceSwitcher — local sandbox entry on desktop', () => {
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
     fireEvent.click(screen.getByText('heteroAgent.executionTarget.local'));
 
-    expect(state.selectTarget).toHaveBeenCalledWith('local', undefined, false, undefined);
+    expect(state.selectTarget).toHaveBeenCalledWith('local', undefined, false);
   });
 
   it('offers the row again, and probes for it, once the entry is switched on', () => {
@@ -489,7 +442,6 @@ describe('HeteroDeviceSwitcher — whose environment a pick changes', () => {
 
     expect(state.selectExecutionTarget).toHaveBeenCalledWith('sandbox', undefined);
     expect(state.selectTarget).not.toHaveBeenCalled();
-    expect(state.toTemporary).not.toHaveBeenCalled();
   });
 
   it('checks no row under Only me until the caller has a pick of their own', () => {

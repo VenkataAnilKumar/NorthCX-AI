@@ -144,16 +144,15 @@ export const scheduleConnectorRefresh = (
 
 interface PermissionPatchTargets<P> {
   composioManifests: NorthCXToolManifest[];
-  northcxSkillManifests: NorthCXToolManifest[];
   pluginsWithoutConnectors: P[];
 }
 
 /**
- * Patch NorthCX/Composio manifests AND community-MCP plugin manifests with
+ * Patch Composio manifests AND community-MCP plugin manifests with
  * connector tool permissions. This enables needs_approval (→
  * humanIntervention: 'required') and disabled (→ blocking description) for any
  * tool managed via the connector system but executed through a non-connector
- * path (NorthCX/Composio skills, community MCP plugins). The 'disabled'
+ * path (Composio apps, community MCP plugins). The 'disabled'
  * hard-block is already enforced universally in ToolExecutionService; this
  * surfaces the permission to the model too.
  *
@@ -164,18 +163,13 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
   runTarget: ConnectorRunTarget,
   targets: PermissionPatchTargets<P>,
 ): Promise<PermissionPatchTargets<P>> => {
-  let { composioManifests, northcxSkillManifests, pluginsWithoutConnectors } = targets;
-  if (
-    northcxSkillManifests.length === 0 &&
-    composioManifests.length === 0 &&
-    pluginsWithoutConnectors.length === 0
-  ) {
+  let { composioManifests, pluginsWithoutConnectors } = targets;
+  if (composioManifests.length === 0 && pluginsWithoutConnectors.length === 0) {
     return targets;
   }
 
   try {
     const allIdentifiers = [
-      ...northcxSkillManifests.map((m) => m.identifier),
       ...composioManifests.map((m) => m.identifier),
       ...pluginsWithoutConnectors.map((p) => p.identifier),
     ];
@@ -198,13 +192,6 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
         },
         { concurrency: CONNECTOR_TOOLS_QUERY_CONCURRENCY },
       );
-
-      northcxSkillManifests = northcxSkillManifests.map((m) => {
-        const perms = connectorToolsMap.get(m.identifier);
-        return perms && perms.size > 0
-          ? (patchManifestWithPermissions(m as any, perms as any) as any)
-          : m;
-      });
 
       composioManifests = composioManifests.map((m) => {
         const perms = connectorToolsMap.get(m.identifier);
@@ -230,5 +217,5 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
     log('execAgent: failed to patch manifests with connector permissions: %O', err);
   }
 
-  return { composioManifests, northcxSkillManifests, pluginsWithoutConnectors };
+  return { composioManifests, pluginsWithoutConnectors };
 };

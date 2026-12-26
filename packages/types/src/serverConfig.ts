@@ -210,11 +210,11 @@ export interface GlobalServerConfig {
    */
   enableGatewayMode?: boolean;
   enableMagicLink?: boolean;
-  enableMarketTrustedClient?: boolean;
   enableMultimodalUnderstanding?: boolean;
-  enableNorthCXSkill?: boolean;
   /** Pages collaborate live through the gateway's document rooms (NorthCX Cloud). */
   enablePageCollab?: boolean;
+  /** Whether an Onlyboxes sandbox is configured for assistants to run commands in. */
+  enableSandbox?: boolean;
   enableUploadFileToServer?: boolean;
   /** Workspace pages collaborate live through the gateway's durable rooms (NorthCX Cloud). */
   enableWorkspacePageCollab?: boolean;
@@ -229,8 +229,6 @@ export interface GlobalServerConfig {
    * with its service token + Redis). The one-shot relay is used only then.
    */
   llmRelayAvailable?: boolean;
-  /** Whether a marketplace address is set. The vault stores its credentials there. */
-  marketplaceConfigured?: boolean;
   memory?: GlobalMemoryConfig;
   multimodalUnderstanding?: MultimodalUnderstandingConfig;
   oAuthSSOProviders?: string[];
@@ -241,11 +239,6 @@ export interface GlobalServerConfig {
    * reverse proxy or on desktop.
    */
   oidcIssuer?: string;
-  /**
-   * The sandbox the page agent edits pages in: Market (needs the user's Market
-   * authorization unless the trusted client is configured), Onlyboxes, or none.
-   */
-  sandbox?: 'market' | 'onlyboxes' | 'unconfigured';
   systemAgent?: PartialDeep<UserServiceModelConfig>;
   telemetry: {
     langfuse?: boolean;

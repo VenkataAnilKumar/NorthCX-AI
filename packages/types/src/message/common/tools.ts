@@ -52,7 +52,7 @@ export interface ChatPluginPayload {
 /**
  * Tool source indicates where the tool comes from
  */
-export type ToolSource = 'builtin' | 'client' | 'mcp' | 'composio' | 'northcxSkill';
+export type ToolSource = 'builtin' | 'client' | 'mcp' | 'composio';
 
 /**
  * Tool executor indicates where the tool is executed for a given invocation.

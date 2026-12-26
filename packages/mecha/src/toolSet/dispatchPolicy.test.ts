@@ -1,50 +1,7 @@
 import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
-import {
-  assertToolDispatchPolicy,
-  getToolCredentialKeys,
-  ToolDispatchRefusedError,
-} from './dispatchPolicy';
-
-describe('per-agent vault access', () => {
-  it.each([
-    ['northcx-creds', 'injectCredsToSandbox', { keys: ['allowed', 'private'] }],
-    ['northcx-creds', 'requestCredsInput', { key: 'private' }],
-    ['northcx-creds', 'checkDeviceCredential', { key: 'private' }],
-    ['northcx-creds', 'authorizeDeviceCredential', { key: 'private' }],
-    ['northcx-local-system', 'runCommand', { command: 'echo ok', credentialKey: 'private' }],
-  ] as const)('checks the live policy for %s.%s', (identifier, apiName, args) => {
-    const credentialKeys = getToolCredentialKeys({
-      apiName,
-      arguments: JSON.stringify(args),
-      identifier,
-    });
-    const dispatch = (disabledCredentialKeys?: string[]) =>
-      assertToolDispatchPolicy({
-        apiName,
-        chatConfig: { disabledCredentialKeys },
-        credentialKeys,
-        identifier,
-      });
-    expect(() => dispatch(['private'])).toThrow('credential is disabled');
-    expect(() => dispatch(['other'])).not.toThrow();
-    expect(() => dispatch()).not.toThrow();
-  });
-
-  it('ignores unrelated key arguments and leaves malformed JSON for argument validation', () => {
-    expect(
-      getToolCredentialKeys({ identifier: 'external', apiName: 'read', arguments: '{"key":"x"}' }),
-    ).toBeUndefined();
-    expect(
-      getToolCredentialKeys({
-        identifier: 'northcx-creds',
-        apiName: 'injectCredsToSandbox',
-        arguments: '{"keys":',
-      }),
-    ).toBeUndefined();
-  });
-});
+import { assertToolDispatchPolicy, ToolDispatchRefusedError } from './dispatchPolicy';
 
 it('dispatches an opted-in auto tool in a custom tool set', () => {
   expect(() =>

@@ -102,8 +102,6 @@ export default {
   'offline': 'Offline',
   'chooseDirectory': 'Choose directory',
   'delete': 'Delete channel',
-  'deleteConfirm':
-    'Delete “{{title}}”? This channel will disappear for all its members and can no longer be opened. Running tasks will be requested to stop. Assistants and local files will not be deleted.',
   'deleteFailed': 'Could not confirm the deletion. Try again.',
   'deleteForbidden': 'Only the channel owner or an administrator can delete this channel.',
   'deleteSuccess': 'Channel deleted',
@@ -204,7 +202,6 @@ export default {
   'recipients.peopleOnly': 'Only people are mentioned, so no assistant will reply',
   'recipients.noFollowers': 'Mention an assistant to bring it into this thread',
   'recipients.noAgents': 'No assistant in this channel can reply',
-  'status.idle': 'Idle',
   'status.paused': 'Paused',
   'status.stopping': 'Stopping · waiting for execution to end',
   'status.preparing': 'Preparing…',

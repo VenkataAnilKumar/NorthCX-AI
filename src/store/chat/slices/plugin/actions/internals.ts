@@ -11,7 +11,6 @@ import { getServerConfigStoreState, serverConfigSelectors } from '@/store/server
 import { useToolStore } from '@/store/tool';
 import {
   composioStoreSelectors,
-  northcxSkillStoreSelectors,
   pluginSelectors,
   toolSelectors,
 } from '@/store/tool/selectors';
@@ -45,7 +44,7 @@ export class PluginInternalsActionImpl {
     const manifests: Record<string, ToolManifest> = {};
 
     // Track source for each identifier
-    const sourceMap: Record<string, 'builtin' | 'mcp' | 'composio' | 'northcxSkill'> = {};
+    const sourceMap: Record<string, 'builtin' | 'mcp' | 'composio'> = {};
 
     // Get all installed plugins (all treated as MCP now)
     const installedPlugins = pluginSelectors.confirmedInstalledPlugins(toolStoreState);
@@ -77,15 +76,6 @@ export class PluginInternalsActionImpl {
       if (tool.manifest) {
         manifests[tool.identifier] = tool.manifest as ToolManifest;
         sourceMap[tool.identifier] = 'composio';
-      }
-    }
-
-    // Get all NorthCX Skill tools
-    const northcxSkillTools = northcxSkillStoreSelectors.northcxSkillAsNorthCXTools(toolStoreState);
-    for (const tool of northcxSkillTools) {
-      if (tool.manifest) {
-        manifests[tool.identifier] = tool.manifest as ToolManifest;
-        sourceMap[tool.identifier] = 'northcxSkill';
       }
     }
 

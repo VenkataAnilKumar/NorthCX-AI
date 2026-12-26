@@ -12,25 +12,6 @@ const log = debug('northcx-server:sandbox:ephemeral-files');
  */
 export const EPHEMERAL_SANDBOX_IDLE_MS = 5 * 60 * 1000;
 
-/**
- * How long the execution plane keeps a sandbox alive past its idle window once
- * an `lh hetero exec` agent (Claude Code, Codex) starts in it: that agent works
- * inside the sandbox for hours without another tool call coming through here.
- */
-export const EPHEMERAL_SANDBOX_KEEP_ALIVE_MS = 4 * 60 * 60 * 1000;
-
-/**
- * The execution plane's own test for that launch: a `runCommand` whose command
- * runs `lh hetero exec`, path-qualified and quoted or not.
- */
-const HETERO_EXEC_COMMAND_PATTERN =
-  /(?:^|[\s&(;|])["']?(?:[\w./-]*\/)?lh["']?\s+["']?hetero["']?\s+["']?exec["']?(?:\s|$)/;
-
-export const isHeteroExecLaunch = (toolName: string, params: Record<string, unknown>) =>
-  toolName === 'runCommand' &&
-  (params.heteroExec === true ||
-    (typeof params.command === 'string' && HETERO_EXEC_COMMAND_PATTERN.test(params.command)));
-
 /** Entries one listing returns; a sandbox holding a cloned repository can hold many more. */
 export const EPHEMERAL_SANDBOX_MAX_ENTRIES = 5000;
 
@@ -38,12 +19,10 @@ const LISTING_TIMEOUT_MS = 30_000;
 
 /**
  * Directories listed as a row but never walked: dependency trees, VCS
- * internals and caches, which would crowd out the files the agent produced,
- * plus `.creds`, where credentials injected into the sandbox are kept.
+ * internals and caches, which would crowd out the files the agent produced.
  */
 const PRUNED_DIRECTORIES = [
   '.cache',
-  '.creds',
   '.git',
   '.next',
   '.npm',
@@ -122,21 +101,6 @@ export const parseEphemeralListing = (stdout: string): EphemeralSandboxListing |
   };
 };
 
-/**
- * The sandbox answered the listing with a failure. Keeps the provider's own
- * error, so a caller can tell an expired Market sign-in — which the user can
- * fix by signing in again — from a sandbox that could not be read.
- */
-export class EphemeralSandboxListError extends Error {
-  readonly providerError?: { message?: string; name?: string };
-
-  constructor(providerError?: { message?: string; name?: string }) {
-    super(providerError?.message || 'Failed to list the sandbox files');
-    this.name = 'EphemeralSandboxListError';
-    this.providerError = providerError;
-  }
-}
-
 export type EphemeralSandboxFilesResult =
   | ({ status: 'ready' } & EphemeralSandboxListing)
   /** The sandbox the agent wrote into was recycled; its files are gone. */
@@ -156,9 +120,6 @@ export const settledEphemeralSandboxStatus = (
   if (activity === undefined) return undefined;
   if (activity === null || !activity.activeAt) return 'notStarted';
   if (activity.recycledAt && activity.recycledAt >= activity.activeAt) return 'expired';
-
-  // A long-running agent holds the sandbox open: only the sandbox can say.
-  if ((activity.keepAliveUntil ?? 0) > now) return undefined;
 
   const lastSeen = Math.max(activity.activeAt, activity.aliveAt ?? 0);
   if (now - lastSeen >= EPHEMERAL_SANDBOX_IDLE_MS) return 'expired';
@@ -196,7 +157,7 @@ export const listEphemeralSandboxFiles = async ({
   });
 
   if (result.sessionExpiredAndRecreated) return { status: 'expired' };
-  if (!result.success) throw new EphemeralSandboxListError(result.error);
+  if (!result.success) throw new Error(result.error?.message || 'Failed to list the sandbox files');
 
   const raw = (result.result ?? {}) as { output?: unknown; stdout?: unknown };
   const listing = parseEphemeralListing(String(raw.stdout ?? raw.output ?? ''));

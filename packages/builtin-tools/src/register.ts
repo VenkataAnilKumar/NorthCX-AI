@@ -46,7 +46,6 @@ import {
   CloudSandboxRenders,
   CloudSandboxStreamings,
 } from '@northcx/builtin-tool-cloud-sandbox/client';
-import { CredsIdentifier, CredsInterventions } from '@northcx/builtin-tool-creds/client';
 import {
   GroupAgentBuilderInspectors,
   GroupAgentBuilderManifest,
@@ -451,7 +450,6 @@ export const registerBuiltinToolSurfaces = (): void => {
       [ClaudeCodeApiName.AskUserQuestion]:
         ClaudeCodeInterventions[ClaudeCodeApiName.AskUserQuestion],
     },
-    [CredsIdentifier]: CredsInterventions as Record<string, BuiltinIntervention>,
     [CloudSandboxManifest.identifier]: CloudSandboxInterventions as Record<
       string,
       BuiltinIntervention

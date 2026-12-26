@@ -6,9 +6,8 @@ import type { DirectoryListing, DirectorySource } from './directorySource';
 
 const sourceWith = (listing: Partial<DirectoryListing>): DirectorySource => ({
   createFolder: vi.fn(),
-  editablePath: false,
   useListing: () => ({
-    directory: { parentPath: null, path: '' },
+    directory: { parentPath: null, path: '/home/me' },
     entries: [{ name: 'held', path: 'held' }],
     hasMore: false,
     isLoading: false,
@@ -28,8 +27,6 @@ const renderBrowser = (source: DirectorySource) =>
 
 describe('DirectoryBrowser', () => {
   it('should neither list nor allow using a folder whose listing failed', () => {
-    // Folders came back but what classifies them did not: an environment
-    // directory would read as a plain folder to browse into and use.
     renderBrowser(sourceWith({ error: new Error('instances unavailable') }));
 
     expect(screen.queryByText('held')).not.toBeInTheDocument();
@@ -41,6 +38,7 @@ describe('DirectoryBrowser', () => {
     renderBrowser(sourceWith({}));
 
     expect(screen.getByText('held')).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveValue('/home/me');
     expect(screen.getByText('workingDirectory.useFolder').closest('button')).not.toBeDisabled();
   });
 });

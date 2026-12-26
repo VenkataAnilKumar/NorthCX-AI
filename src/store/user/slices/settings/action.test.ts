@@ -154,7 +154,7 @@ describe('SettingsAction', () => {
         });
       });
 
-      // An unrelated write (like the hourly market token refresh) must not
+      // An unrelated write (like a font size change) must not
       // carry the stale `tool` column and revert other tabs' changes
       await act(async () => {
         await result.current.setSettings({ general: { fontSize: 16 } });
@@ -168,7 +168,7 @@ describe('SettingsAction', () => {
     it('should resend a column whose write was aborted by a later call', async () => {
       const { result } = renderHook(() => useUserStore());
 
-      // First write (e.g. the market token refresh) never reaches the server:
+      // First write never reaches the server:
       // it rejects when the next call's internal_createSignal aborts it.
       vi.mocked(userService.updateUserSettings).mockImplementationOnce(
         (_value, signal) =>
@@ -178,7 +178,7 @@ describe('SettingsAction', () => {
       );
 
       const first = result.current
-        .setSettings({ market: { accessToken: 'tok-1' } as any })
+        .setSettings({ tool: { searchProviders: ['searxng'] } } as PartialDeep<UserSettings>)
         .catch(() => {});
 
       await act(async () => {
@@ -186,11 +186,11 @@ describe('SettingsAction', () => {
         await first;
       });
 
-      // The aborted `market` column must ride along on the second payload —
-      // otherwise the token refresh would silently never persist.
+      // The aborted `tool` column must ride along on the second payload —
+      // otherwise that change would silently never persist.
       const payload = vi.mocked(userService.updateUserSettings).mock.lastCall?.[0] as any;
       expect(payload.general).toEqual(expect.objectContaining({ fontSize: 17 }));
-      expect(payload.market).toEqual(expect.objectContaining({ accessToken: 'tok-1' }));
+      expect(payload.tool).toEqual(expect.objectContaining({ searchProviders: ['searxng'] }));
     });
 
     it('should resend a failed change when the same change is retried', async () => {

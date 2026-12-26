@@ -233,8 +233,6 @@ export async function dispatchAgentRun(
     clientKinds?: DeviceClient[];
     /** Codex Plan switch, forwarded into the `lh hetero exec` envelope. */
     collaborationMode?: CodexCollaborationMode;
-    /** Redeemed by a managed device for the run's credentials; see the request message. */
-    credentialTicket?: string;
     cwd?: string;
     /** See `AgentRunRequestMessage.denyToolPermissions`. */
     denyToolPermissions?: boolean;

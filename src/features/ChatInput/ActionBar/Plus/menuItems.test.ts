@@ -21,7 +21,7 @@ vi.mock('@/hooks/useModelSupportToolUse', () => ({ useModelSupportToolUse: () =>
 vi.mock('@/store/agent', () => ({
   useAgentStore: (selector: (state: object) => unknown) =>
     selector({
-      agentMap: { agt_home: { chatConfig: { disabledCredentialKeys: ['reports'] } } },
+      agentMap: { agt_home: {} },
     }),
 }));
 vi.mock('@/store/agent/selectors', () => ({ agentSelectors: { isAgentModeEnabled: () => true } }));
@@ -46,8 +46,6 @@ vi.mock('../../store', () => ({
   useChatInputStore: (selector: (state: typeof chatInputState) => unknown) =>
     selector(chatInputState),
 }));
-const vaultMenuItem = vi.hoisted(() => vi.fn(() => ({ key: 'vault', label: 'plus.vault.title' })));
-vi.mock('./useVaultMenuItem', () => ({ useVaultMenuItem: vaultMenuItem }));
 vi.mock('../Knowledge/useControls', () => ({
   useControls: () => ({ enabledCount: 0, footer: undefined, items: [] }),
 }));
@@ -63,21 +61,12 @@ describe('Plus menu items', () => {
   it('offers a new-conversation composer only the rows that act on the message', () => {
     const { result } = renderHook(() => useLauncherPlusMenuItems({ close: vi.fn() }));
 
-    expect(rowKeys(result.current)).toEqual(['upload-file-or-image', 'set-topic-goal', 'typo']);
+    expect(rowKeys(result.current)).toEqual(['upload-file-or-image', 'typo']);
   });
 
   it('keeps the conversation rows on a conversation composer', () => {
     const { result } = renderHook(() => useMainPlusMenuItems({ close: vi.fn() }));
 
-    expect(vaultMenuItem).toHaveBeenCalledWith(expect.any(Function), ['reports']);
-    expect(rowKeys(result.current)).toEqual([
-      'attachments',
-      'tools',
-      'skills',
-      'vault',
-      'set-topic-goal',
-      'typo',
-      'params',
-    ]);
+    expect(rowKeys(result.current)).toEqual(['attachments', 'tools', 'skills', 'typo', 'params']);
   });
 });

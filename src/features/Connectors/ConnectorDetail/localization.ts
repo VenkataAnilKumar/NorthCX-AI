@@ -15,14 +15,12 @@ interface LocalizableProvider {
 interface GetLocalizedConnectorDetailOptions {
   composioApp?: LocalizableProvider;
   connector: LocalizableConnector;
-  northcxProvider?: LocalizableProvider;
   t: TFunction<'setting'>;
 }
 
 export const getLocalizedConnectorDetail = ({
   composioApp,
   connector,
-  northcxProvider,
   t,
 }: GetLocalizedConnectorDetailOptions) => {
   const rawDescription =
@@ -38,15 +36,6 @@ export const getLocalizedConnectorDetail = ({
       name: t(`tools.builtins.${connector.identifier}.title`, {
         defaultValue: connector.name,
       }),
-    };
-  }
-
-  if (northcxProvider) {
-    return {
-      description: t(`tools.northcxSkill.providers.${connector.identifier}.description`, {
-        defaultValue: northcxProvider.description || rawDescription || '',
-      }),
-      name: northcxProvider.label,
     };
   }
 

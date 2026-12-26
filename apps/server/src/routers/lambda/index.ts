@@ -13,13 +13,11 @@ import { shareChatRouter } from '@/business/server/lambda-routers/shareChat';
 import { spendRouter } from '@/business/server/lambda-routers/spend';
 import { storageOverageRouter } from '@/business/server/lambda-routers/storageOverage';
 import { subscriptionRouter } from '@/business/server/lambda-routers/subscription';
-import { taskTemplateRouter } from '@/business/server/lambda-routers/taskTemplate';
 import { topUpRouter } from '@/business/server/lambda-routers/topUp';
 import { waitlistRouter } from '@/business/server/lambda-routers/waitlist';
 import { workspaceRouter } from '@/business/server/lambda-routers/workspace';
 import { workspaceAuditLogRouter } from '@/business/server/lambda-routers/workspaceAuditLog';
 import { workspaceCreditsRouter } from '@/business/server/lambda-routers/workspaceCredits';
-import { workspaceCredsRouter } from '@/business/server/lambda-routers/workspaceCreds';
 import { workspaceDataRouter } from '@/business/server/lambda-routers/workspaceData';
 import { workspaceMemberRouter } from '@/business/server/lambda-routers/workspaceMember';
 import { workspaceTeamRouter } from '@/business/server/lambda-routers/workspaceTeam';
@@ -73,7 +71,6 @@ import { knowledgeBaseRouter } from './knowledgeBase';
 import { linkPreviewRouter } from './linkPreview';
 import { liveSurfaceRouter } from './liveSurface';
 import { llmGenerationTracingRouter } from './llmGenerationTracing';
-import { marketRouter } from './market';
 import { mcpElicitationRouter } from './mcpElicitation';
 import { meetingRouter } from './meeting';
 import { messageRouter } from './message';
@@ -86,7 +83,6 @@ import { pushTokenRouter } from './pushToken';
 import { recentRouter } from './recent';
 import { resourcePermissionRouter } from './resourcePermission';
 import { resourceTransferRequestRouter } from './resourceTransferRequest';
-import { sandboxStorageRouter } from './sandboxStorage';
 import { searchRouter } from './search';
 import { sessionRouter } from './session';
 import { sessionGroupRouter } from './sessionGroup';
@@ -104,7 +100,6 @@ import { userRouter } from './user';
 import { userMemoriesRouter } from './userMemories';
 import { userMemoryRouter } from './userMemory';
 import { userSkillRouter } from './userSkill';
-import { vaultRouter } from './vault';
 import { webBrowsingRouter } from './webBrowsing';
 import { workRouter } from './work';
 import { workspaceUserSettingsRouter } from './workspaceUserSettings';
@@ -119,7 +114,6 @@ export const lambdaRouter = router({
   agentSkillRegistry: agentSkillRegistryRouter,
   agentSkills: agentSkillsRouter,
   favorite: favoriteRouter,
-  sandboxStorage: sandboxStorageRouter,
   agentTrace: agentTraceRouter,
   expertise: expertiseRouter,
   agentRunBoard: agentRunBoardRouter,
@@ -164,7 +158,6 @@ export const lambdaRouter = router({
   linkPreview: linkPreviewRouter,
   liveSurface: liveSurfaceRouter,
   llmGenerationTracing: llmGenerationTracingRouter,
-  market: marketRouter,
   meeting: meetingRouter,
   message: messageRouter,
   northcx: northcxRouter,
@@ -194,12 +187,10 @@ export const lambdaRouter = router({
   userMemories: userMemoriesRouter,
   userMemory: userMemoryRouter,
   userSkill: userSkillRouter,
-  vault: vaultRouter,
   webBrowsing: webBrowsingRouter,
   work: workRouter,
   workspace: workspaceRouter,
   workspaceAuditLog: workspaceAuditLogRouter,
-  workspaceCreds: workspaceCredsRouter,
   workspaceCredits: workspaceCreditsRouter,
   workspaceData: workspaceDataRouter,
   workspaceMember: workspaceMemberRouter,
@@ -214,7 +205,6 @@ export const lambdaRouter = router({
   spend: spendRouter,
   storageOverage: storageOverageRouter,
   subscription: subscriptionRouter,
-  taskTemplate: taskTemplateRouter,
   topUp: topUpRouter,
   waitlist: waitlistRouter,
 });

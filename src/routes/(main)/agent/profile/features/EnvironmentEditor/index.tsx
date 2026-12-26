@@ -1,9 +1,8 @@
 'use client';
 
-import { Alert, Flexbox, Text } from '@lobehub/ui';
+import { Flexbox, Text } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
 import {
-  HETEROGENEOUS_TYPE_LABELS,
   isExternalAgentType,
   isHeterogeneousProviderBindingSupported,
   isServerDefaultHeterogeneousAgentType,
@@ -28,7 +27,6 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { useDeviceList } from '@/store/device';
 
-import CloudHeterogeneousConfig from '../ProfileEditor/CloudHeterogeneousConfig';
 import ExternalAgentConfigCard from '../ProfileEditor/ExternalAgentConfigCard';
 import HeterogeneousAgentStatusCard from '../ProfileEditor/HeterogeneousAgentStatusCard';
 import WorkspaceAgentDevicePolicy from '../ProfileEditor/WorkspaceAgentDevicePolicy';
@@ -66,16 +64,6 @@ const EnvironmentEditor = memo(() => {
     await updateAgentConfigById(agentId, {
       agencyConfig: {
         heterogeneousProvider: { ...heterogeneousProvider, command },
-      },
-    });
-  };
-
-  const updateHeterogeneousEnv = async (env: Record<string, string>) => {
-    if (!canEdit) return;
-    if (!heterogeneousProvider) return;
-    await updateAgentConfigById(agentId, {
-      agencyConfig: {
-        heterogeneousProvider: { ...heterogeneousProvider, env },
       },
     });
   };
@@ -162,14 +150,6 @@ const EnvironmentEditor = memo(() => {
     const { panel } = executionTarget;
 
     switch (panel.kind) {
-      case 'cloud': {
-        return (
-          <CloudHeterogeneousConfig
-            provider={heterogeneousProvider}
-            onEnvChange={updateHeterogeneousEnv}
-          />
-        );
-      }
       case 'device': {
         return <DeviceCliStatusCard deviceId={panel.deviceId} provider={heterogeneousProvider} />;
       }
@@ -190,17 +170,6 @@ const EnvironmentEditor = memo(() => {
             onServerDefaultRetry={() => {
               void serverCapabilitySync.revalidate();
             }}
-          />
-        );
-      }
-      case 'sandbox': {
-        return (
-          <Alert
-            showIcon
-            type={'info'}
-            title={t('heterogeneousStatus.sandbox.desc', {
-              name: HETEROGENEOUS_TYPE_LABELS[heterogeneousProvider.type],
-            })}
           />
         );
       }

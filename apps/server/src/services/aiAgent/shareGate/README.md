@@ -39,9 +39,6 @@ Confirmed leak paths (a concrete visitor→creator-data route was found):
   the creator's budget) any task in the workspace. `listTasks`'s `scope:
 'allAgents'` makes the breadth explicit.
 
-- `northcx-creds`: `injectCreds` takes a free-form `keys: string[]` and decrypts
-  matching entries out of the creator's ENTIRE saved credential store.
-
 - `northcx-skill-store`: the `importFrom*` family fetches attacker-chosen
   remote code/zip content and persists it into the creator's skill catalog.
 
@@ -126,9 +123,7 @@ absence of a known exploit.
   the creator's own sandbox state. The `lh` CLI's JWT credential shim
   (`preprocessLhCommand.ts`) that would otherwise mint a creator-scoped
   token inside a shell the visitor controls is skipped entirely for
-  `agentShareVisitor` runs (`serverRuntimes/cloudSandbox.ts`), and
-  `northcx-creds` stays denied above so nothing ever writes `~/.creds/env`
-  into that session either. No creator credential or JWT is therefore
+  `agentShareVisitor` runs (`serverRuntimes/cloudSandbox.ts`). No creator JWT is therefore
   reachable from inside a visitor's sandbox command. The kept manifest's
   `systemRole` also gets `shareVisitorSystemPrompt` appended
   (`applyShareGateToCloudSandbox` in `toolSet.ts`), so the model knows `lh`
@@ -146,8 +141,7 @@ absence of a known exploit.
   kept activator gets the share-visitor `systemRole`
   (`getSystemPromptForShareVisitor`), which omits the default prompt's push
   to activate `northcx-skill-store` first and keeps its `activateSkill` lines
-  only when `builtin-skills` itself survived the gate. Credential discovery
-  lives in the `northcx-creds` manifest, which the gate excludes.
+  only when `builtin-skills` itself survived the gate.
 
   1. What it can see. `<available_tools>` is the operation's `manifestMap`
      minus enabled tools (`apps/server/src/modules/AgentRuntime/executorHelpers.ts:644`), and

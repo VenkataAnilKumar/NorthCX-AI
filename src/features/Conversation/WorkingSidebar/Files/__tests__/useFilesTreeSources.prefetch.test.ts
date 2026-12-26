@@ -29,14 +29,14 @@ beforeEach(() => {
 
 describe('useFilesTreeSources — prefetch mode', () => {
   it('disables focus revalidation for a hidden prefetch', () => {
-    renderHook(() => useFilesTreeSources('device-1', '/repo', { instanceId: 'i', live: false }));
+    renderHook(() => useFilesTreeSources('device-1', '/repo', { topicId: 'topic-1', live: false }));
 
     expect(calls.project[0][2]).toMatchObject({ live: false });
     expect(calls.git[0][3]).toEqual({ revalidateOnFocus: false });
   });
 
   it('keeps focus revalidation for the visible pane', () => {
-    renderHook(() => useFilesTreeSources('device-1', '/repo', { instanceId: 'i' }));
+    renderHook(() => useFilesTreeSources('device-1', '/repo', { topicId: 'topic-1' }));
 
     expect(calls.git[0][3]).toEqual({ revalidateOnFocus: true });
   });

@@ -13,7 +13,7 @@ import {
 import ActionBar from '@/features/ChatInput/ActionBar';
 import DeviceSwitcher from '@/features/ChatInput/ControlBar/DeviceSwitcher';
 import { resolveControlBarView } from '@/features/ChatInput/ControlBar/resolveControlBarView';
-import { useWorkspaceSurface } from '@/features/ChatInput/ControlBar/useWorkspaceSurface';
+import { useShowsWorkingDirectory } from '@/features/ChatInput/ControlBar/useShowsWorkingDirectory';
 import WorkingDirectoryPicker from '@/features/ChatInput/ControlBar/WorkingDirectoryPicker';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 import { useEffectiveAgentMode } from '@/features/ChatInput/hooks/useEffectiveAgentMode';
@@ -39,9 +39,12 @@ const HomeWorkingDirectorySelect = ({ agentId }: { agentId: string }) => {
   const { t } = useTranslation(['device', 'setting']);
   const { canConfigureResource, canUseResource } = useChatInputResourceAccess();
   const isHetero = useAgentStore(agentByIdSelectors.isAgentHeterogeneousById(agentId));
-  const surfaces = useWorkspaceSurface(agentId, isHetero);
+  const showsWorkingDirectory = useShowsWorkingDirectory(agentId, isHetero);
 
-  const view = resolveHomeWorkingDirectoryState({ canConfigureResource, surfaces });
+  const view = resolveHomeWorkingDirectoryState({
+    canConfigureResource,
+    showsWorkingDirectory,
+  });
 
   if (view === 'hidden') return null;
 

@@ -6,10 +6,6 @@ import { createElement, Fragment } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type ComposioServer, ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import {
-  type NorthCXSkillServer,
-  NorthCXSkillStatus,
-} from '@/store/tool/slices/northcxSkillStore/types';
 
 import { useControls } from './useControls';
 
@@ -33,8 +29,6 @@ const mocks = vi.hoisted(() => ({
   }>,
   composioEnabled: false,
   composioServers: [] as Pick<ComposioServer, 'identifier' | 'status'>[],
-  northcxEnabled: false,
-  northcxSkillServers: [] as NorthCXSkillServer[],
   chatMode: false,
   uninstalled: [] as string[],
   plugins: [] as { builtinOverride?: true; identifier: string; mode: string }[],
@@ -94,7 +88,6 @@ vi.mock('@/store/aiInfra', () => ({
 vi.mock('@/store/serverConfig', () => ({
   serverConfigSelectors: {
     enableComposio: () => mocks.composioEnabled,
-    enableNorthCXSkill: () => mocks.northcxEnabled,
   },
   useServerConfigStore: (selector: (state: unknown) => unknown) => selector({}),
 }));
@@ -105,9 +98,7 @@ vi.mock('@/store/tool', () => ({
       connectors: mocks.connectors,
       isConnectorsInit: true,
       uninstalledBuiltinTools: mocks.uninstalled,
-      northcxSkillServers: mocks.northcxSkillServers,
       useFetchAgentSkills: vi.fn(),
-      useFetchNorthCXSkillConnections: vi.fn(),
       useFetchUninstalledBuiltinTools: vi.fn(),
       useFetchUserComposioConnections: vi.fn(),
     }),
@@ -133,7 +124,6 @@ vi.mock('@/store/tool/selectors', () => ({
     ],
   },
   composioStoreSelectors: { getServers: () => mocks.composioServers },
-  northcxSkillStoreSelectors: { getServers: () => mocks.northcxSkillServers },
   pluginSelectors: {
     installedPluginMetaList: () => [
       { identifier: 'community-mcp', title: 'Community MCP', type: 'plugin' },
@@ -171,8 +161,6 @@ describe('chat input tool picker', () => {
     mocks.connectors = [];
     mocks.composioEnabled = false;
     mocks.composioServers = [];
-    mocks.northcxEnabled = false;
-    mocks.northcxSkillServers = [];
     mocks.plugins = [];
     mocks.uninstalled = [];
     mocks.chatMode = false;
@@ -285,21 +273,6 @@ describe('chat input tool picker', () => {
       { identifier: 'slack', status: ComposioServerStatus.ERROR },
       { identifier: 'airtable', status: ComposioServerStatus.PENDING_AUTH },
     ];
-    mocks.northcxEnabled = true;
-    mocks.northcxSkillServers = [
-      {
-        identifier: 'notion',
-        isConnected: false,
-        name: 'Notion',
-        status: NorthCXSkillStatus.NOT_CONNECTED,
-      },
-      {
-        identifier: 'vercel',
-        isConnected: true,
-        name: 'Vercel',
-        status: NorthCXSkillStatus.CONNECTED,
-      },
-    ];
     mocks.plugins = [
       { identifier: 'slack', mode: 'auto' },
       { identifier: 'google-drive', mode: 'disabled' },
@@ -307,15 +280,14 @@ describe('chat input tool picker', () => {
     const { result } = renderHook(() => useControls());
 
     const { autoCount, marketItems } = result.current;
-    expect(leafKeys(marketItems).sort()).toEqual([...toolIds, 'gmail', 'vercel'].sort());
-    expect(autoCount).toBe(toolIds.length + 2);
+    expect(leafKeys(marketItems).sort()).toEqual([...toolIds, 'gmail'].sort());
+    expect(autoCount).toBe(toolIds.length + 1);
     act(() => result.current.marketHeader.props.onFilterChange('disabled'));
     expect(leafKeys(result.current.marketItems)).toEqual(
       expect.arrayContaining(['airtable', 'slack']),
     );
     const keys = leafKeys(marketItems);
-    for (const identifier of ['google-drive', 'notion', 'twitter'])
-      expect(keys).not.toContain(identifier);
+    for (const identifier of ['google-drive', 'notion']) expect(keys).not.toContain(identifier);
 
     act(() => result.current.marketHeader.props.onSearchChange('northcx-calculator'));
     expect(leafKeys(result.current.marketItems)).toEqual(['northcx-calculator']);
@@ -324,7 +296,7 @@ describe('chat input tool picker', () => {
     act(() => result.current.marketHeader.props.onSearchChange('Google Drive'));
     expect(result.current.marketHeader.props.empty).toBe(true);
     expect(leafKeys(result.current.marketItems)).toEqual([]);
-    expect(result.current.autoCount).toBe(toolIds.length + 2);
+    expect(result.current.autoCount).toBe(toolIds.length + 1);
   });
 
   it('writes web browsing to the search setting, clearing only its stale plugin override', async () => {

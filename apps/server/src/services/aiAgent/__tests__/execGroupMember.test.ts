@@ -5,13 +5,6 @@ import type { ExecGroupMemberParams } from '@/server/services/agentRuntime/types
 
 import { AiAgentService } from '../index';
 
-// Mock trusted client to avoid server-side env access
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 // Mock ThreadModel
 const mockThreadModel = {
   attachRunOperation: vi.fn(),
@@ -110,15 +103,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
       }),
       loadGroupMemberBridge: mockLoadGroupMemberBridge,
       scheduleGroupMemberTimeout: mockScheduleGroupMemberTimeout,
-    };
-  }),
-}));
-
-// Mock MarketService
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));

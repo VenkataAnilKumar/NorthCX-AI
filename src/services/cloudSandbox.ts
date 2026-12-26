@@ -4,31 +4,34 @@ import {
   type ExecInSandboxInput,
   type ExportAndUploadFileInput,
   type ExportAndUploadFileResult,
-} from '@/server/routers/tools/market';
+} from '@/server/routers/tools/sandbox';
 
 class CloudSandboxService {
   /**
    * Call a cloud sandbox tool
    * @param toolName - The name of the tool to call (e.g., 'runCommand', 'writeFile')
    * @param params - The parameters for the tool
-   * @param context - Session context containing topicId and optional userId for isolation.
+   * @param context - Session context containing topicId.
    *   `intent: 'view'` marks a read of what the agent left (a file preview) rather
    *   than a step of the agent's run.
    */
   async callTool(
     toolName: string,
     params: Record<string, any>,
-    context: { intent?: 'agent' | 'view'; topicId: string; userId?: string },
+    context: { intent?: 'agent' | 'view'; topicId: string },
   ): Promise<CallToolResult> {
     const input: ExecInSandboxInput = {
       ...(context.intent && { intent: context.intent }),
       params,
       toolName,
       topicId: context.topicId,
-      userId: context.userId,
     };
 
-    return toolsClient.market.execInSandbox.mutate(input);
+    return toolsClient.sandbox.execInSandbox.mutate(input);
+  }
+
+  getCommandStatus(commandId: string, topicId: string) {
+    return toolsClient.sandbox.getSandboxCommandStatus.mutate({ commandId, topicId });
   }
 
   /**
@@ -39,10 +42,6 @@ class CloudSandboxService {
    * @param filename - The name of the file to export
    * @param topicId - The topic ID for organizing files
    */
-  getCommandStatus(commandId: string, topicId: string) {
-    return toolsClient.market.getSandboxCommandStatus.mutate({ commandId, topicId });
-  }
-
   async exportAndUploadFile(
     path: string,
     filename: string,
@@ -54,7 +53,7 @@ class CloudSandboxService {
       topicId,
     };
 
-    return toolsClient.market.exportAndUploadFile.mutate(input);
+    return toolsClient.sandbox.exportAndUploadFile.mutate(input);
   }
 }
 

@@ -8,7 +8,7 @@ import {
   ConnectorSourceType,
   ConnectorStatus,
 } from '@/database/schemas';
-import { isPersonSession } from '@/server/routers/lambda/vault';
+import { isPersonSession } from '@/server/routers/lambda/_helpers/personSession';
 
 import { NorthCXClient, NorthCXError, northcxMcpUrl } from './client';
 import { passFor } from './pass';

@@ -56,11 +56,7 @@ export type {
   OpenInAppParams,
   OpenInAppResult,
 } from './openInApp';
-export type {
-  AuthorizationPhase,
-  AuthorizationProgress,
-  MarketAuthorizationParams,
-} from './remoteServer';
+export type { AuthorizationPhase, AuthorizationProgress } from './remoteServer';
 export type { OverlayDispatchMessagePayload } from './screenCapture';
 export type { ShellCommandSettledPayload } from './shellCommand';
 export type { OpenSettingsWindowOptions } from './windows';

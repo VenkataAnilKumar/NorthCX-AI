@@ -1,8 +1,6 @@
 import type { SandboxCallToolResult } from '@northcx/builtin-tool-cloud-sandbox';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { MarketService } from '@/server/services/market';
-
 import { settledEphemeralSandboxStatus } from '../ephemeralFiles';
 import { SandboxMiddlewareService } from '../service';
 import type { SandboxProvider, SandboxServiceOptions } from '../types';
@@ -32,13 +30,11 @@ const serviceWith = (
       skillScripts: true,
     },
     exportFileToUploadUrl: vi.fn(),
-    kind: 'market',
   } satisfies SandboxProvider;
 
   return {
     callTool,
     service: new SandboxMiddlewareService(provider, {
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
       ...options,
@@ -58,26 +54,8 @@ describe('SandboxMiddlewareService — temporary sandbox activity', () => {
 
     await service.callTool('writeLocalFile', { content: 'x', path: 'a.txt' });
 
-    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1', {
-      keepAliveUntil: undefined,
-    });
+    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1');
     expect(redis.recordRecycled).not.toHaveBeenCalled();
-  });
-
-  it('records the keep-alive the execution plane grants a long-running agent launch', async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(1_800_000_000_000);
-    const { service } = serviceWith(ok);
-
-    await service.callTool('runCommand', {
-      background: true,
-      command: 'cd /workspace && lh hetero exec --type claude-code',
-    });
-
-    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1', {
-      keepAliveUntil: 1_800_000_000_000 + 4 * 60 * 60 * 1000,
-    });
-    vi.useRealTimers();
   });
 
   it('counts an agent call that landed in a new sandbox as the agent working there', async () => {
@@ -85,9 +63,7 @@ describe('SandboxMiddlewareService — temporary sandbox activity', () => {
 
     await service.callTool('runCommand', { command: 'ls' });
 
-    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1', {
-      keepAliveUntil: undefined,
-    });
+    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1');
     expect(redis.recordRecycled).not.toHaveBeenCalled();
   });
 
@@ -127,19 +103,6 @@ describe('SandboxMiddlewareService — temporary sandbox activity', () => {
 
     expect(redis.recordAlive).toHaveBeenCalledWith('user-1', 'topic-1');
     expect(redis.recordAgentActivity).not.toHaveBeenCalled();
-  });
-
-  it('records nothing for a folder on the drive', async () => {
-    await serviceWith(ok, { sandboxMode: 'drive' }).service.callTool('runCommand', {
-      command: 'ls',
-    });
-    await serviceWith(ok, { activity: 'viewer', sandboxMode: 'drive' }).service.callTool(
-      'readLocalFile',
-      { path: 'a.md' },
-    );
-
-    expect(redis.recordAgentActivity).not.toHaveBeenCalled();
-    expect(redis.recordAlive).not.toHaveBeenCalled();
   });
 
   it('marks the sandbox in use before a long first call runs, not after', async () => {
@@ -221,9 +184,7 @@ describe('SandboxMiddlewareService — temporary sandbox activity', () => {
 
     await service.exportAndUploadFile('out/report.md', 'report.md');
 
-    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1', {
-      keepAliveUntil: undefined,
-    });
+    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1');
   });
 
   it('marks the sandbox alive when a viewer previews an image exported from it', async () => {
@@ -252,9 +213,7 @@ describe('SandboxMiddlewareService — temporary sandbox activity', () => {
       { command: 'false' },
     );
 
-    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1', {
-      keepAliveUntil: undefined,
-    });
+    expect(redis.recordAgentActivity).toHaveBeenCalledWith('user-1', 'topic-1');
   });
 
   it('never fails the call when recording does', async () => {

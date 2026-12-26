@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FileService } from '@/server/services/file';
-import type { MarketService } from '@/server/services/market';
 
-import type { SandboxProvider, SandboxProviderKind } from '../types';
+import type { SandboxProvider } from '../types';
 
 const pythonSandboxCapabilities = (): SandboxProvider['capabilities'] => ({
   backgroundCommands: true,
@@ -17,7 +16,6 @@ const pythonSandboxCapabilities = (): SandboxProvider['capabilities'] => ({
 
 const uploadServiceOptions = (fileService: FileService) => ({
   fileService,
-  marketService: {} as MarketService,
   topicId: 'topic-1',
   userId: 'user-1',
 });
@@ -119,7 +117,6 @@ describe('SandboxMiddlewareService', () => {
       capabilities: pythonSandboxCapabilities(),
       callTool: vi.fn(),
       exportFileToUploadUrl,
-      kind: 'onlyboxes',
     } satisfies SandboxProvider;
 
     const fileService = {
@@ -174,7 +171,6 @@ describe('SandboxMiddlewareService', () => {
       capabilities: pythonSandboxCapabilities(),
       callTool: vi.fn(),
       exportFileToUploadUrl,
-      kind: 'onlyboxes',
     } satisfies SandboxProvider;
 
     const fileService = {
@@ -219,7 +215,6 @@ describe('SandboxMiddlewareService', () => {
       capabilities: pythonSandboxCapabilities(),
       callTool: vi.fn(),
       exportFileToUploadUrl: vi.fn(async () => ({ result: {}, success: true })),
-      kind: 'onlyboxes',
     } satisfies SandboxProvider;
     const fileService = {
       createPreSignedUpload: vi.fn(async () => ({
@@ -251,7 +246,6 @@ describe('SandboxMiddlewareService', () => {
       capabilities: pythonSandboxCapabilities(),
       callTool: vi.fn(),
       exportFileToUploadUrl: vi.fn(async () => ({ success: true })),
-      kind: 'onlyboxes',
     } satisfies SandboxProvider;
     const createPreSignedUpload = vi.fn(async (_key: string) => ({
       headers: {},
@@ -281,7 +275,6 @@ describe('SandboxMiddlewareService', () => {
         error: { message: 'no such file', name: 'not_found' },
         success: false,
       })),
-      kind: 'onlyboxes',
     } satisfies SandboxProvider;
 
     const { SandboxMiddlewareService } = await import('../service');
@@ -318,12 +311,10 @@ describe('SandboxMiddlewareService readFile images', () => {
       result: { mime_type: 'image/png' },
       success: true,
     })),
-    kind = 'onlyboxes',
   }: {
     callTool?: SandboxProvider['callTool'];
     exportFile?: boolean;
     exportFileToUploadUrl?: SandboxProvider['exportFileToUploadUrl'];
-    kind?: SandboxProviderKind;
   } = {}) =>
     ({
       capabilities: {
@@ -337,7 +328,6 @@ describe('SandboxMiddlewareService readFile images', () => {
       },
       callTool,
       exportFileToUploadUrl,
-      kind,
     }) satisfies SandboxProvider;
 
   const createFileService = ({ contentLength = 1234, contentType = 'image/png' } = {}) =>
@@ -365,7 +355,6 @@ describe('SandboxMiddlewareService readFile images', () => {
     return new SandboxMiddlewareService(provider, {
       agentShareVisitor,
       fileService,
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -422,27 +411,6 @@ describe('SandboxMiddlewareService readFile images', () => {
       }),
     );
     expect(result.result?.imageUrl).toBe('/f/file-1');
-  });
-
-  it('intercepts image reads for market providers too', async () => {
-    const provider = createProvider({ kind: 'market' });
-    const fileService = createFileService();
-    const service = await createService(provider, { fileService });
-
-    const result = await service.callTool('readLocalFile', { path: '/mnt/data/chart.png' });
-
-    expect(provider.callTool).not.toHaveBeenCalled();
-    expect(result).toMatchObject({
-      result: {
-        content: '[Image: chart.png]',
-        fileType: 'image/png',
-        filename: 'chart.png',
-        imageFileId: 'file-1',
-        imageUrl: '/f/file-1',
-        isImage: true,
-      },
-      success: true,
-    });
   });
 
   it('passes non-image reads through to the provider', async () => {
@@ -529,54 +497,6 @@ describe('SandboxMiddlewareService readFile images', () => {
     expect(result.success).toBe(true);
     expect(result.result?.content).toContain('no such file');
     expect(result.result?.isImage).toBe(true);
-    expect(result.result?.imageUrl).toBeUndefined();
-  });
-
-  // The execInSandbox route turns an auth error into the Market re-auth
-  // prompt; a placeholder would swallow it.
-  it('keeps export auth failures as failed tool results', async () => {
-    const provider = createProvider({
-      exportFileToUploadUrl: vi.fn(async () => ({
-        error: { message: 'token expired', name: 'token_expired' },
-        success: false,
-      })),
-    });
-    const fileService = createFileService();
-    const service = await createService(provider, { fileService });
-
-    const result = await service.callTool('readLocalFile', { path: '/mnt/data/chart.png' });
-
-    expect(result).toMatchObject({
-      error: { name: 'token_expired' },
-      success: false,
-    });
-    expect(result.result?.imageUrl).toBeUndefined();
-  });
-
-  // `getToolAccessDeniedError` refusals carry `kind: 'stop'` — degrading them
-  // to a placeholder would let the model retry a call that must halt the run.
-  it('keeps access-denied export failures as failed tool results', async () => {
-    const accessDeniedError = {
-      code: 'FORBIDDEN',
-      hint: 'Stop the affected operation and report this error.',
-      kind: 'stop' as const,
-      message: 'Tool access was denied',
-    };
-    const provider = createProvider({
-      exportFileToUploadUrl: vi.fn(async () => ({
-        error: accessDeniedError,
-        success: false,
-      })),
-    });
-    const fileService = createFileService();
-    const service = await createService(provider, { fileService });
-
-    const result = await service.callTool('readLocalFile', { path: '/mnt/data/chart.png' });
-
-    expect(result).toMatchObject({
-      error: { kind: 'stop' },
-      success: false,
-    });
     expect(result.result?.imageUrl).toBeUndefined();
   });
 

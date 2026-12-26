@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeGithubShellToolResult, normalizeGithubToolResult } from '../githubToolResult';
+import { normalizeGithubShellToolResult } from '../githubToolResult';
 
 /**
  * Pins the quoting edge cases of the hand-rolled shell tokenizer behind the
@@ -8,12 +8,12 @@ import { normalizeGithubShellToolResult, normalizeGithubToolResult } from '../gi
  * githubToolResult.ts for why it is hand-rolled).
  */
 const runCommand = (command: string, output = '') =>
-  normalizeGithubToolResult({
+  normalizeGithubShellToolResult({
     data: { command, exitCode: 0, output },
     toolName: 'runCommand',
   });
 
-describe('normalizeGithubToolResult (gh runCommand parsing)', () => {
+describe('normalizeGithubShellToolResult (quoting)', () => {
   it('keeps spaces and double quotes inside single-quoted values', () => {
     const operation = runCommand(
       `gh issue create --repo northcx/northcx --title 'Fix: "quoted" bug report'`,
@@ -133,7 +133,7 @@ describe('normalizeGithubToolResult (gh runCommand parsing)', () => {
  * The persisted url reaches shell.openExternal on desktop, and gh stdout is
  * member-controlled free text, so only http(s) URLs may be stored.
  */
-describe('normalizeGithubToolResult (url scheme allowlist)', () => {
+describe('normalizeGithubShellToolResult (url scheme allowlist)', () => {
   const editWithStdoutUrl = (url: string) =>
     // `gh issue edit 5` supplies repo+number identity; the stdout URL is the
     // attacker-controlled value under test.
@@ -159,23 +159,6 @@ describe('normalizeGithubToolResult (url scheme allowlist)', () => {
     );
 
     expect(operation?.params.url).toBe('https://github.com/northcx/northcx/issues/321');
-  });
-
-  it('keeps a structured-result html_url only when it is http(s)', () => {
-    const good = normalizeGithubToolResult({
-      data: { html_url: 'https://github.com/northcx/northcx/issues/9', number: 9 },
-      args: { owner: 'northcx', repo: 'northcx' },
-      toolName: 'create_issue',
-    });
-    expect(good?.params.url).toBe('https://github.com/northcx/northcx/issues/9');
-
-    const bad = normalizeGithubToolResult({
-      data: { html_url: 'javascript:alert(1)', number: 9 },
-      args: { owner: 'northcx', repo: 'northcx' },
-      toolName: 'create_issue',
-    });
-    expect(bad?.params.identifier).toBe('northcx/northcx#9');
-    expect(bad?.params.url).toBeUndefined();
   });
 });
 
@@ -421,224 +404,12 @@ describe('normalizeGithubShellToolResult', () => {
       }),
     ).toBeNull();
   });
-
-  it('skips a shell payload flagged as an application error', () => {
-    expect(
-      normalizeGithubShellToolResult({
-        data: {
-          command: `gh pr create --repo northcx/northcx --title 'x'`,
-          exitCode: 0,
-          isError: true,
-          output: 'https://github.com/northcx/northcx/pull/1',
-        },
-        toolName: 'command_execution',
-      }),
-    ).toBeNull();
-  });
 });
 
-/**
- * Structured REST-shaped tool results (`create_issue`, `update_pull_request`, ...)
- * reach the same `owner/repo#number` identity through `unwrapData` → `buildParams`.
- */
-describe('normalizeGithubToolResult (structured REST results)', () => {
-  const structured = (data: unknown, args?: Record<string, unknown>, toolName = 'create_issue') =>
-    normalizeGithubToolResult({ args, data, toolName });
-
-  it('parses a numeric string `number` into the identifier', () => {
-    const operation = structured({ number: '42', repository_full_name: 'northcx/northcx' });
-
-    expect(operation?.params).toMatchObject({
-      changeType: 'created',
-      identifier: 'northcx/northcx#42',
-      resourceType: 'github_issue',
-    });
-  });
-
-  it('defaults missing args to an empty record', () => {
-    const operation = structured({ number: 7, repository_full_name: 'northcx/northcx' });
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#7');
-  });
-
-  it('resolves the repo from the args when the result carries none', () => {
-    const operation = structured({ number: 5 }, { repository: 'northcx/northcx' });
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#5');
-  });
-
-  it('resolves the repo from an api.github.com repository_url', () => {
-    const operation = structured({
-      number: 5,
-      repository_url: 'https://api.github.com/repos/northcx/northcx',
-    });
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#5');
-  });
-
-  it('falls back to the `url` field when html_url is absent', () => {
-    const operation = structured({
-      number: 5,
-      repository_full_name: 'northcx/northcx',
-      url: 'https://github.com/northcx/northcx/issues/5',
-    });
-
-    expect(operation?.params.url).toBe('https://github.com/northcx/northcx/issues/5');
-  });
-
-  it('reads PR branches from the REST `head` / `base` refs, falling back to the args', () => {
-    const fromRefs = structured(
-      {
-        base: { ref: 'canary' },
-        head: { label: 'northcx:feat/x', ref: 'feat/x' },
-        number: 21,
-        repository_full_name: 'northcx/northcx',
-      },
-      undefined,
-      'create_pull_request',
-    );
-    expect(fromRefs?.params.metadata).toEqual({
-      baseBranch: 'canary',
-      headBranch: 'feat/x',
-      pullRequestLink: 'command',
-    });
-
-    const fromArgs = structured(
-      { number: 22, repository_full_name: 'northcx/northcx' },
-      { base: 'main', head: 'feat/y' },
-      'create_pull_request',
-    );
-    expect(fromArgs?.params.metadata).toEqual({
-      baseBranch: 'main',
-      headBranch: 'feat/y',
-      pullRequestLink: 'command',
-    });
-
-    const issue = structured(
-      { base: { ref: 'main' }, number: 23, repository_full_name: 'northcx/northcx' },
-      { head: 'feat/z' },
-    );
-    expect(issue?.params.metadata).toBeUndefined();
-  });
-
-  it('collapses merged and draft into the display status', () => {
-    const merged = structured({ merged: true, number: 5, repository_full_name: 'o/r' });
-    expect(merged?.params.status).toBe('merged');
-
-    const draft = structured({ draft: true, number: 6, repository_full_name: 'o/r' });
-    expect(draft?.params.status).toBe('draft');
-  });
-
-  it('unwraps an MCP content-parts array', () => {
-    const operation = structured([
-      { text: '{"number": 7, "repository_full_name": "northcx/northcx"}' },
-    ]);
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#7');
-  });
-
-  it('unwraps a content-parts array of plain strings', () => {
-    const operation = structured(['{"number": 8, "repository_full_name": "northcx/northcx"}']);
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#8');
-  });
-
-  it('falls back to the first array element when parts carry no text', () => {
-    // No text/content in the parts ⇒ the joined text is empty and the first
-    // element is used as-is; it holds no identity, so nothing registers.
-    expect(structured([{}])).toBeNull();
-  });
-
-  it('unwraps a `content` array on a wrapper record', () => {
-    const operation = structured({
-      content: [{ text: '{"number": 8, "repository_full_name": "northcx/northcx"}' }],
-    });
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#8');
-  });
-
-  it('keeps the wrapper record when its content array is not JSON', () => {
-    expect(structured({ content: [{ text: 'not-json' }] })).toBeNull();
-  });
-
-  it('unwraps a nested resource wrapper key', () => {
-    const operation = structured({
-      issue: { number: 11, repository_full_name: 'northcx/northcx' },
-    });
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#11');
-  });
-
-  it('skips payloads that are not JSON objects', () => {
-    expect(structured('plain text payload')).toBeNull();
-  });
-
-  it('ignores non-record parts between MCP content parts', () => {
-    const operation = structured([
-      { text: '{"number": 9, "repository_full_name": "northcx/northcx"}' },
-      42,
-    ]);
-
-    expect(operation?.params.identifier).toBe('northcx/northcx#9');
-  });
-
-  it('ignores an unparseable repository_url', () => {
-    expect(structured({ number: 5, repository_url: 'not a url' })).toBeNull();
-  });
-
-  it('skips structured results flagged as an application error', () => {
-    expect(
-      structured({ isError: true, number: 5, repository_full_name: 'northcx/northcx' }),
-    ).toBeNull();
-  });
-
-  it('skips tools that are not GitHub write tools', () => {
-    const operation = structured(
-      { number: 5, repository_full_name: 'northcx/northcx' },
-      undefined,
-      'get_issue',
-    );
-
-    expect(operation).toBeNull();
-  });
-
-  it('skips results without a resolvable identity', () => {
-    expect(structured({ title: 'no repo or number' })).toBeNull();
-  });
-});
-
-describe('normalizeGithubToolResult (gh CLI edge cases)', () => {
-  it('reads the command from args when the result record carries none', () => {
-    const operation = normalizeGithubToolResult({
-      args: { command: `gh issue create --repo northcx/northcx --title 'From args'` },
-      data: { output: 'https://github.com/northcx/northcx/issues/77' },
-      toolName: 'runCommand',
-    });
-
-    expect(operation?.params).toMatchObject({
-      identifier: 'northcx/northcx#77',
-      title: 'From args',
-    });
-  });
-
-  it('skips a result with no command at all', () => {
-    expect(
-      normalizeGithubToolResult({
-        data: { output: 'https://github.com/northcx/northcx/issues/77' },
-        toolName: 'runCommand',
-      }),
-    ).toBeNull();
-  });
-
-  it('skips a non-object payload', () => {
-    expect(
-      normalizeGithubToolResult({ data: 'plain text payload', toolName: 'runCommand' }),
-    ).toBeNull();
-  });
-
+describe('normalizeGithubShellToolResult (gh CLI edge cases)', () => {
   it('ignores gh subcommands that are neither issue nor pr', () => {
     expect(
-      normalizeGithubToolResult({
+      normalizeGithubShellToolResult({
         data: { command: 'gh repo create northcx/x --public', exitCode: 0, output: '' },
         toolName: 'runCommand',
       }),
@@ -646,7 +417,7 @@ describe('normalizeGithubToolResult (gh CLI edge cases)', () => {
   });
 
   it('tolerates a value flag with no value at the end of the command', () => {
-    const operation = normalizeGithubToolResult({
+    const operation = normalizeGithubShellToolResult({
       data: {
         command: 'gh issue create --repo northcx/northcx --title',
         exitCode: 0,
@@ -660,7 +431,7 @@ describe('normalizeGithubToolResult (gh CLI edge cases)', () => {
   });
 
   it('parses the short -t/-b/-d flags on gh pr create', () => {
-    const operation = normalizeGithubToolResult({
+    const operation = normalizeGithubShellToolResult({
       data: {
         command: `gh pr create -R northcx/northcx -t 'Short flags' -b 'Body text' -d`,
         exitCode: 0,
@@ -679,7 +450,7 @@ describe('normalizeGithubToolResult (gh CLI edge cases)', () => {
   });
 
   it('takes an entity URL positional as the edit target', () => {
-    const operation = normalizeGithubToolResult({
+    const operation = normalizeGithubShellToolResult({
       data: {
         command: `gh pr edit https://github.com/northcx/northcx/pull/9 --title 'Retitled'`,
         exitCode: 0,
@@ -738,7 +509,7 @@ describe('normalizeGithubToolResult (gh CLI edge cases)', () => {
 
   it('skips a create command that leaves no resolvable identity', () => {
     expect(
-      normalizeGithubToolResult({
+      normalizeGithubShellToolResult({
         data: { command: `gh issue create --title 'No repo'`, exitCode: 0, output: 'no url here' },
         toolName: 'runCommand',
       }),
@@ -746,7 +517,7 @@ describe('normalizeGithubToolResult (gh CLI edge cases)', () => {
   });
 });
 
-describe('normalizeGithubToolResult (pull-request lifecycle status)', () => {
+describe('normalizeGithubShellToolResult (pull-request lifecycle status)', () => {
   const lifecycle = (command: string, output: string) =>
     normalizeGithubShellToolResult(
       { data: { command, exitCode: 0, output }, toolName: 'Bash' },

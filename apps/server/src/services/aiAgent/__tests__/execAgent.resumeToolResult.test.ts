@@ -48,12 +48,6 @@ const {
   mockUpdateToolMessage: vi.fn(),
 }));
 
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 vi.mock('@/database/models/message', () => ({
   HumanApprovalAlreadyResolvedError: class HumanApprovalAlreadyResolvedError extends Error {},
   MessageModel: vi.fn().mockImplementation(function () {
@@ -165,14 +159,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
       ensureInterventionContinuationStarted: vi.fn().mockResolvedValue('scheduled'),
       findOperationDeviceId: vi.fn().mockResolvedValue(undefined),
       loadInterventionContinuationState: mockLoadInterventionContinuationState,
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));

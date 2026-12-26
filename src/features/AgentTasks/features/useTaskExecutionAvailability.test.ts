@@ -87,10 +87,10 @@ beforeEach(() => {
 describe('useTaskExecutionAvailability', () => {
   it('is unavailable where the server has neither a device gateway nor a sandbox', () => {
     state.toolUseModels = [state.agentModel];
-    server.config = { sandbox: 'market' };
+    server.config = {};
     expect(renderAvailability()).toBe(false);
 
-    server.config = { sandbox: 'onlyboxes' };
+    server.config = { enableSandbox: true };
     expect(renderAvailability()).toBe(true);
   });
 

@@ -17,12 +17,10 @@ import { heteroCallerTools } from './heteroCallerTools';
 import { heteroControl } from './heteroControl';
 import { heteroTraceLog } from './heteroTraceLog';
 import { inboundWebhook } from './inboundWebhook';
-import { managedCredentialCommand, managedCredentialRun } from './managedCredentialCommand';
 import { mcpDeviceRelay } from './mcpDeviceRelay';
 import { pageCollab } from './pageCollab';
 import { sandboxContext } from './sandboxContext';
 import { skillIndex } from './skillIndex';
-import { skillTools } from './skillTools';
 import { steerQueue } from './steerQueue';
 import { taskRunDelivery } from './taskRunDelivery';
 import { threadStartFence } from './threadStartFence';
@@ -50,13 +48,10 @@ export const redisService = {
   heteroControl,
   heteroTraceLog,
   inboundWebhook,
-  managedCredentialCommand,
-  managedCredentialRun,
   mcpDeviceRelay,
   pageCollab,
   sandboxContext,
   skillIndex,
-  skillTools,
   steerQueue,
   taskRunDelivery,
   threadStartFence,

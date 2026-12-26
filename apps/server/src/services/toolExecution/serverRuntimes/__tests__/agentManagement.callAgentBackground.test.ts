@@ -22,7 +22,6 @@ vi.mock('@/database/models/agent', () => ({
 vi.mock('@/database/models/plugin', () => ({ PluginModel: vi.fn() }));
 vi.mock('@/database/models/connector', () => ({ ConnectorModel: vi.fn() }));
 vi.mock('@/server/services/agent', () => ({ AgentService: vi.fn() }));
-vi.mock('@/server/services/discover', () => ({ DiscoverService: vi.fn() }));
 
 const createRuntime = () =>
   agentManagementRuntime.factory({

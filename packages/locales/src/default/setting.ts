@@ -1,5 +1,3 @@
-import { credentialFormMessages } from './setting/credentialForm';
-
 export default {
   'connectorMarket.action.connect': 'Connect',
   'connectorMarket.action.details': 'View details',
@@ -326,7 +324,6 @@ export default {
   'agentSkillModal.github.complete_one': '{{count}} skill is ready to use',
   'agentSkillModal.github.complete_other': '{{count}} skills are ready to use',
   'agentSkillModal.github.connect': 'Connect GitHub',
-  'agentSkillModal.github.connectionSettings': 'Open GitHub connection settings',
   'agentSkillModal.github.desc': 'Choose a GitHub repository or folder containing a SKILL.md file.',
   'agentSkillModal.github.empty':
     'No SKILL.md found at this URL. Try another repository or directory.',
@@ -617,8 +614,6 @@ export default {
   'agentDocuments.overwriteConfirm.warning':
     'Existing documents with the same filename will be replaced.',
   'agentDocuments.title': 'Assistant documents',
-  'agentSkillModal.github.connectFailedRetry':
-    "Couldn't connect GitHub. Check your network and try again.",
   'analytics.telemetry.desc': 'Help us improve {{appName}} with anonymous usage data',
   'analytics.telemetry.title': 'Send anonymous usage data',
   'analytics.title': 'Analytics',
@@ -674,41 +669,6 @@ export default {
   'heterogeneousStatus.runtime.keyMissing': 'Configure the DeepSeek provider API key',
   'heterogeneousStatus.runtime.configure': 'Provider settings',
 
-  // Heterogeneous agent — cloud sandbox config
-  'heterogeneousStatus.cloud.tokenLabel': 'Claude Code token',
-  'heterogeneousStatus.cloud.tokenDesc':
-    'Your Claude Code OAuth token. Saved securely to Credentials once submitted. Run `claude setup-token` in your terminal to generate one.',
-  'heterogeneousStatus.cloud.tokenLookupError':
-    "Couldn't check whether this token is available here. Retry to load it again.",
-  'heterogeneousStatus.cloud.tokenRetry': 'Retry',
-  'heterogeneousStatus.cloud.tokenTypeMismatch':
-    'A credential with the key CLAUDE_CODE_OAUTH_TOKEN already exists with a different type. Remove or rename it in Credentials, then save again.',
-  'heterogeneousStatus.cloud.tokenNotShared':
-    'Your personal Claude Code token is not shared to this workspace, so cloud runs here cannot use it. Save a token to share it to this workspace.',
-  'heterogeneousStatus.cloud.tokenSaveError':
-    'Failed to save the Claude Code token. Please try again.',
-  'heterogeneousStatus.cloud.tokenPlaceholder': 'Paste your OAuth token here',
-  'heterogeneousStatus.cloud.tokenChange': 'Change',
-  'heterogeneousStatus.cloud.tokenSave': 'Save',
-  'heterogeneousStatus.cloud.tokenCancel': 'Cancel',
-  'heterogeneousStatus.cloud.tokenRemove': 'Remove',
-  'heterogeneousStatus.cloud.tokenRemoveTitle': 'Remove Claude Code token?',
-  'heterogeneousStatus.cloud.tokenRemoveConfirm':
-    'This deletes your Claude Code OAuth token from Credentials. Cloud runs of Claude Code assistants will not be able to use it until you save a new token.',
-  'heterogeneousStatus.cloud.tokenRemoveError':
-    'Failed to remove the Claude Code token. Please try again.',
-  'heterogeneousStatus.cloud.githubLabel': 'GitHub connection',
-  'heterogeneousStatus.cloud.githubDesc':
-    'Select a GitHub OAuth credential to allow the sandbox to clone your private repositories.',
-  'heterogeneousStatus.cloud.githubPlaceholder': 'Select a GitHub credential...',
-  'heterogeneousStatus.cloud.githubNoCreds': 'No GitHub credentials found.',
-  'heterogeneousStatus.cloud.manageCredentials': 'Manage credentials →',
-  'heterogeneousStatus.cloud.repoLabel': 'Repositories',
-  'heterogeneousStatus.cloud.repoDesc':
-    'Add repositories to the list. Switch the active one from the bottom bar in the chat view.',
-  'heterogeneousStatus.cloud.repoPlaceholder': 'owner/repo or https://github.com/owner/repo',
-  'heterogeneousStatus.cloud.repoAdd': 'Add',
-
   // Heterogeneous agent — execution environment and its bound device
   'heterogeneousStatus.device.afterInstall':
     'After installing, run `{{command}}` on that device once to sign in, then check again.',
@@ -725,8 +685,6 @@ export default {
   'heterogeneousStatus.device.scanFailedTag': 'Unknown',
   'heterogeneousStatus.device.showDetails': 'Show details',
   'heterogeneousStatus.device.unavailable': '{{name}} CLI not found on {{device}}',
-  'heterogeneousStatus.sandbox.desc':
-    '{{name}} runs in the cloud sandbox. Nothing needs to be installed on your devices.',
   'heterogeneousStatus.target.desc':
     'New topics run here. Existing topics stay on the device they ran on.',
   'heterogeneousStatus.target.fixed': 'This environment is fixed. Members can’t change it.',
@@ -752,91 +710,6 @@ export default {
   'checking': 'Checking...',
 
   // Credentials Management
-  ...credentialFormMessages,
-  'creds.actions.delete': 'Delete',
-  'creds.actions.deleteConfirm.cancel': 'Cancel',
-  'creds.actions.deleteConfirm.content':
-    'This credential will be permanently deleted. This action cannot be undone.',
-  'creds.actions.deleteConfirm.ok': 'Delete',
-  'creds.actions.deleteConfirm.title': 'Delete credential?',
-  'creds.actions.done': 'Done',
-  'creds.actions.edit': 'Edit',
-  'creds.actions.remove': 'Remove',
-  'creds.actions.view': 'View',
-  'creds.create': 'Add',
-  'creds.createModal.titles.file': 'New credential file',
-  'creds.createModal.titles.kv-env': 'New environment variable',
-  'creds.createModal.titles.kv-header': 'New HTTP header',
-  'creds.createModal.titles.oauth': 'New OAuth credential',
-  'creds.detail.account': 'Account',
-  'creds.detail.author': 'Owner',
-  'creds.detail.visibility': 'Visible to',
-  'creds.empty': 'No credentials configured yet',
-  'creds.errors.createFailed': 'Failed to create the credential. Please try again.',
-  'creds.errors.deleteFailed': 'Failed to delete the credential. Please try again.',
-  'creds.errors.multiOrgShareDisabled':
-    'Sharing one credential into several workspaces is not available yet. Remove its other share first.',
-  'creds.errors.privateCredExists':
-    'You already have a private credential with this key in this workspace. Remove it before making this one private.',
-  'creds.errors.privateCredsDisabled':
-    'Private workspace credentials are not available yet. Please try again later.',
-  'creds.errors.publicCredExists':
-    'This workspace already shares a credential with this key. Remove it before publishing this one.',
-  'creds.file.authRequired': 'Please sign in to the Market first',
-  'creds.file.uploadSuccess': 'File uploaded successfully',
-  'creds.file.uploading': 'Uploading...',
-  'creds.orgSetupRequired':
-    'Community profile not set up yet. Please complete the workspace Community profile setup to manage credentials.',
-  'creds.owner.fromPersonal': 'From your personal account',
-  'creds.owner.sharedBy': 'Shared by {{name}}',
-  'creds.searchPlaceholder': 'Search the vault',
-  'creds.share.alreadyShared': 'Shared',
-  'creds.share.badge': 'Shared to {{count}} workspaces',
-  'creds.share.confirm': 'Share',
-  'creds.share.empty': "You haven't joined any workspace yet.",
-  'creds.share.error': 'Failed to update sharing for this credential. Please try again.',
-  'creds.share.menu': 'Share to workspace…',
-  'creds.share.modalDesc':
-    'Share this credential into a workspace. It stays in your account, and you can stop sharing at any time.',
-  'creds.share.modalTitle': 'Share credential to workspace',
-  'creds.share.revoke': 'Stop sharing',
-  'creds.share.revokeConfirmDesc':
-    'Assistant runs in that workspace will no longer be able to use it. The credential stays in your account.',
-  'creds.share.revokeConfirmTitle': 'Stop sharing to "{{name}}"?',
-  'creds.share.selectPlaceholder': 'Select a workspace',
-  'creds.share.sharedLabel': 'Shared to',
-  'creds.share.success': 'Shared to {{name}}',
-  'creds.share.targetLabel': 'Share to',
-  'creds.share.unshareConfirmDesc':
-    "Assistant runs in this workspace will no longer be able to use it. The credential stays in its owner's personal account.",
-  'creds.share.unshareConfirmTitle': 'Stop sharing this credential to the workspace?',
-  'creds.share.viewerHint': "Viewers can't share credentials",
-  'creds.signIn': 'Sign in to Market',
-  'creds.signInRequired': 'Please sign in to the Market to manage your credentials',
-  'creds.viewerHint': "Viewers can't create credentials",
-  'creds.visibility.publish': 'Publish to workspace',
-  'creds.visibility.publishConfirmTitle': 'Publish this credential to the workspace?',
-  'creds.oauth.noConnections': 'No OAuth connections available. Please connect an account first.',
-  'creds.table.actions': 'Actions',
-  'creds.table.lastUsed': 'Last used',
-  'creds.table.name': 'Name',
-  'creds.table.neverUsed': 'Never',
-  'creds.table.preview': 'Preview',
-  'creds.table.type': 'Type',
-  'creds.types.all': 'All',
-  'creds.types.file': 'File',
-  'creds.types.kv-env': 'Environment variable',
-  'creds.types.kv-header': 'Header',
-  'creds.types.oauth': 'OAuth',
-  'creds.view.error': 'Failed to load credential',
-  'creds.view.hide': 'Hide',
-  'creds.view.noValues': 'No values',
-  'creds.view.oauthNote': 'OAuth credentials are managed by the connected service.',
-  'creds.view.show': 'Show',
-  'creds.view.showValues': 'Show values',
-  'creds.view.title': 'View credential: {{name}}',
-  'creds.view.values': 'Credential values',
-  'creds.view.warning': 'These values are sensitive. Do not share them with others.',
   'devices.actions.edit': 'Edit',
   'devices.actions.refresh': 'Refresh',
   'devices.actions.remove': 'Remove',
@@ -1252,7 +1125,6 @@ export default {
   'header.session': 'Assistant settings',
   'header.sessionDesc': 'Assistant profile and chat preferences',
   'header.sessionWithName': 'Assistant settings · {{name}}',
-  'header.title': 'Settings',
   'hotkey.clearBinding': 'Clear binding',
   'hotkey.conflicts': 'Conflicts with existing hotkeys',
   'hotkey.errors.CONFLICT': 'Hotkey conflict: This hotkey is already assigned to another function',
@@ -1601,7 +1473,6 @@ export default {
   'settingAgent.envPage.modes.cloud.desc':
     'Persistent files, 24/7 auto-wake, sleeps free after 5 min idle.',
   'settingAgent.envPage.modes.sandbox.title': 'Cloud sandbox',
-  'settingAgent.envPage.modes.sandbox.badge': 'Free for now',
   'settingAgent.envPage.modes.sandbox.desc':
     'Temporary cloud workspace. Files clear when the session ends.',
   'settingAgent.envPage.modes.device.title': 'My devices',
@@ -2071,7 +1942,6 @@ export default {
   'settingsSearch.tabKeywords.conversation':
     'conversation, chat, reply language, send key, enter to send, voice message, follow-up suggestions, input suggestions, autocomplete, font size, code highlight, mermaid',
   'settingsSearch.tabKeywords.credits': 'usage, balance, top up, recharge, buy top-up pack',
-  'settingsSearch.tabKeywords.creds': 'vault, credentials, secrets, passwords, oauth',
   'settingsSearch.tabKeywords.hotkey': 'hotkey, shortcut, keyboard',
   'settingsSearch.tabKeywords.labels': 'labels, tags, grouping',
   'settingsSearch.tabKeywords.memory': 'memory, memories, personalization',
@@ -2477,7 +2347,6 @@ export default {
   'tab.common': 'Appearance',
   'tab.connector': 'Connectors',
   'tab.conversation': 'Conversation',
-  'tab.creds': 'Vault',
   'tab.devices': 'Devices',
   'tab.diagnostics': 'Diagnostics & debugging',
   'tab.experiment': 'Experiment',
@@ -4504,9 +4373,6 @@ export default {
   'tools.builtins.northcx-brief.description':
     'Report progress, deliver results, and request user decisions',
   'tools.builtins.northcx-brief.title': 'Brief tools',
-  'tools.builtins.northcx-creds.description':
-    'Manage user credentials for authentication, environment variable injection, and API verification — handle API keys, OAuth tokens, and secrets for third-party integrations.',
-  'tools.builtins.northcx-creds.title': 'Credentials',
   'tools.builtins.northcx-group-agent-builder.description':
     'Configure group metadata, members, and shared content for multi-agent groups',
   'tools.builtins.northcx-group-agent-builder.title': 'Group assistant builder',
@@ -4516,9 +4382,6 @@ export default {
   'tools.builtins.northcx-knowledge-base.description':
     'Find, browse, and read your uploaded files, and search organized knowledge bases via semantic vector search',
   'tools.builtins.northcx-knowledge-base.title': 'Knowledge base',
-  'tools.builtins.northcx-message.description':
-    'Send, read, edit, and manage messages across multiple messaging platforms with a unified interface',
-  'tools.builtins.northcx-message.title': 'Message',
   'tools.builtins.northcx-page-agent.description':
     'Create, read, update, and delete nodes in XML-structured documents',
   'tools.builtins.northcx-page-agent.readme':
@@ -4748,61 +4611,17 @@ export default {
   'tools.connectorPolicy.updateFailed':
     "Couldn't update who can manage connectors. Please try again.",
 
-  'tools.northcxSkill.authorize': 'Authorize',
+  'tools.connection.connect': 'Connect',
 
-  'tools.northcxSkill.connect': 'Connect',
+  'tools.connection.disconnect': 'Disconnect',
 
-  'tools.northcxSkill.disconnect': 'Disconnect',
-
-  'tools.northcxSkill.disconnectConfirm.desc':
+  'tools.connection.disconnectConfirm.desc':
     "You can still continue previous chats that reference {{name}} content. However, the assistant won't be able to access new content or perform new tasks.",
 
-  'tools.northcxSkill.disconnectConfirm.sharedWorkspaces':
+  'tools.connection.disconnectConfirm.sharedWorkspaces':
     'These workspaces use this authorization too and will lose {{provider}}: {{workspaces}}.',
 
-  'tools.northcxSkill.disconnectConfirm.title': 'Disconnect {{name}}?',
-
-  'tools.northcxSkill.error': 'Error',
-
-  'tools.northcxSkill.reference.disconnectDesc':
-    "This workspace will stop using {{name}}'s personal {{provider}} authorization. Their own connection stays as it is.",
-
-  'tools.northcxSkill.reference.listSeparator': ', ',
-
-  'tools.northcxSkill.reference.note': "Using {{name}}'s personal authorization",
-
-  'tools.northcxSkill.reference.replace': 'Authorize for this workspace',
-
-  'tools.northcxSkill.reference.unknownMember': 'a member',
-  // NorthCX Skill Providers i18n
-  'tools.northcxSkill.providers.github.description':
-    'GitHub is a platform for version control and collaboration, enabling developers to host, review, and manage code repositories.',
-  'tools.northcxSkill.providers.github.readme':
-    'Connect to GitHub to access your repositories, create and manage issues, review pull requests, and collaborate on code—all through natural conversation with your AI assistant.',
-  'tools.northcxSkill.providers.linear.description':
-    'Linear is a modern issue tracking and project management tool designed for high-performance teams to build better software faster',
-  'tools.northcxSkill.providers.linear.readme':
-    'Bring the power of Linear directly into your AI assistant. Create and update issues, manage sprints, track project progress, and streamline your development workflow—all through natural conversation.',
-  'tools.northcxSkill.providers.microsoft.description':
-    'Outlook Calendar is an integrated scheduling tool within Microsoft Outlook that enables users to create appointments, organize meetings with others, and manage their time and events effectively.',
-  'tools.northcxSkill.providers.microsoft.readme':
-    'Integrate with Outlook Calendar to view, create, and manage your events seamlessly. Schedule meetings, check availability, set reminders, and coordinate your time—all through natural language commands.',
-  'tools.northcxSkill.providers.notion.description':
-    'Notion is a collaborative productivity and note-taking application.',
-  'tools.northcxSkill.providers.notion.readme':
-    'Connect to Notion to access and manage your workspace. Create pages, search content, update databases, and organize your knowledge base—all through natural conversation with your AI assistant.',
-  'tools.northcxSkill.providers.posthog.description':
-    'PostHog is an open-source product analytics platform for analyzing events, funnels, cohorts, feature flags, experiments, and user behavior.',
-  'tools.northcxSkill.providers.posthog.readme':
-    'Connect to PostHog to query product analytics, inspect dashboards, review feature flags and experiments, and understand user behavior through natural conversation with your AI assistant.',
-  'tools.northcxSkill.providers.twitter.description':
-    'X (Twitter) is a social media platform for sharing real-time updates, news, and engaging with your audience through posts, replies, and direct messages.',
-  'tools.northcxSkill.providers.twitter.readme':
-    'Connect to X (Twitter) to post tweets, manage your timeline, and engage with your audience. Create content, schedule posts, monitor mentions, and build your social media presence through conversational AI.',
-  'tools.northcxSkill.providers.vercel.description':
-    'Vercel is a cloud platform for frontend developers, providing hosting and serverless functions to deploy web applications with ease.',
-  'tools.northcxSkill.providers.vercel.readme':
-    'Connect to Vercel to manage your deployments, monitor project status, and control your infrastructure. Deploy applications, check build logs, manage environment variables, and scale your projects through conversational AI.',
+  'tools.connection.disconnectConfirm.title': 'Disconnect {{name}}?',
 
   'tools.notInstalled': 'Not installed',
   'tools.notInstalledWarning':
@@ -4830,164 +4649,6 @@ export default {
   'tools.tabs.all': 'All',
   'tools.tabs.installed': 'Enabled',
   'tools.title': 'Skills',
-  'creds.writeOnly.tooltip':
-    'Shared with the workspace: its values are no longer shown in settings and can only be replaced.',
-  'creds.writeOnly.editHint':
-    'Stored values are not shown. Leave the pairs empty to keep them, or enter every pair to replace them all.',
-  // One line, because the field fills itself in from the name: almost nobody
-  // has a decision to make here, and a paragraph over a solved field reads as
-  // a warning that something is about to go wrong.
-  // Materializing an instance: the clone and the bootstrap. Minutes long by
-  // nature, which is why it is a state of the row rather than a spinner on a
-  // button, and why the log is one click away instead of gone.
-  // Context-free on purpose: the same code refuses a rebuild and a delete, so
-  // a sentence that only mentions rebuilding was wrong half the time.
-  // The default copy is what the environment is, so it goes with the
-  // environment; a broken one is rebuilt, not deleted on its own.
-  'drive.unavailable.title': 'Drive storage is not available here',
-  'drive.unavailable.desc':
-    'Drives are persistent cloud storage for sandbox runs, and this deployment does not provide them.',
-  'drive.tabs.public': 'Public drive',
-  'drive.tabs.personal': 'Personal drive',
-  'drive.scope.public': 'Visible to all members',
-  'drive.scope.personal': 'Only you',
-  'drive.usage.title': 'Storage usage',
-  'drive.usage.poolTitle': 'Workspace storage pool',
-  'drive.usage.used': '{{used}} of {{total}} used',
-  'drive.usage.unmeasured': 'Not measured yet · {{total}} in total',
-  'drive.usage.unmeasuredShort': 'Not measured yet',
-  'drive.usage.remaining': '{{size}} left · {{percent}}% used',
-  'drive.usage.overBy': '{{size}} over the quota',
-  'drive.usage.others': 'Other members',
-  'drive.usage.refresh': 'Measure again',
-  'drive.usage.measuring': 'Measuring · {{size}} counted so far',
-  'drive.usage.measuringHint':
-    'This drive is large, so it is measured in several passes. The figure shown is the last finished measurement. Measuring carries on in the background — measure again later to see the new figure.',
-  'drive.usage.measuringShort': 'Measuring…',
-  'drive.usage.refreshFailed':
-    'Could not measure the drive right now. The figure shown is still the last measurement — try again in a moment.',
-  'drive.usage.membersTitle': "Members' personal drives",
-  'drive.usage.membersHint': 'Usage only — contents stay private',
-  'drive.usage.memberUnmeasured': 'Not measured',
-  'drive.usage.showAllMembers': 'Show all {{count}} members',
-  'drive.usage.showFewerMembers': 'Show fewer',
-  'drive.usage.over':
-    'Storage is over quota. Free up space or upgrade before more files can be saved.',
-  'drive.usage.enableOverage': 'Turn on pay-as-you-go',
-  'drive.usage.overageModalTitle': 'Keep saving past the quota',
-  'drive.usage.overageAskAdmin': 'Ask a workspace admin to turn on pay-as-you-go to keep saving.',
-  'drive.usage.overBilled':
-    'Over the quota. Files keep saving, and the extra is billed as pay-as-you-go overage.',
-  'drive.retained.title': "Departed members' personal drives",
-  'drive.retained.hint':
-    'Kept for 30 days after a member leaves, then deleted automatically. They count toward the workspace pool until then. Only the amount is shown, never the files.',
-  'drive.retained.expiresIn': 'Deleted in {{count}} days',
-  'drive.retained.expiresToday': 'Deleted today',
-  'drive.retained.lastError': 'Last attempt failed: {{error}}',
-  'drive.retained.move': 'Move to public drive',
-  'drive.retained.moveConfirm.title': "Move {{name}}'s drive to the public drive?",
-  'drive.retained.moveConfirm.desc':
-    'Its files are moved into departed-members on the public drive, where every member can open them, and the personal drive is emptied. Only text files up to 1 MB can be moved; a drive holding anything else is left untouched.',
-  'drive.retained.moved': 'Moved to {{path}} on the public drive',
-  'drive.retained.delete': 'Delete',
-  'drive.retained.deleteConfirm.title': "Delete {{name}}'s personal drive?",
-  'drive.retained.deleteConfirm.desc': 'Everything on it is deleted and cannot be recovered.',
-  'drive.retained.deleted': 'Drive deleted',
-  'drive.usage.manage': 'Manage in sandbox storage',
-  'drive.cleanup.entry': 'Analyze space',
-  'drive.cleanup.open': 'Analyze and free up space',
-  'drive.cleanup.title': 'Space analysis and cleanup',
-  'drive.cleanup.description': 'See what takes up the drive and delete what you no longer need.',
-  'drive.cleanup.back': 'Back to files',
-  'drive.cleanup.rescan': 'Scan again',
-  'drive.cleanup.scanning': 'Scanning · {{size}} counted so far',
-  'drive.cleanup.scanningFirst': 'Scanning the drive. A large drive takes a few minutes.',
-  'drive.cleanup.summary': '{{size}} in total',
-  'drive.cleanup.stale':
-    'Some figures are estimates after the last cleanup. Scan again for exact figures.',
-  'drive.cleanup.empty': 'Nothing on this drive takes up space yet.',
-  'drive.cleanup.failed': 'Couldn’t analyze the drive. Try again.',
-  'drive.cleanup.regenerable': 'Regenerable',
-  'drive.cleanup.expand': 'Show items',
-  'drive.cleanup.collapse': 'Hide items',
-  'drive.cleanup.moreItems': '{{count}} smaller items not listed',
-  'drive.cleanup.environmentsHint':
-    'Environment snapshots are deleted together with their environment, on the Environments page.',
-  'drive.cleanup.selected': '{{count}} selected · {{size}}',
-  'drive.cleanup.selectHint': 'Select items, or a whole category, to delete',
-  'drive.cleanup.delete': 'Delete selected',
-  'drive.cleanup.deleteFailed': 'Couldn’t delete the selected items. Try again.',
-  'drive.cleanup.freed': 'Deleted. {{size}} freed.',
-  'drive.cleanup.someFailed': '{{count}} items couldn’t be deleted. The rest were deleted.',
-  'drive.cleanup.scopeChanged':
-    'The workspace changed, so nothing was deleted. Choose again in this workspace.',
-  'drive.cleanup.incomplete': 'Scan stopped · {{size}} counted, figures are incomplete',
-  'drive.cleanup.failedAndPending':
-    '{{failed}} items couldn’t be deleted and {{pending}} are still being deleted. Delete again to finish.',
-  'drive.cleanup.partial': '{{count}} items are still being deleted. Delete them again to finish.',
-  'drive.cleanup.overQuota': 'This drive is {{size}} over its quota',
-  'drive.cleanup.overQuotaHint':
-    'Saving files and running terminal commands are blocked until you free up space.',
-  'drive.cleanup.category.dependencies': 'Dependencies',
-  'drive.cleanup.category.cache': 'Caches and build output',
-  'drive.cleanup.category.archives': 'Archives',
-  'drive.cleanup.category.media': 'Media',
-  'drive.cleanup.category.git': 'Git repositories',
-  'drive.cleanup.category.environments': 'Environment snapshots',
-  'drive.cleanup.category.other': 'Other files',
-  'drive.cleanup.categoryHint.dependencies':
-    'node_modules, .venv and other installed packages. Reinstalling restores them.',
-  'drive.cleanup.categoryHint.cache':
-    'Caches and build output. The next run or build recreates them.',
-  'drive.cleanup.categoryHint.archives': '.zip, .tar.gz and other archives',
-  'drive.cleanup.categoryHint.media': 'Images, video and audio',
-  'drive.cleanup.categoryHint.git':
-    '.git history. Deleting it removes local commits that were never pushed.',
-  'drive.cleanup.categoryHint.environments': 'Saved code environments',
-  'drive.cleanup.categoryHint.other': 'Everything else',
-  'drive.cleanup.confirm.title': 'Delete {{count}} items?',
-  'drive.cleanup.confirm.summary':
-    '{{count}} items, {{size}} in total, will be deleted from the drive.',
-  'drive.cleanup.confirm.irreversible': 'Deleted files can’t be recovered',
-  'drive.cleanup.confirm.irreversibleHint':
-    'The drive has no trash. Download anything you want to keep first.',
-  'drive.cleanup.confirm.regenerableHint':
-    'These are dependencies, caches or build output. Reinstall or rebuild to get them back.',
-  'drive.cleanup.confirm.acknowledge': 'I understand these files can’t be recovered',
-  'drive.cleanup.confirm.ok': 'Delete {{count}} items',
-  'drive.explorer.newFolder': 'New folder',
-  'drive.explorer.columns.name': 'Name',
-  'drive.explorer.columns.modified': 'Date modified',
-  'drive.explorer.columns.size': 'Size',
-  'drive.explorer.columns.kind': 'Kind',
-  'drive.explorer.kind.folder': 'Folder',
-  'drive.explorer.kind.gitRepository': 'Git repository',
-  'drive.explorer.kind.file': 'File',
-  'drive.explorer.kind.fileWithExtension': '{{extension}} file',
-  'drive.explorer.rename': 'Rename',
-  'drive.explorer.delete': 'Delete',
-  'drive.explorer.moreActions': 'More actions',
-  'drive.explorer.deleteTitle': 'Delete “{{name}}”?',
-  'drive.explorer.download': 'Download',
-  'drive.explorer.downloadFailed': 'Couldn’t prepare the download. Try again.',
-  'drive.explorer.downloadPreparing': 'Preparing “{{name}}” for download…',
-  'drive.explorer.downloadZip': 'Download as ZIP',
-  'drive.explorer.preview': 'Preview',
-  'drive.explorer.previewFailed': 'Couldn’t open the preview. Try again.',
-  'drive.explorer.previewPreparing': 'Preparing the preview…',
-  'drive.explorer.deleteFolderContent':
-    'The folder and everything in it are removed from the drive. Conversations working in it switch to a temporary sandbox.',
-  'drive.explorer.deleteFileContent': 'The file is removed from the drive.',
-  'drive.explorer.readOnly': 'Environment directories are read-only',
-  'drive.explorer.readOnlyHint':
-    'Only its own sandbox sessions write to an environment directory, so you can browse it here but not change it.',
-  'drive.explorer.empty': 'This folder is empty',
-  'drive.explorer.emptyRoot.public':
-    'No folders on the public drive yet. Create one to work in it with your team.',
-  'drive.explorer.emptyRoot.personal':
-    'Your drive is empty. Create a folder, then pick it as a conversation’s working folder.',
-  'drive.explorer.loadFailed': 'Could not load this folder.',
-  'drive.loadFailed': 'Could not load storage. Check your connection and try again.',
   'subscriptionAccounts.actions.rename': 'Rename',
   'subscriptionAccounts.actions.viewDetails': 'Details',
   'subscriptionAccounts.activeRuns.empty': 'No assistant is using this account right now.',
@@ -5185,7 +4846,6 @@ export default {
   'automations.empty.title': 'No automations yet',
   'automations.empty.desc':
     'Ask an assistant to keep an eye on a connector for you, like "Tell me when CI fails on this PR". Subscriptions you approve show up here.',
-  'creds.file.uploadFailedRetry': 'File upload failed. Check the file and try again.',
   'devices.share.failedRetry':
     "Couldn't share this device to {{name}}. Make sure the device is online, then try again.",
   'hotkey.updateErrorRetry': "Couldn't save this hotkey. Try recording it again.",

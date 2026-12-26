@@ -38,12 +38,7 @@ describe('AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS', () => {
   });
 
   it('does not allowlist the confirmed creator-data leak tools', () => {
-    for (const identifier of [
-      AgentManagementIdentifier,
-      'northcx-local-system',
-      'northcx-creds',
-      'northcx-task',
-    ]) {
+    for (const identifier of [AgentManagementIdentifier, 'northcx-local-system', 'northcx-task']) {
       expect(AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has(identifier)).toBe(false);
     }
   });

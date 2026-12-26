@@ -18,17 +18,11 @@ import {
   SANDBOX_INIT_TIMEOUT_MS,
   type SandboxInitDownload,
 } from './bootstrap';
-import {
-  EPHEMERAL_SANDBOX_IDLE_MS,
-  EPHEMERAL_SANDBOX_KEEP_ALIVE_MS,
-  isHeteroExecLaunch,
-} from './ephemeralFiles';
-import { isSandboxAccessDeniedError, isSandboxAuthError } from './errors';
+import { EPHEMERAL_SANDBOX_IDLE_MS } from './ephemeralFiles';
 import type {
   SandboxCommandResult,
   SandboxProvider,
   SandboxProviderCapabilities,
-  SandboxProviderKind,
   SandboxService,
   SandboxServiceOptions,
 } from './types';
@@ -43,7 +37,6 @@ const toKeySegment = (value: string) => value.replaceAll(/[/\\]/g, '_');
 
 export class SandboxMiddlewareService implements SandboxService {
   readonly capabilities: SandboxProviderCapabilities;
-  readonly kind: SandboxProviderKind;
 
   private filesInitialized = false;
 
@@ -52,7 +45,6 @@ export class SandboxMiddlewareService implements SandboxService {
     private readonly options: SandboxServiceOptions,
   ) {
     this.capabilities = provider.capabilities;
-    this.kind = provider.kind;
   }
 
   async callTool(
@@ -60,11 +52,11 @@ export class SandboxMiddlewareService implements SandboxService {
     params: Record<string, unknown>,
   ): Promise<SandboxCallToolResult> {
     const { activity, topicId, userId } = this.options;
-    if (activity === 'viewer' || !topicId || !userId || !this.isEphemeral()) {
+    if (activity === 'viewer' || !topicId || !userId) {
       return this.executeTool(toolName, params);
     }
 
-    await withinActivityBudget(this.recordAgentActivity(toolName, params));
+    await withinActivityBudget(this.recordAgentActivity());
     // Setup and execution can both outlast the idle window. Only refresh the
     // Files panel's liveness hint: this neither renews the runtime nor clears
     // evidence that a viewer has already found the sandbox recycled.
@@ -77,7 +69,7 @@ export class SandboxMiddlewareService implements SandboxService {
     }, EPHEMERAL_SANDBOX_IDLE_MS / 2);
     try {
       const result = await this.executeTool(toolName, params);
-      await withinActivityBudget(this.recordAgentActivity(toolName, params));
+      await withinActivityBudget(this.recordAgentActivity());
       return result;
     } finally {
       clearInterval(heartbeat);
@@ -91,7 +83,7 @@ export class SandboxMiddlewareService implements SandboxService {
     // A viewer only reads what the agent left. Preparing a sandbox for work —
     // syncing the topic's uploads — is the agent's call to make, and a
     // viewer's read of a recycled sandbox would otherwise pay for it just to find the agent's files missing.
-    if (!this.isEphemeralViewer()) {
+    if (this.options.activity !== 'viewer') {
       await this.ensureFilesInitialized();
     }
 
@@ -112,24 +104,16 @@ export class SandboxMiddlewareService implements SandboxService {
    * the agent's files from one the execution plane recycled: the execution
    * plane recreates an expired session silently, and asking it whether one is
    * alive starts one. The agent's calls are recorded as they start; a
-   * viewer's by what they found. A temporary sandbox is the only kind that
-   * can vanish with its files. Best-effort: never fails the call.
+   * viewer's by what they found. Best-effort: never fails the call.
    */
-  private async recordAgentActivity(
-    toolName: string,
-    params: Record<string, unknown>,
-  ): Promise<void> {
+  private async recordAgentActivity(): Promise<void> {
     const { activity = 'agent', topicId, userId } = this.options;
-    if (activity !== 'agent' || !topicId || !userId || !this.isEphemeral()) return;
+    if (activity !== 'agent' || !topicId || !userId) return;
 
     try {
       // Whatever the call finds — even a recreated session — the agent is
       // working in the sandbox that is there now.
-      await redisService.ephemeralSandbox.recordAgentActivity(userId, topicId, {
-        keepAliveUntil: isHeteroExecLaunch(toolName, params)
-          ? Date.now() + EPHEMERAL_SANDBOX_KEEP_ALIVE_MS
-          : undefined,
-      });
+      await redisService.ephemeralSandbox.recordAgentActivity(userId, topicId);
     } catch (error) {
       log('Failed to record sandbox activity for topic %s: %O', topicId, error);
     }
@@ -137,7 +121,7 @@ export class SandboxMiddlewareService implements SandboxService {
 
   private async recordViewerOutcome(result: SandboxCallToolResult): Promise<void> {
     const { activity, topicId, userId } = this.options;
-    if (activity !== 'viewer' || !topicId || !userId || !this.isEphemeral()) return;
+    if (activity !== 'viewer' || !topicId || !userId) return;
 
     try {
       if (result.sessionExpiredAndRecreated) {
@@ -150,20 +134,6 @@ export class SandboxMiddlewareService implements SandboxService {
     } catch (error) {
       log('Failed to record sandbox activity for topic %s: %O', topicId, error);
     }
-  }
-
-  private isEphemeral() {
-    const { sandboxMode } = this.options;
-    return !sandboxMode || sandboxMode === 'ephemeral';
-  }
-
-  /**
-   * A read of a temporary sandbox's files. A folder on the drive is prepared
-   * on a viewer's first call as it always was: its files are already there,
-   * and the preparation only fills a folder that is still empty.
-   */
-  private isEphemeralViewer() {
-    return this.options.activity === 'viewer' && this.isEphemeral();
   }
 
   /**
@@ -201,13 +171,6 @@ export class SandboxMiddlewareService implements SandboxService {
     });
 
     if (!exported.success) {
-      // Auth failures must stay failed so the execInSandbox route re-prompts
-      // for Market auth; access-denied refusals must stop the run. Neither may
-      // be softened into the upload-unavailable placeholder.
-      if (isSandboxAuthError(exported.error) || isSandboxAccessDeniedError(exported.error)) {
-        return { error: exported.error, result: null, success: false };
-      }
-
       return buildResult(
         `[Image: ${filename}] (upload unavailable — ${exported.error?.message || 'export failed'}; the model cannot view this image)`,
       );
@@ -378,7 +341,7 @@ export class SandboxMiddlewareService implements SandboxService {
 
       // The export read the file, so the sandbox it lives in is still there —
       // a download or an image preview counts like any other call into it.
-      await withinActivityBudget(this.recordAgentActivity('exportFile', {}));
+      await withinActivityBudget(this.recordAgentActivity());
       await withinActivityBudget(this.recordViewerOutcome({ result: null, success: true }));
 
       return {

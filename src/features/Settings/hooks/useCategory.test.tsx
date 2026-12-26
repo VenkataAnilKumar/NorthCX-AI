@@ -26,11 +26,7 @@ vi.hoisted(() => {
   });
 });
 
-const createWrapper = (
-  showProvider: boolean,
-  enableBusinessFeatures = false,
-  marketplaceConfigured = false,
-) => {
+const createWrapper = (showProvider: boolean, enableBusinessFeatures = false) => {
   const Wrapper = ({ children }: { children: ReactNode }) => (
     <Provider
       createStore={() =>
@@ -40,7 +36,6 @@ const createWrapper = (
             // Set up on purpose: these pages stay out of the menu even then.
             deviceGatewayConfigured: true,
             enableBusinessFeatures,
-            marketplaceConfigured,
             telemetry: {},
           },
           featureFlags: {
@@ -172,18 +167,6 @@ describe('settings useCategory', () => {
       SettingsTabs.SubscriptionAccounts,
     ])
       expect(keys).not.toContain(hidden);
-  });
-
-  it('lists the vault only where a marketplace is set up to store it', () => {
-    const connection = (marketplaceConfigured: boolean) =>
-      renderHook(() => useCategory(), {
-        wrapper: createWrapper(true, false, marketplaceConfigured),
-      })
-        .result.current.find((group) => group.key === SettingsGroupKey.Connection)
-        ?.items.map((item) => item.key);
-
-    expect(connection(false)).toEqual([SettingsTabs.Connector]);
-    expect(connection(true)).toEqual([SettingsTabs.Connector, SettingsTabs.Creds]);
   });
 
   it('keeps Provider and hides Messenger and OAuth Apps by default', () => {

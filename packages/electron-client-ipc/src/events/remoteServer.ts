@@ -1,7 +1,3 @@
-export interface MarketAuthorizationParams {
-  authUrl: string;
-}
-
 /**
  * Authorization phase for progress tracking
  */

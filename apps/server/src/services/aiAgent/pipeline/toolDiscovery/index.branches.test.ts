@@ -4,7 +4,7 @@
  * gate, feature gate, parallel reads) do not reach: the disabled-tools short
  * circuit, client function tools, connector permission patching, the
  * ownership note, turn-scoped builtins, device routing and the fixed-device
- * failure, group-supervisor authorization, and the credential snapshot.
+ * failure, and group-supervisor authorization.
  */
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
@@ -120,10 +120,8 @@ interface RunOptions {
   composioManifests?: unknown[];
   connectorResolve?: (ids: string[]) => unknown[];
   connectorTools?: Array<{ permission: string; toolName: string }>;
-  credsList?: () => Promise<unknown>;
   input?: Record<string, unknown>;
   installedPlugins?: unknown[];
-  northcxSkillManifests?: unknown[];
   shareGate?: unknown;
   workspaceId?: string;
 }
@@ -131,7 +129,6 @@ interface RunOptions {
 const run = (options: RunOptions = {}) => {
   connectorToolState.tools = options.connectorTools ?? [];
   const messageModel = { update: vi.fn() };
-  const credsList = options.credsList ?? vi.fn().mockResolvedValue({ data: [] });
   const promise = discoverTools(
     {
       agentDocumentsService: { hasDocuments: vi.fn().mockResolvedValue(false) },
@@ -149,13 +146,6 @@ const run = (options: RunOptions = {}) => {
         queryAllByConnectorIds: vi.fn().mockResolvedValue([]),
       },
       db: {} as never,
-      getMarketService: vi.fn().mockResolvedValue({
-        getNorthCXSkillManifests: vi.fn().mockResolvedValue(options.northcxSkillManifests ?? []),
-        market: {
-          creds: { list: credsList },
-          organizations: { creds: () => ({ list: credsList }) },
-        },
-      }),
       messageModel,
       pluginModel: { query: vi.fn().mockResolvedValue(options.installedPlugins ?? []) },
       userId: 'user-1',
@@ -258,28 +248,23 @@ describe('discoverTools — disabled tools and client function tools', () => {
 });
 
 describe('discoverTools — connector permissions and ownership', () => {
-  it('patches skill, composio and community-MCP plugin manifests with connector permissions', async () => {
+  it('patches composio and installed-MCP plugin manifests with connector permissions', async () => {
     const plugin = {
       customParams: {},
       identifier: 'community-mcp',
       manifest: skillManifest('community-mcp'),
     };
     const result = await run({
-      autoSkillIds: ['northcx-notion', 'composio-gmail', 'community-mcp'],
+      autoSkillIds: ['composio-gmail', 'community-mcp'],
       composioManifests: [skillManifest('composio-gmail')],
       connectorResolve: (ids) =>
         ids.map((identifier, index) => ({ id: `conn-${index}`, identifier })),
       connectorTools: [{ permission: 'needs_approval', toolName: 'doThing' }],
       installedPlugins: [plugin],
-      northcxSkillManifests: [skillManifest('northcx-notion')],
     }).promise;
 
-    expect(result.northcxSkillManifests[0].api[0]).toMatchObject({
-      humanIntervention: 'required',
-    });
     expect(result.composioManifests[0].api[0]).toMatchObject({ humanIntervention: 'required' });
     expect(lastEngineOptions().additionalManifests.map((m: any) => m.identifier)).toEqual([
-      'northcx-notion',
       'composio-gmail',
     ]);
     // The patched plugin is what the engine is built from.
@@ -314,7 +299,6 @@ describe('discoverTools — connector discovery', () => {
   const sources = {
     composioManifests: [skillManifest('composio-gmail')],
     installedPlugins: [plugin('community-mcp')],
-    northcxSkillManifests: [skillManifest('northcx-notion')],
   };
   const engineManifestIds = () =>
     lastEngineOptions().additionalManifests.map((m: any) => m.identifier);
@@ -325,7 +309,7 @@ describe('discoverTools — connector discovery', () => {
 
   it('offers connected services and installed plugins to an ordinary agent by default', async () => {
     const result = await run(sources).promise;
-    for (const id of ['northcx-notion', 'composio-gmail', 'community-mcp']) {
+    for (const id of ['composio-gmail', 'community-mcp']) {
       expect(result.toolManifestMap).toHaveProperty(id);
       expect(result.toolsResult.enabledToolIds).not.toContain(id);
     }
@@ -334,12 +318,11 @@ describe('discoverTools — connector discovery', () => {
   it('lets a connector that is on be discovered without invoking it up front', async () => {
     const result = await run({
       ...sources,
-      autoSkillIds: ['northcx-notion', 'composio-gmail', 'community-mcp'],
+      autoSkillIds: ['composio-gmail', 'community-mcp'],
     }).promise;
 
-    expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
+    expect(engineManifestIds()).toEqual(['composio-gmail']);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(result.agentPlugins).not.toContain('northcx-notion');
     expect(result.agentPlugins).not.toContain('composio-gmail');
     expect(result.agentPlugins).not.toContain('community-mcp');
   });
@@ -347,10 +330,10 @@ describe('discoverTools — connector discovery', () => {
   it('reads a connector pinned before the two-state switch as on, not invoked up front', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { plugins: ['northcx-notion', 'community-mcp', 'northcx-artifacts'] },
+      agentConfig: { plugins: ['composio-gmail', 'community-mcp', 'northcx-artifacts'] },
     }).promise;
 
-    expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
+    expect(engineManifestIds()).toEqual(['composio-gmail']);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
     // A pinned builtin tool keeps its pin; only connectors lost that state.
     expect(result.agentPlugins).toEqual(['northcx-artifacts']);
@@ -372,25 +355,22 @@ describe('discoverTools — connector discovery', () => {
   it('keeps opted-in connectors discoverable despite a legacy manual preference', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { chatConfig: { skillActivateMode: 'manual' }, plugins: ['northcx-notion'] },
+      agentConfig: { chatConfig: { skillActivateMode: 'manual' }, plugins: ['composio-gmail'] },
       autoSkillIds: ['community-mcp'],
     }).promise;
 
     expect(result.agentPlugins).toEqual([]);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
+    expect(engineManifestIds()).toEqual(['composio-gmail']);
   });
 
   it('invokes a connector that is on directly in custom mode, which has no activator either', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['northcx-notion'] },
-      autoSkillIds: ['community-mcp'],
+      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['community-mcp'] },
     }).promise;
 
-    expect(result.agentPlugins).toEqual(
-      expect.arrayContaining(['northcx-notion', 'community-mcp']),
-    );
+    expect(result.agentPlugins).toContain('community-mcp');
     expect(result.agentPlugins).not.toContain('composio-gmail');
   });
 
@@ -672,93 +652,6 @@ describe('discoverTools — group orchestration', () => {
     await run({ appContext: { groupId: 'group-1', ...extra } }).promise;
 
     expect(lastEngineOptions().isGroupSupervisor).toBe(expected);
-  });
-});
-
-describe('discoverTools — credential snapshot', () => {
-  it('freezes the credential list when the creds tool is enabled', async () => {
-    const credsList = vi.fn().mockResolvedValue({
-      data: [
-        {
-          description: 'd',
-          extra: 'dropped',
-          key: 'github',
-          name: 'GitHub',
-          ownerDisplayName: 'Me',
-          ownerType: 'user',
-          type: 'oauth',
-        },
-      ],
-    });
-    const result = await run({
-      agentConfig: { plugins: ['northcx-creds'] },
-      credsList,
-      workspaceId: 'ws-1',
-    }).promise;
-
-    expect(result.toolsResult.enabledToolIds).toContain('northcx-creds');
-    await expect(result.credentialFactsPromise).resolves.toEqual({
-      credentials: [
-        {
-          description: 'd',
-          key: 'github',
-          name: 'GitHub',
-          ownerDisplayName: 'Me',
-          ownerType: 'user',
-          type: 'oauth',
-        },
-      ],
-      workspaceId: 'ws-1',
-    });
-  });
-
-  it('resolves to undefined when the credential read fails', async () => {
-    const result = await run({
-      agentConfig: { plugins: ['northcx-creds'] },
-      credsList: vi.fn().mockRejectedValue(new Error('market down')),
-    }).promise;
-
-    await expect(result.credentialFactsPromise).resolves.toBeUndefined();
-  });
-
-  it('freezes metadata for discovery without enabling the credentials tool', async () => {
-    const credsList = vi.fn().mockResolvedValue({ data: [] });
-    const result = await run({
-      agentConfig: { chatConfig: { toolMode: 'agent' } },
-      credsList,
-    }).promise;
-
-    expect(result.toolsResult.enabledToolIds).not.toContain('northcx-creds');
-    expect(result.toolManifestMap['northcx-creds']).toBeDefined();
-    await expect(result.credentialFactsPromise).resolves.toMatchObject({ credentials: [] });
-    expect(credsList).toHaveBeenCalledExactlyOnceWith({
-      headers: { 'x-northcx-credential-view': 'metadata' },
-      signal: expect.any(AbortSignal),
-    });
-  });
-
-  it.each([
-    { input: { disabledPluginIds: ['northcx-creds'] } },
-    { shareGate: { shareConfig: {} } },
-    { input: { exclusivePluginIds: ['northcx-activator'] } },
-  ])('skips credential reads outside the permitted discovery pool %o', async (restriction) => {
-    const credsList = vi.fn();
-    const result = await run({
-      ...restriction,
-      agentConfig: { chatConfig: { toolMode: 'agent' } },
-      credsList,
-    }).promise;
-    expect(result.credentialFactsPromise).toBeUndefined();
-    expect(credsList).not.toHaveBeenCalled();
-  });
-
-  it('does not read credentials when the creds tool is neither enabled nor discoverable', async () => {
-    const credsList = vi.fn();
-    const result = await run({ agentConfig: { chatConfig: { toolMode: 'custom' } }, credsList })
-      .promise;
-
-    expect(result.credentialFactsPromise).toBeUndefined();
-    expect(credsList).not.toHaveBeenCalled();
   });
 });
 

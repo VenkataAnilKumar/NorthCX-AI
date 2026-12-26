@@ -1,5 +1,4 @@
 import { DEFAULT_MODEL } from '@northcx/business-const';
-import { getConnectorCatalog } from '@northcx/const';
 import { describe, expect, it, vi } from 'vitest';
 
 import { gatherContextFacts } from './gatherContextFacts';
@@ -10,7 +9,7 @@ const request = (overrides: Partial<ContextFactRequest> = {}): ContextFactReques
   agent: { chatConfig: {} as never, description: 'helps', slug: null, title: 'Helper' },
   agentId: 'agt_1',
   enabledToolIds: [],
-  features: { composio: true, northcxSkill: true },
+  features: { composio: true },
   messages: [],
   topicId: 'tpc_1',
   ...overrides,
@@ -42,10 +41,8 @@ describe('gatherContextFacts', () => {
     expect(facts.agentDocuments).toBeUndefined();
     expect(Object.values(facts.step).every((v) => v === undefined)).toBe(true);
     expect(facts.variables).toMatchObject({
-      CREDS_LIST: '',
       agent_id: 'agt_1',
       agent_title: 'Helper',
-      creds_sandbox_reachable: 'true',
       sandbox_enabled: 'false',
       topic_id: 'tpc_1',
     });
@@ -123,150 +120,6 @@ describe('gatherContextFacts', () => {
 
       expect(getPlanDocument).not.toHaveBeenCalled();
       expect(facts.step.planTodo).toBeUndefined();
-    });
-  });
-
-  describe('credentials and Composio', () => {
-    it('limits discovery and activation to this agent without changing the shared vault', async () => {
-      const vault = [
-        { description: 'Deploy staging', key: 'infra', name: 'Infra CLI', type: 'kv-env' as const },
-        { key: 'ledger', name: 'Reports', type: 'file' as const },
-      ];
-      const gather = (disabledCredentialKeys?: string[]) =>
-        gatherContextFacts(
-          request({
-            agent: { chatConfig: { disabledCredentialKeys } },
-            enabledToolIds: ['northcx-creds'],
-            toolDiscoveryConfig: discovery('northcx-creds'),
-          }),
-          { listCredentials: async () => vault },
-        );
-
-      const one = await gather(['infra']);
-      expect(one.toolDiscoveryConfig?.availableTools?.[0].description).toContain('Reports');
-      expect(one.variables.CREDS_LIST).toContain('ledger');
-      expect(JSON.stringify(one)).not.toMatch(/infra|Infra CLI|Deploy staging/);
-      const none = await gather(['infra', 'ledger']);
-      expect(none.variables.CREDS_LIST).toBe('No credentials are enabled for this agent.');
-      expect(none.toolDiscoveryConfig?.availableTools?.[0].description).not.toContain('Reports');
-      for (const keys of [undefined, [], ['retired']]) {
-        const all = await gather(keys);
-        expect(all.toolDiscoveryConfig?.availableTools?.[0].description).toContain(
-          'Deploy staging',
-        );
-        expect(all.variables.CREDS_LIST).toContain('infra');
-        expect(all.variables.CREDS_LIST).toContain('ledger');
-      }
-    });
-
-    it('previews names and usage notes before activation, then supplies keys only to the enabled tool', async () => {
-      const toolDiscoveryConfig = discovery('northcx-creds');
-      const listCredentials = vi.fn(async () => [
-        {
-          description: 'Check staging deployments',
-          key: 'infra-private-key',
-          name: 'infra CLI',
-          ownerDisplayName: 'Private owner',
-          type: 'kv-env' as const,
-          values: { TOKEN: 'secret-sentinel' },
-        },
-        { key: 'second-key', name: 'Reports', type: 'file' as const },
-      ]);
-      const base = { toolDiscoveryConfig, workspaceId: 'ws_1' };
-      const before = await gatherContextFacts(request(base), { listCredentials });
-      expect(listCredentials).toHaveBeenCalledWith({ workspaceId: 'ws_1' });
-      const preview = before.toolDiscoveryConfig?.availableTools?.[0].description;
-      expect(preview).toContain('Tool description');
-      expect(preview).toContain('infra CLI');
-      expect(preview).toContain('Check staging deployments');
-      expect(preview).toContain('Reports');
-      expect(preview).not.toMatch(/infra-private-key|second-key|Private owner|secret-sentinel/);
-      expect(before.variables.CREDS_LIST).toBe('');
-      expect(toolDiscoveryConfig).toEqual(discovery('northcx-creds'));
-
-      const after = await gatherContextFacts(
-        request({ ...base, enabledToolIds: ['northcx-creds'] }),
-        {
-          listCredentials,
-        },
-      );
-      expect(listCredentials).toHaveBeenCalledTimes(2);
-      expect(after.toolDiscoveryConfig).toEqual(before.toolDiscoveryConfig);
-      expect(after.variables.CREDS_LIST).toContain('infra-private-key');
-      expect(after.variables.CREDS_LIST).not.toContain('secret-sentinel');
-    });
-
-    it.each([
-      { disabledPluginIds: ['northcx-creds'] },
-      { shareVisitor: { agentId: 'agt_1', visitorUserId: 'visitor' } },
-    ])('does not read vault metadata for a restricted run %o', async (restriction) => {
-      const listCredentials = vi.fn();
-      const toolDiscoveryConfig = discovery('northcx-creds');
-      const facts = await gatherContextFacts(request({ ...restriction, toolDiscoveryConfig }), {
-        listCredentials,
-      });
-      expect(listCredentials).not.toHaveBeenCalled();
-      expect(facts.toolDiscoveryConfig).toEqual(toolDiscoveryConfig);
-      expect(facts.variables.CREDS_LIST).toBe('');
-    });
-
-    it('preserves the original discovery prompt for an empty or unavailable vault', async () => {
-      const toolDiscoveryConfig = discovery('northcx-creds');
-      for (const listCredentials of [
-        vi.fn().mockResolvedValue([]),
-        vi.fn().mockRejectedValue(new Error('offline')),
-      ]) {
-        const facts = await gatherContextFacts(request({ toolDiscoveryConfig }), {
-          listCredentials,
-        });
-        expect(facts.toolDiscoveryConfig).toEqual(toolDiscoveryConfig);
-      }
-    });
-
-    it('lists credential keys for the run scope only when the creds tool is enabled', async () => {
-      const listCredentials = vi.fn(async () => [
-        { key: 'k', name: 'GitHub', type: 'kv-env' as const },
-      ]);
-
-      const off = await gatherContextFacts(request(), { listCredentials });
-      expect(listCredentials).not.toHaveBeenCalled();
-      expect(off.variables.CREDS_LIST).toBe('');
-
-      const on = await gatherContextFacts(
-        request({ enabledToolIds: ['northcx-creds'], workspaceId: 'ws_1' }),
-        { listCredentials },
-      );
-      expect(listCredentials).toHaveBeenCalledWith({ workspaceId: 'ws_1' });
-      expect(on.variables.CREDS_LIST).toContain('GitHub');
-    });
-
-    it('drops disabled Composio services from both lists and needs the creds tool', async () => {
-      const listConnectedConnectorIds = vi.fn(async () => ['gmail', 'slack']);
-
-      const off = await gatherContextFacts(request(), { listConnectedConnectorIds });
-      expect(listConnectedConnectorIds).not.toHaveBeenCalled();
-      expect(off.variables.COMPOSIO_SERVICES_LIST).toBe('');
-
-      const on = await gatherContextFacts(
-        request({ disabledPluginIds: ['slack'], enabledToolIds: ['northcx-creds', 'gmail'] }),
-        { listConnectedConnectorIds },
-      );
-      const list = on.variables.COMPOSIO_SERVICES_LIST as string;
-      expect(list).toContain('gmail');
-      expect(list).not.toContain('slack');
-    });
-
-    it('lists connected Composio services available for this run to activate', async () => {
-      const listConnectedConnectorIds = vi.fn(async () => ['gmail', 'slack']);
-
-      const facts = await gatherContextFacts(
-        request({ enabledToolIds: ['northcx-creds'], toolDiscoveryConfig: discovery('gmail') }),
-        { listConnectedConnectorIds },
-      );
-      const list = facts.variables.COMPOSIO_SERVICES_LIST as string;
-
-      expect(list).toContain('gmail');
-      expect(list).not.toContain('slack');
     });
   });
 
@@ -530,7 +383,7 @@ describe('gatherContextFacts', () => {
       const ctx = facts.step.agentManagementContext!;
       expect(ctx.availableProviders).toEqual([{ id: 'openai', models: [], name: 'OpenAI' }]);
       const types = new Set(ctx.availablePlugins?.map((p) => p.type));
-      expect(types).toEqual(new Set(['builtin', 'composio', 'northcx-skill', 'custom']));
+      expect(types).toEqual(new Set(['builtin', 'composio', 'custom']));
       expect(ctx.availablePlugins?.map((p) => p.identifier)).not.toContain('northcx-agent-builder');
     });
 
@@ -614,24 +467,17 @@ describe('gatherContextFacts', () => {
     });
   });
 
-  it('lists NorthCX skill connectors in the official tool catalog with their status', () => {
-    const [northcxProvider] = getConnectorCatalog({ composio: false, northcx: true });
-    const northcxId = northcxProvider.type === 'northcx' ? northcxProvider.provider.id : '';
+  it('lists connected apps in the official tool catalog with their status', () => {
     const tools = listOfficialTools({
-      connectedConnectorIds: new Set(['gmail', northcxId]),
+      connectedConnectorIds: new Set(['gmail']),
       enabledPlugins: ['gmail'],
-      features: { composio: true, northcxSkill: true },
+      features: { composio: true },
     });
 
-    const types = new Set(tools.map((t) => t.type));
-    expect(types).toEqual(new Set(['builtin', 'composio', 'northcx-skill']));
+    expect(new Set(tools.map((t) => t.type))).toEqual(new Set(['builtin', 'composio']));
     expect(tools.find((t) => t.identifier === 'gmail')).toMatchObject({
       enabled: true,
       installed: true,
-    });
-    expect(tools.find((t) => t.identifier === northcxId)).toMatchObject({
-      installed: true,
-      type: 'northcx-skill',
     });
   });
 
@@ -639,13 +485,13 @@ describe('gatherContextFacts', () => {
     const builtinId = listOfficialTools({
       connectedConnectorIds: new Set(),
       enabledPlugins: [],
-      features: { composio: false, northcxSkill: false },
+      features: { composio: false },
     }).find((t) => t.type === 'builtin')!.identifier;
 
     const tools = listOfficialTools({
       connectedConnectorIds: new Set(),
       enabledPlugins: [],
-      features: { composio: false, northcxSkill: false },
+      features: { composio: false },
       uninstalledBuiltinIds: new Set([builtinId]),
     });
     expect(tools.find((t) => t.identifier === builtinId)).toMatchObject({ installed: false });
@@ -682,59 +528,6 @@ describe('gatherContextFacts', () => {
       appUrl: 'https://x',
       workspace: { slug: 'team' },
     });
-  });
-});
-
-describe('which tool counts as reaching the sandbox', () => {
-  const persistence = { cwd: 'northcx-dev', mode: 'persistent' as const };
-
-  it('describes the persistent workspace for a run that only has the always-on skills tool', async () => {
-    // `builtin-skills` runCommand opens the same session in the same directory as
-    // the cloud-sandbox tool, and it ships with every run. Gating the placement
-    // on the optional tool left a skills-driven run reading the ephemeral
-    // wording while its commands ran in a persistent workspace.
-    const facts = await gatherContextFacts(request({ enabledToolIds: ['builtin-skills'] }), {
-      resolveSandboxPersistence: async () => persistence,
-    });
-
-    expect(facts.variables.sandbox_workspace).toContain('environment directory');
-    expect(facts.variables.sandbox_workspace).toContain('`northcx-dev`');
-  });
-
-  it('still describes it for the cloud-sandbox tool on its own', async () => {
-    const facts = await gatherContextFacts(request({ enabledToolIds: ['northcx-cloud-sandbox'] }), {
-      resolveSandboxPersistence: async () => persistence,
-    });
-
-    expect(facts.variables.sandbox_workspace).toContain('environment directory');
-  });
-
-  it('describes a drive folder as a folder on the network drive', async () => {
-    const facts = await gatherContextFacts(request({ enabledToolIds: ['northcx-cloud-sandbox'] }), {
-      resolveSandboxPersistence: async () => ({ cwd: 'reports', mode: 'drive' as const }),
-    });
-
-    expect(facts.variables.sandbox_workspace).toContain('`reports`, a folder on the user');
-    expect(facts.variables.sandbox_session_files).toContain('persist across sessions');
-  });
-
-  it('asks for nothing when no tool can run a command in the sandbox', async () => {
-    const resolveSandboxPersistence = vi.fn(async () => persistence);
-    await gatherContextFacts(request({ enabledToolIds: ['northcx-agent'] }), {
-      resolveSandboxPersistence,
-    });
-
-    expect(resolveSandboxPersistence).not.toHaveBeenCalled();
-  });
-
-  it('skips sandbox persistence lookup when builtin-skills is routed to a local device without cloud-sandbox', async () => {
-    const resolveSandboxPersistence = vi.fn(async () => persistence);
-    await gatherContextFacts(
-      request({ activeDeviceId: 'dev_1', enabledToolIds: ['builtin-skills'] }),
-      { resolveSandboxPersistence },
-    );
-
-    expect(resolveSandboxPersistence).not.toHaveBeenCalled();
   });
 });
 

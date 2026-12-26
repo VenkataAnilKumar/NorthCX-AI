@@ -6,9 +6,6 @@ import { router } from '@/libs/trpc/lambda';
 import { userProcedure } from './procedures';
 
 export const onboardingRouter = router({
-  getOrCreateOnboardingState: userProcedure.query(async ({ ctx }) => {
-    return ctx.createOnboardingService().getOrCreateState();
-  }),
   finishOnboarding: userProcedure.input(z.object({})).mutation(async ({ ctx }) => {
     return ctx.createOnboardingService().finishOnboarding();
   }),

@@ -1,4 +1,3 @@
-import type { SandboxMode } from '@northcx/builtin-tool-cloud-sandbox';
 import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   type CommandResult,
@@ -27,13 +26,7 @@ import { resolveFeishuCliAuth } from '@/server/services/connector/feishuCli';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { executeAuthorizedDeviceToolCall } from '@/server/services/deviceGateway/authorizedToolCall';
 import { FileService } from '@/server/services/file';
-import type { MarketService } from '@/server/services/market';
-import {
-  createSandboxService,
-  normalizeSandboxCommandResult,
-  resolveSandboxSessionConfig,
-  type SandboxSessionSpecification,
-} from '@/server/services/sandbox';
+import { createSandboxService, normalizeSandboxCommandResult } from '@/server/services/sandbox';
 import { SkillResourceService } from '@/server/services/skill/resource';
 import { SkillRegistryService } from '@/server/services/skillRegistry';
 import { createSkillAuthoringService } from '@/server/services/skillRegistry/skillAuthoring';
@@ -51,7 +44,6 @@ import { exportDeviceFile } from './exportDeviceFile';
 import { readSkillUserSettings, requiresLibraryOptIn, type SkillGateRow } from './librarySkillGate';
 import { pageSandboxWrapper, type SandboxWrapper } from './pageSandboxSync';
 import { resolveContentWorkspaceId, resolveTaskWorkspaceId } from './resolveWorkspaceScope';
-import { createSandboxMarketService } from './sandboxMarket';
 import { resolveSkillActivationResources } from './skillActivation';
 import { type ServerRuntimeRegistration } from './types';
 
@@ -149,7 +141,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
   private agentId?: string;
   private resourceService: SkillResourceService;
   private skillModel: AgentSkillModel;
-  private marketService: MarketService;
   private fileService: FileService;
   private fileModel: FileModel;
   private serverDB: NorthCXDatabase;
@@ -162,11 +153,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
   private operationId?: string;
   private userId: string;
   private workspaceId?: string;
-  private sandboxCwd?: string;
-  private sandboxWorkingDir?: string;
-  private sandboxInstanceId?: string;
-  private sandboxMode?: SandboxMode;
-  private sandboxSpecification?: SandboxSessionSpecification;
   private device?: SkillDeviceExecution;
   private deviceExport?: SkillRuntimeService['exportFile'];
   private disabledSkillIds: Set<string>;
@@ -185,7 +171,7 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     /**
      * Identifiers the agent has explicitly disabled (`agents.plugins` tri-state)
      * — findById/findByName resolve to `undefined` for these, so a disabled
-     * DB/market skill can't be activated even by a model that already knows
+     * DB skill can't be activated even by a model that already knows
      * its name, independent of whatever's listed in `<available_skills>`.
      */
     disabledSkillIds?: Set<string>;
@@ -199,25 +185,12 @@ class SkillServerRuntimeService implements SkillRuntimeService {
      * their whole catalog by definition.
      */
     isSkillGranted?: (identifier: string) => boolean;
-    marketService: MarketService;
     operationId?: string;
     resourceService: SkillResourceService;
     /** The archive of a user skill (`user-skills:<name>`) this run may load. */
     resolveUserSkillArchive?: (
       name: string,
     ) => Promise<{ fileHash: string; url: string } | undefined>;
-    /**
-     * Persistence for this run, resolved once by the factory. Every sandbox
-     * this service creates MUST carry the same values the cloud-sandbox runtime
-     * uses: a topic has one sandbox, and a call that disagrees about the mode
-     * routes to the other runtime and tears the live one down, taking installed
-     * CLIs, injected credentials and anything outside the workspace with it.
-     */
-    sandboxCwd?: string;
-    sandboxInstanceId?: string;
-    sandboxMode?: SandboxMode;
-    sandboxSpecification?: SandboxSessionSpecification;
-    sandboxWorkingDir?: string;
     serverDB: NorthCXDatabase;
     /** Agent Share only: `lh` must not mint a creator-scoped token for a visitor. */
     shareVisitorBlocked?: boolean;
@@ -231,7 +204,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     this.skillModel = options.skillModel;
     this.resourceService = options.resourceService;
     this.resolveUserSkillArchive = options.resolveUserSkillArchive;
-    this.marketService = options.marketService;
     this.fileService = options.fileService;
     this.fileModel = options.fileModel;
     this.serverDB = options.serverDB;
@@ -239,11 +211,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     this.operationId = options.operationId;
     this.userId = options.userId;
     this.workspaceId = options.workspaceId;
-    this.sandboxCwd = options.sandboxCwd;
-    this.sandboxWorkingDir = options.sandboxWorkingDir;
-    this.sandboxInstanceId = options.sandboxInstanceId;
-    this.sandboxMode = options.sandboxMode;
-    this.sandboxSpecification = options.sandboxSpecification;
     this.device = options.device;
     this.deviceExport = options.deviceExport;
     this.disabledSkillIds = options.disabledSkillIds ?? new Set();
@@ -390,12 +357,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     try {
       const sandboxService = createSandboxService({
         fileService: this.fileService,
-        marketService: this.marketService,
-        sandboxCwd: this.sandboxCwd,
-        sandboxInstanceId: this.sandboxInstanceId,
-        sandboxMode: this.sandboxMode,
-        sandboxSpecification: this.sandboxSpecification,
-        sandboxWorkingDir: this.sandboxWorkingDir,
         serverDB: this.serverDB,
         topicId: this.topicId,
         userId: this.userId,
@@ -464,12 +425,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     try {
       const sandboxService = createSandboxService({
         fileService: this.fileService,
-        marketService: this.marketService,
-        sandboxCwd: this.sandboxCwd,
-        sandboxInstanceId: this.sandboxInstanceId,
-        sandboxMode: this.sandboxMode,
-        sandboxSpecification: this.sandboxSpecification,
-        sandboxWorkingDir: this.sandboxWorkingDir,
         serverDB: this.serverDB,
         topicId: this.topicId,
         userId: this.userId,
@@ -844,7 +799,7 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     }
 
     // Same `lh` handling as runCommand — the client-side executor
-    // (`routers/tools/market.ts`) has always preprocessed both tools, and
+    // (`routers/tools/sandbox.ts`) has always preprocessed both tools, and
     // gateway runs must not behave differently.
     const lhResult = await this.preprocessSandboxCommand(command);
     if (lhResult.error) {
@@ -875,12 +830,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
 
       const sandboxService = createSandboxService({
         fileService: this.fileService,
-        marketService: this.marketService,
-        sandboxCwd: this.sandboxCwd,
-        sandboxInstanceId: this.sandboxInstanceId,
-        sandboxMode: this.sandboxMode,
-        sandboxSpecification: this.sandboxSpecification,
-        sandboxWorkingDir: this.sandboxWorkingDir,
         serverDB: this.serverDB,
         topicId: this.topicId,
         userId: this.userId,
@@ -936,12 +885,6 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     try {
       const sandboxService = createSandboxService({
         fileService: this.fileService,
-        marketService: this.marketService,
-        sandboxCwd: this.sandboxCwd,
-        sandboxInstanceId: this.sandboxInstanceId,
-        sandboxMode: this.sandboxMode,
-        sandboxSpecification: this.sandboxSpecification,
-        sandboxWorkingDir: this.sandboxWorkingDir,
         topicId: this.topicId,
         userId: this.userId,
       });
@@ -1022,11 +965,9 @@ export const skillsRuntime: ServerRuntimeRegistration = {
       throw new Error('userId is required for Skills execution');
     }
 
-    // Fetch market access token from user settings
     const userSettings = await readSkillUserSettings(
       new UserModel(context.serverDB, context.userId),
     );
-    const marketAccessToken = userSettings?.market?.accessToken;
 
     const activation = await resolveSkillActivationResources(
       { ...context, serverDB: context.serverDB, userId: context.userId },
@@ -1054,30 +995,6 @@ export const skillsRuntime: ServerRuntimeRegistration = {
       context.agentId,
     );
     const resourceService = new SkillResourceService(context.serverDB, context.userId, workspaceId);
-    /**
-     * `workspaceId` decides which sandbox session this runtime reaches: the
-     * session is keyed by the acting account, so a token without it acts as the
-     * personal account while `northcx-creds` and `northcx-cloud-sandbox` — which do
-     * pass it — act as the workspace. Omitting it split one workspace topic
-     * across two sandboxes, leaving injected credentials invisible here.
-     */
-    // Same resolution, same inputs as the cloud-sandbox runtime — see the
-    // `sandboxMode` note on the service options for what a disagreement costs.
-    const sandbox = await resolveSandboxSessionConfig({
-      forExecution: !context.activeDeviceId,
-      isShareVisitorRun: Boolean(context.agentShareVisitor),
-      serverDB: context.serverDB,
-      topicId: context.topicId,
-      userId: context.userId,
-      workspaceId,
-    });
-
-    const marketService = createSandboxMarketService(
-      context,
-      marketAccessToken,
-      workspaceId,
-      sandbox.claim,
-    );
     const fileService = new FileService(context.serverDB, context.userId, workspaceId);
     const fileModel = new FileModel(context.serverDB, context.userId, workspaceId);
 
@@ -1138,7 +1055,6 @@ export const skillsRuntime: ServerRuntimeRegistration = {
       fileService,
       isLibrarySkillEnabled,
       isSkillGranted,
-      marketService,
       // The run this runtime belongs to, so an `lh agent run` it preprocesses in
       // the cloud sandbox can be attributed to the agent that launched it — the
       // device branch below carries the same id for its own routing.
@@ -1147,11 +1063,6 @@ export const skillsRuntime: ServerRuntimeRegistration = {
       // A user skill's latest version is its archive, read through the same
       // load as `activateSkill` so the same visibility rules apply.
       resolveUserSkillArchive: async (name) => (await loadUserSkill(name))?.archive,
-      sandboxCwd: sandbox.cwd,
-      sandboxInstanceId: sandbox.environment,
-      sandboxMode: sandbox.mode,
-      sandboxSpecification: sandbox.specification,
-      sandboxWorkingDir: sandbox.workingDir,
       serverDB: context.serverDB,
       shareVisitorBlocked: !!context.agentShareVisitor,
       skillModel,

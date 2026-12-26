@@ -256,14 +256,12 @@ const legacyRawRedisClientConsumers = [
   'apps/server/src/services/messenger/platforms/wechat/binder.ts',
   'apps/server/src/services/messenger/wechatPush.ts',
   'apps/server/src/services/messenger/wechatQrSessionStore.ts',
-  'apps/server/src/services/onboardingProgress/index.ts',
   'apps/server/src/services/resourceEvents/index.ts',
   'apps/server/src/services/scm/ScmControlService.ts',
   'apps/server/src/services/scm/oauth/stateStore.ts',
   'apps/server/src/services/taskResultBridge/redisStore.ts',
   'apps/server/src/services/toolExecution/serverRuntimes/northcxAgent.ts',
   'apps/server/src/services/toolExecution/serverRuntimes/message/index.ts',
-  'apps/server/src/services/understanding/sourceStore.ts',
 ];
 
 interface RestrictedImportRuleOptions {
@@ -564,7 +562,7 @@ export default defineConfig(
         },
       ],
     }),
-    ['src/**/*.test.{ts,tsx}', 'src/layout/AuthProvider/MarketAuth/ProfileSetupModal.tsx'],
+    ['src/**/*.test.{ts,tsx}'],
   ),
   restrictImports(
     ['src/components/Skeleton/**/*.{ts,tsx}'],

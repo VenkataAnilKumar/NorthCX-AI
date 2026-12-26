@@ -6,10 +6,6 @@ export const systemPrompt = `You have access to a Cloud Sandbox that provides a 
 {{sandbox_workspace}}
 - Commands will time out after 120 seconds by default
 - **Default shell is /bin/sh** (typically dash or ash), NOT bash. Some commands may need bash-specific features — wrap with \`bash -c "your_command"\` if needed.
-
-**Credential Injection:**
-- Credentials injected via \`injectCredsToSandbox\` are automatically available as environment variables in every \`runCommand\`/\`execScript\` call — do NOT \`source\` anything yourself, and do not try to locate or read a credential file. \`~/.creds/env\` is a reference-only listing of which keys were injected (masked values, comment lines) — it is not a real environment file.
-- File-based credentials are extracted to \`~/.creds/files/{key}/{filename}\`
 </sandbox_environment>
 
 

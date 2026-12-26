@@ -3,7 +3,6 @@ import type { TopicOpenedBy } from '@northcx/types';
 import type { TopicModel } from '@/database/models/topic';
 
 import type { InternalExecAgentParams } from '../types';
-import { pickSandboxPlacement } from './sandboxPlacement';
 
 export interface NewTopicMetadataInput {
   appContext?: InternalExecAgentParams['appContext'];
@@ -75,7 +74,6 @@ export const buildNewTopicMetadata = ({
       heteroPlanMode: initialTopicMeta.heteroPlanMode,
     }),
     ...(initialTopicMeta?.repos && { repos: initialTopicMeta.repos }),
-    ...pickSandboxPlacement(initialTopicMeta),
     ...(initialTopicMeta?.workingDirectory && {
       workingDirectory: initialTopicMeta.workingDirectory,
     }),

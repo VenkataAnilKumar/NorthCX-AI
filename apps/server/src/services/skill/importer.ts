@@ -30,12 +30,10 @@ import {
   type GitHubRepoInfo,
 } from '@/server/modules/GitHub';
 import { FileService } from '@/server/services/file';
-import type { MarketService } from '@/server/services/market';
 import { redisService } from '@/server/services/redis';
 
 import { SkillImportError, SkillManifestError, SkillParseError } from './errors';
 import { readGitHubArchive } from './githubArchive';
-import { GitHubSkillRepository, type GitHubTokenResolver } from './githubRepository';
 import {
   checkGitHubRows,
   installedFingerprint,
@@ -80,7 +78,6 @@ export class SkillImporter {
   private resourceService: SkillResourceService;
   private fileService: FileService;
   private github: GitHub;
-  private repository: GitHubSkillRepository;
   private userId: string;
   private workspaceId?: string;
   private workspaceRole?: string;
@@ -90,9 +87,6 @@ export class SkillImporter {
     userId: string,
     workspaceId?: string,
     options?: {
-      githubProxy?: MarketService['proxyOAuthRequest'];
-      /** The caller's GitHub token from their Vault, tried before the connector. */
-      githubToken?: GitHubTokenResolver;
       workspaceRole?: string;
     },
   ) {
@@ -101,11 +95,6 @@ export class SkillImporter {
     this.resourceService = new SkillResourceService(db, userId, workspaceId);
     this.fileService = new FileService(db, userId, workspaceId);
     this.github = new GitHub({ userAgent: 'NorthCX-Skill-Importer' });
-    this.repository = new GitHubSkillRepository(
-      this.github,
-      options?.githubProxy,
-      options?.githubToken,
-    );
     this.userId = userId;
     this.workspaceId = workspaceId;
     this.workspaceRole = options?.workspaceRole;
@@ -280,13 +269,15 @@ export class SkillImporter {
    * older commit than the one this import is about to install.
    */
   private async resolveCommit(info: GitHubRepoInfo) {
-    return (await this.repository.resolveCommit(info)).commit;
+    const commit = await this.github.resolveCommit(info);
+    await redisService.gitHubRefs.record(info, commit);
+    return commit;
   }
 
   private async downloadRef(info: GitHubRepoInfo) {
     try {
       const commit = await this.resolveCommit(info);
-      return { buffer: await this.repository.downloadCommitZip(info, commit), commit };
+      return { buffer: await this.github.downloadCommitZip(info, commit), commit };
     } catch (error) {
       if (!(error instanceof GitHubRateLimitError)) throw error;
       // The REST quota is shared by everyone behind this server's address. The
@@ -331,7 +322,7 @@ export class SkillImporter {
         const info = this.installedSource(skill);
         return info ? [{ info, skill }] : [];
       }),
-      this.repository,
+      this.github,
       this.parser,
     );
   }
@@ -357,7 +348,7 @@ export class SkillImporter {
     const tracking = { ...info, branch: ref };
     const archive = await this.resolveCommit(tracking)
       .then(async (commit) =>
-        readGitHubArchive(await this.repository.downloadCommitZip(info, commit), info.path),
+        readGitHubArchive(await this.github.downloadCommitZip(info, commit), info.path),
       )
       .catch(asImportError);
     if (!archive.get(info.path ?? ''))
@@ -391,7 +382,7 @@ export class SkillImporter {
       skill.upstream?.installedFingerprint !== installedFingerprint(skill)
     )
       throw new SkillImportError('Confirm replacement of local changes', 'CONFLICT');
-    const parsed = await this.repository
+    const parsed = await this.github
       .downloadCommitZip(info, input.commit)
       .then((buffer) =>
         this.parser.parseZipPackage(buffer, {
@@ -561,7 +552,7 @@ export class SkillImporter {
     const commit = pinnedCommit ?? (await this.resolveCommit(info));
     const base = info.path ?? '';
     const archive = await readGitHubArchive(
-      await this.repository.downloadCommitZip(info, commit),
+      await this.github.downloadCommitZip(info, commit),
       base,
     );
     const exact = url.pathname.split('/')[3] === 'blob' || (!!base && archive.has(base));

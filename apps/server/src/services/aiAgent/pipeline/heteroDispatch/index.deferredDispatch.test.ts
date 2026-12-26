@@ -20,7 +20,6 @@ const mocks = vi.hoisted(() => {
     publishAgentRuntimeInit: vi.fn(),
     recordStart: vi.fn(),
     resolveDeviceDispatchAuthorizationFailure: vi.fn(),
-    resolveSandboxSessionConfig: vi.fn(),
     selectCodexDeviceDispatch: vi.fn(),
     signHeteroOperationJWT: vi.fn(),
     signUserJWT: vi.fn(),
@@ -128,10 +127,6 @@ vi.mock('@/database/models/device', () => ({
   }),
 }));
 
-vi.mock('@/server/services/sandbox/session', () => ({
-  resolveSandboxSessionConfig: mocks.resolveSandboxSessionConfig,
-}));
-
 vi.mock('../finalizeHeteroDispatchError', () => ({
   finalizeHeteroDispatchError: mocks.finalizeHeteroDispatchError,
 }));
@@ -177,7 +172,6 @@ const createDeps = (overrides: Partial<HeteroDispatchDeps> = {}) => {
   const deps = {
     bindTopicWorkingDirectory: vi.fn().mockResolvedValue(undefined),
     db: {} as any,
-    getMarketService: vi.fn().mockRejectedValue(new Error('market unavailable')),
     messageModel: { query: vi.fn().mockResolvedValue([]) } as any,
     resolveDeviceWorkspaceId: vi.fn().mockResolvedValue(undefined),
     topicModel: topicModel as any,
@@ -241,7 +235,6 @@ beforeEach(() => {
   mocks.finalizeHeteroDispatchError.mockResolvedValue(true);
   mocks.findByDeviceId.mockResolvedValue(undefined);
   mocks.resolveDeviceDispatchAuthorizationFailure.mockResolvedValue(undefined);
-  mocks.resolveSandboxSessionConfig.mockResolvedValue(undefined);
   mocks.selectCodexDeviceDispatch.mockResolvedValue({ kind: 'exec' });
   mocks.dispatchAgentRun.mockResolvedValue({ success: true });
   mocks.planDeviceRun.mockResolvedValue(null);

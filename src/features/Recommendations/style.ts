@@ -1,7 +1,5 @@
 import { createStaticStyles } from '@lobehub/ui';
 
-import { SPIN_TURN_MS } from './spinHold';
-
 export const styles = createStaticStyles(({ css, cssVar }) => ({
   card: css`
     &:hover {
@@ -35,21 +33,6 @@ export const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
   compactTitle: css`
     min-width: 0;
-  `,
-  refreshSpin: css`
-    animation: recommendations-refresh-spin ${SPIN_TURN_MS}ms linear infinite;
-
-    @keyframes recommendations-refresh-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* Keep the "working" signal, drop the rotation. */
-    @media (prefers-reduced-motion: reduce) {
-      opacity: 0.45;
-      animation: none;
-    }
   `,
   subtitle: css`
     color: ${cssVar.colorTextDescription};

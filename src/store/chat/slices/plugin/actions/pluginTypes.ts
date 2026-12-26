@@ -16,14 +16,14 @@ import { archiveToolResultViaServer } from '@/services/toolResultArchive';
 import { operationSelectors } from '@/store/chat/slices/operation';
 import { type ChatStore } from '@/store/chat/store';
 import { useToolStore } from '@/store/tool';
-import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
+import { composioStoreSelectors } from '@/store/tool/selectors';
 import { hasExecutor } from '@/store/tool/slices/builtin/executors';
 import { type StoreSetter } from '@/store/types';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 
 import { dbMessageSelectors } from '../../message/selectors';
 import { type RemoteToolExecutor } from './exector';
-import { composioExecutor, northcxSkillExecutor } from './exector';
+import { composioExecutor } from './exector';
 
 const log = debug('northcx-store:plugin-types');
 
@@ -52,31 +52,18 @@ export class PluginTypesActionImpl {
   ): Promise<any> => {
     // When the tool call comes from a DB-stored message (e.g. after humanIntervention approval),
     // the `source` field is not persisted and arrives as undefined. Fall back to a live store
-    // lookup so Composio / NorthCX Skill tools still route correctly.
+    // lookup so Composio tools still route correctly.
     let effectiveSource = payload.source;
     if (!effectiveSource) {
       const toolStoreState = useToolStore.getState();
       const composioTools = composioStoreSelectors.composioAsNorthCXTools(toolStoreState);
       if (composioTools.some((t) => t.identifier === payload.identifier)) {
         effectiveSource = 'composio';
-      } else {
-        const northcxSkillTools =
-          northcxSkillStoreSelectors.northcxSkillAsNorthCXTools(toolStoreState);
-        if (northcxSkillTools.some((t) => t.identifier === payload.identifier)) {
-          effectiveSource = 'northcxSkill';
-        }
       }
     }
 
     if (effectiveSource === 'composio') {
       return await this.#get().invokeComposioTypePlugin(id, {
-        ...payload,
-        source: effectiveSource,
-      });
-    }
-
-    if (effectiveSource === 'northcxSkill') {
-      return await this.#get().invokeNorthCXSkillTypePlugin(id, {
         ...payload,
         source: effectiveSource,
       });
@@ -302,18 +289,6 @@ export class PluginTypesActionImpl {
       payload,
       composioExecutor,
       'invokeComposioTypePlugin',
-    );
-  };
-
-  invokeNorthCXSkillTypePlugin = async (
-    id: string,
-    payload: ChatToolPayload,
-  ): Promise<string | undefined> => {
-    return this.#get().internal_invokeRemoteToolPlugin(
-      id,
-      payload,
-      northcxSkillExecutor,
-      'invokeNorthCXSkillTypePlugin',
     );
   };
 

@@ -19,32 +19,6 @@ const input = {
   heteroType: 'claude-code',
   isPublicWorkspaceAgent: false,
 } as any;
-// No device is bound: the only place left for a Claude Code run is the sandbox.
-const agentConfig = { agencyConfig: { executionTarget: 'sandbox' }, userId: 'creator' } as any;
-
-describe('resolveHeteroRouting — share visitor', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    getScopedOnlineDevices.mockResolvedValue([]);
-    deps.resolveDeviceWorkspaceId.mockResolvedValue(undefined);
-  });
-
-  it('routes a deviceless Claude Code agent to the cloud sandbox without a share gate', async () => {
-    const routing = await resolveHeteroRouting(deps, { agentConfig, canUseDevice: true }, input);
-
-    expect(routing.deviceHeteroPlan?.kind).toBe('sandbox');
-  });
-
-  it('never resolves to the cloud sandbox for a share visitor', async () => {
-    const routing = await resolveHeteroRouting(
-      deps,
-      { agentConfig, canUseDevice: true, shareGate: { canUseDevice: true } as any },
-      input,
-    );
-
-    expect(routing.deviceHeteroPlan?.kind).not.toBe('sandbox');
-  });
-});
 
 describe('resolveHeteroRouting — sole online device fallback for unbound hetero agents', () => {
   beforeEach(() => {
@@ -54,7 +28,7 @@ describe('resolveHeteroRouting — sole online device fallback for unbound heter
   });
 
   it.each(['claude-code', 'codex', 'deepseek-harness', 'codebuddy'] as const)(
-    'routes an unbound %s agent to the sole online device instead of sandbox/unrouted',
+    'routes an unbound %s agent to the sole online device instead of leaving it unrouted',
     async (heteroType) => {
       getScopedOnlineDevices.mockResolvedValue([
         { deviceId: 'desktop-win-1', online: true },
@@ -98,12 +72,19 @@ describe('resolveHeteroRouting — sole online device fallback for unbound heter
     expect(routing.remoteDeviceId).toBe('desktop-win-1');
   });
 
-  it('does not override an explicit executionTarget=sandbox even when one device is online', async () => {
+  it('leaves an agent saved with the sandbox as its target unrouted', async () => {
     getScopedOnlineDevices.mockResolvedValue([{ deviceId: 'desktop-win-1', online: true }]);
-    const routing = await resolveHeteroRouting(deps, { agentConfig, canUseDevice: true }, input);
+    const routing = await resolveHeteroRouting(
+      deps,
+      {
+        agentConfig: { agencyConfig: { executionTarget: 'sandbox' }, userId: 'creator' } as any,
+        canUseDevice: true,
+      },
+      input,
+    );
 
-    expect(routing.deviceHeteroPlan).toEqual({ kind: 'sandbox', target: 'sandbox' });
-    expect(getScopedOnlineDevices).not.toHaveBeenCalled();
+    expect(routing.deviceHeteroPlan?.kind).not.toBe('device');
+    expect(routing.cliDeviceId).toBeUndefined();
   });
 
   it('does not guess when multiple devices are online simultaneously', async () => {

@@ -12,11 +12,11 @@ import {
   groupExecutionTargetDevices,
   resolveExecutionTargetSelection,
 } from '@/features/ExecutionTargetPicker';
-import { isHeterogeneousSandboxExecutionAvailable } from '@/helpers/executionTarget';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useDeviceList } from '@/store/device';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
@@ -84,12 +84,13 @@ export const useAgentSelectionPolicies = (agentId: string): AgentSelectionPolici
   );
 
   const agencyConfig = agent?.agencyConfig;
-  const heterogeneousType = agencyConfig?.heterogeneousProvider?.type;
+  const isHeterogeneous = !!agencyConfig?.heterogeneousProvider?.type;
+  const enableSandbox = useServerConfigStore(serverConfigSelectors.enableSandbox);
   const executionSelection = resolveExecutionTargetSelection({
     boundDeviceId: agencyConfig?.boundDeviceId,
     configuredTarget: agencyConfig?.executionTarget,
     devices: publicWorkspaceDevices,
-    isHeterogeneous: !!heterogeneousType,
+    isHeterogeneous,
     selectionPolicy: agencyConfig?.executionTargetSelectionPolicy,
   });
 
@@ -99,8 +100,7 @@ export const useAgentSelectionPolicies = (agentId: string): AgentSelectionPolici
   const canFixSelection =
     !!executionSelection &&
     (executionSelection.target !== 'device' || isDeviceListConfirmed) &&
-    (executionSelection.target !== 'sandbox' ||
-      isHeterogeneousSandboxExecutionAvailable(heterogeneousType));
+    (executionSelection.target !== 'sandbox' || (!isHeterogeneous && enableSandbox));
 
   const saveAgencyConfig = useCallback(
     (patch: Partial<NorthCXAgentAgencyConfig>) =>

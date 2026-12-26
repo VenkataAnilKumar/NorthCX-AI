@@ -75,8 +75,8 @@ export const getShareGrantActivatedPluginIds = (gate: AgentShareGate): string[] 
 };
 
 /**
- * The non-builtin identifiers (MCP servers, Composio and NorthCX Skills
- * connections, installed plugins) a share grants, at any API scope.
+ * The non-builtin identifiers (MCP servers, Composio connections,
+ * installed plugins) a share grants, at any API scope.
  *
  * Tool discovery reads these sources for the creator's whole account, and
  * reading one can decrypt its credentials or call its provider. A share run

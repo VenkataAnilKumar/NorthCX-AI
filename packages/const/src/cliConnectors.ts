@@ -7,7 +7,7 @@ import { favicon } from './officialMcp/types';
  *
  * Connecting one runs a vendor-specific device flow (scan a QR code, no
  * redirect URI) that leaves a personal, endpointless `user_connectors` row
- * with the same identifier. Identifiers here must not appear in the NorthCX,
+ * with the same identifier. Identifiers here must not appear in the
  * Composio or official MCP catalogs, so the row is never mistaken for one of
  * theirs.
  */

@@ -47,10 +47,7 @@ const ActionTag = memo<ActionTagProps>(({ node, editor, label }) => {
         category={node.actionCategory}
         clickable={!!open}
         label={label}
-        // A credential's tooltip names the vault key the chip stands for.
-        description={
-          node.actionCategory === 'credential' ? String(node.actionType) : skill?.description
-        }
+        description={skill?.description}
       />
     </span>
   );

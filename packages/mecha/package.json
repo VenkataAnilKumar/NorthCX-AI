@@ -24,7 +24,6 @@
     "@northcx/builtin-tool-auv": "workspace:*",
     "@northcx/builtin-tool-browser": "workspace:*",
     "@northcx/builtin-tool-cloud-sandbox": "workspace:*",
-    "@northcx/builtin-tool-creds": "workspace:*",
     "@northcx/builtin-tool-group-agent-builder": "workspace:*",
     "@northcx/builtin-tool-knowledge-base": "workspace:*",
     "@northcx/builtin-tool-local-system": "workspace:*",

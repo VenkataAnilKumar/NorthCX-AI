@@ -40,7 +40,6 @@
     "@northcx/builtin-tool-canvas": "workspace:*",
     "@northcx/builtin-tool-claude-code": "workspace:*",
     "@northcx/builtin-tool-cloud-sandbox": "workspace:*",
-    "@northcx/builtin-tool-creds": "workspace:*",
     "@northcx/builtin-tool-group-agent-builder": "workspace:*",
     "@northcx/builtin-tool-group-management": "workspace:*",
     "@northcx/builtin-tool-knowledge-base": "workspace:*",

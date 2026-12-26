@@ -11,8 +11,6 @@ export interface LiveSurfaceSandboxSpec {
   allowedNetworkDomains: string[];
   /** Command argv executed inside the sandbox (e.g. `['python3', 'fetch.py']`). */
   command: string[];
-  /** Authorized credential env-var names allowed into the sandbox. */
-  credentialKeys: string[];
   /** Bound device id when `runtime === 'device_sandbox'`. */
   deviceId?: string;
   /** Primary script path relative to `/workspace/script`. */

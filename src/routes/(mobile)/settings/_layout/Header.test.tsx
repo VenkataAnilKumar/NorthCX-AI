@@ -73,7 +73,6 @@ describe('mobile settings Header', () => {
 
   it.each([
     ['statistics', 'auth:tab.stats'],
-    ['credential', 'setting:tab.creds'],
     ['skill', 'setting:workspaceSetting.tab.skill'],
     ['connector', 'setting:workspaceSetting.tab.connector'],
   ])('titles the workspace %s tab mobile now mounts', (tab, title) => {
@@ -92,18 +91,6 @@ describe('mobile settings Header', () => {
     );
 
     expect(within(screen.getByRole('banner')).getByText('setting:tab.memory')).toBeInTheDocument();
-  });
-
-  it('titles the personal vault', () => {
-    render(
-      <MemoryRouter initialEntries={['/settings/credential']}>
-        <Routes>
-          <Route element={<Header />} path={'/settings/credential'} />
-        </Routes>
-      </MemoryRouter>,
-    );
-
-    expect(within(screen.getByRole('banner')).getByText('setting:tab.creds')).toBeInTheDocument();
   });
 });
 

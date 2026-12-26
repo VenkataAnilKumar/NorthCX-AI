@@ -47,11 +47,6 @@ import {
 } from '@/store/agent/selectors';
 import { agentGroupByIdSelectors, getChatGroupStoreState } from '@/store/agentGroup';
 import {
-  resolvePendingSandboxSelection,
-  toSandboxTopicMetadata,
-} from '@/store/chat/pendingSandboxSelection';
-import { getPendingTopicRepos } from '@/store/chat/pendingTopicRepos';
-import {
   dbMessageSelectors,
   displayMessageSelectors,
   operationSelectors,
@@ -1048,51 +1043,25 @@ export class ConversationLifecycleActionImpl {
       runEffectiveTarget === 'local' || runEffectiveTarget === 'device'
         ? runCwdDeviceId
         : undefined;
-    const pendingTopicRepos =
-      runtimeType === 'gateway' && willCreateNewTopic && operationContext.agentId
-        ? getPendingTopicRepos(operationContext.agentId)
-        : [];
-    // Example: a pending repo topic without this metadata renders under "No
-    // directory" until the server row lands.
     const newTopicReasoningSnapshot = newTopicModel.snapshot
       ? await snapshotAgentReasoning(operationContext.agentId, newTopicModel.snapshot)
       : undefined;
-    const workingDirectoryMetadata: ChatTopicMetadata | undefined =
-      pendingTopicRepos.length > 0
-        ? {
-            repos: pendingTopicRepos,
-            workingDirectory: pendingTopicRepos[0],
-            workingDirectoryConfig: { path: pendingTopicRepos[0], repoType: 'github' },
-          }
-        : workingDirectory
-          ? {
-              ...(newTopicDeviceId ? { boundDeviceId: newTopicDeviceId } : {}),
-              workingDirectory,
-              ...(workingDirectoryConfig ? { workingDirectoryConfig } : {}),
-            }
-          : // No directory is a valid state for a native agent, but the machine
-            // still has to be recorded: the client runtime creates this topic
-            // itself, so no server turn would stamp it afterwards.
-            newTopicDeviceId
-            ? { boundDeviceId: newTopicDeviceId }
-            : undefined;
-    // Chosen in the composer while no topic existed to write it to. Not gated
-    // on runtime: the map is only ever filled by the sandbox picker, which only
-    // renders under a cloud-sandbox target.
-    const pendingSandboxSelection =
-      willCreateNewTopic && operationContext.agentId
-        ? await resolvePendingSandboxSelection(operationContext.agentId)
+    const workingDirectoryMetadata: ChatTopicMetadata | undefined = workingDirectory
+      ? {
+          ...(newTopicDeviceId ? { boundDeviceId: newTopicDeviceId } : {}),
+          workingDirectory,
+          ...(workingDirectoryConfig ? { workingDirectoryConfig } : {}),
+        }
+      : // No directory is a valid state for a native agent, but the machine
+        // still has to be recorded: the client runtime creates this topic
+        // itself, so no server turn would stamp it afterwards.
+        newTopicDeviceId
+        ? { boundDeviceId: newTopicDeviceId }
         : undefined;
-    const sandboxInstanceMetadata = toSandboxTopicMetadata(pendingSandboxSelection);
     /** First-send persistence bypasses turnSetup, so both runtime paths must carry the effort snapshot. */
-    const optimisticTopicMetadata =
-      newTopicReasoningSnapshot || sandboxInstanceMetadata
-        ? {
-            ...workingDirectoryMetadata,
-            ...sandboxInstanceMetadata,
-            ...newTopicReasoningSnapshot,
-          }
-        : workingDirectoryMetadata;
+    const optimisticTopicMetadata = newTopicReasoningSnapshot
+      ? { ...workingDirectoryMetadata, ...newTopicReasoningSnapshot }
+      : workingDirectoryMetadata;
 
     // The sidebar row was already inserted (title + model) before the awaits
     // above; the cwd/repos metadata only resolves here, so patch it on now.

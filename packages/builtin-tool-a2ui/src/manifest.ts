@@ -23,11 +23,6 @@ const SANDBOX_SCHEMA = {
       minItems: 1,
       type: 'array',
     },
-    credentialKeys: {
-      description: 'Authorized credential environment variable names required by the script.',
-      items: { type: 'string' },
-      type: 'array',
-    },
     entryFile: {
       description: 'Relative path of the primary script file inside files.',
       type: 'string',

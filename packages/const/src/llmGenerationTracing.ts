@@ -28,7 +28,6 @@ export const TRACING_SCENARIOS = {
   HomeBrief: 'home_brief',
   InputCompletion: 'input_completion',
   MemoryExtract: 'memory_extract',
-  OnboardingTaskRecommendation: 'onboarding_task_recommendation',
   SignalFeedbackDomain: 'signal_feedback_domain',
   SignalFeedbackSatisfaction: 'signal_feedback_satisfaction',
   SignalSkillIntent: 'signal_skill_intent',
@@ -43,8 +42,6 @@ export const TRACING_SCENARIOS = {
   TopicTitle: 'topic_title',
   TopicAnalysis: 'topic_analysis',
   TopicAutoSummary: 'topic_auto_summary',
-  UnderstandingAnalysis: 'understanding_analysis',
-  UnderstandingDetailedPersona: 'understanding_detailed_persona',
   Unknown: 'unknown',
 } as const;
 

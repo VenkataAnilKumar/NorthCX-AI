@@ -17,12 +17,11 @@ import { parseSSOProviders } from '@/libs/better-auth/utils/server';
 import { oidcIssuerUrl } from '@/libs/oidc-provider/issuer';
 import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
 import { isLlmRelayDeploymentReady } from '@/server/modules/AgentRuntime/llmRelay/deployment';
-import { isMarketConfigured } from '@/server/services/market/baseUrl';
 import {
   isLegacyPageCollabEnabled,
   isWorkspacePageCollabEnabled,
 } from '@/server/services/pageCollab/config';
-import { getSandboxDeployment } from '@/server/services/sandbox/deployment';
+import { isSandboxConfigured } from '@/server/services/sandbox/deployment';
 import { type GlobalServerConfig } from '@/types/serverConfig';
 import { cleanObject } from '@/utils/object';
 
@@ -207,12 +206,7 @@ export const getServerGlobalConfig = async () => {
     enableEmailVerification: authEnv.AUTH_EMAIL_VERIFICATION,
     enableComposio: !!composioEnv.COMPOSIO_API_KEY,
     enableGatewayMode,
-    enableNorthCXSkill: !!(appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID),
     enableMagicLink: authEnv.AUTH_ENABLE_MAGIC_LINK,
-    enableMarketTrustedClient: !!(
-      appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID
-    ),
-    marketplaceConfigured: isMarketConfigured(),
     enablePageCollab: enableGatewayMode && isLegacyPageCollabEnabled(),
     enableUploadFileToServer: !!fileEnv.S3_SECRET_ACCESS_KEY,
     enableWorkspacePageCollab: enableGatewayMode && isWorkspacePageCollabEnabled(),
@@ -244,7 +238,7 @@ export const getServerGlobalConfig = async () => {
     oAuthSSOProviders: getBetterAuthSSOProviders(),
     // The provider's own issuer (`libs/oidc-provider/issuer.ts`).
     ...(appEnv.APP_URL ? { oidcIssuer: oidcIssuerUrl() } : undefined),
-    sandbox: getSandboxDeployment(),
+    enableSandbox: isSandboxConfigured(),
     systemAgent: {
       ...parseSystemAgent(appEnv.SYSTEM_AGENT),
       fileEmbedding: getDeploymentFileEmbeddingModel(),

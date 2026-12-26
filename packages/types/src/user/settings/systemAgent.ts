@@ -37,10 +37,6 @@ export interface UserSystemAgentConfig {
   fileEmbedding: SystemAgentItem;
   followUpAction: SystemAgentItem;
   inputCompletion: SystemAgentItem;
-  /** Model used to turn onboarding evidence into background-safe task recommendations. */
-  onboardingTaskRecommender: SystemAgentItem;
-  /** Model used to synthesize connector evidence into the onboarding understanding. */
-  onboardingUnderstanding: SystemAgentItem;
   promptRewrite: PromptRewriteSystemAgent;
   /** Model that reads a new task's request: its name, summary and open questions. */
   taskDraft: SystemAgentItem;

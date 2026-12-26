@@ -47,7 +47,6 @@ import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
 } from '../Contexts/message-action-context';
-import CredentialRequests from '../CredentialRequests';
 import EditedFilesCard from '../EditedFilesCard';
 import { useOperationEditedFiles } from '../EditedFilesCard/useOperationEditedFiles';
 import MessageWorks from '../MessageWorks';
@@ -184,11 +183,6 @@ const GroupMessage = memo<GroupMessageProps>(
     const allChildren = useMemo(
       () => [...(children ?? []), ...chains.flatMap((chain) => chain.blocks)],
       [chains, children],
-    );
-    // A run's credential card names the reply it posted under: the group or any message in it.
-    const credentialMessageIds = useMemo(
-      () => [id, ...allChildren.map((child: AssistantContentBlock) => child.id)],
-      [allChildren, id],
     );
     // Supervisor messages render the GROUP's identity (avatar + name + 主管 badge)
     // rather than the supervisor agent's own bare meta (whose title is literally
@@ -409,7 +403,6 @@ const GroupMessage = memo<GroupMessageProps>(
             ) : workRootOperationId ? (
               <MessageWorks rootOperationId={workRootOperationId} />
             ) : undefined}
-            <CredentialRequests agentId={agentId} messageIds={credentialMessageIds} />
           </>
         }
         customAvatarRender={

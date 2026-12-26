@@ -8,7 +8,6 @@ import { LiveSurfaceService } from '@/server/services/liveSurface';
 const sandboxInputSchema = z.object({
   allowedNetworkDomains: z.array(z.string()).default([]),
   command: z.array(z.string().min(1)).min(1),
-  credentialKeys: z.array(z.string()).default([]),
   deviceId: z.string().min(1).optional(),
   entryFile: z.string().min(1),
   files: z.record(z.string(), z.string()),
@@ -87,7 +86,5 @@ export const liveSurfaceRouter = router({
         surfaceId: z.string().min(1),
       }),
     )
-    .query(({ ctx, input }) =>
-      ctx.liveSurfaceService.resolveRunData(input.surfaceId, input.runId),
-    ),
+    .query(({ ctx, input }) => ctx.liveSurfaceService.resolveRunData(input.surfaceId, input.runId)),
 });

@@ -17,7 +17,6 @@ const {
   mockCreateServerAgentToolsEngine,
   mockGetAgentConfig,
   mockGetComposioManifests,
-  mockGetNorthCXSkillManifests,
   mockMessageCreate,
   mockPluginQuery,
 } = vi.hoisted(() => ({
@@ -28,15 +27,8 @@ const {
   }),
   mockGetAgentConfig: vi.fn(),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockMessageCreate: vi.fn(),
   mockPluginQuery: vi.fn().mockResolvedValue([]),
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/database/models/message', () => ({
@@ -121,14 +113,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return {
       createOperation: mockCreateOperation,
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -252,7 +236,6 @@ describe('AiAgentService.execAgent - disableTools', () => {
     expect(mockPluginQuery).not.toHaveBeenCalled();
 
     // Manifest fetches should NOT be called
-    expect(mockGetNorthCXSkillManifests).not.toHaveBeenCalled();
     expect(mockGetComposioManifests).not.toHaveBeenCalled();
 
     // ToolsEngine should NOT be created
@@ -272,7 +255,6 @@ describe('AiAgentService.execAgent - disableTools', () => {
 
     // All tool discovery steps should be called
     expect(mockPluginQuery).toHaveBeenCalledTimes(1);
-    expect(mockGetNorthCXSkillManifests).toHaveBeenCalledTimes(1);
     expect(mockGetComposioManifests).toHaveBeenCalledTimes(1);
     expect(mockCreateServerAgentToolsEngine).toHaveBeenCalledTimes(1);
   });

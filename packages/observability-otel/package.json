@@ -13,7 +13,6 @@
     "./modules/agent-signal-retention": "./src/modules/agent-signal-retention/index.ts",
     "./modules/managed-device-wake": "./src/modules/managed-device-wake/index.ts",
     "./modules/memory-user-memory": "./src/modules/memory-user-memory/index.ts",
-    "./modules/onboarding-understanding": "./src/modules/onboarding-understanding/index.ts",
     "./modules/fts-search-reindex": "./src/modules/fts-search-reindex/index.ts",
     "./modules/upstash-workflow": "./src/modules/upstash-workflow/index.ts"
   },

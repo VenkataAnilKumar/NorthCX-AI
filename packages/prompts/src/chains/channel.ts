@@ -134,23 +134,6 @@ const activeWorkHint = (work: ChannelActiveWork[]) =>
 const mergedHint = (count: number) =>
   `The ${count} \`channel_request\` blocks are requests the same person sent in a row while you were busy, oldest first. Answer them together in one reply. Where a later one corrects, narrows or replaces an earlier one, follow the later one.`;
 
-interface ChannelPromptCredentials {
-  /** They reach the run as environment variables instead of through the credentials tool. */
-  env?: boolean;
-  keys: string[];
-  usable: boolean;
-}
-
-/** Tells the run which saved credentials the request attached, and whether it can use them. */
-const credentialsHint = ({ env, keys, usable }: ChannelPromptCredentials) =>
-  `The person attached saved credentials to this request, or allowed you to use them: ${keys.join(', ')}. You only ever see their names. ${
-    usable && env
-      ? 'On a cloud computer each one is in your environment as a variable (git and gh use GITHUB_TOKEN on their own), so use it and do not ask again. If it is not set, say this computer cannot receive it. Never print, encode or write out their values.'
-      : usable
-        ? 'This allows you to use them for this request, so do not ask again. In the cloud sandbox, pass the keys to northcx-creds.injectCredsToSandbox. On a cloud computer, use northcx-creds.checkDeviceCredential, then authorizeDeviceCredential, then runCommand with credentialKey. If this run has neither, say it needs one of them. Never print, encode or write out their values.'
-        : 'This runtime cannot use saved credentials. Say so, and never ask the person to paste the value in the chat.'
-  }`;
-
 /** Longest context excerpt in the request; the history tools return the rest. */
 const CONTEXT_EXCERPT_LENGTH = 2000;
 const QUOTE_EXCERPT_LENGTH = 6000;
@@ -282,8 +265,6 @@ export const buildChannelPrompt = (
     attachmentLinks?: Record<string, ChannelPromptAttachment[]>;
     boundary?: string;
     context?: ChannelContextMessage[];
-    /** Saved credentials the requester attached, by key; `usable` is whether this run may use them. */
-    credentials?: ChannelPromptCredentials;
     /** Unseen messages older than `context` that the prompt leaves out. */
     omitted?: number;
     /** The acknowledgement this member already posted before the run, to continue from. */
@@ -418,9 +399,6 @@ export const buildChannelPrompt = (
       request?.content ?? '',
     ),
     ...(manifest.threadId ? [block('channel_thread', {}, boundary, THREAD_HINT)] : []),
-    ...(options.credentials?.keys.length
-      ? [block('channel_credentials', {}, boundary, credentialsHint(options.credentials))]
-      : []),
     ...(requests.length > 1
       ? [block('channel_merged', {}, boundary, mergedHint(requests.length))]
       : []),

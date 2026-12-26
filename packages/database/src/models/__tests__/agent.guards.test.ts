@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { BUILTIN_AGENT_SLUGS, getAgentPersistConfig } from '@northcx/builtin-agents';
+import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import { eq, inArray } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -87,40 +87,7 @@ describe('AgentModel guards', () => {
   });
 
   describe('getBuiltinAgent', () => {
-    const slug = BUILTIN_AGENT_SLUGS.onboardingUnderstanding;
-    const persistedChatConfig = getAgentPersistConfig(slug)!.chatConfig;
-
-    it('has a persisted chat config to refresh (fixture precondition)', () => {
-      expect(persistedChatConfig).toBeDefined();
-    });
-
-    it('refreshes the chat config of an existing builtin row', async () => {
-      await serverDB
-        .insert(agents)
-        .values({ chatConfig: { searchMode: 'auto' } as any, id: 'agg-builtin', slug, userId });
-
-      const result = await new AgentModel(serverDB, userId).getBuiltinAgent(slug);
-
-      expect(result?.id).toBe('agg-builtin');
-      expect(result?.chatConfig).toEqual(persistedChatConfig);
-      expect((await readAgent('agg-builtin')).chatConfig).toEqual(persistedChatConfig);
-    });
-
-    it('falls back to the row it read when it is deleted before the refresh', async () => {
-      const staleChatConfig = { searchMode: 'auto' } as any;
-      await serverDB
-        .insert(agents)
-        .values({ chatConfig: staleChatConfig, id: 'agg-builtin', slug, userId });
-      commitAfterFirstAgentLookup(() =>
-        serverDB.delete(agents).where(eq(agents.id, 'agg-builtin')),
-      );
-
-      const result = await new AgentModel(serverDB, userId).getBuiltinAgent(slug);
-
-      expect(result?.id).toBe('agg-builtin');
-      expect(result?.chatConfig).toEqual(staleChatConfig);
-      expect(await readAgent('agg-builtin')).toBeUndefined();
-    });
+    const slug = BUILTIN_AGENT_SLUGS.pageAgent;
 
     it('re-reads the winning row when a concurrent provision takes the slug first', async () => {
       commitAfterFirstAgentLookup(() =>

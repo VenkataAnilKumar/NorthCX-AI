@@ -40,8 +40,7 @@ const { useProjectFiles } = await import('../useProjectFiles');
 describe('useProjectFiles — sandbox live polling', () => {
   it('polls a running sandbox only when the caller allows live reads', () => {
     const { rerender } = renderHook(
-      ({ live }: { live: boolean }) =>
-        useProjectFiles(undefined, '', { instanceId: 'instance-1', live }),
+      ({ live }: { live: boolean }) => useProjectFiles(undefined, '', { topicId: 'topic-1', live }),
       { initialProps: { live: true } },
     );
 

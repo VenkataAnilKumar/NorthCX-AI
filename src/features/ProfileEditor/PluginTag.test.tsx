@@ -78,7 +78,6 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 vi.mock('@northcx/const', () => ({
   getCliConnectorById: () => undefined,
-  resolveConnectorCatalogItem: () => undefined,
 }));
 vi.mock('@lobehub/ui/icons', () => ({
   McpIcon: () => null,

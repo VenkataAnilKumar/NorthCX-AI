@@ -1,4 +1,3 @@
-import { CredsIdentifier, CredsManifest } from '@northcx/builtin-tool-creds';
 import type {
   RuntimeMentionedAgent,
   RuntimeSelectedSkill,
@@ -113,21 +112,12 @@ export const parseGatewaySkillIdsFromEditorData = (
   return [...ids];
 };
 
-/**
- * Tools the user selected in the composer. An attached credential selects the
- * credentials tool, so the run can use it without discovering the tool first.
- */
+/** Tools the user selected in the composer. */
 export const parseSelectedToolsFromEditorData = (
   editorData: Record<string, any> | undefined,
 ): RuntimeSelectedTool[] => {
   const actionTags = parseActionTagsFromEditorData(editorData);
-  const selectedTools: ParsedActionTag[] = actionTags.filter((tag) => tag.category === 'tool');
-  if (actionTags.some((tag) => tag.category === 'credential'))
-    selectedTools.push({
-      category: 'tool',
-      label: CredsManifest.meta.title ?? CredsIdentifier,
-      type: CredsIdentifier,
-    });
+  const selectedTools = actionTags.filter((tag) => tag.category === 'tool');
 
   if (selectedTools.length === 0) return [];
 

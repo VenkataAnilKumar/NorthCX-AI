@@ -60,12 +60,6 @@ describe('redisService.ephemeralSandbox', () => {
     });
     expect(await ephemeralSandbox.read('user-2', 'tpc_1')).toBeNull();
 
-    await ephemeralSandbox.recordAgentActivity('user-1', 'tpc_1', {
-      keepAliveUntil: 1_900_000_000_000,
-    });
-    expect((await ephemeralSandbox.read('user-1', 'tpc_1'))?.keepAliveUntil).toBe(
-      1_900_000_000_000,
-    );
     expect(expiries.get(KEY)).toBe(30 * 24 * 60 * 60);
   });
 

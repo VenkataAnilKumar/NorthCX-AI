@@ -3,7 +3,6 @@
 import { Alert, Button, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { isDesktop } from '@northcx/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import {
   agentDisplayName,
   type DeviceExecutionTarget,
@@ -48,7 +47,6 @@ import {
 import { getPrivateDeviceBlock } from '@/features/HeterogeneousAgent/ExecutionEnvironment/heteroTargetSelection';
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { isHeterogeneousSandboxExecutionAvailable } from '@/helpers/executionTarget';
 import { useAgentStore } from '@/store/agent';
 import { useDeviceList } from '@/store/device';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -299,8 +297,10 @@ const AgentEnvironmentPanel = ({
     isWorkspaceAgent,
     scope: executionScope,
   });
-  const supportsSandbox = isHeterogeneousSandboxExecutionAvailable(providerType);
   const builtin = !providerType;
+  // Coding agents never run in the cloud sandbox (`canUseCloudSandbox`).
+  const enableSandbox = useServerConfigStore(serverConfigSelectors.enableSandbox);
+  const offersSandbox = builtin && enableSandbox;
   const showManagedDeviceCreate = useServerConfigStore(
     serverConfigSelectors.enableManagedCloudDevice,
   );
@@ -404,7 +404,6 @@ const AgentEnvironmentPanel = ({
     }
 
     if (mode === 'sandbox') {
-      if (!supportsSandbox) return;
       setPreviewMode(null);
       void selectExecutionTarget('sandbox');
       return;
@@ -429,7 +428,6 @@ const AgentEnvironmentPanel = ({
   const modes: {
     badge?: ReactNode;
     desc: string;
-    disabled?: boolean;
     icon: ReactNode;
     key: EnvironmentMode;
     title: string;
@@ -456,24 +454,16 @@ const AgentEnvironmentPanel = ({
       key: 'cloud',
       title: t('settingAgent.envPage.modes.cloud.title'),
     },
-    {
-      badge: supportsSandbox ? (
-        <Tag color={'green'} size={'small'} style={{ flex: 'none' }}>
-          {t('settingAgent.envPage.modes.sandbox.badge')}
-        </Tag>
-      ) : undefined,
-      desc: supportsSandbox
-        ? t('settingAgent.envPage.modes.sandbox.desc')
-        : t('chat:heteroAgent.executionTarget.sandboxUnsupported', {
-            name: providerType
-              ? HETEROGENEOUS_TYPE_LABELS[providerType as keyof typeof HETEROGENEOUS_TYPE_LABELS]
-              : undefined,
-          }),
-      disabled: !supportsSandbox,
-      icon: <Icon icon={BoxIcon} size={ICON_SIZE.md} />,
-      key: 'sandbox',
-      title: t('settingAgent.envPage.modes.sandbox.title'),
-    },
+    ...(offersSandbox
+      ? [
+          {
+            desc: t('settingAgent.envPage.modes.sandbox.desc'),
+            icon: <Icon icon={BoxIcon} size={ICON_SIZE.md} />,
+            key: 'sandbox' as const,
+            title: t('settingAgent.envPage.modes.sandbox.title'),
+          },
+        ]
+      : []),
     {
       desc: t('settingAgent.envPage.modes.device.desc'),
       icon: <Icon icon={isDesktop ? LaptopIcon : MonitorSmartphoneIcon} size={ICON_SIZE.md} />,
@@ -573,7 +563,7 @@ const AgentEnvironmentPanel = ({
         >
           {modes.map((mode) => {
             const active = activeMode === mode.key;
-            const disabled = isPending || !isSelectable || !!mode.disabled;
+            const disabled = isPending || !isSelectable;
             const isCloud = mode.key === 'cloud';
 
             return (

@@ -293,10 +293,6 @@ describe('requiredApiKeyScopeForTrpc', () => {
     expect(requiredApiKeyScopeForTrpc('mcp.callTool', 'mutation')).toEqual({
       scopes: ['model:invoke', 'agent:write'],
     });
-    // onboarding generation triggers stack model:invoke on user:write
-    expect(requiredApiKeyScopeForTrpc('user.startOnboardingUnderstanding', 'mutation')).toEqual({
-      scopes: ['user:write', 'model:invoke'],
-    });
     // sibling procedures in the namespace are untouched
     expect(requiredApiKeyScopeForTrpc('agentDocument.createDocument', 'mutation')).toEqual({
       scopes: ['knowledge:write'],
@@ -386,44 +382,8 @@ describe('requiredApiKeyScopeForTrpc', () => {
   });
 
   it('blocks sensitive nested sub-surfaces regardless of the parent namespace', () => {
-    expect(requiredApiKeyScopeForTrpc('market.creds.list', 'query')).toEqual({ blocked: true });
-    expect(requiredApiKeyScopeForTrpc('market.creds.createKV', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.oidc.getToken', 'query')).toEqual({ blocked: true });
-    // NorthCX Skill connections run tools on, and manage, linked third-party accounts
-    expect(requiredApiKeyScopeForTrpc('market.connectCallTool', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.connectRevoke', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.connectRefresh', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.connectListConnections', 'query')).toEqual({
-      blocked: true,
-    });
-    // Market MCP publisher & GitHub-binding management: account-level publisher authority
-    expect(requiredApiKeyScopeForTrpc('market.mcp.listOwnPlugins', 'query')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.mcp.publishPlugin', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.mcp.publishPluginVersion', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.mcp.updatePluginStatus', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.mcp.deletePlugin', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.mcp.authorizeGithub', 'mutation')).toEqual({
-      blocked: true,
-    });
-    expect(requiredApiKeyScopeForTrpc('market.mcp.revokeGithub', 'mutation')).toEqual({
+    // a sandbox command can carry a user JWT for the command-line tool
+    expect(requiredApiKeyScopeForTrpc('sandbox.execInSandbox', 'mutation')).toEqual({
       blocked: true,
     });
     // gateway token minting: a restricted key must never obtain a user JWT
@@ -434,9 +394,12 @@ describe('requiredApiKeyScopeForTrpc', () => {
     expect(requiredApiKeyScopeForTrpc('aiAgent.issueGatewayUserToken', 'query')).toEqual({
       blocked: true,
     });
-    // the rest of the market surface keeps its agent scopes
-    expect(requiredApiKeyScopeForTrpc('market.getAgentsByPlugin', 'query')).toEqual({
+    // the rest of the sandbox surface keeps its scopes
+    expect(requiredApiKeyScopeForTrpc('sandbox.getSandboxCommandStatus', 'query')).toEqual({
       scopes: ['agent:read'],
+    });
+    expect(requiredApiKeyScopeForTrpc('sandbox.exportAndUploadFile', 'mutation')).toEqual({
+      scopes: ['agent:write', 'file:write'],
     });
   });
 

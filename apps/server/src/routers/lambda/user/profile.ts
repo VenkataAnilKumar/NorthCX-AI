@@ -125,10 +125,9 @@ export const profileRouter = router({
       onboarding: state.onboarding,
       preference: state.preference as UserPreference,
       // restricted API keys must not read decrypted provider/tool credentials
-      // or Marketplace OAuth tokens
       settings:
         ctx.apiKeyScopes !== undefined && !isFullAccessApiKey(ctx.apiKeyScopes)
-          ? { ...state.settings, keyVaults: undefined, market: undefined }
+          ? { ...state.settings, keyVaults: undefined }
           : state.settings,
       userId: ctx.userId,
       username: state.username,

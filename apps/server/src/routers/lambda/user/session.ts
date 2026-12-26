@@ -9,7 +9,7 @@ import {
   signOutAllDevices,
 } from '@/server/services/authSession';
 
-import { isPersonSession } from '../vault';
+import { isPersonSession } from '../_helpers/personSession';
 
 /** Only a person may see or end their sign-ins; never an API key or an agent's run token. */
 const personSessionProcedure = authedProcedure.use(serverDatabase).use(({ ctx, next }) => {

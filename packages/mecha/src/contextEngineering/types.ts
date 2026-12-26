@@ -173,7 +173,7 @@ export interface ContextSnapshot {
   step?: ContextStepSnapshot;
   tools?: ContextToolsSnapshot;
   /**
-   * Host-resolved placeholder values (`{{username}}`, `{{CREDS_LIST}}`,
+   * Host-resolved placeholder values (`{{username}}`,
    * device paths …). They override the core's defaults and leak guards. A
    * value may be a thunk so hosts only pay for expensive lookups when the
    * placeholder actually renders.

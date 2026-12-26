@@ -26,7 +26,6 @@ const mockDeleteTaskWork = vi.fn();
 const mockDeleteWork = vi.fn();
 const mockRegisterTask = vi.fn();
 const mockRegisterDocument = vi.fn();
-const mockHandleSkillToolResult = vi.fn();
 const mockListByConversation = vi.fn();
 
 vi.mock('@/database/models/work', () => ({
@@ -34,7 +33,6 @@ vi.mock('@/database/models/work', () => ({
     return {
       deleteTaskWork: mockDeleteTaskWork,
       deleteWork: mockDeleteWork,
-      handleSkillToolResult: mockHandleSkillToolResult,
       listByConversation: mockListByConversation,
       registerDocument: mockRegisterDocument,
       registerTask: mockRegisterTask,
@@ -82,13 +80,6 @@ describe('workRouter — per-procedure write permission gates', () => {
       'GATE:agent:update',
     );
     expect(mockDeleteTaskWork).not.toHaveBeenCalled();
-  });
-
-  it('handleSkillToolResult keeps the general agent:update workspace-write gate', async () => {
-    await expect(
-      createCaller().handleSkillToolResult({ provider: 'linear', toolName: 'createIssue' }),
-    ).rejects.toThrow('GATE:agent:update');
-    expect(mockHandleSkillToolResult).not.toHaveBeenCalled();
   });
 
   it('deleteWork gates on agent:update (workspace write, like other Work mutations)', async () => {

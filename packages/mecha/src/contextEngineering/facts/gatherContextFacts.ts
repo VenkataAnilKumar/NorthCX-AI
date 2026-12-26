@@ -5,23 +5,11 @@ import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
 import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
 import {
   CloudSandboxIdentifier,
-  formatSandboxStoragePromptVariables,
   formatUploadedFilesPrompt,
-  isPersistentSandboxMode,
 } from '@northcx/builtin-tool-cloud-sandbox';
-import {
-  type ComposioServiceSummary,
-  CredsIdentifier,
-  excludeDisabledComposioServices,
-  generateComposioServicesList,
-  generateCredsList,
-  resolveAvailableComposioServices,
-} from '@northcx/builtin-tool-creds';
 import { GroupAgentBuilderIdentifier } from '@northcx/builtin-tool-group-agent-builder';
 import { NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
-import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
 import { BRANDING_PROVIDER, DEFAULT_MODEL } from '@northcx/business-const';
-import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import {
   type AgentBuilderContext,
   type AgentManagementContext,
@@ -36,8 +24,7 @@ import {
   type TopicReferenceItem,
   type WorkspaceContext,
 } from '@northcx/context-engine';
-import { credentialDiscoveryPrompt } from '@northcx/prompts';
-import { agentDisplayName, filterEnabledCredentials } from '@northcx/types';
+import { agentDisplayName } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
 
@@ -316,85 +303,6 @@ const gatherPlanTodo = async (
   };
 };
 
-const gatherCredentials = async (request: ContextFactRequest, providers: ContextFactProviders) => {
-  const { listCredentials } = providers;
-  if (request.shareVisitor || !listCredentials) return undefined;
-
-  const enabled = request.enabledToolIds.includes(CredsIdentifier);
-  const discovery = request.toolDiscoveryConfig;
-  const availableTools = discovery?.availableTools;
-  const discoverable =
-    !request.disabledPluginIds?.includes(CredsIdentifier) &&
-    availableTools?.some((tool) => tool.identifier === CredsIdentifier);
-  if (!enabled && !discoverable) return undefined;
-
-  return attempt('credentials', async () => {
-    const scoped = await listCredentials({ workspaceId: request.workspaceId });
-    if (!scoped) return undefined;
-    const credentials = filterEnabledCredentials(
-      scoped,
-      request.agent.chatConfig?.disabledCredentialKeys,
-    );
-
-    if (scoped.length && !credentials.length)
-      return { list: enabled ? 'No credentials are enabled for this agent.' : '' };
-
-    // Discovery stays anchored across activation. Decorate only this run's copy,
-    // never the shared manifest. Only the activated tool receives credential keys.
-    const list = enabled ? generateCredsList(credentials) : '';
-    if (!discoverable || !availableTools || !credentials.length) return { list };
-
-    const hints = credentialDiscoveryPrompt(credentials);
-    return {
-      list,
-      toolDiscoveryConfig: {
-        ...discovery,
-        availableTools: availableTools.map((tool) =>
-          tool.identifier === CredsIdentifier
-            ? { ...tool, description: `${tool.description}\n${hints}` }
-            : tool,
-        ),
-      },
-    };
-  });
-};
-
-const gatherComposioServices = async (
-  request: ContextFactRequest,
-  providers: ContextFactProviders,
-): Promise<string> => {
-  if (
-    !request.enabledToolIds.includes(CredsIdentifier) ||
-    !request.features.composio ||
-    !providers.listConnectedConnectorIds
-  ) {
-    return '';
-  }
-  const { listConnectedConnectorIds } = providers;
-  const connectedIds = new Set(
-    (await attempt('connectedConnectors', () => listConnectedConnectorIds(request.agentId))) ?? [],
-  );
-  // Disabled services are dropped from both lists — neither "connected, use
-  // directly" nor "available to connect" — the agent isn't meant to see them.
-  const disabledIdSet = new Set(request.disabledPluginIds ?? []);
-  const reachable = new Set([
-    ...request.enabledToolIds,
-    ...(request.toolDiscoveryConfig?.availableTools ?? []).map((tool) => tool.identifier),
-  ]);
-  const connected: ComposioServiceSummary[] = excludeDisabledComposioServices(
-    COMPOSIO_APP_TYPES.filter(
-      (tool) => connectedIds.has(tool.identifier) && reachable.has(tool.identifier),
-    ),
-    disabledIdSet,
-  ).map((tool) => ({ identifier: tool.identifier, name: tool.label }));
-  const available = resolveAvailableComposioServices(
-    COMPOSIO_APP_TYPES,
-    connectedIds,
-    disabledIdSet,
-  );
-  return generateComposioServicesList(connected, available);
-};
-
 /** Builtins the user removed in this scope; a builder must not pin them. */
 const gatherUninstalledBuiltinIds = async (providers: ContextFactProviders) => {
   const ids = await attempt('uninstalledBuiltins', () => providers.listUninstalledBuiltinIds?.());
@@ -605,16 +513,6 @@ export const gatherContextFacts = async (
 ): Promise<GatheredContextFacts> => {
   const docsAgentId = documentsAgentId(request);
   const sandboxEnabled = request.enabledToolIds.includes(CloudSandboxIdentifier);
-  // Two tools reach the sandbox, and the optional one is not the common case:
-  // `builtin-skills` keeps its shell on even for a run without skills, and when no
-  // device is routed its runCommand / execScript open the SAME session in the
-  // SAME directory as the cloud-sandbox tool. When a device IS routed and the
-  // cloud-sandbox tool is not enabled, `builtin-skills` executes on the device and
-  // uses `deviceSystemPrompt` (which has no `{{sandbox_workspace}}`
-  // placeholder), so no sandbox lookup is needed.
-  const sandboxShellEnabled =
-    sandboxEnabled ||
-    (!request.activeDeviceId && request.enabledToolIds.includes(SkillsIdentifier));
 
   const tasks = [
     () =>
@@ -640,8 +538,6 @@ export const gatherContextFacts = async (
       }),
     () => gatherAgentBuilderContext(request, providers),
     () => gatherAgentManagementContext(request, providers),
-    () => gatherComposioServices(request, providers),
-    () => gatherCredentials(request, providers),
     () => gatherDocumentReferences(request, providers),
     () => gatherGroupAgentBuilderContext(request, providers),
     () => gatherPlanTodo(request, providers),
@@ -651,10 +547,6 @@ export const gatherContextFacts = async (
         sandboxEnabled && request.topicId
           ? providers.listSandboxFiles?.(request.topicId)
           : undefined,
-      ),
-    () =>
-      attempt('sandboxPersistence', () =>
-        sandboxShellEnabled ? providers.resolveSandboxPersistence?.() : undefined,
       ),
     () =>
       attempt('topic', () =>
@@ -671,14 +563,11 @@ export const gatherContextFacts = async (
     agentAccountContext,
     agentBuilderContext,
     agentManagementContext,
-    composioServicesList,
-    credentials,
     documentReferences,
     groupAgentBuilderContext,
     planTodo,
     revokedDocumentReads,
     sandboxFiles,
-    sandboxPersistence,
     topic,
     topicReferences,
     userInfo,
@@ -699,31 +588,16 @@ export const gatherContextFacts = async (
       topicReferences,
       workspaceContext,
     },
-    toolDiscoveryConfig: credentials?.toolDiscoveryConfig ?? request.toolDiscoveryConfig,
+    toolDiscoveryConfig: request.toolDiscoveryConfig,
     variables: {
-      COMPOSIO_SERVICES_LIST: composioServicesList,
-      CREDS_LIST: credentials?.list ?? '',
       agent_description: request.agent.description ?? '',
       agent_id: request.agentId ?? '',
       agent_name: agentDisplayName(request.agent) ?? '',
       agent_title: request.agent.title ?? '',
-      // A credential is reachable whenever the dedicated sandbox tool is
-      // exposed for 'auto' (independent of device routing) or no device is
-      // routed (independent of target): `runCommand` / `execScript` fall back
-      // to the cloud sandbox session whenever no device is actively routed.
-      creds_sandbox_reachable: String(
-        !request.activeDeviceId || request.executionTarget === 'auto',
-      ),
       language: userInfo?.language ?? '',
       memory_effort: String(request.agent.chatConfig?.memory?.effort ?? ''),
       sandbox_enabled: String(sandboxEnabled),
       sandbox_uploaded_files: sandboxFiles ? formatUploadedFilesPrompt(sandboxFiles) : '',
-      // Left out entirely for an ephemeral run so the variable generators'
-      // fallback renders the original wording; spelling it out here would mean
-      // two copies of the same ephemeral text to keep in step.
-      ...(isPersistentSandboxMode(sandboxPersistence?.mode)
-        ? formatSandboxStoragePromptVariables(sandboxPersistence)
-        : {}),
       topic_id: request.topicId ?? '',
       topic_title: topic?.title ?? '',
       username: userInfo?.username ?? '',

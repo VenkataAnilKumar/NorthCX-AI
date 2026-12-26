@@ -15,13 +15,6 @@ vi.mock('@/database/repositories/topic', () => ({
   }),
 }));
 
-const mockProjectFindById = vi.fn();
-vi.mock('@/database/models/project', () => ({
-  ProjectModel: vi.fn(function () {
-    return { findById: mockProjectFindById };
-  }),
-}));
-
 vi.mock('../_helpers/conversationResourceGuard', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   assertCanUseConversationTargets: vi.fn(),

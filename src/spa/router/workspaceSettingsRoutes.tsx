@@ -5,7 +5,6 @@ import { WORKSPACE_SETTINGS_SECTION_SHAPES } from '@/components/Skeleton/Setting
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
 import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 import { dynamicElement, dynamicLayout, redirectElement } from '@/utils/router';
 
@@ -220,24 +219,6 @@ export const workspaceSettingsContentRoute: RouteObject = {
     },
     {
       element: dynamicElement(
-        () => import('@/routes/(main)/[workspaceSlug]/settings/credential'),
-        'Desktop > Workspace > Settings > Vault',
-      ),
-      handle: {
-        meta: createWorkspaceSettingsRouteMeta(
-          WorkspaceSettingsTabs.Creds,
-          createSurfaceSkeleton('list'),
-        ),
-      },
-      path: 'credential',
-    },
-    // Legacy `/:slug/settings/creds` URLs — kept for deep-links.
-    {
-      element: redirectElement('../credential'),
-      path: 'creds',
-    },
-    {
-      element: dynamicElement(
         () => import('@/routes/(main)/[workspaceSlug]/settings/automations'),
         'Desktop > Workspace > Settings > Automations',
       ),
@@ -377,8 +358,6 @@ export const workspaceSettingsContentRoute: RouteObject = {
       },
       path: 'subscription-accounts',
     },
-    // Sandbox storage moved to Docs (`/:slug/resource/sandbox-storage`).
-    { element: <LegacySandboxStorageRedirect />, path: 'drive' },
     // Account-level tabs mirrored inside the workspace so members can
     // adjust user settings without leaving the workspace. Same pages
     // as personal `/settings/*`; only the chrome is workspace-owned.

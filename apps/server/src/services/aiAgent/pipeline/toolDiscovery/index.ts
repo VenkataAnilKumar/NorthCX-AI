@@ -1,5 +1,3 @@
-import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
-import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
 import { generateSystemPrompt, RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
@@ -33,7 +31,7 @@ import {
   resolveDiscoveryPool,
   resolveInvocationToolIds,
 } from '@northcx/mecha';
-import type { BuiltinToolResolveContext, FrozenCredentialFacts } from '@northcx/types';
+import type { BuiltinToolResolveContext } from '@northcx/types';
 import {
   getActivePluginIds,
   getOptedInPluginIds,
@@ -68,7 +66,7 @@ import {
 } from './connectors';
 import { resolveDevicePlan } from './devicePlan';
 import { resolveModelContext, startModelMetadataRead } from './modelFacts';
-import { readCredentialFacts, startToolReads } from './reads';
+import { startToolReads } from './reads';
 import {
   collectSelectedToolIds,
   resolveOperationGroup,
@@ -84,7 +82,7 @@ const log = debug('northcx-server:ai-agent-service');
  * Stage 5 (5a–5f) of {@link AiAgentService.execAgent}: tool discovery.
  *
  * Resolves the full tool surface for the run — installed plugins, connectors
- * (real-MCP replacement + permission patching), NorthCX Skills, Composio
+ * (real-MCP replacement + permission patching), Composio
  * manifests, device pool + execution plan, group-orchestration authorization,
  * the tools-engine invocation pool, and the activator-discoverable manifest
  * map — plus the Response-API client function tools and the RemoteDevice
@@ -135,8 +133,6 @@ export const discoverTools = async (
   ];
 
   let tools: any[] | undefined;
-  /** Started once the tool set is known; awaited at the return. */
-  let credentialFactsPromise: Promise<FrozenCredentialFacts | undefined> | undefined;
   let toolsResult: { enabledToolIds: string[]; tools?: any[] | undefined } = {
     enabledToolIds: [],
     tools: undefined,
@@ -165,7 +161,6 @@ export const discoverTools = async (
   // systemRole injection below.
 
   // These are needed outside the tools block (for agent management context, skill engine, etc.)
-  let northcxSkillManifests: NorthCXToolManifest[] = [];
   let composioManifests: NorthCXToolManifest[] = [];
   let connectorManifests: ReturnType<typeof buildConnectorManifests> = [];
 
@@ -258,7 +253,7 @@ export const discoverTools = async (
       )
     : agentPlugins;
   // The unpinned sources the activator may discover (connectors, Composio,
-  // NorthCX Skills, installed plugins) need the same early cut for a share
+  // installed plugins) need the same early cut for a share
   // run: only granted identifiers are read. A grant the owner later disabled
   // on the Agent is dropped here too, not only after discovery.
   const shareGrantedExtensionIds = shareGate
@@ -423,28 +418,22 @@ export const discoverTools = async (
       return info?.abilities?.functionCall ?? true;
     };
 
-    // 5c / 5d. NorthCX Skills and Composio manifests, read in the wave above.
-    northcxSkillManifests = (await toolReads.northcxSkillManifests).filter((m) =>
-      isConnectorOn(m.identifier),
-    );
-    log('execAgent: got %d northcx skill manifests', northcxSkillManifests.length);
+    // 5d. Composio manifests, read in the wave above.
     composioManifests = (await toolReads.composioManifests).filter((m) =>
       isConnectorOn(m.identifier),
     );
     log('execAgent: got %d composio manifests', composioManifests.length);
 
-    // 5d-1. Patch NorthCX/Composio manifests AND community-MCP plugin manifests
+    // 5d-1. Patch Composio manifests AND community-MCP plugin manifests
     // with connector tool permissions (see `patchConnectorPermissions`).
-    ({ composioManifests, northcxSkillManifests, pluginsWithoutConnectors } =
-      await patchConnectorPermissions(
-        deps,
-        { agentId: resolvedAgentId, topicId: ctx.topicId },
-        {
-          composioManifests,
-          northcxSkillManifests,
-          pluginsWithoutConnectors,
-        },
-      ));
+    ({ composioManifests, pluginsWithoutConnectors } = await patchConnectorPermissions(
+      deps,
+      { agentId: resolvedAgentId, topicId: ctx.topicId },
+      {
+        composioManifests,
+        pluginsWithoutConnectors,
+      },
+    ));
 
     await throwIfExecutionAborted('tool discovery');
 
@@ -486,7 +475,6 @@ export const discoverTools = async (
         ...installedPlugins,
         ...connectorManifests,
         ...discoverableConnectorManifests,
-        ...northcxSkillManifests,
         ...composioManifests,
       ]
         // The agent's switches name the connector, not a row's tool prefix: the
@@ -576,7 +564,6 @@ export const discoverTools = async (
               !disabledPluginIdSet.has(m.identifier) &&
               !disabledPluginIdSet.has(manifestBaseIdentifier(m)),
           );
-    const activeNorthCXSkillManifests = dropDisabledManifests(northcxSkillManifests);
     const activeComposioManifests = dropDisabledManifests(composioManifests);
     const activeConnectorManifests = dropDisabledManifests(connectorManifests);
     const activeDiscoverableConnectorManifests = dropDisabledManifests(
@@ -604,7 +591,6 @@ export const discoverTools = async (
 
     toolsEngine = createServerAgentToolsEngine(toolsContext, {
       additionalManifests: [
-        ...activeNorthCXSkillManifests,
         ...activeComposioManifests,
         ...activeConnectorManifests,
         // Known to the engine but never invocation candidates (they stay out of
@@ -653,7 +639,6 @@ export const discoverTools = async (
       connectorIds: activeConnectorManifests.map((m) => m.identifier),
       disableLocalSystem,
       exclusivePluginIds,
-      northcxSkillIds: activeNorthCXSkillManifests.map((m) => m.identifier),
     });
     log('execAgent: agent configured plugins: %O', pluginIds);
 
@@ -707,22 +692,9 @@ export const discoverTools = async (
           'installedPlugins(auto)',
         ),
       ],
-      northcxSkills: activeNorthCXSkillManifests,
       manifestContext,
       pageScope: manifestContext?.scope === 'page' && pluginIds.includes(PageAgentIdentifier),
     });
-    // Fetch metadata once for both the initial discovery hints and subsequent
-    // activation. Use the filtered pool so a disabled tool cannot trigger a read.
-    const enabled = toolsResult.enabledToolIds ?? [];
-    if (
-      !shareGate &&
-      (enabled.includes(CredsIdentifier) ||
-        (enabled.includes(NorthCXActivatorIdentifier) &&
-          discovery.manifestMap[CredsIdentifier]?.type === 'builtin'))
-    ) {
-      credentialFactsPromise = readCredentialFacts(deps);
-    }
-
     Object.assign(toolManifestMap, discovery.manifestMap);
     Object.assign(toolSourceMap, discovery.sourceMap);
     Object.assign(
@@ -743,9 +715,8 @@ export const discoverTools = async (
     );
 
     log(
-      'execAgent: generated %d tools, %d northcx skills, %d composio tools',
+      'execAgent: generated %d tools, %d composio tools',
       tools?.length ?? 0,
-      northcxSkillManifests.length,
       composioManifests.length,
     );
 
@@ -849,13 +820,11 @@ export const discoverTools = async (
     connectorOwnershipNote,
     executionPlan,
     hasAgentDocuments,
-    credentialFactsPromise,
     implicitBuiltinSkillIds:
       !disableTools && !exclusivePluginIds && !shareGate
         ? getImplicitBuiltinSkillIds(agentConfig.createdAt, agentConfig.chatConfig)
         : [],
     hasEnabledKnowledgeBases,
-    northcxSkillManifests,
     modelFacts,
     modelMediaCapabilities,
     onlineDevices,

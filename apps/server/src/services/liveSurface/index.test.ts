@@ -42,7 +42,6 @@ const OUTPUT_SCHEMA = {
 const SANDBOX_INPUT = {
   allowedNetworkDomains: ['api.github.com'],
   command: ['python3', 'fetch.py'],
-  credentialKeys: ['GITHUB_TOKEN'],
   entryFile: 'fetch.py',
   files: { 'fetch.py': 'print("fetch")' },
   runtime: 'cloud_sandbox' as const,

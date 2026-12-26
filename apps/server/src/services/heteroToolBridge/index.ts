@@ -17,7 +17,6 @@ import { ConnectorModel } from '@/database/models/connector';
 import { ConnectorLinkModel } from '@/database/models/connectorLink';
 import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { PluginModel } from '@/database/models/plugin';
-import { UserModel } from '@/database/models/user';
 import { agentOperations, ConnectorToolPermission } from '@/database/schemas';
 import type { NorthCXDatabase } from '@/database/type';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
@@ -29,7 +28,6 @@ import { createRunFacts } from '@/server/services/aiAgent/runFacts';
 import { ComposioService } from '@/server/services/composio';
 import { callConnectorToolById } from '@/server/services/connector/exec';
 import { createToolDispatchFilter } from '@/server/services/contextReplay/toolDispatch';
-import { MarketService } from '@/server/services/market';
 import { mcpService } from '@/server/services/mcp';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 import { ToolExecutionService } from '@/server/services/toolExecution';
@@ -140,17 +138,17 @@ const builtinNeedsApproval = (manifest: NorthCXToolManifest, apiName: string) =>
 
 /**
  * How a catalog entry executes, as native runs dispatch it: a builtin's server runtime, a
- * connector's MCP endpoint, or — for apps connected without an endpoint — Composio or a NorthCX
- * Skill through the builtin executor's `source` routing.
+ * connector's MCP endpoint, or — for apps connected without an endpoint — Composio through
+ * the builtin executor's `source` routing.
  */
-type CatalogExecution = 'builtin' | 'composio' | 'northcxSkill' | 'mcp';
+type CatalogExecution = 'builtin' | 'composio' | 'mcp';
 
 interface ConnectorCatalogEntry {
   connectorIdentifier: string;
   description: string;
   execution: CatalogExecution;
   identifier: string;
-  /** The manifest a builtin-executor call (builtin, Composio, NorthCX Skill) runs with. */
+  /** The manifest a builtin-executor call (builtin, Composio) runs with. */
   manifest?: NorthCXToolManifest;
   title: string;
   tools: { description: string; name: string; parameters?: unknown }[];
@@ -373,7 +371,7 @@ export class HeteroToolBridge {
 
   /**
    * Run a call through `ToolExecutionService`, as native dispatch does: the builtin executor
-   * routes by `source` (server runtime, Composio, NorthCX Skill), and the call carries the
+   * routes by `source` (server runtime, Composio), and the call carries the
    * agent's visibility, which keeps a public agent's run out of the caller's private
    * knowledge and documents.
    */
@@ -578,7 +576,7 @@ export class HeteroToolBridge {
         this.getToolSettings(),
       ]);
       // Only a connector with a real MCP endpoint runs over MCP; an app connected without one
-      // (Composio, NorthCX Skills) is listed from its own source below, as native discovery does.
+      // (Composio) is listed from its own source below, as native discovery does.
       const connectors = rows.filter(
         (row) =>
           row.isEnabled &&
@@ -615,14 +613,10 @@ export class HeteroToolBridge {
             })),
         }));
 
-      const [composio, skills] = await Promise.all([
-        this.readComposioManifests(),
-        this.readNorthCXSkillManifests(),
-      ]);
-      const manifests = [
-        ...composio.map((manifest) => ({ execution: 'composio' as const, manifest })),
-        ...skills.map((manifest) => ({ execution: 'northcxSkill' as const, manifest })),
-      ].filter(({ manifest }) => !mcpEntries.some((e) => e.identifier === manifest.identifier));
+      const composio = await this.readComposioManifests();
+      const manifests = composio
+        .map((manifest) => ({ execution: 'composio' as const, manifest }))
+        .filter(({ manifest }) => !mcpEntries.some((e) => e.identifier === manifest.identifier));
       const permitted = await this.readStoredToolPermissions(
         ctx,
         manifests.map(({ manifest }) => manifest.identifier),
@@ -654,8 +648,8 @@ export class HeteroToolBridge {
   };
 
   /**
-   * The user's stored per-tool permissions for apps listed from a manifest (Composio, NorthCX
-   * Skills). Those manifests do not carry them; native discovery patches them in
+   * The user's stored per-tool permissions for apps listed from a manifest (Composio).
+   * Those manifests do not carry them; native discovery patches them in
    * (`patchConnectorPermissions`), turning `needs_approval` into an approval. The bridge cannot
    * ask for approval yet, so only `auto` tools without a mandatory approval pass. A tool with no
    * stored row keeps its manifest's own policy, as native discovery leaves it.
@@ -700,21 +694,6 @@ export class HeteroToolBridge {
         log('composio manifests failed: %O', error);
         return [] as NorthCXToolManifest[];
       });
-
-  /** The user's connected NorthCX Skills (GitHub, …), as native discovery reads them. */
-  private readNorthCXSkillManifests = async (): Promise<NorthCXToolManifest[]> => {
-    try {
-      const settings = await new UserModel(this.db, this.run.userId).getUserSettings();
-      const market = new MarketService({
-        accessToken: (settings?.market as { accessToken?: string } | undefined)?.accessToken,
-        userInfo: { userId: this.run.userId },
-      });
-      return await market.getNorthCXSkillManifests();
-    } catch (error) {
-      log('northcx skill manifests failed: %O', error);
-      return [];
-    }
-  };
 
   private connectorCtx?: Promise<ReturnType<typeof buildConnectorContext>>;
 

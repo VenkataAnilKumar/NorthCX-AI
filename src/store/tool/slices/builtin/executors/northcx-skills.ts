@@ -9,7 +9,7 @@ import { SkillsExecutionRuntime } from '@northcx/builtin-tool-skills/executionRu
 import { SkillsExecutor } from '@northcx/builtin-tool-skills/executor';
 import type { BuiltinToolContext } from '@northcx/types';
 
-import type { CallToolResult } from '@/server/routers/tools/market';
+import type { CallToolResult } from '@/server/routers/tools/sandbox';
 import { agentSkillRegistryService } from '@/services/agentSkillRegistry';
 import { cloudSandboxService } from '@/services/cloudSandbox';
 import { agentSkillService } from '@/services/skill';

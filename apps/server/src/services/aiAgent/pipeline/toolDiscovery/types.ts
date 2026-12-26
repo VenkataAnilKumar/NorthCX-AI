@@ -7,7 +7,7 @@ import type {
   ToolSource,
 } from '@northcx/context-engine';
 import type { NorthCXDatabase } from '@northcx/database';
-import type { FrozenCredentialFacts, FrozenModelFacts, RequestTrigger } from '@northcx/types';
+import type { FrozenModelFacts, RequestTrigger } from '@northcx/types';
 import type { ModelAbilities } from 'model-bank';
 
 import type { loadModels } from '@/business/client/model-bank/loadModels';
@@ -19,7 +19,6 @@ import type { ExecutionPlan } from '@/helpers/executionTarget';
 import type { buildConnectorManifests } from '@/libs/mcp/buildConnectorManifests';
 import type { AgentDocumentsService } from '@/server/services/agentDocuments';
 import type { ComposioService } from '@/server/services/composio';
-import type { MarketService } from '@/server/services/market';
 
 import type { resolveServerSearchDecision } from '../../searchDecision';
 import type { InternalExecAgentParams } from '../../types';
@@ -30,7 +29,6 @@ export interface ToolDiscoveryDeps {
   connectorModel: ConnectorModel;
   connectorToolModel: ConnectorToolModel;
   db: NorthCXDatabase;
-  getMarketService: () => Promise<MarketService>;
   messageModel: MessageModel;
   pluginModel: PluginModel;
   userId: string;
@@ -83,18 +81,6 @@ export interface ToolDiscoveryResult {
    * context: it travels on the operation and the context engine injects it.
    */
   connectorOwnershipNote?: string;
-  /**
-   * Credentials listed once for the whole operation; see
-   * {@link FrozenCredentialFacts}. Absent when the run cannot inject
-   * credentials.
-   *
-   * Deliberately still a promise: awaiting it here would put a Market round
-   * trip between tool discovery and operation preparation, on the path to the
-   * first token. The caller awaits it once the preparation it overlaps with is
-   * done. Never rejects — a failed read resolves to `undefined` and the run
-   * reads the list live, as it did before the snapshot existed.
-   */
-  credentialFactsPromise?: Promise<FrozenCredentialFacts | undefined>;
   executionPlan?: ExecutionPlan;
   hasAgentDocuments: boolean;
   hasEnabledKnowledgeBases: boolean;
@@ -102,7 +88,6 @@ export interface ToolDiscoveryResult {
   /** Model facts read once for the whole operation; see {@link FrozenModelFacts}. */
   modelFacts: FrozenModelFacts;
   modelMediaCapabilities: Pick<ModelAbilities, 'audio' | 'video' | 'vision'>;
-  northcxSkillManifests: NorthCXToolManifest[];
   onlineDevices: DeviceAttachment[];
   operationAgentGroup?: AgentGroupConfig;
   searchDecision: ReturnType<typeof resolveServerSearchDecision>;

@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/envs/app', () => ({
   appEnv: {
     APP_URL: 'https://example.com',
-    MARKET_BASE_URL: undefined,
   },
 }));
 
@@ -22,9 +21,7 @@ vi.mock('debug', () => ({
   default: () => vi.fn(),
 }));
 
-describe('OIDC Provider - Market Client Integration', () => {
-  const MARKET_CLIENT_ID = 'lobehub-market';
-
+describe('OIDC Provider', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -33,31 +30,11 @@ describe('OIDC Provider - Market Client Integration', () => {
     vi.resetModules();
   });
 
-  describe('Market Client Logic', () => {
-    it('should have market client in default clients', async () => {
-      vi.doMock('@/envs/app', () => ({
-        appEnv: {
-          APP_URL: 'https://example.com',
-          MARKET_BASE_URL: 'https://market.example.com',
-        },
-      }));
-
-      const { defaultClients } = await import('./config');
-      const marketClient = defaultClients.find((c) => c.client_id === MARKET_CLIENT_ID);
-
-      expect(marketClient?.client_id).toBe('lobehub-market');
-      expect(marketClient?.client_name).toBe('Marketplace');
-
-      vi.doUnmock('@/envs/app');
-    });
-  });
-
   describe('Provider Configuration', () => {
     it('should not register lobot-mobile in the open-source distribution', async () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
           APP_URL: 'https://app.example.com',
-          MARKET_BASE_URL: undefined,
         },
       }));
 
@@ -76,7 +53,6 @@ describe('OIDC Provider - Market Client Integration', () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
           APP_URL: 'https://example.com',
-          MARKET_BASE_URL: undefined,
         },
       }));
 
@@ -90,7 +66,6 @@ describe('OIDC Provider - Market Client Integration', () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
           APP_URL: 'https://example.com',
-          MARKET_BASE_URL: undefined,
         },
       }));
 
@@ -122,7 +97,6 @@ describe('OIDC Provider - Market Client Integration', () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
           APP_URL: 'https://example.com',
-          MARKET_BASE_URL: undefined,
         },
       }));
 
@@ -145,7 +119,6 @@ describe('OIDC Provider - Market Client Integration', () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
           APP_URL: 'https://example.com',
-          MARKET_BASE_URL: undefined,
         },
       }));
 

@@ -1,21 +1,12 @@
 'use client';
 
-import {
-  Avatar,
-  Button,
-  confirmModal,
-  Flexbox,
-  Markdown,
-  Skeleton,
-  toast,
-  Tooltip,
-} from '@lobehub/ui';
+import { Avatar, Button, confirmModal, Markdown, Skeleton, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { getNorthCXSkillProviderById, hasCallableMcpEndpoint } from '@northcx/const';
+import { hasCallableMcpEndpoint } from '@northcx/const';
 import { agentDisplayName, type ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
-import { KeyRound, SquareArrowOutUpRight, Trash2, Unplug, Wrench } from 'lucide-react';
+import { Trash2, Wrench } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { lazy, memo, Suspense, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,17 +15,15 @@ import useSWR from 'swr';
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { ConnectorDetail, CustomConnectorModal } from '@/features/Connectors';
 import { asLegacyMigrationPlugin } from '@/features/Connectors/legacyMigrationPlugin';
-import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
 import { usePermission } from '@/hooks/usePermission';
 import { useResourceManageable } from '@/hooks/useResourceManageable';
 import { useToolStore } from '@/store/tool';
-import { agentSkillsSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
+import { agentSkillsSelectors } from '@/store/tool/selectors';
 import { loadBuiltinSkill } from '@/store/tool/slices/builtin/loadBuiltinSkills';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import { pluginSelectors } from '@/store/tool/slices/plugin/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import { useNorthCXSkillScope } from '../useNorthCXSkillScope';
 import { getLocalizedBuiltinSkillDetail, getNoPermissionsTitle } from './localization';
 
 const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
@@ -43,13 +32,7 @@ const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
 const AgentConnectorUsage = lazy(() => import('../AgentConnectorUsage'));
 
 export type ToolDetailType =
-  | 'agent-connector'
-  | 'agent-skill'
-  | 'builtin'
-  | 'builtin-skill'
-  | 'northcx-connector'
-  | 'mcp-connector'
-  | 'plugin';
+  'agent-connector' | 'agent-skill' | 'builtin' | 'builtin-skill' | 'mcp-connector' | 'plugin';
 
 const styles = stylex.create({
   description: {
@@ -116,109 +99,6 @@ const ManageTooltip = ({ children, title }: { children: ReactNode; title?: strin
     children
   );
 
-interface NorthCXConnectorActionProps {
-  identifier: string;
-  label: string;
-  onDisconnected?: () => void;
-}
-
-const NorthCXConnectorAction = memo<NorthCXConnectorActionProps>(
-  ({ identifier, label, onDisconnected }) => {
-    const { t } = useTranslation('setting');
-    const { allowed: canCreate } = usePermission('create_content');
-    const { allowed: canEditContent } = usePermission('edit_own_content');
-    const { handleConnect, handleDisconnect, isConnected, isConnecting } = useSkillConnect({
-      identifier,
-      type: 'northcx',
-    });
-    // Only workspace admins change a workspace's NorthCX Skill connection;
-    // members still see and use it.
-    const server = useToolStore(northcxSkillStoreSelectors.getServerByIdentifier(identifier));
-    const scope = useNorthCXSkillScope(server, label);
-    const canEdit = canEditContent && scope.canManage;
-
-    const handleConfirmDisconnect = useCallback(() => {
-      if (!canEdit) return;
-
-      confirmModal({
-        cancelText: t('cancel', { ns: 'common' }),
-        content: [
-          scope.disconnectNote,
-          t('tools.northcxSkill.disconnectConfirm.desc', { name: label }),
-        ]
-          .filter(Boolean)
-          .join(' '),
-        okButtonProps: { danger: true },
-        okText: t('tools.northcxSkill.disconnect'),
-        onOk: async () => {
-          const disconnected = await handleDisconnect();
-          if (disconnected) onDisconnected?.();
-        },
-        title: t('tools.northcxSkill.disconnectConfirm.title', { name: label }),
-      });
-    }, [canEdit, handleDisconnect, label, onDisconnected, scope.disconnectNote, t]);
-
-    if (isConnected) {
-      return (
-        <Flexbox horizontal align={'center'} gap={8}>
-          {scope.referenceNote && (
-            <span style={{ color: cssVar.colorTextDescription, fontSize: 12 }}>
-              {scope.referenceNote}
-            </span>
-          )}
-          {scope.referenceNote && (
-            <ManageTooltip title={canEdit ? undefined : scope.manageReason}>
-              <Button
-                disabled={!canCreate || !canEdit}
-                icon={<KeyRound size="1em" />}
-                loading={isConnecting}
-                size="small"
-                onClick={() => {
-                  if (!canCreate || !canEdit) return;
-                  handleConnect();
-                }}
-              >
-                {t('tools.northcxSkill.reference.replace')}
-              </Button>
-            </ManageTooltip>
-          )}
-          <ManageTooltip title={canEdit ? undefined : scope.manageReason}>
-            <Button
-              danger
-              disabled={!canEdit}
-              icon={<Unplug size="1em" />}
-              loading={isConnecting}
-              size="small"
-              onClick={handleConfirmDisconnect}
-            >
-              {t('tools.northcxSkill.disconnect')}
-            </Button>
-          </ManageTooltip>
-        </Flexbox>
-      );
-    }
-
-    return (
-      <ManageTooltip title={canEdit ? undefined : scope.manageReason}>
-        <Button
-          disabled={!canCreate || !canEdit}
-          icon={<SquareArrowOutUpRight size="1em" />}
-          loading={isConnecting}
-          size="small"
-          onClick={() => {
-            if (!canCreate || !canEdit) return;
-            handleConnect();
-          }}
-        >
-          {t('tools.northcxSkill.connect')}
-        </Button>
-      </ManageTooltip>
-    );
-  },
-);
-
-NorthCXConnectorAction.displayName = 'NorthCXConnectorAction';
-
 /**
  * Right panel for the Settings > Skill master-detail layout.
  *
@@ -239,7 +119,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
 
   const syncBuiltinTool = useToolStore((s) => s.syncBuiltinTool);
   const syncPluginTools = useToolStore((s) => s.syncPluginTools);
-  const syncToolsFromClient = useToolStore((s) => s.syncToolsFromClient);
   const fetchConnectors = useToolStore((s) => s.fetchConnectors);
   const deleteAgentSkill = useToolStore((s) => s.deleteAgentSkill);
   const connector = useToolStore(connectorSelectors.connectorByIdentifier(identifier, visibility));
@@ -303,15 +182,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
   const isLegacyEndpointlessProjection =
     canMigrateLegacy && !!connector && !hasCallableMcpEndpoint(connector);
 
-  // For northcx-connector: get the server's tool list from the store
-  const northcxServer = useToolStore(northcxSkillStoreSelectors.getServerByIdentifier(identifier));
-  const northcxProvider =
-    type === 'northcx-connector' ? getNorthCXSkillProviderById(identifier) : undefined;
-  const northcxLabel =
-    type === 'northcx-connector'
-      ? northcxProvider?.label || northcxServer?.name || identifier
-      : identifier;
-
   // For builtin-skill: look up from store
   const builtinSkill = useToolStore(
     (s) => s.builtinSkills?.find((sk) => sk.identifier === identifier),
@@ -323,27 +193,11 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     { revalidateOnFocus: false },
   );
 
-  const isConnectorType =
-    type === 'builtin' ||
-    type === 'plugin' ||
-    type === 'mcp-connector' ||
-    type === 'northcx-connector';
+  const isConnectorType = type === 'builtin' || type === 'plugin' || type === 'mcp-connector';
 
   const { title: builtinSkillTitle, description: builtinSkillDescription } =
     getLocalizedBuiltinSkillDetail(builtinSkill, identifier, ts);
   const noPermissionsTitle = getNoPermissionsTitle(identifier, type, ts);
-
-  const renderNorthCXConnectorAction = (onDisconnected?: () => void) => {
-    if (type !== 'northcx-connector') return undefined;
-
-    return (
-      <NorthCXConnectorAction
-        identifier={identifier}
-        label={northcxLabel}
-        onDisconnected={onDisconnected}
-      />
-    );
-  };
 
   useEffect(() => {
     if (!isConnectorType) return;
@@ -354,23 +208,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
       try {
         if (type === 'builtin') {
           await syncBuiltinTool(identifier);
-        } else if (type === 'northcx-connector') {
-          // Use tools from the northcx skill server (already fetched via OAuth flow)
-          const tools = (northcxServer?.tools ?? []).map((t) => ({
-            description: t.description,
-            inputSchema: t.inputSchema as Record<string, unknown>,
-            toolName: t.name,
-          }));
-          if (tools.length === 0) {
-            setNoManifest(true);
-          } else {
-            await syncToolsFromClient({
-              identifier,
-              name: northcxServer?.name || identifier,
-              sourceType: 'marketplace',
-              tools,
-            });
-          }
         } else if (type === 'plugin') {
           await syncPluginTools(identifier);
         } else {
@@ -384,17 +221,7 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     };
 
     ensureConnector();
-  }, [
-    fetchConnectors,
-    identifier,
-    isConnectorType,
-    northcxServer?.name,
-    northcxServer?.tools,
-    syncBuiltinTool,
-    syncPluginTools,
-    syncToolsFromClient,
-    type,
-  ]);
+  }, [fetchConnectors, identifier, isConnectorType, syncBuiltinTool, syncPluginTools, type]);
 
   const handleDeleteAgentSkill = () => {
     confirmModal({
@@ -531,10 +358,8 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     return (
       <div {...stylex.props(styles.noPermissions)}>
         <div {...stylex.props(styles.noPermissionsHeader)}>
-          <div {...stylex.props(styles.noPermissionsTitle)}>
-            {type === 'northcx-connector' ? northcxLabel : noPermissionsTitle}
-          </div>
-          {canMigrateLegacy ? (
+          <div {...stylex.props(styles.noPermissionsTitle)}>{noPermissionsTitle}</div>
+          {canMigrateLegacy && (
             <Button
               disabled={!canCreate || !canEdit}
               icon={<Wrench size="1em" />}
@@ -547,8 +372,6 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
             >
               {ts('tools.legacyConnector.configure')}
             </Button>
-          ) : (
-            renderNorthCXConnectorAction()
           )}
         </div>
         {canMigrateLegacy
@@ -569,13 +392,7 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     );
   }
 
-  return (
-    <ConnectorDetail
-      connectorId={connector.id}
-      lifecycleActions={renderNorthCXConnectorAction(() => setNoManifest(true))}
-      onDelete={onDelete}
-    />
-  );
+  return <ConnectorDetail connectorId={connector.id} onDelete={onDelete} />;
 });
 
 SkillDetail.displayName = 'SkillDetail';

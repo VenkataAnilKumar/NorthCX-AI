@@ -1,7 +1,7 @@
 'use client';
 
 import { Avatar, Flexbox } from '@lobehub/ui';
-import { resolveConnectorCatalogItem } from '@northcx/const';
+import { getComposioAppByIdentifier } from '@northcx/const';
 import type { BuiltinInterventionProps } from '@northcx/types';
 import { CheckCircle } from 'lucide-react';
 import { memo } from 'react';
@@ -9,13 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
-import {
-  composioStoreSelectors,
-  northcxSkillStoreSelectors,
-  pluginSelectors,
-} from '@/store/tool/selectors';
+import { composioStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import type { InstallPluginParams } from '../../types';
 
@@ -31,7 +26,6 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
     const { identifier } = args;
     const { t } = useTranslation('chat');
     const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
-    const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
 
     // Tool store selectors
     const isPluginInstalled = useToolStore((s) => pluginSelectors.isPluginInstalled(identifier)(s));
@@ -41,25 +35,13 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       composioStoreSelectors.getServers(s).find((srv) => srv.identifier === identifier),
     );
 
-    // Get NorthCXSkill server state
-    const northcxSkillServer = useToolStore((s) =>
-      northcxSkillStoreSelectors.getServers(s).find((srv) => srv.identifier === identifier),
-    );
-
     // Get Builtin tool info
     const builtinTool = useToolStore((s) =>
       s.builtinTools.find((tool) => tool.identifier === identifier),
     );
 
-    const connector = resolveConnectorCatalogItem(identifier, {
-      composio: isComposioEnabled,
-      northcx: isNorthCXSkillEnabled,
-    });
-    const composioAppInfo = connector?.type === 'composio' ? connector.serverType : undefined;
+    const composioAppInfo = isComposioEnabled ? getComposioAppByIdentifier(identifier) : undefined;
     const isComposio = !!composioAppInfo;
-
-    const northcxSkillProviderInfo = connector?.type === 'northcx' ? connector.provider : undefined;
-    const isNorthCXSkill = !!northcxSkillProviderInfo;
 
     // Render success state (already installed)
     if (isPluginInstalled) {
@@ -77,12 +59,12 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
           <CheckCircle size="1em" style={{ color: 'var(--northcx-success-6)' }} />
           <Flexbox gap={4}>
             <span style={{ fontWeight: 600 }}>
-              {isComposio || isNorthCXSkill
+              {isComposio
                 ? t('agentBuilder.installPlugin.connectedAndEnabled')
                 : t('agentBuilder.installPlugin.installedAndEnabled')}
             </span>
             <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
-              {composioAppInfo?.label || northcxSkillProviderInfo?.label || identifier}
+              {composioAppInfo?.label || identifier}
             </span>
           </Flexbox>
         </Flexbox>
@@ -120,52 +102,6 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
               </Flexbox>
               <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
                 {isPendingAuth
-                  ? t('agentBuilder.installPlugin.requiresAuth')
-                  : t('agentBuilder.installPlugin.clickApproveToConnect')}
-              </span>
-            </Flexbox>
-          </Flexbox>
-        </Flexbox>
-      );
-    }
-
-    // Render NorthCXSkill provider
-    if (isNorthCXSkill) {
-      const icon =
-        typeof northcxSkillProviderInfo?.icon === 'string'
-          ? northcxSkillProviderInfo.icon
-          : undefined;
-      const isNotConnected =
-        !northcxSkillServer || northcxSkillServer.status !== NorthCXSkillStatus.CONNECTED;
-
-      return (
-        <Flexbox
-          gap={12}
-          style={{ background: 'var(--northcx-fill-tertiary)', borderRadius: 8, padding: 16 }}
-        >
-          <Flexbox horizontal align="center" gap={12}>
-            {icon ? (
-              <img
-                alt={northcxSkillProviderInfo?.label || identifier}
-                height={40}
-                src={icon}
-                style={{ borderRadius: 8 }}
-                width={40}
-              />
-            ) : (
-              <Avatar avatar="🔗" size={40} style={{ borderRadius: 8 }} />
-            )}
-            <Flexbox flex={1} gap={4}>
-              <Flexbox horizontal align="center" gap={8}>
-                <span style={{ fontWeight: 600 }}>
-                  {northcxSkillProviderInfo?.label || identifier}
-                </span>
-                <span style={{ color: 'var(--northcx-text-tertiary)', fontSize: 12 }}>
-                  NorthCX Skill
-                </span>
-              </Flexbox>
-              <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
-                {isNotConnected
                   ? t('agentBuilder.installPlugin.requiresAuth')
                   : t('agentBuilder.installPlugin.clickApproveToConnect')}
               </span>

@@ -10,7 +10,6 @@ import {
 
 const labels = {
   'automations': 'tab.automations',
-  'credentials': 'creds.agent.title',
   'engine': 'tab.engine',
   'environment': 'tab.environment',
   'graph': 'agentTab.graph',
@@ -87,7 +86,6 @@ describe('buildAgentProfileTabOptions', () => {
       'environment',
       'tools',
       'skills',
-      'credentials',
       'statistics',
       'share',
     ]);
@@ -112,7 +110,6 @@ describe('buildAgentProfileTabOptions', () => {
       'environment',
       'tools',
       'skills',
-      'credentials',
       'statistics',
     ]);
   });
@@ -178,7 +175,6 @@ describe('buildAgentProfileTabOptions', () => {
       'environment',
       'tools',
       'skills',
-      'credentials',
       'mail',
       'statistics',
     ]);
@@ -291,8 +287,6 @@ describe('instruction, knowledge, engine, environment, tools and skills tabs', (
     ['/acme/agent/agt_1/tools', 'tools'],
     ['/agent/agt_1/instruction', 'instruction'],
     ['/agent/agt_1/skills', 'skills'],
-    ['/agent/agt_1/credentials', 'credentials'],
-    ['/acme/agent/agt_1/credentials/', 'credentials'],
     ['/agent/agt_1/knowledge', 'knowledge'],
   ])('maps %s to its tab', (pathname, tab) => {
     expect(getAgentProfileTab(pathname)).toBe(tab);
@@ -316,7 +310,6 @@ describe('groupAgentProfileTabOptions', () => {
           'environment',
           'tools',
           'skills',
-          'credentials',
           'mail',
           'self-evolving',
           'statistics',
@@ -330,7 +323,7 @@ describe('groupAgentProfileTabOptions', () => {
       ['shape', ['instruction', 'knowledge']],
       ['setup', ['engine', 'tools', 'skills']],
       ['connections', ['mail']],
-      ['advanced', ['environment', 'credentials']],
+      ['advanced', ['environment']],
       ['growth', ['self-evolving', 'statistics']],
       ['general', ['share']],
     ]);
@@ -365,7 +358,7 @@ describe('webhook tab', () => {
       groupAgentProfileTabOptions(options)
         .find((group) => group.key === 'advanced')
         ?.options.map((option) => option.value),
-    ).toEqual(['environment', 'credentials', 'webhook']);
+    ).toEqual(['environment', 'webhook']);
   });
 
   it('leaves webhooks out while the feature is off or the member cannot edit', () => {
@@ -408,7 +401,7 @@ describe('automations tab', () => {
     const tabsOf = (key: string) =>
       groups.find((group) => group.key === key)?.options.map((option) => option.value);
 
-    expect(tabsOf('advanced')).toEqual(['automations', 'environment', 'credentials']);
+    expect(tabsOf('advanced')).toEqual(['automations', 'environment']);
   });
 
   it('shows the list to a member who cannot edit the agent too', () => {
@@ -501,7 +494,7 @@ describe('opening and graph tabs', () => {
 
     expect(tabsOf('shape')).toEqual(['instruction', 'knowledge', 'opening']);
     expect(tabsOf('setup')).toEqual(['engine', 'tools', 'skills']);
-    expect(tabsOf('advanced')).toEqual(['environment', 'credentials', 'graph']);
+    expect(tabsOf('advanced')).toEqual(['environment', 'graph']);
     expect(groups.map((group) => group.key)).toEqual([
       'profile',
       'shape',

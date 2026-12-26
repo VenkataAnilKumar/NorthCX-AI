@@ -9,8 +9,6 @@ import {
   buildEphemeralListingCommand,
   EPHEMERAL_SANDBOX_IDLE_MS,
   EPHEMERAL_SANDBOX_MAX_ENTRIES,
-  EphemeralSandboxListError,
-  isHeteroExecLaunch,
   listEphemeralSandboxFiles,
   parseEphemeralListing,
   settledEphemeralSandboxStatus,
@@ -37,17 +35,6 @@ describe('settledEphemeralSandboxStatus', () => {
 
     expect(settledEphemeralSandboxStatus({ activeAt }, NOW)).toBe('expired');
     expect(settledEphemeralSandboxStatus({ activeAt, aliveAt: activeAt + 1 }, NOW)).toBeUndefined();
-  });
-
-  it('keeps asking the sandbox while a long-running agent holds it open', () => {
-    const activeAt = NOW - EPHEMERAL_SANDBOX_IDLE_MS - 1;
-
-    expect(
-      settledEphemeralSandboxStatus({ activeAt, keepAliveUntil: NOW + 60_000 }, NOW),
-    ).toBeUndefined();
-    expect(settledEphemeralSandboxStatus({ activeAt, keepAliveUntil: NOW - 1 }, NOW)).toBe(
-      'expired',
-    );
   });
 
   it('answers recycled once a read found a new sandbox, until the agent works in it', () => {
@@ -113,14 +100,12 @@ describe('buildEphemeralListingCommand', () => {
     dir = undefined;
   });
 
-  it('lists the starting directory, keeping dependency and credential folders closed', () => {
+  it('lists the starting directory, keeping dependency folders closed', () => {
     dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'ephemeral-listing-')));
     mkdirSync(path.join(dir, 'out'));
     writeFileSync(path.join(dir, 'out', 'report.md'), '# hi');
     mkdirSync(path.join(dir, 'node_modules', 'pkg'), { recursive: true });
     writeFileSync(path.join(dir, 'node_modules', 'pkg', 'index.js'), '');
-    mkdirSync(path.join(dir, '.creds'));
-    writeFileSync(path.join(dir, '.creds', 'env'), 'TOKEN=secret');
     const deep = path.join(dir, 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i');
     mkdirSync(deep, { recursive: true });
     writeFileSync(path.join(deep, 'deep.txt'), 'deep');
@@ -134,7 +119,6 @@ describe('buildEphemeralListingCommand', () => {
     expect(listing?.root).toBe(dir);
     const paths = listing?.entries.map((entry) => entry.path) ?? [];
     expect(paths.filter((p) => !p.startsWith('a')).sort()).toEqual([
-      '.creds',
       'node_modules',
       'out',
       'out/report.md',
@@ -206,41 +190,11 @@ describe('listEphemeralSandboxFiles', () => {
     ).resolves.toEqual({ status: 'expired' });
   });
 
-  it("keeps the provider's error, so an expired sign-in can be told apart", async () => {
-    const callTool = vi
-      .fn()
-      .mockResolvedValue({ error: { message: 'x', name: 'token_expired' }, success: false });
-
-    const error = await listEphemeralSandboxFiles({
-      activity: { activeAt: Date.now() },
-      callTool,
-      topicId: 't',
-    }).catch((reason: unknown) => reason);
-
-    expect(error).toBeInstanceOf(EphemeralSandboxListError);
-    expect((error as EphemeralSandboxListError).providerError).toEqual({
-      message: 'x',
-      name: 'token_expired',
-    });
-  });
-
   it('fails rather than show an empty tree when the sandbox could not be read', async () => {
     const callTool = vi.fn().mockResolvedValue({ error: { message: 'boom' }, success: false });
 
     await expect(
       listEphemeralSandboxFiles({ activity: { activeAt: Date.now() }, callTool, topicId: 't' }),
     ).rejects.toThrow('boom');
-  });
-});
-
-describe('isHeteroExecLaunch', () => {
-  it('matches the launches the execution plane keeps alive', () => {
-    expect(isHeteroExecLaunch('runCommand', { command: 'lh hetero exec --type codex' })).toBe(true);
-    expect(isHeteroExecLaunch('runCommand', { command: "cd w && 'lh' 'hetero' 'exec'" })).toBe(
-      true,
-    );
-    expect(isHeteroExecLaunch('runCommand', { heteroExec: true })).toBe(true);
-    expect(isHeteroExecLaunch('runCommand', { command: 'echo flh hetero exec' })).toBe(false);
-    expect(isHeteroExecLaunch('execScript', { command: 'lh hetero exec' })).toBe(false);
   });
 });

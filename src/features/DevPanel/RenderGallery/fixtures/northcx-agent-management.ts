@@ -77,7 +77,6 @@ export default defineFixtures({
             backgroundColor: '#EEF6FF',
             description: 'Preview route and fixture maintainer.',
             id: 'agent_preview_specialist',
-            isMarket: false,
             title: 'Preview Specialist',
           },
           {
@@ -85,7 +84,6 @@ export default defineFixtures({
             backgroundColor: '#FFF7E8',
             description: 'Keeps internal docs and issue writeups tidy.',
             id: 'agent_doc_partner',
-            isMarket: true,
             title: 'Documentation Partner',
           },
         ],

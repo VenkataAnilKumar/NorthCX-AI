@@ -20,9 +20,7 @@ import type {
 } from './channelDecision';
 import type {
   ChannelConnectorRequestResult,
-  ChannelCredentialRequestResult,
   ChannelRequestConnectorParams,
-  ChannelRequestCredentialParams,
 } from './channelMessageCard';
 import type { ChannelReacted, ChannelReactParams } from './channelReaction';
 
@@ -97,11 +95,6 @@ export interface ChannelCliApi {
   requestConnector: Mutation<
     ChannelRequestConnectorParams & WithRequestKey,
     ChannelConnectorRequestResult
-  >;
-  /** Absent on a server that predates it. */
-  requestCredential?: Mutation<
-    ChannelRequestCredentialParams & WithRequestKey,
-    ChannelCredentialRequestResult
   >;
   /**
    * Posts a `decision` card putting calls (Briefs) and work (Tasks) to the run's requester.

@@ -42,7 +42,6 @@ import { buildNewTopicMetadata, resolveTopicOpenedBy } from './newTopicMetadata'
 import type { ConversationMessage } from './resolveUserMessageParentId';
 import { createUserTurnAnchor } from './resolveUserMessageParentId';
 import { resolveRunAttachments, type RunAttachments } from './runAttachments';
-import { dropRetiredSandboxPlacement } from './sandboxPlacement';
 import { createStageTracer, openStageMark } from './sendTracing';
 import { assertShareHeteroAllowed } from './shareHeteroGate';
 import { resolveSourceDevice } from './sourceDevice';
@@ -449,13 +448,11 @@ export const setupTurn = async (
       });
       const fallbackTitleSource = toTitleText(prompt);
       const snapshot = await resolveNewTopicSnapshot(deps, agentConfig);
-      const metadataWithSnapshot = dropRetiredSandboxPlacement(
-        deps.userId,
-        // The deployment's keys go first: keys the server sets itself win.
+      // The deployment's keys go first: keys the server sets itself win.
+      const metadataWithSnapshot =
         metadata || snapshot.metadata || extensionMetadata
           ? { ...extensionMetadata, ...metadata, ...snapshot.metadata }
-          : undefined,
-      );
+          : undefined;
       // Second argument: the id the client already rendered this topic under
       // (sidebar row, message bucket). Absent → the model mints one as before.
       const newTopicParams = {

@@ -48,8 +48,8 @@ export interface FileMenuEnv {
   canUseTerminal: boolean;
   isRemote: boolean;
   /**
-   * The tree can be read but not changed. True for a persistent sandbox
-   * instance: its files live in the execution plane, and the mutation helpers
+   * The tree can be read but not changed. True for a sandbox:
+   * its files live in the execution plane, and the mutation helpers
    * here only speak to the local or device filesystem — offering New or Trash
    * would act on the wrong machine, or fail outright on web.
    */

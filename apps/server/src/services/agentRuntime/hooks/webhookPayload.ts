@@ -1,5 +1,4 @@
-import type { AgentHookType, ToolRunResult } from '@northcx/agent-runtime';
-import { redactResultForEvents } from '@northcx/agent-runtime';
+import type { AgentHookType } from '@northcx/agent-runtime';
 
 import { UserModel } from '@/database/models/user';
 import { getServerDB } from '@/database/server';
@@ -64,7 +63,7 @@ export const createWebhookPayloadBuilder = () => {
     event: T,
     webhook: Pick<AgentHookWebhook, 'body' | 'eventFields'>,
     metadata: { hookId: string; hookType: AgentHookType },
-    options: { preserveToolResult?: boolean; signal?: AbortSignal } = {},
+    options: { signal?: AbortSignal } = {},
   ): Promise<AgentHookWebhookPayload | undefined> => {
     const { signal } = options;
     if (signal?.aborted) return undefined;
@@ -76,10 +75,6 @@ export const createWebhookPayloadBuilder = () => {
       }
     }
     const payload: AgentHookWebhookPayload = { ...selected, ...metadata, ...body };
-    // Controls inspect the complete result; observation payloads retain their legacy redaction.
-    if (metadata.hookType === 'afterToolCall' && payload.result && !options.preserveToolResult) {
-      payload.result = redactResultForEvents(payload.result as ToolRunResult);
-    }
     delete payload.finalState;
     delete payload.userEmail;
     const userId = 'userId' in payload ? payload.userId : event.userId;

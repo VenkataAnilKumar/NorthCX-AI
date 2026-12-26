@@ -9,7 +9,7 @@ interface ManifestLike {
  * The tool identifier an unresolved call names when that tool is real but only
  * needs activating, or `undefined` for a genuine typo.
  *
- * In agent mode on-demand builtins (Agent Management, Task, Creds, ...) stay
+ * In agent mode on-demand builtins (Agent Management, Task, ...) stay
  * out of the offered functions until `northcx-activator____activateTools` loads
  * them, even when the agent pins them. The model can still name one exactly:
  * an earlier turn called it, and the activation that made it callable fell out

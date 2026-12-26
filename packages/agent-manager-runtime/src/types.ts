@@ -187,7 +187,6 @@ export interface InstallPluginState {
   error?: string;
   installed: boolean;
   isComposio?: boolean;
-  isNorthCXSkill?: boolean;
   pluginId: string;
   pluginName?: string;
   redirectUrl?: string;

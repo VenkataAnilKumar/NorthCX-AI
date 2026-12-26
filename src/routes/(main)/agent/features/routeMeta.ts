@@ -5,7 +5,6 @@ import {
   FileUserIcon,
   GitBranchIcon,
   GraduationCapIcon,
-  KeyRoundIcon,
   LibraryBigIcon,
   MailIcon,
   MessageSquare,
@@ -62,11 +61,6 @@ const InstructionDynamicMeta = lazy(() =>
 const KnowledgeDynamicMeta = lazy(() =>
   import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
     default: module.KnowledgeDynamicMeta,
-  })),
-);
-const CredentialsDynamicMeta = lazy(() =>
-  import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
-    default: module.CredentialsDynamicMeta,
   })),
 );
 const AgentSkillDetailDynamicMeta = lazy(() =>
@@ -204,13 +198,6 @@ export const agentSkillDetailRouteMeta = routeMeta({
   icon: SparklesIcon,
   Skeleton: createSurfaceSkeleton('detail'),
   titleKey: 'navigation.skills',
-});
-
-export const agentCredentialsRouteMeta = routeMeta({
-  DynamicMeta: CredentialsDynamicMeta,
-  icon: KeyRoundIcon,
-  Skeleton: ProfileSkeleton,
-  titleKey: 'navigation.credentials',
 });
 
 export const agentEngineRouteMeta = routeMeta({

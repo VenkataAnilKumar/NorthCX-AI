@@ -22,7 +22,6 @@ vi.mock('@/database/models/agent', () => ({
     return { getAgentAvatarsByIds: mocks.getAgentAvatarsByIds };
   }),
 }));
-vi.mock('@/database/models/project', () => ({ ProjectModel: vi.fn() }));
 vi.mock('@/database/models/topic', () => ({ TopicModel: vi.fn() }));
 vi.mock('@/database/models/taskLabel', () => ({
   TaskLabelModel: vi.fn(function () {

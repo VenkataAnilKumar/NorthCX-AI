@@ -7,13 +7,6 @@ import { hookDispatcher } from '@/server/services/agentRuntime/hooks';
 import { AiAgentService } from '../index';
 import { DEFAULT_SUB_AGENT_MAX_STEPS } from '../subAgentStepBudget';
 
-// Mock trusted client to avoid server-side env access
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 // Mock ThreadModel
 const mockThreadModel = {
   attachRunOperation: vi.fn(),
@@ -115,15 +108,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
         success: true,
       }),
       scheduleSubAgentTimeout: mockScheduleSubAgentTimeout,
-    };
-  }),
-}));
-
-// Mock MarketService
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));

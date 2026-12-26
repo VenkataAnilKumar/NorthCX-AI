@@ -22,7 +22,6 @@ export const useDeviceDirectorySource = (deviceId: string): DirectorySource => {
     () => ({
       createFolder: (parentPath, name) =>
         deviceService.createDirectory({ deviceId, name, parentPath }),
-      editablePath: true,
       useListing: (path?: string): DirectoryListing => {
         const { t } = useTranslation('device');
         const ready = wakeStatus === 'ready';

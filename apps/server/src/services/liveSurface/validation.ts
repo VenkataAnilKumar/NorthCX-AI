@@ -102,7 +102,6 @@ export const normalizeSandboxSpec = (input: LiveSurfaceSandboxInput): LiveSurfac
   return {
     allowedNetworkDomains: uniqueTrimmed(input.allowedNetworkDomains ?? []),
     command,
-    credentialKeys: uniqueTrimmed(input.credentialKeys ?? []),
     ...(input.deviceId ? { deviceId: input.deviceId } : {}),
     entryFile,
     files: normalizedFiles,

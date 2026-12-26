@@ -627,14 +627,8 @@ export interface RegisterExternalWorkParams {
 }
 
 /**
- * NorthCX Skill providers whose tool results are adapted into the Work
- * registry. Single source of truth: it gates `handleSkillToolResult` (client
- * executors + server BuiltinToolsExecutor), keys the DB normalizer registry
- * (`SKILL_TOOL_RESULT_NORMALIZERS`), keys `WORK_PROVIDER_RESOURCE_TYPES`, and
- * drives the WorkGallery provider list filters.
- *
- * Adding a provider = extend this list + `WORK_PROVIDER_RESOURCE_TYPES` below +
- * add one normalizer in the DB registry.
+ * Outside services a saved output can come from. Keys
+ * `WORK_PROVIDER_RESOURCE_TYPES` and drives the WorkGallery provider filters.
  */
 export const WORK_SKILL_PROVIDERS = ['github', 'linear'] as const;
 export type WorkSkillProvider = (typeof WORK_SKILL_PROVIDERS)[number];
@@ -669,23 +663,19 @@ const RESOURCE_TYPE_TO_PROVIDER = new Map<string, WorkSkillProvider>(
 export const workProviderOfResourceType = (resourceType: string): WorkSkillProvider | undefined =>
   RESOURCE_TYPE_TO_PROVIDER.get(resourceType);
 
-export interface RegisterSkillToolResultWorkParams {
+/** A shell tool result that may describe a GitHub issue or pull request. */
+export interface ShellToolResultWorkInput {
   agentId?: string | null;
-  args?: Record<string, unknown>;
   cumulativeCost?: number | null;
   cumulativeUsage?: WorkVersionCumulativeUsage | null;
-  data?: unknown;
+  data: { command: string; exitCode?: number; output?: string };
   messageId?: string | null;
-  provider: string;
   rootOperationId?: string | null;
   threadId?: string | null;
   toolCallId?: string | null;
   toolName: string;
   topicId?: string | null;
 }
-
-/** Provider-agnostic normalizer input: a skill tool result minus its provider tag. */
-export type SkillToolResultWorkInput = Omit<RegisterSkillToolResultWorkParams, 'provider'>;
 
 export interface RegisterTaskWorkParams {
   /**
@@ -725,10 +715,7 @@ export interface WorkTaskTarget {
  *
  * Carries only the type-specific resource identity; the runtime supplies
  * provenance (operation / message / tool-call ids, thread / topic, agent)
- * and the cumulative usage snapshot at persist time. The `skill` variant also
- * carries the tool's UNTRUNCATED result payload (`data`), because the runtime
- * only ever sees the truncated `content` — the identity fields (issue/PR url,
- * number, …) live exclusively in the raw payload.
+ * and the cumulative usage snapshot at persist time.
  */
 export type WorkRegistrationIntent =
   | {
@@ -738,13 +725,6 @@ export type WorkRegistrationIntent =
       changeType?: WorkVersionChangeType;
       targets: WorkTaskTarget[];
       type: 'task';
-    }
-  | {
-      args?: Record<string, unknown>;
-      data: unknown;
-      provider: string;
-      toolName: string;
-      type: 'skill';
     }
   | {
       action: 'register';

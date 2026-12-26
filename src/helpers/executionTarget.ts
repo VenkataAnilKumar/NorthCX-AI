@@ -72,20 +72,10 @@ export interface ResolveExecutionTargetOptions {
   deviceRoutingAvailable?: boolean;
   /**
    * Heterogeneous agents bring their own toolchain and must execute somewhere,
-   * so `'none'` normally coerces to `'local'` on desktop and `'sandbox'` on
-   * web. A provider without sandbox support keeps `'none'` as a pending device
-   * selection instead.
+   * so `'none'` coerces to `'local'` on desktop. On web it stays `'none'`, a
+   * pending device selection: they never run in the cloud sandbox.
    */
   isHetero?: boolean;
-  /**
-   * Whether this heterogeneous provider can execute in the server cloud
-   * sandbox. Defaults to `false` for Amp, CodeBuddy, Droid, OpenCode, Pi, and Qoder
-   * (which currently
-   * require a local or connected device) and `true` otherwise. Callers that only
-   * know the provider through a legacy model discriminator can override the
-   * inferred capability.
-   */
-  sandboxExecutionAvailable?: boolean;
   /**
    * The supplied config is the raw workspace-shared fallback and has NOT been
    * merged with the current member's `agentDeviceOverrides`. Such a config
@@ -101,20 +91,14 @@ export interface ResolveExecutionTargetOptions {
   workspaceScoped?: boolean;
 }
 
-/** Whether a heterogeneous provider can run in NorthCX's cloud sandbox. */
-export const isHeterogeneousSandboxExecutionAvailable = (type: string | undefined): boolean =>
-  type !== 'amp' &&
-  type !== 'codebuddy' &&
-  type !== 'cursor' &&
-  type !== 'droid' &&
-  type !== 'devin' &&
-  type !== 'kimi-code' &&
-  type !== 'hermes' &&
-  type !== 'opencode' &&
-  type !== 'openclaw' &&
-  type !== 'pi' &&
-  type !== 'qoder' &&
-  type !== 'trae';
+/**
+ * Whether an agent can use the cloud sandbox. A coding agent (heterogeneous)
+ * runs its own command-line program, so it needs a connected computer.
+ */
+export const canUseCloudSandbox = (
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
+  isHetero?: boolean,
+): boolean => !isHetero && !agencyConfig?.heterogeneousProvider;
 
 /**
  * Whether a plain agent has no stored `executionTarget` and no leftover
@@ -149,23 +133,9 @@ export const resolveSoleOwnDeviceId = (
 };
 
 /**
- * Whether an agent with no stored target may default to the cloud sandbox.
- * Decided from deployment facts only — the sandbox provider and whether the
- * Market trusted client is configured — so the browser (server config) and
- * the server plan reach the same answer. A user's own Market authorization
- * does not count: the browser cannot see it everywhere the default is read,
- * and a mismatch would show "cloud sandbox" for a run that has none. Such a
- * user can still pick the sandbox explicitly.
- */
-export const isSandboxDefaultAvailable = (
-  deployment: 'market' | 'onlyboxes' | 'unconfigured' | undefined,
-  marketTrustedClient: boolean,
-): boolean => deployment === 'onlyboxes' || (deployment === 'market' && marketTrustedClient);
-
-/**
  * The web default for an agent with no stored target: its user's only own
  * device (`resolveSoleOwnDeviceId`) as a `device` binding, otherwise the cloud
- * sandbox when this deployment offers it (`isSandboxDefaultAvailable`).
+ * sandbox when this deployment offers it.
  * Without either the config is unchanged and resolves to `auto`
  * (`keepsNoneTarget`). The desktop default (`local`) never comes here.
  *
@@ -265,7 +235,6 @@ export const resolveExecutionTarget = (
     clientExecutionAvailable,
     deviceRoutingAvailable,
     isHetero,
-    sandboxExecutionAvailable,
     workspaceScoped,
   }: ResolveExecutionTargetOptions,
 ): DeviceExecutionTarget => {
@@ -273,9 +242,7 @@ export const resolveExecutionTarget = (
   // own client — see `workspaceScoped` above. Same coercions as a client-less
   // environment.
   const clientAvailable = clientExecutionAvailable && !workspaceScoped;
-  const sandboxAvailable =
-    sandboxExecutionAvailable ??
-    isHeterogeneousSandboxExecutionAvailable(agencyConfig?.heterogeneousProvider?.type);
+  const sandboxAvailable = canUseCloudSandbox(agencyConfig, isHetero);
   const stored = agencyConfig?.executionTarget;
   // Compatibility for platform agents created before execution-target selection
   // was introduced: their bound device was the complete routing contract.
@@ -295,13 +262,10 @@ export const resolveExecutionTarget = (
   ) {
     return 'device';
   }
-  if (isHetero && effective === 'none') {
-    if (clientAvailable) effective = 'local';
-    else if (sandboxAvailable) effective = 'sandbox';
-  }
+  if (isHetero && effective === 'none' && clientAvailable) effective = 'local';
   // Never leave an unsupported sandbox target active. `none` is a pending
-  // selection for hetero providers without cloud execution: the UI blocks the
-  // run and prompts for a local or connected device.
+  // selection for a coding agent: the UI blocks the run and prompts for a
+  // local or connected device.
   if (!sandboxAvailable && effective === 'sandbox') effective = 'none';
   if (!clientAvailable && effective === 'local') {
     effective = sandboxAvailable ? 'sandbox' : 'none';
@@ -534,7 +498,7 @@ export interface ResolveExecutionPlanParams {
   clientExecutionAvailable: boolean;
   /**
    * Whether the cloud sandbox can be the web default for an agent with no
-   * stored target (`isSandboxDefaultAvailable`, `applyWebDefaultTarget`).
+   * stored target (`applyWebDefaultTarget`).
    * Unset means unknown, so the default stays `none`.
    */
   defaultSandboxAvailable?: boolean;
@@ -554,8 +518,6 @@ export interface ResolveExecutionPlanParams {
    * target unless the shared workspace policy is `fixed`.
    */
   requestedDeviceId?: string;
-  /** See {@link ResolveExecutionTargetOptions.sandboxExecutionAvailable}. */
-  sandboxExecutionAvailable?: boolean;
   /**
    * Resolve to the cloud sandbox instead of `none` whenever the run cannot
    * route to a device (a device-capable target denied by `canUseDevice`, or a
@@ -627,7 +589,6 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
     localDeviceId,
     onlineDeviceIds,
     requestedDeviceId,
-    sandboxExecutionAvailable,
     sandboxFallback,
     soleOwnDeviceId,
     sourceDeviceId,
@@ -670,12 +631,8 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
   const target = resolveExecutionTarget(planAgencyConfig, {
     isHetero,
     clientExecutionAvailable,
-    sandboxExecutionAvailable,
     workspaceScoped,
   });
-  const sandboxAvailable =
-    sandboxExecutionAvailable ??
-    isHeterogeneousSandboxExecutionAvailable(agencyConfig?.heterogeneousProvider?.type);
   // A fixed workspace execution target is an author-controlled contract. A
   // stale member preference or an explicit task/request override must never
   // route the run somewhere else.
@@ -687,10 +644,6 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
 
   if (!wantsDevice || !canUseDevice) {
     if (target === 'sandbox') return { kind: 'sandbox', target: 'sandbox' };
-    // Hetero agents that support cloud execution fall back to the sandbox when
-    // no device can run. Device-only providers stay pending at `none` so the
-    // caller can require an explicit local/connected-device selection.
-    if (isHetero && sandboxAvailable) return { kind: 'sandbox', target: 'sandbox' };
     // Share-visitor runs granted the cloud sandbox land here for every
     // device-capable target (visitors never pass `canUseDevice`); the grant
     // is honoured with the sandbox rather than dropped with `none`.

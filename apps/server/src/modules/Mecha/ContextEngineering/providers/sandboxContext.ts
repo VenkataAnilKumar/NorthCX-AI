@@ -2,11 +2,9 @@ import type {
   AgentState,
   SandboxContextFact,
   SandboxContextSnapshot,
-  SandboxPlacementFact,
   SandboxUploadedFileFact,
 } from '@northcx/agent-runtime';
 import {
-  formatSandboxStoragePrompt,
   formatUploadedFilesPrompt,
   SANDBOX_UPLOADED_FILES_DIR,
 } from '@northcx/builtin-tool-cloud-sandbox';
@@ -17,16 +15,15 @@ import type { RuntimeExecutorContext } from '@/server/modules/AgentRuntime/conte
 import { redisService } from '@/server/services/redis';
 
 /**
- * Keeping the cloud-sandbox blocks of the system prompt byte-stable.
+ * Keeping the cloud-sandbox block of the system prompt byte-stable.
  *
- * `{{sandbox_workspace}}` (where the sandbox works) and
- * `{{sandbox_uploaded_files}}` (what the user uploaded) sit in the
+ * `{{sandbox_uploaded_files}}` (what the user uploaded) sits in the
  * cloud-sandbox tool's system role, at the very start of the prompt. Resolving
- * them live each step meant clearing or switching the topic's folder, or
- * uploading a file — even while a run streamed — rewrote the prefix, and every
- * later request of the conversation missed the provider prompt cache.
+ * it live each step meant uploading a file — even while a run streamed —
+ * rewrote the prefix, and every later request of the conversation missed the
+ * provider prompt cache.
  *
- * They render from a snapshot instead, and a change since is said further back:
+ * It renders from a snapshot instead, and a change since is said further back:
  *
  *   msg[0] system  ← snapshot values, never rewritten while the cache is warm
  *   user msg #2    ← <sandbox_changes> on the turn that first saw the change,
@@ -38,23 +35,16 @@ import { redisService } from '@/server/services/redis';
  * snapshot the run pinned; a run's first step continues the conversation's
  * stored snapshot while the cache can still be warm; otherwise (no snapshot, a
  * cold gap, or a history compression) it takes a fresh one.
- *
- * The cloud-sandbox runtime keeps resolving the live placement and files, so
- * the notes, not the prefix, tell the model where its commands now land.
  */
 
-type FactKey = 'placement' | 'uploadedFiles';
-type FactValue<K extends FactKey> = K extends 'placement'
-  ? SandboxPlacementFact
-  : SandboxUploadedFileFact[];
+type UploadedFiles = SandboxUploadedFileFact[];
+type UploadedFilesFact = SandboxContextFact<UploadedFiles>;
 
 interface TurnMessage {
   createdAt?: Date | number | string;
   id?: string;
   role: string;
 }
-
-const FACT_KEYS: FactKey[] = ['placement', 'uploadedFiles'];
 
 const toEpochMs = (value: TurnMessage['createdAt']): number | undefined => {
   if (typeof value === 'number' && Number.isFinite(value)) return value;
@@ -71,32 +61,26 @@ const latestCompressionId = (messages: TurnMessage[]): string | undefined =>
 
 const isFact = (value: unknown) =>
   value === undefined ||
-  (!!value &&
-    typeof value === 'object' &&
-    Array.isArray((value as SandboxContextFact<unknown>).notes));
+  (!!value && typeof value === 'object' && Array.isArray((value as UploadedFilesFact).notes));
 
 const isSnapshot = (value: unknown): value is SandboxContextSnapshot => {
   if (!value || typeof value !== 'object') return false;
   const snapshot = value as SandboxContextSnapshot;
-  return typeof snapshot.takenAt === 'string' && FACT_KEYS.every((key) => isFact(snapshot[key]));
+  return typeof snapshot.takenAt === 'string' && isFact(snapshot.uploadedFiles);
 };
 
-const toFileFacts = (files: SandboxUploadedFileFact[]): SandboxUploadedFileFact[] =>
+const toFileFacts = (files: UploadedFiles): UploadedFiles =>
   files.map(({ name, size }) => ({ name, size }));
 
 const byNameThenSize = (a: SandboxUploadedFileFact, b: SandboxUploadedFileFact) =>
   String(a.name).localeCompare(String(b.name)) || (a.size ?? -1) - (b.size ?? -1);
 
-/** Order-insensitive for file lists: a reordered query is not a change. */
-const comparable = (key: FactKey, value: unknown) =>
-  JSON.stringify(
-    key === 'uploadedFiles' && Array.isArray(value)
-      ? toFileFacts(value).sort(byNameThenSize)
-      : (value ?? null),
-  );
+/** Order-insensitive: a reordered query is not a change. */
+const comparable = (files: UploadedFiles | null) =>
+  JSON.stringify(files && toFileFacts(files).sort(byNameThenSize));
 
-const sameValue = (key: FactKey, a: unknown, b: unknown) =>
-  comparable(key, a) === comparable(key, b);
+const sameFiles = (a: UploadedFiles | null, b: UploadedFiles | null) =>
+  comparable(a) === comparable(b);
 
 // ---------------------------------------------------------------------------
 // Pure decisions
@@ -153,56 +137,55 @@ export const chooseSandboxContextBase = ({
   };
 };
 
-/** What the model last read for a fact: its newest visible note, else the snapshot value. */
-const effectiveValue = <T>(fact: SandboxContextFact<T>, visibleIds: Set<string>): T | null => {
+/** What the model last read: the newest visible note, else the snapshot value. */
+const effectiveValue = (fact: UploadedFilesFact, visibleIds: Set<string>): UploadedFiles | null => {
   const note = fact.notes.findLast((n) => visibleIds.has(n.messageId));
   return note ? note.value : fact.value;
 };
 
-export interface AppliedSandboxFact<K extends FactKey> {
-  /** What the system prompt renders for this fact. */
-  rendered: FactValue<K> | null;
+export interface AppliedUploadedFiles {
+  /** What the system prompt renders. */
+  rendered: UploadedFiles | null;
   snapshot: SandboxContextSnapshot;
   /** The live value still differs from what the model read: say it at the tail. */
-  tail?: { value: FactValue<K> | null };
+  tail?: { value: UploadedFiles | null };
 }
 
 /**
- * Fold one live fact into the snapshot. The system prompt keeps the snapshot
+ * Fold the live file list into the snapshot. The system prompt keeps the snapshot
  * value; a turn continuing the snapshot notes the difference on its user
  * message (once); whatever still differs goes to the tail.
  *
  * @returns the same snapshot object when nothing was added.
  */
-export const applySandboxFact = <K extends FactKey>(
+export const applyUploadedFiles = (
   snapshot: SandboxContextSnapshot,
-  key: K,
-  live: FactValue<K> | null,
+  live: UploadedFiles | null,
   { continuingOn, visibleIds }: { continuingOn?: string; visibleIds: Set<string> },
-): AppliedSandboxFact<K> => {
-  const existing = snapshot[key] as SandboxContextFact<FactValue<K>> | undefined;
+): AppliedUploadedFiles => {
+  const existing = snapshot.uploadedFiles;
 
-  // First time this conversation resolves the fact (e.g. the tool was just
+  // First time this conversation resolves the list (e.g. the tool was just
   // enabled — which changes the prompt anyway): it joins the snapshot as is.
   if (!existing) {
-    return { rendered: live, snapshot: { ...snapshot, [key]: { notes: [], value: live } } };
+    return { rendered: live, snapshot: { ...snapshot, uploadedFiles: { notes: [], value: live } } };
   }
 
   let fact = existing;
   if (
     continuingOn &&
     !fact.notes.some((n) => n.messageId === continuingOn) &&
-    !sameValue(key, effectiveValue(fact, visibleIds), live)
+    !sameFiles(effectiveValue(fact, visibleIds), live)
   ) {
     fact = { ...fact, notes: [...fact.notes, { messageId: continuingOn, value: live }] };
   }
 
   const visibleAfter = continuingOn ? new Set([...visibleIds, continuingOn]) : visibleIds;
-  const differs = !sameValue(key, effectiveValue(fact, visibleAfter), live);
+  const differs = !sameFiles(effectiveValue(fact, visibleAfter), live);
 
   return {
     rendered: fact.value,
-    snapshot: fact === existing ? snapshot : { ...snapshot, [key]: fact },
+    snapshot: fact === existing ? snapshot : { ...snapshot, uploadedFiles: fact },
     ...(differs && { tail: { value: live } }),
   };
 };
@@ -211,56 +194,29 @@ export const applySandboxFact = <K extends FactKey>(
 // Rendering
 // ---------------------------------------------------------------------------
 
-type SandboxChangeSet = {
-  placement?: { value: SandboxPlacementFact | null };
-  uploadedFiles?: { value: SandboxUploadedFileFact[] | null };
-};
-
-/** Render one set of changes. Deterministic, so a replayed note keeps its bytes. */
-export const formatSandboxChanges = (changes: SandboxChangeSet): string => {
-  const sections: string[] = [];
-  if (changes.placement) {
-    sections.push(
-      [
-        'The sandbox workspace changed. This replaces the sandbox workspace description in the system prompt; follow it for every command and file operation from now on.',
-        formatSandboxStoragePrompt(changes.placement.value ?? undefined),
-      ].join('\n'),
-    );
-  }
-  if (changes.uploadedFiles) {
-    const files = formatUploadedFilesPrompt(changes.uploadedFiles.value ?? []);
-    sections.push(
-      [
-        'The files uploaded to the sandbox changed. This replaces the uploaded-files list in the system prompt.',
-        files ||
-          `No user-uploaded files are synced into \`${SANDBOX_UPLOADED_FILES_DIR}\` anymore.`,
-      ].join('\n'),
-    );
-  }
-  return sections.join('\n\n');
-};
+/** Render one change. Deterministic, so a replayed note keeps its bytes. */
+export const formatSandboxChanges = (files: UploadedFiles | null): string =>
+  [
+    'The files uploaded to the sandbox changed. This replaces the uploaded-files list in the system prompt.',
+    formatUploadedFilesPrompt(files ?? []) ||
+      `No user-uploaded files are synced into \`${SANDBOX_UPLOADED_FILES_DIR}\` anymore.`,
+  ].join('\n');
 
 /** The notes of a snapshot, rendered and keyed by the user message each belongs to. */
 export const sandboxChangesByMessage = (
   snapshot: SandboxContextSnapshot,
 ): Record<string, string> | undefined => {
-  const byMessage = new Map<string, SandboxChangeSet>();
-  for (const key of FACT_KEYS) {
-    for (const note of snapshot[key]?.notes ?? []) {
-      const set = byMessage.get(note.messageId) ?? {};
-      byMessage.set(note.messageId, { ...set, [key]: { value: note.value } });
-    }
-  }
-  if (byMessage.size === 0) return undefined;
+  const notes = snapshot.uploadedFiles?.notes ?? [];
+  if (notes.length === 0) return undefined;
   return Object.fromEntries(
-    [...byMessage].map(([messageId, set]) => [messageId, formatSandboxChanges(set)]),
+    notes.map((note) => [note.messageId, formatSandboxChanges(note.value)]),
   );
 };
 
 export const sandboxChangesTailFragment = (
-  changes: SandboxChangeSet,
+  files: UploadedFiles | null,
 ): RuntimeAdditionalContextFragment => ({
-  content: { text: formatSandboxChanges(changes), type: 'text' },
+  content: { text: formatSandboxChanges(files), type: 'text' },
   placement: 'virtual_tail',
   wrapper: { tag: 'sandbox_changes' },
 });
@@ -285,11 +241,11 @@ export interface SandboxContextOutcome {
 }
 
 /**
- * Wraps the fact providers so the cloud-sandbox facts answer from the
+ * Wraps the fact providers so the uploaded-file list answers from the
  * snapshot, and settles the snapshot once the facts are gathered: `finish`
  * pins it on the run and keeps it for the next run, and returns the notes.
  *
- * Nothing is read or written when the step never asks for a sandbox fact.
+ * Nothing is read or written when the step never asks for the list.
  */
 export const createSandboxContextResolver = ({
   agentId,
@@ -327,34 +283,22 @@ export const createSandboxContextResolver = ({
     })());
 
   let current: SandboxContextSnapshot | undefined;
-  const tail: SandboxChangeSet = {};
-
-  const resolveFact = async <K extends FactKey>(
-    key: K,
-    live: FactValue<K> | null,
-  ): Promise<FactValue<K> | null> => {
-    const { continuingOn, snapshot } = await loadBase();
-    const applied = applySandboxFact(current ?? snapshot, key, live, { continuingOn, visibleIds });
-    current = applied.snapshot;
-    if (applied.tail) (tail as Record<string, unknown>)[key] = applied.tail;
-    return applied.rendered;
-  };
+  let tail: { value: UploadedFiles | null } | undefined;
 
   return {
     wrap: (providers: ContextFactProviders): ContextFactProviders => {
-      const { listSandboxFiles, resolveSandboxPersistence } = providers;
+      const { listSandboxFiles } = providers;
+      if (!listSandboxFiles) return providers;
       return {
         ...providers,
-        ...(resolveSandboxPersistence && {
-          resolveSandboxPersistence: async () =>
-            (await resolveFact('placement', (await resolveSandboxPersistence()) ?? null)) ??
-            undefined,
-        }),
-        ...(listSandboxFiles && {
-          listSandboxFiles: async (id: string) =>
-            (await resolveFact('uploadedFiles', toFileFacts((await listSandboxFiles(id)) ?? []))) ??
-            undefined,
-        }),
+        listSandboxFiles: async (id: string) => {
+          const live = toFileFacts((await listSandboxFiles(id)) ?? []);
+          const { continuingOn, snapshot } = await loadBase();
+          const applied = applyUploadedFiles(snapshot, live, { continuingOn, visibleIds });
+          current = applied.snapshot;
+          tail = applied.tail;
+          return applied.rendered ?? undefined;
+        },
       };
     },
 
@@ -369,7 +313,7 @@ export const createSandboxContextResolver = ({
       const changesByMessage = sandboxChangesByMessage(current);
       return {
         ...(changesByMessage && { changesByMessage }),
-        ...((tail.placement || tail.uploadedFiles) && { tail: sandboxChangesTailFragment(tail) }),
+        ...(tail && { tail: sandboxChangesTailFragment(tail.value) }),
       };
     },
   };

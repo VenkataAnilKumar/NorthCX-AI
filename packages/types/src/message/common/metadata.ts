@@ -24,13 +24,6 @@ const ToolWorkRegistrationSchema: z.ZodType<WorkRegistrationIntent> = z.union([
     type: z.literal('task'),
   }),
   z.object({
-    args: z.record(z.string(), z.unknown()).optional(),
-    data: z.unknown(),
-    provider: z.string(),
-    toolName: z.string(),
-    type: z.literal('skill'),
-  }),
-  z.object({
     action: z.literal('register'),
     document: z.object({
       agentDocumentId: z.string().nullish(),

@@ -37,7 +37,7 @@ const {
   mockGetModelMetadata,
   mockGetUserPreference,
   mockIsAgentSignalEnabledForUser,
-  mockIsSandboxAvailableForUser,
+  mockIsSandboxConfigured,
   mockMessageCreate,
   mockMessageQuery,
   mockResolveTask,
@@ -51,7 +51,7 @@ const {
   mockGetModelMetadata: vi.fn(),
   mockGetUserPreference: vi.fn(),
   mockIsAgentSignalEnabledForUser: vi.fn(),
-  mockIsSandboxAvailableForUser: vi.fn(),
+  mockIsSandboxConfigured: vi.fn(),
   mockMessageCreate: vi.fn(),
   mockMessageQuery: vi.fn(),
   mockResolveTask: vi.fn(),
@@ -62,18 +62,8 @@ const {
   },
 }));
 
-vi.mock('@/server/services/sandbox/availability', () => ({
-  isSandboxAvailableForUser: mockIsSandboxAvailableForUser,
-}));
-
 vi.mock('@/envs/tools', () => ({
   toolsEnv: mockToolsEnv,
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/database/models/message', () => ({
@@ -190,32 +180,6 @@ vi.mock('@/database/models/task', () => ({
   }),
 }));
 
-// The run's project: coordinated by `agent-coordinator`, one member, no knowledge.
-vi.mock('@/database/models/project', () => ({
-  ProjectModel: vi.fn().mockImplementation(function () {
-    const project = {
-      coordinatorAgentId: 'agent-coordinator',
-      id: 'project-1',
-      identifier: 'APO',
-      name: 'Apollo',
-      status: 'active',
-    };
-    return {
-      findById: vi.fn().mockResolvedValue(project),
-      getEnabledKnowledgeBaseIds: vi.fn().mockResolvedValue([]),
-      listAgents: vi.fn().mockResolvedValue([
-        {
-          agent: { id: 'agent-coordinator', title: 'Coordinator' },
-          binding: { enabled: true, role: 'coordinator' },
-        },
-      ]),
-      listKnowledgeBases: vi.fn().mockResolvedValue([]),
-      listTasks: vi.fn().mockResolvedValue([]),
-      resolveCoordinatorAgents: vi.fn(async (items: unknown[]) => items),
-    };
-  }),
-}));
-
 vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return {
@@ -224,12 +188,8 @@ vi.mock('@/server/services/agentRuntime', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-    };
-  }),
+vi.mock('@/server/services/sandbox/deployment', () => ({
+  isSandboxConfigured: mockIsSandboxConfigured,
 }));
 
 vi.mock('@/server/services/composio', () => ({
@@ -308,7 +268,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     mockMessageCreate.mockResolvedValue({ id: 'msg-1' });
     mockMessageQuery.mockResolvedValue([]);
     mockIsAgentSignalEnabledForUser.mockResolvedValue(true);
-    mockIsSandboxAvailableForUser.mockResolvedValue(true);
+    mockIsSandboxConfigured.mockReturnValue(true);
     mockResolveTask.mockResolvedValue(null);
     mockToolState.enabledToolIds = [];
     mockGetUserSettings.mockResolvedValue({ general: { responseLanguage: 'en-US' } });
@@ -824,7 +784,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
   });
 
   it('should leave the page agent out in page scope when no sandbox is available', async () => {
-    mockIsSandboxAvailableForUser.mockResolvedValue(false);
+    mockIsSandboxConfigured.mockReturnValue(false);
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-custom',

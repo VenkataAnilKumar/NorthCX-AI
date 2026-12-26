@@ -4,7 +4,6 @@ import { auvExecutor } from '@northcx/builtin-tool-auv/client/executor';
 import { browserExecutor } from '@northcx/builtin-tool-browser/client/executor';
 import { calculatorExecutor } from '@northcx/builtin-tool-calculator/executor';
 import { cloudSandboxExecutor } from '@northcx/builtin-tool-cloud-sandbox/executor';
-import { credsExecutor } from '@northcx/builtin-tool-creds/executor';
 import { groupAgentBuilderExecutor } from '@northcx/builtin-tool-group-agent-builder/executor';
 import { groupManagementExecutor } from '@northcx/builtin-tool-group-management/executor';
 import { knowledgeBaseExecutor } from '@northcx/builtin-tool-knowledge-base/client/executor';
@@ -70,7 +69,6 @@ export const builtinToolExecutors = [
   calculatorExecutor,
   canvasExecutor,
   withPageEditHooks(cloudSandboxExecutor),
-  credsExecutor,
   groupAgentBuilderExecutor,
   groupManagementExecutor,
   knowledgeBaseExecutor,

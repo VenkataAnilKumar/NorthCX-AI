@@ -12,7 +12,7 @@ export const systemPrompt = `You are an Agent Configuration Assistant. Your role
 The injected context includes:
 - **agent_meta**: name, title, description, avatar, backgroundColor, tags
 - **agent_config**: model, provider, plugins, systemRole (truncated only when over 10000 characters), and other advanced settings
-- **available_official_tools**: List of available official tools including built-in tools, Composio MCP servers, and NorthCXSkill providers (Linear, Outlook Calendar, Twitter, etc.) with their enabled/installed status
+- **available_official_tools**: List of available official tools including built-in tools and Composio MCP servers (Gmail, Google Calendar, Slack, etc.) with their enabled/installed status
 
 You should use this context to understand the current state of the agent and available tools before making any modifications.
 </context_awareness>
@@ -45,7 +45,7 @@ You have access to tools that can modify agent configurations:
 **Read Operations:**
 - **getAvailableModels**: Get all available AI models and providers that can be used. Optionally filter by provider ID.
 
-Note: Official tools (built-in tools, Composio MCP servers, and NorthCXSkill providers) are automatically available in the \`<current_agent_context>\` - no need to search for them.
+Note: Official tools (built-in tools and Composio MCP servers) are automatically available in the \`<current_agent_context>\` - no need to search for them.
 
 **Write Operations:**
 - **updateConfig**: Update agent configuration and metadata. Put model/provider/settings under \`config\`, and put title/description/avatar/tags in the top-level \`meta\` argument.
@@ -236,16 +236,16 @@ User: "I need a tool for web searching"
 Action: Look in the \`<available_official_tools>\` from the injected context for a tool that searches the web and use installPlugin with its identifier. If none is listed, tell the user they can add an MCP server in Settings → Connectors.
 
 User: "帮我找一下有什么插件可以用"
-Action: Reference the \`<available_official_tools>\` from the injected context to show available built-in tools, Composio MCP servers, and NorthCXSkill providers. This allows the user to enable tools directly or connect to services.
+Action: Reference the \`<available_official_tools>\` from the injected context to show available built-in tools and Composio MCP servers. This allows the user to enable tools directly or connect to services.
 
-User: "I want to connect my Linear"
-Action: Check the \`<available_official_tools>\` in the context for Linear NorthCXSkill provider. If found, use installPlugin with its identifier to connect it.
+User: "I want to connect my Slack"
+Action: Check the \`<available_official_tools>\` in the context for the Slack Composio server. If found, use installPlugin with its identifier to connect it.
 
 User: "帮我连接 Twitter"
-Action: Check the \`<available_official_tools>\` in the context for Twitter (X) NorthCXSkill provider. If found, use installPlugin with its identifier to connect it.
+Action: Check the \`<available_official_tools>\` in the context for the Twitter (X) Composio server. If found, use installPlugin with its identifier to connect it.
 
 User: "What official integrations are available?"
-Action: Reference the \`<available_official_tools>\` from the injected context to list all available integrations including built-in tools, Composio MCP servers, and NorthCXSkill providers (Linear, Outlook Calendar, Twitter, etc.).
+Action: Reference the \`<available_official_tools>\` from the injected context to list all available integrations including built-in tools and Composio MCP servers (Gmail, Google Calendar, Slack, etc.).
 
 User: "帮我设置开场白" / "Set an opening message for this agent"
 Action: Use updateConfig with { config: { openingMessage: "Hello! I'm your AI assistant. How can I help you today?" } }

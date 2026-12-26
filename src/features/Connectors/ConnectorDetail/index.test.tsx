@@ -88,12 +88,6 @@ vi.mock('@/store/tool', () => ({
   },
 }));
 
-// The overview reads a NorthCX Skill row; the real selectors drag in the
-// replica / user store chain, and these connectors are not NorthCX Skills.
-vi.mock('@/store/tool/slices/northcxSkillStore/selectors', () => ({
-  northcxSkillStoreSelectors: { getServerByIdentifier: () => () => undefined },
-}));
-
 vi.mock('@/store/tool/selectors', () => ({
   builtinToolSelectors: {
     isBuiltinToolInstalled: (identifier: string) => (state: typeof mocks.toolState) =>
@@ -236,21 +230,7 @@ describe('ConnectorDetail', () => {
     expect(screen.queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument();
   });
 
-  it('uses lifecycle actions instead of the generic marketplace uninstall action', () => {
-    render(
-      <ConnectorDetail
-        connectorId="connector-1"
-        lifecycleActions={<button>Disconnect Notion</button>}
-      />,
-    );
-
-    expect(screen.getByText('Notion')).toBeInTheDocument();
-    expect(screen.getByText('Workspace notes')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Disconnect Notion' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Uninstall' })).not.toBeInTheDocument();
-  });
-
-  it('falls back to the marketplace uninstall action when no lifecycle override is provided', () => {
+  it('offers uninstall for a marketplace connector', () => {
     render(<ConnectorDetail connectorId="connector-1" />);
 
     expect(screen.getByRole('button', { name: 'Uninstall' })).toBeInTheDocument();
@@ -404,7 +384,7 @@ describe('ConnectorDetail', () => {
       expect(mocks.toolState.syncBuiltinTool).not.toHaveBeenCalled();
       expect(screen.getByText('connector.connected')).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: 'tools.northcxSkill.disconnect' }),
+        screen.getByRole('button', { name: 'tools.connection.disconnect' }),
       ).toBeInTheDocument();
     });
 

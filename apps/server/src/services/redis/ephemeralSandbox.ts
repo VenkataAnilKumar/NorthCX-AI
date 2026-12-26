@@ -7,7 +7,7 @@ const getClient = () => getRedisServiceClient('northcx');
 /** Long enough that reopening an old conversation still finds its record. */
 const TTL_SECONDS = 30 * 24 * 60 * 60;
 
-const FIELDS = ['activeAt', 'aliveAt', 'keepAliveUntil', 'recycledAt'] as const;
+const FIELDS = ['activeAt', 'aliveAt', 'recycledAt'] as const;
 type Field = (typeof FIELDS)[number];
 
 /**
@@ -18,15 +18,12 @@ type Field = (typeof FIELDS)[number];
  *
  * - `activeAt` — the agent last used it (and so it holds the agent's files);
  * - `aliveAt` — any call last reached it without the session being recreated;
- * - `keepAliveUntil` — the execution plane holds it past its idle window until
- *   then, because a long-running agent was started in it;
  * - `recycledAt` — a read found the session recreated, so what the agent wrote
  *   is gone until the agent works there again.
  */
 export interface EphemeralSandboxActivity {
   activeAt?: number;
   aliveAt?: number;
-  keepAliveUntil?: number;
   recycledAt?: number;
 }
 
@@ -71,21 +68,12 @@ export const ephemeralSandbox = {
     return Object.keys(record).length > 0 ? record : null;
   },
 
-  /**
-   * The agent's run used the sandbox: its files are there now. `keepAliveUntil`
-   * when the call started an agent the execution plane keeps the sandbox alive
-   * for, which then works there without calling back through here.
-   */
-  recordAgentActivity: (
-    userId: string,
-    topicId: string,
-    { keepAliveUntil }: { keepAliveUntil?: number } = {},
-  ) => {
+  /** The agent's run used the sandbox: its files are there now. */
+  recordAgentActivity: (userId: string, topicId: string) => {
     const now = Date.now();
     return stamp(userId, topicId, {
       activeAt: now,
       aliveAt: now,
-      ...(keepAliveUntil && { keepAliveUntil }),
     });
   },
 

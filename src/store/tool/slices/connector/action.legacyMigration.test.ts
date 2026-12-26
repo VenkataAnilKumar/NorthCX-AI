@@ -20,9 +20,6 @@ vi.mock('@/libs/trpc/client', () => ({
       syncTools: { mutate: vi.fn() },
       syncToolsFromClientById: { mutate: vi.fn() },
     },
-    market: {
-      getMcpManifest: { query: vi.fn(async () => ({ tools: [{ name: 'search' }] })) },
-    },
     plugin: {
       getPlugins: { query: vi.fn() },
       removePlugin: { mutate: vi.fn() },
@@ -108,20 +105,18 @@ describe('legacy MCP migration with the connector and plugin stores', () => {
     });
   });
 
-  it('syncs a cloud manifest from the saved transport before the connector is in the list', async () => {
+  it('keeps a plugin that ran on the removed marketplace and says what to do instead', async () => {
     const cloud = {
       ...legacy,
       customParams: { mcp: { type: 'cloud', url: 'https://example.com/mcp' } },
     } satisfies NorthCXToolCustomPlugin;
-    await useToolStore.getState().migrateLegacyPlugin(cloud, cloud);
-    expect(connector.syncToolsFromClientById.mutate).toHaveBeenCalledWith({
-      id: 'created',
-      tools: [expect.objectContaining({ toolName: 'search' })],
-    });
-    expect(connector.syncTools.mutate).not.toHaveBeenCalled();
-    expect(connector.completeLegacyPluginMigration.mutate).toHaveBeenCalledWith({
-      identifier: 'legacy',
-    });
+
+    await expect(useToolStore.getState().migrateLegacyPlugin(cloud, cloud)).rejects.toThrow(
+      'Add it again by its own MCP server address',
+    );
+
+    expect(connector.delete.mutate).toHaveBeenCalledWith({ id: 'created' });
+    expect(connector.completeLegacyPluginMigration.mutate).not.toHaveBeenCalled();
   });
 
   it.each([true, false])(

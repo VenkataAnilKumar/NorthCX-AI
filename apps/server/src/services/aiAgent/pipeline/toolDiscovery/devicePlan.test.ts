@@ -5,8 +5,7 @@ import { resolveDevicePlan } from './devicePlan';
 const mocks = vi.hoisted(() => ({
   deviceSystemInfo: vi.fn(),
   findWakeableManagedDevices: vi.fn(),
-  getSandboxDeployment: vi.fn(),
-  isTrustedClientEnabled: vi.fn(),
+  isSandboxConfigured: vi.fn(),
   updateMessage: vi.fn(),
   wakeManagedDevice: vi.fn(),
 }));
@@ -16,11 +15,7 @@ vi.mock('@/server/utils/scheduleAfterResponse', () => ({
 }));
 
 vi.mock('@/server/services/sandbox/deployment', () => ({
-  getSandboxDeployment: mocks.getSandboxDeployment,
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  isTrustedClientEnabled: mocks.isTrustedClientEnabled,
+  isSandboxConfigured: mocks.isSandboxConfigured,
 }));
 
 vi.mock('@/server/services/deviceGateway/managedDeviceWake', () => ({
@@ -62,8 +57,7 @@ beforeEach(() => {
   mocks.findWakeableManagedDevices.mockResolvedValue([]);
   mocks.wakeManagedDevice.mockResolvedValue(true);
   mocks.deviceSystemInfo.mockResolvedValue({ supportedTools: [] });
-  mocks.getSandboxDeployment.mockReturnValue('market');
-  mocks.isTrustedClientEnabled.mockReturnValue(true);
+  mocks.isSandboxConfigured.mockReturnValue(true);
 });
 
 describe('resolveDevicePlan — web default for an agent with no stored target', () => {
@@ -77,10 +71,7 @@ describe('resolveDevicePlan — web default for an agent with no stored target',
 
   it('falls back to auto when the deployment has no default sandbox', async () => {
     const auto = { deviceId: 'device-a', kind: 'device', target: 'auto' };
-    mocks.isTrustedClientEnabled.mockReturnValue(false);
-    expect((await resolveDevicePlan(deps, ctx({}), input(), devices)).executionPlan).toEqual(auto);
-
-    mocks.getSandboxDeployment.mockReturnValue('unconfigured');
+    mocks.isSandboxConfigured.mockReturnValue(false);
     expect((await resolveDevicePlan(deps, ctx({}), input(), devices)).executionPlan).toEqual(auto);
   });
 

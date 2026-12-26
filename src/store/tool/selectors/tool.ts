@@ -1,5 +1,5 @@
 import { getBuiltinRenderDisplayControl } from '@northcx/builtin-tools/displayControls';
-import { getComposioAppByIdentifier, getNorthCXSkillProviderById, isDesktop } from '@northcx/const';
+import { getComposioAppByIdentifier, isDesktop } from '@northcx/const';
 import {
   manifestBaseIdentifier,
   type RenderDisplayControl,
@@ -26,15 +26,12 @@ import { agentSkillsSelectors } from '../slices/agentSkills/selectors';
 import { builtinToolSelectors } from '../slices/builtin/selectors';
 import { ComposioServerStatus } from '../slices/composioStore';
 import { composioIdsOutsideRun, connectorSelectors } from '../slices/connector/selectors';
-import { northcxSkillStoreSelectors } from '../slices/northcxSkillStore';
-import { NorthCXSkillStatus } from '../slices/northcxSkillStore/types';
 import { pluginSelectors } from '../slices/plugin/selectors';
 
 const metaList = (s: ToolStoreState): NorthCXToolMeta[] => {
   const pluginList = pluginSelectors.installedPluginMetaList(s) as NorthCXToolMeta[];
-  const northcxSkillList = northcxSkillStoreSelectors.metaList(s) as NorthCXToolMeta[];
 
-  return builtinToolSelectors.metaList(s).concat(pluginList).concat(northcxSkillList);
+  return builtinToolSelectors.metaList(s).concat(pluginList);
 };
 
 /**
@@ -45,9 +42,8 @@ const metaList = (s: ToolStoreState): NorthCXToolMeta[] => {
  */
 const discoverableMetaList = (s: ToolStoreState): NorthCXToolMeta[] => {
   const pluginList = pluginSelectors.installedPluginMetaList(s) as NorthCXToolMeta[];
-  const northcxSkillList = northcxSkillStoreSelectors.metaList(s) as NorthCXToolMeta[];
 
-  return builtinToolSelectors.discoverableMetaList(s).concat(pluginList).concat(northcxSkillList);
+  return builtinToolSelectors.discoverableMetaList(s).concat(pluginList);
 };
 
 const getMetaById =
@@ -174,10 +170,9 @@ export interface AvailableToolForDiscovery {
  *
  * Sources:
  * 1. Builtin tools (from s.builtinTools) — exclude non-discoverable, skills, platform-unavailable
- * 2. User-installed plugins (from s.installedPlugins) — exclude Composio/NorthCX Skill/agent skill overlap
+ * 2. User-installed plugins (from s.installedPlugins) — exclude Composio/agent skill overlap
  * 3. Composio MCP servers (connected) — description from COMPOSIO_APP_TYPES
- * 4. NorthCX Skill servers (connected) — description from NORTHCX_SKILL_PROVIDERS
- * 5. MCP connectors chat can run (custom, finished marketplace installs) that no
+ * 4. MCP connectors chat can run (custom, finished marketplace installs) that no
  *    entry above already lists — stdio ones only on desktop
  */
 const availableToolsForDiscovery = (
@@ -197,7 +192,6 @@ const availableToolsForDiscovery = (
     agentSkillsSelectors.getAgentSkills(s).map((skill) => skill.identifier),
   );
   const composioIds = new Set((s.composioServers || []).map((server) => server.identifier));
-  const northcxSkillIds = new Set((s.northcxSkillServers || []).map((server) => server.identifier));
 
   // 1. Builtin tools — directly from s.builtinTools
   const builtinItems = s.builtinTools
@@ -212,11 +206,10 @@ const availableToolsForDiscovery = (
 
   // 2. User-installed plugins — only full records: a plugin painted from the
   //    cached display projection has no connection yet, so it cannot be activated.
-  //    Exclude Composio, NorthCX Skill, and agent skill entries (they are handled in dedicated sources)
+  //    Exclude Composio and agent skill entries (they are handled in dedicated sources)
   const pluginItems = pluginSelectors
     .confirmedInstalledPlugins(s)
     .filter((p) => !composioIds.has(p.identifier))
-    .filter((p) => !northcxSkillIds.has(p.identifier))
     .filter((p) => !agentSkillIds.has(p.identifier))
     .filter((p) => !p.customParams?.composio) // extra safety for Composio plugins
     .filter((plugin) => isInstalledPluginAvailableInCurrentEnv(plugin))
@@ -239,16 +232,6 @@ const availableToolsForDiscovery = (
   const composioItems = (s.composioServers || [])
     .filter((server) => server.status === ComposioServerStatus.ACTIVE && server.tools?.length)
     .filter((server) => !composioOutsideRun.has(server.identifier))
-    // A connector identifier can have legacy Composio and current NorthCX
-    // connections at the same time. Tool discovery is identifier-based, so the
-    // canonical NorthCX connection must own the single visible entry.
-    .filter(
-      (server) =>
-        !s.northcxSkillServers?.some(
-          (item) =>
-            item.identifier === server.identifier && item.status === NorthCXSkillStatus.CONNECTED,
-        ),
-    )
     .map((server) => {
       const config = getComposioAppByIdentifier(server.identifier);
       return {
@@ -258,19 +241,7 @@ const availableToolsForDiscovery = (
       };
     });
 
-  // 4. NorthCX Skill servers (connected only)
-  const northcxSkillItems = (s.northcxSkillServers || [])
-    .filter((server) => server.status === NorthCXSkillStatus.CONNECTED)
-    .map((server) => {
-      const config = getNorthCXSkillProviderById(server.identifier);
-      return {
-        description: config?.description || '',
-        identifier: server.identifier,
-        name: config?.label || server.name,
-      };
-    });
-
-  // 5. MCP connectors, as the tools engine offers them: a connector's tool sets
+  // 4. MCP connectors, as the tools engine offers them: a connector's tool sets
   //    replace a same-identifier plugin row (`assembleManifestPool`), so the
   //    plugin's bare entry gives way to them. Stdio servers run only on a desktop.
   const builtinIds = new Set(builtinItems.map((item) => item.identifier));
@@ -297,7 +268,6 @@ const availableToolsForDiscovery = (
   const connectorBaseIds = new Set(connectorManifests.map(manifestBaseIdentifier));
   const connectorItems = connectorManifests
     .filter((manifest) => !composioIds.has(manifestBaseIdentifier(manifest)))
-    .filter((manifest) => !northcxSkillIds.has(manifestBaseIdentifier(manifest)))
     .map((manifest) => ({
       ...(manifestBaseIdentifier(manifest) !== manifest.identifier && {
         connectorIdentifier: manifestBaseIdentifier(manifest),
@@ -311,7 +281,6 @@ const availableToolsForDiscovery = (
     ...builtinItems,
     ...pluginItems.filter((item) => !connectorBaseIds.has(item.identifier)),
     ...composioItems,
-    ...northcxSkillItems,
     ...connectorItems,
   ];
 };

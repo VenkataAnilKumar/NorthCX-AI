@@ -2,8 +2,6 @@ import { createHmac } from 'node:crypto';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { MarketService } from '@/server/services/market';
-
 const decodeJITPayload = (authorization?: string) => {
   const token = authorization?.replace('Bearer ', '') || '';
   const [payload] = token.replace('obx_jit_v1.', '').split('.');
@@ -63,7 +61,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -117,7 +114,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -154,7 +150,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -190,7 +185,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -228,7 +222,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -273,7 +266,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -333,7 +325,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -404,7 +395,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -461,7 +451,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -526,7 +515,6 @@ describe('OnlyboxesSandboxProvider', () => {
 
     const { OnlyboxesSandboxProvider } = await import('./onlyboxes');
     const provider = new OnlyboxesSandboxProvider({
-      marketService: {} as MarketService,
       topicId: 'topic-1',
       userId: 'user-1',
     });

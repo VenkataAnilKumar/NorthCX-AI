@@ -15,11 +15,6 @@ const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: 
 
 vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
 
-// Mock trusted client to avoid server-side env access
-vi.mock('@/libs/trusted-client', (...args) =>
-  import('./testUtils').then((m) => (m.libsTrustedClientModule as (...a: any[]) => any)(...args)),
-);
-
 // Mock database and models
 vi.mock('@/server/services/file', (...args) =>
   import('./testUtils').then((m) => (m.serverServicesFileModule as (...a: any[]) => any)(...args)),

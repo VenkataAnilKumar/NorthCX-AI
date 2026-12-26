@@ -1,5 +1,4 @@
 import type { DBMessageItem } from '@northcx/types';
-import { withoutTopicCredentials } from '@northcx/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';
@@ -84,8 +83,6 @@ export const duplicateTopic = async (
           {
             ...originalTopic,
             ...COPIED_TOPIC_USAGE_RESET,
-            // Credential cards and the keys allowed on them belong to the source conversation.
-            metadata: withoutTopicCredentials(originalTopic.metadata),
             clientId: null,
             createdAt: copiedAt,
             id: idGenerator('topics'),

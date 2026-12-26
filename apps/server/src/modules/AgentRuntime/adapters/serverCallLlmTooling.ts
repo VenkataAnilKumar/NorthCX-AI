@@ -4,8 +4,6 @@ import {
   selectUserInterventionConfig,
 } from '@northcx/agent-runtime';
 import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
-import { builtinTools } from '@northcx/builtin-tools';
-import { ChannelIdentifier } from '@northcx/const';
 import {
   buildStepSkillDelta,
   buildStepToolDelta,
@@ -53,13 +51,12 @@ export interface ServerCallLlmTooling {
 
 /**
  * Tool-call names of the APIs that always wait for a person
- * (`humanIntervention: 'always'`: asking the user, the secure credential form…).
+ * (`humanIntervention: 'always'`: asking the user…).
  *
  * A run nobody can answer (headless: bots, cron, CLI, sub-agents; or one marked
  * `unattended`) turns every such call into a `human_intervention_unavailable`
  * refusal, so offering them only makes the model burn steps on calls that can
- * never succeed — a Feishu bot asked for the same credential form three times
- * in a row. Only the static policy is read: a dynamic resolver may still decide
+ * never succeed. Only the static policy is read: a dynamic resolver may still decide
  * `never` for the actual arguments, so those APIs stay.
  */
 const collectAlwaysInterventionToolNames = (resolved: ResolvedToolSet): Set<string> => {
@@ -72,35 +69,6 @@ const collectAlwaysInterventionToolNames = (resolved: ResolvedToolSet): Set<stri
     }
   }
   return names;
-};
-
-/**
- * Swap in a tool's own instructions for what an unattended run kept of it, where the tool provides
- * them (`resolveRestrictedManifest` with `unattended`): `northcx-creds` sends the model to the
- * Channel's credential card instead of the secure form, or, with no Channel, to say what is
- * missing. Tools without such instructions keep ToolResolver's: the full text plus the APIs this
- * run does not offer.
- */
-const applyUnattendedInstructions = (resolved: ResolvedToolSet): ResolvedToolSet => {
-  const channelApis = resolved.promptManifestMap[ChannelIdentifier]?.api.map(({ name }) => name);
-  let promptManifestMap = resolved.promptManifestMap;
-  for (const [identifier, manifest] of Object.entries(resolved.promptManifestMap)) {
-    if (manifest.api.length === resolved.manifestMap[identifier]?.api.length) continue;
-    const restricted = builtinTools
-      .find((tool) => tool.identifier === identifier)
-      ?.resolveRestrictedManifest?.({
-        allowedApiNames: manifest.api.map(({ name }) => name),
-        channelApis: channelApis ?? [],
-        restriction: 'unattended',
-      });
-    if (!restricted?.systemRole) continue;
-    if (promptManifestMap === resolved.promptManifestMap)
-      promptManifestMap = { ...promptManifestMap };
-    promptManifestMap[identifier] = { ...manifest, systemRole: restricted.systemRole };
-  }
-  return promptManifestMap === resolved.promptManifestMap
-    ? resolved
-    : { ...resolved, promptManifestMap };
 };
 
 const cannotWaitForHuman = (state: AgentState): boolean => {
@@ -147,13 +115,11 @@ export const resolveServerCallLlmTooling = (
   if (cannotWaitForHuman(state)) {
     const humanOnly = collectAlwaysInterventionToolNames(resolved);
     if (resolved.tools.some((tool) => humanOnly.has(tool.function.name))) {
-      resolved = applyUnattendedInstructions(
-        toolResolver.resolve(
-          operationToolSet,
-          stepDelta,
-          state.activatedStepTools ?? [],
-          resolved.tools.map((tool) => tool.function.name).filter((name) => !humanOnly.has(name)),
-        ),
+      resolved = toolResolver.resolve(
+        operationToolSet,
+        stepDelta,
+        state.activatedStepTools ?? [],
+        resolved.tools.map((tool) => tool.function.name).filter((name) => !humanOnly.has(name)),
       );
     }
   }

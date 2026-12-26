@@ -29,7 +29,6 @@ import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
 } from '../Contexts/message-action-context';
-import CredentialRequests from '../CredentialRequests';
 import MessageWorks from '../MessageWorks';
 import DirectMentionProgress, { DirectMentionStatus } from './components/DirectMentionProgress';
 import InterruptedHint from './components/InterruptedHint';
@@ -77,7 +76,6 @@ const AssistantMessage = memo<AssistantMessageProps>(
     } = item;
 
     const avatar = useAgentMeta(agentId);
-    const credentialMessageIds = useMemo(() => [id], [id]);
 
     // Get editing, generating, creating, and interrupted state from ConversationStore
     const editing = useConversationStore(messageStateSelectors.isMessageEditing(id));
@@ -205,12 +203,7 @@ const AssistantMessage = memo<AssistantMessageProps>(
             <MessageWorks rootOperationId={metadata.work.rootOperationId} />
           ) : undefined
         }
-        belowMessage={
-          <>
-            {hasEmptyErrorMessage ? footerRender : undefined}
-            <CredentialRequests agentId={agentId} messageIds={credentialMessageIds} />
-          </>
-        }
+        belowMessage={hasEmptyErrorMessage ? footerRender : undefined}
         messageExtra={
           <>
             {interrupted && <InterruptedHint />}

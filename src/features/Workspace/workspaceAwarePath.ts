@@ -51,13 +51,8 @@ export const WORKSPACE_SETTINGS_TABS: ReadonlySet<string> = new Set([
   'connector',
   // Personal conversation preferences, reachable by every member.
   'conversation',
-  'credential',
-  // Legacy alias for `credential` — the routers keep a redirect, so prefixed
-  // deep-links still land on `/:slug/settings/credential`.
-  'creds',
   'credits',
   'devices',
-  'drive',
   'general',
   'hotkey',
   // Legacy alias: integrations are connectors now; the routers keep a redirect,

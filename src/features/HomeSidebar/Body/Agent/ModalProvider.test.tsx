@@ -41,10 +41,6 @@ vi.mock('@/components/MemberSelectionModal', () => ({
     open ? <div>Deferred member selection</div> : null,
 }));
 
-vi.mock('@/features/CreatePlatformAgent', () => ({
-  default: () => null,
-}));
-
 vi.mock('@/features/EditingPopover', () => ({
   default: () => null,
 }));

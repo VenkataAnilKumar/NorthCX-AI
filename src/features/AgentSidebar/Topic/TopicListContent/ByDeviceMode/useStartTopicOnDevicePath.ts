@@ -11,8 +11,6 @@ import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
-import { setPendingSandboxSelection } from '@/store/chat/pendingSandboxSelection';
-import { setPendingTopicRepos } from '@/store/chat/pendingTopicRepos';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 
@@ -104,10 +102,6 @@ export const useStartTopicOnDevicePath = ({
           if (!saved) return;
         }
         await commitAgentDefault(path, { deviceId, rethrow: true, showErrorMessage: false });
-        // A cloud repository or sandbox storage picked in an earlier blank
-        // composer would outrank the folder on the first send.
-        setPendingTopicRepos(agentId, []);
-        setPendingSandboxSelection(agentId);
         openDraft();
       } catch (error) {
         console.error('Failed to start a topic in the folder', error);

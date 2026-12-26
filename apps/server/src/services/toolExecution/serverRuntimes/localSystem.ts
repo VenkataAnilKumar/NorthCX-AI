@@ -11,7 +11,6 @@ import {
   isDeviceUnreachableResult,
 } from '@/server/services/deviceGateway/managedDeviceWake';
 import { buildShellCompletion } from '@/server/services/deviceGateway/toolCallCompletion';
-import { runWithDeviceCredential } from '@/server/services/managedDeviceCredential/tools';
 import {
   buildDeviceLhEnv,
   signDeviceRunToken,
@@ -109,13 +108,6 @@ export const localSystemRuntime: ServerRuntimeRegistration = {
     for (const api of LocalSystemManifest.api) {
       const workingDirArg = WORKING_DIR_ARG[api.name];
       proxy[api.name] = async (args: any) => {
-        if (
-          api.name === LocalSystemApiName.runCommand &&
-          args &&
-          Object.hasOwn(args, 'credentialKey')
-        ) {
-          return runWithDeviceCredential(context, args);
-        }
         // A home- or system-wide search holds the run for minutes and the
         // approval blacklist does not stop it in an auto-run session, so it
         // is answered here, before it reaches the device.

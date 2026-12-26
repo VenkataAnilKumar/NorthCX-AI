@@ -4,12 +4,11 @@ import { Alert, Button, Flexbox } from '@lobehub/ui';
 import { SETUP_GUIDE } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
-import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
-type UnavailableReason = 'marketUnauthorized' | 'noGateway' | 'sandboxUnconfigured';
+type UnavailableReason = 'noGateway' | 'sandboxUnconfigured';
 
 /**
  * Why the page agent can't edit the page here: it runs on the server
@@ -20,42 +19,32 @@ const usePageAgentUnavailableReason = (): UnavailableReason | undefined => {
   const gatewayReady = useServerConfigStore(
     (s) => !!s.serverConfig.agentGatewayUrl && serverConfigSelectors.enableGatewayMode(s),
   );
-  const sandbox = useServerConfigStore(serverConfigSelectors.sandbox);
-  const { isAuthenticated, isLoading } = useMarketAuth();
+  const sandboxReady = useServerConfigStore(serverConfigSelectors.enableSandbox);
 
   if (!gatewayReady) return 'noGateway';
-  if (sandbox === 'unconfigured') return 'sandboxUnconfigured';
-  if (sandbox === 'market' && !isAuthenticated && !isLoading) return 'marketUnauthorized';
+  if (!sandboxReady) return 'sandboxUnconfigured';
 };
 
 const PageAgentUnavailableAlert = () => {
   const { t } = useTranslation('file');
   const reason = usePageAgentUnavailableReason();
-  const { signIn } = useMarketAuth();
   const dismissId = `page-agent-unavailable:${reason}`;
   const dismissed = useGlobalStore(systemStatusSelectors.isBannerDismissed(dismissId));
   const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);
 
   if (!reason || dismissed) return null;
 
-  const action =
-    reason === 'marketUnauthorized' ? (
-      <Button size={'small'} onClick={() => void signIn('sandbox')}>
-        {t('pageEditor.agentUnavailable.connectMarket')}
-      </Button>
-    ) : (
-      <Button href={SETUP_GUIDE} size={'small'} target={'_blank'}>
-        {t('pageEditor.agentUnavailable.viewDocs')}
-      </Button>
-    );
-
   return (
     <Flexbox paddingBlock={8} paddingInline={16}>
       <Alert
         showIcon
-        action={action}
         title={t(`pageEditor.agentUnavailable.${reason}`)}
         type="info"
+        action={
+          <Button href={SETUP_GUIDE} size={'small'} target={'_blank'}>
+            {t('pageEditor.agentUnavailable.viewDocs')}
+          </Button>
+        }
         closable={{
           onClose: () => {
             const current = useGlobalStore.getState().status.dismissedBannerIds || [];

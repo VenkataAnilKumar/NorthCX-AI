@@ -19,7 +19,6 @@ const {
   mockFindByIds,
   mockGetAgentConfig,
   mockGetComposioManifests,
-  mockGetNorthCXSkillManifests,
   mockGetUserSettings,
   mockMessageCreate,
   mockPluginQuery,
@@ -34,7 +33,6 @@ const {
   mockFindByIds: vi.fn(),
   mockGetAgentConfig: vi.fn(),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockGetUserSettings: vi.fn(),
   mockMessageCreate: vi.fn(),
   // Installed MCP plugin rows; empty unless a test seeds one.
@@ -51,12 +49,6 @@ vi.mock('@/database/models/file', () => ({
       findByIds: mockFindByIds,
     };
   }),
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/database/models/message', () => ({
@@ -150,14 +142,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return {
       createOperation: mockCreateOperation,
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -454,18 +438,9 @@ describe('discoverTools - share gate blocks ungranted connectors early', () => {
       type: 'builtin',
     });
 
-    it('lists NorthCX Skill tools only for granted providers', async () => {
-      await visitorTurn([{ identifier: 'northcx-calculator' }, { identifier: 'linear' }]);
-
-      expect(mockGetNorthCXSkillManifests).toHaveBeenCalledWith(
-        expect.objectContaining({ providerIds: ['linear'] }),
-      );
-    });
-
-    it('does not ask the Market about the creator connections without an extension grant', async () => {
+    it('does not read the creator connections without an extension grant', async () => {
       await visitorTurn([{ identifier: 'northcx-calculator' }]);
 
-      expect(mockGetNorthCXSkillManifests).not.toHaveBeenCalled();
       expect(mockGetComposioManifests).not.toHaveBeenCalled();
     });
 
@@ -501,9 +476,6 @@ describe('discoverTools - share gate blocks ungranted connectors early', () => {
         identifiers: ['linear'],
         installedPlugins: expect.anything(),
       });
-      expect(mockGetNorthCXSkillManifests).toHaveBeenCalledWith(
-        expect.objectContaining({ providerIds: ['linear'] }),
-      );
     });
   });
 });

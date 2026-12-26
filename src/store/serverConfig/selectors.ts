@@ -13,7 +13,7 @@ export const serverConfigSelectors = {
   devicesAvailable,
   /** An assistant can work somewhere other than this server: on a device or in our own sandbox. */
   environmentsAvailable: (s: ServerConfigStore) =>
-    devicesAvailable(s) || s.serverConfig.sandbox === 'onlyboxes',
+    devicesAvailable(s) || s.serverConfig.enableSandbox === true,
   disableEmailPassword: (s: ServerConfigStore) => s.serverConfig.disableEmailPassword || false,
   enableBusinessFeatures: (s: ServerConfigStore) => s.serverConfig.enableBusinessFeatures || false,
   enableEmailVerification: (s: ServerConfigStore) =>
@@ -25,17 +25,12 @@ export const serverConfigSelectors = {
     s.featureFlags.enableManagedCloudDevice === true,
   enableGatewayMode: (s: ServerConfigStore) => s.serverConfig.enableGatewayMode || false,
   enableTopicPreview: (s: ServerConfigStore) => s.featureFlags.enableTopicPreview === true,
-  enableNorthCXSkill: (s: ServerConfigStore) => s.serverConfig.enableNorthCXSkill || false,
   enableMagicLink: (s: ServerConfigStore) => s.serverConfig.enableMagicLink || false,
   /** Runtime flag `mcp_apps`: MCP Apps views in the conversation. */
   enableMcpApps: (s: ServerConfigStore) => s.featureFlags.enableMcpApps === true,
   enableWebhook: (s: ServerConfigStore) => s.featureFlags.enableWebhook === true,
   enableAgentKnowledgeSpace: (s: ServerConfigStore) =>
     s.featureFlags.enableAgentKnowledgeSpace === true,
-  enableMarketTrustedClient: (s: ServerConfigStore) =>
-    s.serverConfig.enableMarketTrustedClient || false,
-  /** The vault keeps its credentials in the marketplace, so it needs one. */
-  marketplaceConfigured: (s: ServerConfigStore) => s.serverConfig.marketplaceConfigured === true,
   enableWorkspacePageCollab: (s: ServerConfigStore) =>
     s.serverConfig.enableWorkspacePageCollab || false,
   enableUploadFileToServer: (s: ServerConfigStore) => s.serverConfig.enableUploadFileToServer,
@@ -45,6 +40,6 @@ export const serverConfigSelectors = {
   isMobile: (s: ServerConfigStore) => s.isMobile || false,
   oAuthSSOProviders: (s: ServerConfigStore) => s.serverConfig.oAuthSSOProviders,
   oidcIssuer: (s: ServerConfigStore) => s.serverConfig.oidcIssuer,
-  sandbox: (s: ServerConfigStore) => s.serverConfig.sandbox ?? 'market',
+  enableSandbox: (s: ServerConfigStore) => s.serverConfig.enableSandbox === true,
   multimodalUnderstanding: (s: ServerConfigStore) => s.serverConfig.multimodalUnderstanding,
 };

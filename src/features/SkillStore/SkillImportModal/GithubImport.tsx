@@ -1,4 +1,4 @@
-import { Button, Flexbox, Icon, Input, Tag, Text, useModalContext } from '@lobehub/ui';
+import { Alert, Button, Flexbox, Icon, Input, Tag, Text, useModalContext } from '@lobehub/ui';
 import { GithubIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import AsyncError from '@/components/AsyncError';
 import { densityTokens } from '@/styles/density.stylex';
 
-import { GithubImportRecovery } from './GithubImportRecovery';
 import { GithubSkillPicker } from './GithubSkillPicker';
 import { canImportCandidate } from './githubSkillSelection';
 import type { useGithubSkillImport } from './useGithubSkillImport';
@@ -33,7 +32,7 @@ const styles = stylex.create({
 });
 
 export const GithubImport = ({ state }: { state: ReturnType<typeof useGithubSkillImport> }) => {
-  const { t } = useTranslation(['setting', 'common']);
+  const { t } = useTranslation(['setting', 'common', 'error']);
   const { close } = useModalContext();
   const {
     canCreate,
@@ -61,8 +60,8 @@ export const GithubImport = ({ state }: { state: ReturnType<typeof useGithubSkil
   const failureCount = results.filter((item) =>
     ['failed', 'conflict', 'forbidden'].includes(item.status),
   ).length;
-  const error = failure?.recovery ? (
-    <GithubImportRecovery recovery={failure.recovery} onConnected={state.resumeAfterConnect} />
+  const error = failure?.notFound ? (
+    <Alert title={t('error:import.github.notFound')} type="warning" />
   ) : (
     failure && (
       <AsyncError

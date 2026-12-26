@@ -844,52 +844,6 @@ const connectorCoreRouter = router({
     }),
 
   /**
-   * Sync tools from a client-provided list (for NorthCX OAuth skills, Composio, etc.
-   * that already have their tool list available on the client side).
-   * Idempotent — safe to call whenever the detail panel opens.
-   */
-  // Bootstrap syncs run on detail-panel open for every role; viewer
-  // restrictions are handled inside upsertConnectorEntry (read-only for
-  // existing rows, no creation).
-  syncToolsFromClient: connectorProcedure
-    .input(
-      z.object({
-        identifier: z.string().min(1),
-        name: z.string().min(1),
-        sourceType: z.enum([
-          ConnectorSourceType.builtin,
-          ConnectorSourceType.custom,
-          ConnectorSourceType.marketplace,
-        ]),
-        tools: z.array(
-          z.object({
-            description: z.string().optional(),
-            inputSchema: z.record(z.string(), z.unknown()).optional(),
-            toolName: z.string(),
-          }),
-        ),
-      }),
-    )
-    .mutation(async ({ input, ctx }) => {
-      const { connectorId, writable } = await upsertConnectorEntry(ctx, {
-        identifier: input.identifier,
-        name: input.name,
-        sourceType: input.sourceType,
-      });
-      if (!writable) return { connectorId, toolCount: 0 };
-
-      const syncInputs = input.tools.map((t) => ({
-        crudType: inferCrudType(t.toolName),
-        description: t.description,
-        inputSchema: t.inputSchema,
-        toolName: t.toolName,
-      }));
-
-      await ctx.connectorToolModel.upsertMany(connectorId, syncInputs);
-      return { connectorId, toolCount: syncInputs.length };
-    }),
-
-  /**
    * Sync a client-fetched tool list into an EXISTING connector row. This is the
    * install/refresh path for connectors the cloud server cannot reach itself:
    * stdio MCP (the binary lives on the user's machine) and local/private-network
@@ -941,7 +895,7 @@ const connectorCoreRouter = router({
     }),
 
   /**
-   * Bootstrap a connector entry for a builtin tool (northcx-creds, northcx-local-system, etc.)
+   * Bootstrap a connector entry for a builtin tool (northcx-local-system, etc.)
    * by reading its manifest from @northcx/builtin-tools.
    * Idempotent — safe to call on every open of the detail panel.
    */

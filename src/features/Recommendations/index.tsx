@@ -1,14 +1,7 @@
-import { Button, Flexbox, Text } from '@lobehub/ui';
-import { RefreshCw } from 'lucide-react';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { Flexbox, Text } from '@lobehub/ui';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { DailyBriefRecommendations } from '@/business/client/DailyBriefRecommendations';
-import {
-  type DailyBriefRecommendationsUIState,
-  useDailyBriefRecommendationsUI,
-} from '@/business/client/useDailyBriefRecommendationsUI';
-import { ICON_SIZE } from '@/const/iconSize';
 import GroupBlock from '@/features/Home/components/GroupBlock';
 import RailCard from '@/features/Home/components/RailCard';
 import { useGlobalStore } from '@/store/global';
@@ -16,22 +9,16 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 
 import { useEligibleActions } from './hooks/useEligibleActions';
 import { RecommendationCard } from './RecommendationCard';
-import { spinHoldMs } from './spinHold';
 import { styles } from './style';
-
-const isTaskTemplatesVisible = (state: DailyBriefRecommendationsUIState): boolean =>
-  state.mode !== 'hidden';
 
 const useSuggestionsHidden = (): boolean =>
   useGlobalStore(systemStatusSelectors.hiddenHomeWidgets).includes('suggestions');
 
 export const useRecommendationsVisible = (): boolean => {
   const hidden = useSuggestionsHidden();
-  const taskTemplatesState = useDailyBriefRecommendationsUI();
   const { actions } = useEligibleActions();
-  if (hidden) return false;
 
-  return actions.length > 0 || isTaskTemplatesVisible(taskTemplatesState);
+  return !hidden && actions.length > 0;
 };
 
 interface RecommendationsProps {
@@ -40,60 +27,10 @@ interface RecommendationsProps {
 
 const Recommendations = memo<RecommendationsProps>(({ variant = 'default' }) => {
   const { t } = useTranslation('home');
-  const { t: tCommon } = useTranslation('common');
   const hidden = useSuggestionsHidden();
-  const taskTemplatesState = useDailyBriefRecommendationsUI();
   const { actions } = useEligibleActions();
 
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const startedAtRef = useRef(0);
-
-  const canRefresh = taskTemplatesState.mode === 'cards';
-  const onRefresh = canRefresh ? taskTemplatesState.onRefresh : undefined;
-  // keepPreviousData keeps the previous cards mounted while the refreshed key
-  // validates. The visible mode therefore cannot tell us that the request has
-  // settled; use SWR's validating state from the hook.
-  const isSettled =
-    taskTemplatesState.mode !== 'skeleton' &&
-    (taskTemplatesState.mode !== 'cards' || !taskTemplatesState.isValidating);
-
-  useEffect(() => {
-    if (!isRefreshing || !isSettled) return;
-
-    const timer = setTimeout(
-      () => setIsRefreshing(false),
-      spinHoldMs(Date.now() - startedAtRef.current),
-    );
-
-    return () => clearTimeout(timer);
-  }, [isRefreshing, isSettled]);
-
-  const handleRefresh = useCallback(() => {
-    if (isRefreshing || !onRefresh) return;
-
-    startedAtRef.current = Date.now();
-    setIsRefreshing(true);
-    onRefresh();
-  }, [isRefreshing, onRefresh]);
-
-  const showTaskTemplates = isTaskTemplatesVisible(taskTemplatesState);
-  if (hidden) return null;
-  if (actions.length === 0 && !showTaskTemplates) return null;
-
-  // Rendered through the skeleton phase, not just in 'cards': the control that
-  // started the refresh must not vanish while the refresh it started is running.
-  const refresh = showTaskTemplates && (
-    <Button
-      disabled={!canRefresh && !isRefreshing}
-      size={'small'}
-      title={tCommon('taskTemplate.action.refresh.button')}
-      variant={'ghost'}
-      icon={
-        <RefreshCw className={isRefreshing ? styles.refreshSpin : undefined} size={ICON_SIZE.xs} />
-      }
-      onClick={handleRefresh}
-    />
-  );
+  if (hidden || actions.length === 0) return null;
 
   const compact = variant === 'rail';
 
@@ -112,45 +49,22 @@ const Recommendations = memo<RecommendationsProps>(({ variant = 'default' }) => 
           onAction={action.run}
         />
       ))}
-      {showTaskTemplates ? (
-        <DailyBriefRecommendations compact={compact} state={taskTemplatesState} />
-      ) : null}
     </Flexbox>
   );
 
   if (variant === 'rail')
-    return (
-      <RailCard action={refresh} title={t('recommendations.title')}>
-        {body}
-      </RailCard>
-    );
+    return <RailCard title={t('recommendations.title')}>{body}</RailCard>;
 
   // In the main column it is one section among the page's other headed blocks,
   // so it wears the same heading they do instead of its own subtitle line.
   if (variant === 'main')
-    return (
-      <GroupBlock action={refresh} title={t('recommendations.title')}>
-        {body}
-      </GroupBlock>
-    );
+    return <GroupBlock title={t('recommendations.title')}>{body}</GroupBlock>;
 
   return (
     <Flexbox gap={12}>
-      <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
-        <Text className={styles.subtitle} fontSize={12}>
-          {t('recommendations.subtitle')}
-        </Text>
-        {taskTemplatesState.mode === 'cards' && (
-          <Button
-            icon={<RefreshCw size="1em" />}
-            size={'small'}
-            variant={'ghost'}
-            onClick={taskTemplatesState.onRefresh}
-          >
-            {tCommon('taskTemplate.action.refresh.button')}
-          </Button>
-        )}
-      </Flexbox>
+      <Text className={styles.subtitle} fontSize={12}>
+        {t('recommendations.subtitle')}
+      </Text>
       {body}
     </Flexbox>
   );

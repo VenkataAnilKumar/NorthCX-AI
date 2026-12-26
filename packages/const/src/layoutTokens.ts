@@ -35,7 +35,6 @@ export const CHAT_PORTAL_CONVERSATION_MAX_WIDTH = 560;
  */
 export const CONVERSATION_KEEP_WIDTH = 420;
 
-export const MARKET_SIDEBAR_WIDTH = 400;
 export const FOLDER_WIDTH = 270;
 export const MAX_WIDTH = 1024;
 export const FORM_STYLE: Pick<FormProps, 'itemMinWidth' | 'style'> = {

@@ -94,7 +94,6 @@ const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
         SettingsTabs.Profile,
         SettingsTabs.Stats,
         SettingsTabs.Usage,
-        SettingsTabs.Creds,
         SettingsTabs.Security,
         ...(enableBusinessFeatures
           ? [SettingsTabs.Plans, SettingsTabs.Credits, SettingsTabs.Billing, SettingsTabs.Referral]

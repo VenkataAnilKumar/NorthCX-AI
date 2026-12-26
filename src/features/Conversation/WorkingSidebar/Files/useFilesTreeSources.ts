@@ -2,9 +2,6 @@ import { useGitWorkingTreeFiles } from './useGitWorkingTreeFiles';
 import { useProjectFiles } from './useProjectFiles';
 
 interface FilesTreeSandbox {
-  /** The topic's temporary sandbox rather than its folder on the drive. */
-  ephemeral?: boolean;
-  instanceId?: string;
   /**
    * Live reads for a running sandbox and focus revalidation. Only the visible
    * pane should: a hidden prefetch warms the tree once and must not keep
@@ -27,7 +24,7 @@ export const useFilesTreeSources = (
   workingDirectory: string | undefined,
   sandbox?: FilesTreeSandbox,
 ) => {
-  const isSandbox = !!sandbox?.instanceId || !!sandbox?.topicId;
+  const isSandbox = !!sandbox?.topicId;
   const project = useProjectFiles(deviceId, workingDirectory, sandbox);
   const source = project.data?.source;
   const git = useGitWorkingTreeFiles(

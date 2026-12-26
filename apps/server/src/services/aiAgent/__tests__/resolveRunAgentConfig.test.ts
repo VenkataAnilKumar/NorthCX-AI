@@ -44,11 +44,11 @@ const builtinRow = () =>
   ({
     agencyConfig: undefined,
     chatConfig: {},
-    id: 'agent-task-recommender',
+    id: 'agent-skill-curator',
     model: 'gpt-4',
     plugins: [],
     provider: 'openai',
-    slug: 'onboarding-task-recommender',
+    slug: 'skill-curator',
     systemRole: '',
     userId: 'author-1',
     visibility: 'public',
@@ -92,18 +92,18 @@ describe('resolveRunAgentConfig', () => {
     // A workspace member pinned this agent to their local device …
     getPreference.mockResolvedValue({
       agentDeviceOverrides: {
-        'agent-task-recommender': { boundDeviceId: 'dev-1', executionTarget: 'local' },
+        'agent-skill-curator': { boundDeviceId: 'dev-1', executionTarget: 'local' },
       },
     });
 
     const { agentConfig } = await resolveRunAgentConfig(
       { ...deps, resolveAgentConfigOrThrow: async () => builtinRow() },
-      { identifier: 'agent-task-recommender', throwIfExecutionAborted: async () => {} },
+      { identifier: 'agent-skill-curator', throwIfExecutionAborted: async () => {} },
     );
 
-    // … but the task recommender runtime disables execution outright, and the
+    // … but the skill curator runs in the sandbox by its own definition, and the
     // runtime policy is merged on top of the member preference, not under it.
-    expect(agentConfig.agencyConfig?.executionTarget).toBe('none');
+    expect(agentConfig.agencyConfig?.executionTarget).toBe('sandbox');
   });
 
   it('reads the reply language for the share visitor, not the owner, on a shared-agent run', async () => {

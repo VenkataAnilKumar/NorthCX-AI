@@ -30,8 +30,6 @@ import { getLlmExecutorDeclarationFor, getLlmRelayClientId } from '@/services/ll
 import { messageService } from '@/services/message';
 import { shareChatService } from '@/services/shareChat';
 import { topicService } from '@/services/topic';
-import { consumePendingSandboxSelection } from '@/store/chat/pendingSandboxSelection';
-import { consumePendingTopicRepos } from '@/store/chat/pendingTopicRepos';
 import { topicSelectors } from '@/store/chat/selectors';
 import { leaveBlankConversationBucket } from '@/store/chat/slices/agentRun/actions/clearBlankBucket';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
@@ -930,8 +928,6 @@ export class GatewayActionImpl {
     const initialTopicMetadata = resolveInitialTopicMetadata({
       callerTopicMetadata: optimisticTopic?.metadata ?? newTopicMetadata,
       isCreateNewTopic,
-      repoAgentId: messageContext.agentId,
-      sandboxAgentId: executionContext.agentId,
     });
 
     // Honour user-initiated cancel during phase-1 init: while we await the
@@ -1153,11 +1149,6 @@ export class GatewayActionImpl {
     }
 
     if (isCreateNewTopic && result.topicId) {
-      // Topic created successfully — now safe to clear the pending selections.
-      if (messageContext.agentId) {
-        consumePendingTopicRepos(messageContext.agentId);
-        consumePendingSandboxSelection(messageContext.agentId);
-      }
       if (optimisticTopic) {
         const topicMetadata = optimisticTopic.metadata ?? initialTopicMetadata;
         this.#get().internal_replaceTopicId({

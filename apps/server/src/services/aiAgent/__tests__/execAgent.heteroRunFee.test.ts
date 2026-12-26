@@ -64,12 +64,6 @@ vi.mock('../ingestAttachment', () => ({
   ingestAttachment: vi.fn(),
 }));
 
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 const fees = vi.hoisted(() => ({
   holdAgentRunFee: vi.fn(),
   rebindAgentRunFee: vi.fn(),
@@ -169,20 +163,6 @@ vi.mock('@/database/models/thread', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-      market: {
-        creds: {
-          get: vi.fn(),
-          list: vi.fn().mockResolvedValue({ data: [] }),
-        },
-      },
-    };
-  }),
-}));
-
 vi.mock('@/server/services/heterogeneousAgent', () => ({
   HeterogeneousAgentService: vi.fn().mockImplementation(function () {
     return {
@@ -190,10 +170,6 @@ vi.mock('@/server/services/heterogeneousAgent', () => ({
       getThreadResumeSessionId: vi.fn().mockResolvedValue(undefined),
     };
   }),
-}));
-
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock('@/server/services/file/resolveAttachments', () => ({

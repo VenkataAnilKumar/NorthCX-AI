@@ -3,7 +3,6 @@
 import { Button, Flexbox, Icon, Popover, Tag, toast, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { isDesktop } from '@northcx/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import type { DeviceExecutionTarget, DeviceListItem } from '@northcx/types';
 import { agentDisplayName, isManagedCloudDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
@@ -34,7 +33,6 @@ import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgent
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import {
   isExecutionTargetUnselected,
-  isHeterogeneousSandboxExecutionAvailable,
   isLocalSandboxEnabled,
   resolveExecutionTarget,
 } from '@/helpers/executionTarget';
@@ -46,6 +44,7 @@ import { localFileService } from '@/services/electron/localFileService';
 import { useAgentStore } from '@/store/agent';
 import { useDeviceList } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { useTopicId } from '../hooks/useTopicId';
@@ -62,8 +61,6 @@ import { reconnectDevice } from './reconnectDevice';
 import { showManagedDeviceWakeError } from './showManagedDeviceWakeError';
 import { isThisComputerDevice, splitThisComputerDevices } from './thisComputerDevices';
 import { useSandboxNetworkToggle } from './useSandboxNetworkToggle';
-import { useSandboxOptions } from './useSandboxOptions';
-import { isPersistentSelection } from './useSandboxPlacement';
 import { useTopicAwareTargetSelect } from './useTopicAwareTargetSelect';
 
 const styles = stylex.create({
@@ -191,14 +188,15 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
   const canShowExecutionTarget = canUseResource && canDisplayExecutionTarget;
   const canShowExecutionTargetSelector = canShowExecutionTarget && canSelectExecutionTarget;
 
-  const heteroType = agencyConfig?.heterogeneousProvider?.type;
   const boundDeviceId = agencyConfig?.boundDeviceId;
 
   // Heterogeneous agents bring their own toolchain and must execute somewhere, so `'none'`
   // (plain chat, no execution environment) isn't a valid target for them: hide
   // the option and never fall back to / honour a stale stored `'none'`.
-  const isHetero = !!heteroType;
-  const supportsSandbox = isHeterogeneousSandboxExecutionAvailable(heteroType);
+  const isHetero = !!agencyConfig?.heterogeneousProvider?.type;
+  // Coding agents never run in the cloud sandbox (`canUseCloudSandbox`).
+  const enableSandbox = useServerConfigStore(serverConfigSelectors.enableSandbox);
+  const offersSandbox = !isHetero && enableSandbox;
 
   // The device replica, partitioned by workspace: a reload paints the persisted
   // list first, so the chip names the bound device instead of "Unknown device".
@@ -286,20 +284,20 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
   // machine. A plain agent's `local` is its real desktop default.
   const targetUnselected = isHetero && isExecutionTargetUnselected(agencyConfig, executionTarget);
 
-  // Device-only CLIs cannot fall back to the cloud sandbox, and an unselected
-  // target has nothing to run on yet. Open the picker once so either case is
+  // A coding agent without a computer, or with nothing selected, has nothing
+  // to run on yet. Open the picker once so either case is
   // an explicit setup prompt rather than a disabled-but-active row.
   useEffect(() => {
     if (!canShowExecutionTargetSelector) return;
     if (isWorkspacePreferenceLoading) return;
-    const deviceOnlyMissing = !supportsSandbox && executionTarget === 'none';
-    if (!deviceOnlyMissing && !targetUnselected) return;
+    const deviceMissing = isHetero && executionTarget === 'none';
+    if (!deviceMissing && !targetUnselected) return;
     setOpen(true);
   }, [
     canShowExecutionTargetSelector,
     executionTarget,
+    isHetero,
     isWorkspacePreferenceLoading,
-    supportsSandbox,
     targetUnselected,
   ]);
 
@@ -335,45 +333,16 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
   });
 
   const handleSelect = useCallback(
-    async (
-      target: DeviceExecutionTarget,
-      deviceId?: string,
-      localSandbox?: boolean,
-      afterApply?: () => Promise<void>,
-    ) => {
+    async (target: DeviceExecutionTarget, deviceId?: string, localSandbox?: boolean) => {
       setOpen(false);
       if (editsOthersDefault) {
         await selectExecutionTarget(target, deviceId);
         return;
       }
-      await selectTarget(target, deviceId, localSandbox, afterApply);
+      await selectTarget(target, deviceId, localSandbox);
     },
     [editsOthersDefault, selectExecutionTarget, selectTarget],
   );
-
-  // The drive is gone, so the cloud sandbox is always temporary — but a
-  // conversation can still carry a folder or an environment directory it was
-  // bound to on a retired drive, and the server refuses to run it there. The
-  // pick clears that placement, as the old "Temporary" option did, so the
-  // conversation continues in a temporary sandbox. Only read while the menu
-  // could act on it.
-  const { selection: sandboxSelection, toTemporary } = useSandboxOptions(agentId, {
-    enabled: supportsSandbox && (open || executionTarget === 'sandbox'),
-    topicId,
-  });
-  const handleSelectSandbox = async () => {
-    const clearPlacement = isPersistentSelection(sandboxSelection) ? toTemporary : undefined;
-    try {
-      if (executionTarget === 'sandbox' && !editsOthersDefault) {
-        setOpen(false);
-        await clearPlacement?.();
-        return;
-      }
-      await handleSelect('sandbox', undefined, undefined, clearPlacement);
-    } catch {
-      toast.error(t('workingDirectory.drive.pickFailed', { ns: 'device' }));
-    }
-  };
 
   // Setting up the backend raises an elevation prompt and creates a dedicated
   // OS account, so it only ever happens on this explicit click. The popover
@@ -736,34 +705,14 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
           onClick={() => void handleSelect('auto')}
         />
       )}
-      {/* One cloud sandbox, picked directly: it always runs as a temporary
-          sandbox now that the drive is gone, and the pick drops any drive
-          placement the conversation still carries. A runtime that cannot use
-          it gets a disabled row saying why. */}
-      {supportsSandbox ? (
+      {offersSandbox && (
         <OptionRow
           compact
           active={isActive('sandbox')}
           icon={<ExecutionTargetIcon target={'sandbox'} />}
           label={t('heteroAgent.executionTarget.sandbox')}
           testId={'cloud-sandbox-row'}
-          badge={
-            <Tag color={'green'} size={'small'} style={{ flex: 'none' }}>
-              {t('heteroAgent.executionTarget.sandboxFreeTag')}
-            </Tag>
-          }
-          onClick={() => void handleSelectSandbox()}
-        />
-      ) : (
-        <OptionRow
-          compact
-          disabled
-          icon={<ExecutionTargetIcon target={'sandbox'} />}
-          label={t('heteroAgent.executionTarget.sandbox')}
-          desc={t('heteroAgent.executionTarget.sandboxUnsupported', {
-            name: heteroType ? HETEROGENEOUS_TYPE_LABELS[heteroType] : undefined,
-          })}
-          onClick={() => {}}
+          onClick={() => void handleSelect('sandbox')}
         />
       )}
       {/* This machine, fenced: writes confined to the working

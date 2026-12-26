@@ -7,7 +7,6 @@ import { memo } from 'react';
 import { getWorkingDirectoryName } from '@/helpers/workingDirectoryPath';
 
 import TaskDeviceChip from './TaskDeviceChip';
-import TaskRepoChip from './TaskRepoChip';
 import TaskWorkingDirectoryChip from './TaskWorkingDirectoryChip';
 import { useTaskExecutionAvailability } from './useTaskExecutionAvailability';
 import { useTaskExecutionSelection } from './useTaskExecutionSelection';
@@ -66,7 +65,7 @@ const TaskExecutionControlsInner = memo<
   Omit<TaskExecutionControlsProps, 'assigneeAgentId'> & { assigneeAgentId: string }
 >(({ assigneeAgentId, canPinPrivateDevices, chipClassName, disabled, onChange, value }) => {
   const canExecuteSomewhere = useTaskExecutionAvailability(assigneeAgentId);
-  const { changeDevice, changeDirectory, changeFollowing, changeRepos, following, target } =
+  const { changeDevice, changeDirectory, changeFollowing, following, target } =
     useTaskExecutionSelection({
       agentId: assigneeAgentId,
       canPinPrivateDevices,
@@ -97,25 +96,16 @@ const TaskExecutionControlsInner = memo<
         onChange={changeDevice}
         onFollowChange={changeFollowing}
       />
-      {!following &&
-        (target.directoryKind === 'device' && target.deviceId ? (
-          <TaskWorkingDirectoryChip
-            className={chipClassName}
-            deviceId={target.deviceId}
-            disabled={disabled || target.isPending}
-            fallback={target.inheritedDirectory}
-            value={value?.workingDirectoryConfig}
-            onChange={changeDirectory}
-          />
-        ) : target.directoryKind === 'repo' ? (
-          <TaskRepoChip
-            agentId={assigneeAgentId}
-            className={chipClassName}
-            disabled={disabled}
-            value={value?.repos}
-            onChange={changeRepos}
-          />
-        ) : null)}
+      {!following && target.deviceId && (
+        <TaskWorkingDirectoryChip
+          className={chipClassName}
+          deviceId={target.deviceId}
+          disabled={disabled || target.isPending}
+          fallback={target.inheritedDirectory}
+          value={value?.workingDirectoryConfig}
+          onChange={changeDirectory}
+        />
+      )}
     </>
   );
 });

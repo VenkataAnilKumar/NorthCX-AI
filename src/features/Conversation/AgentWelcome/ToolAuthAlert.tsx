@@ -9,10 +9,8 @@ import {
   Flexbox,
   Icon,
   Text,
-  toast,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import type { TaskTemplateConnectorReference } from '@northcx/const';
 import { getOptedInPluginIds } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
@@ -22,26 +20,15 @@ import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
-import {
-  ConnectorConnectionMarketAuthRequiredError,
-  ConnectorConnectionPopupBlockedError,
-  useConnectorConnection,
-} from '@/features/RecommendTaskTemplates/useConnectorConnection';
-import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import { ComposioServerStatus, composioStoreSelectors } from '@/store/tool/slices/composioStore';
-import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import type {
-  PendingComposioTool,
-  PendingMarketTool,
-  PendingNorthCXTool,
-} from './resolvePendingAuthTools';
+import type { PendingComposioTool } from './resolvePendingAuthTools';
 import { resolvePendingAuthTools } from './resolvePendingAuthTools';
 
 const styles = stylex.create({
@@ -52,16 +39,6 @@ const styles = stylex.create({
     transition: 'opacity 0.2s ease',
   },
 });
-
-// Tools that require Market authentication
-const MARKET_AUTH_TOOLS = [
-  {
-    authType: 'market',
-    avatar: '💻',
-    identifier: 'northcx-cloud-sandbox',
-    label: 'Cloud sandbox',
-  },
-] satisfies PendingMarketTool[];
 
 const POLL_INTERVAL_MS = 1000;
 const POLL_TIMEOUT_MS = 15_000;
@@ -271,155 +248,6 @@ const ComposioToolAuthItem = memo<ComposioToolAuthItemProps>(({ tool, onAuthComp
 
 ComposioToolAuthItem.displayName = 'ComposioToolAuthItem';
 
-interface NorthCXToolAuthItemProps {
-  tool: PendingNorthCXTool;
-}
-
-const NorthCXToolAuthItem = ({ tool }: NorthCXToolAuthItemProps) => {
-  const { t } = useTranslation('chat');
-  const { t: tCommon } = useTranslation('common');
-  const removePlugin = useAgentStore((state) => state.removePlugin);
-  const connectorSpecs = useMemo<TaskTemplateConnectorReference[]>(
-    () => [{ identifier: tool.id, source: 'northcx' }],
-    [tool.id],
-  );
-  const { connect, isConnecting } = useConnectorConnection(connectorSpecs);
-
-  const handleAuthorize = async () => {
-    try {
-      await connect();
-    } catch (error) {
-      // MarketAuthProvider already surfaces this interruption; avoid a duplicate toast.
-      if (error instanceof ConnectorConnectionMarketAuthRequiredError) return;
-      toast.error(
-        tCommon(
-          error instanceof ConnectorConnectionPopupBlockedError
-            ? 'taskTemplate.action.connect.popupBlocked'
-            : 'taskTemplate.action.connect.error',
-        ),
-      );
-    }
-  };
-
-  const handleRemove = async () => {
-    try {
-      await removePlugin(tool.id);
-    } catch (error) {
-      console.error('[ToolAuthAlert] Failed to remove plugin:', error);
-    }
-  };
-
-  const icon =
-    typeof tool.icon === 'string' ? (
-      <Avatar alt={tool.label} avatar={tool.icon} size={20} style={{ flex: 'none' }} />
-    ) : (
-      <Icon fill={cssVar.colorText} icon={tool.icon} size={ICON_SIZE.xl} />
-    );
-
-  return (
-    <Flexbox
-      horizontal
-      align="center"
-      {...stylex.props(styles.row, stylex.defaultMarker())}
-      gap={12}
-      justify="space-between"
-      onClick={handleAuthorize}
-    >
-      <Flexbox horizontal align="center" gap={8}>
-        {icon}
-        <Text>{tool.label}</Text>
-        <ActionIcon
-          {...stylex.props(styles.removeIcon)}
-          icon={XIcon}
-          size="small"
-          title={t('toolAuth.remove')}
-          onClick={(event) => {
-            event.stopPropagation();
-            void handleRemove();
-          }}
-        />
-      </Flexbox>
-      <Button
-        disabled={isConnecting}
-        icon={PlusIcon}
-        loading={isConnecting}
-        size="small"
-        variant="ghost"
-        onClick={(event) => {
-          event.stopPropagation();
-          void handleAuthorize();
-        }}
-      >
-        {isConnecting ? t('toolAuth.authorizing') : t('toolAuth.authorize')}
-      </Button>
-    </Flexbox>
-  );
-};
-
-interface MarketToolAuthItemProps {
-  tool: PendingMarketTool;
-}
-
-const MarketToolAuthItem = memo<MarketToolAuthItemProps>(({ tool }) => {
-  const { t } = useTranslation('chat');
-  const { signIn, isLoading } = useMarketAuth();
-  const removePlugin = useAgentStore((s) => s.removePlugin);
-
-  const handleSignIn = async () => {
-    try {
-      await signIn('sandbox');
-    } catch (error) {
-      console.error('[ToolAuthAlert] Market sign in failed:', error);
-    }
-  };
-
-  const handleRemove = async () => {
-    try {
-      await removePlugin(tool.identifier);
-    } catch (error) {
-      console.error('[ToolAuthAlert] Failed to remove plugin:', error);
-    }
-  };
-
-  return (
-    <Flexbox
-      horizontal
-      align="center"
-      {...stylex.props(styles.row, stylex.defaultMarker())}
-      gap={12}
-      justify="space-between"
-      onClick={handleSignIn}
-    >
-      <Flexbox horizontal align="center" gap={8}>
-        <Avatar alt={tool.label} avatar={tool.avatar} size={20} style={{ flex: 'none' }} />
-        <Text>{tool.label}</Text>
-        <ActionIcon
-          {...stylex.props(styles.removeIcon)}
-          icon={XIcon}
-          size="small"
-          title={t('toolAuth.remove')}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleRemove();
-          }}
-        />
-      </Flexbox>
-      <Button
-        disabled={isLoading}
-        icon={PlusIcon}
-        loading={isLoading}
-        size="small"
-        variant="ghost"
-        onClick={handleSignIn}
-      >
-        {isLoading ? t('toolAuth.authorizing') : t('toolAuth.signIn')}
-      </Button>
-    </Flexbox>
-  );
-});
-
-MarketToolAuthItem.displayName = 'MarketToolAuthItem';
-
 const ToolAuthAlert = memo(() => {
   const { t } = useTranslation('chat');
 
@@ -429,43 +257,22 @@ const ToolAuthAlert = memo(() => {
     isEqual,
   );
   const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
-  const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
   const composioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
-  const northcxServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
   // Connections load asynchronously via `useFetchUserComposioConnections` (fired by
   // ChatInput on the same page). Until they arrive, `composioServers` is the empty
   // fallback — don't treat a missing server as "needs auth" or the card flashes a
   // false unauthorized state on refresh before the real status loads.
   const isComposioServersInit = useToolStore((s) => s.isComposioServersInit);
-  const useFetchNorthCXSkillConnections = useToolStore(
-    (state) => state.useFetchNorthCXSkillConnections,
-  );
-  const northcxConnections = useFetchNorthCXSkillConnections(isNorthCXSkillEnabled);
-  const isNorthCXServersInit = !isNorthCXSkillEnabled || !northcxConnections.isLoading;
-  const { isAuthenticated: isMarketAuthenticated } = useMarketAuth();
 
   const pendingAuthTools = useMemo(
     () =>
       resolvePendingAuthTools({
-        availability: { composio: isComposioEnabled, northcx: isNorthCXSkillEnabled },
+        composioEnabled: isComposioEnabled,
         composioInitialized: isComposioServersInit,
         composioServers,
-        northcxInitialized: isNorthCXServersInit,
-        northcxServers,
-        marketAuthenticated: isMarketAuthenticated,
-        marketTools: MARKET_AUTH_TOOLS,
         plugins,
       }),
-    [
-      composioServers,
-      isComposioEnabled,
-      isComposioServersInit,
-      isNorthCXServersInit,
-      isNorthCXSkillEnabled,
-      isMarketAuthenticated,
-      northcxServers,
-      plugins,
-    ],
+    [composioServers, isComposioEnabled, isComposioServersInit, plugins],
   );
 
   // Don't render if no pending auth tools
@@ -483,23 +290,15 @@ const ToolAuthAlert = memo(() => {
           {t('toolAuth.hint')}
           <Divider dashed style={{ marginBlock: 12 }} />
           <Flexbox gap={12} style={{ marginTop: 8 }}>
-            {pendingAuthTools.map((tool) => {
-              if (tool.authType === 'composio') {
-                return (
-                  <ComposioToolAuthItem
-                    key={tool.identifier}
-                    tool={tool}
-                    onAuthComplete={() => {
-                      // Component will re-render and tool will be removed from list
-                    }}
-                  />
-                );
-              }
-              if (tool.authType === 'northcx') {
-                return <NorthCXToolAuthItem key={tool.id} tool={tool} />;
-              }
-              return <MarketToolAuthItem key={tool.identifier} tool={tool} />;
-            })}
+            {pendingAuthTools.map((tool) => (
+              <ComposioToolAuthItem
+                key={tool.identifier}
+                tool={tool}
+                onAuthComplete={() => {
+                  // Component will re-render and tool will be removed from list
+                }}
+              />
+            ))}
           </Flexbox>
         </>
       }

@@ -12,7 +12,6 @@ import {
   Database,
   Gift,
   Info,
-  KeyRound,
   Map,
   PaletteIcon,
   Sparkles,
@@ -58,7 +57,6 @@ export const useCategory = (): CategoryGroup[] => {
   const { t } = useTranslation(['setting', 'auth', 'subscription']);
   const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
-  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
   const codingPlansTab = useCodingPlansTab();
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
 
@@ -129,8 +127,6 @@ export const useCategory = (): CategoryGroup[] => {
 
     const connection: CategoryItem[] = [
       makeItem({ icon: Cable, key: SettingsTabs.Connector, label: t('setting:tab.connector') }),
-      marketplaceConfigured &&
-        makeItem({ icon: KeyRound, key: SettingsTabs.Creds, label: t('setting:tab.creds') }),
     ].filter((item): item is CategoryItem => Boolean(item));
 
     const system: CategoryItem[] = [
@@ -162,7 +158,6 @@ export const useCategory = (): CategoryGroup[] => {
     hideDocs,
     showProvider,
     enableOAuthApps,
-    marketplaceConfigured,
     navigate,
   ]);
 };

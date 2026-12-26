@@ -15,8 +15,8 @@ import type { ToolDiscoveryResult } from './toolDiscovery';
  */
 /**
  * Enabled tools that did not come from the agent's own plugin choice: the
- * run granted them itself (an internal injection such as the verifier's
- * verdict tool, an @-mention, a server default). Recorded on the tool set so
+ * run granted them itself (an internal injection such as a channel delivery's
+ * card tool, an @-mention, a server default). Recorded on the tool set so
  * the dispatch check does not refuse them as "outside the custom tool set".
  */
 export const grantedToolIdsOf = (
@@ -80,9 +80,6 @@ export const resolveOperationInitSlots = async ({
       // row or the reasoning config — and none of them can change mid-run.
       modelFacts: discovery.modelFacts,
     },
-    // Listed once during discovery: every step renders {{CREDS_LIST}} from
-    // here instead of asking the Market API again.
-    operationCredentials: await discovery.credentialFactsPromise,
     operationSkillSet: prep.operationSkillSet,
     projectInstructions: prep.projectInstructions,
     searchDecision: discovery.searchDecision,

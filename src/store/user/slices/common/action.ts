@@ -7,7 +7,6 @@ import { type SWRResponse } from 'swr';
 import { type PartialDeep } from 'type-fest';
 
 import { DEFAULT_PREFERENCE } from '@/const/user';
-import { TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA } from '@/features/RecommendTaskTemplates/const';
 import { analyticsClient } from '@/libs/analytics/client';
 import {
   cacheScope,
@@ -15,7 +14,6 @@ import {
   identityScopeOf,
   type ReplicaLens,
   type ReplicaSyncResult,
-  revalidateReplica,
 } from '@/libs/replica';
 import { userKeys } from '@/libs/swr/keys';
 import { userService } from '@/services/user';
@@ -213,13 +211,6 @@ export class CommonActionImpl {
       this.#set({ user: { ...previousUser, interests } }, false, n('updateInterests/optimistic'));
     }
     await userService.updateInterests(interests);
-    // Recommendations are ranked by interests, which stay out of their sync key.
-    void revalidateReplica({
-      name: TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA,
-      scope: cacheScope,
-    }).catch((error) => {
-      console.error('[taskTemplate:recommendationCache:invalidate]', error);
-    });
     await this.#get().refreshUserState();
   };
 

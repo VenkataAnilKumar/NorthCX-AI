@@ -1,14 +1,10 @@
-import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
-import { getConnectorCatalog, RECOMMENDED_SKILLS, RecommendedSkillType } from '@northcx/const';
+import type { ComposioAppType } from '@northcx/const';
+import { COMPOSIO_APP_TYPES, RECOMMENDED_SKILLS, RecommendedSkillType } from '@northcx/const';
 import type { TFunction } from 'i18next';
-
-export type IntegrationItem =
-  | { provider: NorthCXSkillProviderType; type: 'northcx' }
-  | { serverType: ComposioAppType; type: 'composio' };
 
 export const countConnectorTabItems = (items: {
   customConnectors: readonly unknown[];
-  integrations: readonly IntegrationItem[];
+  integrations: readonly unknown[];
   marketplaceConnectors: readonly unknown[];
 }) =>
   items.customConnectors.length + items.marketplaceConnectors.length + items.integrations.length;
@@ -17,54 +13,29 @@ export const countConnectorTabItems = (items: {
 export const SECTION_PREVIEW_LIMIT = 6;
 
 export interface BuildIntegrationItemsParams {
-  connectorAvailability: { composio: boolean; northcx: boolean };
-  isComposioActive: (identifier: string) => boolean;
-  isNorthCXConnected: (providerId: string) => boolean;
+  isActive: (identifier: string) => boolean;
   /** Defaults to the app's `RECOMMENDED_SKILLS`; injectable for tests. */
   recommendedSkills?: typeof RECOMMENDED_SKILLS;
 }
 
-export const isIntegrationConnected = (
-  item: IntegrationItem,
-  params: Pick<BuildIntegrationItemsParams, 'isComposioActive' | 'isNorthCXConnected'>,
-): boolean => {
-  switch (item.type) {
-    case 'northcx': {
-      return params.isNorthCXConnected(item.provider.id);
-    }
-    case 'composio': {
-      return params.isComposioActive(item.serverType.identifier);
-    }
-  }
-};
-
 /** Connected OAuth apps first, then recommendations, retaining catalog order within ties. */
-export const buildIntegrationItems = (params: BuildIntegrationItemsParams): IntegrationItem[] => {
-  const {
-    connectorAvailability,
-    isComposioActive,
-    recommendedSkills = RECOMMENDED_SKILLS,
-  } = params;
+export const buildIntegrationItems = ({
+  isActive,
+  recommendedSkills = RECOMMENDED_SKILLS,
+}: BuildIntegrationItemsParams): ComposioAppType[] => {
   const recommended = recommendedSkills
     .filter((s) => s.type !== RecommendedSkillType.Builtin)
     .map((s) => s.id);
-  const rank = (item: IntegrationItem) => {
-    const id = item.type === 'northcx' ? item.provider.id : item.serverType.identifier;
-    const index = recommended.indexOf(id);
+  const rank = ({ identifier }: ComposioAppType) => {
+    const index = recommended.indexOf(identifier);
     return index < 0 ? recommended.length : index;
   };
-  return getConnectorCatalog(connectorAvailability)
-    .filter(
-      (item) =>
-        recommendedSkills.length > 0 ||
-        item.type !== 'composio' ||
-        isComposioActive(item.serverType.identifier),
-    )
-    .sort(
-      (a, b) =>
-        Number(isIntegrationConnected(b, params)) - Number(isIntegrationConnected(a, params)) ||
-        rank(a) - rank(b),
-    );
+  return COMPOSIO_APP_TYPES.filter(
+    (app) => recommendedSkills.length > 0 || isActive(app.identifier),
+  ).sort(
+    (a, b) =>
+      Number(isActive(b.identifier)) - Number(isActive(a.identifier)) || rank(a) - rank(b),
+  );
 };
 
 /** Case-insensitive match of a search keyword against any of an entry's text fields. */
@@ -78,36 +49,16 @@ export const matchesConnectorKeyword = (
 };
 
 export const matchesIntegrationKeyword = (
-  item: IntegrationItem,
+  app: ComposioAppType,
   keyword: string | undefined,
   t: TFunction<'setting'>,
-): boolean => {
-  switch (item.type) {
-    case 'northcx': {
-      return matchesConnectorKeyword(keyword, [
-        item.provider.label,
-        item.provider.id,
-        item.provider.description,
-        t(`tools.northcxSkill.providers.${item.provider.id}.description`, {
-          defaultValue: item.provider.description,
-        }),
-      ]);
-    }
-    case 'composio': {
-      return matchesConnectorKeyword(keyword, [
-        item.serverType.label,
-        item.serverType.identifier,
-        item.serverType.description,
-        t(`tools.composio.servers.${item.serverType.identifier}.description`, {
-          defaultValue: item.serverType.description,
-        }),
-      ]);
-    }
-    default: {
-      return true;
-    }
-  }
-};
+): boolean =>
+  matchesConnectorKeyword(keyword, [
+    app.label,
+    app.identifier,
+    app.description,
+    t(`tools.composio.servers.${app.identifier}.description`, { defaultValue: app.description }),
+  ]);
 
 /**
  * Split a group into what is already installed / connected and what is still

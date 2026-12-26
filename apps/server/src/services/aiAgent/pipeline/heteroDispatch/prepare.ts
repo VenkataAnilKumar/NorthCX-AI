@@ -29,15 +29,11 @@ import { signHeteroOperationJWT } from '@/libs/trpc/utils/internalJwt';
 import { FileService } from '@/server/services/file';
 import { resolveInlineImages } from '@/server/services/file/inlineImages';
 import { HeterogeneousAgentService } from '@/server/services/heterogeneousAgent';
-import type { ConversationHistoryEntry } from '@/server/services/heterogeneousAgent/cloudHeteroContext';
-import { buildCloudHeteroContext } from '@/server/services/heterogeneousAgent/cloudHeteroContext';
 import { expectPermissionModeReport } from '@/server/services/heterogeneousAgent/permissionModeReport';
+import type { ConversationHistoryEntry } from '@/server/services/heterogeneousAgent/remoteDeviceHeteroContext';
 import type { UnansweredUserTurn } from '@/server/services/heterogeneousAgent/unansweredUserTurns';
 import { collectUnansweredUserTurns } from '@/server/services/heterogeneousAgent/unansweredUserTurns';
-import { resolveSandboxSessionConfig } from '@/server/services/sandbox/session';
-import { recordTopicRunCredentials } from '@/server/services/topicCredential';
 
-import { supportsCloudHeterogeneousSandbox } from '../../helpers/heteroErrors';
 import type { ExecRunContext } from '../../types';
 import { heteroOperationCapabilities } from '../heteroOperationCapabilities';
 import { traceHeteroStage } from '../sendTracing';
@@ -58,9 +54,7 @@ const log = debug('northcx-server:ai-agent-service');
 /**
  * Everything a dispatch target needs that does not depend on where the run
  * goes: the resume session, the operation JWT, the topic and its repos, the
- * recovery history, the cloud-sandbox placement, the system contexts, and the
- * CLI request itself. The GitHub token is the exception: only a run that lands
- * in the sandbox reads it (see `target`).
+ * recovery history, the agent's own context, and the CLI request itself.
  */
 export const prepareHeteroRun = async (
   deps: HeteroDispatchDeps,
@@ -91,8 +85,6 @@ export const prepareHeteroRun = async (
     | 'reservedOperationId'
   >,
   operationId: string,
-  /** Where the run lands, known once the routing that runs alongside this resolves. */
-  target: { runsInSandbox: Promise<boolean> },
 ) => {
   const { agentConfig, appContext, assistantMessageId, prompt, topicId, userMessageMetadata } = ctx;
   const {
@@ -121,8 +113,7 @@ export const prepareHeteroRun = async (
     (ctx.trigger === RequestTrigger.Chat && !!ctx.userMessageId) ||
     ctx.trigger === RequestTrigger.Scheduled;
 
-  // A run the user sent also gets `vault:request` to ask for keys on a card; the server
-  // still derives the agent and topic from this operation, never from the CLI.
+  // The server derives the agent and topic from this operation, never from the CLI.
   const capabilities = heteroOperationCapabilities({
     // Words another agent, a bot user or a provider event put in the owner's topic.
     agentSent: !!(
@@ -158,40 +149,6 @@ export const prepareHeteroRun = async (
     }
   };
 
-  // Resolve GitHub OAuth token for the sandbox. Always attempt so CC can use
-  // git / gh CLI even when no repos are pre-selected. Falls back to the
-  // standard 'github' key (NorthCX OAuth connector default); agent config can
-  // override via GITHUB_CRED_KEY. Never rejects: a missing token is no token.
-  const githubCredKey =
-    agentConfig.agencyConfig?.heterogeneousProvider?.env?.GITHUB_CRED_KEY ?? 'github';
-  const resolveGithubToken = async (): Promise<string | undefined> => {
-    // The creator's (or workspace's) GitHub credential is never handed to a
-    // run a share visitor drives.
-    if (shareGate || agentConfig.chatConfig?.disabledCredentialKeys?.includes(githubCredKey))
-      return;
-    // Only the cloud sandbox receives it: a device run strips it before the
-    // dispatch (`device.ts`). Reading it takes two market requests, ~0.5 s and
-    // the slowest read here, so every device send waited for a credential it
-    // threw away; the routing it waits for instead answers in ~10 ms.
-    if (!(await target.runsInSandbox)) return;
-    try {
-      const marketService = await deps.getMarketService();
-      // Inside a workspace, the GitHub cred must come from the workspace's shared
-      // organization credentials, not the operator's personal creds.
-      const credsAccessor = deps.workspaceId
-        ? marketService.market.organizations.creds({ workspaceId: deps.workspaceId })
-        : marketService.market.creds;
-      const list = await credsAccessor.list();
-      const cred = list.data?.find((c: { key: string }) => c.key === githubCredKey);
-      if (!cred) return;
-      const full = await credsAccessor.get(cred.id, { decrypt: true });
-      const vals = (full as any).plaintext ?? (full as any).values ?? {};
-      return vals.access_token ?? vals.token;
-    } catch (err) {
-      log('execAgent: failed to resolve GitHub token: %O', err);
-    }
-  };
-
   // Recovery history is reserved for the CLI's retry without native resume.
   // Amp threads are server-backed, so they rely on native continuation
   // exclusively and never need this local-file fallback. Never rejects.
@@ -209,12 +166,9 @@ export const prepareHeteroRun = async (
   };
 
   // Every read below depends only on the request, so they start together
-  // instead of one after another. The two best-effort reads (GitHub token,
-  // history) never reject; the required ones are settled in their old order
-  // so a failure surfaces the same error the sequential code threw. Nothing
-  // here writes: the sandbox placement, which may create a drive folder,
-  // waits until these required reads have succeeded, as before.
-  const githubTokenPromise = traceHeteroStage('github_token', resolveGithubToken);
+  // instead of one after another. The best-effort history read never rejects;
+  // the required ones are settled in their old order so a failure surfaces the
+  // same error the sequential code threw. Nothing here writes.
   const recentMessagesPromise = traceHeteroStage('history', loadRecentMessages);
   const [resumeSessionId, operationJwt, topic] = await settleInOrder([
     // A sub-agent resumes its own session, never the topic's: the topic's
@@ -227,24 +181,9 @@ export const prepareHeteroRun = async (
         : heteroService.getHeterogeneousResumeSessionId(topicId),
     ),
     traceHeteroStage('sign_operation_jwt', signOperationJwt),
-    // Read repos from topic metadata for sandbox setup (web/cloud only).
     traceHeteroStage('topic', () => deps.topicModel.findById(topicId)),
   ]);
   const topicRepos: string[] = topic?.metadata?.repos ?? [];
-  // The keys the person allowed this agent on a credential card here go into this run's
-  // environment: recorded on the operation before a device dispatch issues its credential
-  // ticket. Only a run that may ask for keys carries them, and nothing is read for a topic
-  // without allowances.
-  if (capabilities.includes('vault:request') && topic?.metadata?.credentialAllowances)
-    await traceHeteroStage('topic_credentials', () =>
-      recordTopicRunCredentials(deps.db, {
-        disabledKeys: agentConfig.chatConfig?.disabledCredentialKeys,
-        operationId,
-        topic,
-        userId: deps.userId,
-        workspaceId: deps.workspaceId,
-      }),
-    );
   const permissionMode = resolveDispatchPermissionMode({
     heteroType,
     topicMetadata: topic?.metadata,
@@ -318,37 +257,17 @@ export const prepareHeteroRun = async (
     }
   };
 
-  // Where a cloud-sandbox run keeps its files: the same resolution the plain
-  // cloud-sandbox runtime does, so a hetero topic bound to an environment
-  // instance runs in that instance rather than in a throwaway box. Only for
-  // providers the cloud sandbox can host at all; device-only providers never
-  // read it. Never throws — a failed lookup is the ephemeral sandbox.
-  //
   // Primary context omits history (a failed native resume retries with the full
   // fallback). The task viewed in a Tasks side chat and the content the user attached to this message
   // ride along — the same selection context the desktop's in-process run hands
   // its CLI. These reads are independent of each other and of the history, so
   // they overlap too.
   const [
-    githubToken,
     { conversationHistory, unansweredUserTurns },
-    sandbox,
     [viewedTaskContext, expertiseContext],
     inlineImages,
   ] = await settleInOrder([
-    githubTokenPromise,
     buildRecoveryHistory(),
-    supportsCloudHeterogeneousSandbox(heteroType)
-      ? traceHeteroStage('sandbox_session', () =>
-          resolveSandboxSessionConfig({
-            isShareVisitorRun: !!ctx.shareGate,
-            serverDB: deps.db,
-            topicId,
-            userId: deps.userId,
-            workspaceId: deps.workspaceId,
-          }),
-        )
-      : Promise.resolve(undefined),
     traceHeteroStage('system_context', () =>
       Promise.all([
         buildViewedTaskContextPrompt(deps, appContext, operationTaskId),
@@ -377,7 +296,6 @@ export const prepareHeteroRun = async (
           return [];
         }),
   ]);
-  const sandboxPlacement = sandbox && { cwd: sandbox.cwd, mode: sandbox.mode };
 
   const providerContext = agentConfig.agencyConfig?.heterogeneousProvider?.systemContext;
   // `runtimePrompt: 'none'` callers bring their own instructions: the agent keeps
@@ -416,33 +334,6 @@ export const prepareHeteroRun = async (
           : undefined,
         callerToolPlan.turnContext,
       );
-  // Learned expertise opens only a session that starts fresh (like the
-  // recovery history): a resumed CLI session keeps the copy its first turn
-  // received, so sending it every turn would stack one copy per turn in the
-  // session and send it twice in a resumed run's payload.
-  // The topic's repositories are NorthCX's context about the conversation.
-  const contextRepos = bareRuntime ? [] : topicRepos;
-  const systemContext = buildCloudHeteroContext({
-    agentSystemContext,
-    conversationHistory: resumeSessionId ? undefined : conversationHistory,
-    expertiseContext: resumeSessionId ? undefined : expertiseContext,
-    githubToken,
-    repos: contextRepos,
-    sandbox: sandboxPlacement,
-    unansweredUserTurns,
-  });
-  const resumeFallbackSystemContext =
-    resumeSessionId && (conversationHistory || expertiseContext)
-      ? buildCloudHeteroContext({
-          agentSystemContext,
-          conversationHistory,
-          expertiseContext,
-          githubToken,
-          repos: contextRepos,
-          sandbox: sandboxPlacement,
-        })
-      : undefined;
-
   // Feed the resolved images (signed URLs) to the dispatched CLI for vision —
   // mirrors the local-mode path, where the client feeds the persisted
   // message's imageList into `sendPrompt`. Reuses the shared resolution above
@@ -483,13 +374,10 @@ export const prepareHeteroRun = async (
     // A share visitor's run executes on the agent owner's machine: the visitor
     // must not approve actions there and the owner is not watching, so Claude
     // Code's permission requests are denied with a reason instead of carded.
-    // Only the device path reads it: a share run never takes the sandbox path
-    // (refused in `index.ts`).
     denyToolPermissions: shareGate ? true : undefined,
     // The Codex Plan switch before the runtime is known; the device dispatch
-    // narrows it (`forDeviceRuntime`), and the cloud sandbox (`codex exec`) ignores it.
+    // narrows it (`forDeviceRuntime`).
     collaborationMode: await collaborationModePromise,
-    githubToken,
     imageList: heteroImageList,
     jwt: operationJwt,
     operationId,
@@ -498,11 +386,9 @@ export const prepareHeteroRun = async (
     // in the prompt as download links — otherwise the agent never sees them.
     prompt: appendAttachedFilesToPrompt(prompt, collectHeteroAttachedFiles(runAttachments)),
     repos: topicRepos,
-    resumeFallbackSystemContext,
     resumeSessionId,
-    systemContext,
-    // The agent's core instruction reaches the CLI's system prompt, where
-    // `systemContext` above opens the user's turn.
+    // The agent's core instruction reaches the CLI's system prompt; the device
+    // dispatch adds the context that opens the user's turn.
     systemPrompt: joinSystemContext(
       bareRuntime
         ? appendsSystemPrompt
@@ -510,7 +396,6 @@ export const prepareHeteroRun = async (
           : undefined
         : buildHeterogeneousSystemPrompt(heteroType, {
             builtinTools: callerToolPlan.builtinTools,
-            credentialRequests: capabilities.includes('vault:request'),
             systemRole: agentConfig.systemRole,
           }),
       callerToolPlan.systemPromptContext,
@@ -526,13 +411,11 @@ export const prepareHeteroRun = async (
     agentSystemContext,
     bareRuntime,
     callerToolConflict: callerToolPlan.conflict,
-    channelPost: capabilities.includes('channel:post'),
     conversationHistory,
     expertiseContext,
     heteroExecArgs,
     heteroParams,
     resumeSessionId,
-    sandbox,
     topic,
     topicRepos,
     unansweredUserTurns,

@@ -21,10 +21,24 @@ const { authEnvMock } = vi.hoisted(() => ({
   authEnvMock: { ENABLE_OIDC: true, JWKS_KEY: '' },
 }));
 
+/** A web app that receives its code directly; the open-source default lists none. */
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  BUSINESS_OIDC_CLIENTS: [
+    {
+      application_type: 'web',
+      client_id: 'example-web',
+      grant_types: ['authorization_code'],
+      redirect_uris: ['http://localhost:8787/callback'],
+      response_types: ['code'],
+      token_endpoint_auth_method: 'none',
+    },
+  ],
+}));
 vi.mock('@/envs/auth', () => ({ authEnv: authEnvMock }));
 vi.mock('@/config/db', () => ({ serverDBEnv: { KEY_VAULTS_SECRET: 'test-secret-key' } }));
 vi.mock('@/envs/app', () => ({
-  appEnv: { APP_URL: 'http://localhost:3010', MARKET_BASE_URL: 'https://market.example.com' },
+  appEnv: { APP_URL: 'http://localhost:3010' },
 }));
 vi.mock('@/database/models/user', () => ({
   UserModel: {
@@ -228,11 +242,11 @@ describe('desktop sign-in confirmation', () => {
 
   it('still signs clients without the desktop handoff in silently the second time', async () => {
     const { visit } = browser();
-    const marketRedirect = 'http://localhost:8787/lobehub-oidc/consent/callback';
-    await signInOnce(visit, authorize('lobehub-market', marketRedirect));
+    const webRedirect = 'http://localhost:8787/callback';
+    await signInOnce(visit, authorize('example-web', webRedirect));
 
-    const again = await visit(authorize('lobehub-market', marketRedirect));
+    const again = await visit(authorize('example-web', webRedirect));
 
-    expect(again.location?.startsWith(marketRedirect)).toBe(true);
+    expect(again.location?.startsWith(webRedirect)).toBe(true);
   });
 });

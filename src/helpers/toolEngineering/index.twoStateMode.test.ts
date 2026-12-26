@@ -17,7 +17,6 @@ vi.mock('@/store/tool', () => ({
     composioServers: [],
     connectors: [],
     installedPlugins: [],
-    northcxSkillServers: [],
     uninstalledBuiltinTools: [],
     uninstalledBuiltinToolsReplica: { entries: {} },
   }),

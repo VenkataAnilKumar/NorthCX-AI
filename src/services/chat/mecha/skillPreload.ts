@@ -1,11 +1,5 @@
-import {
-  CredsIdentifier,
-  type CredSummary,
-  injectCredsContext,
-  type UserCredsContext,
-} from '@northcx/builtin-tool-creds';
 import { resourcesTreePrompt } from '@northcx/prompts';
-import type { RuntimeSelectedSkill, UserCredSummary } from '@northcx/types';
+import type { RuntimeSelectedSkill } from '@northcx/types';
 
 import { agentSkillService } from '@/services/skill';
 import { getToolStoreState } from '@/store/tool';
@@ -21,10 +15,6 @@ interface PreloadedSkill {
 interface PrepareSelectedSkillPreloadParams {
   message: string;
   selectedSkills?: RuntimeSelectedSkill[];
-  /**
-   * User credentials for creds skill injection
-   */
-  userCreds?: UserCredSummary[];
 }
 
 // Match <skill name="..." label="..." /> and legacy <action type="..." category="skill" ... />
@@ -75,43 +65,16 @@ const resolveSelectedSkills = (
   }, []);
 };
 
-/**
- * Convert UserCredSummary to CredSummary for injection
- */
-const mapToCredSummary = (cred: UserCredSummary): CredSummary => ({
-  description: cred.description,
-  key: cred.key,
-  name: cred.name,
-  type: cred.type,
-});
-
-/**
- * Build creds context for injection
- */
-const buildCredsContext = (userCreds?: UserCredSummary[]): UserCredsContext => ({
-  creds: (userCreds || []).map(mapToCredSummary),
-  settingsUrl: '/settings/credential',
-});
-
 const loadSkillContent = async (
   selectedSkill: RuntimeSelectedSkill,
-  userCreds?: UserCredSummary[],
 ): Promise<PreloadedSkill | undefined> => {
   const toolState = getToolStoreState();
 
   const builtinSkill = await loadBuiltinSkill(selectedSkill.identifier);
 
   if (builtinSkill) {
-    let content = builtinSkill.content;
-
-    // Inject creds context for the creds skill
-    if (builtinSkill.identifier === CredsIdentifier) {
-      const credsContext = buildCredsContext(userCreds);
-      content = injectCredsContext(content, credsContext);
-    }
-
     return {
-      content,
+      content: builtinSkill.content,
       identifier: builtinSkill.identifier,
       name: builtinSkill.name,
     };
@@ -149,7 +112,6 @@ const loadSkillContent = async (
 export const resolveSelectedSkillsWithContent = async ({
   message,
   selectedSkills,
-  userCreds,
 }: PrepareSelectedSkillPreloadParams): Promise<RuntimeSelectedSkill[]> => {
   const resolved = resolveSelectedSkills(message, selectedSkills);
 
@@ -157,7 +119,7 @@ export const resolveSelectedSkillsWithContent = async ({
 
   const enriched = await Promise.all(
     resolved.map(async (skill) => {
-      const loaded = await loadSkillContent(skill, userCreds);
+      const loaded = await loadSkillContent(skill);
       return loaded ? { ...skill, content: loaded.content } : skill;
     }),
   );

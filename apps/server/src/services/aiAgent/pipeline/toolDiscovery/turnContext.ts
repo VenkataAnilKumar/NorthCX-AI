@@ -1,4 +1,3 @@
-import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import type { AgentGroupConfig } from '@northcx/context-engine';
 import type { CompressedToolSelection } from '@northcx/types';
@@ -35,10 +34,6 @@ const extractEditorTurnToolIds = (
     record.actionType.length > 0
   ) {
     out.push(record.actionType);
-  }
-  // An attached vault credential selects the credentials tool, as the composer does.
-  if (record.type === 'action-tag' && record.actionCategory === 'credential') {
-    out.push(CredsIdentifier);
   }
   if (
     includeAgentMentions &&

@@ -25,7 +25,6 @@ const log = debug('northcx-image:lambda-client');
 
 // 401 error debouncing: prevent showing multiple login notifications in short time
 let last401Time = 0;
-let lastMarket401Time = 0;
 const MIN_401_INTERVAL = 5000; // 5 seconds
 
 const isPublicShareRoute = () =>
@@ -75,59 +74,33 @@ const errorHandlingLink: TRPCLink<LambdaRouter> = () => {
           const showError = (op.context?.showNotification as boolean) ?? true;
           const status = err.data?.httpStatus as number;
 
-          // Check if this is a market API call
-          const isMarketApi = op.path.startsWith('market.');
-
           // Don't show notifications for abort errors
           if (showError && !isAbortError) {
             switch (status) {
               case 401: {
-                if (isMarketApi) {
-                  // Market API 401: emit event for MarketAuthProvider to handle
-                  // Don't trigger NorthCX logout for market auth issues
-                  const { getUserStoreState } = await import('@/store/user/store');
-                  // Without a NorthCX session a market.* 401 is not a Market auth
-                  // issue — let it bubble instead of triggering the auth modal
-                  if (!getUserStoreState().isSignedIn) break;
-                  const now = Date.now();
-                  if (now - lastMarket401Time > MIN_401_INTERVAL) {
-                    lastMarket401Time = now;
-                    // Dynamically import to avoid circular dependencies
-                    const { marketAuthEvents } =
-                      await import('@/layout/AuthProvider/MarketAuth/events');
-                    const { pathToMarketAuthScene } =
-                      await import('@/layout/AuthProvider/MarketAuth/scenes');
-                    marketAuthEvents.emit('market-unauthorized', {
-                      path: op.path,
-                      scene: pathToMarketAuthScene(op.path),
-                      timestamp: now,
-                    });
-                  }
-                } else {
-                  // Non-market 401: handle as before (NorthCX session expired)
-                  const now = Date.now();
-                  if (now - last401Time > MIN_401_INTERVAL) {
-                    last401Time = now;
-                    // Desktop app doesn't have the web auth routes like `/signin`,
-                    // so skip the login redirect/notification there. A public
-                    // share page renders without a session, so a 401 from a side
-                    // query there must not log the reader out or leave the page.
-                    if (!isDesktop && !isPublicShareRoute()) {
-                      const { getUserStoreState } = await import('@/store/user/store');
-                      const { isSignedIn, logout } = getUserStoreState();
-                      // If user is still marked as signed in but got 401,
-                      // session is invalid - clear client state first
-                      if (isSignedIn) {
-                        const params = new URLSearchParams({ callbackUrl: location.toString() });
-                        params.set('reason', 'sessionExpired');
-                        await logout({ redirectTo: `/signin?${params.toString()}` });
-                      } else {
-                        // No session to expire: ask to sign in without the
-                        // "session expired" notice.
-                        const { loginRequired } =
-                          await import('@/components/Error/loginRequiredNotification');
-                        loginRequired.redirect();
-                      }
+                // The NorthCX session expired
+                const now = Date.now();
+                if (now - last401Time > MIN_401_INTERVAL) {
+                  last401Time = now;
+                  // Desktop app doesn't have the web auth routes like `/signin`,
+                  // so skip the login redirect/notification there. A public
+                  // share page renders without a session, so a 401 from a side
+                  // query there must not log the reader out or leave the page.
+                  if (!isDesktop && !isPublicShareRoute()) {
+                    const { getUserStoreState } = await import('@/store/user/store');
+                    const { isSignedIn, logout } = getUserStoreState();
+                    // If user is still marked as signed in but got 401,
+                    // session is invalid - clear client state first
+                    if (isSignedIn) {
+                      const params = new URLSearchParams({ callbackUrl: location.toString() });
+                      params.set('reason', 'sessionExpired');
+                      await logout({ redirectTo: `/signin?${params.toString()}` });
+                    } else {
+                      // No session to expire: ask to sign in without the
+                      // "session expired" notice.
+                      const { loginRequired } =
+                        await import('@/components/Error/loginRequiredNotification');
+                      loginRequired.redirect();
                     }
                   }
                 }
@@ -185,7 +158,7 @@ const notifyRemoteServerNetworkError = async (response: Response) => {
 // 2. Shared link options
 const linkOptions = {
   fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
-    // Ensure credentials are included to send cookies (like mp_token)
+    // Ensure credentials are included to send cookies
     const response = await fetch(input, { ...init, credentials: 'include' });
     if (isDesktop) {
       if (isProxyNetworkFailure(response)) void notifyRemoteServerNetworkError(response);

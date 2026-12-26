@@ -20,7 +20,6 @@ import {
   extractTodosFromMessages,
   isTodoMutationCall,
   normalizeTodosState,
-  redactResultForEvents,
 } from '../utils';
 import {
   applyAgentFileDiscovery,
@@ -528,7 +527,7 @@ export const callTool =
             : (tools.maxRetries ?? DEFAULT_TOOL_MAX_RETRIES) + 1,
           payload,
           phase: TOOL_EXECUTION_PHASE,
-          result: redactResultForEvents(executionResult),
+          result: executionResult,
         },
         stepIndex: host.operation.stepIndex,
         type: 'tool_end',
@@ -602,7 +601,7 @@ export const callTool =
 
       events.push({
         id: tool.id,
-        result: redactResultForEvents(executionResult),
+        result: executionResult,
         type: 'tool_result',
       });
 
@@ -924,7 +923,7 @@ export const callToolsBatch =
               : (tools.maxRetries ?? DEFAULT_TOOL_MAX_RETRIES) + 1,
             payload: { parentMessageId, toolCalling: tool },
             phase: TOOL_EXECUTION_PHASE,
-            result: redactResultForEvents(executionResult),
+            result: executionResult,
           },
           stepIndex: host.operation.stepIndex,
           type: 'tool_end',
@@ -984,7 +983,7 @@ export const callToolsBatch =
 
         events.push({
           id: tool.id,
-          result: redactResultForEvents(executionResult),
+          result: executionResult,
           type: 'tool_result',
         });
 

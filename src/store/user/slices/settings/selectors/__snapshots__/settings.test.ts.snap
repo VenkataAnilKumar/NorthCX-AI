@@ -86,14 +86,6 @@ exports[`settingsSelectors > currentSystemAgent > should merge DEFAULT_SYSTEM_AG
     "model": "gpt-5.6-luna",
     "provider": "openai",
   },
-  "onboardingTaskRecommender": {
-    "model": "gpt-5.6-luna",
-    "provider": "openai",
-  },
-  "onboardingUnderstanding": {
-    "model": "gpt-5.6-luna",
-    "provider": "openai",
-  },
   "promptRewrite": {
     "enabled": true,
     "model": "gpt-5.6-luna",

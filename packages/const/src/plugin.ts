@@ -35,8 +35,6 @@ export const TASK_TAG = 'task';
 /** Provider activity (CI failure, review feedback) injected into a conversation by the SCM integration. */
 export const SCM_EVENT_TAG = 'scmEvent';
 export const TOOL_TAG = 'tool';
-/** A saved vault credential attached to a user message by reference: `<credential key name />`. */
-export const CREDENTIAL_TAG = 'credential';
 export const USER_FEEDBACK_TAG = 'user_feedback';
 // https://regex101.com/r/TwzTkf/2
 export const ARTIFACT_TAG_REGEX =
