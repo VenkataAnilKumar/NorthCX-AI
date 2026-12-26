@@ -100,7 +100,6 @@ export interface NavSkeletonShape {
   groupTitleHeight?: number;
   headerVariant?: SideBarHeaderVariant;
   leadingRows?: number;
-  navGap?: number;
   navRows?: number;
   search?: boolean;
 }
@@ -112,7 +111,6 @@ export const NavSideBarSkeleton = ({
   groupTitleHeight,
   headerVariant = 'breadcrumb',
   leadingRows = 0,
-  navGap = 1,
   navRows = 0,
   search = false,
 }: NavSkeletonShape) => {
@@ -130,7 +128,7 @@ export const NavSideBarSkeleton = ({
           flex={'none'}
           paddingInline={panelPaddingInline}
         >
-          <SkeletonRows count={navRows} gap={navGap} paddingBlock={0} />
+          <SkeletonRows count={navRows} paddingBlock={0} />
         </Flexbox>
       )}
       {hasBody && (
