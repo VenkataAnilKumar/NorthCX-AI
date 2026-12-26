@@ -1,6 +1,5 @@
 // @vitest-environment node
 import type * as BusinessConst from '@northcx/business-const';
-import type * as AppConst from '@northcx/const';
 import { API_KEY_FULL_ACCESS_SCOPE, API_KEY_SCOPES } from '@northcx/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -23,7 +22,6 @@ const loadClientNames = async (branding?: { BRANDING_NAME?: string }) => {
 
 afterEach(() => {
   vi.doUnmock('@northcx/business-const');
-  vi.doUnmock('@northcx/const');
   vi.resetModules();
 });
 
@@ -49,31 +47,10 @@ describe('OIDC default clients', () => {
     expect(ids).not.toContain('lobot-mobile');
   });
 
-  it('trust no mobile app, browser extension or marketplace until one is set up', async () => {
+  it('trust no mobile app or marketplace until one is set up', async () => {
     const names = await loadClientNames();
 
-    expect(Object.keys(names)).toEqual(['northcx-desktop', 'northcx-cli', 'northcx-acceptance']);
-  });
-
-  it('register the browser extension as a public PKCE client that can stay signed in', async () => {
-    vi.resetModules();
-    vi.doMock('@northcx/const', async (importOriginal) => ({
-      ...(await importOriginal<typeof AppConst>()),
-      ACCEPTANCE_EXTENSION_IDS: ['testextension'],
-    }));
-    await import('@northcx/const');
-    const { defaultClients } = await import('./config');
-    const client = defaultClients.find((c) => c.client_id === 'northcx-acceptance-extension');
-
-    expect(client).toMatchObject({
-      grant_types: ['authorization_code', 'refresh_token'],
-      response_types: ['code'],
-      token_endpoint_auth_method: 'none',
-    });
-    expect(client?.redirect_uris).toContain('https://testextension.chromiumapp.org/oidc');
-    expect(client?.scope?.split(' ')).toEqual(
-      expect.arrayContaining(['openid', 'profile', 'offline_access', 'acceptance:extension']),
-    );
+    expect(Object.keys(names)).toEqual(['northcx-desktop', 'northcx-cli']);
   });
 });
 
