@@ -93,7 +93,7 @@ describe('SPA entry', () => {
   });
 
   it('renders a public main page without the user bootstrap', async () => {
-    const response = await app.request('/acceptance/acc-1');
+    const response = await app.request('/a/my-bot');
 
     expect(await response.json()).not.toHaveProperty('bootstrap');
   });
@@ -101,8 +101,7 @@ describe('SPA entry', () => {
   it.each([
     ['/signin', 'auth'],
     ['/share/t/topic-1', 'share'],
-    ['/verify/run-1', 'workbench'],
-    ['/acceptance/acc-1', 'main'],
+    ['/a/my-bot', 'main'],
   ])('serves the public page %s without a session lookup', async (pathname, name) => {
     const response = await app.request(pathname);
 
@@ -221,7 +220,6 @@ describe('SPA entry in a build without the Share and Workbench shells', () => {
 
   it.each([
     ['/share/t/topic-1', {}, false],
-    ['/verify/run-1', {}, false],
     ['/agent/agt_1/docs/doc_1', { 'user-agent': iPhone }, true],
     ['/spa/en-US__0/share/t/topic-1', {}, false],
   ])('serves the main shell for %s', async (pathname, headers, isMobile) => {
@@ -233,13 +231,15 @@ describe('SPA entry in a build without the Share and Workbench shells', () => {
     expect(await response.json()).toMatchObject({ isMobile, name: 'main' });
   });
 
-  it('keeps a verify run behind sign-in while share pages stay public', async () => {
+  it('keeps a document behind sign-in while share pages stay public', async () => {
     vi.mocked(auth.api.getSession).mockResolvedValue(null);
 
-    const verify = await app.request('/verify/run-1');
+    const document = await app.request('/agent/agt_1/docs/doc_1', {
+      headers: { 'user-agent': iPhone },
+    });
     const share = await app.request('/share/t/topic-1');
 
-    expect(verify.status).toBe(302);
+    expect(document.status).toBe(302);
     expect(share.status).toBe(200);
     expect((await share.json()).name).toBe('main');
   });
