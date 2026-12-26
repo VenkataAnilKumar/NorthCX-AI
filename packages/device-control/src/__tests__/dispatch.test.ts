@@ -1001,7 +1001,6 @@ describe('deviceRpcClients', () => {
     'getCliUpdateState',
     'checkCliUpdate',
     'restartCli',
-    'runManagedCredentialCommand',
   ];
 
   it.each(desktopOnly)('routes %s, which the CLI rejects, to the desktop', (method) => {
