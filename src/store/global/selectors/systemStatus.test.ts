@@ -321,7 +321,6 @@ describe('systemStatusSelectors', () => {
         'pages',
         'tasks',
         'image',
-        'community',
         'resource',
         SIDEBAR_RECENTS_LAST_MARKER,
       ]);
@@ -362,7 +361,6 @@ describe('systemStatusSelectors', () => {
         SIDEBAR_SPACER_ID,
         'image',
         'tasks',
-        'community',
         'resource',
         SIDEBAR_RECENTS_LAST_MARKER,
       ]);
@@ -392,7 +390,6 @@ describe('systemStatusSelectors', () => {
         'resource',
         'skills',
         'memories',
-        'community',
         'favorites',
         'agent',
         'channels',
@@ -426,7 +423,6 @@ describe('systemStatusSelectors', () => {
         // Untouched former bottom links move above the accordion.
         'skills',
         'memories',
-        'community',
         'favorites',
         'agent',
         'channels',
@@ -478,10 +474,10 @@ describe('systemStatusSelectors', () => {
       ]);
       // They land in default order, below the links that lead the list.
       expect(items.indexOf('tasks')).toBeLessThan(items.indexOf('resource'));
-      expect(items.indexOf('resource')).toBeLessThan(items.indexOf('community'));
-      // The picture-making page those defaults listed is gone.
+      // The picture-making page and the Marketplace those defaults listed are gone.
       expect(items).not.toContain('image');
-      expect(items.indexOf('community')).toBeLessThan(firstSection);
+      expect(items).not.toContain('community');
+      expect(items.indexOf('resource')).toBeLessThan(firstSection);
     });
 
     it('should keep links pinned at the bottom once saved that way', () => {
@@ -491,11 +487,7 @@ describe('systemStatusSelectors', () => {
         merge(initialState, { status: { sidebarItems: stored } }),
       );
       const spacerIdx = items.indexOf(SIDEBAR_SPACER_ID);
-      expect(items.slice(spacerIdx + 1)).toEqual([
-        'image',
-        'community',
-        SIDEBAR_RECENTS_LAST_MARKER,
-      ]);
+      expect(items.slice(spacerIdx + 1)).toEqual(['image', SIDEBAR_RECENTS_LAST_MARKER]);
     });
 
     it('should leave a hand-arranged bottom group in place and only drop Memory', () => {
@@ -530,7 +522,7 @@ describe('systemStatusSelectors', () => {
       const spacerIdx = items.indexOf(SIDEBAR_SPACER_ID);
       // every known key is present
       expect(items).toContain('tasks');
-      expect(items).toContain('community');
+      expect(items).not.toContain('community');
       expect(items).toContain('resource');
       expect(items).not.toContain('memory');
       // accordion block is flush against the spacer, in stored order, with
@@ -570,7 +562,6 @@ describe('systemStatusSelectors', () => {
         'resource',
         'skills',
         'memories',
-        'community',
         'favorites',
         'agent',
         'channels',
@@ -591,7 +582,6 @@ describe('systemStatusSelectors', () => {
         'resource',
         'skills',
         'memories',
-        'community',
         'favorites',
         'recents',
         'agent',
@@ -632,7 +622,6 @@ describe('systemStatusSelectors', () => {
         'resource',
         'skills',
         'memories',
-        'community',
         'favorites',
         'agent',
         'channels',
