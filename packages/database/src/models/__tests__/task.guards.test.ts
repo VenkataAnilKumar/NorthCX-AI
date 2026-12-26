@@ -4,7 +4,7 @@ import { PgDialect } from 'drizzle-orm/pg-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import { documents, projects, tasks, users, workspaces } from '../../schemas';
+import { documents, tasks, users, workspaces } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { TaskModel } from '../task';
 
@@ -25,7 +25,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   vi.restoreAllMocks();
-  // Tasks, projects, documents and workspaces all cascade from their owner.
+  // Tasks, documents and workspaces all cascade from their owner.
   await serverDB.delete(users).where(inArray(users.id, ownUsers));
 });
 
@@ -58,16 +58,6 @@ describe('TaskModel.create guards', () => {
     await expect(
       model.create({ instruction: 'child', parentTaskId: 'task_missing' }),
     ).rejects.toThrow('Task not found');
-  });
-
-  it('rejects a subtask placed in another project than its parent', async () => {
-    const model = new TaskModel(serverDB, userId);
-    const parent = await model.create({ instruction: 'parent' });
-
-    await expect(
-      model.create({ instruction: 'child', parentTaskId: parent.id, projectId: 'proj_other' }),
-    ).rejects.toThrow('Subtask must belong to the same project as its parent');
-    expect(await model.findSubtasks(parent.id)).toEqual([]);
   });
 
   it('gives up without inserting when no attempt is allowed', async () => {
@@ -151,21 +141,6 @@ describe('TaskModel.updateWithLog guards', () => {
 });
 
 describe('TaskModel dependency guards', () => {
-  it('rejects a dependency onto a task in a project when the task has none', async () => {
-    const model = new TaskModel(serverDB, userId);
-    const [project] = await serverDB
-      .insert(projects)
-      .values({ name: 'P', userId })
-      .returning({ id: projects.id });
-    const loose = await model.create({ instruction: 'loose' });
-    const scoped = await model.create({ instruction: 'scoped', projectId: project.id });
-
-    await expect(model.addDependency(loose.id, scoped.id)).rejects.toThrow(
-      'Task dependencies cannot cross project boundaries',
-    );
-    expect(await model.getDependencies(loose.id)).toEqual([]);
-  });
-
   it('unlocks nothing when the completed task has no dependents', async () => {
     const model = new TaskModel(serverDB, userId);
     const done = await model.create({ instruction: 'alone' });
