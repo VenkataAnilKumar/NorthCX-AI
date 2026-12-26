@@ -197,15 +197,6 @@ export const classifyToolInterventionPresentation = (
     return { interactionKind: 'question', surface: 'form' };
   }
 
-  // Keep ordinary approval semantics, but require the card: a batch or push
-  // action would skip secret entry or the review of the exact device grant.
-  if (
-    identifier === 'northcx-creds' &&
-    (apiName === 'requestCredsInput' || apiName === 'authorizeDeviceCredential')
-  ) {
-    return { interactionKind: 'tool_approval', surface: 'form' };
-  }
-
   // Claude Code / Cursor ACP / Devin ACP / Droid ACP / Qoder expose provider-specific intervention
   // forms (permission, plan, bespoke prompts). They are intentionally kept
   // non-binary even when a newly added API name is not yet known to Web.

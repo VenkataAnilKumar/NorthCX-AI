@@ -1,11 +1,11 @@
 import { builtinTools } from '@northcx/builtin-tools';
-import { type ConnectorCatalogItem, getConnectorCatalog } from '@northcx/const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import type { AvailablePluginInfo, OfficialToolItem } from '@northcx/context-engine';
 
 import type { ContextFactRequest } from './types';
 
-const connectorIdentifier = (item: ConnectorCatalogItem) =>
-  item.type === 'northcx' ? item.provider.id : item.serverType.identifier;
+const connectorApps = (features: ContextFactRequest['features']) =>
+  features.composio ? COMPOSIO_APP_TYPES : [];
 
 /**
  * Tools that only make sense for the agent they ship with; never offered as
@@ -32,11 +32,8 @@ export const listOfficialTools = (params: {
   uninstalledBuiltinIds?: Set<string>;
 }): OfficialToolItem[] => {
   const { connectedConnectorIds, enabledPlugins, features, uninstalledBuiltinIds } = params;
-  const catalog = getConnectorCatalog({
-    composio: features.composio,
-    northcx: features.northcxSkill,
-  });
-  const connectorIdentifiers = new Set(catalog.map(connectorIdentifier));
+  const apps = connectorApps(features);
+  const connectorIdentifiers = new Set(apps.map((app) => app.identifier));
   const officialTools: OfficialToolItem[] = [];
 
   for (const tool of builtinTools) {
@@ -52,25 +49,14 @@ export const listOfficialTools = (params: {
     });
   }
 
-  for (const item of catalog) {
-    if (item.type === 'composio') {
-      officialTools.push({
-        description: `NorthCX Mcp Server: ${item.serverType.label}`,
-        enabled: enabledPlugins.includes(item.serverType.identifier),
-        identifier: item.serverType.identifier,
-        installed: connectedConnectorIds.has(item.serverType.identifier),
-        name: item.serverType.label,
-        type: 'composio',
-      });
-      continue;
-    }
+  for (const app of apps) {
     officialTools.push({
-      description: `NorthCX Skill Provider: ${item.provider.label}`,
-      enabled: enabledPlugins.includes(item.provider.id),
-      identifier: item.provider.id,
-      installed: connectedConnectorIds.has(item.provider.id),
-      name: item.provider.label,
-      type: 'northcx-skill',
+      description: `NorthCX Mcp Server: ${app.label}`,
+      enabled: enabledPlugins.includes(app.identifier),
+      identifier: app.identifier,
+      installed: connectedConnectorIds.has(app.identifier),
+      name: app.label,
+      type: 'composio',
     });
   }
 
@@ -85,11 +71,8 @@ export const listOfficialTools = (params: {
 export const listAvailablePlugins = (
   features: ContextFactRequest['features'],
 ): AvailablePluginInfo[] => {
-  const catalog = getConnectorCatalog({
-    composio: features.composio,
-    northcx: features.northcxSkill,
-  });
-  const connectorIdentifiers = new Set(catalog.map(connectorIdentifier));
+  const apps = connectorApps(features);
+  const connectorIdentifiers = new Set(apps.map((app) => app.identifier));
   const plugins: AvailablePluginInfo[] = [];
 
   for (const tool of builtinTools) {
@@ -102,21 +85,12 @@ export const listAvailablePlugins = (
     });
   }
 
-  for (const item of catalog) {
-    if (item.type === 'composio') {
-      plugins.push({
-        description: item.serverType.description,
-        identifier: item.serverType.identifier,
-        name: item.serverType.label,
-        type: 'composio',
-      });
-      continue;
-    }
+  for (const app of apps) {
     plugins.push({
-      description: item.provider.description,
-      identifier: item.provider.id,
-      name: item.provider.label,
-      type: 'northcx-skill',
+      description: app.description,
+      identifier: app.identifier,
+      name: app.label,
+      type: 'composio',
     });
   }
 

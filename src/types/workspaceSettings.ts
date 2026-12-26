@@ -18,7 +18,6 @@ export enum WorkspaceSettingsTabs {
   Connector = 'connector',
   Conversation = 'conversation',
   Credits = 'credits',
-  Creds = 'credential',
   Devices = 'devices',
   General = 'general',
   Hotkey = 'hotkey',

@@ -43,7 +43,7 @@ export const useProfileExecutionTarget = (agentId: string): ProfileExecutionTarg
   } = useEffectiveAgencyConfig(agentId, { topicId: null });
   const deviceRoutingAvailable = useIsGatewayModeEnabled(agentId);
   // A NorthCX agent resolves the way the chat input's switcher does (auto on the web, this
-  // computer on desktop by default); a heterogeneous one keeps its own local/sandbox fallback.
+  // computer on desktop by default); a coding agent runs on a computer or waits for one.
   const target = resolveExecutionTarget(agencyConfig, {
     clientExecutionAvailable: isDesktop,
     deviceRoutingAvailable,

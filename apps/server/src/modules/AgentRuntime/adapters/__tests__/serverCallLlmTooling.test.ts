@@ -1,6 +1,5 @@
 import { type AgentState, normalizeAgentState } from '@northcx/agent-runtime';
 import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
-import { CredsIdentifier, CredsManifest } from '@northcx/builtin-tool-creds';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { describe, expect, it } from 'vitest';
 
@@ -26,80 +25,28 @@ const webBrowsing = {
   meta: { title: 'Web Browsing' },
   type: 'builtin',
 } as unknown as NonNullable<AgentState['toolManifestMap']>[string];
+/** A tool with one API that always waits for a person and one that does not. */
+const orders = {
+  api: [
+    {
+      description: 'Refund an order',
+      humanIntervention: 'always',
+      name: 'refundOrder',
+      parameters: {},
+    },
+    { description: 'Look up an order', name: 'findOrder', parameters: {} },
+  ],
+  identifier: 'northcx-orders',
+  meta: { title: 'Orders' },
+  systemRole: 'Orders guide',
+  type: 'builtin',
+} as unknown as NonNullable<AgentState['toolManifestMap']>[string];
 const searchTool = {
   function: { name: 'northcx-web-browsing____search' },
   type: 'function',
 } as unknown as NonNullable<AgentState['tools']>[number];
 
 describe('resolveServerCallLlmTooling', () => {
-  it('offers credential discovery before activation and the credential workflow afterwards', () => {
-    const ctx = { operationId: 'op-1', stepIndex: 0 };
-    const state = buildState({
-      operationToolSet: {
-        enabledToolIds: [NorthCXActivatorManifest.identifier],
-        manifestMap: {
-          [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
-          [CredsIdentifier]: CredsManifest,
-        },
-        sourceMap: {},
-        tools: [],
-      },
-    });
-    const before = resolveServerCallLlmTooling(ctx, state);
-    const discovery = before.toolDiscoveryConfig?.availableTools?.find(
-      (tool) => tool.identifier === CredsIdentifier,
-    );
-    expect(discovery?.description).toContain('API keys');
-    expect(before.resolved.promptManifestMap).not.toHaveProperty(CredsIdentifier);
-
-    const after = resolveServerCallLlmTooling(
-      { ...ctx, stepIndex: 1 },
-      {
-        ...state,
-        activatedStepTools: [
-          { activatedAtStep: 0, id: CredsIdentifier, manifest: CredsManifest, source: 'discovery' },
-        ],
-      },
-    );
-    for (const { name } of CredsManifest.api) {
-      expect(
-        before.resolved.promptManifestMap[NorthCXActivatorManifest.identifier].systemRole,
-      ).not.toContain(name);
-      expect(discovery?.description).not.toContain(name);
-      expect(after.resolved.promptManifestMap[CredsIdentifier].systemRole).toContain(name);
-    }
-  });
-
-  it.each([false, true])(
-    'limits tools after mid-run device selection to the operation pool (allowed=%s)',
-    (allowed) => {
-      const callerTool = {
-        type: 'function' as const,
-        function: { name: 'northcx-client-fn____inspect' },
-      };
-      const result = resolveServerCallLlmTooling(
-        { operationId: 'op-1', stepIndex: 0 },
-        buildState({
-          binding: { device: { id: 'device-1' } },
-          plan: {
-            execution: { kind: 'device-unrouted', reason: 'no-bound-device', target: 'device' },
-          },
-          operationToolSet: {
-            enabledToolIds: ['northcx-client-fn'],
-            executorMap: {},
-            manifestMap: allowed ? { 'northcx-local-system': LocalSystemManifest } : {},
-            sourceMap: { 'northcx-client-fn': 'client' },
-            tools: [callerTool],
-          },
-        }),
-      );
-      expect(result.tools).toContainEqual(callerTool);
-      expect(result.resolved.enabledToolIds.includes('northcx-local-system')).toBe(allowed);
-      if (!allowed) expect(result.tools).toEqual([callerTool]);
-      else expect(result.tools!.length).toBeGreaterThan(1);
-    },
-  );
-
   it('defers the local system functions when a device is already routed at start', () => {
     const result = resolveServerCallLlmTooling(
       { operationId: 'op-1', stepIndex: 0 },
@@ -120,12 +67,6 @@ describe('resolveServerCallLlmTooling', () => {
     ]);
   });
 
-  // Regression: `serverCallLlmContextBuilder` needs this to compute
-  // `creds_sandbox_reachable` — `sandbox_enabled` alone (whether the
-  // dedicated Cloud Sandbox tool is offered) doesn't tell it whether
-  // `runCommand`/`execScript` will actually land in that sandbox or on a
-  // routed device, so it must read the same single-track device gate the
-  // rest of the run executors use.
   it('exposes the active device id when a device is routed for this run', () => {
     const result = resolveServerCallLlmTooling(
       { operationId: 'op-1', stepIndex: 0 },
@@ -195,7 +136,7 @@ describe('resolveServerCallLlmTooling', () => {
         enabledToolIds: [NorthCXActivatorManifest.identifier],
         manifestMap: {
           [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
-          [CredsIdentifier]: CredsManifest,
+          [orders.identifier]: orders,
           'northcx-web-browsing': webBrowsing,
         },
         sourceMap: {},
@@ -268,7 +209,7 @@ describe('resolveServerCallLlmTooling', () => {
         enabledToolIds: [NorthCXActivatorManifest.identifier, 'builtin-skills'],
         manifestMap: {
           [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
-          [CredsIdentifier]: CredsManifest,
+          [orders.identifier]: orders,
           'builtin-skills': shellManifest,
         },
         sourceMap: { 'builtin-skills': 'builtin' },
@@ -287,7 +228,7 @@ describe('resolveServerCallLlmTooling', () => {
     expect(before.resolved.promptManifestMap['builtin-skills']).toEqual(shellManifest);
     // A deferred tool is promoted by the runtime, never offered for activation.
     expect(before.toolDiscoveryConfig?.availableTools?.map((tool) => tool.identifier)).toEqual([
-      CredsIdentifier,
+      orders.identifier,
     ]);
 
     const after = resolveServerCallLlmTooling(
@@ -308,55 +249,22 @@ describe('resolveServerCallLlmTooling', () => {
   });
 
   describe('runs that cannot wait for a person', () => {
-    const channel = {
-      api: [
-        { description: 'Post a credential card', name: 'requestCredential', parameters: {} },
-        { description: 'Read the conversation', name: 'readMessages', parameters: {} },
-      ],
-      identifier: 'northcx-channel',
-      meta: { title: 'Channel' },
-      systemRole: 'Channel guide',
-      type: 'builtin',
-    } as unknown as NonNullable<AgentState['toolManifestMap']>[string];
-
-    const credsActivated = (
-      userIntervention?: AgentState['userInterventionConfig'],
-      { inChannel = false }: { inChannel?: boolean } = {},
-    ) =>
+    const ordersActivated = (userIntervention: AgentState['userInterventionConfig']) =>
       ({
         activatedStepTools: [
-          { activatedAtStep: 0, id: CredsIdentifier, manifest: CredsManifest, source: 'discovery' },
+          { activatedAtStep: 0, id: orders.identifier, manifest: orders, source: 'discovery' },
         ],
         operationToolSet: {
-          enabledToolIds: [
-            NorthCXActivatorManifest.identifier,
-            ...(inChannel ? ['northcx-channel'] : []),
-          ],
+          enabledToolIds: [NorthCXActivatorManifest.identifier],
           manifestMap: {
             [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
-            [CredsIdentifier]: CredsManifest,
-            ...(inChannel && { 'northcx-channel': channel }),
+            [orders.identifier]: orders,
           },
           sourceMap: {},
-          tools: inChannel
-            ? channel.api.map((api: { name: string }) => ({
-                function: { name: `northcx-channel____${api.name}` },
-                type: 'function',
-              }))
-            : [],
+          tools: [],
         },
-        ...(userIntervention && { principal: { policy: { userIntervention } } }),
+        principal: { policy: { userIntervention } },
       }) as unknown as AgentState;
-
-    const alwaysApis = CredsManifest.api
-      .filter((api) => api.humanIntervention === 'always')
-      .map((api) => api.name);
-    const toolNames = (result: ReturnType<typeof resolveServerCallLlmTooling>) =>
-      (result.tools ?? []).map((tool) => tool.function.name);
-
-    it('has a creds API that always needs a person', () => {
-      expect(alwaysApis).toContain('requestCredsInput');
-    });
 
     it.each([
       { approvalMode: 'headless' as const },
@@ -364,45 +272,27 @@ describe('resolveServerCallLlmTooling', () => {
     ])('drops always-intervention APIs, including ones activated mid-run (%o)', (config) => {
       const result = resolveServerCallLlmTooling(
         { operationId: 'op-1', stepIndex: 1 },
-        credsActivated(config),
+        ordersActivated(config),
       );
-      const names = toolNames(result);
-      for (const api of alwaysApis)
-        expect(names.some((name) => name.endsWith(`____${api}`))).toBe(false);
-      expect(names.some((name) => name.endsWith('____injectCredsToSandbox'))).toBe(true);
-      const creds = result.resolved.promptManifestMap[CredsIdentifier];
-      expect(creds.api.map((api) => api.name)).not.toContain('requestCredsInput');
-      // The instructions carry the saved credential list; without them the run guesses keys.
-      expect(creds.systemRole).toContain('{{CREDS_LIST}}');
-      // northcx-creds rewrites its own instructions for the run, so nothing points at the form.
-      expect(creds.systemRole).not.toContain('requestCredsInput');
-      expect(creds.systemRole).not.toContain('<unavailable_apis>');
-      expect(creds.systemRole).toContain("NorthCX's credential settings");
-    });
 
-    it("points a Channel run at the Channel's credential card instead of the form", () => {
-      const result = resolveServerCallLlmTooling(
-        { operationId: 'op-1', stepIndex: 1 },
-        credsActivated({ approvalMode: 'headless' }, { inChannel: true }),
-      );
-      expect(toolNames(result)).toContain('northcx-channel____requestCredential');
-      expect(toolNames(result).some((name) => name.endsWith('____requestCredsInput'))).toBe(false);
-
-      const creds = result.resolved.promptManifestMap[CredsIdentifier];
-      expect(creds.systemRole).toContain('{{CREDS_LIST}}');
-      expect(creds.systemRole).toContain("the Channel's credential card (`requestCredential`)");
-      expect(creds.systemRole).not.toContain('requestCredsInput');
-      expect(creds.systemRole).not.toContain('<unavailable_apis>');
+      expect(result.tools?.map((tool) => tool.function.name)).toEqual([
+        'northcx-orders____findOrder',
+      ]);
+      const prompt = result.resolved.promptManifestMap[orders.identifier];
+      expect(prompt.api.map((api) => api.name)).toEqual(['findOrder']);
+      expect(prompt.systemRole).toContain('Orders guide');
     });
 
     it('keeps them when a person can answer', () => {
-      const names = toolNames(
-        resolveServerCallLlmTooling(
-          { operationId: 'op-1', stepIndex: 1 },
-          credsActivated({ approvalMode: 'manual' }),
-        ),
+      const result = resolveServerCallLlmTooling(
+        { operationId: 'op-1', stepIndex: 1 },
+        ordersActivated({ approvalMode: 'manual' }),
       );
-      expect(names.some((name) => name.endsWith('____requestCredsInput'))).toBe(true);
+
+      expect(result.tools?.map((tool) => tool.function.name)).toEqual([
+        'northcx-orders____refundOrder',
+        'northcx-orders____findOrder',
+      ]);
     });
   });
 });

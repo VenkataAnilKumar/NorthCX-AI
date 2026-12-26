@@ -4,7 +4,6 @@ import type {
   TaskWorkSummaryItem,
   WorkDisplayField,
   WorkItem,
-  WorkListBaseItem,
   WorkListItem,
   WorkSummaryItem,
   WorkSummaryVersionPreview,

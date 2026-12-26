@@ -6,7 +6,6 @@ import { readHeterogeneousErrorContext } from '@northcx/heterogeneous-agents/err
 
 import {
   formatErrorForState,
-  readDispatchErrorContext,
   readErrorBudgetContext,
 } from '@/server/modules/AgentRuntime/formatErrorForState';
 
@@ -109,7 +108,6 @@ export function buildLifecycleEvent(
       errorCategory: formattedError?.category,
       errorHeterogeneous: readHeterogeneousErrorContext(formattedError),
       errorDetail: state?.error,
-      errorDispatch: readDispatchErrorContext(formattedError),
       errorMessage: extractErrorMessage(state?.error) || String(state?.error || ''),
       errorType: formattedError?.type === undefined ? undefined : String(formattedError.type),
       finalState: state,

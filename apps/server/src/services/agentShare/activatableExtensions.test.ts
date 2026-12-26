@@ -33,15 +33,14 @@ describe('listShareActivatableExtensionIds', () => {
     ]);
   });
 
-  it("lists the Agent's connected connectors, installed plugins and NorthCX connections", async () => {
+  it("lists the Agent's connected connectors and installed plugins", async () => {
     const ids = await listShareActivatableExtensionIds({
       agentId: 'agent-1',
       db: {} as any,
-      listNorthCXSkillProviderIds: async () => ['linear'],
       userId: 'owner',
     });
 
-    expect(ids).toEqual(['mcp-connected', 'plugin-installed', 'linear']);
+    expect(ids).toEqual(['mcp-connected', 'plugin-installed']);
     expect(mocks.queryAvailableForAgent).toHaveBeenCalledWith('agent-1');
   });
 
@@ -116,18 +115,5 @@ describe('listShareActivatableExtensionIds', () => {
         userId: 'owner',
       }),
     ).resolves.toEqual([]);
-  });
-
-  it('keeps the database extensions when the Market lookup fails', async () => {
-    const ids = await listShareActivatableExtensionIds({
-      agentId: 'agent-1',
-      db: {} as any,
-      listNorthCXSkillProviderIds: async () => {
-        throw new Error('market down');
-      },
-      userId: 'owner',
-    });
-
-    expect(ids).toEqual(['mcp-connected', 'plugin-installed']);
   });
 });

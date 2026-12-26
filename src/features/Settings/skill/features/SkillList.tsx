@@ -3,6 +3,7 @@
 import { Button, Center, Empty } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
 import { media } from '@lobehub/ui/stylex/media.stylex';
+import type { ComposioAppType } from '@northcx/const';
 import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
@@ -19,7 +20,6 @@ import { useToolStore } from '@/store/tool';
 import {
   agentSkillsSelectors,
   composioStoreSelectors,
-  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
@@ -29,7 +29,6 @@ import {
   isIntegrationInConnectorTab,
 } from '@/store/tool/slices/connector';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 import { type NorthCXToolType } from '@/types/tool/tool';
 
 import AgentConnectorItem from './AgentConnectorItem';
@@ -40,15 +39,12 @@ import {
   buildIntegrationItems,
   countConnectorTabItems,
   getVisibleSectionItems,
-  type IntegrationItem,
-  isIntegrationConnected,
   isSectionExpandable,
   matchesConnectorKeyword,
   matchesIntegrationKeyword,
   partitionByInstalled,
 } from './connectorSections';
 import McpSkillItem from './McpSkillItem';
-import NorthCXSkillItem from './NorthCXSkillItem';
 import PageSectionHeading from './PageSectionHeading';
 import { privateTabState } from './privateTabState';
 import type { ToolDetailType } from './SkillDetail';
@@ -105,9 +101,7 @@ const SkillList = memo<SkillListProps>(
     const [expanded, setExpanded] = useState<Set<string>>(new Set());
     const [refreshing, setRefreshing] = useState(false);
 
-    const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
     const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
-    const allNorthCXSkillServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
     const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
     const installedPluginList = useToolStore(pluginSelectors.installedPluginMetaList, isEqual);
     const marketAgentSkills = useToolStore(agentSkillsSelectors.getMarketAgentSkills, isEqual);
@@ -135,31 +129,25 @@ const SkillList = memo<SkillListProps>(
     );
     const isAgentBoundInit = useToolStore((s) => s.isAgentBoundInit);
     const fetchAgentBoundConnectors = useToolStore((s) => s.fetchAgentBoundConnectors);
-    const [useFetchNorthCXSkillConnections, useFetchUserComposioConnections, useFetchAgentSkills] =
-      useToolStore((s) => [
-        s.useFetchNorthCXSkillConnections,
-        s.useFetchUserComposioConnections,
-        s.useFetchAgentSkills,
-      ]);
+    const [useFetchUserComposioConnections, useFetchAgentSkills] = useToolStore((s) => [
+      s.useFetchUserComposioConnections,
+      s.useFetchAgentSkills,
+    ]);
 
     useFetchInstalledPlugins();
     // Keep each SWR handle so a failed skill fetch surfaces error + Retry instead
     // of a fake-empty list (each hook syncs into the store only on success —
     //
     const isConnectorView = viewMode !== 'skill';
-    const northcxSkillsSWR = useFetchNorthCXSkillConnections(isNorthCXSkillEnabled);
     const composioSWR = useFetchUserComposioConnections(isComposioEnabled);
     const agentSkillsSWR = useFetchAgentSkills(viewMode === 'skill');
     const skillsError =
-      viewMode === 'skill'
-        ? agentSkillsSWR.error
-        : (northcxSkillsSWR.error ?? composioSWR.error ?? connectorsSWR.error);
+      viewMode === 'skill' ? agentSkillsSWR.error : (composioSWR.error ?? connectorsSWR.error);
     const reloadSkills = () => {
       if (!isConnectorView) {
         void agentSkillsSWR.mutate();
         return;
       }
-      void northcxSkillsSWR.mutate();
       void composioSWR.mutate();
       void connectorsSWR.mutate();
     };
@@ -176,47 +164,34 @@ const SkillList = memo<SkillListProps>(
       if (isConnectorView && !isAgentBoundInit) fetchAgentBoundConnectors();
     }, [isConnectorView, isAgentBoundInit, fetchAgentBoundConnectors]);
 
-    const getNorthCXSkillServerByProvider = (providerId: string) => {
-      return allNorthCXSkillServers.find((server) => server.identifier === providerId);
-    };
-
     const getComposioServerByIdentifier = (identifier: string) => {
       return allComposioServers.find((server) => server.identifier === identifier);
     };
 
-    const connectionState = {
-      isComposioActive: (identifier: string) =>
-        getComposioServerByIdentifier(identifier)?.status === ComposioServerStatus.ACTIVE,
-      isNorthCXConnected: (providerId: string) =>
-        getNorthCXSkillServerByProvider(providerId)?.status === NorthCXSkillStatus.CONNECTED,
-    };
+    const isActive = (identifier: string) =>
+      getComposioServerByIdentifier(identifier)?.status === ComposioServerStatus.ACTIVE;
 
     // The connector catalog contains OAuth integrations, connected first.
     // A few dozen entries: cheap enough to derive on each render.
-    const allIntegrations = buildIntegrationItems({
-      ...connectionState,
-      connectorAvailability: { composio: isComposioEnabled, northcx: isNorthCXSkillEnabled },
-    });
+    const allIntegrations = isComposioEnabled ? buildIntegrationItems({ isActive }) : [];
 
     // Each workspace tab lists its own pool. Built-in tools, plugins and agent
     // connectors carry no visibility and stay with the shared pool; a connector
     // row lists under the tab of its visibility, and an OAuth integration
-    // (Composio, NorthCX) under the tabs of its connector rows.
+    // (Composio) under the tabs of its connector rows.
     const isPrivateTab = isConnectorView && visibility === 'private';
     const inTab = (c: ConnectorWithTools) => isInConnectorTab(c, visibility);
     const customConnectors = allCustomConnectors.filter(inTab);
     const marketplaceConnectors = allMarketplaceConnectors.filter(inTab);
     const tabVisibility = isConnectorView ? visibility : undefined;
-    const integrations = allIntegrations.filter((item) => {
-      if (item.type === 'composio')
-        return isIntegrationInConnectorTab(
-          item.serverType.identifier,
-          connectorTabRows,
-          tabVisibility,
-          getComposioServerByIdentifier(item.serverType.identifier)?.connectedAccountId,
-        );
-      return isIntegrationInConnectorTab(item.provider.id, connectorTabRows, tabVisibility);
-    });
+    const integrations = allIntegrations.filter(({ identifier }) =>
+      isIntegrationInConnectorTab(
+        identifier,
+        connectorTabRows,
+        tabVisibility,
+        getComposioServerByIdentifier(identifier)?.connectedAccountId,
+      ),
+    );
     const communityMCPs = isPrivateTab
       ? []
       : installedPluginList.filter((plugin) => plugin.type === 'plugin');
@@ -244,12 +219,7 @@ const SkillList = memo<SkillListProps>(
       if (refreshing) return;
       setRefreshing(true);
       const requests = isConnectorView
-        ? [
-            northcxSkillsSWR.mutate(),
-            composioSWR.mutate(),
-            connectorsSWR.mutate(),
-            fetchAgentBoundConnectors(),
-          ]
+        ? [composioSWR.mutate(), connectorsSWR.mutate(), fetchAgentBoundConnectors()]
         : [agentSkillsSWR.mutate()];
       void Promise.allSettled(requests).finally(() => setRefreshing(false));
     };
@@ -359,34 +329,14 @@ const SkillList = memo<SkillListProps>(
       match(c.name, c.identifier, c.agentTitle),
     );
 
-    const renderIntegration = (item: IntegrationItem) => {
-      switch (item.type) {
-        case 'northcx': {
-          return (
-            <NorthCXSkillItem
-              connectable={isNorthCXSkillEnabled}
-              key={item.provider.id}
-              provider={item.provider}
-              server={getNorthCXSkillServerByProvider(item.provider.id)}
-              onSelect={() => onSelect(item.provider.id, 'northcx-connector')}
-            />
-          );
-        }
-        case 'composio': {
-          return (
-            <ComposioSkillItem
-              key={item.serverType.identifier}
-              server={getComposioServerByIdentifier(item.serverType.identifier)}
-              serverType={item.serverType}
-              onSelect={() => onSelect(item.serverType.identifier, 'plugin')}
-            />
-          );
-        }
-        default: {
-          return null;
-        }
-      }
-    };
+    const renderIntegration = (app: ComposioAppType) => (
+      <ComposioSkillItem
+        key={app.identifier}
+        server={getComposioServerByIdentifier(app.identifier)}
+        serverType={app}
+        onSelect={() => onSelect(app.identifier, 'plugin')}
+      />
+    );
 
     const renderCommunityMCPs = () => [
       ...visibleCommunityMCPs.map((plugin) => (
@@ -468,10 +418,9 @@ const SkillList = memo<SkillListProps>(
         return next;
       });
 
-    // Installed groups what is already added (enabled built-ins, connected
-    // OAuth apps), so the type groups below read as what is left to add.
-    const isConnected = (item: IntegrationItem) => isIntegrationConnected(item, connectionState);
-    const oauth = partitionByInstalled(communitySkillItems, isConnected);
+    // Installed groups what is already added (connected OAuth apps), so the
+    // type groups below read as what is left to add.
+    const oauth = partitionByInstalled(communitySkillItems, (app) => isActive(app.identifier));
 
     const sections = (
       isConnectorView

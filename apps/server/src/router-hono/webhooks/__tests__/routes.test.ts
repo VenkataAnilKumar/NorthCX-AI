@@ -19,11 +19,6 @@ const memoryPaths = [
  * the db clients, which is far more than a routing assertion needs.
  */
 vi.mock('../handlers/casdoor', () => ({ casdoorWebhook: vi.fn() }));
-vi.mock('../handlers/github', () => ({ githubWebhook: vi.fn() }));
-vi.mock('../handlers/githubInstall', () => ({ githubInstall: vi.fn() }));
-vi.mock('../handlers/githubSetup', () => ({ githubSetup: vi.fn() }));
-vi.mock('../handlers/linearCallback', () => ({ linearCallback: vi.fn() }));
-vi.mock('../handlers/linearInstall', () => ({ linearInstall: vi.fn() }));
 vi.mock('../handlers/logto', () => ({ logtoWebhook: vi.fn() }));
 vi.mock('../handlers/memoryExtraction', () => ({ memoryExtractionWebhook: memoryHandler }));
 vi.mock('../handlers/memoryUserMemoryChatTopicCancel', () => ({

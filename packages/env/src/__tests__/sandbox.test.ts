@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 describe('getSandboxConfig', () => {
   beforeEach(() => {
     vi.resetModules();
-    delete process.env.SANDBOX_PROVIDER;
     delete process.env.ONLYBOXES_BASE_URL;
     delete process.env.ONLYBOXES_JIT_ISSUER;
     delete process.env.ONLYBOXES_JIT_SIGNING_KEY;
@@ -13,7 +12,6 @@ describe('getSandboxConfig', () => {
   });
 
   it('should treat docker empty string defaults as unset optional values', async () => {
-    process.env.SANDBOX_PROVIDER = '';
     process.env.ONLYBOXES_BASE_URL = '';
     process.env.ONLYBOXES_JIT_ISSUER = '';
     process.env.ONLYBOXES_JIT_SIGNING_KEY = '';
@@ -23,7 +21,6 @@ describe('getSandboxConfig', () => {
     const { getSandboxConfig } = await import('../sandbox');
     const config = getSandboxConfig();
 
-    expect(config.SANDBOX_PROVIDER).toBeUndefined();
     expect(config.ONLYBOXES_BASE_URL).toBeUndefined();
     expect(config.ONLYBOXES_JIT_ISSUER).toBeUndefined();
     expect(config.ONLYBOXES_JIT_SIGNING_KEY).toBeUndefined();
@@ -32,7 +29,6 @@ describe('getSandboxConfig', () => {
   });
 
   it('should parse configured sandbox values', async () => {
-    process.env.SANDBOX_PROVIDER = 'onlyboxes';
     process.env.ONLYBOXES_BASE_URL = 'https://onlyboxes.example.com';
     process.env.ONLYBOXES_JIT_ISSUER = 'northcx-test';
     process.env.ONLYBOXES_JIT_SIGNING_KEY = 'jit-signing-key';
@@ -42,7 +38,6 @@ describe('getSandboxConfig', () => {
     const { getSandboxConfig } = await import('../sandbox');
     const config = getSandboxConfig();
 
-    expect(config.SANDBOX_PROVIDER).toBe('onlyboxes');
     expect(config.ONLYBOXES_BASE_URL).toBe('https://onlyboxes.example.com');
     expect(config.ONLYBOXES_JIT_ISSUER).toBe('northcx-test');
     expect(config.ONLYBOXES_JIT_SIGNING_KEY).toBe('jit-signing-key');

@@ -133,10 +133,8 @@ export class ThreadModel {
         and(
           eq(threads.topicId, topicId),
           this.ownership(),
-          sql`COALESCE(${threads.metadata} ->> 'onboardingUnderstanding', '') = ''`,
           // NOTICE:
-          // Internal Agent Signal and onboarding Understanding runs create
-          // isolation threads that must stay out of the user-facing sub-agent
+          // Internal Agent Signal runs create isolation threads that must stay out of the user-facing sub-agent
           // attachment list. Ordinary onboarding threads remain visible.
           // Sub-agents of a task-result wakeup inherit its `task_callback`
           // trigger: server-started follow-ups, kept out of the list the same way.

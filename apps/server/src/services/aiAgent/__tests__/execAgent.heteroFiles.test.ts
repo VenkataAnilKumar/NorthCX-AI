@@ -19,7 +19,6 @@ const {
   mockMessageQuery,
   mockMessageUpdate,
   mockResolveAttachmentsByFileIds,
-  mockSpawnHeteroSandbox,
   mockIngestAttachment,
   mockPublishAgentRuntimeInit,
   mockPublishAgentRuntimeEnd,
@@ -38,7 +37,6 @@ const {
   mockPublishAgentRuntimeEnd: vi.fn().mockResolvedValue('end-event-id'),
   mockPublishAgentRuntimeInit: vi.fn().mockResolvedValue('init-event-id'),
   mockResolveAttachmentsByFileIds: vi.fn(),
-  mockSpawnHeteroSandbox: vi.fn().mockResolvedValue(undefined),
 }));
 
 // Local hetero (claude-code / codebuddy / codex / cursor / opencode / pi / qoder) seeds
@@ -77,12 +75,6 @@ vi.mock('@/server/services/file', () => ({
 
 vi.mock('../ingestAttachment', () => ({
   ingestAttachment: mockIngestAttachment,
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/libs/trpc/utils/internalJwt', () => ({
@@ -176,20 +168,6 @@ vi.mock('@/database/models/thread', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-      market: {
-        creds: {
-          get: vi.fn(),
-          list: vi.fn().mockResolvedValue({ data: [] }),
-        },
-      },
-    };
-  }),
-}));
-
 vi.mock('@/server/services/heterogeneousAgent', () => ({
   HeterogeneousAgentService: vi.fn().mockImplementation(function () {
     return {
@@ -197,10 +175,6 @@ vi.mock('@/server/services/heterogeneousAgent', () => ({
       getThreadResumeSessionId: vi.fn().mockResolvedValue(undefined),
     };
   }),
-}));
-
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: mockSpawnHeteroSandbox,
 }));
 
 vi.mock('@/server/services/file/resolveAttachments', () => ({
@@ -307,7 +281,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     mockMessageCreate.mockResolvedValue({ id: 'msg-1' });
     mockMessageQuery.mockResolvedValue([]);
     mockResolveAttachmentsByFileIds.mockResolvedValue({ ...emptyResolvedAttachments });
-    mockSpawnHeteroSandbox.mockResolvedValue(undefined);
     mockDispatchAgentRun.mockResolvedValue({ success: true });
     mockExecuteToolCall.mockResolvedValue({ success: true });
     mockGetHeterogeneousResumeSessionId.mockResolvedValue(undefined);
@@ -328,6 +301,12 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     recordStartSpy.mockRestore();
     vi.clearAllMocks();
   });
+
+  const runOnDevice = () =>
+    Object.assign(heteroAgentConfig.agencyConfig, {
+      boundDeviceId: 'device-1',
+      executionTarget: 'device',
+    });
 
   const findUserMessageCreate = () =>
     mockMessageCreate.mock.calls.find((call) => call[0].role === 'user');
@@ -634,6 +613,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       release = resolve;
     });
     const onOperationCreated = vi.fn<(operationId: string) => Promise<void>>(async () => prepared);
+    runOnDevice();
     const execution = service.execAgent({ agentId: 'agent-1', prompt: 'Fix', onOperationCreated });
     try {
       await vi.waitFor(() => expect(onOperationCreated).toHaveBeenCalledTimes(1));
@@ -641,16 +621,13 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         expect.objectContaining({ operationId: onOperationCreated.mock.calls[0][0] }),
       );
       expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-      expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
     } finally {
       release();
     }
     const result = await execution;
     expect(result.autoStarted).toBe(true);
     expect(
-      mockDispatchAgentRun.mock.calls.length +
-        mockSpawnHeteroSandbox.mock.calls.length +
-        mockExecuteToolCall.mock.calls.length,
+      mockDispatchAgentRun.mock.calls.length + mockExecuteToolCall.mock.calls.length,
     ).toBeGreaterThan(0);
   });
 
@@ -662,7 +639,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     ).rejects.toThrow('Failed to persist heterogeneous agent operation');
 
     expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
   /**
@@ -751,7 +727,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     );
   });
 
-  it('should attach fileIds to the user message (SPA gateway device/sandbox mode)', async () => {
+  it('should attach fileIds to the user message (SPA gateway device mode)', async () => {
     // regression: the hetero early exit used to create the user message
     // without `files`, so images attached in device mode were never linked
     // via messagesFiles and disappeared after the optimistic message was
@@ -808,13 +784,14 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       type: 'claude-code',
     } as any;
 
+    runOnDevice();
     await service.execAgent({ agentId: 'agent-1', prompt: 'Run with Opus' });
 
     expect(topicMock.create).toHaveBeenCalledWith(
       expect.objectContaining({ model: 'opus', provider: 'claude-code' }),
       undefined,
     );
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+    expect(mockDispatchAgentRun).toHaveBeenCalledWith(
       expect.objectContaining({ args: ['--model', 'opus'] }),
     );
   });
@@ -832,6 +809,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       provider: 'claude-code',
     });
 
+    runOnDevice();
     await service.execAgent({
       agentId: 'agent-1',
       appContext: { topicId: 'topic-existing' },
@@ -839,7 +817,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     } as any);
 
     expect(topicMock.create).not.toHaveBeenCalled();
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+    expect(mockDispatchAgentRun).toHaveBeenCalledWith(
       expect.objectContaining({ args: ['--model', 'topic-model'] }),
     );
   });
@@ -902,7 +880,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         deviceId: 'device-1',
       }),
     );
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
   it('returns structured retry context when a device disappears between discovery and dispatch', async () => {
@@ -1005,34 +982,8 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     );
   });
 
-  it('should pass resolved Claude Code model and effort args to sandbox dispatch', async () => {
-    heteroAgentConfig.agencyConfig.heterogeneousProvider = {
-      effort: 'high',
-      model: 'opus',
-      type: 'claude-code',
-    } as any;
-
-    const result = await service.execAgent({
-      agentId: 'agent-1',
-      prompt: 'Use the selected Claude Code model',
-    });
-
-    expect(result.heteroType).toBe('claude-code');
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
-      expect.objectContaining({
-        args: ['--model', 'opus', '--effort', 'high'],
-      }),
-    );
-    expect(topicMock.updateMetadata).toHaveBeenCalledWith(
-      expect.any(String),
-      expect.objectContaining({
-        runningOperation: expect.objectContaining({ heteroType: 'claude-code' }),
-      }),
-    );
-  });
-
   it.each(['claude-code', 'codex'] as const)(
-    'should reject %s provider binding before sandbox or device dispatch',
+    'should reject %s provider binding before device dispatch',
     async (type) => {
       heteroAgentConfig.agencyConfig = {
         executionTarget: 'sandbox',
@@ -1065,12 +1016,11 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         }),
         undefined,
       );
-      expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
       expect(mockDispatchAgentRun).not.toHaveBeenCalled();
     },
   );
 
-  it('should pass resolved Codex model and reasoning effort args to sandbox dispatch', async () => {
+  it('should pass resolved Codex model and reasoning effort args to device dispatch', async () => {
     heteroAgentConfig.model = 'codex';
     heteroAgentConfig.provider = 'codex';
     heteroAgentConfig.agencyConfig.heterogeneousProvider = {
@@ -1079,12 +1029,13 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       type: 'codex',
     } as any;
 
+    runOnDevice();
     await service.execAgent({
       agentId: 'agent-1',
       prompt: 'Use the selected Codex model',
     });
 
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+    expect(mockDispatchAgentRun).toHaveBeenCalledWith(
       expect.objectContaining({
         args: ['--model', 'gpt-5.5', '--effort', 'xhigh'],
       }),
@@ -1132,13 +1083,14 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       provider: 'codex',
     });
 
+    runOnDevice();
     await service.execAgent({
       agentId: 'agent-1',
       appContext: { topicId: 'topic-standard' },
       prompt: 'Continue at Standard speed',
     } as any);
 
-    expect(mockSpawnHeteroSandbox.mock.calls[0][0].args).not.toContain('--speed');
+    expect(mockDispatchAgentRun.mock.calls[0][0].args).not.toContain('--speed');
   });
 
   it("does not run a callAgent callee at the caller topic's speed", async () => {
@@ -1154,47 +1106,19 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       provider: 'codex',
     });
 
+    runOnDevice();
     await service.execAgent({
       agentId: 'agent-1',
       appContext: { isolationThread: true, threadId: 'thread-1', topicId: 'caller-topic' },
       prompt: 'Run as the callee',
     } as any);
 
-    const { args } = mockSpawnHeteroSandbox.mock.calls[0][0];
+    const { args } = mockDispatchAgentRun.mock.calls[0][0];
     expect(args).not.toContain('--speed');
     expect(args).not.toContain('--effort');
   });
 
-  it('reserves cloud conversation history for a retry without native resume', async () => {
-    mockGetHeterogeneousResumeSessionId.mockResolvedValue('cloud-session-existing');
-    mockMessageQuery.mockResolvedValue([
-      { content: 'Earlier cloud question', id: 'old-user', role: 'user' },
-      { content: 'Earlier cloud answer', id: 'old-assistant', role: 'assistant' },
-      { content: 'Continue in cloud', id: 'msg-1', role: 'user' },
-    ]);
-    heteroAgentConfig.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { type: 'claude-code' },
-    } as any;
-
-    await service.execAgent({
-      agentId: 'agent-1',
-      prompt: 'Continue in cloud',
-    });
-
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
-      expect.objectContaining({
-        resumeFallbackSystemContext: expect.stringContaining('Earlier cloud question'),
-        resumeSessionId: 'cloud-session-existing',
-        systemContext: expect.not.stringContaining('<previous_conversation>'),
-      }),
-    );
-    const { resumeFallbackSystemContext } = mockSpawnHeteroSandbox.mock.calls[0][0];
-    expect(resumeFallbackSystemContext).toContain('Earlier cloud answer');
-    expect(resumeFallbackSystemContext).not.toContain('Continue in cloud');
-  });
-
-  it('should encode native Codex args before forwarding them to sandbox lh hetero exec', async () => {
+  it('should encode native Codex args before forwarding them to the device', async () => {
     heteroAgentConfig.model = 'codex';
     heteroAgentConfig.provider = 'codex';
     heteroAgentConfig.agencyConfig.heterogeneousProvider = {
@@ -1204,12 +1128,13 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       type: 'codex',
     } as any;
 
+    runOnDevice();
     await service.execAgent({
       agentId: 'agent-1',
       prompt: 'Use existing native Codex args',
     });
 
-    expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+    expect(mockDispatchAgentRun).toHaveBeenCalledWith(
       expect.objectContaining({
         args: ['--agent-arg=-c', '--agent-arg=model = "gpt-5.4"', '--effort', 'xhigh'],
       }),
@@ -1232,7 +1157,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       prompt: 'Keep going where you were',
     } as any);
 
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
     expect(mockDispatchAgentRun).toHaveBeenCalledWith(
       expect.objectContaining({ cwd: '/Users/alice/work', deviceId: 'device-2' }),
     );
@@ -1310,7 +1234,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         deviceId: 'device-1',
       }),
     );
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
   it('dispatches TRAE to a bound device with encoded native args and its ACP model', async () => {
@@ -1339,7 +1262,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         deviceId: 'device-1',
       }),
     );
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
   it('resumes a native device session with device-specific context', async () => {
@@ -1420,7 +1342,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         deviceId: 'device-1',
       }),
     );
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
   it('dispatches Kimi Code to a bound device with its model args', async () => {
@@ -1447,7 +1368,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         deviceId: 'device-1',
       }),
     );
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
   it('dispatches Cursor to a bound device with its model args', async () => {
@@ -1474,83 +1394,27 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         deviceId: 'device-1',
       }),
     );
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
   });
 
-  it('never falls back to a cloud sandbox for unbound OpenCode', async () => {
-    heteroAgentConfig.model = 'opencode';
-    heteroAgentConfig.provider = 'opencode';
-    heteroAgentConfig.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { type: 'opencode' },
-    } as any;
+  it.each(['claude-code', 'codebuddy', 'codex', 'cursor', 'opencode', 'trae'])(
+    'refuses %s without a device, also where the agent still asks for the cloud sandbox',
+    async (type) => {
+      heteroAgentConfig.model = type;
+      heteroAgentConfig.provider = type;
+      heteroAgentConfig.agencyConfig = {
+        executionTarget: 'sandbox',
+        heterogeneousProvider: { type },
+      } as any;
 
-    const result = await service.execAgent({
-      agentId: 'agent-1',
-      prompt: 'Do not run OpenCode in cloud',
-    });
+      const result = await service.execAgent({ agentId: 'agent-1', prompt: 'Run it' });
 
-    expect(result).toEqual(expect.objectContaining({ status: 'error', success: false }));
-    expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
-  });
-
-  it('never falls back to a cloud sandbox for unbound Cursor', async () => {
-    heteroAgentConfig.model = 'cursor';
-    heteroAgentConfig.provider = 'cursor';
-    heteroAgentConfig.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { type: 'cursor' },
-    } as any;
-
-    const result = await service.execAgent({
-      agentId: 'agent-1',
-      prompt: 'Do not run Cursor in cloud',
-    });
-
-    expect(result).toEqual(expect.objectContaining({ status: 'error', success: false }));
-    expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
-  });
-
-  it('never falls back to a cloud sandbox for unbound CodeBuddy', async () => {
-    heteroAgentConfig.model = 'codebuddy';
-    heteroAgentConfig.provider = 'codebuddy';
-    heteroAgentConfig.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { type: 'codebuddy' },
-    } as any;
-
-    const result = await service.execAgent({
-      agentId: 'agent-1',
-      prompt: 'Do not run CodeBuddy in cloud',
-    });
-
-    expect(result).toEqual(expect.objectContaining({ status: 'error', success: false }));
-    expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
-  });
-
-  it('never falls back to a cloud sandbox for unbound TRAE', async () => {
-    heteroAgentConfig.model = 'trae';
-    heteroAgentConfig.provider = 'trae';
-    heteroAgentConfig.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { type: 'trae' },
-    } as any;
-
-    const result = await service.execAgent({
-      agentId: 'agent-1',
-      prompt: 'Do not run TRAE in cloud',
-    });
-
-    expect(result).toEqual(expect.objectContaining({ status: 'error', success: false }));
-    expect(mockDispatchAgentRun).not.toHaveBeenCalled();
-    expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
-  });
+      expect(result).toEqual(expect.objectContaining({ status: 'error', success: false }));
+      expect(mockDispatchAgentRun).not.toHaveBeenCalled();
+    },
+  );
 
   describe('image delivery to the dispatched CLI', () => {
-    it('should resolve image attachments and pass imageList to the sandbox dispatch', async () => {
+    it('should resolve image attachments and pass imageList to the device dispatch', async () => {
       mockResolveAttachmentsByFileIds.mockResolvedValue({
         ...emptyResolvedAttachments,
         fileList: [
@@ -1567,13 +1431,14 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         orderedFileIds: ['file-1', 'file-2'],
       });
 
+      runOnDevice();
       await service.execAgent({
         agentId: 'agent-1',
         fileIds: ['file-1', 'file-2'],
         prompt: 'Look at this image',
       });
 
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({
           imageList: [{ id: 'file-1', url: 'https://signed/file-1.png' }],
         }),
@@ -1596,13 +1461,14 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         orderedFileIds: ['file-2'],
       });
 
+      runOnDevice();
       await service.execAgent({
         agentId: 'agent-1',
         fileIds: ['file-2'],
         prompt: 'Read this doc',
       });
 
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({ imageList: undefined }),
       );
     });
@@ -1627,13 +1493,14 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         videoList: [{ alt: 'demo.mp4', id: 'file-3', url: 'https://signed/file-3.mp4' }],
       });
 
+      runOnDevice();
       await service.execAgent({
         agentId: 'agent-1',
         fileIds: ['file-2', 'file-3'],
         prompt: 'Replace the icons with the ones in svg.md',
       });
 
-      const { prompt } = mockSpawnHeteroSandbox.mock.calls[0][0];
+      const { prompt } = mockDispatchAgentRun.mock.calls[0][0];
       expect(prompt).toMatch(/^Replace the icons with the ones in svg\.md\n\n<attached_files>/);
       expect(prompt).toContain('- svg.md (text/markdown, 2.0 KB): https://signed/file-2.md');
       expect(prompt).toContain('- demo.mp4: https://signed/file-3.mp4');
@@ -1646,13 +1513,14 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         orderedFileIds: ['file-1'],
       });
 
+      runOnDevice();
       await service.execAgent({
         agentId: 'agent-1',
         fileIds: ['file-1'],
         prompt: 'Look at this image',
       });
 
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({ prompt: 'Look at this image' }),
       );
     });
@@ -1660,6 +1528,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     it('should not block the run when attachment resolution fails', async () => {
       mockResolveAttachmentsByFileIds.mockRejectedValue(new Error('S3 down'));
 
+      runOnDevice();
       const result = await service.execAgent({
         agentId: 'agent-1',
         fileIds: ['file-1'],
@@ -1670,7 +1539,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       // Persistence is independent of URL resolution — files still attached.
       const userCall = findUserMessageCreate();
       expect(userCall![0].files).toEqual(['file-1']);
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({ imageList: undefined }),
       );
     });
@@ -1698,6 +1567,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         resolvedUrl: 'https://signed/uploaded-1.png',
       });
 
+      runOnDevice();
       await service.execAgent({
         agentId: 'agent-1',
         files: [{ mimeType: 'image/png', name: 'shot.png', url: 'https://im/shot.png' }],
@@ -1709,7 +1579,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       const userCall = findUserMessageCreate();
       expect(userCall![0].files).toEqual(['uploaded-1']);
 
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({
           imageList: [{ id: 'uploaded-1', url: 'https://signed/uploaded-1.png' }],
         }),
@@ -1729,6 +1599,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         orderedFileIds: ['file-1'],
       });
 
+      runOnDevice();
       await service.execAgent({
         agentId: 'agent-1',
         fileIds: ['file-1'],
@@ -1740,7 +1611,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       const userCall = findUserMessageCreate();
       expect(userCall![0].files).toEqual(['uploaded-1', 'file-1']);
 
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({
           imageList: [
             { id: 'uploaded-1', url: 'https://signed/uploaded-1.png' },
@@ -1753,6 +1624,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
     it('should not block the run when a raw file fails to ingest', async () => {
       mockIngestAttachment.mockRejectedValue(new Error('S3 down'));
 
+      runOnDevice();
       const result = await service.execAgent({
         agentId: 'agent-1',
         files: [{ mimeType: 'image/png', name: 'shot.png', url: 'https://im/shot.png' }],
@@ -1762,7 +1634,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       expect(result.success).toBe(true);
       const userCall = findUserMessageCreate();
       expect(userCall![0].files).toBeUndefined();
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
+      expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({ imageList: undefined }),
       );
     });
@@ -1770,13 +1642,12 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
 
   // The seed side of the hetero terminal-hook funnel. execAgent runs the hetero
   // block inline (process A) and serializes the run's lifecycle hooks onto
-  // `topic.metadata.runningOperation.hooks` BEFORE the device/sandbox fork, so
+  // `topic.metadata.runningOperation.hooks` BEFORE the dispatch, so
   // the later heteroFinish callback (process B) can re-fire them across the
   // process boundary. If this seed drops the task-on-complete webhook, a finished
   // hetero task's `task_topics.status` stays stuck at `running` because
   // `onTopicComplete` never gets delivered. Guards that the passed hooks reach
-  // runningOperation.hooks in serialized (webhook-only) form on BOTH dispatch
-  // targets.
+  // runningOperation.hooks in serialized (webhook-only) form.
   describe('terminal hook seeding onto runningOperation (regression guard)', () => {
     const taskHook = {
       handler: async () => {},
@@ -1875,20 +1746,21 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       const result = await service.execAgent(groupChildInput() as any);
 
       expect(result).toMatchObject({ status: 'error', success: false });
-      expect(mockSpawnHeteroSandbox).not.toHaveBeenCalled();
       expect(mockDispatchAgentRun).not.toHaveBeenCalled();
       expect(mockExecuteToolCall).not.toHaveBeenCalled();
     });
 
-    it('serializes the onComplete webhook hook onto runningOperation (sandbox dispatch)', async () => {
+    it('serializes the onComplete webhook hook onto runningOperation (device dispatch)', async () => {
+      heteroAgentConfig.agencyConfig = deviceClaudeConfig() as any;
+
       await service.execAgent({
         agentId: 'agent-1',
         hooks: [taskHook],
-        prompt: 'do the task',
+        prompt: 'do the task on device',
       } as any);
 
-      // Sanity: this run took the sandbox path (no bound device).
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalled();
+      // Sanity: this run took the device path.
+      expect(mockDispatchAgentRun).toHaveBeenCalled();
 
       const seed = findRunningOpSeed();
       expect(seed).toBeDefined();
@@ -1909,34 +1781,9 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         expect.objectContaining({
           metadata: expect.objectContaining({
             assistantMessageId: expect.any(String),
-            _hooks: [
-              expect.objectContaining({
-                id: 'task-on-complete',
-                type: 'onComplete',
-              }),
-            ],
+            _hooks: [expect.objectContaining({ id: 'task-on-complete', type: 'onComplete' })],
           }),
         }),
-      );
-    });
-
-    it('serializes the onComplete webhook hook onto runningOperation (device dispatch)', async () => {
-      heteroAgentConfig.agencyConfig = deviceClaudeConfig() as any;
-
-      await service.execAgent({
-        agentId: 'agent-1',
-        hooks: [taskHook],
-        prompt: 'do the task on device',
-      } as any);
-
-      // Sanity: this run took the device path.
-      expect(mockDispatchAgentRun).toHaveBeenCalled();
-
-      const seed = findRunningOpSeed();
-      expect(seed).toBeDefined();
-      expect(seed.runningOperation.hooks?.[0]?.id).toBe('task-on-complete');
-      expect(seed.runningOperation.hooks?.[0]?.webhook?.url).toBe(
-        '/api/workflows/task/on-topic-complete',
       );
     });
 
@@ -1960,24 +1807,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       );
     });
 
-    it('seeds the gateway runtime init for a sandbox-dispatched local hetero run', async () => {
-      heteroAgentConfig.agencyConfig = {
-        heterogeneousProvider: { type: 'claude-code' },
-      } as any;
-
-      await service.execAgent({
-        agentId: 'agent-1',
-        prompt: 'do the task in the cloud sandbox',
-      } as any);
-
-      // Sanity: this run took the sandbox path.
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalled();
-      expect(mockPublishAgentRuntimeInit).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.objectContaining({ heteroType: 'claude-code' }),
-      );
-    });
-
     it('forwards the topic workspace as ingestWorkspaceId on device hetero dispatch', async () => {
       heteroAgentConfig.agencyConfig = deviceClaudeConfig() as any;
       service = new AiAgentService(mockDb, userId, { workspaceId: 'workspace-a' });
@@ -1989,22 +1818,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
 
       expect(mockDispatchAgentRun).toHaveBeenCalledWith(
         expect.objectContaining({ ingestWorkspaceId: 'workspace-a' }),
-      );
-    });
-
-    it('forwards the topic workspace into the cloud sandbox hetero spawn', async () => {
-      heteroAgentConfig.agencyConfig = {
-        heterogeneousProvider: { type: 'claude-code' },
-      } as any;
-      service = new AiAgentService(mockDb, userId, { workspaceId: 'workspace-a' });
-
-      await service.execAgent({
-        agentId: 'agent-1',
-        prompt: 'do the task in the cloud sandbox',
-      } as any);
-
-      expect(mockSpawnHeteroSandbox).toHaveBeenCalledWith(
-        expect.objectContaining({ workspaceId: 'workspace-a' }),
       );
     });
 
@@ -2360,109 +2173,6 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
 
       // Otherwise this child would never be recognized by heteroIngest/heteroFinish at all.
       expect(findRunningOpSeed()).toBeDefined();
-    });
-  });
-  /**
-   * A cloud-sandbox `runCommand` rejection is the ONLY dispatch failure that can
-   * land after the agent already started — it is issued with `background: true`
-   * but the sandbox gateway can answer `Gateway Timeout` a minute later, long
-   * after the sandbox booted and started streaming through `heteroIngest`.
-   */
-  describe('cloud sandbox spawn failure vs. a live run', () => {
-    let completeOperationSpy: MockInstance<CompletionLifecycle['completeOperation']>;
-    let findOperationSpy: MockInstance<AgentOperationModel['findById']>;
-
-    beforeEach(() => {
-      completeOperationSpy = vi
-        .spyOn(CompletionLifecycle.prototype, 'completeOperation')
-        .mockResolvedValue(undefined as any);
-      findOperationSpy = vi
-        .spyOn(AgentOperationModel.prototype, 'findById')
-        .mockResolvedValue({ status: 'running' } as any);
-    });
-
-    afterEach(() => {
-      completeOperationSpy.mockRestore();
-      findOperationSpy.mockRestore();
-    });
-
-    const errorBubbleUpdates = () => mockMessageUpdate.mock.calls.filter((call) => call[1]?.error);
-
-    it('finalizes the run when the sandbox never came up', async () => {
-      mockSpawnHeteroSandbox.mockRejectedValueOnce(new Error('Gateway Timeout'));
-
-      await service.execAgent({ agentId: 'agent-1', prompt: 'clean the worktrees' });
-
-      await vi.waitFor(() => expect(errorBubbleUpdates()).toHaveLength(1));
-      expect(errorBubbleUpdates()[0][1]).toEqual(
-        expect.objectContaining({
-          error: expect.objectContaining({
-            body: expect.objectContaining({ detail: 'Gateway Timeout' }),
-            message: 'Hetero sandbox spawn failed',
-          }),
-        }),
-      );
-      expect(completeOperationSpy).toHaveBeenCalledWith(
-        expect.anything(),
-        'error',
-        expect.anything(),
-      );
-      expect(mockPublishAgentRuntimeEnd).toHaveBeenCalled();
-    });
-
-    /**
-     * ROOT CAUSE:
-     *
-     * The catch finalized on every rejection, so a gateway 504 arriving after a
-     * successful run blanked the assistant message and stamped an error bubble
-     * on a turn the user had already read.
-     */
-    it('leaves a run that already finished alone', async () => {
-      findOperationSpy.mockResolvedValue({ status: 'done' } as any);
-      mockSpawnHeteroSandbox.mockRejectedValueOnce(new Error('Gateway Timeout'));
-
-      await service.execAgent({ agentId: 'agent-1', prompt: 'clean the worktrees' });
-
-      await vi.waitFor(() => expect(findOperationSpy).toHaveBeenCalled());
-      expect(errorBubbleUpdates()).toHaveLength(0);
-      expect(completeOperationSpy).not.toHaveBeenCalled();
-      expect(mockPublishAgentRuntimeEnd).not.toHaveBeenCalled();
-    });
-
-    /**
-     * ROOT CAUSE:
-     *
-     * Same 504, but arriving mid-run: finalizing closed the UI stream and marked
-     * the op failed while the sandbox was still producing output, so the
-     * conversation stopped dead at the moment the 504 landed.
-     */
-    it('leaves a run that is still ingesting turns alone', async () => {
-      mockSpawnHeteroSandbox.mockImplementationOnce(async ({ operationId }: any) => {
-        // The sandbox is alive and has already persisted an assistant turn.
-        topicMock.findById.mockResolvedValue({
-          metadata: { heteroCurrentMsgId: { msgId: 'msg-live', operationId } },
-        });
-        throw new Error('Gateway Timeout');
-      });
-
-      await service.execAgent({ agentId: 'agent-1', prompt: 'clean the worktrees' });
-
-      await vi.waitFor(() => expect(topicMock.findById).toHaveBeenCalled());
-      expect(errorBubbleUpdates()).toHaveLength(0);
-      expect(completeOperationSpy).not.toHaveBeenCalled();
-      expect(mockPublishAgentRuntimeEnd).not.toHaveBeenCalled();
-    });
-
-    it('still finalizes when the topic pointer names a different operation', async () => {
-      topicMock.findById.mockResolvedValue({
-        metadata: { heteroCurrentMsgId: { msgId: 'msg-old', operationId: 'op-previous-turn' } },
-      });
-      mockSpawnHeteroSandbox.mockRejectedValueOnce(new Error('Gateway Timeout'));
-
-      await service.execAgent({ agentId: 'agent-1', prompt: 'clean the worktrees' });
-
-      await vi.waitFor(() => expect(errorBubbleUpdates()).toHaveLength(1));
-      expect(completeOperationSpy).toHaveBeenCalled();
     });
   });
 });

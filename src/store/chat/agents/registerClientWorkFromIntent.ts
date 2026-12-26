@@ -63,7 +63,6 @@ export const registerClientWorkFromIntent = async ({
         // so it needs no cost-stamping defer). Omitting the port makes the
         // document-delete intent a no-op.
         deleteTaskWork: (params) => workService.deleteTaskWork(params),
-        handleSkillToolResult: (params) => workService.handleSkillToolResult(params),
         registerCanvas: (params) => workService.registerCanvas(params),
         registerDocument: (params) => workService.registerDocument(params),
         registerTask: (params) => workService.registerTask(params),

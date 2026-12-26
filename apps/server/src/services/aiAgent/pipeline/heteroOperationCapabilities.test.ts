@@ -18,10 +18,9 @@ describe('heteroOperationCapabilities', () => {
     expect(heteroOperationCapabilities()).not.toContain('channel:message');
   });
 
-  it('keeps Topic posting off by default without affecting credential requests', () => {
+  it('keeps Topic posting off by default', () => {
     const capabilities = heteroOperationCapabilities({ userTurn: true });
     expect(capabilities).not.toContain('channel:post');
-    expect(capabilities).toContain('vault:request');
   });
 
   it('lets a user Topic turn list and post without granting Channel history or Agent asks', () => {
@@ -63,21 +62,16 @@ describe('heteroOperationCapabilities', () => {
     expect(heteroOperationCapabilities(options)).toContain('tools:exec');
   });
 
-  it('lets a turn the user sent in their own conversation ask them for keys on a card', () => {
-    expect(heteroOperationCapabilities({ userTurn: true })).toContain('vault:request');
-  });
-
   it.each([
     ['an ordinary server-started run', {}],
     ['a Task run', { taskId: 'task_1', userTurn: true }],
     ['a Channel dispatch', { channel: true, userTurn: true }],
     ['a turn another agent or a bot user sent', { agentSent: true, userTurn: true }],
     ['a share visitor run', { shareVisitor: true, userTurn: true }],
-  ])('keeps credential cards out of %s', (_, options) => {
+  ])('keeps Topic posting out of %s', (_, options) => {
     expect(heteroOperationCapabilities({ ...options, channelsEnabled: true })).not.toContain(
       'channel:post',
     );
-    expect(heteroOperationCapabilities(options)).not.toContain('vault:request');
   });
 });
 

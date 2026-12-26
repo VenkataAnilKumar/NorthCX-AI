@@ -13,7 +13,6 @@ import { messageService } from '@/services/message';
 import * as agentGroupStore from '@/store/agentGroup';
 import { useAiInfraStore } from '@/store/aiInfra';
 import { aiModelSelectors } from '@/store/aiInfra/slices/aiModel/selectors';
-import { setPendingTopicRepos } from '@/store/chat/pendingTopicRepos';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import type {
   VoiceMessageSend,
@@ -105,7 +104,6 @@ beforeEach(() => {
 afterEach(() => {
   executeHeterogeneousAgentMock.mockReset();
   mockConstEnv.isDesktop = false;
-  setPendingTopicRepos(TEST_IDS.SESSION_ID, []);
   // Zustand state and the window-backed agent context survive `restoreAllMocks`,
   // so a cwd test that seeds a device (or a desktop path) would otherwise leak
   // a working directory into every later send in this file.
@@ -2110,81 +2108,6 @@ describe('ConversationLifecycle actions', () => {
         expect(operationSelectors.isTopicVisiblyRunning(newTopicId)(useChatStore.getState())).toBe(
           false,
         );
-      });
-
-      it('should keep a gateway optimistic topic in its pending repo project group', async () => {
-        const { result } = renderHook(() => useChatStore());
-        const agentId = TEST_IDS.SESSION_ID;
-        const topicKey = topicMapKey({ agentId });
-        const selectedRepo = 'https://github.com/northcx/northcx';
-        let resolveGateway!: () => void;
-        const gatewayPromise = new Promise<any>((resolve) => {
-          resolveGateway = () =>
-            resolve({
-              assistantMessageId: TEST_IDS.ASSISTANT_MESSAGE_ID,
-              operationId: 'gateway-op-1',
-              userMessageId: TEST_IDS.USER_MESSAGE_ID,
-            });
-        });
-        const executeGatewayAgentSpy = vi.fn().mockReturnValue(gatewayPromise);
-
-        setPendingTopicRepos(agentId, [selectedRepo]);
-
-        act(() => {
-          useChatStore.setState({
-            activeAgentId: agentId,
-            activeTopicId: undefined,
-            executeGatewayAgent: executeGatewayAgentSpy,
-            isGatewayModeEnabled: () => true,
-            topicDataMap: {
-              [topicKey]: createEmptyTopicPage(),
-            },
-          });
-        });
-
-        let sendPromise!: ReturnType<typeof result.current.sendMessage>;
-        act(() => {
-          sendPromise = result.current.sendMessage({
-            context: { agentId, threadId: null, topicId: null },
-            message: 'Create a project topic',
-          });
-        });
-
-        await waitFor(() => expect(executeGatewayAgentSpy).toHaveBeenCalled());
-
-        // A pending repo selected before the first send used to be missing from
-        // the tmp topic, so By Project grouped it under "No directory" until
-        // the server topic replaced it.
-        expect(useChatStore.getState().topicDataMap[topicKey]?.items[0]).toEqual(
-          expect.objectContaining({
-            // Pinned model is a top-level column, not metadata.
-            model: expect.any(String),
-            provider: expect.any(String),
-            metadata: {
-              repos: [selectedRepo],
-              workingDirectory: selectedRepo,
-              workingDirectoryConfig: { path: selectedRepo, repoType: 'github' },
-            },
-          }),
-        );
-        expect(executeGatewayAgentSpy).toHaveBeenCalledWith(
-          expect.objectContaining({
-            optimisticTopic: expect.objectContaining({
-              model: expect.any(String),
-              provider: expect.any(String),
-              metadata: {
-                repos: [selectedRepo],
-                workingDirectory: selectedRepo,
-                workingDirectoryConfig: { path: selectedRepo, repoType: 'github' },
-              },
-            }),
-          }),
-        );
-
-        await act(async () => {
-          resolveGateway();
-          await sendPromise;
-        });
       });
 
       // A native (non-hetero) agent bound to a device resolves its cwd for the

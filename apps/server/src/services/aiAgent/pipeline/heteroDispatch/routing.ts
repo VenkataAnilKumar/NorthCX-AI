@@ -5,7 +5,6 @@ import { resolveExecutionPlan, resolveWorkspaceScoped } from '@/helpers/executio
 import { findWakeableManagedDevices } from '@/server/services/deviceGateway/managedDeviceWake';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
 
-import { supportsCloudHeterogeneousSandbox } from '../../helpers/heteroErrors';
 import type { ExecRunContext } from '../../types';
 import type { HeteroDispatchDeps, HeteroDispatchInput } from './types';
 
@@ -14,7 +13,7 @@ import type { HeteroDispatchDeps, HeteroDispatchInput } from './types';
  * `boundDeviceId` / `executionTarget` store only `{ heterogeneousProvider }`.
  * On server-dispatched runs (Channels, group conversations, web) with no
  * explicit target or device pin, route to the caller's sole online device
- * rather than falling back to cloud sandbox or failing with "No bound device".
+ * rather than failing with "No bound device".
  * Never guesses across multiple online devices, never overrides explicit
  * `sandbox`/`none`/`device`/`local`/`auto`, and never applies to share visitors.
  */
@@ -67,8 +66,6 @@ export const resolveHeteroRouting = async (
     Partial<Pick<ExecRunContext, 'topicId'>>,
   input: Pick<
     HeteroDispatchInput,
-    | 'builtinTools'
-    | 'callerTools'
     | 'canManageAgent'
     | 'effectiveRequestedDeviceId'
     | 'heteroType'
@@ -113,7 +110,6 @@ export const resolveHeteroRouting = async (
         isHetero: true,
         localDeviceId,
         requestedDeviceId: effectiveRequestedDeviceId,
-        sandboxExecutionAvailable: false,
         workspaceScoped: resolveWorkspaceScoped(
           isPublicWorkspaceAgent && !canManageAgent,
           memberDeviceOverride,
@@ -148,37 +144,20 @@ export const resolveHeteroRouting = async (
           [requestedDeviceId, effectiveAgencyConfig?.boundDeviceId],
         )
       : [];
-  const cliPlanParams = {
-    agencyConfig: effectiveAgencyConfig,
-    clientExecutionAvailable: false,
-    isHetero: true,
-    requestedDeviceId,
-    // A share visitor's run never falls back to the cloud sandbox: it would
-    // hold the creator's credentials in a box the visitor's prompt controls.
-    // Nor does a run with caller tools: the sandbox runner cannot mount them.
-    sandboxExecutionAvailable:
-      !shareGate &&
-      !input.callerTools?.length &&
-      input.builtinTools !== 'none' &&
-      supportsCloudHeterogeneousSandbox(heteroType),
-    wakeableDeviceIds: wakeableCliDevices.map((device) => device.deviceId),
-  };
   const deviceHeteroPlan = !isRemoteHetero
-    ? resolveExecutionPlan({ ...cliPlanParams, canUseDevice })
+    ? resolveExecutionPlan({
+        agencyConfig: effectiveAgencyConfig,
+        canUseDevice,
+        clientExecutionAvailable: false,
+        isHetero: true,
+        requestedDeviceId,
+        wakeableDeviceIds: wakeableCliDevices.map((device) => device.deviceId),
+      })
     : undefined;
   const cliDeviceId =
     deviceHeteroPlan?.kind === 'device' || deviceHeteroPlan?.kind === 'device-wakeable'
       ? deviceHeteroPlan.deviceId
       : undefined;
-  // Whether the sandbox is a fallback for a sender denied the agent's device:
-  // with access the same request would have routed to a device. Lets a failed
-  // sandbox run tell the sender why it ran there instead.
-  const deviceAccessDenied =
-    deviceHeteroPlan?.kind === 'sandbox' &&
-    !canUseDevice &&
-    ['device', 'device-wakeable'].includes(
-      resolveExecutionPlan({ ...cliPlanParams, canUseDevice: true }).kind,
-    );
   const cliDeviceWorkspaceId = cliDeviceId
     ? await deps.resolveDeviceWorkspaceId(cliDeviceId)
     : undefined;
@@ -186,7 +165,6 @@ export const resolveHeteroRouting = async (
   return {
     cliDeviceId,
     cliDeviceWorkspaceId,
-    deviceAccessDenied,
     deviceHeteroPlan,
     remoteDeviceId,
     remoteDeviceUserId,

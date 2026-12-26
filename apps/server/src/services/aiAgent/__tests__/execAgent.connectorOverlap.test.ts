@@ -25,12 +25,6 @@ const {
   mockPluginQuery: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: {
     initWithEnvKey: vi.fn().mockResolvedValue({ decrypt: vi.fn(), encrypt: vi.fn() }),
@@ -114,14 +108,6 @@ vi.mock('@/database/models/thread', () => ({
 vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return { createOperation: mockCreateOperation };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-    };
   }),
 }));
 

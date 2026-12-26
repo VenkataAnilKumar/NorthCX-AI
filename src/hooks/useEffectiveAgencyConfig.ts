@@ -7,7 +7,6 @@ import {
   applyTopicDeviceBinding,
   applyWebDefaultTarget,
   getTopicBoundDeviceId,
-  isSandboxDefaultAvailable,
   isTopicDeviceUnknown,
   resolveWorkspaceScoped,
 } from '@/helpers/executionTarget';
@@ -113,10 +112,7 @@ export const useEffectiveAgencyConfig = (
     !isDesktop &&
     gatewayModeEnabled &&
     !!serverConfig?.deviceGatewayConfigured &&
-    isSandboxDefaultAvailable(
-      serverConfig?.sandbox ?? 'market',
-      !!serverConfig?.enableMarketTrustedClient,
-    );
+    !!serverConfig.enableSandbox;
   const { canManageAgent, isAccessLoading } = useAgentManagementAccess(agentId);
   const usesWorkspaceMemberSelection =
     !!agent?.workspaceId && agent.visibility !== 'private' && !canManageAgent;

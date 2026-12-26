@@ -46,10 +46,6 @@ vi.mock('../UserLoginOrSignup', () => ({
   )),
 }));
 
-vi.mock('../UserPanel/LangButton', () => ({
-  default: () => <div>Language chooser</div>,
-}));
-
 vi.mock('../DataStatistics', () => ({
   default: vi.fn(() => <div>Mocked DataStatistics</div>),
 }));

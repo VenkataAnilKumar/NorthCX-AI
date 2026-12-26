@@ -96,7 +96,6 @@ export enum SettingsTabs {
   Connector = 'connector',
   Conversation = 'conversation',
   Credits = 'credits',
-  Creds = 'credential',
   Devices = 'devices',
   Hotkey = 'hotkey',
   /** @deprecated Use ServiceModel instead */

@@ -13,8 +13,6 @@ import type {
 import type { MessageModel } from '@/database/models/message';
 import type { TopicModel } from '@/database/models/topic';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
-import type { MarketService } from '@/server/services/market';
-import type { SandboxSessionConfig } from '@/server/services/sandbox/session';
 
 import type { BindTopicWorkingDirectoryParams, InternalExecAgentParams } from '../../types';
 import type { RunAttachments } from '../runAttachments';
@@ -22,14 +20,6 @@ import type { RunAttachments } from '../runAttachments';
 export interface HeteroDispatchDeps {
   bindTopicWorkingDirectory: (params: BindTopicWorkingDirectoryParams) => Promise<void>;
   db: NorthCXDatabase;
-  /**
-   * With a `sandboxStorage` claim, a service whose trust token carries the
-   * entitlement a persistent sandbox run needs — built for that run rather
-   * than taken from the cache, because the claim is signed into the token.
-   */
-  getMarketService: (options?: {
-    sandboxStorage: NonNullable<SandboxSessionConfig['claim']>;
-  }) => Promise<MarketService>;
   /**
    * A share visitor run: its topic and messages are visitor rows, which the
    * models hide unless opted in, so settling the run must opt in too.

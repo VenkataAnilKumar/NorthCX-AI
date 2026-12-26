@@ -65,8 +65,6 @@ vi.mock('motion/react-m', () => ({
   ),
 }));
 
-vi.mock('../../useScopedTopics', () => ({ useScopedTopic: () => scopedTopicMock.value }));
-
 vi.mock('@/const/version', () => ({
   get isDesktop() {
     return isDesktopMock.value;
@@ -140,9 +138,6 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 }));
 vi.mock('@/features/ChatInput/draftStorage', () => ({
   useHasDraft: () => hasDraftMock.value,
-}));
-vi.mock('@/features/AgentChannel/const', () => ({
-  getPlatformIcon: () => null,
 }));
 vi.mock('@/store/agent', () => ({
   // `agentMap` is read by `agentSelectors.currentAgentVisibility`.

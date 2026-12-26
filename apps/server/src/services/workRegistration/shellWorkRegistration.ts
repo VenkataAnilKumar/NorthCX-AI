@@ -23,11 +23,6 @@ const log = debug('northcx-server:shell-work-registration');
  *   surface via the plugin `error` column (is_error), never an exit code.
  * - northcx-local-system `runCommand` — device-executed homogeneous tool; its
  *   `RunCommandState` carries `stdout` / `output` / `exitCode` / `success`.
- *
- * The github SKILL's surfaces (structured tools + sandbox `runCommand`) are
- * deliberately absent: they register at execution time through
- * `handleSkillToolResult` (server `toolExecution/builtin.ts` and the client
- * executor), so scanning them here would double-register.
  */
 const SHELL_COMMAND_SOURCES: Record<string, string> = {
   [CLAUDE_CODE_IDENTIFIER]: 'Bash',

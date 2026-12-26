@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { FileService } from '@/server/services/file';
-import type { MarketService } from '@/server/services/market';
 
 import { SandboxMiddlewareService } from '../service';
 import type { SandboxProvider } from '../types';
@@ -18,7 +17,6 @@ const provider = (): SandboxProvider => ({
   },
   callTool: vi.fn(),
   exportFileToUploadUrl: vi.fn(async () => ({ result: {}, success: true })),
-  kind: 'onlyboxes',
 });
 
 const fileServiceWith = (createFileRecord: FileService['createFileRecord']) =>
@@ -31,7 +29,6 @@ const fileServiceWith = (createFileRecord: FileService['createFileRecord']) =>
 const serviceWith = (fileService: FileService) =>
   new SandboxMiddlewareService(provider(), {
     fileService,
-    marketService: {} as MarketService,
     topicId: 'topic-1',
     userId: 'user-1',
   });

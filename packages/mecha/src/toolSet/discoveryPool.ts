@@ -29,7 +29,6 @@ export interface InvocationToolIdsRequest {
   disableLocalSystem?: boolean;
   /** An exact toolset: nothing is added. */
   exclusivePluginIds?: readonly string[];
-  northcxSkillIds?: readonly string[];
 }
 
 /**
@@ -47,7 +46,6 @@ export const resolveInvocationToolIds = (request: InvocationToolIdsRequest): str
         ? []
         : [LocalSystemManifest.identifier, AuvManifest.identifier]),
       RemoteDeviceManifest.identifier,
-      ...(request.northcxSkillIds ?? []),
       ...(request.composioIds ?? []),
       ...(request.connectorIds ?? []),
     ]),
@@ -131,8 +129,6 @@ export interface DiscoveryPoolRequest {
    * (e.g. agent-management drops `callAgent` inside a sub-agent run).
    */
   manifestContext?: BuiltinToolResolveContext;
-  /** Disabled-filtered NorthCX skill manifests. */
-  northcxSkills?: readonly NorthCXToolManifest[];
   /** The page agent edits the open page through the conversation sandbox. */
   pageScope?: boolean;
 }
@@ -209,7 +205,7 @@ export const resolveDiscoveryPool = (request: DiscoveryPoolRequest): DiscoveryPo
     delete manifestMap[LocalSystemManifest.identifier];
   }
 
-  // Discoverable builtins the activator may enable later (e.g. creds, task);
+  // Discoverable builtins the activator may enable later (e.g. task);
   // `discoverable: false` keeps infrastructure tools out of the listing.
   for (const tool of request.builtinTools) {
     if (!isManifestIngestAllowed(tool.identifier)) continue;
@@ -246,7 +242,6 @@ export const resolveDiscoveryPool = (request: DiscoveryPoolRequest): DiscoveryPo
       sourceMap[manifest.identifier] = source;
     }
   };
-  ingestFamily(request.northcxSkills ?? [], 'northcxSkill');
   ingestFamily(request.composio ?? [], 'composio');
 
   // Installed-but-not-pinned plugins (`auto` in the agent's three-state

@@ -3,7 +3,7 @@
  *
  * Creates and exports the ActivatorExecutor instance for registration.
  * Resolves tool manifests from the tool store (installedPlugins + builtinTools +
- * northcxSkillServers + composio servers + MCP connectors).
+ * composio servers + MCP connectors).
  *
  * State tracking (getActivatedToolIds / markActivated) is intentionally a no-op
  * because the activated state is persisted in message pluginState and accumulated
@@ -23,7 +23,6 @@ import { getToolStoreState } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';
 import { toolSelectors } from '@/store/tool/selectors/tool';
 import { composioStoreSelectors } from '@/store/tool/slices/composioStore/selectors';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore';
 
 import { clientSkillCatalog } from './clientSkillCatalog';
 
@@ -79,33 +78,13 @@ const createService = (discoverableIds?: string[]): ActivatorRuntimeService => (
         continue;
       }
 
-      // Search NorthCX Skill servers
-      const northcxSkillServer = s.northcxSkillServers?.find(
-        (server) => server.identifier === id && server.status === NorthCXSkillStatus.CONNECTED,
-      );
-      if (northcxSkillServer?.tools) {
-        results.push({
-          apiDescriptions: northcxSkillServer.tools.map((t) => ({
-            description: t.description || '',
-            name: t.name,
-          })),
-          avatar: northcxSkillServer.icon,
-          identifier: northcxSkillServer.identifier,
-          name: northcxSkillServer.name,
-        });
-        continue;
-      }
-
       // Search Composio MCP servers — the discovery allowlist includes
       // connected Composio entries whose manifests come straight from the
       // cached `composioServers` replica, while `getInstalledPluginById`
       // only sees synced plugin replicas. During the startup window before
       // the independent plugin fetch lands, the plugin probe misses and
       // activation would fail with `Not found`; build the manifest from the
-      // cached server tools instead. Placed after the NorthCX Skill probe to
-      // mirror discovery's ownership rule: an identifier served by a
-      // connected NorthCX Skill server must not be claimed by its legacy
-      // Composio connection.
+      // cached server tools instead.
       const composioManifest = composioStoreSelectors
         .composioAsNorthCXTools(s)
         .find((tool) => tool.identifier === id);

@@ -35,28 +35,6 @@ describe('getLocalizedConnectorDetail', () => {
     });
   });
 
-  it('localizes NorthCX marketplace connector descriptions from provider metadata', () => {
-    const t = createTranslator({
-      'tools.northcxSkill.providers.github.description': '连接 GitHub 代码仓库',
-    });
-
-    const result = getLocalizedConnectorDetail({
-      connector: {
-        identifier: 'github',
-        metadata: { description: 'Raw GitHub description' },
-        name: 'GitHub connector',
-        sourceType: 'marketplace',
-      },
-      northcxProvider: { description: 'GitHub provider description', label: 'GitHub' },
-      t,
-    });
-
-    expect(result).toEqual({ description: '连接 GitHub 代码仓库', name: 'GitHub' });
-    expect(t).toHaveBeenCalledWith('tools.northcxSkill.providers.github.description', {
-      defaultValue: 'GitHub provider description',
-    });
-  });
-
   it('localizes Composio marketplace connector descriptions from app metadata', () => {
     const t = createTranslator({
       'tools.composio.servers.gmail.description': '连接 Gmail 邮箱',

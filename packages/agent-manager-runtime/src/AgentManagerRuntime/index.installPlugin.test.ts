@@ -1,13 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import type { IAgentService } from '../types';
 import { AgentManagerRuntime } from './index';
 
 /**
- * installPlugin branches: Composio, NorthCX Skill (both with OAuth windows),
+ * installPlugin branches: Composio (with its OAuth window),
  * the user's own connectors and plugins, and the thrown-error path. Every store call goes through one
  * shared object per store so a test can assert what was written.
  */
@@ -21,13 +20,10 @@ const mocks = vi.hoisted(() => ({
   composioServers: [] as unknown[],
   installedPlugin: null as unknown,
   isPluginInstalled: false,
-  northcxServers: [] as unknown[],
-  resolveConnector: vi.fn(),
+  getComposioApp: vi.fn(),
   toolState: {
-    checkNorthCXSkillStatus: vi.fn(),
     connectors: [] as unknown[],
     createComposioConnection: vi.fn(),
-    getNorthCXSkillAuthorizeUrl: vi.fn(),
     refreshComposioConnectionStatus: vi.fn(),
   },
   userId: 'user-1' as string | undefined,
@@ -35,7 +31,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  resolveConnectorCatalogItem: mocks.resolveConnector,
+  getComposioAppByIdentifier: mocks.getComposioApp,
 }));
 vi.mock('@/store/agent', () => ({ getAgentStoreState: () => mocks.agentState }));
 vi.mock('@/store/agent/selectors/selectors', () => ({
@@ -46,7 +42,6 @@ vi.mock('@/store/tool', () => ({ getToolStoreState: () => mocks.toolState }));
 vi.mock('@/store/tool/selectors', () => ({
   builtinToolSelectors: { metaList: () => [] },
   composioStoreSelectors: { getServers: () => mocks.composioServers },
-  northcxSkillStoreSelectors: { getServers: () => mocks.northcxServers },
   pluginSelectors: {
     getInstalledPluginById: () => () => mocks.installedPlugin,
     isPluginInstalled: () => () => mocks.isPluginInstalled,
@@ -61,7 +56,6 @@ const agentService = { getAgentConfigById: vi.fn() } as unknown as IAgentService
 const runtime = () => new AgentManagerRuntime({ agentService });
 
 const composio = { appSlug: 'NOTION', label: 'Notion', serverType: 'composio' };
-const northcx = { id: 'linear', label: 'Linear' };
 
 const install = (identifier: string) => runtime().installPlugin('agent-1', { identifier });
 
@@ -83,11 +77,13 @@ const enabledPinned = (identifier: string) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubGlobal('global_serverConfigStore', {
+    getState: () => ({ serverConfig: { enableComposio: true } }),
+  });
   mocks.agentState.agentMap = { 'agent-1': {} };
   mocks.agentConfig.plugins = [];
   mocks.composioServers = [];
   mocks.toolState.connectors = [];
-  mocks.northcxServers = [];
   mocks.installedPlugin = null;
   mocks.isPluginInstalled = false;
   mocks.userId = 'user-1';
@@ -96,11 +92,12 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('installPlugin · Composio', () => {
   beforeEach(() => {
-    mocks.resolveConnector.mockReturnValue({ serverType: composio, type: 'composio' });
+    mocks.getComposioApp.mockReturnValue(composio);
   });
 
   it('enables an already active connection', async () => {
@@ -193,77 +190,9 @@ describe('installPlugin · Composio', () => {
   });
 });
 
-describe('installPlugin · NorthCX Skill', () => {
-  beforeEach(() => {
-    mocks.resolveConnector.mockReturnValue({ provider: northcx, type: 'northcx' });
-  });
-
-  it('fails without an authorize URL, passing the web callback as redirect', async () => {
-    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({});
-
-    const result = await install('linear');
-
-    expect(mocks.toolState.getNorthCXSkillAuthorizeUrl).toHaveBeenCalledWith('linear', {
-      redirectUri: `${window.location.origin}/oauth/callback/success?provider=linear`,
-    });
-    expect(result).toMatchObject({
-      state: { installed: false, isNorthCXSkill: true, serverStatus: 'not_connected' },
-      success: false,
-    });
-    expect(result.content).toContain('no authorization URL is available');
-  });
-
-  it.each([
-    {
-      connected: true,
-      content: 'Successfully connected and enabled NorthCXSkill provider: Linear',
-      success: true,
-    },
-    {
-      connected: false,
-      content:
-        'OAuth authorization was cancelled or failed for NorthCXSkill provider: Linear. Please try again.',
-      success: false,
-    },
-  ])('resolves the OAuth popup by status (connected=$connected)', async (c) => {
-    vi.useFakeTimers();
-    openClosedPopup();
-    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({ authorizeUrl: 'https://a' });
-    mocks.toolState.checkNorthCXSkillStatus.mockResolvedValue({
-      status: c.connected ? NorthCXSkillStatus.CONNECTED : 'not_connected',
-    });
-
-    const result = await installThroughPopup('linear');
-
-    expect(result).toMatchObject({ content: c.content, success: c.success });
-    expect(mocks.agentState.optimisticUpdateAgentConfig).toHaveBeenCalledTimes(c.connected ? 1 : 0);
-  });
-
-  it('resolves from the callback page message before the popup closes', async () => {
-    vi.useFakeTimers();
-    vi.spyOn(window, 'open').mockReturnValue({ closed: false } as unknown as Window);
-    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({ authorizeUrl: 'https://a' });
-    mocks.toolState.checkNorthCXSkillStatus.mockResolvedValue({
-      status: NorthCXSkillStatus.CONNECTED,
-    });
-
-    const pending = install('linear');
-    await vi.advanceTimersByTimeAsync(0);
-    window.dispatchEvent(
-      new MessageEvent('message', {
-        data: { provider: 'linear', type: 'NORTHCX_SKILL_AUTH_SUCCESS' },
-        origin: window.location.origin,
-      }),
-    );
-    await vi.advanceTimersByTimeAsync(0);
-
-    expect(await pending).toMatchObject({ success: true });
-  });
-});
-
 describe('installPlugin · own connectors and plugins', () => {
   beforeEach(() => {
-    mocks.resolveConnector.mockReturnValue(undefined);
+    mocks.getComposioApp.mockReturnValue(undefined);
   });
 
   it('enables an installed plugin under its title', async () => {
@@ -316,7 +245,7 @@ describe('installPlugin · own connectors and plugins', () => {
   });
 
   it('turns a thrown error into a failed result that keeps the plugin state', async () => {
-    mocks.resolveConnector.mockImplementation(() => {
+    mocks.getComposioApp.mockImplementation(() => {
       throw new Error('boom');
     });
 

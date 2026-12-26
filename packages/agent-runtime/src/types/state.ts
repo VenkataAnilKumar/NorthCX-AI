@@ -19,7 +19,6 @@ import type {
   ContextReplayExecutionBinding,
   ExecutionPlan,
   ExpertiseContextSnapshot,
-  FrozenCredentialFacts,
   FrozenModelFacts,
   NorthCXAgentChatConfig,
   NorthCXAgentConfig,
@@ -379,9 +378,9 @@ export interface AgentRunBinding {
   };
   executionBinding?: ContextReplayExecutionBinding;
   /**
-   * The cloud-sandbox facts the system prompt renders from (see
+   * The uploaded-file list the system prompt renders from (see
    * `SandboxContextSnapshot`), pinned on the run's first step so later steps
-   * send the same `{{sandbox_workspace}}` / `{{sandbox_uploaded_files}}` text.
+   * send the same `{{sandbox_uploaded_files}}` text.
    * Replaced only when the history is compressed mid-run.
    */
   sandboxContext?: SandboxContextSnapshot;
@@ -392,15 +391,6 @@ export interface AgentRunBinding {
    * when the history is compressed mid-run.
    */
   skillIndex?: SkillIndexSnapshot;
-}
-
-/** Where a cloud sandbox works; `null` in a {@link SandboxContextFact} means ephemeral. */
-export interface SandboxPlacementFact {
-  cwd?: string;
-  mode: 'drive' | 'ephemeral' | 'persistent';
-  /** The repositories the topic's environment checks out, in order. */
-  repositories?: { folder?: string; ref?: string; repository: string }[];
-  workingDir?: string;
 }
 
 /** A file synced into the sandbox upload directory. */
@@ -419,22 +409,20 @@ export interface SandboxContextFact<T> {
 }
 
 /**
- * Keeps the cloud-sandbox blocks of the system prompt byte-stable.
+ * Keeps the cloud-sandbox block of the system prompt byte-stable.
  *
- * Where the sandbox works and which uploaded files it holds both render into
- * the cloud-sandbox tool's system role — the very start of the prompt — so
- * resolving them live rewrote the cached prefix whenever the user switched or
- * cleared the topic's folder, or uploaded a file, even while a run streamed.
- * They render from this snapshot instead; a change since reaches the model as
- * a note on the next user message, or at the prompt tail while a run is on.
+ * Which uploaded files the sandbox holds renders into the cloud-sandbox tool's
+ * system role — the very start of the prompt — so resolving it live rewrote
+ * the cached prefix whenever the user uploaded a file, even while a run
+ * streamed. It renders from this snapshot instead; a change since reaches the
+ * model as a note on the next user message, or at the prompt tail while a run is on.
  */
 export interface SandboxContextSnapshot {
   /** Id of the newest compressed-history message when the snapshot was taken. */
   compressionId?: string;
-  /** Absent until a step of the conversation resolved it (the tool may be off). */
-  placement?: SandboxContextFact<SandboxPlacementFact>;
   /** ISO timestamp of when the snapshot was taken. */
   takenAt: string;
+  /** Absent until a step of the conversation resolved it (the tool may be off). */
   uploadedFiles?: SandboxContextFact<SandboxUploadedFileFact[]>;
 }
 
@@ -617,13 +605,6 @@ export interface AgentState {
     };
   };
 
-  /**
-   * Credentials this run listed once when it was created. A step renders
-   * `{{CREDS_LIST}}` from here instead of asking the Market API again; absent
-   * when the run has changed its own credentials since, and the steps after
-   * that read the list live.
-   */
-  operationCredentials?: FrozenCredentialFacts;
   operationId: string;
   /** Operation-level tool set snapshot (immutable after creation) */
   operationToolSet?: OperationToolSet;

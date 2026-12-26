@@ -15,14 +15,14 @@ import { useTranslation } from 'react-i18next';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import { shinyTextStyles } from '@/styles';
 
-import { type DirectorySource, displayedDirectoryPath } from './directorySource';
+import type { DirectorySource } from './directorySource';
 import { getFolderIcon } from './folderIcons';
 import { NewFolderInput } from './NewFolderInput';
 import { useDirectoryBrowserState } from './useDirectoryBrowserState';
 
 export interface DirectoryBrowserProps {
   defaultPath?: string;
-  /** Above the address bar; the device wording when absent, nothing when `null`. */
+  /** Above the address bar; the usual wording when absent, nothing when `null`. */
   description?: ReactNode;
   error?: string;
   loading: boolean;
@@ -62,12 +62,7 @@ const SubmitError = ({ detail }: { detail: string }) => {
   );
 };
 
-/**
- * Browse folders and pick one — on a device or on the cloud sandbox's drive,
- * whichever the {@link DirectorySource} reads from. Navigation, the new-folder
- * row, and the loading, empty and error states are the same everywhere; what a
- * folder is, and what may be picked, is the source's business.
- */
+/** Browse a computer's folders and pick one. */
 export const DirectoryBrowser = ({
   defaultPath,
   description,
@@ -100,7 +95,6 @@ export const DirectoryBrowser = ({
     isRefreshing,
     loadMore,
     loadingLabel,
-    notice,
     refresh,
     retry,
   } = source.useListing(path);
@@ -108,13 +102,8 @@ export const DirectoryBrowser = ({
   // nothing trustworthy about this folder, so it can be neither used nor
   // browsed from until a retry succeeds.
   const canUseDirectory = !isLoading && !error && isPathConfirmed(directory?.path);
-  const blockedReason = directory ? source.selectBlockedReason?.(directory.path) : undefined;
-  const displayedPath = displayedDirectoryPath({
-    directoryPath: directory?.path,
-    displayPath: source.displayPath,
-    draft,
-    requestedPath: path,
-  });
+  // Without a listing, still loading or failed, the folder asked for is shown.
+  const displayedPath = draft ?? directory?.path ?? path ?? '';
 
   const navigate = (nextPath?: string) => {
     setDirectoryPath(nextPath);
@@ -165,17 +154,14 @@ export const DirectoryBrowser = ({
           aria-label={t('workingDirectory.current')}
           disabled={loading}
           placeholder={t('workingDirectory.placeholder')}
-          readOnly={!source.editablePath}
           style={{ flex: 1, minWidth: 0 }}
           value={displayedPath}
           onChange={(event) => editPath(event.target.value)}
           onPressEnter={() => navigate(displayedPath.trim() || undefined)}
         />
-        {source.editablePath && (
-          <Button disabled={loading} onClick={() => navigate(displayedPath.trim() || undefined)}>
-            {t('workingDirectory.openPath')}
-          </Button>
-        )}
+        <Button disabled={loading} onClick={() => navigate(displayedPath.trim() || undefined)}>
+          {t('workingDirectory.openPath')}
+        </Button>
       </Flexbox>
       {directory?.roots && directory.roots.length > 1 && (
         <Flexbox horizontal gap={8} wrap={'wrap'}>
@@ -200,7 +186,6 @@ export const DirectoryBrowser = ({
           </Flexbox>
         ) : (
           <>
-            {notice}
             {creatingFolder && canUseDirectory && directory && (
               <NewFolderInput
                 parentPath={directory.path}
@@ -220,13 +205,11 @@ export const DirectoryBrowser = ({
 
               return (
                 <NavItem
-                  actions={entry.actions}
                   aria-disabled={disabled}
                   description={entry.description}
                   disabled={disabled}
-                  extra={entry.tags}
                   flex={'none'}
-                  icon={entry.icon ?? getFolderIcon(entry.name)}
+                  icon={getFolderIcon(entry.name)}
                   key={entry.path + entry.name}
                   role={'button'}
                   tabIndex={disabled ? -1 : 0}
@@ -245,7 +228,7 @@ export const DirectoryBrowser = ({
             {error ? (
               <Flexbox align={'center'} gap={8} padding={16} role={'alert'}>
                 <Text style={{ textAlign: 'center', whiteSpace: 'normal' }} type={'secondary'}>
-                  {errorLabel ?? t(source.listErrorKey ?? 'workingDirectory.foldersLoadFailed')}
+                  {errorLabel ?? t('workingDirectory.foldersLoadFailed')}
                 </Text>
                 <Button disabled={loading} onClick={() => void retry()}>
                   {tCommon('retry')}
@@ -265,11 +248,6 @@ export const DirectoryBrowser = ({
         )}
       </Flexbox>
       {submitError && <SubmitError detail={submitError} />}
-      {blockedReason && canUseDirectory && (
-        <Text fontSize={12} type={'warning'}>
-          {blockedReason}
-        </Text>
-      )}
       <Flexbox horizontal align={'center'} gap={8} justify={'space-between'} wrap={'wrap'}>
         {onManual ? (
           <Button disabled={loading} onClick={() => onManual(displayedPath)}>
@@ -283,7 +261,7 @@ export const DirectoryBrowser = ({
             {tCommon('cancel')}
           </Button>
           <Button
-            disabled={!canUseDirectory || !!blockedReason}
+            disabled={!canUseDirectory}
             loading={loading}
             variant={'primary'}
             onClick={() => directory && onSelect(directory.path)}

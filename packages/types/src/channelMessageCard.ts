@@ -98,32 +98,6 @@ export interface ChannelRequestConnectorParams {
   url?: string;
 }
 
-/**
- * A saved credential the running Agent asks its requester for (`northcx-channel.requestCredential`,
- * `lh vault request`). The person saves or allows it on the card; the Agent only names it.
- */
-export interface ChannelRequestCredentialParams {
-  /** The environment variable the Agent needs it in, e.g. `GITHUB_TOKEN`; the first of `keys`. */
-  key: string;
-  /**
-   * Every environment variable the Agent needs together, e.g. `S3_ACCESS_KEY_ID` and
-   * `S3_SECRET_ACCESS_KEY`; they go on one card the person answers once. Servers from before
-   * several keys per card take only `key`.
-   */
-  keys?: string[];
-  /** One sentence on what the Agent will do with it, shown on the card. */
-  reason?: string;
-}
-
-/** The card a credential request posted; the person answers it there. */
-export interface ChannelCredentialRequestResult {
-  /** The first of `keys`. */
-  key: string;
-  /** Every key the card asks for; absent from servers that took one key per card. */
-  keys?: string[];
-  messageId: string;
-}
-
 /** The card a connector request posted; the person connects from it. */
 export interface ChannelConnectorRequestResult {
   messageId: string;

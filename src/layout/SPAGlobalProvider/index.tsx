@@ -17,7 +17,6 @@ import { DragUploadProvider } from '@/components/DragUploadZone/DragUploadProvid
 import { isDesktop } from '@/const/version';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
 import AuthProvider from '@/layout/AuthProvider';
-import { MarketAuthProvider } from '@/layout/AuthProvider/MarketAuth';
 import AppTheme from '@/layout/GlobalProvider/AppTheme';
 import { FaviconProvider } from '@/layout/GlobalProvider/FaviconProvider';
 import { GroupWizardProvider } from '@/layout/GlobalProvider/GroupWizardProvider';
@@ -105,42 +104,40 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
 
   const content = (
     <AuthProvider>
-      <MarketAuthProvider isDesktop={isDesktop}>
-        <StoreInitialization />
+      <StoreInitialization />
 
-        {isDesktop && <ServerVersionOutdatedAlert />}
-        <FaviconProvider>
-          {postRenderReady && (
-            <Suspense>
-              <DynamicFavicon />
-            </Suspense>
-          )}
-          <GroupWizardProvider>
-            <DragUploadProvider>
-              <LazyMotion features={domMax}>
-                <TooltipGroup layoutAnimation={false}>
-                  <NorthCXAnalyticsProviderWrapper>
-                    <PrePaintSignal>
-                      <BuiltinAgentInitialization />
-                      <DevDockLayout>{children}</DevDockLayout>
-                    </PrePaintSignal>
-                  </NorthCXAnalyticsProviderWrapper>
-                </TooltipGroup>
-                <ModalHost />
-                <ToastHost />
-                <ContextMenuHost />
-                <Suspense>
-                  <TaskDock />
-                  {isDesktop && !window.location.pathname.startsWith('/popup') && (
-                    <BackgroundActivityMonitor />
-                  )}
-                  <ImperativeMountHost />
-                </Suspense>
-              </LazyMotion>
-            </DragUploadProvider>
-          </GroupWizardProvider>
-        </FaviconProvider>
-      </MarketAuthProvider>
+      {isDesktop && <ServerVersionOutdatedAlert />}
+      <FaviconProvider>
+        {postRenderReady && (
+          <Suspense>
+            <DynamicFavicon />
+          </Suspense>
+        )}
+        <GroupWizardProvider>
+          <DragUploadProvider>
+            <LazyMotion features={domMax}>
+              <TooltipGroup layoutAnimation={false}>
+                <NorthCXAnalyticsProviderWrapper>
+                  <PrePaintSignal>
+                    <BuiltinAgentInitialization />
+                    <DevDockLayout>{children}</DevDockLayout>
+                  </PrePaintSignal>
+                </NorthCXAnalyticsProviderWrapper>
+              </TooltipGroup>
+              <ModalHost />
+              <ToastHost />
+              <ContextMenuHost />
+              <Suspense>
+                <TaskDock />
+                {isDesktop && !window.location.pathname.startsWith('/popup') && (
+                  <BackgroundActivityMonitor />
+                )}
+                <ImperativeMountHost />
+              </Suspense>
+            </LazyMotion>
+          </DragUploadProvider>
+        </GroupWizardProvider>
+      </FaviconProvider>
     </AuthProvider>
   );
 

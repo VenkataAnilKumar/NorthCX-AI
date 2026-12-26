@@ -31,14 +31,7 @@ export class SkillImportError extends Error {
   constructor(
     message: string,
     readonly code:
-      | 'CONFLICT'
-      | 'INVALID_URL'
-      | 'NOT_FOUND'
-      | 'DOWNLOAD_FAILED'
-      | 'FILE_NOT_FOUND'
-      | 'FORBIDDEN'
-      | 'CONNECT_GITHUB'
-      | 'GITHUB_ACCESS',
+      'CONFLICT' | 'INVALID_URL' | 'NOT_FOUND' | 'DOWNLOAD_FAILED' | 'FILE_NOT_FOUND' | 'FORBIDDEN',
   ) {
     super(message);
     this.name = 'SkillImportError';

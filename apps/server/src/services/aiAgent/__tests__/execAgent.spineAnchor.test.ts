@@ -23,12 +23,6 @@ const {
   mockUpdateMetadata: vi.fn(),
 }));
 
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 vi.mock('@/database/models/message', () => ({
   MessageModel: vi.fn().mockImplementation(function () {
     return {
@@ -127,14 +121,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
         operationId: 'op-123',
         success: true,
       }),
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));

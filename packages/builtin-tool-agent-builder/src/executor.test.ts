@@ -25,7 +25,6 @@ vi.mock('@northcx/agent-manager-runtime', () => ({
 }));
 
 vi.mock('@/services/agent', () => ({ agentService: {} }));
-vi.mock('@/services/discover', () => ({ discoverService: {} }));
 vi.mock('@/store/agent', () => ({
   getAgentStoreState: () => ({
     appendStreamingSystemRole: mockAppendStreamingSystemRole,

@@ -159,7 +159,6 @@ export default {
   'footer.privacy': 'Privacy Policy',
   'footer.terms': 'Terms of Service',
   'header.desc': 'Manage your account information.',
-  'header.title': 'Account',
   'heatmaps.legend.less': 'Inactive',
   'heatmaps.legend.more': 'Active',
   'heatmaps.months.apr': 'Apr',

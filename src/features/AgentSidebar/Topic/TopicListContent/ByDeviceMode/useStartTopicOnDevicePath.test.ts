@@ -9,8 +9,6 @@ const testState = vi.hoisted(() => ({
   canEditResource: true,
   commitAgentDefault: vi.fn(async () => {}),
   devices: [] as { deviceId: string; scope: 'personal' | 'workspace' }[],
-  setPendingSandboxSelection: vi.fn(),
-  setPendingTopicRepos: vi.fn(),
   currentDeviceId: 'this-machine' as string | undefined,
   effective: {
     agencyConfig: undefined as Record<string, unknown> | undefined,
@@ -67,14 +65,6 @@ vi.mock('@/store/agent/selectors', () => ({
   builtinAgentSelectors: { inboxAgentId: () => 'inbox' },
 }));
 
-vi.mock('@/store/chat/pendingSandboxSelection', () => ({
-  setPendingSandboxSelection: testState.setPendingSandboxSelection,
-}));
-
-vi.mock('@/store/chat/pendingTopicRepos', () => ({
-  setPendingTopicRepos: testState.setPendingTopicRepos,
-}));
-
 vi.mock('@/store/device', () => ({
   deviceSelectors: { deviceList: (s: { devices: unknown }) => s.devices },
   useDeviceStore: (selector: (s: { devices: unknown }) => unknown) =>
@@ -119,17 +109,6 @@ describe('useStartTopicOnDevicePath', () => {
     expect(openDraft).toHaveBeenCalledWith();
     expect(testState.selectExecutionTarget.mock.invocationCallOrder[0]).toBeLessThan(
       testState.commitAgentDefault.mock.invocationCallOrder[0],
-    );
-  });
-
-  it('drops a cloud repository or sandbox picked in an earlier blank composer', async () => {
-    // Both outrank the folder when the first send creates the topic.
-    await render()('device-b', '/repo');
-
-    expect(testState.setPendingTopicRepos).toHaveBeenCalledWith('agent-id', []);
-    expect(testState.setPendingSandboxSelection).toHaveBeenCalledWith('agent-id');
-    expect(testState.setPendingTopicRepos.mock.invocationCallOrder[0]).toBeLessThan(
-      openDraft.mock.invocationCallOrder[0],
     );
   });
 

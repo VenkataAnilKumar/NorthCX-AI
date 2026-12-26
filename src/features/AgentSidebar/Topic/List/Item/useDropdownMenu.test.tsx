@@ -83,12 +83,6 @@ vi.mock('@/const/version', () => ({
   },
 }));
 
-vi.mock('@/features/Electron/titlebar/RecentlyViewed/plugins', () => ({
-  pluginRegistry: {
-    parseUrl: vi.fn(),
-  },
-}));
-
 vi.mock('@/features/ShareModal', () => ({
   openShareModal: vi.fn(),
 }));

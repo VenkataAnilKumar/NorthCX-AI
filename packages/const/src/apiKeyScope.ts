@@ -61,7 +61,7 @@ export const API_KEY_SCOPES = [
   /**
    * Publishing an HTML artifact to a public URL (`POST /api/v1/artifacts`).
    * Its own REST tier with no read twin: it puts content in front of anyone
-   * with the link. The tRPC `market` namespace keeps its `agent:*` rule.
+   * with the link.
    */
   'artifact:publish',
   /**
@@ -195,10 +195,10 @@ const API_KEY_SCOPE_SET: ReadonlySet<string> = new Set(API_KEY_SCOPES);
  * Every scope gate (`hasApiKeyScope` and the REST middlewares) consults this
  * list, so a scope added here is enforced even for full-access credentials.
  *
- * Boundary: the app's own tRPC surface is unchanged — `device` and
- * `sandboxStorage` stay blocked for restricted keys and reachable for
- * full-access ones, which is how `lh` signed in with a key drives devices.
- * Requiring the explicit scope there too is a separate decision.
+ * Boundary: the app's own tRPC surface is unchanged — `device` stays blocked
+ * for restricted keys and reachable for full-access ones, which is how `lh`
+ * signed in with a key drives devices. Requiring the explicit scope there
+ * too is a separate decision.
  */
 export const API_KEY_EXPLICIT_SCOPES = ['device:operate'] as const satisfies readonly ApiKeyScope[];
 
@@ -449,7 +449,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // surfaces and run snapshots but not mutate or trigger refreshes
   liveSurface: rw('agent:read', null),
   llmGenerationTracing: 'blocked',
-  market: rw('agent:read', 'agent:write'),
   // tool execution inside a chat run
   mcp: { any: 'model:invoke' },
   // Resolving a human interaction can resume side effects under stored connector credentials.
@@ -474,12 +473,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   // Member-to-member ownership handover: accepting/declining is an interactive
   // human decision, not something a restricted key should automate.
   resourceTransferRequest: 'blocked',
-  // Reads and DELETES files in the caller's persistent sandbox working
-  // directory. No existing scope honestly describes that store: granting it
-  // under `file:*` would let a key given knowledge-base write access delete
-  // working files too, which is not what that grant means. Blocked until the
-  // feature ships with a scope of its own (full-access keys still reach it).
-  sandboxStorage: 'blocked',
+  sandbox: rw('agent:read', 'agent:write'),
   search: rw('chat:read', null),
   // source-control integration wiring (installations, linked identities,
   // tracked pull requests) is configured from Settings, not from keys
@@ -495,7 +489,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   subscription: 'blocked',
   task: rw('agent:read', 'agent:write'),
   taskLabel: rw('agent:read', 'agent:write'),
-  taskTemplate: rw('agent:read', 'agent:write'),
   thread: rw('chat:read', 'chat:write'),
   topUp: 'blocked',
   topic: rw('chat:read', 'chat:write'),
@@ -512,17 +505,12 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   userMemory: rw('user:read', 'user:write'),
   // the user's own skill library — same scope as the agent skills it sits beside
   userSkill: rw('agent:read', 'agent:write'),
-  // credential cards in a conversation: a run posts one with its own operation token
-  // (`requestCredential`, outside this guard), and only the person's own browser or NorthCX app
-  // session answers it, so no API key, and no run's `caller:act` token, ever reaches it
-  vault: 'blocked',
   waitlist: 'blocked',
   webBrowsing: { any: 'model:invoke' },
   work: rw('agent:read', 'agent:write'),
   workspace: rw('workspace:read', 'workspace:write'),
   workspaceAuditLog: rw('workspace:read', null),
   workspaceCredits: 'blocked',
-  workspaceCreds: 'blocked',
   workspaceData: 'blocked',
   workspaceMember: rw('workspace:read', null),
   workspaceUsage: 'blocked',
@@ -602,9 +590,8 @@ export const TRPC_PROCEDURE_EXTRA_SCOPES: Record<string, ApiKeyScope[]> = {
   'aiProvider.checkProviderConnectivity': ['model:invoke'],
   // extracts follow-up actions via `AiGenerationService.generateObject`
   'followUpAction.extract': ['model:invoke'],
-  // Market tool-execution surface (mounted on the tools router): external
-  // tool calls burn quota / cause side effects; file export writes files
-  'market.exportAndUploadFile': ['file:write'],
+  // file export writes files
+  'sandbox.exportAndUploadFile': ['file:write'],
   // executes a server-side MCP tool call with caller-supplied endpoint/args —
   // a model-only key must not trigger arbitrary tool side effects
   'mcp.callTool': ['agent:write'],
@@ -621,11 +608,6 @@ export const TRPC_PROCEDURE_EXTRA_SCOPES: Record<string, ApiKeyScope[]> = {
   // deletes the whole settings row, including stored provider credentials —
   // same bar as the `updateSettings` keyVaults guard
   'user.resetSettings': ['model:write'],
-  // onboarding understanding triggers enqueue generation workflows
-  // (persona / task-recommendation `generateObject` steps run async via QStash)
-  'user.retryOnboardingUnderstandingSource': ['model:invoke'],
-  'user.reviseOnboardingUnderstanding': ['model:invoke'],
-  'user.startOnboardingUnderstanding': ['model:invoke'],
   // schedules the full memory-extraction workflow (embeddings + per-layer
   // `generateObject`), unlike the accepted search/re-embed embedding tradeoff
   'userMemory.requestMemoryFromChatTopic': ['model:invoke'],
@@ -688,17 +670,7 @@ export const TRPC_BLOCKED_PATH_PREFIXES: string[] = [
   'aiAgent.refreshGatewayToken',
   // sandbox execution mints a full NORTHCX_JWT for `lh` commands
   // (`preprocessLhCommand`), which would bypass the key's scopes entirely
-  'market.callCodeInterpreterTool',
-  'market.execInSandbox',
-  // marketplace credential management: list/decrypt/create/delete/share/inject
-  // of external credentials — same class as the blocked connector/composio surfaces
-  'market.creds.',
-  // marketplace OIDC auth flows carry tokens
-  'market.oidc.',
-  // NorthCX Skill connections: run provider tools on the user's linked
-  // third-party accounts, and authorize / refresh / revoke those links —
-  // connector management, same class as `market.creds.` and composio
-  'market.connect',
+  'sandbox.execInSandbox',
 ];
 
 export type TrpcScopeDecision = { scopes: ApiKeyScope[] } | { open: true } | { blocked: true };

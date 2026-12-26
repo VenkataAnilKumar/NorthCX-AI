@@ -167,7 +167,7 @@ const StreamViewer = memo<StreamViewerProps>(
               canvasRef.current?.focus();
             }}
           />
-          <UnlockPanel deviceId={deviceId} deviceName={name} snapshot={snapshot} viewer={viewer} />
+          <UnlockPanel deviceName={name} snapshot={snapshot} viewer={viewer} />
           {!simulatorsOnly && (
             <FileTransfers
               deviceName={name}

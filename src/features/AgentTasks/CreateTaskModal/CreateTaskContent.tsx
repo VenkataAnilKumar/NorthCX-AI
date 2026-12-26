@@ -182,19 +182,6 @@ const CreateTaskContent = memo<CreateTaskContentProps>(
 
     const handleAgentChange = useCallback((nextAgentId: string | null) => {
       setAssigneeAgentId(nextAgentId ?? undefined);
-      // The repo list belongs to the assignee (its provider env), so a
-      // selection made for the previous agent must not carry over. A pinned
-      // device is the user's machine and stays valid across agents.
-      setExecution((current) =>
-        current?.repos
-          ? {
-              ...current,
-              repos: undefined,
-              workingDirectory: undefined,
-              workingDirectoryConfig: undefined,
-            }
-          : current,
-      );
     }, []);
     const handleMemberChange = useCallback((nextUserId: string | null) => {
       setMemberChoice(nextUserId);

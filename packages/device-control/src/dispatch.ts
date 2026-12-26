@@ -47,7 +47,6 @@ import {
   type DeviceCliRestartParams,
   type DeviceFileExportParams,
 } from '@northcx/types';
-import { isPlainRecord } from '@northcx/utils/object';
 
 import {
   assertOutsideAgentCredentialRoot,
@@ -179,7 +178,6 @@ export const DEVICE_RPC_METHODS = [
   'installAgentCredential',
   'removeAgentCredential',
   'checkAgentCredential',
-  'runManagedCredentialCommand',
   // One-time device secrets (ASC/1): signed requests out, sealed envelopes in, handles back.
   'createDeviceSecretRequest',
   'deliverDeviceSecret',
@@ -744,25 +742,6 @@ export const executeDeviceRpc = async (
 
     case 'checkAgentCredential': {
       return runAgentCredentialRpc(deps.checkAgentCredential, params);
-    }
-
-    case 'runManagedCredentialCommand': {
-      if (!deps.runManagedCredentialCommand) throw new Error('This is not a managed device');
-      if (
-        !isPlainRecord(params) ||
-        Object.keys(params).length !== 1 ||
-        !Object.hasOwn(params, 'ticket') ||
-        typeof params.ticket !== 'string' ||
-        !params.ticket.length ||
-        params.ticket.length > 128
-      )
-        throw new Error('Invalid managed command request');
-      try {
-        return await deps.runManagedCredentialCommand(params.ticket);
-      } catch {
-        // RPC errors are logged. Never forward fetch, validation or spawn exceptions.
-        throw new Error('Managed credential command unavailable');
-      }
     }
 
     default: {

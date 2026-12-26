@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   deleteTaskWork: vi.fn(),
-  handleSkillToolResult: vi.fn(),
   refreshConversation: vi.fn(),
   registerCanvas: vi.fn(),
   registerDocument: vi.fn(),
@@ -13,7 +12,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/services/work', () => ({
   workService: {
     deleteTaskWork: mocks.deleteTaskWork,
-    handleSkillToolResult: mocks.handleSkillToolResult,
     refreshConversation: mocks.refreshConversation,
     registerCanvas: mocks.registerCanvas,
     registerDocument: mocks.registerDocument,
@@ -55,7 +53,6 @@ describe('registerClientWorkFromIntent', () => {
     mocks.registerTask.mockResolvedValue({ id: 'work-1' });
     mocks.registerDocument.mockResolvedValue({ id: 'doc-work-1' });
     mocks.deleteTaskWork.mockResolvedValue(undefined);
-    mocks.handleSkillToolResult.mockResolvedValue({ id: 'skill-work-1' });
     mocks.refreshConversation.mockResolvedValue(undefined);
   });
 
@@ -214,34 +211,6 @@ describe('registerClientWorkFromIntent', () => {
 
       expect(mocks.registerDocument).not.toHaveBeenCalled();
       expect(mocks.refreshConversation).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('skill', () => {
-    it('forwards the skill payload to handleSkillToolResult with the cumulative cost', async () => {
-      await registerClientWorkFromIntent({
-        ...base,
-        sourceToolName: 'createIssue',
-        intent: {
-          args: { title: 'x' },
-          data: { url: 'https://linear.app/x' },
-          provider: 'linear',
-          toolName: 'createIssue',
-          type: 'skill',
-        },
-      });
-
-      expect(mocks.handleSkillToolResult).toHaveBeenCalledWith(
-        expect.objectContaining({
-          args: { title: 'x' },
-          cumulativeCost: 0.011,
-          data: { url: 'https://linear.app/x' },
-          provider: 'linear',
-          rootOperationId: 'op-root',
-          toolCallId: 'tool-call-1',
-          toolName: 'createIssue',
-        }),
-      );
     });
   });
 });

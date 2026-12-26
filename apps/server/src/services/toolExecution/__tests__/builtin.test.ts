@@ -7,7 +7,6 @@ import type { ToolExecutionContext } from '../types';
 
 const mocks = vi.hoisted(() => ({
   apiHandler: vi.fn(),
-  executeNorthCXSkill: vi.fn(),
 }));
 const mockApiHandler = mocks.apiHandler;
 
@@ -24,13 +23,6 @@ vi.mock('../serverRuntimes', () => ({
 vi.mock('@/server/services/composio', () => ({
   ComposioService: vi.fn().mockImplementation(function () {
     return {};
-  }),
-}));
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      executeNorthCXSkill: mocks.executeNorthCXSkill,
-    };
   }),
 }));
 
@@ -114,7 +106,6 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
 
   beforeEach(() => {
     mockApiHandler.mockReset();
-    mocks.executeNorthCXSkill.mockReset();
   });
 
   it('short-circuits with TRUNCATED_ARGUMENTS when JSON is cut mid-object', async () => {
@@ -326,165 +317,6 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
 
     expect(result.error?.code).toBe('UNKNOWN_API');
     expect(result.content).toContain('barApi');
-  });
-
-  it.each([
-    ['repo clone org/private', { activeDeviceId: 'device-1' }],
-    ['gh pr --repo=org/private checkout 42', { activeDeviceId: 'device-1' }],
-    [
-      'gh pr checkout 42 -R org/private',
-      { executionPlan: { deviceId: 'd', kind: 'device-wakeable', target: 'device' } },
-    ],
-    [
-      'gh -R org/private pr checkout 42',
-      {
-        executionPlan: {
-          kind: 'device-unrouted',
-          reason: 'bound-device-offline',
-          target: 'device',
-        },
-      },
-    ],
-  ] as const)('keeps %s out of the Market filesystem on a device run', async (command, device) => {
-    mocks.executeNorthCXSkill.mockResolvedValue({
-      content: 'sandbox checkout complete',
-      success: true,
-    });
-    const result = await executor.execute(
-      {
-        ...buildPayload(JSON.stringify({ command })),
-        apiName: 'runCommand',
-        identifier: 'github',
-        source: 'northcxSkill',
-      },
-      { ...context, ...device },
-    );
-    expect(result.success).toBe(false);
-    expect(result.content).toContain('northcx-local-system');
-    expect(mocks.executeNorthCXSkill).not.toHaveBeenCalled();
-  });
-
-  it.each([
-    ['gh issue list -R org/private', { activeDeviceId: 'device-1' }],
-    ['gh issue create --body "gh repo clone org/private"', { activeDeviceId: 'device-1' }],
-    ['gh repo clone org/private', {}],
-  ] as const)('retains Market execution for %s when it belongs there', async (command, device) => {
-    mocks.executeNorthCXSkill.mockResolvedValue({ content: 'Market result', success: true });
-    const result = await executor.execute(
-      {
-        ...buildPayload(JSON.stringify({ command })),
-        apiName: 'run_command',
-        identifier: 'github',
-        source: 'northcxSkill',
-      },
-      { ...context, ...device },
-    );
-    expect(result).toMatchObject({ content: 'Market result', success: true });
-  });
-
-  it('emits a Linear skill Work intent after a successful server-side NorthCX Skill tool call', async () => {
-    mocks.executeNorthCXSkill.mockResolvedValueOnce({
-      content: JSON.stringify({
-        id: 'LINEAR-10966',
-        status: 'In Progress',
-        title: 'Linear Work issue',
-        url: 'https://linear.app/northcx/issue/LINEAR-10966/linear-work-issue',
-      }),
-      success: true,
-    });
-
-    const result = await executor.execute(
-      {
-        apiName: 'save_issue',
-        arguments: '{"id":"LINEAR-10966","state":"In Progress"}',
-        id: 'tool-call-linear',
-        identifier: 'linear',
-        source: 'northcxSkill',
-        type: 'default' as any,
-      },
-      { ...context, executionTimeoutMs: 45_000, topicId: 'topic-1' },
-    );
-
-    expect(result.success).toBe(true);
-    expect(mocks.executeNorthCXSkill).toHaveBeenCalledWith({
-      args: { id: 'LINEAR-10966', state: 'In Progress' },
-      context: { topicId: 'topic-1' },
-      provider: 'linear',
-      timeoutMs: 45_000,
-      toolName: 'save_issue',
-    });
-    // The executor no longer writes the Work — it hands the runtime an intent
-    // carrying the UNTRUNCATED payload; provenance + cost are stamped by the
-    // agent runtime at persist time.
-    expect(result.workRegistration).toEqual({
-      args: { id: 'LINEAR-10966', state: 'In Progress' },
-      data: {
-        id: 'LINEAR-10966',
-        status: 'In Progress',
-        title: 'Linear Work issue',
-        url: 'https://linear.app/northcx/issue/LINEAR-10966/linear-work-issue',
-      },
-      provider: 'linear',
-      toolName: 'save_issue',
-      type: 'skill',
-    });
-  });
-
-  it('emits a GitHub skill Work intent after a successful server-side NorthCX Skill tool call', async () => {
-    mocks.executeNorthCXSkill.mockResolvedValueOnce({
-      content: JSON.stringify({
-        html_url: 'https://github.com/northcx/northcx/issues/123',
-        node_id: 'I_kwDOJj1234',
-        number: 123,
-        state: 'open',
-        title: 'GitHub Work issue',
-      }),
-      success: true,
-    });
-
-    const result = await executor.execute(
-      {
-        apiName: 'create_issue',
-        arguments: '{"owner":"northcx","repo":"northcx","title":"GitHub Work issue"}',
-        id: 'tool-call-github',
-        identifier: 'github',
-        source: 'northcxSkill',
-        type: 'default' as any,
-      },
-      { ...context, topicId: 'topic-1' },
-    );
-
-    expect(result.success).toBe(true);
-    expect(result.workRegistration).toEqual(
-      expect.objectContaining({
-        data: expect.objectContaining({ number: 123 }),
-        provider: 'github',
-        toolName: 'create_issue',
-        type: 'skill',
-      }),
-    );
-  });
-
-  it('emits no Work intent for non-adapted skill providers', async () => {
-    mocks.executeNorthCXSkill.mockResolvedValueOnce({
-      content: JSON.stringify({ id: 'msg-1' }),
-      success: true,
-    });
-
-    const result = await executor.execute(
-      {
-        apiName: 'send_message',
-        arguments: '{}',
-        id: 'tool-call-ms',
-        identifier: 'microsoft',
-        source: 'northcxSkill',
-        type: 'default' as any,
-      },
-      { ...context, topicId: 'topic-1' },
-    );
-
-    expect(result.success).toBe(true);
-    expect(result.workRegistration).toBeUndefined();
   });
 });
 

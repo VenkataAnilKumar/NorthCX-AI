@@ -2,7 +2,6 @@ import { TaskApiName, TaskIdentifier } from '@northcx/builtin-tool-task';
 import type {
   RegisterCanvasWorkParams,
   RegisterDocumentWorkParams,
-  RegisterSkillToolResultWorkParams,
   RegisterTaskWorkParams,
   TopicPullRequestItem,
   WorkItem,
@@ -114,10 +113,6 @@ class WorkService {
 
   /** Remove one Work card by id (see `useRemoveWork`); server-side restricted to the caller's own rows. */
   deleteWork = async (id: string): Promise<void> => lambdaClient.work.deleteWork.mutate({ id });
-
-  handleSkillToolResult = async (
-    params: RegisterSkillToolResultWorkParams,
-  ): Promise<WorkItem | null> => lambdaClient.work.handleSkillToolResult.mutate(params);
 
   /**
    * Report a finished desktop-LOCAL hetero run's tool messages for the

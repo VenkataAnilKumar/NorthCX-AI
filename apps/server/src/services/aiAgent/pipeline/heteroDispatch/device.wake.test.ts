@@ -108,7 +108,6 @@ const createDeps = () => {
   const deps = {
     bindTopicWorkingDirectory: vi.fn().mockResolvedValue(undefined),
     db: {} as any,
-    getMarketService: vi.fn(),
     messageModel: {} as any,
     resolveDeviceWorkspaceId: vi.fn().mockResolvedValue(undefined),
     topicModel: topicModel as any,
@@ -252,18 +251,6 @@ describe('dispatchToWakingCliDevice', () => {
     expect(mocks.isRunningOnTopic).toHaveBeenCalledWith('op-1', 'topic-1');
     expect(mocks.dispatchAgentRun).not.toHaveBeenCalled();
     expect(mocks.finalizeHeteroDispatchError).not.toHaveBeenCalled();
-  });
-
-  it('never sends the resolved GitHub credential to the device', async () => {
-    const { deps } = createDeps();
-
-    await dispatch(deps, { githubToken: 'gh-org-token', jwt: 'operation-jwt' });
-    await runScheduledWork();
-
-    expect(mocks.dispatchAgentRun).toHaveBeenCalledTimes(1);
-    const params = mocks.dispatchAgentRun.mock.calls[0][0];
-    expect(params).toMatchObject({ jwt: 'operation-jwt' });
-    expect(params).not.toHaveProperty('githubToken');
   });
 
   it('settles the run when the background dispatch throws', async () => {

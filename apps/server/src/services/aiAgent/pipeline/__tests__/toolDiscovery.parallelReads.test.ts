@@ -30,7 +30,7 @@ const {
    * The attached-file read is deliberately not part of it: `turnSetup` resolves
    * attachments before discovery begins, so it cannot share this barrier.
    */
-  const STAGE_COUNT = 6;
+  const STAGE_COUNT = 5;
   const started: string[] = [];
   let openBarrier: () => void = () => {};
   let barrier = new Promise<void>((resolve) => {
@@ -51,7 +51,6 @@ const {
     connectors: gated('connectors', [] as unknown[]),
     devices: gated('devices', [] as unknown[]),
     plugins: gated('plugins', [] as unknown[]),
-    skills: gated('skills', [] as unknown[]),
     reset: () => {
       started.length = 0;
       barrier = new Promise<void>((resolve) => {
@@ -86,12 +85,6 @@ vi.mock('@northcx/observability-otel/modules/agent-runtime', () => ({
     // Marked blocks (`openStageMark`) open a plain span.
     startSpan: () => discoverySpan,
   },
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/database/models/message', () => ({
@@ -186,14 +179,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return {
       createOperation: mockCreateOperation,
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: reads.skills,
     };
   }),
 }));
@@ -314,7 +299,6 @@ describe('discoverTools - independent reads run together', () => {
       'connectors',
       'devices',
       'plugins',
-      'skills',
     ]);
   }, 15_000);
 

@@ -25,7 +25,7 @@ import { UserModel } from '@/database/models/user';
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
 import type { AgentConfigWithId } from '@/server/services/agent';
 import { isResourceAuthorOrAdmin } from '@/server/services/resourcePermission';
-import { isSandboxAvailableForUser } from '@/server/services/sandbox/availability';
+import { isSandboxConfigured } from '@/server/services/sandbox/deployment';
 
 import type { RunFacts } from '../runFacts';
 import type { InternalExecAgentParams } from '../types';
@@ -249,12 +249,12 @@ export const resolveRunAgentConfig = async (
     // A share visitor replies in their own language, not the owner's.
     loadUserLocale(deps, shareVisitorUserId ?? deps.userId),
     // The page agent edits through the sandbox; without one it would only fail.
-    scope === 'page' ? isSandboxAvailableForUser(deps.db, deps.userId) : true,
+    scope === 'page' ? isSandboxConfigured() : true,
   ]);
 
   // The caller's device preference layers onto the shared row BEFORE the
   // shared rules run, so a builtin runtime that pins its own execution target
-  // (the onboarding agents set `executionTarget: 'none'`) still wins over a
+  // (the skill curator sets `executionTarget: 'sandbox'`) still wins over a
   // saved member override when its `agencyConfig` is merged on top.
   const sharedSelectionPolicy = row.agencyConfig?.executionTargetSelectionPolicy;
   row.agencyConfig = resolveAgentAgencyConfig(row.agencyConfig, overrides.device, {

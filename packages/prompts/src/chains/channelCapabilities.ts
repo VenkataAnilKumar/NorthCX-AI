@@ -52,7 +52,6 @@ export type ChannelCapabilityId =
   | 'mention'
   | 'sendMessage'
   | 'requestConnector'
-  | 'requestCredential'
   | 'askUser'
   | 'requestDecisions'
   | 'reportProgress'
@@ -134,17 +133,9 @@ const capabilities: Record<ChannelCapabilityId, ChannelCapability> = {
     cli: '`lh connector request <identifier> [--reason <text>]` (a server outside the catalog also takes `--url <https MCP endpoint> --name <name>`)',
     group: 'conversation',
     guide: ({ pick }) =>
-      `When the person asks you to connect an app or MCP server, or the task needs a connector that is not connected, post a card they connect with one click; never paste an authorization link or ask for a key in chat.${pick({ native: ' In a Channel this card replaces the authorization links of other tools: do not use initiateOAuthConnect or connectComposioService (northcx-creds) here, whatever their guidance says.' })} Then say in your answer that the card is there; the connector is usable from your next turn once they connect it.`,
+      `When the person asks you to connect an app or MCP server, or the task needs a connector that is not connected, post a card they connect with one click; never paste an authorization link or ask for a key in chat.${pick({ native: ' In a Channel this card replaces the authorization links of other tools.' })} Then say in your answer that the card is there; the connector is usable from your next turn once they connect it.`,
     native: ['requestConnector'],
     title: 'Need a connector',
-  },
-  requestCredential: {
-    cli: '`lh vault request <ENV_NAME>... [--reason <text>]` (GITHUB_TOKEN for GitHub)',
-    group: 'conversation',
-    guide: ({ pick }) =>
-      `When the task needs a key, token or password you do not have, post a card where the person saves it for you or allows one they saved. Name every credential the task needs together (a key id and its secret, say) on one card, not one card each${pick({ cli: ', e.g. `lh vault request S3_ACCESS_KEY_ID S3_SECRET_ACCESS_KEY`' })}. Never ask for a secret in the chat${pick({ cli: ' or ask them to configure the computer; say in your answer that the card is there, and use it from your next turn once allowed' })}.`,
-    native: ['requestCredential'],
-    title: 'Need a key, token or password',
   },
   askUser: {
     group: 'conversation',

@@ -20,7 +20,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/business/server/task/onTaskSettled', () => ({ onTaskSettled: mocks.onTaskSettled }));
 
 vi.mock('@/database/models/agent', () => ({ AgentModel: vi.fn() }));
-vi.mock('@/database/models/project', () => ({ ProjectModel: vi.fn() }));
 vi.mock('@/database/models/topic', () => ({ TopicModel: vi.fn() }));
 vi.mock('@/database/models/taskTopic', () => ({
   TaskTopicModel: vi.fn(function () {

@@ -18,7 +18,6 @@ const {
   mockMessageQuery,
   mockMessageUpdate,
   mockResolveAttachmentsByFileIds,
-  mockSpawnHeteroSandbox,
   mockIngestAttachment,
   mockPublishAgentRuntimeInit,
   mockPublishAgentRuntimeEnd,
@@ -38,7 +37,6 @@ const {
   mockPublishAgentRuntimeEnd: vi.fn().mockResolvedValue('end-event-id'),
   mockPublishAgentRuntimeInit: vi.fn().mockResolvedValue('init-event-id'),
   mockResolveAttachmentsByFileIds: vi.fn(),
-  mockSpawnHeteroSandbox: vi.fn().mockResolvedValue(undefined),
 }));
 
 // Local hetero (claude-code / codebuddy / codex / cursor / opencode / pi / qoder) seeds
@@ -77,12 +75,6 @@ vi.mock('@/server/services/file', () => ({
 
 vi.mock('../ingestAttachment', () => ({
   ingestAttachment: mockIngestAttachment,
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/libs/trpc/utils/internalJwt', () => ({
@@ -174,20 +166,6 @@ vi.mock('@/database/models/thread', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-      market: {
-        creds: {
-          get: vi.fn(),
-          list: vi.fn().mockResolvedValue({ data: [] }),
-        },
-      },
-    };
-  }),
-}));
-
 vi.mock('@/server/services/heterogeneousAgent', () => ({
   HeterogeneousAgentService: vi.fn().mockImplementation(function () {
     return {
@@ -195,10 +173,6 @@ vi.mock('@/server/services/heterogeneousAgent', () => ({
       getThreadResumeSessionId: vi.fn().mockResolvedValue(undefined),
     };
   }),
-}));
-
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: mockSpawnHeteroSandbox,
 }));
 
 vi.mock('@/server/services/file/resolveAttachments', () => ({
@@ -297,28 +271,10 @@ describe('AiAgentService.execAgent - hetero resume after a stopped run', () => {
 
     const { resumeSessionId, systemContext } = mockDispatchAgentRun.mock.calls[0][0];
     expect(resumeSessionId).toBe('native-session-existing');
-    expect(systemContext).toContain('Clone the mobile repo into this project');
-    expect(systemContext).not.toContain('Hi! What should we work on?');
-  });
-
-  it('re-delivers the stopped prompt to a resumed cloud sandbox session', async () => {
-    heteroAgentConfig.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { type: 'claude-code' },
-    } as any;
-
-    await service.execAgent({ agentId: 'agent-1', prompt: 'Sorry, I meant into this directory' });
-
-    const { resumeFallbackSystemContext, resumeSessionId, systemContext } =
-      mockSpawnHeteroSandbox.mock.calls[0][0];
-    expect(resumeSessionId).toBe('native-session-existing');
     expect(systemContext).toContain('<unanswered_user_messages>');
     expect(systemContext).toContain('Clone the mobile repo into this project');
     expect(systemContext).not.toContain('Hi! What should we work on?');
     expect(systemContext).not.toContain('<previous_conversation>');
-    // The fresh-session fallback already carries the full history.
-    expect(resumeFallbackSystemContext).toContain('Clone the mobile repo into this project');
-    expect(resumeFallbackSystemContext).not.toContain('<unanswered_user_messages>');
   });
 
   it('re-delivers the attachments of the stopped turn with signed links', async () => {

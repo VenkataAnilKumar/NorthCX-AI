@@ -130,8 +130,6 @@ export const RESERVED_AGENT_SHARE_SLUGS: string[] = [
   'group-supervisor',
   'inbox',
   'nightly-review',
-  'onboarding-understanding',
-  'onboarding-task-recommender',
   'page-agent',
   'self-feedback-intent',
   'self-reflection',
@@ -139,7 +137,6 @@ export const RESERVED_AGENT_SHARE_SLUGS: string[] = [
   'skill-management',
   'task-agent',
   'verify-agent',
-  'web-onboarding',
 ];
 
 /**

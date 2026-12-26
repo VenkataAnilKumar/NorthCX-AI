@@ -89,7 +89,7 @@ const TaskDeviceChip = memo<TaskDeviceChipProps>(
       canSelect,
       devices,
       devicesFailed,
-      directoryKind,
+      deviceId,
       inheritedDeviceId,
       inheritedLabel,
       inheritedTarget,
@@ -101,7 +101,7 @@ const TaskDeviceChip = memo<TaskDeviceChipProps>(
     // An author-fixed target still leaves the directory choosable, so the switch
     // only locks when neither axis is. A task already off the agent keeps the
     // switch, so it can always return to following.
-    const canCustomize = canSelect || directoryKind !== 'none';
+    const canCustomize = canSelect || !!deviceId;
     const lockReason = getTaskDeviceLockReason({
       canSelect: canCustomize || !following,
       disabled,

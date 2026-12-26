@@ -17,7 +17,6 @@ import {
   Gift,
   Info,
   KeyboardIcon,
-  KeyRound,
   Map,
   MessagesSquareIcon,
   PaletteIcon,
@@ -88,7 +87,6 @@ export const useCategory = () => {
   const remoteServerUrl = useElectronStore(electronSyncSelectors.remoteServerUrl);
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
-  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
 
   const avatarUrl = useMemo(() => {
     if (!avatar) return undefined;
@@ -242,11 +240,6 @@ export const useCategory = () => {
         key: SettingsTabs.Webhooks,
         label: t('tab.webhooks'),
       },
-      marketplaceConfigured && {
-        icon: KeyRound,
-        key: SettingsTabs.Creds,
-        label: t('tab.creds'),
-      },
     ].filter(Boolean) as CategoryItem[];
 
     // Every entry is conditional, so a self-hosted deployment may have none.
@@ -336,7 +329,6 @@ export const useCategory = () => {
     mobile,
     showProvider,
     enableOAuthApps,
-    marketplaceConfigured,
     enableWebhook,
     avatarUrl,
     username,

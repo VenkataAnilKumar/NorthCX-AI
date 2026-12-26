@@ -1,9 +1,5 @@
 import { toast } from '@lobehub/ui';
-import {
-  applyTaskReposSelection,
-  readTaskExecutionConfig,
-  toTaskExecutionConfigPatch,
-} from '@northcx/types';
+import { readTaskExecutionConfig, toTaskExecutionConfigPatch } from '@northcx/types';
 import { cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -483,9 +479,11 @@ describe('TaskDetailSliceAction', () => {
           'T-1': {
             agentId: 'agt_a',
             config: {
-              execution: toTaskExecutionConfigPatch(
-                applyTaskReposSelection(undefined, ['northcx/northcx']),
-              ),
+              execution: toTaskExecutionConfigPatch({
+                repos: ['northcx/northcx'],
+                workingDirectory: 'northcx/northcx',
+                workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+              }),
               model: 'claude-code',
             },
             id: 'T-1',
@@ -550,9 +548,11 @@ describe('TaskDetailSliceAction', () => {
           'T-1': {
             agentId: 'agt_a',
             config: {
-              execution: toTaskExecutionConfigPatch(
-                applyTaskReposSelection(undefined, ['northcx/northcx']),
-              ),
+              execution: toTaskExecutionConfigPatch({
+                repos: ['northcx/northcx'],
+                workingDirectory: 'northcx/northcx',
+                workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+              }),
             },
             id: 'T-1',
             identifier: 'T-1',

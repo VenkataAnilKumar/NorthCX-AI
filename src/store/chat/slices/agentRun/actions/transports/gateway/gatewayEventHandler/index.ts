@@ -45,7 +45,6 @@ import {
 import { applyStepMetrics } from '../stepMetrics';
 import { resolveStepSideEvent } from '../stepSideEvent';
 import { applyStreamStartMetadata, insertStreamStartSeeds } from '../streamStartSeed';
-import { refreshAfterNotify } from './notifyUpdate';
 import type { RuntimeEndData } from './runtimeEndMessages';
 import { reconcileRuntimeEndMessages } from './runtimeEndMessages';
 import { createSnapshotApplier } from './streamedSnapshot';
@@ -1307,8 +1306,11 @@ export const createGatewayEventHandler = (
         break;
       }
 
+      // A remote coding agent (openclaw / hermes) wrote a message to the DB via `lh notify`.
       case 'notify_update': {
-        enqueue(() => refreshAfterNotify(event.data, context.topicId, refreshMessagesFromDb));
+        enqueue(async () => {
+          await refreshMessagesFromDb().catch(console.error);
+        });
         break;
       }
 

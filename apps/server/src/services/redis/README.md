@@ -35,9 +35,6 @@ callers do not choose a provider, prefix, key, SET options or claim lifetime.
   its circuit never touches the run leases. Every method throws without Redis; the recorder then
   keeps that batch in the snapshot store's partial instead.
 - `linear`: single-use OAuth state for "Connect Linear" (ten minutes, deleted on first read).
-- `managedCredentialCommand`: a command and its credential reference (never the resolved env),
-  bound to one device and principal for at most 60 seconds. Atomic `GETDEL` requires Redis 6.2+;
-  neither issuance nor redemption falls back to process-local state.
 - `gitHubRefs`: the commit a public GitHub ref points at, shared by every user's skill update
   check for five minutes. `record` replaces it with a commit an import just resolved live.
   Without Redis each check resolves live.

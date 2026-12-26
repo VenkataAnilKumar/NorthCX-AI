@@ -1,5 +1,5 @@
 import { builtinTools } from '@northcx/builtin-tools';
-import { getConnectorCatalog } from '@northcx/const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
 
 import type { ConnectorModel } from '@/database/models/connector';
 import type { PluginModel } from '@/database/models/plugin';
@@ -30,11 +30,6 @@ export interface PluginResolverDeps {
   connectorModel: Pick<ConnectorModel, 'queryAvailableForAgent'>;
   pluginModel: Pick<PluginModel, 'findById' | 'query'>;
 }
-
-const catalogIdentifiers = (): string[] =>
-  getConnectorCatalog({ composio: true, northcx: true }).map((item) =>
-    item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
-  );
 
 /** Mirrors the tool pool's validity check, which drops manifests without an `api` array. */
 export const hasLoadableApis = (manifest: unknown): boolean =>
@@ -81,7 +76,7 @@ export const resolvePluginIdentifier = async (
       : { status: 'no-tools' };
   }
 
-  const catalog = catalogIdentifiers();
+  const catalog = COMPOSIO_APP_TYPES.map((app) => app.identifier);
   if (catalog.includes(identifier)) return { status: 'not-connected' };
 
   const installedIds = (await deps.pluginModel.query()).map((p) => p.identifier);

@@ -12,13 +12,6 @@ describe('MessageMetadataSchema', () => {
   it.each([
     { action: 'create', targets: [{ taskId: 'task-1' }], type: 'task' },
     {
-      args: { title: 'one' },
-      data: { body: 'untruncated' },
-      provider: 'example',
-      toolName: 'create',
-      type: 'skill',
-    },
-    {
       action: 'register',
       document: { documentId: 'doc-1', changeType: 'created', toolName: 'createDocument' },
       type: 'document',

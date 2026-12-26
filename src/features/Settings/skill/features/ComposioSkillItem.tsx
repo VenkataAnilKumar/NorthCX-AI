@@ -197,13 +197,13 @@ const ComposioSkillItem = memo<ComposioSkillItemProps>(({ serverType, server, on
     if (!server) return;
     confirmModal({
       cancelText: t('cancel', { ns: 'common' }),
-      content: t('tools.northcxSkill.disconnectConfirm.desc', { name: serverType.label }),
+      content: t('tools.connection.disconnectConfirm.desc', { name: serverType.label }),
       okButtonProps: { danger: true },
-      okText: t('tools.northcxSkill.disconnect'),
+      okText: t('tools.connection.disconnect'),
       onOk: async () => {
         await removeComposioConnection(server.identifier);
       },
-      title: t('tools.northcxSkill.disconnectConfirm.title', { name: serverType.label }),
+      title: t('tools.connection.disconnectConfirm.title', { name: serverType.label }),
     });
   };
 

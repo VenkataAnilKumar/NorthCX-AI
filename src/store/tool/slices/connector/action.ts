@@ -807,23 +807,6 @@ export class ConnectorActionImpl {
   };
 
   /**
-   * Sync tools from a client-provided list (for NorthCX OAuth skills / Composio
-   * that already have their tool list available on the client side).
-   * Idempotent — safe to call whenever the detail panel opens.
-   * Returns the connectorId, or `null` when no row was produced.
-   */
-  syncToolsFromClient = async (params: {
-    identifier: string;
-    name: string;
-    sourceType: 'builtin' | 'custom' | 'marketplace';
-    tools: Array<{ description?: string; inputSchema?: Record<string, unknown>; toolName: string }>;
-  }): Promise<string | null> => {
-    const result = await lambdaClient.connector.syncToolsFromClient.mutate(params);
-    await this.fetchConnectors();
-    return result.connectorId;
-  };
-
-  /**
    * Bootstrap connector entry for a builtin tool (reads manifest server-side).
    * Idempotent — safe to call whenever the detail panel opens.
    * Returns the connectorId, or `null` when no row was produced.

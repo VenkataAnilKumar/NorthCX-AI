@@ -11,7 +11,6 @@ const mocks = vi.hoisted(() => ({
   resolveRunSettings: vi.fn(),
   resolveTopicWorkspace: vi.fn(),
   resolveToolSets: vi.fn(),
-  skillManifests: vi.fn(),
 }));
 
 vi.mock('@/server/routers/lambda/aiAgent/guards', () => ({
@@ -73,11 +72,6 @@ vi.mock('@/server/services/composio', () => ({
     getComposioManifests = mocks.composioManifests;
   },
 }));
-vi.mock('@/server/services/market', () => ({
-  MarketService: class {
-    getNorthCXSkillManifests = mocks.skillManifests;
-  },
-}));
 vi.mock('@/database/models/user', () => ({
   UserModel: class {
     getUserSettings = async () => ({});
@@ -124,7 +118,6 @@ describe('HeteroToolBridge', () => {
     mocks.executeTool.mockResolvedValue({ content: 'done', success: true });
     mocks.resolveToolSets.mockResolvedValue([]);
     mocks.composioManifests.mockResolvedValue([]);
-    mocks.skillManifests.mockResolvedValue([]);
     mocks.getAgentVisibility.mockResolvedValue('private');
     mocks.resolveByIdentifiers.mockResolvedValue([]);
     mocks.getAgentToolPolicy.mockResolvedValue({ chatConfig: {}, plugins: [] });
@@ -135,9 +128,9 @@ describe('HeteroToolBridge', () => {
     mocks.queryByConnector.mockResolvedValue([]);
   });
 
-  it('keeps a Composio or NorthCX Skill tool the user set to need approval out of reach', async () => {
+  it('keeps a Composio tool the user set to need approval out of reach', async () => {
     // The raw manifests carry no stored permissions; without them `needs_approval` ran unasked.
-    mocks.skillManifests.mockResolvedValue([
+    mocks.composioManifests.mockResolvedValue([
       {
         ...manifest('github', 'list_issues'),
         api: [
@@ -305,27 +298,14 @@ describe('HeteroToolBridge', () => {
     expect(ids).not.toContain('new-mcp');
   });
 
-  it('runs a NorthCX Skill (e.g. GitHub) through the builtin executor', async () => {
-    mocks.skillManifests.mockResolvedValue([manifest('github', 'list_issues')]);
-
-    await bridge().exec({ api: 'list_issues', arguments: {}, identifier: 'github' });
-
-    expect(mocks.executeTool).toHaveBeenCalledWith(
-      expect.objectContaining({ identifier: 'github', source: 'northcxSkill' }),
-      expect.anything(),
-    );
-  });
-
-  it('lists Composio and NorthCX Skill apps as connector categories', async () => {
+  it('lists Composio apps as a connector category', async () => {
     mocks.composioManifests.mockResolvedValue([manifest('gmail', 'GMAIL_SEND_EMAIL')]);
-    mocks.skillManifests.mockResolvedValue([manifest('github', 'list_issues')]);
 
     const result = await bridge().search({});
 
     expect(result).toEqual({
       categories: expect.arrayContaining([
         expect.objectContaining({ identifier: 'gmail', source: 'connector' }),
-        expect.objectContaining({ identifier: 'github', source: 'connector' }),
         expect.objectContaining({ identifier: 'northcx-knowledge-base', source: 'builtin' }),
       ]),
       kind: 'categories',

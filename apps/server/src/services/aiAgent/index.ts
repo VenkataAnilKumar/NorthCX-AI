@@ -1,6 +1,5 @@
 import type { AgentState } from '@northcx/agent-runtime';
 import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
-import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import type { NorthCXDatabase } from '@northcx/database';
 import type {
@@ -35,7 +34,6 @@ import { PluginModel } from '@/database/models/plugin';
 import { TaskModel } from '@/database/models/task';
 import { ThreadModel } from '@/database/models/thread';
 import { TopicModel } from '@/database/models/topic';
-import { UserModel } from '@/database/models/user';
 import { TopicRepository } from '@/database/repositories/topic';
 import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory';
 import { AgentService } from '@/server/services/agent';
@@ -61,7 +59,6 @@ import type {
 } from '@/server/services/agentRuntime/types';
 import { ComposioService } from '@/server/services/composio';
 import { DocumentService } from '@/server/services/document';
-import { MarketService } from '@/server/services/market';
 import type { SteerQueueScope } from '@/server/services/redis/steerQueue';
 import { archiveToolResultIfNeeded } from '@/server/services/toolExecution/archiveToolResult';
 
@@ -131,13 +128,9 @@ export class AiAgentService {
   private readonly topicModel: TopicModel;
   private readonly agentRuntimeService: AgentRuntimeService;
   private readonly interventionController: InterventionController;
-  private _marketService?: MarketService;
   private readonly composioService: ComposioService;
 
   private readonly workspaceId?: string;
-  private readonly userSettingsSeed?: {
-    settings: Awaited<ReturnType<UserModel['getUserSettings']>>;
-  };
   /**
    * When the caller authenticated with a restricted API key, the unrestricted
    * user JWT minted for gateway WebSocket auth must not be handed back — it
@@ -158,21 +151,13 @@ export class AiAgentService {
        * creator-facing entry points get the visitor exclusion for free.
        */
       includeShareVisitor?: boolean;
-      marketAccessToken?: string;
       runtimeOptions?: AgentRuntimeServiceOptions;
-      /**
-       * This user's settings row as the request read it for the market token.
-       * Successful reads only; a turn's fact reader seeds its settings from
-       * it instead of reading the row again.
-       */
-      userSettingsSeed?: { settings: Awaited<ReturnType<UserModel['getUserSettings']>> };
       withholdGatewayToken?: boolean;
       workspaceId?: string;
     },
   ) {
     this.userId = userId;
     this.db = db;
-    this.userSettingsSeed = options?.userSettingsSeed;
     this.workspaceId = options?.workspaceId;
     this.withholdGatewayToken = options?.withholdGatewayToken ?? false;
     const wsId = this.workspaceId;
@@ -216,14 +201,6 @@ export class AiAgentService {
       workspaceId: wsId,
     });
 
-    // marketService is used for creds, sandbox, skills etc.
-    // Read accessToken from DB; if options.marketAccessToken is provided, use it as override.
-    if (options?.marketAccessToken) {
-      this._marketService = new MarketService({
-        accessToken: options.marketAccessToken,
-        userInfo: { userId },
-      });
-    }
     this.composioService = new ComposioService({ db, userId, workspaceId: wsId });
     this.interventionController = new InterventionController({
       agentOperationModel: this.agentOperationModel,
@@ -262,7 +239,6 @@ export class AiAgentService {
       connectorModel: this.connectorModel,
       connectorToolModel: this.connectorToolModel,
       db: this.db,
-      getMarketService: (runFacts, options) => this.getMarketService(runFacts, options),
       messageModel: this.messageModel,
       pluginModel: this.pluginModel,
       resolveAgentConfigOrThrow: (id, runFacts) => this.resolveAgentConfigOrThrow(id, runFacts),
@@ -290,43 +266,6 @@ export class AiAgentService {
       userId: this.userId,
       workspaceId: this.workspaceId,
     };
-  }
-
-  private async getMarketService(
-    runFacts?: RunFacts,
-    options?: { sandboxStorage: SandboxStorageClaim },
-  ): Promise<MarketService> {
-    if (!options && this._marketService) return this._marketService;
-
-    // The turn's fact reader already holds this row when a run is underway
-    // (`execAgent` asks it for the memory / timezone settings too); callers
-    // outside a run read it themselves.
-    // Non-fatal either way — MarketService falls back to trustedClientToken.
-    const settings = await (
-      runFacts ? runFacts.userSettings() : new UserModel(this.db, this.userId).getUserSettings()
-    ).catch(() => undefined);
-    const accessToken = (settings?.market as any)?.accessToken;
-
-    // A sandbox-workspace claim is signed into the trust token, so a service
-    // carrying one is built for that run and kept out of the shared cache.
-    if (options) {
-      return new MarketService({
-        accessToken,
-        userInfo: {
-          sandboxStorage: options.sandboxStorage,
-          userId: this.userId,
-          // The claim resolves against the workspace's mirrored organization,
-          // not the member's personal account, so the scope has to travel with it.
-          workspaceId: this.workspaceId,
-        },
-      });
-    }
-
-    this._marketService = new MarketService({
-      accessToken,
-      userInfo: { userId: this.userId },
-    });
-    return this._marketService;
   }
 
   private async resolveOperationTaskId(
@@ -586,7 +525,6 @@ export class AiAgentService {
     // and the turn stages share its topic and settings reads.
     const runFacts = createRunFacts({
       db: this.db,
-      seededUserSettings: this.userSettingsSeed,
       userId: this.userId,
       workspaceId: this.workspaceId,
     });
@@ -776,7 +714,6 @@ export class AiAgentService {
         connectorModel: this.connectorModel,
         connectorToolModel: this.connectorToolModel,
         db: this.db,
-        getMarketService: (runFacts) => this.getMarketService(runFacts),
         messageModel: this.messageModel,
         pluginModel: this.pluginModel,
         readFileContent: async (fileId, shareGate) =>

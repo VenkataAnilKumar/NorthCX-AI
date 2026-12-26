@@ -80,12 +80,6 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn(function () {
-    return {};
-  }),
-}));
-
 vi.mock('@/server/services/sandbox', async () => {
   const actual = await vi.importActual('@/server/services/sandbox');
   return {

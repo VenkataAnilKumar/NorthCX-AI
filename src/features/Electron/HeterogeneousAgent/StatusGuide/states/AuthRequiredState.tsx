@@ -2,7 +2,6 @@ import { Flexbox, Highlighter, Snippet, Text } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
-import { HETEROGENEOUS_AGENT_GUIDE_CONFIG } from '../config';
 import GuideActions from '../GuideActions';
 import GuideShell from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
@@ -30,7 +29,7 @@ const AuthRequiredState = ({
           openSystemToolsLabel={t(
             isDesktop
               ? 'cliAuthGuide.actions.openSystemTools'
-              : 'cliAuthGuide.actions.openCloudCredentials',
+              : 'platformAgent.deviceGuard.configure',
           )}
           onOpenSystemTools={onOpenSystemTools}
         />
@@ -39,22 +38,15 @@ const AuthRequiredState = ({
         <Text type="secondary">{t('cliAuthGuide.desc', { name: config.title })}</Text>
       }
     >
-      {isDesktop && (
-        <Flexbox gap={6}>
-          <Text strong style={{ fontSize: 12 }}>
-            {t('cliAuthGuide.runCommand')}
-          </Text>
-          <Snippet language={'bash'}>{config.signInCommand}</Snippet>
-        </Flexbox>
-      )}
+      <Flexbox gap={6}>
+        <Text strong style={{ fontSize: 12 }}>
+          {t(isDesktop ? 'cliAuthGuide.runCommand' : 'cliAuthGuide.runCommandOnComputer')}
+        </Text>
+        <Snippet language={'bash'}>{config.signInCommand}</Snippet>
+      </Flexbox>
 
       <Text style={{ fontSize: 12 }} type="secondary">
-        {isDesktop
-          ? t('cliAuthGuide.afterLogin')
-          : // Only Claude Code's cloud credential is a token the user makes with its CLI.
-            config === HETEROGENEOUS_AGENT_GUIDE_CONFIG['claude-code']
-            ? t('cliAuthGuide.cloudAfterUpdate')
-            : t('cliAuthGuide.cloudAfterUpdateOther', { name: config.title })}
+        {t(isDesktop ? 'cliAuthGuide.afterLogin' : 'cliAuthGuide.afterLoginOnComputer')}
       </Text>
 
       {rawErrorDetails && (

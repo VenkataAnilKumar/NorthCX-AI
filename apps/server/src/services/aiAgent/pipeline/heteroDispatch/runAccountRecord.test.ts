@@ -26,13 +26,6 @@ const scheduledAt = new Date('2026-12-14T03:30:00.000Z');
 const routed = { externalAccountId: 'ext-a' };
 
 describe('buildRunAccountRecord', () => {
-  it('records a sandbox run without an account', () => {
-    expect(buildRunAccountRecord({ sandbox: true, scheduledAt })).toEqual({
-      scheduledAt: '2026-12-14T03:30:00.000Z',
-      source: 'sandbox',
-    });
-  });
-
   it('records a plan account that applied, over the device routing', () => {
     expect(
       buildRunAccountRecord({
@@ -132,7 +125,7 @@ describe('buildRunAccountRecord', () => {
 
 describe('recordRunAccount', () => {
   const scope = { db: {} as NorthCXDatabase, userId: 'user-1' };
-  const record = { scheduledAt: '2026-12-14T03:30:00.000Z', source: 'sandbox' as const };
+  const record = { scheduledAt: '2026-12-14T03:30:00.000Z', source: 'device-login' as const };
 
   it('merges the record under runAccount', async () => {
     mergeMetadata.mockReset().mockResolvedValue(true);

@@ -33,6 +33,13 @@ const testState = vi.hoisted(() => ({
 
 const selectPropsSpy = vi.hoisted(() => vi.fn());
 
+vi.mock('@/store/serverConfig', async () => {
+  const { serverConfigSelectors } = await import('@/store/serverConfig/selectors');
+  return {
+    serverConfigSelectors,
+    useServerConfigStore: (selector: (s: any) => unknown) => selector({ serverConfig: {} }),
+  };
+});
 vi.mock('@lobehub/ui', async (importOriginal) => {
   const actual = await importOriginal<typeof BaseUI>();
   const ActualSelect = actual.Select as ComponentType<Record<string, unknown>>;

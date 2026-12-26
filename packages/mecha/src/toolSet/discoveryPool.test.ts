@@ -29,7 +29,7 @@ const builtin = (identifier: string, discoverable?: boolean) => ({
 
 const request = (overrides: Partial<DiscoveryPoolRequest> = {}): DiscoveryPoolRequest => ({
   builtinTools: [
-    builtin('northcx-creds'),
+    builtin('northcx-calculator'),
     builtin('northcx-infra', false),
     builtin(CloudSandboxManifest.identifier),
     builtin(RemoteDeviceManifest.identifier),
@@ -45,14 +45,12 @@ describe('resolveInvocationToolIds', () => {
       agentPlugins: ['a'],
       composioIds: ['gmail'],
       connectorIds: ['notion'],
-      northcxSkillIds: ['linear'],
     });
     expect(ids).toEqual([
       'a',
       LocalSystemManifest.identifier,
       AuvManifest.identifier,
       RemoteDeviceManifest.identifier,
-      'linear',
       'gmail',
       'notion',
     ]);
@@ -134,7 +132,7 @@ describe('resolveDiscoveryPool', () => {
     const pool = resolveDiscoveryPool(request());
     expect(Object.keys(pool.manifestMap)).toEqual([
       'my-plugin',
-      'northcx-creds',
+      'northcx-calculator',
       CloudSandboxManifest.identifier,
       RemoteDeviceManifest.identifier,
     ]);
@@ -203,7 +201,7 @@ describe('resolveDiscoveryPool', () => {
 
   it('walls every ingest source: exclusive set, disabled ids, denied devices, locked picker', () => {
     const exclusive = resolveDiscoveryPool(
-      request({ exclusivePluginIds: ['my-plugin'], northcxSkills: [manifest('linear')] }),
+      request({ composio: [manifest('gmail')], exclusivePluginIds: ['my-plugin'] }),
     );
     expect(Object.keys(exclusive.manifestMap)).toEqual(['my-plugin']);
 
@@ -213,7 +211,7 @@ describe('resolveDiscoveryPool', () => {
         deviceCapable: true,
         disabledPluginIds: ['my-plugin'],
         executionTarget: 'local',
-        northcxSkills: [manifest(RemoteDeviceManifest.identifier)],
+        composio: [manifest(RemoteDeviceManifest.identifier)],
       }),
     );
     expect(denied.manifestMap['my-plugin']).toBeUndefined();
@@ -232,10 +230,8 @@ describe('resolveDiscoveryPool', () => {
   });
 
   it('records the family a connector tool executes through', () => {
-    const pool = resolveDiscoveryPool(
-      request({ composio: [manifest('gmail')], northcxSkills: [manifest('linear')] }),
-    );
-    expect(pool.sourceMap).toEqual({ gmail: 'composio', linear: 'northcxSkill' });
+    const pool = resolveDiscoveryPool(request({ composio: [manifest('gmail')] }));
+    expect(pool.sourceMap).toEqual({ gmail: 'composio' });
     expect(pool.manifestMap.gmail).toBeDefined();
   });
 

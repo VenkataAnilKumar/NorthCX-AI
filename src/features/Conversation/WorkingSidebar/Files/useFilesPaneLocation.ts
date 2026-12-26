@@ -6,12 +6,8 @@ interface FilesPaneLocationParams {
   activeAgentId?: string;
   /** This machine or a bound device can read a filesystem tree. */
   filesystemEnvironmentAvailable: boolean;
-  isSandboxExecution: boolean;
   remoteDeviceId?: string;
-  /** The instance's directory; the empty string IS the workspace root. */
-  sandboxDirectory: string;
-  sandboxDirectoryKnown: boolean;
-  sandboxInstanceId?: string;
+  /** The conversation whose sandbox the tree is read from. */
   sandboxTopicId?: string;
   topicId?: string;
   workingDirectory?: string;
@@ -20,47 +16,32 @@ interface FilesPaneLocationParams {
 export interface FilesPaneLocation {
   deviceId?: string;
   directory?: string;
-  /** A sandbox tree is read through its own instance, not a device. */
+  /** A sandbox tree is read through its conversation, not a device. */
   isSandbox: boolean;
 }
 
 /**
  * Which tree the Files tab shows: host + directory.
  *
- * A sandbox resolves from its instance (or, with none picked, from the topic
- * that names the warm session), and is final as soon as the instance directory
- * is known. A device-backed directory is only final once the device list has
+ * A sandbox is read through its conversation, from the directory it starts in,
+ * so it is final at once. A device-backed directory is only final once the device list has
  * loaded; until then the tree opens where this conversation last was, so its
  * cached index can paint instead of a home-directory read or a missing tab.
  *
  * A directory is only showable when something can actually read it: the
- * sandbox through its workspace API, a device or this machine through the
+ * sandbox through its session, a device or this machine through the
  * filesystem. A topic can carry a path persisted on a desktop the web client
- * has no way to reach, and that path is not a tree — it is a string. An
- * instance is what makes a sandbox tree addressable; persistent mode with none
- * picked is the workspace root, which the execution plane can only resolve
- * through a conversation, so that one still waits for the topic.
+ * has no way to reach, and that path is not a tree — it is a string.
  */
 export const useFilesPaneLocation = ({
   activeAgentId,
   filesystemEnvironmentAvailable,
-  isSandboxExecution,
   remoteDeviceId,
-  sandboxDirectory,
-  sandboxDirectoryKnown,
-  sandboxInstanceId,
   sandboxTopicId,
   topicId,
   workingDirectory,
 }: FilesPaneLocationParams): FilesPaneLocation => {
-  const isSandbox = isSandboxExecution && !!(sandboxInstanceId || sandboxTopicId);
-  // The empty string IS the workspace root, so only an unresolved instance
-  // withholds the directory.
-  const sandboxLiveDirectory = isSandbox
-    ? sandboxDirectoryKnown
-      ? sandboxDirectory
-      : undefined
-    : undefined;
+  const isSandbox = !!sandboxTopicId;
 
   // Not `isDeviceListLoaded`: a hydrated copy already counts as loaded but its
   // `workingDirs` are stale, so treating it as settled would replace the
@@ -79,7 +60,8 @@ export const useFilesPaneLocation = ({
 
   return {
     deviceId: filesLocation?.deviceId,
-    directory: isSandbox ? sandboxLiveDirectory : filesLocation?.directory,
+    // The empty string is the directory the sandbox starts in.
+    directory: isSandbox ? '' : filesLocation?.directory,
     isSandbox,
   };
 };

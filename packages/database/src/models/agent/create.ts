@@ -242,14 +242,6 @@ export const getBuiltinAgent = async (
   });
 
   if (existing) {
-    if (persistConfig?.chatConfig) {
-      const [updated] = await ctx.db
-        .update(agents)
-        .set({ chatConfig: persistConfig.chatConfig })
-        .where(eq(agents.id, existing.id))
-        .returning();
-      return normalizeInboxAgentMeta(updated ?? existing, { slug: existing.slug });
-    }
     return normalizeInboxAgentMeta(existing, { slug: existing.slug });
   }
 
@@ -302,7 +294,6 @@ export const getBuiltinAgent = async (
         { userId: ctx.userId, workspaceId: ctx.workspaceId },
         {
           agencyConfig: ctx.withWorkspaceSelectionPolicyDefaults(undefined),
-          chatConfig: persistConfig.chatConfig,
           model: persistConfig.model,
           provider: persistConfig.provider,
           slug: persistConfig.slug,

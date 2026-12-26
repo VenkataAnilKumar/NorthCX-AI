@@ -27,7 +27,6 @@ const PUBLIC_PAGE_PATTERNS = [
   '/verify-email',
   '/reset-password',
   '/oauth/consent/(.*)',
-  '/market-auth-callback',
   '/share(.*)',
 ].map(
   (pattern) =>
@@ -86,7 +85,6 @@ const BACKEND_PREFIXES = [
   '/oidc',
   '/oauth/connector',
   '/f',
-  '/market',
   '/cron',
   '/mcp',
   '/.well-known',

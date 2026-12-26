@@ -14,10 +14,10 @@ describe('ConnectorDataError', () => {
     const cause = new Error('raw upstream failure');
     const input = {
       cause,
-      code: 'github_request_failed',
+      code: 'gmail_request_failed',
       message: 'upstream response body with status=401',
-      operation: 'listRepositories',
-      provider: 'github',
+      operation: 'listMessages',
+      provider: 'gmail',
       retryable: false,
     } as const;
     const error = new ConnectorDataError(input);
@@ -26,11 +26,11 @@ describe('ConnectorDataError', () => {
     expect(error).toBeInstanceOf(Error);
     /** @example expect(error).toMatchObject({ message: input.message }); */
     expect(error).toMatchObject({
-      code: 'github_request_failed',
+      code: 'gmail_request_failed',
       message: input.message,
       name: 'ConnectorDataError',
-      operation: 'listRepositories',
-      provider: 'github',
+      operation: 'listMessages',
+      provider: 'gmail',
       retryable: false,
     });
     /** @example expect(error.cause).toBe(cause); */

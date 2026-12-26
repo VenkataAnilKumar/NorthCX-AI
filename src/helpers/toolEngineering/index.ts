@@ -40,11 +40,7 @@ import {
 } from '@/store/agent/selectors';
 import { getServerConfigStoreState } from '@/store/serverConfig';
 import { getToolStoreState } from '@/store/tool';
-import {
-  composioStoreSelectors,
-  northcxSkillStoreSelectors,
-  pluginSelectors,
-} from '@/store/tool/selectors';
+import { composioStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { runtimeUninstalledBuiltinTools } from '@/store/tool/slices/builtin/projection';
 import {
   composioIdsOutsideRun,
@@ -194,9 +190,6 @@ export const createToolsEngine = (config: ToolsEngineConfig = {}): ToolsEngine =
       installedPlugins: pluginSelectors.installedPluginManifestList(
         toolStoreState,
       ) as NorthCXToolManifest[],
-      northcxSkills: northcxSkillStoreSelectors
-        .northcxSkillAsNorthCXTools(toolStoreState)
-        .map((tool) => tool.manifest as NorthCXToolManifest),
     },
     {
       connectorPermissions,

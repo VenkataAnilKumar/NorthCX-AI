@@ -9,16 +9,8 @@ import type { InstallPluginParams, InstallPluginState } from '../../types';
 
 const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPluginState>>(
   ({ pluginState }) => {
-    const {
-      pluginId,
-      pluginName,
-      installed,
-      awaitingApproval,
-      isComposio,
-      isNorthCXSkill,
-      serverStatus,
-      error,
-    } = pluginState || {};
+    const { pluginId, pluginName, installed, awaitingApproval, isComposio, serverStatus, error } =
+      pluginState || {};
 
     if (!pluginId) return null;
 
@@ -51,7 +43,7 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
         <Flexbox horizontal align={'center'} gap={8} style={{ fontSize: 13 }}>
           <Clock size="1em" style={{ color: 'var(--northcx-warning-6)' }} />
           <span style={{ fontWeight: 500 }}>
-            {isComposio || isNorthCXSkill ? (
+            {isComposio ? (
               <>
                 Waiting for authorization:{' '}
                 <code
@@ -98,7 +90,7 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
         <Flexbox horizontal align={'center'} gap={8} style={{ fontSize: 13 }}>
           <CheckCircle size="1em" style={{ color: 'var(--northcx-success-6)' }} />
           <span style={{ fontWeight: 500 }}>
-            {isComposio || isNorthCXSkill ? 'Connected and enabled' : 'Installed and enabled'}:{' '}
+            {isComposio ? 'Connected and enabled' : 'Installed and enabled'}:{' '}
             <code
               style={{
                 background: 'var(--northcx-fill-tertiary)',

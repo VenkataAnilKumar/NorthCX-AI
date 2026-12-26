@@ -3,9 +3,8 @@ import { FilesTabs } from '@/types/files';
 import { getIdFromIdentifier, standardizeIdentifier } from '@/utils/identifier';
 
 /**
- * Docs (`/resource`) has five sections: the home dashboard, the drive (every
- * uploaded file by type), the cloud sandbox's storage, the library gallery and
- * the Works gallery. Paths are written without the workspace prefix;
+ * Docs (`/resource`) has four sections: the home dashboard, the drive (every
+ * uploaded file by type), the library gallery and the Works gallery. Paths are written without the workspace prefix;
  * navigation adds it.
  */
 export const RESOURCE_HOME_PATH = '/resource';
@@ -17,15 +16,6 @@ export const DRIVE_PATH = '/resource/drive';
  */
 export const DRIVE_UNLINKED_SEGMENT = 'unlinked';
 export const DRIVE_UNLINKED_PATH = `${DRIVE_PATH}/${DRIVE_UNLINKED_SEGMENT}`;
-/** The cloud sandbox's drives (public / personal) and their usage. */
-export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
-export const sandboxDrivePath = (drive?: 'personal' | 'public') =>
-  drive ? `${SANDBOX_STORAGE_PATH}?drive=${drive}` : SANDBOX_STORAGE_PATH;
-/**
- * The sandbox storage page opened on its space analysis and cleanup, for a
- * drive over its quota: where every refusal of a write points.
- */
-export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
 export const WORKS_PATH = '/resource/works';
 

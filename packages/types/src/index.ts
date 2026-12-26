@@ -22,7 +22,6 @@ export * from './brief';
 export * from './channel';
 export * from './channelAsk';
 export * from './channelCli';
-export * from './channelCredential';
 export * from './channelDecision';
 export * from './channelDigest';
 export * from './channelMember';
@@ -37,7 +36,6 @@ export * from './channelVoice';
 export * from './chunk';
 export * from './contact';
 export * from './conversation';
-export * from './creds';
 export * from './dataExport';
 export * from './dbMigration';
 export * from './device';
@@ -98,7 +96,6 @@ export * from './tool';
 export * from './topic';
 export * from './topicComment';
 export * from './trash';
-export * from './understanding';
 export * from './user';
 export * from './userMemory';
 export * from './userSkill';
@@ -118,7 +115,6 @@ export * from './openai/plugin';
 export * from './ownedWorktree';
 export * from './subscription';
 export * from './trace';
-export * from './understanding';
 export type {
   AgentProfileStats,
   AgentProfileStatsDay,

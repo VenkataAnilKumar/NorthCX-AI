@@ -20,7 +20,6 @@ import {
 // Loaded after the mock harness so module mocks are registered first.
 let Files: ComponentType<{
   deviceId?: string;
-  sandboxEphemeral?: boolean;
   sandboxTopicId?: string;
   workingDirectory: string;
 }>;
@@ -690,7 +689,7 @@ describe('Files — temporary sandbox with nothing to show', () => {
     data.sandboxState = 'expired';
     data.entries = [];
 
-    render(<Files sandboxEphemeral sandboxTopicId="tpc_1" workingDirectory="" />);
+    render(<Files sandboxTopicId="tpc_1" workingDirectory="" />);
 
     expect(screen.getByText('workingPanel.files.sandbox.expiredDesc')).toBeInTheDocument();
     expect(screen.queryByText('workingPanel.files.empty')).not.toBeInTheDocument();
@@ -701,14 +700,14 @@ describe('Files — temporary sandbox with nothing to show', () => {
     data.sandboxState = 'notStarted';
     data.entries = [];
 
-    render(<Files sandboxEphemeral sandboxTopicId="tpc_1" workingDirectory="" />);
+    render(<Files sandboxTopicId="tpc_1" workingDirectory="" />);
 
     expect(screen.getByText('workingPanel.files.sandbox.notStartedDesc')).toBeInTheDocument();
     expect(screen.queryByText('workingPanel.files.empty')).not.toBeInTheDocument();
   });
 
   it('shows the tree of a sandbox that answered', () => {
-    render(<Files sandboxEphemeral sandboxTopicId="tpc_1" workingDirectory="" />);
+    render(<Files sandboxTopicId="tpc_1" workingDirectory="" />);
 
     expect(screen.getByTestId('explorer-tree')).toBeInTheDocument();
     expect(screen.queryByText('workingPanel.files.sandbox.expiredDesc')).not.toBeInTheDocument();
@@ -720,7 +719,7 @@ describe('Files — temporary sandbox with nothing to show', () => {
     };
     capped.truncated = true;
 
-    render(<Files sandboxEphemeral sandboxTopicId="tpc_1" workingDirectory="" />);
+    render(<Files sandboxTopicId="tpc_1" workingDirectory="" />);
 
     expect(screen.getByText('workingPanel.files.indexTruncatedNotice')).toBeInTheDocument();
     capped.truncated = undefined;

@@ -5,7 +5,6 @@ import type { DeviceExecutionTarget, DeviceListItem, WorkingDirConfig } from '@n
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { resolveWorkspaceSurface } from '@/features/ChatInput/ControlBar/useWorkspaceSurface';
 import { devicePoolForAgent, devicePoolForTask } from '@/features/ExecutionTargetPicker';
 import { resolveAgentWorkingDirectoryConfig } from '@/helpers/agentWorkingDirectory';
 import { resolveExecutionTarget } from '@/helpers/executionTarget';
@@ -41,20 +40,6 @@ export const getTaskDeviceLockReason = ({
   return undefined;
 };
 
-/**
- * What the directory axis can offer, which is a property of the TARGET and not
- * of the task: a cloud repo identifier and a path on a machine are the same
- * axis in different units, so the control has to follow where the run goes.
- *
- * - `device` — the run lands on a machine, so the directory is an absolute path
- *   on it (a repo identifier would mean nothing there).
- * - `repo` — the run lands in the server cloud sandbox, where the identifier
- *   IS the directory.
- * - `none` — nothing choosable here; report the inherited state as a hint
- *   rather than offering a control that cannot take effect.
- */
-export type TaskDirectoryKind = 'device' | 'none' | 'repo';
-
 export interface TaskRunTarget {
   /** Whether the task may pick a target at all — the assignee's policy owns this. */
   canSelect: boolean;
@@ -71,7 +56,6 @@ export interface TaskRunTarget {
    * open so the user can retry ({@link retryDevices}) or follow the agent.
    */
   devicesFailed: boolean;
-  directoryKind: TaskDirectoryKind;
   /** Where the run lands: the task's pin if it has one, else the agent's own target. */
   effectiveTarget: DeviceExecutionTarget;
   /**
@@ -230,29 +214,6 @@ export const useTaskRunTarget = (
     [agencyConfig, deviceDefaultCwd, deviceId, legacyAgentWorkingDirectory, workspaceScoped],
   );
 
-  // A list since the sandbox landed: more than one surface can apply to the
-  // same run, so membership rather than equality.
-  const surfaces = resolveWorkspaceSurface({
-    agencyConfig,
-    alwaysShowWorkspace: isHetero,
-    clientExecutionAvailable: isDesktop,
-    deviceRoutingAvailable,
-    isHetero,
-    workspaceScoped,
-  });
-
-  // The machine in force can come from the task's own pin OR from the assignee
-  // (a bound `device` target) — both mean the run starts in a path on that
-  // machine, so both must offer the directory control. Requiring a TASK-level
-  // pin here left an inherited device run with a non-interactive hint and no way
-  // to choose a directory, even though the stored config and the runner support
-  // a directory without one.
-  const directoryKind: TaskDirectoryKind = deviceId
-    ? 'device'
-    : surfaces.includes('cloudRepo')
-      ? 'repo'
-      : 'none';
-
   const unknownLabel = t('heteroAgent.executionTarget.unknownDevice');
   const inheritedLabel = (() => {
     if (inheritedTarget === 'device') {
@@ -272,7 +233,6 @@ export const useTaskRunTarget = (
     deviceId,
     devices: pool,
     devicesFailed,
-    directoryKind,
     effectiveTarget,
     inheritedDeviceId,
     inheritedDirectory,

@@ -1,8 +1,8 @@
-import { Button, Checkbox, Flexbox, Icon, InputPassword, Text } from '@lobehub/ui';
+import { Button, Flexbox, Icon, InputPassword, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { ICON_SIZE } from '@northcx/const/iconSize';
 import * as stylex from '@stylexjs/stylex';
-import { Loader2Icon, LockIcon } from 'lucide-react';
+import { LockIcon } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,36 +32,23 @@ const FAILURE_KEY = {
 } as const satisfies Record<UnlockFailure, string>;
 
 interface UnlockPanelProps {
-  deviceId?: string;
   deviceName: string;
   snapshot: ViewerSnapshot;
   viewer: ViewerClient;
 }
 
-const UnlockPanel = ({ deviceId, deviceName, snapshot, viewer }: UnlockPanelProps) => {
+const UnlockPanel = ({ deviceName, snapshot, viewer }: UnlockPanelProps) => {
   const { t } = useTranslation('device');
-  const { failure, locked, submit, usingVault, vaultStale } = useScreenUnlock({
-    deviceId,
-    deviceName,
-    snapshot,
-    viewer,
-  });
+  const { failure, locked, submit } = useScreenUnlock({ snapshot, viewer });
   const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(true);
 
   if (!locked) return null;
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!password || snapshot.unlocking) return;
-    if (await submit(password, remember)) setPassword('');
+    if (await submit(password)) setPassword('');
   };
-
-  const notice = failure
-    ? t(FAILURE_KEY[failure])
-    : vaultStale
-      ? t('streaming.unlock.vaultStale')
-      : undefined;
 
   return (
     <Flexbox gap={10} {...stylex.props(styles.panel)}>
@@ -69,44 +56,30 @@ const UnlockPanel = ({ deviceId, deviceName, snapshot, viewer }: UnlockPanelProp
         <Icon icon={LockIcon} size={ICON_SIZE.sm} style={{ color: cssVar.colorTextSecondary }} />
         <Text weight={600}>{t('streaming.unlock.title', { name: deviceName })}</Text>
       </Flexbox>
-      {usingVault ? (
-        <Flexbox horizontal align={'center'} gap={8}>
-          <Icon spin icon={Loader2Icon} size={ICON_SIZE.sm} />
-          <Text type={'secondary'}>{t('streaming.unlock.usingVault')}</Text>
-        </Flexbox>
-      ) : (
-        <form onSubmit={onSubmit}>
-          <Flexbox gap={10}>
-            <InputPassword
-              autoFocus
-              autoComplete={'off'}
-              placeholder={t('streaming.unlock.placeholder', { name: deviceName })}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-            <Flexbox horizontal align={'center'} justify={'space-between'}>
-              {deviceId ? (
-                <Checkbox checked={remember} onChange={(checked) => setRemember(Boolean(checked))}>
-                  {t('streaming.unlock.remember')}
-                </Checkbox>
-              ) : (
-                <span />
-              )}
-              <Button
-                disabled={!password}
-                htmlType={'submit'}
-                loading={snapshot.unlocking}
-                type={'primary'}
-              >
-                {t('streaming.unlock.submit')}
-              </Button>
-            </Flexbox>
+      <form onSubmit={onSubmit}>
+        <Flexbox gap={10}>
+          <InputPassword
+            autoFocus
+            autoComplete={'off'}
+            placeholder={t('streaming.unlock.placeholder', { name: deviceName })}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          <Flexbox horizontal align={'center'} justify={'flex-end'}>
+            <Button
+              disabled={!password}
+              htmlType={'submit'}
+              loading={snapshot.unlocking}
+              type={'primary'}
+            >
+              {t('streaming.unlock.submit')}
+            </Button>
           </Flexbox>
-        </form>
-      )}
-      {notice && (
+        </Flexbox>
+      </form>
+      {failure && (
         <Text fontSize={12} role={'alert'} type={'danger'}>
-          {notice}
+          {t(FAILURE_KEY[failure])}
         </Text>
       )}
     </Flexbox>

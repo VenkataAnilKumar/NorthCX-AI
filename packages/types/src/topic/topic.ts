@@ -16,10 +16,7 @@ import type { CodexPlanDecision } from '../heteroPlanMode';
 import type { BotSenderMetadata } from '../message';
 import type { BaseDataModel } from '../meta';
 import type { OwnedWorktree } from '../ownedWorktree';
-import type { OnboardingUnderstandingSession } from '../understanding';
-import type { OnboardingTaskRecommendationSession } from '../user/onboardingTasks';
 import type { TopicPullRequestsMeta } from '../work';
-import type { TopicCredentialAllowances, TopicCredentialRequest } from './credentialRequest';
 
 export type ShareVisibility = 'private' | 'link';
 
@@ -154,8 +151,6 @@ export interface OnboardingSessionSnapshot {
    */
   phase?: string;
   startedAt: string;
-  taskRecommendations?: OnboardingTaskRecommendationSession;
-  understanding?: OnboardingUnderstandingSession;
   version: number;
 }
 
@@ -243,14 +238,6 @@ export interface ChatTopicMetadata {
 
   /** Committed with the first user turn; later turns inherit this intent. */
   conversationMode?: ConversationMode;
-  /**
-   * Keys the topic's owner allowed an agent to use in this conversation, by agent id then key,
-   * from a credential card. Written only by `vault.decideCredentialRequest`; the agent's next
-   * external run here gets them in its environment.
-   */
-  credentialAllowances?: TopicCredentialAllowances;
-  /** Credential cards external agent runs posted here (`lh vault request`). */
-  credentialRequests?: TopicCredentialRequest[];
   cronJobId?: string;
   /**
    * The conversation's device was chosen explicitly for it (the composer's
@@ -428,10 +415,7 @@ export interface ChatTopicMetadata {
    * the top-level `topics.model` column (see `ChatTopic.model`).
    */
   model?: string;
-  /**
-   * Server-owned state of the personal onboarding topic: Understanding and task
-   * recommendations attach here, and `finishedAt` closes them.
-   */
+  /** Server-owned state of the personal onboarding topic; `finishedAt` closes it. */
   onboardingSession?: OnboardingSessionSnapshot;
   /**
    * The topic this one was opened from (its parent topic). Server-owned
@@ -559,33 +543,6 @@ export interface ChatTopicMetadata {
    * runs keep using their operation row, which is the more faithful record.
    */
   runStartedAt?: string;
-  /**
-   * Which of a workspace's drives this topic's cloud sandbox uses: `public`,
-   * the drive every member shares, or `personal`, the member's own. Absent
-   * means `public`, the only drive a workspace had before members had their
-   * own. Ignored outside a workspace, where there is one drive. The server
-   * issues the run's storage claim for this drive and nothing else, so a
-   * folder path always means a folder on the drive named here. Mirrors
-   * `SandboxDrive` in `@northcx/builtin-tool-cloud-sandbox`, inlined to keep
-   * this package free of a dependency on the tool layer.
-   */
-  sandboxDrive?: 'personal' | 'public';
-  /**
-   * A folder on the drive an old conversation was bound to by id rather than by
-   * path. Takes precedence over {@link ChatTopicMetadata.sandboxWorkingDirectory};
-   * never written for a new conversation, and any new pick clears it. Ignored
-   * when the run has no drive.
-   */
-  sandboxInstanceId?: string;
-  /**
-   * The folder on the user's drive this topic's cloud sandbox works in,
-   * relative to the drive's root; `'.'` is the root itself. Choosing a folder
-   * IS the choice to persist: with neither this nor `sandboxInstanceId` the
-   * run is a temporary sandbox. A preference like the instance — fenced by the
-   * execution plane, and a folder deleted since it was picked sends the run to
-   * a temporary sandbox (the composer says so) rather than recreating it.
-   */
-  sandboxWorkingDirectory?: string;
   /**
    * A deferred agent run on this topic. Present iff the topic status is
    * `scheduled`. Set to `null` to clear it (same clear-convention as
@@ -854,9 +811,6 @@ export const chatTopicMetadataUpdateSchema = z.object({
   // lives only on `ChatTopicMetadata` writes nothing and still answers 200 —
   // the interface and this schema are two declarations the type checker never
   // compares.
-  sandboxDrive: z.enum(['personal', 'public']).optional(),
-  sandboxInstanceId: z.string().optional(),
-  sandboxWorkingDirectory: z.string().max(1024).optional(),
   scheduledRun: topicScheduledRunSchema.nullish(),
   workingDirectory: z.string().optional(),
   workingDirectoryConfig: workingDirConfigSchema.optional(),

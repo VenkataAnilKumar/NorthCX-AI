@@ -253,7 +253,6 @@ vi.mock('./ActionTag', () => ({
   useSlashActionItems: () => [],
 }));
 vi.mock('./ImageRefTag', () => ({ useImageRefTagSync: vi.fn() }));
-vi.mock('./MentionMenu', () => ({ createMentionMenu: vi.fn(() => vi.fn(() => null)) }));
 vi.mock('./Placeholder', () => ({
   default: () => <span>placeholder</span>,
 }));

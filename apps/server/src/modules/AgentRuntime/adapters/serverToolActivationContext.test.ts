@@ -4,7 +4,6 @@ import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { AgentDocumentsManifest } from '@northcx/builtin-tool-agent-documents';
 import { AgentEmailManifest } from '@northcx/builtin-tool-agent-email';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
-import { CredsManifest } from '@northcx/builtin-tool-creds';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
@@ -195,21 +194,10 @@ it.each<{
     manifest: LocalSystemManifest as NorthCXToolManifest,
   },
   {
-    additionalVariables: {},
+    additionalVariables: { sandbox_uploaded_files: '' },
     expectedHydrated: ['Files from previous sessions may not persist'],
-    forbiddenRaw: ['{{sandbox_workspace}}', '{{sandbox_session_files}}'],
+    forbiddenRaw: ['{{sandbox_uploaded_files}}'],
     manifest: CloudSandboxManifest as NorthCXToolManifest,
-  },
-  {
-    additionalVariables: {
-      CREDS_LIST: '- github (oauth)',
-      creds_sandbox_reachable: 'true',
-      sandbox_enabled: 'false',
-      username: 'Alice',
-    },
-    expectedHydrated: ['Current user: Alice', '- github (oauth)', '{{KEY}}_ACCESS_TOKEN'],
-    forbiddenRaw: ['{{username}}', '{{CREDS_LIST}}', '{{creds_sandbox_reachable}}'],
-    manifest: CredsManifest as NorthCXToolManifest,
   },
 ])(
   'hydrates templated placeholders and anchors inline additions for $manifest.identifier',

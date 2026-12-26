@@ -3,27 +3,20 @@ import { describe, expect, it } from 'vitest';
 import { resolveHomeWorkingDirectoryState } from './resolveHomeWorkingDirectoryState';
 
 describe('resolveHomeWorkingDirectoryState', () => {
-  it('shows an interactive picker when workingDirectory is active and user can configure', () => {
+  it('shows an interactive picker when the run has a working directory and user can configure', () => {
     expect(
       resolveHomeWorkingDirectoryState({
         canConfigureResource: true,
-        surfaces: ['workingDirectory'],
+        showsWorkingDirectory: true,
       }),
     ).toBe('interactive');
   });
 
-  it('hides the picker when resolved surfaces do not include workingDirectory', () => {
+  it('hides the picker when the run has no working directory', () => {
     expect(
       resolveHomeWorkingDirectoryState({
         canConfigureResource: true,
-        surfaces: ['sandbox'],
-      }),
-    ).toBe('hidden');
-
-    expect(
-      resolveHomeWorkingDirectoryState({
-        canConfigureResource: true,
-        surfaces: [],
+        showsWorkingDirectory: false,
       }),
     ).toBe('hidden');
   });
@@ -32,7 +25,7 @@ describe('resolveHomeWorkingDirectoryState', () => {
     expect(
       resolveHomeWorkingDirectoryState({
         canConfigureResource: false,
-        surfaces: ['workingDirectory'],
+        showsWorkingDirectory: true,
       }),
     ).toBe('readonly');
   });

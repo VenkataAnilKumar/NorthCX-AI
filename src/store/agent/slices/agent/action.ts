@@ -942,10 +942,9 @@ export class AgentSliceActionImpl {
         if (options?.showErrorMessage !== false) {
           toast.error(t('saveAgentConfigFail', { ns: 'common' }));
         }
-        // Roll back discrete device and credential selections. Refetching for
+        // Roll back discrete device selections. Refetching for
         // ordinary form edits could clobber in-flight changes (see #16337).
-        if (data.agencyConfig || data.chatConfig?.disabledCredentialKeys)
-          await this.#get().internal_refreshAgentConfig(id, undefined, scope);
+        if (data.agencyConfig) await this.#get().internal_refreshAgentConfig(id, undefined, scope);
       }
       if (options?.rethrow) throw error;
     }

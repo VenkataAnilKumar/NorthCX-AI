@@ -12,7 +12,6 @@ const {
   mockCreateServerAgentToolsEngine,
   mockGetAgentConfig,
   mockGetComposioManifests,
-  mockGetNorthCXSkillManifests,
   mockMessageCreate,
   mockPluginQuery,
 } = vi.hoisted(() => ({
@@ -25,7 +24,6 @@ const {
   }),
   mockGetAgentConfig: vi.fn(),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockMessageCreate: vi.fn(),
   mockPluginQuery: vi.fn().mockResolvedValue([]),
 }));
@@ -37,12 +35,6 @@ const {
 vi.mock('@/server/featureFlags', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ enableWebhook: true }),
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
@@ -129,14 +121,6 @@ vi.mock('@/database/models/thread', () => ({
 vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return { createOperation: mockCreateOperation };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
-    };
   }),
 }));
 
@@ -403,7 +387,6 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     expect(agentConfigPluginsArg()).toEqual([]);
 
     expect(disabledPluginIdsArg()).not.toContain('plugin-a');
-    expect(disabledPluginIdsArg()).not.toContain('northcx-creds');
   });
 
   it('injects the mentioned plugin while other inherited plugins stay discoverable', async () => {
@@ -454,16 +437,14 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     });
   });
 
-  it('excludes a disabled composio/northcx-skill manifest from the activator-discovery toolManifestMap', async () => {
+  it('excludes a disabled Composio manifest from the activator-discovery toolManifestMap', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-1',
       model: 'gpt-4',
       plugins: [
         { identifier: 'composio-disabled', mode: 'disabled' },
-        { identifier: 'skill-disabled', mode: 'disabled' },
         { identifier: 'composio-on', mode: 'auto' },
-        { identifier: 'skill-on', mode: 'auto' },
       ],
       provider: 'openai',
       systemRole: 'You are a helper',
@@ -473,28 +454,20 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       toolManifest('composio-on'),
       toolManifest('composio-inherited'),
     ]);
-    mockGetNorthCXSkillManifests.mockResolvedValue([
-      toolManifest('skill-disabled'),
-      toolManifest('skill-on'),
-      toolManifest('skill-inherited'),
-    ]);
 
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' } as any);
 
     // The manifests that are on do reach the map, so the absences below are
     // the disabled entry's doing rather than an empty source.
     expect(toolManifestMapArg()).toHaveProperty('composio-on');
-    expect(toolManifestMapArg()).toHaveProperty('skill-on');
     // Connections without an entry are available on demand.
     expect(toolManifestMapArg()).toHaveProperty('composio-inherited');
-    expect(toolManifestMapArg()).toHaveProperty('skill-inherited');
 
     // The disabled entries must not resurface in the map the activator uses
     // to build <available_tools> — even though they're excluded from the
     // actual invocation pool (additionalManifests), a separate ingest loop
     // used to re-add them here from the raw (unfiltered) manifest arrays.
     expect(toolManifestMapArg()).not.toHaveProperty('composio-disabled');
-    expect(toolManifestMapArg()).not.toHaveProperty('skill-disabled');
   });
 
   it('excludes a disabled builtin from the activator-discovery toolManifestMap', async () => {

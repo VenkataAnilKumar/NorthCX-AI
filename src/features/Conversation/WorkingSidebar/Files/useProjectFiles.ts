@@ -7,8 +7,7 @@ import { projectFileActions, projectIndexResource, useProjectFileStore } from '@
 
 /**
  * How often the sandbox tree re-reads itself while an agent run is writing
- * into it. The listing asks the session to save its work tree before serving,
- * so a poll costs a walk of what changed — worth it while a run is producing
+ * into it. Each poll runs a listing in the sandbox — worth it while a run is producing
  * files, wasteful when nothing is happening, which is why it only runs then.
  */
 const SANDBOX_LIVE_REFRESH_INTERVAL = 15 * 1000;
@@ -18,18 +17,18 @@ const SANDBOX_LIVE_REFRESH_INTERVAL = 15 * 1000;
  * replica: a reload paints the last tree for this host + directory, then the
  * host is asked again. Transport-agnostic: `projectFileService`
  * dispatches Electron IPC (local), `device.getProjectFileIndex` RPC (remote,
- * `deviceId` set), or the cloud sandbox's workspace API (`sandbox` set).
+ * `deviceId` set), or the conversation's sandbox (`sandbox` set).
  *
  * Disabled until a directory is available — for the sandbox that is the
- * workspace root, which is the empty string, so its gate is the source rather
+ * directory it starts in, which is the empty string, so its gate is the source rather
  * than the path. On web without either host there is nothing to read.
  */
 export const useProjectFiles = (
   deviceId: string | undefined,
   dirPath: string | undefined,
-  sandbox?: { ephemeral?: boolean; instanceId?: string; live?: boolean; topicId?: string },
+  sandbox?: { live?: boolean; topicId?: string },
 ) => {
-  const isSandbox = !!sandbox?.instanceId || !!sandbox?.topicId;
+  const isSandbox = !!sandbox?.topicId;
   const enabled = isSandbox ? dirPath !== undefined : Boolean(dirPath) && (!!deviceId || isDesktop);
   const params = useMemo(
     () =>
@@ -37,12 +36,10 @@ export const useProjectFiles = (
         ? {
             deviceId,
             dirPath: dirPath!,
-            ...(sandbox?.ephemeral && { sandboxEphemeral: true }),
-            sandboxInstanceId: sandbox?.instanceId,
             sandboxTopicId: sandbox?.topicId,
           }
         : null,
-    [enabled, deviceId, dirPath, sandbox?.ephemeral, sandbox?.instanceId, sandbox?.topicId],
+    [enabled, deviceId, dirPath, sandbox?.topicId],
   );
   const data = useProjectFileStore((s) =>
     params ? s.projectIndex[projectIndexResource.key(params)] : undefined,

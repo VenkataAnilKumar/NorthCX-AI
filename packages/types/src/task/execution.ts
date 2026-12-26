@@ -101,31 +101,10 @@ export const hasTaskExecutionSelection = (execution?: TaskExecutionConfig): bool
     (execution.repos?.length ?? 0) > 0);
 
 /**
- * Apply a repo selection to an execution selection, keeping the working
- * directory in step.
- *
- * A repo selection IS the run's directory on the cloud surface, written exactly
- * the way the chat composer writes it when the first message creates the topic
- * (`workingDirectory` + a `github` config). Shared by every surface that offers
- * the repo picker so a task set up from the task list and one set up from the
- * task detail cannot end up with different stored shapes.
- */
-export const applyTaskReposSelection = (
-  execution: TaskExecutionConfig | undefined,
-  repos?: string[],
-): TaskExecutionConfig => ({
-  ...execution,
-  repos,
-  workingDirectory: repos?.[0],
-  workingDirectoryConfig: repos?.[0] ? { path: repos[0], repoType: 'github' } : undefined,
-});
-
-/**
  * Point the directory axis at an explicit directory on the run's machine.
  *
- * The device surface's counterpart of {@link applyTaskReposSelection}: there the
- * directory is an absolute path on the device, so a repo selection is dropped —
- * a repo identifier means nothing to a run that is not in the cloud sandbox.
+ * A repo selection stored by an earlier version is dropped: a repo identifier is
+ * not a path on that machine.
  *
  * An absolute path belongs to one machine, so picking one also pins the machine
  * it was picked on (`deviceId`, the run's effective device) when the task only
@@ -157,8 +136,7 @@ export const applyTaskDirectorySelection = (
  * inside the write that moves the assignee, see `TaskModel.updateWithLog`).
  *
  * A device pin and a path on a machine are the user's own, so they survive the
- * change — only the repo's own directory (written by
- * {@link applyTaskReposSelection}) is dropped with it.
+ * change — only the repo's own directory is dropped with it.
  *
  * Returns the SAME reference when there is nothing to drop, so callers can tell
  * "nothing to do" without comparing fields.

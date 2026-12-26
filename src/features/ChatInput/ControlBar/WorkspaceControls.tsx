@@ -1,16 +1,14 @@
 'use client';
 
 import { Tooltip } from '@lobehub/ui';
-import { Fragment, memo } from 'react';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 
-import CloudRepoSwitcher from './CloudRepoSwitcher';
 import DeviceSwitcher from './DeviceSwitcher';
 import DeviceWakeHint from './DeviceWakeHint';
-import SandboxStorageSection from './SandboxStorageSection';
-import { useWorkspaceSurface, type WorkspaceSurface } from './useWorkspaceSurface';
+import { useShowsWorkingDirectory } from './useShowsWorkingDirectory';
 import WorkingDirectorySection from './WorkingDirectorySection';
 
 interface WorkspaceControlsProps {
@@ -43,69 +41,42 @@ const WorkspaceControls = memo<WorkspaceControlsProps>(
     const { t } = useTranslation('setting');
     const { canConfigureResource, canUseResource } = useChatInputResourceAccess();
     // Resolved from the effective (override-merged) execution target so the
-    // surfaces follow the device THIS member's run actually targets.
-    const surfaces = useWorkspaceSurface(agentId, alwaysShowWorkspace);
-
-    const renderSurface = (surface: WorkspaceSurface) => {
-      switch (surface) {
-        case 'workingDirectory': {
-          return <WorkingDirectorySection agentId={agentId} />;
-        }
-        case 'cloudRepo': {
-          return <CloudRepoSwitcher agentId={agentId} />;
-        }
-        case 'sandbox': {
-          return <SandboxStorageSection agentId={agentId} />;
-        }
-      }
-    };
+    // directory follows the device THIS member's run actually targets.
+    const showsWorkingDirectory = useShowsWorkingDirectory(agentId, alwaysShowWorkspace);
 
     // The directory picker and git controls write shared agent config / run
     // device git mutations, so members without edit access see that cluster
     // disabled. The device switcher handles its own use-level gate.
-    //
-    // The sandbox is exempt: its choice lands in the topic's own metadata, not
-    // in the shared agent row, so a member who may use the agent may choose
-    // where their own run keeps its files. Gated one surface at a time, so a
-    // run that shows both keeps the sandbox chip live while the repo switcher
-    // is inert.
-    const withAccessGate = (surface: WorkspaceSurface) => {
-      const node = renderSurface(surface);
-      if (canConfigureResource || surface === 'sandbox') return node;
-
-      return (
-        <Tooltip
-          title={t(
-            canUseResource ? 'permission.accessTag.useOnlyTip' : 'permission.accessTag.viewOnlyTip',
-          )}
-        >
-          {/* Outer div catches hover for the tooltip; the inner one makes
-              the controls inert. */}
-          <div style={{ alignItems: 'center', display: 'flex', gap: 4 }}>
-            <div
-              style={{
-                alignItems: 'center',
-                display: 'flex',
-                gap: 4,
-                opacity: 0.5,
-                pointerEvents: 'none',
-              }}
-            >
-              {node}
-            </div>
+    const workingDirectory = canConfigureResource ? (
+      <WorkingDirectorySection agentId={agentId} />
+    ) : (
+      <Tooltip
+        title={t(
+          canUseResource ? 'permission.accessTag.useOnlyTip' : 'permission.accessTag.viewOnlyTip',
+        )}
+      >
+        {/* Outer div catches hover for the tooltip; the inner one makes
+            the controls inert. */}
+        <div style={{ alignItems: 'center', display: 'flex', gap: 4 }}>
+          <div
+            style={{
+              alignItems: 'center',
+              display: 'flex',
+              gap: 4,
+              opacity: 0.5,
+              pointerEvents: 'none',
+            }}
+          >
+            <WorkingDirectorySection agentId={agentId} />
           </div>
-        </Tooltip>
-      );
-    };
+        </div>
+      </Tooltip>
+    );
 
     return (
       <>
         <DeviceSwitcher agentId={agentId} />
-        {deviceWaking ? (
-          <DeviceWakeHint />
-        ) : (
-          surfaces.map((surface) => <Fragment key={surface}>{withAccessGate(surface)}</Fragment>)
-        )}
+        {deviceWaking ? <DeviceWakeHint /> : showsWorkingDirectory && workingDirectory}
       </>
     );
   },

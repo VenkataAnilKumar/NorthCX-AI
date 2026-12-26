@@ -21,7 +21,7 @@ import { viteWebsiteIcons } from './websiteIcons';
 const HEAVY_NS = new Set(['models', 'modelProvider']);
 
 /** Namespaces shared with the independently built auth SPA. */
-const AUTH_NS = new Set(['auth', 'authError', 'common', 'error', 'marketAuth', 'oauth']);
+const AUTH_NS = new Set(['auth', 'authError', 'common', 'error', 'oauth']);
 
 /** Namespaces synchronously bundled by the main SPA shell. */
 const APP_SHELL_NS = new Set(['chat', 'home']);

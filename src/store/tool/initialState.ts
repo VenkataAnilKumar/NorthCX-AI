@@ -14,10 +14,6 @@ import {
   initialCustomPluginState,
 } from './slices/customPlugin/initialState';
 import { initialMCPStoreState, type MCPStoreState } from './slices/mcpStore/initialState';
-import {
-  initialNorthCXSkillStoreState,
-  type NorthCXSkillStoreState,
-} from './slices/northcxSkillStore/initialState';
 import { initialPluginState, type PluginState } from './slices/plugin/initialState';
 import {
   initialProjectSkillsState,
@@ -30,7 +26,6 @@ export type ToolStoreState = ConnectorState &
   BuiltinToolState &
   MCPStoreState &
   ComposioStoreState &
-  NorthCXSkillStoreState &
   AgentSkillsState &
   AgentDocumentSkillsState &
   ProjectSkillsState;
@@ -42,7 +37,6 @@ export const initialState: ToolStoreState = {
   ...initialBuiltinToolState,
   ...initialMCPStoreState,
   ...initialComposioStoreState,
-  ...initialNorthCXSkillStoreState,
   ...initialAgentSkillsState,
   ...initialAgentDocumentSkillsState,
   ...initialProjectSkillsState,

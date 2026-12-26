@@ -2,10 +2,9 @@ import { CloudSandboxIdentifier, type ISandboxService } from '@northcx/builtin-t
 import { CloudSandboxExecutionRuntime } from '@northcx/builtin-tool-cloud-sandbox/executionRuntime';
 import debug from 'debug';
 
-import { UserModel } from '@/database/models/user';
 import { resolveFeishuCliAuth } from '@/server/services/connector/feishuCli';
 import { FileService } from '@/server/services/file';
-import { createSandboxService, resolveSandboxSessionConfig } from '@/server/services/sandbox';
+import { createSandboxService } from '@/server/services/sandbox';
 import { preprocessLarkCliCommand } from '@/server/services/toolExecution/preprocessLarkCliCommand';
 import {
   isDirectLhInvocation,
@@ -16,7 +15,6 @@ import {
 
 import { pageSandboxWrapper } from './pageSandboxSync';
 import { resolveContentWorkspaceId } from './resolveWorkspaceScope';
-import { createSandboxMarketService } from './sandboxMarket';
 import { type ServerRuntimeRegistration } from './types';
 
 const log = debug('northcx-server:cloud-sandbox');
@@ -26,7 +24,7 @@ const SHELL_TOOL_NAMES = new Set(['execScript', 'runCommand']);
 
 /**
  * Wrap a sandbox service so shell tools get the same `lh` prelude as the skills
- * runtime and the client-side executor (`routers/tools/market.ts`).
+ * runtime and the client-side executor (`routers/tools/sandbox.ts`).
  *
  * Without this the sandbox has no `lh` binary and no credentials at all, so a
  * model that reaches for the cloud-sandbox shell instead of the skills one —
@@ -138,45 +136,11 @@ export const cloudSandboxRuntime: ServerRuntimeRegistration = {
       throw new Error('serverDB is required for Cloud Sandbox execution');
     }
 
-    // Read market accessToken from DB so server-side sandbox runtime can authenticate.
-    let accessToken: string | undefined;
-    try {
-      const userModel = new UserModel(context.serverDB, context.userId);
-      const settings = await userModel.getUserSettings();
-      accessToken = (settings?.market as any)?.accessToken;
-    } catch {
-      // non-fatal — MarketService will fall back to trustedClientToken
-    }
-
-    // The workspace this run belongs to. `context.workspaceId` is empty on the
-    // dispatch and resume paths, which is most of them: a workspace agent's
-    // tool call then resolved its topic in the personal scope, found nothing,
-    // and ran ephemeral — the conversation said "NorthCX Dev" while `pwd`
-    // answered `/workspace` and the clone went somewhere nothing reads.
-    //
-    // Recovered once and used for everything this runtime builds, because the
-    // danger is not the recovery but a disagreement: the claim signs a
-    // directory that the token's identity must also name, or an organization's
-    // files mount inside a personal session. `creds.ts` recovers the same way.
+    // `context.workspaceId` is empty on the dispatch and resume paths, which is
+    // most of them, so the workspace this run belongs to is recovered once and
+    // used for everything this runtime builds.
     const workspaceId = await resolveContentWorkspaceId(context);
 
-    // Persistence for this run: the entitlement that goes on the trust token,
-    // and the topic's own preferences that go on each request.
-    const sandbox = await resolveSandboxSessionConfig({
-      forExecution: true,
-      isShareVisitorRun: Boolean(context.agentShareVisitor),
-      serverDB: context.serverDB,
-      topicId: context.topicId,
-      userId: context.userId,
-      workspaceId,
-    });
-
-    const marketService = createSandboxMarketService(
-      context,
-      accessToken,
-      workspaceId,
-      sandbox.claim,
-    );
     const fileService = new FileService(context.serverDB, context.userId, workspaceId);
     const sandboxService = createSandboxService({
       agentShareVisitor: context.agentShareVisitor
@@ -186,12 +150,6 @@ export const cloudSandboxRuntime: ServerRuntimeRegistration = {
           }
         : undefined,
       fileService,
-      marketService,
-      sandboxCwd: sandbox.cwd,
-      sandboxInstanceId: sandbox.environment,
-      sandboxSpecification: sandbox.specification,
-      sandboxWorkingDir: sandbox.workingDir,
-      sandboxMode: sandbox.mode,
       serverDB: context.serverDB,
       topicId: context.topicId,
       userId: context.userId,

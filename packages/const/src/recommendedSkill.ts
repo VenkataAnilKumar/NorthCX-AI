@@ -1,7 +1,6 @@
 export enum RecommendedSkillType {
   Builtin = 'builtin',
   Composio = 'composio',
-  NorthCX = 'northcx',
 }
 
 export interface RecommendedSkillItem {
@@ -18,11 +17,9 @@ export const RECOMMENDED_SKILLS: RecommendedSkillItem[] = [
   { id: 'northcx-cloud-sandbox', type: RecommendedSkillType.Builtin },
   { id: 'northcx-task', type: RecommendedSkillType.Builtin },
   { id: 'northcx-agent-documents', type: RecommendedSkillType.Builtin },
-  // NorthCX skills
-  { id: 'notion', type: RecommendedSkillType.NorthCX },
-  { id: 'posthog', type: RecommendedSkillType.NorthCX },
-  { id: 'twitter', type: RecommendedSkillType.NorthCX },
   // Composio skills
+  { id: 'notion', type: RecommendedSkillType.Composio },
+  { id: 'twitter', type: RecommendedSkillType.Composio },
   { id: 'gmail', type: RecommendedSkillType.Composio },
   { id: 'google-drive', type: RecommendedSkillType.Composio },
   { id: 'google-calendar', type: RecommendedSkillType.Composio },

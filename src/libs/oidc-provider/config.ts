@@ -12,7 +12,6 @@ import { appEnv } from '@/envs/app';
 const appUrl = appEnv.APP_URL!;
 /** The consent screen's icon for the product's own clients. */
 const appIconUrl = urlJoin(appUrl, '/app-icons/icon-192x192.png');
-const marketBaseUrl = appEnv.MARKET_BASE_URL && new URL(appEnv.MARKET_BASE_URL).origin;
 
 /**
  * A desktop app signs in through the shared `/oidc/callback/desktop` handoff:
@@ -47,24 +46,6 @@ const desktopClient = (
   ...client,
 });
 
-/** The marketplace service defines this client id and these paths. */
-const marketClient = (baseUrl: string): ClientMetadata => ({
-  application_type: 'web',
-  client_id: 'lobehub-market',
-  client_name: 'Marketplace',
-  grant_types: ['authorization_code', 'refresh_token'],
-  post_logout_redirect_uris: [
-    urlJoin(baseUrl, '/lobehub-oidc/logout'),
-    'http://localhost:8787/lobehub-oidc/logout',
-  ],
-  redirect_uris: [
-    urlJoin(baseUrl, '/lobehub-oidc/consent/callback'),
-    'http://localhost:8787/lobehub-oidc/consent/callback',
-  ],
-  response_types: ['code'],
-  token_endpoint_auth_method: 'none',
-});
-
 /** Clients the app registers itself. */
 const builtinClients: ClientMetadata[] = [
   desktopClient({
@@ -82,7 +63,6 @@ const builtinClients: ClientMetadata[] = [
     response_types: [],
     token_endpoint_auth_method: 'none',
   },
-  ...(marketBaseUrl ? [marketClient(marketBaseUrl)] : []),
 ];
 
 /**

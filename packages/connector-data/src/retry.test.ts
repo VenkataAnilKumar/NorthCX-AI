@@ -60,9 +60,9 @@ describe('withConnectorRetry', () => {
 
   it('preserves a terminal ConnectorDataError', async () => {
     const upstreamError = new ConnectorDataError({
-      code: 'github_invalid_request',
-      operation: 'getRepository',
-      provider: 'github',
+      code: 'gmail_invalid_request',
+      operation: 'listMessages',
+      provider: 'gmail',
       retryable: false,
     });
 

@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { AgentRuntimeHost, ToolRunExecution } from '../transport';
 import type { AgentInstruction, AgentState } from '../types';
-import { omitToolWorkRegistration } from '../utils/redactResultForEvents';
+import { omitToolWorkRegistration } from '../utils/omitToolWorkRegistration';
 import { callTool, callToolsBatch } from './tool';
 
 const call: ChatToolPayload = {
@@ -178,13 +178,6 @@ describe.each(['single', 'batch'] as const)('%s tool step redelivery', (mode) =>
       document: { documentId: 'docs-one', changeType: 'created', toolName: 'createDocument' },
       type: 'document',
     },
-    {
-      args: { title: 'original title' },
-      data: { url: 'https://example.com/items/42', body: 'untruncated result' },
-      provider: 'example',
-      toolName: 'createItem',
-      type: 'skill',
-    },
   ] satisfies WorkRegistrationIntent[])(
     'replays a durable %s Work intent after registration is interrupted',
     async (intent) => {
@@ -210,7 +203,7 @@ describe.each(['single', 'batch'] as const)('%s tool step redelivery', (mode) =>
       // A new host has only the committed message, not the first execution's intent.
       const resumed = fixture(persisted);
       resumed.host.transports.tools!.registerWork = registerWork;
-      const result = await execute(resumed);
+      await execute(resumed);
       expect(resumed.tools.run).not.toHaveBeenCalled();
       expect(registerWork).toHaveBeenCalledTimes(2);
       expect(registerWork.mock.calls[1][0]).toMatchObject({
@@ -219,16 +212,6 @@ describe.each(['single', 'batch'] as const)('%s tool step redelivery', (mode) =>
         sourceToolCallId: call.id,
         state: registerWork.mock.calls[0][0].state,
       });
-      if (intent.type === 'skill') {
-        expect(result.events).not.toEqual(
-          expect.arrayContaining([
-            expect.objectContaining({
-              result: expect.objectContaining({ workRegistration: intent }),
-            }),
-          ]),
-        );
-        expect(JSON.stringify(result.newState.messages)).not.toContain('untruncated result');
-      }
     },
   );
 

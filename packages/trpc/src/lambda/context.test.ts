@@ -72,7 +72,6 @@ describe('createContextInner', () => {
 
     expect(context).toMatchObject({
       clientMetadata: { type: 'unknown' },
-      marketAccessToken: undefined,
       oidcAuth: undefined,
       userAgent: undefined,
       userId: undefined,
@@ -110,14 +109,6 @@ describe('createContextInner', () => {
     });
   });
 
-  it('should create context with market access token', async () => {
-    const context = await createContextInner({
-      marketAccessToken: 'mp-token-xyz',
-    });
-
-    expect(context.marketAccessToken).toBe('mp-token-xyz');
-  });
-
   it('should create context with oidcClientId', async () => {
     const context = await createContextInner({ oidcClientId: 'lca_client_1' });
 
@@ -139,7 +130,6 @@ describe('createContextInner', () => {
     const params = {
       userId: 'user-123',
       userAgent: 'Test Agent',
-      marketAccessToken: 'mp-token',
       oidcAuth: {
         sub: 'oidc-sub',
         payload: { data: 'test' },
@@ -151,7 +141,6 @@ describe('createContextInner', () => {
     expect(context).toMatchObject({
       userId: 'user-123',
       userAgent: 'Test Agent',
-      marketAccessToken: 'mp-token',
       oidcAuth: { sub: 'oidc-sub', payload: { data: 'test' } },
     });
   });

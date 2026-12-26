@@ -148,7 +148,6 @@ export const messageRouter = router({
         topicId: z.string().optional(),
         identifier: z.string(),
         apiName: z.string(),
-        credentialKeys: z.array(z.string()).optional(),
         expectedDeviceId: z.string().optional(),
         assistantMessageId: z.string().optional(),
       }),

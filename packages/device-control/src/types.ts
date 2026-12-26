@@ -403,14 +403,6 @@ export interface TrashLocalFilesResult {
   success: boolean;
 }
 
-export interface ManagedCredentialCommandResult {
-  error?: string;
-  exitCode?: number;
-  stderr?: string;
-  stdout?: string;
-  success: boolean;
-}
-
 /**
  * The one-time device secret channel (ASC/1), served by the desktop only. Values never cross this
  * surface: a signed request goes out, a sealed envelope comes in, a handle goes back. Request and
@@ -553,8 +545,6 @@ export interface DeviceControlDeps extends SkillDirectoryDeps, WorkspaceScanDeps
    */
   restartApp?: () => Promise<RestartAppResult>;
   restartCli?: (params: DeviceCliRestartParams) => Promise<DeviceCliUpdateState>;
-  /** Only `lh connect --managed` has an identity that may redeem a command. */
-  runManagedCredentialCommand?: (ticket: string) => Promise<ManagedCredentialCommandResult>;
   /** Search project files without shipping the whole index to the caller. */
   searchProjectFiles: (params: ProjectFileSearchParams) => Promise<ProjectFileSearchResult>;
   /**

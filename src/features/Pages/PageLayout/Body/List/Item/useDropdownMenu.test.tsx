@@ -58,12 +58,6 @@ vi.mock('@/const/version', () => ({
   isDesktop: false,
 }));
 
-vi.mock('@/features/Electron/titlebar/RecentlyViewed/plugins', () => ({
-  pluginRegistry: {
-    parseUrl: vi.fn(),
-  },
-}));
-
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => vi.fn(),
 }));

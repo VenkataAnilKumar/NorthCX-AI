@@ -19,7 +19,6 @@ import { useNotebookStore } from '@/store/notebook';
 import { pageActions } from '@/store/page';
 import { projectFileActions } from '@/store/projectFile';
 import { resourcePermissionActions } from '@/store/resourcePermission';
-import { sandboxActions } from '@/store/sandbox';
 import { useSessionStore } from '@/store/session';
 import { statsActions } from '@/store/stats';
 import { useTaskStore } from '@/store/task';
@@ -60,7 +59,6 @@ const resetableActions: ResetableStore[] = [
   pageActions,
   projectFileActions,
   resourcePermissionActions,
-  sandboxActions,
   statsActions,
   workActions,
 ];

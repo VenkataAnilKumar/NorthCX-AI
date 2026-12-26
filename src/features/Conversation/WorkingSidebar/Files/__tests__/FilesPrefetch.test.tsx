@@ -13,9 +13,9 @@ const { default: FilesPrefetch } = await import('../FilesPrefetch');
 
 describe('FilesPrefetch', () => {
   it('warms a sandbox tree once instead of enabling live polling', () => {
-    render(<FilesPrefetch sandboxInstanceId={'instance-1'} workingDirectory={''} />);
+    render(<FilesPrefetch sandboxTopicId={'topic-1'} workingDirectory={''} />);
 
     expect(calls).toHaveLength(1);
-    expect(calls[0][2]).toMatchObject({ instanceId: 'instance-1', live: false });
+    expect(calls[0][2]).toMatchObject({ topicId: 'topic-1', live: false });
   });
 });

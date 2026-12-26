@@ -94,7 +94,7 @@ The same list of languages also feeds two things that stay: the language an assi
 
 **1.4 Menus (done).** Picture, video and music making, Environments, Devices, Subscription accounts and Labs are gone from the menus, quick search and settings search, for new and existing accounts. Their pages still open by address until phase 6 removes them. Skills, Memory, Files, Tasks and Assistants stay.
 
-The vault, which holds the passwords and keys assistants use, has its own page. It stores them in an outside marketplace, and NorthCX is not connected to one, so nothing could ever be saved there. It is listed only when `MARKET_BASE_URL` or `MARKET_INTERNAL_URL` is set.
+The vault, a page for the passwords and keys assistants use, stored them in an outside marketplace NorthCX was never connected to, so nothing could be saved there. It was taken off the menu in this step and removed in 6.7.
 
 **1.5 The second sign-in app (done).** `apps/auth` is a separate copy of the sign-in pages for another way of hosting. The build and the app server do not use it: the pages people see come from the main app. Remove it after checking that sign-in, sign-up and password reset work without it.
 
@@ -222,7 +222,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | 6.4  | Chat-app bots for assistants                         | 461    | Done   |
 | 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    | Done   |
 | 6.6  | Code projects, GitHub and Linear                     | 614    | Done   |
-| 6.7  | Marketplace, after separating it from Skills         | 644    | Partly |
+| 6.7  | Marketplace, after separating it from Skills         | 644    | Done   |
 | 6.8  | Coding agents and devices                            | 2,125  |        |
 | 6.9  | Unused packages and database tables                  | -      |        |
 
@@ -231,9 +231,8 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 - **What 6.3 left on purpose:** reading pictures and videos people attach, pictures a chat model puts in its answer, and the stored rows until 6.9. Links to a shared file keep opening until the file is deleted, but no new ones can be made. Settings saved for the four removed providers stay stored and are not listed.
 - **What 6.4 left on purpose:** the filters and labels that show old bot conversations as what they are, the checks that do not trust them, and the stored rows until 6.9.
 - **What 6.5 left on purpose:** the delivery of assistants' answers to channels, web addresses and parent tasks, which only shares the word. The labels that show old goal runs and goal costs as what they are, the file filter for old delivery evidence, the refusal of sign-in tokens the review tools were given, and the links between pull requests and old deliveries, which go in 6.6. Deleting a person or a task still deletes the goals and deliveries stored with it. The stored rows stay until 6.9.
-- **What 6.6 left on purpose:** GitHub and Linear as connected apps an assistant can use, GitHub sign-in, skills imported from GitHub, and the changes and pull requests of a folder on a connected device, which belong to 6.8. The checks that keep a private project's old items private, the drive folders old conversations work in, and the stored rows until 6.9. Three settings of a sandbox session that nothing fills any more go with the marketplace service in 6.7.
-- **6.7 comes in three parts.** Done: the marketplace pages, installing from them and publishing to them. To do: the marketplace account, which the vault and the ready-made sign-ins for GitHub, Linear and others use, and then the marketplace's online sandbox. All of it needs an outside service that NorthCX is not connected to.
-- **What 6.7 left on purpose so far:** the marks that say where a stored skill or connector came from, and the redirects from old marketplace links.
+- **What 6.6 left on purpose:** GitHub and Linear as connected apps an assistant can use, GitHub sign-in, skills imported from GitHub, and the changes and pull requests of a folder on a connected device, which belong to 6.8. The checks that keep a private project's old items private, and the stored rows until 6.9.
+- **What 6.7 left on purpose:** the marks that say where a stored skill or connector came from, the redirects from old marketplace links, the repositories stored with old conversations and tasks, and the stored rows until 6.9. Connecting apps through Composio and running code in an Onlyboxes sandbox you host are separate and stay.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
 - **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.

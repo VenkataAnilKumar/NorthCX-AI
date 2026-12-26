@@ -19,11 +19,6 @@ const mockDeviceClient = vi.hoisted(() => ({
   searchProjectFiles: { query: vi.fn() },
 }));
 
-const mockSandboxStorageService = vi.hoisted(() => ({
-  getStorage: vi.fn(),
-  listFiles: vi.fn(),
-}));
-
 const mockLocalFileService = vi.hoisted(() => ({
   copyAssetForPublish: vi.fn(),
   copyLocalFiles: vi.fn(),
@@ -40,7 +35,7 @@ const mockLocalFileService = vi.hoisted(() => ({
 
 const mockMutate = vi.hoisted(() => vi.fn());
 
-const mockToolsMarket = vi.hoisted(() => ({
+const mockToolsSandbox = vi.hoisted(() => ({
   listEphemeralSandboxFiles: { query: vi.fn() },
 }));
 
@@ -57,16 +52,12 @@ vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: {
     device: mockDeviceClient,
   },
-  toolsClient: { market: mockToolsMarket },
+  toolsClient: { sandbox: mockToolsSandbox },
 }));
 
 vi.mock('@/services/electron/localFileService', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   localFileService: mockLocalFileService,
-}));
-
-vi.mock('@/services/sandboxStorage', () => ({
-  sandboxStorageService: mockSandboxStorageService,
 }));
 
 describe('projectFileService', () => {
@@ -102,9 +93,9 @@ describe('projectFileService', () => {
     expect(isTerminalLocalFileError(transient)).toBe(false);
   });
 
-  describe('temporary sandbox index', () => {
-    it('reads the live sandbox through the topic, not the drive', async () => {
-      mockToolsMarket.listEphemeralSandboxFiles.query.mockResolvedValue({
+  describe('sandbox index', () => {
+    it('reads the live sandbox through the topic', async () => {
+      mockToolsSandbox.listEphemeralSandboxFiles.query.mockResolvedValue({
         entries: [
           { isDirectory: true, name: 'out', path: 'out' },
           { isDirectory: false, name: 'report.md', path: 'out/report.md' },
@@ -115,15 +106,13 @@ describe('projectFileService', () => {
       });
 
       const index = await projectFileService.getProjectFileIndex({
-        sandboxEphemeral: true,
         sandboxTopicId: 'tpc_1',
         scope: '',
       });
 
-      expect(mockToolsMarket.listEphemeralSandboxFiles.query).toHaveBeenCalledWith({
+      expect(mockToolsSandbox.listEphemeralSandboxFiles.query).toHaveBeenCalledWith({
         topicId: 'tpc_1',
       });
-      expect(mockSandboxStorageService.listFiles).not.toHaveBeenCalled();
       expect(index).toMatchObject({
         entries: [
           { isDirectory: true, name: 'out', path: '/workspace/out', relativePath: 'out/' },
@@ -144,10 +133,9 @@ describe('projectFileService', () => {
     it.each(['expired', 'notStarted'] as const)(
       'answers a %s sandbox with an index that says so',
       async (status) => {
-        mockToolsMarket.listEphemeralSandboxFiles.query.mockResolvedValue({ status });
+        mockToolsSandbox.listEphemeralSandboxFiles.query.mockResolvedValue({ status });
 
         const index = await projectFileService.getProjectFileIndex({
-          sandboxEphemeral: true,
           sandboxTopicId: 'tpc_1',
           scope: '',
         });
@@ -507,47 +495,5 @@ describe('projectFileService', () => {
         '/repo',
       ]);
     });
-  });
-
-  it('marks sandbox directories with a trailing slash so the tree can nest them', async () => {
-    const { projectFileService } = await import('./projectFile');
-
-    mockSandboxStorageService.getStorage.mockResolvedValue({ dir: '/mnt/workspace/ws-1' });
-    // One flat recursive listing, the way the workspace API answers: every
-    // path relative to the workspace root, directories with no trailing slash.
-    mockSandboxStorageService.listFiles.mockResolvedValue({
-      entries: [
-        { isDirectory: true, name: 'Spoon-Knife', path: 'hello-dev/Spoon-Knife' },
-        { isDirectory: false, name: 'README.md', path: 'hello-dev/Spoon-Knife/README.md' },
-        { isDirectory: false, name: 'README', path: 'hello-dev/README' },
-      ],
-      truncated: false,
-    });
-
-    const index = await projectFileService.getProjectFileIndex({
-      sandboxInstanceId: 'inst-1',
-      scope: 'hello-dev',
-    });
-
-    expect(index?.entries).toEqual([
-      {
-        isDirectory: true,
-        name: 'Spoon-Knife',
-        path: '/mnt/workspace/ws-1/hello-dev/Spoon-Knife',
-        relativePath: 'Spoon-Knife/',
-      },
-      {
-        isDirectory: false,
-        name: 'README.md',
-        path: '/mnt/workspace/ws-1/hello-dev/Spoon-Knife/README.md',
-        relativePath: 'Spoon-Knife/README.md',
-      },
-      {
-        isDirectory: false,
-        name: 'README',
-        path: '/mnt/workspace/ws-1/hello-dev/README',
-        relativePath: 'README',
-      },
-    ]);
   });
 });

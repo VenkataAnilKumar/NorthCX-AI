@@ -23,7 +23,6 @@ import {
   wakeManagedDevice,
 } from '@/server/services/deviceGateway/managedDeviceWake';
 import { buildRemoteDeviceHeteroContext } from '@/server/services/heterogeneousAgent/remoteDeviceHeteroContext';
-import { issueRunCredentialTicket } from '@/server/services/managedDeviceCredential/run';
 import { restoreOwnedWorktreeBeforeServerRun } from '@/server/services/worktreeCleanup';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
@@ -31,7 +30,6 @@ import {
   humanizeHeteroDispatchError,
   isDeviceResponseTimeout,
   resolveHeteroDispatchErrorType,
-  supportsCloudHeterogeneousSandbox,
 } from '../../helpers/heteroErrors';
 import { resolveDeviceWorkingDirectoryConfig } from '../../resolveDeviceWorkingDirectory';
 import type { ExecRunContext } from '../../types';
@@ -171,8 +169,6 @@ export const dispatchToCliDevice = async (
     topicRepos,
     unansweredUserTurns,
   } = prepared;
-  // The resolved GitHub credential is for the cloud sandbox only: a device may belong to another member.
-  const { githubToken: _sandboxGithubToken, ...deviceHeteroParams } = heteroParams;
   const { agentId: resolvedAgentId, operationId, topicId } = run;
 
   const dispatchDeviceId = heteroPlan.kind === 'device' ? heteroPlan.deviceId : undefined;
@@ -182,9 +178,8 @@ export const dispatchToCliDevice = async (
       deps,
       run,
       {
-        detail: !supportsCloudHeterogeneousSandbox(heteroType)
-          ? 'No device bound. Pick a local or connected device in the Execution Device switcher.'
-          : 'No device bound. Pick a device in the Execution Device switcher, or switch to Cloud sandbox.',
+        detail:
+          'No device bound. Pick a local or connected device in the Execution Device switcher.',
         message: 'No bound device for hetero agent',
       },
       { error: 'No bound device', message: 'Hetero agent requires a bound device' },
@@ -232,7 +227,7 @@ export const dispatchToCliDevice = async (
       ),
       // Only Claude Code raises the permission requests the flag answers.
       traceHeteroStage('device deny_tool_permissions', async () =>
-        deviceHeteroParams.denyToolPermissions && heteroType === 'claude-code'
+        heteroParams.denyToolPermissions && heteroType === 'claude-code'
           ? checkDenyToolPermissionsSupport((clientKinds) =>
               deviceGateway.readDeviceSystemInfo(
                 deps.userId,
@@ -244,7 +239,7 @@ export const dispatchToCliDevice = async (
           : undefined,
       ),
       traceHeteroStage('device caller_tools', async () =>
-        deviceHeteroParams.callerTools?.length || deviceHeteroParams.builtinTools === 'none'
+        heteroParams.callerTools?.length || heteroParams.builtinTools === 'none'
           ? checkCallerToolsSupport((clientKinds) =>
               deviceGateway.readDeviceSystemInfo(
                 deps.userId,
@@ -443,48 +438,35 @@ export const dispatchToCliDevice = async (
   // A credential the deployment supplies for this run travels with the
   // request, so the device never has to store it. Resolved last, right before
   // the dispatch, so it is never fetched for a run that does not go out.
-  // What the requester allowed the agent to use is only referenced: the device redeems the ticket
-  // with its own identity, so a device that is not a managed cloud computer gets nothing.
   let planPurchaseId: string | undefined;
-  const [runCredential, credentialTicket] = authorizationError
-    ? []
-    : await Promise.all([
-        traceHeteroStage('device run_credential', async () => {
-          const scope = {
-            userId: deps.userId,
-            ...(dispatchWorkspaceId ? { workspaceId: dispatchWorkspaceId } : {}),
-          };
-          const accountId = await resolveTopicRunAccount({
-            request: {
-              ...scope,
-              agentId: resolvedAgentId,
-              agentType: deviceHeteroParams.agentType,
-              deviceId: dispatchDeviceId,
-            },
-            topicId,
-            topicModel: deps.topicModel,
-          });
-          // An explicit choice of the device's own login names no plan to describe or skip.
-          planPurchaseId = accountId === DEVICE_LOGIN_RUN_ACCOUNT_ID ? undefined : accountId;
-          return resolveDeviceAgentRunCredential({
+  const runCredential = authorizationError
+    ? undefined
+    : await traceHeteroStage('device run_credential', async () => {
+        const scope = {
+          userId: deps.userId,
+          ...(dispatchWorkspaceId ? { workspaceId: dispatchWorkspaceId } : {}),
+        };
+        const accountId = await resolveTopicRunAccount({
+          request: {
             ...scope,
-            ...(accountId ? { accountId } : {}),
             agentId: resolvedAgentId,
-            agentType: deviceHeteroParams.agentType,
+            agentType: heteroParams.agentType,
             deviceId: dispatchDeviceId,
-            operationId,
-          });
-        }),
-        traceHeteroStage('device credential_ticket', () =>
-          issueRunCredentialTicket(deps.db, {
-            deviceId: dispatchDeviceId,
-            operationId,
-            userId: deps.userId,
-            ...(deps.workspaceId && { runWorkspaceId: deps.workspaceId }),
-            ...(dispatchWorkspaceId && { workspaceId: dispatchWorkspaceId }),
-          }),
-        ),
-      ]);
+          },
+          topicId,
+          topicModel: deps.topicModel,
+        });
+        // An explicit choice of the device's own login names no plan to describe or skip.
+        planPurchaseId = accountId === DEVICE_LOGIN_RUN_ACCOUNT_ID ? undefined : accountId;
+        return resolveDeviceAgentRunCredential({
+          ...scope,
+          ...(accountId ? { accountId } : {}),
+          agentId: resolvedAgentId,
+          agentType: heteroParams.agentType,
+          deviceId: dispatchDeviceId,
+          operationId,
+        });
+      });
 
   // Anything that touches the run after this instant proves it started.
   const dispatchedAt = new Date();
@@ -511,7 +493,7 @@ export const dispatchToCliDevice = async (
     ? { error: 'DEVICE_NOT_FOUND', errorData: authorizationError, success: false }
     : await traceHeteroStage('device gateway_dispatch', () =>
         deviceGateway.dispatchAgentRun({
-          ...deviceHeteroParams,
+          ...heteroParams,
           agentId: resolvedAgentId,
           // Only a live client advertising the native protocol receives these wrapper flags.
           args: nativeCodex ? [...(heteroExecArgs ?? []), ...nativeCodex.args] : heteroExecArgs,
@@ -523,7 +505,6 @@ export const dispatchToCliDevice = async (
             (denySupport?.kind === 'supported' ? denySupport.clientKinds : undefined) ??
             (callerToolsSupport?.kind === 'supported' ? callerToolsSupport.clientKinds : undefined),
           collaborationMode,
-          ...(credentialTicket && { credentialTicket }),
           cwd: deviceCwd,
           deviceId: dispatchDeviceId,
           resumeFallbackSystemContext: deviceResumeFallbackSystemContext,

@@ -8,7 +8,6 @@ import {
   executionPlanToManifestExecutionEnv,
   executionTargetToRuntimeMode,
   isDeviceLockedPlan,
-  isHeterogeneousSandboxExecutionAvailable,
   isLocalSandboxEnabled,
   resolveExecutionPlan,
   resolveExecutionTarget,
@@ -54,24 +53,6 @@ const openClawCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgent
 const qoderCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'qodercli', type: 'qoder' },
   ...over,
-});
-
-describe('isHeterogeneousSandboxExecutionAvailable', () => {
-  it('keeps notify-based platform agents on local or connected devices', () => {
-    expect(isHeterogeneousSandboxExecutionAvailable('openclaw')).toBe(false);
-    expect(isHeterogeneousSandboxExecutionAvailable('hermes')).toBe(false);
-  });
-
-  it('keeps local-only CLIs on local or connected devices', () => {
-    expect(isHeterogeneousSandboxExecutionAvailable('droid')).toBe(false);
-    expect(isHeterogeneousSandboxExecutionAvailable('devin')).toBe(false);
-    expect(isHeterogeneousSandboxExecutionAvailable('qoder')).toBe(false);
-    expect(isHeterogeneousSandboxExecutionAvailable('trae')).toBe(false);
-  });
-
-  it('keeps Cursor on local or connected devices', () => {
-    expect(isHeterogeneousSandboxExecutionAvailable('cursor')).toBe(false);
-  });
 });
 
 describe('resolveWorkspaceScoped', () => {
@@ -175,8 +156,8 @@ describe('resolveExecutionTarget', () => {
     ).toBe('device');
   });
 
-  it('coerces `none` for hetero agents — they must execute somewhere', () => {
-    // stored none → desktop local, web sandbox
+  it('coerces `none` for hetero agents — this machine on desktop, nowhere on web until a device is chosen', () => {
+    // stored none → desktop local, web none
     expect(
       resolveExecutionTarget(cfg({ executionTarget: 'none' }), {
         clientExecutionAvailable: true,
@@ -188,14 +169,14 @@ describe('resolveExecutionTarget', () => {
         clientExecutionAvailable: false,
         isHetero: true,
       }),
-    ).toBe('sandbox');
+    ).toBe('none');
     // unset → platform default, then the same coercion on web
     expect(
       resolveExecutionTarget(undefined, { clientExecutionAvailable: true, isHetero: true }),
     ).toBe('local');
     expect(
       resolveExecutionTarget(undefined, { clientExecutionAvailable: false, isHetero: true }),
-    ).toBe('sandbox');
+    ).toBe('none');
   });
 
   describe('hetero providers without sandbox execution', () => {
@@ -294,14 +275,13 @@ describe('resolveExecutionTarget', () => {
         resolveExecutionTarget(undefined, {
           clientExecutionAvailable: false,
           isHetero: true,
-          sandboxExecutionAvailable: false,
         }),
       ).toBe('none');
     });
   });
 
   describe('workspaceScoped — a workspace agent never executes on the member client', () => {
-    it('suppresses the desktop `local` default (unset → auto, hetero → sandbox)', () => {
+    it('suppresses the desktop `local` default (unset → auto, hetero → none)', () => {
       expect(
         resolveExecutionTarget(undefined, {
           clientExecutionAvailable: true,
@@ -314,7 +294,7 @@ describe('resolveExecutionTarget', () => {
           isHetero: true,
           workspaceScoped: true,
         }),
-      ).toBe('sandbox');
+      ).toBe('none');
     });
 
     it('coerces a stored `local` (pre-workspace leftover) to sandbox on desktop', () => {
@@ -452,7 +432,6 @@ describe('resolveExecutionPlan', () => {
         clientExecutionAvailable: true,
         isHetero: true,
         localDeviceId: 'this-desktop',
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ deviceId: 'this-desktop', kind: 'device', target: 'local' });
 
@@ -465,7 +444,6 @@ describe('resolveExecutionPlan', () => {
         clientExecutionAvailable: true,
         isHetero: true,
         localDeviceId: 'this-desktop',
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ deviceId: 'remote-device', kind: 'device', target: 'device' });
 
@@ -477,7 +455,6 @@ describe('resolveExecutionPlan', () => {
         }),
         clientExecutionAvailable: true,
         isHetero: true,
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ kind: 'device-unrouted', reason: 'no-bound-device', target: 'local' });
 
@@ -490,7 +467,6 @@ describe('resolveExecutionPlan', () => {
         clientExecutionAvailable: false,
         isHetero: true,
         onlineDeviceIds: ['some-online-device'],
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ kind: 'none', target: 'none' });
 
@@ -499,7 +475,6 @@ describe('resolveExecutionPlan', () => {
         agencyConfig: openClawCfg({ boundDeviceId: 'legacy-device' }),
         clientExecutionAvailable: false,
         isHetero: true,
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ deviceId: 'legacy-device', kind: 'device', target: 'device' });
 
@@ -514,7 +489,6 @@ describe('resolveExecutionPlan', () => {
         isHetero: true,
         localDeviceId: 'this-desktop',
         requestedDeviceId: 'member-device',
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ deviceId: 'workspace-device', kind: 'device', target: 'device' });
 
@@ -528,7 +502,6 @@ describe('resolveExecutionPlan', () => {
         clientExecutionAvailable: true,
         isHetero: true,
         localDeviceId: 'member-desktop',
-        sandboxExecutionAvailable: false,
       }),
     ).toEqual({ deviceId: 'author-desktop', kind: 'device', target: 'local' });
   });
@@ -541,7 +514,6 @@ describe('resolveExecutionPlan', () => {
           clientExecutionAvailable: executionTarget !== 'none',
           isHetero: true,
           localDeviceId: 'this-desktop',
-          sandboxExecutionAvailable: false,
         }),
       ).toEqual({ kind: 'none', target: 'none' });
     }
@@ -800,8 +772,8 @@ describe('resolveExecutionPlan', () => {
     });
   });
 
-  describe('canUseDevice=false — hetero degrades to sandbox, never a machine', () => {
-    it('sends denied hetero device-capable targets to the sandbox', () => {
+  describe('canUseDevice=false — a coding agent never reaches a machine it may not use', () => {
+    it('leaves a denied device-capable target without a place to run', () => {
       // regression: the hetero early-dispatch used to omit the policy, so an
       // external bot sender could run on the owner's bound machine via a
       // synced local/device binding
@@ -813,7 +785,7 @@ describe('resolveExecutionPlan', () => {
             clientExecutionAvailable: false,
             isHetero: true,
           }),
-        ).toEqual({ kind: 'sandbox', target: 'sandbox' });
+        ).toEqual({ kind: 'none', target: 'none' });
       }
       // requestedDeviceId must not bypass the policy either
       expect(
@@ -824,7 +796,7 @@ describe('resolveExecutionPlan', () => {
           isHetero: true,
           requestedDeviceId: 'device-a',
         }),
-      ).toEqual({ kind: 'sandbox', target: 'sandbox' });
+      ).toEqual({ kind: 'none', target: 'none' });
     });
   });
 
@@ -910,25 +882,13 @@ describe('resolveExecutionPlan', () => {
       ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'device' });
     });
 
-    it('sends hetero non-device targets to the sandbox on the server', () => {
-      // server resolves hetero with isDesktop=false: unbound local → sandbox,
-      // none → sandbox (hetero coercion), sandbox → sandbox
-      for (const executionTarget of ['local', 'none', 'sandbox', undefined] as const) {
-        const plan: ExecutionPlan = resolveExecutionPlan({
-          agencyConfig: executionTarget ? cfg({ executionTarget }) : undefined,
-          clientExecutionAvailable: false,
-          isHetero: true,
-        });
-        expect(plan).toEqual({ kind: 'sandbox', target: 'sandbox' });
-      }
-    });
-
     it.each([
+      ['a coding agent', cfg],
       ['Amp', ampCfg],
       ['Cursor', cursorCfg],
       ['OpenCode', openCodeCfg],
     ] as const)(
-      'keeps %s non-device targets pending instead of constructing a sandbox plan',
+      'keeps %s without a device pending instead of constructing a sandbox plan',
       (_name, providerCfg) => {
         for (const executionTarget of ['local', 'none', 'sandbox', undefined] as const) {
           const plan: ExecutionPlan = resolveExecutionPlan({
@@ -947,7 +907,6 @@ describe('resolveExecutionPlan', () => {
           agencyConfig: undefined,
           clientExecutionAvailable: false,
           isHetero: true,
-          sandboxExecutionAvailable: false,
         }),
       ).toEqual({ kind: 'none', target: 'none' });
     });

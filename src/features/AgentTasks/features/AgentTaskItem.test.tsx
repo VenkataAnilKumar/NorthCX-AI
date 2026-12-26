@@ -133,12 +133,6 @@ vi.mock('./TaskTriggerTag', () => ({
   ),
 }));
 
-vi.mock('@/store/project', () => ({
-  projectListItemSelector: (id?: string | null) => (s: { projects?: { id: string }[] }) =>
-    id ? s.projects?.find((project) => project.id === id) : undefined,
-  useProjectStore: (selector: (s: unknown) => unknown) => selector({ projects: mocks.projects }),
-}));
-
 vi.mock('@/store/user', () => ({
   useUserStore: (selector: (s: unknown) => unknown) => selector({}),
 }));
@@ -146,10 +140,6 @@ vi.mock('@/store/user', () => ({
 vi.mock('@/store/user/selectors', () => ({
   labPreferSelectors: { enableProjects: () => mocks.projectsEnabled },
   userGeneralSettingsSelectors: { interfaceDensity: () => 'loose' },
-}));
-
-vi.mock('@/features/Projects/ProjectAvatar', () => ({
-  default: () => <i data-testid="project-avatar" />,
 }));
 
 vi.mock('./useTaskItemContextMenu', () => ({

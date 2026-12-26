@@ -172,36 +172,6 @@ describe('workspace settings useCategory', () => {
       .flatMap((group) => group.items)
       .find((item) => item.key === WorkspaceSettingsTabs.Usage);
     expect(usage?.mergedTabs).toEqual([WorkspaceSettingsTabs.Credits]);
-
-    const connectionGroup = withConnection.current.find(
-      (group) => group.key === WorkspaceSettingsGroupKey.Connection,
-    );
-
-    expect(connectionGroup?.items.map((item) => item.key)).not.toContain(
-      WorkspaceSettingsTabs.Creds,
-    );
-  });
-
-  it('lists the vault where a marketplace is set up to store it', () => {
-    const { result } = renderHook(() => useWorkspaceSettingCategory(), {
-      wrapper: ({ children }: { children: ReactNode }) => (
-        <Provider
-          createStore={() =>
-            initServerConfigStore({
-              serverConfig: { aiProvider: {}, marketplaceConfigured: true, telemetry: {} },
-            })
-          }
-        >
-          {children}
-        </Provider>
-      ),
-    });
-
-    expect(
-      result.current
-        .find((group) => group.key === WorkspaceSettingsGroupKey.Connection)
-        ?.items.map((item) => item.key),
-    ).toContain(WorkspaceSettingsTabs.Creds);
   });
 
   it('shows OAuth Apps when the Labs preference is enabled', () => {

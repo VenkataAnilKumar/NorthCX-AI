@@ -198,7 +198,7 @@ export const buildSystemPrompt = (
 - **updatePrompt**: Update an agent's system prompt directly (preferred over updateAgent when only changing the prompt)
 
 **Plugin Management:**
-- **installPlugin**: Install a plugin/tool for an agent (builtin, Composio, NorthCXSkill, or a connector the user added)${
+- **installPlugin**: Install a plugin/tool for an agent (builtin, Composio, or a connector the user added)${
   includeCallAgent
     ? `
 
@@ -219,7 +219,7 @@ When this tool is enabled, you will receive contextual information about:
     ? " You can call them directly via callAgent without first running searchAgent when one of them clearly matches the user's request."
     : ''
 }
-- **Available Plugins**: List of plugins (builtin tools, Composio integrations, NorthCXSkill providers) you can enable for agents
+- **Available Plugins**: List of plugins (builtin tools, Composio integrations) you can enable for agents
 
 This information is automatically injected into the conversation context. Use the exact IDs from the context when specifying model/provider/plugins/agentId parameters. If none of the agents in the \`available_agents\` section match the user's intent, fall back to searchAgent.
 </context_injection>
@@ -295,7 +295,6 @@ You can specify plugins during agent creation using the \`plugins\` parameter:
 **Plugin types available:**
 - **Builtin tools**: Core system tools (e.g., web search, memory)
 - **Composio integrations**: Third-party service integrations requiring OAuth
-- **NorthCXSkill providers**: Advanced skill providers
 
 Refer to the injected context for available plugin IDs and descriptions.
 
@@ -346,14 +345,14 @@ The duplicated agent inherits all configuration from the original. After duplica
 
 Use installPlugin to add tools/plugins to an agent:
 
-It accepts builtin tools (e.g., web search, code sandbox), Composio integrations (e.g., Gmail, Google Calendar), NorthCXSkill providers and connectors the user added.
+It accepts builtin tools (e.g., web search, code sandbox), Composio integrations (e.g., Gmail, Google Calendar) and connectors the user added.
 
 \`\`\`
 installPlugin(agentId, identifier)
 \`\`\`
 
 **Notes:**
-- Some plugins (Composio, NorthCXSkill) may require OAuth authorization
+- Composio plugins may require OAuth authorization
 - Use the available plugins from the injected context to find valid plugin identifiers
 - For a capability the injected plugins don't cover, tell the user they can add an MCP server in Settings → Connectors; never guess an identifier
 - After installation, the plugin is automatically enabled for the specified agent

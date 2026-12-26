@@ -10,7 +10,6 @@ import type { PluginModel } from '@/database/models/plugin';
 import type { TopicModel } from '@/database/models/topic';
 import type { AgentDocumentsService } from '@/server/services/agentDocuments';
 import type { ComposioService } from '@/server/services/composio';
-import type { MarketService } from '@/server/services/market';
 
 import type { ExecRunContext, InternalExecAgentParams } from '../types';
 import { buildApprovalResumeContext, type ClaimedApprovalResume } from './approvalResume';
@@ -39,7 +38,6 @@ export interface OperationInitDeps {
   connectorModel: ConnectorModel;
   connectorToolModel: ConnectorToolModel;
   db: NorthCXDatabase;
-  getMarketService: () => Promise<MarketService>;
   /** Shared lazy loader — tool discovery probes media availability, prep assembles messages. */
   loadHistoryMessages: () => Promise<any[]>;
   messageModel: MessageModel;
@@ -162,7 +160,6 @@ export const runOperationInit = async (
         connectorModel: deps.connectorModel,
         connectorToolModel: deps.connectorToolModel,
         db: deps.db,
-        getMarketService: deps.getMarketService,
         messageModel: deps.messageModel,
         pluginModel: deps.pluginModel,
         userId: deps.userId,

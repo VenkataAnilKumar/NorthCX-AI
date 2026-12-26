@@ -21,8 +21,7 @@ import { MessageModel } from '@/database/models/message';
 import { WorkModel } from '@/database/models/work';
 import { type NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
-import { MarketService } from '@/server/services/market';
-import { createSandboxService, resolveSandboxSessionConfig } from '@/server/services/sandbox';
+import { createSandboxService } from '@/server/services/sandbox';
 
 import { UNEXECUTED_INTERVENTION_STATUSES } from './constants';
 import { createShellPullRequestLinking } from './pullRequestLinking';
@@ -609,38 +608,10 @@ export const registerWorksForOperation = async (
   }
 
   // The sandbox outlives the operation, so it is safe to build once here for
-  // every export. It must be the SAME sandbox the run's tools wrote to: the
-  // session is keyed by the acting account (`workspaceId`) and the drive
-  // entitlement (`sandboxStorage` claim) on the trusted token, plus the topic's
-  // placement. Resolve them exactly like the `builtin-skills` / `northcx-cloud-sandbox`
-  // runtimes do; a token without them reaches the personal ephemeral sandbox,
-  // where a workspace or drive-entitled run's file does not exist, so the
-  // export fails and the file card never appears.
-  const sandbox = await resolveSandboxSessionConfig({
-    forExecution: true,
-    isShareVisitorRun: Boolean(params.agentShareVisitor),
-    serverDB,
-    topicId,
-    userId,
-    workspaceId,
-  });
-  const marketService = new MarketService({
-    userInfo: {
-      sandboxOperation: { operationId, topicId },
-      sandboxStorage: sandbox.claim,
-      userId,
-      workspaceId: workspaceId ?? undefined,
-    },
-  });
+  // every export.
   const fileService = new FileService(serverDB, userId, workspaceId);
   const sandboxService = createSandboxService({
     fileService,
-    marketService,
-    sandboxCwd: sandbox.cwd,
-    sandboxInstanceId: sandbox.environment,
-    sandboxMode: sandbox.mode,
-    sandboxSpecification: sandbox.specification,
-    sandboxWorkingDir: sandbox.workingDir,
     serverDB,
     topicId,
     userId,

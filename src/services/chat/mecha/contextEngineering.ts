@@ -367,7 +367,7 @@ export const contextEngineeringDetailed = async ({
   }
 
   // One timezone for every date the prompt renders — the core's temporal
-  // placeholders (including `session_date`) and the system-date line — so a
+  // placeholders and the system-date line — so a
   // run near midnight cannot carry two different dates.
   const userTimezone = userGeneralSettingsSelectors.currentTimezone(useUserStore.getState());
 

@@ -66,7 +66,6 @@ vi.mock('@/store/groupProfile', () => ({
 }));
 
 vi.mock('@/services/agent', () => ({ agentService: {} }));
-vi.mock('@/services/discover', () => ({ discoverService: {} }));
 vi.mock('@/services/chatGroup', () => ({
   chatGroupService: { getGroupDetail: mockGetGroupDetail },
 }));

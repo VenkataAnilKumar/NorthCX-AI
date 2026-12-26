@@ -78,7 +78,6 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 vi.mock('@northcx/const', () => ({
   getCliConnectorById: () => undefined,
-  resolveConnectorCatalogItem: () => undefined,
 }));
 vi.mock('@lobehub/ui/icons', () => ({
   McpIcon: () => null,
@@ -105,11 +104,10 @@ vi.mock('@/store/tool/selectors', () => ({
   },
   builtinToolSelectors: { allMetaList: () => mocks.builtinList, metaList: () => mocks.builtinList },
   composioStoreSelectors: { getServers: () => [] },
-  northcxSkillStoreSelectors: { getServers: () => [] },
   pluginSelectors: { installedPluginMetaList: () => [], isPluginInstalled: () => () => false },
 }));
 vi.mock('@/store/serverConfig', () => ({
-  serverConfigSelectors: { enableComposio: () => false, enableNorthCXSkill: () => false },
+  serverConfigSelectors: { enableComposio: () => false },
   useServerConfigStore: (sel: (s: unknown) => unknown) => sel({}),
 }));
 beforeEach(() => {

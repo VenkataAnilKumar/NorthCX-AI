@@ -1,6 +1,6 @@
 import { Avatar, Icon } from '@lobehub/ui';
 import { McpIcon } from '@lobehub/ui/icons';
-import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier } from '@northcx/const';
 import { memo } from 'react';
 
 import { ConnectorSourceType } from '@/database/schemas';
@@ -20,8 +20,8 @@ interface ConnectorBrandIconProps {
 }
 
 /**
- * A connector's brand mark, bare: the stored avatar, the Composio / NorthCX
- * provider logo, the builtin tool's avatar, else the generic MCP mark. One
+ * A connector's brand mark, bare: the stored avatar, the Composio
+ * app logo, the builtin tool's avatar, else the generic MCP mark. One
  * resolution for every surface that names a connector — the detail page,
  * the automation list, an event message's sender — so the same connector
  * looks the same everywhere. Callers frame it.
@@ -38,7 +38,7 @@ const ConnectorBrandIcon = memo<ConnectorBrandIconProps>(
       return <Avatar alt={name} avatar={avatar} shape={'square'} size={size} />;
     if (builtinAvatar) return <Avatar avatar={builtinAvatar} size={size} />;
 
-    const brand = getComposioAppByIdentifier(identifier) ?? getNorthCXSkillProviderById(identifier);
+    const brand = getComposioAppByIdentifier(identifier);
     if (brand) {
       if (typeof brand.icon === 'string')
         return <Avatar alt={brand.label} avatar={brand.icon} size={size} />;

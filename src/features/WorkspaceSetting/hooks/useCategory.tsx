@@ -18,7 +18,6 @@ import {
   HandCoins,
   Info,
   KeyboardIcon,
-  KeyRound,
   Map,
   MessagesSquareIcon,
   PaletteIcon,
@@ -110,7 +109,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
   // immediately 403s.
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
-  const marketplaceConfigured = useServerConfigStore(serverConfigSelectors.marketplaceConfigured);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const codingPlansTab = useCodingPlansTab();
@@ -332,11 +330,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               key: WorkspaceSettingsTabs.Webhooks,
               label: t('tab.webhooks'),
             },
-            marketplaceConfigured && {
-              icon: KeyRound,
-              key: WorkspaceSettingsTabs.Creds,
-              label: t('tab.creds'),
-            },
           ].filter(Boolean) as WorkspaceSettingCategoryItem[],
           key: WorkspaceSettingsGroupKey.Connection,
           scope: 'space',
@@ -422,7 +415,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
       canViewBilling,
       hideDocs,
       enableWebhook,
-      marketplaceConfigured,
       enableBusinessFeatures,
       codingPlansTab,
       avatarUrl,

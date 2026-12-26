@@ -6,7 +6,6 @@ import {
 } from '@northcx/const';
 import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { FILE_PREVIEW_CHARS, isOversizedFileContent } from '@northcx/prompts';
-import type { FrozenCredentialFacts } from '@northcx/types';
 import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@northcx/types';
 import debug from 'debug';
 import pMap from 'p-map';
@@ -35,7 +34,6 @@ import {
   getScopedOnlineDevices,
 } from '@/server/services/deviceGateway/scopedDevices';
 import { isWebhookEnabled } from '@/server/services/inboundWebhook/featureGate';
-import { listCredentialFacts } from '@/server/services/market/listCredentialFacts';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 
 import type { ExecRunContext } from '../../types';
@@ -84,8 +82,8 @@ export interface ToolReadsContext {
   resolvedAgentId: string;
   shareGate: ExecRunContext['shareGate'];
   /**
-   * The extension identifiers a share run may discover (connectors, Composio,
-   * NorthCX Skills); only these are resolved, so an ungranted one never has
+   * The extension identifiers a share run may discover (connectors and
+   * Composio apps); only these are resolved, so an ungranted one never has
    * its credentials decrypted or its provider called. `undefined` = no gate.
    */
   shareGrantedExtensionIds?: Set<string>;
@@ -93,30 +91,6 @@ export interface ToolReadsContext {
   sourceDeviceId?: string;
   topicId: string;
 }
-
-/**
- * The credentials the run may reference, read once. Inside a workspace an agent
- * only sees the workspace's shared organization credentials, never the
- * operator's personal ones — the scope is recorded on the snapshot so a step in
- * another scope falls back to a live read.
- *
- * Never fails the turn: without an answer the steps read the list live, exactly
- * as they did before the snapshot existed.
- */
-export const readCredentialFacts = async (
-  deps: ToolDiscoveryDeps,
-): Promise<FrozenCredentialFacts | undefined> => {
-  try {
-    const marketService = await deps.getMarketService();
-    return {
-      credentials: await listCredentialFacts(marketService.market, deps.workspaceId),
-      workspaceId: deps.workspaceId,
-    };
-  } catch (error) {
-    log('execAgent: failed to freeze credential facts: %O', error);
-    return undefined;
-  }
-};
 
 /** Connectors refreshed at once; each refresh may call its authorization server. */
 const CONNECTOR_REFRESH_CONCURRENCY = 5;
@@ -268,8 +242,8 @@ const readConnectors = async (
     const connectors = filterInstalledMarketplaceConnectors(resolved, installedIds);
 
     // Only connectors WITH a real MCP endpoint (mcpServerUrl, stdio or cloud) can replace plugins in the
-    // manifest. Connectors WITHOUT an endpoint (e.g. NorthCX/Composio OAuth skills synced via
-    // syncToolsFromClient) must continue using their original plugin executor path — otherwise
+    // manifest. Connectors WITHOUT an endpoint (e.g. Composio apps)
+    // must continue using their original plugin executor path — otherwise
     // after humanIntervention approval the runtime tries to call mcpServerUrl='' and returns empty.
     const connectorsMcp = await refreshConnectorTokens(
       deps,
@@ -384,37 +358,6 @@ const readDiscoverableConnectors = async (
   } catch (error) {
     log('execAgent: failed to read discoverable connectors: %O', error);
     return none;
-  }
-};
-
-const readNorthCXSkillManifests = async (
-  deps: ToolDiscoveryDeps,
-  ctx: ToolReadsContext,
-): Promise<NorthCXToolManifest[]> => {
-  // A share run lists tools only for granted providers; with none granted
-  // the Market is not asked about the creator's connections at all.
-  const providerIds = ctx.shareGrantedExtensionIds ? [...ctx.shareGrantedExtensionIds] : undefined;
-  if (providerIds?.length === 0) return [];
-  try {
-    const marketService = await deps.getMarketService();
-    return await traceDiscoveryStage('northcx_skills', async (span) => {
-      // The service degrades to fewer (or zero) manifests instead of
-      // throwing, so count what it absorbed — otherwise a Market timeout
-      // looks exactly like a user with no connected skills.
-      let failureCount = 0;
-      const manifests = await marketService.getNorthCXSkillManifests({
-        onError: () => {
-          failureCount += 1;
-        },
-        providerIds,
-      });
-      span.setAttribute('northcx.tool_discovery.manifest_count', manifests.length);
-      markDegradedStage(span, failureCount, 'skill discovery requests');
-      return manifests;
-    });
-  } catch (error) {
-    log('execAgent: failed to fetch northcx skill manifests: %O', error);
-    return [];
   }
 };
 
@@ -699,7 +642,6 @@ export const startToolReads = (deps: ToolDiscoveryDeps, ctx: ToolReadsContext) =
     ),
     devicePool: started(readDevicePool(deps, ctx)),
     installedPlugins,
-    northcxSkillManifests: started(readNorthCXSkillManifests(deps, ctx)),
   };
 };
 

@@ -470,25 +470,6 @@ describe('Channel request prompt', () => {
     ).toHaveLength(1);
   });
 
-  it('names attached credentials after the request, and says when the runtime cannot use them', () => {
-    const request = message('current', 'Migrate with `STAGING_DB`', caller);
-    const prompt = (usable: boolean) =>
-      buildChannelPrompt(manifest, [request], {
-        boundary: 'b0',
-        credentials: { keys: ['STAGING_DB'], usable },
-      });
-
-    expect(prompt(true)).toContain('<channel_credentials boundary="b0">');
-    expect(prompt(true)).toContain('injectCredsToSandbox');
-    expect(prompt(false)).toContain('cannot use saved credentials');
-    const external = buildChannelPrompt(manifest, [request], {
-      credentials: { env: true, keys: ['GITHUB_TOKEN'], usable: true },
-    });
-    expect(external).toContain('in your environment');
-    expect(external).not.toContain('injectCredsToSandbox');
-    expect(buildChannelPrompt(manifest, [request])).not.toContain('channel_credentials');
-  });
-
   it('includes only the explicit quote with attribution and bounded content', () => {
     const manifest: ChannelInputManifest = {
       cutoffSequence: 3,
@@ -600,7 +581,6 @@ describe('channel instructions per runtime', () => {
       'lh card render',
       'lh file upload',
       'lh connector request',
-      'lh vault request',
     ])
       expect(CHANNEL_CLI_INSTRUCTIONS).toContain(command);
     expect(CHANNEL_CLI_INSTRUCTIONS).toContain('NORTHCX_CLI');

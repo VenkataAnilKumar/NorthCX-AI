@@ -5,9 +5,8 @@ import debug from 'debug';
 import { AgentShareModel } from '@/database/models/agentShare';
 import type { AgentConfigWithId } from '@/server/services/agent';
 import { applyOperationInitSlots } from '@/server/services/agentRuntime/AgentRuntimeService/operationInitSlots';
-import type { MarketService } from '@/server/services/market';
 
-import { createRunFacts, type RunFacts } from '../runFacts';
+import { createRunFacts } from '../runFacts';
 import type { AgentShareGate } from '../shareGate';
 import { resolveShareAutoAgentGrants, type ShareAutoGrantAgent } from '../shareGate/autoGrants';
 import { resolveShareVisitorDeviceAccess } from '../shareGate/deviceAccess';
@@ -21,9 +20,8 @@ const log = debug('northcx-server:ai-agent-service');
 
 export type DeferredOperationInitDeps = Omit<
   OperationInitDeps,
-  'getMarketService' | 'loadHistoryMessages' | 'readFileContent' | 'throwIfExecutionAborted'
+  'loadHistoryMessages' | 'readFileContent' | 'throwIfExecutionAborted'
 > & {
-  getMarketService: (runFacts: RunFacts) => Promise<MarketService>;
   /** Parse an attachment's body within what the run may read (`shareGate`, if any). */
   readFileContent: (fileId: string, shareGate?: AgentShareGate) => Promise<string | undefined>;
 };
@@ -38,7 +36,6 @@ const resolveShareGate = async (
   deps: Pick<DeferredOperationInitDeps, 'db' | 'userId' | 'workspaceId'>,
   shareVisitor: NonNullable<NonNullable<AgentState['principal']>['actor']>['shareVisitor'],
   agent: ShareAutoGrantAgent,
-  listNorthCXSkillProviderIds: () => Promise<string[]>,
 ): Promise<AgentShareGate | undefined> => {
   if (!shareVisitor) return undefined;
 
@@ -68,7 +65,6 @@ const resolveShareGate = async (
     {
       agent,
       db: deps.db,
-      listNorthCXSkillProviderIds,
       userId: deps.userId,
       workspaceId: deps.workspaceId,
     },
@@ -165,18 +161,13 @@ export const runDeferredOperationInit = async (
   }: { operationId: string; request: AgentRunInitRequest; state: AgentState },
 ): Promise<{ context: AgentRuntimeContext; state: Partial<AgentState> }> => {
   const ctx = await restoreRunContext(deps, state, request);
-  ctx.shareGate = await resolveShareGate(
-    deps,
-    state.principal?.actor?.shareVisitor,
-    {
-      autoSkillIds: ctx.autoSkillIds,
-      chatConfig: state.world?.shareGrantChatConfig ?? ctx.agentConfig.chatConfig,
-      createdAt: ctx.agentConfig.createdAt,
-      disabledPluginIds: ctx.disabledPluginIds,
-      plugins: ctx.agentConfig.plugins,
-    },
-    async () => (await deps.getMarketService(ctx.runFacts)).listNorthCXSkillProviderIds(),
-  );
+  ctx.shareGate = await resolveShareGate(deps, state.principal?.actor?.shareVisitor, {
+    autoSkillIds: ctx.autoSkillIds,
+    chatConfig: state.world?.shareGrantChatConfig ?? ctx.agentConfig.chatConfig,
+    createdAt: ctx.agentConfig.createdAt,
+    disabledPluginIds: ctx.disabledPluginIds,
+    plugins: ctx.agentConfig.plugins,
+  });
 
   const effectiveResume =
     !!request.resume ||
@@ -212,7 +203,6 @@ export const runDeferredOperationInit = async (
     runOperationInit(
       {
         ...deps,
-        getMarketService: () => deps.getMarketService(ctx.runFacts),
         loadHistoryMessages,
         readFileContent: (fileId) => deps.readFileContent(fileId, ctx.shareGate),
         // A Stop during the init is settled by the step once the init returns

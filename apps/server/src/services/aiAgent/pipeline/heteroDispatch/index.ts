@@ -28,7 +28,6 @@ import { recordHeteroDeviceRoute } from './deviceRoute';
 import { prepareHeteroRun } from './prepare';
 import { dispatchToPlatformDevice } from './remote';
 import { resolveHeteroRouting } from './routing';
-import { spawnInCloudSandbox } from './sandbox';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';
 import { failHeteroDispatch, heteroErrorResult, settleInOrder } from './utils';
 
@@ -40,7 +39,7 @@ const log = debug('northcx-server:ai-agent-service');
  * Stage 3.5 of {@link AiAgentService.execAgent}: heterogeneous-agent early
  * exit. Local CLI and external agents bypass the server-side LLM
  * pipeline — after topic + message creation we hand off to the device gateway
- * (desktop) or cloud sandbox, which will push events back via `heteroIngest` /
+ * (desktop), which will push events back via `heteroIngest` /
  * `heteroFinish` (amp / claude-code / codebuddy / codex / cursor / droid /
  * grok-build / kimi-code / opencode / pi / qoder / trae) or
  * `agentNotify.notify` (openclaw / hermes).
@@ -184,30 +183,18 @@ const dispatchHeteroAgentImpl = async (
   );
 
   // Two independent waits, overlapped:
-  // - the run preparation: resume session, operation JWT, topic repos, GitHub
-  //   token (sandbox runs only, so it waits for the routing), recovery
-  //   history, sandbox placement, system contexts and the CLI request (the
-  //   JWT is still minted only after the row above persisted);
+  // - the run preparation: resume session, operation JWT, topic repos,
+  //   recovery history, system contexts and the CLI request (the JWT is
+  //   still minted only after the row above persisted);
   // - the routing: execution plans and device workspaces, reads only.
   // A failure rethrows in this order, the order they used to run in.
-  const routingPromise = traceHeteroStage('resolve_routing', () =>
-    resolveHeteroRouting(deps, ctx, input),
-  );
   const [prepared, routing] = await settleInOrder([
-    traceHeteroStage('prepare', () =>
-      prepareHeteroRun(deps, ctx, input, operationId, {
-        runsInSandbox: routingPromise.then(
-          (resolved) => resolved.deviceHeteroPlan?.kind === 'sandbox',
-          () => false,
-        ),
-      }),
-    ),
-    routingPromise,
+    traceHeteroStage('prepare', () => prepareHeteroRun(deps, ctx, input, operationId)),
+    traceHeteroStage('resolve_routing', () => resolveHeteroRouting(deps, ctx, input)),
   ]);
   const {
     cliDeviceId,
     cliDeviceWorkspaceId,
-    deviceAccessDenied,
     deviceHeteroPlan,
     remoteDeviceId,
     remoteDeviceUserId,
@@ -494,8 +481,7 @@ const dispatchHeteroAgentImpl = async (
       );
     }
     // `setupTurn` already refused a share run whose device is not online; this
-    // keeps the sandbox (creator JWT + GitHub token in a box the visitor's
-    // prompt controls) out of reach even if routing changed in between.
+    // covers a device that went away in between.
     if (shareGate && heteroPlan.kind !== 'device' && heteroPlan.kind !== 'device-wakeable') {
       return failHeteroDispatch(
         deps,
@@ -521,17 +507,6 @@ const dispatchHeteroAgentImpl = async (
     };
     let failure: ExecAgentResult | undefined;
     switch (heteroPlan.kind) {
-      case 'sandbox': {
-        failure = await traceHeteroStage('sandbox_spawn', () =>
-          spawnInCloudSandbox(deps, run, {
-            deviceAccessDenied,
-            disabledCredentialKeys: agentConfig.chatConfig?.disabledCredentialKeys,
-            heteroType,
-            prepared,
-          }),
-        );
-        break;
-      }
       case 'device-wakeable': {
         // Wakes the device and dispatches after the response, once it is
         // online (or when the wait times out, through the offline handling).

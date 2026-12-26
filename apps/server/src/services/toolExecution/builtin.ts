@@ -1,20 +1,12 @@
 import { builtinTools } from '@northcx/builtin-tools';
 import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import { type NorthCXDatabase } from '@northcx/database';
-import {
-  type ChatToolPayload,
-  isDeviceLockedPlan,
-  isWorkSkillProvider,
-  type WorkRegistrationIntent,
-} from '@northcx/types';
+import { type ChatToolPayload, type WorkRegistrationIntent } from '@northcx/types';
 import { checkToolArguments, safeParseJSON } from '@northcx/utils';
-import { parseShellCommandSegments } from '@northcx/utils/shellCommandParsing';
 import debug from 'debug';
 
-import { UserModel } from '@/database/models/user';
 import { isShareBlockedBuiltinDispatch } from '@/server/services/aiAgent/shareGate';
 import { ComposioService } from '@/server/services/composio';
-import { MarketService } from '@/server/services/market';
 
 import { getServerRuntime, hasServerRuntime } from './serverRuntimes';
 import { type IToolExecutor, type ToolExecutionContext, type ToolExecutionResult } from './types';
@@ -24,35 +16,6 @@ const log = debug('northcx-server:builtin-tools-executor');
 
 const COMPOSIO_IDENTIFIERS = new Set(COMPOSIO_APP_TYPES.map((type) => type.identifier));
 const isComposioIdentifier = (identifier: string) => COMPOSIO_IDENTIFIERS.has(identifier);
-
-// Market accepts gh commands with or without the binary name. Match the
-// subcommand, not text inside an issue body, title or search query.
-const needsGitHubCheckout = (command: unknown): boolean =>
-  typeof command === 'string' &&
-  !!parseShellCommandSegments(command)?.some((tokens) => {
-    let i = tokens[0]?.toLowerCase() === 'gh' ? 1 : 0;
-    const subcommand = () => {
-      while (i < tokens.length) {
-        const token = tokens[i++];
-        if (token === '--repo' || token === '-R') i++;
-        else if (!token.startsWith('--repo=') && !/^-R.+/.test(token)) return token;
-      }
-    };
-    const group = subcommand();
-    const action = subcommand();
-    return (group === 'repo' && action === 'clone') || (group === 'pr' && action === 'checkout');
-  });
-
-/**
- * Market rejects a trusted-client token 5 minutes after it was minted, while one
- * executor can outlive that (the inline step loop keeps it for a whole
- * `/api/agent/run` invocation). Rebuild the MarketService — and so re-mint the
- * token — well before the deadline.
- */
-const MARKET_SERVICE_MAX_AGE_MS = 4 * 60 * 1000;
-
-/** Market's 401 code for a trusted-client token it refuses (expired, skewed, …). */
-const INVALID_TRUST_TOKEN = 'invalid_trust_token';
 
 /**
  * Declared API names for a builtin tool, read from its manifest — the
@@ -104,36 +67,10 @@ const collectRuntimeApiNames = (runtime: Record<string, any>): string[] => {
 export class BuiltinToolsExecutor implements IToolExecutor {
   private db: NorthCXDatabase;
   private userId: string;
-  private _marketService?: { createdAt: number; service: MarketService };
 
   constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
-  }
-
-  private async getMarketService({ fresh }: { fresh?: boolean } = {}): Promise<MarketService> {
-    if (
-      !fresh &&
-      this._marketService &&
-      Date.now() - this._marketService.createdAt < MARKET_SERVICE_MAX_AGE_MS
-    )
-      return this._marketService.service;
-
-    let accessToken: string | undefined;
-    try {
-      const userModel = new UserModel(this.db, this.userId);
-      const settings = await userModel.getUserSettings();
-      accessToken = (settings?.market as any)?.accessToken;
-    } catch {
-      // non-fatal — MarketService will fall back to trustedClientToken
-    }
-
-    const service = new MarketService({
-      accessToken,
-      userInfo: { userId: this.userId },
-    });
-    this._marketService = { createdAt: Date.now(), service };
-    return service;
   }
 
   async execute(
@@ -217,67 +154,6 @@ export class BuiltinToolsExecutor implements IToolExecutor {
       source,
       args,
     );
-
-    // Route NorthCX Skills to MarketService
-    if (source === 'northcxSkill') {
-      if (
-        identifier === 'github' &&
-        (apiName === 'runCommand' || apiName === 'run_command') &&
-        (context.activeDeviceId ||
-          (context.executionPlan && isDeviceLockedPlan(context.executionPlan))) &&
-        needsGitHubCheckout(args.command)
-      ) {
-        // Do not dispatch a shell command on the authority of a Market call:
-        // the new Local System tool call must pass the device's own approvals.
-        const message =
-          'Nothing ran. The GitHub skill works in a different filesystem. Use northcx-local-system runCommand in the selected device workspace: git clone with device-authorized repository access, or gh pr checkout from the checkout. Verify the result there with git rev-parse HEAD. If the device lacks access, ask the user to authorize read access on that device; never ask for a token in chat.';
-        return {
-          content: message,
-          error: { code: 'DEVICE_CHECKOUT_REQUIRED', message },
-          success: false,
-        };
-      }
-
-      const callSkill = (marketService: MarketService) =>
-        marketService.executeNorthCXSkill({
-          args,
-          context: {
-            topicId: context.topicId,
-          },
-          provider: identifier,
-          timeoutMs: context.executionTimeoutMs,
-          toolName: apiName,
-        });
-
-      let result = await callSkill(await this.getMarketService());
-
-      // Market refuses the token at its auth middleware, before the skill runs,
-      // so re-minting and retrying once cannot repeat a side effect.
-      if (result.error?.code === INVALID_TRUST_TOKEN) {
-        log('Trust token rejected for %s:%s, retrying with a fresh token', identifier, apiName);
-        result = await callSkill(await this.getMarketService({ fresh: true }));
-      }
-
-      if (result.success && isWorkSkillProvider(identifier)) {
-        // Defer Work registration to the agent runtime so the version is written
-        // ONCE with its cumulative cost (known only after execution). Carry the
-        // UNTRUNCATED payload here: the runtime only sees the truncated
-        // `content`, but skill identity (issue/PR url, number, …) lives
-        // exclusively in the raw result.
-        return {
-          ...result,
-          workRegistration: {
-            args,
-            data: safeParseJSON(result.content) ?? result.content,
-            provider: identifier,
-            toolName: apiName,
-            type: 'skill',
-          },
-        };
-      }
-
-      return result;
-    }
 
     // Route Composio tools to ComposioService. Build it request-scoped: agentId
     // and workspaceId live on the per-call context (not known at construction),

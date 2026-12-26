@@ -56,7 +56,7 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
       cancelText: t('cancel', { ns: 'common' }),
       content: t('settingAgent.tools.connection.removeConfirm.desc'),
       okButtonProps: { danger: true },
-      okText: t('tools.northcxSkill.disconnect'),
+      okText: t('tools.connection.disconnect'),
       onOk: handleDisconnect,
     });
   };
@@ -79,7 +79,7 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
               disabled: !canEdit,
               icon: <Icon icon={Unplug} />,
               key: 'disconnect',
-              label: t('tools.northcxSkill.disconnect'),
+              label: t('tools.connection.disconnect'),
               onClick: confirmDisconnect,
             },
           ]}
@@ -92,7 +92,7 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
       <ActionIcon
         disabled={!canCreate || !canEdit}
         icon={Plus}
-        title={t('tools.northcxSkill.connect')}
+        title={t('tools.connection.connect')}
         onClick={() => {
           if (!canCreate || !canEdit) return;
           handleConnect();

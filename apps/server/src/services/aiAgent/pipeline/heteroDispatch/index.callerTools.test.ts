@@ -17,10 +17,8 @@ const mocks = vi.hoisted(() => ({
   readDeviceSystemInfo: vi.fn(),
   recordStart: vi.fn(),
   resolveDeviceDispatchAuthorizationFailure: vi.fn(),
-  resolveSandboxSessionConfig: vi.fn(),
   signHeteroOperationJWT: vi.fn(),
   signUserJWT: vi.fn(),
-  spawnHeteroSandbox: vi.fn(),
 }));
 
 vi.mock('@/server/services/agentRuntime/CompletionLifecycle', () => ({
@@ -78,12 +76,6 @@ vi.mock('@/database/models/device', () => ({
     };
   }),
 }));
-vi.mock('@/server/services/sandbox/session', () => ({
-  resolveSandboxSessionConfig: mocks.resolveSandboxSessionConfig,
-}));
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: mocks.spawnHeteroSandbox,
-}));
 vi.mock('../finalizeHeteroDispatchError', () => ({
   finalizeHeteroDispatchError: mocks.finalizeHeteroDispatchError,
 }));
@@ -101,7 +93,6 @@ const createDeps = (): HeteroDispatchDeps =>
   ({
     bindTopicWorkingDirectory: vi.fn().mockResolvedValue(undefined),
     db: {} as any,
-    getMarketService: vi.fn().mockRejectedValue(new Error('market unavailable')),
     messageModel: { query: vi.fn().mockResolvedValue([]) } as any,
     resolveDeviceWorkspaceId: vi.fn().mockResolvedValue(undefined),
     topicModel: {
@@ -175,7 +166,6 @@ beforeEach(() => {
   mocks.signUserJWT.mockResolvedValue('user-jwt');
   mocks.finalizeHeteroDispatchError.mockResolvedValue(true);
   mocks.resolveDeviceDispatchAuthorizationFailure.mockResolvedValue(undefined);
-  mocks.resolveSandboxSessionConfig.mockResolvedValue(undefined);
   mocks.dispatchAgentRun.mockResolvedValue({ success: true });
   mocks.readDeviceSystemInfo.mockResolvedValue({
     ok: true,
@@ -306,14 +296,13 @@ describe('dispatchHeteroAgent — caller tools', () => {
     );
   });
 
-  it('never falls back to the cloud sandbox', async () => {
+  it('does not run without a device', async () => {
     await dispatchHeteroAgent(
       createDeps(),
       createCtx({ heterogeneousProvider: { type: 'claude-code' } }),
       input,
     );
 
-    expect(mocks.spawnHeteroSandbox).not.toHaveBeenCalled();
     expect(mocks.dispatchAgentRun).not.toHaveBeenCalled();
   });
 
@@ -410,22 +399,6 @@ describe('dispatchHeteroAgent — caller tools', () => {
     const sent = mocks.dispatchAgentRun.mock.calls[0]![0];
     expect(sent).toMatchObject({ agentType: 'codex', runtimePrompt: 'none' });
     expect(sent).not.toHaveProperty('builtinTools');
-  });
-
-  it('tells the cloud sandbox to drop the lh guide on a runtimePrompt none run', async () => {
-    const deps = createDeps();
-    deps.getMarketService = vi.fn().mockResolvedValue({});
-    mocks.spawnHeteroSandbox.mockResolvedValue(undefined);
-
-    await dispatchHeteroAgent(deps, createCtx({ heterogeneousProvider: { type: 'claude-code' } }), {
-      ...input,
-      callerContexts: undefined,
-      callerTools: undefined,
-    });
-
-    expect(mocks.spawnHeteroSandbox).toHaveBeenCalledWith(
-      expect.objectContaining({ runtimePrompt: 'none' }),
-    );
   });
 
   it('refuses caller tools named like the northcx_cc tools mounted next to them', async () => {

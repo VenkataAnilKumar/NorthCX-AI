@@ -25,8 +25,6 @@ const { useFilesPaneLocation } = await import('../useFilesPaneLocation');
 
 const base = {
   activeAgentId: 'agent-1',
-  sandboxDirectory: '',
-  sandboxDirectoryKnown: false,
   topicId: 'tpc_1',
 };
 
@@ -42,9 +40,7 @@ describe('useFilesPaneLocation', () => {
       useFilesPaneLocation({
         ...base,
         filesystemEnvironmentAvailable: false,
-        isSandboxExecution: true,
-        sandboxDirectoryKnown: true,
-        sandboxInstanceId: 'instance-1',
+        sandboxTopicId: 'tpc_1',
       }),
     );
 
@@ -66,7 +62,6 @@ describe('useFilesPaneLocation', () => {
       useFilesPaneLocation({
         ...base,
         filesystemEnvironmentAvailable: true,
-        isSandboxExecution: false,
         workingDirectory: '/from-stale-device-list',
       }),
     );
@@ -78,7 +73,6 @@ describe('useFilesPaneLocation', () => {
       useFilesPaneLocation({
         ...base,
         filesystemEnvironmentAvailable: true,
-        isSandboxExecution: false,
         workingDirectory: '/from-stale-device-list',
       }),
     );
@@ -90,7 +84,6 @@ describe('useFilesPaneLocation', () => {
       useFilesPaneLocation({
         ...base,
         filesystemEnvironmentAvailable: true,
-        isSandboxExecution: false,
         remoteDeviceId: 'device-1',
         workingDirectory: undefined,
       }),

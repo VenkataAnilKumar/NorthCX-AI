@@ -111,7 +111,6 @@ import { useExtraWorkingSidebarTabs } from './useExtraWorkingSidebarTabs';
 import { useMcpAppSidebar } from './useMcpAppSidebar';
 import { useOpenMenuItems } from './useOpenMenuItems';
 import { useRetainAfterHide } from './useRetainAfterHide';
-import { useSandboxFilesDirectory } from './useSandboxFilesDirectory';
 import { useTabContextMenuItems } from './useTabContextMenuItems';
 import WorkspaceTab from './WorkspaceTab';
 import WorksSection from './WorksSection';
@@ -346,18 +345,8 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
   // Files/Review route a deviceId only for remote RPC; "This device" keeps Electron IPC.
   const remoteDeviceId = isDeviceMode ? agencyConfig.boundDeviceId : undefined;
   const isLocalExecution = effectiveTarget === 'local';
-  // A cloud-sandbox run that keeps files has a tree on the drive to show too.
-  const {
-    active: isSandboxExecution,
-    directory: sandboxDirectory,
-    directoryKnown: sandboxDirectoryKnown,
-    ephemeral: sandboxEphemeral,
-    instanceId: sandboxInstanceId,
-    topicId: sandboxTopicId,
-  } = useSandboxFilesDirectory(activeAgentId ?? '', {
-    isSandboxTarget: effectiveTarget === 'sandbox',
-    topicId,
-  });
+  // A cloud-sandbox run shows the conversation's own sandbox; a draft has none yet.
+  const sandboxTopicId = effectiveTarget === 'sandbox' ? topicId : undefined;
 
   const filesystemEnvironmentAvailable = isLocalExecution || isDeviceMode;
   const environmentWorkingDirectory = filesystemEnvironmentAvailable ? workingDirectory : undefined;
@@ -366,11 +355,7 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
   const { deviceId: filesDeviceId, directory: filesDirectory } = useFilesPaneLocation({
     activeAgentId,
     filesystemEnvironmentAvailable,
-    isSandboxExecution,
     remoteDeviceId,
-    sandboxDirectory,
-    sandboxDirectoryKnown,
-    sandboxInstanceId,
     sandboxTopicId,
     topicId,
     workingDirectory,
@@ -1007,8 +992,6 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
               deviceId={filesDeviceId}
               directory={filesDirectory}
               prefetch={activeTab === 'files' && (!showRightPanel || !contentReady)}
-              sandboxEphemeral={sandboxEphemeral}
-              sandboxInstanceId={isSandboxExecution ? sandboxInstanceId : undefined}
               sandboxTopicId={sandboxTopicId}
             />
             {contentReady && (

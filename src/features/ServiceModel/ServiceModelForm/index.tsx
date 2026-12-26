@@ -50,13 +50,7 @@ const DEFAULT_AGENT_ROW = 'defaultAgent';
 
 const ADVANCED_ANCHOR = 'service-model-advanced';
 
-/** Onboarding slots are internal and not shown. */
-type DisplaySlot = Exclude<
-  UserServiceModelConfigKey,
-  'onboardingTaskRecommender' | 'onboardingUnderstanding'
->;
-
-type RowKey = typeof DEFAULT_AGENT_ROW | DisplaySlot;
+type RowKey = typeof DEFAULT_AGENT_ROW | UserServiceModelConfigKey;
 
 /**
  * Each tier is a top-level picker with the tasks that follow it folded under
@@ -212,7 +206,7 @@ const ServiceModelForm = ({ scope = 'personal' }: ServiceModelFormProps) => {
 
   /** 「全部恢复」 for one tier: its pinned tasks follow the tier again; disabled ones stay off. */
   const restoreTier = (section: ServiceModelTier, rows: RowKey[]) => {
-    const slots = rows.filter((row): row is DisplaySlot => row !== DEFAULT_AGENT_ROW);
+    const slots = rows.filter((row): row is UserServiceModelConfigKey => row !== DEFAULT_AGENT_ROW);
     const columns: Parameters<typeof replaceServiceModelSettings>[0] = {
       systemAgent: restoreAllSlots(storedSystemAgent, defaults, slots, { skipSlots }),
     };

@@ -1,31 +1,12 @@
 'use client';
 
-import { createStaticStyles, cssVar, Flexbox, Icon, responsive, Text } from '@lobehub/ui';
-import { RefreshCw } from 'lucide-react';
+import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { TaskTemplateCard } from '@/features/RecommendTaskTemplates/TaskTemplateCard';
-import { TaskTemplateCardSkeleton } from '@/features/RecommendTaskTemplates/TaskTemplateCardSkeleton';
-import { useDailyBriefRecommendationsUI } from '@/features/RecommendTaskTemplates/useDailyBriefRecommendationsUI';
 import WideScreenContainer from '@/features/WideScreenContainer';
-import { densityVars } from '@/styles/densityVars';
 
 import CreateTaskInlineEntry from './CreateTaskInlineEntry';
-
-const EMPTY_STATE_RECOMMEND_COUNT = 10;
-
-const styles = createStaticStyles(({ css }) => ({
-  grid: css`
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: ${densityVars.contentGap};
-
-    ${responsive.md} {
-      grid-template-columns: 1fr;
-    }
-  `,
-}));
 
 interface EmptyStateProps {
   /** When set, scopes task creation to this agent and locks the assignee. */
@@ -34,8 +15,6 @@ interface EmptyStateProps {
 
 const EmptyState = memo<EmptyStateProps>(({ agentId }) => {
   const { t } = useTranslation('chat');
-  const { t: tCommon } = useTranslation('common');
-  const templatesState = useDailyBriefRecommendationsUI({ count: EMPTY_STATE_RECOMMEND_COUNT });
 
   return (
     <WideScreenContainer
@@ -52,45 +31,6 @@ const EmptyState = memo<EmptyStateProps>(({ agentId }) => {
       </Flexbox>
 
       <CreateTaskInlineEntry agentId={agentId} lockAssignee={!!agentId} variant={'hero'} />
-
-      {templatesState.mode !== 'hidden' && (
-        <Flexbox gap={12}>
-          <Flexbox horizontal align={'center'} justify={'space-between'}>
-            <Text fontSize={13} type={'secondary'} weight={500}>
-              {t('taskList.emptyHero.templatesTitle')}
-            </Text>
-            {templatesState.mode === 'cards' && (
-              <Flexbox
-                horizontal
-                align={'center'}
-                gap={4}
-                style={{ color: cssVar.colorTextDescription, cursor: 'pointer', fontSize: 12 }}
-                onClick={templatesState.onRefresh}
-              >
-                <Icon icon={RefreshCw} />
-                <Text fontSize={12}>{tCommon('taskTemplate.action.refresh.button')}</Text>
-              </Flexbox>
-            )}
-          </Flexbox>
-          <div className={styles.grid}>
-            {templatesState.mode === 'skeleton'
-              ? Array.from({ length: templatesState.skeletonCount }).map((_, i) => (
-                  <TaskTemplateCardSkeleton
-                    descriptionRows={2}
-                    key={`task-template-skeleton-${i}`}
-                  />
-                ))
-              : templatesState.templates.map((tmpl) => (
-                  <TaskTemplateCard
-                    key={tmpl.id}
-                    template={tmpl}
-                    onCreated={templatesState.onCreated}
-                    onDismiss={templatesState.onDismiss}
-                  />
-                ))}
-          </div>
-        </Flexbox>
-      )}
     </WideScreenContainer>
   );
 });

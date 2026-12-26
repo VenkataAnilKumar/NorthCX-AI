@@ -491,7 +491,6 @@ export default {
   'credits.topUp.upgradeSuffix': 'to save ${{savings}}',
   'credits.topUp.validityMonths': '{{months}} months',
   'header.desc': 'Usage and subscription management',
-  'header.title': 'Billing',
   'limitation.chat.budgetReady.action': 'Continue chatting',
   'limitation.chat.budgetReady.desc': 'Your available balance now covers this request.',
   'limitation.chat.budgetReady.title': 'Balance ready',

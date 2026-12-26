@@ -1,7 +1,6 @@
 export default {
   'addFolder': 'Create folder',
   'addLibrary': 'Add',
-  'addPage': 'Create page',
   'canvasStorage.delete.content':
     'This deletes every version and file of “{{title}}” and frees {{size}}. This can’t be undone.',
   'canvasStorage.delete.contentNoSize':
@@ -96,16 +95,6 @@ export default {
   'docs.section.drive': 'Drive',
   'docs.section.home': 'Home',
   'docs.section.library': 'Knowledge bases',
-  'drive.migration.current':
-    'This conversation still uses sandbox storage. Move the files you want to keep to a cloud machine.',
-  'drive.migration.switch':
-    'This drive is read-only. Choose a cloud machine or temporary sandbox to continue this conversation.',
-  'drive.migration.export':
-    'This drive is read-only. Download files and folders here, then copy them to your cloud machine.',
-  'drive.migration.grace':
-    'Move your files to a cloud machine by {{date}}. After that time you can still browse and download this drive.',
-  'drive.migration.openDevices': 'Manage cloud machines',
-  'drive.migration.unavailable': 'Sandbox storage is closed to new drives.',
   'docs.section.sandboxMigration': 'Sandbox storage migration',
   'docs.section.sandboxStorage': 'Sandbox storage',
   'docs.section.works': 'Works',
@@ -292,9 +281,6 @@ export default {
   'imageViewer.zoomOut': 'Zoom out',
   'pageEditor.addIcon': 'Add icon',
   'pageEditor.agentEditing': 'Assistant is editing the page…',
-  'pageEditor.agentUnavailable.connectMarket': 'Connect Market',
-  'pageEditor.agentUnavailable.marketUnauthorized':
-    'The assistant edits pages in the cloud sandbox. Connect your Market account to let it edit this page.',
   'pageEditor.agentUnavailable.noGateway':
     "The assistant can't edit pages until Gateway Mode is on. Ask your admin to turn it on.",
   'pageEditor.agentUnavailable.sandboxUnconfigured':

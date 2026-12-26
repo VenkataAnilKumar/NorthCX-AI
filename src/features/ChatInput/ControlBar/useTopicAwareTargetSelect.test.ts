@@ -193,15 +193,13 @@ describe('useTopicAwareTargetSelect', () => {
   it('leaves the target untouched when the binding cannot be checked', async () => {
     state.topics['pane-topic'] = {};
     state.getTopicDetail.mockRejectedValueOnce(new Error('offline'));
-    const afterApply = vi.fn();
     const { result } = renderSelect('pane-topic');
 
-    await act(() => result.current.selectTarget('sandbox', undefined, undefined, afterApply));
+    await act(() => result.current.selectTarget('sandbox'));
 
     expect(state.showError).toHaveBeenCalledWith('saveAgentConfigFail');
     expect(state.selectExecutionTarget).not.toHaveBeenCalled();
     expect(state.updateTopicMetadata).not.toHaveBeenCalled();
-    expect(afterApply).not.toHaveBeenCalled();
   });
 
   // Moving a topic drops its CLI session and cwd, so it must hit the given topic.
@@ -373,40 +371,6 @@ describe('useTopicAwareTargetSelect', () => {
     });
   });
 
-  // T-14161: the persistent-sandbox row moves the conversation onto the drive
-  // only once the target is really switched.
-  describe('afterApply', () => {
-    it('runs once the target is saved', async () => {
-      const afterApply = vi.fn(async () => {});
-      const { result } = renderSelect(null);
-
-      await act(() => result.current.selectTarget('sandbox', undefined, undefined, afterApply));
-
-      expect(afterApply).toHaveBeenCalledTimes(1);
-    });
-
-    it('does not run when the target was not saved', async () => {
-      state.selectExecutionTarget.mockResolvedValue(false);
-      const afterApply = vi.fn(async () => {});
-      const { result } = renderSelect(null);
-
-      await act(() => result.current.selectTarget('sandbox', undefined, undefined, afterApply));
-
-      expect(afterApply).not.toHaveBeenCalled();
-    });
-
-    it('waits for a topic on another machine to be moved, and not before', async () => {
-      const afterApply = vi.fn(async () => {});
-      const { result } = renderSelect('pane-topic');
-
-      await act(() => result.current.selectTarget('sandbox', undefined, undefined, afterApply));
-      // Asked first; a cancelled move changes nothing.
-      expect(afterApply).not.toHaveBeenCalled();
-
-      await act(() => state.confirmModal.mock.calls[0][0].onOk());
-      expect(afterApply).toHaveBeenCalledTimes(1);
-    });
-  });
   // Switching devices in a new conversation must land on "Not selected"
   // instead of a path from an earlier pick showing up next to the new device.
   describe('working directory on a device switch', () => {

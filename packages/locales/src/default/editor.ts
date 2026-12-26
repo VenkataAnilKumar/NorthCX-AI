@@ -48,7 +48,6 @@ export default {
   'modifier.rejectAll': 'Revert all',
   'actionTag.category.agentSkill': 'Assistant skill',
   'actionTag.category.command': 'Command',
-  'actionTag.category.credential': 'Credential',
   'actionTag.category.projectSkill': 'Project skill',
   'actionTag.category.skill': 'Skill',
   'actionTag.category.tool': 'Tool',
@@ -56,8 +55,6 @@ export default {
     "Loads a skill bundle from this assistant's documents for the request.",
   'actionTag.tooltip.clickToView': 'Click to view details',
   'actionTag.tooltip.command': 'Runs a client-side slash command before sending.',
-  'actionTag.tooltip.credential':
-    'A saved credential from your vault. The assistant can use it for this request but never sees its value.',
   'actionTag.tooltip.projectSkill':
     "Sent as a slash invocation so the assistant's CLI runs the matching project skill.",
   'actionTag.tooltip.skill': 'Loads a reusable skill package for this request.',

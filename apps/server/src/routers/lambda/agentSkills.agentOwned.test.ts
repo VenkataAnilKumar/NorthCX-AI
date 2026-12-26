@@ -57,16 +57,11 @@ vi.mock('@/database/repositories/agentSkillDeletion', () => ({
 }));
 vi.mock('@/database/models/file', () => ({ FileModel: class {} }));
 vi.mock('@/server/services/file', () => ({ FileService: class {} }));
-vi.mock('@/server/services/market', () => ({ MarketService: class {} }));
 vi.mock('@/server/services/skill', () => ({
   SkillImporter: class {},
   SkillImportError: class extends Error {},
   SkillResourceError: class extends Error {},
   SkillResourceService: class {},
-}));
-vi.mock('@/server/services/skill/vaultGitHubToken', () => ({
-  resolveVaultGitHubToken: vi.fn(),
-  workspaceOwned: vi.fn(),
 }));
 vi.mock('@/server/services/skillRegistry', () => {
   class SkillRegistryError extends Error {

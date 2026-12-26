@@ -10,7 +10,7 @@ import { authedProcedure } from '@/libs/trpc/lambda';
 import { trpc } from '@/libs/trpc/lambda/init';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import { isPersonSession } from '@/server/routers/lambda/vault';
+import { isPersonSession } from '@/server/routers/lambda/_helpers/personSession';
 
 import { type NorthCXClient, NorthCXError, northcxMcpUrl } from './client';
 

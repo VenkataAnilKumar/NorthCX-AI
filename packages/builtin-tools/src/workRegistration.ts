@@ -8,7 +8,6 @@ import type {
   PluginApiWorkResourceType,
   RegisterCanvasWorkParams,
   RegisterDocumentWorkParams,
-  RegisterSkillToolResultWorkParams,
   RegisterTaskWorkParams,
   WorkRegistrationIntent,
   WorkTaskTarget,
@@ -283,7 +282,6 @@ export interface WorkRegistrationPorts {
    */
   deleteDocumentWork?: (params: DeleteDocumentWorkParams) => Promise<unknown>;
   deleteTaskWork: (params: DeleteTaskWorkParams) => Promise<unknown>;
-  handleSkillToolResult: (params: RegisterSkillToolResultWorkParams) => Promise<unknown>;
   registerCanvas?: (params: RegisterCanvasWorkParams) => Promise<unknown>;
   registerDocument: (params: RegisterDocumentWorkParams) => Promise<unknown>;
   registerTask: (params: RegisterTaskWorkParams) => Promise<unknown>;
@@ -306,11 +304,10 @@ export interface WorkRegistrationProvenance {
   toolCallId?: string;
   /**
    * Tool/plugin identifier that produced this registration (the tool payload's
-   * `identifier`). Skills stamp their own provider DB-side, so this is unused
-   * for the skill branch.
+   * `identifier`).
    */
   toolIdentifier: string;
-  /** Fallback concrete tool name for task Works; skills/documents carry their own. */
+  /** Fallback concrete tool name for task Works; documents carry their own. */
   toolName: string;
   topicId?: string;
 }
@@ -465,39 +462,6 @@ const dispatchCanvasWorkIntent = async (
   });
 };
 
-const dispatchSkillWorkIntent = async (
-  intent: WorkRegistrationIntentFor<'skill'>,
-  ports: WorkRegistrationPorts,
-  provenance: WorkRegistrationProvenance,
-): Promise<void> => {
-  const {
-    agentId,
-    cumulativeCost,
-    cumulativeUsage,
-    rootOperationId,
-    messageId,
-    threadId,
-    toolCallId,
-    topicId,
-  } = provenance;
-
-  // Skill providers (Linear / GitHub) normalize the untruncated payload into a Work.
-  await ports.handleSkillToolResult({
-    agentId,
-    args: intent.args,
-    cumulativeCost,
-    cumulativeUsage,
-    data: intent.data,
-    provider: intent.provider,
-    rootOperationId,
-    messageId,
-    threadId,
-    toolCallId,
-    toolName: intent.toolName,
-    topicId,
-  });
-};
-
 /**
  * Single extension point for Work registration types. Each adapter owns both
  * sides of the serializable intent boundary: builtin result resolution (when
@@ -511,9 +475,6 @@ export const WORK_REGISTRATION_ADAPTERS = {
   document: {
     dispatch: dispatchDocumentWorkIntent,
     resolve: resolveDocumentWorkIntent,
-  },
-  skill: {
-    dispatch: dispatchSkillWorkIntent,
   },
   task: {
     dispatch: dispatchTaskWorkIntent,

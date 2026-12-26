@@ -30,12 +30,6 @@ const { mockDeviceProxy } = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
-}));
-
 vi.mock('@/database/models/message', () => ({
   MessageModel: vi.fn().mockImplementation(function () {
     return {
@@ -104,19 +98,6 @@ vi.mock('@/database/models/topic', () => ({
   }),
 }));
 
-const { mockResolveProjectDirectory, mockResolveProjectDirectoryForTopic } = vi.hoisted(() => ({
-  mockResolveProjectDirectory: vi.fn(),
-  mockResolveProjectDirectoryForTopic: vi.fn().mockResolvedValue(undefined),
-}));
-vi.mock('@/database/models/projectWorkingDirectory', () => ({
-  ProjectWorkingDirectoryModel: vi.fn().mockImplementation(function () {
-    return {
-      resolve: mockResolveProjectDirectory,
-      resolveForTopic: mockResolveProjectDirectoryForTopic,
-    };
-  }),
-}));
-
 vi.mock('@/database/models/thread', () => ({
   ThreadModel: vi.fn().mockImplementation(function () {
     return {
@@ -131,14 +112,6 @@ vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return {
       createOperation: mockCreateOperation,
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));

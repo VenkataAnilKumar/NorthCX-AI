@@ -1,9 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAgentStoreState } from '@/store/agent';
-import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
-import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
+import { composioStoreSelectors } from '@/store/tool/selectors';
 
 import type { IAgentService } from '../types';
 import { AgentManagerRuntime } from './index';
@@ -118,9 +116,6 @@ vi.mock('@/store/tool/selectors', () => ({
   composioStoreSelectors: {
     getServers: vi.fn(() => []),
   },
-  northcxSkillStoreSelectors: {
-    getServers: vi.fn(() => []),
-  },
   pluginSelectors: {
     getInstalledPluginById: vi.fn(() => () => null),
     isPluginInstalled: vi.fn(() => () => false),
@@ -143,7 +138,6 @@ describe('AgentManagerRuntime', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(composioStoreSelectors.getServers).mockReturnValue([]);
-    vi.mocked(northcxSkillStoreSelectors.getServers).mockReturnValue([]);
     Reflect.deleteProperty(window, 'global_serverConfigStore');
     runtime = new AgentManagerRuntime({ agentService: mockAgentService });
   });
@@ -750,49 +744,6 @@ describe('AgentManagerRuntime', () => {
 
   describe('installPlugin', () => {
     /** @example An unqualified GitHub install selects the canonical NorthCX owner. */
-    it('routes colliding connector identifiers to NorthCX', async () => {
-      // ROOT CAUSE:
-      //
-      // Official connector installation used to check the Composio catalog first.
-      // Because GitHub existed in both catalogs, the agent builder opened Composio
-      // even though the generic connector catalog assigns GitHub to NorthCX.
-      //
-      // We fixed this by resolving the shared catalog owner before dispatching
-      // to either authorization runtime.
-      window.global_serverConfigStore = {
-        getState: () => ({
-          serverConfig: { enableComposio: true, enableNorthCXSkill: true },
-        }),
-      } as unknown as NonNullable<typeof window.global_serverConfigStore>;
-      vi.mocked(composioStoreSelectors.getServers).mockReturnValue([
-        {
-          appSlug: 'GITHUB',
-          authConfigId: 'auth-config-id',
-          connectedAccountId: 'connected-account-id',
-          createdAt: 1,
-          identifier: 'github',
-          label: 'GitHub',
-          status: ComposioServerStatus.ACTIVE,
-        },
-      ]);
-      vi.mocked(northcxSkillStoreSelectors.getServers).mockReturnValue([
-        {
-          identifier: 'github',
-          isConnected: true,
-          name: 'GitHub',
-          status: NorthCXSkillStatus.CONNECTED,
-        },
-      ]);
-
-      const result = await runtime.installPlugin('agent-id', {
-        identifier: 'github',
-      });
-
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('Successfully enabled NorthCXSkill provider');
-      expect(result.state).toMatchObject({ isNorthCXSkill: true, pluginId: 'github' });
-    });
-
     it('should install builtin tool', async () => {
       const result = await runtime.installPlugin('agent-id', {
         identifier: 'northcx-web-browsing',

@@ -14,7 +14,6 @@ const {
   mockGetAgentConfig,
   mockGetAgentSkills,
   mockGetComposioManifests,
-  mockGetNorthCXSkillManifests,
   mockHasDocuments,
   mockListUserSkillCatalog,
   mockLoadUserSkills,
@@ -34,7 +33,6 @@ const {
   mockGetAgentConfig: vi.fn(),
   mockGetAgentSkills: vi.fn().mockResolvedValue([]),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockHasDocuments: vi.fn().mockResolvedValue(false),
   mockListUserSkillCatalog: vi.fn().mockResolvedValue([]),
   mockLoadUserSkills: vi.fn().mockResolvedValue([]),
@@ -43,12 +41,6 @@ const {
   mockPluginQuery: vi.fn().mockResolvedValue([]),
   mockSkillFindAll: vi.fn().mockResolvedValue({ data: [], total: 0 }),
   mockSkillFindByIds: vi.fn().mockResolvedValue([]),
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
@@ -160,14 +152,6 @@ vi.mock('@/database/models/thread', () => ({
 vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(function () {
     return { createOperation: mockCreateOperation };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
-    };
   }),
 }));
 

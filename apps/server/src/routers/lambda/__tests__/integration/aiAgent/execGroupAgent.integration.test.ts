@@ -44,15 +44,6 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-// Mock MarketService to prevent real HTTP requests to market API
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-    };
-  }),
-}));
-
 let serverDB: NorthCXDatabase;
 let userId: string;
 let testAgentId: string;

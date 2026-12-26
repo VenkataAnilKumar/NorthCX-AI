@@ -47,7 +47,7 @@ describe('OIDC default clients', () => {
     expect(ids).not.toContain('lobot-mobile');
   });
 
-  it('trust no mobile app or marketplace until one is set up', async () => {
+  it('trust no mobile app until one is set up', async () => {
     const names = await loadClientNames();
 
     expect(Object.keys(names)).toEqual(['northcx-desktop', 'northcx-cli']);

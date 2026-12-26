@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeGithubShellToolResult, normalizeGithubToolResult } from '../githubToolResult';
+import { normalizeGithubShellToolResult } from '../githubToolResult';
 
 const shell = (
   command: string,
@@ -142,15 +142,6 @@ describe('normalizeGithubShellToolResult (pull request lifecycle)', () => {
 
     expect(operation?.params.status).toBeUndefined();
     expect(operation?.params.patchFields).not.toContain('status');
-  });
-
-  it('leaves the github skill runCommand surface without lifecycle commands', () => {
-    expect(
-      normalizeGithubToolResult({
-        data: { command: 'gh pr merge 12 -R northcx/northcx', exitCode: 0, output: '' },
-        toolName: 'runCommand',
-      }),
-    ).toBeNull();
   });
 
   it('links but does not claim merged when gh only queued the merge or printed nothing', () => {

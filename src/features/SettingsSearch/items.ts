@@ -89,7 +89,6 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
   ],
   [SettingsTabs.Webhooks]: ['webhooks', 'webhook url', 'callback', 'http trigger'],
   [SettingsTabs.Credits]: ['credits', 'balance', 'top up', 'recharge', 'buy credits'],
-  [SettingsTabs.Creds]: ['vault', 'credentials', 'secrets', 'passwords', 'oauth'],
   [SettingsTabs.Hotkey]: ['hotkey', 'shortcut', 'keyboard'],
   [SettingsTabs.Connector]: [
     'mcp',
@@ -194,7 +193,6 @@ export const TAB_SEARCH_KEYWORDS_KEYS: Partial<Record<string, string>> = {
   [SettingsTabs.Billing]: 'settingsSearch.tabKeywords.billing',
   [SettingsTabs.Conversation]: 'settingsSearch.tabKeywords.conversation',
   [SettingsTabs.Credits]: 'settingsSearch.tabKeywords.credits',
-  [SettingsTabs.Creds]: 'settingsSearch.tabKeywords.creds',
   [SettingsTabs.Labels]: 'settingsSearch.tabKeywords.labels',
   [SettingsTabs.Hotkey]: 'settingsSearch.tabKeywords.hotkey',
   [SettingsTabs.Connector]: 'settingsSearch.tabKeywords.connector',

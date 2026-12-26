@@ -16,9 +16,8 @@ export default {
   'error.retry': 'Reload',
   'error.title': 'Oops, something went wrong..',
   'fetchError.title': 'Request failed',
-  'import.github.access':
-    'Couldn’t open this repository or branch. Check the link and your GitHub account’s access.',
-  'import.github.connect': 'Private repositories need a GitHub account with read access.',
+  'import.github.notFound':
+    'Couldn’t open this repository or branch. Check the link. Only public repositories can be imported; for a private one, upload the skill as a .zip or .skill file.',
   'import.importConfigFile.description': 'Error reason: {{reason}}',
   'import.importConfigFile.title': 'Import failed',
   'import.incompatible.description':

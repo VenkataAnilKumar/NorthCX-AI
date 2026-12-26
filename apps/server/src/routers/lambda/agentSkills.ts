@@ -10,9 +10,8 @@ import { AgentSkillModel } from '@/database/models/agentSkill';
 import { FileModel } from '@/database/models/file';
 import { AgentSkillDeletionRepository } from '@/database/repositories/agentSkillDeletion';
 import { router } from '@/libs/trpc/lambda';
-import { resolveMarketUserContext, serverDatabase } from '@/libs/trpc/lambda/middleware';
+import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { FileService } from '@/server/services/file';
-import { MarketService } from '@/server/services/market';
 import {
   SkillImporter,
   SkillImportError,
@@ -21,7 +20,6 @@ import {
   SkillResourceError,
   SkillResourceService,
 } from '@/server/services/skill';
-import { resolveVaultGitHubToken, workspaceOwned } from '@/server/services/skill/vaultGitHubToken';
 import { renderSkillIndexContent } from '@/server/services/skillManagement/frontmatter';
 import { SkillRegistryError, SkillRegistryService } from '@/server/services/skillRegistry';
 
@@ -39,11 +37,6 @@ const skillImportErrorToTRPCCode = (
   | 'FORBIDDEN'
   | 'PRECONDITION_FAILED' => {
   switch (code) {
-    case 'CONNECT_GITHUB': {
-      return 'PRECONDITION_FAILED';
-    }
-
-    case 'GITHUB_ACCESS':
     case 'NOT_FOUND':
     case 'FILE_NOT_FOUND': {
       return 'NOT_FOUND';
@@ -147,39 +140,11 @@ const skillProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =>
   const workspaceId = ctx.workspaceId ?? undefined;
   const skillModel = new AgentSkillModel(ctx.serverDB, ctx.userId, workspaceId);
 
-  const githubProxy: MarketService['proxyOAuthRequest'] = async (request) => {
-    const { marketAccessToken, marketUserInfo } = await resolveMarketUserContext(ctx);
-    const market = new MarketService({
-      // Keep the workspace claim on trusted requests and personal bearer tokens in personal mode.
-      accessToken: workspaceId ? undefined : (marketAccessToken ?? ctx.marketAccessToken),
-      userInfo: marketUserInfo,
-    });
-    return market.proxyOAuthRequest(request);
-  };
-
-  // Read lazily: only a repository the anonymous request cannot read asks the Vault.
-  const githubToken = async () => {
-    const { marketAccessToken, marketUserInfo } = await resolveMarketUserContext(ctx);
-    const market = new MarketService({
-      accessToken: marketAccessToken ?? ctx.marketAccessToken,
-      userInfo: marketUserInfo,
-    }).market;
-    return resolveVaultGitHubToken([
-      market.creds,
-      ...(workspaceId ? [workspaceOwned(market.organizations.creds({ workspaceId }))] : []),
-    ]);
-  };
-
   return opts.next({
     ctx: {
-      githubProxy,
-      githubToken,
       fileModel: new FileModel(ctx.serverDB, ctx.userId, workspaceId),
       fileService: new FileService(ctx.serverDB, ctx.userId, workspaceId),
-      skillImporter: new SkillImporter(ctx.serverDB, ctx.userId, workspaceId, {
-        githubProxy,
-        githubToken,
-      }),
+      skillImporter: new SkillImporter(ctx.serverDB, ctx.userId, workspaceId),
       skillModel,
     },
   });
@@ -201,8 +166,6 @@ const skillWriteProcedure = skillProcedure
     return opts.next({
       ctx: {
         skillImporter: new SkillImporter(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined, {
-          githubProxy: ctx.githubProxy,
-          githubToken: ctx.githubToken,
           workspaceRole: (ctx as { workspaceRole?: string }).workspaceRole,
         }),
       },

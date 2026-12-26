@@ -1,5 +1,4 @@
 import { getServerFeatureFlagsValue } from '@/config/featureFlags';
-import { appEnv } from '@/envs/app';
 import { fileEnv } from '@/envs/file';
 import { pythonEnv } from '@/envs/python';
 import { getServerGlobalConfig } from '@/server/globalConfig';

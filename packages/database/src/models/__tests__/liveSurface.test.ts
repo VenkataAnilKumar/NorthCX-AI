@@ -17,7 +17,6 @@ const workspaceId = 'live-surface-workspace';
 const sandbox: LiveSurfaceSandboxSpec = {
   allowedNetworkDomains: ['api.example.com'],
   command: ['python3', 'fetch.py'],
-  credentialKeys: ['EXAMPLE_TOKEN'],
   entryFile: 'fetch.py',
   files: { 'fetch.py': 'print("{}")' },
   runtime: 'cloud_sandbox',

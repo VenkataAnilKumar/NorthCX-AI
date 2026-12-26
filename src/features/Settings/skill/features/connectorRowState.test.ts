@@ -1,14 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
-
-import {
-  canReplaceBorrowedAuthorization,
-  isAuthorizedForScope,
-  isSettledByConnection,
-  useConnectorManageGate,
-} from './connectorRowState';
+import { isSettledByConnection, useConnectorManageGate } from './connectorRowState';
 
 const mocks = vi.hoisted(() => ({
   connectors: [] as Array<{ identifier: string; userId?: string }>,
@@ -71,55 +64,5 @@ describe('isSettledByConnection', () => {
 
   it('keeps any failure while not connected', () => {
     expect(isSettledByConnection(false, { action: 'connect', code: 'FORBIDDEN' })).toBe(false);
-  });
-});
-
-describe('isAuthorizedForScope', () => {
-  const server = { identifier: 'github', isConnected: true, name: 'GitHub' };
-
-  it('should count a row connected by its own authorization', () => {
-    expect(isAuthorizedForScope({ ...server, status: NorthCXSkillStatus.CONNECTED })).toBe(true);
-  });
-
-  it('should keep waiting while the workspace still borrows a personal authorization', () => {
-    expect(
-      isAuthorizedForScope({
-        ...server,
-        reference: { sourceUserId: 'user_owner' },
-        status: NorthCXSkillStatus.CONNECTED,
-      }),
-    ).toBe(false);
-  });
-
-  it('should not count a missing or unconnected row', () => {
-    expect(isAuthorizedForScope(undefined)).toBe(false);
-    expect(isAuthorizedForScope({ ...server, status: NorthCXSkillStatus.NOT_CONNECTED })).toBe(
-      false,
-    );
-  });
-});
-
-describe('canReplaceBorrowedAuthorization', () => {
-  const borrowed = {
-    identifier: 'github',
-    isConnected: true,
-    name: 'GitHub',
-    reference: { sourceUserId: 'user_owner' },
-    status: NorthCXSkillStatus.CONNECTED,
-  };
-
-  it('should let an admin replace a borrowed personal authorization', () => {
-    expect(canReplaceBorrowedAuthorization(borrowed, true)).toBe(true);
-  });
-
-  it('should hide the replacement from members who cannot manage the connection', () => {
-    expect(canReplaceBorrowedAuthorization(borrowed, false)).toBe(false);
-  });
-
-  it('should not offer replacing a connection the workspace authorized itself', () => {
-    expect(canReplaceBorrowedAuthorization({ ...borrowed, reference: undefined }, true)).toBe(
-      false,
-    );
-    expect(canReplaceBorrowedAuthorization(undefined, true)).toBe(false);
   });
 });

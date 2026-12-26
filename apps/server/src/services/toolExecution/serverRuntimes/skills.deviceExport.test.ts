@@ -64,7 +64,6 @@ vi.mock('./skillActivation', () => ({
   }),
 }));
 vi.mock('@/server/services/sandbox', () => ({ resolveSandboxSessionConfig: async () => ({}) }));
-vi.mock('./sandboxMarket', () => ({ createSandboxMarketService: () => ({}) }));
 
 let root: string;
 /** Holds the device's agent credential store and files outside any working directory. */

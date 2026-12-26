@@ -25,13 +25,15 @@ const toolState = {
   agentSkillListMap: { all: [{ identifier: 'library-skill' }] },
   builtinSkills: [{ identifier: 'builtin-skill' }],
   builtinTools: [{ identifier: 'northcx-image-generation' }],
-  composioServers: [{ identifier: 'gmail', status: 'active' }],
+  composioServers: [
+    { identifier: 'gmail', status: 'active' },
+    { identifier: 'linear', status: 'active' },
+  ],
   connectors: [
     { identifier: 'custom-mcp', sourceType: 'custom', isEnabled: true, status: 'connected' },
     { identifier: 'northcx-image-generation' },
   ],
   installedPlugins: [{ identifier: 'community-mcp' }, { identifier: 'library-skill' }],
-  northcxSkillServers: [{ identifier: 'linear', status: 'connected' }],
 } as unknown as ToolStoreState;
 
 describe('getConnectorIdentifiers', () => {

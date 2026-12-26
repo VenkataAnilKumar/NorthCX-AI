@@ -6,7 +6,6 @@ import { createServerContextFactProviders } from './index';
 const {
   agentDocumentsConstructor,
   connectorQueryPublic,
-  credsList,
   findById,
   getAgentContextDocuments,
   getInfoForAIGeneration,
@@ -16,21 +15,12 @@ const {
 } = vi.hoisted(() => ({
   agentDocumentsConstructor: vi.fn(),
   connectorQueryPublic: vi.fn(async () => [] as unknown[]),
-  credsList: vi.fn(),
   findById: vi.fn(),
   getAgentContextDocuments: vi.fn(),
   getInfoForAIGeneration: vi.fn(),
   getUserSettings: vi.fn(),
   loadConnectedComposioIds: vi.fn(),
   pluginQuery: vi.fn(),
-}));
-
-const mockResolveSandboxSessionConfig = vi.hoisted(() =>
-  vi.fn(async (_input?: any): Promise<any> => ({ claim: null, mode: 'ephemeral' })),
-);
-
-vi.mock('@/server/services/sandbox', () => ({
-  resolveSandboxSessionConfig: mockResolveSandboxSessionConfig,
 }));
 
 vi.mock('@/database/models/user', () => ({
@@ -77,14 +67,6 @@ vi.mock('@/server/services/redis', () => ({
   redisService: { agentDocumentIndex: { get: redisIndexGet, set: redisIndexSet } },
 }));
 vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.test' } }));
-vi.mock('@/server/services/market', () => ({
-  MarketService: class {
-    market = {
-      creds: { list: credsList },
-      organizations: { creds: () => ({ list: credsList }) },
-    };
-  },
-}));
 
 const { aiInfraArgs, getAiProviderRuntimeState, getHiddenBuiltinModelsForUser, loadModels } =
   vi.hoisted(() => ({
@@ -127,54 +109,6 @@ const source = (state: Record<string, unknown> = {}) => ({
 });
 
 describe('createServerContextFactProviders', () => {
-  describe('listCredentials', () => {
-    const frozen = {
-      credentials: [{ key: 'OPENAI', name: 'OpenAI', type: 'apiKey' }],
-      workspaceId: 'ws-1',
-    };
-
-    it('does not resolve live or frozen credentials for a substitute connector', async () => {
-      const providers = createServerContextFactProviders(
-        source({
-          operationCredentials: frozen,
-          toolSourceMap: { 'northcx-creds': 'mcp' },
-        }),
-      );
-      await expect(providers.listCredentials!({ workspaceId: 'ws-1' })).resolves.toBeUndefined();
-      await expect(providers.listCredentials!({})).resolves.toBeUndefined();
-      expect(credsList).not.toHaveBeenCalled();
-    });
-
-    it('answers from the run snapshot without asking the Market API', async () => {
-      const providers = createServerContextFactProviders(source({ operationCredentials: frozen }));
-
-      await expect(providers.listCredentials!({ workspaceId: 'ws-1' })).resolves.toEqual(
-        frozen.credentials,
-      );
-      expect(credsList).not.toHaveBeenCalled();
-      expect(getUserSettings).not.toHaveBeenCalled();
-    });
-
-    it('reads live when the snapshot was taken in another scope', async () => {
-      getUserSettings.mockResolvedValue({ market: { accessToken: 't' } });
-      credsList.mockResolvedValue({ data: [{ key: 'LIVE', name: 'Live', type: 'apiKey' }] });
-      const providers = createServerContextFactProviders(source({ operationCredentials: frozen }));
-
-      await expect(providers.listCredentials!({ workspaceId: undefined })).resolves.toEqual([
-        expect.objectContaining({ key: 'LIVE' }),
-      ]);
-      expect(credsList).toHaveBeenCalledTimes(1);
-    });
-
-    it('reads live when the run has no snapshot', async () => {
-      credsList.mockResolvedValue({ data: [] });
-      const providers = createServerContextFactProviders(source());
-
-      await expect(providers.listCredentials!({ workspaceId: 'ws-1' })).resolves.toEqual([]);
-      expect(credsList).toHaveBeenCalled();
-    });
-  });
-
   it('answers nothing without a database or user', () => {
     expect(createServerContextFactProviders({ ctx: {} as never, state: {} as never })).toEqual({});
   });
@@ -195,29 +129,6 @@ describe('createServerContextFactProviders', () => {
       topicFindById.mockReset();
       canViewTopic.mockReset();
       getUserSettings.mockReset();
-      credsList.mockReset();
-      mockResolveSandboxSessionConfig.mockReset();
-    });
-
-    it('shares one run topic read between topic facts and sandbox resolution', async () => {
-      topicFindById.mockResolvedValue(topicRow('tpc_run'));
-      mockResolveSandboxSessionConfig.mockImplementationOnce(async (input: any) => {
-        await input.topic?.();
-        return { claim: { key: 'k', quotaBytes: 1 }, mode: 'drive' as const };
-      });
-      const providers = createServerContextFactProviders(
-        source({ origin: { topicId: 'tpc_run' } }),
-      );
-
-      const [found, persistence] = await Promise.all([
-        providers.findTopic!('tpc_run'),
-        providers.resolveSandboxPersistence!(),
-      ]);
-
-      expect(found).toMatchObject({ id: 'tpc_run' });
-      expect(persistence).toMatchObject({ mode: 'drive' });
-      expect(topicFindById).toHaveBeenCalledTimes(1);
-      expect(mockResolveSandboxSessionConfig.mock.calls[0][0].topic).toEqual(expect.any(Function));
     });
 
     it('reads the run topic again for a second request', async () => {
@@ -230,72 +141,15 @@ describe('createServerContextFactProviders', () => {
       expect(topicFindById).toHaveBeenCalledTimes(2);
     });
 
-    it('keeps each caller fallback when the shared run topic read fails', async () => {
-      topicFindById.mockRejectedValue(new Error('db down'));
-      mockResolveSandboxSessionConfig.mockImplementationOnce(async (input: any) => {
-        await expect(input.topic!()).rejects.toThrow('db down');
-        return { claim: null, mode: 'ephemeral' as const };
-      });
-      const providers = createServerContextFactProviders(
-        source({ origin: { topicId: 'tpc_run' } }),
-      );
-
-      await expect(providers.findTopic!('tpc_run')).rejects.toThrow('db down');
-      await expect(providers.resolveSandboxPersistence!()).resolves.toBeUndefined();
-      expect(topicFindById).toHaveBeenCalledTimes(1);
-    });
-
-    it('does not share the run topic with a sandbox read in another workspace scope', async () => {
-      topicFindById.mockResolvedValue(topicRow('tpc_run'));
-      mockResolveSandboxSessionConfig.mockResolvedValue({
-        claim: null,
-        mode: 'ephemeral' as const,
-      });
-      const providers = createServerContextFactProviders({
-        ctx: { serverDB: {}, userId: 'owner-1', workspaceId: 'ws-1' } as never,
-        state: { origin: { topicId: 'tpc_run', workspaceId: 'ws-origin' } } as never,
-      });
-
-      await providers.resolveSandboxPersistence!();
-
-      expect(mockResolveSandboxSessionConfig.mock.calls[0][0].topic).toBeUndefined();
-      expect(topicFindById).not.toHaveBeenCalled();
-    });
-
-    it('shares one user settings read between credentials and uninstalled builtins', async () => {
-      getUserSettings.mockResolvedValue({
-        market: { accessToken: 't' },
-        tool: { uninstalledBuiltinToolsByWorkspace: { 'ws-1': ['northcx-gone'] } },
-      });
-      credsList.mockResolvedValue({ data: [] });
-      const providers = createServerContextFactProviders(source());
-
-      await providers.listCredentials!({ workspaceId: 'ws-1' });
-      await expect(providers.listUninstalledBuiltinIds!()).resolves.toEqual(['northcx-gone']);
-      expect(getUserSettings).toHaveBeenCalledTimes(1);
-    });
-
     it('reads user settings again for a second request', async () => {
       getUserSettings.mockResolvedValue({
-        market: { accessToken: 't' },
         tool: { uninstalledBuiltinTools: ['northcx-personal-gone'] },
       });
-      credsList.mockResolvedValue({ data: [] });
 
-      await createServerContextFactProviders(source()).listCredentials!({ workspaceId: 'ws-1' });
+      await createServerContextFactProviders(source()).listUninstalledBuiltinIds!();
       await createServerContextFactProviders(source()).listUninstalledBuiltinIds!();
 
       expect(getUserSettings).toHaveBeenCalledTimes(2);
-    });
-
-    it('keeps settings failure non-fatal for credentials and fatal for builtin lookup', async () => {
-      getUserSettings.mockRejectedValue(new Error('db down'));
-      credsList.mockResolvedValue({ data: [] });
-      const providers = createServerContextFactProviders(source());
-
-      await expect(providers.listCredentials!({ workspaceId: 'ws-1' })).resolves.toEqual([]);
-      await expect(providers.listUninstalledBuiltinIds!()).rejects.toThrow('db down');
-      expect(getUserSettings).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -313,22 +167,21 @@ describe('createServerContextFactProviders', () => {
     expect(getInfoForAIGeneration).toHaveBeenLastCalledWith(expect.anything(), 'owner-1');
   });
 
-  it('unions connected Composio services with the run’s NorthCX skill providers', async () => {
+  it('lists the connected Composio services', async () => {
     loadConnectedComposioIds.mockResolvedValue(new Set(['gmail']));
     const providers = createServerContextFactProviders(
       source({
         operationToolSet: {
           sourceMap: {
-            'gmail': 'composio',
-            'northcx-skill-x': 'northcxSkill',
-            'weather': 'builtin',
+            gmail: 'composio',
+            weather: 'builtin',
           },
         },
       }),
     );
 
     const ids = new Set(await providers.listConnectedConnectorIds!('agt_1'));
-    expect(ids).toEqual(new Set(['gmail', 'northcx-skill-x']));
+    expect(ids).toEqual(new Set(['gmail']));
   });
 
   it('offers every installed custom MCP connector, pinned or not, and nothing else', async () => {
@@ -736,35 +589,6 @@ describe('createServerContextFactProviders', () => {
       const result = await list();
 
       expect(result![0].models.map((m) => m.id)).toEqual(['deepseek-flash']);
-    });
-  });
-
-  describe('resolveSandboxPersistence', () => {
-    // Regression: this provider read the raw context id while every other fact
-    // here is scoped to the run's workspace. On the paths that do not carry it,
-    // the topic was looked up in the personal scope and came back missing, so a
-    // run with a persistent instance was described to the model as disposable —
-    // and the model, told its files would not survive, worked in /tmp.
-    it('scopes the lookup to the run workspace, not the raw context', async () => {
-      mockResolveSandboxSessionConfig.mockResolvedValueOnce({
-        claim: { key: 'ws-org-ws-from-origin', quotaBytes: 1024 },
-        cwd: 'northcx-dev',
-        mode: 'persistent',
-      } as never);
-
-      const providers = createServerContextFactProviders({
-        ctx: { serverDB: {}, topicId: 'tpc_1', userId: 'owner-1' } as never,
-        state: { origin: { workspaceId: 'ws-from-origin' } } as never,
-      });
-
-      await expect(providers.resolveSandboxPersistence!()).resolves.toEqual({
-        cwd: 'northcx-dev',
-        mode: 'persistent',
-        workingDir: undefined,
-      });
-      expect(mockResolveSandboxSessionConfig).toHaveBeenLastCalledWith(
-        expect.objectContaining({ topicId: 'tpc_1', workspaceId: 'ws-from-origin' }),
-      );
     });
   });
 

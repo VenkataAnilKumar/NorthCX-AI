@@ -7,7 +7,6 @@ import { isHeteroSelectorAvailable } from '@northcx/types';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useHeteroAgentCloudConfig } from '@/business/client/hooks/useHeteroAgentCloudConfig';
 import { isDesktop } from '@/const/version';
 import { type ActionKeys } from '@/features/ChatInput';
 import HeteroControlBar from '@/features/ChatInput/ControlBar/HeteroControlBar';
@@ -17,11 +16,7 @@ import { contextSelectors, useConversationStore } from '@/features/Conversation/
 import { useProviderBindingValidation } from '@/features/HeterogeneousAgent/hooks/useProviderBinding';
 import { useManagedDeviceWake } from '@/features/WorkingDirectory/sources/useManagedDeviceWake';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import {
-  isExecutionTargetUnselected,
-  isHeterogeneousSandboxExecutionAvailable,
-  resolveExecutionTarget,
-} from '@/helpers/executionTarget';
+import { isExecutionTargetUnselected, resolveExecutionTarget } from '@/helpers/executionTarget';
 import { resolveProviderBindingGuard } from '@/helpers/providerBinding';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useRemoteAgentDeviceGuard } from '@/hooks/useRemoteAgentDeviceGuard';
@@ -82,20 +77,17 @@ GuardBanner.displayName = 'GuardBanner';
  * Keeps only: text input, attachments, typo toggle, send button, and a
  * working-directory picker — no model/tools/memory/KB/MCP/runtime-mode.
  *
- * In cloud (web) mode, shows a configuration prompt and disables the input
- * until the user sets up their cloud credentials in agent profile.
+ * The input stays disabled until the agent has a computer to run on.
  */
 const HeterogeneousChatInput = memo(() => {
   const { t } = useTranslation('chat');
   // Scope every hetero check to the conversation's agent. Passing `agentId`
-  // into the cloud-credential and device guards keeps them validating the same
-  // agent that `agencyConfig`/`isDeviceExecution` are computed from, instead of
+  // into the device guard keeps it validating the same agent that `agencyConfig`/`isDeviceExecution` are computed from, instead of
   // the global (hijack-prone) active agent.
   const agentId = useConversationStore(contextSelectors.agentId);
   // The conversation's own topic: a side-by-side pane must gate on its topic's
   // device binding, not the main column's.
   const topicId = useConversationStore(contextSelectors.topicId);
-  const { isConfigured, goToConfig } = useHeteroAgentCloudConfig(agentId);
   const navigate = useWorkspaceAwareNavigate();
 
   // Effective config = shared row + this member's per-agent device override
@@ -126,15 +118,12 @@ const HeterogeneousChatInput = memo(() => {
   });
   const { error: apiBindingValidationError, isReady: isApiBindingStateReady } =
     useProviderBindingValidation(providerType, providerApiConfig);
-  const deviceOnlyTargetMissing =
-    !!providerType &&
-    !isHeterogeneousSandboxExecutionAvailable(providerType) &&
-    executionTarget === 'none';
+  const deviceMissing = !!providerType && executionTarget === 'none';
   // Nothing stored: `local` is only the desktop fallback, not a choice the user
   // made. Ask for one rather than running on whichever machine opened the chat.
   const executionTargetUnselected =
     !!providerType && isExecutionTargetUnselected(agencyConfig, executionTarget);
-  const deviceSelectionRequired = deviceOnlyTargetMissing || executionTargetUnselected;
+  const deviceSelectionRequired = deviceMissing || executionTargetUnselected;
 
   const showHeteroModel =
     !isApiAuth &&
@@ -292,32 +281,6 @@ const HeterogeneousChatInput = memo(() => {
     );
   };
 
-  const renderCloudConfigGuard = () => {
-    // Until the override loads, `isDeviceExecution` may be a false negative —
-    // don't flash the cloud-config prompt for what turns out to be a device run.
-    if (
-      apiModeTargetUnsupported ||
-      isPreferenceLoading ||
-      deviceSelectionRequired ||
-      isDeviceExecution ||
-      isConfigured
-    ) {
-      return null;
-    }
-
-    return (
-      <GuardBanner
-        hint={t('heteroAgent.cloudNotConfigured.desc')}
-        title={t('heteroAgent.cloudNotConfigured.title')}
-        action={
-          <Button size={'small'} variant={'primary'} onClick={goToConfig}>
-            {t('heteroAgent.cloudNotConfigured.action')}
-          </Button>
-        }
-      />
-    );
-  };
-
   const renderApiModeTargetGuard = () => {
     if (!apiModeTargetUnsupported) return null;
 
@@ -370,23 +333,20 @@ const HeterogeneousChatInput = memo(() => {
     return (
       <GuardBanner
         title={t('platformAgent.deviceGuard.noDevice.title')}
-        hint={t('heteroAgent.executionTarget.sandboxUnsupported', {
+        hint={t('heteroAgent.executionTarget.deviceOnly', {
           name: providerType ? HETEROGENEOUS_TYPE_LABELS[providerType] : undefined,
         })}
       />
     );
   };
 
-  // Device execution doesn't use the cloud sandbox, so it doesn't need cloud
-  // credentials — only the sandbox path gates on `isConfigured`. While the
-  // workspace preference loads, keep send disabled: the effective target isn't
-  // known yet, so neither guard can vouch for the run.
+  // While the workspace preference loads, keep send disabled: the effective
+  // target isn't known yet, so no guard can vouch for the run.
   const inputDisabled =
     apiModeTargetUnsupported ||
     apiModeBindingBlocked ||
     isPreferenceLoading ||
     deviceSelectionRequired ||
-    (!isConfigured && !isDeviceExecution) ||
     deviceBlocked ||
     deviceWaking ||
     deviceWakeStalled ||
@@ -396,8 +356,7 @@ const HeterogeneousChatInput = memo(() => {
     !!apiModeBindingError ||
     deviceSelectionRequired ||
     deviceBlocked ||
-    deviceWakeStalled ||
-    (!isConfigured && !isDeviceExecution);
+    deviceWakeStalled;
 
   // The guards go through `notices` rather than as siblings above `ChatInput`:
   // the running-status / queue trays float above this column, so a sibling
@@ -407,7 +366,6 @@ const HeterogeneousChatInput = memo(() => {
       {renderApiModeTargetGuard()}
       {renderApiModeBindingGuard()}
       {renderDeviceSelectionGuard()}
-      {renderCloudConfigGuard()}
       {renderDeviceGuard()}
       {renderDeviceWakeGuard()}
     </>

@@ -19,7 +19,6 @@ export type OperationInitSlots = Pick<
   | 'expertise'
   | 'initialContext'
   | 'initialMessages'
-  | 'operationCredentials'
   | 'operationSkillSet'
   | 'projectInstructions'
   | 'searchDecision'
@@ -204,7 +203,6 @@ export const pickOperationInitSlots = (params: OperationCreationParams): Operati
     mediaCapabilities: params.modelRuntimeConfig?.mediaCapabilities,
     modelFacts: params.modelRuntimeConfig?.modelFacts,
   },
-  operationCredentials: params.operationCredentials,
   operationSkillSet: params.operationSkillSet,
   projectInstructions: params.projectInstructions,
   searchDecision: params.searchDecision,
@@ -259,9 +257,6 @@ export const applyOperationInitSlots = (
       },
     }),
     modelRuntimeConfig: { ...state.modelRuntimeConfig, ...slots.modelCapabilities } as any,
-    // Read once during discovery; dropped again as soon as the run changes
-    // its own credentials (see the creds invalidation after a step).
-    operationCredentials: slots.operationCredentials,
     // The run's only copy of its tool set. The manifest map is the heaviest
     // thing on the state and the state is re-serialized at every step, so the
     // former top-level mirrors (`tools`, `toolManifestMap`, `toolSourceMap`,

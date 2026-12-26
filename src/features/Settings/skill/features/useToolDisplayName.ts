@@ -1,4 +1,4 @@
-import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier } from '@northcx/const';
 import type { ConnectorVisibility } from '@northcx/types';
 import { useTranslation } from 'react-i18next';
 
@@ -43,6 +43,6 @@ export const useToolDisplayName = (
   if (type === 'agent-skill') return skillName || identifier;
   if (type === 'builtin' || type === 'builtin-skill')
     return t(`tools.builtins.${identifier}.title`, { defaultValue: builtinTitle || identifier });
-  const brand = getComposioAppByIdentifier(identifier) ?? getNorthCXSkillProviderById(identifier);
+  const brand = getComposioAppByIdentifier(identifier);
   return brand?.label || pluginTitle || connectorName || identifier;
 };

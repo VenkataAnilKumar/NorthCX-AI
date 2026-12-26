@@ -2,8 +2,6 @@ import { isLocalRuntimeHeterogeneousType } from '@northcx/heterogeneous-agents';
 import type { DeviceExecutionTarget } from '@northcx/types';
 
 export type HeteroProfilePanel =
-  /** Claude Code's cloud sandbox: token, GitHub credential and repositories. */
-  | { kind: 'cloud' }
   /** The CLI on a gateway-routed device, probed through the device gateway. */
   | { deviceId: string; kind: 'device' }
   /** The CLI on this desktop, probed over Electron IPC. */
@@ -11,9 +9,7 @@ export type HeteroProfilePanel =
   /** No environment to describe yet: the picker asks for one. */
   | { kind: 'pending' }
   /** A bundled runtime with nothing installed per machine. */
-  | { kind: 'runtime' }
-  /** A cloud sandbox run with nothing to configure here. */
-  | { kind: 'sandbox' };
+  | { kind: 'runtime' };
 
 /**
  * Which configuration panel a heterogeneous agent's profile shows.
@@ -37,9 +33,6 @@ export const resolveHeteroProfilePanel = ({
   switch (target) {
     case 'local': {
       return { kind: 'local' };
-    }
-    case 'sandbox': {
-      return providerType === 'claude-code' ? { kind: 'cloud' } : { kind: 'sandbox' };
     }
     case 'device': {
       return deviceId ? { deviceId, kind: 'device' } : { kind: 'pending' };

@@ -4,7 +4,6 @@ import type { NorthCXAgentSettings } from '../../session';
 import type { UserGeneralConfig } from './general';
 import type { UserHotkeyConfig } from './hotkey';
 import type { UserKeyVaults } from './keyVaults';
-import type { MarketAuthTokens } from './market';
 import type { UserMemorySettings } from './memory';
 import type { UserModelProviderConfig } from './modelProvider';
 import type { NotificationSettings } from './notification';
@@ -18,7 +17,6 @@ export * from './filesConfig';
 export * from './general';
 export * from './hotkey';
 export * from './keyVaults';
-export * from './market';
 export * from './memory';
 export * from './modelProvider';
 export * from './notification';
@@ -36,7 +34,6 @@ export interface UserSettings {
   hotkey: UserHotkeyConfig;
   keyVaults: UserKeyVaults;
   languageModel: UserModelProviderConfig;
-  market?: MarketAuthTokens;
   memory?: UserMemorySettings;
   notification?: NotificationSettings;
   systemAgent: UserServiceModelConfig & { tiers?: ServiceModelTierConfig };
@@ -56,7 +53,6 @@ export const UserSettingsSchema = z
     image: z.any().optional(),
     keyVaults: z.any().optional(),
     languageModel: z.any().optional(),
-    market: z.any().optional(),
     memory: z.any().optional(),
     notification: z.any().optional(),
     systemAgent: z.any().optional(),

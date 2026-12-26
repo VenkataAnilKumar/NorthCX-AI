@@ -18,7 +18,6 @@ import { mobileAgentRoute, mobileGroupRoute } from '@/spa/router/mobileAgentRout
 import { mobileUnsupportedRoutes, mobileWorkspaceRoutes } from '@/spa/router/mobileWorkspaceRoutes';
 import { mobileWorkspaceSettingsChildren } from '@/spa/router/mobileWorkspaceSettingsRoutes';
 import { routeMeta } from '@/spa/router/routeMeta';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { statsPageLoader } from '@/spa/router/statsPageLoader';
 import { createToolSettingsRoutes, legacyMarketplaceRoutes } from '@/spa/router/toolSettingsRoutes';
 import { SettingsTabs } from '@/store/global/initialState';
@@ -159,11 +158,6 @@ export const mobileRoutes: RouteObject[] = [
             handle: { meta: routeMeta({ icon: Settings, titleKey: 'navigation.provider' }) },
             path: 'provider',
           },
-          {
-            element: redirectElement('/settings/credential'),
-            path: 'creds',
-          },
-          { element: <LegacySandboxStorageRedirect />, path: 'drive' },
           ...createToolSettingsRoutes((tab) => createSettingsTitleRouteMeta(tab as SettingsTabs)),
           ...mobileSettingsMemoryRedirects,
           // Every known tab gets a static segment: `/settings/memory` and

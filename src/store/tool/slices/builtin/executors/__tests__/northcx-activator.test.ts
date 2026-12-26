@@ -215,7 +215,7 @@ describe('northcx-activator executor discovery allowlist', () => {
   it('should activate a cached Composio server tool while the plugin replica is still pending', async () => {
     // Codex P2 on PR #20791: discovery exposes connected Composio servers
     // straight from the cached `composioServers` replica, but manifest lookup
-    // only probed builtin tools, installed plugins and NorthCX Skill servers.
+    // only probed builtin tools and installed plugins.
     // During the startup window before the independent plugin fetch lands,
     // `getInstalledPluginById` misses and activation failed with `Not found`.
     mockGetState.mockReturnValue({
@@ -251,51 +251,6 @@ describe('northcx-activator executor discovery allowlist', () => {
     expect(activated).toBeDefined();
     expect(activated.name).toBe('GitHub');
     expect(activated.apiCount).toBe(1);
-  }, 10_000);
-
-  it('should let a connected NorthCX Skill server own a conflicting Composio identifier', async () => {
-    // Discovery's ownership rule: when a connector identifier has both legacy
-    // Composio and current NorthCX connections, the NorthCX Skill server owns
-    // the single visible entry. Manifest resolution must mirror that order.
-    mockGetState.mockReturnValue({
-      builtinTools: [],
-      composioServers: [
-        {
-          identifier: 'notion',
-          label: 'Legacy Composio Notion',
-          status: 'active',
-          tools: [{ description: 'Legacy api', inputSchema: {}, name: 'legacy_api' }],
-        },
-      ],
-      installedPlugins: [],
-      northcxSkillServers: [
-        {
-          identifier: 'notion',
-          name: 'Notion',
-          status: 'connected',
-          tools: [{ description: 'NorthCX api', name: 'northcx_api' }],
-        },
-      ],
-    });
-
-    mockAvailableToolsForDiscovery.mockReturnValue([
-      { description: 'Notion tools', identifier: 'notion', name: 'Notion' },
-    ]);
-
-    const result = await activatorExecutor.invoke(
-      'activateTools',
-      {
-        identifiers: ['notion____northcx_api'],
-        reason: 'Use the NorthCX Notion connection.',
-      },
-      { messageId: 'msg-1', operationId: 'op-1' },
-    );
-
-    expect(result.success).toBe(true);
-
-    const state = result.state as any;
-    const activatedIds = state.activatedTools?.map((t: any) => t.identifier) ?? [];
-    expect(activatedIds).toContain('notion');
   }, 10_000);
 
   // Marketplace and custom MCP installs land only in `user_connectors` now

@@ -222,11 +222,9 @@ describe('afterToolCall control pipeline', () => {
     },
     success: true,
     workRegistration: {
-      type: 'skill' as const,
-      args: { path: 'a' },
-      data: { text: secret },
-      provider: 'synthetic',
-      toolName: 'read',
+      action: 'register' as const,
+      document: { changeType: 'created' as const, documentId: secret, toolName: 'read' },
+      type: 'document' as const,
     },
   });
 

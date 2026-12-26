@@ -1,9 +1,5 @@
 import type { NorthCXDatabase } from '@northcx/database';
-import type {
-  ChatErrorDispatchContext,
-  DeviceUnavailableErrorData,
-  ErrorType,
-} from '@northcx/types';
+import type { DeviceUnavailableErrorData, ErrorType } from '@northcx/types';
 import { ChatErrorType } from '@northcx/types';
 import debug from 'debug';
 
@@ -61,12 +57,6 @@ export const finalizeHeteroDispatchError = async (
     agentId?: string;
     assistantMessageId: string;
     detail: string;
-    /**
-     * Allowlisted cause of the dispatch failure. Unlike `detail`, it also rides
-     * on the lifecycle error, so completion hooks (the IM bot reply) can name
-     * the cause without receiving the free-form text.
-     */
-    dispatch?: ChatErrorDispatchContext;
     /** The device this dispatch was routed to, when it was a device dispatch. */
     deviceRoute?: DeviceDispatchRoute;
     errorData?: DeviceUnavailableErrorData;
@@ -86,7 +76,6 @@ export const finalizeHeteroDispatchError = async (
     assistantMessageId,
     detail,
     deviceRoute,
-    dispatch,
     errorData,
     errorType = ChatErrorType.ServerAgentRuntimeError,
     message,
@@ -99,7 +88,7 @@ export const finalizeHeteroDispatchError = async (
   await deps.messageModel.update(assistantMessageId, {
     content: '',
     error: {
-      body: { detail, ...errorData, ...(dispatch && { dispatch }) },
+      body: { detail, ...errorData },
       message,
       type: errorType,
     },
@@ -117,7 +106,6 @@ export const finalizeHeteroDispatchError = async (
   //     hooks, so asking afterwards can no longer tell "delivered" from "never
   //     had one".
   const terminalReported = hookDispatcher.canDeliver(operationId, 'onComplete');
-  // Allowlisted causes only: the dispatch stage.
   await new CompletionLifecycle(deps.db, deps.userId, deps.workspaceId, {
     includeShareVisitor: deps.includeShareVisitor,
   }).completeOperation(
@@ -128,7 +116,6 @@ export const finalizeHeteroDispatchError = async (
         message,
         type: errorType,
         ...(deviceRoute && { deviceRoute }),
-        ...(dispatch && { body: { dispatch } }),
       },
       operationId,
       serializedHooks: hookDispatcher.getSerializedHooks(operationId),

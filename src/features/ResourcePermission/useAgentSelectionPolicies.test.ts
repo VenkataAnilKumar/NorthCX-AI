@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
     userId: 'user-1',
   } as Record<string, unknown>,
   deviceList: { data: [] as unknown[], isConfirmed: false },
+  enableSandbox: false,
   updateAgentConfigById: vi.fn(),
 }));
 
@@ -34,6 +35,14 @@ vi.mock('@/store/user', () => ({
 vi.mock('@/store/user/selectors', () => ({
   userProfileSelectors: { userId: () => 'user-1' },
 }));
+vi.mock('@/store/serverConfig', async () => {
+  const { serverConfigSelectors } = await import('@/store/serverConfig/selectors');
+  return {
+    serverConfigSelectors,
+    useServerConfigStore: (selector: (s: any) => unknown) =>
+      selector({ serverConfig: { enableSandbox: state.enableSandbox } }),
+  };
+});
 vi.mock('@/store/device', () => ({ useDeviceList: () => state.deviceList }));
 
 const workspaceDevice = {
@@ -95,5 +104,25 @@ describe('useAgentSelectionPolicies with a non-device target', () => {
         executionTargetSelectionPolicy: 'fixed',
       }),
     });
+  });
+
+  it.each([
+    ['is set up', true, undefined, true],
+    ['is not set up', false, undefined, false],
+    ['is set up but the agent is a coding agent', true, 'claude-code', false],
+  ])('decides whether the sandbox can be fixed when it %s', (_, enabled, provider, expected) => {
+    state.enableSandbox = enabled;
+    state.agent = {
+      ...state.agent,
+      agencyConfig: {
+        executionTarget: 'sandbox',
+        executionTargetSelectionPolicy: 'member',
+        ...(provider ? { heterogeneousProvider: { type: provider } } : {}),
+      },
+    };
+
+    const { result } = renderHook(() => useAgentSelectionPolicies('agent-1'));
+
+    expect(result.current.canFixExecutionTarget).toBe(expected);
   });
 });

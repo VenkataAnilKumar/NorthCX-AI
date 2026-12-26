@@ -97,14 +97,11 @@ export const resolveShareAutoAgentGrants = async (
   {
     agent,
     db,
-    listNorthCXSkillProviderIds,
     userId,
     workspaceId,
   }: {
     agent: ShareAutoGrantAgent;
     db: NorthCXDatabase;
-    /** The creator's NorthCX connections, which only the Market knows. */
-    listNorthCXSkillProviderIds?: () => Promise<string[]>;
     userId: string;
     workspaceId?: string;
   },
@@ -125,7 +122,6 @@ export const resolveShareAutoAgentGrants = async (
       agentCreatedAt: agent.createdAt,
       agentId: gate.agentId,
       db,
-      listNorthCXSkillProviderIds,
       userId,
       workspaceId,
     }),
@@ -134,8 +130,8 @@ export const resolveShareAutoAgentGrants = async (
   return {
     ...gate,
     shareConfig: applyShareAutoAgentGrants(gate.shareConfig, {
-      // An opted-in extension still counts when its source was not listed
-      // (say the Market lookup failed); the run's tool set drops a missing one.
+      // An opted-in extension still counts when its source was not listed;
+      // the run's tool set drops a missing one.
       activatableExtensionIds: [...connectedExtensionIds, ...getOptedInPluginIds(plugins)],
       chatConfig: agent.chatConfig,
       plugins,

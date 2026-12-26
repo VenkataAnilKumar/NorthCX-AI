@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { lambdaClient } from '@/libs/trpc/client';
 import { agentService } from '@/services/agent';
 import { useAgentStore } from '@/store/agent';
 import { useChatStore } from '@/store/chat';
@@ -12,9 +11,7 @@ import {
   resolveBrowserConnectorFeatures,
 } from './contextFactProviders';
 
-vi.mock('@/libs/trpc/client', () => ({
-  lambdaClient: { market: { creds: { listForContext: { query: vi.fn() } } } },
-}));
+vi.mock('@/libs/trpc/client', () => ({ lambdaClient: {} }));
 
 vi.mock('@/services/agent', () => ({
   AVAILABLE_AGENTS_CONTEXT_QUERY_LIMIT: 12,
@@ -31,7 +28,6 @@ beforeEach(() => {
     composioServers: [],
     connectors: [],
     installedPlugins: [],
-    northcxSkillServers: [],
     uninstalledBuiltinTools: [],
   } as any);
 });
@@ -42,7 +38,7 @@ afterEach(() => {
 
 describe('createBrowserContextFactProviders', () => {
   it('reports no connector features when the server config store is not mounted', () => {
-    expect(resolveBrowserConnectorFeatures()).toEqual({ composio: false, northcxSkill: false });
+    expect(resolveBrowserConnectorFeatures()).toEqual({ composio: false });
   });
 
   it('reuses the prefetched agent list and only queries when it is missing', async () => {
@@ -100,18 +96,17 @@ describe('createBrowserContextFactProviders', () => {
     ]);
   });
 
-  it('treats only active Composio connections and every installed NorthCX skill provider as connected', async () => {
+  it('treats only active Composio connections as connected', async () => {
     useToolStore.setState({
       composioServers: [
         { identifier: 'gmail', status: ComposioServerStatus.ACTIVE },
         { identifier: 'slack', status: ComposioServerStatus.PENDING_AUTH },
       ],
-      northcxSkillServers: [{ identifier: 'linear', isConnected: false }],
     } as any);
 
     const connected = await createBrowserContextFactProviders().listConnectedConnectorIds!();
 
-    expect(new Set(connected)).toEqual(new Set(['gmail', 'linear']));
+    expect(new Set(connected)).toEqual(new Set(['gmail']));
   });
 
   it('reports the builtins the user uninstalled', async () => {
@@ -160,18 +155,6 @@ describe('createBrowserContextFactProviders', () => {
         id: 'doc-1',
       }),
     ]);
-  });
-
-  it('lets the server scope the credential list to the verified workspace', async () => {
-    vi.mocked(lambdaClient.market.creds.listForContext.query).mockResolvedValue({
-      data: [{ key: 'ORG_SECRET', name: 'Org', ownerType: 'organization', type: 'kv-env' }],
-    } as any);
-
-    const creds = await createBrowserContextFactProviders().listCredentials!({
-      workspaceId: 'ws-1',
-    });
-
-    expect(creds?.map((c) => c.key)).toEqual(['ORG_SECRET']);
   });
 
   it('attributes a cached topic to the share visitor so the visibility rule can admit it', async () => {

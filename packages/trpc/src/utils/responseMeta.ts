@@ -1,7 +1,6 @@
 import {
   AUTH_FAILURE_HEADER,
   AUTH_REQUIRED_HEADER,
-  MARKET_AUTH_REQUIRED_MESSAGE,
   TRPC_ERROR_CODE_UNAUTHORIZED,
 } from '@northcx/desktop-bridge';
 import { type TRPCError } from '@trpc/server';
@@ -27,7 +26,7 @@ const isRuntimeError = (error: TRPCError) => {
  *
  * The X-Auth-Required header allows the desktop app (BackendProxyProtocolManager)
  * to distinguish between real NorthCX session failures (e.g., token expired)
- * and other 401 errors (e.g., invalid API keys, Market OAuth expiry).
+ * and other 401 errors (e.g., invalid API keys).
  */
 export function createResponseMeta({ ctx, errors }: ResponseMetaParams): {
   headers: Headers | undefined;
@@ -47,14 +46,9 @@ export function createResponseMeta({ ctx, errors }: ResponseMetaParams): {
     headers.set('Cache-Control', 'no-store');
   }
 
-  // Only set X-Auth-Required for NorthCX session failures, not for Market OAuth failures.
-  // Market auth errors use MARKET_AUTH_REQUIRED_MESSAGE and are handled by the market-unauthorized
-  // event flow (MarketAuthProvider) rather than the desktop re-login modal.
+  // Only set X-Auth-Required for NorthCX session failures.
   const hasUnauthorizedError = errors.some(
-    (error) =>
-      error.code === TRPC_ERROR_CODE_UNAUTHORIZED &&
-      error.message !== MARKET_AUTH_REQUIRED_MESSAGE &&
-      !isRuntimeError(error),
+    (error) => error.code === TRPC_ERROR_CODE_UNAUTHORIZED && !isRuntimeError(error),
   );
   if (hasUnauthorizedError) {
     headers.set(AUTH_REQUIRED_HEADER, 'true');

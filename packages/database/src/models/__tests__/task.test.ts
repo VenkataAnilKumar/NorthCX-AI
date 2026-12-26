@@ -1,9 +1,5 @@
 // @vitest-environment node
-import {
-  applyTaskReposSelection,
-  readTaskExecutionConfig,
-  toTaskExecutionConfigPatch,
-} from '@northcx/types';
+import { readTaskExecutionConfig, toTaskExecutionConfigPatch } from '@northcx/types';
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -1673,9 +1669,11 @@ describe('TaskModel', () => {
       await createAgent('agt_repos_b');
       const task = await model.create({ assigneeAgentId: 'agt_repos_a', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
-        execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['northcx/northcx']),
-        ),
+        execution: toTaskExecutionConfigPatch({
+          repos: ['northcx/northcx'],
+          workingDirectory: 'northcx/northcx',
+          workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+        }),
       });
 
       const updated = await model.updateWithLog(
@@ -1727,9 +1725,11 @@ describe('TaskModel', () => {
       await createAgent('agt_stable');
       const task = await model.create({ assigneeAgentId: 'agt_stable', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
-        execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['northcx/northcx']),
-        ),
+        execution: toTaskExecutionConfigPatch({
+          repos: ['northcx/northcx'],
+          workingDirectory: 'northcx/northcx',
+          workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+        }),
       });
 
       const updated = await model.updateWithLog(task.id, { name: 'Renamed' }, { userId });
@@ -1744,9 +1744,11 @@ describe('TaskModel', () => {
       await createAgent('agt_fallback');
       const task = await model.create({ instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
-        execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['northcx/northcx']),
-        ),
+        execution: toTaskExecutionConfigPatch({
+          repos: ['northcx/northcx'],
+          workingDirectory: 'northcx/northcx',
+          workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+        }),
       });
 
       // The runner assigns the inbox agent to make an unassigned task runnable.
@@ -1765,9 +1767,11 @@ describe('TaskModel', () => {
       await createAgent('agt_stated_b');
       const task = await model.create({ assigneeAgentId: 'agt_stated_a', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
-        execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['northcx/northcx']),
-        ),
+        execution: toTaskExecutionConfigPatch({
+          repos: ['northcx/northcx'],
+          workingDirectory: 'northcx/northcx',
+          workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+        }),
       });
 
       const updated = await model.updateWithLog(
@@ -1775,9 +1779,11 @@ describe('TaskModel', () => {
         {
           assigneeAgentId: 'agt_stated_b',
           config: {
-            execution: toTaskExecutionConfigPatch(
-              applyTaskReposSelection(undefined, ['northcx/other']),
-            ),
+            execution: toTaskExecutionConfigPatch({
+              repos: ['northcx/other'],
+              workingDirectory: 'northcx/other',
+              workingDirectoryConfig: { path: 'northcx/other', repoType: 'github' },
+            }),
           },
         },
         { userId },
@@ -1796,9 +1802,11 @@ describe('TaskModel', () => {
       await createAgent('agt_coord_b');
       const task = await model.create({ assigneeAgentId: 'agt_coord_a', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
-        execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['northcx/northcx']),
-        ),
+        execution: toTaskExecutionConfigPatch({
+          repos: ['northcx/northcx'],
+          workingDirectory: 'northcx/northcx',
+          workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
+        }),
       });
 
       // A handoff can hand work on with a plain

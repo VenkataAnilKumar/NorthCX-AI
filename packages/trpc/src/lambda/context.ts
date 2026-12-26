@@ -3,7 +3,6 @@ import { type Context as OtContext } from '@northcx/observability-otel/api';
 import { type ClientSecretPayload, type SpendOrigin } from '@northcx/types';
 import type { ClientMetadata } from '@northcx/utils/server';
 import { parseClientMetadata } from '@northcx/utils/server';
-import { parse } from 'cookie';
 import debug from 'debug';
 
 import { auth } from '@/auth';
@@ -91,7 +90,6 @@ export interface AuthContext {
    * the user's device). See `runWithLlmRelayRequest`.
    */
   llmRelay?: LlmRelayRequest;
-  marketAccessToken?: string;
   oidcAuth?: OIDCAuth | null;
   oidcClientId?: string;
   resHeaders?: Headers;
@@ -136,7 +134,6 @@ export const createContextInner = async (params?: {
   clientMetadata?: ClientMetadata;
   clientIp?: string | null;
   llmRelay?: LlmRelayRequest;
-  marketAccessToken?: string;
   oidcAuth?: OIDCAuth | null;
   oidcClientId?: string;
   /** See {@link AuthContext.spendOrigin} — server-side callers only. */
@@ -161,7 +158,6 @@ export const createContextInner = async (params?: {
     clientMetadata: params?.clientMetadata || { type: 'unknown' },
     clientIp: params?.clientIp,
     llmRelay: params?.llmRelay,
-    marketAccessToken: params?.marketAccessToken,
     oidcAuth: params?.oidcAuth,
     oidcClientId: params?.oidcClientId,
     resHeaders: responseHeaders,
@@ -209,14 +205,9 @@ export const createLambdaContext = async (request: Request): Promise<LambdaConte
   const clientIp = getRequestClientIP(request.headers);
   const clientGeo = getRequestClientGeo(request.headers);
 
-  // get marketAccessToken from cookies
-  const cookieHeader = request.headers.get('cookie');
-  const cookies = cookieHeader ? parse(cookieHeader) : {};
-  const marketAccessToken = cookies['mp_token'];
   // Extract upstream trace context for parent linking
   const traceContext = extractTraceContext(request.headers);
 
-  log('marketAccessToken from cookie:', marketAccessToken ? '[HIDDEN]' : 'undefined');
   const workspaceId = request.headers.get('X-Workspace-Id')?.trim() || undefined;
 
   // One-shot relay headers name one channel for one procedure: procedures of a
@@ -229,7 +220,6 @@ export const createLambdaContext = async (request: Request): Promise<LambdaConte
     clientMetadata,
     clientIp,
     llmRelay: isBatch ? undefined : readLlmRelayRequest(request.headers),
-    marketAccessToken,
     userAgent,
     workTypeOptIn,
     workspaceId,

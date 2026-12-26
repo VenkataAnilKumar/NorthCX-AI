@@ -169,7 +169,7 @@ export interface UniformTool {
 
 // ---- Tool Lifecycle Types ----
 
-export type ToolSource = 'builtin' | 'client' | 'mcp' | 'composio' | 'northcxSkill';
+export type ToolSource = 'builtin' | 'client' | 'mcp' | 'composio';
 
 /**
  * Where the tool is executed for a given invocation.
@@ -199,8 +199,8 @@ export interface OperationToolSet {
   executorMap?: Record<string, ToolExecutor>;
   /**
    * Enabled tools the run granted itself beyond the agent's own plugin choice:
-   * internal injections (`additionalPluginIds`, such as the verifier's verdict
-   * tool), @-mentioned tools and server defaults. The dispatch check accepts
+   * internal injections (`additionalPluginIds`, such as a channel delivery's
+   * card tool), @-mentioned tools and server defaults. The dispatch check accepts
    * them for this run even when the agent's custom tool set does not list them.
    */
   grantedToolIds?: string[];

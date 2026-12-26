@@ -34,7 +34,6 @@ const mocks = vi.hoisted(() => {
     getAgentConfigById: vi.fn(),
     getAgentSkills: vi.fn(),
     getUserSettings: vi.fn(),
-    marketService: {},
     prepareSkillDirectory: vi.fn(),
     preprocessLhCommand: vi.fn(),
     readResource: vi.fn(),
@@ -99,12 +98,6 @@ vi.mock('@/server/services/agentDocuments', () => ({
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
     return mocks.fileService;
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn(function () {
-    return mocks.marketService;
   }),
 }));
 
@@ -173,7 +166,7 @@ describe('skillsRuntime', () => {
     async ({ api, mode }) => {
       const { skillsRuntime } = await import('../skills');
       const { ToolExecutionService } = await import('../../index');
-      const error = { name: 'MarketAPIError', message: 'Forbidden' };
+      const error = { name: 'SandboxError', message: 'Forbidden' };
       mocks.sandboxService.callTool.mockResolvedValue({ error, result: null, success: false });
       mocks.sandboxService.exportAndUploadFile.mockResolvedValue({
         error,
@@ -242,7 +235,7 @@ describe('skillsRuntime', () => {
       // A timeout at the gateway says nothing about whether the command ran:
       // the sandbox may already have launched it, so replaying it re-runs any
       // non-idempotent side effect (a background script started three times).
-      const error = { message: 'Gateway Timeout', name: 'MarketAPIError' };
+      const error = { message: 'Gateway Timeout', name: 'SandboxError' };
       const call =
         mode === 'returned'
           ? vi
@@ -317,7 +310,7 @@ describe('skillsRuntime', () => {
       return undefined;
     });
     mocks.getAgentSkills.mockResolvedValue([]);
-    mocks.getUserSettings.mockResolvedValue({ market: { accessToken: 'market-token' } });
+    mocks.getUserSettings.mockResolvedValue({});
     // Pass-through by default: the runtime now routes both runCommand and
     // execScript through preprocessing, so a fixed return value would rewrite
     // every command in the suite.
@@ -449,7 +442,7 @@ describe('skillsRuntime', () => {
     );
   });
 
-  // The client-side executor (routers/tools/market.ts) has always preprocessed
+  // The client-side executor (routers/tools/sandbox.ts) has always preprocessed
   // execScript too; on Cloud, where gateway mode routes through this runtime
   // instead, `lh` inside execScript reached the sandbox raw — no CLI, no
   // credentials, no workspace scope.
@@ -1297,47 +1290,11 @@ describe('skillsRuntime', () => {
     });
   });
 
-  // Regression guard for the split-sandbox bug: the sandbox session is keyed by
-  // the acting account, which is derived from the trusted-client token. Without
-  // `workspaceId` this runtime acted as the personal account while `northcx-creds`
-  // and `northcx-cloud-sandbox` (which pass it) acted as the workspace, so
-  // credentials injected for a workspace topic were invisible to every command
-  // run here.
-  it('scopes the market identity to the run workspace so sandbox calls share one session', async () => {
-    const { MarketService } = await import('@/server/services/market');
-    const { skillsRuntime } = await import('../skills');
-
-    // The id now comes from the recovery helper, which answers with the
-    // context's own value when it has one and with the agent's workspace when
-    // the dispatch path dropped it.
-    mocks.resolveContentWorkspaceId.mockResolvedValueOnce('workspace-1');
-
-    await skillsRuntime.factory({
-      ...createRuntimeContext(),
-      workspaceId: 'workspace-1',
-    });
-
-    expect(MarketService).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        userInfo: expect.objectContaining({ userId: 'user-1', workspaceId: 'workspace-1' }),
-      }),
-    );
-
-    await skillsRuntime.factory(createRuntimeContext());
-
-    expect(MarketService).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        userInfo: expect.objectContaining({ userId: 'user-1', workspaceId: undefined }),
-      }),
-    );
-  });
-
   // The dispatch and resume paths reach this runtime without `workspaceId`, and
   // a workspace topic resolved in the personal scope came back as "no such
   // topic" — the run went ephemeral, `pwd` answered `/workspace`, and whatever
   // the conversation wrote was thrown away with the session.
   it('recovers the workspace from the agent when the context lost it', async () => {
-    const { MarketService } = await import('@/server/services/market');
     const { skillsRuntime } = await import('../skills');
 
     mocks.resolveContentWorkspaceId.mockImplementation(async () => 'workspace-1');
@@ -1351,11 +1308,6 @@ describe('skillsRuntime', () => {
     // is the workspace's and not the member's personal one.
     expect(mocks.resolveContentWorkspaceId).toHaveBeenCalledWith(
       expect.objectContaining({ agentId: 'agt-1' }),
-    );
-    expect(MarketService).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        userInfo: expect.objectContaining({ workspaceId: 'workspace-1' }),
-      }),
     );
   });
 });

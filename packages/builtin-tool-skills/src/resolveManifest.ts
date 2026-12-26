@@ -40,8 +40,7 @@ const PAGE_HIDDEN_API_NAMES = new Set<string>([
  *
  * - `device`: a device is routed — `execScript` runs ON it: the skill archive
  *   is downloaded/extracted device-side and the command runs in the skill
- *   directory. NorthCX-managed credentials are deliberately NOT injected into
- *   devices (`injectCredsToSandbox` only targets the sandbox).
+ *   directory.
  * - `device-unrouted`: the user chose local-device execution but no device is
  *   routed this run — the model must disclose that instead of silently
  *   running machine-specific commands in the sandbox. Wording varies by
@@ -55,7 +54,7 @@ const EXEC_ENV_PREAMBLES: Partial<
   Record<NonNullable<BuiltinToolResolveContext['executionEnv']>, string>
 > = {
   'device':
-    "Execution environment: the user's selected device, not a cloud sandbox. The skill archive is auto-extracted on the device and the command runs in the skill directory. NorthCX-managed credentials (e.g. `GITHUB_TOKEN`) are NOT injected.",
+    "Execution environment: the user's selected device, not a cloud sandbox. The skill archive is auto-extracted on the device and the command runs in the skill directory.",
   'device-unrouted':
     'Fallback execution environment: an isolated cloud sandbox. The user chose local-device execution but no device is routed this run — say so before running commands that assume their machine.',
   'sandbox': "Execution environment: an isolated cloud sandbox, not the user's machine.",
@@ -72,7 +71,7 @@ const EXEC_ENV_FACTS: Partial<
   Record<NonNullable<BuiltinToolResolveContext['executionEnv']>, string>
 > = {
   'device':
-    'A local device is routed: `execScript` runs skill scripts on the device without injecting credentials. Use `northcx-local-system` runCommand for other commands. For a selected managed cloud computer, check credential eligibility with `checkDeviceCredential`.',
+    'A local device is routed: `execScript` runs skill scripts on the device. Use `northcx-local-system` runCommand for other commands.',
   'device-unrouted':
     'No local device is routed; shell commands execute in the cloud sandbox this run.',
 };

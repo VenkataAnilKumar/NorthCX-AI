@@ -388,7 +388,6 @@ describe('canPerformResourceAction', () => {
       'verify-agent',
       'task-agent',
       'group-supervisor',
-      'onboarding-understanding',
     ])('keeps the %s internal builtin out of the bypass', async (slug) => {
       permissionMatchesMock.mockResolvedValue({ hasAllScope: false, hasOwnerScope: true });
       effectiveAccessMock.mockResolvedValue('use');

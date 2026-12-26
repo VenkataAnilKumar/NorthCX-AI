@@ -34,7 +34,6 @@ const mocks = vi.hoisted(() => {
     getAgentConfigById: vi.fn(),
     getAgentSkills: vi.fn(),
     getUserSettings: vi.fn(),
-    marketService: {},
     prepareSkillDirectory: vi.fn(),
     preprocessLhCommand: vi.fn(),
     readResource: vi.fn(),
@@ -99,12 +98,6 @@ vi.mock('@/server/services/agentDocuments', () => ({
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
     return mocks.fileService;
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn(function () {
-    return mocks.marketService;
   }),
 }));
 

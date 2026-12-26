@@ -39,11 +39,7 @@ interface UseFileTreeActionsParams {
   onClearDisplayFilter: () => void;
   onCollapseAll: () => void;
   projectRoot: string;
-  /** The tree is the topic's temporary sandbox, whose files can be downloaded. */
-  sandboxEphemeral?: boolean;
-  /** Set when the tree is showing a sandbox instance nobody is talking to. */
-  sandboxInstanceId?: string;
-  /** Set when the tree is showing a cloud sandbox's workspace rather than a disk. */
+  /** Set when the tree is showing this conversation's sandbox, whose files can be downloaded. */
   sandboxTopicId?: string;
   treeRef: RefObject<ExplorerTreeHandle | null>;
   workingDirectory: string;
@@ -83,18 +79,15 @@ export const useFileTreeActions = ({
   onClearDisplayFilter,
   onCollapseAll,
   projectRoot,
-  sandboxEphemeral,
-  sandboxInstanceId,
   sandboxTopicId,
   treeRef,
   workingDirectory,
 }: UseFileTreeActionsParams) => {
   const { t } = useTranslation('chat');
-  const isSandbox = !!sandboxTopicId || !!sandboxInstanceId;
+  const isSandbox = !!sandboxTopicId;
   const isRemote = !!deviceId || isSandbox;
   const openLocalFile = useChatStore((s) => s.openLocalFile);
-  const canDownload = !!sandboxEphemeral && !!sandboxTopicId;
-  const downloadSandboxFile = useSandboxFileDownload(canDownload ? sandboxTopicId : undefined);
+  const downloadSandboxFile = useSandboxFileDownload(sandboxTopicId);
   const openWorkingSidebar = useGlobalStore((s) => s.openWorkingSidebar);
   const { canOfferFile, publishFile } = usePublishWorkspaceHtmlFromFile({
     deviceId,
@@ -148,14 +141,6 @@ export const useFileTreeActions = ({
         if (!isRemote) void ops.openInSystem(node.data);
         return;
       }
-      // An instance picked before the first message has no topic yet, and the
-      // portal reads sandbox files through the topic's session. Opening anyway
-      // would give the web preview no source at all and send desktop looking
-      // for a local path that is not the instance's — so say so instead.
-      if (sandboxInstanceId && !sandboxTopicId) {
-        toast.info(t('workingPanel.files.openNeedsTopic'));
-        return;
-      }
       openLocalFile({
         deviceId,
         filePath: node.data.path,
@@ -163,7 +148,7 @@ export const useFileTreeActions = ({
         workingDirectory: projectRoot,
       });
     },
-    [deviceId, isRemote, openLocalFile, ops, projectRoot, sandboxInstanceId, sandboxTopicId, t],
+    [deviceId, isRemote, openLocalFile, ops, projectRoot, sandboxTopicId],
   );
 
   const handleNodeClick = useCallback(
@@ -304,7 +289,7 @@ export const useFileTreeActions = ({
 
   const menuEnv = useCallback(
     (canPublish: boolean) => ({
-      canDownload,
+      canDownload: isSandbox,
       canPaste: ops.canPaste,
       canPublish,
       canUseTerminal: ops.canUseTerminal,
@@ -312,7 +297,7 @@ export const useFileTreeActions = ({
       readOnly: isSandbox,
       trashName: ops.trashName,
     }),
-    [canDownload, isRemote, isSandbox, ops.canPaste, ops.canUseTerminal, ops.trashName],
+    [isRemote, isSandbox, ops.canPaste, ops.canUseTerminal, ops.trashName],
   );
 
   const getBlankContextMenuItems = useCallback(
@@ -409,7 +394,7 @@ export const useFileTreeActions = ({
     [nodeById, startCreate, treeRef],
   );
 
-  // A persistent sandbox instance's files live in the execution plane, and
+  // A sandbox's files live in the execution plane, and
   // every mutation helper below speaks only to the local or device filesystem
   // — so until they are routed, the tree reads rather than lies about where a
   // rename or a delete would land.

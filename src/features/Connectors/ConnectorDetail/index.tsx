@@ -1,11 +1,7 @@
 import { Button, confirmModal, Flexbox, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { BRANDING_NAME } from '@northcx/business-const';
-import {
-  getComposioAppByIdentifier,
-  getNorthCXSkillProviderById,
-  hasCallableMcpEndpoint,
-} from '@northcx/const';
+import { getComposioAppByIdentifier, hasCallableMcpEndpoint } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { PencilIcon, RefreshCwIcon, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -44,7 +40,6 @@ interface ConnectorDetailProps {
    */
   agentTitle?: string | null;
   connectorId: string;
-  lifecycleActions?: ReactNode;
   /**
    * Extra content rendered in the Overview tab, below the connector facts.
    * Used by the unified settings' agent connectors to show the owning agent +
@@ -96,7 +91,7 @@ const styles = stylex.create({
 });
 
 const ConnectorDetail = memo<ConnectorDetailProps>(
-  ({ agentTitle, connectorId, lifecycleActions, middleSlot, onDelete }) => {
+  ({ agentTitle, connectorId, middleSlot, onDelete }) => {
     const { t } = useTranslation('tool');
     const { t: ts } = useTranslation('setting');
 
@@ -257,16 +252,12 @@ const ConnectorDetail = memo<ConnectorDetailProps>(
 
     if (!connector) return null;
 
-    const northcxProvider = isMarketplace
-      ? getNorthCXSkillProviderById(connector.identifier)
-      : undefined;
     const composioApp = isMarketplace
       ? getComposioAppByIdentifier(connector.identifier)
       : undefined;
     const { name: connectorName, description: connectorDescription } = getLocalizedConnectorDetail({
       composioApp,
       connector,
-      northcxProvider,
       t: ts,
     });
 
@@ -341,91 +332,82 @@ const ConnectorDetail = memo<ConnectorDetailProps>(
       </>
     );
 
-    const hasDangerActions =
-      lifecycleActions !== undefined
-        ? !!lifecycleActions
-        : isMcpConnector || isMarketplace || isCliConnector;
+    const hasDangerActions = isMcpConnector || isMarketplace || isCliConnector;
 
     // Disconnect / delete / uninstall sit apart at the bottom, in their own card.
     const dangerActions = (
       <>
-        {lifecycleActions !== undefined ? (
-          lifecycleActions
-        ) : (
+        {/* Disconnect / Delete for custom MCP connectors */}
+        {isMcpConnector && (
           <>
-            {/* Disconnect / Delete for custom MCP connectors */}
-            {isMcpConnector && (
-              <>
-                <ManageTooltip title={manageTooltip}>
-                  <Button
-                    danger
-                    disabled={!canManage}
-                    size="small"
-                    onClick={async () => {
+            <ManageTooltip title={manageTooltip}>
+              <Button
+                danger
+                disabled={!canManage}
+                size="small"
+                onClick={async () => {
+                  setRemoveError(undefined);
+                  try {
+                    await disconnectConnector(connectorId);
+                  } catch (error) {
+                    notifyRemoveError(error);
+                  }
+                }}
+              >
+                {t('connector.disconnect', 'Disconnect')}
+              </Button>
+            </ManageTooltip>
+            <ManageTooltip title={manageTooltip}>
+              <Button
+                danger
+                disabled={!canManage}
+                icon={<Trash2 size="1em" />}
+                size="small"
+                onClick={() => {
+                  confirmModal({
+                    cancelText: t('cancel', { ns: 'common' }),
+                    content: deleteConfirmContent,
+                    okButtonProps: { danger: true },
+                    onOk: async () => {
                       setRemoveError(undefined);
                       try {
-                        await disconnectConnector(connectorId);
+                        await deleteConnector(connectorId);
+                        onDelete?.();
                       } catch (error) {
                         notifyRemoveError(error);
                       }
-                    }}
-                  >
-                    {t('connector.disconnect', 'Disconnect')}
-                  </Button>
-                </ManageTooltip>
-                <ManageTooltip title={manageTooltip}>
-                  <Button
-                    danger
-                    disabled={!canManage}
-                    icon={<Trash2 size="1em" />}
-                    size="small"
-                    onClick={() => {
-                      confirmModal({
-                        cancelText: t('cancel', { ns: 'common' }),
-                        content: deleteConfirmContent,
-                        okButtonProps: { danger: true },
-                        onOk: async () => {
-                          setRemoveError(undefined);
-                          try {
-                            await deleteConnector(connectorId);
-                            onDelete?.();
-                          } catch (error) {
-                            notifyRemoveError(error);
-                          }
-                        },
-                        title: t('connector.deleteConfirm', 'Delete this connector?'),
-                      });
-                    }}
-                  >
-                    {t('connector.delete', 'Delete')}
-                  </Button>
-                </ManageTooltip>
-              </>
-            )}
-            {isCliConnector && (
-              <ManageTooltip title={manageTooltip}>
-                <FeishuCliDisconnectButton
-                  disabled={!canManage}
-                  name={connectorName}
-                  onDisconnect={feishuConnection.disconnect}
-                  onDisconnected={onDelete}
-                />
-              </ManageTooltip>
-            )}
-            {isMarketplace && (
-              <ManageTooltip title={credentialsTooltip}>
-                <Button
-                  danger
-                  disabled={!canManageCredentials}
-                  icon={<Trash2 size="1em" />}
-                  size="small"
-                  onClick={handleUninstall}
-                >
-                  {t('connector.uninstall', 'Uninstall')}
-                </Button>
-              </ManageTooltip>
-            )}
+                    },
+                    title: t('connector.deleteConfirm', 'Delete this connector?'),
+                  });
+                }}
+              >
+                {t('connector.delete', 'Delete')}
+              </Button>
+            </ManageTooltip>
           </>
+        )}
+        {isCliConnector && (
+          <ManageTooltip title={manageTooltip}>
+            <FeishuCliDisconnectButton
+              disabled={!canManage}
+              name={connectorName}
+              onDisconnect={feishuConnection.disconnect}
+              onDisconnected={onDelete}
+            />
+          </ManageTooltip>
+        )}
+        {isMarketplace && (
+          <ManageTooltip title={credentialsTooltip}>
+            <Button
+              danger
+              disabled={!canManageCredentials}
+              icon={<Trash2 size="1em" />}
+              size="small"
+              onClick={handleUninstall}
+            >
+              {t('connector.uninstall', 'Uninstall')}
+            </Button>
+          </ManageTooltip>
         )}
       </>
     );

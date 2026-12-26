@@ -1,110 +1,61 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ComposioServer } from '@/store/tool/slices/composioStore';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 
 import { resolvePendingAuthTools } from './resolvePendingAuthTools';
 
 const BASE_INPUT = {
-  availability: { composio: true, northcx: true },
+  composioEnabled: true,
   composioInitialized: true,
-  composioServers: [],
-  northcxInitialized: true,
-  northcxServers: [],
-  marketAuthenticated: true,
-  marketTools: [
-    {
-      authType: 'market' as const,
-      avatar: '💻',
-      identifier: 'northcx-cloud-sandbox',
-      label: 'Cloud Sandbox',
-    },
-  ],
+  composioServers: [] as ComposioServer[],
 };
 
+const gmail = (status: ComposioServerStatus): ComposioServer => ({
+  appSlug: 'GMAIL',
+  authConfigId: 'auth-gmail',
+  connectedAccountId: 'account-gmail',
+  createdAt: 1,
+  identifier: 'gmail',
+  label: 'Gmail',
+  status,
+});
+
 describe('resolvePendingAuthTools', () => {
-  /**
-   * @example Unqualified GitHub, Notion, and X plugins request their NorthCX connector OAuth.
-   */
-  it('routes overlapping plugins to their canonical NorthCX owner', () => {
+  it('lists each app that was never connected once, in plugin order', () => {
     const result = resolvePendingAuthTools({
       ...BASE_INPUT,
-      plugins: ['github', 'notion', 'twitter'],
+      plugins: ['slack', 'northcx-web-browsing', 'gmail', 'slack'],
     });
 
-    expect(result.map(({ authType }) => authType)).toEqual(['northcx', 'northcx', 'northcx']);
-    expect(result.map((tool) => ('id' in tool ? tool.id : tool.identifier))).toEqual([
-      'github',
-      'notion',
-      'twitter',
-    ]);
+    expect(result.map((tool) => tool.identifier)).toEqual(['slack', 'gmail']);
   });
 
-  /**
-   * @example A stale pending Composio GitHub connection cannot override canonical ownership.
-   */
-  it('routes a stale pending Composio collision to NorthCX', () => {
-    // ROOT CAUSE:
-    //
-    // A persisted Composio server does not record whether the agent plugin came
-    // from source-qualified onboarding. Treating every matching row as explicit
-    // provenance sends affected GitHub/X users back through the broken provider.
-    //
-    // Historical collision rows are cleaned up by an out-of-band SQL backfill;
-    // runtime ownership therefore remains canonical even if a stale row survives.
+  it('keeps an app whose sign-in was started but not finished', () => {
+    const server = gmail(ComposioServerStatus.PENDING_AUTH);
     const result = resolvePendingAuthTools({
       ...BASE_INPUT,
-      composioServers: [
-        {
-          appSlug: 'GITHUB',
-          authConfigId: 'auth-github',
-          connectedAccountId: 'account-github',
-          createdAt: 1,
-          identifier: 'github',
-          label: 'GitHub',
-          status: ComposioServerStatus.PENDING_AUTH,
-        },
-      ],
-      plugins: ['github'],
+      composioServers: [server],
+      plugins: ['gmail'],
     });
 
-    expect(result).toHaveLength(1);
-    expect(result[0]?.authType).toBe('northcx');
+    expect(result).toMatchObject([{ identifier: 'gmail', server }]);
   });
 
-  /**
-   * @example An active legacy Composio collision cannot override canonical ownership after migration.
-   */
-  it('routes an active legacy Composio collision to NorthCX', () => {
+  it('leaves out a connected app', () => {
     const result = resolvePendingAuthTools({
       ...BASE_INPUT,
-      composioServers: [
-        {
-          appSlug: 'GITHUB',
-          authConfigId: 'auth-github',
-          connectedAccountId: 'account-github',
-          createdAt: 1,
-          identifier: 'github',
-          label: 'GitHub',
-          status: ComposioServerStatus.ACTIVE,
-        },
-      ],
-      plugins: ['github'],
-    });
-
-    expect(result).toHaveLength(1);
-    expect(result[0]?.authType).toBe('northcx');
-  });
-
-  /**
-   * @example Connection stores do not emit false unauthorized rows before their first load settles.
-   */
-  it('waits for the owning connector store to initialize', () => {
-    const result = resolvePendingAuthTools({
-      ...BASE_INPUT,
-      northcxInitialized: false,
-      plugins: ['twitter'],
+      composioServers: [gmail(ComposioServerStatus.ACTIVE)],
+      plugins: ['gmail'],
     });
 
     expect(result).toEqual([]);
   });
+
+  it.each([{ composioEnabled: false }, { composioInitialized: false }])(
+    'reports nothing while the connections are not known: %o',
+    (state) => {
+      expect(resolvePendingAuthTools({ ...BASE_INPUT, ...state, plugins: ['gmail'] })).toEqual([]);
+    },
+  );
 });

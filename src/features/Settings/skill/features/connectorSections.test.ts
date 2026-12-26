@@ -1,4 +1,4 @@
-import { getConnectorCatalog, RecommendedSkillType } from '@northcx/const';
+import { COMPOSIO_APP_TYPES, RecommendedSkillType } from '@northcx/const';
 import { createInstance } from 'i18next';
 import { describe, expect, it } from 'vitest';
 
@@ -15,8 +15,6 @@ import {
   SECTION_PREVIEW_LIMIT,
 } from './connectorSections';
 
-const noConnectors = { composio: false, northcx: false };
-
 describe('countConnectorTabItems', () => {
   it('counts an installed custom MCP connector when the other sources are empty', () => {
     expect(
@@ -30,29 +28,26 @@ describe('countConnectorTabItems', () => {
 });
 
 describe('buildIntegrationItems', () => {
-  it('omits builtin recommendations from the connector catalog', () => {
-    const fixtures = {
-      connectorAvailability: noConnectors,
-      isComposioActive: () => false,
-      isNorthCXConnected: () => false,
-      recommendedSkills: [{ id: 'northcx-calculator', type: RecommendedSkillType.Builtin }],
-    };
-    expect(buildIntegrationItems(fixtures)).toEqual([]);
+  it('lists connected apps first, then recommended ones', () => {
+    const items = buildIntegrationItems({
+      isActive: (id) => id === 'slack',
+      recommendedSkills: [
+        { id: 'northcx-calculator', type: RecommendedSkillType.Builtin },
+        { id: 'notion', type: RecommendedSkillType.Composio },
+      ],
+    }).map((app) => app.identifier);
+
+    expect(items.slice(0, 2)).toEqual(['slack', 'notion']);
+    expect(items).toHaveLength(COMPOSIO_APP_TYPES.length);
+    expect(items).not.toContain('northcx-calculator');
   });
 
-  it('adds NorthCX OAuth providers only when that system is enabled', () => {
-    const base = {
-      isComposioActive: () => false,
-      isNorthCXConnected: () => false,
-      recommendedSkills: [],
-    };
-    expect(buildIntegrationItems({ ...base, connectorAvailability: noConnectors })).toEqual([]);
-    const withNorthCX = buildIntegrationItems({
-      ...base,
-      connectorAvailability: { composio: false, northcx: true },
-    });
-    expect(withNorthCX.length).toBeGreaterThan(0);
-    expect(withNorthCX.every((i) => i.type === 'northcx')).toBe(true);
+  it('lists only connected apps when nothing is recommended', () => {
+    expect(
+      buildIntegrationItems({ isActive: (id) => id === 'slack', recommendedSkills: [] }).map(
+        (app) => app.identifier,
+      ),
+    ).toEqual(['slack']);
   });
 });
 
@@ -69,11 +64,8 @@ describe('matchesConnectorKeyword', () => {
 });
 
 describe('matchesIntegrationKeyword', () => {
-  const catalog = getConnectorCatalog({ composio: true, northcx: true });
-
   it.each([
     ['free email service', ['gmail']],
-    ['version control', ['github']],
     ['  GMAIL  ', ['gmail']],
     ['google-calendar', ['google-calendar']],
     ['no such connector', []],
@@ -81,15 +73,11 @@ describe('matchesIntegrationKeyword', () => {
     const i18n = createInstance();
     await i18n.init({ lng: 'en-US', resources: { 'en-US': { setting } } });
 
-    const matches = catalog.filter((item) =>
+    const matches = COMPOSIO_APP_TYPES.filter((item) =>
       matchesIntegrationKeyword(item, keyword, i18n.getFixedT('en-US', 'setting')),
     );
 
-    expect(
-      matches.map((item) =>
-        item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
-      ),
-    ).toEqual(ids);
+    expect(matches.map((app) => app.identifier)).toEqual(ids);
   });
 
   it('keeps catalog descriptions searchable when translations are unavailable', async () => {
@@ -97,10 +85,8 @@ describe('matchesIntegrationKeyword', () => {
     await i18n.init({ lng: 'en-US', resources: {} });
     const t = i18n.getFixedT('en-US', 'setting');
 
-    for (const item of catalog) {
-      const description =
-        item.type === 'northcx' ? item.provider.description : item.serverType.description;
-      expect(matchesIntegrationKeyword(item, description, t)).toBe(true);
+    for (const app of COMPOSIO_APP_TYPES) {
+      expect(matchesIntegrationKeyword(app, app.description, t)).toBe(true);
     }
   });
 });

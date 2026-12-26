@@ -1,4 +1,3 @@
-import type { CredSummary } from '@northcx/builtin-tool-creds';
 import type {
   AgentContextDocument,
   AgentDocumentChangesByMessage,
@@ -17,9 +16,6 @@ import type {
 } from '@northcx/types';
 
 import type { ContextStepSnapshot, ContextVariables } from '../types';
-
-/** A credential the model may inject into a sandbox, as the creds prompt lists it. */
-export type CredentialSummary = CredSummary;
 
 /** The subset of an agent row the builder and management contexts read. */
 export interface AgentDefinitionFacts {
@@ -102,7 +98,7 @@ export interface ContextFactRequest {
   /** Effective execution target off the plan, when resolved. */
   executionTarget?: string;
   /** Which connector families this deployment offers. */
-  features: { composio: boolean; northcxSkill: boolean };
+  features: { composio: boolean };
   /** Disable unsolicited workspace-agent inventory, not explicit discovery or delegation tools. */
   includeRecentAgents?: boolean;
   /**
@@ -184,8 +180,6 @@ export interface ContextFactProviders {
   listAgentDocuments?: (agentId: string) => Promise<AgentContextDocument[] | undefined>;
   /** Connector identifiers (Composio services, NorthCX skill providers) connected for the agent. */
   listConnectedConnectorIds?: (agentId?: string) => Promise<Iterable<string> | undefined>;
-  /** Credentials visible in the given scope (workspace-shared inside a workspace). */
-  listCredentials?: (scope: { workspaceId?: string }) => Promise<CredentialSummary[] | undefined>;
   /** Plugins beyond the shared catalog (custom connectors) the user may enable. */
   listCustomPlugins?: () => Promise<AvailablePluginInfo[] | undefined>;
   /** Providers and models the user enabled, for the agent-management context. */
@@ -205,21 +199,6 @@ export interface ContextFactProviders {
   ) => Promise<{ content: string; role: string }[] | undefined>;
   /** Builtin tool identifiers the user uninstalled in the current scope. */
   listUninstalledBuiltinIds?: () => Promise<Iterable<string> | undefined>;
-  /**
-   * Whether this run's cloud sandbox keeps its working directory — a folder on
-   * the drive (`drive`) or an environment directory (`persistent`) — and
-   * which folder it works in. Resolved by the host because it depends on a
-   * signed entitlement the browser cannot see; absent means the sandbox is
-   * ephemeral, which is what every run without one gets.
-   */
-  resolveSandboxPersistence?: () => Promise<
-    | {
-        cwd?: string;
-        mode: 'drive' | 'ephemeral' | 'persistent';
-        workingDir?: string;
-      }
-    | undefined
-  >;
 }
 
 export interface GatheredContextFacts {

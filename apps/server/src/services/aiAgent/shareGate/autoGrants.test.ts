@@ -100,12 +100,10 @@ describe('resolveShareAutoAgentGrants', () => {
 
   it('opens a connected connector the Agent has no entry for, unless it is turned off', async () => {
     listShareActivatableExtensionIds.mockResolvedValue(['mcp-connected', 'mcp-off']);
-    const listNorthCXSkillProviderIds = vi.fn();
 
     const resolved = await resolveShareAutoAgentGrants(gate({ autoGrantAgentTools: true }), {
       agent: { ...runAgent, disabledPluginIds: ['mcp-off'] },
       db: {} as any,
-      listNorthCXSkillProviderIds,
       userId: 'owner',
     });
 
@@ -113,7 +111,7 @@ describe('resolveShareAutoAgentGrants', () => {
     expect(toolIds).toContain('mcp-connected');
     expect(toolIds).not.toContain('mcp-off');
     expect(listShareActivatableExtensionIds).toHaveBeenCalledWith(
-      expect.objectContaining({ agentId: 'agent-1', listNorthCXSkillProviderIds }),
+      expect.objectContaining({ agentId: 'agent-1' }),
     );
   });
 

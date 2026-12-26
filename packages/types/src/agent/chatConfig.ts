@@ -36,9 +36,6 @@ export interface NorthCXAgentChatConfig
    */
   disableContextCaching?: boolean;
 
-  /** Vault keys opted out for this agent. Existing and new credentials default to enabled. */
-  disabledCredentialKeys?: string[];
-
   /**
    * Whether to enable adaptive thinking (Claude Opus 4.6)
    */
@@ -159,7 +156,7 @@ export interface NorthCXAgentChatConfig
    * - `agent`  full default toolset + plugins + always-on tools
    * - `chat`   strict runtime-managed allow-list (KB / memory / web-browsing)
    * - `custom` the toolset is EXACTLY the agent's declared plugins — nothing
-   *            auto-injected. For focused builtin sub-agents (e.g. the verifier).
+   *            auto-injected. For focused builtin sub-agents.
    */
   toolMode?: 'agent' | 'chat' | 'custom';
   /**
@@ -223,7 +220,6 @@ export const SelfIterationChatConfigSchema = z.object({
 export const AgentChatConfigSchema = z
   .object({
     disableContextCaching: z.boolean().optional(),
-    disabledCredentialKeys: z.array(z.string()).optional(),
     enableAdaptiveThinking: z.boolean().optional(),
     enableAgentMode: z.boolean().optional(),
     toolMode: z.enum(['agent', 'chat', 'custom']).optional(),

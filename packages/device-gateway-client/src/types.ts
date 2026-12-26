@@ -423,11 +423,6 @@ export interface AgentRunRequestMessage {
    * envelope. Sent only to a device advertising `codex-collaboration-mode-v1`.
    */
   collaborationMode?: CodexCollaborationMode;
-  /**
-   * One-use reference to the credentials the run's requester allowed. A managed device redeems it
-   * with its own identity; any other device and an older client ignore it.
-   */
-  credentialTicket?: string;
   cwd?: string;
   /**
    * Claude Code: deny tool permission requests with a reason instead of

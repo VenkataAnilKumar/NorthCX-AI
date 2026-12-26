@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { NorthCXDatabase } from '@/database/type';
 import type { FileService } from '@/server/services/file';
-import type { MarketService } from '@/server/services/market';
 
 import { SANDBOX_FILES_MARKER_DIR } from '../bootstrap';
 import { SandboxMiddlewareService } from '../service';
@@ -29,7 +28,6 @@ const createProvider = (): SandboxProvider =>
     },
     callTool: vi.fn(async () => ({ result: {}, success: true })),
     exportFileToUploadUrl: vi.fn(),
-    kind: 'onlyboxes',
   }) satisfies SandboxProvider;
 
 const createFileService = (): FileService =>
@@ -39,7 +37,6 @@ const createFileService = (): FileService =>
 
 const baseOptions = () => ({
   fileService: createFileService(),
-  marketService: {} as MarketService,
   serverDB: {} as NorthCXDatabase,
   topicId: 'topic-1',
   userId: 'user-1',

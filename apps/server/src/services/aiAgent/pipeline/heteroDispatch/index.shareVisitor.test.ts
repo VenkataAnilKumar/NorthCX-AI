@@ -20,10 +20,8 @@ const mocks = vi.hoisted(() => ({
   readDeviceSystemInfo: vi.fn(),
   recordStart: vi.fn(),
   resolveDeviceDispatchAuthorizationFailure: vi.fn(),
-  resolveSandboxSessionConfig: vi.fn(),
   signHeteroOperationJWT: vi.fn(),
   signUserJWT: vi.fn(),
-  spawnHeteroSandbox: vi.fn(),
 }));
 
 vi.mock('@/server/services/agentRuntime/CompletionLifecycle', () => ({
@@ -81,12 +79,6 @@ vi.mock('@/database/models/device', () => ({
     };
   }),
 }));
-vi.mock('@/server/services/sandbox/session', () => ({
-  resolveSandboxSessionConfig: mocks.resolveSandboxSessionConfig,
-}));
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: mocks.spawnHeteroSandbox,
-}));
 vi.mock('../finalizeHeteroDispatchError', () => ({
   finalizeHeteroDispatchError: mocks.finalizeHeteroDispatchError,
 }));
@@ -113,7 +105,6 @@ const createDeps = (): HeteroDispatchDeps =>
   ({
     bindTopicWorkingDirectory: vi.fn().mockResolvedValue(undefined),
     db: {} as any,
-    getMarketService: vi.fn().mockRejectedValue(new Error('market unavailable')),
     messageModel: { query: vi.fn().mockResolvedValue([]) } as any,
     resolveDeviceWorkspaceId: vi.fn().mockResolvedValue(undefined),
     topicModel: {
@@ -168,7 +159,6 @@ beforeEach(() => {
   mocks.signUserJWT.mockResolvedValue('visitor-jwt');
   mocks.finalizeHeteroDispatchError.mockResolvedValue(true);
   mocks.resolveDeviceDispatchAuthorizationFailure.mockResolvedValue(undefined);
-  mocks.resolveSandboxSessionConfig.mockResolvedValue(undefined);
   mocks.dispatchAgentRun.mockResolvedValue({ success: true });
   mocks.readDeviceSystemInfo.mockResolvedValue({
     ok: true,
@@ -277,14 +267,13 @@ describe('dispatchHeteroAgent — share visitor run', () => {
     expect(mocks.dispatchAgentRun.mock.calls.at(-1)![0].clientKinds).toEqual(['desktop']);
   });
 
-  it('refuses to fall back to the cloud sandbox and never spawns one', async () => {
+  it('refuses when no device is bound', async () => {
     const result = await dispatchHeteroAgent(
       createDeps(),
-      createCtx({ executionTarget: 'sandbox', heterogeneousProvider: { type: 'claude-code' } }),
+      createCtx({ heterogeneousProvider: { type: 'claude-code' } }),
       input,
     );
 
-    expect(mocks.spawnHeteroSandbox).not.toHaveBeenCalled();
     expect(mocks.dispatchAgentRun).not.toHaveBeenCalled();
     expect(mocks.finalizeHeteroDispatchError).toHaveBeenCalledWith(
       expect.anything(),

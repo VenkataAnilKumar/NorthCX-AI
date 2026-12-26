@@ -1,5 +1,4 @@
-import { type AgentState, selectToolSourceMap } from '@northcx/agent-runtime';
-import { CredsIdentifier } from '@northcx/builtin-tool-creds';
+import { type AgentState } from '@northcx/agent-runtime';
 import {
   resolveUninstalledBuiltinTools,
   type UninstalledBuiltinToolsScope,
@@ -50,9 +49,6 @@ import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { findRevokedDocumentReads } from '@/server/services/agentDocuments/revokedReads';
 import { AgentInboxService } from '@/server/services/agentIdentity/inbox';
 import { getUserScopedAiProviderRuntimeState } from '@/server/services/aiProviderAccess';
-import { MarketService } from '@/server/services/market';
-import { listCredentialFacts } from '@/server/services/market/listCredentialFacts';
-import { resolveSandboxSessionConfig } from '@/server/services/sandbox';
 import { toAgentContextDocuments } from '@/utils/agentDocumentContextMapping';
 
 import { type AgentDocumentIndexTurn, resolveServerAgentDocumentIndex } from './agentDocumentIndex';
@@ -71,7 +67,6 @@ export interface ServerContextFactSource {
 /** Which connector families this deployment offers (mirrors the global config). */
 export const resolveServerConnectorFeatures = (): ContextFactRequest['features'] => ({
   composio: !!composioEnv.COMPOSIO_API_KEY,
-  northcxSkill: !!(appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID),
 });
 
 const toIsoString = (value: Date | string | null | undefined): string =>
@@ -95,7 +90,7 @@ export interface ServerContextFactProviders extends ContextFactProviders {
 
 /**
  * How the server fetches the facts the shared context rules ask for. Every
- * method is a plain lookup against the database, the market service or the
+ * method is a plain lookup against the database or the
  * run's own tool set; which facts a turn needs, and what a share visitor may
  * see, is decided by `gatherContextFacts` in `@northcx/mecha`.
  */
@@ -345,46 +340,10 @@ export const createServerContextFactProviders = ({
     // discovered for this run (their manifests are only fetched for connected
     // providers, so presence in the tool set is the connection).
     listConnectedConnectorIds: async (agentId) => {
-      const connected = await loadConnectedComposioIds(db, userId, ctx.workspaceId, {
+      return loadConnectedComposioIds(db, userId, ctx.workspaceId, {
         agentId,
         topicId: ctx.topicId,
       });
-      const sourceMap = selectToolSourceMap(state);
-      for (const [identifier, source] of Object.entries(sourceMap)) {
-        if (source === 'northcxSkill') connected.add(identifier);
-      }
-      return connected;
-    },
-
-    listCredentials: async ({ workspaceId: scopeWorkspaceId }) => {
-      // A tool from another source can stand in for the builtin under the same id.
-      // Neither discovery nor activation should consult the live vault for it.
-      const source = selectToolSourceMap(state)[CredsIdentifier];
-      if (source && source !== 'builtin') return undefined;
-
-      // Frozen when the operation was created, so a run renders {{CREDS_LIST}}
-      // without a Market round trip per step. The scope must match: inside a
-      // workspace the agent only sees that workspace's shared credentials.
-      const frozen = state.operationCredentials;
-      if (frozen && frozen.workspaceId === scopeWorkspaceId) return frozen.credentials;
-
-      // Read market accessToken from DB so the server-side runtime can
-      // authenticate with the Market API instead of falling back to an
-      // anonymous trustedClientToken (which 401s on creds endpoints).
-      let marketAccessToken: string | undefined;
-      try {
-        const settings = await readUserSettings();
-        marketAccessToken = (settings?.market as any)?.accessToken;
-      } catch {
-        // non-fatal — MarketService will fall back to trustedClientToken
-      }
-      const marketService = new MarketService({
-        accessToken: marketAccessToken,
-        userInfo: { userId },
-      });
-      const creds = await listCredentialFacts(marketService.market, scopeWorkspaceId);
-      log('Fetched %d creds for {{CREDS_LIST}} substitution', creds.length);
-      return creds;
     },
 
     // Custom MCP servers the user installed, beyond the shared catalog: custom
@@ -493,35 +452,6 @@ export const createServerContextFactProviders = ({
 
     listSandboxFiles: async (topicId) =>
       new FileModel(db, userId).findFilesToInitInSandbox(topicId),
-
-    // Resolved from the same inputs the cloud-sandbox runtime uses, so the model
-    // is never told its files persist while its tools write to a directory that
-    // does not — or the reverse. Keyed on `ctx.workspaceId` for the same reason
-    // the runtime is: that is the workspace the trust token carries, and the
-    // entitlement has to agree with the token that presents it.
-    resolveSandboxPersistence: async () => {
-      const sandboxTopicId = ctx.topicId ?? state.origin?.topicId;
-      // The sandbox resolves the topic in the run workspace and excludes share
-      // visitor topics; the shared run-topic read uses the same TopicModel
-      // scope only when both ids and workspaces agree.
-      const shareRunTopic =
-        !!sandboxTopicId && sandboxTopicId === runTopicId && workspaceId === ctx.workspaceId;
-      const { mode, cwd, claim, workingDir } = await resolveSandboxSessionConfig({
-        isShareVisitorRun: Boolean(ctx.agentShareVisitor),
-        serverDB: db,
-        ...(shareRunTopic && { topic: readRunTopic }),
-        topicId: sandboxTopicId,
-        userId,
-        // The run's workspace, the same one every other fact here is scoped to.
-        // Reading the raw context instead looked the topic up in the personal
-        // scope on any path that does not carry the id, found nothing, and
-        // described a disposable sandbox to a run that had a persistent one —
-        // so the model was told its files would not survive and worked in /tmp.
-        workspaceId,
-      });
-
-      return claim ? { cwd, mode, workingDir } : undefined;
-    },
 
     listTopicMessages: async (topic) => {
       const messages = await new MessageModel(db, userId, ctx.workspaceId).query(

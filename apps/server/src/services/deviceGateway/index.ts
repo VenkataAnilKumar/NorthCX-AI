@@ -1,5 +1,4 @@
 import { type DeviceAttachment } from '@northcx/builtin-tool-remote-device';
-import type { ManagedCredentialCommandResult } from '@northcx/device-control';
 import {
   describeGatewayRequestFailure,
   type DeviceStatusResult,
@@ -103,17 +102,6 @@ export class DeviceGateway {
       () => client.queryDeviceStatus(userId, workspaceId),
       { deviceCount: 0, online: false },
     );
-  }
-
-  async runManagedCredentialCommand(
-    address: { deviceId: string; userId: string; workspaceId?: string },
-    ticket: string,
-  ) {
-    const response = await this.getClient()?.invokeRpc<ManagedCredentialCommandResult>(
-      { ...address, clientKinds: ['cli'], timeout: 55_000 },
-      { method: 'runManagedCredentialCommand', params: { ticket } },
-    );
-    return response?.success ? response.data : undefined;
   }
 
   // Pass a `workspaceId` to address a workspace-owned device pool (the gateway

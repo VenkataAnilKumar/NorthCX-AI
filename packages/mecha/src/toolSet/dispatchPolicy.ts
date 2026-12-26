@@ -1,11 +1,8 @@
-import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
-import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { isSkillsIdentifier } from '@northcx/builtin-tool-skills';
 import { getUserDisabledToolIds } from '@northcx/builtin-tools';
 import type { NorthCXToolManifest } from '@northcx/context-engine';
 import type {
   AgentPluginEntry,
-  ChatToolPayload,
   ContextReplayExecutionBinding,
   ConversationMode,
   NorthCXAgentChatConfig,
@@ -16,7 +13,6 @@ import {
   resolveToolMode,
   withConversationMode,
 } from '@northcx/types';
-import { safeParseJSON } from '@northcx/utils';
 
 import { isDeviceToolIdentifier } from './deviceTools';
 
@@ -65,34 +61,10 @@ export const bindingDeviceId = (binding: ContextReplayExecutionBinding): string 
 const describeDevice = (deviceId: string | null | undefined) =>
   deviceId ? `device ${deviceId}` : 'no device (cloud sandbox)';
 
-/**
- * Send only vault references to the dispatch check. In particular, the
- * command itself must never travel in a policy query. Invalid arguments
- * are rejected separately by the executor.
- */
-export const getToolCredentialKeys = (
-  payload: Pick<ChatToolPayload, 'identifier' | 'apiName' | 'arguments'>,
-) => {
-  const { identifier, apiName } = payload;
-  if (identifier === CredsIdentifier) {
-    const args = safeParseJSON<{ key?: unknown; keys?: unknown }>(payload.arguments);
-    if (apiName === CredsApiName.injectCredsToSandbox)
-      return Array.isArray(args?.keys)
-        ? args.keys.filter((key): key is string => typeof key === 'string')
-        : undefined;
-    if (typeof args?.key === 'string') return [args.key];
-  }
-  if (identifier === LocalSystemIdentifier && apiName === 'runCommand') {
-    const key = safeParseJSON<{ credentialKey?: unknown }>(payload.arguments)?.credentialKey;
-    if (typeof key === 'string') return [key];
-  }
-};
-
 export const assertToolDispatchPolicy = (input: {
   apiName: string;
   chatConfig?: NorthCXAgentChatConfig | null;
   conversationMode?: ConversationMode;
-  credentialKeys?: string[];
   /** The persisted binding now (topic pin, agent device, agent target). */
   currentBinding?: ContextReplayExecutionBinding;
   /** The persisted binding this run started under (`state.binding.executionBinding`). */
@@ -112,13 +84,6 @@ export const assertToolDispatchPolicy = (input: {
   manifest?: NorthCXToolManifest;
   plugins?: AgentPluginEntry[];
 }) => {
-  const disabled = input.chatConfig?.disabledCredentialKeys;
-  if (disabled?.length && input.credentialKeys?.some((key) => disabled.includes(key)))
-    throw new ToolDispatchRefusedError(
-      'tool_disabled',
-      'A requested credential is disabled for this agent. Ask the user to enable it in the agent’s Credentials settings before trying again.',
-    );
-
   const isDeviceTool = isDeviceToolIdentifier(input.identifier);
   const isSkillExec =
     isSkillsIdentifier(input.identifier) && SKILL_EXEC_API_NAMES.has(input.apiName);

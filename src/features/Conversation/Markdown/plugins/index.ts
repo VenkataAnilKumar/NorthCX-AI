@@ -1,4 +1,3 @@
-import Credential from './Credential';
 import FileLink from './FileLink';
 import ImageSearchRef from './ImageSearchRef';
 import Link from './Link';
@@ -34,7 +33,6 @@ export const markdownElements: MarkdownElement[] = [
   ReferDocument,
   Skill,
   Tool,
-  Credential,
   Task,
   ScmEvent,
   McpEvent,

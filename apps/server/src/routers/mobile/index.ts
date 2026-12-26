@@ -21,7 +21,6 @@ import { documentRouter } from '../lambda/document';
 import { fileRouter } from '../lambda/file';
 import { homeRouter } from '../lambda/home';
 import { knowledgeBaseRouter } from '../lambda/knowledgeBase';
-import { marketRouter } from '../lambda/market';
 import { messageRouter } from '../lambda/message';
 import { notificationRouter } from '../lambda/notification';
 import { pluginRouter } from '../lambda/plugin';
@@ -29,7 +28,6 @@ import { pushTokenRouter } from '../lambda/pushToken';
 import { sessionRouter } from '../lambda/session';
 import { sessionGroupRouter } from '../lambda/sessionGroup';
 import { taskRouter } from '../lambda/task';
-import { taskTemplateRouter } from '../lambda/taskTemplate';
 import { topicRouter } from '../lambda/topic';
 import { uploadRouter } from '../lambda/upload';
 import { userRouter } from '../lambda/user';
@@ -52,7 +50,6 @@ export const mobileRouter = router({
   healthcheck: publicProcedure.query(() => "i'm live!"),
   home: homeRouter,
   knowledgeBase: knowledgeBaseRouter,
-  market: marketRouter,
   message: messageRouter,
   notification: notificationRouter,
   plugin: pluginRouter,
@@ -61,7 +58,6 @@ export const mobileRouter = router({
   sessionGroup: sessionGroupRouter,
   subscription: mobileSubscriptionRouter,
   task: taskRouter,
-  taskTemplate: taskTemplateRouter,
   topic: topicRouter,
   upload: uploadRouter,
   user: userRouter,

@@ -122,9 +122,6 @@ const run = (options: RunOptions = {}) => {
         queryByConnector: vi.fn().mockResolvedValue([]),
       },
       db: {} as never,
-      getMarketService: vi.fn().mockResolvedValue({
-        getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-      }),
       messageModel: { update: vi.fn() },
       pluginModel: { query: vi.fn().mockResolvedValue([]) },
       userId: 'creator-1',

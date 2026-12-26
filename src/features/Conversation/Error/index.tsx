@@ -544,7 +544,7 @@ const ErrorMessageExtra = memo<ErrorExtraProps>(
               ? '/settings/system-tools'
               : activeAgentId
                 ? `/agent/${activeAgentId}/profile`
-                : '/settings/credential',
+                : '/settings/devices',
           ),
         onRetry: () => void handleHeterogeneousRetry(),
         schedule,

@@ -56,8 +56,6 @@ export class OnlyboxesSandboxProvider implements SandboxProvider {
     skillScripts: true,
   } as const satisfies SandboxProviderCapabilities;
 
-  readonly kind = 'onlyboxes';
-
   private readonly baseUrl: string;
   private readonly jitIssuer: string;
   private readonly jitSigningKey: string;

@@ -5,7 +5,7 @@ import { MemoryManifest } from '@northcx/builtin-tool-memory';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
 import { BRANDING_NAME } from '@northcx/business-const';
-import { getConnectorCatalog } from '@northcx/const';
+import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import {
   parsePluginEntry,
   resolveToolMode,
@@ -46,12 +46,10 @@ import {
   agentSkillsSelectors,
   builtinToolSelectors,
   composioStoreSelectors,
-  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
-import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
@@ -66,8 +64,6 @@ import ComposioServerItem from './ComposioServerItem';
 import ComposioSkillIcon from './ComposioSkillIcon';
 import { DETAIL_ICON_SIZE, SKILL_ICON_SIZE } from './constants';
 import { resolveImplicitMode } from './librarySkillPolicy';
-import NorthCXSkillIcon from './NorthCXSkillIcon';
-import NorthCXSkillServerItem from './NorthCXSkillServerItem';
 import PrivateConnectorTag from './PrivateConnectorTag';
 import SkillRow from './SkillRow';
 import ToolItemDetailPopover from './ToolItemDetailPopover';
@@ -535,10 +531,6 @@ export const useControls = ({
   const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
   const isComposioEnabledInEnv = useServerConfigStore(serverConfigSelectors.enableComposio);
 
-  // NorthCX Skill related state
-  const allNorthCXSkillServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
-  const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
-
   // Agent Skills related state
   const installedBuiltinSkills = useToolStore(builtinToolSelectors.installedBuiltinSkills, isEqual);
 
@@ -549,17 +541,12 @@ export const useControls = ({
     updateSkillPolicy(identifier, 'disabled'),
   );
   const getConfigure = useConnectorConfigure();
-  const [
-    useFetchUserComposioConnections,
-    useFetchNorthCXSkillConnections,
-    useFetchUninstalledBuiltinTools,
-    useFetchAgentSkills,
-  ] = useToolStore((s) => [
-    s.useFetchUserComposioConnections,
-    s.useFetchNorthCXSkillConnections,
-    s.useFetchUninstalledBuiltinTools,
-    s.useFetchAgentSkills,
-  ]);
+  const [useFetchUserComposioConnections, useFetchUninstalledBuiltinTools, useFetchAgentSkills] =
+    useToolStore((s) => [
+      s.useFetchUserComposioConnections,
+      s.useFetchUninstalledBuiltinTools,
+      s.useFetchAgentSkills,
+    ]);
 
   useFetchInstalledPlugins();
   useFetchUninstalledBuiltinTools(true);
@@ -568,25 +555,9 @@ export const useControls = ({
   // Load user's Composio integrations via SWR (from database)
   useFetchUserComposioConnections(isComposioEnabledInEnv);
 
-  // Load user's NorthCX Skill connections via SWR
-  useFetchNorthCXSkillConnections(isNorthCXSkillEnabled);
-
-  const connectorCatalog = useMemo(
-    () =>
-      getConnectorCatalog({
-        composio: isComposioEnabledInEnv,
-        northcx: isNorthCXSkillEnabled,
-      }),
-    [isComposioEnabledInEnv, isNorthCXSkillEnabled],
-  );
   const connectorIdentifiers = useMemo(
-    () =>
-      new Set(
-        connectorCatalog.map((item) =>
-          item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
-        ),
-      ),
-    [connectorCatalog],
+    () => new Set(isComposioEnabledInEnv ? COMPOSIO_APP_TYPES.map((app) => app.identifier) : []),
+    [isComposioEnabledInEnv],
   );
   // Get all skill identifier sets (used for filtering builtinList)
   const allSkillIdentifiers = useMemo(() => {
@@ -607,29 +578,12 @@ export const useControls = ({
   // The chat picker lists existing connections, including those that need authorization.
   const composioConnections = useMemo(
     () =>
-      connectorCatalog.flatMap((item) => {
-        if (item.type !== 'composio') return [];
-        const server = allComposioServers.find(
-          (server) => server.identifier === item.serverType.identifier,
-        );
-        return server ? [{ server, type: item.serverType }] : [];
+      COMPOSIO_APP_TYPES.flatMap((type) => {
+        const server = allComposioServers.find((item) => item.identifier === type.identifier);
+        return server ? [{ server, type }] : [];
       }),
-    [connectorCatalog, allComposioServers],
+    [allComposioServers],
   );
-  const northcxConnections = useMemo(
-    () =>
-      connectorCatalog.flatMap((item) => {
-        if (item.type !== 'northcx') return [];
-        const server = allNorthCXSkillServers.find(
-          (server) => server.identifier === item.provider.id,
-        );
-        // A status probe can cache a provider even when there is no connection.
-        if (!server || server.status === NorthCXSkillStatus.NOT_CONNECTED) return [];
-        return [{ provider: item.provider, server }];
-      }),
-    [connectorCatalog, allNorthCXSkillServers],
-  );
-
   // Remove a Composio connection AND drop its identifier from the agent's
   // plugins. `ComposioServerItem.handleConnect` optimistically adds the new
   // server id to `plugins` before OAuth completes, so deleting the connection
@@ -732,68 +686,9 @@ export const useControls = ({
     ],
   );
 
-  const northcxSkillItems = useMemo(
-    () =>
-      isNorthCXSkillEnabled
-        ? northcxConnections.map(({ provider, server }) => {
-            const icon = (
-              <NorthCXSkillIcon
-                icon={provider.icon}
-                label={provider.label}
-                size={SKILL_ICON_SIZE}
-              />
-            );
-            const popoverContent = (
-              <ToolItemDetailPopover
-                identifier={provider.id}
-                sourceLabel={provider.author}
-                title={provider.label}
-                description={t(`tools.northcxSkill.providers.${provider.id}.description` as any, {
-                  defaultValue: provider.description,
-                })}
-                icon={
-                  <NorthCXSkillIcon
-                    icon={provider.icon}
-                    label={provider.label}
-                    size={DETAIL_ICON_SIZE}
-                  />
-                }
-              />
-            );
-
-            if (server.status === NorthCXSkillStatus.CONNECTED || server.isConnected) {
-              return createManagedSkillItem({
-                badge: <Icon icon={McpIcon} size={ICON_SIZE.xs} />,
-                extraTag: provider.author === BRANDING_NAME ? officialTag : undefined,
-                icon,
-                id: server.identifier,
-                popoverContent,
-                searchText: `${provider.label} ${server.identifier}`,
-                title: provider.label,
-              });
-            }
-
-            return {
-              key: provider.id, // Use provider.id as key, consistent with pluginId
-              label: (
-                <NorthCXSkillServerItem
-                  agentId={agentId}
-                  icon={icon}
-                  label={provider.label}
-                  provider={provider.id}
-                />
-              ),
-              popoverContent,
-              searchText: provider.label,
-            };
-          })
-        : [],
-    [isNorthCXSkillEnabled, northcxConnections, agentId, t, createManagedSkillItem],
-  );
-
   const cliConnectorItems = useCliConnectorItems(createManagedSkillItem);
 
-  // Builtin tool list items (excluding Composio and NorthCX Skill)
+  // Builtin tool list items (excluding Composio)
   const builtinItems = useMemo(
     () =>
       filteredBuiltinList.map((item) => {
@@ -955,7 +850,7 @@ export const useControls = ({
 
   // Distinguish community plugins and custom plugins.
   // Whitelist `type === 'plugin'` so connected
-  // integrations (Composio/NorthCX Skill gateway plugins with other sources like
+  // integrations (Composio plugins with other sources like
   // 'self'/'builtin') don't leak in here and duplicate the brand-icon items
   // already rendered under the NorthCX group.
   const communityPlugins = list.filter((item) => item.type === 'plugin');
@@ -1023,7 +918,6 @@ export const useControls = ({
   // Only builtin tools and service integrations belong in this activation picker.
   const northcxGroupChildren: ItemType[] = [
     ...builtinItems,
-    ...northcxSkillItems,
     ...composioServerItems,
     ...cliConnectorItems,
   ];
@@ -1140,7 +1034,7 @@ export const useControls = ({
     },
     {
       items: filterBySearch(
-        [...northcxSkillItems, ...composioServerItems].filter((item): item is SkillMenuItem =>
+        composioServerItems.filter((item): item is SkillMenuItem =>
           activeSkillSet.has(item as SkillMenuItem),
         ),
       ),

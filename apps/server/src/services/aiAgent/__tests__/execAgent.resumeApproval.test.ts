@@ -29,7 +29,6 @@ const {
   mockListMessagePluginsByTopic,
   mockResolveHumanApproval,
   mockRestoreHumanApproval,
-  mockMergeOperationMetadata,
   mockUpdateMessagePlugin,
   mockUpdateTopicMetadata,
   mockUpdateToolMessage,
@@ -56,7 +55,6 @@ const {
   mockCreateOperation: vi.fn(),
   mockFindById: vi.fn(),
   mockFindMessagePlugin: vi.fn(),
-  mockMergeOperationMetadata: vi.fn(),
   mockListMessagePluginsByTopic: vi.fn(),
   mockMessageCreate: vi.fn(),
   mockMessageQuery: vi.fn(),
@@ -66,12 +64,6 @@ const {
   mockUpdateTopicMetadata: vi.fn(),
   mockUpdateToolMessage: vi.fn(),
   mockTryReserveTaskCallback: vi.fn(),
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/database/models/message', () => ({
@@ -184,16 +176,7 @@ vi.mock('@/database/models/agentOperation', () => ({
   AgentOperationModel: vi.fn().mockImplementation(function () {
     return {
       findById: mockFindOperationById,
-      mergeMetadata: mockMergeOperationMetadata,
       recordCompletion: mockRecordCompletion,
-    };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -304,37 +287,6 @@ describe('AiAgentService.execAgent - resumeApproval', () => {
   };
 
   describe('decision=approved', () => {
-    it.each(['approved', 'rejected'] as const)(
-      'carries a device credential into the continuing run only if approved: %s',
-      async (decision) => {
-        const ref = { credentialId: 17, deviceId: 'managed-a', key: 'build', workspaceId: null };
-        mockFindMessagePlugin.mockResolvedValue({
-          ...pendingToolPlugin,
-          apiName: 'authorizeDeviceCredential',
-          arguments: JSON.stringify(ref),
-          identifier: 'northcx-creds',
-          intervention: { operationId: 'op-parked', status: 'pending' },
-          userId: 'user-1',
-        });
-        mockMergeOperationMetadata.mockResolvedValue(true);
-        mockCreateOperation.mockImplementationOnce(async ({ onOperationCreated }) => {
-          await onOperationCreated('op-next');
-          return { autoStarted: true, operationId: 'op-next', success: true };
-        });
-        await service.execAgent({
-          ...baseParams,
-          resumeApproval: { ...approvedResumeInput(), decision },
-        });
-        if (decision === 'approved') {
-          expect(mockMergeOperationMetadata).toHaveBeenCalledWith('op-next', {
-            managedCredentialApprovals: [ref],
-          });
-        } else {
-          expect(mockMergeOperationMetadata).not.toHaveBeenCalled();
-        }
-      },
-    );
-
     it('persists intervention=approved and seeds initialContext for human_approved_tool', async () => {
       await service.execAgent({
         ...baseParams,

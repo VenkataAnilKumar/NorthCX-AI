@@ -1,4 +1,5 @@
-import type { ConnectorDataProvider } from './providers';
+/** The service named in a connector data error. */
+type ConnectorDataProvider = 'gmail';
 
 /** Options used to retain a connector failure across collection boundaries. */
 export interface ConnectorDataErrorOptions {

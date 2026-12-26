@@ -5,7 +5,6 @@ export * from './models/agentCopyJob';
 export * from './models/agentHistoryJob';
 export * from './models/agentTransferJob';
 export * from './repositories/compression';
-export * from './repositories/onboardingUnderstanding';
 export * from './type';
 export * from './utils/copiedTranscript';
 export * from './utils/copyMessagesInDatabase';

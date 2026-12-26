@@ -151,7 +151,7 @@ describe('useTaskRunTarget', () => {
     expect(result.current.deviceId).toBe(DEVICE_AGENT_BOUND);
   });
 
-  it('offers the directory control when the machine comes from the AGENT, not the task', () => {
+  it('names the machine that comes from the AGENT, not the task', () => {
     // The machine the run lands on may be the assignee's own bound device. This
     // used to report `none`, so the task showed a non-interactive hint and had
     // no way to pick a directory even though the runner supports one.
@@ -160,11 +160,10 @@ describe('useTaskRunTarget', () => {
     const { result } = renderHook(() => useTaskRunTarget('agent-1', undefined, AS_CREATOR));
 
     expect(result.current.deviceId).toBe(DEVICE_AGENT_BOUND);
-    expect(result.current.directoryKind).toBe('device');
     expect(result.current.pinnedDeviceId).toBeUndefined();
   });
 
-  it('offers the directory control for a local target on this desktop', () => {
+  it('names this desktop for a local target', () => {
     // A `local` run still starts in a path on a machine — this desktop. This
     // used to report `none`, leaving the task with a dead "Follow agent" hint.
     mocks.electron = { currentDeviceId: 'device-this-desktop', isDesktop: true };
@@ -177,7 +176,6 @@ describe('useTaskRunTarget', () => {
 
     expect(result.current.inheritedTarget).toBe('local');
     expect(result.current.deviceId).toBe('device-this-desktop');
-    expect(result.current.directoryKind).toBe('device');
     expect(result.current.pinnedDeviceId).toBeUndefined();
   });
 
@@ -192,10 +190,9 @@ describe('useTaskRunTarget', () => {
     const { result } = renderHook(() => useTaskRunTarget('agent-1', undefined, AS_CREATOR));
 
     expect(result.current.deviceId).toBe(DEVICE_AGENT_BOUND);
-    expect(result.current.directoryKind).toBe('device');
   });
 
-  it('offers no directory control for a workspace agent whose local machine is outside the task pool', () => {
+  it('names no machine for a workspace agent whose local one is outside the task pool', () => {
     // A member's personal desktop cannot be resolved by the task's automation or
     // collaborators, so pinning it through a directory pick would strand the task.
     mocks.electron = { currentDeviceId: PERSONAL_DEVICE.deviceId, isDesktop: true };
@@ -209,7 +206,6 @@ describe('useTaskRunTarget', () => {
     const { result } = renderHook(() => useTaskRunTarget('agent-1', undefined, AS_CREATOR));
 
     expect(result.current.deviceId).toBeUndefined();
-    expect(result.current.directoryKind).not.toBe('device');
   });
 
   it('ignores a task pin the run side would drop for a fixed selection policy', () => {
@@ -227,7 +223,6 @@ describe('useTaskRunTarget', () => {
     expect(result.current.pinnedDeviceId).toBeUndefined();
     expect(result.current.isDeviceTarget).toBe(false);
     expect(result.current.deviceId).not.toBe(DEVICE_TASK_PIN);
-    expect(result.current.directoryKind).not.toBe('device');
   });
 
   it('falls back to the agent device when a pin is dropped by a fixed policy', () => {
@@ -252,7 +247,6 @@ describe('useTaskRunTarget', () => {
     expect(result.current.isDeviceTarget).toBe(true);
     expect(result.current.effectiveTarget).toBe('device');
     expect(result.current.deviceId).toBe(DEVICE_TASK_PIN);
-    expect(result.current.directoryKind).toBe('device');
   });
 
   it('offers a workspace agent only the workspace pool', () => {

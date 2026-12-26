@@ -1,25 +1,8 @@
-export { isSandboxAvailableForUser } from './availability';
-export { isPathWithin, sandboxStorageBinding } from './binding';
-export { getSandboxProviderKind } from './deployment';
-export type { DriveAccess } from './driveAccess';
-export { createDriveAccess } from './driveAccess';
-export { driveFolderExists, forgetDriveFolders } from './driveFolder';
-export type { MemberDriveUsage } from './driveUsage';
-export { readDriveUsage } from './driveUsage';
-export { resolveSandboxStorageClaim } from './entitlement';
-export { SANDBOX_DRIVE_RETIRED, SandboxExecutionBlockedError } from './errors';
-export { createSandboxService } from './factory';
-export { MarketSandboxProvider, ServerSandboxService } from './providers/market';
-export { OnlyboxesSandboxProvider } from './providers/onlyboxes';
-export { normalizeSandboxCommandResult, SandboxMiddlewareService } from './service';
-export type { SandboxPlacementFallback, SandboxSessionConfig } from './session';
-export { resolveSandboxSessionConfig } from './session';
-export type {
-  SandboxFileExporter,
-  SandboxProvider,
-  SandboxProviderKind,
-  SandboxService,
-  SandboxServiceOptions,
-  SandboxSessionContext,
-  SandboxSessionSpecification,
-} from './types';
+import { OnlyboxesSandboxProvider } from './providers/onlyboxes';
+import { SandboxMiddlewareService } from './service';
+import type { SandboxService, SandboxServiceOptions } from './types';
+
+export { normalizeSandboxCommandResult } from './service';
+
+export const createSandboxService = (options: SandboxServiceOptions): SandboxService =>
+  new SandboxMiddlewareService(new OnlyboxesSandboxProvider(options), options);

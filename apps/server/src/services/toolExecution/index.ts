@@ -1,7 +1,7 @@
 import type { ElicitRequestParams } from '@modelcontextprotocol/client';
 import { BRANDING_NAME } from '@northcx/business-const';
 import { McpInputRequiredError } from '@northcx/mcp-elicitation';
-import { getToolCredentialKeys, ToolDispatchRefusedError } from '@northcx/mecha';
+import { ToolDispatchRefusedError } from '@northcx/mecha';
 import { DEFAULT_TOOL_RESULT_MAX_LENGTH, truncateToolResult } from '@northcx/prompts/toolResult';
 import {
   type ChatToolPayload,
@@ -220,7 +220,6 @@ export class ToolExecutionService {
           topicId: context.topicId,
           identifier,
           apiName,
-          credentialKeys: getToolCredentialKeys(payload),
           expectedBinding: context.executionBinding,
           expectedDeviceId: context.activeDeviceId,
           grantedToolIds: context.grantedToolIds,

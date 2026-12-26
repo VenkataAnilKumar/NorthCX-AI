@@ -230,38 +230,6 @@ describe('buildRuntimeInterventionNotification', () => {
     expect(result?.systemActionEligibility).toBe('review_only');
   });
 
-  it('keeps approve on the durable secure credential form row for its card', async () => {
-    const credsForm = {
-      apiName: 'requestCredsInput',
-      arguments: '{"key":"openai","name":"OpenAI","type":"kv-env","fieldNames":["OPENAI_API_KEY"]}',
-      id: 'call-creds',
-      identifier: 'northcx-creds',
-      type: 'builtin' as const,
-    };
-    const result = await buildRuntimeInterventionNotification({
-      operationId: 'operation-1',
-      state: buildState({
-        pendingToolMessageIds: { 'call-creds': 'tool-creds' },
-        pendingToolsCalling: [credsForm],
-        toolManifestMap: {
-          'northcx-creds': { api: [{ name: 'requestCredsInput' }], identifier: 'northcx-creds' },
-        },
-      }),
-      userId: 'user-1',
-    });
-
-    expect(result?.items[0]).toMatchObject({
-      // The card approves the durable row after saving the secret, so
-      // `approve_tool` must be stored (dropping it 403'd every card submit).
-      // Review withholds approve for this shape in the Cloud resolution
-      // service; edit and remember never apply to the form.
-      allowedActions: ['approve_tool', 'reject_continue', 'stop'],
-      interactionKind: 'tool_approval',
-      surface: 'form',
-    });
-    expect(result?.systemActionEligibility).toBe('review_only');
-  });
-
   it('emits an exact old-batch supersession for a partially resolved re-park', async () => {
     const result = await buildRuntimeInterventionNotification({
       operationId: 'operation-2',

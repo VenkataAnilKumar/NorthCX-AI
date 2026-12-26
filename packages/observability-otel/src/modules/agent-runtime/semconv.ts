@@ -83,7 +83,7 @@ export const ATTR_NORTHCX_TOOL_SUCCESS = 'northcx.tool.success' as const;
 /** Attempts taken to execute a tool (1 for first-try success). */
 export const ATTR_NORTHCX_TOOL_ATTEMPTS = 'northcx.tool.attempts' as const;
 
-/** Internal NorthCX tool source (`builtin` / `client` / `mcp` / `composio` / `northcxSkill`). */
+/** Internal NorthCX tool source (`builtin` / `client` / `mcp` / `composio`). */
 export const ATTR_NORTHCX_TOOL_SOURCE = 'northcx.tool.source' as const;
 
 /** Context engineering metadata. */

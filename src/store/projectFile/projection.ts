@@ -14,13 +14,7 @@ import {
 export interface ProjectIndexParams {
   deviceId?: string;
   dirPath: string;
-  /**
-   * The topic's temporary sandbox rather than its folder on the drive. A
-   * separate host: the same topic can switch between the two, and the drive's
-   * root and the sandbox's starting directory are both `''`.
-   */
-  sandboxEphemeral?: boolean;
-  sandboxInstanceId?: string;
+  /** The conversation whose sandbox holds the tree. */
   sandboxTopicId?: string;
 }
 
@@ -32,29 +26,19 @@ export interface GitWorkingTreeFilesParams {
 /**
  * The host is part of the identity: the same path on a device and in the
  * sandbox are different trees, and `undefined` already means "this machine".
- * Keyed by the INSTANCE where there is one — two conversations running the
- * same instance are looking at one tree, and keying by topic would fetch it
- * twice and let one go stale while the other refreshed.
  */
 export const projectIndexHost = ({
   deviceId,
-  sandboxEphemeral,
-  sandboxInstanceId,
   sandboxTopicId,
-}: Omit<ProjectIndexParams, 'dirPath'>): string | undefined => {
-  if (sandboxEphemeral && sandboxTopicId) return `sandbox-ephemeral:${sandboxTopicId}`;
-
-  return sandboxInstanceId || sandboxTopicId
-    ? `sandbox:${sandboxInstanceId ?? sandboxTopicId}`
-    : deviceId;
-};
+}: Omit<ProjectIndexParams, 'dirPath'>): string | undefined =>
+  sandboxTopicId ? `sandbox-ephemeral:${sandboxTopicId}` : deviceId;
 
 const entryKey = (host: string | undefined, dirPath: string) =>
   JSON.stringify([host ?? 'local', dirPath]);
 
 /**
- * The Files tab project tree of one directory on one host (device / sandbox
- * instance / this machine), partitioned by identity scope. Persisted slim
+ * The Files tab project tree of one directory on one host (device / sandbox /
+ * this machine), partitioned by identity scope. Persisted slim
  * (`projectIndexCodec`) and for the most recent directories only, so a reload
  * paints the last tree while the host is asked again.
  *

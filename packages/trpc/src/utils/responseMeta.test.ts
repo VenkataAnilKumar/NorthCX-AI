@@ -1,7 +1,6 @@
 import {
   AUTH_FAILURE_HEADER,
   AUTH_REQUIRED_HEADER,
-  MARKET_AUTH_REQUIRED_MESSAGE,
   TRPC_ERROR_CODE_UNAUTHORIZED,
 } from '@northcx/desktop-bridge';
 import { TRPCError } from '@trpc/server';
@@ -76,19 +75,6 @@ describe('createResponseMeta', () => {
 
     expect(result.headers).toBeInstanceOf(Headers);
     expect(result.headers?.get(AUTH_REQUIRED_HEADER)).toBe('true');
-  });
-
-  it('should NOT set AUTH_REQUIRED_HEADER for Market OAuth UNAUTHORIZED errors', () => {
-    const error = new TRPCError({
-      code: TRPC_ERROR_CODE_UNAUTHORIZED,
-      message: MARKET_AUTH_REQUIRED_MESSAGE,
-    });
-    const result = createResponseMeta({
-      ctx: undefined,
-      errors: [error],
-    });
-
-    expect(result.headers?.get(AUTH_REQUIRED_HEADER)).toBeNull();
   });
 
   it('should NOT set AUTH_REQUIRED_HEADER for runtime provider auth errors', () => {

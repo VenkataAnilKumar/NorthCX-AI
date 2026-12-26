@@ -19,7 +19,6 @@ const {
   mockMessageQuery,
   mockMessageUpdate,
   mockResolveAttachmentsByFileIds,
-  mockSpawnHeteroSandbox,
   mockIngestAttachment,
   mockPublishAgentRuntimeInit,
   mockPublishAgentRuntimeEnd,
@@ -39,7 +38,6 @@ const {
   mockPublishAgentRuntimeEnd: vi.fn().mockResolvedValue('end-event-id'),
   mockPublishAgentRuntimeInit: vi.fn().mockResolvedValue('init-event-id'),
   mockResolveAttachmentsByFileIds: vi.fn(),
-  mockSpawnHeteroSandbox: vi.fn().mockResolvedValue(undefined),
 }));
 
 // Local hetero (claude-code / codebuddy / codex / cursor / opencode / pi / qoder) seeds
@@ -78,12 +76,6 @@ vi.mock('@/server/services/file', () => ({
 
 vi.mock('../ingestAttachment', () => ({
   ingestAttachment: mockIngestAttachment,
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/libs/trpc/utils/internalJwt', () => ({
@@ -175,20 +167,6 @@ vi.mock('@/database/models/thread', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-      market: {
-        creds: {
-          get: vi.fn(),
-          list: vi.fn().mockResolvedValue({ data: [] }),
-        },
-      },
-    };
-  }),
-}));
-
 vi.mock('@/server/services/heterogeneousAgent', () => ({
   HeterogeneousAgentService: vi.fn().mockImplementation(function () {
     return {
@@ -196,10 +174,6 @@ vi.mock('@/server/services/heterogeneousAgent', () => ({
       getThreadResumeSessionId: vi.fn().mockResolvedValue(undefined),
     };
   }),
-}));
-
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: mockSpawnHeteroSandbox,
 }));
 
 vi.mock('@/server/services/file/resolveAttachments', () => ({

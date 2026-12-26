@@ -72,7 +72,7 @@ describe('useProfileExecutionTarget', () => {
     expect(result.current.deviceId).toBeUndefined();
   });
 
-  it('opens on the cloud config when a desktop agent runs in the sandbox', () => {
+  it('waits for a pick when a coding agent still has the sandbox stored', () => {
     testState.agencyConfig = {
       executionTarget: 'sandbox',
       heterogeneousProvider: { type: 'claude-code' },
@@ -80,7 +80,8 @@ describe('useProfileExecutionTarget', () => {
 
     const { result } = renderHook(() => useProfileExecutionTarget('agent-1'));
 
-    expect(result.current.panel).toEqual({ kind: 'cloud' });
+    expect(result.current.target).toBe('none');
+    expect(result.current.panel).toEqual({ kind: 'pending' });
   });
 
   it('describes the pinned desktop when a local agent is opened on the web', () => {
@@ -105,8 +106,8 @@ describe('useProfileExecutionTarget', () => {
 
     const { result } = renderHook(() => useProfileExecutionTarget('agent-1'));
 
-    expect(result.current.target).toBe('sandbox');
-    expect(result.current.panel).toEqual({ kind: 'cloud' });
+    expect(result.current.target).toBe('none');
+    expect(result.current.panel).toEqual({ kind: 'pending' });
   });
 
   it('waits for a device pick when a device-only CLI has no environment', () => {
@@ -116,20 +117,6 @@ describe('useProfileExecutionTarget', () => {
     const { result } = renderHook(() => useProfileExecutionTarget('agent-1'));
 
     expect(result.current.panel).toEqual({ kind: 'pending' });
-  });
-
-  it('flags API auth on the cloud sandbox, where dispatch rejects it', () => {
-    // The sandbox panel has no auth controls, so the profile must surface the
-    // block and the way back to subscription auth.
-    testState.agencyConfig = {
-      executionTarget: 'sandbox',
-      heterogeneousProvider: { authMode: 'api', type: 'claude-code' },
-    };
-
-    const { result } = renderHook(() => useProfileExecutionTarget('agent-1'));
-
-    expect(result.current.panel).toEqual({ kind: 'cloud' });
-    expect(result.current.isApiAuthBlocked).toBe(true);
   });
 
   it('flags API auth on a bound device too', () => {
@@ -154,7 +141,8 @@ describe('useProfileExecutionTarget', () => {
     ).toBe(false);
 
     testState.agencyConfig = {
-      executionTarget: 'sandbox',
+      boundDeviceId: 'device-us-1',
+      executionTarget: 'device',
       heterogeneousProvider: { authMode: 'subscription', type: 'claude-code' },
     };
     expect(
@@ -216,6 +204,6 @@ describe('useProfileExecutionTarget', () => {
 
     const { result } = renderHook(() => useProfileExecutionTarget('agent-1'));
 
-    expect(result.current.target).toBe('sandbox');
+    expect(result.current.target).toBe('none');
   });
 });

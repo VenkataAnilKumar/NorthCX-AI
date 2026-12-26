@@ -1,4 +1,3 @@
-import { getToolCredentialKeys } from '@northcx/mecha';
 import { type ChatToolPayload, type RuntimeStepContext } from '@northcx/types';
 import { checkToolArguments } from '@northcx/utils';
 
@@ -41,7 +40,6 @@ export class PluginPublicApiActionImpl {
         topicId: message.topicId ?? undefined,
         identifier: payload.identifier,
         apiName: payload.apiName,
-        credentialKeys: getToolCredentialKeys(payload),
         assistantMessageId: authorization?.assistantMessageId ?? message.parentId ?? undefined,
         expectedDeviceId:
           authorization?.expectedDeviceId ?? getElectronStoreState().gatewayDeviceInfo?.deviceId,

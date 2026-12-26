@@ -50,26 +50,6 @@ export interface MCPErrorInfoMetadata {
    */
   timestamp?: number;
 }
-/**
- * Structured error information
- */
-export interface MCPErrorInfo {
-  /**
-   * Core error message (user-friendly brief description)
-   */
-  message: string;
-
-  /**
-   * Structured error metadata
-   */
-  metadata?: MCPErrorInfoMetadata;
-
-  /**
-   * Error type
-   */
-  type: MCPErrorType;
-}
-
 export interface McpConnection {
   args?: string[];
   auth?: {

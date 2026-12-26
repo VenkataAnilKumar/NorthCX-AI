@@ -5,7 +5,6 @@ import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceA
 import { MessageModel } from '@/database/models/message';
 import { ThreadModel } from '@/database/models/thread';
 import { TopicModel } from '@/database/models/topic';
-import { UserModel } from '@/database/models/user';
 import { heteroAuthedProcedure } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { AgentRuntimeService } from '@/server/services/agentRuntime';
@@ -19,29 +18,12 @@ export const aiAgentProcedure = aiAgentBaseProcedure.use(async (opts) => {
   const { ctx } = opts;
   const wsId = ctx.workspaceId ?? undefined;
 
-  // Read market accessToken from user_settings.market so server-side agent runtime
-  // can authenticate with the Market API for creds operations.
-  let marketAccessToken: string | undefined;
-  let userSettingsSeed: { settings: Awaited<ReturnType<UserModel['getUserSettings']>> } | undefined;
-  try {
-    const userModel = new UserModel(ctx.serverDB!, ctx.userId);
-    const settings = await userModel.getUserSettings();
-    marketAccessToken = (settings?.market as any)?.accessToken;
-    // A successful read seeds the turn's fact reader, so the turn does not
-    // read this row again; a failed one seeds nothing.
-    userSettingsSeed = { settings };
-  } catch {
-    // non-fatal — MarketService will fall back to trustedClientToken
-  }
-
   return opts.next({
     ctx: {
       agentRuntimeService: new AgentRuntimeService(ctx.serverDB, ctx.userId, {
         workspaceId: wsId,
       }),
       aiAgentService: new AiAgentService(ctx.serverDB, ctx.userId, {
-        marketAccessToken,
-        userSettingsSeed,
         withholdGatewayToken:
           ctx.apiKeyScopes !== undefined && !isFullAccessApiKey(ctx.apiKeyScopes),
         workspaceId: wsId,

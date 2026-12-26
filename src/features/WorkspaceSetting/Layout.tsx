@@ -23,7 +23,6 @@ const COMPACT_HEADER_TABS = new Set<string>([
   WorkspaceSettingsTabs.Budget,
   WorkspaceSettingsTabs.CodingPlans,
   WorkspaceSettingsTabs.Conversation,
-  WorkspaceSettingsTabs.Creds,
   WorkspaceSettingsTabs.Credits,
   WorkspaceSettingsTabs.Devices,
   WorkspaceSettingsTabs.General,

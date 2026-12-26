@@ -178,12 +178,7 @@ const DENIAL_CODES = new Set([
   'INSUFFICIENT_PERMISSIONS',
   'PERMISSION_DENIED',
 ]);
-const GENERIC_ERROR_CODES = new Set([
-  '403',
-  'CLOUD_MCP_EXECUTION_ERROR',
-  'NORTHCX_SKILL_ERROR',
-  'MCP_EXECUTION_ERROR',
-]);
+const GENERIC_ERROR_CODES = new Set(['403', 'MCP_EXECUTION_ERROR']);
 
 /**
  * A transport refusal must explain the next action in the model-visible content.

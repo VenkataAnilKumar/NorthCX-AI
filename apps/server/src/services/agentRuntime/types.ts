@@ -16,7 +16,6 @@ import type {
   AgentRunInitRequest,
   AgentShareVisitorContext,
   ExpertiseContextSnapshot,
-  FrozenCredentialFacts,
   NorthCXAgentChatConfig,
   RuntimeAdditionalContextFragment,
   UIChatMessage,
@@ -673,8 +672,6 @@ export interface OperationCreationParams {
   onInterventionPrepared?: () => void;
   /** Prepare dependent records after persistence and before execution dispatch. */
   onOperationCreated?: (operationId: string) => Promise<void>;
-  /** Credentials frozen for the run; see {@link FrozenCredentialFacts}. */
-  operationCredentials?: FrozenCredentialFacts;
   operationId: string;
   /** Operation-level skill set for SkillResolver */
   operationSkillSet?: OperationSkillSet;

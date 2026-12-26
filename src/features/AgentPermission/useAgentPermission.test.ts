@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   accessError: undefined as unknown,
   agentMap: {} as Record<string, object>,
   devices: [] as unknown[],
+  enableSandbox: false,
   isWorkspaceOwner: false,
   permissionResourceId: undefined as string | undefined,
   setAccessLevel: vi.fn(),
@@ -26,6 +27,15 @@ vi.mock('@/store/user', () => ({
   useUserStore: (selector: (state: unknown) => unknown) =>
     selector({ user: { id: mocks.viewerId } }),
 }));
+
+vi.mock('@/store/serverConfig', async () => {
+  const { serverConfigSelectors } = await import('@/store/serverConfig/selectors');
+  return {
+    serverConfigSelectors,
+    useServerConfigStore: (selector: (s: any) => unknown) =>
+      selector({ serverConfig: { enableSandbox: mocks.enableSandbox } }),
+  };
+});
 
 vi.mock('@/store/device/useDeviceList', () => ({
   useDeviceList: () => ({ data: mocks.devices, isConfirmed: true }),

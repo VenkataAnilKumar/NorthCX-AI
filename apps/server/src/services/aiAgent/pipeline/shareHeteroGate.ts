@@ -84,7 +84,6 @@ export const assertShareHeteroAllowed = async ({
     isHetero: true,
     onlineDeviceIds,
     requestedDeviceId,
-    sandboxExecutionAvailable: false,
     wakeableDeviceIds: wakeableDevices.map((device) => device.deviceId),
   });
   if (plan.kind !== 'device' && plan.kind !== 'device-wakeable')

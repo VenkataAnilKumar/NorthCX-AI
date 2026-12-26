@@ -15,7 +15,6 @@ import {
 } from '@northcx/agent-runtime';
 import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
 import { isSkillsIdentifier } from '@northcx/builtin-tool-skills';
-import { getToolCredentialKeys } from '@northcx/mecha';
 import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
   buildExecuteToolAttributes,
@@ -203,7 +202,6 @@ export class ServerToolTransport implements ToolTransport {
           topicId: this.ctx.topicId ?? context.state.origin.topicId,
           identifier: chatToolPayload.identifier,
           apiName: chatToolPayload.apiName,
-          credentialKeys: getToolCredentialKeys(chatToolPayload),
           expectedDeviceId: resolveRunActiveDeviceId(context.state),
           expectedBinding: context.state.binding?.executionBinding,
           grantedToolIds,

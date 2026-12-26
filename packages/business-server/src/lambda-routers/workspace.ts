@@ -68,15 +68,6 @@ export const workspaceRouter = router({
     )
     .mutation(async (): Promise<WorkspaceItem> => cloudOnly('Workspace creation')),
 
-  ensureMarketOrganization: authedProcedure
-    .input(z.object({ autoProvision: z.boolean().optional() }).optional())
-    .mutation(async (): Promise<{ created: boolean; marketAccountId: number }> => {
-      throw new TRPCError({
-        code: 'NOT_IMPLEMENTED',
-        message: 'Workspace market organization is a cloud-only feature.',
-      });
-    }),
-
   // `wsCompatProcedure` here, unlike cloud's `wsProcedure`, because open-source
   // callers (`buildAppUrl`) reach for it before they know whether a workspace
   // is in scope.

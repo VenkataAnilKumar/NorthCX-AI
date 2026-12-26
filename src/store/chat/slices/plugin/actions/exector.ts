@@ -1,9 +1,6 @@
-import { isWorkSkillProvider } from '@northcx/types';
-
 import { type MCPToolCallResult } from '@/libs/mcp';
 import { useToolStore } from '@/store/tool';
 import { type ChatToolPayload } from '@/types/message';
-import { stashWorkIntent } from '@/utils/clientWorkIntentStash';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 
 /**
@@ -77,52 +74,4 @@ export const composioExecutor: RemoteToolExecutor = async (p, context) => {
   }
 
   return createFailedResult('Composio tool returned empty result');
-};
-
-export const northcxSkillExecutor: RemoteToolExecutor = async (p, context) => {
-  // payload.identifier is the provider id (e.g., 'linear', 'microsoft')
-  const provider = p.identifier;
-
-  // Parse arguments
-  const args = safeParseJSON(p.arguments) || {};
-
-  // Call NorthCX Skill tool via store action
-  // topicId comes from message context, not global active state
-  const result = await useToolStore.getState().callNorthCXSkillTool({
-    agentId: context?.agentId,
-    args,
-    provider,
-    toolName: p.apiName,
-    topicId: context?.topicId,
-  });
-
-  if (!result.success) {
-    return createFailedResult(
-      result.error || `NorthCX Skill tool ${provider} ${p.apiName} execution failed`,
-    );
-  }
-
-  if (isWorkSkillProvider(provider)) {
-    // Stash the Work-registration intent (carrying the UNTRUNCATED result data)
-    // keyed by toolCallId; `call_tool` drains it and registers the Work ONCE the
-    // tool call's cumulative cost is known, instead of registering cost-less here
-    // and back-filling. The runtime supplies provenance + cost at persist time.
-    stashWorkIntent(context?.sourceToolCallId, {
-      args,
-      data: result.data,
-      provider,
-      toolName: p.apiName,
-      type: 'skill',
-    });
-  }
-
-  // Convert to MCPToolCallResult format
-  const content = typeof result.data === 'string' ? result.data : JSON.stringify(result.data);
-
-  return {
-    content,
-    error: undefined,
-    state: { content: [{ text: content, type: 'text' }] },
-    success: true,
-  };
 };

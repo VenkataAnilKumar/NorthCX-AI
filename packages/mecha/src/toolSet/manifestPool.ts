@@ -168,7 +168,7 @@ export const buildConnectorManifest = (
 /**
  * A manifest is usable by the tools engine only if it has an `api` array;
  * anything else would crash the whole tools build. Sources that populate
- * manifests (installed plugins, Composio, NorthCX skills, MCP) have no shared
+ * manifests (installed plugins, Composio, MCP) have no shared
  * schema validation, so guard at the merge point.
  */
 const isValidToolManifest = (m: unknown): m is NorthCXToolManifest =>
@@ -208,14 +208,13 @@ export interface ManifestPoolSources {
   connectors?: readonly (NorthCXToolManifest | undefined)[];
   /** The user's installed plugins, before connector precedence. */
   installedPlugins?: readonly (NorthCXToolManifest | undefined)[];
-  northcxSkills?: readonly (NorthCXToolManifest | undefined)[];
 }
 
 export interface AssembleManifestPoolOptions {
   /**
    * Connector tool permissions keyed by connector identifier, for tools the
-   * connector system manages but that execute through another path (NorthCX
-   * skills, Composio, community-MCP plugins). Connectors that produced their
+   * connector system manages but that execute through another path (Composio,
+   * community-MCP plugins). Connectors that produced their
    * own manifest already carry them.
    */
   connectorPermissions?: ReadonlyMap<string, ConnectorToolPermissions>;
@@ -279,10 +278,6 @@ export const assembleManifestPool = (
   const composioManifests = dropInvalidManifests(sources.composio ?? [], 'composio').map(
     withPermissions,
   );
-  const northcxSkillManifests = dropInvalidManifests(
-    sources.northcxSkills ?? [],
-    'northcxSkills',
-  ).map(withPermissions);
   const additionalManifests = dropInvalidManifests(sources.additional ?? [], 'additionalManifests');
 
   const excluded = new Set(options.excludedIdentifiers ?? []);
@@ -290,7 +285,6 @@ export const assembleManifestPool = (
     ...pluginManifests,
     ...builtinManifests,
     ...composioManifests,
-    ...northcxSkillManifests,
     ...connectorManifests,
     ...additionalManifests,
   ];

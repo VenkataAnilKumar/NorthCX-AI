@@ -22,7 +22,6 @@ const {
   mockMessageQuery,
   mockMessageUpdate,
   mockResolveAttachmentsByFileIds,
-  mockSpawnHeteroSandbox,
   mockIngestAttachment,
   mockPublishAgentRuntimeInit,
   mockPublishAgentRuntimeEnd,
@@ -45,7 +44,6 @@ const {
   mockPublishAgentRuntimeEnd: vi.fn().mockResolvedValue('end-event-id'),
   mockPublishAgentRuntimeInit: vi.fn().mockResolvedValue('init-event-id'),
   mockResolveAttachmentsByFileIds: vi.fn(),
-  mockSpawnHeteroSandbox: vi.fn().mockResolvedValue(undefined),
 }));
 
 // Local hetero (claude-code / codebuddy / codex / cursor / opencode / pi / qoder) seeds
@@ -84,12 +82,6 @@ vi.mock('@/server/services/file', () => ({
 
 vi.mock('../ingestAttachment', () => ({
   ingestAttachment: mockIngestAttachment,
-}));
-
-vi.mock('@/libs/trusted-client', () => ({
-  generateTrustedClientToken: vi.fn().mockReturnValue(undefined),
-  getTrustedClientTokenForSession: vi.fn().mockResolvedValue(undefined),
-  isTrustedClientEnabled: vi.fn().mockReturnValue(false),
 }));
 
 vi.mock('@/libs/trpc/utils/internalJwt', () => ({
@@ -181,20 +173,6 @@ vi.mock('@/database/models/thread', () => ({
   }),
 }));
 
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
-      market: {
-        creds: {
-          get: vi.fn(),
-          list: vi.fn().mockResolvedValue({ data: [] }),
-        },
-      },
-    };
-  }),
-}));
-
 vi.mock('@/server/services/heterogeneousAgent', () => ({
   HeterogeneousAgentService: vi.fn().mockImplementation(function () {
     return {
@@ -216,18 +194,6 @@ vi.mock('@/database/models/user', async (importOriginal) => {
 // The agent's own device is offline in these runs (presence comes from the gateway + DB).
 vi.mock('@/server/services/deviceGateway/scopedDevices', () => ({
   getScopedOnlineDevices: vi.fn(async () => []),
-}));
-
-// The project lookup reads the database; the turn only needs its id.
-vi.mock('@/server/services/aiAgent/pipeline/topicProject', () => ({
-  resolveTurnProjectId: vi.fn(
-    async (_deps, input: { requestedProjectId?: string }) => input?.requestedProjectId ?? undefined,
-  ),
-  withProjectSandbox: vi.fn(async (_deps, input: { metadata?: unknown }) => input.metadata),
-}));
-
-vi.mock('@/server/services/heterogeneousAgent/sandboxRunner', () => ({
-  spawnHeteroSandbox: mockSpawnHeteroSandbox,
 }));
 
 vi.mock('@/server/services/file/resolveAttachments', () => ({
@@ -304,7 +270,6 @@ describe('AiAgentService.execAgent - Codex device runtime', () => {
     mockMessageCreate.mockResolvedValue({ id: 'msg-1' });
     mockMessageQuery.mockResolvedValue([]);
     mockResolveAttachmentsByFileIds.mockResolvedValue({ ...emptyResolvedAttachments });
-    mockSpawnHeteroSandbox.mockResolvedValue(undefined);
     mockDispatchAgentRun.mockResolvedValue({ success: true });
     mockExecuteToolCall.mockResolvedValue({ success: true });
     mockGetHeterogeneousResumeSessionId.mockResolvedValue(undefined);

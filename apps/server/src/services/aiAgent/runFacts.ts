@@ -13,12 +13,6 @@ type TopicRow = Awaited<ReturnType<TopicModel['findById']>>;
 
 export interface RunFactsSource {
   db: NorthCXDatabase;
-  /**
-   * The run user's settings row as the request already read it (for the market
-   * token). A successful read only: a failed one leaves the turn to read (and
-   * possibly fail) itself, so the remembered-failure contract below holds.
-   */
-  seededUserSettings?: { settings: UserSettings };
   userId: string;
   workspaceId?: string;
 }
@@ -27,9 +21,8 @@ export interface RunFactsSource {
  * Facts that cannot change within one turn, read once and shared by every
  * stage of it. The send window (tool discovery, then operation prep) asked
  * some of them twice: a routed device answered the same system-info RPC over
- * its WebSocket, and the user's settings row was read once for the market
- * access token behind NorthCX skills and again for the memory and timezone
- * settings. Each of those is a round trip between the user pressing send and
+ * its WebSocket, and the user's settings row was read for the memory settings
+ * and again for the timezone. Each of those is a round trip between the user pressing send and
  * the operation existing.
  *
  * This only remembers answers, including the unhappy ones: an unreachable
@@ -61,8 +54,7 @@ export interface RunFacts {
    */
   userPreference: () => Promise<UserPreferenceRow>;
   /**
-   * A user's settings row. Asked for the market access token when resolving
-   * NorthCX skills and for the memory / timezone settings of the turn.
+   * A user's settings row. Asked for the memory / timezone settings of the turn.
    * Defaults to the run's own user; a share-visitor turn asks for the visitor.
    *
    * Rejects when the read fails, so a caller can tell that apart from a row
@@ -94,12 +86,7 @@ const KEY_SEPARATOR = String.fromCodePoint(0);
  */
 export const DEVICE_SYSTEM_INFO_MAX_AGE_MS = 3 * 60 * 1000;
 
-export const createRunFacts = ({
-  db,
-  seededUserSettings,
-  userId,
-  workspaceId,
-}: RunFactsSource): RunFacts => {
+export const createRunFacts = ({ db, userId, workspaceId }: RunFactsSource): RunFacts => {
   const readDeviceSystemInfo = memoize(async (key: string) => {
     const [deviceId, scope] = key.split(KEY_SEPARATOR);
     // Workspace devices need the workspace id to resolve their connection;
@@ -118,9 +105,6 @@ export const createRunFacts = ({
   // rejects, which swallowing here would silently turn into "memory enabled".
   // The rejected promise is remembered too, so one turn does not retry.
   const readUserSettings = memoize(async (targetUserId: string) => {
-    // The seed is the run user's own row only; another user's (a share
-    // visitor's) is still read for that user.
-    if (targetUserId === userId && seededUserSettings) return seededUserSettings.settings;
     try {
       return await new UserModel(db, targetUserId).getUserSettings();
     } catch (error) {

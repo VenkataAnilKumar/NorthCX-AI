@@ -169,7 +169,6 @@ describe('assembleManifestPool', () => {
       composio: [manifest('gmail')],
       connectors: [manifest('notion', { type: 'mcp' })],
       installedPlugins: [manifest('notion'), manifest('plain-plugin')],
-      northcxSkills: [manifest('linear')],
     });
 
     expect(pool.connectorIdentifiers).toEqual(new Set(['notion']));
@@ -177,7 +176,6 @@ describe('assembleManifestPool', () => {
       'plain-plugin',
       'northcx-x',
       'gmail',
-      'linear',
       'notion',
       'extra',
     ]);
@@ -189,20 +187,17 @@ describe('assembleManifestPool', () => {
       {
         composio: [manifest('gmail')],
         installedPlugins: [manifest('community-mcp')],
-        northcxSkills: [manifest('linear')],
       },
       {
         connectorPermissions: new Map([
           ['community-mcp', new Map([['run', 'disabled']])],
           ['gmail', new Map([['run', 'needs_approval']])],
-          ['linear', new Map()],
         ]),
       },
     );
     const byId = Object.fromEntries(pool.manifests.map((m) => [m.identifier, m]));
     expect(byId['community-mcp'].api[0].description).toContain('[TOOL DISABLED]');
     expect(byId['gmail'].api[0].humanIntervention).toBe('required');
-    expect(byId['linear'].api[0].humanIntervention).toBeUndefined();
   });
 
   it('resolves context-aware builtins for the run and drops the ones that opt out', () => {

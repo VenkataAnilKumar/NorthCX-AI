@@ -534,7 +534,7 @@ export const todoWriteStress = defineCase({
         breathe(`已提取 ${ns}，继续下一个命名空间。`),
       ];
     }),
-    ...['discover', 'notification', 'onboarding', 'error', 'taskTemplate'].flatMap((ns) => [
+    ...['discover', 'notification', 'onboarding', 'error'].flatMap((ns) => [
       createTodos([`提取 ${ns} 命名空间的硬编码字符串`]),
       updateTodos(
         [{ type: 'processing', index: 0 }],

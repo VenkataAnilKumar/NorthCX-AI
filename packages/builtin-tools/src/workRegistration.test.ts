@@ -391,7 +391,6 @@ describe('dispatchWorkRegistrationIntent', () => {
   const buildPorts = (overrides?: Partial<WorkRegistrationPorts>): WorkRegistrationPorts => ({
     deleteDocumentWork: vi.fn().mockResolvedValue(undefined),
     deleteTaskWork: vi.fn().mockResolvedValue(undefined),
-    handleSkillToolResult: vi.fn().mockResolvedValue(undefined),
     registerDocument: vi.fn().mockResolvedValue(undefined),
     registerTask: vi.fn().mockResolvedValue(undefined),
     ...overrides,
@@ -599,34 +598,6 @@ describe('dispatchWorkRegistrationIntent', () => {
       expect(ports.registerDocument).not.toHaveBeenCalled();
     });
   });
-
-  describe('skill', () => {
-    it('forwards the skill payload to handleSkillToolResult with cumulative usage', async () => {
-      const ports = buildPorts();
-      const intent: WorkRegistrationIntent = {
-        args: { title: 'x' },
-        data: { url: 'https://linear.app/x' },
-        provider: 'linear',
-        toolName: 'createIssue',
-        type: 'skill',
-      };
-
-      await dispatchWorkRegistrationIntent(intent, ports, provenance);
-
-      expect(ports.handleSkillToolResult).toHaveBeenCalledWith(
-        expect.objectContaining({
-          agentId: 'agent-1',
-          args: { title: 'x' },
-          cumulativeCost: 0.011,
-          data: { url: 'https://linear.app/x' },
-          provider: 'linear',
-          rootOperationId: 'op-root',
-          toolCallId: 'tool-call-1',
-          toolName: 'createIssue',
-        }),
-      );
-    });
-  });
 });
 
 describe('dispatchWorkRegistrationIntent · canvas', () => {
@@ -666,7 +637,6 @@ describe('dispatchWorkRegistrationIntent · canvas', () => {
       intent,
       {
         deleteTaskWork: vi.fn(),
-        handleSkillToolResult: vi.fn(),
         registerCanvas,
         registerDocument: vi.fn(),
         registerTask: vi.fn(),
@@ -698,7 +668,6 @@ describe('dispatchWorkRegistrationIntent · canvas', () => {
         intent,
         {
           deleteTaskWork: vi.fn(),
-          handleSkillToolResult: vi.fn(),
           registerDocument: vi.fn(),
           registerTask: vi.fn(),
         },

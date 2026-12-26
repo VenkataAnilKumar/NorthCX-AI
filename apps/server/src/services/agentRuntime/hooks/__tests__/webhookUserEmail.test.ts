@@ -1,17 +1,10 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import type { ToolRunResult } from '@northcx/agent-runtime';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HookDispatcher, hookDispatcher } from '../HookDispatcher';
-import type {
-  AfterToolCallHookEvent,
-  AgentHook,
-  AgentHookEvent,
-  AgentHookType,
-  SerializedHook,
-} from '../types';
+import type { AgentHook, AgentHookEvent, AgentHookType, SerializedHook } from '../types';
 import { createWebhookPayloadBuilder } from '../webhookPayload';
 
 const { getEmailsByIds, publishJSON, queueMode } = vi.hoisted(() => ({
@@ -409,88 +402,6 @@ describe('webhook user email', () => {
         body: expect.objectContaining({ userId: 'visitor', userEmail: 'visitor@example.test' }),
       }),
     );
-  });
-});
-
-describe('webhook tool results', () => {
-  it.each([
-    { delivery: 'fetch', projected: false },
-    { delivery: 'fetch', projected: true },
-    { delivery: 'qstash', projected: false },
-    { delivery: 'qstash', projected: true },
-  ] as const)(
-    'trims Work payloads for $delivery (projected: $projected)',
-    async ({ delivery, projected }) => {
-      vi.stubEnv('QSTASH_TOKEN', 'test-token');
-      const args = Object.freeze({ repository: 'example/project', number: 42 });
-      const data = Object.freeze({ body: 'raw tool output'.repeat(1000), number: 42 });
-      const intent = Object.freeze({
-        args,
-        data,
-        provider: 'github',
-        toolName: 'getIssue',
-        type: 'skill' as const,
-      });
-      const result: ToolRunResult = Object.freeze({
-        content: 'Issue summary',
-        executionTime: 100,
-        state: { archived: true },
-        success: true,
-        workRegistration: intent,
-      });
-      const after: AfterToolCallHookEvent = {
-        ...event,
-        apiName: 'getIssue',
-        args,
-        assistantMessageId: 'assistant-1',
-        callIndex: 0,
-        executor: 'server',
-        identifier: 'github',
-        mocked: false,
-        result,
-        stepIndex: 1,
-        toolCallId: 'call-1',
-      };
-      await dispatcher.dispatch('run', 'afterToolCall', after, [
-        {
-          id: 'tool-result',
-          type: 'afterToolCall',
-          webhook: { url, delivery, eventFields: projected ? ['result'] : undefined },
-        },
-      ]);
-      const payload = delivery === 'fetch' ? received[0] : publishJSON.mock.calls[0][0].body;
-      expect(payload.result).toEqual({
-        content: result.content,
-        executionTime: 100,
-        state: result.state,
-        success: true,
-        workRegistration: {
-          args: undefined,
-          data: null,
-          provider: 'github',
-          toolName: 'getIssue',
-          type: 'skill',
-        },
-      });
-      expect(after.result).toBe(result);
-      expect(result.workRegistration).toBe(intent);
-      expect(intent.args).toBe(args);
-      expect(intent.data).toBe(data);
-    },
-  );
-
-  it('preserves task Work metadata in the webhook result', async () => {
-    const result: ToolRunResult = {
-      content: 'Task created',
-      success: true,
-      workRegistration: { action: 'create', targets: [{ taskId: 'task-1' }], type: 'task' },
-    };
-    const payload = await createWebhookPayloadBuilder()(
-      { ...event, result },
-      { eventFields: ['result'] },
-      { hookId: 'task-result', hookType: 'afterToolCall' },
-    );
-    expect(payload?.result).toEqual(result);
   });
 });
 

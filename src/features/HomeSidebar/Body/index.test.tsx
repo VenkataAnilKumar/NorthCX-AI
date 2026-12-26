@@ -266,13 +266,7 @@ describe('Home sidebar body', () => {
         { key: 'pages', title: 'Pages', url: '/page' },
       ],
     };
-    mocks.globalState.status.sidebarItems = [
-      'dashboard',
-      'skills',
-      'pages',
-      'recents',
-      'agent',
-    ];
+    mocks.globalState.status.sidebarItems = ['dashboard', 'skills', 'pages', 'recents', 'agent'];
     mocks.globalState.status.hiddenSidebarSections = [
       CHANNELS_HIDDEN_BY_DEFAULT,
       'skills',
@@ -313,13 +307,7 @@ describe('Home sidebar body', () => {
     ];
     // `image` was the picture-making page and `community` the Marketplace; layouts saved
     // before their removal still list them.
-    mocks.globalState.status.sidebarItems = [
-      'image',
-      'community',
-      'dashboard',
-      'recents',
-      'agent',
-    ];
+    mocks.globalState.status.sidebarItems = ['image', 'community', 'dashboard', 'recents', 'agent'];
     mocks.globalState.status.hiddenSidebarSections = [
       CHANNELS_HIDDEN_BY_DEFAULT,
       'image',

@@ -2,7 +2,7 @@
 
 import { Avatar, cssVar, Icon } from '@lobehub/ui';
 import { McpIcon } from '@lobehub/ui/icons';
-import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier } from '@northcx/const';
 import { memo } from 'react';
 
 import { ICON_SIZE } from '@/const/iconSize';
@@ -24,9 +24,7 @@ const AgentConnectorItem = memo<{
 }>(({ connector, onSelect }) => {
   // Resolve the same brand icon a base connector of this identifier would use;
   // fall back to the generic MCP icon for custom/unknown connectors.
-  const brand =
-    getComposioAppByIdentifier(connector.identifier) ??
-    getNorthCXSkillProviderById(connector.identifier);
+  const brand = getComposioAppByIdentifier(connector.identifier);
 
   const renderIcon = () => {
     if (brand) {
