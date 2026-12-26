@@ -36,7 +36,6 @@ vi.mock('@/features/Favorites', () => ({
 }));
 vi.mock('@/hooks/useNavLayout', () => ({
   useNavLayout: () => ({
-    bottomMenuItems: [],
     topNavItems: mocks.links.map((key) => ({ key })),
   }),
 }));
