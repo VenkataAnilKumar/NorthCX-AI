@@ -120,11 +120,11 @@ describe('uploadRouter.createFile for a conversation attachment', () => {
     mocks.getAgentVisibility.mockResolvedValue('public');
 
     await workspaceCaller({
-      heteroOperationCapabilities: ['acceptance:evidence'],
+      heteroOperationCapabilities: ['hetero:ingest'],
       heteroOperationScope: 'op_task_run',
     }).createFile(upload);
 
-    expectCreated({ source: FileSource.Acceptance, visibility: 'private' });
+    expectCreated({ source: FileSource.ToolResult, visibility: 'private' });
   });
 
   it('leaves personal mode untouched', async () => {
