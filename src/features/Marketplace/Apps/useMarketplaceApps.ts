@@ -6,7 +6,6 @@ import { CONNECTOR_PAGE_IDS } from '@/features/Integrations/connectorPage';
 import { useLinearConnections } from '@/features/Integrations/useLinearIntegration';
 import { buildIntegrationItems } from '@/features/Settings/skill/features/connectorSections';
 import { integrationActions, integrationSelectors, useIntegrationStore } from '@/store/integration';
-import { messengerActions, messengerSelectors, useMessengerStore } from '@/store/messenger';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
@@ -18,19 +17,11 @@ import { buildMarketplaceApps } from './catalog';
 
 export const useMarketplaceApps = () => {
   const configReady = useServerConfigStore((s) => s.serverConfigInit);
-  const messenger = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const northcx = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
   const composio = useServerConfigStore(serverConfigSelectors.enableComposio);
-  const channelsSync = messengerActions.useFetchPlatforms({ enabled: messenger });
-  const linksSync = messengerActions.useFetchLinks({ enabled: messenger });
-  const installsSync = messengerActions.useFetchInstallations({ enabled: messenger });
   const githubSync = integrationActions.useFetchGithubInstallations(configReady);
   const linear = useLinearConnections();
-  const channels = useMessengerStore(messengerSelectors.platforms);
-  const links = useMessengerStore(messengerSelectors.links);
-  const installations = useMessengerStore(messengerSelectors.installations);
   const github = useIntegrationStore(integrationSelectors.scmInstallations);
-  const platformsSettled = useMessengerStore(messengerSelectors.isPlatformsSettled);
 
   const useComposio = useToolStore((s) => s.useFetchUserComposioConnections);
   const useNorthCX = useToolStore((s) => s.useFetchNorthCXSkillConnections);
@@ -63,7 +54,6 @@ export const useMarketplaceApps = () => {
     isNorthCXConnected: (id) => activeNorthCXIds.has(id),
   });
   const apps = buildMarketplaceApps({
-    channels: messenger ? (channels ?? []) : [],
     cliConnectors: CLI_CONNECTORS,
     isCliConnectorConnected: (id) => id === 'feishu' && feishu.state === 'connected',
     isToolConnected: (tool) =>
@@ -73,14 +63,11 @@ export const useMarketplaceApps = () => {
     integrationConnected: (id) =>
       (id === 'github' && Boolean(github?.length)) ||
       (id === 'linear' && Boolean(linear.data?.length)),
-    installedChannels: new Set(installations?.map((s) => s.platform)),
     isOfficialMcpConnected: (id) => connectedOfficialIds.has(id),
-    linkedChannels: new Set(links?.map((s) => s.platform)),
     officialMcpServers: OFFICIAL_MCP_SERVERS,
     tools,
   });
   const syncs = [
-    ...(messenger ? [channelsSync, linksSync, installsSync] : []),
     githubSync,
     ...(northcx ? [northcxSync] : []),
     ...(composio ? [composioSync] : []),
@@ -97,7 +84,7 @@ export const useMarketplaceApps = () => {
     northcxServers,
     northcxEnabled: northcx,
     retry,
-    loading: !configReady || (messenger && !platformsSettled && !channelsSync.error),
+    loading: !configReady,
     refreshing: linear.isValidating || syncs.some((s) => s.isValidating),
     toolSync: { composio: composioSync, northcx: northcxSync },
   };

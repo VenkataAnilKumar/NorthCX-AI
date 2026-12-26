@@ -108,9 +108,6 @@ describe('buildMemberTransferManifest', () => {
     });
 
     expect(manifest).toEqual({
-      // Only the OWNER's bot rides along; the teammate's slack binding stays.
-      botBindings: 1,
-      botPlatforms: ['discord'],
       cronJobs: 1,
       // dev-1 is not enrolled anywhere the recipient can reach → sanitation
       // would strip it, so the reset warning is real.
@@ -372,7 +369,6 @@ describe('buildMemberTransferManifest', () => {
 
     expect(manifest?.hiddenReferencedMember).toBe(true);
     // Referenced members are not owned: nothing of theirs rides along.
-    expect(manifest?.botPlatforms).toEqual([]);
   });
 
   it('includes a trashed private referenced member in the group manifest', async () => {

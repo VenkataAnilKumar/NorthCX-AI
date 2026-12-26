@@ -39,8 +39,6 @@ describe('TaskManifest human assignee (assigneeUserId)', () => {
       required: [],
       type: 'object',
     });
-    // The client path has no IM identities, so the contract only promises them where available.
-    expect(api?.description).toContain('where available');
     // Read-only: must not register a Work entity.
     expect(api?.work).toBeUndefined();
     // The assignee params point the model at the resolver.

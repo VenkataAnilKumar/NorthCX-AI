@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   executeAgentSignalSourceEvent: vi.fn(
     async (_input: unknown, _context: unknown, _options?: unknown) => ({ deduped: false }),
   ),
-  isAgentSignalScenarioEnabled: vi.fn(async () => false),
+  isAgentSignalEnabledForUser: vi.fn(async () => false),
   isNightlyReviewEnabledForUser: vi.fn(async () => true),
 }));
 
@@ -15,12 +15,8 @@ vi.mock('../orchestrator', () => ({
   executeAgentSignalSourceEvent: mocks.executeAgentSignalSourceEvent,
 }));
 
-vi.mock('../scenarios/meta', () => ({
-  getAgentSignalScenarioMeta: vi.fn(),
-  isAgentSignalScenarioEnabled: mocks.isAgentSignalScenarioEnabled,
-}));
-
 vi.mock('../featureGate', () => ({
+  isAgentSignalEnabledForUser: mocks.isAgentSignalEnabledForUser,
   isNightlyReviewEnabledForUser: mocks.isNightlyReviewEnabledForUser,
 }));
 
@@ -54,7 +50,7 @@ const selfIterationFlag = () => {
 describe('emitAgentSignalSourceEvent with Labs off', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.isAgentSignalScenarioEnabled.mockResolvedValue(false);
+    mocks.isAgentSignalEnabledForUser.mockResolvedValue(false);
     mocks.isNightlyReviewEnabledForUser.mockResolvedValue(true);
   });
 
@@ -83,7 +79,7 @@ describe('emitAgentSignalSourceEvent with Labs off', () => {
   });
 
   it('keeps the normal path when Labs is on', async () => {
-    mocks.isAgentSignalScenarioEnabled.mockResolvedValue(true);
+    mocks.isAgentSignalEnabledForUser.mockResolvedValue(true);
 
     await emitAgentSignalSourceEvent(completion(), context);
 

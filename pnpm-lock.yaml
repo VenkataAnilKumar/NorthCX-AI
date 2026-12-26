@@ -232,27 +232,12 @@ importers:
       '@cfworker/json-schema':
         specifier: ^4.1.1
         version: 4.1.9
-      '@chat-adapter/discord':
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      '@chat-adapter/slack':
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(zod@4.6.5)
-      '@chat-adapter/state-ioredis':
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      '@chat-adapter/telegram':
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
       '@codesandbox/sandpack-react':
         specifier: ^2.20.0
         version: 2.20.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@composio/core':
         specifier: ^0.10.0
         version: 0.10.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.5)
-      '@discordjs/rest':
-        specifier: ^2.6.3
-        version: 2.6.3
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -280,9 +265,6 @@ importers:
       '@icons-pack/react-simple-icons':
         specifier: ^13.15.1
         version: 13.16.0(react@19.2.7)
-      '@larksuiteoapi/node-sdk':
-        specifier: ^1.73.0
-        version: 1.78.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@lexical/list':
         specifier: 0.46.0
         version: 0.46.0(typescript@6.0.3)
@@ -430,9 +412,6 @@ importers:
       '@northcx/builtin-tool-memory':
         specifier: workspace:*
         version: link:packages/builtin-tool-memory
-      '@northcx/builtin-tool-message':
-        specifier: workspace:*
-        version: link:packages/builtin-tool-message
       '@northcx/builtin-tool-northcx-agent':
         specifier: workspace:*
         version: link:packages/builtin-tool-northcx-agent
@@ -502,27 +481,6 @@ importers:
       '@northcx/canvas':
         specifier: workspace:*
         version: link:packages/canvas
-      '@northcx/chat-adapter-dingtalk':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-dingtalk
-      '@northcx/chat-adapter-feishu':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-feishu
-      '@northcx/chat-adapter-imessage':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-imessage
-      '@northcx/chat-adapter-line':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-line
-      '@northcx/chat-adapter-qq':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-qq
-      '@northcx/chat-adapter-wechat':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-wechat
-      '@northcx/chat-adapter-wecom':
-        specifier: workspace:*
-        version: link:packages/chat-adapter-wecom
       '@northcx/config':
         specifier: workspace:*
         version: link:packages/config
@@ -727,9 +685,6 @@ importers:
       diff:
         specifier: ^8.0.4
         version: 8.0.4
-      discord-api-types:
-        specifier: ^0.38.53
-        version: 0.38.64
       docx-preview:
         specifier: ^0.4.0
         version: 0.4.1
@@ -2069,34 +2024,6 @@ importers:
         specifier: ^7.0.15
         version: 7.0.15
 
-  packages/builtin-tool-message:
-    dependencies:
-      '@lobehub/ui':
-        specifier: ^6.29.2
-        version: 6.32.2(@lobehub/fluent-emoji@5.0.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.8.2)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.3)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.14.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)
-      '@northcx/business-const':
-        specifier: workspace:*
-        version: link:../business/const
-      '@northcx/const':
-        specifier: workspace:*
-        version: link:../const
-      '@northcx/shared-tool-ui':
-        specifier: workspace:*
-        version: link:../shared-tool-ui
-      lucide-react:
-        specifier: '*'
-        version: 1.95.0(@types/react@19.2.13)(react@19.2.7)
-      react:
-        specifier: 19.2.7
-        version: 19.2.7
-      react-i18next:
-        specifier: '*'
-        version: 16.6.6(i18next@25.10.10(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
-    devDependencies:
-      '@northcx/types':
-        specifier: workspace:*
-        version: link:../types
-
   packages/builtin-tool-northcx-agent:
     dependencies:
       '@lobehub/editor':
@@ -2484,9 +2411,6 @@ importers:
       '@northcx/builtin-tool-memory':
         specifier: workspace:*
         version: link:../builtin-tool-memory
-      '@northcx/builtin-tool-message':
-        specifier: workspace:*
-        version: link:../builtin-tool-message
       '@northcx/builtin-tool-northcx-agent':
         specifier: workspace:*
         version: link:../builtin-tool-northcx-agent
@@ -2655,151 +2579,6 @@ importers:
       pele:
         specifier: ^1.6.0
         version: 1.13.0
-
-  packages/chat-adapter-dingtalk:
-    dependencies:
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      mime:
-        specifier: ^4.1.0
-        version: 4.1.2
-      ws:
-        specifier: ^8.21.0
-        version: 8.23.4
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.2
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/chat-adapter-feishu:
-    dependencies:
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/chat-adapter-imessage:
-    dependencies:
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/chat-adapter-line:
-    dependencies:
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      mime:
-        specifier: ^4.1.0
-        version: 4.1.2
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/chat-adapter-qq:
-    dependencies:
-      '@northcx/ssrf-safe-fetch':
-        specifier: workspace:*
-        version: link:../ssrf-safe-fetch
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      mime:
-        specifier: ^4.1.0
-        version: 4.1.2
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/chat-adapter-wechat:
-    dependencies:
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      mime:
-        specifier: ^4.1.0
-        version: 4.1.2
-      silk-wasm:
-        specifier: ^3.7.1
-        version: 3.7.1
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/chat-adapter-wecom:
-    dependencies:
-      chat:
-        specifier: ~4.38.0
-        version: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      mime:
-        specifier: ^4.1.0
-        version: 4.1.2
-      ws:
-        specifier: ^8.21.0
-        version: 8.23.4
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.2
-        version: 24.19.5
-      '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.2
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.34)(supports-color@10.2.2)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
 
   packages/config:
     dependencies:
@@ -3439,9 +3218,6 @@ importers:
       '@northcx/builtin-tool-memory':
         specifier: workspace:*
         version: link:../builtin-tool-memory
-      '@northcx/builtin-tool-message':
-        specifier: workspace:*
-        version: link:../builtin-tool-message
       '@northcx/builtin-tool-northcx-agent':
         specifier: workspace:*
         version: link:../builtin-tool-northcx-agent
@@ -5260,26 +5036,6 @@ packages:
   '@cfworker/json-schema@4.1.9':
     resolution: {integrity: sha512-H7IlKgkw7PsiKYpvVEPPZgQAv7kEKuobC4LWVdOW3REgcedGVx214jIwIOWlLSIrKl7497rUlr8upIZG5YqPRQ==}
 
-  '@chat-adapter/discord@4.38.1':
-    resolution: {integrity: sha512-bSNs4wVS1sx4ZyKCD+nrTyO2xiHGMfuDiBPhmqtpyk86jZ3BjqfKrEuf9t/6VWtvSMQ1rZOt3wMmbUzmMyi1QA==}
-    engines: {node: '>=20'}
-
-  '@chat-adapter/shared@4.38.1':
-    resolution: {integrity: sha512-zJiMl43fiS3a2RjLFdCyTUTqcDY2xss1Acbzc9yfsw8YAkS0LZRdrNmp9/RjLhZB0+FzLarNAayvdKqF2GwnQg==}
-    engines: {node: '>=20'}
-
-  '@chat-adapter/slack@4.38.1':
-    resolution: {integrity: sha512-xMZ43YUQKzqOAiePR5mEFjhJPI6/jsEHCMq9Y+Rrm+N4+DotBddQDpbGMzb5oiogZD6iyMVCMvWSPLST7ZX0sg==}
-    engines: {node: '>=20'}
-
-  '@chat-adapter/state-ioredis@4.38.1':
-    resolution: {integrity: sha512-3g09bq+XK8Ze8c+mTzrChweZrDpJiA+GQ6gn9RAJue2Brb+qd0zQeLOb7FOUhpS2lrvU5LaPkQ8SkdS12ywy0A==}
-    engines: {node: '>=20'}
-
-  '@chat-adapter/telegram@4.38.1':
-    resolution: {integrity: sha512-twFrW8s+2+93jBhKlLcuLudqD986jjJgLHjHGxHnRWqx20jKEx7BlGSgx/Y8jH1UAhOyPZGaJd6cYYoj07U4Lg==}
-    engines: {node: '>=20'}
-
   '@chevrotain/types@11.1.2':
     resolution: {integrity: sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==}
 
@@ -5751,34 +5507,6 @@ packages:
 
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
-
-  '@discordjs/builders@1.15.0':
-    resolution: {integrity: sha512-AifaDWTw6WUDhKBn8E6mwwoyjDAcfsYq+ZE0nKSu1dMH1NLR22D3hGkNx+ctEv8NqHEHdAZnP5REteHDmn1lkA==}
-    engines: {node: '>=16.11.0'}
-
-  '@discordjs/collection@1.5.3':
-    resolution: {integrity: sha512-SVb428OMd3WO1paV3rm6tSjM4wC+Kecaa1EUGX7vc6/fddvw/6lg90z4QtCqm21zvVe92vMMDt9+DkIvjXImQQ==}
-    engines: {node: '>=16.11.0'}
-
-  '@discordjs/collection@2.1.1':
-    resolution: {integrity: sha512-LiSusze9Tc7qF03sLCujF5iZp7K+vRNEDBZ86FT9aQAv3vxMLihUvKvpsCWiQ2DJq1tVckopKm1rxomgNUc9hg==}
-    engines: {node: '>=18'}
-
-  '@discordjs/formatters@0.6.2':
-    resolution: {integrity: sha512-y4UPwWhH6vChKRkGdMB4odasUbHOUwy7KL+OVwF86PvT6QVOwElx+TiI1/6kcmcEe+g5YRXJFiXSXUdabqZOvQ==}
-    engines: {node: '>=16.11.0'}
-
-  '@discordjs/rest@2.6.3':
-    resolution: {integrity: sha512-wvOylxNYJkwKjctS/Mn5GP1w9r3/rzyH+ThD1JlAca6zEdlHs8QWBBUQJpU5Q+W6DoIj/Ljh1IPlZs7hTU+UAg==}
-    engines: {node: '>=18'}
-
-  '@discordjs/util@1.2.0':
-    resolution: {integrity: sha512-3LKP7F2+atl9vJFhaBjn4nOaSWahZ/yWjOvA4e5pnXkt2qyXRCHLxoBQy81GFtLGCq7K9lPm9R517M1U+/90Qg==}
-    engines: {node: '>=18'}
-
-  '@discordjs/ws@1.2.3':
-    resolution: {integrity: sha512-wPlQDxEmlDg5IxhJPuxXr3Vy9AjYq5xCvFWGJyD7w7Np8ZGu+Mc+97LCoEc/+AYCo2IDpKioiH0/c/mj5ZR9Uw==}
-    engines: {node: '>=16.11.0'}
 
   '@dnd-kit/accessibility@3.1.1':
     resolution: {integrity: sha512-2P+YgaXF+gRsIihwwY1gCsQSYnu9Zyj2py8kY5fFvUM1qm2WA2u639R6YNVfU4GWr+ZM5mqEsfHZZLoRONbemw==}
@@ -7364,9 +7092,6 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
-
-  '@larksuiteoapi/node-sdk@1.78.0':
-    resolution: {integrity: sha512-USPra5eugLqjcdgg6AL05VVhnlzcVjPDSzRxxXWRGewjOnvg8vrmkVkhIC5/Hnk+n6rlreOM1LIZgc1s48+nxQ==}
 
   '@levischuck/tiny-cbor@0.2.13':
     resolution: {integrity: sha512-cGi6gJbe8/gC11KLNeBSUlq6jyuPTO4xQWka+8xn3m3JROdW062nu/x156z/7N4TnhMMBKSNOOpNw7++prLr5Q==}
@@ -10322,18 +10047,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sapphire/async-queue@1.5.5':
-    resolution: {integrity: sha512-cvGzxbba6sav2zZkH8GPf2oGk9yYoD5qrNWdu9fRehifgnFZJMV+nuy2nON2roRO4yQQ+v7MK/Pktl/HgfsUXg==}
-    engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
-
-  '@sapphire/shapeshift@4.0.0':
-    resolution: {integrity: sha512-d9dUmWVA7MMiKobL3VpLF8P2aeanRTu6ypG2OIaEv/ZHH/SUQ2iHOVyi5wAPjQ+HmnMuL0whK9ez8I/raWbtIg==}
-    engines: {node: '>=v16'}
-
-  '@sapphire/snowflake@3.5.5':
-    resolution: {integrity: sha512-xzvBr1Q1c4lCe7i6sRnrofxeO1QTP/LKQ6A6qy0iB4x5yfiSfARMEQEghojzTNALDTcv8En04qYNIco9/K9eZQ==}
-    engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
-
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
 
@@ -10438,22 +10151,6 @@ packages:
   '@sindresorhus/merge-streams@4.0.0':
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
-
-  '@slack/logger@4.0.1':
-    resolution: {integrity: sha512-6cmdPrV/RYfd2U0mDGiMK8S7OJqpCTm7enMLRR3edccsPX8j7zXTLnaEF4fhxxJJTAIOil6+qZrnUPTuaLvwrQ==}
-    engines: {node: '>= 18', npm: '>= 8.6.0'}
-
-  '@slack/socket-mode@2.0.7':
-    resolution: {integrity: sha512-qYy07je71WnEHgRwmw12DlAnZLi5HXmdlI2WUzUK2LH/rYXQpP6uEg462S5CwfE8FoCKUdIigHtYnOOfzZH1lQ==}
-    engines: {node: '>= 18', npm: '>= 8.6.0'}
-
-  '@slack/types@2.22.0':
-    resolution: {integrity: sha512-sZ9lIgJhPX2qft/tKWiklFlc0o1FWeI7QtciZJfW1+ErH1eGGHvOZ8e73sleTCFEFJp1q/R0WeS8Oa7AsiDprg==}
-    engines: {node: '>= 12.13.0', npm: '>= 6.12.0'}
-
-  '@slack/web-api@7.19.0':
-    resolution: {integrity: sha512-ItjyjEZml+LDH8CjcCLRLJHh7VZtevPKExrRN3l5KWyBliyDnGAeoO4Y+K+fFBmRpKLYVPgqWMX4THldv2HVtA==}
-    engines: {node: '>= 18', npm: '>= 8.6.0'}
 
   '@smithy/config-resolver@4.7.2':
     resolution: {integrity: sha512-Y1XfSefHIOub9762qm3ShafdlEE/Va8h3kLUeMq765fNeWeNLcOP2YUPr86H1SlyGwZTOqQ67RlBZPZ3k9Djgg==}
@@ -11472,10 +11169,6 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
-
-  '@vladfrangu/async_event_emitter@2.4.7':
-    resolution: {integrity: sha512-Xfe6rpCTxSxfbswi/W/Pz7zp1WWSNn4A0eW4mLkQUewCrXXtMj31lCg+iQyTkh/CkusZSq9eDflu7tjEDXUY6g==}
-    engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
 
   '@workflow/serde@4.1.0':
     resolution: {integrity: sha512-pav4F2BoirECWR7Nf1TKt+2eETcBj7jj4cBefQ8VXQCA6NPkaKeLfj/zMgi+3zYV5ZIBT4GuUiphsj0/b9hPQQ==}
@@ -13059,20 +12752,6 @@ packages:
     resolution: {integrity: sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==}
     engines: {node: '>=8'}
 
-  discord-api-types@0.37.120:
-    resolution: {integrity: sha512-7xpNK0EiWjjDFp2nAhHXezE4OUWm7s1zhc/UXXN6hnFFU8dfoPHgV0Hx0RPiCa3ILRpdeh152icc68DGCyXYIw==}
-
-  discord-api-types@0.38.64:
-    resolution: {integrity: sha512-86cY141WU4rnn8sa0wBrfth/p3k5fIxUSu4qAMD1R0gzDWlBfDGEhxT/mk7x4HXQ0SLSp8qpuYebbP6rUgydGg==}
-
-  discord-interactions@4.4.0:
-    resolution: {integrity: sha512-jjJx8iwAeJcj8oEauV43fue9lNqkf38fy60aSs2+G8D1nJmDxUIrk08o3h0F3wgwuBWWJUZO+X/VgfXsxpCiJA==}
-    engines: {node: '>=18.4.0'}
-
-  discord.js@14.28.1:
-    resolution: {integrity: sha512-Je5OcqgurnIUQK4vR+gQnmzOf/lNQsD6d/UkV8ZOj+bFa5zJXPyiGXlbywp2EagwshVT18y7YNQNSRd3FjYkDw==}
-    engines: {node: '>=18'}
-
   docx-preview@0.4.1:
     resolution: {integrity: sha512-Dv4g+LeE0swHpPvNC0lAT0YsR5Zq5pAxw7d3vHQ8EChBLgIrqqe9VPL5nVt2HBJap8bEZbXUI0TJob7kBeNU9w==}
 
@@ -14600,9 +14279,6 @@ packages:
     resolution: {integrity: sha512-+XSoyS05OdBbhFuELhgTCpFNHkpBOJqtsZfUFFpe5QTw+9Sjbh8zitxhQkYAo6wV7e1Vb8cAPvpCk9jGam/82g==}
     engines: {node: '>= 0.4'}
 
-  is-electron@2.2.2:
-    resolution: {integrity: sha512-FO/Rhvz5tuw4MCWkpMzHFKWD2LsfHzIb7i6MdPYZ/KW7AlxawyLkqdy+jPZP1WubqEADE3O4FUENlJHDfQASRg==}
-
   is-empty@1.2.0:
     resolution: {integrity: sha512-F2FnH/otLNJv0J6wc73A5Xo7oHLNnqplYqZhUu01tD54DIPvxIRSTSLkrUB/M0nHO4vo1O9PDfN4KoTxCzLh/w==}
 
@@ -15287,9 +14963,6 @@ packages:
   lodash.groupby@4.6.0:
     resolution: {integrity: sha512-5dcWxm23+VAoz+awKmBaiBvzox8+RqMgFhi7UvX9DHZr2HdxHXM/Wrf8cfKpsW37RNrvtPn6hSwNqurSILbmJw==}
 
-  lodash.identity@3.0.0:
-    resolution: {integrity: sha512-AupTIzdLQxJS5wIYUQlgGyk2XRTfGXA+MCghDHqZk0pzUNYvd3EESS6dkChNauNYVIutcb0dfHw1ri9Q1yPV8Q==}
-
   lodash.includes@4.3.0:
     resolution: {integrity: sha512-W3Bx6mdkRTGtlJISOvVD/lbqjTlPPUDTMnlXZFnVwi9NKJ6tiAk6LVdlhZMm17VZisqhKcgzpO5Wz91PCt5b0w==}
 
@@ -15332,9 +15005,6 @@ packages:
 
   lodash.once@4.1.1:
     resolution: {integrity: sha512-Sb487aTOCr9drQVL8pIxOzVhafOjZN9UU54hiN8PU3uAiSV7lx1yYNpbNmex2PK6dSJoNTSJUUswT651yww3Mg==}
-
-  lodash.pickby@4.6.0:
-    resolution: {integrity: sha512-AZV+GsS/6ckvPOVQPXSiFFacKvKB4kOQu6ynt9wz0F3LO4R9Ij4K1ddYsIytDpSgLz88JHd9P+oaLeej5/Sl7Q==}
 
   lodash.snakecase@4.1.1:
     resolution: {integrity: sha512-QZ1d4xoBHYUeuouhEq3lk3Uq7ldgyFXGBhg04+oRLnIz8o9T65Eh+8YdroUwn846zchkA9yDsDl5CVVaV2nqYw==}
@@ -15440,9 +15110,6 @@ packages:
     peerDependencies:
       '@types/three': '>=0.134.0'
       three: '>=0.134.0'
-
-  magic-bytes.js@1.14.2:
-    resolution: {integrity: sha512-DgMu63g91qfquJ970apWGSJ94+Y/Ez+t+pvz9rU4uwo+p8thDKEYoFFzhcZ8ONp4wDNdfR1chyeVWpaFzf5H1Q==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -16404,16 +16071,8 @@ packages:
     resolution: {integrity: sha512-pwkZBFsy3HUZPeQjWLqYeSxW7tZS+3sCitdRIaEgnib19IJOsZIlNfsKr7yHr9pYpJQTbTkzboRLvngjgjv7ag==}
     engines: {node: '>=18'}
 
-  p-queue@6.6.2:
-    resolution: {integrity: sha512-RwFpb72c/BhQLEXIZ5K2e+AhgNVmIejGlTgiB9MzZ0e93GRvqZ7uSi0dvRF7/XIXDeNkra2fNHBxTyPDGySpjQ==}
-    engines: {node: '>=8'}
-
   p-retry@4.6.2:
     resolution: {integrity: sha512-312Id396EbJdvRONlngUx0NydfrIQ5lsYu0znKVUzVvArzEIt08V1qhtyESbGVd1FGX7UKtiFp5uwKZdM8wIuQ==}
-    engines: {node: '>=8'}
-
-  p-timeout@3.2.0:
-    resolution: {integrity: sha512-rhIwUycgwwKcP9yTOOFK/AKsAopjjCakVqLHePO3CC6Mir1Z99xT+R63jZxAT5lFZLa2inS5h+ZS2GvR99/FBg==}
     engines: {node: '>=8'}
 
   package-json-from-dist@1.0.1:
@@ -18032,10 +17691,6 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  silk-wasm@3.7.1:
-    resolution: {integrity: sha512-mXPwLRtZxrYV3TZx41jMAeKc80wvmyrcXIcs8HctFxK15Ahz2OJQENYhNgEPeCEOdI6Mbx1NxQsqxzwc3DKerw==}
-    engines: {node: '>=16.11.0'}
-
   simple-lru-cache@0.0.2:
     resolution: {integrity: sha512-uEv/AFO0ADI7d99OHDmh1QfYzQk/izT1vCmu/riQfh7qjBVUUgRT87E5s5h7CxWCA/+YoZerykpEthzVrW3LIw==}
 
@@ -18679,9 +18334,6 @@ packages:
   ts-md5@2.0.1:
     resolution: {integrity: sha512-yF35FCoEOFBzOclSkMNEUbFQZuv89KEQ+5Xz03HrMSGUGB1+r+El+JiGOFwsP4p9RFNzwlrydYoTLvPOuICl9w==}
     engines: {node: '>=18'}
-
-  ts-mixer@6.0.4:
-    resolution: {integrity: sha512-ufKpbmrugz5Aou4wcr5Wc1UUFWOLhq+Fm6qa6P0w0K5Qw2yhaUoiWszhCVuNQyNwrlGiscHOmqYoAox1PtvgjA==}
 
   ts-toolbelt@9.6.0:
     resolution: {integrity: sha512-nsZd8ZeNUzukXPlJmTBwUAuABDe/9qtVDelJeT/qW0ow3ZS3BsQJtNkan1802aM9Uf68/Y8ljw86Hu0h5IUW3w==}
@@ -21876,65 +21528,6 @@ snapshots:
 
   '@cfworker/json-schema@4.1.9': {}
 
-  '@chat-adapter/discord@4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)':
-    dependencies:
-      '@chat-adapter/shared': 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      chat: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      discord-api-types: 0.37.120
-      discord-interactions: 4.4.0
-      discord.js: 14.28.1
-    transitivePeerDependencies:
-      - ai
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-      - workflow
-      - zod
-
-  '@chat-adapter/shared@4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)':
-    dependencies:
-      chat: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-    transitivePeerDependencies:
-      - ai
-      - supports-color
-      - workflow
-      - zod
-
-  '@chat-adapter/slack@4.38.1(ai@7.1.18(zod@4.6.5))(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(zod@4.6.5)':
-    dependencies:
-      '@chat-adapter/shared': 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      '@slack/socket-mode': 2.0.7(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@slack/web-api': 7.19.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      chat: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-    transitivePeerDependencies:
-      - ai
-      - bufferutil
-      - debug
-      - supports-color
-      - utf-8-validate
-      - workflow
-      - zod
-
-  '@chat-adapter/state-ioredis@4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)':
-    dependencies:
-      chat: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      ioredis: 5.11.1(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - ai
-      - supports-color
-      - workflow
-      - zod
-
-  '@chat-adapter/telegram@4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)':
-    dependencies:
-      '@chat-adapter/shared': 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-      chat: 4.38.1(ai@7.1.18(zod@4.6.5))(supports-color@10.2.2)(zod@4.6.5)
-    transitivePeerDependencies:
-      - ai
-      - supports-color
-      - workflow
-      - zod
-
   '@chevrotain/types@11.1.2': {}
 
   '@cloudflare/kv-asset-handler@0.5.1': {}
@@ -22529,55 +22122,6 @@ snapshots:
       vite: 8.4.4(@types/node@24.19.5)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
   '@dimforge/rapier3d-compat@0.12.0': {}
-
-  '@discordjs/builders@1.15.0':
-    dependencies:
-      '@discordjs/formatters': 0.6.2
-      '@discordjs/util': 1.2.0
-      '@sapphire/shapeshift': 4.0.0
-      discord-api-types: 0.38.64
-      fast-deep-equal: 3.1.3
-      ts-mixer: 6.0.4
-      tslib: 2.9.1
-
-  '@discordjs/collection@1.5.3': {}
-
-  '@discordjs/collection@2.1.1': {}
-
-  '@discordjs/formatters@0.6.2':
-    dependencies:
-      discord-api-types: 0.38.64
-
-  '@discordjs/rest@2.6.3':
-    dependencies:
-      '@discordjs/collection': 2.1.1
-      '@discordjs/util': 1.2.0
-      '@sapphire/async-queue': 1.5.5
-      '@sapphire/snowflake': 3.5.5
-      '@vladfrangu/async_event_emitter': 2.4.7
-      discord-api-types: 0.38.64
-      magic-bytes.js: 1.14.2
-      tslib: 2.9.1
-      undici: 6.29.2
-
-  '@discordjs/util@1.2.0':
-    dependencies:
-      discord-api-types: 0.38.64
-
-  '@discordjs/ws@1.2.3':
-    dependencies:
-      '@discordjs/collection': 2.1.1
-      '@discordjs/rest': 2.6.3
-      '@discordjs/util': 1.2.0
-      '@sapphire/async-queue': 1.5.5
-      '@types/ws': 8.18.2
-      '@vladfrangu/async_event_emitter': 2.4.7
-      discord-api-types: 0.38.64
-      tslib: 2.9.1
-      ws: 8.23.4
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   '@dnd-kit/accessibility@3.1.1(react@19.2.7)':
     dependencies:
@@ -23774,21 +23318,6 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
-
-  '@larksuiteoapi/node-sdk@1.78.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
-    dependencies:
-      axios: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      lodash.identity: 3.0.0
-      lodash.merge: 4.6.2
-      lodash.pickby: 4.6.0
-      protobufjs: 7.6.6
-      qs: 6.17.2
-      ws: 8.23.4
-    transitivePeerDependencies:
-      - bufferutil
-      - debug
-      - supports-color
-      - utf-8-validate
 
   '@levischuck/tiny-cbor@0.2.13': {}
 
@@ -27004,15 +26533,6 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.71.1':
     optional: true
 
-  '@sapphire/async-queue@1.5.5': {}
-
-  '@sapphire/shapeshift@4.0.0':
-    dependencies:
-      fast-deep-equal: 3.1.3
-      lodash: 4.18.1
-
-  '@sapphire/snowflake@3.5.5': {}
-
   '@sec-ant/readable-stream@0.4.1': {}
 
   '@selderee/plugin-htmlparser2@0.11.0':
@@ -27128,44 +26648,6 @@ snapshots:
   '@sindresorhus/is@7.2.0': {}
 
   '@sindresorhus/merge-streams@4.0.0': {}
-
-  '@slack/logger@4.0.1':
-    dependencies:
-      '@types/node': 24.19.5
-
-  '@slack/socket-mode@2.0.7(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
-    dependencies:
-      '@slack/logger': 4.0.1
-      '@slack/web-api': 7.19.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@types/node': 24.19.5
-      '@types/ws': 8.18.2
-      eventemitter3: 5.0.4
-      ws: 8.23.4
-    transitivePeerDependencies:
-      - bufferutil
-      - debug
-      - supports-color
-      - utf-8-validate
-
-  '@slack/types@2.22.0': {}
-
-  '@slack/web-api@7.19.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
-    dependencies:
-      '@slack/logger': 4.0.1
-      '@slack/types': 2.22.0
-      '@types/node': 24.19.5
-      '@types/retry': 0.12.0
-      axios: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      eventemitter3: 5.0.4
-      form-data: 4.0.7
-      is-electron: 2.2.2
-      is-stream: 2.0.1
-      p-queue: 6.6.2
-      p-retry: 4.6.2
-      retry: 0.13.1
-    transitivePeerDependencies:
-      - debug
-      - supports-color
 
   '@smithy/config-resolver@4.7.2':
     dependencies:
@@ -28297,8 +27779,6 @@ snapshots:
       vite: 8.4.4(@types/node@24.19.5)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
-
-  '@vladfrangu/async_event_emitter@2.4.7': {}
 
   '@workflow/serde@4.1.0':
     optional: true
@@ -29888,31 +29368,6 @@ snapshots:
   dir-glob@3.0.1:
     dependencies:
       path-type: 4.0.0
-
-  discord-api-types@0.37.120: {}
-
-  discord-api-types@0.38.64: {}
-
-  discord-interactions@4.4.0: {}
-
-  discord.js@14.28.1:
-    dependencies:
-      '@discordjs/builders': 1.15.0
-      '@discordjs/collection': 1.5.3
-      '@discordjs/formatters': 0.6.2
-      '@discordjs/rest': 2.6.3
-      '@discordjs/util': 1.2.0
-      '@discordjs/ws': 1.2.3
-      '@sapphire/snowflake': 3.5.5
-      discord-api-types: 0.38.64
-      fast-deep-equal: 3.1.3
-      lodash.snakecase: 4.1.1
-      magic-bytes.js: 1.14.2
-      tslib: 2.9.1
-      undici: 6.29.2
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   docx-preview@0.4.1:
     dependencies:
@@ -31811,8 +31266,6 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
 
-  is-electron@2.2.2: {}
-
   is-empty@1.2.0: {}
 
   is-extendable@0.1.1: {}
@@ -32452,8 +31905,6 @@ snapshots:
 
   lodash.groupby@4.6.0: {}
 
-  lodash.identity@3.0.0: {}
-
   lodash.includes@4.3.0: {}
 
   lodash.isboolean@3.0.3: {}
@@ -32481,8 +31932,6 @@ snapshots:
   lodash.mergewith@4.6.2: {}
 
   lodash.once@4.1.1: {}
-
-  lodash.pickby@4.6.0: {}
 
   lodash.snakecase@4.1.1: {}
 
@@ -32576,8 +32025,6 @@ snapshots:
     dependencies:
       '@types/three': 0.187.0
       three: 0.187.0
-
-  magic-bytes.js@1.14.2: {}
 
   magic-string@0.30.21:
     dependencies:
@@ -33991,19 +33438,10 @@ snapshots:
 
   p-map@7.1.2: {}
 
-  p-queue@6.6.2:
-    dependencies:
-      eventemitter3: 4.0.7
-      p-timeout: 3.2.0
-
   p-retry@4.6.2:
     dependencies:
       '@types/retry': 0.12.0
       retry: 0.13.1
-
-  p-timeout@3.2.0:
-    dependencies:
-      p-finally: 1.0.0
 
   package-json-from-dist@1.0.1: {}
 
@@ -36369,8 +35807,6 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  silk-wasm@3.7.1: {}
-
   simple-lru-cache@0.0.2: {}
 
   sisteransi@1.0.5: {}
@@ -37037,8 +36473,6 @@ snapshots:
   ts-key-enum@3.0.13: {}
 
   ts-md5@2.0.1: {}
-
-  ts-mixer@6.0.4: {}
 
   ts-toolbelt@9.6.0: {}
 

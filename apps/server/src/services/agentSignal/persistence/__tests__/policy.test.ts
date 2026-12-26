@@ -36,8 +36,8 @@ describe('signal persistence policy', () => {
     expect(shouldPersistSignal(policy, { hasDecision: true })).toBe(true);
   });
 
-  it('persists bot messages only when a decision was recorded', () => {
-    const policy = resolveSignalPersistence(AGENT_SIGNAL_SOURCE_TYPES.botMessageMerged);
+  it('persists Channel messages only when a decision was recorded', () => {
+    const policy = resolveSignalPersistence(AGENT_SIGNAL_SOURCE_TYPES.channelMessageRouted);
 
     expect(policy).toBe('on_decision');
     expect(shouldPersistSignal(policy, { hasDecision: false })).toBe(false);

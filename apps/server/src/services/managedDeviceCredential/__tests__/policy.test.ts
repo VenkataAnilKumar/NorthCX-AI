@@ -99,9 +99,6 @@ describe('coveredByApprovalPolicy', () => {
     expect(await attached('staging-db')).toBe(true);
     expect(await attached('production-db')).toBe(false);
     expect(await attached('staging-db', { isSubAgent: true })).toBe(false);
-    expect(await attached('staging-db', { botContext: { platform: 'discord' } as any })).toBe(
-      false,
-    );
     expect(await attached('staging-db', {}, channelRunMetadata({ requesterAuthored: false }))).toBe(
       false,
     );
@@ -120,9 +117,8 @@ describe('coveredByApprovalPolicy', () => {
   });
 
   it('refuses every unattended run that is not shown to be the owner automation', async () => {
-    // Bot channel, sub-agent, webhook and inbox runs: headless, but no Task tick.
+    // Sub-agent, webhook and inbox runs: headless, but no Task tick.
     expect(await covered({ userInterventionConfig: headless }, null)).toBe(false);
-    expect(await covered({ ...scheduled, botContext: { platform: 'discord' } as any })).toBe(false);
     expect(await covered({ ...scheduled, isSubAgent: true })).toBe(false);
     // A run someone started by hand or a goal started may carry an extra prompt.
     expect(await covered(scheduled, 'manual')).toBe(false);
@@ -219,7 +215,6 @@ describe('coveredByApprovalPolicy', () => {
     expect(await channelCovered({}, { trigger: null })).toBe(false);
     expect(await channelCovered({}, { parentOperationId: 'op-parent' })).toBe(false);
     expect(await channelCovered({ isSubAgent: true })).toBe(false);
-    expect(await channelCovered({ botContext: { platform: 'discord' } as any })).toBe(false);
     expect(
       await channelCovered({
         agentShareVisitor: { shareId: 'shr_1', visitorUserId: otherUserId } as any,

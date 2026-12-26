@@ -4,7 +4,6 @@ export * from './agentDocumentDrag';
 export * from './agentName';
 export * from './agentShare';
 export * from './apiKeyScope';
-export * from './bot';
 export * from './builtinToolIds';
 export * from './channel';
 export * from './cliConnectors';

@@ -20,7 +20,6 @@ interface FileListItemMenuProps extends Pick<
   | 'id'
   | 'libraryId'
   | 'onRenameStart'
-  | 'size'
   | 'sourceType'
   | 'url'
   | 'userId'
@@ -59,7 +58,6 @@ const FileListItemMenu = memo<FileListItemMenuProps>(
     libraryId,
     menuItemsRef,
     onRenameStart,
-    size,
     sourceType,
     url,
     userId,
@@ -72,7 +70,6 @@ const FileListItemMenu = memo<FileListItemMenuProps>(
       id,
       libraryId,
       onRenameStart,
-      size,
       sourceType,
       url,
       userId,

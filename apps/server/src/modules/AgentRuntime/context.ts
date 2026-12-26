@@ -5,7 +5,6 @@ import {
   type AgentShareVisitorContext,
   type CancelVirtualSubAgentParams,
   type CancelVirtualSubAgentResult,
-  type ChatTopicBotContext,
   type ExecSubAgentParams,
   type ExecSubAgentResult,
   type ExecVirtualSubAgentParams,
@@ -76,7 +75,6 @@ export interface RuntimeExecutorContext {
    */
   bindSkillIndex?: (snapshot: SkillIndexSnapshot) => void;
   /** The IM sender this run acts for (`principal.actor.bot`); unset for first-party runs. */
-  botContext?: ChatTopicBotContext;
   /**
    * Callback to stop a running `northcx-agent.callSubAgent` child dispatched by
    * this run's agent (`northcx-agent.cancelSubAgent`).

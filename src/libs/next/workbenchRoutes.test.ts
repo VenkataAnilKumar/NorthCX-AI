@@ -11,7 +11,6 @@ describe('isAlwaysWorkbenchSpaRoute', () => {
     '/acceptance',
     '/acceptance/acceptance-1',
     '/agent/agt_1/docs/doc_1',
-    '/verify-im',
     '/share/t/topic-1',
   ])('leaves other Workbench-or-SPA routes alone: %s', (pathname) => {
     expect(isAlwaysWorkbenchSpaRoute(pathname)).toBe(false);
@@ -39,7 +38,6 @@ describe('isWorkbenchSpaRoute', () => {
     '/acceptance-preview',
     '/acceptance/acceptance-1/history',
     '/workspace/acceptance/acceptance-1',
-    '/verify-im',
     '/verify-email',
   ])('does not broaden ownership beyond the declared routes: %s', (pathname) => {
     expect(isWorkbenchSpaRoute(pathname)).toBe(false);

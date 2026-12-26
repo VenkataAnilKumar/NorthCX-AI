@@ -33,8 +33,6 @@ import { acceptanceCommentRouter } from './acceptanceComment';
 import { agentRouter } from './agent';
 import { agentAccountRouter } from './agentAccount';
 import { agentAvailabilityRouter } from './agentAvailability';
-import { agentBotProviderRouter } from './agentBotProvider';
-import { agentBotWakeRouter } from './agentBotWake';
 import { agentDocumentRouter } from './agentDocument';
 import { agentGroupRouter } from './agentGroup';
 import { agentLabelRouter } from './agentLabel';
@@ -52,7 +50,6 @@ import { aiModelRouter } from './aiModel';
 import { aiProviderRouter } from './aiProvider';
 import { asrRouter } from './asr';
 import { authRouter } from './auth';
-import { botMessageRouter } from './botMessage';
 import { briefRouter } from './brief';
 import { canvasRouter } from './canvas';
 import { chunkRouter } from './chunk';
@@ -86,7 +83,6 @@ import { marketRouter } from './market';
 import { mcpElicitationRouter } from './mcpElicitation';
 import { meetingRouter } from './meeting';
 import { messageRouter } from './message';
-import { messengerRouter } from './messenger';
 import { metricRouter } from './metric';
 import { notebookRouter } from './notebook';
 import { notificationRouter } from './notification';
@@ -131,10 +127,7 @@ export const lambdaRouter = router({
   acceptanceComment: acceptanceCommentRouter,
   agent: agentRouter,
   agentAccount: agentAccountRouter,
-  agentBotProvider: agentBotProviderRouter,
-  agentBotWake: agentBotWakeRouter,
   agentNotify: agentNotifyRouter,
-  botMessage: botMessageRouter,
   agentDocument: agentDocumentRouter,
   agentLabel: agentLabelRouter,
   agentSkillRegistry: agentSkillRegistryRouter,
@@ -192,7 +185,6 @@ export const lambdaRouter = router({
   market: marketRouter,
   meeting: meetingRouter,
   message: messageRouter,
-  messenger: messengerRouter,
   metric: metricRouter,
   northcx: northcxRouter,
   notebook: notebookRouter,

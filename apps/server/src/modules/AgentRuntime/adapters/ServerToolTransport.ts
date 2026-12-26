@@ -216,7 +216,6 @@ export class ServerToolTransport implements ToolTransport {
           { canUseDevice: boolean; reason: DeviceAccessReason } | undefined;
         logDeviceToolAudit({
           apiName: chatToolPayload.apiName,
-          botContext: context.state.principal?.actor?.bot,
           canUseDevice: policy?.canUseDevice ?? true,
           messageId: context.state.origin?.sourceMessageId,
           operationId,
@@ -340,7 +339,6 @@ export class ServerToolTransport implements ToolTransport {
               assistantMessageId: context.parentMessageId,
               // Who in the IM conversation asked for this run; tools that act for the owner
               // (changing a bot's settings) refuse anyone else.
-              botContext: context.state.principal?.actor?.bot,
               clientIp: context.state.principal?.audit?.clientIp,
               currentTodos: context.currentTodos,
               deviceCapable: context.state.plan?.execution

@@ -2,7 +2,7 @@
 
 import { Blocks, LayoutGridPlus } from 'lucide-react';
 import { lazy } from 'react';
-import { type RouteObject, useParams, useSearchParams } from 'react-router';
+import { type RouteObject, useSearchParams } from 'react-router';
 
 import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
 import {
@@ -18,13 +18,11 @@ import {
   MARKETPLACE_INSTALLED_CONNECTORS_PATH,
   MARKETPLACE_INSTALLED_SKILLS_PATH,
   MARKETPLACE_SEGMENT,
-  marketplaceAppPath,
 } from '@/features/Marketplace/paths';
 import {
   marketplaceConnectorsRouteMeta,
   marketplaceInstalledSkillsRouteMeta,
 } from '@/features/Marketplace/routeMeta';
-import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/platforms';
 import { communityDetailRouteMeta } from '@/features/RouteMeta/communityRouteMeta';
 import {
   LegacyCommunityRedirect,
@@ -379,14 +377,6 @@ export const legacyCommunityRoutes: RouteObject[] = [
   legacyCommunityRedirect(`${LEGACY_COMMUNITY_SEGMENT}/*`),
 ];
 
-const LegacyMessengerRedirect = () => {
-  const { sub } = useParams();
-  const platform = SUPPORTED_MESSENGER_PLATFORMS.find(({ id }) => id === sub);
-  return (
-    <LegacyPathRedirect to={platform ? marketplaceAppPath(platform.id) : MARKETPLACE_APPS_PATH} />
-  );
-};
-
 /**
  * `settings/skill`, `settings/connector` and `settings/integrations` (plus their
  * `/:sub` forms) moved to
@@ -399,6 +389,8 @@ const legacySettingsLibraryRedirects: RouteObject[] = [
   ['skill/:sub', MARKETPLACE_INSTALLED_SKILLS_PATH],
   ['connector', MARKETPLACE_INSTALLED_CONNECTORS_PATH],
   ['connector/:sub', MARKETPLACE_INSTALLED_CONNECTORS_PATH],
+  // Chat-app bots had their settings here before they were removed.
+  ['messenger/:sub?', MARKETPLACE_APPS_PATH],
 ].map(([path, to]) => ({
   element: <LegacyPathRedirect to={to} />,
   handle: LEGACY_REDIRECT_HANDLE,
@@ -407,7 +399,6 @@ const legacySettingsLibraryRedirects: RouteObject[] = [
 
 export const legacySettingsMarketplaceRedirects: RouteObject[] = [
   ...legacySettingsLibraryRedirects,
-  { element: <LegacyMessengerRedirect />, handle: LEGACY_REDIRECT_HANDLE, path: 'messenger/:sub?' },
   {
     element: <LegacyIntegrationRedirect />,
     handle: LEGACY_REDIRECT_HANDLE,

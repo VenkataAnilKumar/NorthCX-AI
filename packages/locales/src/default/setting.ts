@@ -1374,15 +1374,6 @@ export default {
   'notification.content.scheduledTaskSummary.title': 'Include run summary for scheduled tasks',
   'notification.content.title': 'Notification content',
   'notification.email.desc': 'Receive email notifications when important events occur',
-  'notification.im.banner.platformUnlinked': '{{platform}} is not linked yet',
-  'notification.im.desc':
-    'Deliver notifications to your linked messenger (Telegram, Discord, Slack, or WeChat) via the NorthCX bot',
-  'notification.im.linkAccount': 'Link account',
-  'notification.im.title': 'Messenger notifications',
-  'notification.im.platform.desc':
-    'Deliver notifications to your {{platform}} DM via the NorthCX bot',
-  'notification.im.platform.enable': 'Enable {{platform}} notifications',
-  'notification.im.platform.viewSetup': 'View setup',
   'notification.email.title': 'Email notifications',
   'notification.inbox.desc': 'Show notifications in the in-app inbox',
   'notification.inbox.title': 'Inbox notifications',
@@ -1672,13 +1663,13 @@ export default {
   'settingAgent.envPage.cloud.emptyDesc':
     'No local install required. Files and dependencies persist across conversations, and idle machines auto-sleep after 5 minutes at no cost.',
   'settingAgent.envPage.cloud.perkPersist': 'Persistent disk across sessions',
-  'settingAgent.envPage.cloud.perkAlwaysOn': 'Auto-wakes for IM bots & automations',
+  'settingAgent.envPage.cloud.perkAlwaysOn': 'Wakes by itself for automations',
   'settingAgent.envPage.cloud.perkSleepFree': 'Auto-sleeps after 5 min idle ($0 paused)',
   'settingAgent.envPage.cloud.openTerminal': 'Open terminal',
   'settingAgent.envPage.cloud.manageDetail': 'Manage',
   'settingAgent.envPage.cloud.wakeNow': 'Wake now',
   'settingAgent.envPage.cloud.sleepingNote':
-    'Paused at zero cost — wakes automatically when you send a message or a scheduled task / IM bot triggers.',
+    'Paused at zero cost — wakes automatically when you send a message or a scheduled task starts.',
   'settingAgent.envPage.device.listTitle': 'Select a connected device',
   'settingAgent.envPage.device.manageDevices': 'Manage devices',
   'settingAgent.envPage.fixedNotice':
@@ -2134,8 +2125,6 @@ export default {
   'settingsSearch.tabKeywords.hotkey': 'hotkey, shortcut, keyboard',
   'settingsSearch.tabKeywords.labels': 'labels, tags, grouping',
   'settingsSearch.tabKeywords.memory': 'memory, memories, personalization',
-  'settingsSearch.tabKeywords.messenger':
-    'messenger, chat platform, bot, telegram, slack, discord, wechat',
   'settingsSearch.tabKeywords.notification':
     'notification, email, push, alerts, inbox, telegram, slack, discord, wechat',
   'settingsSearch.tabKeywords.oauthApps': 'oauth, oauth apps, developer apps',
@@ -4599,40 +4588,6 @@ When I am ___, I need ___
   'workspace.onboarding.flow.starterTasks.addFailed': "Couldn't add the tasks. Please try again.",
   'workspace.onboarding.flow.starterTasks.partialFailed':
     "{{count}} tasks couldn't be added. Try again.",
-  'workspace.onboarding.flow.channels.title': "Bring the assistant into your team's chats",
-  'workspace.onboarding.flow.channels.description':
-    'Connect a bot your team owns to {{name}}. Everyone in the group can @{{name}} to hand off work — nobody has to link an account.',
-  'workspace.onboarding.flow.channels.quote': "Add me to your team's group chats,",
-  'workspace.onboarding.flow.channels.highlight': 'and anyone can hand me work.',
-  'workspace.onboarding.flow.channels.showMore': 'More IM bots ({{count}})',
-  'workspace.onboarding.flow.channels.showLess': 'Show less',
-  'workspace.onboarding.flow.channels.more':
-    'You can change IM bots anytime in Assistant → IM Bots.',
-  'workspace.onboarding.flow.channels.connect.back': 'Back to list',
-  'workspace.onboarding.flow.channels.connect.category': 'IM bot',
-  'workspace.onboarding.flow.channels.connect.description':
-    "Use your own {{platform}} app to bring {{name}} into your team's chats as a bot.",
-  'workspace.onboarding.flow.channels.connect.guide': 'Setup guide',
-  'workspace.onboarding.flow.channels.connect.section': 'Connect',
-  'workspace.onboarding.flow.channels.connect.status.idle': 'Not connected',
-  'workspace.onboarding.flow.channels.connect.status.verifying': 'Verifying',
-  'workspace.onboarding.flow.channels.connect.status.connected': 'Connected',
-  'workspace.onboarding.flow.channels.connect.status.failed': 'Failed',
-  'workspace.onboarding.flow.channels.connect.savedSecret': 'Saved — leave empty to keep it',
-  'workspace.onboarding.flow.channels.connect.submit': 'Verify and save',
-  'workspace.onboarding.flow.channels.connect.skip': 'Skip this one',
-  'workspace.onboarding.flow.channels.connect.verifying':
-    'Checking the credentials with the platform…',
-  'workspace.onboarding.flow.channels.connect.attempt': 'Attempt {{count}}',
-  'workspace.onboarding.flow.channels.connect.connectedTitle': '{{name}} connected',
-  'workspace.onboarding.flow.channels.connect.connectedDesc':
-    'Members can now @{{name}} in your group to hand off work. Change it anytime in Assistant → IM Bots.',
-  'workspace.onboarding.flow.channels.connect.edit': 'Edit credentials',
-  'workspace.onboarding.flow.channels.connect.failedTitle': "Couldn't connect {{name}}",
-  'workspace.onboarding.flow.channels.connect.errorCode': 'Error code: {{code}}',
-  'workspace.onboarding.flow.channels.connect.retry': 'Retry',
-  'workspace.onboarding.flow.channels.connect.footer':
-    'Each one can be retried or skipped on its own',
   'workspace.onboarding.flow.devices.title': "Put the team's computers to work",
   'workspace.onboarding.flow.devices.quote': 'Lend me a computer, ',
   'workspace.onboarding.flow.devices.toolSignIn':
@@ -4903,8 +4858,6 @@ When I am ___, I need ___
   'tools.builtins.northcx-knowledge-base.title': 'Knowledge base',
   'tools.builtins.northcx-message.description':
     'Send, read, edit, and manage messages across multiple messaging platforms with a unified interface',
-  'tools.builtins.northcx-message.readme':
-    'Cross-platform messaging tool supporting Discord, Telegram, Slack, Google Chat, and IRC. Provides unified APIs for message operations, reactions, pins, threads, channel management, and platform-specific features like polls.',
   'tools.builtins.northcx-message.title': 'Message',
   'tools.builtins.northcx-page-agent.description':
     'Create, read, update, and delete nodes in XML-structured documents',

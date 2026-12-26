@@ -4,8 +4,6 @@ import type {
   AgentDocumentChangesByMessage,
   AgentGroupConfig,
   AgentManagementContext,
-  BotPlatformContext,
-  DiscordContext,
   DocumentReferenceItem,
   FileContextConfig,
   GroupAgentBuilderContext,
@@ -127,9 +125,7 @@ export interface ContextToolsSnapshot {
  * channel the run came in on. Mirrors `AgentState.world`.
  */
 export interface ContextWorldSnapshot {
-  botPlatformContext?: BotPlatformContext;
   connectorOwnershipNote?: string;
-  discordContext?: DiscordContext;
   group?: AgentGroupConfig;
   inlineVisuals?: boolean;
   projectInstructions?: ProjectInstructionFile[];

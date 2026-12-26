@@ -6,13 +6,11 @@ import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentMailModel } from '@/database/models/agentMail';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
 import type { NorthCXDatabase } from '@/database/type';
-import { aggregateWakeVerdicts } from '@/server/services/conversationWake/aggregator';
-import { toWakeVerdicts } from '@/server/services/conversationWake/initiation';
-import type { WakeDecision, WakeStateSnapshot } from '@/server/services/conversationWake/types';
 
 import type { ResolvedWakeConfig } from './config';
 import { resolveWakeConfig } from './config';
-import { createMailRulesPolicy, MAIL_WAKE_PIPELINE_VERSION, toMailWakeSignal } from './policies';
+import type { MailWakeDecision } from './policies';
+import { judgeMail, MAIL_WAKE_PIPELINE_VERSION } from './policies';
 
 const log = debug('northcx-server:agent-identity:mail-wake');
 
@@ -28,8 +26,8 @@ export type MailWakeAction = 'defer' | 'skip' | 'wake';
 export interface MailWakePlan {
   action: MailWakeAction;
   config: ResolvedWakeConfig;
-  /** The rules' aggregate decision; absent when the account's wake is `off`. */
-  decision?: WakeDecision;
+  /** What the rules decided; absent when the account's wake is `off`. */
+  decision?: MailWakeDecision;
   /** Why, as recorded on the decision row. */
   reason: string;
 }
@@ -55,9 +53,7 @@ const isReplyToAgent = (
 /**
  * Decides whether a delivery wakes the agent now, waits for the digest, or neither.
  *
- * The rules are the shared wake policies run through the shared aggregator, so a mail decision
- * reads like a bot one in `signal_decisions`: an allow wakes the agent, anything else is deferred
- * to the digest.
+ * An allow wakes the agent; anything else is deferred to the digest. See {@link judgeMail}.
  */
 export const planMailWake = async (
   db: NorthCXDatabase,
@@ -67,16 +63,10 @@ export const planMailWake = async (
   const config = resolveWakeConfig(account.settings);
   if (config.mode === 'off') return { action: 'skip', config, reason: 'wake-off' };
 
-  const snapshot: WakeStateSnapshot = {
-    explicitMention: false,
-    replyToBot: await isReplyToAgent(db, account, entry),
-    threadSubscribed: false,
-  };
-  const decision = aggregateWakeVerdicts(
-    [createMailRulesPolicy('enforce', config.wakeSenders)],
-    toMailWakeSignal(account, entry),
-    snapshot,
-  );
+  const decision = judgeMail(account, entry, {
+    replyToAgent: await isReplyToAgent(db, account, entry),
+    wakeSenders: config.wakeSenders,
+  });
   const action: MailWakeAction = decision.verdict === 'allow' ? 'wake' : 'defer';
 
   return { action, config, decision, reason: decision.reason };
@@ -130,7 +120,7 @@ export const recordMailWakeDecision = async (
       signalId,
       toTag: plan.decision?.decidedBy,
       topicId,
-      verdicts: plan.decision ? toWakeVerdicts(plan.decision) : [],
+      verdicts: plan.decision?.verdicts ?? [],
     });
 
     return !!recorded;

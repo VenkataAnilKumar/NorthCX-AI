@@ -145,7 +145,6 @@ export class TopicModel {
   findOwnersByIds = this.withContext(find.findOwnersByIds);
   findByAgentAndDocumentTrigger = this.withContext(find.findByAgentAndDocumentTrigger);
   findRunInitiators = this.withContext(find.findRunInitiators);
-  findRecentByBotThread = this.withContext(find.findRecentByBotThread);
   findByWebhookThread = this.withContext(find.findByWebhookThread);
   queryByKeyword = this.withContext(find.queryByKeyword);
   count = this.withContext(find.countTopics);

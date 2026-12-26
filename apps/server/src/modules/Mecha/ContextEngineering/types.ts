@@ -5,8 +5,6 @@ import type {
   AgentDocumentChangesByMessage,
   AgentGroupConfig,
   AgentManagementContext,
-  BotPlatformContext,
-  DiscordContext,
   DocumentReferenceItem,
   FileContent,
   GroupAgentBuilderContext,
@@ -122,12 +120,10 @@ export interface ServerMessagesEngineParams {
   /** Model capability checkers */
   capabilities?: ServerModelCapabilities;
   /** Bot platform context for injecting platform capabilities (e.g. markdown support) */
-  botPlatformContext?: BotPlatformContext;
   inlineVisuals?: boolean;
   /** App origin + workspace slug so the model writes links that resolve to the right scope */
   workspaceContext?: WorkspaceContext;
   /** Discord context for injecting channel/guild info */
-  discordContext?: DiscordContext;
   /** Borrowed-connector attribution, injected into the system message. */
   connectorOwnershipNote?: string;
   /** A project's root instruction files, injected into the system message. */
@@ -225,8 +221,6 @@ export {
   type AgentBuilderContext,
   type AgentContextDocument,
   type AgentManagementContext,
-  type BotPlatformContext,
-  type DiscordContext,
   type FileContent,
   type KnowledgeBaseInfo,
   type TopicReferenceItem,

@@ -18,7 +18,6 @@ export const RECOMMENDED_SKILLS: RecommendedSkillItem[] = [
   { id: 'northcx-cloud-sandbox', type: RecommendedSkillType.Builtin },
   { id: 'northcx-task', type: RecommendedSkillType.Builtin },
   { id: 'northcx-agent-documents', type: RecommendedSkillType.Builtin },
-  { id: 'northcx-message', type: RecommendedSkillType.Builtin },
   // NorthCX skills
   { id: 'notion', type: RecommendedSkillType.NorthCX },
   { id: 'posthog', type: RecommendedSkillType.NorthCX },

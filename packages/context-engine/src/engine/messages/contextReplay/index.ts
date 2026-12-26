@@ -45,7 +45,6 @@ const sessionProviders = new Set([
   'GroupAgentBuilderContextInjector',
   'GroupContextInjector',
   'ExpertiseContextInjector',
-  'DiscordContextProvider',
 ]);
 const messageProviders = new Set([
   'SelectedSkillInjector',
@@ -60,7 +59,6 @@ const systemProviders = new Set([
   'ConnectorOwnershipInjector',
   'ProjectInstructionsInjector',
   'AgentIdentityInjector',
-  'BotPlatformContextInjector',
   'InlineVisualsProvider',
   'ModelInfoProvider',
   'HistorySummaryProvider',

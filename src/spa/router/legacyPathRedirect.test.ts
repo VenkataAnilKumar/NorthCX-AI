@@ -130,9 +130,8 @@ describe('legacy URL redirects', () => {
       '/acme/marketplace/app/linear?installed=ok#done',
     ],
     ['/settings/messenger', '/marketplace/app'],
-    ['/settings/messenger/unknown', '/marketplace/app'],
-    ['/settings/messenger/slack?installed=ok#link', '/marketplace/app/slack?installed=ok#link'],
-    ['/acme/settings/messenger/telegram', '/acme/marketplace/app/telegram'],
+    ['/settings/messenger/slack', '/marketplace/app'],
+    ['/acme/settings/messenger/telegram', '/acme/marketplace/app'],
     // Workspace scope keeps its slug.
     ['/acme/settings/skill', '/acme/marketplace/skill/installed'],
     [

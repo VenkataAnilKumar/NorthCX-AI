@@ -7,14 +7,6 @@ import agent from './references/agent';
 import agentGroup from './references/agent-group';
 import { artifact } from './references/artifact';
 import automation from './references/automation';
-import bot from './references/bot';
-import botDiscord from './references/bot-discord';
-import botFeishu from './references/bot-feishu';
-import botLark from './references/bot-lark';
-import botQQ from './references/bot-qq';
-import botSlack from './references/bot-slack';
-import botTelegram from './references/bot-telegram';
-import botWechat from './references/bot-wechat';
 import config from './references/config';
 import connector from './references/connector';
 import device from './references/device';
@@ -50,14 +42,6 @@ export const NorthCXSkill: BuiltinSkill = {
     'references/agent-group': agentGroup,
     'references/artifact': artifact,
     'references/automation': automation,
-    'references/bot': bot,
-    'references/bot/discord': botDiscord,
-    'references/bot/feishu': botFeishu,
-    'references/bot/lark': botLark,
-    'references/bot/qq': botQQ,
-    'references/bot/slack': botSlack,
-    'references/bot/telegram': botTelegram,
-    'references/bot/wechat': botWechat,
     'references/config': config,
     'references/connector': connector,
     'references/device': device,

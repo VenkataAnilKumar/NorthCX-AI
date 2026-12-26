@@ -1,4 +1,4 @@
-import type { FeishuRegistrationBrand } from '@/server/services/bot/platforms/feishu/registration';
+import type { FeishuRegistrationBrand } from '@/server/services/connector/feishuCli/registration';
 
 /**
  * Feishu / Lark user authorization for the CLI connector: the OAuth 2.0

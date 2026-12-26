@@ -2,7 +2,6 @@ import urlJoin from 'url-join';
 
 export type AgentProfileTab =
   | 'automations'
-  | 'channel'
   | 'credentials'
   | 'deliveries'
   | 'engine'
@@ -121,23 +120,20 @@ export const buildAgentProfileTabOptions = ({
     (canConfigure && (instructionSupported ?? !heterogeneous)) || active === 'instruction';
   // Where the agent runs and what it needs there. A NorthCX agent's tools reach a device just as a
   // heterogeneous agent's CLI does, so nearly every agent has the page.
-  const showEnvironment =
-    (canConfigure && environmentSupported) || active === 'environment';
+  const showEnvironment = (canConfigure && environmentSupported) || active === 'environment';
   const showTools = (canConfigure && !heterogeneous) || active === 'tools';
   const showSkills = (canConfigure && !heterogeneous) || active === 'skills';
   const showCredentials = (canConfigure && !heterogeneous) || active === 'credentials';
   const showOpening = (canConfigure && openingSupported) || active === 'opening';
   const showGraph = (canConfigure && graphSupported) || active === 'graph';
   const showMail = (canConfigure && mailSupported) || active === 'mail';
-  // Channels can dispatch to a bound device; cloud sandbox support is not required.
-  const showChannel = canConfigure || active === 'channel';
   // What wakes this agent without the user, as in Settings → Automations: every member who can
   // see the agent may look, and each row says whether they may check or delete it.
   const showAutomations = automationsSupported || active === 'automations';
   // Creating a webhook lets outsiders wake the agent, so it needs the same edit access.
   const showWebhook = (canConfigure && webhookSupported) || active === 'webhook';
   // Sharing hands visitors real execution on the owner's account, so the
-  // segment follows the same configure gate as Profile / Channels on top of the
+  // segment follows the same configure gate as Profile on top of the
   // capability gate (personal, non-builtin agents on deployments that allow it).
   const showShare = (canConfigure && shareSupported) || active === 'share';
   const showSelfLearning = selfLearningSupported || active === 'self-evolving';
@@ -157,7 +153,6 @@ export const buildAgentProfileTabOptions = ({
     showSkills ? { label: labels.skills, value: 'skills' as const } : null,
     showCredentials ? { label: labels.credentials, value: 'credentials' as const } : null,
     showMail ? { label: labels.mail, value: 'mail' as const } : null,
-    showChannel ? { label: labels.channel, value: 'channel' as const } : null,
     showAutomations ? { label: labels.automations, value: 'automations' as const } : null,
     showWebhook ? { label: labels.webhook, value: 'webhook' as const } : null,
     showGraph ? { label: labels.graph, value: 'graph' as const } : null,
@@ -173,7 +168,7 @@ const AGENT_PROFILE_TAB_GROUPS: { key: AgentProfileTabGroupKey; tabs: AgentProfi
   { key: 'profile', tabs: ['profile'] },
   { key: 'shape', tabs: ['instruction', 'knowledge', 'opening'] },
   { key: 'setup', tabs: ['engine', 'tools', 'skills'] },
-  { key: 'connections', tabs: ['mail', 'channel'] },
+  { key: 'connections', tabs: ['mail'] },
   {
     key: 'advanced',
     tabs: ['automations', 'environment', 'credentials', 'webhook', 'graph', 'deliveries'],

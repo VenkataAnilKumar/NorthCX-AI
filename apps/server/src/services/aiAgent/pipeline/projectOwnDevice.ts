@@ -52,13 +52,12 @@ export const projectFallsBackToSandbox = ({
  * device is online it keeps the agent's own target: its device, in its own
  * working directory.
  *
- * `run` is the turn's request; only a `chat` trigger outside a task, schedule,
- * bot or share visit is a composer send.
+ * `run` is the turn's request; only a `chat` trigger outside a task, schedule
+ * or share visit is a composer send.
  */
 export const withProjectSandboxFallback = async (
   deps: Pick<TurnSetupDeps, 'db' | 'topicModel' | 'userId' | 'workspaceId'>,
   run: {
-    botContext?: unknown;
     cronJobId?: string;
     operationTaskId?: string;
     requestedDeviceId?: string;
@@ -75,7 +74,6 @@ export const withProjectSandboxFallback = async (
       run.trigger === RequestTrigger.Chat &&
       !run.operationTaskId &&
       !run.cronJobId &&
-      !run.botContext &&
       !run.shareGate,
     projectId: turn.projectId,
     requestedDeviceId: run.requestedDeviceId,

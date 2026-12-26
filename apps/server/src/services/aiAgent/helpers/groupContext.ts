@@ -73,31 +73,3 @@ export const buildGroupAgentContext = (
     systemPrompt: group?.content || undefined,
   };
 };
-
-/**
- * Bot-conversation fallback: a single bot agent has no real group, so build a
- * degenerate one-member context purely to give it its `<group_context>`
- * identity block. Only used when there is no `groupId`.
- */
-export const buildBotConversationGroupContext = (
-  currentAgentId: string,
-  agentConfig: { description?: unknown; name?: unknown; title?: unknown } | undefined,
-): AgentGroupConfig => {
-  const text = (value: unknown) => (typeof value === 'string' ? value : undefined);
-  const description = agentConfig?.description;
-  // This block replaces `<agent_identity>` (suppressed whenever a group context is set), so it must
-  // carry the agent's name, not only its title: people call the bot by its name.
-  const name = agentIdentityLabel(
-    { name: text(agentConfig?.name), title: text(agentConfig?.title) },
-    'Current Agent',
-  );
-
-  return {
-    agentMap: { [currentAgentId]: { name, role: 'participant' } },
-    currentAgentId,
-    currentAgentName: name,
-    currentAgentRole: 'participant',
-    members: [{ id: currentAgentId, name, role: 'participant' }],
-    systemPrompt: typeof description === 'string' ? description : undefined,
-  };
-};

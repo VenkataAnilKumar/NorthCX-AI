@@ -14,8 +14,6 @@ import AsyncBoundary from '@/components/AsyncBoundary';
 import { MarketplaceDetailBodySkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { ConnectorDetailEmbeddedContext } from '@/features/Connectors/ConnectorDetail';
 import { hasConnectorPage } from '@/features/Integrations/connectorPage';
-import InstallResult from '@/features/Messenger/InstallResult';
-import IntegrationDetail from '@/features/Messenger/IntegrationDetail';
 import ComposioSkillItem from '@/features/Settings/skill/features/ComposioSkillItem';
 import SkillDetail from '@/features/Settings/skill/features/SkillDetail';
 import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
@@ -188,8 +186,7 @@ InfoCard.displayName = 'MarketplaceAppInfoCard';
 /**
  * An app's own page: a back link, then the header — its tile, name, a
  * Connected pill once connected, what it does, and "+ Connect" while it is not.
- * Below it, an app that is both a chat channel and a tool switches between the
- * two. A connected tool (and GitHub / Linear, which manage an integration)
+ * Below it, a connected tool (and GitHub / Linear, which manage an integration)
  * shows its connector page in cards; otherwise an Information card says what
  * the app is and who makes it.
  */
@@ -204,7 +201,6 @@ export default function AppDetail() {
   const { apps, composioServers, northcxEnabled, loading, error, retry } = useMarketplaceApps();
   const app = apps.find((entry) => entry.id === appId);
   const tool = app?.tool;
-  const channel = app?.channel;
   const workspace = useActiveWorkspaceId();
   const useConnectors = useToolStore((s) => s.useFetchConnectors);
   useConnectors(!!tool);
@@ -215,7 +211,6 @@ export default function AppDetail() {
   const inPrivate = app && isIntegrationInConnectorTab(app.id, connectors, 'private', account);
   const privateTab = inPrivate && (!inPublic || params.get('visibility') === 'private');
   const visibility = workspace ? (privateTab ? 'private' : 'public') : undefined;
-  const selected = channel && (!tool || params.get('capability') !== 'tools') ? 'channel' : 'tools';
   const updateParam = (key: string, value: string) => {
     const query = new URLSearchParams(params);
     query.set(key, value);
@@ -237,7 +232,6 @@ export default function AppDetail() {
         isMobileSurface() ? catalogStyles.pageTopMobile : catalogStyles.pageTop,
       )}
     >
-      {(appId === 'slack' || appId === 'discord') && <InstallResult key={appId} platform={appId} />}
       <Flexbox gap={12}>
         <BackLink onClick={onBack} />
         <AsyncBoundary
@@ -275,30 +269,7 @@ export default function AppDetail() {
                   <InfoCard app={app} />
                 </>
               )}
-              {channel && tool && (
-                <Segmented<'channel' | 'tools'>
-                  style={{ alignSelf: 'flex-start' }}
-                  value={selected}
-                  options={[
-                    { label: t('apps.chatCapability'), value: 'channel' },
-                    { label: t('apps.toolCapability'), value: 'tools' },
-                  ]}
-                  onChange={(next) => updateParam('capability', next)}
-                />
-              )}
-              {selected === 'channel' && channel && (
-                <>
-                  <IntegrationDetail
-                    access={channel.access}
-                    appId={channel.appId}
-                    botUsername={channel.botUsername}
-                    name={app.name}
-                    platform={channel.id}
-                  />
-                  {!tool && <InfoCard app={app} />}
-                </>
-              )}
-              {selected === 'tools' && tool && (
+              {tool && (
                 <>
                   {workspace && inPublic && inPrivate && (
                     <Segmented<'public' | 'private'>

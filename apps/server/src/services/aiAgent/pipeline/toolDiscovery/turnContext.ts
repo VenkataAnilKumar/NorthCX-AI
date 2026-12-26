@@ -1,6 +1,5 @@
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { GoalIdentifier, hasUnfinishedGoalProposal } from '@northcx/builtin-tool-goal';
-import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
 import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { ProjectIdentifier } from '@northcx/builtin-tool-project';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
@@ -12,10 +11,7 @@ import type { ModelAbilities } from 'model-bank';
 
 import { ChatGroupModel } from '@/database/models/chatGroup';
 
-import {
-  buildBotConversationGroupContext,
-  buildGroupAgentContext,
-} from '../../helpers/groupContext';
+import { buildGroupAgentContext } from '../../helpers/groupContext';
 import {
   getMediaAvailabilityFromFileTypes,
   getMediaAvailabilityFromMessages,
@@ -25,11 +21,9 @@ import type { ExecRunContext } from '../../types';
 import type { ToolDiscoveryDeps, ToolDiscoveryInput } from './types';
 
 const log = debug('northcx-server:ai-agent-service');
-
 const AGENT_MANAGEMENT_IDENTIFIER = 'northcx-agent-management';
 const SERIALIZED_AGENT_MENTION_RE =
   /<mention\b[^>]*\bid=["']?(?:agt_|market:)[^"'\s/>]+["']?[^>]*\/>/;
-
 const extractEditorTurnToolIds = (
   node: unknown,
   includeAgentMentions: boolean,
@@ -66,7 +60,6 @@ const extractEditorTurnToolIds = (
     }
   }
 };
-
 export interface HistoryTurnSelectionMessage {
   agentId?: string | null;
   compressedMessages?: ReadonlyArray<HistoryTurnSelectionMessage> | null;
@@ -80,7 +73,6 @@ export interface HistoryTurnSelectionMessage {
   } | null;
   role: string;
 }
-
 /**
  * The tools the user selected or triggered via @-mentions anywhere in this
  * topic so far: earlier user turns' persisted `metadata.selectedToolIds`
@@ -115,7 +107,6 @@ export const collectSelectedToolIds = (
   const resolvedAgentId = options?.resolvedAgentId;
   const matchesAgent = (agentId: string | null | undefined) =>
     !resolvedAgentId || !isNonEmptyString(agentId) || agentId === resolvedAgentId;
-
   const visitMessage = (message: HistoryTurnSelectionMessage) => {
     if (message.role === 'compressedGroup') {
       // The omitted members precede the hydrated slice.
@@ -132,7 +123,6 @@ export const collectSelectedToolIds = (
     if (message.role !== 'user') return;
     if (message.metadata?.botSender || message.metadata?.externalOrigin) return;
     if (!matchesAgent(message.agentId)) return;
-
     const persisted = message.metadata?.selectedToolIds;
     if (Array.isArray(persisted)) {
       for (const id of persisted) {
@@ -154,13 +144,11 @@ export const collectSelectedToolIds = (
       ids.push(AGENT_MANAGEMENT_IDENTIFIER);
     }
   };
-
   if (!options?.isInGroupMember) {
     for (const message of historyMessages) {
       visitMessage(message);
     }
   }
-
   return [
     ...new Set([
       ...ids,
@@ -169,10 +157,9 @@ export const collectSelectedToolIds = (
     ]),
   ];
 };
-
 /**
  * Turn-scoped builtin tools to append to the candidate plugin ids: the IM
- * message tool for bot conversations, the task tool for a project coordinator
+ * the task tool for a project coordinator
  * (it delegates by creating and assigning tasks), and multimodal understanding
  * when this turn or its history carries media the model cannot read itself,
  * and the goal tool while the conversation's latest goal proposal has not
@@ -184,14 +171,12 @@ export const collectSelectedToolIds = (
 export const resolveTurnScopedPluginIds = async (params: {
   attachedFileTypes: string[];
   externalFileTypes?: string[];
-  isBotConversation: boolean;
   isProjectConversation?: boolean;
   isProjectCoordinator?: boolean;
   loadHistoryMessages: ToolDiscoveryInput['loadHistoryMessages'];
   modelMediaCapabilities: Pick<ModelAbilities, 'audio' | 'video' | 'vision'>;
 }): Promise<string[]> => {
   const {
-    isBotConversation,
     isProjectConversation,
     isProjectCoordinator,
     loadHistoryMessages,
@@ -202,7 +187,6 @@ export const resolveTurnScopedPluginIds = async (params: {
   const inputMediaAvailability = getMediaAvailabilityFromFileTypes(inputFileTypes);
   let historyMediaAvailability = { hasAudios: false, hasImages: false, hasVideos: false };
   const multimodalUnderstandingConfigured = isMultimodalUnderstandingConfigured();
-
   if (
     multimodalUnderstandingConfigured &&
     ((!modelMediaCapabilities?.audio && !inputMediaAvailability.hasAudios) ||
@@ -211,7 +195,6 @@ export const resolveTurnScopedPluginIds = async (params: {
   ) {
     historyMediaAvailability = getMediaAvailabilityFromMessages(await loadHistoryMessages());
   }
-
   const needsAudioUnderstanding =
     (inputMediaAvailability.hasAudios || historyMediaAvailability.hasAudios) &&
     !modelMediaCapabilities?.audio;
@@ -224,30 +207,25 @@ export const resolveTurnScopedPluginIds = async (params: {
   const shouldEnableMultimodalUnderstanding =
     multimodalUnderstandingConfigured &&
     (needsAudioUnderstanding || needsImageUnderstanding || needsVideoUnderstanding);
-
   const continuesGoalProposal = hasUnfinishedGoalProposal(await loadHistoryMessages());
-
   return [
-    ...(isBotConversation ? [MessageToolIdentifier] : []),
     ...(continuesGoalProposal ? [GoalIdentifier] : []),
     ...(isProjectCoordinator ? [TaskIdentifier] : []),
     ...(isProjectConversation ? [ProjectIdentifier] : []),
     ...(shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : []),
   ];
 };
-
 /**
  * Resolve the operation's group context ONCE and snapshot it into op metadata
  * — the per-step context engine reads it back without a DB lookup, mirroring
- * agentConfig/botContext. The same roster fetch also authorizes the
+ * agentConfig. The same roster fetch also authorizes the
  * group-orchestration toolset.
  */
 export const resolveOperationGroup = async (
   deps: ToolDiscoveryDeps,
-  ctx: Pick<ExecRunContext, 'agentConfig' | 'appContext' | 'resolvedAgentId'>,
-  botContext: ToolDiscoveryInput['botContext'],
+  ctx: Pick<ExecRunContext, 'appContext' | 'resolvedAgentId'>,
 ): Promise<{ isGroupSupervisor: boolean; operationAgentGroup?: AgentGroupConfig }> => {
-  const { agentConfig, appContext, resolvedAgentId } = ctx;
+  const { appContext, resolvedAgentId } = ctx;
   let isGroupSupervisor = false;
   let operationAgentGroup: AgentGroupConfig | undefined;
   if (appContext?.groupId) {
@@ -256,7 +234,6 @@ export const resolveOperationGroup = async (
       chatGroupModel.findById(appContext.groupId),
       chatGroupModel.getGroupAgentsWithMeta(appContext.groupId),
     ]);
-
     // `appContext.orchestrationRole` is client-supplied (execGroupAgent stamps
     // it for whatever agentId the caller passed), so it must NOT alone
     // authorize the group-orchestration toolset — otherwise any run marked
@@ -280,10 +257,7 @@ export const resolveOperationGroup = async (
           appContext.groupId,
         );
     }
-
     operationAgentGroup = buildGroupAgentContext(resolvedAgentId, group, roster);
-  } else if (botContext) {
-    operationAgentGroup = buildBotConversationGroupContext(resolvedAgentId, agentConfig);
   }
   return { isGroupSupervisor, operationAgentGroup };
 };

@@ -5,7 +5,7 @@ import { AgentModel } from '@/database/models/agent';
 import { ConnectorModel, type DecryptedConnector } from '@/database/models/connector';
 import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import type { FeishuRegistrationBrand } from '@/server/services/bot/platforms/feishu/registration';
+import type { FeishuRegistrationBrand } from '@/server/services/connector/feishuCli/registration';
 
 import {
   type FeishuAppCredentials,

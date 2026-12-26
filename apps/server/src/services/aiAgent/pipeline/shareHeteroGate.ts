@@ -1,6 +1,6 @@
 import { isAgentShareVisitorHeteroType, isHeterogeneousAgentModelId } from '@northcx/const';
 import type { NorthCXDatabase } from '@northcx/database';
-import type { DeviceClient, NorthCXAgentAgencyConfig, RequestTrigger } from '@northcx/types';
+import type { DeviceClient, NorthCXAgentAgencyConfig } from '@northcx/types';
 import {
   ChatErrorType,
   DENY_TOOL_PERMISSIONS_RUNTIME,
@@ -24,7 +24,6 @@ export interface AssertShareHeteroAllowedParams {
   ownerUserId: string;
   requestedDeviceId?: string;
   shareGate?: AgentShareGate;
-  trigger?: string;
   workspaceId?: string;
 }
 
@@ -57,7 +56,6 @@ export const assertShareHeteroAllowed = async ({
   ownerUserId,
   requestedDeviceId,
   shareGate,
-  trigger,
   workspaceId,
 }: AssertShareHeteroAllowedParams): Promise<string | undefined> => {
   if (!shareGate) return;
@@ -87,7 +85,6 @@ export const assertShareHeteroAllowed = async ({
     onlineDeviceIds,
     requestedDeviceId,
     sandboxExecutionAvailable: false,
-    trigger: trigger as RequestTrigger | undefined,
     wakeableDeviceIds: wakeableDevices.map((device) => device.deviceId),
   });
   if (plan.kind !== 'device' && plan.kind !== 'device-wakeable')

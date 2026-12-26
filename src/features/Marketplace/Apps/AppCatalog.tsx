@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Tag, Text } from '@lobehub/ui';
+import { Button, Text } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
@@ -21,14 +21,13 @@ import CatalogSection from '../Catalog/CatalogSection';
 import DiscoverCatalogHeader from '../Catalog/DiscoverCatalogHeader';
 import { catalogStyles } from '../Catalog/styles';
 import { useCatalogDetailNavigate } from '../Catalog/useCatalogDetailNavigate';
-import { MARKETPLACE_APPS_PATH } from '../paths';
+import { MARKETPLACE_APPS_PATH, marketplaceAppPath } from '../paths';
 import AppRow from './AppRow';
 import AppRowMenu from './AppRowMenu';
 import {
   appCategories,
   appUrl,
   CATEGORY_PREVIEW_COUNT,
-  getAppHome,
   getInlineConnectTool,
   hasAppConnection,
   isAppCategory,
@@ -50,7 +49,6 @@ export const CONNECT_ON_OPEN_PARAM = 'connect';
 export default function AppCatalog() {
   const { t } = useTranslation('discover');
   const { t: ts } = useTranslation('setting');
-  const { t: tm } = useTranslation('messenger');
   const [params, setParams] = useSearchParams();
   const connected = params.get('view') === 'connected';
   const keyword = params.get('q') ?? '';
@@ -73,22 +71,17 @@ export default function AppCatalog() {
           app.id,
           app.summary,
           t(`apps.category.${app.category}`),
-          app.channel && tm(`messenger.list.${app.channel.id}.description`),
         ]) ||
         (app.tool && matchesIntegrationKeyword(app.tool, keyword, ts)),
     );
   const renderRows = (items: typeof rows) =>
     items.map((app) => {
       const isConnected = hasAppConnection(app);
-      const home = getAppHome(app);
+      const home = marketplaceAppPath(app.id);
       const open = () => navigate(home);
       const inlineTool = getInlineConnectTool(app, northcxEnabled);
       const label = t('catalog.rowAction', {
-        action: isConnected
-          ? t('apps.manage')
-          : app.channelPending
-            ? t('apps.continue')
-            : t('apps.connect'),
+        action: isConnected ? t('apps.manage') : t('apps.connect'),
         name: app.name,
       });
       if (app.officialMcp)
@@ -102,9 +95,6 @@ export default function AppCatalog() {
           summary={app.summary}
           action={
             <>
-              {app.channel?.access?.requiredPlan === 'paid' && (
-                <Tag size={'small'}>{tm('messenger.paidBadge')}</Tag>
-              )}
               {isConnected ? (
                 <AppRowMenu app={app} label={label} onOpenDetail={open} />
               ) : (

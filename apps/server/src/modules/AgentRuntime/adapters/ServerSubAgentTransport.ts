@@ -41,7 +41,7 @@ export class ServerSubAgentTransport implements SubAgentTransport {
 
     // The executor that builds `params` does not know the run's IM sender;
     // the child takes the parent's here so both share one bot context.
-    return this.ctx.execSubAgent({ ...params, botContext: this.ctx.botContext });
+    return this.ctx.execSubAgent(params);
   }
 
   async execVirtualSubAgent(params: ExecVirtualSubAgentParams): Promise<ExecSubAgentResult> {
@@ -52,7 +52,6 @@ export class ServerSubAgentTransport implements SubAgentTransport {
 
     return this.ctx.execVirtualSubAgent({
       ...params,
-      botContext: params.botContext ?? this.ctx.botContext,
     });
   }
 }

@@ -17,27 +17,17 @@ dayjs.extend(timezonePlugin);
 
 const FALLBACK_TIMEZONE = 'UTC';
 
-/**
- * Nightly jobs that share the scheduler: the Agent Signal self-review, and the retro a bot agent
- * writes about its day on chat platforms. Each reviews the previous local day.
- */
-export type NightlyJob = 'bot-retro' | 'self-review';
-
-/** Local hours (start inclusive, end exclusive) in which each nightly job runs. */
-export const NIGHT_WINDOW_HOURS: Record<NightlyJob, { endExclusive: number; start: number }> = {
-  'bot-retro': { endExclusive: 6, start: 4 },
-  'self-review': { endExclusive: 4, start: 2 },
-};
+/** Local hours (start inclusive, end exclusive) in which the nightly review runs. */
+export const NIGHT_WINDOW_HOURS = { endExclusive: 4, start: 2 };
 
 /**
  * How far back the candidate scan looks for user activity.
  *
  * A user is dispatched only if their local previous day had activity, and that day can start
- * at most `endExclusive + 24` hours before the cron instant. Taking the latest window keeps the
- * floor a strict superset of every per-user window of every job regardless of timezone.
+ * at most `endExclusive + 24` hours before the cron instant. That keeps the
+ * floor a strict superset of every per-user window regardless of timezone.
  */
-const ACTIVITY_LOOKBACK_HOURS =
-  Math.max(...Object.values(NIGHT_WINDOW_HOURS).map((window) => window.endExclusive)) + 24;
+const ACTIVITY_LOOKBACK_HOURS = NIGHT_WINDOW_HOURS.endExclusive + 24;
 
 const HOUR_IN_MS = 60 * 60 * 1000;
 
@@ -157,12 +147,6 @@ export interface NightlyReviewScheduleAdapters {
 
 /** Options for listing exactly one page of nightly review user candidates. */
 export interface ListNightlyReviewEligibleUsersPageOptions extends ListNightlyReviewEligibleUsersInput {
-  /**
-   * Job whose local night window the page is filtered to.
-   *
-   * @default 'self-review'
-   */
-  job?: NightlyJob;
   /** Maximum eligible users returned by this page. */
   limit: number;
   /** UTC instant shared by the whole pagination tree, used to narrow the candidate scan. */
@@ -238,7 +222,7 @@ export interface NightlyReviewScheduleService {
   ) => Promise<NightlyReviewEligibleUsersPage>;
 }
 
-/** One user's review day and whether their local clock is inside a job's night window. */
+/** One user's review day and whether their local clock is inside the night window. */
 export interface LocalNightWindow {
   localDate: string;
   reviewWindowEnd: Date;
@@ -261,16 +245,15 @@ const resolveTimezone = (timezone: string | null | undefined): string => {
 };
 
 /**
- * Resolves the previous local day under review and whether `now` falls in the job's night window.
+ * Resolves the previous local day under review and whether `now` falls in the night window.
  *
  * Invalid or missing timezones fall back to UTC.
  */
 export const getLocalNightWindow = (
   now: Date,
   timezone: string | null | undefined,
-  job: NightlyJob = 'self-review',
 ): LocalNightWindow => {
-  const hours = NIGHT_WINDOW_HOURS[job];
+  const hours = NIGHT_WINDOW_HOURS;
   const resolvedTimezone = resolveTimezone(timezone);
   const localNow = dayjs(now).tz(resolvedTimezone);
   const reviewDate = localNow.subtract(1, 'day').format('YYYY-MM-DD');
@@ -394,11 +377,9 @@ export const createSelfReviewScheduleService = (
         },
         async (span) => {
           try {
-            const { job = 'self-review', ...listOptions } = options;
             const { requestedAt } = options;
-            const hours = NIGHT_WINDOW_HOURS[job];
             const scannedUsers = await adapters.listEligibleUsers({
-              ...listOptions,
+              ...options,
               // Without `requestedAt` the caller is a test or a legacy path; fall back to the
               // unnarrowed scan rather than inventing a floor from wall-clock time.
               ...(requestedAt
@@ -408,8 +389,8 @@ export const createSelfReviewScheduleService = (
                     ),
                     localHourWindow: {
                       at: requestedAt,
-                      endHourExclusive: hours.endExclusive + SQL_PREFILTER_SLACK_HOURS,
-                      startHour: hours.start - SQL_PREFILTER_SLACK_HOURS,
+                      endHourExclusive: NIGHT_WINDOW_HOURS.endExclusive + SQL_PREFILTER_SLACK_HOURS,
+                      startHour: NIGHT_WINDOW_HOURS.start - SQL_PREFILTER_SLACK_HOURS,
                     },
                   }
                 : {}),
@@ -424,7 +405,7 @@ export const createSelfReviewScheduleService = (
 
             const users = requestedAt
               ? scannedUsers.filter(
-                  (user) => getLocalNightWindow(requestedAt, user.timezone, job).withinWindow,
+                  (user) => getLocalNightWindow(requestedAt, user.timezone).withinWindow,
                 )
               : scannedUsers;
 

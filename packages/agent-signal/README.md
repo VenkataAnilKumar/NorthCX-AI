@@ -44,7 +44,7 @@ const event = createSourceEvent({
 
 `createSourceEvent` fills in:
 
-- `scopeKey`, from `topicId` first, then bot thread metadata, then `fallback:global`
+- `scopeKey`, from `topicId` first, then `taskId`, the agent and user, then `fallback:global`
 - `timestamp`, from `Date.now()` when the caller does not provide one
 
 Use `AgentSignalSourceEventInput<TSourceType>` for producer inputs and `AgentSignalSourceEvent<TSourceType>` once `scopeKey` and `timestamp` are required.
@@ -57,11 +57,7 @@ Use `getSourceEventScopeKey` for source-event payloads and `AgentSignalScopeKey`
 import { AgentSignalScopeKey, getSourceEventScopeKey } from '@northcx/agent-signal/source';
 
 const topicScopeKey = getSourceEventScopeKey({ topicId: 'topic_1' });
-const botScopeKey = AgentSignalScopeKey.forBotThread({
-  applicationId: 'discord-app',
-  platform: 'discord',
-  platformThreadId: 'thread_1',
-});
+const userScopeKey = AgentSignalScopeKey.forUser({ userId: 'user_1' });
 ```
 
 ## Which Layer To Use
@@ -95,20 +91,19 @@ See [apps/server/src/services/agentSignal/emitter.ts](../../apps/server/src/serv
 
 ## Supported Source Events
 
-| Source event                   | Constant                                              | Primary producer                                                                                                                                  | Payload intent                                                                                            |
-| ------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `agent.execution.completed`    | `AGENT_SIGNAL_SOURCE_TYPES.agentExecutionCompleted`   | [Agent Runtime](../../apps/server/src/services/agentRuntime/CompletionLifecycle/index.ts)                                                         | Server agent execution completed with operation, step, topic, and context metadata.                       |
-| `agent.execution.failed`       | `AGENT_SIGNAL_SOURCE_TYPES.agentExecutionFailed`      | [Agent Runtime](../../apps/server/src/services/agentRuntime/CompletionLifecycle/index.ts)                                                         | Server agent execution failed with operation, reason, error, topic, and context metadata.                 |
-| `agent.user.message`           | `AGENT_SIGNAL_SOURCE_TYPES.agentUserMessage`          | [Workflow bridge](../../apps/server/src/workflows/agentSignal/run.ts), [Bot router](../../apps/server/src/services/bot/BotMessageRouter/index.ts) | User feedback/message content that policies can analyze for memory, prompt, document, or skill changes.   |
-| `bot.message.merged`           | `AGENT_SIGNAL_SOURCE_TYPES.botMessageMerged`          | [Bot router](../../apps/server/src/services/bot/BotMessageRouter/index.ts)                                                                        | Bot-platform message content merged into a conversation scope.                                            |
-| `client.gateway.error`         | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayError`        | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts)                             | Browser gateway error for a client-side runtime operation.                                                |
-| `client.gateway.runtime_end`   | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayRuntimeEnd`   | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts)                             | Browser gateway runtime finished for a client-side operation.                                             |
-| `client.gateway.step_complete` | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayStepComplete` | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts)                             | Browser gateway step completed with operation and step index metadata.                                    |
-| `client.gateway.stream_start`  | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayStreamStart`  | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts)                             | Browser gateway stream started with operation and first step metadata.                                    |
-| `client.runtime.complete`      | `AGENT_SIGNAL_SOURCE_TYPES.clientRuntimeComplete`     | [Chat streaming executor](../../src/store/chat/slices/agentRun/actions/transports/client/streamingExecutor.ts)                                    | Browser chat runtime completed with operation, topic, thread, and status metadata.                        |
-| `client.runtime.start`         | `AGENT_SIGNAL_SOURCE_TYPES.clientRuntimeStart`        | [Chat streaming executor](../../src/store/chat/slices/agentRun/actions/transports/client/streamingExecutor.ts)                                    | Browser chat runtime started; workflow may bridge this into `agent.user.message` with serialized context. |
-| `runtime.after_step`           | `AGENT_SIGNAL_SOURCE_TYPES.runtimeAfterStep`          | [Agent Runtime](../../apps/server/src/services/agentRuntime/AgentRuntimeService/executeStep/hooks.ts)                                             | Server runtime step finished with operation, step index, topic, and context metadata.                     |
-| `runtime.before_step`          | `AGENT_SIGNAL_SOURCE_TYPES.runtimeBeforeStep`         | [Agent Runtime](../../apps/server/src/services/agentRuntime/AgentRuntimeService/executeStep/hooks.ts)                                             | Server runtime step is about to run with operation, step index, topic, and context metadata.              |
+| Source event                   | Constant                                              | Primary producer                                                                                                      | Payload intent                                                                                            |
+| ------------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `agent.execution.completed`    | `AGENT_SIGNAL_SOURCE_TYPES.agentExecutionCompleted`   | [Agent Runtime](../../apps/server/src/services/agentRuntime/CompletionLifecycle/index.ts)                             | Server agent execution completed with operation, step, topic, and context metadata.                       |
+| `agent.execution.failed`       | `AGENT_SIGNAL_SOURCE_TYPES.agentExecutionFailed`      | [Agent Runtime](../../apps/server/src/services/agentRuntime/CompletionLifecycle/index.ts)                             | Server agent execution failed with operation, reason, error, topic, and context metadata.                 |
+| `agent.user.message`           | `AGENT_SIGNAL_SOURCE_TYPES.agentUserMessage`          | [Workflow bridge](../../apps/server/src/workflows/agentSignal/run.ts)                                                 | User feedback/message content that policies can analyze for memory, prompt, document, or skill changes.   |
+| `client.gateway.error`         | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayError`        | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts) | Browser gateway error for a client-side runtime operation.                                                |
+| `client.gateway.runtime_end`   | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayRuntimeEnd`   | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts) | Browser gateway runtime finished for a client-side operation.                                             |
+| `client.gateway.step_complete` | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayStepComplete` | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts) | Browser gateway step completed with operation and step index metadata.                                    |
+| `client.gateway.stream_start`  | `AGENT_SIGNAL_SOURCE_TYPES.clientGatewayStreamStart`  | [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts) | Browser gateway stream started with operation and first step metadata.                                    |
+| `client.runtime.complete`      | `AGENT_SIGNAL_SOURCE_TYPES.clientRuntimeComplete`     | [Chat streaming executor](../../src/store/chat/slices/agentRun/actions/transports/client/streamingExecutor.ts)        | Browser chat runtime completed with operation, topic, thread, and status metadata.                        |
+| `client.runtime.start`         | `AGENT_SIGNAL_SOURCE_TYPES.clientRuntimeStart`        | [Chat streaming executor](../../src/store/chat/slices/agentRun/actions/transports/client/streamingExecutor.ts)        | Browser chat runtime started; workflow may bridge this into `agent.user.message` with serialized context. |
+| `runtime.after_step`           | `AGENT_SIGNAL_SOURCE_TYPES.runtimeAfterStep`          | [Agent Runtime](../../apps/server/src/services/agentRuntime/AgentRuntimeService/executeStep/hooks.ts)                 | Server runtime step finished with operation, step index, topic, and context metadata.                     |
+| `runtime.before_step`          | `AGENT_SIGNAL_SOURCE_TYPES.runtimeBeforeStep`         | [Agent Runtime](../../apps/server/src/services/agentRuntime/AgentRuntimeService/executeStep/hooks.ts)                 | Server runtime step is about to run with operation, step index, topic, and context metadata.              |
 
 `AGENT_SIGNAL_CLIENT_SOURCE_TYPES` is the allow-list for browser-originated events accepted by [apps/server/src/routers/lambda/agentSignal.ts](../../apps/server/src/routers/lambda/agentSignal.ts). It currently includes only the `client.*` source events.
 
@@ -116,7 +111,7 @@ See [apps/server/src/services/agentSignal/emitter.ts](../../apps/server/src/serv
 
 - [Source event API](src/source/sourceEvent.ts): input and normalized event types plus `createSourceEvent`.
 - [Source type catalog](src/source/sourceTypes.ts): constants, payload map, source variants, and the client allow-list.
-- [Scope-key helpers](src/source/scopeKey.ts): topic, bot thread, task, agent/user, and user scope-key builders.
+- [Scope-key helpers](src/source/scopeKey.ts): topic, task, agent/user, and user scope-key builders.
 - [Browser service facade](../../src/services/agentSignal.ts): tRPC client wrapper for browser code.
 - [Browser bridge](../../src/store/chat/slices/agentRun/actions/lifecycle/agentSignalBridge.ts): feature-gated non-blocking browser emission helper.
 - [Lambda router](../../apps/server/src/routers/lambda/agentSignal.ts): authenticated browser ingress and client source type validation.
@@ -128,7 +123,6 @@ See [apps/server/src/services/agentSignal/emitter.ts](../../apps/server/src/serv
 - [Agent Runtime](../../apps/server/src/services/agentRuntime/AgentRuntimeService/): server runtime source event producers.
 - [Chat](../../src/store/chat/slices/agentRun/actions/transports/client/streamingExecutor.ts): browser chat runtime source event producer.
 - [Gateway event handler](../../src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler/index.ts): browser gateway source event producer.
-- [Bot router](../../apps/server/src/services/bot/BotMessageRouter/index.ts): bot-platform source event producer.
 
 ## Adding A Source Event
 

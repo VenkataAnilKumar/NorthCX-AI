@@ -51,12 +51,6 @@ const acceptanceRoute = (path: string): RouteObject => ({
 
 // `/share/*` is served by the standalone Share app (apps/share), not this router.
 const webOnlyRoutes: RouteObject[] = [
-  {
-    element: dynamicElement(() => import('@/routes/verify-im'), 'Desktop > VerifyIm'),
-    errorElement: <ErrorBoundary />,
-    path: '/verify-im',
-  },
-
   // Acceptance renders outside the main layout, so it brings its own workspace
   // context: `/acceptance` is personal, `/:workspaceSlug/acceptance` is scoped.
   {

@@ -1,9 +1,6 @@
 import type { AgentRunLlmExecutor, AgentRunToolChoice } from '@northcx/agent-runtime';
-import type { BotPlatformContext } from '@northcx/context-engine';
 import type {
   AgentSenderMetadata,
-  BotSenderMetadata,
-  ChatTopicBotContext,
   ChatTopicWebhookContext,
   ExecAgentParams,
   ExternalOriginMetadata,
@@ -54,13 +51,10 @@ export interface ExecRunContext {
    */
   /** Library skills the agent set to `auto`; mirrored on `world.autoSkillIds`. */
   autoSkillIds: string[];
-  botContext?: InternalExecAgentParams['botContext'];
-  botPlatformContext?: InternalExecAgentParams['botPlatformContext'];
   canUseDevice: boolean;
   deviceAccessReason: DeviceAccessReason;
   /** Tri-state disabled plugin identifiers; mirrored on `world.disabledPluginIds`. */
   disabledPluginIds: string[];
-  discordContext?: InternalExecAgentParams['discordContext'];
   /** Effective model for this run (topic-pinned model already applied). */
   model: string;
   parentMessageId?: string;
@@ -147,14 +141,6 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    */
   approvalSourceOperationId?: string;
   /** Bot context for topic metadata (platform, applicationId, platformThreadId) */
-  botContext?: ChatTopicBotContext;
-  /** Bot platform context for injecting platform capabilities (e.g. markdown support) */
-  botPlatformContext?: BotPlatformContext;
-  /**
-   * Real platform author of a bot-channel turn, persisted on the inbound user
-   * message as `metadata.botSender` so the UI shows them instead of the owner.
-   */
-  botSender?: BotSenderMetadata;
   /**
    * External agent runtimes (Claude Code, Codex): whether the agent keeps its own
    * built-in tools next to `functionTools`. Unset: `none` when `functionTools`
@@ -188,7 +174,6 @@ export interface InternalExecAgentParams extends ExecAgentParams {
   /** Disable all tools (no plugins, no system manifests). */
   disableTools?: boolean;
   /** Discord context for injecting channel/guild info into agent system message */
-  discordContext?: any;
   /**
    * Inject a user-role message into the LLM context for this turn WITHOUT
    * persisting it (no DB row, no Agent Signal). Used for ephemeral orchestration

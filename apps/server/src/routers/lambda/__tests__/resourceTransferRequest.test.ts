@@ -217,7 +217,6 @@ describe('resourceTransferRequestRouter', () => {
 
   describe('getTransferManifest', () => {
     const manifest = {
-      botPlatforms: ['discord'],
       cronJobs: 1,
       deviceBindingAffected: false,
       hiddenReferencedMember: false,

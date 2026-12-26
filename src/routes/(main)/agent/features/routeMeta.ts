@@ -13,7 +13,6 @@ import {
   MessagesSquareIcon,
   MonitorSmartphoneIcon,
   PackageCheckIcon,
-  RadioTowerIcon,
   ScrollTextIcon,
   Share2Icon,
   SparklesIcon,
@@ -24,10 +23,6 @@ import {
 } from 'lucide-react';
 import { lazy } from 'react';
 
-import {
-  AgentChannelDetailSkeleton,
-  AgentChannelSkeleton,
-} from '@/components/Skeleton/AgentChannel';
 import AgentShareSkeleton from '@/components/Skeleton/AgentShare';
 import AgentStatisticsSkeleton from '@/components/Skeleton/AgentStatistics';
 import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/AgentLayout';
@@ -99,11 +94,6 @@ const ToolsDynamicMeta = lazy(() =>
 const ProfileDynamicMeta = lazy(() =>
   import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
     default: module.ProfileDynamicMeta,
-  })),
-);
-const ChannelDynamicMeta = lazy(() =>
-  import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
-    default: module.ChannelDynamicMeta,
   })),
 );
 const DeliveriesDynamicMeta = lazy(() =>
@@ -275,19 +265,6 @@ export const agentWebhookRouteMeta = routeMeta({
   icon: WebhookIcon,
   Skeleton: createSurfaceSkeleton('list'),
   titleKey: 'navigation.webhook',
-});
-
-export const agentChannelRouteMeta = routeMeta({
-  DynamicMeta: ChannelDynamicMeta,
-  icon: RadioTowerIcon,
-  Skeleton: AgentChannelSkeleton,
-  titleKey: 'navigation.channels',
-});
-
-// A platform detail is a credential form without the tab switcher, not the card grid.
-export const agentChannelDetailRouteMeta = routeMeta({
-  ...agentChannelRouteMeta,
-  Skeleton: AgentChannelDetailSkeleton,
 });
 
 export const agentDeliveriesRouteMeta = routeMeta({

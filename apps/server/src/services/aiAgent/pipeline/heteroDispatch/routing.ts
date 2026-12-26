@@ -75,7 +75,6 @@ export const resolveHeteroRouting = async (
     | 'isPublicWorkspaceAgent'
     | 'localDeviceId'
     | 'memberDeviceOverride'
-    | 'requestTrigger'
     | 'requestedDeviceId'
   >,
 ) => {
@@ -87,7 +86,6 @@ export const resolveHeteroRouting = async (
     isPublicWorkspaceAgent,
     localDeviceId,
     memberDeviceOverride,
-    requestTrigger,
     requestedDeviceId,
   } = input;
   const isRemoteHetero = isExternalAgentType(heteroType);
@@ -116,7 +114,6 @@ export const resolveHeteroRouting = async (
         localDeviceId,
         requestedDeviceId: effectiveRequestedDeviceId,
         sandboxExecutionAvailable: false,
-        trigger: requestTrigger,
         workspaceScoped: resolveWorkspaceScoped(
           isPublicWorkspaceAgent && !canManageAgent,
           memberDeviceOverride,
@@ -164,7 +161,6 @@ export const resolveHeteroRouting = async (
       !input.callerTools?.length &&
       input.builtinTools !== 'none' &&
       supportsCloudHeterogeneousSandbox(heteroType),
-    trigger: requestTrigger,
     wakeableDeviceIds: wakeableCliDevices.map((device) => device.deviceId),
   };
   const deviceHeteroPlan = !isRemoteHetero

@@ -343,37 +343,18 @@ describe('TaskResultBridgeService.deliver', () => {
     }
   });
 
-  it('restores messenger routing and registers a proactive bot completion hook', async () => {
+  it('adds the result to a chat-app bot conversation without running anything on it', async () => {
     topicFindById.mockResolvedValue({
       agentId: 'agent-creator',
-      metadata: {
-        bot: {
-          applicationId: 'messenger-discord',
-          isOwner: true,
-          messengerInstallationKey: 'discord:singleton',
-          platform: 'discord',
-          platformThreadId: 'discord:guild:channel:thread',
-          senderExternalUserId: 'discord-user',
-        },
-      },
+      metadata: { bot: { platform: 'discord', platformThreadId: 'discord:guild:channel:thread' } },
     });
 
     await new TaskResultBridgeService(db, TEST_USER).deliver(baseParams);
 
-    const hooks = execAgent.mock.calls[0][0].hooks;
-    expect(execAgent.mock.calls[0][0].userInterventionConfig).toEqual({ approvalMode: 'headless' });
-    expect(getUserSettings).not.toHaveBeenCalled();
-    const botHook = hooks.find((hook: any) => hook.id === 'task-creator-completion');
-    expect(botHook.webhook).toMatchObject({
-      delivery: 'qstash',
-      fallback: 'none',
-      url: '/api/workflows/task/on-creator-complete',
-    });
-    expect(botHook.webhook.body).toMatchObject({
-      messengerInstallationKey: 'discord:singleton',
-      platformThreadId: 'discord:guild:channel:thread',
-      type: 'completion',
-    });
+    expect(createMsg).toHaveBeenCalledTimes(1);
+    expect(settle).toHaveBeenCalledWith(['receipt-1']);
+    expect(tryReserve).not.toHaveBeenCalled();
+    expect(execAgent).not.toHaveBeenCalled();
   });
 
   it('aggregates all pending callbacks into one creator wakeup', async () => {

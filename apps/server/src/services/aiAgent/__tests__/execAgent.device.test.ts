@@ -1,4 +1,3 @@
-import { RequestTrigger } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -252,14 +251,6 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
     systemRole: 'You are a helpful assistant',
   });
 
-  const createOwnerBotContext = () => ({
-    applicationId: 'app-1',
-    isOwner: true,
-    platform: 'discord',
-    platformThreadId: 'discord:guild-1:channel-1',
-    senderExternalUserId: 'owner-id',
-  });
-
   // Override the agent's agencyConfig and rebuild the service. Auto-activation
   // is now exclusive to `executionTarget: 'auto'` — the default (`local`) never
   // grabs a device — so the auto-activation specs opt in explicitly.
@@ -273,7 +264,7 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
     service = new AiAgentService(mockDb, userId);
   };
 
-  describe('IM/Bot scenario with botContext', () => {
+  describe('executionTarget: auto', () => {
     it('should auto-activate when exactly one device is online (executionTarget: auto)', async () => {
       mockDeviceProxy.isConfigured = true;
       mockDeviceProxy.queryDeviceList.mockResolvedValue([onlineDevice]);
@@ -281,7 +272,6 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 
@@ -297,7 +287,6 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 
@@ -313,49 +302,12 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 
       expect(mockCreateOperation).toHaveBeenCalled();
       const createOpArgs = mockCreateOperation.mock.calls[0][0];
       expect(createOpArgs.activeDeviceId).toBeUndefined();
-    });
-
-    // A bot has no picker, so its unset target keeps the `local` → `auto`
-    // upgrade (keyed on the trigger bot callers always send).
-    it('should auto-activate the single online device by default (executionTarget unset → auto)', async () => {
-      mockDeviceProxy.isConfigured = true;
-      mockDeviceProxy.queryDeviceList.mockResolvedValue([onlineDevice]);
-      await useAgencyConfig({});
-
-      await service.execAgent({
-        agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
-        prompt: 'List my files',
-        trigger: RequestTrigger.Bot,
-      });
-
-      const createOpArgs = mockCreateOperation.mock.calls[0][0];
-      expect(createOpArgs.activeDeviceId).toBe('device-001');
-    });
-  });
-
-  describe('IM/Bot scenario with discordContext', () => {
-    it('should auto-activate when exactly one device is online (executionTarget: auto)', async () => {
-      mockDeviceProxy.isConfigured = true;
-      mockDeviceProxy.queryDeviceList.mockResolvedValue([onlineDevice]);
-      await useAgencyConfig({ executionTarget: 'auto' });
-
-      await service.execAgent({
-        agentId: 'agent-1',
-        discordContext: { channelId: 'ch-1', guildId: 'guild-1' },
-        prompt: 'Check system info',
-      });
-
-      expect(mockCreateOperation).toHaveBeenCalled();
-      const createOpArgs = mockCreateOperation.mock.calls[0][0];
-      expect(createOpArgs.activeDeviceId).toBe('device-001');
     });
   });
 
@@ -1028,7 +980,6 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 
@@ -1109,14 +1060,13 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
   });
 
   describe('Remote Device tool injection when device is auto-activated', () => {
-    it('should mark autoActivated when single device is auto-activated (IM/Bot, executionTarget: auto)', async () => {
+    it('should mark autoActivated when single device is auto-activated (executionTarget: auto)', async () => {
       mockDeviceProxy.isConfigured = true;
       mockDeviceProxy.queryDeviceList.mockResolvedValue([onlineDevice]);
       await useAgencyConfig({ executionTarget: 'auto' });
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 
@@ -1174,7 +1124,6 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 
@@ -1188,7 +1137,6 @@ describe('AiAgentService.execAgent - device auto-activation', () => {
 
       await service.execAgent({
         agentId: 'agent-1',
-        botContext: createOwnerBotContext() as any,
         prompt: 'List my files',
       });
 

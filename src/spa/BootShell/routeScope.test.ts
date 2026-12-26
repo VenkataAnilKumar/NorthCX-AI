@@ -18,12 +18,9 @@ describe('isMainLayoutLocation', () => {
 
   // The shell would otherwise promise chrome these pages never render — the
   // exact "logo → app-shell skeleton → logo → page" sequence this guards.
-  it.each(['/onboarding', '/verify-im'])(
-    'excludes the standalone route %s from the main layout',
-    (pathname) => {
-      expect(isMainLayoutLocation(desktopRoutes, pathname)).toBe(false);
-    },
-  );
+  it('excludes the standalone route /onboarding from the main layout', () => {
+    expect(isMainLayoutLocation(desktopRoutes, '/onboarding')).toBe(false);
+  });
 
   it('honours the debug-proxy basename', () => {
     const base = '/_dangerous_local_dev_proxy';

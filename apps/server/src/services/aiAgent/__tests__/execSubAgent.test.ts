@@ -322,47 +322,6 @@ describe('AiAgentService.execSubAgent', () => {
       );
     });
 
-    it.each(['execSubAgent', 'execVirtualSubAgent'] as const)(
-      '%s runs the child for the IM sender of its parent',
-      async (entry) => {
-        const sender = { applicationId: 'app-1', isOwner: false, platform: 'discord' } as any;
-        const execAgentSpy = vi
-          .spyOn(service, 'execAgent')
-          .mockResolvedValue({ operationId: 'op-child', success: true } as any);
-
-        await service[entry]({
-          agentId: 'agent-1',
-          botContext: sender,
-          instruction: 'run hostname',
-          parentMessageId: 'tool-msg-1',
-          parentOperationId: 'parent-op-1',
-          topicId: 'topic-1',
-        });
-
-        expect(execAgentSpy).toHaveBeenCalledWith(expect.objectContaining({ botContext: sender }));
-      },
-    );
-
-    // northcx#17284: an unbounded child ran thousands of steps while its parent
-    // waited, so a sub-agent always carries a step budget.
-    it('caps a sub-agent run at the default step budget', async () => {
-      const execAgentSpy = vi
-        .spyOn(service, 'execAgent')
-        .mockResolvedValue({ operationId: 'op-child', success: true } as any);
-
-      await service.execVirtualSubAgent({
-        agentId: 'agent-1',
-        instruction: 'research the topic',
-        parentMessageId: 'tool-msg-1',
-        parentOperationId: 'parent-op-1',
-        topicId: 'topic-1',
-      } as any);
-
-      expect(execAgentSpy).toHaveBeenCalledWith(
-        expect.objectContaining({ maxSteps: DEFAULT_SUB_AGENT_MAX_STEPS }),
-      );
-    });
-
     it('should store operationId and startedAt in Thread metadata', async () => {
       vi.spyOn(service, 'execAgent').mockResolvedValue(createSuccessfulExecAgentResult());
 

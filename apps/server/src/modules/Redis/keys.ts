@@ -51,27 +51,6 @@ export const RedisKeyNamespace = {
   AGENT_IDENTITY: 'agent-identity',
   INBOUND_WEBHOOK: 'inbound-webhook',
   /**
-   * Bot-wake channel state: when the bot and its owner last spoke, the follow-up window, the
-   * silent-wake budget and the per-channel wake scheduler.
-   */
-  BOT_WAKE: 'bot-wake',
-  /**
-   * Replay bookkeeping for bot messages parked while their topic was busy: how many times each
-   * parked message reached a run, so one that keeps coming back stops looping.
-   */
-  BOT_DEFERRED: 'bot-deferred',
-  /**
-   * Short-lived reply routes an IM platform hands out with an inbound message
-   * (DingTalk's `sessionWebhook`), kept so the process that posts the reply
-   * can use them even when another one received the message.
-   */
-  BOT_REPLY: 'bot-reply',
-  /**
-   * QQ passive-reply windows: the inbound message a bot may answer, the replies spent, and the
-   * text a closed window could not carry.
-   */
-  QQ_PASSIVE: 'qq-passive',
-  /**
    * AI generation related keys (agent welcome, placeholders, etc.)
    */
   AI_GENERATION: 'aiGeneration',
@@ -158,72 +137,6 @@ export const RedisKeys = {
      */
     nightlyTopics: (userId: string, localDate: string): string =>
       `nightly_topics:v1:${userId}:${localDate}`,
-  },
-  /** Bot deferred-replay scope — see {@link RedisKeyNamespace.BOT_DEFERRED}. */
-  botDeferred: {
-    /**
-     * Times one parked message (by its origin platform id) was replayed into a run.
-     * Full key: bot-deferred:replays:v1:{applicationId}:{threadId}:{messageId}
-     */
-    replays: (applicationId: string, threadId: string, messageId: string): string =>
-      `replays:v1:${applicationId}:${threadId}:${messageId}`,
-  },
-  /** Bot reply-route scope — see {@link RedisKeyNamespace.BOT_REPLY}. */
-  botReply: {
-    /**
-     * Latest DingTalk `sessionWebhook` for one conversation of one bot.
-     * Full key: bot-reply:dingtalk_session_webhook:v1:{applicationId}:{threadId}
-     */
-    dingtalkSessionWebhook: (applicationId: string, threadId: string): string =>
-      `dingtalk_session_webhook:v1:${applicationId}:${threadId}`,
-  },
-  /**
-   * Bot-wake scope — see {@link RedisKeyNamespace.BOT_WAKE}. `{key}` is a channel or thread key
-   * built by the bot-wake scenario (`platform:applicationId:channel[:thread]`).
-   */
-  botWake: {
-    /**
-     * Classifier calls one bot made in one UTC hour.
-     * Full key: bot-wake:classifier_calls:v1:{applicationId}:{utcHour}
-     */
-    classifierCalls: (applicationId: string, utcHour: string): string =>
-      `classifier_calls:v1:${applicationId}:${utcHour}`,
-    /**
-     * Who spoke last in one channel or thread, the follow-up window and the silent-wake count.
-     * Full key: bot-wake:channel:v1:{key}
-     */
-    channel: (key: string): string => `channel:v1:${key}`,
-    /**
-     * The wake a bot already decided to start for one message, kept while the message is parked
-     * so its replay runs on that decision instead of judging the message a second time.
-     * Full key: bot-wake:initiation:v1:{applicationId}:{messageId}
-     */
-    initiation: (applicationId: string, messageId: string): string =>
-      `initiation:v1:${applicationId}:${messageId}`,
-    /**
-     * Set once a message has engaged a bot: it @-mentioned the bot when sent, the bot replied to
-     * it, or an edit already woke the bot on it. An edit that newly @-mentions the bot wakes it only
-     * while this key is absent, so one message never wakes the same bot twice.
-     * Full key: bot-wake:edit_wake:v1:{applicationId}:{messageId}
-     */
-    editWake: (applicationId: string, messageId: string): string =>
-      `edit_wake:v1:${applicationId}:${messageId}`,
-    /**
-     * The last messages said in one channel or thread, shared by every bot listening there, so it
-     * carries no application id.
-     * Full key: bot-wake:conversation_log:v1:{key}
-     */
-    conversationLog: (key: string): string => `conversation_log:v1:${key}`,
-    /**
-     * Wake scheduler state machine of one channel.
-     * Full key: bot-wake:scheduler:v1:{key}
-     */
-    scheduler: (key: string): string => `scheduler:v1:${key}`,
-    /**
-     * Short lock held while one writer updates a channel's scheduler state.
-     * Full key: bot-wake:scheduler_lock:v1:{key}
-     */
-    schedulerLock: (key: string): string => `scheduler_lock:v1:${key}`,
   },
   /**
    * Trace log scope — see {@link RedisKeyNamespace.AGENT_TRACE}. Its own scope, so a slow
@@ -485,22 +398,6 @@ export const RedisKeys = {
     workspaceRescanClaim: (userId: string, pool: string, deviceId: string, cwd: string): string =>
       `workspace_rescan_claim:v1:${userId}:${pool}:${deviceId}:${cwd}`,
   },
-  /**
-   * QQ passive-reply scope — see {@link RedisKeyNamespace.QQ_PASSIVE}. `{key}` is
-   * `{applicationId}:{threadId}`.
-   */
-  qqPassive: {
-    /**
-     * The inbound message that opened the current window, the replies spent in it.
-     * Full key: qq-passive:window:v1:{applicationId}:{threadId}
-     */
-    window: (key: string): string => `window:v1:${key}`,
-    /**
-     * The reply a closed window could not carry, waiting for the next inbound message.
-     * Full key: qq-passive:pending:v1:{applicationId}:{threadId}
-     */
-    pending: (key: string): string => `pending:v1:${key}`,
-  },
 } as const;
 
 /**
@@ -519,12 +416,8 @@ export const RedisKeyScopeNamespace = {
   agentSteer: RedisKeyNamespace.AGENT_STEER,
   agentTrace: RedisKeyNamespace.AGENT_TRACE,
   aiGeneration: RedisKeyNamespace.AI_GENERATION,
-  botDeferred: RedisKeyNamespace.BOT_DEFERRED,
-  botReply: RedisKeyNamespace.BOT_REPLY,
-  botWake: RedisKeyNamespace.BOT_WAKE,
   integrations: RedisKeyNamespace.INTEGRATIONS,
   northcx: RedisKeyNamespace.NORTHCX,
-  qqPassive: RedisKeyNamespace.QQ_PASSIVE,
   sendPathCache: RedisKeyNamespace.SEND_PATH_CACHE,
 } as const satisfies Record<
   keyof typeof RedisKeys,

@@ -53,12 +53,4 @@ describe('isDirectUserTurn', () => {
       false,
     );
   });
-
-  it('accepts only the verified owner of a bot', () => {
-    const trigger = RequestTrigger.Bot;
-
-    expect(isDirectUserTurn({ botContext: { isOwner: true }, trigger })).toBe(true);
-    expect(isDirectUserTurn({ botContext: { isOwner: false }, trigger })).toBe(false);
-    expect(isDirectUserTurn({ trigger })).toBe(false);
-  });
 });

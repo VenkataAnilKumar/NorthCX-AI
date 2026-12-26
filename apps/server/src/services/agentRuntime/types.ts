@@ -6,7 +6,6 @@ import {
 } from '@northcx/agent-runtime';
 import type {
   AgentGroupConfig,
-  BotPlatformContext,
   NorthCXToolManifest,
   OperationSkillSet,
   ProjectInstructionFile,
@@ -16,7 +15,6 @@ import type {
 import type {
   AgentRunInitRequest,
   AgentShareVisitorContext,
-  ChatTopicBotContext,
   ExpertiseContextSnapshot,
   FrozenCredentialFacts,
   NorthCXAgentChatConfig,
@@ -447,7 +445,6 @@ export interface ExecGroupMemberParams {
    * The IM sender of the supervisor run (bot-started runs only). Members work
    * for the same person, so they resolve device access the same way.
    */
-  botContext?: ChatTopicBotContext;
   /** Disable tools for this member (broadcast — voice opinions only). */
   disableTools?: boolean;
   /** K=N barrier target stored on the group tool message. */
@@ -525,7 +522,7 @@ export interface OperationCreationParams {
    * Multi-agent group (or bot-conversation fallback) context, resolved once at
    * op creation and forwarded into `state.world.group`. The per-step
    * context engine reads it back to inject the participant roster (with real
-   * `agt_*` IDs) — no per-step DB lookup, mirroring `botContext`.
+   * `agt_*` IDs) — no per-step DB lookup.
    */
   agentGroup?: AgentGroupConfig;
   /**
@@ -607,9 +604,7 @@ export interface OperationCreationParams {
    * `state.principal.actor.bot` so device-tool dispatch can audit who
    * triggered the call. `undefined` for first-party (web/desktop) callers.
    */
-  botContext?: ChatTopicBotContext;
   /** Bot platform context for injecting platform capabilities (e.g. markdown support) */
-  botPlatformContext?: BotPlatformContext;
   /**
    * Wire protocol the client that started this run speaks; `2` lets the run
    * deliver message revisions instead of whole `uiMessages` snapshots. Absent ⇒ 1.
@@ -632,7 +627,6 @@ export interface OperationCreationParams {
   /** Tri-state disabled plugin identifiers, kept on `state.world` for the context rules. */
   disabledPluginIds?: string[];
   /** Discord context for injecting channel/guild info into agent system message */
-  discordContext?: any;
   /** Whether ContextEngine may inject the operation expertise snapshot. */
   enableExpertise?: boolean;
   /**

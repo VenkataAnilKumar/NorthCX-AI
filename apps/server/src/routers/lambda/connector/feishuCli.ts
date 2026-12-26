@@ -6,10 +6,6 @@ import type { ConnectorModel } from '@/database/models/connector';
 import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import {
-  beginFeishuAppRegistration,
-  pollFeishuAppRegistration,
-} from '@/server/services/bot/platforms/feishu/registration';
-import {
   beginFeishuUserAuthorization,
   createFeishuCliConnectorModel,
   FEISHU_CLI_APP_ADDONS,
@@ -20,6 +16,10 @@ import {
   saveFeishuCliApp,
   saveFeishuCliUserTokens,
 } from '@/server/services/connector/feishuCli';
+import {
+  beginFeishuAppRegistration,
+  pollFeishuAppRegistration,
+} from '@/server/services/connector/feishuCli/registration';
 import { removeByConnector } from '@/server/services/inboundWebhook/lifecycle';
 
 import { connectorProcedure, connectorWriteProcedure } from './procedures';

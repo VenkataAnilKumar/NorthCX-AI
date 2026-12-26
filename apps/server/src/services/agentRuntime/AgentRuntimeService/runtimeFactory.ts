@@ -331,7 +331,6 @@ export async function createAgentRuntime(
     billingAgentId: resolveRunRootAgentId(state?.origin),
     allowEarlyFinalAnswerVisibleOutputEnd:
       agent instanceof GeneralChatAgent && !stateHasEntityFileEdits(agentState),
-    botContext: principal?.actor?.bot,
     execSubAgent: deps.delegate.execSubAgent,
     execVirtualSubAgent: deps.delegate.execVirtualSubAgent,
     cancelVirtualSubAgent: deps.delegate.cancelVirtualSubAgent,

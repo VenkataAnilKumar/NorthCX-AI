@@ -49,10 +49,8 @@ import {
   AgentDocumentSystemReplaceInjector,
   AgentIdentityInjector,
   AgentManagementContextInjector,
-  BotPlatformContextInjector,
   ConnectorOwnershipInjector,
   ContextSelectionsInjector,
-  DiscordContextProvider,
   DocumentReferenceContextInjector,
   ExpertiseContextInjector,
   ForceFinishSummaryInjector,
@@ -217,10 +215,8 @@ export class MessagesEngine {
       fileContext,
       messages,
       agentBuilderContext,
-      botPlatformContext,
       inlineVisuals,
       workspaceContext,
-      discordContext,
       connectorOwnershipNote,
       projectInstructions,
       agentManagementContext,
@@ -396,11 +392,6 @@ export class MessagesEngine {
         context: agentAccountContext,
         enabled: isAgentMode,
       }),
-      // Bot platform context (formatting instructions for non-Markdown platforms)
-      new BotPlatformContextInjector({
-        context: botPlatformContext,
-        enabled: !!botPlatformContext,
-      }),
       // Model info (name / id / knowledge cutoff)
       new ModelInfoProvider({
         displayName: modelDisplayName,
@@ -421,14 +412,12 @@ export class MessagesEngine {
         enabled: !!workspaceContext,
       }),
       // Charts and headline numbers drawn inline as ```a2ui fences. Only where the card tool is
-      // reachable (the client renders A2UI), never on bot platforms, which show the raw fence,
-      // never when the run's host reads its reply somewhere that cannot draw fences, and only for
+      // reachable (the client renders A2UI), never when the run's host reads its reply somewhere that cannot draw fences, and only for
       // models evaluated to write valid cards.
       new InlineVisualsProvider({
         enabled:
           inlineVisuals !== false &&
           isA2uiReachable &&
-          !botPlatformContext &&
           isModelPromptFeatureEnabled('inlineVisuals', model),
       }),
       // Skill context (available skills list + activated skill content).
@@ -480,7 +469,6 @@ export class MessagesEngine {
         systemPrompt: agentGroup?.systemPrompt,
       }),
       // Discord context (channel/guild info)
-      new DiscordContextProvider({ context: discordContext, enabled: !!discordContext }),
       // Plan (high-level plan document)
       new PlanInjector({ enabled: !!isPlanEnabled, plan: planTodo?.plan }),
       // Knowledge (agent files + knowledge bases)

@@ -12,7 +12,6 @@ vi.mock('../../helpers/mediaAvailability', async (importOriginal) => ({
 const resolve = (history: any[]) =>
   resolveTurnScopedPluginIds({
     attachedFileTypes: [],
-    isBotConversation: false,
     loadHistoryMessages: async () => history,
     modelMediaCapabilities: { audio: true, video: true, vision: true },
   });
@@ -45,7 +44,6 @@ describe('resolveTurnScopedPluginIds project', () => {
   const resolveIn = (isProjectConversation: boolean) =>
     resolveTurnScopedPluginIds({
       attachedFileTypes: [],
-      isBotConversation: false,
       isProjectConversation,
       loadHistoryMessages: async () => [],
       modelMediaCapabilities: { audio: true, video: true, vision: true },

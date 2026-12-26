@@ -13,12 +13,12 @@ import { AgentSignalWorkflow } from '@/server/workflows/agentSignal';
 
 import type { AgentSignalExecutionContext, AgentSignalSourceEventInput } from './emitter';
 import {
+  isAgentSignalEnabledForUser,
   isNightlyReviewEnabledForUser,
   isNightlyReviewEnabledInPreference,
   isSelfLearningEnabledInPreference,
   primeAgentSignalUserGateCache,
 } from './featureGate';
-import { isAgentSignalScenarioEnabled } from './scenarios/meta';
 
 const log = debug('northcx-server:agent-signal:service');
 
@@ -119,7 +119,7 @@ export const enqueueAgentSignalSourceEvent = async <TSourceType extends AgentSig
   }
 
   // With the caller's preference already in hand the gate is the same switch
-  // the scenario gate reads; a failed read gates closed either way. Seeding
+  // the gate reads; a failed read gates closed either way. Seeding
   // the gate cache keeps later checks from reading the row again.
   const knownPreference = options.userPreference
     ? await options.userPreference.catch(() => undefined)
@@ -134,7 +134,7 @@ export const enqueueAgentSignalSourceEvent = async <TSourceType extends AgentSig
       : await isNightlyReviewEnabledForUser(db, context.userId)
     : options.userPreference
       ? isSelfLearningEnabledInPreference(knownPreference)
-      : await isAgentSignalScenarioEnabled('self-iteration', { db, userId: context.userId });
+      : await isAgentSignalEnabledForUser(db, context.userId);
   if (!selfIterationEnabled) {
     return {
       accepted: false,

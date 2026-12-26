@@ -71,7 +71,6 @@ run commands.
 | \`lh webhook\` | Custom webhooks: URLs any system calls to wake an agent (create, rename, edit, pause, test, new key, calls, post results to a Channel) | \`references/webhook\` |
 | \`lh automation\` | Automations: MCP Events subscriptions an agent made in a conversation (list, view, rename, check, delete) | \`references/automation\` |
 | \`lh legacy-plugin\` | Legacy 1.0 plugins (read-only list/search/uninstall) | \`references/plugin\` |
-| \`lh bot\` | Bot integration management (Discord, Slack, Telegram, etc.) | \`references/bot\` |
 | \`lh quota\` | Subscription quota (5h / weekly windows) of the Claude Code / Codex / Kimi Code accounts agents run on | \`references/quota\` |
 | \`lh device\` | The user's connected machines: list them, run commands on one (\`lh device exec\`) | \`references/device\` |
 | \`lh whoami\` / \`lh usage\` / \`lh user\` / \`lh notification\` / \`lh migrate\` | Account, usage, settings, notification settings and imports (top-level commands, not a \`config\` module) | \`references/config\` |

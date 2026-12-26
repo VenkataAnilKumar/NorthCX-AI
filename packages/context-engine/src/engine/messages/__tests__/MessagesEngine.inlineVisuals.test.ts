@@ -78,17 +78,6 @@ describe('MessagesEngine inline visuals', () => {
     expect(system).not.toContain('<inline_visuals>');
   });
 
-  it('leaves the guide out on bot platforms, which would show the raw fence', async () => {
-    const system = await systemOf(
-      createParams({
-        botPlatformContext: { platformName: 'Discord', supportsMarkdown: true },
-        toolDiscoveryConfig: { availableTools: [a2uiTool] },
-      }),
-    );
-
-    expect(system).not.toContain('<inline_visuals>');
-  });
-
   it('leaves the guide out for a model that failed the inline visuals evaluation', async () => {
     const system = await systemOf(
       createParams({ model: 'gpt-5.4-nano', toolDiscoveryConfig: { availableTools: [a2uiTool] } }),

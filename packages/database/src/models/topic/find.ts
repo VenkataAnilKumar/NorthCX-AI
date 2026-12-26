@@ -210,34 +210,6 @@ export const findByWebhookThread = async (
   return topic;
 };
 
-/**
- * Recent topics from the same IM channel, most-recent first. Matches the
- * channel via the `metadata.bot.platformThreadId` path written at topic
- * creation (see `ChatTopicBotContext`). Used to pre-inject cross-session
- * history on platforms that can't read chat history at runtime (e.g. WeChat,
- * whose `readMessages` throws), so a fresh topic still knows what the channel
- * was just talking about.
- */
-export const findRecentByBotThread = async (
-  ctx: TopicModelContext,
-  platformThreadId: string,
-  { limit = 3 }: { limit?: number } = {},
-): Promise<TopicItem[]> => {
-  if (!platformThreadId) return [];
-
-  return ctx.db
-    .select()
-    .from(topics)
-    .where(
-      and(
-        ctx.ownership(),
-        sql`${topics.metadata} -> 'bot' ->> 'platformThreadId' = ${platformThreadId}`,
-      ),
-    )
-    .orderBy(desc(topics.updatedAt))
-    .limit(limit);
-};
-
 export const queryByKeyword = async (
   ctx: TopicModelContext,
   keyword: string,

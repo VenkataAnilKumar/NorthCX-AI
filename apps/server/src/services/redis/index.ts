@@ -6,9 +6,6 @@ import { agentRunSlots } from './agentRunSlots';
 import { agentSignal } from './agentSignal';
 import { agentStats } from './agentStats';
 import { agentToolResults } from './agentToolResults';
-import { botDeferred } from './botDeferred';
-import { botReply } from './botReply';
-import { botWake } from './botWake';
 import { channelWatch } from './channelWatch';
 import { connectorOAuth } from './connectorOAuth';
 import { contextReplay } from './contextReplay';
@@ -24,7 +21,6 @@ import { linear } from './linear';
 import { managedCredentialCommand, managedCredentialRun } from './managedCredentialCommand';
 import { mcpDeviceRelay } from './mcpDeviceRelay';
 import { pageCollab } from './pageCollab';
-import { qqPassive } from './qqPassive';
 import { sandboxContext } from './sandboxContext';
 import { skillIndex } from './skillIndex';
 import { skillTools } from './skillTools';
@@ -44,9 +40,6 @@ export const redisService = {
   agentToolResults,
   agentSignal,
   agentStats,
-  botDeferred,
-  botReply,
-  botWake,
   channelWatch,
   connectorOAuth,
   contextReplay,
@@ -63,7 +56,6 @@ export const redisService = {
   managedCredentialRun,
   mcpDeviceRelay,
   pageCollab,
-  qqPassive,
   sandboxContext,
   skillIndex,
   skillTools,

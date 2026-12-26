@@ -5,7 +5,6 @@ import {
   type AgentShareVisitorContext,
   type CancelVirtualSubAgentResult,
   type ChatToolPayload,
-  type ChatTopicBotContext,
   type ClientSecretPayload,
   type ContextReplayExecutionBinding,
   type DeviceUnavailableErrorData,
@@ -259,13 +258,6 @@ export interface ToolExecutionContext {
    * their own billed work stamp it on `spendOrigin.billingAgentId`.
    */
   billingAgentId?: string;
-  /**
-   * Who started this run from an IM conversation (`state.principal.actor.bot`): the platform
-   * sender of the message the run answers and whether they are the bot's owner. Built per inbound
-   * message by the bot / messenger routers, so it names the current speaker, not whoever opened
-   * the topic. Absent outside bot conversations.
-   */
-  botContext?: ChatTopicBotContext;
   /** Originating request IP propagated through the operation metadata. */
   clientIp?: string;
   /**

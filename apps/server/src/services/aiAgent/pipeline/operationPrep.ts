@@ -197,7 +197,6 @@ export interface OperationPrepDeps {
 }
 
 export interface OperationPrepInput {
-  botPlatformContext?: InternalExecAgentParams['botPlatformContext'];
   /** Tri-state disabled plugin identifiers — excluded from the skill pool. */
   disabledPluginIds: string[];
   discovery: ToolDiscoveryResult;
@@ -461,9 +460,8 @@ const resolveWorkspaceInit = async (
  * expertise snapshot.
  *
  * Side effects, all order-preserving with the pre-extraction code: writes the
- * bound cwd onto the returned `deviceSystemInfo`, pins the topic working
- * directory, and merges attachment warnings into `botPlatformContext`. The
- * project instructions come back on the result instead.
+ * bound cwd onto the returned `deviceSystemInfo` and pins the topic
+ * working directory. The project instructions come back on the result instead.
  */
 export const prepareOperation = async (
   deps: OperationPrepDeps,
@@ -487,7 +485,6 @@ export const prepareOperation = async (
     userMessageMetadata,
   } = ctx;
   const {
-    botPlatformContext,
     disabledPluginIds,
     discovery,
     ephemeralUserMessage,
@@ -713,15 +710,6 @@ export const prepareOperation = async (
   const historyMessages = await historyPromise;
 
   await throwIfExecutionAborted('message history loading');
-
-  // 12. Surface Phase 2 warnings (attachment ingestion/parsing errors) from the
-  // shared turn-setup block to the context engine, alongside Phase 1 warnings
-  // already on botPlatformContext. The DB user/assistant rows + Agent Signal
-  // enqueue all happened in that shared block, before the hetero fork.
-  if (runAttachments.warnings.length > 0 && botPlatformContext) {
-    const existing = (botPlatformContext as any).warnings as string[] | undefined;
-    (botPlatformContext as any).warnings = [...(existing ?? []), ...runAttachments.warnings];
-  }
 
   // Build the in-memory user message for the LLM context (separate from the DB
   // row created above).

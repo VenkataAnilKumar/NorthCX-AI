@@ -77,7 +77,6 @@ export const resolveDevicePlan = async (
     | 'isFixedDeviceTarget'
     | 'localDeviceId'
     | 'requestedDeviceId'
-    | 'requestTrigger'
     | 'requireDevice'
   >,
   devices: {
@@ -93,7 +92,6 @@ export const resolveDevicePlan = async (
     disableLocalSystem,
     isFixedDeviceTarget,
     localDeviceId,
-    requestTrigger,
     requestedDeviceId,
     requireDevice,
   } = input;
@@ -129,7 +127,6 @@ export const resolveDevicePlan = async (
     soleOwnDeviceId,
     // The machine the user sent this turn from, verified at turn setup.
     sourceDeviceId: ctx.userMessageMetadata?.sourceDevice?.id,
-    trigger: requestTrigger,
     wakeableDeviceIds: wakeableDevices.map((device) => device.deviceId),
   });
   const wakingDevice =

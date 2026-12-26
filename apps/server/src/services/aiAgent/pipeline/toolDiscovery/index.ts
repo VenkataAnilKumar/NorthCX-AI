@@ -51,7 +51,6 @@ import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFla
 import type { ServerAgentToolsContext } from '@/server/modules/Mecha';
 import { createServerAgentToolsEngine } from '@/server/modules/Mecha';
 import { isAgentSignalEnabledForUser } from '@/server/services/agentSignal/featureGate';
-import { resolveUnsupportedMessageApis } from '@/server/services/bot/platforms/messageCapabilities';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 import { buildPluginMcpParams } from '@/server/services/mcp/pluginParams';
@@ -118,12 +117,10 @@ export const discoverTools = async (
   const {
     additionalPluginIds,
     attachedFileIds,
-    botContext,
     disableLocalSystem,
     disableSelfFeedbackIntentTool,
     disableTools,
     disabledPluginIds: requestedDisabledPluginIds,
-    discordContext,
     exclusivePluginIds,
     externalFileTypes: rawExternalFileTypes,
     functionTools,
@@ -170,7 +167,6 @@ export const discoverTools = async (
   let hasAgentDocuments = false;
   let hasEnabledKnowledgeBases = false;
   let operationAgentGroup: AgentGroupConfig | undefined;
-  const isBotConversation = !!(botContext || discordContext);
 
   // Device-tool access (`canUseDevice` / `deviceAccessReason`) was resolved
   // once before the hetero early exit; the decision flows into the
@@ -486,8 +482,6 @@ export const discoverTools = async (
     const hasOversizedFiles = await toolReads.oversizedFiles;
     const hasMailAccount = await toolReads.hasMailAccount;
 
-    log('execAgent: isBotConversation=%s', isBotConversation);
-
     // Device context for the ToolsEngine enableChecker, read in the wave above.
     const gatewayConfigured = deviceGateway.isConfigured;
     const agentBoundDeviceId = agentConfig.agencyConfig?.boundDeviceId;
@@ -537,7 +531,6 @@ export const discoverTools = async (
         ...(await resolveTurnScopedPluginIds({
           attachedFileTypes: await toolReads.attachedFileTypes,
           externalFileTypes: rawExternalFileTypes,
-          isBotConversation,
           isProjectConversation: !!appContext?.projectId,
           isProjectCoordinator: projectScope.isCoordinator,
           loadHistoryMessages: readHistoryMessages,
@@ -588,7 +581,7 @@ export const discoverTools = async (
     activeDeviceScope = devicePlan.activeDeviceScope;
     const { deviceCapable, deviceLocked, supportedDeviceTools } = devicePlan;
 
-    const group = await resolveOperationGroup(deps, ctx, botContext);
+    const group = await resolveOperationGroup(deps, ctx);
     const { isGroupSupervisor } = group;
     operationAgentGroup = group.operationAgentGroup;
 
@@ -626,22 +619,9 @@ export const discoverTools = async (
     // return images. It also keeps the `device-unrouted` degradation, where
     // the user picked a local device that is offline and exec silently lands
     // in the sandbox.
-    // For bot conversations we also pass the IM platform so `northcx-message`
-    // can drop APIs the platform can't fulfil (e.g. WeChat has no
-    // `readMessages`). Telegram Guest Mode uses a stricter overlay —
-    // the bot is not a chat member and has no regular channel tools.
     // The discovery pool below resolves with the same context, so a tool
     // activated mid-run carries the trimmed manifest too.
     const manifestContext: BuiltinToolResolveContext = {
-      ...(botContext?.platform && {
-        botPlatform: {
-          id: botContext.platform,
-          unsupportedMessageApis: resolveUnsupportedMessageApis(
-            botContext.platform,
-            botContext.platformThreadId,
-          ),
-        },
-      }),
       executionEnv: executionPlanToManifestExecutionEnv(executionPlan, localDeviceId),
       executionEnvUnroutedReason:
         executionPlan.kind === 'device-unrouted' ? executionPlan.reason : undefined,
@@ -685,7 +665,6 @@ export const discoverTools = async (
       hasMailAccount,
       hasEventConnector,
       hasOversizedFiles,
-      isBotConversation,
       isGroupSupervisor,
       manifestContext,
       model,

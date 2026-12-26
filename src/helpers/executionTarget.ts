@@ -11,7 +11,6 @@ import {
   executionTargetToRuntimeMode,
   isDeviceCapablePlan,
   isDeviceLockedPlan,
-  RequestTrigger,
   resolveToolMode,
 } from '@northcx/types';
 
@@ -87,15 +86,6 @@ export interface ResolveExecutionTargetOptions {
    * inferred capability.
    */
   sandboxExecutionAvailable?: boolean;
-  /**
-   * What initiated the run. A `bot` trigger has no UI to pick a device, and
-   * `local` (in-process IPC) is unreachable from the cloud bot server — so a
-   * stored `local` target is upgraded: to `device` when it carries a
-   * `boundDeviceId` (route to the pinned machine), otherwise to `auto`
-   * (auto-activate an online device). `sandbox` is an explicit opt-out and is
-   * left untouched.
-   */
-  trigger?: RequestTrigger;
   /**
    * The supplied config is the raw workspace-shared fallback and has NOT been
    * merged with the current member's `agentDeviceOverrides`. Such a config
@@ -205,8 +195,7 @@ export const applyWebDefaultTarget = (
  * target it can hold. A stored `none` (written by older pickers, or a client
  * that saved the web default as a value) and the `none` web default both fall
  * back to `auto`, which offers the cloud sandbox and activates the user's
- * online device — so a bot-triggered run, which has no picker, still reaches
- * the machine the user works on.
+ * online device.
  *
  * Two cases keep it:
  * - heterogeneous agents, where `none` is the pending selection a device-only
@@ -267,13 +256,8 @@ export const keepsNoneTarget = (
  * providers.
  * Server callers leave `deviceRoutingAvailable` unset — with a gateway they
  * already pass `clientExecutionAvailable: true` and skip this branch, so it is
- * inert server-side and never diverts a no-gateway run away from `sandbox`.
- *
- * Bot triggers (`trigger === bot`) upgrade a `local` target (a bot has no UI
- * to pick a device and `local` in-process IPC is unreachable from the cloud
- * bot server): to `device` when a `boundDeviceId` pins a specific machine,
- * otherwise to `auto` to auto-activate an online device. `sandbox` is an
- * explicit opt-out and stays; `none` only stays where `keepsNoneTarget` says.
+ * inert server-side and never diverts a no-gateway run away from `sandbox`. `none` only
+ * stays where `keepsNoneTarget` says.
  */
 export const resolveExecutionTarget = (
   agencyConfig: NorthCXAgentAgencyConfig | undefined,
@@ -282,7 +266,6 @@ export const resolveExecutionTarget = (
     deviceRoutingAvailable,
     isHetero,
     sandboxExecutionAvailable,
-    trigger,
     workspaceScoped,
   }: ResolveExecutionTargetOptions,
 ): DeviceExecutionTarget => {
@@ -322,16 +305,6 @@ export const resolveExecutionTarget = (
   if (!sandboxAvailable && effective === 'sandbox') effective = 'none';
   if (!clientAvailable && effective === 'local') {
     effective = sandboxAvailable ? 'sandbox' : 'none';
-  } else if (trigger === RequestTrigger.Bot && effective === 'local') {
-    // Bot trigger: a `local` target can't run in-process from the cloud bot
-    // server, so it has to reach a real device. If the user pinned a specific
-    // machine (the switcher persists that desktop's own `deviceId` as
-    // `boundDeviceId` for a `local` pick), honour it as `device` — `auto` would
-    // ignore the binding and could grab a different online device, or go
-    // ambiguous with several. Only an UNBOUND `local` auto-activates. Sits after
-    // the web→sandbox coercion, so `effective` is only still `local` when a
-    // client/device can actually run it here.
-    return agencyConfig?.boundDeviceId ? 'device' : 'auto';
   }
   return effective === 'none' && !keepsNoneTarget(agencyConfig, isHetero) ? 'auto' : effective;
 };
@@ -380,8 +353,7 @@ export const isProjectDirectoryTargetDecided = (
  *
  * The stored flag alone is not the answer: `localSandbox` qualifies *local*
  * execution, so it applies only once the effective target actually resolved to
- * `local`. A config that carries the flag but ran into a web coercion, a bot
- * trigger promotion, or a `device` selection is not sandboxed — pretending
+ * `local`. A config that carries the flag but ran into a web coercion or a `device` selection is not sandboxed — pretending
  * otherwise would claim a guarantee the run never had.
  *
  * Callers pass the target they already resolved (`resolveExecutionTarget` /
@@ -634,14 +606,6 @@ export interface ResolveExecutionPlanParams {
    */
   sourceDeviceId?: string;
   /**
-   * What initiated this run. Bot triggers have no UI to pick a device, so a
-   * stored `local` target (in-process IPC, unreachable from the cloud bot
-   * server) is upgraded to `auto` and auto-activates an online device. `none`
-   * and `sandbox` are deliberate opt-outs and are left untouched. See
-   * `resolveExecutionPlan`.
-   */
-  trigger?: RequestTrigger;
-  /**
    * Managed cloud devices this run could wake: devices that are not online
    * now but that the managed device provider can start. A bound or requested
    * device in this list resolves to `device-wakeable` instead of
@@ -677,10 +641,6 @@ export interface ResolveExecutionPlanParams {
  * 5. A bound device that is not online but is listed in `wakeableDeviceIds`
  *    (a managed cloud device) resolves to `device-wakeable`: the caller wakes
  *    it and the run stays on it.
- * Bot triggers coerce a `local` target to `auto` upstream in
- * `resolveExecutionTarget` (not here) — by the time the plan resolves, a bot
- * run already carries `target: 'auto'` and follows the auto-activation rules
- * above. `sandbox` stays as the owner's explicit opt-out.
  */
 export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): ExecutionPlan => {
   const {
@@ -697,7 +657,6 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
     sandboxFallback,
     soleOwnDeviceId,
     sourceDeviceId,
-    trigger,
     wakeableDeviceIds,
     workspaceScoped,
   } = params;
@@ -715,12 +674,10 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
   // its own `localDeviceId` and keeps `local` (this machine); every other
   // origin gets the web default — the user's only own device when there is
   // exactly one, otherwise the cloud sandbox when the deployment offers it, and
-  // `auto` when neither exists. Bot triggers keep their
-  // `local` → `auto` upgrade: a bot has no picker to choose a device with.
+  // `auto` when neither exists.
   const takesWebDefault =
     clientExecutionAvailable &&
     !localDeviceId &&
-    trigger !== RequestTrigger.Bot &&
     takesPlatformDefaultTarget(agencyConfig, isHetero);
   const webDefaultConfig = takesWebDefault
     ? applyWebDefaultTarget(agencyConfig, {
@@ -740,7 +697,6 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
     isHetero,
     clientExecutionAvailable,
     sandboxExecutionAvailable,
-    trigger,
     workspaceScoped,
   });
   const sandboxAvailable =

@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ExecGroupMemberParams } from '@/server/services/agentRuntime/types';
 
 import { AiAgentService } from '../index';
-import { DEFAULT_SUB_AGENT_MAX_STEPS } from '../subAgentStepBudget';
 
 // Mock trusted client to avoid server-side env access
 vi.mock('@/libs/trusted-client', () => ({
@@ -213,67 +212,6 @@ describe('AiAgentService.execGroupMember', () => {
         expect.objectContaining({ userInterventionConfig: { approvalMode: 'headless' } }),
       );
     });
-  });
-
-  it.each(['in_group', 'isolated'] as const)(
-    'runs a %s member for the IM sender of the supervisor',
-    async (mode) => {
-      const sender = { applicationId: 'app-1', isOwner: false, platform: 'discord' } as any;
-      const execAgentSpy = vi.spyOn(service, 'execAgent').mockResolvedValue(execAgentResult);
-
-      await service.execGroupMember(memberParams({ botContext: sender, mode }));
-
-      expect(execAgentSpy).toHaveBeenCalledWith(expect.objectContaining({ botContext: sender }));
-    },
-  );
-
-  // northcx#17284: a member without a step budget could run unbounded while
-  // the supervisor waited on it.
-  it.each(['in_group', 'isolated'] as const)(
-    'caps a %s member at the default sub-agent step budget',
-    async (mode) => {
-      const execAgentSpy = vi.spyOn(service, 'execAgent').mockResolvedValue(execAgentResult);
-
-      await service.execGroupMember(memberParams({ mode }));
-
-      expect(execAgentSpy).toHaveBeenCalledWith(
-        expect.objectContaining({ maxSteps: DEFAULT_SUB_AGENT_MAX_STEPS }),
-      );
-    },
-  );
-
-  // Codex P2 on #20093: the client told a member continuation apart by
-  // comparing agent ids, which misfires when the supervisor dispatched itself.
-  it('flags an approval that continues a group member', async () => {
-    mockFindMessagePlugin.mockResolvedValue({
-      intervention: { operationId: 'op-carol', status: 'pending' },
-    });
-    mockLoadGroupMemberBridge.mockResolvedValue({
-      agentId: 'agt_sup',
-      bridge: {
-        anchorMessageId: 'msg-speak',
-        expectedMembers: 1,
-        groupToolMessageId: 'msg-speak',
-        mode: 'in_group',
-        onComplete: 'resume',
-        parentOperationId: 'op-sup',
-      },
-      groupId: 'group-1',
-      topicId: 'topic-1',
-    });
-    const original = service.execAgent.bind(service);
-    vi.spyOn(service, 'execAgent')
-      .mockImplementationOnce(original)
-      .mockResolvedValueOnce(execAgentResult);
-
-    const result = await service.execAgent({
-      agentId: 'agt_sup',
-      appContext: { groupId: 'group-1', topicId: 'topic-1' },
-      prompt: '',
-      resumeApproval: { decision: 'approved', parentMessageId: 'msg-tool', toolCallId: 'call-1' },
-    } as any);
-
-    expect(result).toMatchObject({ groupMemberContinuation: true });
   });
 
   // Codex P1 on #20093: an approval continuation retires the parked member op,

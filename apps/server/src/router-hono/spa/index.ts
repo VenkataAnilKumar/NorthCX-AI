@@ -30,7 +30,6 @@ const PUBLIC_PAGE_PATTERNS = [
   '/market-auth-callback',
   '/share(.*)',
   '/acceptance/(.*)',
-  '/verify-im',
 ].map(
   (pattern) =>
     new RegExp(

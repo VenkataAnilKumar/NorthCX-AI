@@ -60,8 +60,8 @@ export const dispatchToPlatformDevice = async (
   const { agentId: resolvedAgentId, assistantMessageId, operationId, topicId } = run;
 
   // External agents require either this desktop or a connected device — there is no sandbox to
-  // degrade to, so a denied sender (external bot user) is refused
-  // outright instead of reaching the owner's machine.
+  // degrade to, so a sender without the
+  // grant (a share visitor) is refused outright instead of reaching the owner's machine.
   if (!canUseDevice) {
     log(
       'execAgent: device access denied for remote hetero dispatch (reason=%s)',
@@ -71,10 +71,7 @@ export const dispatchToPlatformDevice = async (
       deps,
       run,
       {
-        detail:
-          deviceAccessReason === 'bot-channel-restricted'
-            ? 'Running agents on a bound device is not allowed in this channel.'
-            : 'This sender is not allowed to run agents on a bound device.',
+        detail: 'This sender is not allowed to run agents on a bound device.',
         message: 'Device access denied',
       },
       { error: 'Device access denied', message: 'Remote hetero agent requires device access' },

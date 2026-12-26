@@ -99,13 +99,6 @@ import {
   MemoryStreamings,
 } from '@northcx/builtin-tool-memory/client';
 import {
-  MessageInspectors,
-  MessageInterventions,
-  MessageManifest,
-  MessageRenders,
-  MessageStreamings,
-} from '@northcx/builtin-tool-message/client';
-import {
   NorthCXAgentInspectors,
   NorthCXAgentInterventions,
   NorthCXAgentManifest,
@@ -298,7 +291,6 @@ export const registerBuiltinToolSurfaces = (): void => {
     [McpEventsIdentifier]: McpEventsRenders,
     [WebhookIdentifier]: WebhookRenders,
     [MemoryManifest.identifier]: MemoryRenders as Record<string, BuiltinRender>,
-    [MessageManifest.identifier]: MessageRenders as Record<string, BuiltinRender>,
     [NotebookIdentifier]: NotebookRenders,
     [PageAgentManifest.identifier]: PageAgentRenders as Record<string, BuiltinRender>,
     [RemoteDeviceManifest.identifier]: RemoteDeviceRenders as Record<string, BuiltinRender>,
@@ -380,7 +372,6 @@ export const registerBuiltinToolSurfaces = (): void => {
     [WebhookIdentifier]: WebhookInspectors,
     [WorkIdentifier]: WorkInspectors,
     [MemoryManifest.identifier]: MemoryInspectors as Record<string, BuiltinInspector>,
-    [MessageManifest.identifier]: MessageInspectors as Record<string, BuiltinInspector>,
     [PageAgentManifest.identifier]: PageAgentInspectors as Record<string, BuiltinInspector>,
     [RemoteDeviceManifest.identifier]: RemoteDeviceInspectors as Record<string, BuiltinInspector>,
     [NorthCXActivatorManifest.identifier]: NorthCXActivatorInspectors as Record<
@@ -438,7 +429,6 @@ export const registerBuiltinToolSurfaces = (): void => {
     [NorthCXAgentManifest.identifier]: NorthCXAgentStreamings as Record<string, BuiltinStreaming>,
     [LocalSystemManifest.identifier]: LocalSystemStreamings as Record<string, BuiltinStreaming>,
     [MemoryManifest.identifier]: MemoryStreamings as Record<string, BuiltinStreaming>,
-    [MessageManifest.identifier]: MessageStreamings as Record<string, BuiltinStreaming>,
     [OPENCODE_IDENTIFIER]: heterogeneousCliStreamings,
     [PageAgentManifest.identifier]: PageAgentStreamings as Record<string, BuiltinStreaming>,
     [PI_IDENTIFIER]: heterogeneousCliStreamings,
@@ -499,7 +489,6 @@ export const registerBuiltinToolSurfaces = (): void => {
     [McpEventsIdentifier]: McpEventsInterventions,
     [WebhookIdentifier]: WebhookInterventions,
     [MemoryManifest.identifier]: MemoryInterventions as Record<string, BuiltinIntervention>,
-    [MessageManifest.identifier]: MessageInterventions as Record<string, BuiltinIntervention>,
     [TaskManifest.identifier]: TaskInterventions as Record<string, BuiltinIntervention>,
     [UserInteractionIdentifier]: UserInteractionInterventions as Record<
       string,

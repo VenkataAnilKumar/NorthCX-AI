@@ -12,7 +12,6 @@ export default {
 
   'navigation.agentShare': 'Share',
   'navigation.agents': 'Assistants',
-  'navigation.channels': 'IM bots',
   'navigation.chat': 'Chat',
   'navigation.marketplace': 'Marketplace',
   'navigation.marketplaceAgents': 'Marketplace · Assistants',

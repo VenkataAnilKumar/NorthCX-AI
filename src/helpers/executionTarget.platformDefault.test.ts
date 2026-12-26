@@ -1,5 +1,4 @@
 import type { NorthCXAgentAgencyConfig } from '@northcx/types';
-import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -73,10 +72,7 @@ describe('unset execution target takes the platform default', () => {
       ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'auto' });
     });
 
-    it('keeps the bot auto-activation and an explicit auto', () => {
-      expect(
-        resolveExecutionPlan({ ...gateway, agencyConfig: cfg(), trigger: RequestTrigger.Bot }),
-      ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'auto' });
+    it('keeps an explicit auto', () => {
       expect(
         resolveExecutionPlan({ ...gateway, agencyConfig: cfg({ executionTarget: 'auto' }) }),
       ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'auto' });
@@ -98,12 +94,6 @@ describe('unset execution target takes the platform default', () => {
         deviceId: 'device-a',
         kind: 'device',
         target: 'local',
-      });
-      // a bot keeps auto
-      expect(resolveExecutionPlan({ ...params, trigger: RequestTrigger.Bot })).toEqual({
-        deviceId: 'device-a',
-        kind: 'device',
-        target: 'auto',
       });
       // a stored `none` is not the web default: it falls back to auto
       expect(
@@ -136,16 +126,11 @@ describe('unset execution target takes the platform default', () => {
       expect(
         resolveExecutionPlan({ ...web, agencyConfig: cfg({ executionTarget: 'none' }) }),
       ).toEqual({ deviceId: 'device-a', kind: 'device', target: 'auto' });
-      // a desktop request keeps this machine, a bot keeps auto
+      // a desktop request keeps this machine
       expect(resolveExecutionPlan({ ...web, localDeviceId: 'device-a' })).toEqual({
         deviceId: 'device-a',
         kind: 'device',
         target: 'local',
-      });
-      expect(resolveExecutionPlan({ ...web, trigger: RequestTrigger.Bot })).toEqual({
-        deviceId: 'device-a',
-        kind: 'device',
-        target: 'auto',
       });
       // legacy chat mode normalizes to agent mode and takes the platform default sandbox
       expect(

@@ -84,16 +84,16 @@ export interface ManagedCredentialPolicyRun {
  * heartbeat tick of a Task this user wrote, directly or in an ordinary chat of
  * theirs. Anything that cannot be shown to be that is refused.
  *
- * `headless` alone says only that nobody is watching. A bot channel, an inbound
- * webhook and a sub-agent run headless too, and there the request may come from
+ * `headless` alone says only that nobody is watching. An inbound webhook
+ * and a sub-agent run headless too, and there the request may come from
  * someone who was let onto the computer but never given the account's saved
  * credentials.
  */
 const isOwnerAutomation = async (
-  ctx: Pick<ToolExecutionContext, 'botContext' | 'isSubAgent' | 'taskId'>,
+  ctx: Pick<ToolExecutionContext, 'isSubAgent' | 'taskId'>,
   run: ManagedCredentialPolicyRun,
 ) => {
-  if (ctx.botContext || ctx.isSubAgent) return false;
+  if (ctx.isSubAgent) return false;
   const stamped = readTaskRun(run.metadata);
   if (!stamped || !AUTOMATION_TRIGGERS.has(stamped.trigger)) return false;
   const { taskId } = stamped;
@@ -118,8 +118,7 @@ const isOwnerAutomation = async (
 /**
  * Whether an unattended run is the requester's own top-level Channel run:
  * started with `trigger === 'channel'` inside their private Channel topic, not
- * a shared-agent visitor turn, an inbound webhook wake on that topic, a bot
- * session or a child operation.
+ * a shared-agent visitor turn, an inbound webhook wake on that topic or a child operation.
  *
  * A Channel run also answers what the requester never typed: another Agent's
  * question, a relay, an answer brought back. The trigger and the topic are the
@@ -127,10 +126,10 @@ const isOwnerAutomation = async (
  * requester typed every request it answers.
  */
 const isOwnerChannelRun = async (
-  ctx: Pick<ToolExecutionContext, 'agentShareVisitor' | 'botContext' | 'isSubAgent' | 'topicId'>,
+  ctx: Pick<ToolExecutionContext, 'agentShareVisitor' | 'isSubAgent' | 'topicId'>,
   run: ManagedCredentialPolicyRun,
 ) => {
-  if (ctx.botContext || ctx.isSubAgent || ctx.agentShareVisitor) return false;
+  if (ctx.isSubAgent || ctx.agentShareVisitor) return false;
   if (run.parentOperationId || run.trigger !== CHANNEL_TOPIC_TRIGGER) return false;
   if (!readChannelRun(run.metadata)?.requesterAuthored) return false;
   if (!run.topicId || ctx.topicId !== run.topicId) return false;
@@ -158,22 +157,17 @@ const isOwnerChannelRun = async (
  *   when it is the owner's own automation or top-level Channel run and their
  *   saved approval setting would have let the call through in a conversation.
  * - A credential the requester attached to the message is covered for the run answering it,
- *   attended or not: attaching it is the approval. It never reaches a sub-agent or a bot channel.
+ *   attended or not: attaching it is the approval. It never reaches a sub-agent.
  */
 export const coveredByApprovalPolicy = async (
   ctx: Pick<
     ToolExecutionContext,
-    | 'agentShareVisitor'
-    | 'botContext'
-    | 'isSubAgent'
-    | 'taskId'
-    | 'topicId'
-    | 'userInterventionConfig'
+    'agentShareVisitor' | 'isSubAgent' | 'taskId' | 'topicId' | 'userInterventionConfig'
   >,
   run: ManagedCredentialPolicyRun,
 ) => {
   if (readChannelRun(run.metadata)?.requesterAuthored === false) return false;
-  if (!ctx.botContext && !ctx.isSubAgent && isAttached(run.metadata, run.key)) return true;
+  if (!ctx.isSubAgent && isAttached(run.metadata, run.key)) return true;
   const config = ctx.userInterventionConfig;
   if (config?.approvalMode !== 'headless') return ownerOptedIn(config);
   if (!(await isOwnerAutomation(ctx, run)) && !(await isOwnerChannelRun(ctx, run))) return false;

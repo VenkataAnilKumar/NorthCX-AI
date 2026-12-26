@@ -164,8 +164,8 @@ export class InterventionController {
       throw new Error('Operation ID not found');
     }
 
-    // Not every cancellation entry point knows the topic (reconnect, task,
-    // bot/messenger stop). Recover it from the owner-scoped operation row so
+    // Not every cancellation entry point knows the topic (reconnect,
+    // task stop). Recover it from the owner-scoped operation row so
     // device cancellation is symmetric across every caller.
     let resolvedTopicId = topicId;
     let operationRow: Awaited<ReturnType<AgentOperationModel['findById']>> | undefined;

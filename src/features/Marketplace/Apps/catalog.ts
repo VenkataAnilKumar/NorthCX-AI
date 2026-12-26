@@ -8,18 +8,11 @@ import type {
 import { CONNECTOR_CATEGORIES, getConnectorCategory } from '@northcx/const';
 import qs from 'query-string';
 
-import type { MessengerPlatformItem } from '@/store/messenger/projection';
-
-import { marketplaceAppPath } from '../paths';
-
 export const appCategories = CONNECTOR_CATEGORIES;
 type AppCategory = ConnectorCategory;
 
 export interface MarketplaceApp {
   category: AppCategory;
-  channel?: MessengerPlatformItem;
-  channelLinked: boolean;
-  channelPending: boolean;
   /** Connected through the vendor's CLI in the sandbox, with its own QR connect flow. */
   cliConnector?: CliConnectorType;
   id: string;
@@ -111,40 +104,28 @@ export const getAppFacts = (
 };
 
 export const hasAppConnection = (app: MarketplaceApp) =>
-  app.channelLinked || app.toolConnected || app.integrationConnected;
+  app.toolConnected || app.integrationConnected;
 
-// A channel needs its own setup screen, even when the same app also provides tools.
 export const getInlineConnectTool = (app: MarketplaceApp, northcxEnabled: boolean) => {
-  if (app.channel || hasAppConnection(app)) return;
+  if (hasAppConnection(app)) return;
   if (app.tool?.type === 'northcx' && !northcxEnabled) return;
   return app.tool;
 };
 
-export const getAppHome = (app: MarketplaceApp) => {
-  const path = marketplaceAppPath(app.id);
-  return app.channel && app.toolConnected && !app.channelLinked ? `${path}?capability=tools` : path;
-};
-
 export const buildMarketplaceApps = ({
-  channels,
   cliConnectors = [],
   isCliConnectorConnected = () => false,
   isToolConnected,
   integrationConnected,
-  installedChannels,
-  linkedChannels,
   officialMcpServers = [],
   isOfficialMcpConnected = () => false,
   tools,
 }: {
-  channels: readonly MessengerPlatformItem[];
   cliConnectors?: readonly CliConnectorType[];
   isCliConnectorConnected?: (identifier: string) => boolean;
   isToolConnected: (tool: ConnectorCatalogItem) => boolean;
   integrationConnected: (id: string) => boolean;
-  installedChannels: ReadonlySet<string>;
   isOfficialMcpConnected?: (identifier: string) => boolean;
-  linkedChannels: ReadonlySet<string>;
   officialMcpServers?: readonly OfficialMcpServerType[];
   tools: readonly ConnectorCatalogItem[];
 }): MarketplaceApp[] => {
@@ -154,8 +135,6 @@ export const buildMarketplaceApps = ({
     const name = tool.type === 'northcx' ? tool.provider.label : tool.serverType.label;
     apps.set(id, {
       category: getConnectorCategory(id),
-      channelLinked: false,
-      channelPending: false,
       id,
       name,
       integrationConnected: integrationConnected(id),
@@ -169,8 +148,6 @@ export const buildMarketplaceApps = ({
     if (apps.has(server.identifier)) continue;
     apps.set(server.identifier, {
       category: server.category,
-      channelLinked: false,
-      channelPending: false,
       id: server.identifier,
       integrationConnected: false,
       name: server.label,
@@ -183,30 +160,11 @@ export const buildMarketplaceApps = ({
   for (const connector of cliConnectors) {
     apps.set(connector.identifier, {
       category: connector.category,
-      channelLinked: false,
-      channelPending: false,
       cliConnector: connector,
       id: connector.identifier,
       integrationConnected: false,
       name: connector.label,
       toolConnected: isCliConnectorConnected(connector.identifier),
-    });
-  }
-
-  for (const channel of channels) {
-    const app = apps.get(channel.id);
-    const linked = linkedChannels.has(channel.id);
-    const installed = installedChannels.has(channel.id);
-    apps.set(channel.id, {
-      ...app,
-      category: 'communication',
-      channel,
-      channelLinked: linked && (channel.id !== 'wechat' || installed),
-      channelPending: installed && !linked,
-      id: channel.id,
-      name: channel.name,
-      integrationConnected: false,
-      toolConnected: app?.toolConnected ?? false,
     });
   }
 

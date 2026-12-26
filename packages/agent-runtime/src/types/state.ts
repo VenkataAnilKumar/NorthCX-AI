@@ -3,8 +3,6 @@ import type {
   ActivatedStepTool,
   AgentDocumentIndexSnapshot,
   AgentGroupConfig,
-  BotPlatformContext,
-  DiscordContext,
   OperationSkillSet,
   OperationToolSet,
   ProjectInstructionFile,
@@ -18,7 +16,6 @@ import type {
   AgentShareVisitorContext,
   AgentSignalOperationMarker,
   ChatToolPayload,
-  ChatTopicBotContext,
   ContextReplayExecutionBinding,
   ExecutionPlan,
   ExpertiseContextSnapshot,
@@ -142,8 +139,11 @@ export interface AgentRunOrigin {
 export interface AgentRunPrincipal {
   /** Who the run acts as. */
   actor?: {
-    /** Sender / owner identity for bot-originated runs. */
-    bot?: ChatTopicBotContext;
+    /**
+     * Set only on runs a chat-app bot started before the bots were removed. Such a
+     * run may answer someone other than the owner, so its next step stops it.
+     */
+    bot?: unknown;
     /**
      * Principal pool the routed device lives in: `personal` when a workspace
      * run was routed to the caller's own device via a per-user `local` override.
@@ -319,11 +319,6 @@ export interface AgentWorldSnapshot {
    * to pinned ids, so the skill pool reads the opted-in ones from here.
    */
   autoSkillIds?: string[];
-  /** Channel-specific facts the model should know (bot platform, Discord …). */
-  channel?: {
-    botPlatform?: BotPlatformContext;
-    discord?: DiscordContext;
-  };
   /** Borrowed-connector attribution rendered into the system message. */
   connectorOwnershipNote?: string;
   /**

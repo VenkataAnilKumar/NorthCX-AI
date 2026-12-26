@@ -11,7 +11,6 @@ import type { InternalExecAgentParams } from '../types';
 export interface UserTurnMetadataInput {
   agentSender?: AgentSenderMetadata;
   appContext?: InternalExecAgentParams['appContext'];
-  botSender?: InternalExecAgentParams['botSender'];
   /** What the composer authored for this message (attached content, …). */
   composerMetadata?: ComposerUserMessageMetadata;
   externalOrigin?: InternalExecAgentParams['externalOrigin'];
@@ -34,7 +33,6 @@ export interface UserTurnMetadataInput {
 export const buildUserTurnMetadata = ({
   agentSender,
   appContext,
-  botSender,
   composerMetadata,
   externalOrigin,
   hasMentionedAgents,
@@ -77,7 +75,6 @@ export const buildUserTurnMetadata = ({
     ...(agentSender ? { agentSender } : undefined),
     // Bot-channel turns are inserted under the OWNER's userId; keep the real
     // platform author alongside so the UI can attribute the bubble correctly.
-    ...(botSender ? { botSender } : undefined),
     // A provider event that injected this turn keeps its source on the row.
     ...(externalOrigin ? { externalOrigin } : undefined),
     // The machine the user sent from: `auto` routes to it and the model is

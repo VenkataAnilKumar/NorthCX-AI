@@ -64,7 +64,6 @@ export interface ToolRuleRequest {
    * attachments tool is enabled so the model can read the rest with `readAttachment`.
    */
   hasOversizedFiles?: boolean;
-  isBotConversation?: boolean;
   /**
    * Verified against the persisted roster, never a client claim. `true`
    * enables the group-orchestration tools; `false` walls them off even when

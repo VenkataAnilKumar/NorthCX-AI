@@ -33,7 +33,6 @@ const baseProps = {
   id: 'resource-1',
   isFolder: false,
   isPage: false,
-  size: 1024,
   url: '',
 };
 

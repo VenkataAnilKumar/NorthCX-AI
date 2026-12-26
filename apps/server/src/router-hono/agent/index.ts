@@ -6,10 +6,6 @@ import { noStore } from '../middlewares/noStore';
 import { agentAccountDigestFlush } from './handlers/agentAccountDigestFlush';
 import { agentAccountWebhook, agentAccountWebhookBodyLimit } from './handlers/agentAccountWebhook';
 import { agentInboxReport } from './handlers/agentInboxReport';
-import { botCallback } from './handlers/botCallback';
-import { botReplay } from './handlers/botReplay';
-import { botWakeFlush } from './handlers/botWakeFlush';
-import { customBotWebhook } from './handlers/customBotWebhook';
 import { deviceToolCompletion } from './handlers/deviceToolCompletion';
 import {
   documentAccess,
@@ -19,10 +15,6 @@ import {
 } from './handlers/documentCollab';
 import { execAgent } from './handlers/execAgent';
 import { finalizeAbandoned } from './handlers/finalizeAbandoned';
-import { gatewayCallback } from './handlers/gatewayCallback';
-import { gatewayCron } from './handlers/gatewayCron';
-import { gatewayDesiredConnections } from './handlers/gatewayDesiredConnections';
-import { gatewayStart } from './handlers/gatewayStart';
 import { groupMemberCallback } from './handlers/groupMemberCallback';
 import { inboundWebhookReport } from './handlers/inboundWebhookReport';
 import { llmRelayChunks, llmRelayPayload } from './handlers/llmRelay';
@@ -30,10 +22,6 @@ import { mcpClientExpire } from './handlers/mcpClientExpire';
 import { mcpClientTool } from './handlers/mcpClientTool';
 import { mcpElicitationExpire } from './handlers/mcpElicitationExpire';
 import { mcpElicitationResume } from './handlers/mcpElicitationResume';
-import { messengerInstall } from './handlers/messengerInstall';
-import { messengerOAuthCallback } from './handlers/messengerOAuthCallback';
-import { messengerWebhook } from './handlers/messengerWebhook';
-import { platformWebhook } from './handlers/platformWebhook';
 import { reapOperations } from './handlers/reapOperations';
 import { runStep, runStepHealth } from './handlers/runStep';
 import { shellExpire } from './handlers/shellExpire';
@@ -108,13 +96,6 @@ app.get('/finalize-abandoned', (c) =>
   }),
 );
 
-// GET /api/agent/gateway — cron entry point (Bearer CRON_SECRET)
-app.get(
-  '/gateway',
-  bearerSecretAuth(() => process.env.CRON_SECRET),
-  gatewayCron,
-);
-
 // GET /api/agent/reap-operations — cron entry point (Bearer CRON_SECRET)
 app.get(
   '/reap-operations',
@@ -122,47 +103,11 @@ app.get(
   reapOperations,
 );
 
-// POST /api/agent/gateway/start — ensureRunning (Bearer KEY_VAULTS_SECRET)
-app.post(
-  '/gateway/start',
-  bearerSecretAuth(() => {
-    const activeSecret = process.env.KEY_VAULTS_SECRET;
-    return activeSecret?.trim()
-      ? [activeSecret, process.env.KEY_VAULTS_FALLBACK_SECRET]
-      : undefined;
-  }),
-  gatewayStart,
-);
-
-// POST /api/agent/gateway/callback — message gateway state-change callbacks
-// (auth is inline so the disabled-feature 204 short-circuits before auth)
-app.post('/gateway/callback', gatewayCallback);
-
-// POST /api/agent/gateway/desired-connections — a gateway pulls the connect
-// payloads it should hold, so it can rebuild itself after a restart.
-// (auth is inline for the same reason as the callback above)
-app.post('/gateway/desired-connections', gatewayDesiredConnections);
-
-// POST /api/agent/webhooks/bot-callback — agent step/completion webhooks (QStash)
-app.post('/webhooks/bot-callback', qstashAuth(), botCallback);
-
-// Replay retries carry no completion response and require the queue signature.
-app.post('/webhooks/bot-replay', qstashAuth(), botReplay);
-
-// POST /api/agent/webhooks/bot-wake-flush — delayed flush of the bot-wake channel scheduler (QStash)
-app.post('/webhooks/bot-wake-flush', qstashAuth(), botWakeFlush);
-
 // POST /api/agent/webhooks/subagent-callback — sub-agent completion bridge (QStash)
 app.post('/webhooks/subagent-callback', qstashAuth(), subAgentCallback);
 
 // POST /api/agent/webhooks/group-member-callback — group-action member bridge (QStash)
 app.post('/webhooks/group-member-callback', qstashAuth(), groupMemberCallback);
-
-// POST /api/agent/webhooks/custom/:botId — custom webhook bots (signed with the bot's secret)
-app.post('/webhooks/custom/:botId', customBotWebhook);
-
-// POST /api/agent/webhooks/:platform[/:appId] — Chat SDK bot platform webhooks
-app.post('/webhooks/:platform/:appId?', platformWebhook);
 
 // POST /api/agent/accounts/webhooks/:provider — inbound mail deliveries
 // for the agent's own accounts. Auth is the provider signature, verified inside
@@ -173,15 +118,6 @@ app.post('/accounts/webhooks/:provider', agentAccountWebhookBodyLimit, agentAcco
 // POST /api/agent/accounts/digest-flush — delayed run of the mail held for one
 // account's digest (QStash)
 app.post('/accounts/digest-flush', qstashAuth(), agentAccountDigestFlush);
-
-// GET /api/agent/messenger/:platform/install — start per-tenant OAuth install
-app.get('/messenger/:platform/install', messengerInstall);
-
-// GET /api/agent/messenger/:platform/oauth/callback — OAuth redirect target
-app.get('/messenger/:platform/oauth/callback', messengerOAuthCallback);
-
-// POST /api/agent/messenger/webhooks/:platform — shared Messenger bot webhook
-app.post('/messenger/webhooks/:platform', messengerWebhook);
 
 export default app;
 

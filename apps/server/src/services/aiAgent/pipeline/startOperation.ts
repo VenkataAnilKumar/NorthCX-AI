@@ -51,14 +51,11 @@ export interface StartOperationInput {
   /** Library skills the agent set to `auto`, kept on the world slot for the skill pool. */
   autoSkillIds?: string[];
   autoStart: boolean;
-  botContext?: InternalExecAgentParams['botContext'];
-  botPlatformContext?: InternalExecAgentParams['botPlatformContext'];
   clientIp?: string;
   /** Wire protocol the calling client declared; `2` opts the run into message_patch delivery. */
   clientProtocol?: 1 | 2;
   /** Tri-state disabled plugin identifiers, kept on the world slot for the context rules. */
   disabledPluginIds?: string[];
-  discordContext?: any;
   enableExpertise: boolean;
   hooks?: InternalExecAgentParams['hooks'];
   includeFinalState?: boolean;
@@ -140,11 +137,8 @@ export const startOperation = async (
     approvalSourceToolMessageIds,
     autoSkillIds,
     autoStart,
-    botContext,
-    botPlatformContext,
     clientIp,
     disabledPluginIds,
-    discordContext,
     enableExpertise,
     additionalContexts,
     runtimePrompt,
@@ -363,10 +357,7 @@ export const startOperation = async (
       },
       autoStart,
       onOperationCreated,
-      botContext,
-      botPlatformContext,
       deviceAccessPolicy: { canUseDevice, reason: deviceAccessReason },
-      discordContext,
       additionalContexts,
       runtimePrompt,
       toolChoice,

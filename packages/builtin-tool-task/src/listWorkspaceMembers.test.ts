@@ -11,7 +11,6 @@ import {
 const alice = {
   email: 'alice@example.com',
   id: 'usr_2',
-  imAccounts: ['discord:@Neko(4521)', 'slack:U123'],
   name: 'Alice Chen',
   username: 'alice',
 };
@@ -32,29 +31,21 @@ describe('normalizeListWorkspaceMembersParams', () => {
 });
 
 describe('normalizeMemberQuery', () => {
-  it('unwraps native Slack / Discord mentions and a leading @ into the bare needle', () => {
-    expect(normalizeMemberQuery('<@U123>')).toBe('u123');
-    expect(normalizeMemberQuery('<@U123|alice>')).toBe('u123');
-    expect(normalizeMemberQuery('<@4521>')).toBe('4521');
-    expect(normalizeMemberQuery('<@!4521>')).toBe('4521');
+  it('folds case, spaces and a leading @ away', () => {
     expect(normalizeMemberQuery('  @Neko ')).toBe('neko');
     expect(normalizeMemberQuery('alice@example.com')).toBe('alice@example.com');
-    // Nothing usable left: blank, or a bare "@" / empty wrapper.
+    // Nothing usable left: blank, or a bare "@".
     expect(normalizeMemberQuery('')).toBeUndefined();
     expect(normalizeMemberQuery('@')).toBeUndefined();
-    expect(normalizeMemberQuery('<@>')).toBeUndefined();
   });
 });
 
 describe('matchesMemberQuery', () => {
-  it('matches an exact id, or a case-insensitive part of name, handle, email or IM identity', () => {
+  it('matches an exact id, or a case-insensitive part of name, handle or email', () => {
     expect(matchesMemberQuery(alice, 'usr_2')).toBe(true);
     expect(matchesMemberQuery(alice, 'chen')).toBe(true);
     expect(matchesMemberQuery(alice, 'alice')).toBe(true);
     expect(matchesMemberQuery(alice, 'alice@example.com')).toBe(true);
-    expect(matchesMemberQuery(alice, 'neko')).toBe(true);
-    expect(matchesMemberQuery(alice, '4521')).toBe(true);
-    expect(matchesMemberQuery(alice, 'u123')).toBe(true);
     expect(matchesMemberQuery(bob, 'alice')).toBe(false);
     expect(matchesMemberQuery(alice, '')).toBe(false);
   });
@@ -62,18 +53,11 @@ describe('matchesMemberQuery', () => {
 
 describe('selectAssignableMembers', () => {
   it('narrows by query and reports the pre-cap total', () => {
-    expect(selectAssignableMembers([alice, bob], { query: 'neko' })).toEqual({
+    expect(selectAssignableMembers([alice, bob], { query: 'alice' })).toEqual({
       members: [alice],
-      query: 'neko',
+      query: 'alice',
       total: 1,
     });
-    // A native mention pasted through by the model resolves by platform id.
-    expect(selectAssignableMembers([alice, bob], { query: '<@!4521>' })).toEqual({
-      members: [alice],
-      query: '4521',
-      total: 1,
-    });
-    expect(selectAssignableMembers([alice, bob], { query: '<@U123>' }).members).toEqual([alice]);
     expect(selectAssignableMembers([alice, bob], { limit: 1 })).toEqual({
       members: [alice],
       query: undefined,

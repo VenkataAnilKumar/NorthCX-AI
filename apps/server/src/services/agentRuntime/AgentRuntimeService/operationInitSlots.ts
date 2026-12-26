@@ -57,11 +57,8 @@ export const buildPreInitState = (
     agentShareVisitor,
     appContext,
     autoSkillIds,
-    botContext,
-    botPlatformContext,
     deviceAccessPolicy,
     disabledPluginIds,
-    discordContext,
     enableExpertise,
     additionalContexts,
     initialLlmCalls = 0,
@@ -160,7 +157,6 @@ export const buildPreInitState = (
     // re-presented (never re-derived) at each dispatch boundary.
     principal: {
       actor: {
-        bot: botContext,
         shareVisitor: agentShareVisitor,
       },
       audit: { clientIp: appContext?.clientIp, userAgent: appContext?.userAgent },
@@ -185,9 +181,6 @@ export const buildPreInitState = (
     world: {
       agent: agentConfig,
       ...(autoSkillIds?.length && { autoSkillIds }),
-      ...((botPlatformContext || discordContext) && {
-        channel: { botPlatform: botPlatformContext, discord: discordContext },
-      }),
       disabledPluginIds,
       enableExpertise,
       ...(runtimePrompt && { runtimePrompt }),

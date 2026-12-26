@@ -29,11 +29,9 @@ describe('normalizeAgentState', () => {
         activeDeviceId: 'dev_1',
         agentConfig: { systemRole: 'hi' },
         agentGroup: { agentMap: {} },
-        botPlatformContext: { platformName: 'slack', supportsMarkdown: true },
         connectorOwnershipNote: 'note',
         devicePlatform: 'darwin',
         deviceSystemInfo: { workingDirectory: '/tmp' },
-        discordContext: { guildId: 'g' },
         projectInstructions: [{ content: 'x', source: 'AGENTS.md' }],
         searchDecision: { enabledSearch: true },
         userId: 'u1',
@@ -46,10 +44,6 @@ describe('normalizeAgentState', () => {
 
     expect(normalized.world).toEqual({
       agent: { systemRole: 'hi' },
-      channel: {
-        botPlatform: { platformName: 'slack', supportsMarkdown: true },
-        discord: { guildId: 'g' },
-      },
       connectorOwnershipNote: 'note',
       group: { agentMap: {} },
       projectInstructions: [{ content: 'x', source: 'AGENTS.md' }],

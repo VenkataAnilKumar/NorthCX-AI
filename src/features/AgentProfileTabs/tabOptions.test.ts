@@ -10,7 +10,6 @@ import {
 
 const labels = {
   'automations': 'tab.automations',
-  'channel': 'tab.integration',
   'credentials': 'creds.agent.title',
   'deliveries': 'tab.deliveries',
   'engine': 'tab.engine',
@@ -44,7 +43,6 @@ describe('getAgentProfileTab', () => {
   it.each([
     ['/agent/agt_1/profile', 'profile'],
     ['/agent/agt_1/mail', 'mail'],
-    ['/agent/agt_1/channel/slack', 'channel'],
     ['/acme/agent/agt_1/statistics/', 'statistics'],
     ['/_dangerous_local_dev_proxy/acme/agent/agt_1/share', 'share'],
     ['/agent/agt_1/self-evolving', 'self-evolving'],
@@ -92,7 +90,6 @@ describe('buildAgentProfileTabOptions', () => {
       'tools',
       'skills',
       'credentials',
-      'channel',
       'statistics',
       'share',
     ]);
@@ -118,7 +115,6 @@ describe('buildAgentProfileTabOptions', () => {
       'tools',
       'skills',
       'credentials',
-      'channel',
       'statistics',
     ]);
   });
@@ -139,7 +135,7 @@ describe('buildAgentProfileTabOptions', () => {
 
   it('keeps the tab owned by the current page even when it is gated off', () => {
     const options = buildAgentProfileTabOptions({
-      active: 'channel',
+      active: 'instruction',
       canConfigure: false,
       labels,
       mailSupported: false,
@@ -148,7 +144,7 @@ describe('buildAgentProfileTabOptions', () => {
       heterogeneous: false,
     });
 
-    expect(options.map((option) => option.value)).toEqual(['channel', 'statistics']);
+    expect(options.map((option) => option.value)).toEqual(['instruction', 'statistics']);
   });
 
   it('keeps share when it owns the current page even though it is gated off', () => {
@@ -186,7 +182,6 @@ describe('buildAgentProfileTabOptions', () => {
       'skills',
       'credentials',
       'mail',
-      'channel',
       'statistics',
     ]);
   });
@@ -284,7 +279,6 @@ describe('instruction, knowledge, engine, environment, tools and skills tabs', (
       'profile',
       'engine',
       'environment',
-      'channel',
       'statistics',
     ]);
   });
@@ -301,7 +295,6 @@ describe('instruction, knowledge, engine, environment, tools and skills tabs', (
       'instruction',
       'engine',
       'environment',
-      'channel',
       'statistics',
     ]);
   });
@@ -347,7 +340,7 @@ describe('groupAgentProfileTabOptions', () => {
     value,
   });
 
-  it('keeps who-it-is on top, then capabilities, mail and IM bots under external connections, then advanced and growth', () => {
+  it('keeps who-it-is on top, then capabilities, mail under external connections, then advanced and growth', () => {
     const groups = groupAgentProfileTabOptions(
       (
         [
@@ -360,7 +353,6 @@ describe('groupAgentProfileTabOptions', () => {
           'skills',
           'credentials',
           'mail',
-          'channel',
           'self-evolving',
           'deliveries',
           'statistics',
@@ -373,7 +365,7 @@ describe('groupAgentProfileTabOptions', () => {
       ['profile', ['profile']],
       ['shape', ['instruction', 'knowledge']],
       ['setup', ['engine', 'tools', 'skills']],
-      ['connections', ['mail', 'channel']],
+      ['connections', ['mail']],
       ['advanced', ['environment', 'credentials', 'deliveries']],
       ['growth', ['self-evolving', 'statistics']],
       ['general', ['share']],
@@ -396,7 +388,7 @@ describe('webhook tab', () => {
     heterogeneous: false,
   };
 
-  it('lists webhooks after channels, under Advanced, for an editor where the feature is on', () => {
+  it('lists webhooks under Advanced, for an editor where the feature is on', () => {
     const options = buildAgentProfileTabOptions({
       ...base,
       active: 'profile',
@@ -404,7 +396,7 @@ describe('webhook tab', () => {
       webhookSupported: true,
     });
     const values = options.map((option) => option.value);
-    expect(values.indexOf('webhook')).toBe(values.indexOf('channel') + 1);
+    expect(values).toContain('webhook');
     expect(
       groupAgentProfileTabOptions(options)
         .find((group) => group.key === 'advanced')
@@ -441,7 +433,7 @@ describe('automations tab', () => {
     heterogeneous: false,
   };
 
-  it('lists the automations under Advanced, leaving identity to mail and IM bots', () => {
+  it('lists the automations under Advanced', () => {
     const options = buildAgentProfileTabOptions({
       ...base,
       active: 'profile',
@@ -452,7 +444,6 @@ describe('automations tab', () => {
     const tabsOf = (key: string) =>
       groups.find((group) => group.key === key)?.options.map((option) => option.value);
 
-    expect(tabsOf('connections')).toEqual(['channel']);
     expect(tabsOf('advanced')).toEqual(['automations', 'environment', 'credentials']);
   });
 
@@ -551,7 +542,6 @@ describe('opening and graph tabs', () => {
       'profile',
       'shape',
       'setup',
-      'connections',
       'advanced',
       'growth',
     ]);

@@ -6,8 +6,6 @@ import {
 } from '@northcx/const';
 import { describe, expect, it } from 'vitest';
 
-import type { MessengerPlatformItem } from '@/store/messenger/projection';
-
 import {
   buildMarketplaceApps,
   getAppFacts,
@@ -16,50 +14,13 @@ import {
   isAppCategory,
 } from './catalog';
 
-const slack: MessengerPlatformItem = {
-  appId: 'slack-app',
-  botUsername: undefined,
-  connectionMode: 'webhook',
-  enabled: true,
-  id: 'slack',
-  name: 'Slack',
-  platform: 'slack',
-};
 const inputs = {
-  channels: [slack],
   isToolConnected: () => false,
   integrationConnected: () => false,
-  installedChannels: new Set<string>(),
-  linkedChannels: new Set<string>(),
   tools: getConnectorCatalog({ composio: true, northcx: true }),
 };
 
 describe('marketplace apps', () => {
-  it('lists Slack once with both capabilities and a pending personal binding', () => {
-    const apps = buildMarketplaceApps({ ...inputs, installedChannels: new Set(['slack']) });
-    const matches = apps.filter((app) => app.id === 'slack');
-    expect(matches).toHaveLength(1);
-    expect(matches[0]).toMatchObject({
-      category: 'communication',
-      channel: slack,
-      channelPending: true,
-      tool: { type: 'composio' },
-    });
-    expect(hasAppConnection(matches[0])).toBe(false);
-  });
-
-  it.each(['tool', 'channel'])('counts only the authorized Slack capability (%s)', (kind) => {
-    const ids = new Set(['slack']);
-    const apps = buildMarketplaceApps({
-      ...inputs,
-      ...(kind === 'tool' ? { isToolConnected: () => true } : { linkedChannels: ids }),
-    });
-    const slackApp = apps.find((app) => app.id === 'slack')!;
-    expect(slackApp.channelLinked).toBe(kind === 'channel');
-    expect(slackApp.toolConnected).toBe(kind === 'tool');
-    expect(hasAppConnection(slackApp)).toBe(true);
-  });
-
   it.each(['github', 'linear'])('counts a %s integration independently of tool OAuth', (id) => {
     const app = buildMarketplaceApps({
       ...inputs,
@@ -69,37 +30,17 @@ describe('marketplace apps', () => {
     expect(hasAppConnection(app)).toBe(true);
   });
 
-  it('chooses the connect action by capability and provider availability', () => {
-    const discord: MessengerPlatformItem = {
-      ...slack,
-      id: 'discord',
-      name: 'Discord',
-      platform: 'discord',
-    };
-    const apps = buildMarketplaceApps({ ...inputs, channels: [slack, discord] });
+  it('chooses the connect action by provider availability', () => {
+    const apps = buildMarketplaceApps(inputs);
     const byId = (id: string) => apps.find((app) => app.id === id)!;
     expect(getInlineConnectTool(byId('google-docs'), true)?.type).toBe('composio');
     expect(getInlineConnectTool(byId('posthog'), true)?.type).toBe('northcx');
-    expect(getInlineConnectTool(byId('discord'), true)).toBeUndefined();
-    expect(getInlineConnectTool(byId('slack'), true)).toBeUndefined();
-    expect(getInlineConnectTool({ ...byId('slack'), channel: undefined }, true)?.type).toBe(
-      'composio',
-    );
+    expect(getInlineConnectTool(byId('slack'), true)?.type).toBe('composio');
     expect(getInlineConnectTool(byId('whatsapp'), true)?.type).toBe('composio');
     expect(getInlineConnectTool(byId('github'), false)).toBeUndefined();
     expect(
       getInlineConnectTool({ ...byId('google-docs'), toolConnected: true }, true),
     ).toBeUndefined();
-  });
-
-  it('lists only the supported capabilities on each deployment', () => {
-    const channelOnly = buildMarketplaceApps({ ...inputs, tools: [] });
-    expect(channelOnly).toHaveLength(1);
-    expect(channelOnly[0].tool).toBeUndefined();
-    const toolsOnly = buildMarketplaceApps({ ...inputs, channels: [] });
-    expect(toolsOnly.find((app) => app.id === 'slack')?.category).toBe('communication');
-    expect(toolsOnly.find((app) => app.id === 'whatsapp')?.category).toBe('communication');
-    expect(toolsOnly.every((app) => !app.channel)).toBe(true);
   });
 
   it('lists official MCP servers without replacing a NorthCX or Composio app', () => {

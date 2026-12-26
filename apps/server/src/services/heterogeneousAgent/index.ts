@@ -872,8 +872,7 @@ export class HeterogeneousAgentService {
         log('heteroFinish: trace of op=%s is truncated, totals may be low', operationId);
       }
 
-      // Still read the assistant message for its content so the bot-callback
-      // handler has lastAssistantContent to render.
+      // Still read the assistant message for its content: the completion hooks carry it.
       let lastAssistantContent: string | undefined;
       // The row carries the model/provider the persistence handler backfilled from
       // the stream, so the verify gate still has them when the trace has none.

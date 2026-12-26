@@ -9,7 +9,6 @@ export const AGENT_SIGNAL_SOURCE_TYPES = {
   agentSelfFeedbackIntentDeclared: 'agent.self_feedback_intent.declared',
   agentSelfReflectionRequested: 'agent.self_reflection.requested',
   agentUserMessage: 'agent.user.message',
-  botMessageMerged: 'bot.message.merged',
   channelMessageRouted: 'channel.message.routed',
   clientGatewayError: 'client.gateway.error',
   clientGatewayRuntimeEnd: 'client.gateway.runtime_end',
@@ -127,15 +126,6 @@ export interface AgentSignalSourcePayloadMap {
     trigger?: string;
     /** Message that initiated the source or run, usually the user message. */
     triggerMessageId?: string;
-  };
-  [AGENT_SIGNAL_SOURCE_TYPES.botMessageMerged]: {
-    agentId?: string;
-    applicationId?: string;
-    message: string;
-    platform?: string;
-    platformThreadId?: string;
-    serializedContext?: string;
-    topicId?: string;
   };
   [AGENT_SIGNAL_SOURCE_TYPES.channelMessageRouted]: {
     agentId?: string;
@@ -315,9 +305,6 @@ export type SourceRuntimeBeforeStep = AgentSignalSourceVariant<'runtime.before_s
 
 /** Runtime after-step source variant. */
 export type SourceRuntimeAfterStep = AgentSignalSourceVariant<'runtime.after_step'>;
-
-/** Bot-message merged source variant. */
-export type SourceBotMessageMerged = AgentSignalSourceVariant<'bot.message.merged'>;
 
 /** Client gateway stream-start source variant. */
 export type SourceClientGatewayStreamStart =

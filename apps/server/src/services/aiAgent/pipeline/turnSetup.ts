@@ -155,8 +155,6 @@ export interface TurnSetupInput {
   attachedFileIds?: string[];
   /** Spine anchor for a batch approval — overrides the assistant's parent. */
   batchApprovalAnchorId?: string;
-  botContext?: InternalExecAgentParams['botContext'];
-  botSender?: InternalExecAgentParams['botSender'];
   clientIds?: InternalExecAgentParams['clientIds'];
   /** Stable assistant id for a generic intervention continuation. */
   continuationAssistantId?: string;
@@ -296,8 +294,6 @@ export const setupTurn = async (
     assistantAgentId,
     attachedFileIds,
     batchApprovalAnchorId,
-    botContext,
-    botSender,
     clientIds,
     continuationAssistantId,
     conversationAgentId,
@@ -416,7 +412,6 @@ export const setupTurn = async (
       ownerUserId: deps.userId,
       requestedDeviceId: resolvedRequestedDeviceId,
       shareGate,
-      trigger,
       workspaceId: deps.workspaceId,
     });
     // Route the dispatch to the device the gate selected (an `auto` Agent's
@@ -430,8 +425,7 @@ export const setupTurn = async (
   await assertShareHetero(model);
 
   const assertProjectDirectoryAccess = () => {
-    if (shareGate || (botContext && !resolveDeviceAccessPolicy({ botContext }).canUseDevice))
-      throw new Error('Project directory access denied');
+    if (shareGate) throw new Error('Project directory access denied');
   };
   /** Pin the run to the device a project directory lives on — only it can honour the run. */
   const routeToProjectDirectory = async (directory: { deviceId: string | null; path: string }) => {
@@ -449,10 +443,7 @@ export const setupTurn = async (
     // Liveness comes from the gateway's device listing — not a device round
     // trip — so the send path keeps the latency fix, and the dispatch remains
     // the authority on whether the directory still exists on the device.
-    const { canUseDevice: canUseProjectDevice } = resolveDeviceAccessPolicy({ botContext });
-    const projectDevices = canUseProjectDevice
-      ? await getScopedOnlineDevices(deps.db, deps.userId, deps.workspaceId)
-      : [];
+    const projectDevices = await getScopedOnlineDevices(deps.db, deps.userId, deps.workspaceId);
     if (!projectDevices.some((device) => device.deviceId === directory.deviceId && device.online))
       throw new Error('Device is offline or working directory is unavailable');
     const deviceId = directory.deviceId ?? undefined;
@@ -503,7 +494,6 @@ export const setupTurn = async (
       const openedBy = await resolveTopicOpenedBy(deps.topicModel, openedByTopicId);
       const metadata = buildNewTopicMetadata({
         appContext,
-        botContext,
         cronJobId,
         deviceBindingPinned: Boolean(effectiveRequestedDeviceId),
         editingAgentId,
@@ -770,20 +760,14 @@ export const setupTurn = async (
 
   // Resolve device-tool access ONCE per turn, BEFORE the hetero early exit —
   // hetero dispatch routes the whole run to a user machine, so it must honour
-  // the same policy as native device tools. Discord-only flows (no
-  // botContext) keep the legacy first-party allow path; an external bot
-  // sender returns canUseDevice=false and reason='bot-external-sender',
-  // which degrades device-capable targets (hetero → sandbox, native → plain
-  // chat) and stops the device list from leaking into the LLM context.
+  // the same policy as native device tools.
   const { canUseDevice, reason: deviceAccessReason } = resolveDeviceAccessPolicy({
-    botContext,
     shareVisitor: shareGate ? { canUseDevice: shareGate.canUseDevice } : undefined,
   });
   log(
-    'execAgent: device access policy → canUseDevice=%s, reason=%s, hasBotContext=%s',
+    'execAgent: device access policy → canUseDevice=%s, reason=%s',
     canUseDevice,
     deviceAccessReason,
-    !!botContext,
   );
 
   // Hetero detection: prefer agencyConfig.heterogeneousProvider.type (set by
@@ -795,15 +779,14 @@ export const setupTurn = async (
 
   // ── Shared turn setup (runs for BOTH hetero and normal agents) ──────────
   // Only a person's own send carries the device they typed on: a share visitor
-  // acts on someone else's agent, and bot / agent turns have no such device.
+  // acts on someone else's agent, and agent turns have no such device.
   const [sourceDevice, sentAt] = await Promise.all([
-    shareGate || botSender || agentSender ? undefined : resolveSourceDevice(deps, sourceDeviceId),
+    shareGate || agentSender ? undefined : resolveSourceDevice(deps, sourceDeviceId),
     sentAtPromise,
   ]);
   const requestTriggerMetadata = buildUserTurnMetadata({
     agentSender,
     appContext,
-    botSender,
     composerMetadata: userMessage?.metadata,
     externalOrigin,
     hasMentionedAgents,
@@ -1007,7 +990,7 @@ export const setupTurn = async (
   // link visitor mutate the creator's account via this out-of-band channel.
   //
   // The same holds for any prompt the user did not write (a Channel run, a task, a schedule, a
-  // sub-agent, a stranger messaging the bot): see `isDirectUserTurn`.
+  // sub-agent): see `isDirectUserTurn`.
   //
   // There is no per-agent gate: every agent feeds this channel, and the user's
   // Labs → Self-evolving switch is checked inside the enqueue.
@@ -1015,7 +998,7 @@ export const setupTurn = async (
     userMessageRecord &&
     !isHeteroAgent &&
     !shareGate &&
-    isDirectUserTurn({ agentSender, appContext, botContext, trigger }) &&
+    isDirectUserTurn({ agentSender, appContext, trigger }) &&
     !shouldSuppressSignal({ appContext, slug: agentSlug ?? undefined })
   ) {
     void enqueueAgentSignalSourceEvent(
