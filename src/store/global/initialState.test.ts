@@ -146,7 +146,7 @@ describe('createInitialSystemStatus', () => {
 
     it('turns the portrait back on for an untouched portrait-less Minimal', () => {
       seed({
-        hiddenHomeWidgets: [...HOME_CUSTOMIZE_DEFAULTS.hiddenHomeWidgets],
+        hiddenHomeWidgets: ['goals', ...HOME_CUSTOMIZE_DEFAULTS.hiddenHomeWidgets],
         homeDefaultsVersion: 1,
         homeRecentsCount: 5,
         showHomePortrait: false,

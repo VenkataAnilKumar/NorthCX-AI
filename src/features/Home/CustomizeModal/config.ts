@@ -122,6 +122,20 @@ const HOME_DEFAULTS_HISTORY: readonly (typeof HOME_CUSTOMIZE_DEFAULTS)[] = [
     homeRecentsCount: 5,
     showHomePortrait: true,
   },
+  // 3: the same without `goals`, which Home no longer has.
+  {
+    hiddenHomeWidgets: [
+      'needsYou',
+      'unread',
+      'running',
+      'news',
+      'usage',
+      'suggestions',
+      'recents',
+    ],
+    homeRecentsCount: 5,
+    showHomePortrait: true,
+  },
 ];
 
 // What a browser showed before Minimal became the default. A stored status
@@ -176,7 +190,8 @@ export const isUntouchedHomeDefault = (stored: StoredHomeCustomization): boolean
 
 /**
  * Moves untouched Home pages onto the current defaults once per defaults
- * version (version 1: Full → Minimal; version 2: portrait back on Minimal).
+ * version (version 1: Full → Minimal; version 2: portrait back on Minimal;
+ * version 3: `goals` gone from the hidden list).
  *
  * The stored data cannot tell "never configured, just persisted the default"
  * apart from "picked the same values", so a status that still equals the
@@ -220,8 +235,8 @@ export const effectiveHomeWidgetKeys = (usageActive: boolean): readonly HomeWidg
 
 /**
  * Stored lists can carry keys of sections Home no longer has (the task blocks
- * left with Task mode, `goals` with the removed Goals); only the current keys are ever asked about, so those
- * leftovers are inert rather than counted.
+ * left with Task mode, `goals` with the removed Goals); only the current keys
+ * are ever asked about, so those leftovers are inert rather than counted.
  */
 export const isHomeWidgetHidden = (key: HomeWidgetKey, hiddenWidgets: string[]): boolean =>
   hiddenWidgets.includes(key);
