@@ -201,7 +201,6 @@ describe('message.getTopicPreviews', () => {
     expect(item.message).toEqual(await headPageTail(topic.id));
     expect(item).toMatchObject({
       editedFiles: [],
-      goals: [],
       workRootOperationId: null,
       works: [],
     });

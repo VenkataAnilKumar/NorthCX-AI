@@ -95,7 +95,6 @@ describe('canSteerClientRun', () => {
         },
       }),
     ],
-    ['a goal', queued('q1', '/goal ship it')],
   ])('leaves a message with %s to a turn of its own', (_label, message) => {
     expect(canSteerClientRun(message)).toBe(false);
   });
