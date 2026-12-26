@@ -266,7 +266,7 @@ describe('ToolExecutionService', () => {
 
   it.each([
     { identifier: 'northcx-cloud-sandbox', error: { message: 'Forbidden' } },
-    { identifier: 'linear', error: { code: 'NORTHCX_SKILL_ERROR', message: 'Forbidden' } },
+    { identifier: 'linear', error: { code: 'MCP_EXECUTION_ERROR', message: 'Forbidden' } },
   ])('makes a bare denial actionable for $identifier', async ({ identifier, error }) => {
     const service = new ToolExecutionService({
       builtinToolsExecutor: {
