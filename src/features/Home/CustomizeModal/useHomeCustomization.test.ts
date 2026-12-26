@@ -139,12 +139,12 @@ describe('HOME_WIDGET_GROUPS', () => {
 
   // The groups name where a section sits on Home, so membership is a fact about
   // the page rather than a taste call. Live running work now sits in the main
-  // agent flow before recents; goals, news and suggestions occupy the rail.
+  // agent flow before recents; news and suggestions occupy the rail.
   // Move a section between columns and this test is the thing that says the
   // panel now lies.
   it.each([
     ['agent', ['unread', 'needsYou', 'running', 'recents']],
-    ['rail', ['goals', 'news', 'usage', 'suggestions']],
+    ['rail', ['news', 'usage', 'suggestions']],
   ])('groups %s by where those sections render on Home', (key, widgets) => {
     expect(HOME_WIDGET_GROUPS.find((group) => group.key === key)?.widgets).toEqual(widgets);
   });
@@ -266,7 +266,7 @@ describe('isUntouchedHomeDefault', () => {
   it('reads a version 1 status by the portrait-less Minimal defaults, in any stored order', () => {
     expect(
       isUntouchedHomeDefault({
-        hiddenHomeWidgets: [...HOME_WIDGET_KEYS].reverse(),
+        hiddenHomeWidgets: ['goals', ...HOME_WIDGET_KEYS].reverse(),
         homeDefaultsVersion: 1,
         homeRecentsCount: 5,
         showHomePortrait: false,
