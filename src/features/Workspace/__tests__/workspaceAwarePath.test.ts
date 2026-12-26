@@ -76,12 +76,12 @@ describe('buildWorkspaceAwarePath', () => {
     expect(buildWorkspaceAwarePath('/settings/usage', 'acme')).toBe('/acme/settings/usage');
     expect(buildWorkspaceAwarePath('/settings/skill', 'acme')).toBe('/acme/settings/skill');
     expect(buildWorkspaceAwarePath('/settings/connector', 'acme')).toBe('/acme/settings/connector');
-    // Their new Marketplace homes follow the active workspace the same way.
+    expect(buildWorkspaceAwarePath('/settings/connector?open=mcp-connector%3Amwe', 'acme')).toBe(
+      '/acme/settings/connector?open=mcp-connector%3Amwe',
+    );
+    // An old Marketplace link keeps the workspace, so its redirect does too.
     expect(buildWorkspaceAwarePath('/marketplace/skill/installed', 'acme')).toBe(
       '/acme/marketplace/skill/installed',
-    );
-    expect(buildWorkspaceAwarePath('/marketplace/connector?open=mcp-connector%3Amwe', 'acme')).toBe(
-      '/acme/marketplace/connector?open=mcp-connector%3Amwe',
     );
     expect(buildWorkspaceAwarePath('/settings/devices', 'acme')).toBe('/acme/settings/devices');
     expect(buildWorkspaceAwarePath('/settings/labels', 'acme')).toBe('/acme/settings/labels');
