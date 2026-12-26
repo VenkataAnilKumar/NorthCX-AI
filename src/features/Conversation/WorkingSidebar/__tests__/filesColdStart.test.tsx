@@ -80,7 +80,6 @@ describe('AgentWorkingSidebar — Files cold start', () => {
     const { rerender } = render(<AgentWorkingSidebar />);
     expect(filesProps.current).toEqual({
       deviceId: undefined,
-      sandboxEphemeral: false,
       workingDirectory: '/repo',
     });
 
