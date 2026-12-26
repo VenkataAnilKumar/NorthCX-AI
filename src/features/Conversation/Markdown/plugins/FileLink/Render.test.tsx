@@ -62,7 +62,7 @@ describe('FileLink Render', () => {
   it('opens the file address in the browser from the action beside the link', () => {
     const view = renderLink();
 
-    fireEvent.click(view.getByTitle('report.actions.openInBrowser'));
+    fireEvent.click(view.getByTitle('openInBrowser'));
 
     expect(mocks.openTrustedExternalUrl).toHaveBeenCalledWith(
       `${window.location.origin}/resource/file/file_1`,
