@@ -9,11 +9,7 @@ import { type ChatToolPayload, type MessageToolCall, type ToolManifest } from '@
 import { type ChatStore } from '@/store/chat/store';
 import { getServerConfigStoreState, serverConfigSelectors } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
-import {
-  composioStoreSelectors,
-  pluginSelectors,
-  toolSelectors,
-} from '@/store/tool/selectors';
+import { composioStoreSelectors, pluginSelectors, toolSelectors } from '@/store/tool/selectors';
 import { type StoreSetter } from '@/store/types';
 
 /**

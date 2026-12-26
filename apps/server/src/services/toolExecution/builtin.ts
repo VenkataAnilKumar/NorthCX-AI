@@ -1,10 +1,7 @@
 import { builtinTools } from '@northcx/builtin-tools';
 import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import { type NorthCXDatabase } from '@northcx/database';
-import {
-  type ChatToolPayload,
-  type WorkRegistrationIntent,
-} from '@northcx/types';
+import { type ChatToolPayload, type WorkRegistrationIntent } from '@northcx/types';
 import { checkToolArguments, safeParseJSON } from '@northcx/utils';
 import debug from 'debug';
 

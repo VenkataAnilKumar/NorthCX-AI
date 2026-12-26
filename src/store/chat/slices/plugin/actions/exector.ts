@@ -1,4 +1,3 @@
-
 import { type MCPToolCallResult } from '@/libs/mcp';
 import { useToolStore } from '@/store/tool';
 import { type ChatToolPayload } from '@/types/message';

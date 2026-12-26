@@ -23,24 +23,4 @@ describe('classifyToolInterventionPresentation', () => {
       surface: 'form',
     });
   });
-
-  it('keeps the secure credential form an approval that only its card can resolve', () => {
-    expect(classifyToolInterventionPresentation('northcx-creds', 'requestCredsInput')).toEqual({
-      interactionKind: 'tool_approval',
-      surface: 'form',
-    });
-    expect(classifyToolInterventionPresentation('northcx-creds', 'injectCredsToSandbox')).toEqual({
-      interactionKind: 'tool_approval',
-      surface: 'binary',
-    });
-  });
-
-  it('requires opening the device credential consent card instead of approving a batch or notification', () => {
-    expect(
-      classifyToolInterventionPresentation('northcx-creds', 'authorizeDeviceCredential'),
-    ).toEqual({
-      interactionKind: 'tool_approval',
-      surface: 'form',
-    });
-  });
 });

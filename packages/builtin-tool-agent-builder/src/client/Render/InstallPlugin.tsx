@@ -9,15 +9,8 @@ import type { InstallPluginParams, InstallPluginState } from '../../types';
 
 const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPluginState>>(
   ({ pluginState }) => {
-    const {
-      pluginId,
-      pluginName,
-      installed,
-      awaitingApproval,
-      isComposio,
-      serverStatus,
-      error,
-    } = pluginState || {};
+    const { pluginId, pluginName, installed, awaitingApproval, isComposio, serverStatus, error } =
+      pluginState || {};
 
     if (!pluginId) return null;
 

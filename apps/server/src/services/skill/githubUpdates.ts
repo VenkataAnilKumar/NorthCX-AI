@@ -82,11 +82,7 @@ async function readPackageHashes(
   return hashes;
 }
 
-export async function checkGitHubRows(
-  rows: TrackedRow[],
-  github: GitHub,
-  parser: SkillParser,
-) {
+export async function checkGitHubRows(rows: TrackedRow[], github: GitHub, parser: SkillParser) {
   const results: Record<string, GitHubSkillCheck> = {};
   const groups = new Map<string, TrackedRow[]>();
   for (const row of rows) {

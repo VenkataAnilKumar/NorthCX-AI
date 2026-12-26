@@ -6,11 +6,7 @@ import { isPersonSession } from './personSession';
 describe('isPersonSession', () => {
   it.each([
     ['a browser session', {}, true],
-    [
-      'the NorthCX desktop app',
-      { oidcAuth: { sub: 'u' }, oidcClientId: 'northcx-desktop' },
-      true,
-    ],
+    ['the NorthCX desktop app', { oidcAuth: { sub: 'u' }, oidcClientId: 'northcx-desktop' }, true],
     ['the Lobot mobile app', { oidcAuth: { sub: 'u' }, oidcClientId: 'lobot-mobile' }, true],
     ['the lh CLI login', { oidcAuth: { sub: 'u' }, oidcClientId: 'northcx-cli' }, false],
     ['an API key', { apiKeyScopes: ['*'] }, false],

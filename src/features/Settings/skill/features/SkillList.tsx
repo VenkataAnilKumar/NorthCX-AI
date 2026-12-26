@@ -142,9 +142,7 @@ const SkillList = memo<SkillListProps>(
     const composioSWR = useFetchUserComposioConnections(isComposioEnabled);
     const agentSkillsSWR = useFetchAgentSkills(viewMode === 'skill');
     const skillsError =
-      viewMode === 'skill'
-        ? agentSkillsSWR.error
-        : (composioSWR.error ?? connectorsSWR.error);
+      viewMode === 'skill' ? agentSkillsSWR.error : (composioSWR.error ?? connectorsSWR.error);
     const reloadSkills = () => {
       if (!isConnectorView) {
         void agentSkillsSWR.mutate();
@@ -221,11 +219,7 @@ const SkillList = memo<SkillListProps>(
       if (refreshing) return;
       setRefreshing(true);
       const requests = isConnectorView
-        ? [
-            composioSWR.mutate(),
-            connectorsSWR.mutate(),
-            fetchAgentBoundConnectors(),
-          ]
+        ? [composioSWR.mutate(), connectorsSWR.mutate(), fetchAgentBoundConnectors()]
         : [agentSkillsSWR.mutate()];
       void Promise.allSettled(requests).finally(() => setRefreshing(false));
     };

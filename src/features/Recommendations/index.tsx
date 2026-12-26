@@ -52,13 +52,11 @@ const Recommendations = memo<RecommendationsProps>(({ variant = 'default' }) => 
     </Flexbox>
   );
 
-  if (variant === 'rail')
-    return <RailCard title={t('recommendations.title')}>{body}</RailCard>;
+  if (variant === 'rail') return <RailCard title={t('recommendations.title')}>{body}</RailCard>;
 
   // In the main column it is one section among the page's other headed blocks,
   // so it wears the same heading they do instead of its own subtitle line.
-  if (variant === 'main')
-    return <GroupBlock title={t('recommendations.title')}>{body}</GroupBlock>;
+  if (variant === 'main') return <GroupBlock title={t('recommendations.title')}>{body}</GroupBlock>;
 
   return (
     <Flexbox gap={12}>

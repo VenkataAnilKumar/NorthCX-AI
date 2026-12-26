@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-
 export const ThreadType = {
   Continuation: 'continuation',
   Eval: 'eval',

@@ -1,15 +1,6 @@
 'use client';
 
-import {
-  ActionIcon,
-  Alert,
-  Avatar,
-  Button,
-  Divider,
-  Flexbox,
-  Icon,
-  Text,
-} from '@lobehub/ui';
+import { ActionIcon, Alert, Avatar, Button, Divider, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { getOptedInPluginIds } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';

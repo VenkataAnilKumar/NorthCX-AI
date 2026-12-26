@@ -33,8 +33,7 @@ export const buildIntegrationItems = ({
   return COMPOSIO_APP_TYPES.filter(
     (app) => recommendedSkills.length > 0 || isActive(app.identifier),
   ).sort(
-    (a, b) =>
-      Number(isActive(b.identifier)) - Number(isActive(a.identifier)) || rank(a) - rank(b),
+    (a, b) => Number(isActive(b.identifier)) - Number(isActive(a.identifier)) || rank(a) - rank(b),
   );
 };
 

@@ -40,10 +40,7 @@ import {
 } from '@/store/agent/selectors';
 import { getServerConfigStoreState } from '@/store/serverConfig';
 import { getToolStoreState } from '@/store/tool';
-import {
-  composioStoreSelectors,
-  pluginSelectors,
-} from '@/store/tool/selectors';
+import { composioStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { runtimeUninstalledBuiltinTools } from '@/store/tool/slices/builtin/projection';
 import {
   composioIdsOutsideRun,
