@@ -116,23 +116,23 @@ it('gives no device verdict when the run carries no binding snapshot', async () 
 });
 
 it('dispatches the tool a builtin agent declares in code, not in its stored plugins', async () => {
-  // The builtin verify agent stores no plugins and runs in custom tool mode;
-  // its runtime config adds the verdict tool to every run.
+  // The builtin page agent's stored row lists no plugins here; its runtime
+  // config adds the page tool to every run.
   agentPolicy.mockResolvedValue({
     agencyConfig: {},
     chatConfig: { enableAgentMode: false, toolMode: 'custom' },
     plugins: [],
-    slug: 'verify-agent',
+    slug: 'page-agent',
     userId: 'member',
     visibility: 'private',
     workspaceId: 'workspace-1',
   });
-  const verify = { ...call, apiName: 'submitVerifyResult', identifier: 'northcx-verify' };
-  delete (verify as Partial<typeof call>).expectedBinding;
-  delete (verify as Partial<typeof call>).expectedDeviceId;
+  const page = { ...call, apiName: 'initPage', identifier: 'northcx-page-agent' };
+  delete (page as Partial<typeof call>).expectedBinding;
+  delete (page as Partial<typeof call>).expectedDeviceId;
 
-  await expect(assertCurrentToolDispatch(verify)).resolves.toBeUndefined();
+  await expect(assertCurrentToolDispatch(page)).resolves.toBeUndefined();
   await expect(
-    assertCurrentToolDispatch({ ...verify, identifier: 'northcx-web-browsing', apiName: 'search' }),
+    assertCurrentToolDispatch({ ...page, identifier: 'northcx-web-browsing', apiName: 'search' }),
   ).rejects.toThrow(/custom tool set/);
 });

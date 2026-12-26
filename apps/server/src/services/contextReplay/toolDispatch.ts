@@ -66,7 +66,7 @@ export const getCurrentExecutionBinding = async (input: ToolPolicyContext) =>
   bindingOf(await loadPolicy(input));
 
 /**
- * A builtin agent (the verifier, …) declares its tools in code: its runtime
+ * A builtin agent (the page agent, …) declares its tools in code: its runtime
  * config adds them to the run, while its stored row may list none. Count them
  * as the agent's own plugins, the same as the run did.
  */
