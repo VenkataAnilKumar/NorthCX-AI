@@ -19,7 +19,6 @@ describe('getActiveTabKey', () => {
     ['/northcx/', SidebarTabKey.Home],
     ['/northcx/tasks', SidebarTabKey.Tasks],
     ['/northcx/resource', SidebarTabKey.Resource],
-    ['/northcx/community/agent', SidebarTabKey.Community],
   ])('skips the workspace slug in %s', (pathname, expected) => {
     expect(getActiveTabKey(pathname)).toBe(expected);
   });

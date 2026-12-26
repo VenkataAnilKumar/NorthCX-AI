@@ -62,7 +62,6 @@ const CreateAgentButton = memo<CreateAgentButtonProps>(({ groupId, className, vi
     createAgentListMenuItem,
     createAgentMenuItem,
     createGroupChatMenuItem,
-    createMarketAgentMenuItem,
     openCreateAgentModal,
   } = useCreateMenuItems();
 
@@ -91,7 +90,6 @@ const CreateAgentButton = memo<CreateAgentButtonProps>(({ groupId, className, vi
         ? [
             { type: 'divider' as const },
             createAgentListMenuItem(visibility ? { visibility } : undefined),
-            createMarketAgentMenuItem(),
           ]
         : []),
     ];
@@ -99,7 +97,6 @@ const CreateAgentButton = memo<CreateAgentButtonProps>(({ groupId, className, vi
     createAgentListMenuItem,
     createAgentMenuItem,
     createGroupChatMenuItem,
-    createMarketAgentMenuItem,
     isCustomGroup,
     menuOptions,
     visibility,

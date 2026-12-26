@@ -394,7 +394,6 @@ export default {
   'mentionInvite.confirmAgentProject':
     'It is not in the project “{{project}}” yet: it joins the project first, then this channel.',
   'mentionInvite.confirmOk': 'Invite and mention',
-  'openDirect.unavailable': "This assistant's conversation can't be opened right now.",
   // A person's card page, opened from their personal QR code or invite link.
   'userCard.action.accept': 'Accept',
   'userCard.action.add': 'Add to contacts',

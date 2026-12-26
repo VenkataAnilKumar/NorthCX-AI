@@ -34,10 +34,6 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCodingPlansTab } from '@/business/client/hooks/useCodingPlansTab';
-import {
-  MARKETPLACE_INSTALLED_MCP_PATH,
-  MARKETPLACE_INSTALLED_SKILLS_PATH,
-} from '@/features/Marketplace/paths';
 import { type SettingsScope } from '@/features/SettingsSwitch/settingsScope';
 import { useElectronStore } from '@/store/electron';
 import { electronSyncSelectors } from '@/store/electron/selectors';
@@ -82,7 +78,6 @@ export interface CategoryGroup {
 export const useCategory = () => {
   const { t } = useTranslation('setting');
   const { t: tAuth } = useTranslation('auth');
-  const { t: tCommon } = useTranslation('common');
   const { t: tSubscription } = useTranslation('subscription');
   const mobile = useServerConfigStore((s) => s.isMobile);
   const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
@@ -192,10 +187,7 @@ export const useCategory = () => {
         key: SettingsTabs.ServiceModel,
         label: t('tab.serviceModel'),
       },
-      // Shortcut into Plugins > Installed Skills for users used to finding it in Settings.
       {
-        external: true,
-        href: MARKETPLACE_INSTALLED_SKILLS_PATH,
         icon: SkillsIcon,
         key: SettingsTabs.Skill,
         label: t('tab.skill'),
@@ -232,16 +224,13 @@ export const useCategory = () => {
 
     // Connection group — the outside services the space's agents can reach.
     const connectionItems: CategoryItem[] = [
-      // Shortcut into Plugins > Installed MCP servers for users used to finding it in Settings.
       {
-        external: true,
-        href: MARKETPLACE_INSTALLED_MCP_PATH,
         icon: Cable,
-        key: SettingsTabs.Mcp,
-        label: tCommon('tab.tools'),
+        key: SettingsTabs.Connector,
+        label: t('tab.connector'),
       },
       // What connectors fire on their own: the event subscriptions agents made
-      // through them. Connectors themselves are managed in the Marketplace.
+      // through them.
       enableWebhook && {
         icon: ZapIcon,
         key: SettingsTabs.Automations,
@@ -340,7 +329,6 @@ export const useCategory = () => {
   }, [
     t,
     tAuth,
-    tCommon,
     tSubscription,
     enableBusinessFeatures,
     codingPlansTab,

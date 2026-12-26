@@ -698,7 +698,7 @@ describe('single tool executors', () => {
           parentMessageId: 'assistant-msg-1',
           toolCalling: {
             ...createToolCall('import-call-1', 'northcx-skill-store'),
-            apiName: 'importFromMarket',
+            apiName: 'importSkill',
           },
         },
         type: 'call_tool',

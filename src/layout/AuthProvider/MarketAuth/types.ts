@@ -21,26 +21,6 @@ export interface MarketUserInfo {
   };
 }
 
-/**
- * Market User Profile - Extended user information from Market SDK
- */
-export interface MarketUserProfile {
-  avatarUrl: string | null;
-  bannerUrl: string | null;
-  createdAt: string;
-  description: string | null;
-  displayName: string | null;
-  id: number;
-  namespace: string;
-  socialLinks: {
-    github?: string;
-    twitter?: string;
-    website?: string;
-  } | null;
-  type: string | null;
-  userName: string | null;
-}
-
 export interface MarketAuthSession {
   accessToken: string;
   expiresAt: number;
@@ -58,13 +38,6 @@ export interface MarketAuthState {
 }
 
 export interface MarketAuthContextType extends MarketAuthState {
-  /**
-   * Check for claimable resources and show modal if any found
-   * Call this when user enters their profile page
-   * @param onClaimSuccess - Optional callback to run after successful claim (e.g., to refresh page data)
-   * @returns true if claimable resources were found and modal was shown
-   */
-  checkAndShowClaimableResources: (onClaimSuccess?: () => void) => Promise<boolean>;
   getAccessToken: () => string | null;
   getCurrentUserInfo: () => MarketUserInfo | null;
   getRefreshToken: () => string | null;
@@ -75,7 +48,6 @@ export interface MarketAuthContextType extends MarketAuthState {
    * @returns true if successfully re-authenticated, false if user cancelled or failed
    */
   handleUnauthorized: (scene?: MarketAuthScene) => Promise<boolean>;
-  openProfileSetup: (onSuccess?: (profile: MarketUserProfile) => void) => void;
   refreshToken: () => Promise<boolean>;
   /**
    * Sign in to the Market.

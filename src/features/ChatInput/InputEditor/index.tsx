@@ -24,10 +24,6 @@ import { useIMECompositionEvent } from '@/hooks/useIMECompositionEvent';
 import { usePermission } from '@/hooks/usePermission';
 import { useSingleton } from '@/hooks/useSingleton';
 import { aiChatService } from '@/services/aiChat';
-import {
-  prepareMentionedMarketAgent,
-  prepareMentionedMarketSkill,
-} from '@/services/mentionMarketInstall';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
@@ -56,14 +52,10 @@ import { useImageRefTagSync } from './ImageRefTag';
 import { createInputCompletionError, isInputCompletionAbortError } from './inputCompletionError';
 import InputHistoryPopup, { getHistoryPreviewText } from './InputHistoryPopup';
 import { INSERT_LOCAL_FILE_TAG_COMMAND } from './LocalFileTag';
-import { searchMarketForMention, toMarketAgentItem, toMarketSkillItem } from './marketMentionItems';
 import {
-  AGENT_CATEGORY_IDS,
   DEFAULT_MENTION_GROUP_LIMIT,
   limitMentionGroups,
-  mergeIntoCategory,
   SEARCH_MENTION_GROUP_LIMIT,
-  SKILL_PRECEDING_IDS,
 } from './mentionMenuSections';
 import { mentionPlainClassName } from './mentionStyle';
 import Placeholder, { type PlaceholderVariant } from './Placeholder';
@@ -150,7 +142,7 @@ const InputEditor = memo<{
   });
 
   // --- Category-based mention system ---
-  const { categories, market } = useMentionCategories();
+  const categories = useMentionCategories();
   // Mentions are rare, so their source lists load on the first menu open
   // instead of with every conversation (see `MentionSourceSync`).
   const [mentionSourcesRequested, setMentionSourcesRequested] = useState(false);
@@ -164,8 +156,8 @@ const InputEditor = memo<{
   const { enableLocalFileTag, searchLocalFiles } = useLocalFileTag();
 
   const allMentionItems = useMemo(() => categories.flatMap((c) => c.items), [categories]);
-  // Before the user types, agents and skills (installed first, then the
-  // Market's top entries) show only a few each; typing filters all of them.
+  // Before the user types, agents and skills show only a few each; typing
+  // filters all of them.
   const mentionSections = useMemo<ISlashSectionOption[]>(
     () =>
       limitMentionGroups(categories, DEFAULT_MENTION_GROUP_LIMIT).map((category) => ({
@@ -194,14 +186,11 @@ const InputEditor = memo<{
     ) => {
       setMentionSourcesRequested(true);
       if (search?.matchingString) {
-        const [localFileItems, mentionItems, marketResult] = await Promise.all([
-          searchLocalFiles(search.matchingString),
-          Promise.resolve(fuse.search(search.matchingString).map((r) => r.item)),
-          searchMarketForMention(search.matchingString, market),
-        ]);
+        const localFileItems = await searchLocalFiles(search.matchingString);
+        const mentionItems = fuse.search(search.matchingString).map((r) => r.item);
 
         const rankByKey = new Map(mentionItems.map((item, index) => [String(item.key), index]));
-        let matchedCategories = categories.map((category) => ({
+        const matchedCategories = categories.map((category) => ({
           ...category,
           items: category.items
             .filter((item) => rankByKey.has(String(item.key)))
@@ -211,31 +200,6 @@ const InputEditor = memo<{
                 (rankByKey.get(String(b.key)) ?? Number.MAX_SAFE_INTEGER),
             ),
         }));
-
-        // Search reaches beyond the prefetched top entries; uninstalled matches
-        // join the same sections as installed ones.
-        if (market.agentCategory) {
-          matchedCategories = mergeIntoCategory(
-            matchedCategories,
-            {
-              ...market.agentCategory,
-              items: marketResult.agents
-                .filter((agent) => !market.installedAgentSources.has(agent.identifier))
-                .map((agent) => toMarketAgentItem(agent, market.agentVisibility)),
-            },
-            AGENT_CATEGORY_IDS,
-          );
-        }
-        matchedCategories = mergeIntoCategory(
-          matchedCategories,
-          {
-            ...market.skillCategory,
-            items: marketResult.skills
-              .filter((skill) => !market.installedSkills.has(skill.identifier))
-              .map(toMarketSkillItem),
-          },
-          SKILL_PRECEDING_IDS,
-        );
 
         const matchedSections = limitMentionGroups(
           matchedCategories,
@@ -263,12 +227,10 @@ const InputEditor = memo<{
       }
       return mentionSections;
     },
-    [categories, fuse, market, mentionSections, searchLocalFiles, t],
+    [categories, fuse, mentionSections, searchLocalFiles, t],
   );
 
-  const enableMention =
-    isMentionEnabled &&
-    (allMentionItems.length > 0 || enableLocalFileTag || market.agents || market.skills);
+  const enableMention = isMentionEnabled && (allMentionItems.length > 0 || enableLocalFileTag);
   const heterogeneousName = heterogeneousType
     ? (HETEROGENEOUS_TYPE_LABELS[heterogeneousType] ?? heterogeneousType)
     : undefined;
@@ -528,7 +490,6 @@ const InputEditor = memo<{
         type: String(option.metadata.actionType),
       };
       editor.dispatchCommand(INSERT_ACTION_TAG_COMMAND, payload);
-      if (option.metadata.marketSkill) prepareMentionedMarketSkill(payload.type);
     } else if (option.metadata?.type === 'localFile') {
       editor.dispatchCommand(INSERT_LOCAL_FILE_TAG_COMMAND, {
         isDirectory: !!option.metadata.isDirectory,
@@ -536,14 +497,6 @@ const InputEditor = memo<{
         path: String(option.metadata.path ?? ''),
       });
     } else {
-      // Ready a Market agent (its hidden copy and Market skills) as soon as it is
-      // picked; the send then only waits for what is still unfinished.
-      if (typeof option.metadata?.marketIdentifier === 'string') {
-        prepareMentionedMarketAgent(
-          option.metadata.marketIdentifier,
-          option.metadata.marketVisibility === 'private' ? 'private' : 'public',
-        );
-      }
       // Agent options carry a ReactNode label; the chip needs the plain name
       // kept in `metadata.label`. Other types (member) still use `label` itself.
       editor.dispatchCommand(INSERT_MENTION_COMMAND, {

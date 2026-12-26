@@ -38,11 +38,6 @@ import { loadRouteWithBuiltinToolSurfaces } from '@/spa/initialize/toolSurfaces'
 import { agentChatTopicListLoader } from '@/spa/router/agentChatTopicListLoader';
 import { agentPageChildren } from '@/spa/router/agentPageRoutes';
 import { homeInboxLoader } from '@/spa/router/homeInboxLoader';
-import {
-  legacyCommunityRoutes,
-  legacySettingsMarketplaceRedirects,
-  marketplaceRoute,
-} from '@/spa/router/marketplaceRoutes';
 import { memoryChildren, settingsMemoryChildren } from '@/spa/router/memoryRoutes';
 import { northcxRoutes } from '@/spa/router/northcxRoutes';
 import { onboardingRoute } from '@/spa/router/onboardingRoute';
@@ -53,6 +48,7 @@ import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
 import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { settingsTabLoader } from '@/spa/router/statsPageLoader';
 import { taskWorkspaceChildren } from '@/spa/router/taskWorkspaceRoutes';
+import { createToolSettingsRoutes, legacyMarketplaceRoutes } from '@/spa/router/toolSettingsRoutes';
 import { withSegmentFallback } from '@/spa/router/withSegmentFallback';
 import { workspaceSettingsContentRoute } from '@/spa/router/workspaceSettingsRoutes';
 import { SettingsTabs } from '@/store/global/initialState';
@@ -205,9 +201,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
     path: 'topic/:topicId?',
   },
 
-  // Marketplace (formerly Community) and its legacy `/community/*` redirect
-  marketplaceRoute,
-  ...legacyCommunityRoutes,
+  ...legacyMarketplaceRoutes,
 
   resourceRoute,
 
@@ -345,10 +339,9 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
       },
       // Old address of the vault.
       { element: redirectElement('/settings/credential'), path: 'creds' },
-      // Skills and connectors moved to the Marketplace. Static routes keep the
-      // old URLs (and their `?open=` / `?skill=` deep links) from falling into
-      // `:tab`, which renders the default tab for an unknown key.
-      ...legacySettingsMarketplaceRedirects,
+      ...createToolSettingsRoutes((tab, Skeleton) =>
+        createSettingsRouteMeta({ Skeleton, tab: tab as SettingsTabs }),
+      ),
       // Sandbox storage moved to Docs (`/resource/sandbox-storage`).
       { element: <LegacySandboxStorageRedirect />, path: 'drive' },
       // Retired tab keys (`agent`, `image`, `common`, …) open their replacement.
@@ -456,8 +449,9 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
             element: <WorkspaceProviderRedirect />,
             path: 'provider/:providerId',
           },
-          // Moved to `/:slug/marketplace/skill/installed` and `/:slug/marketplace/connector`.
-          ...legacySettingsMarketplaceRedirects,
+          ...createToolSettingsRoutes((tab, Skeleton) =>
+            createWorkspaceSettingsRouteMeta(tab as WorkspaceSettingsTabs, Skeleton),
+          ),
           workspaceSettingsContentRoute,
         ],
         element: dynamicLayout(

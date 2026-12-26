@@ -14,7 +14,6 @@ import {
 } from '@northcx/types';
 
 import { agentService } from '@/services/agent';
-import { discoverService } from '@/services/discover';
 import { getAgentStoreState, useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
@@ -33,15 +32,11 @@ import {
   type GetAgentDetailParams,
   type InstallPluginParams,
   type SearchAgentParams,
-  type SearchMarketToolsParams,
   type UpdateAgentParams,
   type UpdatePromptParams,
 } from './types';
 
-const runtime = new AgentManagerRuntime({
-  agentService,
-  discoverService,
-});
+const runtime = new AgentManagerRuntime({ agentService });
 
 class AgentManagementExecutor extends BaseExecutor<typeof AgentManagementApiName> {
   readonly identifier = AgentManagementIdentifier;
@@ -92,20 +87,13 @@ class AgentManagementExecutor extends BaseExecutor<typeof AgentManagementApiName
   };
 
   installPlugin = async (params: InstallPluginParams): Promise<BuiltinToolResult> => {
-    return runtime.installPlugin(params.agentId, {
-      identifier: params.identifier,
-      source: params.source,
-    });
+    return runtime.installPlugin(params.agentId, { identifier: params.identifier });
   };
 
   // ==================== Search ====================
 
   searchAgent = async (params: SearchAgentParams): Promise<BuiltinToolResult> => {
     return runtime.searchAgents(params);
-  };
-
-  searchMarketTools = async (params: SearchMarketToolsParams): Promise<BuiltinToolResult> => {
-    return runtime.searchMarketTools(params);
   };
 
   // ==================== Execution ====================

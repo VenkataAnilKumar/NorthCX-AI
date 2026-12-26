@@ -10,14 +10,12 @@ import { BaseExecutor } from '@northcx/types';
 import { pickNonEmptyString, toRecord } from '@northcx/utils/object';
 
 import { agentService } from '@/services/agent';
-import { discoverService } from '@/services/discover';
 import { getAgentStoreState } from '@/store/agent';
 
 import { normalizeUpdateConfigParams } from './normalizeUpdateConfigParams';
 import type {
   GetAvailableModelsParams,
   InstallPluginParams,
-  SearchMarketToolsParams,
   UpdateAgentConfigParams,
   UpdatePromptParams,
 } from './types';
@@ -30,10 +28,7 @@ const WRITE_APIS = new Set<string>([
   AgentBuilderApiName.installPlugin,
 ]);
 
-const runtime = new AgentManagerRuntime({
-  agentService,
-  discoverService,
-});
+const runtime = new AgentManagerRuntime({ agentService });
 
 const getResultAgentId = (state: unknown): string | undefined =>
   pickNonEmptyString(toRecord(state)?.agentId);
@@ -46,10 +41,6 @@ class AgentBuilderExecutor extends BaseExecutor<typeof AgentBuilderApiName> {
 
   getAvailableModels = async (params: GetAvailableModelsParams): Promise<BuiltinToolResult> => {
     return runtime.getAvailableModels(params);
-  };
-
-  searchMarketTools = async (params: SearchMarketToolsParams): Promise<BuiltinToolResult> => {
-    return runtime.searchMarketTools(params);
   };
 
   // ==================== Write Operations ====================

@@ -5,8 +5,8 @@ import type { RouteObject } from 'react-router';
 
 import WorkspaceProviderRedirect from '@/features/WorkspaceSetting/ProviderRedirect';
 import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
-import { legacySettingsMarketplaceRedirects } from '@/spa/router/marketplaceRoutes';
 import { routeMeta } from '@/spa/router/routeMeta';
+import { createToolSettingsRoutes } from '@/spa/router/toolSettingsRoutes';
 import { workspaceSettingsContentRoute } from '@/spa/router/workspaceSettingsRoutes';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 import { dynamicElement } from '@/utils/router';
@@ -43,6 +43,7 @@ export const mobileWorkspaceSettingsChildren: RouteObject[] = [
   // to the query form the workspace provider page uses. Static element: the
   // redirect is tiny and lazy-loading it would flash the brand loader first.
   { element: <WorkspaceProviderRedirect />, path: 'provider/:providerId' },
-  // Moved to `/:slug/marketplace/skill/installed` and `/:slug/marketplace/connector`.
-  ...legacySettingsMarketplaceRedirects,
+  ...createToolSettingsRoutes((tab, Skeleton) =>
+    createWorkspaceSettingsRouteMeta(tab as WorkspaceSettingsTabs, Skeleton),
+  ),
 ];

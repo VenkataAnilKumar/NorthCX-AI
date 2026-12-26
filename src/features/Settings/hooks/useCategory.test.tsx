@@ -3,10 +3,6 @@ import { type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { mapFeatureFlagsEnvToState } from '@/config/featureFlags';
-import {
-  MARKETPLACE_INSTALLED_MCP_PATH,
-  MARKETPLACE_INSTALLED_SKILLS_PATH,
-} from '@/features/Marketplace/paths';
 import { SettingsTabs } from '@/store/global/initialState';
 import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 import { useUserStore } from '@/store/user';
@@ -125,8 +121,9 @@ describe('settings useCategory', () => {
       SettingsTabs.Usage,
       SettingsTabs.Billing,
     ]);
-    // Connection keeps the MCP shortcut even when webhook-gated entries are hidden.
-    expect(groupKeys(SettingsGroupKey.Connection)).toEqual([SettingsTabs.Mcp]);
+    // Connection keeps the connectors page even when webhook-gated entries are hidden.
+    expect(groupKeys(SettingsGroupKey.Connection)).toEqual([SettingsTabs.Connector]);
+    expect(groupKeys(SettingsGroupKey.Agent)).toContain(SettingsTabs.Skill);
     expect(groupKeys(SettingsGroupKey.Data)).toEqual([
       SettingsTabs.Stats,
       SettingsTabs.Storage,
@@ -138,20 +135,9 @@ describe('settings useCategory', () => {
     const allKeys = allItems.map((item) => item.key);
     expect(new Set(allKeys).size).toBe(allKeys.length);
 
-    // Skills and MCP act as outbound shortcuts into Plugins.
-    expect(allItems.find((item) => item.key === SettingsTabs.Skill)).toMatchObject({
-      external: true,
-      href: MARKETPLACE_INSTALLED_SKILLS_PATH,
-    });
-    expect(allItems.find((item) => item.key === SettingsTabs.Mcp)).toMatchObject({
-      external: true,
-      href: MARKETPLACE_INSTALLED_MCP_PATH,
-    });
-
     // Entries that moved out of settings must not come back as settings tabs:
     // Messenger left settings.
     for (const removed of ['messenger', 'integrations']) expect(allKeys).not.toContain(removed);
-    expect(getItemKeys()).not.toContain(SettingsTabs.Connector);
   });
 
   it('lists the business tab right after Plans, labelled by its slot, only where the slot supplies it', () => {
@@ -196,8 +182,8 @@ describe('settings useCategory', () => {
         .result.current.find((group) => group.key === SettingsGroupKey.Connection)
         ?.items.map((item) => item.key);
 
-    expect(connection(false)).toEqual([SettingsTabs.Mcp]);
-    expect(connection(true)).toEqual([SettingsTabs.Mcp, SettingsTabs.Creds]);
+    expect(connection(false)).toEqual([SettingsTabs.Connector]);
+    expect(connection(true)).toEqual([SettingsTabs.Connector, SettingsTabs.Creds]);
   });
 
   it('keeps Provider and hides Messenger and OAuth Apps by default', () => {
@@ -307,10 +293,10 @@ describe('settings useCategory automations', () => {
     expect(connectionKeys(false) ?? []).not.toContain(SettingsTabs.Automations);
   });
 
-  it('keeps Automations and Webhooks now that connectors live in the Marketplace', () => {
+  it('lists Automations and Webhooks after the connectors page', () => {
     const keys = connectionKeys(true) ?? [];
 
-    expect(keys).not.toContain(SettingsTabs.Connector);
+    expect(keys[0]).toBe(SettingsTabs.Connector);
     expect(keys).not.toContain('integrations');
     expect(keys.indexOf(SettingsTabs.Webhooks)).toBe(keys.indexOf(SettingsTabs.Automations) + 1);
   });

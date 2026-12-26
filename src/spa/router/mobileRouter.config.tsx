@@ -1,38 +1,26 @@
 'use client';
 
-import { BotIcon, HomeIcon, Settings, ShapesIcon } from 'lucide-react';
+import { BotIcon, HomeIcon, Settings } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
 import {
   BusinessMobileRoutesWithMainLayout,
   BusinessMobileRoutesWithoutMainLayout,
 } from '@/business/client/BusinessMobileRoutes';
-import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
-import { MarketplaceCatalogSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import { MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
-import { communityDetailRouteMeta } from '@/features/RouteMeta/communityRouteMeta';
 import {
   createSettingsTitleRouteMeta,
   providerDetailRouteMeta,
 } from '@/features/Settings/features/routeMeta';
 import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
-import {
-  legacyCommunityRoutes,
-  legacyConnectorCatalogRoute,
-  legacySettingsMarketplaceRedirects,
-  marketplaceAppAndMcpRoutes,
-  marketplaceIndexRoute,
-  marketplaceManageRoutes,
-} from '@/spa/router/marketplaceRoutes';
 import { mobileSettingsMemoryRedirects } from '@/spa/router/memoryRoutes';
 import { mobileAgentRoute, mobileGroupRoute } from '@/spa/router/mobileAgentRoutes';
 import { mobileUnsupportedRoutes, mobileWorkspaceRoutes } from '@/spa/router/mobileWorkspaceRoutes';
 import { mobileWorkspaceSettingsChildren } from '@/spa/router/mobileWorkspaceSettingsRoutes';
 import { routeMeta } from '@/spa/router/routeMeta';
-import { overlayRoutes, withHandle } from '@/spa/router/routeOverlay';
 import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { statsPageLoader } from '@/spa/router/statsPageLoader';
+import { createToolSettingsRoutes, legacyMarketplaceRoutes } from '@/spa/router/toolSettingsRoutes';
 import { SettingsTabs } from '@/store/global/initialState';
 import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';
 
@@ -51,15 +39,15 @@ const settingsTabSubElement = dynamicElement(
   { preloadId: 'mobile-settings' },
 );
 
-// Skills and connectors moved to the Marketplace; their old tabs are redirects.
-const TABS_WITHOUT_SETTINGS_PAGE = new Set<string>([
+// Mounted with their own routes.
+const TABS_WITH_OWN_ROUTE = new Set<string>([
   SettingsTabs.Connector,
   SettingsTabs.Provider,
   SettingsTabs.Skill,
 ]);
 
 const personalSettingsTabRoutes: RouteObject[] = [...new Set(Object.values(SettingsTabs))]
-  .filter((tab) => !TABS_WITHOUT_SETTINGS_PAGE.has(tab))
+  .filter((tab) => !TABS_WITH_OWN_ROUTE.has(tab))
   .flatMap((tab) => {
     const meta = createSettingsTitleRouteMeta(tab);
     return [
@@ -109,206 +97,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
   mobileAgentRoute,
   mobileGroupRoute,
 
-  // Discover routes with nested structure
-  {
-    children: [
-      {
-        element: dynamicElement(
-          () => import('@/routes/(main)/community/(detail)/workspace/settings'),
-          'Mobile > Discover > Workspace > Settings',
-        ),
-        path: 'workspace/settings',
-      },
-      // Installed skills and connectors: second-level pages with the shell's
-      // back header (the settings layout drew it before they moved here).
-      ...overlayRoutes(marketplaceManageRoutes, {
-        'mcp/installed': withHandle({ mobileShellHeader: true }),
-        'connector/installed': withHandle({ mobileShellHeader: true }),
-        'skill/installed': withHandle({ mobileShellHeader: true }),
-      }),
-      marketplaceIndexRoute,
-      legacyConnectorCatalogRoute,
-      // List routes (with ListLayout)
-      {
-        children: [
-          {
-            children: [
-              {
-                element: dynamicElement(
-                  () => import('@/routes/(main)/community/(list)/agent'),
-                  'Mobile > Discover > List > Agent',
-                ),
-                handle: {
-                  meta: routeMeta({
-                    icon: ShapesIcon,
-                    Skeleton: MarketplaceCatalogSkeleton,
-                    titleKey: 'navigation.marketplaceAgents',
-                  }),
-                },
-                path: 'agent',
-              },
-            ],
-          },
-          {
-            children: [
-              {
-                element: dynamicElement(
-                  () => import('@/routes/(main)/community/(list)/model'),
-                  'Mobile > Discover > List > Model',
-                ),
-                handle: {
-                  meta: routeMeta({ icon: ShapesIcon, titleKey: 'navigation.marketplaceModels' }),
-                },
-                path: 'model',
-              },
-            ],
-          },
-          {
-            element: dynamicElement(
-              () => import('@/routes/(main)/community/(list)/provider'),
-              'Mobile > Discover > List > Provider',
-            ),
-            handle: {
-              meta: routeMeta({ icon: ShapesIcon, titleKey: 'navigation.marketplaceProviders' }),
-            },
-            path: 'provider',
-          },
-          ...marketplaceAppAndMcpRoutes,
-          {
-            element: dynamicElement(
-              // Mobile keeps the one-column catalog; the desktop route has the two-column Skills page.
-              () => import('@/features/Marketplace/Catalog/SkillCatalog'),
-              'Mobile > Discover > List > Skill',
-            ),
-            handle: {
-              meta: routeMeta({
-                icon: ShapesIcon,
-                Skeleton: MarketplaceCatalogSkeleton,
-                titleKey: 'navigation.marketplaceSkills',
-              }),
-            },
-            path: 'skill',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/workspace').then(
-                  (m) => m.MobileWorkspaceDetailPage,
-                ),
-              'Mobile > Discover > List > Workspace',
-            ),
-            handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('detail') }) },
-            path: 'workspace',
-          },
-        ],
-        element: dynamicElement(
-          () => import('@/routes/(mobile)/community/(list)/_layout'),
-          'Mobile > Discover > List > Layout',
-          { preloadId: 'mobile-community' },
-        ),
-        handle: { meta: routeMeta({ Skeleton: CommunityListSkeleton }) },
-      },
-      // Detail routes (with DetailLayout)
-      {
-        children: [
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/agent').then(
-                  (m) => m.MobileDiscoverAssistantDetailPage,
-                ),
-              'Mobile > Discover > Detail > Agent',
-            ),
-            handle: { meta: communityDetailRouteMeta.agent },
-            path: 'agent/:slug',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/model').then((m) => m.MobileModelPage),
-              'Mobile > Discover > Detail > Model',
-            ),
-            handle: { meta: communityDetailRouteMeta.model },
-            path: 'model/:slug',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/provider').then(
-                  (m) => m.MobileProviderPage,
-                ),
-              'Mobile > Discover > Detail > Provider',
-            ),
-            handle: { meta: communityDetailRouteMeta.provider },
-            path: 'provider/:slug',
-          },
-          {
-            element: dynamicElement(
-              () => import('@/routes/(main)/community/(detail)/mcp').then((m) => m.MobileMcpPage),
-              'Mobile > Discover > Detail > MCP',
-            ),
-            handle: { meta: communityDetailRouteMeta.mcp },
-            path: 'mcp/:slug',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/skill').then((m) => m.MobileSkillPage),
-              'Mobile > Discover > Detail > Skill',
-            ),
-            handle: { meta: communityDetailRouteMeta.skill },
-            path: 'skill/:slug',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/group_agent').then(
-                  (m) => m.MobileGroupAgentDetailPage,
-                ),
-              'Mobile > Discover > Detail > Group Agent',
-            ),
-            handle: { meta: communityDetailRouteMeta.groupAgent },
-            path: 'group_agent/:slug',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/user').then(
-                  (m) => m.MobileUserDetailPage,
-                ),
-              'Mobile > Discover > Detail > User',
-            ),
-            handle: { meta: communityDetailRouteMeta.user },
-            path: 'user/:slug',
-          },
-          {
-            element: dynamicElement(
-              () =>
-                import('@/routes/(main)/community/(detail)/organization').then(
-                  (m) => m.MobileOrganizationDetailPage,
-                ),
-              'Mobile > Discover > Detail > Organization',
-            ),
-            handle: { meta: communityDetailRouteMeta.user },
-            path: 'org/:slug',
-          },
-        ],
-        element: dynamicElement(
-          () => import('@/routes/(mobile)/community/(detail)/_layout'),
-          'Mobile > Discover > Detail > Layout',
-        ),
-        handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('detail') }) },
-      },
-    ],
-    element: dynamicElement(
-      () => import('@/routes/(mobile)/community/_layout'),
-      'Mobile > Discover > Layout',
-      { preloadId: 'mobile-community' },
-    ),
-    errorElement: <ErrorBoundary />,
-    path: MARKETPLACE_SEGMENT,
-  },
-  ...legacyCommunityRoutes,
+  ...legacyMarketplaceRoutes,
 
   // Agents view-all route (flat list of workspace/private agents)
   {
@@ -375,7 +164,7 @@ export const mobileRoutes: RouteObject[] = [
             path: 'creds',
           },
           { element: <LegacySandboxStorageRedirect />, path: 'drive' },
-          ...legacySettingsMarketplaceRedirects,
+          ...createToolSettingsRoutes((tab) => createSettingsTitleRouteMeta(tab as SettingsTabs)),
           ...mobileSettingsMemoryRedirects,
           // Every known tab gets a static segment: `/settings/memory` and
           // `/:workspaceSlug/memory` (or `/agent`, `/image`, …) tie on route

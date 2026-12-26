@@ -8,7 +8,7 @@ const RESTRICTED = { canEditPolicy: false, canManage: false, memberManage: 'admi
 
 describe('resolveConnectorManagePolicyView', () => {
   it('shows nothing outside a workspace', () => {
-    for (const variant of ['column', 'page', 'toolbar'] as const)
+    for (const variant of ['page', 'toolbar'] as const)
       expect(resolveConnectorManagePolicyView(undefined, variant)).toBe('none');
   });
 
@@ -23,12 +23,7 @@ describe('resolveConnectorManagePolicyView', () => {
   });
 
   it('stays silent for a member allowed to manage', () => {
-    for (const variant of ['column', 'page', 'toolbar'] as const)
+    for (const variant of ['page', 'toolbar'] as const)
       expect(resolveConnectorManagePolicyView(MEMBER, variant)).toBe('none');
-  });
-
-  it('keeps both states in the sidebar column strip', () => {
-    expect(resolveConnectorManagePolicyView(OWNER, 'column')).toBe('select');
-    expect(resolveConnectorManagePolicyView(RESTRICTED, 'column')).toBe('notice');
   });
 });

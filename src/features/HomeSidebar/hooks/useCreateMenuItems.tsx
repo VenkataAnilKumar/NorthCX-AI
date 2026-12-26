@@ -2,14 +2,7 @@ import type { ItemType } from '@lobehub/ui';
 import { Icon, toast } from '@lobehub/ui';
 import { GroupBotSquareIcon } from '@lobehub/ui/icons';
 import type { SFSymbol } from '@northcx/electron-client-ipc';
-import {
-  BotIcon,
-  FileTextIcon,
-  FolderCogIcon,
-  FolderPlus,
-  ListPlusIcon,
-  Store,
-} from 'lucide-react';
+import { BotIcon, FileTextIcon, FolderCogIcon, FolderPlus, ListPlusIcon } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWRMutation from 'swr/mutation';
@@ -232,26 +225,6 @@ export const useCreateMenuItems = () => {
   );
 
   /**
-   * Add market agent menu item
-   */
-  const createMarketAgentMenuItem = useCallback(
-    (): MenuItem => ({
-      icon: <Icon icon={Store} />,
-      disabled: !canCreate,
-      key: 'addAgentFromMarket',
-      label: t('addAgentFromMarket'),
-      sfSymbol: 'bag',
-      onClick: (info) => {
-        info.domEvent?.stopPropagation();
-        if (!canCreate) return;
-
-        navigate('/marketplace/agent');
-      },
-    }),
-    [canCreate, navigate, t],
-  );
-
-  /**
    * Open the complete Agent list, where shared Agents can be added to the
    * caller's sidebar without mutating the Agent itself.
    */
@@ -381,9 +354,6 @@ export const useCreateMenuItems = () => {
 
   /**
    * Top-level create menu shown by the Agent section and header add buttons.
-   *
-   * Regression example: the Agent section + menu used to expose only local creation actions,
-   * so users had no visible entry to `/marketplace/agent`.
    */
   const createTopLevelMenuItems = useCallback((): ItemType[] => {
     return [
@@ -391,14 +361,8 @@ export const useCreateMenuItems = () => {
       createGroupChatMenuItem(),
       { type: 'divider' as const },
       createAgentListMenuItem(),
-      createMarketAgentMenuItem(),
     ];
-  }, [
-    createAgentListMenuItem,
-    createAgentMenuItem,
-    createGroupChatMenuItem,
-    createMarketAgentMenuItem,
-  ]);
+  }, [createAgentListMenuItem, createAgentMenuItem, createGroupChatMenuItem]);
 
   return {
     configMenuItem,
@@ -408,7 +372,6 @@ export const useCreateMenuItems = () => {
     createGroupChatMenuItem,
     createGroupFromTemplate,
     createGroupWithMembers,
-    createMarketAgentMenuItem,
     createPage,
     createPageMenuItem,
     createSessionGroupMenuItem,

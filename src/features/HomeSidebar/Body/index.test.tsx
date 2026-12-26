@@ -28,7 +28,6 @@ const mocks = vi.hoisted(() => ({
   activeTab: 'home',
   globalState: undefined as unknown as MockGlobalState,
   navLayout: {
-    bottomMenuItems: [] as MockNavItem[],
     topNavItems: [] as MockNavItem[],
   },
   updateSystemStatus: vi.fn(),
@@ -148,7 +147,6 @@ beforeEach(() => {
   mocks.activeTab = 'home';
   mocks.updateSystemStatus.mockReset();
   mocks.navLayout = {
-    bottomMenuItems: [],
     topNavItems: [],
   };
   mocks.globalState = {
@@ -205,13 +203,10 @@ describe('Home sidebar body', () => {
 
   it('renders items strictly in sidebarItems order as one continuous list', () => {
     mocks.navLayout = {
-      bottomMenuItems: [
-        { key: 'skills', title: 'Skills', url: '/skills' },
-        { key: 'community', title: 'Marketplace', url: '/community' },
-      ],
       topNavItems: [
         { key: 'pages', title: 'Pages', url: '/page' },
         { key: 'dashboard', title: 'Boards', url: '/dashboard' },
+        { key: 'skills', title: 'Skills', url: '/skills' },
       ],
     };
     mocks.globalState.status.sidebarItems = [
@@ -221,27 +216,27 @@ describe('Home sidebar body', () => {
       '__spacer__',
       'skills',
       'dashboard',
-      'community',
     ];
 
     render(<Body />);
 
     const children = Array.from(screen.getByTestId('sidebar-body').children);
     // A saved `__spacer__` no longer pushes the links after it to the bottom.
-    expect(children).toHaveLength(6);
+    expect(children).toHaveLength(5);
     expect(children[0]).toHaveTextContent('Pages');
     expect(children[1]).toContainElement(screen.getByTestId('sidebar-item-agent'));
     expect(children[1]).toContainElement(screen.getByTestId('sidebar-channels'));
     expect(children[2]).toHaveTextContent('Skills');
     expect(children[3]).toHaveTextContent('Boards');
-    expect(children[4]).toHaveTextContent('Marketplace');
-    expect(children[5]).toHaveAttribute('data-testid', 'sidebar-more');
+    expect(children[4]).toHaveAttribute('data-testid', 'sidebar-more');
   });
 
   it('keeps a top item dragged below the sections in its new position', () => {
     mocks.navLayout = {
-      bottomMenuItems: [{ key: 'skills', title: 'Skills', url: '/skills' }],
-      topNavItems: [{ key: 'dashboard', title: 'Boards', url: '/dashboard' }],
+      topNavItems: [
+        { key: 'dashboard', title: 'Boards', url: '/dashboard' },
+        { key: 'skills', title: 'Skills', url: '/skills' },
+      ],
     };
     // User dragged `dashboard` from the top section to sit after `skills`.
     mocks.globalState.status.sidebarItems = [
@@ -265,16 +260,16 @@ describe('Home sidebar body', () => {
 
   it('moves hidden nav links into More, placed after the last nav link', () => {
     mocks.navLayout = {
-      bottomMenuItems: [
+      topNavItems: [
+        { key: 'dashboard', title: 'Boards', url: '/dashboard' },
         { key: 'skills', title: 'Skills', url: '/skills' },
-        { key: 'community', title: 'Marketplace', url: '/community' },
+        { key: 'pages', title: 'Pages', url: '/page' },
       ],
-      topNavItems: [{ key: 'dashboard', title: 'Boards', url: '/dashboard' }],
     };
     mocks.globalState.status.sidebarItems = [
       'dashboard',
       'skills',
-      'community',
+      'pages',
       'recents',
       'agent',
     ];
@@ -289,7 +284,7 @@ describe('Home sidebar body', () => {
     const children = Array.from(screen.getByTestId('sidebar-body').children);
 
     expect(children[0]).toHaveTextContent('Boards');
-    expect(children[1]).toHaveTextContent('Marketplace');
+    expect(children[1]).toHaveTextContent('Pages');
     expect(children[2]).toHaveAttribute('data-testid', 'sidebar-more');
     expect(children[2]).toHaveTextContent('Skills');
     expect(children[3]).toContainElement(screen.getByTestId('sidebar-item-agent'));
@@ -310,14 +305,21 @@ describe('Home sidebar body', () => {
     expect(screen.queryByText('Files')).toBeNull();
   });
 
-  it('adds Skills and Memory to More for a layout saved before them, and skips a removed page', () => {
-    mocks.navLayout.bottomMenuItems = [
+  it('adds Skills and Memory to More for a layout saved before them, and skips removed pages', () => {
+    mocks.navLayout.topNavItems = [
       { key: 'skills', title: 'Skills', url: '/skills' },
       { activeTab: 'memory', key: 'memories', title: 'Memory', url: '/memory' },
-      { key: 'community', title: 'Marketplace', url: '/community' },
+      { key: 'dashboard', title: 'Boards', url: '/dashboard' },
     ];
-    // `image` was the picture-making page; layouts saved before its removal still list it.
-    mocks.globalState.status.sidebarItems = ['image', 'community', 'recents', 'agent'];
+    // `image` was the picture-making page and `community` the Marketplace; layouts saved
+    // before their removal still list them.
+    mocks.globalState.status.sidebarItems = [
+      'image',
+      'community',
+      'dashboard',
+      'recents',
+      'agent',
+    ];
     mocks.globalState.status.hiddenSidebarSections = [
       CHANNELS_HIDDEN_BY_DEFAULT,
       'image',
@@ -327,7 +329,7 @@ describe('Home sidebar body', () => {
     render(<Body />);
 
     expect(screen.getByTestId('sidebar-more')).toHaveTextContent('Skills,Memory');
-    expect(screen.getByText('Marketplace')).toBeInTheDocument();
+    expect(screen.getByText('Boards')).toBeInTheDocument();
   });
 
   it('keeps Channels between adjacent sections in the same spacing group with its own accordion', () => {

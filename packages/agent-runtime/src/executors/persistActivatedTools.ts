@@ -16,13 +16,13 @@ export interface ActivationResultEntry {
 const SKILLS_IDENTIFIER = 'builtin-skills';
 const SKILL_STORE_IDENTIFIER = 'northcx-skill-store';
 const ACTIVATOR_IDENTIFIER = 'northcx-activator';
-const SKILL_STORE_IMPORT_APIS = new Set(['importFromMarket', 'importSkill']);
+const SKILL_STORE_IMPORT_API = 'importSkill';
 
 const shouldAutoActivateSkillsTool = (result: ActivationResultEntry): boolean => {
   if (!result.isSuccess) return false;
   if (
     result.toolCall.identifier === SKILL_STORE_IDENTIFIER &&
-    SKILL_STORE_IMPORT_APIS.has(result.toolCall.apiName)
+    result.toolCall.apiName === SKILL_STORE_IMPORT_API
   ) {
     return true;
   }

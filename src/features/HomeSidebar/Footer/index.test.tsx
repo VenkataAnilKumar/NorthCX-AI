@@ -108,7 +108,6 @@ const renderFooter = async ({
   }));
   function createNavLayoutState() {
     return {
-      bottomMenuItems: [],
       footer: {
         hideGitHub,
         layout: 'compact',

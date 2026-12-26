@@ -497,7 +497,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       welcome_suggest: true,
       knowledge_base: false,
       auth_captcha: true,
-      market: true,
       speech_to_text: true,
       commercial_hide_github: false,
       commercial_hide_docs: true,
@@ -513,7 +512,6 @@ describe('mapFeatureFlagsEnvToState', () => {
       showWelcomeSuggest: true,
       enableKnowledgeBase: false,
       enableAuthCaptcha: true,
-      showMarket: true,
       enableSTT: true,
       hideGitHub: false,
       hideDocs: true,
@@ -566,14 +564,14 @@ describe('mapFeatureFlagsEnvToState', () => {
       edit_agent: ['user-123'],
       create_session: true,
       dalle: false,
-      market: ['user-456'],
+      topic_preview: ['user-456'],
       knowledge_base: ['user-123', 'user-789'],
     };
 
     const mappedState = mapFeatureFlagsEnvToState(config, userId);
 
     expect(mappedState.isAgentEditable).toBe(true);
-    expect(mappedState.showMarket).toBe(false);
+    expect(mappedState.enableTopicPreview).toBe(false);
     expect(mappedState.enableKnowledgeBase).toBe(true);
   });
 

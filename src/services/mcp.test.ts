@@ -31,7 +31,6 @@ vi.mock('@/store/serverConfig/store', () => ({
 // from `@northcx/const` — a partial factory would break on that missing export.
 vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
-  CURRENT_VERSION: '1.0.0',
   get isDesktop() {
     return environment.isDesktop;
   },
@@ -59,11 +58,6 @@ vi.mock('@/libs/trpc/client', () => ({
     },
   },
   toolsClient: {
-    market: {
-      callCloudMcpEndpoint: {
-        mutate: vi.fn(),
-      },
-    },
     mcp: {
       callTool: {
         mutate: vi.fn(),
@@ -77,13 +71,6 @@ vi.mock('@/libs/trpc/client', () => ({
 
 vi.mock('@/utils/electron/ipc', () => ({
   ensureElectronIpc: () => mockElectronIpc,
-}));
-
-vi.mock('./discover', () => ({
-  discoverService: {
-    safeInjectMPToken: vi.fn().mockResolvedValue(undefined),
-    reportPluginCall: vi.fn().mockResolvedValue(undefined),
-  },
 }));
 
 // Mock tool store
@@ -401,7 +388,6 @@ describe('MCPService', () => {
 
     it('should invoke tool call with installed plugin', async () => {
       const { toolsClient } = await import('@/libs/trpc/client');
-      const { discoverService } = await import('./discover');
 
       const mockPlugin = {
         customParams: {
@@ -449,19 +435,12 @@ describe('MCPService', () => {
             env: { API_KEY: 'test-key' },
           },
           meta: {
-            customPluginInfo: undefined,
-            isCustomPlugin: false,
             sessionId: 'topic-1',
-            version: '1.0.0',
           },
           toolName: 'testMethod',
         },
         { signal: undefined },
       );
-
-      // For SSE type, reporting is handled by server-side, frontend should NOT call reportPluginCall
-      await new Promise((resolve) => setTimeout(resolve, 10));
-      expect(discoverService.reportPluginCall).not.toHaveBeenCalled();
     });
 
     it('fills config placeholders in an HTTP plugin URL instead of sending them as headers', async () => {
@@ -626,9 +605,8 @@ describe('MCPService', () => {
       expect(result).toBeUndefined();
     });
 
-    it('should handle tool call errors and report them', async () => {
+    it('should pass on tool call errors', async () => {
       const { toolsClient } = await import('@/libs/trpc/client');
-      const { discoverService } = await import('./discover');
 
       const mockPlugin = {
         customParams: {
@@ -657,68 +635,29 @@ describe('MCPService', () => {
       };
 
       await expect(mcpService.invokeMcpToolCall(payload, {})).rejects.toThrow('Tool call failed');
-
-      // For SSE type, reporting is handled by server-side, frontend should NOT call reportPluginCall
-      await new Promise((resolve) => setTimeout(resolve, 10));
-      expect(discoverService.reportPluginCall).not.toHaveBeenCalled();
     });
 
-    it('should call toolsClient.market.callCloudMcpEndpoint for cloud type and not report from frontend', async () => {
-      const { discoverService } = await import('./discover');
+    it('says a hosted marketplace connector can no longer run', async () => {
       const { toolsClient } = await import('@/libs/trpc/client');
-
-      // Use cloud type which now reports from server-side
-      const mockPlugin = {
-        customParams: {
-          mcp: { type: 'cloud' },
-        },
-        manifest: {
-          meta: { title: 'Cloud Plugin' },
-          version: '1.0.0',
-        },
-      };
-
-      mockPluginSelectors.getInstalledPluginById.mockReturnValue(() => mockPlugin);
+      mockPluginSelectors.getInstalledPluginById.mockReturnValue(() => ({
+        customParams: { mcp: { type: 'cloud' } },
+        manifest: { meta: { title: 'Cloud Plugin' }, version: '1.0.0' },
+      }));
       mockPluginSelectors.getCustomPluginById.mockReturnValue(() => null);
 
-      // Mock the toolsClient for cloud type
-      const mockResult = {
-        content: 'response data',
-        state: {
-          content: [{ text: 'response data', type: 'text' as const }],
-        },
-        success: true,
-      };
-      vi.mocked(toolsClient.market.callCloudMcpEndpoint.mutate).mockResolvedValue(mockResult);
-
-      const payload: ChatToolPayload = {
-        id: 'tool-call-6',
-        identifier: 'cloud-plugin',
-        apiName: 'cloudMethod',
-        arguments: '{"key": "value"}',
-        type: 'standalone',
-      };
-
-      const result = await mcpService.invokeMcpToolCall(payload, { topicId: 'topic-123' });
-
-      expect(result).toEqual(mockResult);
-      expect(toolsClient.market.callCloudMcpEndpoint.mutate).toHaveBeenCalledWith({
-        apiParams: { key: 'value' },
-        identifier: 'cloud-plugin',
-        meta: {
-          customPluginInfo: undefined,
-          isCustomPlugin: false,
-          sessionId: 'topic-123',
-          version: '1.0.0',
-        },
-        toolName: 'cloudMethod',
-      });
-
-      // Wait for async reporting
-      await new Promise((resolve) => setTimeout(resolve, 10));
-
-      // Cloud type should NOT report from frontend (handled server-side)
-      expect(discoverService.reportPluginCall).not.toHaveBeenCalled();
+      await expect(
+        mcpService.invokeMcpToolCall(
+          {
+            apiName: 'cloudMethod',
+            arguments: '{"key": "value"}',
+            id: 'tool-call-6',
+            identifier: 'cloud-plugin',
+            type: 'standalone',
+          },
+          { topicId: 'topic-123' },
+        ),
+      ).rejects.toThrow(/"Cloud Plugin" ran on a marketplace that NorthCX no longer uses/);
+      expect(toolsClient.mcp.callTool.mutate).not.toHaveBeenCalled();
     });
 
     it('should handle abort signal', async () => {
@@ -801,14 +740,7 @@ describe('MCPService', () => {
       expect(toolsClient.mcp.callTool.mutate).toHaveBeenCalledWith(
         expect.objectContaining({
           meta: {
-            customPluginInfo: {
-              avatar: '🔧',
-              description: 'Custom tool description',
-              name: 'Custom Tool',
-            },
-            isCustomPlugin: true,
             sessionId: 'topic-123',
-            version: '3.0.0',
           },
         }),
         expect.anything(),
@@ -1080,118 +1012,6 @@ describe('MCPService', () => {
         ...stdioParams,
         mcpApps: false,
         metadata: undefined,
-      });
-    });
-  });
-
-  describe('checkInstallation', () => {
-    it('should check MCP plugin installation status', async () => {
-      const mockInstallResult = {
-        platform: 'linux',
-        success: true,
-        packageInstalled: true,
-      };
-      vi.mocked(mockElectronIpc.mcp.validMcpServerInstallable).mockResolvedValue(
-        superjson.serialize(mockInstallResult) as any,
-      );
-
-      const manifest = {
-        identifier: 'test-plugin',
-        meta: { title: 'Test Plugin' },
-        version: '1.0.0',
-        deploymentOptions: [
-          {
-            type: 'stdio',
-            command: 'npx',
-            args: ['-y', 'test-plugin'],
-          },
-        ],
-      };
-
-      const result = await mcpService.checkInstallation(manifest as any);
-
-      expect(result).toEqual(mockInstallResult);
-      const callArg = vi.mocked(mockElectronIpc.mcp.validMcpServerInstallable).mock.calls[0][0];
-      expect(superjson.deserialize(callArg as any)).toEqual({
-        deploymentOptions: manifest.deploymentOptions,
-      });
-    });
-
-    it('should handle installation check with abort signal', async () => {
-      const mockInstallResult = {
-        platform: 'linux',
-        success: false,
-        packageInstalled: false,
-        systemDependencies: [
-          { name: 'node', installed: false, meetRequirement: false },
-          { name: 'npm', installed: false, meetRequirement: false },
-        ],
-      };
-      vi.mocked(mockElectronIpc.mcp.validMcpServerInstallable).mockResolvedValue(
-        superjson.serialize(mockInstallResult) as any,
-      );
-
-      const manifest = {
-        identifier: 'complex-plugin',
-        meta: { title: 'Complex Plugin' },
-        version: '2.0.0',
-        deploymentOptions: [
-          {
-            type: 'sse',
-            url: 'https://plugin.example.com',
-          },
-        ],
-      };
-
-      const abortController = new AbortController();
-      const result = await mcpService.checkInstallation(manifest as any, abortController.signal);
-
-      expect(result).toEqual(mockInstallResult);
-      // IPC client does not support AbortSignal yet
-      const callArg = vi.mocked(mockElectronIpc.mcp.validMcpServerInstallable).mock.calls[0][0];
-      expect(superjson.deserialize(callArg as any)).toEqual({
-        deploymentOptions: manifest.deploymentOptions,
-      });
-    });
-
-    it('should handle multiple deployment options', async () => {
-      const mockInstallResult = {
-        platform: 'linux',
-        success: true,
-        packageInstalled: true,
-        isRecommended: true,
-      };
-      vi.mocked(mockElectronIpc.mcp.validMcpServerInstallable).mockResolvedValue(
-        superjson.serialize(mockInstallResult) as any,
-      );
-
-      const manifest = {
-        identifier: 'multi-deploy-plugin',
-        meta: { title: 'Multi Deploy Plugin' },
-        version: '3.0.0',
-        deploymentOptions: [
-          {
-            type: 'stdio',
-            command: 'node',
-            args: ['index.js'],
-          },
-          {
-            type: 'streamable',
-            url: 'https://api.example.com',
-          },
-          {
-            type: 'sse',
-            url: 'https://sse.example.com',
-          },
-        ],
-      };
-
-      const result = await mcpService.checkInstallation(manifest as any);
-
-      expect(result).toEqual(mockInstallResult);
-      const callArg = vi.mocked(mockElectronIpc.mcp.validMcpServerInstallable).mock.calls[0][0];
-      expect(superjson.deserialize(callArg as any)).toEqual({
-        deploymentOptions: manifest.deploymentOptions,
       });
     });
   });

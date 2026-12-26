@@ -12,7 +12,7 @@ describe('featureFlagsSelectors', () => {
         ...mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS),
         isAgentEditable: false,
         showProvider: true,
-        showMarket: true,
+        enableTopicPreview: true,
         enableAgentShare: true,
       },
     });
@@ -21,7 +21,7 @@ describe('featureFlagsSelectors', () => {
 
     expect(result.isAgentEditable).toBe(false);
     expect(result.showProvider).toBe(true);
-    expect(result.showMarket).toBe(true);
+    expect(result.enableTopicPreview).toBe(true);
     expect(result.enableAgentShare).toBe(true);
   });
 });

@@ -8,9 +8,6 @@ import { memo, useMemo } from 'react';
 
 import PluginAvatar from '@/components/Plugins/PluginAvatar';
 import { ICON_SIZE } from '@/const/iconSize';
-import { useIsDark } from '@/hooks/useIsDark';
-import { useDiscoverStore } from '@/store/discover';
-import { pluginSelectors as discoverPluginSelectors } from '@/store/discover/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import {
@@ -62,7 +59,6 @@ export interface ToolTagProps {
  * Unlike PluginTag, this component is not closable and is designed for display-only purposes.
  */
 const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
-  const isDarkMode = useIsDark();
   const isCompact = variant === 'compact';
 
   // Get local plugin lists
@@ -72,9 +68,6 @@ const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
   // Composio related state
   const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
   const isComposioEnabledInEnv = useServerConfigStore(serverConfigSelectors.enableComposio);
-
-  // Check if plugin is installed
-  const isInstalled = useToolStore(pluginSelectors.isPluginInstalled(identifier));
 
   // Try to find in local lists first (including Composio)
   const localMeta = useMemo(() => {
@@ -116,24 +109,12 @@ const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
     return null;
   }, [identifier, builtinList, installedPluginList, isComposioEnabledInEnv, allComposioServers]);
 
-  // Fetch from remote if not found locally
-  const usePluginDetail = useDiscoverStore((s) => s.useFetchPluginDetail);
-  const { isLoading, queryKey } = usePluginDetail({
-    identifier: !localMeta && !isInstalled ? identifier : undefined,
-    withManifest: false,
-  });
-  // The replica view of this identifier; the sync hook only reports the fetch flags.
-  const remoteData = useDiscoverStore(discoverPluginSelectors.pluginDetail(queryKey));
-
   // Determine final metadata
   const meta = localMeta || {
-    avatar: remoteData?.avatar,
-    isInstalled: false,
-    title: remoteData?.title || identifier,
+    avatar: undefined,
+    title: identifier,
     type: 'plugin' as const,
   };
-
-  const displayTitle = isLoading ? 'Loading...' : meta.title;
 
   // Render icon based on type
   const renderIcon = () => {
@@ -161,7 +142,7 @@ const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
       icon={renderIcon()}
       variant={isCompact ? 'borderless' : 'filled'}
     >
-      {displayTitle}
+      {meta.title}
     </Tag>
   );
 });

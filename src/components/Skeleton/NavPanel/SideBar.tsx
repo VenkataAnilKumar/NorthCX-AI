@@ -79,14 +79,12 @@ const SkeletonRows = ({
   count,
   seed = 0,
   paddingBlock = 1,
-  gap = 1,
 }: {
   count: number;
-  gap?: number;
   paddingBlock?: number;
   seed?: number;
 }) => (
-  <Flexbox gap={gap} paddingBlock={paddingBlock}>
+  <Flexbox gap={1} paddingBlock={paddingBlock}>
     {Array.from({ length: count }).map((_, index) => (
       <SkeletonNavItem key={index} width={ITEM_WIDTHS[(seed * 3 + index) % ITEM_WIDTHS.length]} />
     ))}
@@ -100,7 +98,6 @@ export interface NavSkeletonShape {
   groupTitleHeight?: number;
   headerVariant?: SideBarHeaderVariant;
   leadingRows?: number;
-  navGap?: number;
   navRows?: number;
   search?: boolean;
 }
@@ -112,7 +109,6 @@ export const NavSideBarSkeleton = ({
   groupTitleHeight,
   headerVariant = 'breadcrumb',
   leadingRows = 0,
-  navGap = 1,
   navRows = 0,
   search = false,
 }: NavSkeletonShape) => {
@@ -130,7 +126,7 @@ export const NavSideBarSkeleton = ({
           flex={'none'}
           paddingInline={panelPaddingInline}
         >
-          <SkeletonRows count={navRows} gap={navGap} paddingBlock={0} />
+          <SkeletonRows count={navRows} paddingBlock={0} />
         </Flexbox>
       )}
       {hasBody && (
@@ -175,18 +171,14 @@ export const NavSideBarSkeleton = ({
 
 export const NAV_SKELETON_SHAPES: Record<string, NavSkeletonShape> = {
   'agent': { groups: [0, 12], headerVariant: 'title', navRows: 5 },
-  'discover': { navRows: 6 },
   'group': { groups: [3, 8], headerVariant: 'title' },
   'home': { bodyGap: 1, groups: [5, 7, 3], headerVariant: 'title', leadingRows: 2, navRows: 2 },
-  'image': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
   'memory': { navRows: 7 },
-  'music': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
   'page': { bodyGap: 1, groups: [12], headerVariant: 'title', navRows: 1 },
   'resource': { bodyPaddingBlock: 8, groups: [5], navRows: 6 },
   'resourceLibrary': { bodyPaddingBlock: 8, groups: [6], search: true },
   'skills': { bodyPaddingBlock: 8, groups: [3, 4] },
   'settings': { bodyGap: 4, groups: [6, 5, 8, 3], groupTitleHeight: 27, search: true },
-  'video': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
   'workspace-settings': { groups: [5, 5, 6, 3], groupTitleHeight: 27 },
 };
 

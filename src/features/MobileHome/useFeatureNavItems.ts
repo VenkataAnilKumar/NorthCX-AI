@@ -6,14 +6,9 @@ import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspa
 import { type NavItem, useNavLayout } from '@/hooks/useNavLayout';
 import { SidebarTabKey } from '@/store/global/initialState';
 
-// The tab bar already covers home / chat / community, and the home page has
+// The tab bar already covers home and chat, and the home page has
 // its own search bar.
-const HIDDEN_KEYS = new Set<string>([
-  'search',
-  SidebarTabKey.Home,
-  SidebarTabKey.Community,
-  SidebarTabKey.Chat,
-]);
+const HIDDEN_KEYS = new Set<string>(['search', SidebarTabKey.Home, SidebarTabKey.Chat]);
 
 /**
  * The desktop sidebar's destinations (tasks, resources, pages, memory, …) for the mobile home shortcuts. Built from `useNavLayout`, so
@@ -22,11 +17,11 @@ const HIDDEN_KEYS = new Set<string>([
  */
 export const useFeatureNavItems = (): NavItem[] => {
   const { t } = useTranslation('common');
-  const { topNavItems, bottomMenuItems } = useNavLayout();
+  const { topNavItems } = useNavLayout();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
 
   return useMemo(() => {
-    const navItems: NavItem[] = [...topNavItems, ...bottomMenuItems].filter(
+    const navItems: NavItem[] = topNavItems.filter(
       (item) => !item.hidden && item.url && !HIDDEN_KEYS.has(item.key),
     );
 
@@ -41,5 +36,5 @@ export const useFeatureNavItems = (): NavItem[] => {
       });
 
     return navItems;
-  }, [activeWorkspaceSlug, bottomMenuItems, t, topNavItems]);
+  }, [activeWorkspaceSlug, t, topNavItems]);
 };

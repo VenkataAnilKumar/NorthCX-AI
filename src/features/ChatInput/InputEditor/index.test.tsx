@@ -46,8 +46,8 @@ const mocks = vi.hoisted(() => {
       provider: 'openai',
     },
     mention: {
-      /** Offer Market skills, which turns the mention menu on. */
-      marketSkills: false,
+      /** One category is enough to turn the mention menu on. */
+      categories: [] as { id: string; items: unknown[]; label: string }[],
       /** `enabled` of every `MentionSourceSync` render, in order. */
       syncEnabled: [] as boolean[],
     },
@@ -270,32 +270,12 @@ vi.mock('./useLocalFileTag', () => ({
     searchLocalFiles: vi.fn(async () => []),
   }),
 }));
-vi.mock('@/services/mentionMarketInstall', () => ({
-  prepareMentionedMarketAgent: vi.fn(),
-  prepareMentionedMarketSkill: vi.fn(),
-}));
-vi.mock('./marketMentionItems', () => ({
-  searchMarketForMention: vi.fn(async () => ({ agents: [], skills: [] })),
-  toMarketAgentItem: vi.fn(),
-  toMarketSkillItem: vi.fn(),
-}));
 vi.mock('./useMentionCategories', () => ({
   MentionSourceSync: ({ enabled }: { enabled: boolean }) => {
     mocks.mention.syncEnabled.push(enabled);
     return null;
   },
-  useMentionCategories: () => ({
-    categories: [],
-    market: {
-      agentCategory: undefined,
-      agentVisibility: 'public',
-      agents: false,
-      installedAgentSources: new Set(),
-      installedSkills: new Set(),
-      skillCategory: { icon: null, id: 'skill', label: 'Skills' },
-      skills: mocks.mention.marketSkills,
-    },
-  }),
+  useMentionCategories: () => mocks.mention.categories,
 }));
 
 describe('ChatInput InputEditor', () => {
@@ -305,7 +285,7 @@ describe('ChatInput InputEditor', () => {
     platform.isMobile = false;
     userSettings.enablePasteAutoConvert = true;
     mocks.inputCompletionConfig.enabled = false;
-    mocks.mention.marketSkills = false;
+    mocks.mention.categories = [];
     mocks.mention.syncEnabled = [];
     mocks.inputCompletionConfig.model = 'gpt-4o-mini';
     mocks.inputCompletionConfig.provider = 'openai';
@@ -434,8 +414,10 @@ describe('ChatInput InputEditor', () => {
 
   it('starts the mention source syncs only when the mention menu first opens', async () => {
     // Mentions are rare; opening a conversation must not fetch the menu's
-    // market and installed-skill lists or re-render the editor for them.
-    mocks.mention.marketSkills = true;
+    // skill lists or re-render the editor for them.
+    mocks.mention.categories = [
+      { id: 'skill', items: [{ key: 'skill-a', label: 'A' }], label: 'Skills' },
+    ];
     render(<InputEditor />);
 
     expect(mocks.mention.syncEnabled).not.toContain(true);

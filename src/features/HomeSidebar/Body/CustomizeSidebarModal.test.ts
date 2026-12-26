@@ -10,13 +10,8 @@ describe('CustomizeSidebarModal', () => {
 
   it('offers only what can be moved: the pinned rows and retired entries are not listed', () => {
     const ids = getSortableSidebarItemIds(false);
-    for (const id of ['tasks', 'resource', 'image', 'skills', 'memories'])
+    for (const id of ['tasks', 'resource', 'community', 'image', 'skills', 'memories'])
       expect(ids.has(id)).toBe(false);
-  });
-
-  it('offers the Marketplace only while the market is on', () => {
-    expect(getSortableSidebarItemIds(false).has('community')).toBe(false);
-    expect(getSortableSidebarItemIds(false, { showMarket: true }).has('community')).toBe(true);
   });
 
   it('offers Channels, hideable, only while Channels are enabled', () => {

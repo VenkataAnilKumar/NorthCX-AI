@@ -1,17 +1,10 @@
-import { MARKETPLACE_INSTALLED_CONNECTORS_PATH } from '@/features/Marketplace/paths';
-import {
-  encodeMobileSelection,
-  MOBILE_SELECTION_PARAM,
-} from '@/features/Settings/skill/mobileSelection';
+import { buildConnectorDetailPath, CONNECTOR_SETTINGS_PATH } from '@/features/Settings/skill/paths';
 
 export interface ConnectorRef {
   /** Set when an agent owns the connector rather than the user. */
   agentId?: string | null;
   identifier: string;
 }
-
-// The Connectors page moved from `/settings/connector` to the Marketplace.
-const CONNECTOR_SETTINGS = MARKETPLACE_INSTALLED_CONNECTORS_PATH;
 
 /**
  * Where to send the user to fix a connector: straight to its detail on the
@@ -25,13 +18,7 @@ const CONNECTOR_SETTINGS = MARKETPLACE_INSTALLED_CONNECTORS_PATH;
  * the list, where the connector sits under Agent Connectors.
  */
 export const connectorSettingsPath = (connector?: ConnectorRef | null) => {
-  if (!connector?.identifier || connector.agentId) return CONNECTOR_SETTINGS;
+  if (!connector?.identifier || connector.agentId) return CONNECTOR_SETTINGS_PATH;
 
-  const params = new URLSearchParams({
-    [MOBILE_SELECTION_PARAM]: encodeMobileSelection({
-      identifier: connector.identifier,
-      type: 'mcp-connector',
-    }),
-  });
-  return `${CONNECTOR_SETTINGS}?${params.toString()}`;
+  return buildConnectorDetailPath(connector.identifier, 'mcp-connector');
 };

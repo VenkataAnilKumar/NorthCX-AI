@@ -48,8 +48,6 @@ export const WORKSPACE_SETTINGS_TABS: ReadonlySet<string> = new Set([
   // redirect, so prefixed deep-links still land on `/:slug/settings/conversation`.
   'chat-preference',
   'coding-plans',
-  // Legacy alias: connectors moved to `/marketplace/connector`; the routers keep
-  // a redirect, so prefixed deep-links land on `/:slug/marketplace/connector`.
   'connector',
   // Personal conversation preferences, reachable by every member.
   'conversation',
@@ -62,11 +60,13 @@ export const WORKSPACE_SETTINGS_TABS: ReadonlySet<string> = new Set([
   'drive',
   'general',
   'hotkey',
-  // Legacy alias: integrations moved to `/marketplace/connector`; the routers
-  // keep a redirect, and the install callbacks still return here.
+  // Legacy alias: integrations are connectors now; the routers keep a redirect,
+  // and the install callbacks still return here.
   'integrations',
   'labels',
   'labs',
+  // Legacy alias: MCP servers are connectors now; the routers keep a redirect.
+  'mcp',
   'members',
   // Legacy settings bookmarks redirect to the app within the same workspace.
   'messenger',
@@ -76,8 +76,6 @@ export const WORKSPACE_SETTINGS_TABS: ReadonlySet<string> = new Set([
   'profile',
   'provider',
   'service-model',
-  // Legacy alias: installed skills moved to `/marketplace/skill/installed`; the
-  // routers keep a redirect from `/:slug/settings/skill`.
   'skill',
   'statistics',
   // Legacy alias for `statistics` — the routers keep a redirect, so prefixed

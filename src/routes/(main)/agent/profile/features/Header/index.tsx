@@ -10,7 +10,6 @@ import {
   Settings2Icon,
   Share2Icon,
   Trash,
-  UploadCloud,
   UserRound,
   UsersIcon,
 } from 'lucide-react';
@@ -25,7 +24,6 @@ import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorks
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import AgentBreadcrumb from '@/features/AgentBreadcrumb';
 import { confirmRemoveAgent } from '@/features/AgentDeleteConfirm';
-import { useAgentMarketSubmission } from '@/features/AgentMarketSubmission/useAgentMarketSubmission';
 import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
 import { type AgentProfileTab } from '@/features/AgentProfileTabs/tabOptions';
 import NavHeader from '@/features/NavHeader';
@@ -48,9 +46,6 @@ import { isMobileSurface } from '@/utils/mobileSurface';
 import { sanitizeFileName } from '@/utils/sanitizeFileName';
 
 import { selectors as profileSelectors, useProfileStore } from '../store';
-import AgentForkTag from './AgentForkTag';
-import AgentSocialShare from './AgentSocialShare';
-import AgentVersionReviewTag from './AgentVersionReviewTag';
 
 type HeaderTranslation = TFunction<
   readonly ['setting', 'chat', 'file', 'common', 'agent'],
@@ -259,19 +254,6 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
   // creator or a Workspace admin (`canManageResource`) may manage the link.
   const canShareAgent = shareVisible === true && canManage;
 
-  const showMarketSubmission = !!config && !isBuiltinAgent && !isHeterogeneous;
-  const canSubmitToMarket = showMarketSubmission && canManage && !lockedByOther && !lockPending;
-  const marketSubmission = useAgentMarketSubmission({
-    agentId: activeAgentId,
-    canSubmit: canSubmitToMarket,
-    getPrompt: () => ({
-      editorData: editor
-        ? (editor.getDocument('json') as NorthCXAgentConfig['editorData'])
-        : config?.editorData,
-      systemRole: editor ? (editor.getDocument('markdown') as unknown as string) : systemRole,
-    }),
-  });
-
   // Share settings are a sibling tab of the profile group, not a popup — the
   // shortcut just jumps to that tab.
   const handleOpenShare = useCallback(() => {
@@ -317,15 +299,6 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
           }
         : null,
       showConfigEntries ? { type: 'divider' as const } : null,
-      showMarketSubmission
-        ? {
-            disabled: !canSubmitToMarket || marketSubmission.isSubmitting,
-            icon: <Icon icon={UploadCloud} />,
-            key: 'submit-to-market',
-            label: t('marketSubmission.entry'),
-            onClick: marketSubmission.open,
-          }
-        : null,
       {
         children: [
           {
@@ -388,18 +361,14 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
     authorName,
     canConfigure,
     canManage,
-    canSubmitToMarket,
     copyAgentIdItem,
     createdAt,
     dateLocale,
     handleExportMarkdown,
     handleDelete,
     isInbox,
-    marketSubmission.isSubmitting,
-    marketSubmission.open,
     navigate,
     openAdvancedSettings,
-    showMarketSubmission,
     showPermissionPageEntry,
     t,
     importMenuItem,
@@ -415,11 +384,6 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
         <Flexbox horizontal align={'center'} gap={8}>
           {/* No section title — the Segmented beside it names the current tab. */}
           {activeAgentId && <AgentBreadcrumb agentId={activeAgentId} />}
-          <AgentVersionReviewTag
-            key={`review-${activeAgentId}-${marketSubmission.revision}`}
-            submitted={marketSubmission.isUnderReview}
-          />
-          <AgentForkTag />
           <AccessLevelTag
             resourceId={showPermissionsEntry ? (activeAgentId ?? undefined) : undefined}
             resourceType={'agent'}
@@ -428,8 +392,6 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
       }
       right={
         <Flexbox horizontal align={'center'} gap={4}>
-          {/* Posts the agent's public Community page; disabled until it is published. */}
-          {showMarketSubmission && <AgentSocialShare />}
           {canShareAgent && (
             <ActionIcon
               icon={Share2Icon}

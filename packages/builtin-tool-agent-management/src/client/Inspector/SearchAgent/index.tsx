@@ -2,12 +2,12 @@
 
 import { createStaticStyles, cx, Flexbox } from '@lobehub/ui';
 import type { BuiltinInspectorProps } from '@northcx/types';
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { highlightTextStyles, shinyTextStyles } from '@/styles';
 
-import type { SearchAgentParams, SearchAgentSource } from '../../../types';
+import type { SearchAgentParams } from '../../../types';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   root: css`
@@ -23,28 +23,11 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
 }));
 
-const getSourceTitleKey = (source: SearchAgentSource = 'all') => {
-  switch (source) {
-    case 'user': {
-      return 'builtins.northcx-agent-management.inspector.searchAgent.user';
-    }
-    case 'market': {
-      return 'builtins.northcx-agent-management.inspector.searchAgent.market';
-    }
-    default: {
-      return 'builtins.northcx-agent-management.inspector.searchAgent.all';
-    }
-  }
-};
-
 export const SearchAgentInspector = memo<BuiltinInspectorProps<SearchAgentParams>>(
   ({ args, partialArgs, isArgumentsStreaming }) => {
     const { t } = useTranslation('plugin');
 
     const keyword = args?.keyword || partialArgs?.keyword;
-    const source = args?.source || partialArgs?.source || 'all';
-
-    const titleKey = useMemo(() => getSourceTitleKey(source), [source]);
 
     if (isArgumentsStreaming && !keyword) {
       return (
@@ -59,7 +42,7 @@ export const SearchAgentInspector = memo<BuiltinInspectorProps<SearchAgentParams
     return (
       <Flexbox horizontal align={'center'} className={styles.root} gap={8}>
         <span className={cx(styles.title, isArgumentsStreaming && shinyTextStyles.shinyText)}>
-          {t(titleKey)}
+          {t('builtins.northcx-agent-management.inspector.searchAgent.user')}
         </span>
         {keyword && <span className={highlightTextStyles.primary}>{keyword}</span>}
       </Flexbox>

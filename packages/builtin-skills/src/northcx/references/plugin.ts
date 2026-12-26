@@ -1,11 +1,10 @@
 const content = `# lh legacy-plugin - Legacy Plugin Management
 
-Manage legacy 1.0 plugins (stored in \`user_installed_plugins\`). Legacy plugins are read-only: they can be listed, searched or uninstalled, but not created or edited in place. To install or replace an MCP server, add it as a connector (see below).
+Manage legacy 1.0 plugins (stored in \`user_installed_plugins\`). Legacy plugins are read-only: they can be listed or uninstalled, but not created or edited in place. To install or replace an MCP server, add it as a connector (see below).
 
 ## Subcommands
 
 - \`lh legacy-plugin list\` - List installed plugins
-- \`lh legacy-plugin search [query]\` - Search MCP plugins in the marketplace
 - \`lh legacy-plugin uninstall <id> [--yes]\` - Uninstall plugin
 
 ## Replace an MCP-backed legacy plugin with a connector

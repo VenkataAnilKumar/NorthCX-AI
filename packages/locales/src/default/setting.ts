@@ -3,23 +3,19 @@ import { credentialFormMessages } from './setting/credentialForm';
 export default {
   'connectorMarket.action.connect': 'Connect',
   'connectorMarket.action.details': 'View details',
-  'connectorMarket.action.install': 'Install',
   'connectorMarket.action.manage': 'Manage',
   'connectorMarket.add.custom': 'Add custom connector',
   'connectorMarket.detail.byAuthor': 'By {{author}}',
   'connectorMarket.detail.information': 'Information',
   'connectorMarket.detail.tools': 'Tools',
-  'connectorMarket.detail.type': 'Type',
   'connectorMarket.empty.clear': 'Clear search',
   'connectorMarket.empty.search': 'No connectors match “{{keyword}}”',
-  'connectorMarket.empty.searchDesc': 'Try another name, or find more in the Marketplace.',
+  'connectorMarket.empty.searchDesc': 'Try another name, or add a connector.',
   'connectorMarket.refresh': 'Refresh',
   'connectorMarket.search.placeholder': 'Search connectors',
   'connectorMarket.section.installed': 'Installed',
-  'connectorMarket.section.northcx': 'NorthCX',
   'connectorMarket.section.showAll': 'Show all',
   'connectorMarket.section.showLess': 'Show less',
-  'connectorMarket.source': 'Source',
   'devices.managed.create.fundsExhausted':
     'No cloud machine runtime left. Check your balance and spending settings.',
   'systemAgent.channelRouting.title': 'Channel decision model',
@@ -61,21 +57,6 @@ export default {
   'devices.titleBarIndicator.desc':
     "Show this computer's connection status and on/off switch in the top-right corner. It always appears while the connection is failing.",
   'devices.titleBarIndicator.title': 'Show device gateway in title bar',
-  'marketSubmission.entry': 'Publish',
-  'marketSubmission.title': 'Publish to Market',
-  'marketSubmission.submit': 'Publish',
-  'marketSubmission.confirm':
-    '“{{name}}” will become a public assistant when published to Market. Make sure its profile and prompt contain no private information or secrets.',
-  'marketSubmission.required': 'Add an assistant name and prompt before publishing.',
-  'marketSubmission.success':
-    'Submitted. Your assistant is under review and will appear in Market after approval.',
-  'marketSubmission.failed': 'Could not submit. Please try again.',
-  'marketSubmission.linkFailed':
-    'Submitted, but could not save the Market link locally ({{identifier}}). Keep this identifier and avoid resubmitting as a new assistant.',
-  'marketPublish.status.published': 'Published',
-  'marketPublish.status.unpublished': 'Unpublished',
-  'marketPublish.status.archived': 'Archived',
-  'marketPublish.status.deprecated': 'Deprecated',
   'completionSound.title': 'In-app completion sound',
   'completionSound.enabled': 'Play completion sound',
   'completionSound.desc':
@@ -394,7 +375,6 @@ export default {
   'agentSkillModal.result.unchanged': '{{name}} is already up to date',
   'agentSkillModal.result.updated': 'Updated {{name}}',
   'agentSkillModal.source': 'Import source',
-  'agentSkillModal.sources': 'From GitHub, a link, or a local file',
   'agentSkillModal.title': 'Import skill',
   'agentSkillModal.upload.choose': 'Choose a file or drag it here',
   'agentSkillModal.upload.desc': 'Upload a local .zip or .skill file to install.',
@@ -1349,7 +1329,6 @@ export default {
   'llm.proxyUrl.title': 'API proxy URL',
   'llm.waitingForMore': 'More models are <1>planned to be added</1>, stay tuned',
   'llm.waitingForMoreLinkAriaLabel': 'Open the provider request form',
-  'marketPublish.status.underReview': 'Under review',
   'memory.effort.desc': 'Control how aggressively the AI retrieves and updates memory.',
   'memory.effort.high': 'High — Proactive retrieval and updates',
   'memory.effort.level.high': 'High',
@@ -1422,35 +1401,6 @@ export default {
   'notification.item.workspace_primary_ownership_transferred': 'Primary ownership transferred',
   'notification.item.workspace_subscription_expired': 'Subscription ended',
   'notification.title': 'Notification channels',
-  'myAgents.actions.cancel': 'Cancel',
-  'myAgents.actions.confirmDeprecate': 'Confirm deprecate',
-  'myAgents.actions.deprecate': 'Deprecate permanently',
-  'myAgents.actions.deprecateConfirmContent':
-    'After deprecation, this assistant will be permanently removed from the market and cannot be republished. This action is irreversible, please proceed with caution.',
-  'myAgents.actions.deprecateConfirmTitle': 'Deprecate assistant',
-  'myAgents.actions.deprecateError': 'Failed to deprecate assistant',
-  'myAgents.actions.deprecateLoading': 'Deprecating assistant...',
-  'myAgents.actions.deprecateSuccess': 'Assistant deprecated',
-  'myAgents.actions.edit': 'Edit assistant',
-  'myAgents.actions.viewDetail': 'View details',
-  'myAgents.detail.category': 'Category',
-  'myAgents.detail.description': 'Description',
-  'myAgents.detail.identifier': 'Identifier',
-  'myAgents.detail.title': 'Assistant details',
-  'myAgents.empty.description': "You haven't published any assistants to the market yet",
-  'myAgents.empty.title': 'No published assistants',
-  'myAgents.errors.editFailed': 'Failed to edit assistant, please try again later',
-  'myAgents.errors.fetchFailed': 'Failed to fetch assistant details',
-  'myAgents.errors.notAuthenticated': 'Please sign in to your market account first',
-  'myAgents.loginRequired.button': 'Sign in to Market',
-  'myAgents.loginRequired.description':
-    'Please sign in to your market account to view your published assistants',
-  'myAgents.loginRequired.title': 'Sign in required',
-  'myAgents.status.archived': 'Archived',
-  'myAgents.status.deprecated': 'Deprecated',
-  'myAgents.status.published': 'Published',
-  'myAgents.status.unpublished': 'Unpublished',
-  'myAgents.title': 'My published assistants',
   'plugin.addMCPPlugin': 'Add MCP',
   'plugin.addTooltip': 'Custom connectors',
   'plugin.clearDeprecated': 'Remove deprecated tools',
@@ -1746,7 +1696,7 @@ export default {
     'A skill is a set of steps it picks up only when a task needs them.',
   'settingAgent.skillsPage.group.title': 'Turned on for this assistant',
   'settingAgent.skills.source.builtin': 'Built-in',
-  'settingAgent.skills.source.community': 'Marketplace',
+  'settingAgent.skills.source.community': 'Imported',
   'settingAgent.skills.source.custom': 'Custom',
   'settingAgent.skills.source.github': 'GitHub',
   'settingAgent.devicePolicy.noPublicDevice': 'No public devices',
@@ -1789,7 +1739,6 @@ export default {
   'settingAgent.topicSharePolicy.title': 'Topic sharing',
   'settingAgent.toolsConfig.title': 'Tools',
   'settingAgent.submit': 'Update assistant',
-  'settingAgent.tag.desc': 'Assistant tags will be displayed in the Marketplace',
   'settingAgent.tag.placeholder': 'Enter tag',
   'settingAgent.tag.title': 'Tag',
   'settingAgent.title': 'Assistant info',
@@ -2267,50 +2216,20 @@ export default {
   'skillGroup.builtinSkills': 'Built-in skills',
   'skillGroup.builtinTools': 'Built-in tools',
   'skillGroup.communityConnectors': 'OAuth connectors',
-  'skillGroup.communitySkills': 'Marketplace skills',
-  'skillGroup.communityTools': 'Marketplace tools',
+  'skillGroup.communitySkills': 'Imported skills',
+  'skillGroup.communityTools': 'Installed earlier',
   'skillGroup.customConnectors': 'Custom connectors',
   'skillGroup.customSkills': 'Custom skills',
   'skillStore.button': 'Skill store',
-  'skillStore.empty': 'Browse the skill store. Install one to get started, add more later.',
-  'skillStore.emptySearch': 'No matching skills',
-  'skillStore.marketEmpty': 'No skills are available in the store yet.',
-  'skillStore.networkError': 'Network error, please try again',
-  'skillStore.rateLimited': 'Too many requests just now. Please wait a moment and try again.',
-  'skillStore.search': 'Search skills by name or keyword, press Enter to search…',
-  'skillStore.tabs.community': 'Marketplace',
+  'skillStore.tabs.community': 'Imported',
   'skillStore.tabs.custom': 'Custom',
   'skillStore.tabs.northcx': 'NorthCX',
-  'skillStore.tabs.mcp': 'MCP',
-  'skillStore.tabs.skills': 'Skills',
-  'skillStore.title': 'Skill store',
-  'skillStore.wantMore.action': 'Submit a request →',
-  'skillStore.wantMore.feedback.message': `## Skill Name
-[Please fill in]
-
-## Use Case
-When I am ___, I need ___
-
-## Expected Features
-1.
-2.
-3.
-
-## Reference Examples
-(Optional) Are there any similar tools or features for reference?
-
----
-💡 Tip: The more specific your description, the better we can meet your needs`,
-  'skillStore.wantMore.feedback.title':
-    '[Skill request] Summarize the skill you need in one sentence',
-  'skillStore.wantMore.reachedEnd': "You've reached the end. Can't find what you need?",
   'skillView.connectorTabs.private': 'Private',
   'skillView.connectorTabs.workspace': 'Workspace',
   'skillView.connectors': 'Connectors',
   'skillView.connectorsDesc':
     'Connect the apps and tools your assistants can use. Open one to see its account and tools.',
-  'skillView.empty.description':
-    'Find skills in the Marketplace, or import one from GitHub, a link, or a local file.',
+  'skillView.empty.description': 'Import a skill from GitHub, a link, or a local file.',
   'skillView.empty.search': 'No skills match “{{keyword}}”',
   'skillView.empty.title': 'No skills yet',
   'skillView.privateConnectorsDesc':
@@ -2551,9 +2470,6 @@ When I am ___, I need ___
   'tab.advanced.updateChannel.stable': 'Stable',
   'tab.advanced.updateChannel.stableDesc': 'Production-ready releases.',
   'tab.advanced.updateChannel.title': 'Update channel',
-  'tab.addCustomMcp': 'Add custom MCP connector',
-  'tab.addCustomMcp.desc': 'Manually configure a custom MCP server',
-  'tab.addCustomSkill': 'Add',
   'tab.agent': 'Assistant',
   'tab.all': 'All',
   'tab.appearance': 'Appearance',
@@ -4379,239 +4295,6 @@ When I am ___, I need ___
   // Not a role gate: the agent's author reserved topic sharing on the Permission page.
   'workspace.permission.topicShareRestricted':
     'This assistant only lets its creator and workspace owners share topics. Ask them if you need a link.',
-  'workspace.onboarding.title': 'Set up your workspace',
-  'workspace.onboarding.stepLabel': 'Step {{current}} of {{total}}',
-  'workspace.onboarding.skip': 'Skip',
-  'workspace.onboarding.prev': 'Back',
-  'workspace.onboarding.next': 'Next',
-  'workspace.onboarding.finish': 'Finish',
-  'workspace.onboarding.skipConfirm.title': 'Skip workspace setup?',
-  'workspace.onboarding.skipConfirm.description':
-    'You can always customize NorthCX AI and add assistants later in workspace settings.',
-  'workspace.onboarding.skipConfirm.ok': 'Skip',
-  'workspace.onboarding.skipConfirm.cancel': 'Continue setup',
-  'workspace.onboarding.skipFailed': "Couldn't skip setup. Please try again.",
-  'workspace.onboarding.toast.saved': 'Saved',
-  'workspace.onboarding.toast.failed': 'Could not save. Please try again.',
-  'workspace.onboarding.toast.installAgentsFailed':
-    "Couldn't add the selected assistants. You can install them later from the marketplace.",
-  'workspace.onboarding.step1.heading': 'Personalize NorthCX AI',
-  'workspace.onboarding.step1.subtitle':
-    'Give your workspace assistant an identity your team will recognize.',
-  'workspace.onboarding.step1.avatarLabel': 'Avatar',
-  'workspace.onboarding.step1.avatarHint': 'Pick an emoji or upload an image.',
-  'workspace.onboarding.step1.avatarTooLarge': 'Avatar file must be smaller than 5MB.',
-  'workspace.onboarding.step1.avatarUploadFailed': 'Failed to upload avatar',
-  'workspace.onboarding.step1.nameLabel': "NorthCX AI's name",
-  'workspace.onboarding.step1.namePlaceholder': 'e.g. NorthCX AI',
-  'workspace.onboarding.step1.suggestion.title': 'Need ideas? Pick one to start.',
-  'workspace.onboarding.step1.suggestion.switch': 'Try another set',
-  'workspace.onboarding.step1.guide.name.title': 'Give it a name',
-  'workspace.onboarding.step1.guide.name.desc':
-    'A name your teammates instantly recognize keeps collaboration smooth.',
-  'workspace.onboarding.step1.guide.knowYou.title': 'Get to know the team',
-  'workspace.onboarding.step1.guide.knowYou.desc':
-    "Share what you're working on — more context means better help.",
-  'workspace.onboarding.step1.guide.growTogether.title': 'Grow with the team',
-  'workspace.onboarding.step1.guide.growTogether.desc':
-    "Every conversation teaches me your team's vibe — the longer we work together, the better.",
-  'workspace.onboarding.step1.footer':
-    "Set up your workspace's NorthCX AI assistant — it learns from every conversation and grows into your team's go-to teammate.",
-  'workspace.onboarding.step1.sentence.1': "Ready? Let me be your team's go-to teammate.",
-  'workspace.onboarding.step1.sentence.2': 'What role do you want me to play in this workspace?',
-  'workspace.onboarding.step1.sentence.3': 'First, give me a name your team will love :)',
-  'workspace.onboarding.step2.heading': "What's this workspace mostly for?",
-  'workspace.onboarding.step2.sentence.1': "What's this workspace mostly for?",
-  'workspace.onboarding.step2.sentence.2': 'Which areas should I prioritize for your team?',
-  'workspace.onboarding.step2.sentence.3': "Pick a few — I'll recommend matching teammates :)",
-  'workspace.onboarding.step2.subtitle':
-    "Pick one or more — we'll suggest starter assistants to match. You can change this later.",
-  'workspace.onboarding.step2.scenario.business': 'Business & strategy',
-  'workspace.onboarding.step2.scenario.coding': 'Programming & development',
-  'workspace.onboarding.step2.scenario.creator': 'Creator economy',
-  'workspace.onboarding.step2.scenario.design': 'Design & creativity',
-  'workspace.onboarding.step2.scenario.education': 'Learning & research',
-  'workspace.onboarding.step2.scenario.finance-legal': 'Finance & legal',
-  'workspace.onboarding.step2.scenario.health': 'Health & habits',
-  'workspace.onboarding.step2.scenario.hobbies': 'Hobbies & culture',
-  'workspace.onboarding.step2.scenario.hr': 'People & HR',
-  'workspace.onboarding.step2.scenario.investing': 'Investing & finance',
-  'workspace.onboarding.step2.scenario.marketing': 'Marketing & promotion',
-  'workspace.onboarding.step2.scenario.operations': 'Operations & admin',
-  'workspace.onboarding.step2.scenario.parenting': 'Family & parenting',
-  'workspace.onboarding.step2.scenario.personal': 'Personal life',
-  'workspace.onboarding.step2.scenario.product': 'Product & management',
-  'workspace.onboarding.step2.scenario.sales': 'Sales & customer relations',
-  'workspace.onboarding.step2.scenario.writing': 'Content creation',
-  'workspace.onboarding.step3.heading': 'Add a few assistants to your workspace',
-  'workspace.onboarding.step3.subtitle': 'Pick a few to start — discover more anytime.',
-  'workspace.onboarding.step3.categoryAll': 'All',
-  'workspace.onboarding.step3.skipInstall': "Don't install any",
-  'workspace.onboarding.step3.installed': 'Added {{count}} assistant(s) to your workspace',
-  'workspace.onboarding.step3.empty': 'No recommendations available right now.',
-  'workspace.onboarding.step4Invite.addMore': 'Add another email',
-  'workspace.onboarding.step4Invite.currentTeam.heading': 'Your team so far',
-  'workspace.onboarding.step4Invite.currentTeam.joinedStatus': 'Joined',
-  'workspace.onboarding.step4Invite.currentTeam.linkInvite': 'Invite link',
-  'workspace.onboarding.step4Invite.currentTeam.pendingStatus': 'Pending',
-  'workspace.onboarding.step4Invite.currentTeam.you': 'You',
-  'workspace.onboarding.step4Invite.emailPlaceholder': 'teammate@company.com',
-  'workspace.onboarding.step4Invite.finish': 'Finish',
-  'workspace.onboarding.step4Invite.heading': 'Invite your team',
-  'workspace.onboarding.step4Invite.invitedCount': 'Invited {{count}} member(s)',
-  'workspace.onboarding.step4Invite.noRemainingSeats':
-    'Current members and pending invites fill all seats — manage them in member settings.',
-  'workspace.onboarding.step4Invite.pendingInvites.heading': 'Pending invites',
-  'workspace.onboarding.step4Invite.remainingSeats':
-    'Invite up to {{count}} more now, or add them later from member settings.',
-  'workspace.onboarding.step4Invite.someInviteFailed':
-    'Could not invite {{count}} teammate(s): {{emails}}. Try again from member settings.',
-  'workspace.onboarding.step4Invite.seatLimitReached':
-    'You can invite up to {{max}} teammate(s) with your current seats.',
-  'workspace.onboarding.step4Invite.subtitle':
-    'Bring teammates into this workspace now, or invite them later from member settings.',
-  'workspace.onboarding.step4Invite.subtitleWithExtraSeats':
-    'Your plan includes {{includedSeats}} free seats, expandable up to {{maxSeats}} with purchased extras.',
-  'workspace.onboarding.step4Invite.subtitleWithLimit':
-    'Free includes up to {{maxSeats}} seats, including you.',
-  'workspace.onboarding.flow.summary.maxSeats': 'Up to {{count}} members',
-  'workspace.onboarding.flow.welcome.title': 'Welcome to {{name}} 👋',
-  'workspace.onboarding.flow.welcome.description':
-    "I'm your team's assistant steward. In the next few steps we'll connect your work apps, hire a team assistant and invite members, so assistants become part of how your team works.",
-  'workspace.onboarding.flow.welcome.adminOnly':
-    'Only admins see this setup. Members who join later use the configured workspace right away.',
-  'workspace.onboarding.flow.connectApps.title': "Connect your team's work apps",
-  'workspace.onboarding.flow.connectApps.description':
-    'Connect the apps your team uses so the assistant can learn its projects and who does what. Authorization applies to the whole workspace.',
-  'workspace.onboarding.flow.connectApps.skip': 'Skip for now, connect later',
-  'workspace.onboarding.flow.connectApps.apps.github':
-    "Reads the team's repositories and collaboration to learn your stack and who works on what",
-  'workspace.onboarding.flow.connectApps.apps.notion':
-    "Reads the team's docs and wiki to learn your projects and ways of working",
-  'workspace.onboarding.flow.connectApps.apps.linear':
-    "Reads the team's projects, cycles and issues to learn how you plan work and who owns what",
-  'workspace.onboarding.flow.connectApps.apps.google-drive':
-    "Lets the assistant find and read the team's shared files",
-  'workspace.onboarding.flow.connectApps.apps.jira':
-    "Reads the team's projects and recent issues to learn what you build and who owns what",
-  'workspace.onboarding.flow.connectApps.apps.confluence':
-    "Reads the team's shared pages to learn your projects, processes and decisions",
-  'workspace.onboarding.flow.connectApps.apps.twitter':
-    "Reads the team account's posts and interactions to learn what you share and who you engage with",
-  'workspace.onboarding.flow.connectApps.privateSources.title':
-    'Include private content in the analysis',
-  'workspace.onboarding.flow.connectApps.privateSources.desc':
-    'Off: private Linear teams, private Jira projects and personal Confluence spaces are skipped. Anything else the connecting account can see may still be read, so connect with an account whose access fits the whole team. On: private and personal content can also appear in the team profile every member sees.',
-  'workspace.onboarding.flow.connectApps.privateSources.saveFailed':
-    "Couldn't save this setting. Try again.",
-  'workspace.onboarding.flow.connectApps.more':
-    'You can connect more apps anytime in Settings → Connectors.',
-  'workspace.onboarding.flow.learnYourTeam.title': 'Get to know your team',
-  'workspace.onboarding.flow.learnYourTeam.description': 'Building your team profile',
-  'workspace.onboarding.flow.learnYourTeam.hint':
-    '💡 You can skip ahead; the analysis keeps running in the background',
-  'workspace.onboarding.flow.learnYourTeam.error':
-    "Couldn't finish the team analysis. Retry or skip for now.",
-  'workspace.onboarding.flow.learnYourTeam.budget.title':
-    'Not enough workspace balance for the team analysis',
-  'workspace.onboarding.flow.learnYourTeam.budget.desc':
-    "The team analysis uses this workspace's balance, and it can't cover it. Top up or upgrade the plan, then retry, or skip the analysis and finish the setup.",
-  'workspace.onboarding.flow.learnYourTeam.budget.skip': 'Skip analysis',
-  'workspace.onboarding.flow.learnYourTeam.progress.review':
-    'Reading team data from connected apps',
-  'workspace.onboarding.flow.learnYourTeam.progress.build':
-    "Mapping the team's projects, roles and ways of working",
-  'workspace.onboarding.flow.learnYourTeam.progress.explore':
-    'Writing the team profile and first task ideas',
-  'workspace.onboarding.flow.teamProfile.title': 'Team profile',
-  'workspace.onboarding.flow.teamProfile.empty':
-    'No team profile yet. Add team details, or go back to run the analysis again.',
-  'workspace.onboarding.flow.teamProfile.supplementLabel': '**Added by an admin:** {{text}}',
-  'workspace.onboarding.flow.teamProfile.supplement.title': 'Add team details',
-  'workspace.onboarding.flow.teamProfile.supplement.description':
-    "Add the team's business, current projects or ways of working to help the assistant understand the team. Every member can see this profile.",
-  'workspace.onboarding.flow.teamProfile.supplement.placeholder':
-    "For example: we're an 8-person product team building B2B SaaS, shipping every two weeks.",
-  'workspace.onboarding.flow.teamProfile.supplement.cancel': 'Cancel',
-  'workspace.onboarding.flow.teamProfile.supplement.save': 'Update profile',
-  'workspace.onboarding.flow.teamProfile.supplement.saveFailed': "Couldn't save. Please try again.",
-  'workspace.onboarding.flow.assistant.hint':
-    '💡 This assistant is shared by the whole team. Members can @ it in chats and group chats.',
-  'workspace.onboarding.flow.invite.quote': 'Bring your teammates in,',
-  'workspace.onboarding.flow.invite.highlight': 'and I can start helping everyone.',
-  'workspace.onboarding.flow.plan.quote': 'Pick a plan that fits the team,',
-  'workspace.onboarding.flow.plan.highlight': 'and I can get to work with room to grow.',
-  'workspace.onboarding.flow.invite.send_one': 'Invite {{count}} member',
-  'workspace.onboarding.flow.invite.send_other': 'Invite {{count}} members',
-  'workspace.onboarding.flow.invite.skip': 'Skip for now, invite later',
-  'workspace.onboarding.plan.title': 'Choose a plan for your team',
-  'workspace.onboarding.plan.desc':
-    'Free is enough to get started. Upgrade now, or any time in billing settings.',
-  'workspace.onboarding.plan.hint': 'You can change your plan later in Settings → Billing.',
-  'workspace.onboarding.plan.viewDetails': 'Plan details',
-  'workspace.onboarding.plan.continueFree': 'Continue with Free',
-  'workspace.onboarding.plan.processing.title': 'Confirming your payment…',
-  'workspace.onboarding.plan.processing.desc': 'This usually takes a few seconds.',
-  'workspace.onboarding.plan.success.title': 'Your team is upgraded',
-  'workspace.onboarding.plan.success.desc': 'The new plan is active. Let’s finish setting up.',
-  'workspace.onboarding.flow.invite.invalidEmails': 'Invalid email address: {{emails}}',
-  'workspace.onboarding.flow.starterTasks.title': "Your team's first tasks",
-  'workspace.onboarding.flow.starterTasks.description':
-    'Hand these tasks to the team assistant and watch it work through them in the workspace.',
-  'workspace.onboarding.flow.starterTasks.quote': "I'll suggest a few tasks",
-  'workspace.onboarding.flow.starterTasks.highlight': 'to save your team repetitive sync work.',
-  'workspace.onboarding.flow.starterTasks.empty':
-    'No suggested tasks yet. You can finish setup now.',
-  'workspace.onboarding.flow.starterTasks.addFailed': "Couldn't add the tasks. Please try again.",
-  'workspace.onboarding.flow.starterTasks.partialFailed':
-    "{{count}} tasks couldn't be added. Try again.",
-  'workspace.onboarding.flow.devices.title': "Put the team's computers to work",
-  'workspace.onboarding.flow.devices.quote': 'Lend me a computer, ',
-  'workspace.onboarding.flow.devices.toolSignIn':
-    'Then run <code>{{command}}</code> once to sign in to {{name}}.',
-  'workspace.onboarding.flow.devices.toolDocs': 'Install docs',
-  'workspace.onboarding.flow.devices.description':
-    'Once a team computer is connected, {{name}} can read and write files, run commands and use local tools on it to get work done for the team.',
-  'workspace.onboarding.flow.devices.highlight': "and I'll handle the busywork.",
-  'workspace.onboarding.flow.devices.installStep': 'Install and sign in to the NorthCX CLI',
-  'workspace.onboarding.flow.devices.connectStep':
-    'Connect the computer to the workspace for every member',
-  'workspace.onboarding.flow.devices.methodDesktop': 'Desktop app (recommended)',
-  'workspace.onboarding.flow.devices.methodCli': 'Command line',
-  'workspace.onboarding.flow.devices.desktopInstall':
-    'Download and install the NorthCX desktop app on a team computer',
-  'workspace.onboarding.flow.devices.desktopDownload': 'Download desktop app',
-  'workspace.onboarding.flow.devices.desktopShare':
-    'Sign in with your account, find this computer in your personal Settings → Devices, choose "Share to workspace…", then pick this workspace and make it visible to all members',
-  'workspace.onboarding.flow.devices.desktopHint':
-    "Share a member's own computer with the team. It stays theirs, and is only usable while they are signed in and online.",
-  'workspace.onboarding.flow.devices.cliHint':
-    'Connect a server or dedicated computer that belongs to the team and stays online.',
-  'workspace.onboarding.flow.devices.codingTitle': 'Install an AI coding tool',
-  'workspace.onboarding.flow.devices.codingHint':
-    'You connected GitHub. With Claude Code or Codex on the computer, {{name}} can write code and open pull requests.',
-  'workspace.onboarding.flow.devices.listTitle': 'Team devices',
-  'workspace.onboarding.flow.devices.count': '{{online}} of {{count}} online',
-  'workspace.onboarding.flow.devices.viewAll': 'View all devices',
-  'workspace.onboarding.flow.devices.waiting': 'Waiting for a device to come online…',
-  'workspace.onboarding.flow.devices.waitingHint':
-    'Run the commands above and the device shows up here.',
-  'workspace.onboarding.flow.devices.agentsScanning': 'Detecting coding agents…',
-  'workspace.onboarding.flow.devices.agentsNone': 'No coding agents found',
-  'workspace.onboarding.flow.devices.skip': 'Skip for now',
-  'workspace.onboarding.flow.devices.later': 'You can connect devices later in Settings → Devices.',
-  'workspace.onboarding.step4.heading': '{{name}} is ready!',
-  'workspace.onboarding.step4.subtitle':
-    'Your workspace is set up. Jump in and start collaborating with your team.',
-  'workspace.onboarding.step4.subtitleWithAgents':
-    '{{count}} assistant(s) ready to help. Jump in and start collaborating with your team.',
-  'workspace.onboarding.step4.marketProfileNudge':
-    "We've set up a Community profile for <strong>{{name}}</strong> so workspace assistants can be installed. <cta>Customize it in the Marketplace</cta>.",
-  'workspace.onboarding.step4.marketProfileAdjust':
-    "We've automatically created a Community profile for your workspace. <cta>Adjust it in the Marketplace</cta>.",
-  'workspace.onboarding.step4.marketProfileCreate':
-    "We couldn't set up your Community profile automatically. <cta>Create one in the Marketplace</cta> so workspace assistants can be shared.",
-  'workspace.onboarding.step4.cta': 'Enter workspace',
   'workspaceSetting.breadcrumb.settings': 'Settings',
   'workspaceSetting.devices.connectTitlePrivate': 'Add private device',
   'workspaceSetting.devices.connectTitlePublic': 'Add public device',
@@ -4847,7 +4530,7 @@ When I am ___, I need ___
     'Manage connections to your desktop devices. List online devices, activate a device for remote operations, and check connection status.',
   'tools.builtins.northcx-remote-device.title': 'Remote device',
   'tools.builtins.northcx-skill-store.description':
-    'Browse and install assistant skills from the NorthCX marketplace. Use this when you need extended capabilities or want to install a specific skill.',
+    'Import assistant skills from GitHub or a link. Use this when you need extended capabilities or want to install a specific skill.',
   'tools.builtins.northcx-skill-store.title': 'Skill store',
   'tools.builtins.builtin-skills.description':
     "Activate and use reusable skill packages, and write this assistant's own skills",
@@ -4889,13 +4572,9 @@ When I am ___, I need ___
   'tools.composio.addServer': 'Add server',
   'tools.composio.authCompleted': 'Authentication completed',
   'tools.composio.authFailed': 'Authentication failed',
-  'tools.composio.authRequired': 'Authentication required',
   'tools.composio.connect': 'Connect',
-  'tools.composio.connected': 'Connected',
   'tools.composio.disconnect': 'Disconnect',
-  'tools.composio.disconnected': 'Disconnected',
   'tools.composio.error': 'Error',
-  'tools.composio.remove': 'Remove',
   'tools.composio.removeConfirm.desc':
     '{{name}} will be permanently removed from your connected services. This action cannot be undone.',
   'tools.composio.removeConfirm.title': 'Remove {{name}}?',
@@ -4910,7 +4589,6 @@ When I am ___, I need ___
   'tools.composio.serverCreated': 'Server created successfully',
   'tools.composio.serverCreatedFailed': 'Failed to create server',
   'tools.composio.serverRemoved': 'Server removed',
-  'tools.composio.servers': 'servers',
 
   'tools.composio.servers.airtable.description':
     'Airtable is a cloud-based database and spreadsheet platform that combines the flexibility of a spreadsheet with the power of a database, enabling teams to organize, track, and collaborate on projects with customizable views and powerful automation features',
@@ -5074,8 +4752,6 @@ When I am ___, I need ___
 
   'tools.northcxSkill.connect': 'Connect',
 
-  'tools.northcxSkill.connected': 'Connected',
-
   'tools.northcxSkill.disconnect': 'Disconnect',
 
   'tools.northcxSkill.disconnectConfirm.desc':
@@ -5085,8 +4761,6 @@ When I am ___, I need ___
     'These workspaces use this authorization too and will lose {{provider}}: {{workspaces}}.',
 
   'tools.northcxSkill.disconnectConfirm.title': 'Disconnect {{name}}?',
-
-  'tools.northcxSkill.disconnected': 'Disconnected',
 
   'tools.northcxSkill.error': 'Error',
 
@@ -5572,104 +5246,8 @@ When I am ___, I need ___
     "Couldn't start checkout. Check your connection and try again.",
   'workspaceSetting.devices.enrollPrivateDesc':
     'Run this on the machine you want to connect. It starts private to you; publish it to the workspace from its card menu.',
-  'market.apps.viewAll': 'View all',
-  'market.back': 'Back',
-  'market.detail.category': 'Category',
-  'market.detail.developer': 'Developer',
-  'market.detail.info': 'Information',
-  'market.detail.website': 'Website',
-  'market.skills.addToAgent': 'Add to assistant',
-  'market.skills.agents.empty': 'No assistant has this skill yet',
-  'market.skills.agents.emptyHint': 'Use "Add to assistant" above to turn it on for one.',
-  'market.skills.agents.enabledOn': 'On for {{on}}/{{total}} assistants',
-  'market.skills.agents.failed': "Couldn't update the assistant. Try again.",
-  'market.skills.agents.noneToAdd': 'No assistant to add it to',
-  'market.skills.agents.notAdded': 'Not added to an assistant',
-  'market.skills.agents.remove': 'Remove',
-  'market.skills.agents.removeAll': 'Remove all',
-  'market.skills.agents.title': 'Assistants · {{count}}',
-  'market.skills.copyPrompt': 'Copy this message',
-  'market.skills.customGroup': 'Custom',
-  'market.skills.desc':
-    'Reusable ways of working for your assistants. Install one, then turn it on in an assistant.',
-  'market.skills.empty': 'No matching skills',
-  'market.skills.github.add': 'Add selected ({{count}})',
-  'market.skills.github.addressHint': 'Find the skills in this repository',
-  'market.skills.github.desc':
-    'Paste a repository or folder link. Every SKILL.md in it is found — at the root, in skills/, .claude/skills/, plugin folders or deeper.',
-  'market.skills.github.entry': 'Add from GitHub',
-  'market.skills.github.failed.find': "Couldn't read this repository.",
-  'market.skills.github.failed.import': "Couldn't add the skills.",
-  'market.skills.github.failed.refresh': "The skills were added, but the list didn't refresh.",
-  'market.skills.github.find': 'Find skills',
-  'market.skills.github.found': '{{count}} skills in {{repo}}',
-  'market.skills.github.group': 'GitHub',
-  'market.skills.github.installedGroup': 'From GitHub',
-  'market.skills.github.invalid': "That isn't a GitHub repository link.",
-  'market.skills.github.localChanges.cancel': 'Cancel',
-  'market.skills.github.localChanges.content':
-    'This skill was edited here after it was installed. Updating replaces it with the version on GitHub.',
-  'market.skills.github.localChanges.ok': 'Update and replace',
-  'market.skills.github.localChanges.title': 'Replace your changes?',
-  'market.skills.github.none': 'No SKILL.md found in {{repo}}',
-  'market.skills.github.openOnGithub': 'Open on GitHub',
-  'market.skills.github.outcome.conflict': 'Name taken',
-  'market.skills.github.outcome.created': 'Added',
-  'market.skills.github.outcome.failed': 'Failed',
-  'market.skills.github.outcome.forbidden': 'No permission',
-  'market.skills.github.outcome.unchanged': 'Already installed',
-  'market.skills.github.outcome.updated': 'Updated',
-  'market.skills.github.placeholder': 'owner/repo, or a github.com link to a repository or folder',
-  'market.skills.github.recovery.accessTitle': "GitHub won't share this repository",
-  'market.skills.github.recovery.addToken': 'Add a token to the vault',
-  'market.skills.github.recovery.connect': 'Connect GitHub',
-  'market.skills.github.recovery.connectTitle': 'Connect GitHub to read this repository',
-  'market.skills.github.recovery.desc':
-    'It may be private, or the link may be wrong. Connect GitHub, or save a personal access token (GITHUB_TOKEN) in the Vault; the repository is scanned again right after.',
-  'market.skills.github.recovery.tokenDescription':
-    'Read private GitHub repositories when adding skills from GitHub.',
-  'market.skills.github.retry': 'Try again',
-  'market.skills.github.searchEmpty': 'No matching repositories on GitHub',
-  'market.skills.github.searchFailed': "Couldn't search GitHub.",
-  'market.skills.github.searchLimited':
-    'GitHub search is busy. Try again in a minute, or paste a repository link.',
-  'market.skills.github.selectAll': 'Select all',
-  'market.skills.github.status.conflict': 'Name taken',
-  'market.skills.github.status.forbidden': 'No permission',
-  'market.skills.github.status.invalid': 'Invalid SKILL.md',
-  'market.skills.github.status.new': 'New',
-  'market.skills.github.status.unchanged': 'Installed',
-  'market.skills.github.status.update': 'Update available',
-  'market.skills.github.title': 'Add skills from GitHub',
-  'market.skills.github.update': 'Update ({{count}})',
-  'market.skills.github.updateFailed': "Couldn't update. Try again later.",
-  'market.skills.github.updateOne': 'Update',
   'market.skills.import.archive': 'Import local archive',
   'market.skills.import.url': 'Import from link',
-  'market.skills.install': 'Install',
-  'market.skills.installFailed': "Couldn't install. Try again later.",
-  'market.skills.installed': 'Installed',
-  'market.skills.installedGroup': 'Installed',
-  'market.skills.mockPrompt': 'Help me use this skill.',
-  'market.skills.more': 'Load more',
-  'market.skills.results': 'Results',
-  'market.skills.reviews.anonymous': 'Anonymous',
-  'market.skills.reviews.outOf': 'out of 5',
-  'market.skills.reviews.title': 'Ratings & reviews',
-  'market.skills.reviews.total': '{{count}} reviews',
-  'market.skills.search': 'Search skills, or paste a GitHub link',
-  'market.skills.sendFailed': "Couldn't send it. Try again.",
-  'market.skills.sendPick': 'Send to an assistant',
-  'market.skills.sendTo': 'Send to {{name}}',
-  'market.skills.stats.installs': 'Installs',
-  'market.skills.stats.latest': 'Latest',
-  'market.skills.stats.ratings': '{{count}} ratings',
-  'market.skills.stats.reviews': 'Reviews',
-  'market.skills.stats.stars': 'GitHub stars',
-  'market.skills.title': 'Skills',
-  'market.skills.uninstall': 'Uninstall',
-  'market.skills.uninstallFailed': "Couldn't uninstall. Try again later.",
-  'market.skills.version': 'Version',
   'workspaceSetting.labels.archive.failedRetry':
     "Couldn't archive the label. Check your network and try again.",
   'workspaceSetting.labels.delete.failedRetry':

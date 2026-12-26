@@ -10,13 +10,13 @@ Manage agent skills (reusable prompt+resource bundles).
 - \`lh skill edit <id> [-c <content>] [-n <name>] [-d <description>]\` - Update skill
 - \`lh skill delete <id> [--yes]\` - Delete skill
 - \`lh skill search <query>\` - Search skills
-- \`lh skill install <source> [--branch <b>]\` - Install from GitHub/URL/marketplace
+- \`lh skill install <source> [--branch <b>]\` - Install from GitHub or a URL
 - \`lh skill resources <id>\` - List skill resource files
 - \`lh skill read-resource <id> <path>\` - Read a skill resource file
 
 ## Tips
 
-- Skills can be installed from GitHub repos, URLs, or the marketplace
+- Skills can be installed from GitHub repos or URLs
 - Use \`resources\` and \`read-resource\` to inspect skill reference files
 `;
 

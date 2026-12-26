@@ -14,7 +14,6 @@ export * from './imessageBridge';
 export * from './localDatabase';
 export * from './localFilePreviewFailure';
 export * from './localSystem';
-export * from './mcpInstall';
 export * from './notification';
 export * from './proxy';
 export * from './proxyTRPCRequest';

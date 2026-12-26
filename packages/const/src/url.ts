@@ -81,10 +81,6 @@ export const imageUrl = (filename: string) => `/static/app-images/${filename}`;
 
 export const NORTHCX_URL_IMPORT_NAME = 'settings';
 
-/** A marketplace listing's page in this app. */
-export const discoverUrl = (type: 'agent' | 'group_agent' | 'mcp', identifier: string) =>
-  urlJoin('/community', type, identifier);
-
 export const mailTo = (email: string) => `mailto:${email}`;
 
 export const AES_GCM_URL = 'https://datatracker.ietf.org/doc/html/draft-ietf-avt-srtp-aes-gcm-01';

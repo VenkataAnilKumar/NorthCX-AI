@@ -11,7 +11,7 @@ Search local resources or the web, or recall past work inside a time window.
 
 ## Search Types (local)
 
-agent, topic, file, folder, message, page, memory, mcp, plugin, communityAgent, knowledgeBase, task
+agent, topic, file, folder, message, page, memory, knowledgeBase, task
 
 ## Recalling past work
 

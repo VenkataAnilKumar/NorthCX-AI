@@ -4,7 +4,6 @@ import { agentDisplayName } from '@northcx/types';
 import { Command } from 'cmdk';
 import dayjs from 'dayjs';
 import {
-  Bot,
   Brain,
   ChevronRight,
   FileText,
@@ -13,8 +12,6 @@ import {
   ListTodo,
   MessageCircle,
   MessageSquare,
-  Plug,
-  Puzzle,
   Sparkles,
   Users,
 } from 'lucide-react';
@@ -33,7 +30,6 @@ import { markdownToTxt } from '@/utils/markdownToTxt';
 import type { CommandMenuResultClick } from './analytics';
 import { CommandItem, HighlightedText } from './components';
 import { styles } from './styles';
-import { shouldShowMarketplaceFallback } from './utils/marketplaceFallback';
 import { type ValidSearchType } from './utils/queryParser';
 import { taskResultStatusKey } from './utils/taskResults';
 import { createVisibleResultPositionMap } from './utils/visibleResultPosition';
@@ -130,18 +126,6 @@ const SearchResults = memo<SearchResultsProps>(
           navigate(docsPagePath(result.id));
           break;
         }
-        case 'mcp': {
-          navigate(`/marketplace/mcp/${result.identifier}`);
-          break;
-        }
-        case 'plugin': {
-          navigate(`/marketplace/mcp/${result.identifier}`);
-          break;
-        }
-        case 'communityAgent': {
-          navigate(`/marketplace/agent/${result.identifier}`);
-          break;
-        }
         case 'memory': {
           navigate(`/memory/preferences?preferenceId=${result.id}`);
           break;
@@ -181,15 +165,6 @@ const SearchResults = memo<SearchResultsProps>(
         case 'page': {
           return <FileText size={ICON_SIZE.sm} />;
         }
-        case 'mcp': {
-          return <Puzzle size={ICON_SIZE.sm} />;
-        }
-        case 'plugin': {
-          return <Plug size={ICON_SIZE.sm} />;
-        }
-        case 'communityAgent': {
-          return <Bot size={ICON_SIZE.sm} />;
-        }
         case 'memory': {
           return <Brain size={ICON_SIZE.sm} />;
         }
@@ -224,15 +199,6 @@ const SearchResults = memo<SearchResultsProps>(
         }
         case 'page': {
           return t('cmdk.search.page');
-        }
-        case 'mcp': {
-          return t('cmdk.search.mcp');
-        }
-        case 'plugin': {
-          return t('cmdk.search.plugin');
-        }
-        case 'communityAgent': {
-          return t('cmdk.search.assistant');
         }
         case 'memory': {
           return t('cmdk.search.memory');
@@ -345,11 +311,8 @@ const SearchResults = memo<SearchResultsProps>(
     const folderResults = results.filter((r) => r.type === 'folder');
     const pageResults = results.filter((r) => r.type === 'page');
     const memoryResults = results.filter((r) => r.type === 'memory');
-    const mcpResults = results.filter((r) => r.type === 'mcp');
-    const pluginResults = results.filter((r) => r.type === 'plugin');
     const knowledgeBaseResults = results.filter((r) => r.type === 'knowledgeBase');
     const taskResults = results.filter((r) => r.type === 'task');
-    const assistantResults = results.filter((r) => r.type === 'communityAgent');
     const visibleResultPositions = createVisibleResultPositionMap<FtsSearchResult>([
       taskResults,
       messageResults,
@@ -361,9 +324,6 @@ const SearchResults = memo<SearchResultsProps>(
       fileResults,
       folderResults,
       knowledgeBaseResults,
-      mcpResults,
-      pluginResults,
-      assistantResults,
     ]);
     const visibleResultCount = visibleResultPositions.size;
 
@@ -371,13 +331,7 @@ const SearchResults = memo<SearchResultsProps>(
       onVisibleResultCountChange(visibleResultCount);
     }, [onVisibleResultCountChange, visibleResultCount]);
 
-    // Don't render anything if no results and not loading — except in the
-    // unfiltered view, which always carries the permanent marketplace entries
-    // below (the aggregate response is DB-only, so a query whose matches live
-    // only in the marketplace would otherwise dead-end with no visible route).
-    if (!hasResults && !isLoading && typeFilter) {
-      return null;
-    }
+    if (!hasResults && !isLoading) return null;
 
     // Render a single result item with type prefix (like "Message > content")
     const renderResultItem = (result: FtsSearchResult) => {
@@ -420,18 +374,13 @@ const SearchResults = memo<SearchResultsProps>(
       );
     };
 
-    // Marketplace types are absent from the aggregate response (it is DB-only),
-    // so their "Search More" entries must not depend on a non-zero result count.
-    const MARKETPLACE_TYPES: ValidSearchType[] = ['mcp', 'plugin', 'communityAgent'];
-
     // Helper to render "Search More" button
     const renderSearchMore = (type: ValidSearchType, count: number) => {
       // Don't show if already filtering by this type
       if (typeFilter) return null;
 
-      // Show if there are results (might have more); marketplace entries always
-      // show — they are the only visible route into the explicit marketplace search
-      if (count === 0 && !MARKETPLACE_TYPES.includes(type)) return null;
+      // Show if there are results (might have more)
+      if (count === 0) return null;
 
       const typeLabel = getTypeLabel(type);
       const titleText = `${t('cmdk.search.searchMore', { type: typeLabel })} with "${searchQuery}"`;
@@ -524,41 +473,6 @@ const SearchResults = memo<SearchResultsProps>(
           <Command.Group forceMount>
             {knowledgeBaseResults.map((result) => renderResultItem(result))}
             {renderSearchMore('knowledgeBase', knowledgeBaseResults.length)}
-          </Command.Group>
-        )}
-
-        {mcpResults.length > 0 && (
-          <Command.Group forceMount>
-            {mcpResults.map((result) => renderResultItem(result))}
-            {renderSearchMore('mcp', mcpResults.length)}
-          </Command.Group>
-        )}
-
-        {pluginResults.length > 0 && (
-          <Command.Group forceMount>
-            {pluginResults.map((result) => renderResultItem(result))}
-            {renderSearchMore('plugin', pluginResults.length)}
-          </Command.Group>
-        )}
-
-        {assistantResults.length > 0 && (
-          <Command.Group forceMount>
-            {assistantResults.map((result) => renderResultItem(result))}
-            {renderSearchMore('communityAgent', assistantResults.length)}
-          </Command.Group>
-        )}
-
-        {/* Marketplace typed-search entries as the no-result fallback; see
-            shouldShowMarketplaceFallback for the rationale. */}
-        {shouldShowMarketplaceFallback({
-          hasResults,
-          isLoading,
-          typeFilter,
-        }) && (
-          <Command.Group forceMount>
-            {renderSearchMore('mcp', mcpResults.length)}
-            {renderSearchMore('plugin', pluginResults.length)}
-            {renderSearchMore('communityAgent', assistantResults.length)}
           </Command.Group>
         )}
 

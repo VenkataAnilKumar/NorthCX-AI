@@ -31,7 +31,6 @@ vi.mock('@/store/serverConfig/store', () => ({
 // from `@northcx/const` — a partial factory would break on that missing export.
 vi.mock('@northcx/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
-  CURRENT_VERSION: '1.0.0',
   get isDesktop() {
     return environment.isDesktop;
   },
@@ -64,11 +63,6 @@ vi.mock('@/libs/trpc/client', () => {
       },
     },
     toolsClient: {
-      market: {
-        callCloudMcpEndpoint: {
-          mutate: vi.fn(),
-        },
-      },
       mcp: {
         callTool: {
           mutate: vi.fn(),
@@ -88,13 +82,6 @@ vi.mock('@/libs/trpc/client', () => {
 
 vi.mock('@/utils/electron/ipc', () => ({
   ensureElectronIpc: () => mockElectronIpc,
-}));
-
-vi.mock('./discover', () => ({
-  discoverService: {
-    safeInjectMPToken: vi.fn().mockResolvedValue(undefined),
-    reportPluginCall: vi.fn().mockResolvedValue(undefined),
-  },
 }));
 
 // Mock tool store
@@ -247,17 +234,12 @@ it('keeps observing a durable execution after a transient outcome read fails wit
   }
 });
 
-it('keeps cloud MCP on the marketplace lane when client runtime is selected', async () => {
-  const { lambdaClient, toolsClient } = await import('@/libs/trpc/client');
+it('says a hosted connector can no longer run when client runtime is selected', async () => {
+  const { lambdaClient } = await import('@/libs/trpc/client');
   mockPluginSelectors.getInstalledPluginById.mockReturnValue(() => ({
     customParams: { mcp: { type: 'cloud' } },
     manifest: { meta: { title: 'Cloud MCP' }, version: '1' },
   }));
-  toolsClient.market.callCloudMcpEndpoint.mutate = vi.fn().mockResolvedValue({
-    content: 'cloud result',
-    success: true,
-    state: { content: [] },
-  });
   await expect(
     mcpService.invokeMcpToolCall(
       { ...payload, identifier: 'cloud-mcp' },
@@ -266,6 +248,6 @@ it('keeps cloud MCP on the marketplace lane when client runtime is selected', as
         topicId: 'topic',
       },
     ),
-  ).resolves.toMatchObject({ content: 'cloud result', success: true });
+  ).rejects.toThrow(/ran on a marketplace that NorthCX no longer uses/);
   expect(lambdaClient.mcpElicitation.startClientTool.mutate).not.toHaveBeenCalled();
 });

@@ -99,18 +99,13 @@ describe('settings search index', () => {
   });
 });
 
-describe('settings search after the Marketplace migration', () => {
-  // Skills and MCP stay searchable as tab-level shortcuts into Plugins, without
-  // item-level anchors inside Settings. Connectors remain unindexed here.
-  it('indexes tab-level keywords for Skill and MCP shortcuts without item anchors', () => {
-    for (const tab of [SettingsTabs.Skill, SettingsTabs.Mcp]) {
+describe('settings search for skills and connectors', () => {
+  it.each([SettingsTabs.Skill, SettingsTabs.Connector])(
+    'finds the %s page by its keywords, without anchors to single rows',
+    (tab) => {
       expect(TAB_SEARCH_EN_KEYWORDS[tab]?.length).toBeGreaterThan(0);
       expect(TAB_SEARCH_KEYWORDS_KEYS[tab]).toBeTruthy();
       expect(SETTINGS_SEARCH_ITEMS.some((item) => item.tab === tab)).toBe(false);
-    }
-
-    expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.Connector]).toBeUndefined();
-    expect(TAB_SEARCH_KEYWORDS_KEYS[SettingsTabs.Connector]).toBeUndefined();
-    expect(SETTINGS_SEARCH_ITEMS.some((item) => item.tab === SettingsTabs.Connector)).toBe(false);
-  });
+    },
+  );
 });

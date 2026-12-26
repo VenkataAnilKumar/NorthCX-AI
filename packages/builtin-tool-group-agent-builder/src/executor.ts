@@ -8,14 +8,12 @@ import { AgentManagerRuntime } from '@northcx/agent-manager-runtime';
 import type {
   GetAvailableModelsParams,
   InstallPluginParams,
-  SearchMarketToolsParams,
 } from '@northcx/builtin-tool-agent-builder';
 import type { BuiltinToolContext, BuiltinToolResult, ToolAfterCallContext } from '@northcx/types';
 import { BaseExecutor } from '@northcx/types';
 
 import { agentService } from '@/services/agent';
 import { chatGroupService } from '@/services/chatGroup';
-import { discoverService } from '@/services/discover';
 import { getChatGroupStoreState } from '@/store/agentGroup';
 import { useChatStore } from '@/store/chat';
 import { useGroupProfileStore } from '@/store/groupProfile';
@@ -37,10 +35,7 @@ import type {
 } from './types';
 import { GroupAgentBuilderApiName, GroupAgentBuilderIdentifier } from './types';
 
-const agentManagerRuntime = new AgentManagerRuntime({
-  agentService,
-  discoverService,
-});
+const agentManagerRuntime = new AgentManagerRuntime({ agentService });
 const groupAgentBuilderRuntime = new GroupAgentBuilderExecutionRuntime();
 
 // APIs that mutate group / member state. Under gateway mode these commit inside
@@ -280,10 +275,6 @@ class GroupAgentBuilderExecutor extends BaseExecutor<typeof GroupAgentBuilderApi
 
   getAvailableModels = async (params: GetAvailableModelsParams): Promise<BuiltinToolResult> => {
     return agentManagerRuntime.getAvailableModels(params);
-  };
-
-  searchMarketTools = async (params: SearchMarketToolsParams): Promise<BuiltinToolResult> => {
-    return agentManagerRuntime.searchMarketTools(params);
   };
 
   // `ctx.agentId` is the builtin builder agent that owns this conversation, not

@@ -114,7 +114,7 @@ describe('initialToolSelection', () => {
 describe('resolveDiscoveryPool', () => {
   it.each([
     ['northcx-agent', 'createTodos'],
-    ['northcx-skill-store', 'searchSkill'],
+    ['northcx-skill-store', 'importSkill'],
   ])('makes %s discoverable and exposes its functions on the step after activation', (id, api) => {
     const pool = resolveDiscoveryPool(request({ builtinTools, enabledManifests: new Map() }));
     const operation = { ...pool, enabledToolIds: [], tools: [] };

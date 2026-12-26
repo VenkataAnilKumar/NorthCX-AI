@@ -222,7 +222,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | 6.4  | Chat-app bots for assistants                         | 461    | Done   |
 | 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    | Done   |
 | 6.6  | Code projects, GitHub and Linear                     | 614    | Done   |
-| 6.7  | Marketplace, after separating it from Skills         | 644    |        |
+| 6.7  | Marketplace, after separating it from Skills         | 644    | Partly |
 | 6.8  | Coding agents and devices                            | 2,125  |        |
 | 6.9  | Unused packages and database tables                  | -      |        |
 
@@ -232,6 +232,8 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 - **What 6.4 left on purpose:** the filters and labels that show old bot conversations as what they are, the checks that do not trust them, and the stored rows until 6.9.
 - **What 6.5 left on purpose:** the delivery of assistants' answers to channels, web addresses and parent tasks, which only shares the word. The labels that show old goal runs and goal costs as what they are, the file filter for old delivery evidence, the refusal of sign-in tokens the review tools were given, and the links between pull requests and old deliveries, which go in 6.6. Deleting a person or a task still deletes the goals and deliveries stored with it. The stored rows stay until 6.9.
 - **What 6.6 left on purpose:** GitHub and Linear as connected apps an assistant can use, GitHub sign-in, skills imported from GitHub, and the changes and pull requests of a folder on a connected device, which belong to 6.8. The checks that keep a private project's old items private, the drive folders old conversations work in, and the stored rows until 6.9. Three settings of a sandbox session that nothing fills any more go with the marketplace service in 6.7.
+- **6.7 comes in three parts.** Done: the marketplace pages, installing from them and publishing to them. To do: the marketplace account, which the vault and the ready-made sign-ins for GitHub, Linear and others use, and then the marketplace's online sandbox. All of it needs an outside service that NorthCX is not connected to.
+- **What 6.7 left on purpose so far:** the marks that say where a stored skill or connector came from, and the redirects from old marketplace links.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
 - **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.

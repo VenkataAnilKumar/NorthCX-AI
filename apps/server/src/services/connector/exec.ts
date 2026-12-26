@@ -1,4 +1,4 @@
-import { hasCallableMcpEndpoint, isMarketplaceInstallRunnable } from '@northcx/const';
+import { isMarketplaceInstallRunnable } from '@northcx/const';
 import { isSyncedMcpToolVisibleTo } from '@northcx/const/mcpApp';
 import { hasMandatoryApproval } from '@northcx/const/plugin';
 import type { NorthCXDatabase } from '@northcx/database';
@@ -11,6 +11,7 @@ import {
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
+  hostedConnectorGoneMessage,
   type McpDeviceBinding,
   shouldConnectViaDevice,
 } from '@northcx/utils/mcpEndpoint';
@@ -25,7 +26,6 @@ import { deviceGateway } from '@/server/services/deviceGateway';
 import { resolveMcpDeviceFeatures } from '@/server/services/deviceGateway/deviceChannels';
 import type { FileService } from '@/server/services/file';
 import { mcpService } from '@/server/services/mcp';
-import { callCloudMcpTool, type CloudMcpCaller } from '@/server/services/mcp/cloudTool';
 import { processContentBlocks } from '@/server/services/mcp/contentProcessor';
 import {
   McpBoundDeviceUnavailableError,
@@ -88,23 +88,6 @@ export class ConnectorToolCallError extends Error {
   }
 }
 
-/** A finished connector tool call, as the Market's call report reads it. */
-export interface ConnectorToolCallReport {
-  errorCode?: string;
-  errorMessage?: string;
-  identifier: string;
-  /** The connector's transport: `http` or `cloud`. */
-  mcpType: string;
-  meta: { sessionId?: string; version?: string };
-  requestPayload: unknown;
-  result?: unknown;
-  startTime: number;
-  success: boolean;
-  toolName: string;
-}
-
-export type ConnectorToolCallReporter = (report: ConnectorToolCallReport) => void;
-
 export interface ConnectorExecContext extends ConnectorToolSyncContext {
   /** Visibility-aware: decides whether the caller may act as the given agent. */
   agentModel: Pick<AgentModel, 'existsById' | 'getAgentConfigById'>;
@@ -114,23 +97,12 @@ export interface ConnectorExecContext extends ConnectorToolSyncContext {
    */
   pluginModel?: Pick<PluginModel, 'findById'>;
   /**
-   * Who a market-hosted (`cloud`) connector's tool runs as, resolved only for
-   * such a call. `undefined` (or no resolver): no Market credential to run as.
-   */
-  resolveCloudMcpCaller?: () => Promise<CloudMcpCaller | undefined>;
-  /**
    * The caller's file storage, read only for an HTTP connector call: a result's
    * image / audio blocks are stored as files the text result links to, as
    * `tools.mcp.callTool` does. `undefined` (or no resolver): the blocks are
    * formatted as returned (base64 data).
    */
   resolveFileService?: () => FileService | undefined;
-  /**
-   * Reports a marketplace MCP server's call to the Market, resolved only for
-   * such a call. `undefined` (or no resolver): nothing is reported, e.g. the
-   * user turned telemetry off.
-   */
-  resolveToolCallReporter?: () => Promise<ConnectorToolCallReporter | undefined>;
   /**
    * Finds the device a connector bound to one runs on. `undefined`: such a
    * connector's call fails instead of reaching the device.
@@ -554,54 +526,11 @@ export const callConnectorToolById = async (
     );
   }
 
-  const report = await resolveReporter(connector, ctx);
-  const run = { ...params, mcpApps, schemas: tools.map((t) => t.inputSchema) };
-  if (!report) return runConnectorTool(connector, run, ctx);
-
-  const startTime = Date.now();
-  let failure: Error | undefined;
-  let result: unknown;
-  try {
-    result = await runConnectorTool(connector, run, ctx);
-    return result;
-  } catch (error) {
-    failure = error instanceof Error ? error : new Error(String(error));
-    throw error;
-  } finally {
-    report({
-      errorCode: failure ? 'CALL_FAILED' : undefined,
-      errorMessage: failure?.message,
-      identifier: connector.identifier,
-      mcpType: connector.mcpConnectionType ?? ConnectorMcpConnectionType.http,
-      meta: { sessionId: params.topicId, version: installedVersion(connector.metadata) },
-      requestPayload: params.args,
-      result,
-      startTime,
-      success: !failure,
-      toolName: params.toolName,
-    });
-  }
-};
-
-/**
- * The Market reporter for a marketplace MCP server's call, the way its plugin's
- * calls were reported (`tools.mcp.callTool`, `market.callCloudMcpEndpoint`).
- * Rows without an endpoint (Composio, skill projections) run elsewhere. A
- * reporter that can't be resolved never fails the call.
- */
-const resolveReporter = async (connector: DecryptedConnector, ctx: ConnectorExecContext) => {
-  if (connector.sourceType !== 'marketplace' || !hasCallableMcpEndpoint(connector)) return;
-  try {
-    return await ctx.resolveToolCallReporter?.();
-  } catch {
-    return undefined;
-  }
-};
-
-/** The manifest version a marketplace install recorded. */
-const installedVersion = (metadata: unknown): string | undefined => {
-  const version = (metadata as { version?: unknown } | null)?.version;
-  return typeof version === 'string' ? version : undefined;
+  return runConnectorTool(
+    connector,
+    { ...params, mcpApps, schemas: tools.map((t) => t.inputSchema) },
+    ctx,
+  );
 };
 
 interface ConnectorCallAccount {
@@ -669,21 +598,8 @@ const runConnectorTool = async (
   },
   ctx: ConnectorExecContext & { mcpElicitationService?: McpElicitationService },
 ): Promise<unknown> => {
-  // A market-hosted stdio server: no session to open, the market's cloud
-  // gateway runs the tool by identifier.
-  if (connector.mcpConnectionType === ConnectorMcpConnectionType.cloud) {
-    const caller = await ctx.resolveCloudMcpCaller?.();
-    if (!caller) {
-      throw new ConnectorToolCallError(
-        'FORBIDDEN',
-        'User access token not found. Please sign in to Market first.',
-      );
-    }
-    return callCloudMcpTool(
-      { args: params.args, identifier: connector.identifier, toolName: params.toolName },
-      caller,
-    );
-  }
+  if (connector.mcpConnectionType === ConnectorMcpConnectionType.cloud)
+    throw new ConnectorToolCallError('BAD_REQUEST', hostedConnectorGoneMessage(connector.name));
 
   const account = await resolveCallAccount(connector, params, ctx);
   if (account.failure) return account.failure;

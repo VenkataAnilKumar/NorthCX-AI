@@ -28,12 +28,6 @@ export const resolveNavPanelKey = (
       return isResourcePage ? 'agent-docs' : 'agent';
     }
 
-    // `community` is the pre-rename URL; it only redirects to `marketplace`.
-    case 'community':
-    case 'marketplace': {
-      return 'discover';
-    }
-
     case 'group': {
       return 'group';
     }

@@ -7,15 +7,6 @@ import { CreateAgentModal, openCreateAgentModal } from './useCreateModal';
 
 const analyticsTrack = vi.hoisted(() => vi.fn());
 const telemetryState = vi.hoisted(() => ({ enabled: true }));
-const marketApiMocks = vi.hoisted(() => ({
-  searchSkill: vi.fn(),
-}));
-const skillServiceMocks = vi.hoisted(() => ({
-  importFromMarket: vi.fn(),
-}));
-const toolStoreMocks = vi.hoisted(() => ({
-  refreshAgentSkills: vi.fn(),
-}));
 const chatInputState = vi.hoisted(() => {
   interface Editor {
     focus: () => void;
@@ -79,18 +70,6 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
   };
 });
 
-vi.mock('@/services/marketApi', () => ({
-  marketApiService: {
-    searchSkill: marketApiMocks.searchSkill,
-  },
-}));
-
-vi.mock('@/services/skill', () => ({
-  agentSkillService: {
-    importFromMarket: skillServiceMocks.importFromMarket,
-  },
-}));
-
 vi.mock('react-i18next', () => ({
   useTranslation: (namespace: string) => ({
     t: (key: string) =>
@@ -100,21 +79,6 @@ vi.mock('react-i18next', () => ({
           'chat:createModal.groupPlaceholder': 'Describe what this Group should do...',
           'chat:createModal.groupTitle': 'What should this Group do?',
           'chat:createModal.placeholder': 'Describe what this Agent should do...',
-          'chat:createModal.skillSuggestion.actions.createAnyway': 'Create Agent Anyway',
-          'chat:createModal.skillSuggestion.actions.createAnywayHint': 'Skill not a fit?',
-          'chat:createModal.skillSuggestion.actions.install': 'Add Skill',
-          'chat:createModal.skillSuggestion.actions.installing': 'Adding…',
-          'chat:createModal.skillSuggestion.actions.openSkills': 'View in Skills',
-          'chat:createModal.skillSuggestion.actions.tryInNorthCXAI': 'Use in NorthCXAI',
-          'chat:createModal.skillSuggestion.description':
-            'This looks like a reusable workflow. Install the Skill once, then use it across Agents.',
-          'chat:createModal.skillSuggestion.installed.description':
-            'You can use this Skill in NorthCXAI or add it to any Agent.',
-          'chat:createModal.skillSuggestion.installed.ready': 'Ready in NorthCXAI',
-          'chat:createModal.skillSuggestion.installed.title': 'Skill added',
-          'chat:createModal.skillSuggestion.installError':
-            "Skill wasn't added. Retry, or create an Agent anyway.",
-          'chat:createModal.skillSuggestion.title': 'A Skill may fit better',
           'chat:createModal.title': 'What should this Agent do?',
           'common:home.suggestQuestions': 'Try these examples',
           'common:switch': 'Switch',
@@ -187,94 +151,30 @@ vi.mock('@/store/user/selectors', () => ({
   },
 }));
 
-vi.mock('@/store/tool', () => ({
-  useToolStore: (
-    selector: (state: { refreshAgentSkills: typeof toolStoreMocks.refreshAgentSkills }) => unknown,
-  ) =>
-    selector({
-      refreshAgentSkills: toolStoreMocks.refreshAgentSkills,
-    }),
-}));
-
-const createResumeSkillSearchResult = () => ({
-  currentPage: 1,
-  items: [
-    {
-      createdAt: '2026-01-01',
-      description: 'Review and improve resumes with a reusable checklist.',
-      identifier: 'resume-reviewer',
-      installCount: 12,
-      name: 'Resume Reviewer',
-      updatedAt: '2026-01-01',
-    },
-  ],
-  pageSize: 3,
-  totalCount: 1,
-  totalPages: 1,
-});
-
 const renderModal = (type: 'agent' | 'group' = 'agent') => {
   const onClose = vi.fn();
   const onCreateBlank = vi.fn().mockResolvedValue(undefined);
-  const onOpenSkills = vi.fn();
   const onSubmit = vi.fn().mockResolvedValue(undefined);
-  const onTryInNorthCXAI = vi.fn();
-  const update = vi.fn();
-  const modalRef = { current: { update } as unknown as ModalInstance };
 
   render(
     <CreateAgentModal
       agentId="inbox-agent"
-      modalRef={modalRef}
       type={type}
       onClose={onClose}
       onCreateBlank={onCreateBlank}
-      onOpenSkills={onOpenSkills}
       onSubmit={onSubmit}
-      onTryInNorthCXAI={onTryInNorthCXAI}
     />,
   );
 
-  return { onClose, onCreateBlank, onOpenSkills, onSubmit, onTryInNorthCXAI, update };
-};
-
-const expectTrackedSkillSuggestionAction = async (
-  action: string,
-  properties: Record<string, unknown> = {},
-) => {
-  await waitFor(() => {
-    expect(analyticsTrack).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: 'create_agent_modal_skill_suggestion_action',
-        properties: expect.objectContaining({
-          action,
-          ...properties,
-        }),
-      }),
-    );
-  });
+  return { onClose, onCreateBlank, onSubmit };
 };
 
 describe('CreateAgentModal analytics', () => {
   beforeEach(() => {
     analyticsTrack.mockReset();
-    marketApiMocks.searchSkill.mockReset();
-    marketApiMocks.searchSkill.mockResolvedValue({
-      currentPage: 1,
-      items: [],
-      pageSize: 3,
-      totalCount: 0,
-      totalPages: 0,
-    });
-    skillServiceMocks.importFromMarket.mockReset();
-    skillServiceMocks.importFromMarket.mockResolvedValue({
-      skill: { id: 'skill-1', name: 'Resume Reviewer' },
-      status: 'created',
-    });
     telemetryState.enabled = true;
     chatInputState.onMarkdownContentChange = undefined;
     chatInputState.onSend = undefined;
-    toolStoreMocks.refreshAgentSkills.mockReset();
     vi.mocked(chatInputState.editor.focus).mockClear();
     vi.mocked(chatInputState.editor.instance.setDocument).mockClear();
   });
@@ -389,244 +289,6 @@ describe('CreateAgentModal analytics', () => {
       expect(onSubmit).toHaveBeenCalled();
     });
     expect(analyticsTrack).not.toHaveBeenCalled();
-  });
-
-  it('interrupts high-confidence skill prompts with a stronger skill recommendation', async () => {
-    marketApiMocks.searchSkill.mockResolvedValueOnce(createResumeSkillSearchResult());
-    const { onSubmit } = renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '帮我做一个简历优化检查清单' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    await waitFor(() => {
-      expect(marketApiMocks.searchSkill).toHaveBeenCalledWith(
-        expect.objectContaining({ pageSize: 3, q: 'resume review', sort: 'relevance' }),
-      );
-    });
-    expect(onSubmit).not.toHaveBeenCalled();
-    expect(await screen.findByText('A Skill may fit better')).toBeInTheDocument();
-    expect(screen.getByText('Resume Reviewer')).toBeInTheDocument();
-    expect(screen.queryByText('Example title')).not.toBeInTheDocument();
-    expect(screen.getByText('Skill not a fit?')).toBeInTheDocument();
-    await expectTrackedSkillSuggestionAction('shown', {
-      skill_count: 1,
-      source: 'manual',
-      top_skill_identifier: 'resume-reviewer',
-    });
-
-    expect(screen.getByText('Add Skill')).toHaveAttribute('data-button-variant', 'primary');
-
-    const createAnywayButton = screen.getByText('Create Agent Anyway');
-    expect(createAnywayButton).not.toHaveAttribute('data-button-variant', 'primary');
-    fireEvent.click(createAnywayButton);
-
-    await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledWith('帮我做一个简历优化检查清单');
-    });
-    await expectTrackedSkillSuggestionAction('create_agent_anyway_clicked', {
-      skill_count: 1,
-      source: 'manual',
-      top_skill_identifier: 'resume-reviewer',
-    });
-    await waitFor(() => {
-      expect(analyticsTrack).toHaveBeenCalledWith(
-        expect.objectContaining({
-          name: 'create_agent_modal_creation_succeeded',
-          properties: expect.objectContaining({ source: 'manual' }),
-        }),
-      );
-    });
-  });
-
-  it('does not interrupt ambiguous long-term agent prompts', async () => {
-    const { onSubmit } = renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '创建一个代码学习导师，长期跟进我的学习计划' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledWith('创建一个代码学习导师，长期跟进我的学习计划');
-    });
-    expect(marketApiMocks.searchSkill).not.toHaveBeenCalled();
-    expect(screen.queryByText('A Skill may fit better')).not.toBeInTheDocument();
-  });
-
-  it('interrupts role-framed reusable prompts when the role maps to a skill workflow', async () => {
-    marketApiMocks.searchSkill.mockResolvedValueOnce(createResumeSkillSearchResult());
-    const { onSubmit } = renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '帮我创建一个简历优化助手' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    await waitFor(() => {
-      expect(marketApiMocks.searchSkill).toHaveBeenCalledWith(
-        expect.objectContaining({ pageSize: 3, q: 'resume review', sort: 'relevance' }),
-      );
-    });
-    expect(onSubmit).not.toHaveBeenCalled();
-    expect(await screen.findByText('A Skill may fit better')).toBeInTheDocument();
-  });
-
-  it('keeps add skill buttons visually consistent when multiple skill suggestions are shown', async () => {
-    marketApiMocks.searchSkill.mockResolvedValueOnce({
-      currentPage: 1,
-      items: [
-        {
-          createdAt: '2026-01-01',
-          description: 'Guided statistical analysis with test selection and reporting.',
-          identifier: 'statistical-analysis',
-          installCount: 12,
-          name: 'statistical-analysis',
-          updatedAt: '2026-01-01',
-        },
-        {
-          createdAt: '2026-01-01',
-          description: 'Perform comprehensive exploratory data analysis.',
-          identifier: 'exploratory-data-analysis',
-          installCount: 8,
-          name: 'exploratory-data-analysis',
-          updatedAt: '2026-01-01',
-        },
-        {
-          createdAt: '2026-01-01',
-          description: 'Neuropixels neural recording analysis.',
-          identifier: 'neuropixels-analysis',
-          installCount: 5,
-          name: 'neuropixels-analysis',
-          updatedAt: '2026-01-01',
-        },
-      ],
-      pageSize: 3,
-      totalCount: 3,
-      totalPages: 1,
-    });
-    renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '创建一个擅长做 PPT Word Excel 的 Agent' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    expect(await screen.findByText('A Skill may fit better')).toBeInTheDocument();
-
-    const addSkillButtons = screen.getAllByText('Add Skill');
-    expect(addSkillButtons).toHaveLength(3);
-    addSkillButtons.forEach((button) => {
-      expect(button).not.toHaveAttribute('data-button-variant', 'primary');
-    });
-  });
-
-  it('shows an installing state while adding the suggested skill', async () => {
-    marketApiMocks.searchSkill.mockResolvedValueOnce(createResumeSkillSearchResult());
-    let resolveImport: (value: {
-      skill: { id: string; name: string };
-      status: string;
-    }) => void = () => {};
-    skillServiceMocks.importFromMarket.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          resolveImport = resolve;
-        }),
-    );
-    renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '帮我做一个简历优化检查清单' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    expect(await screen.findByText('A Skill may fit better')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Add Skill'));
-
-    const installingButton = await screen.findByText('Adding…');
-    expect(installingButton).toHaveAttribute('data-button-loading', 'true');
-    expect(screen.queryByText('Add Skill')).not.toBeInTheDocument();
-
-    resolveImport({ skill: { id: 'skill-1', name: 'Resume Reviewer' }, status: 'created' });
-    expect(await screen.findByText('Skill added')).toBeInTheDocument();
-  });
-
-  it('shows a completed skill state after installing the recommended skill', async () => {
-    marketApiMocks.searchSkill.mockResolvedValueOnce(createResumeSkillSearchResult());
-    const { onClose, onOpenSkills, onSubmit, onTryInNorthCXAI, update } = renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '帮我做一个简历优化检查清单' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    expect(await screen.findByText('A Skill may fit better')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Add Skill'));
-
-    await waitFor(() => {
-      expect(skillServiceMocks.importFromMarket).toHaveBeenCalledWith('resume-reviewer');
-    });
-    await expectTrackedSkillSuggestionAction('install_clicked', {
-      selected_skill_identifier: 'resume-reviewer',
-    });
-    await expectTrackedSkillSuggestionAction('install_succeeded', {
-      selected_skill_identifier: 'resume-reviewer',
-    });
-    expect(toolStoreMocks.refreshAgentSkills).toHaveBeenCalled();
-    expect(onClose).not.toHaveBeenCalled();
-    expect(onSubmit).not.toHaveBeenCalled();
-    expect(await screen.findByText('Skill added')).toBeInTheDocument();
-    expect(screen.getByText('Resume Reviewer')).toBeInTheDocument();
-    expect(screen.getByText('Ready in NorthCXAI')).toBeInTheDocument();
-    expect(screen.queryByText('resume-reviewer')).not.toBeInTheDocument();
-    expect(update).toHaveBeenCalledWith({ width: 'min(90vw, 560px)' });
-    expect(screen.queryByText('Skill not a fit?')).not.toBeInTheDocument();
-    expect(screen.queryByText('Create Agent Anyway')).not.toBeInTheDocument();
-
-    const tryInNorthCXAIButton = screen.getByText('Use in NorthCXAI');
-    expect(tryInNorthCXAIButton).toHaveAttribute('data-button-variant', 'primary');
-    const openSkillsButton = screen.getByText('View in Skills');
-    expect(openSkillsButton).not.toHaveAttribute('data-button-variant', 'primary');
-    fireEvent.click(openSkillsButton);
-
-    expect(onOpenSkills).toHaveBeenCalledWith('resume-reviewer');
-    await expectTrackedSkillSuggestionAction('open_skills_clicked', {
-      selected_skill_identifier: 'resume-reviewer',
-    });
-
-    fireEvent.click(tryInNorthCXAIButton);
-    expect(onTryInNorthCXAI).toHaveBeenCalledTimes(1);
-    expect(onClose).toHaveBeenCalled();
-    await expectTrackedSkillSuggestionAction('try_in_northcxai_clicked', {
-      selected_skill_identifier: 'resume-reviewer',
-    });
-  });
-
-  it('keeps the suggestion visible when installing the recommended skill fails', async () => {
-    marketApiMocks.searchSkill.mockResolvedValueOnce(createResumeSkillSearchResult());
-    skillServiceMocks.importFromMarket.mockRejectedValueOnce(new Error('Import failed'));
-    const { onClose } = renderModal();
-
-    fireEvent.change(screen.getByLabelText('chat input'), {
-      target: { value: '帮我做一个简历优化检查清单' },
-    });
-    fireEvent.click(screen.getByText('Send'));
-
-    expect(await screen.findByText('A Skill may fit better')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Add Skill'));
-
-    await waitFor(() => {
-      expect(skillServiceMocks.importFromMarket).toHaveBeenCalledWith('resume-reviewer');
-    });
-    expect(toolStoreMocks.refreshAgentSkills).not.toHaveBeenCalled();
-    expect(onClose).not.toHaveBeenCalled();
-    await expectTrackedSkillSuggestionAction('install_failed', {
-      selected_skill_identifier: 'resume-reviewer',
-    });
-    expect(
-      await screen.findByText("Skill wasn't added. Retry, or create an Agent anyway."),
-    ).toBeInTheDocument();
   });
 });
 

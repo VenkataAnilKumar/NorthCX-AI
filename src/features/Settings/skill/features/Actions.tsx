@@ -17,7 +17,6 @@ import { asLegacyMigrationPlugin } from '@/features/Connectors/legacyMigrationPl
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import { mcpStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
@@ -33,25 +32,20 @@ interface ActionsProps {
 }
 
 const Actions = memo<ActionsProps>(({ identifier, type, isMCP }) => {
-  const mobile = useServerConfigStore((s) => s.isMobile);
   const isCustomPlugin = type === 'customPlugin';
   const isCommunityMCP = !isCustomPlugin && isMCP;
-  const [installed, installing, unInstallPlugin, installMCPPlugin, migrateLegacyPlugin] =
-    useToolStore((s) => [
-      pluginSelectors.isPluginInstalled(identifier)(s),
-      mcpStoreSelectors.isPluginInstallLoading(identifier)(s),
-      // A community MCP may be installed as a connector, which only this removes.
-      isCommunityMCP ? s.uninstallMCPPlugin : s.uninstallCustomPlugin,
-      s.installMCPPlugin,
-      s.migrateLegacyPluginToConnector,
-    ]);
+  const [installed, installing, unInstallPlugin, migrateLegacyPlugin] = useToolStore((s) => [
+    pluginSelectors.isPluginInstalled(identifier)(s),
+    mcpStoreSelectors.isPluginInstallLoading(identifier)(s),
+    // A community MCP may be installed as a connector, which only this removes.
+    isCommunityMCP ? s.uninstallMCPPlugin : s.uninstallCustomPlugin,
+    s.migrateLegacyPluginToConnector,
+  ]);
 
   const { t } = useTranslation('plugin');
 
-  const { allowed: canCreate } = usePermission('create_content');
   const { allowed: canEdit } = usePermission('edit_own_content');
-  const [togglePlugin, removePlugin, hasPluginEntry] = useAgentStore((s) => [
-    s.togglePlugin,
+  const [removePlugin, hasPluginEntry] = useAgentStore((s) => [
     s.removePlugin,
     (agentSelectors.currentAgentConfig(s)?.plugins ?? []).some(
       (entry) => parsePluginEntry(entry).identifier === identifier,
@@ -74,17 +68,18 @@ const Actions = memo<ActionsProps>(({ identifier, type, isMCP }) => {
   const [showMigrationRepair, setShowMigrationRepair] = useState(false);
   const [migrating, setMigrating] = useState(false);
   const legacyPluginRow = useToolStore(pluginSelectors.getInstalledPluginById(identifier));
+  // Hosted by the removed marketplace: no address to connect to, so the row can
+  // only be uninstalled.
+  const isHostedRow = legacyPluginRow?.customParams?.mcp?.type === 'cloud';
   const migrationRepairPlugin =
-    isCommunityMCP &&
-    legacyPluginRow?.type === 'plugin' &&
-    legacyPluginRow.customParams?.mcp?.type !== 'cloud'
+    isCommunityMCP && legacyPluginRow?.type === 'plugin' && !isHostedRow
       ? asLegacyMigrationPlugin(legacyPluginRow)
       : undefined;
 
   // A market-hosted (cloud) connector has no connection settings to edit.
   const showConfigureButton = marketConnector
     ? marketConnector.mcpConnectionType !== 'cloud'
-    : isCustomPlugin || isMCP;
+    : isCustomPlugin || (isMCP && !isHostedRow);
   // Server-side migration reads the confirmed row itself; a custom migration
   // form still waits for it because it seeds the edit from the client record.
   const confirming = isConfirming && !isCommunityMCP;
@@ -133,7 +128,7 @@ const Actions = memo<ActionsProps>(({ identifier, type, isMCP }) => {
   return (
     <>
       <Flexbox horizontal align={'center'} gap={8} onClick={stopPropagation}>
-        {installed ? (
+        {installed && (
           <Flexbox horizontal gap={4}>
             {showConfigureButton &&
               (isCustomPlugin ? (
@@ -174,21 +169,6 @@ const Actions = memo<ActionsProps>(({ identifier, type, isMCP }) => {
               <Button icon={<Icon icon={MoreHorizontalIcon} />} loading={installing} />
             </DropdownMenu>
           </Flexbox>
-        ) : (
-          <Button
-            disabled={!canCreate || !canEdit}
-            loading={installing}
-            size={mobile ? 'small' : undefined}
-            onClick={async () => {
-              if (!canCreate || !canEdit) return;
-              if (isMCP) {
-                await installMCPPlugin(identifier);
-                await togglePlugin(identifier, true);
-              }
-            }}
-          >
-            {t('store.actions.install')}
-          </Button>
         )}
       </Flexbox>
       {migrationRepairPlugin && (

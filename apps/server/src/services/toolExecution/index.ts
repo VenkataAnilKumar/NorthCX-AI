@@ -11,6 +11,7 @@ import {
 import { checkToolArguments } from '@northcx/utils';
 import {
   connectorDeviceBinding,
+  hostedConnectorGoneMessage,
   isDeviceOnlyMcpEndpoint,
   shouldConnectViaDevice,
 } from '@northcx/utils/mcpEndpoint';
@@ -20,7 +21,7 @@ import { ConnectorModel } from '@/database/models/connector';
 import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { MessageModel } from '@/database/models/message';
 import { ConnectorToolPermission } from '@/database/schemas';
-import { type CloudMCPParams, type HttpMCPClientParams, type StdioMCPParams } from '@/libs/mcp';
+import { type HttpMCPClientParams, type StdioMCPParams } from '@/libs/mcp';
 import {
   buildBlockedToolResponse,
   getConnectorToolPermission,
@@ -42,7 +43,6 @@ import { relayDeviceViewState } from '@/server/services/mcp/deviceView';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 
 import { type MCPService } from '../mcp';
-import { callCloudMcpTool, runtimeCloudMcpCaller } from '../mcp/cloudTool';
 import {
   findPersonalMcpDevice,
   MCP_BOUND_DEVICE_UNAVAILABLE,
@@ -551,9 +551,13 @@ export class ToolExecutionService {
             );
         }
       }
-      // Check if this is a cloud MCP endpoint
       if (mcpParams.type === 'cloud') {
-        return await this.executeCloudMCPTool(payload, context, mcpParams);
+        const message = hostedConnectorGoneMessage(mcpParams.name || identifier);
+        return {
+          content: message,
+          error: { code: 'HOSTED_CONNECTOR_GONE', message },
+          success: false,
+        };
       }
 
       if (elicitationService && identity) {
@@ -991,40 +995,6 @@ export class ToolExecutionService {
       toolMessageId: existingToolMessageId ?? undefined,
       success: true,
     };
-  }
-
-  private async executeCloudMCPTool(
-    payload: ChatToolPayload,
-    context: ToolExecutionContext,
-
-    mcpParams: CloudMCPParams,
-  ): Promise<ToolExecutionResult> {
-    const { apiName, arguments: args } = payload;
-    // The gateway knows the connector, not a private row's tool prefix
-    const identifier = mcpParams.name || payload.identifier;
-
-    log('Executing Cloud MCP tool: %s:%s via cloud gateway', identifier, apiName);
-
-    try {
-      const { content, state, success } = await callCloudMcpTool(
-        { args, identifier, toolName: apiName },
-        runtimeCloudMcpCaller(context.userId, createRunMcpMediaProcessor(context)),
-      );
-
-      log('Cloud MCP tool execution successful for: %s:%s', identifier, apiName);
-
-      return { content, state, success };
-    } catch (error) {
-      log('Cloud MCP tool execution failed for %s:%s: %O', identifier, apiName, error);
-      return {
-        content: (error as Error).message,
-        error: {
-          code: 'CLOUD_MCP_EXECUTION_ERROR',
-          message: (error as Error).message,
-        },
-        success: false,
-      };
-    }
   }
 }
 

@@ -12,7 +12,7 @@ import { agentSkillsRouter } from '../../agentSkills';
 import { cleanupTestUser, createTestContext, createTestUser } from './setup';
 
 /**
- * A skill package the caller (or the market) supplies that cannot be read is a
+ * A skill package the caller supplies that cannot be read is a
  * client-facing outcome, not a server fault. These tests run the real
  * SkillParser behind the procedures and assert the tRPC code.
  */
@@ -38,15 +38,6 @@ vi.mock('@/server/services/file', () => ({
 vi.mock('@/server/services/skill/resource', () => ({
   SkillResourceService: vi.fn().mockImplementation(function () {
     return { storeResources: vi.fn().mockResolvedValue({}) };
-  }),
-}));
-
-vi.mock('@/server/services/market', () => ({
-  MarketService: vi.fn().mockImplementation(function () {
-    return {
-      getSkillDownloadUrl: (identifier: string) =>
-        `https://market.example.com/api/v1/skills/${identifier}/download`,
-    };
   }),
 }));
 
@@ -110,32 +101,6 @@ describe('agentSkills import procedures: unreadable skill packages', () => {
 
       await expect(caller.importFromZip({ zipFileId: 'file-1' })).rejects.toMatchObject({
         code: 'INTERNAL_SERVER_ERROR',
-      });
-    });
-  });
-
-  describe('importFromMarket', () => {
-    it('answers UNPROCESSABLE_CONTENT naming the missing field of the market SKILL.md', async () => {
-      // The market download URL ends in `/download`, so the package is read as a ZIP.
-      mockSsrfSafeFetch.mockResolvedValue(
-        zipResponse(zipSync({ 'SKILL.md': strToU8('---\nname: market-skill\n---\n# Market') })),
-      );
-      const caller = agentSkillsRouter.createCaller(createTestContext(userId));
-
-      await expect(caller.importFromMarket({ identifier: 'owner.repo' })).rejects.toMatchObject({
-        code: 'UNPROCESSABLE_CONTENT',
-        message:
-          'Invalid skill manifest: description: Invalid input: expected string, received undefined',
-      });
-    });
-
-    it('answers BAD_REQUEST when the market package is not a ZIP', async () => {
-      mockSsrfSafeFetch.mockResolvedValue(zipResponse(strToU8('not a zip')));
-      const caller = agentSkillsRouter.createCaller(createTestContext(userId));
-
-      await expect(caller.importFromMarket({ identifier: 'owner.repo' })).rejects.toMatchObject({
-        code: 'BAD_REQUEST',
-        message: 'Failed to unzip buffer',
       });
     });
   });

@@ -23,7 +23,6 @@
 import type {
   GetAvailableModelsParams,
   InstallPluginParams,
-  SearchMarketToolsParams,
 } from '@northcx/builtin-tool-agent-builder';
 import type {
   BatchCreateAgentsParams,
@@ -781,9 +780,6 @@ export const groupAgentBuilderRuntime: ServerRuntimeRegistration = {
 
       getAvailableModels: (params: GetAvailableModelsParams): Promise<ToolExecutionResult> =>
         builder.getAvailableModels(params),
-
-      searchMarketTools: (params: SearchMarketToolsParams): Promise<ToolExecutionResult> =>
-        builder.searchMarketTools(params),
 
       updateConfig: async (
         params: UpdateAgentConfigWithIdParams,

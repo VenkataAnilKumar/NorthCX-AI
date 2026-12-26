@@ -8,16 +8,14 @@ import {
 import { type TabBarProps } from '@lobehub/ui/mobile';
 import { TabBar } from '@lobehub/ui/mobile';
 import * as stylex from '@stylexjs/stylex';
-import { Compass, MessageSquare, User } from 'lucide-react';
+import { MessageSquare, User } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MOBILE_TABBAR_HEIGHT } from '@/const/layoutTokens';
-import { getMarketplaceEntryPath } from '@/features/Marketplace/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useMobileNavigation } from '@/hooks/useMobileNavigation';
 import { SidebarTabKey } from '@/store/global/initialState';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { sx } from '@/styles/sx';
 
 const styles = stylex.create({
@@ -36,10 +34,8 @@ const fallback = createStaticStyles(({ css, cssVar }) => ({
     }
   `,
   /**
-   * @lobehub/ui fixes every tab at 48px and ellipsizes its 12px label, which
-   * cuts "Marketplace" (~69px) to "Market…". Each tab takes an equal share of
-   * the bar instead: the icons keep the space-around positions (1/6, 1/2, 5/6),
-   * the tap target spans the column, and the label gets ~125px at 375px.
+   * @lobehub/ui fixes every tab at 48px and ellipsizes its 12px label. Each tab
+   * takes an equal share of the bar instead, and its tap target spans the column.
    */
   tabBar: css`
     .lobe-mobile-tab-bar__tab {
@@ -56,8 +52,6 @@ const NavBar = memo(() => {
   const { activeKey } = useMobileNavigation();
   const navigate = useWorkspaceAwareNavigate();
 
-  const { showMarket } = useServerConfigStore(featureFlagsSelectors);
-
   const items: TabBarProps['items'] = useMemo(
     () =>
       [
@@ -71,18 +65,6 @@ const NavBar = memo(() => {
           },
           title: t('tab.chat'),
         },
-        // Always shown: installed skills and connectors live in the Marketplace,
-        // so with the market off it opens straight on the installed skills.
-        {
-          icon: (active: boolean) => (
-            <Icon className={active ? fallback.active : undefined} icon={Compass} />
-          ),
-          key: SidebarTabKey.Community,
-          onClick: () => {
-            navigate(getMarketplaceEntryPath(showMarket));
-          },
-          title: t(showMarket ? 'tab.marketplace' : 'tab.skills'),
-        },
         {
           icon: (active: boolean) => (
             <Icon className={active ? fallback.active : undefined} icon={User} />
@@ -94,7 +76,7 @@ const NavBar = memo(() => {
           title: t('tab.me'),
         },
       ].filter(Boolean) as TabBarProps['items'],
-    [navigate, showMarket, t],
+    [navigate, t],
   );
 
   return (

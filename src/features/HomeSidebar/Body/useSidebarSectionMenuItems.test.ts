@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   channelsEnabled: true,
   favorites: [{ id: 'f1' }] as unknown[] | undefined,
   favoritesError: undefined as Error | undefined,
-  links: ['tasks', 'community'],
+  links: ['tasks', 'dashboard'],
   recents: [{ id: 'r1' }] as unknown[] | undefined,
   openCustomizeSidebarModal: vi.fn(),
   status: {} as { hiddenSidebarSections?: string[]; sidebarItems?: string[] },
@@ -36,7 +36,6 @@ vi.mock('@/features/Favorites', () => ({
 }));
 vi.mock('@/hooks/useNavLayout', () => ({
   useNavLayout: () => ({
-    bottomMenuItems: [],
     topNavItems: mocks.links.map((key) => ({ key })),
   }),
 }));
@@ -68,7 +67,7 @@ describe('useSidebarSectionMenuItems', () => {
     mocks.channelsEnabled = true;
     mocks.favorites = [{ id: 'f1' }];
     mocks.favoritesError = undefined;
-    mocks.links = ['tasks', 'community'];
+    mocks.links = ['tasks', 'dashboard'];
     mocks.recents = [{ id: 'r1' }];
     mocks.openCustomizeSidebarModal.mockReset();
     mocks.updateSystemStatus.mockReset();
@@ -83,7 +82,7 @@ describe('useSidebarSectionMenuItems', () => {
         'agent',
         'channels',
         '__spacer__',
-        'community',
+        'dashboard',
         '__recents_last__',
       ],
     };
@@ -172,9 +171,9 @@ describe('useSidebarSectionMenuItems', () => {
     const { sidebarItems } = mocks.updateSystemStatus.mock.calls[0][0] as {
       sidebarItems: string[];
     };
-    const linkIndex = sidebarItems.indexOf('community');
+    const linkIndex = sidebarItems.indexOf('dashboard');
     expect(sidebarItems.slice(linkIndex, linkIndex + 5)).toEqual([
-      'community',
+      'dashboard',
       'favorites',
       'recents',
       'agent',
@@ -193,7 +192,7 @@ describe('useSidebarSectionMenuItems', () => {
         'channels',
         'favorites',
         '__spacer__',
-        'community',
+        'dashboard',
       ],
     };
 
@@ -217,7 +216,7 @@ describe('useSidebarSectionMenuItems', () => {
       'favorites',
       'agent',
       '__spacer__',
-      'community',
+      'dashboard',
     ];
 
     const moveUp = find(itemsFor('channels'), 'moveUp');

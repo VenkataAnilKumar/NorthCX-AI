@@ -12,8 +12,6 @@ export default {
   'agentLabel.create': 'New label',
   'agentLabel.manage': 'Manage labels',
   'agentLabel.menuTitle': 'Labels',
-  'agentSkills.ensureFailed':
-    'Some skills this assistant relies on could not be installed automatically: {{skills}}. You can add them manually in the skill store.',
   'agentViewAll.author.left': '{{name}} (left)',
   'agentViewAll.groupBy.author': 'Author',
   'agentViewAll.groupBy.label': 'Label',
@@ -80,7 +78,6 @@ export default {
   'cmdk.communitySupport': 'Community support',
   'cmdk.contactUs': 'Contact us',
   'cmdk.context.agent': 'Assistant',
-  'cmdk.context.community': 'Marketplace',
   'cmdk.context.general': 'General',
   'cmdk.context.group': 'Group',
   'cmdk.context.memory': 'Memory',
@@ -88,7 +85,6 @@ export default {
   'cmdk.context.painting': 'Image',
   'cmdk.context.resource': 'Resource',
   'cmdk.context.settings': 'Settings',
-  'cmdk.discover': 'Discover',
   'cmdk.keyboard.ESC': 'ESC',
   'cmdk.keyboard.Enter': 'Enter',
   'cmdk.keyboard.Tab': 'Tab',
@@ -98,9 +94,6 @@ export default {
   'cmdk.keywords.appearance': 'common appearance theme display',
 
   'cmdk.keywords.billing': 'billing payment invoice transaction',
-
-  'cmdk.keywords.marketplace':
-    'plugin plugins marketplace market community discover assistant skill connector model provider mcp',
 
   // CMDK search keywords (space-separated for i18n)
   'cmdk.keywords.contactUs': 'feedback issue bug problem',
@@ -168,15 +161,11 @@ export default {
 
   'cmdk.search.agents': 'Assistants',
 
-  'cmdk.search.assistant': 'Assistant',
-
   'cmdk.search.assistants': 'Assistants',
 
   'cmdk.search.chatGroup': 'Group',
 
   'cmdk.search.chatGroups': 'Groups',
-
-  'cmdk.search.communityAgent': 'Marketplace assistant',
 
   'cmdk.search.file': 'File',
 
@@ -192,10 +181,6 @@ export default {
 
   'cmdk.search.loading': 'Searching...',
 
-  'cmdk.search.market': 'Marketplace',
-
-  'cmdk.search.mcp': 'MCP server',
-
   'cmdk.search.mcps': 'MCP servers',
   'cmdk.search.memories': 'Memories',
   'cmdk.search.memory': 'Memory',
@@ -203,7 +188,6 @@ export default {
   'cmdk.search.messages': 'Messages',
   'cmdk.search.page': 'Page',
   'cmdk.search.pages': 'Pages',
-  'cmdk.search.plugin': 'Connector',
   'cmdk.search.plugins': 'Connectors',
   'cmdk.search.searchMore': 'Search more {{type}}',
   'cmdk.search.searching': 'Search results',
@@ -454,7 +438,6 @@ export default {
   'pro': 'Pro',
   'noContent': 'No content',
   'oauth': 'SSO sign-in',
-  'officialSite': 'Official website',
   'ok': 'OK',
   'or': 'or',
   'pageSizeItem': '{{count}} items',
@@ -596,11 +579,9 @@ export default {
   'tab.chat': 'Chat',
   'recents': 'Recents',
   'tab.create': 'Create',
-  'tab.discover': 'Discover',
   'tab.files': 'Files',
   'tab.home': 'Home',
   'tab.knowledgeBase': 'Knowledge base',
-  'tab.marketplace': 'Marketplace',
   'tab.tools': 'Tools and connectors',
   'tab.me': 'Me',
   'tab.memory': 'Memory',

@@ -1,33 +1,29 @@
 'use client';
 
-import { Avatar, cssVar, Icon, Tag } from '@lobehub/ui';
+import { Avatar, cssVar, Icon } from '@lobehub/ui';
 import { McpIcon } from '@lobehub/ui/icons';
 import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 import { memo } from 'react';
 
+import { ICON_SIZE } from '@/const/iconSize';
 import type { AgentBoundConnector } from '@/store/tool/slices/connector/types';
 
 import { RowMoreMenu } from './RowActions';
-import SkillListRow, { useSkillListVariant } from './SkillListRow';
+import SkillListRow from './SkillListRow';
 
 /**
  * A row in the unified settings' "Agent Connectors" section.
  *
- * Rendered identically to the base connector rows (same NavItem + the same brand
- * icon a base Composio/NorthCX connector of this identifier would show), so the
- * only visual difference is a tag naming the owning agent. Selectable — clicking
- * routes to the shared ConnectorDetail on the right, keyed by connector id to
- * avoid the identifier collision an agent connector can have with a base one.
+ * Drawn like the base connector rows, with the owning agent as its summary.
+ * Opening it shows the shared ConnectorDetail, keyed by connector id because an
+ * agent connector can have the same identifier as a base one.
  */
 const AgentConnectorItem = memo<{
   connector: AgentBoundConnector;
-  isSelected?: boolean;
-  onSelect?: () => void;
-}>(({ connector, isSelected, onSelect }) => {
+  onSelect: () => void;
+}>(({ connector, onSelect }) => {
   // Resolve the same brand icon a base connector of this identifier would use;
   // fall back to the generic MCP icon for custom/unknown connectors.
-  const isPage = useSkillListVariant() === 'page';
-  const iconSize = isPage ? 20 : 18;
   const brand =
     getComposioAppByIdentifier(connector.identifier) ??
     getNorthCXSkillProviderById(connector.identifier);
@@ -35,29 +31,18 @@ const AgentConnectorItem = memo<{
   const renderIcon = () => {
     if (brand) {
       const { icon, label } = brand;
-      if (typeof icon === 'string') return <Avatar alt={label} avatar={icon} size={iconSize} />;
-      return <Icon fill={cssVar.colorText} icon={icon} size={iconSize} />;
+      if (typeof icon === 'string') return <Avatar alt={label} avatar={icon} size={20} />;
+      return <Icon fill={cssVar.colorText} icon={icon} size={ICON_SIZE.xl} />;
     }
-    return <Icon icon={McpIcon} size={iconSize} />;
+    return <Icon icon={McpIcon} size={ICON_SIZE.xl} />;
   };
-
-  if (isPage)
-    return (
-      <SkillListRow
-        extra={<RowMoreMenu onOpenDetail={onSelect} />}
-        icon={renderIcon}
-        // The owning agent is what sets this row apart from a base connector.
-        summary={connector.agentTitle || undefined}
-        title={brand?.label || connector.name || connector.identifier}
-        onClick={onSelect}
-      />
-    );
 
   return (
     <SkillListRow
-      active={isSelected}
-      extra={connector.agentTitle ? <Tag size="small">{connector.agentTitle}</Tag> : undefined}
+      extra={<RowMoreMenu onOpenDetail={onSelect} />}
       icon={renderIcon}
+      // The owning agent is what sets this row apart from a base connector.
+      summary={connector.agentTitle || undefined}
       title={brand?.label || connector.name || connector.identifier}
       onClick={onSelect}
     />

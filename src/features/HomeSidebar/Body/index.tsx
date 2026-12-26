@@ -69,7 +69,7 @@ const Body = memo(() => {
   const { panelPaddingInline } = useNavItemMetrics();
   const tab = useActiveTabKey();
   const navigate = useWorkspaceAwareNavigate();
-  const { topNavItems, bottomMenuItems } = useNavLayout();
+  const { topNavItems } = useNavLayout();
   const activeWorkspaceId = useActiveWorkspaceId();
   // The Agents section subtracts the caller's sidebar-hidden items,
   // and the section layout syncs per-member — both live in the workspace
@@ -123,9 +123,8 @@ const Body = memo(() => {
   const navLinkItems = useMemo(() => {
     const map = new Map<string, NavItemType>();
     for (const item of topNavItems) map.set(item.key, item);
-    for (const item of bottomMenuItems) map.set(item.key, item);
     return map;
-  }, [topNavItems, bottomMenuItems]);
+  }, [topNavItems]);
 
   // Items that must always be visible regardless of hiddenSections
   const isVisible = useCallback(

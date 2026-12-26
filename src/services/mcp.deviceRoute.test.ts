@@ -54,13 +54,6 @@ vi.mock('@/utils/electron/ipc', () => ({
   ensureElectronIpc: () => mockElectronIpc,
 }));
 
-vi.mock('./discover', () => ({
-  discoverService: {
-    reportPluginCall: vi.fn().mockResolvedValue(undefined),
-    safeInjectMPToken: vi.fn().mockResolvedValue(undefined),
-  },
-}));
-
 const mockGetToolStoreState = vi.fn();
 const mockPluginSelectors = {
   getCustomPluginById: vi.fn(),

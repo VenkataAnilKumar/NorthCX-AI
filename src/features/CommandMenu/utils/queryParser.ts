@@ -20,9 +20,6 @@ const VALID_TYPES = [
   'folder',
   'page',
   'memory',
-  'mcp',
-  'plugin',
-  'communityAgent',
   'knowledgeBase',
   'task',
 ] as const;

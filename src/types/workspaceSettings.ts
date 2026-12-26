@@ -24,7 +24,6 @@ export enum WorkspaceSettingsTabs {
   Hotkey = 'hotkey',
   Labels = 'labels',
   Labs = 'labs',
-  Mcp = 'mcp',
   Members = 'members',
   Notification = 'notification',
   OAuthApps = 'oauth-apps',

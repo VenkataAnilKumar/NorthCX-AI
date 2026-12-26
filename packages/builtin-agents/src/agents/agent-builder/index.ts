@@ -23,7 +23,7 @@ import { systemRoleTemplate } from './systemRole';
  *   that competes with the builder's single "configure this agent" job.
  *
  * Functional plugins the edited agent carries (web browsing, image generation,
- * Gmail / Composio integrations, marketplace MCP, etc.) are intentionally kept —
+ * Gmail / Composio integrations, MCP servers, etc.) are intentionally kept —
  * the builder may still use them, and only the conflicting tools above are
  * removed. Identifiers are the stable persisted plugin ids (see each tool's
  * `*Identifier`); using literals here mirrors `EXCLUDED_TOOLS` in the tool-store

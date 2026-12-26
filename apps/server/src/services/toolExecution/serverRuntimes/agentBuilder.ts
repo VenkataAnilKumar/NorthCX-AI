@@ -3,11 +3,10 @@ import {
   type GetAvailableModelsParams,
   type InstallPluginParams,
   normalizeUpdateConfigParams,
-  type SearchMarketToolsParams,
   type UpdateAgentConfigParams,
   type UpdatePromptParams,
 } from '@northcx/builtin-tool-agent-builder';
-import { builtinTools, isOnDemandBuiltinTool } from '@northcx/builtin-tools';
+import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
 import { BRANDING_PROVIDER } from '@northcx/business-const';
 import { legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
 import { modelsResultsPrompt } from '@northcx/prompts';
@@ -20,22 +19,10 @@ import { PluginModel } from '@/database/models/plugin';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
 import { getResourceConfigAccess } from '@/server/routers/lambda/_helpers/resourceConfigGuard';
 import { AgentService } from '@/server/services/agent';
-import {
-  installMarketplaceMcpConnector,
-  type MarketMcpManifest,
-  type MarketplaceInstallOptions,
-} from '@/server/services/connector/marketplaceInstall';
-import { DiscoverService } from '@/server/services/discover';
 import { filterHiddenProviderModels } from '@/utils/aiProvider';
 
 import { type ToolExecutionContext, type ToolExecutionResult } from '../types';
-import { searchMarketTools } from './marketToolSearch';
-import {
-  NEXT_RUN_NOTE,
-  resolveOrInstallMarketPlugin,
-  resolvePluginIdentifier,
-  unresolvablePluginResult,
-} from './pluginResolution';
+import { resolvePluginIdentifier, unresolvablePluginResult } from './pluginResolution';
 import { type ServerRuntimeRegistration } from './types';
 
 const MAX_MODELS = 20;
@@ -71,18 +58,6 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
     const connectorModel = new ConnectorModel(context.serverDB, userId, context.workspaceId);
     const aiInfraRepos = new AiInfraRepos(context.serverDB, userId, {}, context.workspaceId);
     /**
-     * Market list endpoints require an authenticated caller, and `DiscoverService`
-     * only signs a trusted-client token when it is given an identity — built
-     * without one it sends no credentials at all and every market read fails as
-     * `unauthorized`, which `searchMarketTools` surfaces as a plain tool failure
-     * the model silently works around. `workspaceId` additionally attributes the
-     * read to the workspace rather than the personal account.
-     */
-    const discoverService = new DiscoverService({
-      userInfo: { userId, workspaceId: context.workspaceId },
-    });
-    const installScope = { serverDB: context.serverDB, userId, workspaceId: context.workspaceId };
-    /**
      * The editing target comes from the conversation, so writes check it the
      * same way the agent settings page does: only members who may edit the
      * agent change its prompt, tools or profile. Outside a workspace it passes.
@@ -103,12 +78,6 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
       const message = `No permission to edit agent "${agentId}".`;
       return { content: message, error: { message, type: 'Forbidden' }, success: false };
     };
-
-    const installMarketplaceConnector = (
-      identifier: string,
-      manifest: MarketMcpManifest,
-      options?: MarketplaceInstallOptions,
-    ) => installMarketplaceMcpConnector(installScope, identifier, manifest, options);
 
     return {
       getAvailableModels: async (
@@ -199,9 +168,6 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
           return handleError(error, 'Failed to get available models');
         }
       },
-
-      searchMarketTools: (params: SearchMarketToolsParams): Promise<ToolExecutionResult> =>
-        searchMarketTools({ connectorModel, discoverService, pluginModel }, params),
 
       updateConfig: async (
         params: UpdateAgentConfigParams,
@@ -339,65 +305,18 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
         const notEditable = await checkEditable(agentId);
         if (notEditable) return notEditable;
 
-        const { identifier, source } = params;
+        const { identifier } = params;
 
-        if (source === 'official') {
-          if (builtinTools.some((t) => t.identifier === identifier)) {
-            // Builtin tools (northcx-web-browsing, northcx-user-memory, etc.) need no OAuth
-            try {
-              const agent = await agentModel.getAgentConfigById(agentId);
-              if (!agent) return { content: `Agent "${agentId}" not found.`, success: false };
-
-              const existing = agent.plugins?.find(
-                (entry) => parsePluginEntry(entry).identifier === identifier,
-              );
-              const needsBuiltinOverride =
-                isOnDemandBuiltinTool(identifier) &&
-                (!existing || typeof existing === 'string' || !existing.builtinOverride);
-              if (
-                !existing ||
-                parsePluginEntry(existing).mode === 'disabled' ||
-                needsBuiltinOverride
-              ) {
-                await agentModel.updateConfig(agentId, {
-                  plugins: (isOnDemandBuiltinTool(identifier)
-                    ? setBuiltinPluginMode(agent.plugins ?? undefined, identifier, 'auto')
-                    : upsertConnectorEnabled(
-                        agent.plugins ?? undefined,
-                        identifier,
-                        true,
-                      )) as unknown as string[],
-                });
-              }
-              return {
-                content: `Successfully enabled "${identifier}" for agent "${agentId}"`,
-                state: { agentId, installed: true, pluginId: identifier, success: true },
-                success: true,
-              };
-            } catch (error) {
-              return handleError(error, 'Failed to enable builtin tool');
-            }
-          }
-
-          // OAuth-based tools (Composio, NorthCXSkill) cannot be installed in background context
-          return {
-            content: `Installing official integrations that require OAuth (Composio, NorthCXSkill) is not supported in background execution. Please install "${identifier}" from the Agent Builder UI instead.`,
-            error: { message: 'OAuth not available in background context', type: 'NotSupported' },
-            success: false,
-          };
-        }
-
-        // source === 'market' — MCP marketplace plugin
         try {
           const agent = await agentModel.getAgentConfigById(agentId);
-          if (!agent) {
-            return { content: `Agent "${agentId}" not found.`, success: false };
-          }
+          if (!agent) return { content: `Agent "${agentId}" not found.`, success: false };
 
-          const { installedNow, resolution } = await resolveOrInstallMarketPlugin(
+          // Pin only an id the runtime can load: a builtin, a connector, or an
+          // installed plugin whose manifest lists its APIs.
+          const resolution = await resolvePluginIdentifier(
             identifier,
-            { connectorModel, discoverService, installMarketplaceConnector, pluginModel },
-            { agentId, source: 'market' },
+            { connectorModel, pluginModel },
+            { agentId },
           );
           if (resolution.status !== 'loadable')
             return unresolvablePluginResult(identifier, resolution);
@@ -405,18 +324,23 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
           const existing = agent.plugins?.find(
             (entry) => parsePluginEntry(entry).identifier === identifier,
           );
-          if (!existing || parsePluginEntry(existing).mode === 'disabled') {
+          const needsBuiltinOverride =
+            isOnDemandBuiltinTool(identifier) &&
+            (!existing || typeof existing === 'string' || !existing.builtinOverride);
+          if (!existing || parsePluginEntry(existing).mode === 'disabled' || needsBuiltinOverride) {
             await agentModel.updateConfig(agentId, {
-              plugins: upsertConnectorEnabled(
-                agent.plugins ?? undefined,
-                identifier,
-                true,
-              ) as unknown as string[],
+              plugins: (isOnDemandBuiltinTool(identifier)
+                ? setBuiltinPluginMode(agent.plugins ?? undefined, identifier, 'auto')
+                : upsertConnectorEnabled(
+                    agent.plugins ?? undefined,
+                    identifier,
+                    true,
+                  )) as unknown as string[],
             });
           }
 
           return {
-            content: `Successfully enabled plugin "${identifier}" for agent "${agentId}".${installedNow ? NEXT_RUN_NOTE : ''}`,
+            content: `Successfully enabled "${identifier}" for agent "${agentId}".`,
             state: { agentId, installed: true, pluginId: identifier, success: true },
             success: true,
           };

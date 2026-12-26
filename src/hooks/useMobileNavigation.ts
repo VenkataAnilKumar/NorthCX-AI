@@ -1,20 +1,8 @@
 import { useLocation, useParams } from 'react-router';
 
-import { MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
 import { SidebarTabKey } from '@/store/global/initialState';
 
-const MOBILE_NAV_ROUTES = new Set([
-  '/',
-  '/marketplace',
-  '/marketplace/agent',
-  '/marketplace/connector',
-  '/marketplace/app',
-  '/marketplace/mcp',
-  '/marketplace/model',
-  '/marketplace/provider',
-  '/marketplace/skill',
-  '/me',
-]);
+const MOBILE_NAV_ROUTES = new Set(['/', '/me']);
 
 /** Resolve navigation against the page within the matched workspace, not its slug. */
 export const useMobileNavigation = () => {
@@ -23,11 +11,7 @@ export const useMobileNavigation = () => {
   const pagePathname = workspaceSlug ? pathname.slice(workspaceSlug.length + 1) || '/' : pathname;
   const normalizedPathname = pagePathname.replace(/\/+$/, '') || '/';
   const firstSegment = normalizedPathname.split('/').find(Boolean);
-  // The Marketplace kept its `community` tab key when its URL moved to `/marketplace`.
-  const activeKey =
-    firstSegment === MARKETPLACE_SEGMENT
-      ? SidebarTabKey.Community
-      : (firstSegment as SidebarTabKey) || SidebarTabKey.Chat;
+  const activeKey = (firstSegment as SidebarTabKey) || SidebarTabKey.Chat;
 
   return { activeKey, showNav: MOBILE_NAV_ROUTES.has(normalizedPathname) };
 };

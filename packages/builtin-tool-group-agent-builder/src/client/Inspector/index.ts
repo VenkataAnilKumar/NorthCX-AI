@@ -2,7 +2,6 @@
 import {
   GetAvailableModelsInspector,
   InstallPluginInspector,
-  SearchMarketToolsInspector,
   UpdateConfigInspector,
 } from '@northcx/builtin-tool-agent-builder/client';
 import type { BuiltinInspector } from '@northcx/types';
@@ -41,7 +40,6 @@ export const GroupAgentBuilderInspectors: Record<string, BuiltinInspector> = {
   // Shared inspectors from agent-builder (reused for group context)
   [GroupAgentBuilderApiName.getAvailableModels]: GetAvailableModelsInspector as BuiltinInspector,
   [GroupAgentBuilderApiName.installPlugin]: InstallPluginInspector as BuiltinInspector,
-  [GroupAgentBuilderApiName.searchMarketTools]: SearchMarketToolsInspector as BuiltinInspector,
   [GroupAgentBuilderApiName.updateAgentConfig]: UpdateConfigInspector as BuiltinInspector,
 };
 

@@ -32,7 +32,7 @@ const webBrowsingManifest: NorthCXToolManifest = {
 };
 
 const skillStoreManifest: NorthCXToolManifest = {
-  api: [{ description: 'Import a skill', name: 'importFromMarket', parameters: {} }],
+  api: [{ description: 'Import a skill', name: 'importSkill', parameters: {} }],
   identifier: 'northcx-skill-store',
   meta: { description: 'Skill Store', title: 'Skill Store' },
   type: 'builtin',

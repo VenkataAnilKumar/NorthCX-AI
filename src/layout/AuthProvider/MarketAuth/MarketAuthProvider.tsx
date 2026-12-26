@@ -2,19 +2,17 @@
 
 import { toast } from '@lobehub/ui';
 import { type ReactNode } from 'react';
-import { createContext, lazy, Suspense, use, useCallback, useEffect, useState } from 'react';
+import { createContext, use, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSingleton } from '@/hooks/useSingleton';
 import { lambdaClient } from '@/libs/trpc/client';
 import { MARKET_OIDC_ENDPOINTS } from '@/services/_url';
-import { useDiscoverStore } from '@/store/discover';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/slices/settings/selectors/settings';
 
-import ClaimResourcesModal from './ClaimResourcesModal';
 import { MarketAuthError } from './errors';
 import { marketAuthEvents } from './events';
 import MarketAuthConfirmModal from './MarketAuthConfirmModal';
@@ -25,13 +23,8 @@ import {
   type MarketAuthContextType,
   type MarketAuthSession,
   type MarketUserInfo,
-  type MarketUserProfile,
   type OIDCConfig,
 } from './types';
-import { useMarketUserProfile } from './useMarketUserProfile';
-import { type ClaimableResources } from './useSocialConnect';
-
-const ProfileSetupModal = lazy(() => import('./ProfileSetupModal'));
 
 const MarketAuthContext = createContext<MarketAuthContextType | null>(null);
 
@@ -119,20 +112,6 @@ const getRefreshToken = (): string | null => {
 };
 
 /**
- * Check if the user needs to set up a username (first-time login)
- */
-const checkNeedsProfileSetup = async (username: string): Promise<boolean> => {
-  try {
-    const profile = await lambdaClient.market.user.getUserByUsername.query({ username });
-    // If userName is not set, user needs to complete profile setup
-    return !profile.userName;
-  } catch {
-    // Error fetching profile (e.g., NOT_FOUND), assume needs setup
-    return true;
-  }
-};
-
-/**
  * Market authorization context provider
  */
 export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderProps) => {
@@ -143,22 +122,12 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
   const [oidcClient, setOidcClient] = useState<MarketOIDC | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [authScene, setAuthScene] = useState<MarketAuthScene>('default');
-  const [showProfileSetupModal, setShowProfileSetupModal] = useState(false);
-  const [isFirstTimeSetup, setIsFirstTimeSetup] = useState(false);
   const [pendingSignInResolve, setPendingSignInResolve] = useState<
     ((_value: number | null) => void) | null
   >(null);
   const [pendingSignInReject, setPendingSignInReject] = useState<((_reason?: any) => void) | null>(
     null,
   );
-  const [pendingProfileSuccessCallback, setPendingProfileSuccessCallback] = useState<
-    ((_profile: MarketUserProfile) => void) | null
-  >(null);
-  const [claimableResources, setClaimableResources] = useState<ClaimableResources | null>(null);
-  const [showClaimModal, setShowClaimModal] = useState(false);
-  const [pendingClaimSuccessCallback, setPendingClaimSuccessCallback] = useState<
-    (() => void) | null
-  >(null);
 
   // Shared in-flight token refresh, so concurrent callers never replay a
   // single-use refresh token against each other (see `runTokenRefresh`).
@@ -433,19 +402,6 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
       setSession(newSession);
       setStatus('authenticated');
 
-      // Check if user needs to set up profile (first-time login)
-      if (userInfo?.sub) {
-        const needsSetup = await checkNeedsProfileSetup(userInfo.sub);
-        if (needsSetup) {
-          // Wait for next tick to ensure session state is updated before opening modal
-          // This prevents the edge case where accessToken is null when modal opens
-          setTimeout(() => {
-            setIsFirstTimeSetup(true);
-            setShowProfileSetupModal(true);
-          }, 0);
-        }
-      }
-
       return userInfo?.accountId ?? null;
     } catch (error) {
       setStatus('unauthenticated');
@@ -482,10 +438,8 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
   const handleConfirmAuth = async () => {
     setShowConfirmModal(false);
 
-    // If in trustedClient mode, open ProfileSetupModal directly to complete profile
+    // A trusted client signs every request on the server: there is nothing to sign in to
     if (enableMarketTrustedClient) {
-      setIsFirstTimeSetup(true);
-      setShowProfileSetupModal(true);
       if (pendingSignInResolve) {
         pendingSignInResolve(session?.userInfo?.accountId ?? null);
         setPendingSignInResolve(null);
@@ -552,97 +506,6 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
     const dbTokens = getMarketTokensFromDB();
     return dbTokens?.accessToken ?? null;
   };
-
-  /**
-   * Open profile setup modal (for manual user editing)
-   */
-  const openProfileSetup = useCallback((onSuccess?: (profile: MarketUserProfile) => void) => {
-    setIsFirstTimeSetup(false);
-    setPendingProfileSuccessCallback(() => onSuccess || null);
-    setShowProfileSetupModal(true);
-  }, []);
-
-  /**
-   * Close profile setup modal
-   */
-  const handleCloseProfileSetup = useCallback(() => {
-    setShowProfileSetupModal(false);
-    setIsFirstTimeSetup(false);
-    setPendingProfileSuccessCallback(null);
-  }, []);
-
-  /**
-   * Show claim resources modal (called from ProfileSetupModal after save)
-   */
-  const handleShowClaimResources = useCallback((resources: ClaimableResources) => {
-    setClaimableResources(resources);
-    setShowClaimModal(true);
-  }, []);
-
-  /**
-   * Close claim resources modal
-   */
-  const handleCloseClaimModal = useCallback(() => {
-    setShowClaimModal(false);
-    setClaimableResources(null);
-    setPendingClaimSuccessCallback(null);
-  }, []);
-
-  /**
-   * Handle claim success - refresh user profile data
-   */
-  const handleClaimSuccess = useCallback(() => {
-    setShowClaimModal(false);
-    setClaimableResources(null);
-
-    // Call the pending success callback if provided (e.g., page-level mutate)
-    if (pendingClaimSuccessCallback) {
-      pendingClaimSuccessCallback();
-      setPendingClaimSuccessCallback(null);
-    }
-
-    // Also refresh the community profiles on screen as fallback
-    void useDiscoverStore.getState().refreshUserProfiles();
-  }, [pendingClaimSuccessCallback]);
-
-  /**
-   * Check for claimable resources and show modal if any found
-   * Call this when user enters their profile page
-   * @param onClaimSuccess - Optional callback to run after successful claim (e.g., to refresh page data)
-   */
-  const checkAndShowClaimableResources = useCallback(
-    async (onClaimSuccess?: () => void): Promise<boolean> => {
-      // Only check if user is authenticated
-      if (status !== 'authenticated') {
-        return false;
-      }
-
-      try {
-        const result = await lambdaClient.market.socialProfile.scanClaimableResources.query();
-        if (result.plugins.length > 0 || result.skills.length > 0) {
-          // Store the callback for when claim succeeds
-          if (onClaimSuccess) {
-            setPendingClaimSuccessCallback(() => onClaimSuccess);
-          }
-          setClaimableResources(result);
-          setShowClaimModal(true);
-          return true;
-        }
-        return false;
-      } catch (error) {
-        console.error('[MarketAuth] Failed to check claimable resources:', error);
-        return false;
-      }
-    },
-    [status],
-  );
-
-  /**
-   * Profile update success callback
-   */
-  const handleProfileUpdateSuccess = useCallback(() => {
-    // Profile is updated, modal will close automatically
-  }, []);
 
   /**
    * Refresh access token using refresh token
@@ -773,7 +636,6 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
   }, [handleUnauthorized, isDesktop, refreshToken]);
 
   const contextValue: MarketAuthContextType = {
-    checkAndShowClaimableResources,
     getAccessToken,
     getCurrentUserInfo,
     getRefreshToken,
@@ -781,38 +643,12 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
     // When Trusted Client authentication is enabled, automatically treat as authenticated (backend uses trustedClientToken)
     isAuthenticated: enableMarketTrustedClient || status === 'authenticated',
     isLoading: status === 'loading',
-    openProfileSetup,
     refreshToken,
     session,
     signIn,
     signOut,
     status,
   };
-
-  // Get current user's profile for the edit modal
-  const userInfo = session?.userInfo;
-  const username = userInfo?.sub;
-  const { data: userProfile } = useMarketUserProfile(username);
-
-  // Handle profile update success - also refresh the cached profile
-  const handleProfileSuccess = useCallback(
-    (profile: MarketUserProfile) => {
-      handleProfileUpdateSuccess();
-      const discover = useDiscoverStore.getState();
-      // The edit returned the saved profile: write it to the replica (memory
-      // and persisted row) instead of waiting for a refetch.
-      if (username) discover.setMarketUserProfile(username, profile);
-      // The community profile pages read their own replica; refetch them too.
-      if (profile.userName) void discover.refreshUserProfiles();
-
-      // Call the external success callback if provided
-      if (pendingProfileSuccessCallback) {
-        pendingProfileSuccessCallback(profile);
-        setPendingProfileSuccessCallback(null);
-      }
-    },
-    [handleProfileUpdateSuccess, pendingProfileSuccessCallback, username],
-  );
 
   return (
     <MarketAuthContext value={contextValue}>
@@ -823,28 +659,6 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
         onCancel={handleCancelAuth}
         onConfirm={handleConfirmAuth}
       />
-      {showProfileSetupModal && (
-        <Suspense fallback={null}>
-          <ProfileSetupModal
-            open
-            accessToken={session?.accessToken ?? null}
-            defaultDisplayName={userProfile?.displayName || ''}
-            isFirstTimeSetup={isFirstTimeSetup}
-            userProfile={userProfile}
-            onClose={handleCloseProfileSetup}
-            onShowClaimResources={handleShowClaimResources}
-            onSuccess={handleProfileSuccess}
-          />
-        </Suspense>
-      )}
-      {claimableResources && (
-        <ClaimResourcesModal
-          open={showClaimModal}
-          resources={claimableResources}
-          onClose={handleCloseClaimModal}
-          onSuccess={handleClaimSuccess}
-        />
-      )}
     </MarketAuthContext>
   );
 };

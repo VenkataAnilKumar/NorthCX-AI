@@ -2,8 +2,6 @@ import type { HeterogeneousProviderConfig } from '@northcx/types';
 
 import { escapeXmlAttr, escapeXmlContent } from '../search/xmlEscape';
 
-export type SearchAgentSource = 'user' | 'market' | 'all';
-
 export interface SearchAgentResultItem {
   /** Short description of what the agent does. */
   description?: string;
@@ -14,8 +12,6 @@ export interface SearchAgentResultItem {
    */
   heteroType?: HeterogeneousProviderConfig['type'];
   id: string;
-  /** Whether the agent comes from the marketplace (vs. the user's workspace). */
-  isMarket?: boolean;
   /**
    * User-facing display name ("Dario"). Independent of `title`, which is the
    * agent's role — an agent is usually known by its name, so the model must
@@ -29,15 +25,12 @@ export interface SearchAgentsPromptInput {
   agents: SearchAgentResultItem[];
   /** Whether more workspace agents exist beyond the returned page. */
   hasMore?: boolean;
-  /** Real count of marketplace matches across all pages. */
-  marketTotal?: number;
   /** Max results allowed per call — used to warn when the request was capped. */
   maxLimit?: number;
   /** Number of workspace agents skipped for this page. */
   offset?: number;
   /** The limit the caller requested (to warn when it exceeds `maxLimit`). */
   requestedLimit?: number;
-  source: SearchAgentSource;
   /** Real count of workspace matches across all pages. */
   userTotal?: number;
 }
@@ -48,7 +41,6 @@ const formatAgent = (agent: SearchAgentResultItem): string => {
     `id="${escapeXmlAttr(agent.id)}"`,
     ...(name ? [`name="${escapeXmlAttr(name)}"`] : []),
     `title="${escapeXmlAttr(agent.title || 'Untitled')}"`,
-    `origin="${agent.isMarket ? 'market' : 'workspace'}"`,
   ];
 
   if (agent.heteroType) attrs.push(`heteroType="${escapeXmlAttr(agent.heteroType)}"`);
@@ -63,46 +55,31 @@ const formatAgent = (agent: SearchAgentResultItem): string => {
  * Build a search result for the agent-management `searchAgent` tool.
  *
  * The outer summary is a plain sentence; each agent is rendered as a compact
- * `<agent>` XML element to raise semantic density — surfacing its `origin`
- * (workspace vs. market) and, for heterogeneous agents, the `heteroType` so the
- * supervisor can tell at a glance that a result (e.g. a Claude Code machine) can
+ * `<agent>` XML element to raise semantic density — surfacing, for heterogeneous
+ * agents, the `heteroType` so the supervisor can tell at a glance that a result (e.g. a Claude Code machine) can
  * directly execute a handed-off task. Pagination / cap hints follow as plain
  * `Note:` lines after a blank line.
  *
  * @example
  * ```text
  * Found 1 agent in your workspace, showing 1-1:
- * <agent id="agt_xxx" name="Dario" title="CC 2号机" origin="workspace" heteroType="claude-code">My CC machine</agent>
+ * <agent id="agt_xxx" name="Dario" title="CC 2号机" heteroType="claude-code">My CC machine</agent>
  *
  * Note: Agents with a `heteroType` are heterogeneous agents backed by an external CLI/device runtime. They can execute coding / agentic tasks directly — hand a task to them without extra setup.
  * ```
  */
 export const searchAgentsResultsPrompt = (input: SearchAgentsPromptInput): string => {
-  const {
-    agents,
-    source,
-    userTotal = 0,
-    marketTotal = 0,
-    offset = 0,
-    hasMore = false,
-    requestedLimit,
-    maxLimit,
-  } = input;
+  const { agents, userTotal = 0, offset = 0, hasMore = false, requestedLimit, maxLimit } = input;
 
   const shown = agents.length;
   const plural = (n: number) => (n === 1 ? 'agent' : 'agents');
 
   let headline: string;
   if (shown === 0) {
-    const totalCount = userTotal + marketTotal;
     headline =
-      totalCount === 0
+      userTotal === 0
         ? 'No agents matched. Try different keywords, or create a new agent.'
-        : `No agents at offset ${offset}; only ${totalCount} match. Retry with a smaller offset.`;
-  } else if (source === 'market') {
-    headline = `Found ${marketTotal} ${plural(marketTotal)} in the marketplace, showing the first ${shown}:`;
-  } else if (source === 'all') {
-    headline = `Found ${userTotal} ${plural(userTotal)} in your workspace and ${marketTotal} in the marketplace, showing ${shown}:`;
+        : `No agents at offset ${offset}; only ${userTotal} match. Retry with a smaller offset.`;
   } else {
     headline = `Found ${userTotal} ${plural(userTotal)} in your workspace, showing ${offset + 1}-${offset + shown}:`;
   }
@@ -124,9 +101,8 @@ export const searchAgentsResultsPrompt = (input: SearchAgentsPromptInput): strin
   }
 
   if (hasMore) {
-    const shownUserCount = agents.filter((a) => !a.isMarket).length;
     notes.push(
-      `More workspace agents available: call searchAgent with offset=${offset + shownUserCount}${source === 'all' ? ' and source="user"' : ''} to get the next page.`,
+      `More workspace agents available: call searchAgent with offset=${offset + shown} to get the next page.`,
     );
   }
 

@@ -20,11 +20,6 @@ describe('resolveNavPanelKey', () => {
     ['/group/group-1', null, 'group'],
     ['/settings/profile', null, 'settings'],
     ['/northcx-team/settings/general', 'northcx-team', 'workspace-settings'],
-    ['/northcx-team/community', 'northcx-team', 'discover'],
-    // The Marketplace (formerly Community) and its migrated skill/connector pages.
-    ['/marketplace', null, 'discover'],
-    ['/marketplace/skill/installed', null, 'discover'],
-    ['/northcx-team/marketplace/connector', 'northcx-team', 'discover'],
     ['/northcx-team/resource', 'northcx-team', 'resource'],
     // The library gallery keeps the Docs sidebar; one library has its own.
     ['/northcx-team/resource/library', 'northcx-team', 'resource'],

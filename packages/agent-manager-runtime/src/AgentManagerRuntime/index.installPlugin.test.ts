@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
 import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
-import type { IAgentService, IDiscoverService } from '../types';
+import type { IAgentService } from '../types';
 import { AgentManagerRuntime } from './index';
 
 /**
  * installPlugin branches: Composio, NorthCX Skill (both with OAuth windows),
- * MCP marketplace and the thrown-error path. Every store call goes through one
+ * the user's own connectors and plugins, and the thrown-error path. Every store call goes through one
  * shared object per store so a test can assert what was written.
  */
 const mocks = vi.hoisted(() => ({
@@ -25,11 +25,10 @@ const mocks = vi.hoisted(() => ({
   resolveConnector: vi.fn(),
   toolState: {
     checkNorthCXSkillStatus: vi.fn(),
+    connectors: [] as unknown[],
     createComposioConnection: vi.fn(),
     getNorthCXSkillAuthorizeUrl: vi.fn(),
-    installMCPPlugin: vi.fn(),
     refreshComposioConnectionStatus: vi.fn(),
-    refreshPlugins: vi.fn(),
   },
   userId: 'user-1' as string | undefined,
 }));
@@ -59,14 +58,12 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 
 const agentService = { getAgentConfigById: vi.fn() } as unknown as IAgentService;
-const runtime = () =>
-  new AgentManagerRuntime({ agentService, discoverService: {} as IDiscoverService });
+const runtime = () => new AgentManagerRuntime({ agentService });
 
 const composio = { appSlug: 'NOTION', label: 'Notion', serverType: 'composio' };
 const northcx = { id: 'linear', label: 'Linear' };
 
-const install = (identifier: string, source: 'market' | 'official' = 'official') =>
-  runtime().installPlugin('agent-1', { identifier, source });
+const install = (identifier: string) => runtime().installPlugin('agent-1', { identifier });
 
 /** Stub window.open with a popup that is already closed when first checked. */
 const openClosedPopup = () =>
@@ -89,6 +86,7 @@ beforeEach(() => {
   mocks.agentState.agentMap = { 'agent-1': {} };
   mocks.agentConfig.plugins = [];
   mocks.composioServers = [];
+  mocks.toolState.connectors = [];
   mocks.northcxServers = [];
   mocks.installedPlugin = null;
   mocks.isPluginInstalled = false;
@@ -263,29 +261,44 @@ describe('installPlugin · NorthCX Skill', () => {
   });
 });
 
-describe('installPlugin · market', () => {
-  it('enables an already installed plugin without reinstalling it', async () => {
+describe('installPlugin · own connectors and plugins', () => {
+  beforeEach(() => {
+    mocks.resolveConnector.mockReturnValue(undefined);
+  });
+
+  it('enables an installed plugin under its title', async () => {
     mocks.isPluginInstalled = true;
     mocks.installedPlugin = { manifest: { meta: { title: 'Weather' } } };
 
-    const result = await install('weather', 'market');
+    const result = await install('weather');
 
     expect(result).toMatchObject({
-      content: 'Plugin "Weather" is already installed. Enabled for current agent.',
+      content: 'Successfully enabled "Weather" for the current agent.',
       state: { pluginName: 'Weather' },
       success: true,
     });
-    expect(mocks.toolState.installMCPPlugin).not.toHaveBeenCalled();
     enabledPinned('weather');
   });
 
-  it('reports a cancelled install without enabling it', async () => {
-    mocks.toolState.installMCPPlugin.mockResolvedValue(false);
+  it('enables a connected connector the user added', async () => {
+    mocks.toolState.connectors = [
+      { identifier: 'crm', isEnabled: true, name: 'CRM', status: 'connected' },
+    ];
 
-    const result = await install('weather', 'market');
+    expect(await install('crm')).toMatchObject({ success: true });
+    enabledPinned('crm');
+  });
 
-    expect(result).toMatchObject({ state: { installed: false }, success: false });
-    expect(result.content).toContain('Installation was cancelled or configuration is needed');
+  it.each([
+    { isEnabled: false, status: 'connected' },
+    { isEnabled: true, status: 'disconnected' },
+  ])('leaves a connector that cannot run off ($status, enabled=$isEnabled)', async (row) => {
+    mocks.toolState.connectors = [{ identifier: 'crm', ...row }];
+
+    const result = await install('crm');
+
+    expect(result).toMatchObject({ error: { type: 'PluginNotFound' }, success: false });
+    expect(result.content).toContain('Settings → Connectors');
     expect(mocks.agentState.optimisticUpdateAgentConfig).not.toHaveBeenCalled();
   });
 
@@ -294,23 +307,11 @@ describe('installPlugin · market', () => {
     mocks.isPluginInstalled = true;
     vi.mocked(agentService.getAgentConfigById).mockResolvedValue({ plugins: [] } as any);
 
-    await install('weather', 'market');
+    await install('weather');
 
     expect(agentService.getAgentConfigById).toHaveBeenCalledWith('agent-1');
     expect(mocks.agentState.internal_dispatchAgentMap).toHaveBeenCalledWith('agent-1', {
       plugins: [],
-    });
-  });
-
-  it('turns an async install failure into a failed result instead of rejecting', async () => {
-    mocks.toolState.installMCPPlugin.mockRejectedValue(new Error('network down'));
-
-    const result = await install('weather', 'market');
-
-    expect(result).toMatchObject({
-      content: 'Failed to install plugin: network down',
-      state: { error: 'network down', installed: false, pluginId: 'weather' },
-      success: false,
     });
   });
 

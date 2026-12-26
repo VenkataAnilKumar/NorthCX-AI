@@ -73,10 +73,10 @@ describe('NavPanel', () => {
       if (registered) registerNavPanelContent('home', owner, <div>Original</div>);
       render(<NavPanel />);
       const before = panelRender.mock.calls.length;
-      const otherOwner = Symbol('discover');
+      const otherOwner = Symbol('memory');
 
-      act(() => registerNavPanelContent('discover', otherOwner, <div>Discover</div>));
-      act(() => unregisterNavPanelContent('discover', otherOwner));
+      act(() => registerNavPanelContent('memory', otherOwner, <div>Memory</div>));
+      act(() => unregisterNavPanelContent('memory', otherOwner));
       expect(panelRender).toHaveBeenCalledTimes(before);
 
       act(() => registerNavPanelContent('home', owner, <div>Updated</div>));
@@ -140,7 +140,7 @@ describe('NavPanel', () => {
   });
 
   it('shows a route-keyed fallback instead of stale Home content while a dedicated portal loads', async () => {
-    pathname = '/northcx-team/community';
+    pathname = '/northcx-team/memory';
 
     render(
       <>
@@ -154,7 +154,7 @@ describe('NavPanel', () => {
     await waitFor(() => {
       expect(screen.getByTestId('nav-sidebar-skeleton')).toBeInTheDocument();
     });
-    expect(screen.getByTestId('nav-panel')).toHaveAttribute('data-nav-key', 'pending:discover');
+    expect(screen.getByTestId('nav-panel')).toHaveAttribute('data-nav-key', 'pending:memory');
     expect(screen.queryByText('Home sidebar')).not.toBeInTheDocument();
   });
 
@@ -181,8 +181,8 @@ describe('NavPanel', () => {
     expect(screen.queryByTestId('nav-sidebar-skeleton-search')).not.toBeInTheDocument();
   });
 
-  it('shapes the skeleton per nav key: discover is header-plus-nav with no body', async () => {
-    pathname = '/marketplace';
+  it('shapes the skeleton per nav key: memory is header-plus-nav with no body', async () => {
+    pathname = '/memory';
 
     render(<NavPanel />);
 
@@ -242,7 +242,7 @@ describe('NavPanelShell', () => {
   });
 
   it('still yields to a dedicated route panel', async () => {
-    pathname = '/marketplace';
+    pathname = '/memory';
 
     render(<NavPanelShell />);
 
@@ -270,14 +270,14 @@ describe('SideBarLayout scroll restoration', () => {
   });
 
   it('keeps offsets isolated per nav key', () => {
-    pathname = '/marketplace';
+    pathname = '/memory';
     const first = render(<SideBarLayout body={<div>body</div>} />);
     const viewport = getViewport(first.container);
     viewport.scrollTop = 80;
     fireEvent.scroll(viewport);
     first.unmount();
 
-    pathname = '/memory';
+    pathname = '/resource';
     const second = render(<SideBarLayout body={<div>body</div>} />);
     expect(getViewport(second.container).scrollTop).toBe(0);
   });

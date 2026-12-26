@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { MentionCategory, MentionCategoryId } from './MentionMenu/types';
-import { limitMentionGroups, mergeIntoCategory } from './mentionMenuSections';
+import { limitMentionGroups } from './mentionMenuSections';
 
 const category = (id: MentionCategoryId, count: number): MentionCategory => ({
   icon: null,
@@ -42,33 +42,5 @@ describe('limitMentionGroups', () => {
     );
 
     expect(result.map((c) => c.id)).toEqual(['agent-private']);
-  });
-});
-
-describe('mergeIntoCategory', () => {
-  it('appends entries to the existing section without duplicates', () => {
-    const result = mergeIntoCategory(
-      [category('agent', 1)],
-      {
-        ...category('agent', 0),
-        items: [
-          { key: 'agent-0', label: 'dup' },
-          { key: 'remote', label: 'remote' },
-        ],
-      },
-      [],
-    );
-
-    expect(keysById(result)).toEqual({ agent: ['agent-0', 'remote'] });
-  });
-
-  it('creates a missing section after the last listed sibling', () => {
-    const result = mergeIntoCategory(
-      [category('agent', 1), category('topic', 1), category('tool', 1)],
-      { ...category('skill', 0), items: [{ key: 'remote', label: 'remote' }] },
-      ['agent', 'member', 'topic'],
-    );
-
-    expect(result.map((c) => c.id)).toEqual(['agent', 'topic', 'skill', 'tool']);
   });
 });

@@ -22,9 +22,7 @@ export interface CatalogAddAction {
 
 /**
  * The page header's single primary action. Connectors add a custom server,
- * skills import one. Finding more lives in the Marketplace's own Discover
- * catalog, so the header offers no store entry and no menu: one action is a
- * button.
+ * skills import one. One action is a button, so the header has no menu.
  */
 export const getCatalogAddAction = ({
   canCreate,

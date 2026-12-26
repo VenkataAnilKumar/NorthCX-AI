@@ -2,13 +2,11 @@
 
 import { Button, Center, Empty } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
-import { hasCallableMcpEndpoint } from '@northcx/const';
 import type { ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
-import { ChevronDownIcon, ChevronRightIcon, LockIcon, SearchX } from 'lucide-react';
+import { LockIcon, SearchX } from 'lucide-react';
 import type React from 'react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,11 +14,7 @@ import { useTranslation } from 'react-i18next';
 import AsyncError from '@/components/AsyncError';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
-import {
-  featureFlagsSelectors,
-  serverConfigSelectors,
-  useServerConfigStore,
-} from '@/store/serverConfig';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import {
   agentSkillsSelectors,
@@ -36,7 +30,6 @@ import {
 } from '@/store/tool/slices/connector';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
 import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
-import { densityTokens } from '@/styles/density.stylex';
 import { type NorthCXToolType } from '@/types/tool/tool';
 
 import AgentConnectorItem from './AgentConnectorItem';
@@ -59,23 +52,9 @@ import NorthCXSkillItem from './NorthCXSkillItem';
 import PageSectionHeading from './PageSectionHeading';
 import { privateTabState } from './privateTabState';
 import type { ToolDetailType } from './SkillDetail';
-import { useSkillListVariant } from './SkillListRow';
 
 const styles = stylex.create({
   container: { display: 'flex', flexDirection: 'column', gap: '2px' },
-  sectionHeader: {
-    cursor: 'pointer',
-    userSelect: 'none',
-    display: 'flex',
-    gap: '4px',
-    alignItems: 'center',
-    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
-    paddingBlockEnd: '4px',
-    paddingInline: '4px',
-    fontSize: '12px',
-    fontWeight: 500,
-    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
-  },
   // Page groups (the Codex Plugins catalog): a 16px heading, then a
   // two-column catalog of borderless rows; groups are separated by 32px of
   // whitespace, not rules. The rows' 12px inset plus the 16px column gap
@@ -102,18 +81,16 @@ export interface SkillListHeaderContext {
   refreshing: boolean;
 }
 
-export type SkillViewMode = 'connector' | 'mcp' | 'skill';
+export type SkillViewMode = 'connector' | 'skill';
 
 interface SkillListProps {
   /** Page search: filters every group by name, identifier and description. */
   keyword?: string;
   onClearKeyword?: () => void;
-  onDeleteSelected?: () => void;
-  onSelect?: (identifier: string, type: ToolDetailType) => void;
+  onSelect: (identifier: string, type: ToolDetailType) => void;
   /** Page header above the groups. */
-  renderHeader?: (context: SkillListHeaderContext) => React.ReactNode;
-  selectedIdentifier?: string;
-  viewMode?: SkillViewMode;
+  renderHeader: (context: SkillListHeaderContext) => React.ReactNode;
+  viewMode: SkillViewMode;
   /**
    * Workspace connector tab: `public` lists the shared pool (every catalog
    * section); `private` lists only the caller's private connectors. Unset
@@ -123,24 +100,12 @@ interface SkillListProps {
 }
 
 const SkillList = memo<SkillListProps>(
-  ({
-    keyword,
-    onClearKeyword,
-    onSelect,
-    onDeleteSelected,
-    renderHeader,
-    selectedIdentifier,
-    viewMode = 'connector',
-    visibility,
-  }) => {
+  ({ keyword, onClearKeyword, onSelect, renderHeader, viewMode, visibility }) => {
     const { t } = useTranslation('setting');
-    const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
     const [expanded, setExpanded] = useState<Set<string>>(new Set());
     const [refreshing, setRefreshing] = useState(false);
-    const isPage = useSkillListVariant() === 'page';
 
     const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
-    const { showMarket } = useServerConfigStore(featureFlagsSelectors);
     const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
     const allNorthCXSkillServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
     const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
@@ -182,10 +147,8 @@ const SkillList = memo<SkillListProps>(
     // of a fake-empty list (each hook syncs into the store only on success —
     //
     const isConnectorView = viewMode !== 'skill';
-    const northcxSkillsSWR = useFetchNorthCXSkillConnections(
-      isNorthCXSkillEnabled && viewMode !== 'mcp',
-    );
-    const composioSWR = useFetchUserComposioConnections(isComposioEnabled && viewMode !== 'mcp');
+    const northcxSkillsSWR = useFetchNorthCXSkillConnections(isNorthCXSkillEnabled);
+    const composioSWR = useFetchUserComposioConnections(isComposioEnabled);
     const agentSkillsSWR = useFetchAgentSkills(viewMode === 'skill');
     const skillsError =
       viewMode === 'skill'
@@ -196,10 +159,8 @@ const SkillList = memo<SkillListProps>(
         void agentSkillsSWR.mutate();
         return;
       }
-      if (viewMode !== 'mcp') {
-        void northcxSkillsSWR.mutate();
-        void composioSWR.mutate();
-      }
+      void northcxSkillsSWR.mutate();
+      void composioSWR.mutate();
       void connectorsSWR.mutate();
     };
 
@@ -232,13 +193,10 @@ const SkillList = memo<SkillListProps>(
 
     // The connector catalog contains OAuth integrations, connected first.
     // A few dozen entries: cheap enough to derive on each render.
-    const allIntegrations =
-      viewMode === 'mcp'
-        ? []
-        : buildIntegrationItems({
-            ...connectionState,
-            connectorAvailability: { composio: isComposioEnabled, northcx: isNorthCXSkillEnabled },
-          });
+    const allIntegrations = buildIntegrationItems({
+      ...connectionState,
+      connectorAvailability: { composio: isComposioEnabled, northcx: isNorthCXSkillEnabled },
+    });
 
     // Each workspace tab lists its own pool. Built-in tools, plugins and agent
     // connectors carry no visibility and stay with the shared pool; a connector
@@ -265,11 +223,7 @@ const SkillList = memo<SkillListProps>(
     const customMCPs = isPrivateTab
       ? []
       : installedPluginList.filter((plugin) => plugin.type === 'customPlugin');
-    const agentBoundConnectors = isPrivateTab
-      ? []
-      : viewMode === 'mcp'
-        ? allAgentBoundConnectors.filter(hasCallableMcpEndpoint)
-        : allAgentBoundConnectors;
+    const agentBoundConnectors = isPrivateTab ? [] : allAgentBoundConnectors;
 
     const connectorTabCount = countConnectorTabItems({
       customConnectors,
@@ -291,14 +245,15 @@ const SkillList = memo<SkillListProps>(
       setRefreshing(true);
       const requests = isConnectorView
         ? [
-            ...(viewMode === 'mcp' ? [] : [northcxSkillsSWR.mutate(), composioSWR.mutate()]),
+            northcxSkillsSWR.mutate(),
+            composioSWR.mutate(),
             connectorsSWR.mutate(),
             fetchAgentBoundConnectors(),
           ]
         : [agentSkillsSWR.mutate()];
       void Promise.allSettled(requests).finally(() => setRefreshing(false));
     };
-    const header = isPage ? renderHeader?.({ onRefresh: refreshAll, refreshing }) : undefined;
+    const header = renderHeader({ onRefresh: refreshAll, refreshing });
 
     const privateState = isPrivateTab
       ? privateTabState({
@@ -366,16 +321,10 @@ const SkillList = memo<SkillListProps>(
           <Center className={stylex.props(styles.container).className} paddingBlock={48}>
             <Empty
               icon={SkillsIcon}
-              description={
-                viewMode === 'mcp'
-                  ? t('apps.mcpDescription', { ns: 'discover' })
-                  : t(viewMode === 'skill' ? 'skillView.empty.description' : 'tab.skillDesc')
-              }
-              title={
-                viewMode === 'mcp'
-                  ? t('apps.noInstalledMcp', { ns: 'discover' })
-                  : t(viewMode === 'skill' ? 'skillView.empty.title' : 'tab.skillEmpty')
-              }
+              title={t(viewMode === 'skill' ? 'skillView.empty.title' : 'tab.skillEmpty')}
+              description={t(
+                viewMode === 'skill' ? 'skillView.empty.description' : 'tab.skillDesc',
+              )}
             />
           </Center>
         </>
@@ -385,10 +334,9 @@ const SkillList = memo<SkillListProps>(
     const renderAgentSkills = (skills: typeof marketAgentSkills) =>
       skills.map((skill) => (
         <AgentSkillItem
-          isSelected={selectedIdentifier === skill.id}
           key={skill.id}
           skill={skill}
-          onSelect={onSelect ? () => onSelect(skill.id, 'agent-skill') : undefined}
+          onSelect={() => onSelect(skill.id, 'agent-skill')}
         />
       ));
 
@@ -417,26 +365,20 @@ const SkillList = memo<SkillListProps>(
           return (
             <NorthCXSkillItem
               connectable={isNorthCXSkillEnabled}
-              isSelected={selectedIdentifier === item.provider.id}
               key={item.provider.id}
               provider={item.provider}
               server={getNorthCXSkillServerByProvider(item.provider.id)}
-              onDelete={onDeleteSelected}
-              onSelect={
-                onSelect ? () => onSelect(item.provider.id, 'northcx-connector') : undefined
-              }
+              onSelect={() => onSelect(item.provider.id, 'northcx-connector')}
             />
           );
         }
         case 'composio': {
           return (
             <ComposioSkillItem
-              isSelected={selectedIdentifier === item.serverType.identifier}
               key={item.serverType.identifier}
               server={getComposioServerByIdentifier(item.serverType.identifier)}
               serverType={item.serverType}
-              onDelete={onDeleteSelected}
-              onSelect={onSelect ? () => onSelect(item.serverType.identifier, 'plugin') : undefined}
+              onSelect={() => onSelect(item.serverType.identifier, 'plugin')}
             />
           );
         }
@@ -453,25 +395,23 @@ const SkillList = memo<SkillListProps>(
           author={plugin.author}
           avatar={plugin.avatar}
           identifier={plugin.identifier}
-          isSelected={selectedIdentifier === plugin.identifier}
           key={plugin.identifier}
           runtimeType={plugin.runtimeType}
           title={plugin.title || plugin.identifier}
           type={plugin.type as NorthCXToolType}
-          onSelect={onSelect ? () => onSelect(plugin.identifier, 'plugin') : undefined}
+          onSelect={() => onSelect(plugin.identifier, 'plugin')}
         />
       )),
-      // Marketplace installs made on the connector path (no legacy plugin row)
+      // Servers added from the former Marketplace as connectors (no legacy plugin row)
       ...visibleMarketplaceConnectors.map((c) => (
         <McpSkillItem
           avatar={c.metadata?.avatar as string | undefined}
           identifier={c.identifier}
-          isSelected={selectedIdentifier === c.identifier}
           key={c.id}
           runtimeType="mcp"
           title={c.name || c.identifier}
           type={'plugin' as NorthCXToolType}
-          onSelect={onSelect ? () => onSelect(c.identifier, 'mcp-connector') : undefined}
+          onSelect={() => onSelect(c.identifier, 'mcp-connector')}
         />
       )),
     ];
@@ -485,7 +425,6 @@ const SkillList = memo<SkillListProps>(
           <McpSkillItem
             avatar={typeof c.metadata?.avatar === 'string' ? c.metadata.avatar : undefined}
             identifier={c.identifier}
-            isSelected={selectedIdentifier === c.identifier}
             key={c.id}
             runtimeType="mcp"
             title={c.name || c.identifier}
@@ -493,7 +432,7 @@ const SkillList = memo<SkillListProps>(
             description={
               brokenAccounts > 0 ? <AccountsNeedReauth count={brokenAccounts} /> : undefined
             }
-            onSelect={onSelect ? () => onSelect(c.identifier, 'mcp-connector') : undefined}
+            onSelect={() => onSelect(c.identifier, 'mcp-connector')}
           />
         );
       }),
@@ -503,12 +442,11 @@ const SkillList = memo<SkillListProps>(
           author={plugin.author}
           avatar={plugin.avatar}
           identifier={plugin.identifier}
-          isSelected={selectedIdentifier === plugin.identifier}
           key={plugin.identifier}
           runtimeType={plugin.runtimeType}
           title={plugin.title || plugin.identifier}
           type={plugin.type as NorthCXToolType}
-          onSelect={onSelect ? () => onSelect(plugin.identifier, 'mcp-connector') : undefined}
+          onSelect={() => onSelect(plugin.identifier, 'mcp-connector')}
         />
       )),
     ];
@@ -517,222 +455,129 @@ const SkillList = memo<SkillListProps>(
       visibleAgentConnectors.map((c) => (
         <AgentConnectorItem
           connector={c}
-          isSelected={selectedIdentifier === c.id}
           key={c.id}
-          onSelect={onSelect ? () => onSelect(c.id, 'agent-connector') : undefined}
+          onSelect={() => onSelect(c.id, 'agent-connector')}
         />
       ));
 
-    const toggle = (setter: typeof setCollapsed) => (key: string) =>
-      setter((prev) => {
+    const toggleExpanded = (key: string) =>
+      setExpanded((prev) => {
         const next = new Set(prev);
         if (next.has(key)) next.delete(key);
         else next.add(key);
         return next;
       });
-    const toggleSection = toggle(setCollapsed);
-    const toggleExpanded = toggle(setExpanded);
 
-    // Page catalogs share the layout, but keep their own sources and search fields.
-    if (isPage) {
-      // Installed groups what is already added (enabled built-ins, connected
-      // OAuth apps), so the type groups below read as what is left to add.
-      const isConnected = (item: IntegrationItem) => isIntegrationConnected(item, connectionState);
-      const oauth = partitionByInstalled(communitySkillItems, isConnected);
+    // Installed groups what is already added (enabled built-ins, connected
+    // OAuth apps), so the type groups below read as what is left to add.
+    const isConnected = (item: IntegrationItem) => isIntegrationConnected(item, connectionState);
+    const oauth = partitionByInstalled(communitySkillItems, isConnected);
 
-      const sections = (
-        isConnectorView
-          ? [
-              {
-                items: oauth.installed.map(renderIntegration),
-                key: 'installed',
-                label: t('connectorMarket.section.installed'),
-              },
-              {
-                // With the market on, the ones left to connect lead the
-                // Connectors Discover page instead.
-                items: showMarket ? [] : oauth.available.map(renderIntegration),
-                key: 'communityConnectors',
-                label: t('skillGroup.communityConnectors', 'OAuth Connectors'),
-              },
-              {
-                items: renderCommunityMCPs(),
-                key: 'communityTools',
-                label: t('skillGroup.communityTools', 'Marketplace Tools'),
-              },
-              {
-                items: renderCustomConnectors(),
-                key: 'customConnectors',
-                label: t('skillGroup.customConnectors', 'Custom Connectors'),
-              },
-              {
-                items: renderAgentConnectors(),
-                key: 'agentConnectors',
-                label: t('skillGroup.agentConnectors', 'Agent Connectors'),
-              },
-            ]
-          : [
-              {
-                items: renderAgentSkills(
-                  marketAgentSkills.filter((skill) =>
-                    match(skill.name, skill.identifier, skill.description),
-                  ),
+    const sections = (
+      isConnectorView
+        ? [
+            {
+              items: oauth.installed.map(renderIntegration),
+              key: 'installed',
+              label: t('connectorMarket.section.installed'),
+            },
+            {
+              items: oauth.available.map(renderIntegration),
+              key: 'communityConnectors',
+              label: t('skillGroup.communityConnectors'),
+            },
+            {
+              items: renderCommunityMCPs(),
+              key: 'communityTools',
+              label: t('skillGroup.communityTools'),
+            },
+            {
+              items: renderCustomConnectors(),
+              key: 'customConnectors',
+              label: t('skillGroup.customConnectors'),
+            },
+            {
+              items: renderAgentConnectors(),
+              key: 'agentConnectors',
+              label: t('skillGroup.agentConnectors'),
+            },
+          ]
+        : [
+            {
+              items: renderAgentSkills(
+                marketAgentSkills.filter((skill) =>
+                  match(skill.name, skill.identifier, skill.description),
                 ),
-                key: 'communitySkills',
-                label: t('skillGroup.communitySkills'),
-              },
-              {
-                items: renderAgentSkills(
-                  userAgentSkills.filter((skill) =>
-                    match(skill.name, skill.identifier, skill.description),
-                  ),
+              ),
+              key: 'communitySkills',
+              label: t('skillGroup.communitySkills'),
+            },
+            {
+              items: renderAgentSkills(
+                userAgentSkills.filter((skill) =>
+                  match(skill.name, skill.identifier, skill.description),
                 ),
-                key: 'customSkills',
-                label: t('skillGroup.customSkills'),
-              },
-            ]
-      ).filter((section) => section.items.length > 0);
-
-      return (
-        <>
-          {header}
-          {sections.length === 0 ? (
-            // Searching found nothing: say what was searched and offer the way back.
-            <Center paddingBlock={64}>
-              <Empty
-                description={t('connectorMarket.empty.searchDesc')}
-                icon={SearchX}
-                action={
-                  onClearKeyword && (
-                    <Button onClick={onClearKeyword}>{t('connectorMarket.empty.clear')}</Button>
-                  )
-                }
-                title={t(
-                  isConnectorView ? 'connectorMarket.empty.search' : 'skillView.empty.search',
-                  { keyword: keyword?.trim() },
-                )}
-              />
-            </Center>
-          ) : (
-            <div {...stylex.props(styles.pageSections)}>
-              {sections.map(({ items, key, label }) => {
-                const isExpanded = expanded.has(key);
-                // A search shows every hit; otherwise long groups preview their first rows.
-                const searching = !!keyword?.trim();
-                const { hiddenCount, visible } = getVisibleSectionItems(
-                  items,
-                  isExpanded || searching,
-                );
-                const expandable = isSectionExpandable({
-                  expanded: isExpanded,
-                  hiddenCount,
-                  searching,
-                });
-                const toggleLabel = isExpanded
-                  ? t('connectorMarket.section.showLess')
-                  : `${t('connectorMarket.section.showAll')} (${items.length})`;
-                return (
-                  <section key={key} {...stylex.props(styles.pageSection)}>
-                    <PageSectionHeading
-                      expandable={expandable}
-                      expanded={isExpanded}
-                      label={label}
-                      toggleLabel={toggleLabel}
-                      onToggle={() => toggleExpanded(key)}
-                    />
-                    <div {...stylex.props(styles.pageGrid)}>{visible}</div>
-                  </section>
-                );
-              })}
-            </div>
-          )}
-        </>
-      );
-    }
-
-    // ── Sidebar list (skills page, mobile) ───────────────────────────────────
-    const renderSection = (key: string, label: string, children: React.ReactNode) => {
-      const isCollapsed = collapsed.has(key);
-      return (
-        <>
-          <div
-            {...stylex.props(styles.sectionHeader)}
-            aria-expanded={!isCollapsed}
-            role={'button'}
-            tabIndex={0}
-            onClick={() => toggleSection(key)}
-            onKeyDown={(event) => {
-              if (event.key !== 'Enter' && event.key !== ' ') return;
-              event.preventDefault();
-              toggleSection(key);
-            }}
-          >
-            {isCollapsed ? <ChevronRightIcon size="1em" /> : <ChevronDownIcon size="1em" />}
-            {label}
-          </div>
-          {!isCollapsed && children}
-        </>
-      );
-    };
-
-    // Connectors view: tools / MCP items (API-level permissions).
-    // Skills view: prompt / agent-based skills.
-    // Skills view only shows agent-based community skills; NorthCX / Composio
-    // OAuth connectors live exclusively in the Connectors view.
-    const hasCommunitySkills = !isConnectorView && marketAgentSkills.length > 0;
-    const communityToolCount = visibleCommunityMCPs.length + visibleMarketplaceConnectors.length;
-    const hasCommunityTools = communityToolCount > 0 && isConnectorView;
-    const customConnectorCount = visibleCustomConnectors.length + visibleCustomMCPs.length;
-    const hasCustomConnectors = isConnectorView && customConnectorCount > 0;
-    const hasCustomSkills = userAgentSkills.length > 0 && !isConnectorView;
-    const hasCommunityConnectors = communitySkillItems.length > 0 && isConnectorView;
-    const hasAgentConnectors = isConnectorView && visibleAgentConnectors.length > 0;
+              ),
+              key: 'customSkills',
+              label: t('skillGroup.customSkills'),
+            },
+          ]
+    ).filter((section) => section.items.length > 0);
 
     return (
-      <div {...stylex.props(styles.container)}>
+      <>
         {header}
-        {hasCommunityConnectors &&
-          renderSection(
-            'communityConnectors',
-            t('skillGroup.communityConnectors', 'OAuth Connectors'),
-            communitySkillItems.map(renderIntegration),
-          )}
-
-        {hasCommunitySkills &&
-          renderSection(
-            'communitySkills',
-            t('skillGroup.communitySkills', 'Marketplace Skills'),
-            renderAgentSkills(marketAgentSkills),
-          )}
-
-        {hasCommunityTools &&
-          renderSection(
-            'communityTools',
-            t('skillGroup.communityTools', 'Marketplace Tools'),
-            renderCommunityMCPs(),
-          )}
-
-        {hasCustomConnectors &&
-          renderSection(
-            'customConnectors',
-            t('skillGroup.customConnectors', 'Custom Connectors'),
-            renderCustomConnectors(),
-          )}
-
-        {hasAgentConnectors &&
-          renderSection(
-            'agentConnectors',
-            t('skillGroup.agentConnectors', 'Agent Connectors'),
-            renderAgentConnectors(),
-          )}
-
-        {hasCustomSkills &&
-          renderSection(
-            'customSkills',
-            t('skillGroup.customSkills', 'Custom Skills'),
-            renderAgentSkills(userAgentSkills),
-          )}
-      </div>
+        {sections.length === 0 ? (
+          // Searching found nothing: say what was searched and offer the way back.
+          <Center paddingBlock={64}>
+            <Empty
+              description={t('connectorMarket.empty.searchDesc')}
+              icon={SearchX}
+              action={
+                onClearKeyword && (
+                  <Button onClick={onClearKeyword}>{t('connectorMarket.empty.clear')}</Button>
+                )
+              }
+              title={t(
+                isConnectorView ? 'connectorMarket.empty.search' : 'skillView.empty.search',
+                { keyword: keyword?.trim() },
+              )}
+            />
+          </Center>
+        ) : (
+          <div {...stylex.props(styles.pageSections)}>
+            {sections.map(({ items, key, label }) => {
+              const isExpanded = expanded.has(key);
+              // A search shows every hit; otherwise long groups preview their first rows.
+              const searching = !!keyword?.trim();
+              const { hiddenCount, visible } = getVisibleSectionItems(
+                items,
+                isExpanded || searching,
+              );
+              const expandable = isSectionExpandable({
+                expanded: isExpanded,
+                hiddenCount,
+                searching,
+              });
+              const toggleLabel = isExpanded
+                ? t('connectorMarket.section.showLess')
+                : `${t('connectorMarket.section.showAll')} (${items.length})`;
+              return (
+                <section key={key} {...stylex.props(styles.pageSection)}>
+                  <PageSectionHeading
+                    expandable={expandable}
+                    expanded={isExpanded}
+                    label={label}
+                    toggleLabel={toggleLabel}
+                    onToggle={() => toggleExpanded(key)}
+                  />
+                  <div {...stylex.props(styles.pageGrid)}>{visible}</div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </>
     );
   },
 );

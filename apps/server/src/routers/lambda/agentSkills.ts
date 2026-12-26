@@ -14,8 +14,6 @@ import { resolveMarketUserContext, serverDatabase } from '@/libs/trpc/lambda/mid
 import { FileService } from '@/server/services/file';
 import { MarketService } from '@/server/services/market';
 import {
-  ensureMarketSkills,
-  ensureMarketSkillsInputSchema,
   SkillImporter,
   SkillImportError,
   SkillManifestError,
@@ -70,7 +68,7 @@ const skillImportErrorToTRPCCode = (
 };
 
 const handleSkillImportError = (error: unknown): never => {
-  // A package the caller or the market supplies that cannot be read is the
+  // A package the caller supplies that cannot be read is the
   // caller's input, not a server fault: a corrupt / non-ZIP archive or a missing
   // SKILL.md is a 400, a SKILL.md whose frontmatter fails validation a 422.
   if (error instanceof SkillParseError) {
@@ -178,7 +176,6 @@ const skillProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =>
       githubToken,
       fileModel: new FileModel(ctx.serverDB, ctx.userId, workspaceId),
       fileService: new FileService(ctx.serverDB, ctx.userId, workspaceId),
-      marketService: new MarketService({ userInfo: { userId: ctx.userId } }),
       skillImporter: new SkillImporter(ctx.serverDB, ctx.userId, workspaceId, {
         githubProxy,
         githubToken,
@@ -310,10 +307,6 @@ export const agentSkillsRouter = router({
         ctx.workspaceId ?? undefined,
       ).deleteSkill(input.id);
     }),
-
-  ensureFromMarket: skillWriteProcedure
-    .input(ensureMarketSkillsInputSchema)
-    .mutation(async ({ ctx, input }) => ensureMarketSkills(input.identifiers, ctx)),
 
   // ===== Agent-owned skills =====
 
@@ -548,22 +541,6 @@ export const agentSkillsRouter = router({
     .mutation(async ({ ctx, input }) => {
       try {
         return await ctx.skillImporter.importFromZip(input);
-      } catch (error) {
-        handleSkillImportError(error);
-      }
-    }),
-
-  importFromMarket: skillWriteProcedure
-    .input(z.object({ identifier: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      try {
-        // Get download URL from market service
-        const downloadUrl = ctx.marketService.getSkillDownloadUrl(input.identifier);
-        // Import using the download URL
-        return await ctx.skillImporter.importFromUrl(
-          { url: downloadUrl },
-          { identifier: input.identifier, source: 'market' },
-        );
       } catch (error) {
         handleSkillImportError(error);
       }

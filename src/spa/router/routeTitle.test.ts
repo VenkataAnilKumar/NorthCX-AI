@@ -43,8 +43,6 @@ const UNTITLED_ALLOWED = [
   /\/project\/:projectId\/conversation\/:topicId\?$/,
   /\/settings\/drive$/,
   /\/:workspaceSlug\/settings\/provider\/:providerId$/,
-  // The marketplace workspace profile is a Cloud surface; the OSS build stubs it.
-  /\/marketplace\/workspace(\/settings)?$/,
   // Catch-all and standalone pages outside the main area.
   /^\/\*$/,
   /^\/onboarding$/,
@@ -78,14 +76,6 @@ describe('route document titles', () => {
     '/resource/library/kb_1/docs/docs_2',
     '/resource/library/kb_1/file/file_2',
     '/team/resource/page/abc',
-    '/marketplace/agent/some-agent',
-    '/marketplace/group_agent/some-group',
-    '/marketplace/model/gpt-5',
-    '/marketplace/provider/openai',
-    '/marketplace/skill/some-skill',
-    '/marketplace/mcp/some-mcp',
-    '/marketplace/user/someone',
-    '/marketplace/org/some-org',
     '/settings/provider/openai',
     '/team/settings/members',
     '/team/settings/provider',

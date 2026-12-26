@@ -130,7 +130,7 @@ describe('useCreateMenuItems', () => {
     expect(openIdentityModalMock).toHaveBeenCalledWith({ visibility: 'private' });
   });
 
-  it('adds Agent-list and Market entries while omitting Page creation', async () => {
+  it('adds the Agent-list entry while omitting Page creation', async () => {
     const { result } = renderHook(() => useCreateMenuItems());
 
     const items = result.current.createTopLevelMenuItems();
@@ -142,13 +142,7 @@ describe('useCreateMenuItems', () => {
           : item,
     );
 
-    expect(itemKeys).toEqual([
-      'newAgent',
-      'newGroupChat',
-      'divider',
-      'addAgentFromList',
-      'addAgentFromMarket',
-    ]);
+    expect(itemKeys).toEqual(['newAgent', 'newGroupChat', 'divider', 'addAgentFromList']);
 
     const listItem = items.find((item) => isActionItem(item) && item.key === 'addAgentFromList');
 
@@ -165,25 +159,6 @@ describe('useCreateMenuItems', () => {
 
     expect(listStopPropagation).toHaveBeenCalled();
     expect(navigateMock).toHaveBeenCalledWith('/agents');
-
-    const marketItem = items.find(
-      (item) => isActionItem(item) && item.key === 'addAgentFromMarket',
-    );
-
-    if (!isActionItem(marketItem)) {
-      throw new Error('Expected market agent menu item');
-    }
-
-    expect(marketItem.label).toBe('addAgentFromMarket');
-
-    const stopPropagation = vi.fn();
-    navigateMock.mockClear();
-    await act(async () => {
-      await marketItem.onClick?.({ domEvent: { stopPropagation } });
-    });
-
-    expect(stopPropagation).toHaveBeenCalled();
-    expect(navigateMock).toHaveBeenCalledWith('/marketplace/agent');
   });
 
   it('opens the agent list on the Private tab for the private bucket', async () => {

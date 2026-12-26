@@ -2,10 +2,6 @@ import { cleanup, renderHook } from '@testing-library/react';
 import { type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  MARKETPLACE_INSTALLED_MCP_PATH,
-  MARKETPLACE_INSTALLED_SKILLS_PATH,
-} from '@/features/Marketplace/paths';
 import { SettingsTabs } from '@/store/global/initialState';
 import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 import { useUserStore } from '@/store/user';
@@ -363,40 +359,23 @@ describe('workspace settings useCategory automations', () => {
   };
 
   // Unreleased: the tab follows the `webhook` flag (NORTHCX-UX-015).
-  it('hides Automations while MCP Events is off, keeping the MCP shortcut', () => {
-    expect(connectionKeys(false)).toEqual([WorkspaceSettingsTabs.Mcp]);
+  it('hides Automations while MCP Events is off, keeping the connectors page', () => {
+    expect(connectionKeys(false)).toEqual([WorkspaceSettingsTabs.Connector]);
   });
 
   // Every role sees it: the list is how members learn what fires shared agents.
-  it('lists MCP before Automations and Webhooks for every role', () => {
+  it('lists connectors before Automations and Webhooks for every role', () => {
     mocks.canCreateContent = false;
     mocks.canManageWorkspace = false;
     mocks.canViewBilling = false;
     const keys = connectionKeys(true) ?? [];
 
-    // Connectors moved to the Marketplace (`/:slug/marketplace/connector`).
-    expect(keys).not.toContain(WorkspaceSettingsTabs.Connector);
     expect(keys).not.toContain('integrations');
     expect(keys.indexOf(WorkspaceSettingsTabs.Automations)).toBe(
-      keys.indexOf(WorkspaceSettingsTabs.Mcp) + 1,
+      keys.indexOf(WorkspaceSettingsTabs.Connector) + 1,
     );
     expect(keys.indexOf(WorkspaceSettingsTabs.Webhooks)).toBe(
       keys.indexOf(WorkspaceSettingsTabs.Automations) + 1,
     );
-  });
-
-  it('links Skills and MCP shortcuts into the active workspace marketplace', () => {
-    mocks.activeSlug = 'acme';
-    const { result } = renderHook(() => useWorkspaceSettingCategory(), { wrapper });
-    const allItems = result.current.flatMap((group) => group.items);
-
-    expect(allItems.find((item) => item.key === WorkspaceSettingsTabs.Skill)).toMatchObject({
-      external: true,
-      href: `/acme${MARKETPLACE_INSTALLED_SKILLS_PATH}`,
-    });
-    expect(allItems.find((item) => item.key === WorkspaceSettingsTabs.Mcp)).toMatchObject({
-      external: true,
-      href: `/acme${MARKETPLACE_INSTALLED_MCP_PATH}`,
-    });
   });
 });

@@ -17,7 +17,6 @@ import { useTranslation } from 'react-i18next';
 
 import KeyValueEditor from '@/components/KeyValueEditor';
 import MCPStdioCommandInput from '@/components/MCPStdioCommandInput';
-import ErrorDetails from '@/features/MCP/MCPInstallProgress/InstallError/ErrorDetails';
 import { lambdaClient } from '@/libs/trpc/client';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
@@ -27,6 +26,7 @@ import { type McpConnectionParams, type MCPErrorInfoMetadata } from '@/types/plu
 import ArgsInput from './ArgsInput';
 import BoundDeviceSelect from './BoundDeviceSelect';
 import CollapsibleSection from './CollapsibleSection';
+import ErrorDetails from './ErrorDetails';
 import { getMcpManifestSummary } from './mcpManifestSummary';
 import MCPTypeSelect from './MCPTypeSelect';
 import QuickImportSection from './QuickImportSection';

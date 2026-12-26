@@ -21,7 +21,6 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getRouteById } from '@/config/routes';
-import { getMarketplaceEntryPath, MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
 import { useCan } from '@/northcx/shared/data';
 import { useGlobalStore } from '@/store/global';
 import { SidebarTabKey } from '@/store/global/initialState';
@@ -43,7 +42,6 @@ export interface NavItem {
 }
 
 export interface NavLayout {
-  bottomMenuItems: NavItem[];
   footer: {
     hideGitHub: boolean;
     layout: 'expanded' | 'compact';
@@ -59,7 +57,7 @@ export interface NavLayout {
 export const useNavLayout = (): NavLayout => {
   const { t } = useTranslation(['common', 'chat']);
   const toggleCommandMenu = useGlobalStore((s) => s.toggleCommandMenu);
-  const { showMarket, hideGitHub } = useServerConfigStore(featureFlagsSelectors);
+  const { hideGitHub } = useServerConfigStore(featureFlagsSelectors);
   const canManageKeys = useCan('keys:manage');
   const canReadAudit = useCan('audit:read');
   const canReadFigures = useCan('insights:read');
@@ -207,22 +205,6 @@ export const useNavLayout = (): NavLayout => {
     [t, toggleCommandMenu, canManageKeys, canReadAudit, canReadFigures],
   );
 
-  const bottomMenuItems = useMemo(
-    () =>
-      [
-        // With the market off, installed tools and connectors open from Settings.
-        {
-          activeTab: MARKETPLACE_SEGMENT,
-          hidden: !showMarket,
-          icon: getRouteById('community')!.icon,
-          key: SidebarTabKey.Community,
-          title: t('tab.marketplace'),
-          url: getMarketplaceEntryPath(showMarket),
-        },
-      ] as NavItem[],
-    [t, showMarket],
-  );
-
   const footer = useMemo(
     () => ({
       hideGitHub: !!hideGitHub,
@@ -242,5 +224,5 @@ export const useNavLayout = (): NavLayout => {
     [],
   );
 
-  return { bottomMenuItems, footer, topNavItems, userPanel };
+  return { footer, topNavItems, userPanel };
 };

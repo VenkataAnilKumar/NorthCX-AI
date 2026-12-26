@@ -1,15 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DiscoverService } from '@/server/services/discover';
-
 import { agentBuilderRuntime } from '../agentBuilder';
 
 const {
   mockGetResourceConfigAccess,
   mockCreatePlugin,
   mockFindById,
-  mockGetMcpManifest,
-  mockInstallMarketplaceConnector,
   mockQueryPlugins,
   mockResolveConnectors,
   mockUpdatePlugin,
@@ -25,8 +21,6 @@ const {
   mockGetResourceConfigAccess: vi.fn(),
   mockCreatePlugin: vi.fn(),
   mockFindById: vi.fn(),
-  mockGetMcpManifest: vi.fn(),
-  mockInstallMarketplaceConnector: vi.fn(),
   mockQueryPlugins: vi.fn(),
   mockResolveConnectors: vi.fn(),
   mockUpdatePlugin: vi.fn(),
@@ -83,23 +77,12 @@ vi.mock('@/database/models/connector', () => ({
   }),
 }));
 
-vi.mock('@/server/services/connector/marketplaceInstall', () => ({
-  installMarketplaceMcpConnector: mockInstallMarketplaceConnector,
-}));
-
 vi.mock('@/database/repositories/aiInfra', () => ({
   AiInfraRepos: vi.fn(function () {
     return {
       getAiProviderList: mockGetAiProviderList,
       getAiProviderModelList: mockGetAiProviderModelList,
     };
-  }),
-}));
-
-vi.mock('@/server/services/discover', () => ({
-  DiscoverService: vi.fn(function () {
-    // The market's detail of an MCP it does not host
-    return { getMcpDetail: async () => ({}), getMcpManifest: mockGetMcpManifest };
   }),
 }));
 
@@ -130,8 +113,6 @@ describe('agentBuilderRuntime', () => {
     mockResolveConnectors.mockResolvedValue([]);
     mockQueryPlugins.mockResolvedValue([]);
     mockFindById.mockResolvedValue(undefined);
-    mockGetMcpManifest.mockRejectedValue(new Error('not in marketplace'));
-    mockInstallMarketplaceConnector.mockResolvedValue({ status: 'installed' });
   });
 
   it('does not persist a model change rejected by the shared-agent policy', async () => {
@@ -382,7 +363,7 @@ describe('agentBuilderRuntime', () => {
       const results = await Promise.all([
         runtime.updateConfig({ config: { model: 'gpt-4o' } }, ctx),
         runtime.updatePrompt({ prompt: 'new prompt' }, ctx),
-        runtime.installPlugin({ identifier: 'northcx-web-browsing', source: 'official' }, ctx),
+        runtime.installPlugin({ identifier: 'northcx-web-browsing' }, ctx),
       ]);
 
       for (const result of results) {
@@ -478,7 +459,7 @@ describe('agentBuilderRuntime', () => {
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'northcx-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
@@ -497,7 +478,7 @@ describe('agentBuilderRuntime', () => {
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'northcx-calculator', source: 'official' },
+        { identifier: 'northcx-calculator' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
@@ -515,7 +496,7 @@ describe('agentBuilderRuntime', () => {
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'northcx-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
@@ -524,28 +505,28 @@ describe('agentBuilderRuntime', () => {
       expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
 
-    it('flips an existing disabled market-plugin entry back to auto, without duplicating it', async () => {
+    it('flips an existing disabled my-plugin entry back to auto, without duplicating it', async () => {
       mockGetAgentConfigById.mockResolvedValue({
         id: 'agent-1',
-        plugins: [{ identifier: 'market-plugin', mode: 'disabled' }],
+        plugins: [{ identifier: 'my-plugin', mode: 'disabled' }],
       });
-      mockFindById.mockResolvedValue({ identifier: 'market-plugin', manifest: { api: [] } });
+      mockFindById.mockResolvedValue({ identifier: 'my-plugin', manifest: { api: [] } });
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'market-plugin', source: 'market' },
+        { identifier: 'my-plugin' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
       expect(result.success).toBe(true);
       expect(result.state).toMatchObject({ agentId: 'agent-1' });
       expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
-        plugins: [{ identifier: 'market-plugin', mode: 'auto' }],
+        plugins: [{ identifier: 'my-plugin', mode: 'auto' }],
       });
     });
   });
 
-  describe('installPlugin - market resolution', () => {
+  describe('installPlugin - resolution', () => {
     it('refuses an installed plugin whose manifest lists no tools', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
       mockFindById.mockResolvedValue({
@@ -555,181 +536,60 @@ describe('agentBuilderRuntime', () => {
       });
 
       const result = await createRuntime().installPlugin(
-        { identifier: 'adkit', source: 'market' },
+        { identifier: 'adkit' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
       expect(result.success).toBe(false);
       expect(result.error).toMatchObject({ type: 'PluginHasNoTools' });
-      expect(mockGetMcpManifest).not.toHaveBeenCalled();
       expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
 
-    it('writes no row and pins nothing when the marketplace has no manifest', async () => {
+    it('writes no row and pins nothing for an unknown identifier', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
 
       const result = await createRuntime().installPlugin(
-        { identifier: 'adkit-ads-mcp', source: 'market' },
+        { identifier: 'adkit-ads-mcp' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
       expect(result.success).toBe(false);
       expect(result.error).toMatchObject({ type: 'PluginNotFound' });
-      expect(mockInstallMarketplaceConnector).not.toHaveBeenCalled();
       expect(mockCreatePlugin).not.toHaveBeenCalled();
       expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
 
-    it('installs a marketplace MCP as a connector, not a plugin row, and says it loads next run', async () => {
-      const manifest = { deploymentOptions: [], identifier: 'ads-mcp', tools: [{ name: 'list' }] };
+    it('refuses a connector that is not connected', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-      mockGetMcpManifest.mockResolvedValue(manifest);
-      // The connector the install wrote, as the agent's runs resolve it
-      mockResolveConnectors.mockResolvedValue([
-        { identifier: 'ads-mcp', isEnabled: true, status: 'connected' },
-      ]);
-
-      const result = await createRuntime().installPlugin(
-        { identifier: 'ads-mcp', source: 'market' },
-        { editingAgentId: 'agent-1', toolManifestMap: {} },
-      );
-
-      expect(result.success).toBe(true);
-      expect(result.content).toContain('next run');
-      expect(mockInstallMarketplaceConnector).toHaveBeenCalledWith(
-        { serverDB: {}, userId: 'user-1', workspaceId: undefined },
-        'ads-mcp',
-        manifest,
-        { readHostedEndpoint: expect.any(Function) },
-      );
-      expect(mockCreatePlugin).not.toHaveBeenCalled();
-      expect(mockUpdatePlugin).not.toHaveBeenCalled();
-      expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
-        plugins: [{ identifier: 'ads-mcp', mode: 'auto' }],
-      });
-    });
-
-    it("refuses, installing nothing, an install the agent's own disconnected connector would shadow", async () => {
-      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-      mockGetMcpManifest.mockResolvedValue({ identifier: 'ads-mcp' });
-      // The agent owns a row of the identifier, which its runs pick over the base install
       mockResolveConnectors.mockResolvedValue([
         { agentId: 'agent-1', identifier: 'ads-mcp', isEnabled: true, status: 'disconnected' },
       ]);
 
       const result = await createRuntime().installPlugin(
-        { identifier: 'ads-mcp', source: 'market' },
+        { identifier: 'ads-mcp' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
-      expect(mockInstallMarketplaceConnector).not.toHaveBeenCalled();
       expect(mockResolveConnectors).toHaveBeenCalledWith('agent-1');
       expect(result.success).toBe(false);
       expect(result.content).toContain('not connected');
       expect(mockUpdateConfig).not.toHaveBeenCalled();
     });
 
-    it('installs into the run workspace', async () => {
+    it('pins a connected connector', async () => {
       mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-      mockGetMcpManifest.mockResolvedValue({ identifier: 'ads-mcp' });
-
-      await createWorkspaceRuntime().installPlugin(
-        { identifier: 'ads-mcp', source: 'market' },
-        { editingAgentId: 'agent-1', toolManifestMap: {} },
-      );
-
-      expect(mockInstallMarketplaceConnector).toHaveBeenCalledWith(
-        expect.objectContaining({ userId: 'user-1', workspaceId: 'workspace-1' }),
-        'ads-mcp',
-        expect.anything(),
-        expect.anything(),
-      );
-    });
-
-    it('pins a finished connector install without installing it again', async () => {
-      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-      mockGetMcpManifest.mockResolvedValue({ identifier: 'ads-mcp' });
-      mockInstallMarketplaceConnector.mockResolvedValue({ status: 'exists' });
       mockResolveConnectors.mockResolvedValue([
         { identifier: 'ads-mcp', isEnabled: true, status: 'connected' },
       ]);
 
       const result = await createRuntime().installPlugin(
-        { identifier: 'ads-mcp', source: 'market' },
+        { identifier: 'ads-mcp' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
       expect(result.success).toBe(true);
-      expect(result.content).not.toContain('next run');
       expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
         plugins: [{ identifier: 'ads-mcp', mode: 'auto' }],
-      });
-    });
-
-    it.each([
-      ['oauth', 'PluginNeedsAuthorization', 'OAuth'],
-      ['config', 'PluginNeedsConfig', 'settings'],
-      ['local-only', 'PluginNeedsDesktop', 'desktop app'],
-      ['private-network', 'PluginNeedsDesktop', 'private-network address'],
-      ['conflict', 'PluginIdentifierConflict', 'already exists'],
-      ['forbidden', 'PluginInstallForbidden', 'admins'],
-      ['in-progress', 'PluginInstallInProgress', 'already being installed'],
-      ['no-tools', 'PluginHasNoTools', 'lists no tools'],
-    ])(
-      'refuses a marketplace MCP it cannot install (%s) and pins nothing',
-      async (blocker, type, hint) => {
-        mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-        mockGetMcpManifest.mockResolvedValue({ identifier: 'gmail' });
-        mockInstallMarketplaceConnector.mockResolvedValue({ blocker, status: 'blocked' });
-
-        const result = await createRuntime().installPlugin(
-          { identifier: 'gmail', source: 'market' },
-          { editingAgentId: 'agent-1', toolManifestMap: {} },
-        );
-
-        expect(result.success).toBe(false);
-        expect(result.error).toMatchObject({ type });
-        expect(result.content).toContain(hint);
-        expect(result.content).toContain('Nothing was changed');
-        expect(mockUpdateConfig).not.toHaveBeenCalled();
-      },
-    );
-
-    it('reports a failed install and pins nothing', async () => {
-      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: [] });
-      mockGetMcpManifest.mockResolvedValue({ identifier: 'ads-mcp' });
-      mockInstallMarketplaceConnector.mockRejectedValue(new Error('connect ECONNREFUSED'));
-
-      const result = await createRuntime().installPlugin(
-        { identifier: 'ads-mcp', source: 'market' },
-        { editingAgentId: 'agent-1', toolManifestMap: {} },
-      );
-
-      expect(result.success).toBe(false);
-      expect(result.content).toContain('ECONNREFUSED');
-      expect(mockUpdateConfig).not.toHaveBeenCalled();
-    });
-  });
-
-  // Regression guard for `searchMarketTools` returning `unauthorized`: built
-  // without an identity, DiscoverService signs no trusted-client token, so every
-  // server-executed market search failed — which the model reports as a plain
-  // tool failure and silently works around, leaving the built agent with no
-  // market tool.
-  describe('market identity', () => {
-    it('passes the run identity to DiscoverService', () => {
-      createRuntime();
-
-      expect(DiscoverService).toHaveBeenCalledWith({
-        userInfo: { userId: 'user-1', workspaceId: undefined },
-      });
-    });
-
-    it('scopes the market identity to the run workspace', () => {
-      createWorkspaceRuntime();
-
-      expect(DiscoverService).toHaveBeenCalledWith({
-        userInfo: { userId: 'user-1', workspaceId: 'workspace-1' },
       });
     });
   });
@@ -774,7 +634,7 @@ describe('agentBuilderRuntime without an editing target', () => {
   it('installPlugin refuses instead of writing to the builder itself', async () => {
     const runtime = agentBuilderRuntime.factory(builderRunCtx);
     const result = await runtime.installPlugin(
-      { identifier: 'northcx-web-browsing', source: 'official' },
+      { identifier: 'northcx-web-browsing' },
       builderRunCtx,
     );
 

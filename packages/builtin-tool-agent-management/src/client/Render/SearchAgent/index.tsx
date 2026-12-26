@@ -48,15 +48,6 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorFillSecondary,
     backgroundImage: 'none',
   },
-  marketBadge: {
-    paddingBlock: '2px',
-    paddingInline: '6px',
-    borderRadius: '4px',
-    fontSize: '10px',
-    color: cssVar.colorPrimary,
-    backgroundColor: cssVar.colorPrimaryBg,
-    backgroundImage: 'none',
-  },
   noResults: {
     padding: '12px',
     fontSize: '13px',
@@ -110,7 +101,6 @@ export const SearchAgentRender = memo<BuiltinRenderProps<SearchAgentParams, Sear
                       {HETEROGENEOUS_TYPE_LABELS[agent.heteroType] ?? agent.heteroType}
                     </span>
                   )}
-                  {agent.isMarket && <span {...stylex.props(styles.marketBadge)}>Market</span>}
                 </Flexbox>
                 {agent.description && (
                   <span {...stylex.props(styles.description)}>{agent.description}</span>

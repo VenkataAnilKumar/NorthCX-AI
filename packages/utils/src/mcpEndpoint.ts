@@ -96,3 +96,12 @@ export const connectorDeviceBinding = (connector: {
   if (!isDeviceOnlyMcpEndpoint(connectorMcpEndpoint(connector))) return undefined;
   return connector.workspaceId ? { deviceId, workspaceId: connector.workspaceId } : { deviceId };
 };
+
+/**
+ * Connectors installed from the former marketplace whose server the marketplace
+ * hosted (`mcpConnectionType: 'cloud'`). There is nothing left to call, so their
+ * tools fail with what to do instead.
+ */
+export const hostedConnectorGoneMessage = (name: string) =>
+  `The connector "${name}" ran on a marketplace that NorthCX no longer uses, so its tools can't run. ` +
+  'Add it again by its own MCP server address in Settings > Connectors, then remove this one.';

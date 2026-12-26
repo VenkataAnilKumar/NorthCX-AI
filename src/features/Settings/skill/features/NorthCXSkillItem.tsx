@@ -1,30 +1,13 @@
 'use client';
 
-import {
-  Avatar,
-  Button,
-  Button as NorthCXButton,
-  confirmModal,
-  cssVar,
-  DropdownMenu,
-  Flexbox,
-  Icon,
-  Tooltip,
-} from '@lobehub/ui';
+import { Avatar, confirmModal, cssVar, Flexbox, Icon } from '@lobehub/ui';
 import { type NorthCXSkillProviderType } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
-import {
-  KeyRound,
-  MoreHorizontalIcon,
-  RotateCcw,
-  SquareArrowOutUpRight,
-  Unplug,
-} from 'lucide-react';
+import { KeyRound, RotateCcw, Unplug } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import { createNorthCXSkillDetailModal } from '@/features/SkillStore/SkillDetail';
 import { usePermission } from '@/hooks/usePermission';
 import { useToolStore } from '@/store/tool';
 import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
@@ -35,11 +18,7 @@ import { toConnectorActionError } from '@/utils/connectorActionError';
 import { renderConnectorRowDescription } from './ConnectorRowFeedback';
 import { isAuthorizedForScope, isSettledByConnection } from './connectorRowState';
 import { RowAddAction, RowMoreMenu } from './RowActions';
-import SkillListRow, {
-  type CatalogConnectRow,
-  ConnectedStatus,
-  useSkillListVariant,
-} from './SkillListRow';
+import SkillListRow from './SkillListRow';
 import { styles } from './style';
 import { useNorthCXSkillScope } from './useNorthCXSkillScope';
 
@@ -47,33 +26,16 @@ const POLL_INTERVAL_MS = 1000;
 const POLL_TIMEOUT_MS = 15_000;
 
 interface NorthCXSkillItemProps {
-  catalogRow?: CatalogConnectRow;
   /** False where NorthCX connectors are off: the row only opens its page. Defaults to true. */
   connectable?: boolean;
-  hideConnectedStatus?: boolean;
-  isSelected?: boolean;
-  onDelete?: () => void;
-  onSelect?: () => void;
+  onSelect: () => void;
   provider: NorthCXSkillProviderType;
   server?: NorthCXSkillServer;
-  /** Replaces the provider's generic description on the row. */
-  summary?: string;
 }
 
 const NorthCXSkillItem = memo<NorthCXSkillItemProps>(
-  ({
-    catalogRow,
-    connectable = true,
-    hideConnectedStatus,
-    provider,
-    server,
-    isSelected,
-    onSelect,
-    onDelete,
-    summary,
-  }) => {
+  ({ connectable = true, provider, server, onSelect }) => {
     const { t } = useTranslation('setting');
-    const isPage = useSkillListVariant() === 'page';
     const { allowed: canCreate, reason: createReason } = usePermission('create_content');
     const { allowed: canEditContent, reason: editContentReason } =
       usePermission('edit_own_content');
@@ -261,52 +223,10 @@ const NorthCXSkillItem = memo<NorthCXSkillItemProps>(
         okButtonProps: { danger: true },
         okText: t('tools.northcxSkill.disconnect'),
         onOk: async () => {
-          if (server) {
-            await revokeConnect(server.identifier);
-          } else if (isSelected) {
-            onDelete?.();
-          }
+          if (server) await revokeConnect(server.identifier);
         },
         title: t('tools.northcxSkill.disconnectConfirm.title', { name: provider.label }),
       });
-    };
-
-    const renderIcon = () => {
-      const { icon, label } = provider;
-      if (typeof icon === 'string') {
-        return <Avatar alt={label} avatar={icon} size={16} />;
-      }
-      return <Icon fill={cssVar.colorText} icon={icon} size={ICON_SIZE.md} />;
-    };
-
-    const renderStatus = () => {
-      if (!server) {
-        return (
-          <span {...stylex.props(styles.disconnected)}>
-            {t('tools.northcxSkill.disconnected', { defaultValue: 'Disconnected' })}
-          </span>
-        );
-      }
-
-      switch (server.status) {
-        case NorthCXSkillStatus.CONNECTED: {
-          return (
-            <span {...stylex.props(styles.connected)}>
-              {t('tools.northcxSkill.connected', { defaultValue: 'Connected' })}
-            </span>
-          );
-        }
-        case NorthCXSkillStatus.ERROR: {
-          return <span {...stylex.props(styles.error)}>{t('tools.northcxSkill.error')}</span>;
-        }
-        default: {
-          return (
-            <span {...stylex.props(styles.disconnected)}>
-              {t('tools.northcxSkill.disconnected', { defaultValue: 'Disconnected' })}
-            </span>
-          );
-        }
-      }
     };
 
     // The workspace uses a member's personal authorization: an admin replaces it
@@ -323,50 +243,6 @@ const NorthCXSkillItem = memo<NorthCXSkillItemProps>(
         ]
       : [];
 
-    const renderAction = () => {
-      if (isConnecting || isWaitingAuth) {
-        return (
-          <Button disabled loading>
-            {t('tools.northcxSkill.connect')}
-          </Button>
-        );
-      }
-
-      if (!server || server.status !== NorthCXSkillStatus.CONNECTED) {
-        return (
-          <Tooltip title={!canCreate ? createReason : editReason}>
-            <Button
-              disabled={!canCreate || !canEdit}
-              icon={<Icon icon={SquareArrowOutUpRight} />}
-              onClick={handleConnect}
-            >
-              {t('tools.northcxSkill.connect')}
-            </Button>
-          </Tooltip>
-        );
-      }
-
-      return (
-        <DropdownMenu
-          placement="bottomRight"
-          items={[
-            ...replaceItems,
-            {
-              disabled: !canEdit,
-              icon: <Icon icon={Unplug} />,
-              key: 'disconnect',
-              label: t('tools.northcxSkill.disconnect', { defaultValue: 'Disconnect' }),
-              onClick: handleDisconnect,
-            },
-          ]}
-        >
-          <Tooltip title={editReason}>
-            <NorthCXButton disabled={!canEdit} icon={MoreHorizontalIcon} />
-          </Tooltip>
-        </DropdownMenu>
-      );
-    };
-
     const isConnected = server?.status === NorthCXSkillStatus.CONNECTED;
     const description =
       renderConnectorRowDescription({ error: actionError, name: provider.label }) ??
@@ -381,11 +257,7 @@ const NorthCXSkillItem = memo<NorthCXSkillItemProps>(
       if (hasStaleConnectError) setActionError(provider.id, undefined);
     }, [hasStaleConnectError, provider.id, setActionError]);
 
-    // Compact connect/status control for the left-list (NavItem) row. Mirrors the
-    // ChatInput skills dropdown UX: connected → green check; otherwise a Connect
-    // button that opens the OAuth flow inline, so users can tell what is connected
-    // and aren't left staring at a blank detail panel wondering if it's a bug.
-    const renderPageExtra = () => {
+    const renderExtra = () => {
       if (!isConnected && !connectable) return null;
       const needsAuth = server?.status === NorthCXSkillStatus.ERROR;
       if (isConnected)
@@ -411,116 +283,32 @@ const NorthCXSkillItem = memo<NorthCXSkillItemProps>(
           disabled={!canCreate || !canEdit}
           disabledReason={!canCreate ? createReason : editReason}
           icon={needsAuth ? RotateCcw : undefined}
+          label={action}
           loading={isConnecting || isWaitingAuth}
-          label={
-            catalogRow
-              ? t('catalog.rowAction', { ns: 'discover', action, name: catalogRow.title })
-              : action
-          }
           onClick={handleConnect}
         />
       );
     };
 
-    const renderNavExtra = () => {
-      if (isPage) return renderPageExtra();
-      if (!isConnected && !connectable) return null;
-      if (isConnecting || isWaitingAuth) {
-        return <Button disabled loading size="small" variant="ghost" />;
-      }
-      if (isConnected) {
-        if (hideConnectedStatus) return null;
-        return (
-          <ConnectedStatus
-            label={t('tools.northcxSkill.connected', { defaultValue: 'Connected' })}
-          />
-        );
-      }
-      return (
-        <Tooltip title={!canCreate ? createReason : editReason}>
-          <Button
-            disabled={!canCreate || !canEdit}
-            icon={<Icon icon={SquareArrowOutUpRight} />}
-            size="small"
-            variant={'ghost'}
-            onClick={handleConnect}
-          >
-            {t('tools.northcxSkill.connect')}
-          </Button>
-        </Tooltip>
-      );
+    const renderIcon = () => {
+      const { icon, label } = provider;
+      if (typeof icon === 'string') return <Avatar alt={label} avatar={icon} size={20} />;
+      return <Icon fill={cssVar.colorText} icon={icon} size={ICON_SIZE.xl} />;
     };
-
-    if (catalogRow)
-      return <SkillListRow {...catalogRow} description={description} extra={renderPageExtra()} />;
-
-    if (onSelect) {
-      const renderNavIcon = () => {
-        const { icon, label } = provider;
-        if (typeof icon === 'string')
-          return <Avatar alt={label} avatar={icon} size={isPage ? 20 : 18} />;
-        return (
-          <Icon fill={cssVar.colorText} icon={icon} size={isPage ? ICON_SIZE.xl : ICON_SIZE.lg} />
-        );
-      };
-      return (
-        <SkillListRow
-          active={isSelected}
-          description={description}
-          extra={renderNavExtra()}
-          icon={renderNavIcon}
-          title={provider.label}
-          titleColor={!isConnected ? cssVar.colorTextDescription : undefined}
-          // Only connected connectors open the detail panel. When disconnected,
-          // the row is inert and the only affordance is the inline Connect button —
-          // otherwise clicking opens a blank detail panel that reads as a bug.
-          summary={
-            summary ??
-            t(`tools.northcxSkill.providers.${provider.id}.description`, {
-              defaultValue: provider.description,
-            })
-          }
-          onClick={isConnected ? onSelect : undefined}
-        />
-      );
-    }
-
     return (
-      <>
-        <Flexbox
-          horizontal
-          align="center"
-          className={stylex.props(styles.container).className}
-          gap={8}
-          justify="space-between"
-          style={
-            isSelected ? { background: 'var(--lobe-color-primary-bg)', borderRadius: 6 } : undefined
-          }
-        >
-          <Flexbox horizontal align="center" gap={8} style={{ flex: 1, overflow: 'hidden' }}>
-            <Flexbox
-              horizontal
-              align="center"
-              gap={8}
-              style={{ cursor: 'pointer' }}
-              onClick={() => createNorthCXSkillDetailModal({ identifier: provider.id })}
-            >
-              <div {...stylex.props(styles.icon, !isConnected && styles.disconnectedIcon)}>
-                {renderIcon()}
-              </div>
-              <span {...stylex.props(styles.title, !isConnected && styles.disconnectedTitle)}>
-                {provider.label}
-              </span>
-            </Flexbox>
-            {!isConnected && renderStatus()}
-          </Flexbox>
-          <Flexbox horizontal align="center" gap={8}>
-            {isConnected && renderStatus()}
-            {renderAction()}
-          </Flexbox>
-        </Flexbox>
-        {description}
-      </>
+      <SkillListRow
+        description={description}
+        extra={renderExtra()}
+        icon={renderIcon}
+        title={provider.label}
+        // Only connected connectors open the detail panel. When disconnected,
+        // the row is inert and the only affordance is the inline Connect button —
+        // otherwise clicking opens a blank detail panel that reads as a bug.
+        summary={t(`tools.northcxSkill.providers.${provider.id}.description`, {
+          defaultValue: provider.description,
+        })}
+        onClick={isConnected ? onSelect : undefined}
+      />
     );
   },
 );

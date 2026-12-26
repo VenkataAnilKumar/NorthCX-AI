@@ -32,11 +32,8 @@ export const AgentManagementApiName = {
   installPlugin: 'installPlugin',
 
   // ==================== Search ====================
-  /** Search agents (user's own and marketplace) */
+  /** Search the agents in the workspace */
   searchAgent: 'searchAgent',
-
-  /** Search MCP plugins in the marketplace */
-  searchMarketTools: 'searchMarketTools',
 
   /** Update an existing agent */
   updateAgent: 'updateAgent',
@@ -174,13 +171,7 @@ export interface DeleteAgentState {
 
 // ==================== Search Agent ====================
 
-export type SearchAgentSource = 'user' | 'market' | 'all';
-
 export interface SearchAgentParams {
-  /**
-   * Category filter for marketplace search
-   */
-  category?: string;
   /**
    * Search keywords
    */
@@ -193,10 +184,6 @@ export interface SearchAgentParams {
    * Number of workspace agents to skip, for paginating beyond the per-call limit
    */
   offset?: number;
-  /**
-   * Search source: 'user' (own agents), 'market' (marketplace), 'all' (both)
-   */
-  source?: SearchAgentSource;
 }
 
 export interface AgentSearchItem {
@@ -219,13 +206,9 @@ export interface AgentSearchItem {
    */
   heteroType?: HeterogeneousProviderConfig['type'];
   /**
-   * Agent ID (for user agents) or identifier (for market agents)
+   * Agent ID
    */
   id: string;
-  /**
-   * Whether this is a marketplace agent
-   */
-  isMarket?: boolean;
   /**
    * User-facing display name; `title` is the agent's role
    */
@@ -254,11 +237,7 @@ export interface SearchAgentState {
    */
   offset?: number;
   /**
-   * The search source used
-   */
-  source: SearchAgentSource;
-  /**
-   * Real total of matching agents across the searched sources (not just the returned page)
+   * Real total of matching agents (not just the returned page)
    */
   totalCount: number;
 }
@@ -374,17 +353,7 @@ export interface DuplicateAgentState {
   success: boolean;
 }
 
-// ==================== Search Market Tools ====================
-
-export type {
-  MarketToolItem,
-  SearchMarketToolsParams,
-  SearchMarketToolsState,
-} from '@northcx/agent-manager-runtime';
-
 // ==================== Install Plugin ====================
-
-export type InstallPluginSource = 'official' | 'market';
 
 export interface InstallPluginParams {
   /**
@@ -395,10 +364,6 @@ export interface InstallPluginParams {
    * The plugin identifier to install
    */
   identifier: string;
-  /**
-   * Plugin source: 'official' (builtin/composio/northcx-skill) or 'market' (MCP marketplace)
-   */
-  source: InstallPluginSource;
 }
 
 export interface InstallPluginState {

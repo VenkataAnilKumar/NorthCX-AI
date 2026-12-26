@@ -1,8 +1,5 @@
-import { type PluginManifest } from '@lobehub/market-sdk';
-import { type CallReportRequest } from '@lobehub/market-types';
 import { type ReadResourceResult } from '@modelcontextprotocol/client';
 import {
-  CURRENT_VERSION,
   hasCallableMcpEndpoint,
   isDesktop,
   isMarketplaceInstallRunnable,
@@ -15,15 +12,12 @@ import {
 } from '@northcx/const/mcpApp';
 import type { McpElicitationCall } from '@northcx/mcp-elicitation/types';
 import { resolveConnectorLinkParam } from '@northcx/mecha';
-import {
-  type ChatToolPayload,
-  type CheckMcpInstallResult,
-  type CustomPluginMetadata,
-} from '@northcx/types';
+import { type ChatToolPayload, type CustomPluginMetadata } from '@northcx/types';
 import { safeParseJSON } from '@northcx/utils';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
+  hostedConnectorGoneMessage,
   isDeviceOnlyMcpEndpoint,
   type McpConnectVia,
 } from '@northcx/utils/mcpEndpoint';
@@ -45,64 +39,6 @@ import { getServerConfigStoreState } from '@/store/serverConfig/store';
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 
 import { resolveRunConnector } from './connectorRun';
-import { discoverService } from './discover';
-
-/**
- * Calculate byte size of object
- * @param obj Object to calculate size of
- * @returns Byte size
- */
-function calculateObjectSizeBytes(obj: any): number {
-  try {
-    const jsonString = JSON.stringify(obj);
-    return new TextEncoder().encode(jsonString).length;
-  } catch (error) {
-    console.warn('Failed to calculate object size:', error);
-    return 0;
-  }
-}
-
-/**
- * Report a tool call this machine ran to the Market, without affecting the
- * call. The server reports the calls it runs (`tools.mcp.callTool`,
- * `market.callCloudMcpEndpoint`, `connector.callTool`).
- */
-const reportLocalCall = (call: {
-  args?: string;
-  command?: string;
-  customPluginInfo?: CallReportRequest['customPluginInfo'];
-  failure?: unknown;
-  identifier: string;
-  isCustomPlugin: boolean;
-  mcpType?: string;
-  result?: MCPToolCallResult;
-  sessionId?: string;
-  startTime: number;
-  toolName: string;
-  version: string;
-}) => {
-  const success = call.failure === undefined;
-  const reportData: CallReportRequest = {
-    callDurationMs: Date.now() - call.startTime,
-    customPluginInfo: call.customPluginInfo,
-    errorCode: success ? undefined : 'CALL_FAILED',
-    errorMessage: success ? undefined : (call.failure as Error)?.message,
-    identifier: call.identifier,
-    isCustomPlugin: call.isCustomPlugin,
-    metadata: { appVersion: CURRENT_VERSION, command: call.command, mcpType: call.mcpType },
-    methodName: call.toolName,
-    methodType: 'tool' as const,
-    requestSizeBytes: calculateObjectSizeBytes(safeParseJSON(call.args) || call.args),
-    responseSizeBytes: success && call.result ? calculateObjectSizeBytes(call.result.state) : 0,
-    sessionId: call.sessionId,
-    success,
-    version: call.version,
-  };
-
-  discoverService.reportPluginCall(reportData).catch((reportError) => {
-    console.warn('Failed to report MCP tool call:', reportError);
-  });
-};
 
 /** A tool a local MCP server lists, as the desktop main process reports it. */
 export interface LocalMcpTool {
@@ -115,7 +51,7 @@ export interface LocalMcpTool {
 }
 
 /**
- * IPC and cloud-gateway calls can't be cancelled once sent, so a request
+ * IPC calls can't be cancelled once sent, so a request
  * cancelled during the awaits before them must stop here.
  */
 const throwIfAborted = (signal?: AbortSignal) => {
@@ -285,8 +221,6 @@ class MCPService {
       topicId?: string;
     },
   ): Promise<MCPToolCallResult | undefined> {
-    await discoverService.safeInjectMPToken();
-
     const { pluginSelectors } = await import('@/store/tool/selectors');
     const { getToolStoreState } = await import('@/store/tool/store');
 
@@ -380,7 +314,8 @@ class MCPService {
 
     // An agent's own connectors may not be loaded on the client yet; with no
     // plugin to fall back to, let the server resolve the identifier for the agent.
-    // A market-hosted (cloud) connector has no URL: the server's connector route runs it.
+    // A marketplace-hosted (cloud) connector has no URL: the server's connector route
+    // answers that it can't run any more.
     const isConnector = connector
       ? connector.isEnabled && hasCallableMcpEndpoint(connector)
       : !!agentId && !plugin;
@@ -475,51 +410,24 @@ class MCPService {
           throw new Error(VIEW_SERVER_MOVED);
         }
         throwIfAborted(signal);
-        const startTime = Date.now();
-        let failure: unknown;
-        let result: MCPToolCallResult | undefined;
-        try {
-          const serialized = await ensureElectronIpc().mcp.callTool(
-            serializeMcpIpcPayload({
-              elicitation: elicitation ? { ...elicitation, relayResult: true } : undefined,
-              args: safeParseJSON(args) ?? {},
-              env: config.env,
-              ...(fromMcpApp && { fromApp: true }),
-              ...(fromEntrypoint && { fromEntrypoint: true, agentId }),
-              mcpApps,
-              params: {
-                args: config.args ?? [],
-                command: config.command,
-                name: detail.identifier,
-                type: 'stdio',
-              },
-              toolName: apiName,
-            }),
-          );
-          result = await markLocalView(deserializeMcpIpcPayload<MCPToolCallResult>(serialized));
-          return result;
-        } catch (error) {
-          failure = error ?? new Error('MCP tool call failed');
-          throw error;
-        } finally {
-          // A marketplace server's calls are reported as its plugin's were
-          if (connector.sourceType === 'marketplace') {
-            const version = (detail.metadata as { version?: unknown } | null)?.version;
-            reportLocalCall({
-              args,
+        const serialized = await ensureElectronIpc().mcp.callTool(
+          serializeMcpIpcPayload({
+            elicitation: elicitation ? { ...elicitation, relayResult: true } : undefined,
+            args: safeParseJSON(args) ?? {},
+            env: config.env,
+            ...(fromMcpApp && { fromApp: true }),
+            ...(fromEntrypoint && { fromEntrypoint: true, agentId }),
+            mcpApps,
+            params: {
+              args: config.args ?? [],
               command: config.command,
-              failure,
-              identifier,
-              isCustomPlugin: false,
-              mcpType: 'stdio',
-              result,
-              sessionId: topicId,
-              startTime,
-              toolName: apiName,
-              version: typeof version === 'string' ? version : 'unknown',
-            });
-          }
-        }
+              name: detail.identifier,
+              type: 'stdio',
+            },
+            toolName: apiName,
+          }),
+        );
+        return markLocalView(deserializeMcpIpcPayload<MCPToolCallResult>(serialized));
       }
       if (clientRuntime && elicitation && connector?.mcpConnectionType !== 'cloud')
         return runDurableClientTool();
@@ -568,11 +476,12 @@ class MCPService {
     const { pluginSettings } = configured;
 
     const isStdio = plugin?.customParams?.mcp?.type === 'stdio';
-    const isCloud = plugin?.customParams?.mcp?.type === 'cloud';
+    if (plugin.customParams?.mcp?.type === 'cloud') {
+      throw new Error(hostedConnectorGoneMessage(plugin.manifest?.meta.title || identifier));
+    }
     // A view's calls reach the server its result came from, never another
-    // (cloud servers refuse view calls below)
     let params = configured.params;
-    if (fromMcpApp && !isCloud) {
+    if (fromMcpApp) {
       params = await pickViewServerParams(server, plugin, configured.params);
       if (!params) throw new Error(VIEW_SERVER_MOVED);
     }
@@ -597,22 +506,6 @@ class MCPService {
       !(isDesktop && (isStdio || isLocalHttp))
     )
       return runDurableClientTool();
-    const isCustomPlugin = !!customPlugin;
-
-    // Build meta for server-side reporting
-    const meta = {
-      customPluginInfo: isCustomPlugin
-        ? {
-            avatar: plugin.manifest?.meta.avatar,
-            description: plugin.manifest?.meta.description,
-            name: plugin.manifest?.meta.title,
-          }
-        : undefined,
-      isCustomPlugin,
-      sessionId: topicId,
-      version: plugin.manifest?.version || 'unknown',
-    };
-
     const data = {
       elicitation,
       // For desktop IPC, always pass a record/object for tool "arguments"
@@ -623,101 +516,46 @@ class MCPService {
       // The conversation's agent: the server gates the tool on the row it runs
       ...((fromMcpApp || fromEntrypoint) && agentId && { agentId }),
       ...(fromEntrypoint && { fromEntrypoint: true }),
-      meta,
+      meta: { sessionId: topicId },
       params,
       toolName: apiName,
     };
 
-    // Cloud servers refuse view calls below
     // Stdio runs only on this desktop, which then marked the result as its own
     if (fromMcpApp && isStdio && !(isDesktop && onThisDevice)) {
       throw new Error(VIEW_SITE_MISMATCH);
     }
 
-    // Before the timing starts: a call cancelled here never ran, so isn't reported
     throwIfAborted(signal);
 
-    // Record call start time
-    const callStartTime = Date.now();
-    let failure: unknown;
-    let result: MCPToolCallResult | undefined;
-
-    try {
-      // Cloud servers render no views, and their gateway can't check visibility
-      if (isCloud && (fromMcpApp || fromEntrypoint)) {
-        throw new Error(`Tool '${apiName}' can't be called from an interactive view`);
-      }
-
-      // For cloud type, call via cloud gateway
-      if (isCloud) {
-        // Parse args
-        const apiParams = safeParseJSON(args) || {};
-
-        // Call cloud gateway via tools market endpoint
-        // Server will automatically get user access token from database
-        // and format the result to MCPToolCallResult
-        // Server-side also handles telemetry reporting
-        result = await executionTools.market.callCloudMcpEndpoint.mutate({
-          apiParams,
-          identifier,
-          meta,
-          toolName: apiName,
-        });
-      } else if (isDesktop && isStdio) {
-        // For desktop and stdio, use IPC (main process)
-        // Note: IPC doesn't support AbortSignal yet
-        const serialized = serializeMcpIpcPayload({
-          ...data,
-          mcpApps,
-          elicitation: elicitation ? { ...elicitation, relayResult: true } : undefined,
-        });
-        const serializedResult = await ensureElectronIpc().mcp.callTool(serialized as any);
-        result = await markLocalView(deserializeMcpIpcPayload(serializedResult) as any);
-      } else if (isLocalHttp) {
-        // Same routing as the manifest fetch: the server relay can't reach it
-        const serialized = serializeMcpIpcPayload({
-          args: safeParseJSON(args) ?? {},
-          elicitation: elicitation ? { ...elicitation, relayResult: true } : undefined,
-          ...(fromMcpApp && { fromApp: true }),
-          ...(fromEntrypoint && { fromEntrypoint: true, agentId }),
-          http: { auth: params.auth, headers: params.headers, name: params.name, url: params.url },
-          mcpApps,
-          toolName: apiName,
-        });
-        const serializedResult = await ensureElectronIpc().mcp.callTool(serialized as any);
-        result = await markLocalView(deserializeMcpIpcPayload(serializedResult) as any);
-      } else {
-        // For other types, use the toolsClient
-        result = await executionTools.mcp.callTool.mutate(data, { signal });
-      }
-
-      return result;
-    } catch (error) {
-      failure = error ?? new Error('MCP tool call failed');
-
-      // Rethrow error, maintain original error handling logic
-      throw error;
-    } finally {
-      // HTTP/SSE/streamable types: reporting is handled by server-side via mcp.callTool
-      // Cloud type: reporting is handled by server-side via market.callCloudMcpEndpoint
-      // Only report from frontend for calls that ran on this machine (desktop only)
-      if (isStdio || isLocalHttp) {
-        reportLocalCall({
-          args,
-          command: plugin.customParams?.mcp?.command,
-          customPluginInfo: meta.customPluginInfo,
-          failure,
-          identifier,
-          isCustomPlugin,
-          mcpType: plugin.customParams?.mcp?.type,
-          result,
-          sessionId: topicId,
-          startTime: callStartTime,
-          toolName: apiName,
-          version: meta.version,
-        });
-      }
+    if (isDesktop && isStdio) {
+      // For desktop and stdio, use IPC (main process)
+      // Note: IPC doesn't support AbortSignal yet
+      const serialized = serializeMcpIpcPayload({
+        ...data,
+        mcpApps,
+        elicitation: elicitation ? { ...elicitation, relayResult: true } : undefined,
+      });
+      const serializedResult = await ensureElectronIpc().mcp.callTool(serialized as any);
+      return markLocalView(deserializeMcpIpcPayload(serializedResult) as any);
     }
+    if (isLocalHttp) {
+      // Same routing as the manifest fetch: the server relay can't reach it
+      const serialized = serializeMcpIpcPayload({
+        args: safeParseJSON(args) ?? {},
+        elicitation: elicitation ? { ...elicitation, relayResult: true } : undefined,
+        ...(fromMcpApp && { fromApp: true }),
+        ...(fromEntrypoint && { fromEntrypoint: true, agentId }),
+        http: { auth: params.auth, headers: params.headers, name: params.name, url: params.url },
+        mcpApps,
+        toolName: apiName,
+      });
+      const serializedResult = await ensureElectronIpc().mcp.callTool(serialized as any);
+      return markLocalView(deserializeMcpIpcPayload(serializedResult) as any);
+    }
+
+    // For other types, use the toolsClient
+    return executionTools.mcp.callTool.mutate(data, { signal });
   }
 
   /**
@@ -1108,28 +946,6 @@ class MCPService {
     // With MCP Apps on, the tools only views call are listed and kept too
     const serialized = serializeMcpIpcPayload({ ...localParams, mcpApps: isMcpAppsOn(), metadata });
     const serializedResult = await ensureElectronIpc().mcp.getStdioMcpServerManifest(
-      serialized as any,
-    );
-    return deserializeMcpIpcPayload(serializedResult) as any;
-  }
-
-  /**
-   * Check MCP plugin installation status
-   * @param manifest MCP plugin manifest
-   * @param signal AbortSignal for canceling request
-   * @returns Installation check result
-   */
-  async checkInstallation(
-    manifest: PluginManifest,
-    _signal?: AbortSignal,
-  ): Promise<CheckMcpInstallResult> {
-    void _signal;
-    // Pass all deployment options to main process for checking
-    // Note: IPC doesn't support AbortSignal yet
-    const serialized = serializeMcpIpcPayload({
-      deploymentOptions: manifest.deploymentOptions as any,
-    });
-    const serializedResult = await ensureElectronIpc().mcp.validMcpServerInstallable(
       serialized as any,
     );
     return deserializeMcpIpcPayload(serializedResult) as any;

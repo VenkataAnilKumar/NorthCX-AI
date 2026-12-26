@@ -3,7 +3,6 @@ import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAgentOwnedSkillStore } from '@/store/agentOwnedSkill';
-import { useDiscoverStore } from '@/store/discover';
 import { useHomeStore } from '@/store/home';
 import { useToolStore } from '@/store/tool';
 
@@ -15,10 +14,6 @@ const state = vi.hoisted(() => ({
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
-}));
-
-vi.mock('@/hooks/usePermission', () => ({
-  usePermission: () => ({ allowed: false }),
 }));
 
 vi.mock('../hooks/useAgentId', () => ({
@@ -69,20 +64,13 @@ const seedHomeStore = (lists: {
 
 const agentIdsInCategory = (categoryId: string) => {
   const { result } = renderHook(() => useMentionCategories());
-  const category = result.current.categories.find((c) => c.id === categoryId);
+  const category = result.current.find((c) => c.id === categoryId);
   return new Set(category?.items.map((item) => item.metadata?.id as string) ?? []);
 };
 
 beforeEach(() => {
   state.currentAgentId = 'agent-current';
 
-  // Market fetch hooks are store methods; stub them so the hook runs without
-  // network. Permission is denied anyway, so no market rows would merge.
-  const disabledListFetch = () => ({ queryKey: undefined });
-  useDiscoverStore.setState({
-    useFetchAssistantList: disabledListFetch,
-    useFetchSkillList: disabledListFetch,
-  } as never);
   const fetchAgentSkillsStub = () => ({});
   useToolStore.setState({
     agentDocumentSkillsMap: {},
@@ -140,7 +128,7 @@ describe('useMentionCategories', () => {
       });
 
       const { result } = renderHook(() => useMentionCategories());
-      expect(result.current.categories.some((c) => c.id === 'agent-private')).toBe(false);
+      expect(result.current.some((c) => c.id === 'agent-private')).toBe(false);
     });
   });
 
@@ -181,7 +169,7 @@ describe('useMentionCategories', () => {
       } as never);
 
       const { result } = renderHook(() => useMentionCategories());
-      const skills = result.current.categories.find((c) => c.id === 'skill');
+      const skills = result.current.find((c) => c.id === 'skill');
 
       expect(
         skills?.items.map((item) => [

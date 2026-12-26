@@ -7,7 +7,6 @@ import { useAgentGroupStore } from '@/store/agentGroup';
 import { useAgentQuotaStore } from '@/store/agentQuota';
 import { useChatStore } from '@/store/chat';
 import { resetGatewayMuxRegistry } from '@/store/chat/slices/agentRun/actions/transports/gateway/muxRegistry';
-import { useDiscoverStore } from '@/store/discover';
 import { useDocumentStore } from '@/store/document';
 import { documentCommentActions } from '@/store/documentComment';
 import { expertiseActions } from '@/store/expertise';
@@ -39,7 +38,6 @@ const resetableStores: ResetableStoreApi[] = [
   useAgentQuotaStore,
   useAgentStore,
   useChatStore,
-  useDiscoverStore,
   useDocumentStore,
   useFileStore,
   useHomeStore,
