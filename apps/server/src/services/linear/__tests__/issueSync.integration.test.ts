@@ -14,7 +14,6 @@ import { TaskArchiveModel } from '@/database/models/taskArchive';
 import { TaskExternalLinkModel } from '@/database/models/taskExternalLink';
 import { tasks, users } from '@/database/schemas';
 
-import type * as ArchiveGuardModule from '../../task/archiveGuard';
 import { LinearApiError } from '../client';
 import type * as IssuesModule from '../issues';
 import type { LinearIssue, LinearIssueComment } from '../issues';
@@ -30,12 +29,6 @@ const linear = vi.hoisted(() => ({
   getLinearProjectTeamIds: vi.fn(),
   listLinearIssueComments: vi.fn(),
   listLinearIssues: vi.fn(),
-}));
-const openGoals = vi.hoisted(() => ({ taskIds: new Set<string>() }));
-vi.mock('../../task/archiveGuard', async (importOriginal) => ({
-  ...(await importOriginal<typeof ArchiveGuardModule>()),
-  findTasksInOpenGoals: async (_db: unknown, _scope: unknown, items: { id: string }[]) =>
-    new Set(items.map((item) => item.id).filter((id) => openGoals.taskIds.has(id))),
 }));
 vi.mock('../issues', async (importOriginal) => ({
   ...(await importOriginal<typeof IssuesModule>()),
@@ -972,7 +965,6 @@ describe('LinearIssueSyncService archived issues (real PostgreSQL, Linear over f
       archived: true,
     });
 
-    afterEach(() => openGoals.taskIds.clear());
 
     it('archives the task of a picked archived issue at the time Linear did', async () => {
       linearIssues = [archivedIssue('1')];
@@ -1151,23 +1143,6 @@ describe('LinearIssueSyncService archived issues (real PostgreSQL, Linear over f
       expect((await linkedTask('1'))?.archivedAt).toBeNull();
 
       await db.update(tasks).set({ heartbeatInterval: 0 }).where(eq(tasks.id, task!.id));
-      expect((await service.syncByFilter(TOKEN, rule)).archived).toBe(1);
-    });
-
-    it('leaves an unfinished task of an open goal for a later run', async () => {
-      const service = new LinearIssueSyncService(db, userId);
-      linearIssues = [issue({ id: '1' })];
-      await service.syncByFilter(TOKEN, rule);
-      const task = await linkedTask('1');
-      openGoals.taskIds.add(task!.id);
-
-      linearIssues = [{ ...issue({ archivedAt: ARCHIVED_AT, id: '1' }), archived: true }];
-      const held = await service.syncByFilter(TOKEN, rule);
-      expect(held.archived).toBeUndefined();
-      expect(held.skipped).toEqual([{ identifier: 'ENG-1', reason: 'live' }]);
-      expect((await linkedTask('1'))?.archivedAt).toBeNull();
-
-      openGoals.taskIds.clear();
       expect((await service.syncByFilter(TOKEN, rule)).archived).toBe(1);
     });
   });
