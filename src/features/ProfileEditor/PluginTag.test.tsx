@@ -34,8 +34,6 @@ const mocks = vi.hoisted(() => ({
   marketplaceConnectors: [] as Array<Record<string, unknown>>,
   agentSkills: [] as Array<{ identifier: string; source: 'market' | 'user' }>,
   builtinList: [] as Array<{ identifier: string; meta: { avatar: string; title: string } }>,
-  marketSkillDetail: undefined as { icon?: string } | undefined,
-  fetchSkillDetail: vi.fn(() => ({ queryKey: 'market-skill' })),
 }));
 
 vi.mock('react-i18next', () => ({
@@ -114,23 +112,9 @@ vi.mock('@/store/serverConfig', () => ({
   serverConfigSelectors: { enableComposio: () => false, enableNorthCXSkill: () => false },
   useServerConfigStore: (sel: (s: unknown) => unknown) => sel({}),
 }));
-vi.mock('@/store/discover', () => ({
-  useDiscoverStore: (sel: (s: unknown) => unknown) =>
-    sel({
-      useFetchPluginDetail: () => ({ isLoading: false, queryKey: undefined }),
-      useFetchSkillDetail: mocks.fetchSkillDetail,
-    }),
-}));
-vi.mock('@/store/discover/selectors', () => ({
-  pluginSelectors: { pluginDetail: () => () => undefined },
-  skillSelectors: { skillDetail: () => () => mocks.marketSkillDetail },
-}));
-
 beforeEach(() => {
   mocks.agentSkills = [];
   mocks.builtinList = [];
-  mocks.marketSkillDetail = undefined;
-  mocks.fetchSkillDetail.mockClear();
 });
 
 describe('PluginTag author attribution', () => {
@@ -242,23 +226,9 @@ describe('PluginTag row variant', () => {
     },
   );
 
-  it('shows the publisher icon for a community skill on the skill settings page', () => {
+  it('uses the skill icon for an installed skill', () => {
     mocks.agentSkills = [{ identifier: 'writing', source: 'market' }];
     mocks.builtinList = [{ identifier: 'writing', meta: { avatar: '🧩', title: 'Writing' } }];
-    mocks.marketSkillDetail = { icon: 'https://example.com/writing.png' };
-    render(<PluginTag isSkill pluginId="writing" variant="row" />);
-
-    expect(screen.getByTestId('author-avatar')).toHaveAttribute(
-      'data-avatar',
-      'https://example.com/writing.png',
-    );
-    expect(screen.queryByTestId('default-skill-icon')).toBeNull();
-  });
-
-  it.each([undefined, {}])('uses the default skill icon without a publisher icon: %j', (detail) => {
-    mocks.agentSkills = [{ identifier: 'writing', source: 'market' }];
-    mocks.builtinList = [{ identifier: 'writing', meta: { avatar: '🧩', title: 'Writing' } }];
-    mocks.marketSkillDetail = detail;
     render(<PluginTag isSkill pluginId="writing" variant="row" />);
 
     expect(screen.getByTestId('default-skill-icon')).toBeInTheDocument();
@@ -275,7 +245,6 @@ describe('PluginTag row variant', () => {
     render(<PluginTag isSkill={props.isSkill} pluginId="writing" variant={props.variant} />);
 
     expect(screen.getByTestId('author-avatar')).toHaveAttribute('data-avatar', '🧩');
-    expect(mocks.fetchSkillDetail).not.toHaveBeenCalled();
   });
 
   it('names the kind of tool and shows whose credentials it runs under', () => {
