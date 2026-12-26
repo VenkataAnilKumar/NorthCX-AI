@@ -63,7 +63,7 @@ describe('Plus menu items', () => {
   it('offers a new-conversation composer only the rows that act on the message', () => {
     const { result } = renderHook(() => useLauncherPlusMenuItems({ close: vi.fn() }));
 
-    expect(rowKeys(result.current)).toEqual(['upload-file-or-image', 'set-topic-goal', 'typo']);
+    expect(rowKeys(result.current)).toEqual(['upload-file-or-image', 'typo']);
   });
 
   it('keeps the conversation rows on a conversation composer', () => {
@@ -75,7 +75,6 @@ describe('Plus menu items', () => {
       'tools',
       'skills',
       'vault',
-      'set-topic-goal',
       'typo',
       'params',
     ]);
