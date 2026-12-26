@@ -21,15 +21,9 @@ describe('resolveHeteroProfilePanel', () => {
     });
   });
 
-  it('shows the cloud config for a Claude Code sandbox target', () => {
+  it('waits for a pick on a stored sandbox target, which no coding agent can use', () => {
     expect(resolveHeteroProfilePanel({ providerType: 'claude-code', target: 'sandbox' })).toEqual({
-      kind: 'cloud',
-    });
-  });
-
-  it('shows the plain sandbox panel for providers without cloud config', () => {
-    expect(resolveHeteroProfilePanel({ providerType: 'codex', target: 'sandbox' })).toEqual({
-      kind: 'sandbox',
+      kind: 'pending',
     });
   });
 

@@ -80,7 +80,7 @@ const factsRequest = (overrides: Record<string, unknown> = {}) => ({
   agentId,
   enabledToolIds: [] as string[],
   executionTarget: 'sandbox' as const,
-  features: { composio: false, northcxSkill: false },
+  features: { composio: false },
   messages: [{ content: 'hi', id: 'm1', role: 'user' }] as any[],
   ...overrides,
 });

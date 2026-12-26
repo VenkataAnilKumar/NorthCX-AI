@@ -175,9 +175,6 @@ vi.mock('@/store/tool/selectors', () => ({
   composioStoreSelectors: {
     composioAsNorthCXTools: () => [],
   },
-  northcxSkillStoreSelectors: {
-    northcxSkillAsNorthCXTools: () => [],
-  },
 }));
 
 let mockServerConfig: { toolNameMaxLength?: number } = {};
