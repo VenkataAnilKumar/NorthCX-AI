@@ -72,7 +72,6 @@
   "src/features/AgentTasks/AgentTaskDetail/TaskScheduleConfig.tsx",
   "src/features/AgentTasks/AgentTaskDetail/scheduler/SchedulerForm.tsx",
   "src/features/AgentTasks/AgentTaskDetail/taskDetailLayoutStyles.ts",
-  "src/features/AgentTasks/AgentTaskList/EmptyState.tsx",
   "src/features/AgentTasks/AgentTaskList/HiddenColumnsPanel.tsx",
   "src/features/AgentTasks/AgentTaskList/KanbanBoard.tsx",
   "src/features/AgentTasks/AgentTaskList/KanbanColumn.tsx",
