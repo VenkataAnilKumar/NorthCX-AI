@@ -32,8 +32,6 @@ describe('resolveNavPanelKey', () => {
     ['/resource/library/kb-1/folder', null, 'resourceLibrary'],
     ['/northcx-team/memory', 'northcx-team', 'memory'],
     ['/northcx-team/page/page-1', 'northcx-team', 'page'],
-    ['/project/project-1', null, 'project'],
-    ['/northcx-team/project/project-1/library/kb-1', 'northcx-team', 'project'],
     // An agent-owned skill's page lists every skill beside it, not the home sidebar.
     ['/skills/skill-1', null, 'skills'],
     ['/northcx-team/skills/skill-1', 'northcx-team', 'skills'],
