@@ -9,7 +9,7 @@ One plan in seven phases. Every numbered step is merged into `main` on its own, 
 | 3     | **Safe base:** crash recovery, generated types, backups                | 3.1 to 3.3 | Done                 |
 | 4     | **A real AI model tested, then the missing features**                  | 4.1 to 4.5 | Done, except Shopify |
 | 5     | **Architecture:** live, one sign-in, ready to scale                    | 5.1 to 5.5 | Done                 |
-| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | In progress          |
+| 6     | **Deep cleanup:** the tangled inherited areas                          | 6.1 to 6.9 | Done          |
 | 7     | **Final layout:** every program under `apps/`                          | 7.1 to 7.2 | Not started          |
 | -     | **Ready for real customers:** the checks before anyone outside uses it | See below  | Not started          |
 
@@ -224,7 +224,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 | 6.6  | Code projects, GitHub and Linear                     | 614    | Done                |
 | 6.7  | Marketplace, after separating it from Skills         | 644    | Done                |
 | 6.8  | Coding agents and devices                            | 2,125  | Hidden, not removed |
-| 6.9  | Unused packages and database tables                  | -      | Tables done         |
+| 6.9  | Unused packages and database tables                  | -      | Done |
 
 - **What 6.1 left on purpose:** the scoring that Tasks use to check a result, the stored rows until 6.9, and the filters that keep those rows out of history, search, memory and tool lists.
 - **What 6.2 left on purpose:** canvases, which are a separate tool, the stored rows until 6.9, and the code that ends a goal's old widget subscriptions, which goes with goals in 6.5.
@@ -236,6 +236,7 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
 - **6.8: the owner decided to leave it hidden.** This area reaches into the assistants' chat, so removing it risks breaking what people use, and nobody meets it in the menus. Its tables stay too.
 - **6.9, tables: 100 of 267 are gone**, with the owner's yes. An upgrade deletes their rows, so the setup guide says to back up first. Tried on copies of three databases and on a new one: all end with the same 167 tables.
+- **6.9, packages:** each of the packages left is used by the app, so none was deleted. 61 library entries that no code used are gone from their lists.
 - **What 6.9 left on purpose:** `projects`, because a private project still keeps its old conversations, tasks and memories private. The generated-picture tables, because deleting an old picture also deletes its small preview. Everything for sign-in, Memory, coding agents and devices. Unused columns in tables that stay.
 - About 37 of the 118 packages belong mostly to phases 1 and 6.
 
