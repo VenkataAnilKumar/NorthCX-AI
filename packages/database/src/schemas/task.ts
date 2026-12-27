@@ -19,7 +19,6 @@ import {
 import { idGenerator } from '../utils/idGenerator';
 import { createdAt, softDeleteColumns, timestamps, timestamptz, varchar255 } from './_helpers';
 import { agents } from './agent';
-import { agentCronJobs } from './agentCronJob';
 import { documents } from './file';
 import { projects } from './project';
 import { topics } from './topic';
@@ -311,7 +310,6 @@ export const briefs = pgTable(
 
     // Source (polymorphic, fill as needed)
     taskId: text('task_id').references(() => tasks.id, { onDelete: 'cascade' }),
-    cronJobId: text('cron_job_id').references(() => agentCronJobs.id, { onDelete: 'cascade' }),
     topicId: text('topic_id'),
     agentId: text('agent_id'),
 
@@ -337,7 +335,6 @@ export const briefs = pgTable(
   (t) => [
     index('briefs_user_id_idx').on(t.userId),
     index('briefs_task_id_idx').on(t.taskId),
-    index('briefs_cron_job_id_idx').on(t.cronJobId),
     index('briefs_agent_id_idx').on(t.agentId),
     index('briefs_type_idx').on(t.type),
     index('briefs_priority_idx').on(t.priority),

@@ -21,7 +21,6 @@ export interface BriefItem {
   agentId: string | null;
   artifacts: BriefArtifacts | null;
   createdAt: Date | string;
-  cronJobId: string | null;
   id: string;
   /** Feature-owned payload. */
   metadata?: BriefMetadata | null;

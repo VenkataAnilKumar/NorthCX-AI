@@ -6,14 +6,12 @@ import type {
   NorthCXAgentAgencyConfig,
 } from '@northcx/types';
 import debug from 'debug';
-import { and, count, eq, inArray } from 'drizzle-orm';
 import pMap from 'p-map';
 
 import { agentDispatchPolicy } from '@/business/server/agentDispatchPolicy';
 import { managedDeviceProvider } from '@/business/server/managedDevice';
 import { AgentModel } from '@/database/models/agent';
 import { DeviceModel } from '@/database/models/device';
-import { channelJobs, channelMembers } from '@/database/schemas';
 import { loadAgentDeviceBindings } from '@/server/routers/lambda/deviceBoundAgents';
 import { AgentQuotaService } from '@/server/services/agentQuota';
 import { resolveDeviceRowId } from '@/server/services/agentQuota/resolveDeviceRowId';
@@ -59,12 +57,11 @@ const withTimeout = async <T>(work: Promise<T>, ms: number, fallback: T): Promis
 
 /**
  * Whether Agents can take work right now, for one caller. The one place that combines device
- * presence, managed device phases, quota and queued work: Channel routing and the contact card
- * both read it, so what a card shows is what dispatch decides on.
+ * presence, managed device phases and quota.
  *
  * Device presence and quota loads are served from Redis (`redisService.agentAvailability`), one
  * key per device in the caller's pool and one per account; a miss does the live read and
- * remembers it. Queued work is read from the database every time: it moves with each dispatch.
+ * remembers it.
  */
 export class AgentAvailabilityService {
   private readonly db: NorthCXDatabase;
@@ -100,7 +97,7 @@ export class AgentAvailabilityService {
       userId: this.userId,
       workspaceId: this.workspaceId,
     });
-    const [devices, quotas, activeJobs] = await Promise.all([
+    const [devices, quotas] = await Promise.all([
       this.readDevices([...new Set(Object.values(deviceByAgent))]),
       this.readQuotas(
         // Account routing runs only for a run dispatched to a device; a Cloud Sandbox run uses
@@ -111,14 +108,12 @@ export class AgentAvailabilityService {
         deviceByAgent,
         now,
       ),
-      this.countActiveJobs(ids),
     ]);
 
     const result: Record<string, AgentAvailability> = {};
     for (const agentId of ids) {
       const deviceId = deviceByAgent[agentId];
       const availability = resolveAgentAvailability({
-        activeJobs: activeJobs.get(agentId) ?? 0,
         device: deviceId ? devices.get(deviceId) : undefined,
         deviceId,
         quota: quotas.get(agentId),
@@ -253,21 +248,5 @@ export class AgentAvailabilityService {
     );
     for (const [agentId, quota] of fresh) quotas.set(agentId, quota);
     return quotas;
-  };
-
-  /** Channel replies each agent has queued or running, across every Channel. */
-  private countActiveJobs = async (agentIds: string[]) => {
-    const rows = await this.db
-      .select({ agentId: channelMembers.agentId, value: count() })
-      .from(channelJobs)
-      .innerJoin(channelMembers, eq(channelMembers.id, channelJobs.memberId))
-      .where(
-        and(
-          inArray(channelMembers.agentId, agentIds),
-          inArray(channelJobs.status, ['queued', 'running']),
-        ),
-      )
-      .groupBy(channelMembers.agentId);
-    return new Map(rows.flatMap((row) => (row.agentId ? [[row.agentId, row.value]] : [])));
   };
 }

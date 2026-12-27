@@ -6,9 +6,6 @@ import { getTestDB } from '../../core/getTestDB';
 import {
   agents,
   chatGroups,
-  goalNodeDecisions,
-  goalNodes,
-  goals,
   messages,
   nextauthAccounts,
   sessions,
@@ -772,8 +769,8 @@ describe('UserModel', () => {
 
       it('rolls back earlier cascades when the shared final deadline is exhausted', async () => {
         await serverDB
-          .insert(goals)
-          .values({ id: 'deadline-goal', title: 'Keep on rollback', userId });
+          .insert(topics)
+          .values({ id: 'deadline-topic', senderId: userId, userId: otherUserId });
         let elapsed = 0;
         const now = vi.spyOn(Date, 'now').mockImplementation(() => elapsed);
         const transaction = serverDB.transaction.bind(serverDB);
@@ -797,7 +794,7 @@ describe('UserModel', () => {
           transactionSpy.mockRestore();
         }
         expect(
-          await serverDB.query.goals.findFirst({ where: eq(goals.id, 'deadline-goal') }),
+          await serverDB.query.topics.findFirst({ where: eq(topics.id, 'deadline-topic') }),
         ).toBeDefined();
         expect(await serverDB.query.users.findFirst({ where: eq(users.id, userId) })).toBeDefined();
       });
@@ -1039,40 +1036,6 @@ describe('UserModel', () => {
         });
 
         expect(user).toBeUndefined();
-      });
-
-      it('deletes a user whose goal decision also references the user', async () => {
-        const [goal] = await serverDB
-          .insert(goals)
-          .values({ title: 'Delete account regression', userId })
-          .returning();
-        const [node] = await serverDB
-          .insert(goalNodes)
-          .values({ goalId: goal.id, kind: 'decision', title: 'Confirm deletion' })
-          .returning();
-        await serverDB.insert(goalNodeDecisions).values({
-          authority: 'user',
-          nodeId: node.id,
-          question: 'Delete this account?',
-          requestedUserId: userId,
-        });
-
-        await UserModel.deleteUser(serverDB, userId);
-
-        expect(
-          await serverDB.query.users.findFirst({ where: eq(users.id, userId) }),
-        ).toBeUndefined();
-        expect(
-          await serverDB.query.goals.findFirst({ where: eq(goals.id, goal.id) }),
-        ).toBeUndefined();
-        expect(
-          await serverDB.query.goalNodes.findFirst({ where: eq(goalNodes.id, node.id) }),
-        ).toBeUndefined();
-        expect(
-          await serverDB.query.goalNodeDecisions.findFirst({
-            where: eq(goalNodeDecisions.nodeId, node.id),
-          }),
-        ).toBeUndefined();
       });
 
       it('purges share-visitor topics and messages when the visitor is deleted', async () => {

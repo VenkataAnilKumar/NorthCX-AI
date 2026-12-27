@@ -418,8 +418,7 @@ export const reassignTaskWorksOwner = async (
  * backing task / document is actually gone: the endpoint has no scoped RBAC
  * gate, so without this a caller could wipe a live Work's version history by
  * id alone. `external` / `file` Works have no backing row and are always
- * eligible. Cascades `work_versions`, `project_works` and
- * `goal_node_work_versions` via FK.
+ * eligible. Cascades `work_versions` via FK.
  */
 export const deleteWork = async (
   ctx: WorkContext,

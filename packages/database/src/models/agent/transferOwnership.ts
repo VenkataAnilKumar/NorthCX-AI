@@ -1,16 +1,6 @@
 import { and, eq, inArray, ne } from 'drizzle-orm';
 
-import {
-  agentBotProviders,
-  agentCronJobs,
-  agents,
-  agentShares,
-  chatGroups,
-  chatGroupsAgents,
-  projectAgents,
-  projects,
-  tasks,
-} from '../../schemas';
+import { agents, agentShares, chatGroups, chatGroupsAgents, tasks } from '../../schemas';
 import type { Transaction } from '../../type';
 import { rehomeAgentConnectorsForRecipient } from '../../utils/agentConnectors';
 import { rehomeAgentDocumentsForRecipient } from '../../utils/agentDocumentsOwnership';
@@ -113,22 +103,6 @@ export const transferAgentOwnership = async (
           ),
         );
     }
-
-    // Same policy for PROJECTS that attached this private agent: project
-    // agent listings apply member-agent visibility, so other members'
-    // projects would keep a silent hole. Leave them explicitly; the
-    // manifest surfaces the count to both parties.
-    const projectLinks = await trx
-      .select({ linkId: projectAgents.id, projectOwnerId: projects.userId })
-      .from(projectAgents)
-      .innerJoin(projects, eq(projectAgents.projectId, projects.id))
-      .where(eq(projectAgents.agentId, agentId));
-    const leavingProjectLinkIds = projectLinks
-      .filter((link) => link.projectOwnerId !== toUserId)
-      .map((link) => link.linkId);
-    if (leavingProjectLinkIds.length > 0) {
-      await trx.delete(projectAgents).where(inArray(projectAgents.id, leavingProjectLinkIds));
-    }
   }
 
   // Re-home device bindings: a boundDeviceId / workingDirByDevice entry (or
@@ -158,21 +132,6 @@ export const transferAgentOwnership = async (
     })
     .where(eq(agents.id, agentId));
 
-  // Owner-attributed runtime rows travel with the agent: cron jobs and bot
-  // providers execute AS their `userId`, so rows the previous owner set up
-  // must re-home or the transferred bot keeps running as the former member
-  // (and dies with their account). They arrive DISABLED — nothing may run
-  // silently under the recipient's identity and budget; re-enabling in the
-  // agent's settings is their explicit consent. Only the previous owner's
-  // rows move — teammates' schedules stay theirs, untouched.
-  await trx
-    .update(agentCronJobs)
-    .set({ enabled: false, updatedAt: agentCronJobs.updatedAt, userId: toUserId })
-    .where(and(eq(agentCronJobs.agentId, agentId), eq(agentCronJobs.userId, fromUserId)));
-  await trx
-    .update(agentBotProviders)
-    .set({ enabled: false, updatedAt: agentBotProviders.updatedAt, userId: toUserId })
-    .where(and(eq(agentBotProviders.agentId, agentId), eq(agentBotProviders.userId, fromUserId)));
   // Quota account bindings (and exclusively-consumed provider accounts)
   // re-home: both cascade on user deletion. See the util.
   await rehomeAgentQuotaBindingsForRecipient(trx, {

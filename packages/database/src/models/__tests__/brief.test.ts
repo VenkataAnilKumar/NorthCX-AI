@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import { agentCronJobs, agents, briefs, tasks, users, workspaces } from '../../schemas';
+import { agents, briefs, tasks, users, workspaces } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { BriefModel } from '../brief';
 
@@ -669,54 +669,6 @@ describe('BriefModel', () => {
         new Set(['task-batch-waiting', 'task-batch-errored']),
       );
       expect(await model.findTaskIdsWithUnresolvedUrgent([])).toEqual(new Set());
-    });
-  });
-
-  describe('findByCronJobId', () => {
-    it('should return briefs for a cron job ordered newest first', async () => {
-      await serverDB.insert(agents).values({ id: 'agent-cron', title: 'Cron Agent', userId });
-      await serverDB.insert(agentCronJobs).values({
-        agentId: 'agent-cron',
-        content: 'do it',
-        cronPattern: '*/30 * * * *',
-        id: 'cron-1',
-        userId,
-      });
-
-      const model = new BriefModel(serverDB, userId);
-      const first = await model.create({
-        cronJobId: 'cron-1',
-        summary: 'First',
-        title: 'First',
-        type: 'result',
-      });
-      const second = await model.create({
-        cronJobId: 'cron-1',
-        summary: 'Second',
-        title: 'Second',
-        type: 'result',
-      });
-      await model.create({ summary: 'No cron', title: 'No cron', type: 'result' });
-
-      // Explicit, separated createdAt so `desc(createdAt)` ordering is deterministic.
-      await serverDB
-        .update(briefs)
-        .set({ createdAt: new Date('2025-01-01T00:00:00Z') })
-        .where(eq(briefs.id, first.id));
-      await serverDB
-        .update(briefs)
-        .set({ createdAt: new Date('2025-01-02T00:00:00Z') })
-        .where(eq(briefs.id, second.id));
-
-      const rows = await model.findByCronJobId('cron-1');
-      expect(rows).toHaveLength(2);
-      expect(rows.map((r) => r.id)).toEqual([second.id, first.id]);
-    });
-
-    it('should return empty when no briefs match the cron job', async () => {
-      const model = new BriefModel(serverDB, userId);
-      const rows = await model.findByCronJobId('missing-cron');
-      expect(rows).toHaveLength(0);
     });
   });
 

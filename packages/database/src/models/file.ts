@@ -26,13 +26,11 @@ import {
 import {
   deleteFileChunks,
   FileDeletionRepository,
-  findEmojiReferences,
   findReferencedFileIds,
 } from '../repositories/fileDeletion';
 import type { FileItem, NewFile, NewGlobalFile } from '../schemas';
 import {
   asyncTasks,
-  channelMessageFiles,
   documents,
   files,
   filesToSessions,
@@ -265,7 +263,7 @@ export class FileModel {
 
     // delete the file from global file if it is not used by other files
     // if `DISABLE_REMOVE_GLOBAL_FILE` is true, we will not remove the global file
-    if (fileCount === 0 && removeGlobalFile && !(await this.hasEmojiReference(tx, [fileHash]))) {
+    if (fileCount === 0 && removeGlobalFile) {
       await tx.delete(globalFiles).where(eq(globalFiles.hashId, fileHash));
 
       return file;
@@ -333,9 +331,6 @@ export class FileModel {
       return this.deleteInTransaction(id, removeGlobalFile, trx, accessScope);
     });
   };
-
-  private hasEmojiReference = async (db: Transaction, hashList: string[]) =>
-    (await findEmojiReferences(db, hashList)).length > 0;
 
   deleteGlobalFile = async (hashId: string) => {
     return this.db.delete(globalFiles).where(eq(globalFiles.hashId, hashId));
@@ -659,8 +654,7 @@ export class FileModel {
    * so a file still referenced elsewhere would silently disappear from there.
    * A candidate is therefore preserved (excluded) when it is still attached:
    * - to a message in another topic (or a message with no topic),
-   * - at the session level (`files_to_sessions`), which outlives a single topic,
-   * - to a public Channel message (`channel_message_files`), or
+   * - at the session level (`files_to_sessions`), which outlives a single topic, or
    * - as a meeting recording (`meetings.audio_file_id`), which outlives the topic too.
    *
    * Session-level files are likewise never returned, matching the behaviour
@@ -676,7 +670,7 @@ export class FileModel {
     const candidateIds = candidates.map((row) => row.id);
     if (candidateIds.length === 0) return [];
 
-    const [messageRefsOutsideTopic, sessionRefs, channelRefs, meetingRefs] = await Promise.all([
+    const [messageRefsOutsideTopic, sessionRefs, meetingRefs] = await Promise.all([
       // same file attached to a message in a different topic (or no topic)
       this.db
         .selectDistinct({ id: messagesFiles.fileId })
@@ -698,10 +692,6 @@ export class FileModel {
             eq(filesToSessions.userId, this.userId),
           ),
         ),
-      this.db
-        .selectDistinct({ id: channelMessageFiles.fileId })
-        .from(channelMessageFiles)
-        .where(inArray(channelMessageFiles.fileId, candidateIds)),
       // same file is the recording of a meeting — the FK would null it out
       this.db
         .selectDistinct({ id: meetings.audioFileId })
@@ -712,7 +702,6 @@ export class FileModel {
     const referencedElsewhere = new Set<string>([
       ...messageRefsOutsideTopic.map((row) => row.id),
       ...sessionRefs.map((row) => row.id),
-      ...channelRefs.map((row) => row.id),
       // `audio_file_id` is nullable; `inArray` already excludes NULL rows, the
       // filter only narrows the type for the set below.
       ...meetingRefs.map((row) => row.id).filter((id): id is string => Boolean(id)),

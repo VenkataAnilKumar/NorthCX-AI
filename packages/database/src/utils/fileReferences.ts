@@ -3,9 +3,7 @@ import { and, eq, inArray, notExists, sql } from 'drizzle-orm';
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core';
 
 import {
-  acceptanceReviewMarks,
   agentsFiles,
-  channelMessageFiles,
   documents,
   files,
   filesToSessions,
@@ -14,7 +12,6 @@ import {
   meetings,
   messagesFiles,
   messageTTS,
-  verifyEvidence,
 } from '../schemas';
 import type { NorthCXDatabase, Transaction } from '../type';
 
@@ -36,16 +33,13 @@ interface FileReference {
  */
 export const FILE_REFERENCES: FileReference[] = [
   { column: messagesFiles.fileId, table: messagesFiles },
-  { column: channelMessageFiles.fileId, table: channelMessageFiles },
   { column: filesToSessions.fileId, table: filesToSessions },
   { column: documents.fileId, table: documents },
   { column: knowledgeBaseFiles.fileId, table: knowledgeBaseFiles },
   { column: agentsFiles.fileId, table: agentsFiles },
   { column: generations.fileId, table: generations },
   { column: messageTTS.fileId, table: messageTTS },
-  { column: verifyEvidence.fileId, table: verifyEvidence },
   { column: meetings.audioFileId, table: meetings },
-  { column: acceptanceReviewMarks.screenshotFileId, table: acceptanceReviewMarks },
 ];
 
 /** Content references across all users keep a file alive, even when hidden from the caller. */

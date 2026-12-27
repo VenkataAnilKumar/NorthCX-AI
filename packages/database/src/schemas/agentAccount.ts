@@ -18,16 +18,10 @@ import { workspaces } from './workspace';
  * The identity assets an agent owns: its `mail` address, a `wallet`, or a
  * third-party `service` login.
  *
- * This is deliberately **not** `agent_bot_providers`. A bot provider models
- * "our bot inside someone else's platform" — the address belongs to the
- * platform and the conversation surface lives there. An account models the
- * opposite: an address or login **we give the agent**, which the outside world
- * can reach directly. Forcing the second through the first is what made the
- * earlier implementation hardcode `isDM() === true` and pay an always-on tool
- * slot for an inbox.
+ * An address or login **we give the agent**, which the outside world can reach
+ * directly.
  *
- * `credentials` is AES-GCM ciphertext (KeyVaults), the same pattern
- * `agent_bot_providers` / `messenger_account_links` / `connector` use. It is
+ * `credentials` is AES-GCM ciphertext (KeyVaults), as in `connector`. It is
  * never selected by list queries, never returned by the API, and never reaches
  * the model; `credential_hint` carries the non-secret display facts instead.
  *

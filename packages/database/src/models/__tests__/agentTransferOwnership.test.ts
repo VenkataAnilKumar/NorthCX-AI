@@ -5,8 +5,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import {
   agentAccountBindings,
-  agentBotProviders,
-  agentCronJobs,
   agentDocuments,
   agentHistoryJobs,
   agentLabelAssignments,
@@ -24,8 +22,6 @@ import {
   expertiseDomains,
   files,
   knowledgeBases,
-  projectAgents,
-  projects,
   tasks,
   topicDocuments,
   topics,
@@ -320,45 +316,6 @@ describe('AgentModel.transferAgentOwnership', () => {
       status: 'connected',
       userId: recipientId,
     });
-  });
-
-  it('leaves other members’ projects when a PRIVATE agent is handed over', async () => {
-    const agent = await ownerModel.create({ title: 'Agent', visibility: 'private' });
-    const coordinatorA = await ownerModel.create({ title: 'Coord A', visibility: 'public' });
-    const coordinatorB = await ownerModel.create({ title: 'Coord B', visibility: 'public' });
-    await serverDB.insert(projects).values([
-      {
-        coordinatorAgentId: coordinatorA.id,
-        id: 'proj-teammate',
-        identifier: 'PRJT1',
-        name: 'T',
-        userId: teammateId,
-        workspaceId: wsId,
-      },
-      {
-        coordinatorAgentId: coordinatorB.id,
-        id: 'proj-recipient',
-        identifier: 'PRJR1',
-        name: 'R',
-        userId: recipientId,
-        workspaceId: wsId,
-      },
-    ]);
-    await serverDB.insert(projectAgents).values([
-      { agentId: agent.id, projectId: 'proj-teammate', workspaceId: wsId },
-      { agentId: agent.id, projectId: 'proj-recipient', workspaceId: wsId },
-    ]);
-
-    await handover({ agentId: agent.id, fromUserId: ownerId, toUserId: recipientId });
-
-    // The teammate's project would keep a silent hole (project listings apply
-    // member-agent visibility) — the link goes explicitly. The recipient's
-    // own project keeps resolving the agent and stays linked.
-    const links = await serverDB
-      .select({ projectId: projectAgents.projectId })
-      .from(projectAgents)
-      .where(eq(projectAgents.agentId, agent.id));
-    expect(links.map((row) => row.projectId)).toEqual(['proj-recipient']);
   });
 
   it('keeps a dedicated-provenance document bound to a TOPIC with its owner', async () => {
@@ -891,60 +848,6 @@ describe('AgentModel.transferAgentOwnership', () => {
     await expect(
       handover({ agentId: agent.id, fromUserId: ownerId, toUserId: recipientId }),
     ).rejects.toThrow('AGENT_OWNED_BY_GROUP');
-  });
-
-  it('re-homes the previous owner’s cron jobs and bot providers, not teammates’', async () => {
-    const agent = await ownerModel.create({ title: 'Agent' });
-    await serverDB.insert(agentCronJobs).values([
-      {
-        agentId: agent.id,
-        content: 'daily report',
-        cronPattern: '0 9 * * *',
-        id: 'owner-cron',
-        userId: ownerId,
-        workspaceId: wsId,
-      },
-      {
-        agentId: agent.id,
-        content: 'teammate digest',
-        cronPattern: '0 8 * * *',
-        id: 'teammate-cron',
-        userId: teammateId,
-        workspaceId: wsId,
-      },
-    ]);
-    await serverDB.insert(agentBotProviders).values([
-      {
-        agentId: agent.id,
-        applicationId: 'app-owner',
-        platform: 'discord',
-        userId: ownerId,
-        workspaceId: wsId,
-      },
-      {
-        agentId: agent.id,
-        applicationId: 'app-teammate',
-        platform: 'slack',
-        userId: teammateId,
-        workspaceId: wsId,
-      },
-    ]);
-
-    await handover({ agentId: agent.id, fromUserId: ownerId, toUserId: recipientId });
-
-    const cronRows = await serverDB.select().from(agentCronJobs);
-    // Re-homed rows arrive DISABLED: the recipient must consciously re-enable
-    // before anything runs under their identity and budget.
-    expect(cronRows.find((j) => j.id === 'owner-cron')?.userId).toBe(recipientId);
-    expect(cronRows.find((j) => j.id === 'owner-cron')?.enabled).toBe(false);
-    expect(cronRows.find((j) => j.id === 'teammate-cron')?.userId).toBe(teammateId);
-    expect(cronRows.find((j) => j.id === 'teammate-cron')?.enabled).toBe(true);
-
-    const botRows = await serverDB.select().from(agentBotProviders);
-    expect(botRows.find((b) => b.applicationId === 'app-owner')?.userId).toBe(recipientId);
-    expect(botRows.find((b) => b.applicationId === 'app-owner')?.enabled).toBe(false);
-    expect(botRows.find((b) => b.applicationId === 'app-teammate')?.userId).toBe(teammateId);
-    expect(botRows.find((b) => b.applicationId === 'app-teammate')?.enabled).toBe(true);
   });
 
   it('strips device bindings the recipient cannot reach', async () => {

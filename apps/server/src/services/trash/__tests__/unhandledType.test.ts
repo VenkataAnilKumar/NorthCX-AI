@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { getTestDB } from '@northcx/database/test-utils';
+import type { TrashResourceType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TrashModel } from '@/database/models/trash';
@@ -39,7 +40,7 @@ afterEach(async () => {
  * does not. They must stay in the bin untouched and never break the bin.
  */
 describe('TrashService with registry rows of a kind it has no handler for', () => {
-  const unhandled = 'channel' as const;
+  const unhandled = 'extension-kind' as unknown as TrashResourceType;
 
   const registerUnhandled = (deletedAt = new Date()) =>
     trashModel.register({

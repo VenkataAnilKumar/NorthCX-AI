@@ -7,17 +7,7 @@ import {
   CHAT_GROUP_OWNERSHIP_STALE,
   CHAT_GROUP_TRANSFER_HIDDEN_MEMBER,
 } from '../../models/chatGroup/constants';
-import {
-  agentBotProviders,
-  agentCronJobs,
-  agents,
-  agentShares,
-  chatGroups,
-  chatGroupsAgents,
-  projectAgents,
-  projects,
-  tasks,
-} from '../../schemas';
+import { agents, agentShares, chatGroups, chatGroupsAgents, tasks } from '../../schemas';
 import type { Transaction } from '../../type';
 import { sanitizeAgencyConfigsForWorkspace } from '../../utils/agencyConfigDevices';
 import { rehomeAgentConnectorsForRecipient } from '../../utils/agentConnectors';
@@ -195,25 +185,6 @@ export const transferGroupOwnership = async (
         .where(eq(agents.id, row.id));
     }
 
-    // Owner-attributed runtime rows (cron jobs, bot providers) execute AS
-    // their `userId`; the previous owner's rows on the owned agents re-home
-    // with them — DISABLED, so nothing runs silently under the recipient's
-    // identity and budget. Same policy as the single-agent handover.
-    await trx
-      .update(agentCronJobs)
-      .set({ enabled: false, updatedAt: agentCronJobs.updatedAt, userId: toUserId })
-      .where(
-        and(inArray(agentCronJobs.agentId, ownedAgentIds), eq(agentCronJobs.userId, fromUserId)),
-      );
-    await trx
-      .update(agentBotProviders)
-      .set({ enabled: false, updatedAt: agentBotProviders.updatedAt, userId: toUserId })
-      .where(
-        and(
-          inArray(agentBotProviders.agentId, ownedAgentIds),
-          eq(agentBotProviders.userId, fromUserId),
-        ),
-      );
     // Quota account bindings (and exclusively-consumed provider accounts)
     // re-home: both cascade on user deletion. See the util.
     await rehomeAgentQuotaBindingsForRecipient(trx, {
@@ -244,22 +215,6 @@ export const transferGroupOwnership = async (
         .where(
           and(inArray(tasks.assigneeAgentId, privateOwnedIds), ne(tasks.createdByUserId, toUserId)),
         );
-
-      // Private owned agents also leave other members' PROJECTS explicitly —
-      // project agent listings apply member-agent visibility, so those
-      // projects would otherwise keep a silent hole. Same policy as the
-      // single-agent handover.
-      const projectLinks = await trx
-        .select({ linkId: projectAgents.id, projectOwnerId: projects.userId })
-        .from(projectAgents)
-        .innerJoin(projects, eq(projectAgents.projectId, projects.id))
-        .where(inArray(projectAgents.agentId, privateOwnedIds));
-      const leavingProjectLinkIds = projectLinks
-        .filter((link) => link.projectOwnerId !== toUserId)
-        .map((link) => link.linkId);
-      if (leavingProjectLinkIds.length > 0) {
-        await trx.delete(projectAgents).where(inArray(projectAgents.id, leavingProjectLinkIds));
-      }
     }
 
     // Knowledge mounts on the owned agents whose KB / file the recipient

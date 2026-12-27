@@ -6,7 +6,7 @@ import { getTestDB } from '../../../core/getTestDB';
 import { TaskModel } from '../../../models/task';
 import { TaskTopicModel } from '../../../models/taskTopic';
 import { WorkModel } from '../../../models/work';
-import { acceptances, documents, topics, users, works, workspaces } from '../../../schemas';
+import { documents, topics, users, works, workspaces } from '../../../schemas';
 import { taskTopics } from '../../../schemas/task';
 import type { NorthCXDatabase } from '../../../type';
 import { TaskSubtreeRepository } from '../index';
@@ -40,21 +40,11 @@ describe('TaskSubtreeRepository', () => {
       const model = new TaskModel(serverDB, userId);
       const root = await model.create({ instruction: 'Root goal' });
       const child = await model.create({ instruction: 'Child', parentTaskId: root.id });
-      const grandchild = await model.create({ instruction: 'Grandchild', parentTaskId: child.id });
-      await serverDB.insert(acceptances).values({
-        subjectId: grandchild.id,
-        subjectType: 'task',
-        userId,
-      });
+      await model.create({ instruction: 'Grandchild', parentTaskId: child.id });
 
       await expect(subtreeRepo(userId).deleteSubtree(root.id)).resolves.toBe(3);
       await expect(model.findAllDescendants(root.id)).resolves.toEqual([]);
       await expect(model.findById(root.id)).resolves.toBeNull();
-      const remainingAcceptances = await serverDB
-        .select()
-        .from(acceptances)
-        .where(eq(acceptances.subjectId, grandchild.id));
-      expect(remainingAcceptances).toEqual([]);
     });
   });
 

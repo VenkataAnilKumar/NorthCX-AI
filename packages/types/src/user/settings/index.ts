@@ -20,7 +20,6 @@ export * from './keyVaults';
 export * from './memory';
 export * from './modelProvider';
 export * from './notification';
-export * from './sync';
 export * from './systemAgent';
 export * from './tool';
 export * from './tts';

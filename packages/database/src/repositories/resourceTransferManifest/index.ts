@@ -1,15 +1,7 @@
 import type { TransferResourceType } from '@northcx/types';
 import { and, count, eq, inArray, ne } from 'drizzle-orm';
 
-import {
-  agentCronJobs,
-  agents,
-  chatGroups,
-  chatGroupsAgents,
-  projectAgents,
-  projects,
-  tasks,
-} from '../../schemas';
+import { agents, chatGroups, chatGroupsAgents, tasks } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import {
   collectBoundDeviceIds,
@@ -32,8 +24,6 @@ import { notTrashed } from '../../utils/softDelete';
 export interface MemberTransferManifest {
   /** Connectors disconnected (agent-owned, reauthorize with the recipient's account) or unmounted (other members' linked rows). */
   connectorsAffected: number;
-  /** Owner's scheduled jobs that transfer DISABLED. */
-  cronJobs: number;
   /** Any device binding exists that recipient-aware sanitation may reset. */
   deviceBindingAffected: boolean;
   /** Private expertise domains adjusted: agent-exclusive ones re-home, shared ones unbind. */
@@ -46,8 +36,6 @@ export interface MemberTransferManifest {
   knowledgeToDetach: number;
   /** Current owner of the resource (the side whose attachments ride along). */
   ownerId: string;
-  /** Projects (not the recipient's) that attached a PRIVATE transferred agent and will drop it on handover. */
-  projectsToLeave: number;
   /** Task assignments to a PRIVATE agent that will be detached on accept. */
   tasksToDetach: number;
 }
@@ -154,25 +142,12 @@ export const buildMemberTransferManifest = async (
   }
 
   const [
-    [cronRow],
     [taskRow],
     knowledgeMountsToDetach,
     connectorsAffected,
     expertiseAffected,
     associatedDocsToDetach,
   ] = await Promise.all([
-    agentIds.length > 0
-      ? db
-          .select({ value: count() })
-          .from(agentCronJobs)
-          .where(
-            and(
-              inArray(agentCronJobs.agentId, agentIds),
-              eq(agentCronJobs.userId, ownerId),
-              notTrashed(agentCronJobs.isDeleted),
-            ),
-          )
-      : Promise.resolve([{ value: 0 }]),
     privateAgentIds.length > 0
       ? db
           .select({ value: count() })
@@ -217,27 +192,14 @@ export const buildMemberTransferManifest = async (
 
   const knowledgeToDetach = knowledgeMountsToDetach + associatedDocsToDetach;
 
-  // Mirror of the handover's explicit project-leave for PRIVATE agents.
-  let projectsToLeave = 0;
-  if (privateAgentIds.length > 0) {
-    const projectLinks = await db
-      .select({ projectOwnerId: projects.userId })
-      .from(projectAgents)
-      .innerJoin(projects, eq(projectAgents.projectId, projects.id))
-      .where(inArray(projectAgents.agentId, privateAgentIds));
-    projectsToLeave = projectLinks.filter((link) => link.projectOwnerId !== recipientId).length;
-  }
-
   return {
     connectorsAffected,
     expertiseAffected,
     groupsToLeave,
-    cronJobs: cronRow.value,
     deviceBindingAffected,
     hiddenReferencedMember,
     knowledgeToDetach,
     ownerId,
-    projectsToLeave,
     tasksToDetach: taskRow.value,
   };
 };

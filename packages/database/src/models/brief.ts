@@ -315,14 +315,6 @@ export class BriefModel {
     return new Set(rows.map((row) => row.taskId).filter((id): id is string => !!id));
   }
 
-  async findByCronJobId(cronJobId: string): Promise<BriefItem[]> {
-    return this.db
-      .select()
-      .from(briefs)
-      .where(and(eq(briefs.cronJobId, cronJobId), this.ownership()))
-      .orderBy(desc(briefs.createdAt));
-  }
-
   async markRead(id: string): Promise<BriefItem | null> {
     const result = await this.db
       .update(briefs)

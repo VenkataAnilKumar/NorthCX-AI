@@ -28,17 +28,7 @@ import {
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import type { NewTrashItemRow, TrashItemRow } from '../schemas';
-import {
-  agents,
-  channels,
-  channelThreads,
-  chatGroups,
-  messages,
-  projects,
-  tasks,
-  topics,
-  trashItems,
-} from '../schemas';
+import { agents, chatGroups, messages, projects, tasks, topics, trashItems } from '../schemas';
 import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
@@ -78,12 +68,6 @@ export interface TrashRegisterParams {
  */
 const ROOT_TABLES: Record<TrashResourceType, { id: any; isDeleted: any; table: any }> = {
   agent: { id: agents.id, isDeleted: agents.isDeleted, table: agents },
-  channel: { id: channels.id, isDeleted: channels.isDeleted, table: channels },
-  channelThread: {
-    id: channelThreads.id,
-    isDeleted: channelThreads.isDeleted,
-    table: channelThreads,
-  },
   message: { id: messages.id, isDeleted: messages.isDeleted, table: messages },
   task: { id: tasks.id, isDeleted: tasks.isDeleted, table: tasks },
   topic: { id: topics.id, isDeleted: topics.isDeleted, table: topics },
@@ -106,10 +90,6 @@ const kindsWhere = (resourceTypes?: readonly TrashResourceType[]): SQL | undefin
 /** A topic is private when its agent, group or project is. */
 const privateTopic = (id: AnyPgColumn) =>
   sql`EXISTS (SELECT 1 FROM ${topics} WHERE ${topics.id} = ${id} AND (${privateAgent(topics.agentId)} OR ${privateGroup(topics.groupId)} OR ${privateProject(topics.projectId)}))`;
-
-/** A channel is private to its members, or when its agent or project is private. */
-const privateChannel = (id: AnyPgColumn) =>
-  sql`EXISTS (SELECT 1 FROM ${channels} WHERE ${channels.id} = ${id} AND (${channels.visibility} = 'private' OR ${privateAgent(channels.agentId)} OR ${privateProject(channels.projectId)}))`;
 
 /** The root's source row is gone. */
 const missingSourceWhere = (): SQL =>
@@ -135,11 +115,6 @@ const livePrivateWhere = (): SQL =>
     privateProject(trashItems.projectId),
     and(eq(trashItems.resourceType, 'agent'), privateAgent(trashItems.resourceId)),
     and(eq(trashItems.resourceType, 'topic'), privateTopic(trashItems.resourceId)),
-    and(eq(trashItems.resourceType, 'channel'), privateChannel(trashItems.resourceId)),
-    and(
-      eq(trashItems.resourceType, 'channelThread'),
-      sql`EXISTS (SELECT 1 FROM ${channelThreads} WHERE ${channelThreads.id} = ${trashItems.resourceId} AND ${privateChannel(channelThreads.channelId)})`,
-    ),
     and(
       eq(trashItems.resourceType, 'message'),
       sql`EXISTS (SELECT 1 FROM ${messages} WHERE ${messages.id} = ${trashItems.resourceId} AND (${privateAgent(messages.agentId)} OR ${privateGroup(messages.groupId)} OR ${privateTopic(messages.topicId)}))`,

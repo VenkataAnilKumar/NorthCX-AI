@@ -1,11 +1,8 @@
 import type { TaskItem } from '@northcx/types';
-import { and, eq, inArray } from 'drizzle-orm';
 
 import { TaskModel } from '../../models/task';
 import { WorkModel } from '../../models/work';
-import { acceptances } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
-import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /** Why a takeover was refused; checked under the subtree lock. */
 export class TaskTakeOverError extends Error {
@@ -21,10 +18,9 @@ export class TaskTakeOverError extends Error {
 
 /**
  * Cross-aggregate write flows over a task subtree. A task's visibility is
- * mirrored onto its Work rows, and its acceptances (verify aggregate) are keyed
- * by the task id without an FK, so changing visibility or deleting a subtree
- * writes several aggregates in one transaction. Each piece stays a
- * single-aggregate Model method; this repository owns the unit of work.
+ * mirrored onto its Work rows, so changing it writes two aggregates in one
+ * transaction. Each piece stays a single-aggregate Model method; this
+ * repository owns the unit of work.
  */
 export class TaskSubtreeRepository {
   constructor(
@@ -118,26 +114,13 @@ export class TaskSubtreeRepository {
     });
   }
 
-  /** Delete a task, every descendant and their acceptances in one transaction. */
+  /** Delete a task and every descendant in one transaction. */
   async deleteSubtree(rootTaskId: string): Promise<number> {
     const descendants = await this.taskModel().findAllDescendants(rootTaskId);
     const taskIds = [rootTaskId, ...descendants.map(({ id }) => id)];
 
     return this.db.transaction(async (tx) => {
       const db = tx as NorthCXDatabase;
-      // Checks stored before result checks were removed go with their task.
-      await db
-        .delete(acceptances)
-        .where(
-          and(
-            eq(acceptances.subjectType, 'task'),
-            inArray(acceptances.subjectId, taskIds),
-            buildWorkspaceWhere(
-              { userId: this.userId, workspaceId: this.workspaceId },
-              acceptances,
-            ),
-          ),
-        );
       return this.taskModel(db).deleteByIds(taskIds);
     });
   }

@@ -1,16 +1,10 @@
 import type { InboundWebhookItem, InboundWebhookRouteItem } from '@northcx/types';
 import { genericWebhookIdentifierOf } from '@northcx/types';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, inArray } from 'drizzle-orm';
 
 import { visibleDeliveryChannels } from '@/business/server/channel/deliveryChannels';
 import type { InboundWebhookView } from '@/database/models/inboundWebhook';
-import {
-  agents,
-  channelMessages,
-  channelThreads,
-  topics,
-  userConnectors,
-} from '@/database/schemas';
+import { agents, topics, userConnectors } from '@/database/schemas';
 import type { NorthCXDatabase } from '@/database/type';
 import { normalizeInboxAgentMeta } from '@/database/utils/inboxAgent';
 import { notTrashed } from '@/database/utils/softDelete';
@@ -41,65 +35,27 @@ export const canManageInboundWebhook = (actor: InboundWebhookActor, row: Inbound
 const pinnedTopicId = (row: InboundWebhookView) =>
   row.kind === 'generic' && row.config.topicMode === 'reuse' ? row.config.topicId : undefined;
 
-/** How a Thread is named in a list: the start of the message it grew from. */
-const THREAD_TITLE_LENGTH = 80;
-
 /**
- * The Channels (and Threads) rows post to, as the caller sees them: a Channel they are not a member
- * of is left out, so its title and Threads stay private.
+ * The Channels rows post to, as the caller sees them: a Channel they are not a member of is left
+ * out, so its title stays private.
  */
-async function deliveryChannels(
+const deliveryChannels = (
   db: NorthCXDatabase,
   rows: InboundWebhookView[],
   actor: InboundWebhookActor,
-) {
-  const routeRefs = rows.flatMap((r) => (r.kind === 'generic' ? (r.config.routes ?? []) : []));
-  const channelIds = [
-    ...new Set([
-      ...rows.flatMap((r) => r.config.delivery?.channelId ?? []),
-      ...routeRefs.map((route) => route.channelId),
-    ]),
-  ];
-  const threadIds = [
-    ...new Set([
-      ...rows.flatMap((r) => r.config.delivery?.threadId ?? []),
-      ...routeRefs.flatMap((route) => (route.threadId ? [route.threadId] : [])),
-    ]),
-  ];
-  if (!channelIds.length)
-    return {
-      channels: new Map<string, { projectId: string | null; title: string }>(),
-      threads: [],
-    };
-  const [channels, threads] = await Promise.all([
-    visibleDeliveryChannels(
-      db,
-      { userId: actor.userId, workspaceId: actor.workspaceId ?? undefined },
-      channelIds,
-    ),
-    threadIds.length
-      ? db
-          .select({
-            channelId: channelThreads.channelId,
-            content: channelMessages.content,
-            id: channelThreads.id,
-          })
-          .from(channelThreads)
-          .innerJoin(
-            channelMessages,
-            and(
-              eq(channelMessages.channelId, channelThreads.channelId),
-              eq(channelMessages.id, channelThreads.rootMessageId),
-            ),
-          )
-          .where(and(inArray(channelThreads.id, threadIds), notTrashed(channelThreads.isDeleted)))
-      : [],
-  ]);
-  return {
-    channels,
-    threads,
-  };
-}
+) =>
+  visibleDeliveryChannels(
+    db,
+    { userId: actor.userId, workspaceId: actor.workspaceId ?? undefined },
+    [
+      ...new Set(
+        rows.flatMap((r) => [
+          ...(r.config.delivery?.channelId ? [r.config.delivery.channelId] : []),
+          ...(r.kind === 'generic' ? (r.config.routes ?? []).map((route) => route.channelId) : []),
+        ]),
+      ),
+    ],
+  );
 
 /** Select public projections only; credentials and opaque runtime state never cross this boundary. */
 export async function inboundWebhookItems(
@@ -108,7 +64,7 @@ export async function inboundWebhookItems(
   actor: InboundWebhookActor,
 ): Promise<InboundWebhookItem[]> {
   if (!rows.length) return [];
-  const [connectorRows, agentRows, topicRows, delivery] = await Promise.all([
+  const [connectorRows, agentRows, topicRows, channels] = await Promise.all([
     db
       .select({
         agentId: userConnectors.agentId,
@@ -193,21 +149,13 @@ export async function inboundWebhookItems(
           )
         : undefined;
       const target = row.config.delivery;
-      const channel = target && delivery.channels.get(target.channelId);
-      const thread =
-        target?.threadId &&
-        delivery.threads.find((t) => t.id === target.threadId && t.channelId === target.channelId);
+      const channel = target && channels.get(target.channelId);
       const routes: InboundWebhookRouteItem[] | undefined =
         agentRow && row.kind === 'generic' && row.config.routes?.length
           ? row.config.routes
-              .filter((route) => canConfigure || delivery.channels.has(route.channelId))
+              .filter((route) => canConfigure || channels.has(route.channelId))
               .map((route) => {
-                const routeChannel = delivery.channels.get(route.channelId);
-                const routeThread =
-                  route.threadId &&
-                  delivery.threads.find(
-                    (t) => t.id === route.threadId && t.channelId === route.channelId,
-                  );
+                const routeChannel = channels.get(route.channelId);
                 return {
                   channelId: route.channelId,
                   channelTitle: routeChannel ? routeChannel.title : null,
@@ -216,10 +164,7 @@ export async function inboundWebhookItems(
                   instructions: route.instructions,
                   projectId: routeChannel ? routeChannel.projectId : null,
                   threadId: route.threadId ?? null,
-                  threadTitle:
-                    routeChannel && routeThread
-                      ? routeThread.content.slice(0, THREAD_TITLE_LENGTH) || null
-                      : null,
+                  threadTitle: null,
                 };
               })
           : undefined;
@@ -235,7 +180,7 @@ export async function inboundWebhookItems(
                   id: target.channelId,
                   projectId: channel.projectId,
                   threadId: target.threadId ?? null,
-                  threadTitle: thread ? thread.content.slice(0, THREAD_TITLE_LENGTH) || null : null,
+                  threadTitle: null,
                   title: channel.title,
                 }
               : null,

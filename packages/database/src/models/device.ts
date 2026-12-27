@@ -533,30 +533,6 @@ export class DeviceModel {
   delete = async (deviceId: string): Promise<DeviceItem[]> =>
     this.db.delete(devices).where(this.personalRow(deviceId)).returning();
 
-  /**
-   * Lock the rows `delete` would remove and return their internal ids, so a
-   * caller can clear what references them in the same transaction first.
-   */
-  lockPersonalDeviceRows = async (deviceId: string): Promise<string[]> => {
-    const rows = await this.db
-      .select({ id: devices.id })
-      .from(devices)
-      .where(this.personalRow(deviceId))
-      .for('update');
-    return rows.map((row) => row.id);
-  };
-
-  /** As {@link lockPersonalDeviceRows}, for the rows `deleteWorkspaceDevice` would remove. */
-  lockWorkspaceDeviceRows = async (deviceId: string): Promise<string[]> => {
-    if (!this.workspaceId) return [];
-    const rows = await this.db
-      .select({ id: devices.id })
-      .from(devices)
-      .where(this.workspaceRow(deviceId, this.workspaceId))
-      .for('update');
-    return rows.map((row) => row.id);
-  };
-
   private personalRow = (deviceId: string) =>
     and(
       eq(devices.userId, this.userId),

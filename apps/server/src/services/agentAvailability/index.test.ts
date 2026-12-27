@@ -71,14 +71,7 @@ vi.mock('@/server/services/redis', () => ({
   },
 }));
 
-const jobCounts: { agentId: string; value: number }[] = [];
-const db = {
-  select: () => ({
-    from: () => ({
-      innerJoin: () => ({ where: () => ({ groupBy: async () => jobCounts }) }),
-    }),
-  }),
-} as never;
+const db = {} as never;
 
 const now = 1_000_000;
 const service = () => new AgentAvailabilityService(db, 'user-1');
@@ -90,7 +83,6 @@ beforeEach(() => {
   mocks.quotaCalls = [];
   mocks.routed = [];
   mocks.visible = [];
-  jobCounts.length = 0;
 });
 
 describe('AgentAvailabilityService', () => {
@@ -99,12 +91,11 @@ describe('AgentAvailabilityService', () => {
     mocks.routed = ['mine', 'someone-elses'];
     mocks.deviceByAgent = { 'mine': 'd1', 'someone-elses': 'd2' };
     mocks.online = [{ deviceId: 'd1', online: true }];
-    jobCounts.push({ agentId: 'mine', value: 1 });
 
     const result = await service().getAvailability(['mine', 'someone-elses'], now);
 
     expect(Object.keys(result)).toEqual(['mine']);
-    expect(result.mine).toMatchObject({ activeJobs: 1, dispatchable: true, status: 'working' });
+    expect(result.mine).toMatchObject({ dispatchable: true, status: 'idle' });
     expect(mocks.quotaCalls.map((call) => call.agentId)).toEqual(['mine']);
   });
 

@@ -195,7 +195,6 @@ export class TopicRepository {
               metadata,
               model: source.model,
               projectId: source.projectId,
-              projectWorkingDirectoryId: source.projectWorkingDirectoryId,
               provider: source.provider,
               sessionId: source.sessionId,
               title: edit.title || source.title,

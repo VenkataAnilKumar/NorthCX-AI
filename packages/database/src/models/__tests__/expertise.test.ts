@@ -17,8 +17,6 @@ import {
   projects,
   topics,
   users,
-  verifyCheckResults,
-  verifyRuns,
   workspaces,
 } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
@@ -1195,7 +1193,7 @@ describe('ExpertiseModel', () => {
     ]);
   });
 
-  it("does not show a teammate's private round behind a shared rule", async () => {
+  it("does not show what a teammate's run recorded behind a shared rule", async () => {
     const teammate = 'expertise-rules-teammate';
     const workspaceId = 'rules-workspace';
     await serverDB.insert(users).values({ id: teammate });
@@ -1231,53 +1229,7 @@ describe('ExpertiseModel', () => {
       userId,
       workspaceId,
     });
-    const privateRun = 'b3f9b0c6-6d0e-4f2e-9b1a-2c4d5e6f7a01';
-    const publicRun = 'b3f9b0c6-6d0e-4f2e-9b1a-2c4d5e6f7a02';
-    await serverDB.insert(verifyRuns).values([
-      { id: privateRun, userId: teammate, visibility: 'private', workspaceId },
-      { id: publicRun, userId: teammate, visibility: 'public', workspaceId },
-    ]);
-    const [privateCheck, publicCheck] = await serverDB
-      .insert(verifyCheckResults)
-      .values([
-        {
-          checkItemId: 'chk-private',
-          checkItemTitle: '私有轮次的检查项',
-          userDecision: 'rejected',
-          userId: teammate,
-          verifierType: 'llm',
-          verifyRunId: privateRun,
-          workspaceId,
-        },
-        {
-          checkItemId: 'chk-public',
-          checkItemTitle: '公开轮次的检查项',
-          userDecision: 'rejected',
-          userId: teammate,
-          verifierType: 'llm',
-          verifyRunId: publicRun,
-          workspaceId,
-        },
-      ])
-      .returning({ id: verifyCheckResults.id });
-    await serverDB.insert(expertiseHits).values([
-      {
-        domainId: 'shared-domain',
-        lessonId: lesson,
-        outcome: 'violation',
-        runId,
-        sourceCheckResultId: privateCheck.id,
-      },
-      {
-        domainId: 'shared-domain',
-        lessonId: lesson,
-        outcome: 'violation',
-        runId,
-        sourceCheckResultId: publicCheck.id,
-      },
-    ]);
-
-    // Hits whose round is not linked: one from the teammate's run, one from the viewer's own.
+    // One hit from the teammate's run, one from the viewer's own.
     const teammateRun = 'b3f9b0c6-6d0e-4f2e-9b1a-2c4d5e6f7a09';
     await serverDB.insert(expertiseRuns).values({
       actorId: 'agent-2',
@@ -1311,8 +1263,6 @@ describe('ExpertiseModel', () => {
       lesson,
     );
 
-    expect(sources.map(({ checkTitle }) => checkTitle)).toContain('公开轮次的检查项');
-    expect(sources.map(({ checkTitle }) => checkTitle)).not.toContain('私有轮次的检查项');
     expect(sources.map(({ example }) => example)).toContain('我自己的原话');
     expect(sources.map(({ example }) => example)).not.toContain('队友私下的原话');
   });

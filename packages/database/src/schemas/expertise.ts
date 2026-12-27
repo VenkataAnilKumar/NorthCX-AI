@@ -39,17 +39,10 @@ import { documents } from './file';
 import { messages } from './message';
 import { projects } from './project';
 import { users } from './user';
-import { verifyCheckResults, verifyCriteria, verifyEvidence } from './verify';
 import { workspaces } from './workspace';
 
 /**
  * Expertise — the data layer of the SCLPT self-improvement system.
- *
- * Its relationship to verify is **compilation**, not the same layer:
- *   lesson (human-readable know-how, injected as context) ──matures into something programmable──▶ verify criterion (machine-runnable)
- * So lessons live in their own table and, once mature, compile one-way into a criterion and backfill
- * compiledCriterionId. Lessons at the mental-model layer never compile — that is exactly the part a
- * human expert cannot be replaced on.
  *
  * Table responsibilities:
  *   domains    the expertise itself + the non-P parts of SCLPT (filter / layers / canon / flow / evidence spec)
@@ -249,8 +242,7 @@ export type NewExpertiseDomain = typeof expertiseDomains.$inferInsert;
 // ============================================
 
 /**
- * An expertise is mounted on a carrier; the carrier does not own it — the same semantics as
- * project_knowledge_bases.
+ * An expertise is mounted on a carrier; the carrier does not own it.
  *
  * Exclusive arc (four nullable FKs + exactly one non-null) rather than carrier-side polymorphism:
  * carriers are a closed, known set, so the usual justification for polymorphism does not hold, and
@@ -414,9 +406,6 @@ export const expertiseLessons = pgTable(
      * without a migration each time.
      */
     backtest: jsonb('backtest').$type<ExpertiseBacktestResult>(),
-    compiledCriterionId: uuid('compiled_criterion_id').references(() => verifyCriteria.id, {
-      onDelete: 'set null',
-    }),
 
     /**
      * Denormalized counts of hits — not an optimization but a necessity: hits is the only table
@@ -450,7 +439,6 @@ export const expertiseLessons = pgTable(
     unique('expertise_lessons_id_domain_unique').on(t.id, t.domainId),
     index('expertise_lessons_domain_status_hits_idx').on(t.domainId, t.status, t.hitCount),
     index('expertise_lessons_domain_layer_idx').on(t.domainId, t.layer),
-    index('expertise_lessons_compiled_criterion_idx').on(t.compiledCriterionId),
   ],
 );
 
@@ -622,27 +610,12 @@ export const expertiseHits = pgTable(
     example: text('example'),
     severity: text('severity', { enum: EXPERTISE_HIT_SEVERITIES }),
 
-    /** Evidence links to verify_evidence instead of degrading into a sentence. */
-    evidenceId: uuid('evidence_id').references(() => verifyEvidence.id, { onDelete: 'set null' }),
     operationId: text('operation_id').references(() => agentOperations.id, {
       onDelete: 'set null',
     }),
     /**
-     * For a hit distilled from a rejection, points back at the rejection that taught us this lesson.
-     *
-     * Without it, "which acceptances did this standard come from" could only be inferred via
-     * evidenceId, and a rejection does not always circle evidence (260 of 876 rejections have no
-     * circled region). set null because this is provenance, not ownership: deleting an acceptance
-     * should not also delete the rules learned from it.
-     */
-    sourceCheckResultId: uuid('source_check_result_id').references(() => verifyCheckResults.id, {
-      onDelete: 'set null',
-    }),
-
-    /**
-     * For a hit observed in a conversation, the message it was observed in — the conversation
-     * counterpart of `sourceCheckResultId`, so the reviewer can jump from a rule to the exact turn
-     * that taught it. Resolved from a verbatim excerpt at ingestion time, so it is null whenever
+     * For a hit observed in a conversation, the message it was observed in, so the reader can jump
+     * from a rule to the exact turn that taught it. Resolved from a verbatim excerpt at ingestion time, so it is null whenever
      * the excerpt could not be found (and for every hit written before the column existed).
      */
     sourceMessageId: text('source_message_id').references(() => messages.id, {
@@ -710,7 +683,7 @@ export const expertiseDomainSnapshots = pgTable(
     retiredTotal: integer('retired_total').notNull().default(0),
     /** = learnedTotal − retiredTotal. Retirement makes the curve dip, which is exactly the visualization of "capability declining". */
     activeCount: integer('active_count').notNull(),
-    /** Numerator of solidification: how many lessons have been compiled into a verify criterion. */
+    /** How many lessons have been compiled into a machine-runnable criterion. Nothing compiles them now, so it stays 0. */
     compiledCount: integer('compiled_count').notNull().default(0),
     layerCounts: jsonb('layer_counts').$type<Record<string, number>>().notNull().default({}),
 

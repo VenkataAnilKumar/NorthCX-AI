@@ -11,7 +11,6 @@ import {
   wsProcedure,
 } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { DeviceModel, WorkspaceDevicePrivateConflictError } from '@/database/models/device';
-import { DeviceDeletionRepository } from '@/database/repositories/deviceDeletion';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { signWorkspaceDeviceToken } from '@/libs/trpc/utils/internalJwt';
@@ -467,11 +466,7 @@ export const workspaceRouter = router({
           }
         }
       }
-      const removed = await new DeviceDeletionRepository(
-        ctx.serverDB,
-        ctx.userId,
-        ctx.workspaceId,
-      ).deleteWorkspaceDevice(input.deviceId);
+      const removed = await model.deleteWorkspaceDevice(input.deviceId);
       await reportManagedDevicesRemoved(removed);
       const record = {
         deviceId: input.deviceId,
