@@ -18,29 +18,22 @@ import { notTrashed } from './softDelete';
  * Restore / purge internals pass `includeTrashed: true` to reach stamped rows.
  */
 export const TRASH_AWARE_TABLES: ReadonlySet<string> = new Set([
-  'agent_cron_jobs',
   'agent_skills',
   'agents',
-  'channel_threads',
-  'channels',
   'chat_groups',
-  'dashboards',
   'documents',
   'files',
   'generation_batches',
   'generation_topics',
   'generations',
-  'goals',
   'knowledge_bases',
   'messages',
-  'metrics',
   'projects',
   'session_groups',
   'tasks',
   'threads',
   'topics',
   'user_memories',
-  'widgets',
   'works',
 ]);
 

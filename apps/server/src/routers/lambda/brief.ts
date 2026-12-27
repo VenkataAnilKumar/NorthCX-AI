@@ -50,7 +50,6 @@ const createSchema = z.object({
   actions: z.array(z.record(z.string(), z.unknown())).optional(),
   agentId: z.string().optional(),
   artifacts: z.array(z.string()).optional(),
-  cronJobId: z.string().optional(),
   priority: z.enum(['urgent', 'normal', 'info']).default('info'),
   summary: z.string().min(1),
   taskId: z.string().optional(),

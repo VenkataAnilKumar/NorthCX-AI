@@ -50,8 +50,8 @@ export const reportPersonGrant = (
   });
 
 /**
- * Admit a person because the share's owner approved their request to use the Agent
- * (`channel_agent_grants`). The owner's decision is newer than any earlier withdrawal, so it
+ * Admit a person because the share's owner approved their request to use the Agent.
+ * The owner's decision is newer than any earlier withdrawal, so it
  * restores a revoked grant, and it takes over the source of a live one: a request grant is also
  * what lets `resolveShareVisitorDeviceAccess` admit the person to the device without being
  * in the owner's address book. Idempotent.

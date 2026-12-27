@@ -404,8 +404,6 @@ export default {
   'transferRequest.incomingTitle': '{{name}} wants to transfer this assistant to you',
   'transferRequest.itemIncoming': '{{name}} wants to transfer this to you',
   'transferRequest.itemOutgoing': 'Waiting for {{name}} to accept',
-  'transferRequest.manifest.cronJobs':
-    '{{count}} scheduled job(s) transfer with it, disabled until you re-enable them',
   'transferRequest.manifest.deviceReset':
     'Device bindings you cannot access will be reset on transfer',
   'transferRequest.manifest.expertiseAdjust':
@@ -416,12 +414,8 @@ export default {
     '{{count}} knowledge base / file attachment(s) you cannot access will be detached',
   'transferRequest.manifest.hiddenMember':
     'This group references a private assistant you cannot access — its owner must share it before you can accept',
-  'transferRequest.manifestInitiator.cronJobs':
-    '{{count}} scheduled job(s) transfer with it, disabled until the new owner re-enables them',
   'transferRequest.manifestInitiator.groupsLeave':
     'This private assistant will leave {{count}} group(s) not owned by the recipient',
-  'transferRequest.manifestInitiator.projectsLeave':
-    'This private assistant will leave {{count}} project(s) not owned by the recipient',
   'transferRequest.manifestInitiator.deviceReset':
     'Device bindings the new owner cannot access will be reset',
   'transferRequest.manifestInitiator.expertiseAdjust':

@@ -50,5 +50,3 @@ export interface SemanticSearchChunk {
 }
 
 export type ChatSemanticSearchChunk = Omit<SemanticSearchChunk, 'metadata' | 'type'>;
-
-export * from './document';

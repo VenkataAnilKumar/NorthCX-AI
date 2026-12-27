@@ -11,7 +11,6 @@ import type {
 import { AGENT_WORK_CLI_TOOL_IDENTIFIER, COLLECTION_WORK_MAX_ITEMS } from '@northcx/types';
 import { and, eq, exists, inArray, isNull } from 'drizzle-orm';
 
-import { projectWorks } from '../../schemas/projectWork';
 import { works, workVersions } from '../../schemas/work';
 import { idGenerator } from '../../utils/idGenerator';
 import { collectionCoverUrl } from './collection';
@@ -394,23 +393,9 @@ export const updateAgentWork = async (
 };
 
 /**
- * Whether a project holds this Work. Its link cascades from the Work, so
- * deleting it would silently drop what the project collected.
- */
-const isWorkReferenced = async (ctx: WorkContext, workId: string): Promise<boolean> => {
-  const projects = await ctx.db
-    .select({ id: projectWorks.id })
-    .from(projectWorks)
-    .where(eq(projectWorks.workId, workId))
-    .limit(1);
-  return projects.length > 0;
-};
-
-/**
  * Delete a Work the agent created by mistake (`lh work delete`, `northcx-work`
  * `deleteWork`). Removes the card and its versions; the files it points at
- * stay in the file store. A Work a project already holds is
- * refused: update it instead.
+ * stay in the file store.
  */
 export const deleteAgentWork = async (
   ctx: WorkContext,
@@ -418,12 +403,6 @@ export const deleteAgentWork = async (
   workId: string,
 ): Promise<{ id: string; title: string | null }> => {
   const work = await findAgentManagedWork(ctx, run, workId);
-  if (await isWorkReferenced(ctx, work.id)) {
-    throw new AgentWorkError(
-      'CONFLICT',
-      'This Work is part of a project and cannot be deleted; update it instead',
-    );
-  }
   // Versions go with the Work through the `work_versions.work_id` cascade.
   await ctx.db.delete(works).where(and(eq(works.id, work.id), eq(works.userId, run.userId)));
   return { id: work.id, title: work.title };

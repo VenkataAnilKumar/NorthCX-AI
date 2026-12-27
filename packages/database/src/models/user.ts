@@ -21,7 +21,7 @@ import {
 import { mergeNotificationSettings } from '@northcx/utils/mergeNotificationSettings';
 import { TRPCError } from '@trpc/server';
 import dayjs from 'dayjs';
-import { and, asc, eq, gt, inArray, isNotNull, isNull, max, or, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, isNull, max, or, sql } from 'drizzle-orm';
 import type { PartialDeep } from 'type-fest';
 
 import { merge } from '@/utils/merge';
@@ -31,10 +31,7 @@ import type { NewUser, UserItem, UserSettingsItem } from '../schemas';
 import {
   agentAccountPools,
   agents,
-  channelMessages,
-  channels,
   chatGroups,
-  goals,
   messages,
   nextauthAccounts,
   sessions,
@@ -47,7 +44,6 @@ import type { NorthCXDatabase } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { hasLiveParentTopic } from '../utils/topicVisibility';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE, AgentTransferJobModel } from './agentTransferJob';
-import { releaseProjectEnvironments } from './utils/projectEnvironmentCleanup';
 
 /** JSON settings columns a partial patch can be merged into. */
 export type UserSettingsMergeableSection = Exclude<
@@ -734,29 +730,8 @@ export class UserModel {
       // delete, where a SET NULL FK would orphan it.
       await tx.select({ id: users.id }).from(users).where(eq(users.id, id)).for('update');
       await applyRemainingTimeout();
-      // A stored goal decision can reference the same user that owns its goal.
-      // Delete the graph first so its CASCADE completes before the user delete
-      // runs the decision's SET NULL action on an already-deleted node.
-      await tx.delete(goals).where(eq(goals.userId, id));
-      await applyRemainingTimeout();
       // Purge share-visitor topics authored by this user under any creator.
       await tx.delete(topics).where(eq(topics.senderId, id));
-      await applyRemainingTimeout();
-      // Personal channels and direct conversations belong to this user alone. Workspace groups
-      // outlive their creator: the user cascade only clears the channel's and member's `user_id`.
-      await tx
-        .delete(channels)
-        .where(
-          and(
-            eq(channels.userId, id),
-            or(isNull(channels.workspaceId), isNotNull(channels.agentId)),
-          ),
-        );
-      await applyRemainingTimeout();
-      // A group's history outlives its authors, but a digest was written for this user alone.
-      await tx
-        .delete(channelMessages)
-        .where(and(eq(channelMessages.userId, id), eq(channelMessages.kind, 'digest')));
       await applyRemainingTimeout();
       // Personal account pools go with their owner; a workspace pool is shared
       // capacity and stays, the user cascade only clears its `user_id`.
@@ -769,10 +744,6 @@ export class UserModel {
       await tx
         .delete(taskLabels)
         .where(and(eq(taskLabels.userId, id), isNull(taskLabels.workspaceId)));
-      await applyRemainingTimeout();
-      // The projects cascade away with the account; their environments would
-      // otherwise hold it back through `environments.user_id`.
-      await releaseProjectEnvironments(tx as unknown as NorthCXDatabase, { userId: id });
       await applyRemainingTimeout();
       const result = await tx.delete(users).where(eq(users.id, id));
       if (deadline !== undefined && Date.now() >= deadline)

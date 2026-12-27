@@ -73,7 +73,6 @@ const toBriefItem = (act: TaskDetailActivity): BriefItem | null => {
     agentId: act.agentId ?? null,
     artifacts: act.artifacts ?? null,
     createdAt: act.createdAt ?? act.time ?? new Date().toISOString(),
-    cronJobId: act.cronJobId ?? null,
     id: act.id,
     priority: act.priority ?? null,
     readAt: act.readAt ?? null,

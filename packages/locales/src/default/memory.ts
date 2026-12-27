@@ -304,7 +304,6 @@ export default {
   'rules.sources.openTopic': 'Open topic',
   'rules.sources.rejected': 'you said it learned this wrong',
   'rules.sources.retry': 'Try again',
-  'rules.sources.round': 'round {{index}}',
   'rules.sources.taughtEmpty': 'You taught this to the assistant; no feedback on record yet.',
   'rules.sources.title': 'Where it came from',
   'rules.subtitle':

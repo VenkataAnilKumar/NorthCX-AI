@@ -558,9 +558,7 @@ const RuleDocument = ({
                           : 'rules.sources.conversation',
                     )}
                   </Tag>
-                  <span style={{ fontSize: 13, fontWeight: 500 }}>
-                    {source.checkTitle ?? source.where ?? ''}
-                  </span>
+                  <span style={{ fontSize: 13, fontWeight: 500 }}>{source.where ?? ''}</span>
                 </Flexbox>
                 {!source.fromAcceptance && source.topicId && source.topicAgentId && (
                   <a
@@ -600,14 +598,9 @@ const RuleDocument = ({
                   </a>
                 )}
               </Flexbox>
-              {(source.reviewerComment || source.example) && (
-                <p className={styles.quote}>{source.reviewerComment || source.example}</p>
-              )}
+              {source.example && <p className={styles.quote}>{source.example}</p>}
               <div className={styles.muted}>
                 {dayjs(source.createdAt).format('YYYY-MM-DD')}
-                {source.roundIndex
-                  ? ` · ${t('rules.sources.round', { index: source.roundIndex })}`
-                  : ''}
                 {source.severity ? ` · ${t(`rules.severity.${source.severity}`)}` : ''}
                 {source.userDecision === 'agree' ? ` · ${t('rules.sources.agreed')}` : ''}
                 {source.userDecision === 'reject' ? ` · ${t('rules.sources.rejected')}` : ''}

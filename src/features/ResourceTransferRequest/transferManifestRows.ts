@@ -7,7 +7,7 @@ import type { TransferManifest } from '@/services/resourceTransferRequest';
  * unbound before reading a single sentence. `blocker` is not an impact but a
  * refusal — the recipient cannot accept at all — so it leads the list.
  */
-export type ManifestImpact = 'blocker' | 'carried' | 'reset' | 'detached';
+export type ManifestImpact = 'blocker' | 'reset' | 'detached';
 
 export type TransferManifestPerspective = 'initiator' | 'recipient';
 
@@ -47,20 +47,13 @@ type ManifestRowField = Exclude<keyof TransferManifest, 'hiddenReferencedMember'
 /**
  * Keyed by manifest field and checked against it, so a field added to the
  * summary without a row here fails to compile instead of silently going
- * unmentioned — the summary grew from six fields to nine during development,
- * with two call sites to keep in sync by hand.
+ * unmentioned.
  *
- * Declaration order is render order: carried, then reset, then detached, so the
+ * Declaration order is render order: reset, then detached, so the
  * icon column reads as runs instead of alternating and the irreversible losses
  * land last, where the eye stops.
  */
 const MANIFEST_ROWS: Record<ManifestRowField, ManifestRowSpec> = {
-  cronJobs: {
-    applies: (m) => (m.cronJobs > 0 ? { count: m.cronJobs } : null),
-    impact: 'carried',
-    initiatorKey: 'transferRequest.manifestInitiator.cronJobs',
-    recipientKey: 'transferRequest.manifest.cronJobs',
-  },
   deviceBindingAffected: {
     applies: (m) => (m.deviceBindingAffected ? {} : null),
     impact: 'reset',
@@ -82,11 +75,6 @@ const MANIFEST_ROWS: Record<ManifestRowField, ManifestRowSpec> = {
     applies: (m) => (m.groupsToLeave > 0 ? { count: m.groupsToLeave } : null),
     impact: 'detached',
     initiatorKey: 'transferRequest.manifestInitiator.groupsLeave',
-  },
-  projectsToLeave: {
-    applies: (m) => (m.projectsToLeave > 0 ? { count: m.projectsToLeave } : null),
-    impact: 'detached',
-    initiatorKey: 'transferRequest.manifestInitiator.projectsLeave',
   },
   knowledgeToDetach: {
     applies: (m) => (m.knowledgeToDetach > 0 ? { count: m.knowledgeToDetach } : null),

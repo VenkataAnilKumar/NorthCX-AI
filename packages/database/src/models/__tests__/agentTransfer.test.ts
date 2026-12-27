@@ -4,8 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import {
-  agentBotProviders,
-  agentCronJobs,
   agentDocuments,
   agents,
   agentsFiles,
@@ -352,14 +350,6 @@ describe('AgentModel.transferAgent', () => {
       updatedAt: originalUpdatedAt,
       userId,
     });
-    await serverDB.insert(agentCronJobs).values({
-      agentId: agent.id,
-      content: 'Run later',
-      cronPattern: '0 * * * *',
-      id: 'timestamp-cron',
-      updatedAt: originalUpdatedAt,
-      userId,
-    });
     await serverDB.insert(tasks).values({
       assigneeAgentId: agent.id,
       createdByUserId: userId,
@@ -381,13 +371,6 @@ describe('AgentModel.transferAgent', () => {
       content: 'Historical comment',
       id: 'timestamp-comment',
       taskId: 'timestamp-task',
-      updatedAt: originalUpdatedAt,
-      userId,
-    });
-    await serverDB.insert(agentBotProviders).values({
-      agentId: agent.id,
-      applicationId: 'timestamp-app',
-      platform: 'discord',
       updatedAt: originalUpdatedAt,
       userId,
     });
@@ -421,10 +404,6 @@ describe('AgentModel.transferAgent', () => {
         .from(agentsKnowledgeBases)
         .where(eq(agentsKnowledgeBases.agentId, agent.id)),
       serverDB
-        .select({ updatedAt: agentCronJobs.updatedAt })
-        .from(agentCronJobs)
-        .where(eq(agentCronJobs.id, 'timestamp-cron')),
-      serverDB
         .select({ updatedAt: tasks.updatedAt })
         .from(tasks)
         .where(eq(tasks.id, 'timestamp-task')),
@@ -436,13 +415,9 @@ describe('AgentModel.transferAgent', () => {
         .select({ updatedAt: taskComments.updatedAt })
         .from(taskComments)
         .where(eq(taskComments.id, 'timestamp-comment')),
-      serverDB
-        .select({ updatedAt: agentBotProviders.updatedAt })
-        .from(agentBotProviders)
-        .where(eq(agentBotProviders.agentId, agent.id)),
     ]);
 
-    expect(timestampRows).toHaveLength(12);
+    expect(timestampRows).toHaveLength(10);
     for (const [row] of timestampRows) expect(row.updatedAt).toEqual(originalUpdatedAt);
 
     const [transferredAgent] = await serverDB
@@ -619,28 +594,6 @@ describe('AgentModel.transferAgent', () => {
       }
     },
   );
-
-  it('should update bot providers', async () => {
-    const model = new AgentModel(serverDB, userId);
-    const agent = await model.create({ title: 'Agent' });
-
-    await serverDB.insert(agentBotProviders).values({
-      agentId: agent.id,
-      userId,
-      platform: 'discord',
-      applicationId: 'app-1',
-      credentials: 'encrypted-creds',
-    });
-
-    await model.transferAgent(agent.id, wsId1, userId);
-
-    const [bot] = await serverDB
-      .select()
-      .from(agentBotProviders)
-      .where(eq(agentBotProviders.agentId, agent.id));
-    expect(bot.workspaceId).toBe(wsId1);
-    expect(bot.userId).toBe(userId);
-  });
 
   it('should transfer tasks assigned to the agent and their child records', async () => {
     const model = new AgentModel(serverDB, userId, wsId1);

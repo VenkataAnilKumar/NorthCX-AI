@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { verifyCriteria } from '../../schemas/verify';
+import { topics } from '../../schemas/topic';
 import {
   buildContainsCondition,
   buildTextSearchCondition,
@@ -58,12 +58,12 @@ describe('escapeLikePattern', () => {
 
 describe('buildContainsCondition', () => {
   it('skips blank queries', () => {
-    expect(buildContainsCondition(verifyCriteria.title)).toBeUndefined();
-    expect(buildContainsCondition(verifyCriteria.title, '   ')).toBeUndefined();
+    expect(buildContainsCondition(topics.title)).toBeUndefined();
+    expect(buildContainsCondition(topics.title, '   ')).toBeUndefined();
   });
 
   it('builds an escaped ILIKE condition for a real query', () => {
-    const condition = buildContainsCondition(verifyCriteria.title, ' 100%_done ');
+    const condition = buildContainsCondition(topics.title, ' 100%_done ');
     expect(condition).toBeDefined();
     expect(sqlText(condition)).toContain('%100\\%\\_done%');
   });
@@ -83,9 +83,9 @@ describe('isPGliteDatabase', () => {
 describe('buildTextSearchCondition', () => {
   const groups = [
     {
-      fallbackColumns: [verifyCriteria.title],
+      fallbackColumns: [topics.title],
       fields: ['title'],
-      keyColumn: verifyCriteria.id,
+      keyColumn: topics.id,
     },
   ];
 

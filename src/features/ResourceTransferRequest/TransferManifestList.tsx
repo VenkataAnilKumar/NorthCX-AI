@@ -2,7 +2,7 @@
 
 import { Block, Button, cssVar, Flexbox, Icon, SkeletonText, Text } from '@lobehub/ui';
 import type { LucideIcon } from 'lucide-react';
-import { PowerOff, RotateCcw, TriangleAlert, Unlink } from 'lucide-react';
+import { RotateCcw, TriangleAlert, Unlink } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +13,6 @@ import { buildTransferManifestRows } from './transferManifestRows';
 
 const IMPACT_ICON: Record<ManifestImpact, LucideIcon> = {
   blocker: TriangleAlert,
-  carried: PowerOff,
   detached: Unlink,
   reset: RotateCcw,
 };

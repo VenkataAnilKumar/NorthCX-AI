@@ -332,7 +332,7 @@ export class AgentCopyJobModel {
    * comments, attached documents and share links. Checking only messages would
    * let the cascade take any of the others silently. Not covered on purpose:
    * `message_groups` (cannot exist without messages here), the system link
-   * tables (`task_topics`, `agent_eval_run_topics`) and this job's own queue
+   * table (`task_topics`) and this job's own queue
    * row in `agent_history_job_topics`.
    */
   private static deleteEmptyTargetTopic = async (

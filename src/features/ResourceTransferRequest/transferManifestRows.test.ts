@@ -6,14 +6,12 @@ import { buildTransferManifestRows } from './transferManifestRows';
 
 const emptyManifest: TransferManifest = {
   connectorsAffected: 0,
-  cronJobs: 0,
   deviceBindingAffected: false,
   expertiseAffected: 0,
   groupsToLeave: 0,
   hiddenReferencedMember: false,
   knowledgeToDetach: 0,
   ownerId: 'user-1',
-  projectsToLeave: 0,
   tasksToDetach: 0,
 };
 
@@ -24,24 +22,23 @@ describe('buildTransferManifestRows', () => {
     expect(buildTransferManifestRows(emptyManifest, 'initiator')).toEqual([]);
   });
 
-  it('orders rows by impact: carried, then reset, then detached', () => {
+  it('orders rows by impact: reset, then detached', () => {
     const rows = buildTransferManifestRows(
       {
         ...emptyManifest,
         connectorsAffected: 1,
-        cronJobs: 1,
         deviceBindingAffected: true,
         knowledgeToDetach: 1,
       },
       'initiator',
     );
 
-    expect(rows.map((row) => row.impact)).toEqual(['carried', 'reset', 'reset', 'detached']);
+    expect(rows.map((row) => row.impact)).toEqual(['reset', 'reset', 'detached']);
   });
 
   it('leads with the blocker, which is a refusal rather than an impact', () => {
     const rows = buildTransferManifestRows(
-      { ...emptyManifest, cronJobs: 1, hiddenReferencedMember: true },
+      { ...emptyManifest, connectorsAffected: 1, hiddenReferencedMember: true },
       'recipient',
     );
 
@@ -49,25 +46,23 @@ describe('buildTransferManifestRows', () => {
   });
 
   it("hides the counts that exist only to describe other members' resources from the recipient", () => {
-    // tasks/groups/projects are all computed with a `<> recipientId` predicate,
+    // tasks/groups are all computed with a `<> recipientId` predicate,
     // so by construction none of them is the recipient's — showing them on the
     // incoming card spends attention on resources they will never own.
     const manifest = {
       ...emptyManifest,
-      cronJobs: 1,
+      connectorsAffected: 1,
       groupsToLeave: 1,
-      projectsToLeave: 1,
       tasksToDetach: 1,
     };
 
     expect(buildTransferManifestRows(manifest, 'recipient').map((row) => row.id)).toEqual([
-      'cronJobs',
+      'connectorsAffected',
     ]);
     expect(buildTransferManifestRows(manifest, 'initiator').map((row) => row.id)).toEqual([
-      'cronJobs',
+      'connectorsAffected',
       'tasksToDetach',
       'groupsToLeave',
-      'projectsToLeave',
     ]);
   });
 
@@ -81,13 +76,13 @@ describe('buildTransferManifestRows', () => {
   });
 
   it('addresses each party in their own copy', () => {
-    const manifest = { ...emptyManifest, cronJobs: 1 };
+    const manifest = { ...emptyManifest, connectorsAffected: 1 };
 
     expect(buildTransferManifestRows(manifest, 'initiator')[0].key).toBe(
-      'transferRequest.manifestInitiator.cronJobs',
+      'transferRequest.manifestInitiator.connectorsReset',
     );
     expect(buildTransferManifestRows(manifest, 'recipient')[0].key).toBe(
-      'transferRequest.manifest.cronJobs',
+      'transferRequest.manifest.connectorsReset',
     );
   });
 

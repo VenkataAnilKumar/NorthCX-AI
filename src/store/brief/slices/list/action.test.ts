@@ -37,7 +37,6 @@ const createBrief = (id: string): BriefItem => ({
   agentId: null,
   artifacts: null,
   createdAt: '2026-07-31T00:00:00.000Z',
-  cronJobId: null,
   id,
   priority: null,
   readAt: null,

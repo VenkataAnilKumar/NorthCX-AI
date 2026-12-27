@@ -23,16 +23,12 @@ import {
   agentDocuments,
   agentShares,
   documents,
-  documentShares,
   expertiseDomains,
   files,
-  fileShares,
   generations,
   meetingMinutes,
   taskDocuments,
   topicDocuments,
-  verifyCriteria,
-  verifyEvidence,
 } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { fileUnreferenced } from '../../utils/fileReferences';
@@ -164,21 +160,9 @@ const strandedDocumentStillReferenced = (db: NorthCXDatabase) => {
       .from(taskDocuments)
       .where(eq(taskDocuments.documentId, documents.id)),
     db
-      .select({ id: documentShares.documentId })
-      .from(documentShares)
-      .where(eq(documentShares.documentId, documents.id)),
-    db
       .select({ id: meetingMinutes.documentId })
       .from(meetingMinutes)
       .where(eq(meetingMinutes.documentId, documents.id)),
-    db
-      .select({ id: verifyCriteria.documentId })
-      .from(verifyCriteria)
-      .where(eq(verifyCriteria.documentId, documents.id)),
-    db
-      .select({ id: verifyEvidence.documentId })
-      .from(verifyEvidence)
-      .where(eq(verifyEvidence.documentId, documents.id)),
     db
       .select({ id: expertiseDomains.id })
       .from(expertiseDomains)
@@ -269,8 +253,8 @@ const CATEGORY_RULES: Record<OrphanCategory, CategoryRule> = {
  *
  * A row is an orphan when it is its category's kind, older than the cutoff,
  * not in the recycle bin, and nothing references it: no attachment, document,
- * knowledge base, agent file, generation, TTS clip, evidence, meeting, tool
- * call, Work version or file share link.
+ * knowledge base, agent file, generation, TTS clip, meeting, tool call or
+ * Work version.
  */
 export class OrphanedStorageRepository {
   constructor(private readonly db: NorthCXDatabase) {}
@@ -295,12 +279,6 @@ export class OrphanedStorageRepository {
         : undefined,
       fileUnreferenced(this.db, { documents: rule.documents?.(this.db) }),
       options.skipToolCallCheck ? undefined : fileNotShownByToolCallOrWork(this.db),
-      notExists(
-        this.db
-          .select({ id: fileShares.id })
-          .from(fileShares)
-          .where(eq(fileShares.fileId, files.id)),
-      ),
       ambiguous && (status === 'ambiguous' ? ambiguous : sql`NOT (${ambiguous})`),
     );
   };

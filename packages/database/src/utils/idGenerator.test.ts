@@ -3,8 +3,6 @@ import { webcrypto } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { files } from '../schemas/file';
-import { fileShares } from '../schemas/fileShare';
-import { goalShares } from '../schemas/goalShare';
 import { topicShares } from '../schemas/topic';
 import { generateShareToken, idGenerator } from './idGenerator';
 
@@ -31,9 +29,6 @@ describe('idGenerator', () => {
 
     const userId = idGenerator('user');
     expect(userId).toMatch(/^user_[\dA-Za-z]{12}$/);
-
-    expect(idGenerator('channels')).toMatch(/^chn_[\dA-Za-z]{12}$/);
-    expect(idGenerator('channelThreads')).toMatch(/^cht_[\dA-Za-z]{12}$/);
   });
 
   it('should generate an ID with custom size', () => {
@@ -121,12 +116,8 @@ describe('generateShareToken', () => {
     expect(tokens.size).toBe(1000);
   });
 
-  it.each([
-    ['topicShares', topicShares],
-    ['fileShares', fileShares],
-    ['goalShares', goalShares],
-  ])('should back the %s id default', (_name, table) => {
-    const token = table.id.defaultFn!() as string;
+  it('should back the topicShares id default', () => {
+    const token = topicShares.id.defaultFn!() as string;
 
     expect(token).toMatch(/^[\w-]{22}$/);
     expect(Buffer.from(token, 'base64url')).toHaveLength(16);

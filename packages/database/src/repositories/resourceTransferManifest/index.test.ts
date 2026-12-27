@@ -6,8 +6,6 @@ import { getTestDB } from '../../core/getTestDB';
 import { AgentModel } from '../../models/agent';
 import { ChatGroupModel } from '../../models/chatGroup';
 import {
-  agentBotProviders,
-  agentCronJobs,
   agents,
   agentsFiles,
   agentsKnowledgeBases,
@@ -18,8 +16,6 @@ import {
   expertiseDomains,
   files,
   knowledgeBases,
-  projectAgents,
-  projects,
   tasks,
   userConnectors,
   users,
@@ -50,37 +46,12 @@ afterEach(async () => {
 });
 
 describe('buildMemberTransferManifest', () => {
-  it('reports the owner’s bots/cron, device binding, and detachable tasks for a private agent', async () => {
+  it('reports the device binding and detachable tasks for a private agent', async () => {
     const agent = await ownerModel.create({ title: 'Agent', visibility: 'private' });
     await serverDB
       .update(agents)
       .set({ agencyConfig: { boundDeviceId: 'dev-1' } })
       .where(eq(agents.id, agent.id));
-    await serverDB.insert(agentBotProviders).values([
-      {
-        agentId: agent.id,
-        applicationId: 'app-1',
-        platform: 'discord',
-        userId: ownerId,
-        workspaceId: wsId,
-      },
-      {
-        agentId: agent.id,
-        applicationId: 'app-2',
-        platform: 'slack',
-        userId: teammateId,
-        workspaceId: wsId,
-      },
-    ]);
-    await serverDB.insert(agentCronJobs).values([
-      {
-        agentId: agent.id,
-        content: 'daily',
-        cronPattern: '0 9 * * *',
-        userId: ownerId,
-        workspaceId: wsId,
-      },
-    ]);
     await serverDB.insert(tasks).values([
       {
         assigneeAgentId: agent.id,
@@ -108,7 +79,6 @@ describe('buildMemberTransferManifest', () => {
     });
 
     expect(manifest).toEqual({
-      cronJobs: 1,
       // dev-1 is not enrolled anywhere the recipient can reach → sanitation
       // would strip it, so the reset warning is real.
       connectorsAffected: 0,
@@ -118,7 +88,6 @@ describe('buildMemberTransferManifest', () => {
       hiddenReferencedMember: false,
       knowledgeToDetach: 0,
       ownerId,
-      projectsToLeave: 0,
       tasksToDetach: 1,
     });
   });
@@ -150,9 +119,8 @@ describe('buildMemberTransferManifest', () => {
     expect(manifest?.deviceBindingAffected).toBe(false);
   });
 
-  it('counts trashed group and project links that a private-agent handover will remove', async () => {
+  it('counts trashed group links that a private-agent handover will remove', async () => {
     const agent = await ownerModel.create({ title: 'Private Agent', visibility: 'private' });
-    const coordinator = await ownerModel.create({ title: 'Coordinator', visibility: 'public' });
     const deletedAt = new Date('2026-09-10T00:00:00Z');
     await serverDB.insert(chatGroups).values({
       deletedAt,
@@ -169,21 +137,6 @@ describe('buildMemberTransferManifest', () => {
       userId: teammateId,
       workspaceId: wsId,
     });
-    await serverDB.insert(projects).values({
-      coordinatorAgentId: coordinator.id,
-      deletedAt,
-      id: 'manifest-trashed-project',
-      identifier: 'TRSH01',
-      isDeleted: true,
-      name: 'Trashed Project',
-      userId: teammateId,
-      workspaceId: wsId,
-    });
-    await serverDB.insert(projectAgents).values({
-      agentId: agent.id,
-      projectId: 'manifest-trashed-project',
-      workspaceId: wsId,
-    });
 
     const manifest = await buildMemberTransferManifest(serverDB, {
       recipientId,
@@ -193,7 +146,6 @@ describe('buildMemberTransferManifest', () => {
     });
 
     expect(manifest?.groupsToLeave).toBe(1);
-    expect(manifest?.projectsToLeave).toBe(1);
   });
 
   it('counts only knowledge mounts the recipient cannot access', async () => {

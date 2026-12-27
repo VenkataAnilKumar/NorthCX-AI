@@ -8,7 +8,6 @@ import {
   agentShares,
   asyncTasks,
   chunks,
-  customEmojis,
   documentChunks,
   documents,
   embeddings,
@@ -68,15 +67,6 @@ export const deleteFileChunks = async (trx: Transaction, fileIds: string[]) => {
  * Hashes a custom emoji still draws its image from. Emojis reference the blob directly, so it
  * must outlive every `files` row, including the uploader's.
  */
-export const findEmojiReferences = async (db: Transaction, hashList: string[]) => {
-  if (hashList.length === 0) return [];
-  const rows = await db
-    .selectDistinct({ fileHash: customEmojis.fileHash })
-    .from(customEmojis)
-    .where(inArray(customEmojis.fileHash, hashList));
-  return rows.map((row) => row.fileHash);
-};
-
 // The reference list lives with `fileUnreferenced`, so a delete and a cleanup scan share it.
 export { findReferencedFileIds } from '../../utils/fileReferences';
 
@@ -313,7 +303,6 @@ export class FileDeletionRepository {
       .from(files)
       .where(inArray(files.fileHash, hashList));
     const usedHashes = new Set(remainingFiles.map((file) => file.fileHash));
-    for (const hash of await findEmojiReferences(trx, hashList)) usedHashes.add(hash);
 
     const hashesToDelete = hashList.filter((hash) => !usedHashes.has(hash));
     if (hashesToDelete.length === 0) return [];

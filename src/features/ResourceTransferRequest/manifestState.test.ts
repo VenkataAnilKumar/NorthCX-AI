@@ -6,14 +6,12 @@ import { isTransferManifestAcceptable, isTransferManifestActionable } from './ma
 
 const manifest = {
   connectorsAffected: 0,
-  cronJobs: 0,
   deviceBindingAffected: false,
   expertiseAffected: 0,
   groupsToLeave: 0,
   hiddenReferencedMember: false,
   knowledgeToDetach: 0,
   ownerId: 'owner-1',
-  projectsToLeave: 0,
   tasksToDetach: 0,
 } satisfies TransferManifest;
 

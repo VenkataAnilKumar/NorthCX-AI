@@ -1,6 +1,5 @@
 import type { TrashCountByType, TrashItem } from '@northcx/types';
 
-import { forgetThreadRemovals } from '@/business/client/channel/storeHooks';
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import {
   cacheScope,
@@ -212,11 +211,6 @@ export class TrashActionImpl {
       for (const failure of outcome.failed) if (failure.code === 'notFound') gone.add(failure.id);
       this.#dropRows(gone);
     });
-    const threadIds = outcome.restored
-      .filter((item) => item.resourceType === 'channelThread')
-      .map((item) => item.resourceId);
-    // The Channel store keeps hiding deleted threads; a restored one keeps its ID.
-    if (threadIds.length > 0) forgetThreadRemovals(threadIds);
     if (outcome.restored.length > 0) void this.revalidateRestoredScopes();
     return outcome;
   };

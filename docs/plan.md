@@ -214,17 +214,17 @@ This can come any time after phase 5; phases 6 and 7 are not needed for it. All 
 
 One area at a time, easiest first. "Errors" is how many broken links the type check found in a trial removal: a measure of how tangled the area is.
 
-| Step | Area                                                 | Errors | Status |
-| ---- | ---------------------------------------------------- | ------ | ------ |
-| 6.1  | Test benches for assistants                          | 160    | Done   |
-| 6.2  | Artboards and dashboards                             | 239    | Done   |
-| 6.3  | Picture, video and music making                      | 401    | Done   |
-| 6.4  | Chat-app bots for assistants                         | 461    | Done   |
-| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    | Done   |
-| 6.6  | Code projects, GitHub and Linear                     | 614    | Done   |
-| 6.7  | Marketplace, after separating it from Skills         | 644    | Done   |
-| 6.8  | Coding agents and devices                            | 2,125  |        |
-| 6.9  | Unused packages and database tables                  | -      |        |
+| Step | Area                                                 | Errors | Status              |
+| ---- | ---------------------------------------------------- | ------ | ------------------- |
+| 6.1  | Test benches for assistants                          | 160    | Done                |
+| 6.2  | Artboards and dashboards                             | 239    | Done                |
+| 6.3  | Picture, video and music making                      | 401    | Done                |
+| 6.4  | Chat-app bots for assistants                         | 461    | Done                |
+| 6.5  | Goals and deliveries inside Tasks. Simple tasks stay | 609    | Done                |
+| 6.6  | Code projects, GitHub and Linear                     | 614    | Done                |
+| 6.7  | Marketplace, after separating it from Skills         | 644    | Done                |
+| 6.8  | Coding agents and devices                            | 2,125  | Hidden, not removed |
+| 6.9  | Unused packages and database tables                  | -      | Tables done         |
 
 - **What 6.1 left on purpose:** the scoring that Tasks use to check a result, the stored rows until 6.9, and the filters that keep those rows out of history, search, memory and tool lists.
 - **What 6.2 left on purpose:** canvases, which are a separate tool, the stored rows until 6.9, and the code that ends a goal's old widget subscriptions, which goes with goals in 6.5.
@@ -234,8 +234,9 @@ One area at a time, easiest first. "Errors" is how many broken links the type ch
 - **What 6.6 left on purpose:** GitHub and Linear as connected apps an assistant can use, GitHub sign-in, skills imported from GitHub, and the changes and pull requests of a folder on a connected device, which belong to 6.8. The checks that keep a private project's old items private, and the stored rows until 6.9.
 - **What 6.7 left on purpose:** the marks that say where a stored skill or connector came from, the redirects from old marketplace links, the repositories stored with old conversations and tasks, and the stored rows until 6.9. Connecting apps through Composio and running code in an Onlyboxes sandbox you host are separate and stay.
 - Files are chosen by following the links between them, not by name. Names alone would have deleted skills that stay.
-- **6.8 is a decision, not a given.** This area reaches into the assistants' chat. After 6.7, compare the cost of removing it with leaving it hidden.
-- **6.9 deletes stored data**, so it needs the owner's yes and a database backup first. Until then the tables stay.
+- **6.8: the owner decided to leave it hidden.** This area reaches into the assistants' chat, so removing it risks breaking what people use, and nobody meets it in the menus. Its tables stay too.
+- **6.9, tables: 100 of 267 are gone**, with the owner's yes. An upgrade deletes their rows, so the setup guide says to back up first. Tried on copies of three databases and on a new one: all end with the same 167 tables.
+- **What 6.9 left on purpose:** `projects`, because a private project still keeps its old conversations, tasks and memories private. The generated-picture tables, because deleting an old picture also deletes its small preview. Everything for sign-in, Memory, coding agents and devices. Unused columns in tables that stay.
 - About 37 of the 118 packages belong mostly to phases 1 and 6.
 
 ## Phase 7. Final layout

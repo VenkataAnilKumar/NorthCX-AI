@@ -6,16 +6,7 @@ import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import {
-  agents,
-  channels,
-  messages,
-  sessions,
-  topics,
-  trashItems,
-  users,
-  workspaces,
-} from '../../schemas';
+import { agents, messages, sessions, topics, trashItems, users, workspaces } from '../../schemas';
 import type { NorthCXDatabase } from '../../type';
 import { TrashModel } from '../trash';
 
@@ -318,13 +309,7 @@ describe('TrashModel', () => {
         { content: 'secret', id: 'msg_private', role: 'user', topicId: 'tpc_private', userId },
         { content: 'shared', id: 'msg_public', role: 'user', topicId: 'tpc_public', userId },
       ]);
-      await serverDB.insert(channels).values([
-        { id: 'chn_private', title: 'members only', userId, visibility: 'private', workspaceId },
-        { id: 'chn_public', title: 'open', userId, visibility: 'public', workspaceId },
-      ]);
-      const roots: [string, 'agent' | 'channel' | 'message' | 'topic'][] = [
-        ['chn_private', 'channel'],
-        ['chn_public', 'channel'],
+      const roots: [string, 'agent' | 'message' | 'topic'][] = [
         ['agt_private', 'agent'],
         ['agt_public', 'agent'],
         ['tpc_private', 'topic'],
@@ -342,14 +327,11 @@ describe('TrashModel', () => {
       const sideIds = async (visibility: 'private' | 'public') =>
         (await wsModel.list({ visibility })).items.map((item) => item.resourceId).sort();
       expect(await sideIds('private')).toEqual(
-        ['agt_private', 'chn_private', 'msg_private', 'tpc_private'].sort(),
+        ['agt_private', 'msg_private', 'tpc_private'].sort(),
       );
-      expect(await sideIds('public')).toEqual(
-        ['agt_public', 'chn_public', 'msg_public', 'tpc_public'].sort(),
-      );
+      expect(await sideIds('public')).toEqual(['agt_public', 'msg_public', 'tpc_public'].sort());
       expect(await wsModel.countByType({ visibility: 'private' })).toEqual({
         agent: 1,
-        channel: 1,
         message: 1,
         topic: 1,
       });
@@ -361,7 +343,7 @@ describe('TrashModel', () => {
           .filter((item) => privateIds.has(item.id))
           .map((item) => item.resourceId)
           .sort(),
-      ).toEqual(['agt_private', 'chn_private', 'msg_private', 'tpc_private'].sort());
+      ).toEqual(['agt_private', 'msg_private', 'tpc_private'].sort());
     });
 
     it('keeps the side a root had when it was trashed', async () => {

@@ -22,8 +22,6 @@ import {
   TOPIC_COMMENT_TRANSFER_HAS_FOREIGN_AUTHORS,
 } from '../../models/topicComment';
 import {
-  agentBotProviders,
-  agentCronJobs,
   agentLabelAssignments,
   agents,
   agentsFiles,
@@ -421,12 +419,6 @@ const transferAgents = async (
       .set({ ...ownershipUpdate, updatedAt: agentsKnowledgeBases.updatedAt })
       .where(inArray(agentsKnowledgeBases.agentId, agentIds));
 
-    // 11. Update agent cron jobs
-    await trx
-      .update(agentCronJobs)
-      .set({ ...ownershipUpdate, updatedAt: agentCronJobs.updatedAt })
-      .where(inArray(agentCronJobs.agentId, agentIds));
-
     // 12. Update tasks assigned to or created by these agents. The scheduled
     // task dispatcher uses `createdByUserId` as the execution owner, so tasks
     // must move with the agent instead of staying under the old owner.
@@ -587,13 +579,7 @@ const transferAgents = async (
       }
     }
 
-    // 14. Update agent bot providers (transfer, not delete)
-    await trx
-      .update(agentBotProviders)
-      .set({ ...ownershipUpdate, updatedAt: agentBotProviders.updatedAt })
-      .where(inArray(agentBotProviders.agentId, agentIds));
-
-    // 14a. Agent-scoped connectors (custom plugins) ride along, or every
+    // 14. Agent-scoped connectors (custom plugins) ride along, or every
     // custom tool the agent carries stops resolving in the target scope.
     // Same-owner rows keep their credentials; a target owner change strips
     // them to reauthorization shells (member-handover policy).

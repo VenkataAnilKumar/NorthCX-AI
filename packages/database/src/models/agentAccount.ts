@@ -121,8 +121,7 @@ export const ROUTING_KEY_HELD_STATUSES: AgentAccountStatus[] = [
 /**
  * Agent accounts (mail / wallet / service) and their credentials.
  *
- * Credential handling mirrors `AgentBotProviderModel` / `messengerAccountLinks`:
- * the secret is AES-GCM ciphertext written through an injected gatekeeper, and
+ * The secret is AES-GCM ciphertext written through an injected gatekeeper, and
  * only `getCredential` ever decrypts it.
  */
 export class AgentAccountModel {

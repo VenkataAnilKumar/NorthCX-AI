@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import {
   documents,
@@ -7,8 +7,6 @@ import {
   expertiseLessons,
   expertiseRuns,
   topics,
-  verifyCheckResults,
-  verifyRuns,
 } from '../../schemas';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { domainScopeWhere, type ExpertiseContext } from './context';
@@ -32,16 +30,12 @@ export const listLessonSources = async (ctx: ExpertiseContext, lessonId: string,
   return (
     ctx.db
       .select({
-        acceptanceId: verifyRuns.acceptanceId,
-        checkTitle: verifyCheckResults.checkItemTitle,
         createdAt: expertiseHits.createdAt,
         example: expertiseHits.example,
         // A material the reviewer brought: the document it was read from (a file is recorded as
         // its parsed document, which keeps the file id), and which kind of material it was.
         documentFileId: documents.fileId,
         documentId: documents.id,
-        // Read from the run, not from the check-result join: a deleted acceptance leaves that
-        // join empty, and the hit was still a rejection.
         fromAcceptance: sql<boolean>`coalesce(${expertiseRuns.reflectionKey}, '') like 'acceptance:%'`,
         materialType: sql<
           string | null
@@ -50,8 +44,6 @@ export const listLessonSources = async (ctx: ExpertiseContext, lessonId: string,
         // Where a conversation source can be reopened: the topic, the agent it lives under, and
         // the message the observation was read from when ingestion could find it.
         messageId: expertiseHits.sourceMessageId,
-        reviewerComment: sql<string | null>`${verifyCheckResults.userDecisionDetail} ->> 'comment'`,
-        roundIndex: verifyRuns.roundIndex,
         severity: expertiseHits.severity,
         topicAgentId: topics.agentId,
         topicId: topics.id,
@@ -79,22 +71,13 @@ export const listLessonSources = async (ctx: ExpertiseContext, lessonId: string,
           buildWorkspaceWhere({ userId: ctx.userId, workspaceId: ctx.workspaceId }, documents),
         ),
       )
-      .leftJoin(verifyCheckResults, eq(verifyCheckResults.id, expertiseHits.sourceCheckResultId))
-      .leftJoin(verifyRuns, eq(verifyRuns.id, verifyCheckResults.verifyRunId))
       .where(
         and(
           inArray(expertiseHits.lessonId, lineage),
           domainScopeWhere(ctx),
-          // Access to a shared group is not access to the rounds behind it: a hit distilled from
-          // a teammate's private round would otherwise show that round's check, the reviewer's
-          // words and a link to it. Same predicate the consolidation reader applies.
-          or(
-            eq(verifyCheckResults.userId, ctx.userId),
-            eq(verifyRuns.visibility, 'public'),
-            // No linked round (never mapped, or the round was deleted): nothing says the viewer
-            // may see where it came from, so only their own runs' evidence is shown.
-            and(isNull(verifyCheckResults.id), eq(expertiseRuns.userId, ctx.userId)),
-          ),
+          // Access to a shared group is not access to what its members did: only the evidence of
+          // the viewer's own runs is shown.
+          eq(expertiseRuns.userId, ctx.userId),
         ),
       )
       .orderBy(desc(expertiseHits.createdAt))
