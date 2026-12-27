@@ -12,7 +12,6 @@
   "main": "./src/index.ts",
   "scripts": {},
   "dependencies": {
-    "@northcx/const": "workspace:*",
     "@northcx/memory-user-memory": "workspace:*",
     "@northcx/prompts": "workspace:*"
   },

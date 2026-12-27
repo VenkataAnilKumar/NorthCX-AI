@@ -18,7 +18,6 @@
   "dependencies": {
     "@northcx/context-engine": "workspace:*",
     "@northcx/model-runtime": "workspace:*",
-    "@northcx/prompts": "workspace:*",
     "@northcx/types": "workspace:*",
     "unist-builder": "^4.0.0",
     "xast-util-to-xml": "^4.0.0",

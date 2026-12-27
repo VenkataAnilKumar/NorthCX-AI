@@ -20,7 +20,6 @@
     "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@northcx/types": "workspace:*",
-    "tsx": "^4.22.4"
+    "@northcx/types": "workspace:*"
   }
 }

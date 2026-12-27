@@ -8,9 +8,6 @@
     "./executionRuntime": "./src/ExecutionRuntime/index.ts"
   },
   "main": "./src/index.ts",
-  "dependencies": {
-    "@northcx/prompts": "workspace:*"
-  },
   "devDependencies": {
     "@northcx/types": "workspace:*"
   }

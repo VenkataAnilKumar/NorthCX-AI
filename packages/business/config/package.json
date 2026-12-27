@@ -8,8 +8,6 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@northcx/business-const": "workspace:*",
-    "@northcx/const": "workspace:*",
     "model-bank": "workspace:*"
   },
   "devDependencies": {

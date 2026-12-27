@@ -11,7 +11,6 @@
   "dependencies": {
     "@northcx/agent-manager-runtime": "workspace:*",
     "@northcx/const": "workspace:*",
-    "@northcx/prompts": "workspace:*",
     "@northcx/utils": "workspace:*",
     "type-fest": "^4.41.0"
   },

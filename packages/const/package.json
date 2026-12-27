@@ -24,7 +24,6 @@
   "main": "./src/index.ts",
   "dependencies": {
     "@northcx/business-const": "workspace:*",
-    "query-string": "^9.4.1",
     "url-join": "^5.0.0"
   },
   "devDependencies": {
