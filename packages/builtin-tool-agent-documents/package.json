@@ -15,7 +15,6 @@
     "test:update": "vitest -u"
   },
   "dependencies": {
-    "@northcx/const": "workspace:*",
     "@northcx/prompts": "workspace:*"
   },
   "devDependencies": {

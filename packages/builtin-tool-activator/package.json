@@ -13,7 +13,6 @@
     "ts-md5": "^2.0.1"
   },
   "devDependencies": {
-    "@northcx/prompts": "workspace:*",
     "@northcx/types": "workspace:*"
   }
 }

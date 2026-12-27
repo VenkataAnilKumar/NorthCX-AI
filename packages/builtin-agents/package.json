@@ -17,11 +17,8 @@
   },
   "dependencies": {
     "@northcx/builtin-tool-agent-builder": "workspace:*",
-    "@northcx/builtin-tool-agent-documents": "workspace:*",
-    "@northcx/builtin-tool-agent-management": "workspace:*",
     "@northcx/builtin-tool-group-agent-builder": "workspace:*",
     "@northcx/builtin-tool-group-management": "workspace:*",
-    "@northcx/builtin-tool-notebook": "workspace:*",
     "@northcx/builtin-tool-task": "workspace:*",
     "@northcx/builtin-tool-user-interaction": "workspace:*",
     "@northcx/business-const": "workspace:*",

@@ -11,9 +11,6 @@
   },
   "dependencies": {
     "@lobehub/edge-contract": "^0.2.0",
-    "@northcx/const": "workspace:*",
-    "@northcx/env": "workspace:*",
-    "@northcx/utils": "workspace:*",
     "cookie": "^1.1.1",
     "i18next": "^25.10.10",
     "i18next-resources-to-backend": "^1.2.1",

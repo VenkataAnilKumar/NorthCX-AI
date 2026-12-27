@@ -63,8 +63,7 @@
     "@northcx/const": "workspace:*"
   },
   "devDependencies": {
-    "@northcx/types": "workspace:*",
-    "zod": "^4.4.3"
+    "@northcx/types": "workspace:*"
   },
   "peerDependencies": {
     "@lobehub/ui": "^6.0.4",

@@ -9,7 +9,6 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@northcx/const": "workspace:*",
     "@northcx/editor-runtime": "workspace:*",
     "@northcx/prompts": "workspace:*",
     "@northcx/shared-tool-ui": "workspace:*"

@@ -9,8 +9,6 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@northcx/const": "workspace:*",
-    "@northcx/electron-client-ipc": "workspace:*",
     "@northcx/shared-tool-ui": "workspace:*"
   },
   "devDependencies": {

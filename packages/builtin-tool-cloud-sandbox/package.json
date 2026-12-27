@@ -11,7 +11,6 @@
   "main": "./src/index.ts",
   "dependencies": {
     "@northcx/builtin-tool-local-system": "workspace:*",
-    "@northcx/const": "workspace:*",
     "@northcx/prompts": "workspace:*",
     "@northcx/shared-tool-ui": "workspace:*",
     "@northcx/tool-runtime": "workspace:*"
