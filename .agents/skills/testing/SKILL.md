@@ -12,7 +12,7 @@ user-invocable: false
 
 ```bash
 # Run specific test file
-bunx vitest run --silent='passed-only' '[file-path]'
+pnpm test-app --silent='passed-only' '[file-path]'
 
 # Database package (client-db, PGlite — default, no pg_search; BM25 migrations skip themselves)
 cd packages/database && bunx vitest run --silent='passed-only' '[file]'
@@ -33,7 +33,7 @@ cd packages/database && TEST_SERVER_DB=1 bunx vitest run --silent='passed-only' 
 
 | Category | Location                       | Config                         |
 | -------- | ------------------------------ | ------------------------------ |
-| Webapp   | `apps/web/src/**/*.test.ts(x)` | `vitest.config.mts`            |
+| Webapp   | `apps/web/src/**/*.test.ts(x)` | `config/vitest.config.mts`     |
 | Packages | `packages/*/**/*.test.ts`      | `packages/*/vitest.config.mts` |
 
 ## Core Principles
@@ -48,7 +48,7 @@ cd packages/database && TEST_SERVER_DB=1 bunx vitest run --silent='passed-only' 
 ## UI Library Mocks (@lobehub/ui/base-ui)
 
 **Default: do NOT mock `@lobehub/ui/base-ui` — render the real components.**
-`vitest.config.mts` redirects the library's internal MotionProvider to a static
+`config/vitest.config.mts` redirects the library's internal MotionProvider to a static
 stub (`tests/mocks/northcxUiMotionProvider.tsx`), so base-ui components render in
 tests without the app-level ConfigProvider. `Please wrap your app with <ConfigProvider> (or <MotionProvider>)` in a test means that redirect is not in
 effect (e.g. a package-local vitest config) — do not fix it by hand-mocking every

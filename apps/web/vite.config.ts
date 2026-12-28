@@ -7,10 +7,10 @@ import type { PluginOption, ViteDevServer } from 'vite';
 import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-import { canvasRuntimeEntries } from '../../plugins/vite/canvasRuntime';
-import { customBrandingLoadingScreen } from '../../plugins/vite/customBrandingLoadingScreen';
-import { viteEnvRestartKeys } from '../../plugins/vite/envRestartKeys';
-import { northcxUiImportSources } from '../../plugins/vite/northcxUiImports';
+import { canvasRuntimeEntries } from '../../config/vite/canvasRuntime';
+import { customBrandingLoadingScreen } from '../../config/vite/customBrandingLoadingScreen';
+import { viteEnvRestartKeys } from '../../config/vite/envRestartKeys';
+import { northcxUiImportSources } from '../../config/vite/northcxUiImports';
 import {
   createSharedRolldownOutput,
   sharedModulePreload,
@@ -21,9 +21,9 @@ import {
   sharedRendererDedupe,
   sharedRendererDefine,
   sharedRendererPlugins,
-} from '../../plugins/vite/sharedRendererConfig';
-import { createViteWatchOptions } from '../../plugins/vite/watchOptions';
-import { workbenchDevShell } from '../../plugins/vite/workbenchDevShell';
+} from '../../config/vite/sharedRendererConfig';
+import { createViteWatchOptions } from '../../config/vite/watchOptions';
+import { workbenchDevShell } from '../../config/vite/workbenchDevShell';
 
 const repoRoot = path.resolve(__dirname, '../..');
 const isMobile = process.env.MOBILE === 'true';

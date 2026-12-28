@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "exclude": [
+    "../node_modules",
+    "../apps/share/**",
+    "../apps/workbench/**",
+    "../tmp",
+    "../temp",
+    "../.temp",
+    "../tests/e2e/**",
+    "../apps/server/src/routers/lambda/aiAgent/hetero.control.integration.test.ts",
+    "knip.ts"
+  ],
+  "extends": "../tsconfig.json"
+}

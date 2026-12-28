@@ -2,7 +2,9 @@ name: northcx
 services:
   northcx:
     image: northcx-workspace
-    build: ../..
+    build:
+      context: ../..
+      dockerfile: docker-compose/deploy/Dockerfile
     container_name: northcx-workspace
     ports:
       - '${NORTHCX_PORT}:3210'

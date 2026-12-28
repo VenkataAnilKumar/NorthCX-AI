@@ -323,7 +323,7 @@ Then [give the others a role](#3-sign-in-and-give-people-a-role).
 - **Files are private:** the store refuses anyone without a link from the app, and those links expire.
 - **The worker** (`agent-worker`) runs automations and alerts, reads the mailbox, sends again what failed, indexes knowledge and cleans up, so none of that slows a conversation. `docker compose logs agent-worker` shows what it does.
 - **How many customers it handles:** measured in [How much one agent server handles](../apps/agent-server/docs/deployment-guide.md#how-much-one-agent-server-handles).
-- **A newer version:** [make a backup](#back-up-and-restore) and get the new code. The backup matters: an upgrade can delete the data of features that were removed, and only a backup brings it back. The [changelog](../CHANGELOG.md) says what goes, under "Migration". Then run `docker compose build`, `docker compose down` and `docker compose up -d --wait`. `down` stops everything and keeps your data.
+- **A newer version:** [make a backup](#back-up-and-restore) and get the new code. The backup matters: an upgrade can delete the data of features that were removed, and only a backup brings it back. The [changelog](./changelog.md) says what goes, under "Migration". Then run `docker compose build`, `docker compose down` and `docker compose up -d --wait`. `down` stops everything and keeps your data.
 
 ## Back up and restore
 

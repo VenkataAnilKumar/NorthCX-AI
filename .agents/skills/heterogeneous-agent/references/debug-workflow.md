@@ -271,7 +271,7 @@ updating adjacent action entries: automatic related-test discovery may miss them
 ```bash
 bunx vitest run --silent='passed-only' 'packages/heterogeneous-agents/src/adapters/codex/adapter.test.ts'
 bunx vitest run --silent='passed-only' 'packages/heterogeneous-agents/src/adapters/claudeCode/adapter.test.ts'
-bunx vitest run --silent='passed-only' 'apps/web/src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts'
+pnpm test-app --silent='passed-only' 'apps/web/src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts'
 ```
 
 Especially useful places:

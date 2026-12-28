@@ -19,7 +19,7 @@ This is a private product. Changes go into this repository.
 
 5. Commit with a plain sentence that says what changed. Every commit is in the owner's name; [CLAUDE.md](../CLAUDE.md) has the settings.
 
-6. Add a line to [CHANGELOG.md](../CHANGELOG.md) if people who use the app will notice the change.
+6. Add a line to [the changelog](../docs/changelog.md) if people who use the app will notice the change.
 
 7. Open a pull request to `main` and fill in the template.
 

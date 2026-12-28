@@ -5,17 +5,17 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig, type Plugin, type PluginOption } from 'vite';
 
-import { viteMarkdownImport } from '../../plugins/vite/markdownImport';
-import { viteNodeModuleStub } from '../../plugins/vite/nodeModuleStub';
-import { northcxIconImports } from '../../plugins/vite/northcxIconImports';
-import { vitePlatformResolve } from '../../plugins/vite/platformResolve';
+import { viteMarkdownImport } from '../../config/vite/markdownImport';
+import { viteNodeModuleStub } from '../../config/vite/nodeModuleStub';
+import { northcxIconImports } from '../../config/vite/northcxIconImports';
+import { vitePlatformResolve } from '../../config/vite/platformResolve';
 import {
   sharedRendererClientBuild,
   sharedRendererDedupe,
   sharedRendererDefine,
-} from '../../plugins/vite/sharedRendererConfig';
-import { stylexPlugin, stylexTokenModules } from '../../plugins/vite/stylex';
-import { viteWebsiteIcons } from '../../plugins/vite/websiteIcons';
+} from '../../config/vite/sharedRendererConfig';
+import { stylexPlugin, stylexTokenModules } from '../../config/vite/stylex';
+import { viteWebsiteIcons } from '../../config/vite/websiteIcons';
 
 export interface ShareRrConfigOptions {
   /** Directory holding `app/` and `src/` — the submodule copy when a host repo overlays this app. */

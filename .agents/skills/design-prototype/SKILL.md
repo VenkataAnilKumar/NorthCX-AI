@@ -69,7 +69,7 @@ Headless-check it renders with zero console errors (the repo's e2e Playwright wo
 
 ```js
 // node /tmp/check.mjs   — adjust paths
-import { chromium } from '<repo>/e2e/node_modules/playwright/index.mjs';
+import { chromium } from '<repo>/tests/e2e/node_modules/playwright/index.mjs';
 const b = await chromium.launch();
 const p = await b.newPage();
 const errs = [];

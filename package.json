@@ -23,7 +23,7 @@
   "workspaces": [
     "packages/*",
     "packages/business/*",
-    "e2e",
+    "tests/e2e",
     "apps/share",
     "apps/workbench"
   ],
@@ -61,7 +61,7 @@
     "dev:spa:mobile": "cross-env MOBILE=true vite --config apps/web/vite.config.ts",
     "dev:spa:share": "pnpm --filter @northcx/share dev",
     "dev:spa:workbench": "pnpm --filter @northcx/workbench dev",
-    "e2e": "cd e2e && npm run test",
+    "e2e": "cd tests/e2e && npm run test",
     "e2e:install": "playwright install",
     "e2e:ui": "playwright test --ui",
     "fts-search:cleanup-ineligible-messages": "cross-env MIGRATION_DB=1 bun run scripts/elasticsearchCleanupIneligibleMessages/cli.ts",
@@ -75,58 +75,63 @@
     "lint:circular": "npm run lint:circular:main && npm run lint:circular:packages",
     "lint:circular:main": "dpdm apps/web/src/**/*.ts  --no-warning --no-tree --exit-code circular:1 --no-progress -T true --skip-dynamic-imports circular",
     "lint:circular:packages": "dpdm packages/**/src/**/*.ts  --no-warning --no-tree --exit-code circular:1 --no-progress -T true --skip-dynamic-imports circular",
-    "lint:console": "tsx scripts/lint/checkConsoleLog.mts",
-    "lint:md": "remark . --silent --output",
+    "lint:console": "tsx scripts/checkConsoleLog.mts",
+    "lint:md": "remark . -r config/remark.config.mjs --ignore-path config/.remarkignore --ignore-path-resolve-from cwd --silent --output",
+    "lint:northcx": "oxlint -c config/oxlint.config.mts --ignore-path config/.oxlintignore apps/web/src/northcx apps/server/src/northcx",
     "lint:style": "stylelint \"{apps/web/src,tests}/**/*.{css,less}\" --fix --allow-empty-input",
-    "lint:ts": "oxlint apps/web/src/ tests/ apps/server/src/",
-    "lint:unused": "knip --config scripts/lint/knip.ts --include files,exports,types,enumMembers,duplicates",
+    "lint:ts": "oxlint -c config/oxlint.config.mts --ignore-path config/.oxlintignore apps/web/src/ tests/ apps/server/src/",
+    "lint:unused": "knip --config config/knip.ts --include files,exports,types,enumMembers,duplicates",
     "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && git config core.hooksPath .githooks || true",
-    "prettier": "prettier -c --write \"**/**\"",
+    "prettier": "prettier --ignore-path .gitignore --ignore-path config/.prettierignore -c --write \"**/**\"",
     "pull": "git pull",
     "qstash": "pnpx @upstash/qstash-cli@latest dev",
     "reinstall": "rm -rf .next && rm -rf node_modules && rm -rf ./packages/*/node_modules && pnpm -r exec rm -rf node_modules && pnpm install",
-    "self-hosting:docker": "docker build -t northcx:local .",
-    "self-hosting:docker-cn": "docker build -t northcx-local --build-arg USE_CN_MIRROR=true .",
+    "self-hosting:docker": "docker build -f docker-compose/deploy/Dockerfile -t northcx:local .",
+    "self-hosting:docker-cn": "docker build -f docker-compose/deploy/Dockerfile -t northcx-local --build-arg USE_CN_MIRROR=true .",
     "start": "cross-env NODE_ENV=production tsx scripts/start.mts",
     "stylelint": "stylelint \"apps/web/src/**/*.{css,less}\" --fix --allow-empty-input",
     "stylex:prune": "tsx scripts/stylexMigration/index.ts",
-    "test": "npm run test-app && npm run test-server",
+    "test": "npm run test-app",
     "test:e2e": "pnpm --filter @northcx/e2e-tests test",
     "test:e2e:smoke": "pnpm --filter @northcx/e2e-tests test:smoke",
-    "test:update": "vitest -u",
-    "test-app": "vitest run",
-    "test-app:coverage": "vitest --coverage --silent='passed-only'",
+    "test:update": "vitest --config config/vitest.config.mts -u",
+    "test-app": "vitest run --config config/vitest.config.mts",
+    "test-app:coverage": "vitest --config config/vitest.config.mts --coverage --silent='passed-only'",
     "tunnel:cloudflare": "cloudflared tunnel --url http://localhost:3010 --protocol http2",
     "tunnel:ngrok": "ngrok http http://localhost:3010",
-    "type-check": "tsrs --fast --noEmit -p tsconfig.type-check.json --checkers 4",
+    "type-check": "tsrs --fast --noEmit -p config/tsconfig.type-check.json --checkers 4",
     "type-check:tsc": "tsc --noEmit",
     "workflow:reset-onboarding": "tsx ./scripts/resetOnboarding/index.ts",
     "workflow:seed-user-info": "tsx ./scripts/seedUserInfo/index.ts"
   },
   "lint-staged": {
     "*.md": [
-      "remark --silent --silently-ignore --output --",
-      "prettier --write --no-error-on-unmatched-pattern"
+      "remark -r config/remark.config.mjs --ignore-path config/.remarkignore --ignore-path-resolve-from cwd --silent --silently-ignore --output --",
+      "prettier --ignore-path .gitignore --ignore-path config/.prettierignore --write --no-error-on-unmatched-pattern"
     ],
     "*.json": [
-      "prettier --write --no-error-on-unmatched-pattern"
+      "prettier --ignore-path .gitignore --ignore-path config/.prettierignore --write --no-error-on-unmatched-pattern"
     ],
     "*.{mjs,cjs}": [
-      "oxlint --fix --no-error-on-unmatched-pattern",
-      "prettier --write"
+      "oxlint -c config/oxlint.config.mts --ignore-path config/.oxlintignore --fix --no-error-on-unmatched-pattern",
+      "prettier --ignore-path .gitignore --ignore-path config/.prettierignore --write"
     ],
     "*.{js,jsx}": [
-      "oxlint --fix --no-error-on-unmatched-pattern",
-      "prettier --write"
+      "oxlint -c config/oxlint.config.mts --ignore-path config/.oxlintignore --fix --no-error-on-unmatched-pattern",
+      "prettier --ignore-path .gitignore --ignore-path config/.prettierignore --write"
     ],
     "*.{ts,tsx}": [
-      "oxlint --fix --no-error-on-unmatched-pattern",
-      "prettier --parser=typescript --write"
+      "oxlint -c config/oxlint.config.mts --ignore-path config/.oxlintignore --fix --no-error-on-unmatched-pattern",
+      "prettier --ignore-path .gitignore --ignore-path config/.prettierignore --parser=typescript --write"
     ],
     "*.{css,less}": [
       "stylelint --fix",
-      "prettier --write"
+      "prettier --ignore-path .gitignore --ignore-path config/.prettierignore --write"
     ]
+  },
+  "prettier": "./config/prettier.config.mjs",
+  "stylelint": {
+    "extends": "./config/stylelint.config.mjs"
   },
   "overrides": {
     "@types/react": "19.2.13",

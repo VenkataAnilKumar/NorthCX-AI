@@ -139,7 +139,7 @@ docker-compose/dev/data/
 *.ppt*
 *.doc*
 *.xls*
-e2e/reports
+tests/e2e/reports
 out
 i18n-unused-keys-report.json
 .vitest-reports
@@ -169,7 +169,7 @@ docs/ryugi/
 # Amp agent runtime
 .amp/
 
-# synthesized by plugins/vite/completionSounds.ts
+# synthesized by config/vite/completionSounds.ts
 **/public/sounds/
 
 # Python

@@ -1,0 +1,6 @@
+# Files Oxlint skips: copied or generated, so a fix here would be lost or wrong.
+**/apps/agent-server/northcx/static/**
+**/packages/utils/src/client/fetchEventSource/parse.ts
+**/packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/generated.ts
+**/public/**
+**/*.min.*

@@ -1,0 +1,12 @@
+{
+  "files": ["packages/database/drizzle.config.ts"],
+  "patterns": [
+    "scripts/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "**/examples/**",
+    "tests/e2e/**"
+  ]
+}

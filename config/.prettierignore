@@ -1,0 +1,77 @@
+# Prettierignore for NorthCX. Paths are read from this folder, so each starts with **/
+################################################################
+
+# general
+.DS_Store
+.idea
+.history
+.temp
+.env.local
+.githooks
+.gitkeep
+venv
+temp
+tmp
+LICENSE
+
+# dependencies
+node_modules
+
+**/apps/agent-server/docs/api
+**/apps/agent-server/docs/api-design.md
+**/apps/agent-server/northcx/static
+**/apps/agent-server/tests/golden
+**/packages/types/src/agentServer.ts
+*.log
+*.lock
+package-lock.json
+pnpm-lock.yaml
+
+# ci
+coverage
+.coverage
+.eslintcache
+.stylelintcache
+test-output
+__snapshots__
+*.snap
+
+# production
+dist
+es
+lib
+logs
+
+# umi
+.umi
+.umi-production
+.umi-test
+**/.dumi/tmp*
+
+# ignore files
+.*ignore
+
+# docker
+docker
+Dockerfile*
+
+# image
+*.webp
+*.gif
+*.png
+*.jpg
+*.svg
+
+# misc
+# add other ignore file below
+.next
+
+# vendored unchanged from the Agent Secret Channel reference implementation
+
+# generated files (regenerate with `codex app-server generate-ts`)
+**/packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/generated.ts
+
+# generated from apps/web/src/styles/densityScale.ts (regenerate with `pnpm gen:density`)
+**/apps/web/src/styles/density.stylex.ts
+**/apps/web/src/styles/densityTheme.ts
+**/apps/web/src/styles/densityVars.ts

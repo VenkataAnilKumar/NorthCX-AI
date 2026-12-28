@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { workbenchShellHtml } from '../plugins/vite/workbenchDevShell';
+import { workbenchShellHtml } from '../config/vite/workbenchDevShell';
 
 const root = path.resolve(import.meta.dirname, '..');
 

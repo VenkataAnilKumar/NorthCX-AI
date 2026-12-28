@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { it } from 'vitest';
 
-import { vitePlatformResolve } from '../../../../../../plugins/vite/platformResolve';
+import { vitePlatformResolve } from '../../../../../../config/vite/platformResolve';
 
 it.each(['desktop', 'web'] as const)('bundles the navigation tracker for %s', async (platform) => {
   await build({
