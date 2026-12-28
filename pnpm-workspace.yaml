@@ -6,7 +6,6 @@ enablePrePostScripts: true
 publicHoistPattern:
   - '*@umijs/lint*'
   - '*changelog*'
-  - '*commitlint*'
   - '*eslint*'
   - '*postcss*'
   - '*prettier*'
@@ -18,7 +17,7 @@ publicHoistPattern:
 packages:
   - packages/**
   - .
-  - e2e
+  - tests/e2e
   - apps/agent-server/widget
   - apps/server
   - apps/share
@@ -112,7 +111,7 @@ overrides:
   'zod@^4': 4.6.5
 
 patchedDependencies:
-  '@modelcontextprotocol/client@2.4.0': patches/@modelcontextprotocol__client@2.4.0.patch
-  '@upstash/qstash': patches/@upstash__qstash.patch
-  micromark@4.0.3: patches/micromark@4.0.3.patch
-  micromark-extension-gfm-autolink-literal@2.1.0: patches/micromark-extension-gfm-autolink-literal@2.1.0.patch
+  '@modelcontextprotocol/client@2.4.0': config/patches/@modelcontextprotocol__client@2.4.0.patch
+  '@upstash/qstash': config/patches/@upstash__qstash.patch
+  micromark@4.0.3: config/patches/micromark@4.0.3.patch
+  micromark-extension-gfm-autolink-literal@2.1.0: config/patches/micromark-extension-gfm-autolink-literal@2.1.0.patch

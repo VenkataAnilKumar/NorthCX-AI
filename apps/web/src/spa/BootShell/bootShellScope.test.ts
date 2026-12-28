@@ -11,7 +11,7 @@ import { desktopRoutes } from '@/spa/router/desktopRouter.config';
 import { collectRoutePaths, runBootShellScope } from './bootShellScopeTestUtils';
 import { isMainLayoutLocation } from './routeScope';
 
-const html = readFileSync(path.resolve(__dirname, '../../../../../index.html'), 'utf8');
+const html = readFileSync(path.resolve(__dirname, '../../../index.html'), 'utf8');
 
 describe('index.html boot-shell scope', () => {
   it('draws the app shell from the first frame on home and chat', () => {

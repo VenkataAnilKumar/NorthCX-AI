@@ -3,7 +3,7 @@ import { serializeForHtml } from '@/server/utils/serializeForHtml';
 import {
   stylexDevRuntimeId,
   stylexProxiedDevCssModuleId,
-} from '../../../../../plugins/vite/stylexDevCss';
+} from '../../../../../config/vite/stylexDevCss';
 
 export { buildAnalyticsConfig } from './analytics';
 

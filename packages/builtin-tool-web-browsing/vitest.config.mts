@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig } from 'vitest/config';
 
-import { stylexPluginForVitest } from '../../plugins/vite/stylex';
+import { stylexPluginForVitest } from '../../config/vite/stylex';
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(packageDir, '../..');

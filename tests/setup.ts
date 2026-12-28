@@ -84,9 +84,12 @@ vi.mock('@/auth', () => ({
   },
 }));
 
-// Route zustand store creation through __mocks__/zustand/traditional.ts so every
+// Route zustand store creation through tests/mocks/zustandTraditional.ts so every
 // store resets to its initial state between tests without per-file opt-in
-vi.mock('zustand/traditional');
+vi.mock('zustand/traditional', async (importOriginal) => {
+  const { resettingStores } = await import('./mocks/zustandTraditional');
+  return resettingStores(await importOriginal());
+});
 
 // Key-passthrough translations so component tests assert locale keys, not copy;
 // defaultValue still wins to match real t() fallback semantics. Tests needing

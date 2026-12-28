@@ -1,7 +1,7 @@
 /**
  * Screen regions wrapped in a `<RenderProfiler>`. Render-budget E2E scenarios
  * assert per-region budgets, so the list is closed: a new region needs a budget
- * entry in `e2e/src/performance/chatRenderBudgets.ts` before its numbers gate a PR.
+ * entry in `tests/e2e/src/performance/chatRenderBudgets.ts` before its numbers gate a PR.
  *
  * `conversation` is the whole chat column (header, message list and composer),
  * so its numbers include `messages`; React reports a commit to every

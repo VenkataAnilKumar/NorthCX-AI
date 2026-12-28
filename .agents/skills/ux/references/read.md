@@ -5,7 +5,7 @@ view can be in, behavior at scale, keeping the user's place visible, picker
 completeness, number formatting, and landing on the right view.
 
 Part of the **ux** skill — see [`../SKILL.md`](../SKILL.md) for the design values,
-interaction principles, and the DESIGN.md boundary. Each checklist item is tagged
+interaction principles, and the docs/design.md boundary. Each checklist item is tagged
 with the design value(s) it serves.
 
 ## 1.1 Data states: empty / loading / error・Meaningful・Certainty

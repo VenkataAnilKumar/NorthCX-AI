@@ -25,7 +25,7 @@ const compose = parse(readFileSync(path.join(deployDirectory, 'docker-compose.ym
   >;
   volumes: Record<string, unknown>;
 };
-const dockerfile = readFileSync(path.resolve(import.meta.dirname, '../Dockerfile'), 'utf8');
+const dockerfile = readFileSync(path.join(deployDirectory, 'Dockerfile'), 'utf8');
 const elasticsearchDockerfile = readFileSync(
   path.join(deployDirectory, 'elasticsearch/Dockerfile'),
   'utf8',
@@ -248,7 +248,10 @@ describe('deploy docker-compose first start', () => {
 
 describe('deploy docker-compose app', () => {
   it('builds the app from this repository instead of downloading a published image', () => {
-    expect(compose.services.northcx).toMatchObject({ build: '../..', image: 'northcx-workspace' });
+    expect(compose.services.northcx).toMatchObject({
+      build: { context: '../..', dockerfile: 'docker-compose/deploy/Dockerfile' },
+      image: 'northcx-workspace',
+    });
     expect(compose.services).not.toHaveProperty('gateway');
   });
 });

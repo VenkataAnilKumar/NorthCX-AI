@@ -30,8 +30,8 @@ NorthCX-AI is one product made of separate modules, running as four programs. It
 ```
 northcx-ai/
   apps/
-    web/src/             the app people open
-      northcx/           one folder per tab, and shared/, their only door to the rest of the app
+    web/                 the app people open: its start pages and build settings
+      src/northcx/       one folder per tab, and shared/, their only door to the rest of the app
     server/              the app's server
       src/northcx/       the same folder names
     agent-server/        customer agents, in Python
@@ -40,13 +40,17 @@ northcx-ai/
     share/               pages opened from a share link
     workbench/           an assistant's document, opened on a phone
   packages/              code that two programs share
-  docs/                  guides
+  config/                settings of the tools: lint, formatting, tests, type check, Vite, patches
+  docker-compose/        the Docker setup and the app's Dockerfile
+  docs/                  guides and the changelog
+  public/                icons and pictures the app serves
   scripts/               commands for building, starting and looking after the app
-  docker-compose/        the Docker setup
-  e2e/                   tests that click through the app
+  tests/                 what the tests share, and e2e/, the tests that click through the app
 ```
 
-The web app's dependencies, its Vite settings, `index*.html` and `public/` are at the top of the repository, because the app server and the smaller apps are built with them too.
+The top of the repository holds only files that something looks for there, such as pnpm, Git or GitHub. `package.json` there also lists the web app's packages, because the app server and the smaller apps are built with them.
+
+The lint and test settings are in `config/`, so use the commands in `package.json`, such as `pnpm test-app` and `pnpm lint:northcx`. Oxlint or Vitest started without them would run with their own defaults.
 
 A tab imports only its own folder and `shared`; the linter refuses the rest. [AGENTS.md](../AGENTS.md) says what each file in a tab's folder is for and how to add a tab.
 

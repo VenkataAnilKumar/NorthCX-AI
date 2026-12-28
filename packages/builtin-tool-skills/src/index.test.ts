@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { expect, it } from 'vitest';
 
-import { vitePlatformResolve } from '../../../plugins/vite/platformResolve';
+import { vitePlatformResolve } from '../../../config/vite/platformResolve';
 
 it.each(['web', 'desktop'] as const)(
   'bundles the public Skills prompts for %s',

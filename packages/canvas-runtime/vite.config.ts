@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-import { northcxUiImports } from '../../plugins/vite/northcxUiImports';
+import { northcxUiImports } from '../../config/vite/northcxUiImports';
 
 const ADDONS = new Set(['highlight', 'math', 'mermaid']);
 

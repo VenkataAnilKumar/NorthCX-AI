@@ -11,7 +11,7 @@ const EMOJI_PATH = /([\da-f]+(?:-[\da-f]+)*)\.\w+$/;
 /**
  * `@lobehub/ui` draws an emoji as a picture downloaded from a public npm mirror. Draw it with the
  * reader's own emoji font instead, and serve the formula stylesheet from this app (see
- * `plugins/vite/localAssets.ts`), so neither calls another host. Other assets keep their usual
+ * `config/vite/localAssets.ts`), so neither calls another host. Other assets keep their usual
  * address.
  */
 export const createPictureCdn =

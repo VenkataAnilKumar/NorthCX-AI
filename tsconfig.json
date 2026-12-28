@@ -43,8 +43,8 @@
     "tmp",
     "temp",
     ".temp",
-    "e2e/**",
-    "knip.ts"
+    "tests/e2e/**",
+    "config/knip.ts"
   ],
   "include": [
     "apps/web/src/**/*.d.ts",
@@ -62,8 +62,8 @@
     "scripts/elasticsearchSync/**/*.ts",
     "scripts/installFtsSearchSyncCapture/**/*.ts",
     "scripts/pgSearchCleanup/**/*.ts",
-    "*.ts",
-    "*.mts",
-    "*.cts"
+    "apps/web/*.ts",
+    "config/*.ts",
+    "config/*.mts"
   ]
 }

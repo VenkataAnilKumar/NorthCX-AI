@@ -96,7 +96,7 @@ The [setup guide](./docs/setup.md) explains each setting, making yourself the ad
 
 ## Where it stands
 
-Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is in it, and [what is left](./docs/next-steps.md) says what has to happen before a real customer uses it.
+Version 0.1.0, not released yet. The [changelog](./docs/changelog.md) lists what is in it, and [what is left](./docs/next-steps.md) says what has to happen before a real customer uses it.
 
 | Checked in the finished app                                                              | Not tried yet                                                              |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -109,8 +109,8 @@ Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is i
 
 ```bash
 pnpm run type-check
-bunx vitest run --silent=passed-only apps/web/src/northcx apps/server/src/northcx
-pnpm exec oxlint apps/web/src/northcx apps/server/src/northcx
+pnpm test-app --silent=passed-only apps/web/src/northcx apps/server/src/northcx
+pnpm lint:northcx
 pnpm agents:test
 ```
 

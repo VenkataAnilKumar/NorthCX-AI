@@ -98,7 +98,7 @@ if (isMain) {
   };
   const distDir = path.resolve(option('--dist') ?? 'apps/server/dist');
   const outDir = path.resolve(option('--out') ?? 'apps/server/runtime');
-  const patchesDir = path.resolve(option('--patches') ?? 'patches');
+  const patchesDir = path.resolve(option('--patches') ?? 'config/patches');
   const workspaceFile = path.resolve(option('--workspace') ?? 'pnpm-workspace.yaml');
   const extras = option('--with')?.split(',').filter(Boolean) ?? [];
 

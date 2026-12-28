@@ -1,5 +1,16 @@
 import type { PipelineEntry } from './types';
 
+const OXLINT = ['-c', 'config/oxlint.config.mts', '--ignore-path', 'config/.oxlintignore'];
+const PRETTIER = ['--ignore-path', '.gitignore', '--ignore-path', 'config/.prettierignore'];
+const REMARK = [
+  '-r',
+  'config/remark.config.mjs',
+  '--ignore-path',
+  'config/.remarkignore',
+  '--ignore-path-resolve-from',
+  'cwd',
+];
+
 /**
  * This repo's extension → tool pipeline, mirroring the lint-staged config in
  * `package.json`. A drift test in `check.test.ts` keeps them in sync.
@@ -10,42 +21,38 @@ export const northcxPipelines: PipelineEntry[] = [
   {
     exts: ['.md'],
     tools: [
-      ['remark', '--silent', '--silently-ignore', '--output', '--'],
-      ['prettier', '--write'],
+      ['remark', ...REMARK, '--silent', '--silently-ignore', '--output', '--'],
+      ['prettier', ...PRETTIER, '--write'],
     ],
   },
-  {
-    exts: ['.mdx'],
-    tools: [['remark', '-r', './.remarkrc.mdx.mjs', '--silent', '--output', '--']],
-  },
-  { exts: ['.json'], tools: [['prettier', '--write']] },
+  { exts: ['.json'], tools: [['prettier', ...PRETTIER, '--write']] },
   {
     exts: ['.mjs', '.cjs'],
     tools: [
-      ['oxlint', '--fix', '--no-error-on-unmatched-pattern'],
-      ['prettier', '--write'],
+      ['oxlint', ...OXLINT, '--fix', '--no-error-on-unmatched-pattern'],
+      ['prettier', ...PRETTIER, '--write'],
     ],
   },
   {
     exts: ['.js', '.jsx'],
     tools: [
-      ['oxlint', '--fix', '--no-error-on-unmatched-pattern'],
-      ['prettier', '--write'],
+      ['oxlint', ...OXLINT, '--fix', '--no-error-on-unmatched-pattern'],
+      ['prettier', ...PRETTIER, '--write'],
     ],
   },
   {
     // .mts/.cts are outside lint-staged's globs but belong to the same pipeline
     exts: ['.ts', '.tsx', '.mts', '.cts'],
     tools: [
-      ['oxlint', '--fix', '--no-error-on-unmatched-pattern'],
-      ['prettier', '--write'],
+      ['oxlint', ...OXLINT, '--fix', '--no-error-on-unmatched-pattern'],
+      ['prettier', ...PRETTIER, '--write'],
     ],
   },
   {
     exts: ['.css', '.less'],
     tools: [
       ['stylelint', '--fix'],
-      ['prettier', '--write'],
+      ['prettier', ...PRETTIER, '--write'],
     ],
   },
 ];

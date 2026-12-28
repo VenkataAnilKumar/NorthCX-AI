@@ -36,9 +36,11 @@ export const runTestGroups = async (testFiles: string[]): Promise<TestOutcome> =
     [...groups.entries()].map(async ([configDir, files]) => {
       const cwd = path.join(rootDir(), configDir);
       const vitestBin = await toolCommand(cwd, 'vitest');
+      // The settings for the tests outside a package are in config/.
+      const config = configDir === '.' ? ['--config', 'config/vitest.config.mts'] : [];
       const result = await run(
         vitestBin,
-        ['run', '--silent=passed-only', '--passWithNoTests', ...files],
+        ['run', ...config, '--silent=passed-only', '--passWithNoTests', ...files],
         cwd,
       );
 

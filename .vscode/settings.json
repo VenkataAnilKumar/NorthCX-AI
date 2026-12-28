@@ -20,11 +20,14 @@
   },
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "npm.packageManager": "pnpm",
+  "oxc.configPath": "config/oxlint.config.mts",
+  "prettier.ignorePath": "config/.prettierignore",
   "search.exclude": {
-    "**/node_modules": true,
+    "**/node_modules": true
   },
   "stylelint.validate": ["css", "less", "postcss"],
   "vitest.disableWorkspaceWarning": true,
+  "vitest.rootConfig": "config/vitest.config.mts",
   "workbench.editor.customLabels.patterns": {
     "**/app/**/[[]*[]]/[[]*[]]/page.tsx": "${dirname(2)}/${dirname(1)}/${dirname} • page component",
     "**/app/**/[[]*[]]/page.tsx": "${dirname(1)}/${dirname} • page component",

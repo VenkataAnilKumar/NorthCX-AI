@@ -74,7 +74,7 @@ export const scenarioTestLookup = (relPath: string) => {
 };
 
 /**
- * Nearest directory (walking up to the host root) containing a vitest config —
+ * Nearest directory below the host root containing a vitest config, else the root itself —
  * the "run vitest from the owning package" rule, automated.
  */
 export const findVitestConfigDir = async (

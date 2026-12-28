@@ -4,7 +4,7 @@ import type { PluginOption } from 'vite';
 import { defineConfig, loadEnv } from 'vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
-import { viteEnvRestartKeys } from '../../plugins/vite/envRestartKeys';
+import { viteEnvRestartKeys } from '../../config/vite/envRestartKeys';
 import {
   createSharedRolldownOutput,
   sharedModulePreload,
@@ -12,8 +12,8 @@ import {
   sharedRendererDedupe,
   sharedRendererDefine,
   sharedRendererPlugins,
-} from '../../plugins/vite/sharedRendererConfig';
-import { createViteWatchOptions } from '../../plugins/vite/watchOptions';
+} from '../../config/vite/sharedRendererConfig';
+import { createViteWatchOptions } from '../../config/vite/watchOptions';
 
 const repoRoot = path.resolve(__dirname, '../..');
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development';

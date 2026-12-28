@@ -1,6 +1,6 @@
 /**
  * Test replacement for @lobehub/ui's internal MotionProvider module (wired in
- * vitest.config.mts). The real `useMotionComponent` throws unless the app-level
+ * config/vitest.config.mts). The real `useMotionComponent` throws unless the app-level
  * ConfigProvider supplies a motion implementation, which unit tests don't mount —
  * this stub defaults the context to static passthrough elements so real base-ui
  * components render without per-file mocks. Motion-only props are stripped so

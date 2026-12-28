@@ -44,12 +44,13 @@ Each NorthCX tab has a folder in `apps/web/src/northcx` and one of the same name
 ## Monorepo Layout
 
 Every program is under `apps/`, code two of them share is under `packages/`. No
-git submodules. The web app's Vite config, HTML pages, `public/` and dependencies
-stay at the repo root.
+git submodules. The web app's `public/` and dependencies stay at the
+repo root.
 
 ```
 (repo root)
 ├── apps/
+│   ├── web/                  # Start pages (`index*.html`) and `vite.config.ts`
 │   ├── web/src/              # The web app (`@/*` alias)
 │   │   ├── northcx/          # One folder per NorthCX tab, and shared/
 │   │   ├── routes/           # SPA page segments (thin — delegate to features/)

@@ -8,7 +8,6 @@ import type { ToolStore } from '@/store/tool/store';
 import { useToolStore } from '../../store';
 import { createMCPPluginStoreSlice } from './action';
 
-vi.mock('zustand/traditional');
 vi.mock('@/services/mcp', () => ({
   mcpService: { getStdioMcpServerManifest: vi.fn(), getStreamableMcpServerManifest: vi.fn() },
 }));

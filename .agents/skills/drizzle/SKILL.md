@@ -16,7 +16,7 @@ user-invocable: false
 
 ## Configuration
 
-- Config: `drizzle.config.ts`
+- Config: `packages/database/drizzle.config.ts`
 - Schemas: `packages/database/src/schemas/`
 - Migrations: `packages/database/migrations/`
 - Dialect: `postgresql` with `strict: true`
