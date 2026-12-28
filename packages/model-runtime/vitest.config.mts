@@ -8,7 +8,7 @@ export default defineConfig({
       // Resolve @cloud/database's internal @/ paths when pnpm overrides pull in cloud packages
       '@/database': resolve(__dirname, '../../packages/database/src'),
       // TODO: 目前仍然残留 ModelRuntime.test.ts 中的部分测试依赖了主项目的内容，后续需要拆分测试
-      '@': resolve(__dirname, '../../src'),
+      '@': resolve(__dirname, '../../apps/web/src'),
     },
     coverage: {
       exclude: [

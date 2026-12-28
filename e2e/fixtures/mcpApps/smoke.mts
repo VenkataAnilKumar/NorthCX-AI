@@ -7,7 +7,7 @@ import {
   resolveMcpUiToolMeta,
 } from '@northcx/const/mcpApp';
 
-import { resolveDisplayMode } from '../../../src/features/MCPApp/displayMode';
+import { resolveDisplayMode } from '../../../apps/web/src/features/MCPApp/displayMode';
 import { createMcpAppsFixtureServer } from './server.mts';
 
 const fixture = await createMcpAppsFixtureServer(0);

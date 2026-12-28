@@ -13,7 +13,7 @@
  */
 
 // ─── Unified Event Format ───
-// Mirrors AgentStreamEvent from src/libs/agent-stream/types.ts
+// Mirrors AgentStreamEvent from apps/web/src/libs/agent-stream/types.ts
 // but defined here so the package is self-contained.
 
 export type HeterogeneousEventType =

@@ -1,12 +1,12 @@
 import type { KnipConfig } from 'knip';
 
 const config: KnipConfig = {
-  entry: ['src/app/**/*.ts{x,}'],
+  entry: ['apps/web/src/spa/entry.*.tsx'],
   ignore: [
     // Test files
-    'src/**/__tests__/**',
-    'src/**/*.test.ts{x,}',
-    'src/**/*.spec.ts{x,}',
+    'apps/web/src/**/__tests__/**',
+    'apps/web/src/**/*.test.ts{x,}',
+    'apps/web/src/**/*.spec.ts{x,}',
     // Other directories
     'packages/**',
     'e2e/**',
@@ -16,7 +16,7 @@ const config: KnipConfig = {
   ],
   ignoreDependencies: [],
   ignoreExportsUsedInFile: true,
-  project: ['src/**/*.ts{x,}'],
+  project: ['apps/web/src/**/*.ts{x,}'],
 };
 
 export default config;

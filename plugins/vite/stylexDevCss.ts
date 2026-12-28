@@ -9,7 +9,7 @@ export const stylexDevRuntimeId = 'virtual:stylex:runtime';
 const stylexDevStyleId = '__stylex_virtual__';
 const stylexCssUpdateEvent = 'stylex:css-update';
 
-// Kept dependency-free: the Next dev HTML rewriter (src/libs/spaHtml) imports it.
+// Kept dependency-free: the Next dev HTML rewriter (apps/web/src/libs/spaHtml) imports it.
 export const stylexProxiedDevCssModuleId = 'virtual:northcx-stylex-dev-css';
 
 /** Leading comment of the dev CSS response that carries the rule-store version it reflects. */

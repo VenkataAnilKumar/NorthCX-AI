@@ -38,7 +38,7 @@ const environment = (mode: string, consumer: string) => ({
   environment: { config: { consumer }, mode },
 });
 
-const file = (name: string) => path.resolve(import.meta.dirname, `../../src/${name}.tsx`);
+const file = (name: string) => path.resolve(import.meta.dirname, `../../apps/web/src/${name}.tsx`);
 
 describe('stylexPlugin dev transform', () => {
   afterEach(() => {

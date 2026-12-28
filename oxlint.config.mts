@@ -104,8 +104,8 @@ const runtimeRestrictedImportPatterns = [
 // database access and Node built-ins never run there. Vite stubs a Node
 // built-in with a module that throws on first access, and a server import
 // drags its whole graph (database drivers, env) into the bundle. Type imports
-// are erased and stay allowed. Server-side trees under src/ (Next.js shells,
-// src/libs, instrumentation, proxy) opt out with `serverSide: true`.
+// are erased and stay allowed. Server-side trees under apps/web/src/ (Next.js shells,
+// apps/web/src/libs, instrumentation, proxy) opt out with `serverSide: true`.
 // Whether a third-party package needs Node is a judgement call for the reviewer.
 const NODE_BUILTINS = [
   'child_process',
@@ -458,27 +458,26 @@ export default defineConfig(
   // Performance import boundaries. These restrictions preserve real import()
   // seams instead of relying on component-level conditional rendering.
   restrictImports(
-    ['src/**/*.{ts,tsx}', 'apps/share/src/**/*.{ts,tsx}'],
+    ['apps/web/src/**/*.{ts,tsx}', 'apps/share/src/**/*.{ts,tsx}'],
     createRestrictedImportRule(),
   ),
-  // Server-side trees under src/: Next.js shells and route handlers, server
+  // Server-side trees under apps/web/src/: Next.js shells and route handlers, server
   // helpers, instrumentation and the proxy may import server code.
   restrictImports(
     [
-      'src/app/**/*.{ts,tsx}',
-      'src/libs/**/*.{ts,tsx}',
-      'src/scripts/**/*.{ts,tsx}',
-      'src/*.{ts,tsx}',
-      'src/**/*.server.{ts,tsx}',
+      'apps/web/src/libs/**/*.{ts,tsx}',
+      'apps/web/src/scripts/**/*.{ts,tsx}',
+      'apps/web/src/*.{ts,tsx}',
+      'apps/web/src/**/*.server.{ts,tsx}',
     ],
     createRestrictedImportRule({ serverSide: true }),
   ),
   // Bundle-size restrictions target shipped code; tests may reach the barrels.
-  restrictImports(['src/**/*.test.{ts,tsx}'], ['error', baseRestrictedImportOptions]),
+  restrictImports(['apps/web/src/**/*.test.{ts,tsx}'], ['error', baseRestrictedImportOptions]),
   ...(
     [
-      ['src/northcx/*/**', 'src/northcx/shared/**', northcxTabPattern('northcx')],
-      ['src/northcx/shared/**', undefined, northcxSharedPattern('northcx')],
+      ['apps/web/src/northcx/*/**', 'apps/web/src/northcx/shared/**', northcxTabPattern('northcx')],
+      ['apps/web/src/northcx/shared/**', undefined, northcxSharedPattern('northcx')],
     ] as const
   ).flatMap(([folder, except, pattern]) => [
     restrictImports(
@@ -504,16 +503,16 @@ export default defineConfig(
   // the regression, this rule explains it at the import site.
   restrictImports(
     [
-      'src/layout/**/*.{ts,tsx}',
-      'src/spa/**/*.{ts,tsx}',
-      'src/store/**/*.{ts,tsx}',
-      'src/utils/**/*.{ts,tsx}',
+      'apps/web/src/layout/**/*.{ts,tsx}',
+      'apps/web/src/spa/**/*.{ts,tsx}',
+      'apps/web/src/store/**/*.{ts,tsx}',
+      'apps/web/src/utils/**/*.{ts,tsx}',
       // The main layout and the home route are the first navigation's closure.
-      'src/routes/**/_layout/**/*.{ts,tsx}',
-      'src/routes/(main)/home/**/*.{ts,tsx}',
-      'src/features/Home/**/*.{ts,tsx}',
-      'src/features/HomeSidebar/**/*.{ts,tsx}',
-      'src/features/NavPanel/**/*.{ts,tsx}',
+      'apps/web/src/routes/**/_layout/**/*.{ts,tsx}',
+      'apps/web/src/routes/(main)/home/**/*.{ts,tsx}',
+      'apps/web/src/features/Home/**/*.{ts,tsx}',
+      'apps/web/src/features/HomeSidebar/**/*.{ts,tsx}',
+      'apps/web/src/features/NavPanel/**/*.{ts,tsx}',
     ],
     createRestrictedImportRule({
       paths: [
@@ -562,10 +561,10 @@ export default defineConfig(
         },
       ],
     }),
-    ['src/**/*.test.{ts,tsx}'],
+    ['apps/web/src/**/*.test.{ts,tsx}'],
   ),
   restrictImports(
-    ['src/components/Skeleton/**/*.{ts,tsx}'],
+    ['apps/web/src/components/Skeleton/**/*.{ts,tsx}'],
     createRestrictedImportRule({
       paths: [
         {
@@ -582,7 +581,7 @@ export default defineConfig(
     }),
   ),
   restrictImports(
-    ['src/features/Conversation/**/*.{ts,tsx}'],
+    ['apps/web/src/features/Conversation/**/*.{ts,tsx}'],
     createRestrictedImportRule({
       paths: [
         {
@@ -594,7 +593,7 @@ export default defineConfig(
     }),
   ),
   restrictImports(
-    ['src/features/NavPanel/**/*.{ts,tsx}'],
+    ['apps/web/src/features/NavPanel/**/*.{ts,tsx}'],
     createRestrictedImportRule({
       paths: shellRouterRestrictedPaths,
       patterns: [
@@ -613,10 +612,10 @@ export default defineConfig(
   ),
   restrictImports(
     [
-      'src/routes/**/_layout/Sidebar.{ts,tsx}',
-      'src/routes/**/_layout/Sidebar/**/*.{ts,tsx}',
-      'src/routes/**/_layout/SideBar.{ts,tsx}',
-      'src/routes/**/_layout/SideBar/**/*.{ts,tsx}',
+      'apps/web/src/routes/**/_layout/Sidebar.{ts,tsx}',
+      'apps/web/src/routes/**/_layout/Sidebar/**/*.{ts,tsx}',
+      'apps/web/src/routes/**/_layout/SideBar.{ts,tsx}',
+      'apps/web/src/routes/**/_layout/SideBar/**/*.{ts,tsx}',
     ],
     createRestrictedImportRule({
       paths: [
@@ -634,19 +633,19 @@ export default defineConfig(
   // sidebar, while the layout root stays in the route tree and owns the url sync.
   restrictImports(
     [
-      'src/features/AgentSidebar/**/*.{ts,tsx}',
-      'src/features/CommandMenu/**/*.{ts,tsx}',
-      'src/features/Electron/titlebar/**/*.{ts,tsx}',
-      'src/features/HomeSidebar/**/*.{ts,tsx}',
-      'src/features/Pages/PageLayout/Sidebar.{ts,tsx}',
-      'src/features/WorkspaceSetting/SideBar/**/*.{ts,tsx}',
-      'src/routes/(main)/(create)/features/GenerationLayout/Body/**/*.{ts,tsx}',
-      'src/routes/(main)/(create)/features/GenerationLayout/Header/**/*.{ts,tsx}',
+      'apps/web/src/features/AgentSidebar/**/*.{ts,tsx}',
+      'apps/web/src/features/CommandMenu/**/*.{ts,tsx}',
+      'apps/web/src/features/Electron/titlebar/**/*.{ts,tsx}',
+      'apps/web/src/features/HomeSidebar/**/*.{ts,tsx}',
+      'apps/web/src/features/Pages/PageLayout/Sidebar.{ts,tsx}',
+      'apps/web/src/features/WorkspaceSetting/SideBar/**/*.{ts,tsx}',
+      'apps/web/src/routes/(main)/(create)/features/GenerationLayout/Body/**/*.{ts,tsx}',
+      'apps/web/src/routes/(main)/(create)/features/GenerationLayout/Header/**/*.{ts,tsx}',
     ],
     createRestrictedImportRule({ paths: shellRouterRestrictedPaths }),
   ),
   restrictImports(
-    ['src/features/HomeInbox/**/*.{ts,tsx}'],
+    ['apps/web/src/features/HomeInbox/**/*.{ts,tsx}'],
     createRestrictedImportRule({
       paths: [
         {
@@ -679,9 +678,9 @@ export default defineConfig(
   ),
   restrictImports(
     [
-      'src/features/Home/**/*.{ts,tsx}',
-      'src/features/HomeLayout/**/*.{ts,tsx}',
-      'src/routes/(main)/home/**/*.{ts,tsx}',
+      'apps/web/src/features/Home/**/*.{ts,tsx}',
+      'apps/web/src/features/HomeLayout/**/*.{ts,tsx}',
+      'apps/web/src/routes/(main)/home/**/*.{ts,tsx}',
     ],
     createRestrictedImportRule({
       paths: [
@@ -704,14 +703,14 @@ export default defineConfig(
         },
       ],
     }),
-    ['src/features/Home/InputArea/EditorInput.tsx'],
+    ['apps/web/src/features/Home/InputArea/EditorInput.tsx'],
   ),
   // The home sidebar tree carries both sets of constraints: it is a shell tree
   // rendered outside TabHost, and it is also a home cold path. A later override
   // replaces `eslint-core/no-restricted-imports` rather than merging it, so the
   // shell paths have to be repeated here instead of relying on the shell block above.
   restrictImports(
-    ['src/features/HomeSidebar/**/*.{ts,tsx}'],
+    ['apps/web/src/features/HomeSidebar/**/*.{ts,tsx}'],
     createRestrictedImportRule({
       paths: [
         {
@@ -730,10 +729,10 @@ export default defineConfig(
         },
       ],
     }),
-    ['src/features/HomeSidebar/hooks/useCreateModal.tsx'],
+    ['apps/web/src/features/HomeSidebar/hooks/useCreateModal.tsx'],
   ),
   restrictImports(
-    ['src/features/Home/InputArea/index.tsx'],
+    ['apps/web/src/features/Home/InputArea/index.tsx'],
     createRestrictedImportRule({
       paths: [
         {
@@ -832,18 +831,18 @@ export default defineConfig(
     createServerImportRule([northcxSharedPattern('server/northcx')]),
   ),
   restrictSyntax(
-    ['packages/electron-client-ipc/src/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
+    ['packages/electron-client-ipc/src/**/*.{ts,tsx}', 'apps/web/src/**/*.{ts,tsx}'],
     [
       ...useRefLazyInitRestrictedSyntax,
       ...uppercaseRestrictedSyntax,
       ...stylexCallRestrictedSyntax,
       electronIpcRemoveListenerRestrictedSyntax,
     ],
-    ['src/hooks/usePWAInstall.ts'],
+    ['apps/web/src/hooks/usePWAInstall.ts'],
   ),
   // Store/image and types/generation - disable sorting
   {
-    files: ['src/store/image/**/*', 'src/types/generation/**/*'],
+    files: ['apps/web/src/store/image/**/*', 'apps/web/src/types/generation/**/*'],
     rules: {
       'perfectionist/sort-interfaces': 'off',
     },
@@ -874,13 +873,13 @@ export default defineConfig(
   // even when the OSS fallback doesn't call any hooks
   {
     files: [
-      'src/business/client/features/User/useBusinessMenuItems.tsx',
-      'src/business/client/hooks/useBusinessChatInputSendAreaPrefix.tsx',
-      'src/business/client/hooks/useBusinessSignup.tsx',
-      'src/business/client/hooks/useRenderBusinessBatchItem.tsx',
-      'src/business/client/hooks/useRenderBusinessChatErrorMessageExtra.tsx',
-      'src/business/client/hooks/useRenderBusinessImageToolError.tsx',
-      'src/business/client/hooks/useRenderBusinessVideoBatchItem.tsx',
+      'apps/web/src/business/client/features/User/useBusinessMenuItems.tsx',
+      'apps/web/src/business/client/hooks/useBusinessChatInputSendAreaPrefix.tsx',
+      'apps/web/src/business/client/hooks/useBusinessSignup.tsx',
+      'apps/web/src/business/client/hooks/useRenderBusinessBatchItem.tsx',
+      'apps/web/src/business/client/hooks/useRenderBusinessChatErrorMessageExtra.tsx',
+      'apps/web/src/business/client/hooks/useRenderBusinessImageToolError.tsx',
+      'apps/web/src/business/client/hooks/useRenderBusinessVideoBatchItem.tsx',
     ],
     rules: { '@eslint-react/no-unnecessary-use-prefix': 'off' },
   },

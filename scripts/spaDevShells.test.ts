@@ -14,7 +14,7 @@ const walk = (dir: string): string[] =>
     return target.endsWith('.ts') && !target.endsWith('.test.ts') ? [target] : [];
   });
 
-const devShells = walk(path.resolve(root, 'src/libs/spaHtml'))
+const devShells = walk(path.resolve(root, 'apps/web/src/libs/spaHtml'))
   .flatMap((file) => {
     const source = readFileSync(file, 'utf8');
 

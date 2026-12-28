@@ -7,7 +7,7 @@ export default defineConfig({
     alias: {
       '@/const': resolve(__dirname, '../const/src'),
       '@northcx/types': resolve(__dirname, '../types/src'),
-      '@': resolve(__dirname, '../../src'),
+      '@': resolve(__dirname, '../../apps/web/src'),
     },
     coverage: {
       provider: 'v8',

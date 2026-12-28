@@ -390,8 +390,12 @@ export default defineConfig({
       // Pre-transform entry modules; Vite follows their static imports on demand.
       // Whole-tree globs also compile lazy routes, tests and server-only packages.
       clientFiles: [
-        './src/spa/entry.auth.tsx',
-        ...(isAuth ? [] : [isMobile ? './src/spa/entry.mobile.tsx' : './src/spa/entry.web.tsx']),
+        './apps/web/src/spa/entry.auth.tsx',
+        ...(isAuth
+          ? []
+          : [
+              isMobile ? './apps/web/src/spa/entry.mobile.tsx' : './apps/web/src/spa/entry.web.tsx',
+            ]),
       ],
     },
     watch: createViteWatchOptions([__dirname]),

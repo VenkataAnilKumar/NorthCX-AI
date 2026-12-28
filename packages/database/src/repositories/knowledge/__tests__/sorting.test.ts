@@ -3,7 +3,7 @@ import { SortType } from '@northcx/types';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { compareResourceItems } from '../../../../../../src/store/file/slices/resource/utils';
+import { compareResourceItems } from '../../../../../../apps/web/src/store/file/slices/resource/utils';
 import { getTestDB } from '../../../core/getTestDB';
 import { documents, files, knowledgeBaseFiles, knowledgeBases, users } from '../../../schemas';
 import { KnowledgeRepo } from '../index';

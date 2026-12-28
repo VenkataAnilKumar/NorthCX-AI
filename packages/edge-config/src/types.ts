@@ -17,7 +17,7 @@ export interface BillboardItem {
   /**
    * In-app action enum configured on the platform. When set to a value the app
    * recognizes, the CTA runs the corresponding in-app logic instead of opening
-   * `linkUrl`. Allowed values (defined app-side in `src/features/Billboard/actions.ts`):
+   * `linkUrl`. Allowed values (defined app-side in `apps/web/src/features/Billboard/actions.ts`):
    * `openChangelog` (open the changelog modal), `openFeedback` (open the feedback modal),
    * `resetOnboarding` (reset onboarding and re-enter the flow; only resolved
    * on official cloud — desktop must be synced to official cloud, web must be

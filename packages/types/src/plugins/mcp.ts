@@ -4,7 +4,7 @@ import type { CustomPluginMetadata, McpConnectVia } from '../tool/plugin';
 
 /**
  * MCP client error categories. Owned here so shared packages don't reach into
- * the app-layer MCP lib; `src/libs/mcp` re-exports this for its own consumers.
+ * the app-layer MCP lib; `apps/web/src/libs/mcp` re-exports this for its own consumers.
  */
 export type MCPErrorType =
   | 'CONNECTION_FAILED'

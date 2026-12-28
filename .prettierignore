@@ -73,7 +73,7 @@ Dockerfile*
 # generated files (regenerate with `codex app-server generate-ts`)
 packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/generated.ts
 
-# generated from src/styles/densityScale.ts (regenerate with `pnpm gen:density`)
-src/styles/density.stylex.ts
-src/styles/densityTheme.ts
-src/styles/densityVars.ts
+# generated from apps/web/src/styles/densityScale.ts (regenerate with `pnpm gen:density`)
+apps/web/src/styles/density.stylex.ts
+apps/web/src/styles/densityTheme.ts
+apps/web/src/styles/densityVars.ts

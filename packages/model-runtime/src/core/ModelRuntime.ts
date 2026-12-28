@@ -818,7 +818,7 @@ export class ModelRuntime {
    * **Note**: If you try to get a AgentRuntime instance from client or server,
    * you should use the methods to get the runtime instance at first.
    * - `src/app/api/chat/agentRuntime.ts: initAgentRuntimeWithUserPayload` on server
-   * - `src/services/chat.ts: initializeWithClientStore` on client
+   * - `apps/web/src/services/chat.ts: initializeWithClientStore` on client
    */
   static initializeWithProvider(
     provider: string,

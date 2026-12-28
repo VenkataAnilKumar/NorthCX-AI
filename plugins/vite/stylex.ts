@@ -59,7 +59,7 @@ export interface StylexPluginOptions {
 // so StyleX must try the same directories in the same order to find its
 // `.stylex.ts` files.
 export const stylexAliases = (overlaySrcDirs: string[] = []) => {
-  const srcDirs = [...new Set([...overlaySrcDirs, path.join(repoRoot, 'src')])];
+  const srcDirs = [...new Set([...overlaySrcDirs, path.join(repoRoot, 'apps/web/src')])];
   return { '@/*': srcDirs.map((dir) => path.join(dir, '*')) };
 };
 

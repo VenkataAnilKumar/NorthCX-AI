@@ -9,7 +9,7 @@ import {
 } from './spaHtmlPaths.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
-const templatesDir = path.resolve(root, 'src/libs/spaHtml/templates');
+const templatesDir = path.resolve(root, 'apps/web/src/libs/spaHtml/templates');
 
 const desktopHtml = readFileSync(path.resolve(root, 'dist/desktop/index.html'), 'utf8');
 

@@ -18,16 +18,19 @@
     "types": ["vitest/globals"],
     "paths": {
       "@/database/*": ["./packages/database/src/*"],
-      "@/const/*": ["./packages/const/src/*", "./src/const/*"],
-      "@/utils/*": ["./packages/utils/src/*", "./src/utils/*"],
-      "@/types/*": ["./packages/types/src/*", "./src/types/*"],
-      "@/envs/*": ["./packages/env/src/*", "./src/envs/*"],
-      "@/libs/trpc/*": ["./packages/trpc/src/*", "./src/libs/trpc/*"],
-      "@/config/*": ["./packages/app-config/src/*", "./src/config/*"],
-      "@/locales/*": ["./packages/locales/src/*", "./src/locales/*"],
-      "@/business/server/*": ["./packages/business-server/src/*", "./src/business/server/*"],
+      "@/const/*": ["./packages/const/src/*", "./apps/web/src/const/*"],
+      "@/utils/*": ["./packages/utils/src/*", "./apps/web/src/utils/*"],
+      "@/types/*": ["./packages/types/src/*", "./apps/web/src/types/*"],
+      "@/envs/*": ["./packages/env/src/*"],
+      "@/libs/trpc/*": ["./packages/trpc/src/*", "./apps/web/src/libs/trpc/*"],
+      "@/config/*": ["./packages/app-config/src/*"],
+      "@/locales/*": ["./packages/locales/src/*"],
+      "@/business/server/*": [
+        "./packages/business-server/src/*",
+        "./apps/web/src/business/server/*"
+      ],
       "@/server/*": ["./apps/server/src/*"],
-      "@/*": ["./src/*"],
+      "@/*": ["./apps/web/src/*"],
       "~base-ui-stubs": ["./tests/mocks/baseUiStubs.tsx"],
       "~test-utils": ["./tests/utils.tsx"]
     }
@@ -44,9 +47,9 @@
     "knip.ts"
   ],
   "include": [
-    "src/**/*.d.ts",
-    "src/**/*.ts",
-    "src/**/*.tsx",
+    "apps/web/src/**/*.d.ts",
+    "apps/web/src/**/*.ts",
+    "apps/web/src/**/*.tsx",
     "packages/**/*.d.ts",
     "packages/**/*.ts",
     "packages/**/*.tsx",

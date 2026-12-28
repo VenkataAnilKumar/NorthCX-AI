@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [stylexPluginForVitest()],
   test: {
     alias: {
-      '@': path.resolve(__dirname, '../../src'),
+      '@': path.resolve(__dirname, '../../apps/web/src'),
     },
     coverage: {
       provider: 'v8',
