@@ -176,6 +176,10 @@ export const detailText = (action: string, name: string, value: unknown) =>
     ? readable(Object.fromEntries(Object.entries(value).filter(([, count]) => count !== 0)))
     : readable(value);
 
+/** What a detail is called. Of a note the log only keeps whether there was one: its text could name a customer. */
+export const detailName = (name: string, value: unknown) =>
+  name === 'note' && typeof value === 'boolean' ? 'Wrote a note' : words(name);
+
 /** `requestedBy` and `was_required` as words. */
 export const words = (name: string) =>
   humanize(

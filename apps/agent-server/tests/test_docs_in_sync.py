@@ -68,3 +68,18 @@ def test_every_route_in_the_permission_table_is_in_the_api_reference_with_the_sa
             missing.append((method, regex))
     assert missing == []
     assert [(m, p) for m, p, op in concrete if not op.get("x-public") and not op["x-required-permission"]] == []  # nothing is served without being classified
+
+
+def test_the_setup_guide_publishes_what_the_website_chat_calls_and_nothing_that_does_not_exist():
+    guide = (ROOT.parents[1] / "docs" / "setup.md").read_text()
+    chat = set(re.search(r"^\s*@open path (.+)$", guide, re.M).group(1).split())
+    table = {p for cell in re.findall(r"^\| \[.+?\]\(#.+?\) +\| `(.+?)` +\|$", guide, re.M) for p in cell.split()}
+    assert chat < table
+
+    routers = "".join(p.read_text() for p in (ROOT / "northcx" / "api" / "routers").glob("*.py"))
+    routes = {re.sub(r"\{[^}]+\}", "*", r) for r in re.findall(r'@app\.\w+\("([^"]+)"', routers)}
+    assert sorted(p for p in table if p not in routes and p.replace("northcx-widget.js", "*") not in routes) == []
+
+    client = (ROOT / "widget" / "src" / "client.ts").read_text()
+    called = {re.sub(r"\$\{[^}]+\}", "*", c).split("?")[0] for c in re.findall(r"`(/v1/[^`]+)`", client)}
+    assert called and sorted(called - chat) == []

@@ -19,7 +19,7 @@ import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from '@/northcx/sh
 
 import { api } from './api';
 import { useAuditLog, useAuditNames } from './data';
-import { actionName, describeEntry, detailText, outcomeName, whoDid, words } from './utils';
+import { actionName, describeEntry, detailName, detailText, outcomeName, whoDid } from './utils';
 
 const ALL = 'all';
 
@@ -35,11 +35,18 @@ const Entry = memo<{ entry: NorthCXAuditEntry }>(({ entry }) => (
       <Fact name={'Outcome'} value={outcomeName(entry.outcome)} />
       {entry.target && <Fact name={'On'} value={entry.target} />}
       {Object.entries(entry.detail).map(([name, value]) => (
-        <Fact key={name} name={words(name)} value={detailText(entry.action, name, value)} />
+        <Fact
+          key={name}
+          name={detailName(name, value)}
+          value={detailText(entry.action, name, value)}
+        />
       ))}
       <Fact name={'Entry'} value={`${entry.id} (${entry.action})`} />
     </Facts>
-    <Hint>Nobody can change or delete an entry here. Customers appear under a code.</Hint>
+    <Hint>
+      Nobody can change or delete an entry here. So customers appear under a code, and the text of a
+      note stays with what it is about, for example under Done in the Inbox.
+    </Hint>
   </Pane>
 ));
 

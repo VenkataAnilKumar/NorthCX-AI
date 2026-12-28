@@ -5,7 +5,7 @@
 All of it has to be true. None of it has been checked off yet, except where it says so.
 
 - The example agent's tests passed with the AI model that will be used. So far they ran on Google's free plan, which allows 20 requests a day: see [Tried with real models](../apps/agent-server/docs/model-providers.md#tried-with-real-models).
-- The Docker setup was installed from [the setup guide](./setup.md) on an empty machine, and a refund approval worked there.
+- The Docker setup was installed from [the setup guide](./setup.md) on an empty machine, and a refund approval worked there. So far this was done in an empty setup on the test machine, with demo replies in place of an AI.
 - A backup was restored. This was done with test data.
 - One agent server handles more simultaneous conversations than the first customer is expected to have: compare with [the measurements](./architecture.md#how-it-grows).
 - Someone outside the project tested its security.

@@ -6,6 +6,7 @@ import {
   actionName,
   ACTIONS,
   describeEntry,
+  detailName,
   detailText,
   outcomeName,
   readable,
@@ -87,6 +88,12 @@ describe('details', () => {
     // Other entries use the same name for a number or a list.
     expect(detailText('workspace.memory.erase', 'removed', 0)).toBe('0');
     expect(detailText('connection.check', 'removed', ['find_order'])).toBe('find_order');
+  });
+
+  it('says whether there was a note, not what it said', () => {
+    expect(detailName('note', true)).toBe('Wrote a note');
+    expect(detailName('note', false)).toBe('Wrote a note');
+    expect(detailName('follow_up', 'none')).toBe('Follow up');
   });
 
   it('splits names written together', () => {

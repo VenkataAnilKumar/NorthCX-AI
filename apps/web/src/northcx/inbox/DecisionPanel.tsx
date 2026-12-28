@@ -137,15 +137,15 @@ const DecisionPanel = memo<DecisionPanelProps>(({ item, onDone }) => {
               It did not happen
             </Button>
             <p {...stylex.props(styles.text)}>
-              The action is not run again. The customer is told what you found, and it goes in the
-              audit log with your name.
+              The action is not run again. The customer is told what you found, and the audit log
+              keeps your name and your answer.
             </p>
           </Flexbox>
         )}
         {item.open && !interruption && allowed && (
           <Flexbox gap={12}>
             <label htmlFor={'decision-note'} {...stylex.props(styles.label)}>
-              Note for the audit log. Needed when you reject.
+              Note. Needed when you reject: the agent reads it before it answers the customer.
             </label>
             <TextArea
               autoSize={{ maxRows: 6, minRows: 2 }}
