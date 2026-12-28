@@ -3,7 +3,6 @@ import { betterAuth } from 'better-auth';
 import { memoryAdapter } from 'better-auth/adapters/memory';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { WHATS_NEW_SLUGS } from '../../../src/features/WhatsNew/slugs';
 import { seedTestUser, TEST_USER } from './seedTestUser';
 
 const { query } = vi.hoisted(() => ({ query: vi.fn() }));
@@ -80,7 +79,7 @@ describe('seedTestUser', () => {
     expect(response.headers.get('set-cookie')).toContain('better-auth.session_token');
   });
 
-  it("seeds a returning user who has already seen every What's New announcement", async () => {
+  it('seeds the preferences the app gives a new user', async () => {
     vi.stubEnv('DATABASE_URL', 'postgresql://localhost/e2e-fixture');
     await seedTestUser();
 
@@ -88,8 +87,6 @@ describe('seedTestUser', () => {
     expect(sql).toContain('preference = $9');
 
     const preference = JSON.parse(values[8]);
-    expect(preference.guide.whatsNew).toEqual([...WHATS_NEW_SLUGS]);
-    // The app-created defaults stay, so the client does not lose them.
     expect(preference.guide.topic).toBe(true);
     expect(preference.topicGroupMode).toBe('byTime');
   });

@@ -3,7 +3,6 @@ import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 
 import { DEFAULT_PREFERENCE } from '../../../packages/const/src/user';
-import { WHATS_NEW_SLUGS } from '../../../src/features/WhatsNew/slugs';
 
 const runId = process.env.E2E_RUN_ID || process.env.GITHUB_RUN_ID || 'local';
 const workerId = process.env.CUCUMBER_WORKER_ID || process.env.E2E_WORKER_ID || 'local';
@@ -62,14 +61,8 @@ export async function seedTestUser(): Promise<void> {
     // This is safe because we're using fixed test user credentials
     // Set onboarding as completed to skip onboarding flow in tests
     const onboarding = JSON.stringify({ finishedAt: now, version: 1 });
-    // The scenarios act as a returning user, so every What's New announcement is
-    // already seen: its modal opens on first load once the user has conversations,
-    // and its mask would swallow every click a scenario makes. The rest is the
-    // default a user row gets when the app creates it.
-    const preference = JSON.stringify({
-      ...DEFAULT_PREFERENCE,
-      guide: { ...DEFAULT_PREFERENCE.guide, whatsNew: [...WHATS_NEW_SLUGS] },
-    });
+    // The default a user row gets when the app creates it.
+    const preference = JSON.stringify(DEFAULT_PREFERENCE);
 
     await client.query(
       `INSERT INTO users (id, email, normalized_email, username, full_name, email_verified, onboarding, created_at, updated_at, last_active_at, preference)
