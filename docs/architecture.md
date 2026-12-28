@@ -39,6 +39,7 @@ northcx-ai/
       widget/            website chat
     share/               pages opened from a share link
     workbench/           an assistant's document, opened on a phone
+    site/                the landing page
   packages/              code that two programs share
   config/                settings of the tools: lint, formatting, tests, type check, Vite, patches
   docker-compose/        the Docker setup and the app's Dockerfile
@@ -53,6 +54,8 @@ The top of the repository holds only files that something looks for there, such 
 The lint and test settings are in `config/`, so use the commands in `package.json`, such as `pnpm test-app` and `pnpm lint:northcx`. Oxlint or Vitest started without them would run with their own defaults.
 
 A tab imports only its own folder and `shared`; the linter refuses the rest. [AGENTS.md](../AGENTS.md) says what each file in a tab's folder is for and how to add a tab.
+
+The landing page is plain HTML, CSS and one script, with nothing to build: open `apps/site/index.html` to see it. When it changes on `main`, the workflow in `.github/workflows/site.yml` puts it on GitHub Pages. That needs **Settings → Pages → Source** on GitHub set to **GitHub Actions**. A test keeps its links and figures in step with the documents.
 
 New features on the agent server get their own folder. Its older files stay side by side: regrouping them would change about 2,400 import lines and give people nothing.
 
