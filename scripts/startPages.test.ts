@@ -11,8 +11,8 @@ const pages = readdirSync(path.join(root, 'apps')).flatMap((app) =>
 );
 
 describe('start-up pages', () => {
-  it('finds the pages of the web app and the smaller apps', () => {
-    expect(pages).toHaveLength(5);
+  it('finds the pages of the web app, the smaller apps and the landing page', () => {
+    expect(pages).toHaveLength(6);
   });
 
   it('shows people with an old browser an English page', () => {

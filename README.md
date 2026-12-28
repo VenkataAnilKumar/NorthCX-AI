@@ -22,7 +22,7 @@ NorthCX-AI is the app where your team works alongside customer-service agents. T
 
 <p align="center"><img src="docs/assets/analytics.gif" alt="The Analytics page: conversations, share solved and customer rating compared with the 30 days before, a chart of each day, and the reasons conversations went to a person." width="100%"></p>
 
-<p align="center"><b><a href="docs/assets/northcx-ai-demo.mp4">Watch it all in one video (78 seconds)</a></b><br><sub>Recorded in the real app with invented customers, orders and figures. The agent's replies come from keyword rules, not an AI model.</sub></p>
+<p align="center"><b><a href="apps/site/demo.mp4">Watch it all in one video (78 seconds)</a></b><br><sub>Recorded in the real app with invented customers, orders and figures. The agent's replies come from keyword rules, not an AI model.</sub></p>
 
 ## What you do where
 

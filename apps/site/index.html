@@ -1,0 +1,408 @@
+<!doctype html>
+<html dir="ltr" lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>NorthCX-AI: AI agents for customer service, with your team in charge</title>
+    <meta
+      content="AI agents that answer customers, look up orders and send refunds. When something is risky, they stop and a person on your team decides. Runs on your own server."
+      name="description"
+    />
+    <meta content="AI does the work. You make the call." property="og:title" />
+    <meta
+      content="Customer-service agents that stop and ask your team before anything risky."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://venkataanilkumar.github.io/NorthCX-AI/" property="og:url" />
+    <meta content="https://venkataanilkumar.github.io/NorthCX-AI/share.png" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="#ffffff" name="theme-color" />
+    <link href="favicon.svg" rel="icon" type="image/svg+xml" />
+    <link as="font" crossorigin href="hanken-grotesk.woff2" rel="preload" type="font/woff2" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#top"><img alt="" height="32" src="favicon.svg" width="32" />NorthCX-AI</a>
+        <nav aria-label="Page">
+          <a href="#product">Product</a>
+          <a href="#control">Control</a>
+          <a href="#connections">Connections</a>
+          <a href="#run">Run it</a>
+        </nav>
+        <a class="button small" href="https://github.com/VenkataAnilKumar/NorthCX-AI">View on GitHub</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap hero" id="top">
+        <h1>AI does the work.<br />You make the call.</h1>
+        <div>
+          <p class="lead">
+            NorthCX agents answer your customers, look up orders and send refunds. When something is
+            risky, they stop and a person on your team decides.
+          </p>
+          <p class="actions">
+            <a class="button" href="#run">Run it on your server</a>
+            <a class="button plain" href="#video">Watch the demo</a>
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="try" class="wrap">
+        <div class="stage">
+          <div class="stage-head">
+            <h2 id="try">Try it: the agent may refund up to 100</h2>
+            <div aria-label="What the customer asks for" class="choice" role="group">
+              <button aria-pressed="false" data-ask="60" type="button">Refund of 60</button>
+              <button aria-pressed="true" data-ask="240" type="button">Refund of 240</button>
+            </div>
+          </div>
+          <div class="panels">
+            <div class="panel">
+              <p class="panel-title">Your customer’s chat</p>
+              <div aria-live="polite" class="chat" id="chat">
+                <p class="customer">Where is order 2077?</p>
+                <p class="agent">
+                  <b>AI agent</b>Order 2077 (rain jacket) is delivered. The total was 240.
+                </p>
+                <p class="customer">It leaks. Refund 240 for order 2077.</p>
+                <p class="agent">
+                  <b>AI agent</b>I’ve sent this to a teammate for approval and will confirm as soon as
+                  it’s processed.
+                </p>
+              </div>
+            </div>
+            <div class="panel">
+              <p class="panel-title">Your team’s Inbox</p>
+              <div aria-live="polite" id="inbox">
+                <p class="tag person">Waiting for a decision</p>
+                <h3>Refund for a rain jacket</h3>
+                <dl>
+                  <div><dt>Amount</dt><dd>240</dd></div>
+                  <div><dt>Order</dt><dd>2077, delivered</dd></div>
+                  <div><dt>Why it waits</dt><dd>Refund over 100 needs approval</dd></div>
+                </dl>
+              </div>
+              <form id="decide">
+                <label for="note">Note, needed when you reject</label>
+                <input autocomplete="off" id="note" maxlength="120" type="text" />
+                <div class="actions">
+                  <button class="button" type="submit">Approve</button>
+                  <button class="button plain" disabled id="reject" type="button">Reject</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <p class="fine">A demonstration with an invented customer. Nothing is sent.</p>
+        </div>
+      </section>
+
+      <section class="wrap figures">
+        <div>
+          <p class="figure">34 of 34</p>
+          <p>
+            refunds over the limit waited for a person, in 162 recorded test conversations with real AI
+            models.
+          </p>
+        </div>
+        <div>
+          <p class="figure">46 of 48</p>
+          <p>test conversations passed on Gemini 3.5 Flash-Lite. Both misses led to a fix.</p>
+        </div>
+        <div>
+          <p class="figure">20 a second</p>
+          <p>
+            messages reach one agent server, and 95 of 100 answers take less than 0.2 seconds longer than
+            the AI model needs.
+          </p>
+        </div>
+        <p class="fine">
+          Measured by us in December 2026, with invented customers. See
+          <a
+            href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/apps/agent-server/docs/model-providers.md#tried-with-real-models"
+            >the model tests</a
+          >
+          and
+          <a
+            href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/apps/agent-server/docs/deployment-guide.md#how-much-one-agent-server-handles"
+            >the speed test</a
+          >.
+        </p>
+      </section>
+
+      <section id="product">
+        <div class="wrap row">
+          <div>
+            <h2>Customers can always reach a person</h2>
+            <p>
+              A teammate opens the conversation with everything that was said, and replies in the same
+              chat. When they are done, they can hand it back to the agent.
+            </p>
+          </div>
+          <img
+            alt="The Inbox: a customer asked for a person. The conversation shows the customer, the AI agent in teal and a teammate’s reply in amber."
+            height="820"
+            loading="lazy"
+            src="handoff.webp"
+            width="1104"
+          />
+        </div>
+        <div class="wrap row flip">
+          <div>
+            <h2>A change goes live only after its tests pass</h2>
+            <p>
+              Tell an agent what to do in plain words. NorthCX marks what changes for customers and runs
+              the test conversations. If something is wrong later, you go back in one step.
+            </p>
+          </div>
+          <img
+            alt="A new version of the support agent. Changed words are marked, 17 of 17 needed tests passed, and it is ready to go live."
+            height="640"
+            loading="lazy"
+            src="release.webp"
+            width="930"
+          />
+        </div>
+        <div class="wrap row">
+          <div>
+            <h2>See what agents solve, and what they can’t</h2>
+            <p>
+              Every rate says what it is a share of and how it changed. You also see why conversations
+              went to a person, and which questions had no answer in your documents.
+            </p>
+          </div>
+          <img
+            alt="Analytics: 222 conversations, 72 percent solved by the agent, a customer rating of 4.2, and a chart of conversations each day."
+            height="956"
+            loading="lazy"
+            src="analytics.webp"
+            width="1422"
+          />
+        </div>
+        <p class="wrap fine">Screens from the real app. Customers, orders and figures are invented.</p>
+      </section>
+
+      <section class="wrap" id="video">
+        <h2>Watch it all in 78 seconds</h2>
+        <video controls playsinline poster="demo.webp" preload="none" src="demo.mp4" width="1920" height="1080">
+          <a href="demo.mp4">Open the video</a>
+        </video>
+        <p class="fine">
+          Recorded in the real app. The replies come from keyword rules, not an AI model. No sound.
+        </p>
+      </section>
+
+      <section class="wrap" id="features">
+        <h2>Everything your team needs, in one app</h2>
+        <div class="columns">
+          <div>
+            <h3>Work</h3>
+            <dl>
+              <dt>Inbox</dt>
+              <dd>Decisions, customers who want a person, and replies you want to check first.</dd>
+              <dt>Conversations</dt>
+              <dd>Search what was said and see how each one ended.</dd>
+              <dt>Customers</dt>
+              <dd>One record for each customer. Download or delete their data.</dd>
+            </dl>
+          </div>
+          <div>
+            <h3>Build</h3>
+            <dl>
+              <dt>Agents</dt>
+              <dd>Start from one of 15 ready-made agents and change it in plain words.</dd>
+              <dt>Knowledge</dt>
+              <dd>The documents agents answer from, and which are out of date.</dd>
+              <dt>Simulations</dt>
+              <dd>Test conversations, including attacks.</dd>
+              <dt>Automations</dt>
+              <dd>Jobs on a schedule, or started by another system.</dd>
+            </dl>
+          </div>
+          <div>
+            <h3>Improve</h3>
+            <dl>
+              <dt>Quality</dt>
+              <dd>Review conversations against your scorecard and write coaching notes.</dd>
+              <dt>Analytics</dt>
+              <dd>Your figures next to the period before.</dd>
+              <dt>Alerts</dt>
+              <dd>An email when answers or actions fail.</dd>
+              <dt>AI costs</dt>
+              <dd>What each model cost, with a daily limit.</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="control">
+        <div class="wrap">
+          <h2>Nothing risky happens without you</h2>
+          <ul>
+            <li>
+              <h3>Risky actions wait</h3>
+              <p>Nothing happens until a person decides. An approved action runs once.</p>
+            </li>
+            <li>
+              <h3>When in doubt, it stops</h3>
+              <p>If a check cannot run, the action does not happen.</p>
+            </li>
+            <li>
+              <h3>One rule for every agent</h3>
+              <p>Write a policy once, such as no refund above 500. A second person approves it.</p>
+            </li>
+            <li>
+              <h3>Customer details stay hidden</h3>
+              <p>Showing a customer’s reference needs a written reason.</p>
+            </li>
+            <li>
+              <h3>Each person has a role</h3>
+              <p>It decides what they may do. Remove somebody and their access ends at once.</p>
+            </li>
+            <li>
+              <h3>Every decision is on record</h3>
+              <p>The audit log names who did what, and can check that nobody has changed it.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="connections">
+        <h2>Works where your customers write</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Connects to</th>
+              <th scope="col">What agents do there</th>
+              <th scope="col">Tested so far with</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Your website</th>
+              <td>Answer in a chat on any page</td>
+              <td>A small test shop</td>
+            </tr>
+            <tr>
+              <th scope="row">Email</th>
+              <td>Reply in the same thread</td>
+              <td>A test mail server</td>
+            </tr>
+            <tr>
+              <th scope="row">Texts and WhatsApp</th>
+              <td>Answer customers who write first</td>
+              <td>Stand-ins for Twilio and Meta</td>
+            </tr>
+            <tr>
+              <th scope="row">WooCommerce</th>
+              <td>Look up a customer’s own order, ask for a refund</td>
+              <td>A real shop, with a stand-in for payments</td>
+            </tr>
+            <tr>
+              <th scope="row">Other systems, through MCP</th>
+              <td>Use the actions you tick</td>
+              <td>Two test servers</td>
+            </tr>
+            <tr>
+              <th scope="row">AI models</th>
+              <td>Claude, Gemini, or one on your own server</td>
+              <td>Gemini, on its free plan</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap run" id="run">
+        <div>
+          <h2>Run it on your own server</h2>
+          <p>
+            Conversations and customer data stay in your databases. Only the AI model and the systems you
+            connect get what they need for an answer.
+          </p>
+          <p>
+            You need Docker with Compose and about 8 GB of free memory. No AI key yet? Demo mode answers
+            with keyword rules, so you can try the whole app first.
+          </p>
+          <p class="actions">
+            <a
+              class="button"
+              href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/docs/setup.md#run-it-in-docker"
+              >Open the setup guide</a
+            >
+          </p>
+        </div>
+        <div class="code">
+          <button id="copy" type="button">Copy</button>
+          <pre tabindex="0"><code id="commands">git clone https://github.com/VenkataAnilKumar/NorthCX-AI.git
+cd NorthCX-AI/docker-compose/deploy
+cp .env.example .env
+# fill in .env as the setup guide says, then:
+docker compose build
+docker compose up -d --wait</code></pre>
+        </div>
+      </section>
+
+      <section class="wrap questions">
+        <h2>Questions</h2>
+        <div>
+          <details>
+            <summary>Can I use it with real customers today?</summary>
+            <p>
+              Not yet. This is version 0.1.0 and it is not released. It has not been used by a real
+              service team or tested by an outside security firm.
+              <a href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/docs/next-steps.md"
+                >What is left</a
+              >
+              lists every step.
+            </p>
+          </details>
+          <details>
+            <summary>What does an agent do on its own?</summary>
+            <p>
+              It answers questions, looks things up and does what you allow, such as refunds up to 100.
+              You set the limits for each agent, and policies for all of them.
+            </p>
+          </details>
+          <details>
+            <summary>Can a person check every reply first?</summary>
+            <p>
+              Yes. Switch it on for an agent, and each reply waits in the Inbox until someone sends it,
+              changes it or holds it back.
+            </p>
+          </details>
+          <details>
+            <summary>Does our team need to write code?</summary>
+            <p>
+              Not to work with agents: instructions, tests, policies and approvals are all in the app.
+              Someone technical is needed to install NorthCX and to add the chat to your website.
+            </p>
+          </details>
+          <details>
+            <summary>Do you also help our own staff?</summary>
+            <p>Yes. Your team gets its own AI assistants, tasks and files in the same app.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="logo"><img alt="" height="32" src="favicon.svg" width="32" />NorthCX-AI</p>
+        <nav aria-label="More">
+          <a href="https://github.com/VenkataAnilKumar/NorthCX-AI">GitHub</a>
+          <a href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/docs/setup.md">Setup guide</a>
+          <a href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/docs/architecture.md">How it is built</a>
+          <a href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/docs/changelog.md">Changelog</a>
+          <a href="https://github.com/VenkataAnilKumar/NorthCX-AI/blob/main/LICENSE">Licence</a>
+        </nav>
+        <p class="fine">Version 0.1.0, not released yet. This page sets no cookies and tracks nobody.</p>
+      </div>
+    </footer>
+  </body>
+</html>
