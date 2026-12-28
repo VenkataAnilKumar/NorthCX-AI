@@ -13,7 +13,7 @@ user-invocable: false
 
 ## Copy Tone
 
-Write strings to the `Voice & Content` section of `DESIGN.md`. A notice about a limit, a charge or an error titles the next step and states the situation without judgment; it never presents the user's own choice (their API key, plan or settings) as the problem, nor says what the user's own key or money pays for. A run-fee notice says "Top up or upgrade to keep running agents" over "Besides your API key, running agents in NorthCX’s cloud carries a run fee of $0.01 per task", not "Not enough credits: the agent run fee applies even with your own API key" or "Your API key covers model usage". "only", "even" and "still" attached to the user's choice usually signal that blame.
+Write strings to the `Voice & Content` section of `docs/design.md`. A notice about a limit, a charge or an error titles the next step and states the situation without judgment; it never presents the user's own choice (their API key, plan or settings) as the problem, nor says what the user's own key or money pays for. A run-fee notice says "Top up or upgrade to keep running agents" over "Besides your API key, running agents in NorthCX’s cloud carries a run fee of $0.01 per task", not "Not enough credits: the agent run fee applies even with your own API key" or "Your API key covers model usage". "only", "even" and "still" attached to the user's choice usually signal that blame.
 
 ## Key Naming Convention
 

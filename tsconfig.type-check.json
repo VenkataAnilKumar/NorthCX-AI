@@ -9,7 +9,6 @@
     "temp",
     ".temp",
     "e2e/**",
-    "knip.ts",
     "apps/server/src/routers/lambda/aiAgent/hetero.control.integration.test.ts"
   ],
   "extends": "./tsconfig.json"

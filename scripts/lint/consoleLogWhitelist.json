@@ -1,5 +1,5 @@
 {
-  "files": ["drizzle.config.ts"],
+  "files": ["packages/database/drizzle.config.ts"],
   "patterns": [
     "scripts/**",
     "**/*.test.ts",

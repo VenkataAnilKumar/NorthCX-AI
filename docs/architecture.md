@@ -30,8 +30,8 @@ NorthCX-AI is one product made of separate modules, running as four programs. It
 ```
 northcx-ai/
   apps/
-    web/src/             the app people open
-      northcx/           one folder per tab, and shared/, their only door to the rest of the app
+    web/                 the app people open: its start pages and build settings
+      src/northcx/       one folder per tab, and shared/, their only door to the rest of the app
     server/              the app's server
       src/northcx/       the same folder names
     agent-server/        customer agents, in Python
@@ -46,7 +46,7 @@ northcx-ai/
   e2e/                   tests that click through the app
 ```
 
-The web app's dependencies, its Vite settings, `index*.html` and `public/` are at the top of the repository, because the app server and the smaller apps are built with them too.
+The top of the repository holds only what a tool or GitHub looks for there. The web app's dependencies (`package.json`) and `public/` are there too, because the app server and the smaller apps are built with them.
 
 A tab imports only its own folder and `shared`; the linter refuses the rest. [AGENTS.md](../AGENTS.md) says what each file in a tab's folder is for and how to add a tab.
 

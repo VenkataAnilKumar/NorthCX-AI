@@ -7,8 +7,6 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useChatStore } from '../../store';
 
-vi.mock('zustand/traditional');
-
 beforeEach(() => {
   vi.clearAllMocks();
   useChatStore.setState(

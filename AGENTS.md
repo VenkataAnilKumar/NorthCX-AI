@@ -100,4 +100,4 @@ Tests, lint and type-check do not show that a screen works. After a change peopl
 
 Before reviewing a PR / diff / branch change, read the **deep-review** skill. Ordinary review requests use its light mode (one independent reviewer against the dimension quick checklists); the full multi-subagent deep mode runs only on explicit invocation.
 
-When designing or reviewing user-facing flows (empty/loading/error states, confirmations, async feedback, button hierarchy, lists at scale, pickers), read the `ux` skill for behaviour and [`DESIGN.md`](./DESIGN.md) for colours, type and wording.
+When designing or reviewing user-facing flows (empty/loading/error states, confirmations, async feedback, button hierarchy, lists at scale, pickers), read the `ux` skill for behaviour and [`docs/design.md`](./docs/design.md) for colours, type and wording.

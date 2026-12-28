@@ -7,10 +7,10 @@ import type { PluginOption, ViteDevServer } from 'vite';
 import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-import { canvasRuntimeEntries } from './plugins/vite/canvasRuntime';
-import { customBrandingLoadingScreen } from './plugins/vite/customBrandingLoadingScreen';
-import { viteEnvRestartKeys } from './plugins/vite/envRestartKeys';
-import { northcxUiImportSources } from './plugins/vite/northcxUiImports';
+import { canvasRuntimeEntries } from '../../plugins/vite/canvasRuntime';
+import { customBrandingLoadingScreen } from '../../plugins/vite/customBrandingLoadingScreen';
+import { viteEnvRestartKeys } from '../../plugins/vite/envRestartKeys';
+import { northcxUiImportSources } from '../../plugins/vite/northcxUiImports';
 import {
   createSharedRolldownOutput,
   sharedModulePreload,
@@ -21,14 +21,16 @@ import {
   sharedRendererDedupe,
   sharedRendererDefine,
   sharedRendererPlugins,
-} from './plugins/vite/sharedRendererConfig';
-import { createViteWatchOptions } from './plugins/vite/watchOptions';
+} from '../../plugins/vite/sharedRendererConfig';
+import { createViteWatchOptions } from '../../plugins/vite/watchOptions';
+import { workbenchDevShell } from '../../plugins/vite/workbenchDevShell';
 
+const repoRoot = path.resolve(__dirname, '../..');
 const isMobile = process.env.MOBILE === 'true';
 const isAuth = process.env.AUTH === 'true';
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development';
 
-Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
+Object.assign(process.env, loadEnv(mode, repoRoot, ''));
 
 const isDev = process.env.NODE_ENV !== 'production';
 const platform = isAuth ? 'auth' : isMobile ? 'mobile' : 'web';
@@ -117,8 +119,13 @@ const devPort = isMobile
 export default defineConfig({
   base: isDev ? '/' : process.env.VITE_CDN_BASE || (isAuth ? '/_spa-auth/' : '/_spa/'),
   build: {
+    // Outside this folder, so Vite does not empty it unless told to.
+    emptyOutDir: true,
     modulePreload: sharedModulePreload,
-    outDir: isAuth ? 'dist/auth' : isMobile ? 'dist/mobile' : 'dist/desktop',
+    outDir: path.resolve(
+      repoRoot,
+      isAuth ? 'dist/auth' : isMobile ? 'dist/mobile' : 'dist/desktop',
+    ),
     reportCompressedSize: false,
     rolldownOptions: {
       ...(enableViteDevTools && { devtools: {} }),
@@ -144,6 +151,7 @@ export default defineConfig({
   define: {
     ...sharedRendererDefine({ isMobile, isElectron: false }),
   },
+  envDir: repoRoot,
   experimental: {
     bundledDev: false,
   },
@@ -194,6 +202,7 @@ export default defineConfig({
         },
       },
     customBrandingLoadingScreen(),
+    isDev && workbenchDevShell(repoRoot),
     viteEnvRestartKeys(['APP_URL']),
     enableViteDevTools &&
       DevTools({
@@ -366,6 +375,8 @@ export default defineConfig({
         },
       }),
   ].filter(Boolean) as PluginOption[],
+  publicDir: path.resolve(repoRoot, 'public'),
+  root: __dirname,
 
   server: {
     cors: true,
@@ -390,14 +401,10 @@ export default defineConfig({
       // Pre-transform entry modules; Vite follows their static imports on demand.
       // Whole-tree globs also compile lazy routes, tests and server-only packages.
       clientFiles: [
-        './apps/web/src/spa/entry.auth.tsx',
-        ...(isAuth
-          ? []
-          : [
-              isMobile ? './apps/web/src/spa/entry.mobile.tsx' : './apps/web/src/spa/entry.web.tsx',
-            ]),
+        './src/spa/entry.auth.tsx',
+        ...(isAuth ? [] : [isMobile ? './src/spa/entry.mobile.tsx' : './src/spa/entry.web.tsx']),
       ],
     },
-    watch: createViteWatchOptions([__dirname]),
+    watch: createViteWatchOptions([repoRoot]),
   },
 });

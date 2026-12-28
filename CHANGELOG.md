@@ -44,6 +44,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 ### Changed
 
 - **For whoever changes the code:** the web app moved from `src/` to `apps/web/src/`, next to the other programs. Nothing changes in the app or its settings. In a copy of the code you already have, delete a `src/` folder that is left behind if it only holds generated files. [How it is built](./docs/architecture.md) shows the layout.
+- **For whoever changes the code:** the top folder is tidier. The web app's start pages and build settings are in `apps/web`, the design guide is `docs/design.md`, and the settings for development with Docker are in `docker-compose/dev/app.env.example`. Settings that nothing used are gone, with those for other AI coding tools.
 - The load tool (`python -m northcx.loadtest`) counts a refused request as failed, and says whose event loop it measured. What one agent server handled is in [its deployment guide](./apps/agent-server/docs/deployment-guide.md#how-much-one-agent-server-handles).
 - In Docker, automations, alerts, reading email, sending again and clean-up run in a program of their own (`agent-worker`), so they cannot slow a conversation. The rate limits are now kept in the database, for both. Outside Docker one program still does everything, unless you set `NORTHCX_ROLE`.
 - What started an automation run, such as an event or an order from another system, is no longer kept once the run is over. The upgrade clears it from old runs. Email addresses, phone numbers and card numbers in it are hidden before an assistant reads it.

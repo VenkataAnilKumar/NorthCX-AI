@@ -61,7 +61,7 @@ describe('customBrandingLoadingScreen', () => {
       BRANDING_NAME: 'AI Workstation',
     }));
     const handler = await loadHandler();
-    const html = readFileSync(path.resolve(__dirname, '../../index.html'), 'utf8');
+    const html = readFileSync(path.resolve(__dirname, '../../apps/web/index.html'), 'utf8');
 
     const result = handler(html);
     expect(result).not.toContain('<svg');

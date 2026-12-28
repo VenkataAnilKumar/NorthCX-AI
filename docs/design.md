@@ -79,7 +79,7 @@ When base-ui has the component, use it — don't reach for the root version, and
 
 Default control height is 36px (`controlHeight`); use `controlHeightSM` 28px and `controlHeightLG` 40px for the other sizes. One primary (`colorPrimary` fill) per view for the most important action, default (surface fill + `colorBorder`) for ordinary actions, text/link for low-emphasis, and danger (`colorError`) for destructive actions. Hover and active states step through the `colorFill*` / `color{Name}Hover` ramps; disabled uses `colorTextQuaternary` text with a not-allowed cursor. Every interactive element shows a visible focus ring at `:focus-visible`.
 
-Use StyleX with the theme tokens for new SPA styles. Follow the [React styling guide](.agents/skills/react/SKILL.md#styling) for dynamic values, existing styles and migration exceptions.
+Use StyleX with the theme tokens for new SPA styles. Follow the [React styling guide](../.agents/skills/react/SKILL.md#styling) for dynamic values, existing styles and migration exceptions.
 
 ## Voice & Content
 

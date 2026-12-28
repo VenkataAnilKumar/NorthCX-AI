@@ -132,7 +132,7 @@ entry and rebuild (\~2s). Size ≈ 17MB JS + 0.3MB CSS (fine from disk).
 - The require shim throws with the module name when an import isn't in the runtime —
   that's the "add to entry.mjs and rebuild" signal, not a template bug.
 - `Text type` accepts only `secondary|success|warning|danger|info`; `Tag color` has
-  no `primary` (DESIGN.md "Applying tokens in components").
+  no `primary` (docs/design.md "Applying tokens in components").
 
 ## Design bar (same as production surfaces)
 

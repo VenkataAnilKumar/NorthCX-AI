@@ -7,7 +7,7 @@ import {
   browserBundleRestrictedImportPaths,
   performanceRestrictedImportPaths,
   performanceRestrictedImportPatterns,
-} from './lint.bundleBoundaries.mjs';
+} from './scripts/lint/bundleBoundaries.mjs';
 import { iconSizeOverrides } from './scripts/iconSizeToken/oxlint.mjs';
 import { stylexMigrationOverrides } from './scripts/stylexMigration/oxlint.mjs';
 

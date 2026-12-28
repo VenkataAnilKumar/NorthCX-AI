@@ -13,11 +13,11 @@ This file is the **index**: the design values and interaction principles below a
 conceptual layer; the execution checklists live in per-module reference files (see
 **Checklist modules**). Each checklist item is tagged with the design value(s) it serves.
 
-## What lives where: DESIGN.md vs this skill
+## What lives where: docs/design.md vs this skill
 
 Two documents, two jobs — don't duplicate; cross-reference.
 
-- **[`DESIGN.md`](../../../DESIGN.md)** — the design **system**: what the product looks
+- **[`docs/design.md`](../../../docs/design.md)** — the design **system**: what the product looks
   and sounds like. Themeable tokens (color, typography, elevation, radius), the component
   inventory, and Voice & Content (wording, tone). Reach for it when you need a token
   value, a component, or copy tone.
@@ -26,7 +26,7 @@ Two documents, two jobs — don't duplicate; cross-reference.
   formatting, draft safety, action flow & momentum, button hierarchy, entity lifecycle,
   capability guardrails, progressive disclosure.
 
-Rule of thumb: **static look & wording → DESIGN.md; dynamic behavior → this skill.** For
+Rule of thumb: **static look & wording → docs/design.md; dynamic behavior → this skill.** For
 component/styling choices see **react**; for imperative modal wiring see **modal**.
 
 ## Design values
@@ -166,5 +166,5 @@ Use this scan to identify applicable checks, then read the linked module for its
 - **ux-audit** — a repeatable, _Designing Interfaces_-benchmarked audit of one surface; run
   it to find gaps and land them back into these checklists.
 - **modal** — imperative `createModal` state-machine wiring for confirm/progress/done.
-- **DESIGN.md** (Voice & Content) — wording for confirm / done / empty / error states.
+- **docs/design.md** (Voice & Content) — wording for confirm / done / empty / error states.
 - **react** — component priority, `Button` usage, styling.

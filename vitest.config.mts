@@ -150,7 +150,6 @@ export default defineConfig({
         '**/cypress/**',
         '**/.{idea,git,cache,output,temp}/**',
         '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-        '__mocks__/**',
         '**/packages/**',
         // just ignore the migration code
         // we will use pglite in the future

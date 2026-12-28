@@ -17,6 +17,15 @@ The build is set to use up to 8 GB of memory.
 
 NorthCX-AI is two programs in one repository: the app, and the agent server in `apps/agent-server`, which runs the customer agents, approvals and audit log. They share one `.env` and start with one command.
 
+To change the code without installing the databases yourself, let Docker run PostgreSQL, Redis, file storage and web search:
+
+```bash
+cp docker-compose/dev/.env.example docker-compose/dev/.env
+pnpm dev:docker
+```
+
+`docker-compose/dev/app.env.example` has the settings that match them. Never use its passwords on a server other people can reach.
+
 To run everything in Docker instead, databases and file storage included, go to [Run it in Docker](#run-it-in-docker).
 
 ## 1. Settings

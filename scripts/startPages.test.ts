@@ -4,20 +4,17 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const root = path.resolve(import.meta.dirname, '..');
-const pages = [
-  ...readdirSync(root).filter((file) => /^index.*\.html$/.test(file)),
-  ...readdirSync(path.join(root, 'apps'))
-    .map((app) => `apps/${app}/index.html`)
-    .filter((file) => {
-      try {
-        return readFileSync(path.join(root, file)).length > 0;
-      } catch {
-        return false;
-      }
-    }),
-];
+const pages = readdirSync(path.join(root, 'apps')).flatMap((app) =>
+  readdirSync(path.join(root, 'apps', app))
+    .filter((file) => /^index.*\.html$/.test(file))
+    .map((file) => `apps/${app}/${file}`),
+);
 
 describe('start-up pages', () => {
+  it('finds the pages of the web app and the smaller apps', () => {
+    expect(pages).toHaveLength(5);
+  });
+
   it('shows people with an old browser an English page', () => {
     const html = readFileSync(path.join(root, 'public/not-compatible.html'), 'utf8');
 

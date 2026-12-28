@@ -71,7 +71,7 @@ const resolveServerPort = async (): Promise<number> => {
 /**
  * Resolve the port for the Vite dev server this orchestrator spawns and expose
  * it to children via env: the mode-specific listen var consumed by
- * vite.config.ts, plus VITE_DEV_PORT — the single contract the server reads to
+ * apps/web/vite.config.ts, plus VITE_DEV_PORT — the single contract the server reads to
  * locate the Vite dev server (no fs port file involved).
  */
 const resolveVitePortEnv = async (): Promise<number> => {

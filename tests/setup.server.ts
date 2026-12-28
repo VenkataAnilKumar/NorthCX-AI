@@ -27,7 +27,10 @@ vi.mock('@/auth', () => ({
     },
   },
 }));
-vi.mock('zustand/traditional');
+vi.mock('zustand/traditional', async (importOriginal) => {
+  const { resettingStores } = await import('./mocks/zustandTraditional');
+  return resettingStores(await importOriginal());
+});
 
 await i18n.init({
   defaultNS: 'common',

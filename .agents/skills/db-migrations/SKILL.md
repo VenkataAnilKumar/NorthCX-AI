@@ -180,7 +180,7 @@ If you run `bunx drizzle-kit generate` directly (e.g. `--custom`), it skips the 
 For migrations that don't involve Drizzle schema changes (e.g. enabling PostgreSQL extensions), use the `--custom` flag:
 
 ```bash
-bunx drizzle-kit generate --custom --name=enable_pg_search
+bunx drizzle-kit generate --config packages/database/drizzle.config.ts --custom --name=enable_pg_search
 ```
 
 This generates an empty SQL file and properly updates `_journal.json` and snapshot. Then edit the generated SQL file to add your custom SQL:

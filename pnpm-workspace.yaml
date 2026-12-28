@@ -6,7 +6,6 @@ enablePrePostScripts: true
 publicHoistPattern:
   - '*@umijs/lint*'
   - '*changelog*'
-  - '*commitlint*'
   - '*eslint*'
   - '*postcss*'
   - '*prettier*'
