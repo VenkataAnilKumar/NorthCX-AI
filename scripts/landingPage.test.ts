@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -43,6 +43,18 @@ describe('landing page', () => {
           heading,
         );
     }
+  });
+
+  it('calls its example businesses examples, and names ready-made agents that exist', () => {
+    const library = path.join(root, 'apps/agent-server/northcx/template_library');
+    const titles = readdirSync(library)
+      .filter((file) => file.endsWith('.yaml'))
+      .map((file) => /^title: "?([^"\n]+)/m.exec(readFileSync(path.join(library, file), 'utf8'))?.[1]);
+    const named = [...html.matchAll(/Ready-made agent “([^”]+)”/g)].map(([, title]) => title);
+
+    expect(named).toHaveLength(3);
+    expect(named.filter((title) => !titles.includes(title))).toEqual([]);
+    expect(html).toContain('Invented examples, not customers of ours.');
   });
 
   it('shows the figures the documents give', () => {

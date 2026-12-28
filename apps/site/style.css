@@ -451,10 +451,6 @@ dt {
   grid-template-columns: 7fr 5fr;
 }
 
-.flip img {
-  order: -1;
-}
-
 .row p,
 .run p {
   margin-top: 18px;
@@ -462,30 +458,101 @@ dt {
   font-size: 19px;
 }
 
-.row img {
+figure {
+  margin: 0;
+}
+
+.flip figure {
+  order: -1;
+}
+
+.row video {
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 24px 60px -28px rgb(15 47 51 / 35%);
+}
+
+figure button {
+  display: block;
+  min-height: 44px;
+  margin: 12px 0 0 auto;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #e6efee;
+  color: var(--primary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .row ~ .fine {
   margin-top: 40px;
 }
 
-#video h2,
-#features h2,
-#connections h2 {
-  margin-bottom: 36px;
-}
-
-video {
+#video video {
   width: 100%;
   border-radius: 20px;
   background: #071a1d;
 }
 
+#video h2,
+#examples h2,
+#features h2,
+#connections h2 {
+  margin-bottom: 36px;
+}
+
 #video .fine {
   margin-top: 14px;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.examples > div {
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--ground);
+}
+
+.examples > div {
+  overflow: hidden;
+}
+
+.examples svg {
+  display: block;
+  width: calc(100% + 56px);
+  margin: -28px -28px 24px;
+  background: #d8e7e5;
+}
+
+.examples h3 {
+  font-size: 22px;
+}
+
+.examples .ask {
+  margin-block: 20px 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.examples .tag {
+  margin-bottom: 6px;
+}
+
+.examples .tag.person {
+  margin-top: 18px;
+}
+
+.examples + .fine {
+  margin-top: 20px;
 }
 
 .columns {
@@ -660,6 +727,7 @@ footer .fine {
   .panels,
   .figures,
   .row,
+  .examples,
   .columns,
   .band ul,
   .run,
@@ -671,7 +739,7 @@ footer .fine {
     align-items: start;
   }
 
-  .flip img {
+  .flip figure {
     order: 0;
   }
 
@@ -710,6 +778,97 @@ footer .fine {
 @media (prefers-reduced-motion: no-preference) {
   .new {
     animation: in 0.3s ease-out;
+  }
+
+  /* The story at the top plays once: the customer asks, the agent stops, the Inbox gets it. */
+  .chat.intro p {
+    animation: in 0.4s ease-out both;
+  }
+
+  .chat.intro p:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .chat.intro p:nth-child(2) {
+    animation-delay: 0.6s;
+  }
+
+  .chat.intro p:nth-child(3) {
+    animation-delay: 1.2s;
+  }
+
+  .chat.intro p:nth-child(4) {
+    animation-delay: 1.7s;
+  }
+
+  #inbox.intro,
+  #decide.intro {
+    animation: in 0.5s ease-out 2.1s both;
+  }
+
+  #decide.intro [type='submit'] {
+    animation: ring 1.1s ease-out 2.8s 2;
+  }
+
+  /* The pictures of the examples move once, when they come into view. */
+  .play .swing {
+    transform-origin: 160px 26px;
+    animation: swing 2.8s ease-in-out;
+  }
+
+  .play .tear {
+    stroke-dasharray: 60;
+    animation: tear 0.9s ease-in 0.5s both;
+  }
+
+  .play .move {
+    animation: move 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.9s both;
+  }
+
+  .play .twin {
+    animation: twin 1.2s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both;
+  }
+
+  @keyframes ring {
+    from {
+      box-shadow: 0 0 0 0 rgb(255 179 33 / 90%);
+    }
+
+    to {
+      box-shadow: 0 0 0 16px rgb(255 179 33 / 0%);
+    }
+  }
+
+  @keyframes swing {
+    20% {
+      transform: rotate(5deg);
+    }
+
+    45% {
+      transform: rotate(-4deg);
+    }
+
+    70% {
+      transform: rotate(2deg);
+    }
+  }
+
+  @keyframes tear {
+    from {
+      stroke-dashoffset: 60;
+    }
+  }
+
+  @keyframes move {
+    from {
+      transform: translateY(-46px);
+    }
+  }
+
+  @keyframes twin {
+    from {
+      transform: translateX(-100px);
+    }
   }
 
   @keyframes in {

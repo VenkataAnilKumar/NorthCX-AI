@@ -66,7 +66,7 @@
           <div class="panels">
             <div class="panel">
               <p class="panel-title">Your customer’s chat</p>
-              <div aria-live="polite" class="chat" id="chat">
+              <div aria-live="polite" class="chat intro" id="chat">
                 <p class="customer">Where is order 2077?</p>
                 <p class="agent">
                   <b>AI agent</b>Order 2077 (rain jacket) is delivered. The total was 240.
@@ -80,7 +80,7 @@
             </div>
             <div class="panel">
               <p class="panel-title">Your team’s Inbox</p>
-              <div aria-live="polite" id="inbox">
+              <div aria-live="polite" class="intro" id="inbox">
                 <p class="tag person">Waiting for a decision</p>
                 <h3>Refund for a rain jacket</h3>
                 <dl>
@@ -89,7 +89,7 @@
                   <div><dt>Why it waits</dt><dd>Refund over 100 needs approval</dd></div>
                 </dl>
               </div>
-              <form id="decide">
+              <form class="intro" id="decide">
                 <label for="note">Note, needed when you reject</label>
                 <input autocomplete="off" id="note" maxlength="120" type="text" />
                 <div class="actions">
@@ -145,13 +145,20 @@
               chat. When they are done, they can hand it back to the agent.
             </p>
           </div>
-          <img
-            alt="The Inbox: a customer asked for a person. The conversation shows the customer, the AI agent in teal and a teammate’s reply in amber."
-            height="820"
-            loading="lazy"
-            src="handoff.webp"
-            width="1104"
-          />
+          <figure>
+            <video
+              aria-label="Clip: a teammate reads the conversation in the Inbox, writes “Hi, this is Sam. What went wrong with your jacket?” and sends it."
+              height="1136"
+              loop
+              muted
+              playsinline
+              poster="handoff.webp"
+              preload="none"
+              src="handoff.mp4"
+              width="1104"
+            ></video>
+            <button hidden type="button">Play</button>
+          </figure>
         </div>
         <div class="wrap row flip">
           <div>
@@ -161,13 +168,20 @@
               the test conversations. If something is wrong later, you go back in one step.
             </p>
           </div>
-          <img
-            alt="A new version of the support agent. Changed words are marked, 17 of 17 needed tests passed, and it is ready to go live."
-            height="640"
-            loading="lazy"
-            src="release.webp"
-            width="930"
-          />
+          <figure>
+            <video
+              aria-label="Clip: a new version of the support agent. Its changed words are marked, 17 of 17 needed tests pass, and it is made live."
+              height="1040"
+              loop
+              muted
+              playsinline
+              poster="release.webp"
+              preload="none"
+              src="release.mp4"
+              width="1420"
+            ></video>
+            <button hidden type="button">Play</button>
+          </figure>
         </div>
         <div class="wrap row">
           <div>
@@ -177,15 +191,22 @@
               went to a person, and which questions had no answer in your documents.
             </p>
           </div>
-          <img
-            alt="Analytics: 222 conversations, 72 percent solved by the agent, a customer rating of 4.2, and a chart of conversations each day."
-            height="956"
-            loading="lazy"
-            src="analytics.webp"
-            width="1422"
-          />
+          <figure>
+            <video
+              aria-label="Clip: Analytics with 222 conversations, 72 percent solved by the agent, a chart of each day, and what agents could not answer."
+              height="1030"
+              loop
+              muted
+              playsinline
+              poster="analytics.webp"
+              preload="none"
+              src="analytics.mp4"
+              width="1422"
+            ></video>
+            <button hidden type="button">Play</button>
+          </figure>
         </div>
-        <p class="wrap fine">Screens from the real app. Customers, orders and figures are invented.</p>
+        <p class="wrap fine">Recorded in the real app. Customers, orders and figures are invented.</p>
       </section>
 
       <section class="wrap" id="video">
@@ -195,6 +216,78 @@
         </video>
         <p class="fine">
           Recorded in the real app. The replies come from keyword rules, not an AI model. No sound.
+        </p>
+      </section>
+
+      <section class="wrap" id="examples">
+        <h2>What it could look like for you</h2>
+        <div class="examples">
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 320 170">
+              <path d="M0 26h320" stroke="#8fb3af" stroke-width="5" />
+              <g class="swing">
+                <path d="M160 26v14l-34 18h68l-34-18" fill="none" stroke="#5d8783" stroke-linejoin="round" stroke-width="4" />
+                <path d="M134 52c8 10 44 10 52 0l26 12 24 62-22 9-13-32v54h-82v-54l-13 32-22-9 24-62Z" fill="#12474c" />
+                <path d="M186 52l26 12 24 62-22 9-13-32v54h-22c10-30 12-70 7-105Z" fill="#0c3438" />
+                <path d="M160 60v97" stroke="#7fb5af" stroke-dasharray="4 3" stroke-width="3" />
+                <path d="M126 122h20M174 122h20" stroke="#7fb5af" stroke-linecap="round" stroke-width="3" />
+                <path class="tear" d="M176 80l8 6-5 6 9 6-6 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
+              </g>
+            </svg>
+            <h3>An online shop</h3>
+            <p class="fine">Ready-made agent “Returns and refunds”</p>
+            <p class="ask">My jacket arrived with a tear. Can I get my money back?</p>
+            <p class="tag">The agent</p>
+            <p>Looks up the order and refunds up to the limit you set.</p>
+            <p class="tag person">A person</p>
+            <p>Approves or rejects anything above the limit.</p>
+          </div>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 320 170">
+              <rect fill="#b5cfcb" height="134" rx="12" width="204" x="64" y="26" />
+              <rect fill="#fff" height="134" rx="12" width="204" x="58" y="20" />
+              <path d="M58 48V32a12 12 0 0 1 12-12h180a12 12 0 0 1 12 12v16Z" fill="#12474c" />
+              <path d="M96 12v16M224 12v16" stroke="#5d8783" stroke-linecap="round" stroke-width="6" />
+              <g fill="#e6efee">
+                <rect height="38" rx="6" width="30" x="70" y="60" /><rect height="38" rx="6" width="30" x="108" y="60" /><rect height="38" rx="6" width="30" x="146" y="60" /><rect height="38" rx="6" width="30" x="184" y="60" /><rect height="38" rx="6" width="30" x="222" y="60" />
+                <rect height="38" rx="6" width="30" x="70" y="106" /><rect height="38" rx="6" width="30" x="108" y="106" /><rect height="38" rx="6" width="30" x="146" y="106" /><rect height="38" rx="6" width="30" x="184" y="106" /><rect height="38" rx="6" width="30" x="222" y="106" />
+              </g>
+              <g class="move">
+                <rect fill="#0f8f86" height="38" rx="6" width="30" x="184" y="106" />
+                <path d="M192 116c3-3 5-1 7-1s4-2 7 1c4 5-1 10-2 17-1 3-3 3-3-1 0-3-4-3-4 0 0 4-2 4-3 1-1-7-6-12-2-17Z" fill="#fff" />
+              </g>
+            </svg>
+            <h3>A dental clinic</h3>
+            <p class="fine">Ready-made agent “Appointments”</p>
+            <p class="ask">Can I move Thursday’s appointment to next week?</p>
+            <p class="tag">The agent</p>
+            <p>Checks the booking and says which times are free.</p>
+            <p class="tag person">A person</p>
+            <p>Confirms the change. Emergencies go straight to them too.</p>
+          </div>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 320 170">
+              <g class="twin">
+                <path d="M164 24h92v122l-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8Z" fill="#a9c7c3" />
+                <path d="M178 48h36M178 66h62M178 80h62" stroke="#12474c" stroke-linecap="round" stroke-width="5" />
+                <path d="M178 108h24M222 108h20" stroke="#12474c" stroke-linecap="round" stroke-width="8" />
+              </g>
+              <path d="M64 24h92v122l-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8Z" fill="#fff" />
+              <path d="M78 48h36M78 66h62M78 80h62" stroke="#8fb3af" stroke-linecap="round" stroke-width="5" />
+              <path d="M78 108h24M122 108h20" stroke="#12474c" stroke-linecap="round" stroke-width="8" />
+            </svg>
+            <h3>A software company</h3>
+            <p class="fine">Ready-made agent “Billing and invoices”</p>
+            <p class="ask">Why was I charged twice this month?</p>
+            <p class="tag">The agent</p>
+            <p>Finds both invoices and explains each charge.</p>
+            <p class="tag person">A person</p>
+            <p>Takes over a dispute, a refund or a change of payment.</p>
+          </div>
+        </div>
+        <p class="fine">
+          Invented examples, not customers of ours. An agent can look up orders, bookings or invoices once
+          you connect the system that holds them.
         </p>
       </section>
 
