@@ -213,7 +213,7 @@ adding manual or deferred release steps.
   Keep labels bounded: entity, provider, operation, outcome, and coarse error type are acceptable;
   raw queries, user IDs, document IDs, and index contents are not.
 - User-perceived search behavior lives with the open-source Command Menu in
-  `src/features/CommandMenu/analytics.ts`. Product analytics may cover end-to-end duration, rendered
+  `apps/web/src/features/CommandMenu/analytics.ts`. Product analytics may cover end-to-end duration, rendered
   result counts, empty results, result clicks, and abandonment without a Cloud business slot.
 - Measurement or analytics failures must never alter the selected provider's result or error.
 - Backend metrics explain provider cost and latency; frontend events explain what the user actually

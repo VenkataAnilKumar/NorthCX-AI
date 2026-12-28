@@ -18,12 +18,12 @@ the browser.
   storage restores synchronously. The replica paints its projection, then
   revalidates through its SWR sync key.
 - For a small subset needed before a larger response arrives, reuse
-  `AppLocalStorage` from `src/libs/replica/storage.ts`.
+  `AppLocalStorage` from `apps/web/src/libs/replica/storage.ts`.
   Keep field selection and lifecycle rules in the owning domain; do not create
   another storage framework or duplicate the same data across caches without a
   demonstrated need.
 - Synchronous local restoration may run during pre-paint initialization, as in
-  the `useLayoutEffect` hydration path in `src/store/agent/slices/builtin/action.ts`. This is not
+  the `useLayoutEffect` hydration path in `apps/web/src/store/agent/slices/builtin/action.ts`. This is not
   permission to fetch APIs in effects. IndexedDB hydration is asynchronous: account for its readiness instead
   of assuming persisted data is immediately available. With no usable cache, reserve
   stable space or show a bounded loading state until the relevant data resolves.
@@ -31,9 +31,9 @@ the browser.
 
 ## User Display Snapshot Reference
 
-`src/store/user/displaySnapshot.ts` is the domain adapter for the user's avatar URL
+`apps/web/src/store/user/displaySnapshot.ts` is the domain adapter for the user's avatar URL
 and preference. It reuses `AppLocalStorage`; it is not a second
-cache engine. `src/layout/AuthProvider/BetterAuth/UserUpdater.tsx` reads it after the
+cache engine. `apps/web/src/layout/AuthProvider/BetterAuth/UserUpdater.tsx` reads it after the
 session identifies the exact user, before painting that user's initialized shell.
 The authoritative user-state response still refreshes the values afterward.
 
@@ -51,7 +51,7 @@ The authoritative user-state response still refreshes the values afterward.
 ## Lifecycle and Verification
 
 Reuse the replica scope's existing user/workspace partitioning and identity trust
-checks (`cacheScope` in `src/libs/replica/index.ts`); do not implement another
+checks (`cacheScope` in `apps/web/src/libs/replica/index.ts`); do not implement another
 partition manager. Domain projections must supply
 their explicit scope. Ensure in-memory keys and hydration consumers also respect
 scope, since persistence partitioning alone cannot guard late callbacks.

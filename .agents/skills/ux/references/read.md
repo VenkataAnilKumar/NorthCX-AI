@@ -416,7 +416,7 @@ paths that already exist and blesses the absent ones.
 A navigation / list **sidebar** (topic list, report list, resource tree — any master-detail
 left panel) is a **solved surface class** in this codebase, and the polish is in the shared
 primitive, not in the individual screen. Rows go through **`NavItem`**
-(`src/features/NavPanel/components/NavItem.tsx`); collapsible groups through
+(`apps/web/src/features/NavPanel/components/NavItem.tsx`); collapsible groups through
 **`Accordion` / `AccordionItem`** (via the shared **`GroupedAccordion`** engine); the active
 row through **`Block variant='filled'`**; spacing through `Flexbox` / `Block` `gap` /
 `padding` props, never hand-picked px. Composing those buys — for free, and identical to every

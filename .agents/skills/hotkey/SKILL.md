@@ -55,7 +55,7 @@ const hotkey: HotkeyI18nTranslations = {
 
 ### 4. Create and Register Hook
 
-In `src/hooks/useHotkeys/chatScope.ts`:
+In `apps/web/src/hooks/useHotkeys/chatScope.ts`:
 
 ```typescript
 export const useSaveTopicHotkey = () => {

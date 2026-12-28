@@ -25,7 +25,7 @@ await this.page.keyboard.press('Enter'); // 发送
 为了更可靠的元素定位，可以在组件上添加 `data-testid`：
 
 ```tsx
-// src/features/ChatInput/Desktop/index.tsx
+// apps/web/src/features/ChatInput/Desktop/index.tsx
 <ChatInput
   data-testid="chat-input"
   ...

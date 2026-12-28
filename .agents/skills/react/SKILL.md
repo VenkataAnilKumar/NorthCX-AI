@@ -52,7 +52,7 @@ For standalone HTML without a StyleX compiler, follow [design-prototype](../desi
 
 ## Component Priority
 
-1. **`src/components`** — project-specific reusable components
+1. **`apps/web/src/components`** — project-specific reusable components
 2. **`@lobehub/ui/base-ui`** — headless primitives. **If the component lives here, use it. Do NOT import the same-named root export.**
 3. **`@lobehub/ui`** — higher-level / antd-wrapping components (only when no base-ui equivalent)
 4. **antd** — only when neither base-ui nor `@lobehub/ui` root provides it

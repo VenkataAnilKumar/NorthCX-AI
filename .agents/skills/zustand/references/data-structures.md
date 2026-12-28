@@ -31,7 +31,6 @@ export interface PageListSliceState {
 Stores not on a replica keep a whole-list array plus a detail map, with explicit flags:
 
 ```ts
-// src/store/eval/slices/benchmark/initialState.ts
 export interface BenchmarkSliceState {
   benchmarkList: AgentEvalBenchmarkListItem[]; // refreshed as a whole
   benchmarkListInit: boolean;

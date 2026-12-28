@@ -112,7 +112,7 @@ The Page Agent is a specialized AI agent that helps users create, read, update, 
 
 ### 1. Active Page Tracking
 
-**Location**: `src/features/PageEditor/StoreUpdater.tsx:145-157`
+**Location**: `apps/web/src/features/PageEditor/StoreUpdater.tsx:145-157`
 
 ```typescript
 useEffect(() => {
@@ -125,7 +125,7 @@ useEffect(() => {
 }, [currentDocId, pageId, updateActivePageId]);
 ```
 
-**State**: `src/store/chat/slices/message/initialState.ts:17`
+**State**: `apps/web/src/store/chat/slices/message/initialState.ts:17`
 
 ```typescript
 interface ChatMessageState {
@@ -136,7 +136,7 @@ interface ChatMessageState {
 
 ### 2. Context Building
 
-**Location**: `src/services/chat/index.ts:217-259`
+**Location**: `apps/web/src/services/chat/index.ts:217-259`
 
 ```typescript
 const isPageAgentEnabled = enabledToolIds.includes(PAGE_AGENT_TOOL_ID);
@@ -295,7 +295,7 @@ Currently disabled for MVP, but will support:
 - **Agent Definition**: `packages/builtin-agents/src/agents/page-agent/`
 - **Document Tools**: `src/tools/document/`
 - **Context Injector**: `packages/context-engine/src/providers/PageEditorContextInjector.ts`
-- **Chat Service**: `src/services/chat/index.ts`
-- **Store Updater**: `src/features/PageEditor/StoreUpdater.tsx`
-- **Chat Store**: `src/store/chat/slices/message/`
-- **File Store**: `src/store/file/slices/document/`
+- **Chat Service**: `apps/web/src/services/chat/index.ts`
+- **Store Updater**: `apps/web/src/features/PageEditor/StoreUpdater.tsx`
+- **Chat Store**: `apps/web/src/store/chat/slices/message/`
+- **File Store**: `apps/web/src/store/file/slices/document/`

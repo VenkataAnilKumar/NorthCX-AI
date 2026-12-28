@@ -350,7 +350,7 @@ commandRoot: css`
 ### Global State (Zustand)
 
 ```typescript
-// src/store/global
+// apps/web/src/store/global
 interface SystemStatus {
   showCommandMenu: boolean;
   // ...

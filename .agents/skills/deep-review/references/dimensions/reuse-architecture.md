@@ -16,7 +16,7 @@ Reuse operates at three levels, and AI-authored diffs most often fail at the upp
 
 ## Quick checklist
 
-- New behavior unit (file, exported hook/util/component/selector, ≥ 20-line nameable block) duplicating an existing implementation — check `packages/utils`, `src/utils/`, `src/hooks/`, shared modules
+- New behavior unit (file, exported hook/util/component/selector, ≥ 20-line nameable block) duplicating an existing implementation — check `packages/utils`, `apps/web/src/utils/`, `apps/web/src/hooks/`, shared modules
 - Hand-rolled logic where a standard pattern exists (ad-hoc type guard, manual `setInterval` + ref cleanup, string-concatenated paths, custom validation) — search before writing
 - Idiom deviation: the repo has an established pattern for this operation category but the diff invents its own (fetching server data with `useEffect`/`useState` instead of the store SWR pipeline; hand-rolled modal state instead of `createModal`; component calling `lambdaClient` directly instead of through a service)
 - Cross-layer route deviation: a new feature is structured differently from its nearest same-kind sibling — skips a layer, merges layers, or invents new ones — without a stated reason
@@ -26,7 +26,7 @@ Reuse operates at three levels, and AI-authored diffs most often fail at the upp
 - Fix placed at the wrong layer of a long pipeline: the layer the fix touches does not match the layer that owns the problem — a variant-specific quirk patched in a shared layer (special-case pollution affecting every other consumer), or a class-wide problem patched in one variant (symptom fix; the same bug stays alive on every other path)
 - Bare strings/numbers where the repo already has an enum/constant
 - New hand-maintained parallel catalog (menu/tab/config list duplicated across files) — derive from one source; parallel copies drift (the settings category catalog has already lost items this way)
-- Business/domain code placed in the wrong layer (page segments under `src/routes/` must stay thin and delegate to `src/features/`)
+- Business/domain code placed in the wrong layer (page segments under `apps/web/src/routes/` must stay thin and delegate to `apps/web/src/features/`)
 
 ## Rule sources (deep mode: read before reviewing)
 
@@ -51,7 +51,7 @@ Three passes — precedent, outward, inward:
 
 1. List the behavior units this diff introduces.
 2. For each, `rg` the repo with action + context keyword combos (e.g. `window.open` + popup, `setInterval` + poll, `JSON.parse` + storage).
-3. Default reuse sources to check first: `packages/utils/`, `src/utils/`, `src/hooks/`, `src/libs/`, `*/store/selectors/`, sibling directories of the changed files.
+3. Default reuse sources to check first: `packages/utils/`, `apps/web/src/utils/`, `apps/web/src/hooks/`, `apps/web/src/libs/`, `*/store/selectors/`, sibling directories of the changed files.
 4. Open every hit and compare behavioral equivalence: same input → same output/side effect. Name/parameter differences still count as equivalent; syntactic similarity with different semantics does not.
 5. Report only with `existing_implementations` filled (`file:line` or `file:line-range`, ≥ 1 entry).
 

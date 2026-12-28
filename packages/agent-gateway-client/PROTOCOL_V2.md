@@ -6,7 +6,7 @@ if you must deviate, document the deviation at the top of your report.
 Repos:
 
 - `agent-gateway` (Cloudflare Worker, Durable Objects) — worktree `/Users/arvinxx/CodeProjects/NorthCX/agent-gateway-wt-user-hub`
-- `northcx` server (`apps/server`) and client (`packages/agent-gateway-client`, `src/store/chat/.../gateway`) — worktree `/Users/arvinxx/CodeProjects/NorthCX/northcx-wt-gateway-mux`
+- `northcx` server (`apps/server`) and client (`packages/agent-gateway-client`, `apps/web/src/store/chat/.../gateway`) — worktree `/Users/arvinxx/CodeProjects/NorthCX/northcx-wt-gateway-mux`
 
 ## 0. Why
 
@@ -120,7 +120,7 @@ Existing routes unchanged. New:
 - `GET /v2/ws` — browser WS upgrade. Auth happens **at upgrade time** (no in-socket `auth`
   message in v2):
   - `token` query param (required). `tokenType` (`jwt` default | `apiKey`) and `serverUrl`
-    optional, resolved with the existing `resolveSocketAuth` from `src/auth.ts`.
+    optional, resolved with the existing `resolveSocketAuth` from `apps/web/src/auth.ts`.
   - On auth failure: accept the socket pair in the worker and immediately
     `server.close(4401, reason)` (`'auth_expired'` when only `exp` failed, else
     `'auth_failed'`). Rationale: browsers can't read HTTP status on WS failure; a close code
@@ -304,7 +304,7 @@ Client messages that target an op: verify the connection is subscribed to it (el
      resolved the same way `shareChat.refreshGatewayToken` resolves it (reuse its helper),
      without requiring a running operation.
      Keep `refreshGatewayToken` untouched (v1 path).
-3. `src/services/aiAgent.ts` `issueGatewayUserToken()` and `src/services/shareChat.ts`
+3. `apps/web/src/services/aiAgent.ts` `issueGatewayUserToken()` and `apps/web/src/services/shareChat.ts`
    `issueGatewayUserToken(agentShareId)` wrappers.
 4. Tests for both procedures and the init body.
 
@@ -367,7 +367,7 @@ Behavior:
   open, `disconnected` on unsubscribe/socket loss, etc.).
 - Export protocol message types for v2 from `src/mux/types.ts`, and re-export from index.
 
-## 7. Store integration (`src/store/chat/slices/agentRun/actions/transports/gateway`)
+## 7. Store integration (`apps/web/src/store/chat/slices/agentRun/actions/transports/gateway`)
 
 - Labs flag `enableGatewayMux` (labPrefer selector + `LAB_FEATURES` entry `gatewayMux`,
   stage `alpha`, i18n `labs` namespace en-US + zh-CN).

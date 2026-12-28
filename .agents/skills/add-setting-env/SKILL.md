@@ -68,7 +68,7 @@ export const getServerGlobalConfig = async () => {
 
 ### 4. Merge to User Store (if new domain)
 
-In `src/store/user/slices/common/action.ts`:
+In `apps/web/src/store/user/slices/common/action.ts`:
 
 ```typescript
 const serverSettings: PartialDeep<UserSettings> = {
@@ -95,7 +95,7 @@ image?: PartialDeep<UserImageConfig>;
 // apps/server/src/globalConfig/index.ts
 image: cleanObject({ defaultImageNum: imageEnv.AI_IMAGE_DEFAULT_IMAGE_NUM }),
 
-// src/store/user/slices/common/action.ts
+// apps/web/src/store/user/slices/common/action.ts
 image: serverConfig.image,
 
 // .env.example

@@ -28,7 +28,7 @@ per prototype (no build): single HTML  =  <link css> + <script runtime> + babel-
   versions match production, and react/emotion/theme-scope are singletons by
   construction.
 - `entry.mjs` also imports `@lobehub/ui/theme.css` + `global.css` + `style.css` (the same
-  three the app loads in `src/layout/GlobalProvider/AppTheme.tsx`); esbuild emits them
+  three the app loads in `apps/web/src/layout/GlobalProvider/AppTheme.tsx`); esbuild emits them
   as `northcx-prototype-runtime.css`, linked from the template's `<head>`.
 - A 3-line `window.require` shim + babel's `transform-modules-commonjs` lets the
   prototype keep real `import` statements.

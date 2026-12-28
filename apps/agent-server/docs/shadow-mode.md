@@ -1,6 +1,6 @@
 # Shadow mode (WP 3.4)
 
-Status: built. The server side is checked by `tests/test_shadow.py` (memory and Postgres) and the widget by its own tests. In the app, drafts are in the Inbox, and an agent is set to it with **A person sends every reply** (`src/northcx/inbox`, `src/northcx/agents`). Nothing has met a real customer.
+Status: built. The server side is checked by `tests/test_shadow.py` (memory and Postgres) and the widget by its own tests. In the app, drafts are in the Inbox, and an agent is set to it with **A person sends every reply** (`apps/web/src/northcx/inbox`, `apps/web/src/northcx/agents`). Nothing has met a real customer.
 
 ## What it is for
 

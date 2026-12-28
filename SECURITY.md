@@ -18,7 +18,7 @@ If the problem is in code this product did not write and has not changed, its au
 
 ## Where to look
 
-- **NorthCX screens and their calls to the server:** `src/northcx` and `apps/server/src/northcx`.
+- **NorthCX screens and their calls to the server:** `apps/web/src/northcx` and `apps/server/src/northcx`.
 - **The NorthCX server** is a separate program. It checks access keys, runs approved actions and writes the audit log.
 
 ## Known and intended

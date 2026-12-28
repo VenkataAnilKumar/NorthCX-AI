@@ -55,7 +55,7 @@ What "a way to see its cost" means concretely: latency at a **percentile, not an
 
 - `.agents/skills/debug-package/SKILL.md` — namespace conventions, format specifiers
 - Repo `CLAUDE.md` / `AGENTS.md` comment rules — mandatory comment scenarios (complex logic, trade-offs, reference links)
-- `src/components/Analytics/` — the `analytics?.track()` provider and existing event shapes; match the conventions already in use before inventing a new event name
+- `apps/web/src/components/Analytics/` — the `analytics?.track()` provider and existing event shapes; match the conventions already in use before inventing a new event name
 - `packages/observability-otel/` — backend tracing/metrics instrumentation
 
 ## How to check

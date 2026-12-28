@@ -7,6 +7,8 @@ description: 'Use for external-agent launchers and execution identity, Claude Co
 
 Use this skill when the bug or feature lives in the external CLI agent pipeline, not the normal server-side agent runtime.
 
+This area is hidden from the menus. The files under `apps/cli` and `apps/desktop` named below are not in this repository: NorthCX-AI has no command-line tool or desktop app.
+
 ## Use This Skill For
 
 - Changing how a harness launches (one-shot CLI argv, `lh` guide, provider binding) in `packages/heterogeneous-agents/src/adapters/<harness>/runtime.ts`; ACP/RPC harnesses start over their session transport instead (a harness's `session.ts`, `pi/rpc/`, or the shared `src/core/acp/`)
@@ -38,8 +40,8 @@ Code specific to one harness lives in its folder `packages/heterogeneous-agents/
 - `packages/heterogeneous-agents/src/adapters/codex/runtime.ts`
 - `packages/heterogeneous-agents/src/adapters/claudeCode/adapter.ts`
 - `packages/heterogeneous-agents/src/adapters/codex/adapter.ts`
-- `src/store/chat/slices/agentRun/actions/transports/hetero/heterogeneousAgentExecutor.ts`
-- `src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts`
+- `apps/web/src/store/chat/slices/agentRun/actions/transports/hetero/heterogeneousAgentExecutor.ts`
+- `apps/web/src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts`
 
 ## Default Debug Order
 

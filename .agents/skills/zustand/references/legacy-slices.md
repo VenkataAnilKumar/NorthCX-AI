@@ -1,11 +1,11 @@
 # Legacy Slices (actions flattened into state)
 
-Most stores still compose action classes into the Zustand state with `flattenActions`. Follow this layout only when editing one of them. New stores, and stores moving their data onto `local-replica`, use the state-only layout in [SKILL.md](../SKILL.md). Reference store: `src/store/eval` (benchmark slice).
+Most stores still compose action classes into the Zustand state with `flattenActions`. Follow this layout only when editing one of them. New stores, and stores moving their data onto `local-replica`, use the state-only layout in [SKILL.md](../SKILL.md).
 
 ## Layout
 
 ```plaintext
-src/store/<domain>/
+apps/web/src/store/<domain>/
 ├── initialState.ts      # intersects every slice state, spreads every slice initial value
 ├── store.ts             # XStore = XState & XAction; createStore + flattenActions
 ├── selectors.ts         # re-exports slice selectors
@@ -16,7 +16,7 @@ src/store/<domain>/
     └── selectors.ts     # xxxSelectors aggregate
 ```
 
-Large slices split actions into an `actions/` directory (see `src/store/chat/slices/agentRun/actions/`).
+Large slices split actions into an `actions/` directory (see `apps/web/src/store/chat/slices/agentRun/actions/`).
 
 ## Action Classes
 
@@ -45,7 +45,7 @@ export type BenchmarkAction = Pick<BenchmarkActionImpl, keyof BenchmarkActionImp
 ```
 
 - Keep the `(set, get, api)` constructor shape. Drop `#set` (and `setNamespace`) when the class never writes state; mark the param `_set` with `void _set`.
-- Calls into another class go through `this.#get().otherAction()`. When the callee is not on the store type the class sees, widen `get` with a local augmentation type, e.g. `ChatGroupStoreWithInternal` in `src/store/agentGroup/slices/curd.ts`.
+- Calls into another class go through `this.#get().otherAction()`. When the callee is not on the store type the class sees, widen `get` with a local augmentation type, e.g. `ChatGroupStoreWithInternal` in `apps/web/src/store/agentGroup/slices/curd.ts`.
 
 ## Composition
 
@@ -61,7 +61,7 @@ const createStore: StateCreator<EvalStore, [['zustand/devtools', never]]> = (...
 ```
 
 - Merge class instances with `flattenActions`; spreading an instance drops prototype methods. On a key collision the first instance wins.
-- A slice made of several classes composes them the same way in its own entry and types the result as `PublicActions<A & B & …>` (`src/store/agentGroup/action.ts`) so `#private` fields stay out of the store type.
+- A slice made of several classes composes them the same way in its own entry and types the result as `PublicActions<A & B & …>` (`apps/web/src/store/agentGroup/action.ts`) so `#private` fields stay out of the store type.
 - Do not keep an old `StateCreator` object slice and its class replacement active at the same time.
 
 ## Action Types

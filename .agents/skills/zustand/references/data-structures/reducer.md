@@ -12,7 +12,6 @@ Legacy stores only. Replica-backed data gets optimistic writes and rollback from
 ## Reducer Structure
 
 ```typescript
-// src/store/eval/slices/benchmark/reducer.ts
 import { produce } from 'immer';
 import type { AgentEvalBenchmark } from '@northcx/types';
 
@@ -70,7 +69,7 @@ export const benchmarkDetailReducer = (
 
 ## Wiring It to the Store
 
-The action class exposes one dispatch method that runs the reducer and skips `set` when nothing changed (`src/store/eval/slices/benchmark/action.ts`):
+The action class exposes one dispatch method that runs the reducer and skips `set` when nothing changed:
 
 ```typescript
 internal_dispatchBenchmarkDetail = (payload: BenchmarkDetailDispatch): void => {
