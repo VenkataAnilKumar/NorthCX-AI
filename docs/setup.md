@@ -120,6 +120,114 @@ Under **Agents**, press **New agent** and choose one of the 15 ready-made agents
 
 Agents "For your team" never answer customers. An automation can ask one of them, for example to read what another system sent.
 
+### Give the agent server a public address
+
+You need this for the chat on your website, for texts and WhatsApp, and to let other systems start an automation. Their messages come to the agent server from outside, so it needs a public `https` address. Publish only the paths you use, and keep the rest of the agent server closed. With [Caddy](https://caddyserver.com), which gets the certificate itself, this is the whole `Caddyfile`:
+
+```
+chat.example.com {
+	@open path /sdk/northcx-widget.js /v1/chat-tokens /v1/agents/*/chat /v1/agents/*/chat/stream /v1/sessions/*/outbox /v1/sessions/*/feedback /v1/sessions/*/attachments
+	handle @open {
+		reverse_proxy 127.0.0.1:3000
+	}
+	handle {
+		respond 404
+	}
+}
+```
+
+Use your own name in place of `chat.example.com`, and point it at this computer. The line that starts with `@open` lists the paths:
+
+| For                                                                      | Paths                                                                                                                                                        |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [The chat on your website](#put-the-chat-on-your-website)                | `/sdk/northcx-widget.js /v1/chat-tokens /v1/agents/*/chat /v1/agents/*/chat/stream /v1/sessions/*/outbox /v1/sessions/*/feedback /v1/sessions/*/attachments` |
+| [Texts](#answer-texts-and-whatsapp)                                      | `/channels/sms/twilio`                                                                                                                                       |
+| [WhatsApp](#answer-texts-and-whatsapp)                                   | `/channels/whatsapp/meta`                                                                                                                                    |
+| [Automations started by others](#let-another-system-start-an-automation) | `/v1/automations/*/hook`                                                                                                                                     |
+
+**In Docker**, Caddy runs next to the agent server. Put the `Caddyfile` in `docker-compose/deploy`, with `agent-server:3000` in place of `127.0.0.1:3000`. Next to it, make a file named `docker-compose.override.yml`:
+
+```yaml
+services:
+  web:
+    image: caddy:2-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - './Caddyfile:/etc/caddy/Caddyfile:ro'
+      - 'caddy-data:/data'
+    restart: always
+    networks:
+      northcx-network:
+        ipv4_address: 172.30.53.20
+  agent-server:
+    environment:
+      # Caddy's address, so that limits count each visitor and not all of them as one
+      - 'FORWARDED_ALLOW_IPS=172.30.53.20'
+volumes:
+  caddy-data:
+```
+
+Then run `docker compose up -d --wait`. Docker reads both files by itself.
+
+### Put the chat on your website
+
+Customers can then write to an agent on any page of your website. Your website needs a server of its own, because the access key has to stay secret.
+
+1. [Give the agent server a public address](#give-the-agent-server-a-public-address).
+2. Add your website to `.env`, as the browser shows it and without a path. Several are separated by commas. Then restart NorthCX. In Docker, that is `docker compose up -d --wait`.
+
+   ```bash
+   NORTHCX_CORS_ORIGINS=https://www.example.com
+   ```
+
+3. In **People and keys → Keys**, add a key with the role **Website or server**. Put it in the settings of your website's server, here as `NORTHCX_KEY`.
+4. On your website's server, add an address that asks NorthCX for a chat token. Each token opens one conversation, for an hour. This is it for a website made with Express and `express-session`; other languages do the same:
+
+   ```js
+   app.post('/chat-token', async (req, res) => {
+     const answer = await fetch('https://chat.example.com/v1/chat-tokens', {
+       body: JSON.stringify({
+         agent: 'support',
+         customerId: req.session.customerId, // empty for somebody who has not signed in
+         sessionId: req.session.chatId, // the same conversation on the next page
+       }),
+       headers: {
+         'Authorization': `Bearer ${process.env.NORTHCX_KEY}`,
+         'Content-Type': 'application/json',
+       },
+       method: 'POST',
+     });
+     if (!answer.ok) return res.sendStatus(502);
+     const chat = await answer.json();
+     req.session.chatId = chat.sessionId;
+     res.json(chat);
+   });
+   ```
+
+   `agent` is the name at the end of the agent's address under **Agents**, after `id=`.
+
+5. Add the chat to your pages:
+
+   ```html
+   <script src="https://chat.example.com/sdk/northcx-widget.js"></script>
+   <northcx-chat
+     agent="support"
+     base-url="https://chat.example.com"
+     rating
+     title="Chat with us"
+     token-url="/chat-token"
+   ></northcx-chat>
+   ```
+
+6. Open your website and write something. The conversation shows under **Conversations**.
+
+- **Take the customer and the conversation from your own session,** as above, never from what the browser sends. Otherwise one customer could open another's chat or orders. Forget `chatId` when somebody signs in or out.
+- **Leave out `rating`** if customers should not be asked for one to five points.
+- **Colours and size:** set `--northcx-primary`, `--northcx-bg`, `--northcx-text`, `--northcx-radius`, `--northcx-font` and `--northcx-height` in the style of `northcx-chat`.
+- **"Sorry, that did not go through":** the browser's console says why. Most often the website is missing in `NORTHCX_CORS_ORIGINS`, or `/chat-token` answers 502 because the key or the address is wrong.
+
 ### Answer customers' email
 
 Set `NORTHCX_MASTER_KEY` in `.env` and restart. Then open **Connections → Email** as an admin and enter the address, the mail servers and the password. NorthCX signs in to both servers before it saves anything, then looks for new mail every 30 seconds and answers in the same thread.
@@ -168,21 +276,7 @@ It has been tested with a test server, not yet with a real company's.
 
 For texts you need a [Twilio](https://www.twilio.com) account with a phone number that can send and receive them. For WhatsApp you need a Meta app with WhatsApp and a business number. Both also need `NORTHCX_MASTER_KEY` in `.env`, because NorthCX stores the secrets encrypted.
 
-**First, give Twilio and Meta an address to reach.** They send each message to your server, so it needs a public `https` address. Publish only the two paths they use, and keep the rest of the agent server closed. With [Caddy](https://caddyserver.com), which gets the certificate itself, this is the whole `Caddyfile`:
-
-```
-hooks.example.com {
-	@messages path /channels/sms/twilio /channels/whatsapp/meta
-	handle @messages {
-		reverse_proxy 127.0.0.1:3000
-	}
-	handle {
-		respond 404
-	}
-}
-```
-
-Use your own name in place of `hooks.example.com`, and point it at this computer. If the agent server runs in Docker, Caddy has to be in the same Docker network, and the address is `agent-server:3000`.
+**First, [give the agent server a public address](#give-the-agent-server-a-public-address)** that Twilio and Meta can reach, with the paths for texts or WhatsApp.
 
 **Then connect the number.**
 
@@ -224,12 +318,7 @@ The agent's page shows how many of its replies were sent unchanged in the last 3
 Your shop, a form or a help desk can start an automation by calling its address. Each call needs an access key, and a signature that proves nobody changed what was sent.
 
 1. In **Automations**, choose **When another system calls it**, save the draft and have a second person approve it.
-2. Give the agent server a public `https` address, as described under "Answer texts and WhatsApp" above, and publish the automation's address as well. In that `Caddyfile`, the line that starts with `@messages` becomes:
-
-   ```
-   @messages path /channels/sms/twilio /channels/whatsapp/meta /v1/automations/*/hook
-   ```
-
+2. [Give the agent server a public address](#give-the-agent-server-a-public-address), with the path for automations.
 3. In **People and keys**, add a key with the role **Another system**. It can start automations and nothing else.
 4. Open the automation and press **Make a signing secret**. Enter the address, the key and the secret in the other system.
 

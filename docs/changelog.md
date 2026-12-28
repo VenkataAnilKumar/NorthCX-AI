@@ -23,6 +23,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 - **Automations:** write, approve, run and stop scheduled jobs.
 - **Quality:** reviews, results, a scorecard and coaching notes.
 - **Analytics:** figures next to the period before, why conversations went to a person, and questions agents could not answer.
+- How to put the chat on your website, and how to give the agent server a public address, also in Docker: see [the setup guide](./setup.md#put-the-chat-on-your-website).
 - How to back up both databases, the uploaded files and the secrets, and restore them: see "Back up and restore" in [the setup guide](./setup.md).
 - **People and keys:** an admin adds an access key for each person, with a role and an end date, and removes one in the app. Before, this needed the command line.
 - **Connections:** an admin connects the mailbox customers write to, and an agent answers there in the same thread. The password is stored encrypted. The page also lists the other channels that are on. Before, email needed the settings file and a mail system that passed each message on.
@@ -69,6 +70,7 @@ What changed in NorthCX-AI, newest first. It is built on other people's code: se
 
 ### Fixed
 
+- The Inbox asked for a "Note for the audit log", but the log only keeps whether there was one, because nothing in it can be deleted. The Inbox now says what the note is for, and the log says "Wrote a note" and where to read it.
 - With shadow mode on, a reply nobody had sent yet was shown as said by the agent, in the app and in what a helpdesk received. It is now marked as a draft.
 - A draft that ran out of time called a second person and told the customer to wait, also when a person had already answered. Two drafts that ran out together told the customer twice.
 - The daily AI limits counted only the agents' own answers. They now also count safety checks, summaries, suggested replies, drafting, research tasks and simulations with the real model, so an existing limit is reached sooner.

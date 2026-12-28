@@ -147,7 +147,7 @@ const PhoneForm = memo<PartProps & { settings: NorthCXPhoneSettings | null }>(
           </Field>
         )}
         <Field
-          hint={`${words.service} sends messages to it. Whoever runs the server sets it up; the setup guide says how, under “Answer texts and WhatsApp”.`}
+          hint={`${words.service} sends messages to it. Whoever runs the server sets it up; the setup guide says how, under “Give the agent server a public address”.`}
           label={'Public address of this server'}
         >
           <Input

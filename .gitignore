@@ -49,6 +49,10 @@ tmp/
 venv/
 .venv/
 
+# The web server you may put in front of the Docker setup
+docker-compose/deploy/Caddyfile
+docker-compose/deploy/docker-compose.override.yml
+
 # Dependencies
 node_modules/
 *.lock

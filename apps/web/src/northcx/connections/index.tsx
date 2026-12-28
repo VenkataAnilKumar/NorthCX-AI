@@ -71,7 +71,7 @@ const FixedChannel = memo<{ channel: NorthCXChannel }>(
       </Facts>
       <Hint>
         {id === 'web'
-          ? 'Always on. Your website chooses the agent and signs its visitors in with a key you make under People and keys.'
+          ? 'Always on. Your website chooses the agent and signs its visitors in with a key you make under People and keys. The setup guide says how, under “Put the chat on your website”.'
           : 'Set in the settings file. Whoever runs the server can change it there.'}
       </Hint>
     </Pane>
