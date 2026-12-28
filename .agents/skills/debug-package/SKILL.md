@@ -57,7 +57,7 @@ process.env.DEBUG = 'northcx-*';
 ## Example
 
 ```typescript
-// apps/server/src/routers/lambda/agentEval.ts
+// apps/server/src/routers/lambda/<router>.ts
 import debug from 'debug';
 
 const log = debug('northcx-lambda-router:agent-eval');

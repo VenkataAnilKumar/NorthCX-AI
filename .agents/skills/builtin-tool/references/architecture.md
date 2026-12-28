@@ -32,7 +32,7 @@ A builtin tool ships five distinct faces, each compiled into a different bundle:
 │     services into ExecutionRuntime, then funnels through        │
 │     toResult() into BuiltinToolResult { content, state, error,  │
 │     success }.                                                  │
-│   ─ Imported by: src/store/tool/slices/builtin/executors/       │
+│   ─ Imported by: apps/web/src/store/tool/slices/builtin/executors/       │
 │     index.ts (registered as a singleton).                       │
 └─────────────────────────────────────────────────────────────────┘
                           │
@@ -50,7 +50,7 @@ A builtin tool ships five distinct faces, each compiled into a different bundle:
 ┌─────────────────────────────────────────────────────────────────┐
 │ Registry wiring                                                 │
 │   packages/builtin-tools/src/*.ts                               │
-│   src/store/tool/slices/builtin/executors/index.ts              │
+│   apps/web/src/store/tool/slices/builtin/executors/index.ts              │
 │   ─ Aggregator maps: identifier → { apiName → component }.      │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -240,20 +240,20 @@ See the **i18n** skill for how texts are written.
 
 Five core files plus optional ones. Miss any and you'll see "tool not found", a missing chip, a blank result card, a stuck spinner, or an approval dialog that never appears.
 
-| File                                               | Add what                                                                                  |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **Required**                                       |                                                                                           |
-| `packages/builtin-tools/src/index.ts`              | Import `<Name>Manifest`; push entry to `builtinTools`. Set `hidden`/`discoverable` flags. |
-| `packages/builtin-tools/src/identifiers.ts`        | Add `<Name>Manifest.identifier` to `builtinToolIdentifiers`.                              |
-| `packages/builtin-tools/src/inspectors.ts`         | Import `<Name>Inspectors, <Name>Manifest`; add to `BuiltinToolInspectors`.                |
-| `src/store/tool/slices/builtin/executors/index.ts` | Import `<name>Executor`; add to `registerExecutors([…])`.                                 |
-| **Conditional — add only if the surface exists**   |                                                                                           |
-| `packages/builtin-tools/src/renders.ts`            | Add to `BuiltinToolsRenders` if any API has a Render.                                     |
-| `packages/builtin-tools/src/placeholders.ts`       | Add to `BuiltinToolPlaceholders` if any API has a Placeholder.                            |
-| `packages/builtin-tools/src/streamings.ts`         | Add to `BuiltinToolStreamings` if any API has a Streaming renderer.                       |
-| `packages/builtin-tools/src/interventions.ts`      | Add to `BuiltinToolInterventions` if any API has an Intervention component.               |
-| `packages/builtin-tools/src/portals.ts`            | Add to `BuiltinToolsPortals` if the tool has a Portal.                                    |
-| `packages/builtin-tools/src/displayControls.ts`    | Add if Render must show/hide based on result content (rare; see ClaudeCode/Codex).        |
+| File                                                        | Add what                                                                                  |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **Required**                                                |                                                                                           |
+| `packages/builtin-tools/src/index.ts`                       | Import `<Name>Manifest`; push entry to `builtinTools`. Set `hidden`/`discoverable` flags. |
+| `packages/builtin-tools/src/identifiers.ts`                 | Add `<Name>Manifest.identifier` to `builtinToolIdentifiers`.                              |
+| `packages/builtin-tools/src/inspectors.ts`                  | Import `<Name>Inspectors, <Name>Manifest`; add to `BuiltinToolInspectors`.                |
+| `apps/web/src/store/tool/slices/builtin/executors/index.ts` | Import `<name>Executor`; add to `registerExecutors([…])`.                                 |
+| **Conditional — add only if the surface exists**            |                                                                                           |
+| `packages/builtin-tools/src/renders.ts`                     | Add to `BuiltinToolsRenders` if any API has a Render.                                     |
+| `packages/builtin-tools/src/placeholders.ts`                | Add to `BuiltinToolPlaceholders` if any API has a Placeholder.                            |
+| `packages/builtin-tools/src/streamings.ts`                  | Add to `BuiltinToolStreamings` if any API has a Streaming renderer.                       |
+| `packages/builtin-tools/src/interventions.ts`               | Add to `BuiltinToolInterventions` if any API has an Intervention component.               |
+| `packages/builtin-tools/src/portals.ts`                     | Add to `BuiltinToolsPortals` if the tool has a Portal.                                    |
+| `packages/builtin-tools/src/displayControls.ts`             | Add if Render must show/hide based on result content (rare; see ClaudeCode/Codex).        |
 
 ### Optional flags in `packages/builtin-tools/src/index.ts`
 
@@ -271,7 +271,7 @@ Lists in the same file you may need to touch:
 
 - `defaultToolIds` — added to the agent's tool list by default
 - `alwaysOnToolIds` — forced on regardless of user selection (use sparingly). `builtin-skills` is the one exception to "always in full": a run with no skill to offer keeps only its sandbox shell (`runCommand` / `exportFile`) and its skill authoring APIs (`listSkills` / `getSkill` / `createSkill` / `updateSkill`), and the full manifest waits in `OperationToolSet.deferredManifestMap` until a skill is installed mid-run (`planSkillsToolDeferral` in `packages/mecha/src/toolSet/deferSkillsTool.ts`)
-- `runtimeManagedToolIds` — enable state controlled by runtime, not user UI; **must mirror the rules map** in `apps/server/src/modules/Mecha/AgentToolsEngine/index.ts` and `src/helpers/toolEngineering/index.ts`
+- `runtimeManagedToolIds` — enable state controlled by runtime, not user UI; **must mirror the rules map** in `apps/server/src/modules/Mecha/AgentToolsEngine/index.ts` and `apps/web/src/helpers/toolEngineering/index.ts`
 
 ---
 

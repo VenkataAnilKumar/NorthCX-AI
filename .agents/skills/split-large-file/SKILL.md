@@ -14,7 +14,7 @@ The split changes no behavior. If you find a bug on the way, note it and fix it 
 Given a file, use it. Otherwise build a shortlist:
 
 ```bash
-git ls-files -z -- 'src/*.ts' 'src/*.tsx' 'apps/*.ts' 'apps/*.tsx' 'packages/*.ts' 'packages/*.tsx' \
+git ls-files -z -- 'apps/web/src/*.ts' 'apps/web/src/*.tsx' 'apps/*.ts' 'apps/*.tsx' 'packages/*.ts' 'packages/*.tsx' \
   | rg --null-data -v '(^|/)(__tests__|__mocks__|fixtures|locales)/|\.(test|spec)\.|\.d\.ts$' \
   | xargs -0 wc -l | awk '$1 > 1200 && $NF != "total"' | sort -rn | head -30
 ```

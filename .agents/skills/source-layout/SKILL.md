@@ -6,7 +6,7 @@ user-invocable: false
 
 # Source Layout
 
-Top-level ownership (`src/features`, `src/routes`, `apps/server/src`, `packages`, …) is in `AGENTS.md` and `project-overview`. This skill owns placement and naming inside those roots, test placement, and how a large file becomes a directory. The rules record the conventions the codebase already follows; where it was split between two forms, the rule names the one to use for new files. Do not rename existing files only to match.
+Top-level ownership (`apps/web/src/features`, `apps/web/src/routes`, `apps/server/src`, `packages`, …) is in `AGENTS.md` and `project-overview`. This skill owns placement and naming inside those roots, test placement, and how a large file becomes a directory. The rules record the conventions the codebase already follows; where it was split between two forms, the rule names the one to use for new files. Do not rename existing files only to match.
 
 ## 1. Names
 
@@ -22,7 +22,7 @@ Top-level ownership (`src/features`, `src/routes`, `apps/server/src`, `packages`
 
 A package whose files are already kebab-case (`openapi`, `builtin-skills`) keeps kebab-case internally. Shared per-directory modules are `constants.ts`, `types.ts`, `style.ts`, and `utils.ts`, not `const.ts`, `type.ts`, `styles.ts`, or `helpers.ts`. Create one only when two or more modules in that directory use it; a constant or type used by one module stays in that module.
 
-New files use named exports (`export const PlanCard = …`), even when the neighboring files default-export; do not copy the older default-export habit. The exceptions are modules a framework, tool, or loader imports by their default export: route segments under `src/routes` (see `spa-routes`), Next.js special files (`page.tsx`, `layout.tsx`, `not-found.tsx`), `*.config.ts` files, desktop controllers and services (`*Ctr.ts`, `*Srv.ts`, globbed by `apps/desktop/src/main/core/App.ts`), and locale resource files. Lint does not enforce this: this repository's `oxlint.config.mts` turns off `no-restricted-exports`, the shared `@lobehub/oxlint-config` warning on `export default`. When moving an existing file, keep its exports unchanged so its callers do not change.
+New files use named exports (`export const PlanCard = …`), even when the neighboring files default-export; do not copy the older default-export habit. The exceptions are modules a framework, tool, or loader imports by their default export: route segments under `apps/web/src/routes` (see `spa-routes`), Next.js special files (`page.tsx`, `layout.tsx`, `not-found.tsx`), `*.config.ts` files, desktop controllers and services (`*Ctr.ts`, `*Srv.ts`, globbed by `apps/desktop/src/main/core/App.ts`), and locale resource files. Lint does not enforce this: this repository's `oxlint.config.mts` turns off `no-restricted-exports`, the shared `@lobehub/oxlint-config` warning on `export default`. When moving an existing file, keep its exports unchanged so its callers do not change.
 
 ## 2. Tests
 
@@ -59,7 +59,7 @@ A split keeps the public import path: `Foo.tsx` becomes `Foo/index.tsx`, so `imp
   - One user: keep it in that file or beside it (`PlanGrid/usePlanActions.ts`).
   - A few modules in the directory share it: flat siblings for hooks and components, one `utils.ts` for pure functions.
   - Three or more files of one kind shared by sibling modules: collect them in a kind folder (`Dashboard/utils/`, `ChatInput/hooks/`, `ResourceManager/components/`).
-  - Shared across features: `src/utils`, `src/hooks`, `src/components`, or a `packages/*` package.
+  - Shared across features: `apps/web/src/utils`, `apps/web/src/hooks`, `apps/web/src/components`, or a `packages/*` package.
   - Do not create `helpers/`; name the module by its content or use `utils`.
 - A split moves code without changing behavior. Collapsing duplicated branches that become one component is in scope when existing tests cover each branch; any other behavior change belongs in a separate commit.
 - Move the matching tests with the code they cover, then run `bun run check` with the test files passed explicitly: related-test discovery finds only `<name>.test.*` and `<name>.<scenario>.test.*` of each changed file, so the entry's tests do not run for an extracted sibling such as `usePlanActions.ts`.

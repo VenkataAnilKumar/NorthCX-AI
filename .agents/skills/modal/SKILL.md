@@ -161,4 +161,4 @@ confirmModal({
 ## Examples
 
 - Base-ui (preferred): follow sections above; ensure **base-ui `ModalHost`** is mounted.
-- Base-ui call sites: `src/features/SkillStore/index.tsx`, `src/features/LibraryModal/CreateNew/index.tsx`
+- Base-ui call sites: `apps/web/src/features/LibraryModal/CreateNew/index.tsx`

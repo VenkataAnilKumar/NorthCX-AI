@@ -4,7 +4,7 @@
 > the parent id, so the view map holds one entry per parent and no SWR key is added (see
 > [zustand](../../zustand/SKILL.md), Replica-Backed Server Data). Apply this page only
 > when editing an existing SWR-backed store whose key is already in
-> `src/libs/swr/keys.ts`.
+> `apps/web/src/libs/swr/keys.ts`.
 
 Use this variant when the store needs to retain separate lists for multiple parents,
 such as datasets under different benchmarks. A single visible list does not need a

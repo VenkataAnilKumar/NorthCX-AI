@@ -113,9 +113,6 @@ app.post(
 ## File Structure
 
 ```text
-src/app/(backend)/api/workflows/
-└── [[...route]]/route.ts             # Single catch-all — forwards every request to the Hono app below
-
 apps/server/src/router-hono/workflows/
 ├── index.ts                          # Mounts each workflow's Hono app at /api/workflows/{workflow-name}
 └── {workflow-name}/
@@ -191,5 +188,5 @@ QSTASH_URL=https://custom-qstash.com
 
 - [Upstash Workflow Documentation](https://upstash.com/docs/workflow)
 - [QStash Documentation](https://upstash.com/docs/qstash)
-- [Example Workflows in Codebase](<../../../src/app/(backend)/api/workflows/>)
-- [Workflow Classes](../../../apps/server/src/workflows/)
+- [Example Workflows in Codebase](../../../apps/server/src/router-hono/workflows/)
+- [Workflow Classes](../../../apps/server/src/router-hono/workflows/)

@@ -2,7 +2,7 @@
 
 This is a private product. Changes go into this repository.
 
-1. Set the app up with [docs/setup.md](./docs/setup.md). [AGENTS.md](./AGENTS.md) says how the code is laid out and which rules it follows.
+1. Set the app up with [docs/setup.md](./docs/setup.md). [AGENTS.md](./AGENTS.md) says which rules the code follows, and [docs/architecture.md](./docs/architecture.md) how it is laid out.
 
 2. Start a branch from `main`, named `<type>/<short-name>`, for example `fix/inbox-reply`.
 
@@ -15,7 +15,7 @@ This is a private product. Changes go into this repository.
    pnpm run type-check
    ```
 
-   For NorthCX screens, also run the tests in the [README](./README.md#check-a-change).
+   For NorthCX screens, also run the tests in the [README](./README.md#change-it).
 
 5. Commit with a plain sentence that says what changed. Every commit is in the owner's name; [CLAUDE.md](./CLAUDE.md) has the settings.
 

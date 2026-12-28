@@ -27,7 +27,6 @@ the finding belongs in an engineering skill.
 | ------------------------------------------------ | --------------------------------------------- | --------------------------- |
 | **product-design**                               | What should this surface be, and why?         | Before or during framing    |
 | [ux](../ux/SKILL.md)                             | How should the interaction behave and feel?   | While designing or building |
-| [ux-audit](../ux-audit/SKILL.md)                 | Does the built surface honor those rules?     | After it exists             |
 | [design-prototype](../design-prototype/SKILL.md) | How can a materialized interaction be tested? | When a prototype is useful  |
 
 ## Select the smallest run mode

@@ -6,7 +6,7 @@ How the app looks and sounds. The `ux` skill covers how screens behave.
 
 People use NorthCX for hours while supervising customer conversations, so the screens are calm: a near-neutral canvas, few colours, and the conversation or record in front. Every screen works in light and dark, and on a computer and a phone.
 
-Components come from `@lobehub/ui`. NorthCX sets its own values for that library's tokens in `src/styles/northcx.css`, which is the one place to change a colour. Use tokens by name (`cssVar.colorText`), never the values below.
+Components come from `@lobehub/ui`. NorthCX sets its own values for that library's tokens in `apps/web/src/styles/northcx.css`, which is the one place to change a colour. Use tokens by name (`cssVar.colorText`), never the values below.
 
 ## Colors
 
@@ -39,7 +39,7 @@ Spacing follows a 4px scale through the padding and margin tokens: `XXS` 4, `XS`
 
 The 4px scale governs gaps, padding, and margins — and only those. Two things are deliberately not on it: radius is a separate scale (see [Shapes](#shapes); it includes a 6px step, `borderRadiusSM`), so never reuse a radius value as spacing; and icon pixel sizes and 1px hairline borders are dimensions, not spacing. Icon sizes come from `ICON_SIZE` (10 / 12 / 14 / 16 / 18 / 20 / 24) and `ICON_DISPLAY_SIZE` (28 – 96) in `@northcx/const/iconSize`; an icon beside a text label omits its size and inherits the label's font-size, so it is never larger than the label. Off-scale spacing values (6, 10, 13…) are drift — round to the nearest scale step. Reserve a one-off off-scale value for genuine optical tuning, never as a default.
 
-Layouts must work across appearances and form factors: every surface ships light and dark and desktop and mobile variants. Mobile is not an afterthought — `src/routes/(mobile)` and `.mobile`/`.desktop` component variants exist for exactly this. Center primary content and let side padding grow at wider breakpoints.
+Layouts must work across appearances and form factors: every surface ships light and dark and desktop and mobile variants. Mobile is not an afterthought — `apps/web/src/routes/(mobile)` and `.mobile`/`.desktop` component variants exist for exactly this. Center primary content and let side padding grow at wider breakpoints.
 
 ## Elevation & Depth
 

@@ -1,12 +1,14 @@
 # Local Database Architecture
 
+The files under `apps/desktop` named below are not in this repository: NorthCX-AI has no desktop app.
+
 The local database is a runtime-neutral persistence boundary. Its consumer is the replica storage
-(`src/libs/replica/storage.ts`, collection `query-projections`), which persists the local copies
+(`apps/web/src/libs/replica/storage.ts`, collection `query-projections`), which persists the local copies
 of server data the UI paints. The database contract and adapters do not depend on any consumer.
 
 SWR does not persist anything: it keeps request state in memory only. The former SWR cache
 collection (`swr-cache`) and its `northcx-swr-cache:*` localStorage entries are removed once
-per install by `src/spa/initialize/purgeLegacySWRCache.ts`.
+per install by `apps/web/src/spa/initialize/purgeLegacySWRCache.ts`.
 
 ```text
 Repository / feature
@@ -26,13 +28,13 @@ IndexedDB          Electron IPC
 
 ## Ownership
 
-| Layer                            | Responsibility                                                        |
-| -------------------------------- | --------------------------------------------------------------------- |
-| `src/libs/localDatabase`         | Runtime-neutral contract, adapter registration, IndexedDB adapter     |
-| `src/libs/replica/storage.ts`    | Replica row storage (`query-projections`) and its key semantics       |
-| `apps/desktop/src/main/database` | SQLite client, Drizzle schema, and migration execution                |
-| `LocalDatabaseSrv`               | Collection-scoped reads and writes expressed through Drizzle builders |
-| Electron IPC                     | Serialization and process-boundary transport only                     |
+| Layer                                  | Responsibility                                                        |
+| -------------------------------------- | --------------------------------------------------------------------- |
+| `apps/web/src/libs/localDatabase`      | Runtime-neutral contract, adapter registration, IndexedDB adapter     |
+| `apps/web/src/libs/replica/storage.ts` | Replica row storage (`query-projections`) and its key semantics       |
+| `apps/desktop/src/main/database`       | SQLite client, Drizzle schema, and migration execution                |
+| `LocalDatabaseSrv`                     | Collection-scoped reads and writes expressed through Drizzle builders |
+| Electron IPC                           | Serialization and process-boundary transport only                     |
 
 ## Migration invariants
 

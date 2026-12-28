@@ -219,7 +219,7 @@ The executor only cuts a new assistant message when it receives a step-boundary 
 Relevant files:
 
 - `packages/heterogeneous-agents/src/adapters/codex/adapter.ts`
-- `src/store/chat/slices/agentRun/actions/transports/hetero/heterogeneousAgentExecutor.ts`
+- `apps/web/src/store/chat/slices/agentRun/actions/transports/hetero/heterogeneousAgentExecutor.ts`
 
 ## 5. Check Tool Persistence Invariants
 
@@ -271,14 +271,14 @@ updating adjacent action entries: automatic related-test discovery may miss them
 ```bash
 bunx vitest run --silent='passed-only' 'packages/heterogeneous-agents/src/adapters/codex/adapter.test.ts'
 bunx vitest run --silent='passed-only' 'packages/heterogeneous-agents/src/adapters/claudeCode/adapter.test.ts'
-bunx vitest run --silent='passed-only' 'src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts'
+bunx vitest run --silent='passed-only' 'apps/web/src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts'
 ```
 
 Especially useful places:
 
 - `packages/heterogeneous-agents/src/adapters/codex/adapter.test.ts`
 - `packages/heterogeneous-agents/src/adapters/claudeCode/adapter.test.ts`
-- `src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts`
+- `apps/web/src/store/chat/slices/agentRun/actions/__tests__/heterogeneousAgentExecutor.test.ts`
 
 Claude Code-specific assertions worth adding when fixing bugs:
 

@@ -118,7 +118,7 @@ documents, search results) cannot be predicted, so guarantee alignment only **up
 first group title** and treat the rows below as a plausible fill. That boundary is where
 users' eyes settle first anyway; pretending to know the row count buys nothing.
 
-> ✅ `NavSideBarSkeleton` + `NAV_SKELETON_SHAPES` (`src/features/NavPanel/components/SideBarSkeleton.tsx`)
+> ✅ `NavSideBarSkeleton` + `NAV_SKELETON_SHAPES` (`apps/web/src/features/NavPanel/components/SideBarSkeleton.tsx`)
 > — one component driven by a per-navKey shape measured against each settled sidebar; memory
 > and discover render header + nav list and **no body**, matching panels that genuinely have
 > none. ❌ The generic 8-row list it replaced: no header placeholder at all, so every settings
@@ -286,7 +286,7 @@ xSearchLoading || !xInit` flips only on success, so a failed load hangs a **perm
 > on all five list tabs, a **false-empty** on home, and a **blank panel** on all five detail
 > panels — no `*Error` field even exists to branch on. ❌ Its edit modal is the write-side twin:
 > `EditorModal onOk` does `setConfirmLoading(true) → await onConfirm → setConfirmLoading(false)`
-> with **no try/catch/finally** (`src/features/EditorModal/index.tsx`), so a failed save spins the
+> with **no try/catch/finally** (`apps/web/src/features/EditorModal/index.tsx`), so a failed save spins the
 > OK button forever and the edit is lost on close. ✅ The same area's `DateRangeModal` submit is the
 > model to copy: a `submitting` guard against double-submit + **try/catch/finally** (resets the flag,
 > toasts on failure) + success toast then close (`memory/features/MemoryAnalysis/DateRangeModal.tsx`).

@@ -12,18 +12,18 @@ Component → Store useFetchXxx hook → replica slice → Service → lambdaCli
 ```
 
 New server data the UI paints goes through `local-replica` (`@/libs/replica`), not a
-new SWR key. `src/libs/swr/keys.ts` is frozen: `src/libs/swr/keys.frozen.test.ts`
+new SWR key. `apps/web/src/libs/swr/keys.ts` is frozen: `apps/web/src/libs/swr/keys.frozen.test.ts`
 fails on any added key, and its legacy list only shrinks.
 
 ## Layer boundaries
 
-- Services in `src/services/` own API calls: `.query()` for reads, `.mutate()` for writes.
+- Services in `apps/web/src/services/` own API calls: `.query()` for reads, `.mutate()` for writes.
   Export a service instance per domain; components and stores do not call `lambdaClient` directly.
 - Server lists and details go through `@/libs/replica`: the store's `useFetchXxx`
   returns `slice.useSync(params)` (flags only) and the engine writes the store. See
   the Replica section of [zustand](../zustand/SKILL.md).
 - `useClientDataSWR` + `onSuccess` syncing into the store is the legacy layout. Keep
-  it only inside an existing hook whose key is already in `src/libs/swr/keys.ts`; do
+  it only inside an existing hook whose key is already in `apps/web/src/libs/swr/keys.ts`; do
   not add keys or new SWR-backed store hooks for server data.
 - Components call these hooks and read store data through selectors. Do not fetch in
   `useEffect` or duplicate server data in component `useState`.
@@ -59,11 +59,11 @@ refreshAgentLabels = async () => {
 };
 ```
 
-Read the current [label action](../../../src/store/home/slices/label/action.ts) for
+Read the current [label action](../../../apps/web/src/store/home/slices/label/action.ts) for
 store wiring. These links locate implementation; they do not make every existing
 call site a template to copy unchanged.
 
-Legacy SWR hooks keep their existing key from `src/libs/swr/keys.ts` and import
+Legacy SWR hooks keep their existing key from `apps/web/src/libs/swr/keys.ts` and import
 `useClientDataSWR` and `mutate` from `@/libs/swr`. When you migrate one to a replica,
 delete its key and its entry in `keys.frozen.test.ts`.
 
@@ -100,7 +100,7 @@ whereas `[]` is a settled empty result.
 
 Replica `useSync` returns no `data`. Feed `AsyncBoundary` its `error` and a settled
 signal from the store entry (`data={isListInit || undefined}`, where the selector is
-`entry !== undefined`); see `src/features/Pages/PageLayout/Body/index.tsx`. Legacy
+`entry !== undefined`); see `apps/web/src/features/Pages/PageLayout/Body/index.tsx`. Legacy
 SWR hooks pass the original SWR `data` instead.
 
 ```tsx

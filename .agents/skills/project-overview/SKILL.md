@@ -7,13 +7,13 @@ user-invocable: false
 # NorthCX Project Overview
 
 > The directory listings below are a **curated map of key locations**, not an
-> exhaustive tree. `packages/`, `src/store/`, route groups etc. grow over time —
+> exhaustive tree. `packages/`, `apps/web/src/store/`, route groups etc. grow over time —
 > run `ls` against the real directory for the current set.
 
 ## Project Description
 
 **NorthCX-AI** (package `northcx-workspace`): where people work alongside customer-service agents. It is a private product; its own packages are named `@northcx/*`.
-Each NorthCX tab has a folder in `src/northcx` and one of the same name in `apps/server/src/northcx`; `AGENTS.md` says what goes in them.
+Each NorthCX tab has a folder in `apps/web/src/northcx` and one of the same name in `apps/server/src/northcx`; `AGENTS.md` says what goes in them.
 
 **Supported platforms:**
 
@@ -43,56 +43,59 @@ Each NorthCX tab has a folder in `src/northcx` and one of the same name in `apps
 
 ## Monorepo Layout
 
-Flat layout — `apps/`, `packages/`, and `src/` all sit at the repo root. No
-git submodules.
+Every program is under `apps/`, code two of them share is under `packages/`. No
+git submodules. The web app's Vite config, HTML pages, `public/` and dependencies
+stay at the repo root.
 
 ```
 (repo root)
 ├── apps/
-│   ├── auth/ share/ workbench/  # Separate page bundles
-│   └── server/               # Hono server (`@/server/*` alias)
-│       └── src/
-│           ├── router-hono/  # Hono endpoint routers and standalone runtime
-│           └── ...           # featureFlags, globalConfig, modules, routers, services, utils, workflows
-├── docs/                     # setup guide
-├── packages/                 # ~80 @northcx/* workspace packages — `ls` for the full set. Key ones:
-│   ├── agent-runtime/        # Agent runtime core
-│   ├── agent-signal/         # Agent Signal pipeline
-│   ├── agent-tracing/        # Tracing / snapshots
-│   ├── builtin-tool-*/       # Per-tool packages (calculator, web-browsing, claude-code, ...)
-│   ├── builtin-tools/        # Central registries that compose builtin-tool-*
-│   ├── context-engine/
-│   ├── database/             # src/{models,schemas,repositories}
-│   ├── model-bank/           # Model definitions & provider cards
-│   ├── model-runtime/        # src/{core,providers}
-│   ├── locales/              # Screen texts (English): packages/locales/src/default/
-│   ├── env/                  # env schemas (@/envs/* → packages/env/src/*)
-│   ├── app-config/
-│   ├── business/             # Product name, links and provider defaults
-│   ├── types/
-│   └── utils/
-└── src/
-    ├── routes/               # SPA page segments (thin — delegate to features/)
-    │   └── (main)/ (mobile)/ (popup)/ (stream)/ auth/ onboarding/
-    ├── spa/                  # SPA entries + router config
-    │   ├── entry.{web,mobile,popup,stream,auth}.tsx
-    │   └── router/
-    ├── business/             # Product-specific client code
-    ├── features/             # Domain business components
-    ├── store/                # ~30 zustand stores — `ls` for the full set
-    └── ...                   # components, hooks, layout, libs, services, types, utils
+│   ├── web/src/              # The web app (`@/*` alias)
+│   │   ├── northcx/          # One folder per NorthCX tab, and shared/
+│   │   ├── routes/           # SPA page segments (thin — delegate to features/)
+│   │   │   └── (main)/ (mobile)/ (popup)/ (stream)/ auth/ onboarding/
+│   │   ├── spa/              # SPA entries + router config
+│   │   │   ├── entry.{web,mobile,popup,stream,auth}.tsx
+│   │   │   └── router/
+│   │   ├── business/         # Product-specific client code
+│   │   ├── features/         # Domain business components
+│   │   ├── store/            # ~30 zustand stores — `ls` for the full set
+│   │   └── ...               # components, hooks, layout, libs, services, types, utils
+│   ├── server/               # Hono server (`@/server/*` alias)
+│   │   └── src/
+│   │       ├── router-hono/  # Hono endpoint routers and standalone runtime
+│   │       └── ...           # featureFlags, globalConfig, modules, routers, services, utils, workflows
+│   ├── agent-server/         # Python server for the customer agents, and the chat widget
+│   └── share/ workbench/     # Separate page bundles
+├── docs/                     # setup guide, architecture
+└── packages/                 # ~80 @northcx/* workspace packages — `ls` for the full set. Key ones:
+    ├── agent-runtime/        # Agent runtime core
+    ├── agent-signal/         # Agent Signal pipeline
+    ├── agent-tracing/        # Tracing / snapshots
+    ├── builtin-tool-*/       # Per-tool packages (calculator, web-browsing, claude-code, ...)
+    ├── builtin-tools/        # Central registries that compose builtin-tool-*
+    ├── context-engine/
+    ├── database/             # src/{models,schemas,repositories}
+    ├── model-bank/           # Model definitions & provider cards
+    ├── model-runtime/        # src/{core,providers}
+    ├── locales/              # Screen texts (English): packages/locales/src/default/
+    ├── env/                  # env schemas (@/envs/* → packages/env/src/*)
+    ├── app-config/
+    ├── business/             # Product name, links and provider defaults
+    ├── types/
+    └── utils/
 ```
 
 ## Architecture Map
 
 | Layer            | Location                                                 |
 | ---------------- | -------------------------------------------------------- |
-| UI Components    | `src/components`, `src/features`                         |
-| SPA Pages        | `src/routes/`                                            |
-| React Router     | `src/spa/router/`                                        |
-| Global Providers | `src/layout`                                             |
-| Zustand Stores   | `src/store`                                              |
-| Client Services  | `src/services/`                                          |
+| UI Components    | `apps/web/src/components`, `apps/web/src/features`       |
+| SPA Pages        | `apps/web/src/routes/`                                   |
+| React Router     | `apps/web/src/spa/router/`                               |
+| Global Providers | `apps/web/src/layout`                                    |
+| Zustand Stores   | `apps/web/src/store`                                     |
+| Client Services  | `apps/web/src/services/`                                 |
 | HTTP endpoints   | `apps/server/src/router-hono`                            |
 | tRPC Routers     | `apps/server/src/routers/{async\|lambda\|mobile\|tools}` |
 | Server Services  | `apps/server/src/services` (can access DB)               |
@@ -102,7 +105,7 @@ git submodules.
 | DB Schema        | `packages/database/src/schemas`                          |
 | DB Model         | `packages/database/src/models`                           |
 | DB Repository    | `packages/database/src/repositories`                     |
-| Third-party      | `src/libs` (analytics, oidc, etc.)                       |
+| Third-party      | `apps/web/src/libs` (analytics, oidc, etc.)              |
 | Builtin Tools    | `packages/builtin-tool-*`, `packages/builtin-tools`      |
 
 ## Data Flow

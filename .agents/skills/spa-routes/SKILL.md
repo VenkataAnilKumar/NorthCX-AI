@@ -1,6 +1,6 @@
 ---
 name: spa-routes
-description: 'Use for SPA routes and page segments: desktop-width/mobile/popup routers, redirects and src/routes-to-features boundaries.'
+description: 'Use for SPA routes and page segments: desktop-width/mobile/popup routers, redirects and apps/web/src/routes-to-features boundaries.'
 user-invocable: false
 ---
 
@@ -8,24 +8,24 @@ user-invocable: false
 
 SPA structure:
 
-- **`src/spa/`** – Entry points (`entry.web.tsx`, `entry.mobile.tsx`, `entry.auth.tsx`) and router config (`router/`). Router lives here to avoid confusion with `src/routes/`.
-- **`src/routes/`** – Page segments only (roots).
-- **`src/features/`** – Business logic and UI by domain.
+- **`apps/web/src/spa/`** – Entry points (`entry.web.tsx`, `entry.mobile.tsx`, `entry.auth.tsx`) and router config (`router/`). Router lives here to avoid confusion with `apps/web/src/routes/`.
+- **`apps/web/src/routes/`** – Page segments only (roots).
+- **`apps/web/src/features/`** – Business logic and UI by domain.
 
-This project uses a **roots vs features** split: `src/routes/` only holds page segments; business logic and UI live in `src/features/` by domain.
+This project uses a **roots vs features** split: `apps/web/src/routes/` only holds page segments; business logic and UI live in `apps/web/src/features/` by domain.
 
-**Agent constraint — shared desktop router:** Common paths, nesting, metadata, lazy loaders, and preload groups belong in `src/spa/router/desktopRouter.shared.tsx`; `desktopRouter.config.tsx` only mounts them and adds the standalone routes. Do not repeat a common route there.
+**Agent constraint — shared desktop router:** Common paths, nesting, metadata, lazy loaders, and preload groups belong in `apps/web/src/spa/router/desktopRouter.shared.tsx`; `desktopRouter.config.tsx` only mounts them and adds the standalone routes. Do not repeat a common route there.
 
 ## When to Use This Skill
 
 - Adding a new SPA route or route segment
-- Defining or refactoring layout/page files under `src/routes/`
-- Moving route-specific components or logic into `src/features/`
+- Defining or refactoring layout/page files under `apps/web/src/routes/`
+- Moving route-specific components or logic into `apps/web/src/features/`
 - Deciding where to put a new component (route folder vs feature folder)
 
 ---
 
-## 1. What Belongs in `src/routes/` (roots)
+## 1. What Belongs in `apps/web/src/routes/` (roots)
 
 Each route directory should contain **only**:
 
@@ -35,11 +35,11 @@ Each route directory should contain **only**:
 | `index.tsx` or `page.tsx`                     | Page entry for this segment. Only import from features and render; no business logic.                                                                        |
 | `[param]/index.tsx` (e.g. `[id]`, `[cronId]`) | Dynamic segment page. Same rule: thin, delegate to features.                                                                                                 |
 
-**Rule:** Route files should only **import and compose**. No new `features/` folders or heavy components inside `src/routes/`.
+**Rule:** Route files should only **import and compose**. No new `features/` folders or heavy components inside `apps/web/src/routes/`.
 
 ---
 
-## 2. What Belongs in `src/features/`
+## 2. What Belongs in `apps/web/src/features/`
 
 Put **domain-oriented** UI and logic here:
 
@@ -51,7 +51,7 @@ Organize by **domain** (e.g. `Pages`, `Home`, `Agent`, `PageEditor`), not by rou
 
 Each feature should:
 
-- Live under `src/features/<FeatureName>/`
+- Live under `apps/web/src/features/<FeatureName>/`
 - Export a clear public API via `index.ts` or `index.tsx`
 - Use `@/features/<FeatureName>/...` for internal imports when needed
 
@@ -64,11 +64,11 @@ Each feature should:
    - `(mobile)/` – mobile
    - `onboarding/`, `share/` – special flows
 
-2. **Create only segment files under `src/routes/`**
-   - e.g. `src/routes/(main)/my-feature/_layout/index.tsx` and `src/routes/(main)/my-feature/index.tsx` (and optional `[id]/index.tsx`).
+2. **Create only segment files under `apps/web/src/routes/`**
+   - e.g. `apps/web/src/routes/(main)/my-feature/_layout/index.tsx` and `apps/web/src/routes/(main)/my-feature/index.tsx` (and optional `[id]/index.tsx`).
 
-3. **Implement layout and page content in `src/features/`**
-   - Create or reuse a domain (e.g. `src/features/MyFeature/`).
+3. **Implement layout and page content in `apps/web/src/features/`**
+   - Create or reuse a domain (e.g. `apps/web/src/features/MyFeature/`).
    - Put layout (sidebar, header, body) and page UI there; export from the feature’s `index`.
 
 4. **Keep route files thin**
@@ -82,10 +82,10 @@ Each feature should:
    - **Mobile-only flow:** use `mobileRouter.config.tsx`.
 
 6. **Register a route skeleton (REQUIRED for every lazy route)**
-   - Every lazy route inside the main area renders `RouteSegmentSkeleton` (`src/components/Skeleton/RouteSegment.tsx`) while its chunk loads. It resolves via `handle.meta.Skeleton` only (deepest match wins, walking up through parent routes). Omitting `Skeleton` renders a blank pane — use `NoRouteSkeleton` when that is intentional.
+   - Every lazy route inside the main area renders `RouteSegmentSkeleton` (`apps/web/src/components/Skeleton/RouteSegment.tsx`) while its chunk loads. It resolves via `handle.meta.Skeleton` only (deepest match wins, walking up through parent routes). Omitting `Skeleton` renders a blank pane — use `NoRouteSkeleton` when that is intentional.
    - Pick the skeleton when adding or restructuring a route:
      - A close-enough generic shape exists → `Skeleton: createSurfaceSkeleton('list' | 'form' | 'grid' | 'editor' | 'detail')` from `@/components/Skeleton/Surface`.
-     - The page has a distinctive layout (dashboard, multi-panel, conversation) → author a bespoke component under `src/components/Skeleton/` and register it (see `ResourceHome.tsx`, `Generation.tsx`, `Conversation/`).
+     - The page has a distinctive layout (dashboard, multi-panel, conversation) → author a bespoke component under `apps/web/src/components/Skeleton/` and register it (see `ResourceHome.tsx`, `Generation.tsx`, `Conversation/`).
    - Where to put it: on the route's `routeMeta` (feature `routeMeta.ts` or inline in `desktopRouter.shared.tsx`). A whole subtree sharing one shape can register once on the parent/layout route's `handle` — children with their own `Skeleton` still override.
    - When changing a page's layout, update its registered skeleton in the same PR — a stale skeleton that no longer matches the page is a regression.
    - Skeleton-only parent handles are safe for titles: title/icon resolution also walks deepest-first, and leaf metas keep winning.
@@ -124,34 +124,34 @@ The mobile web build has its own router (`mobileRouter.config.tsx`, `__MOBILE__`
 
 ## 4. How to Divide Files (route vs feature)
 
-| Question                                                 | Put in `src/routes/`                                     | Put in `src/features/`       |
-| -------------------------------------------------------- | -------------------------------------------------------- | ---------------------------- |
-| Is it the route’s layout wrapper or page entry?          | Yes – `_layout/index.tsx`, `index.tsx`, `[id]/index.tsx` | No                           |
-| Does it contain business logic or non-trivial UI?        | No                                                       | Yes – under the right domain |
-| Is it a reusable layout piece (sidebar, header, body)?   | No                                                       | Yes                          |
-| Is it a hook, store usage, or domain logic?              | No                                                       | Yes                          |
-| Is it only re-exporting or composing feature components? | Yes                                                      | No                           |
+| Question                                                 | Put in `apps/web/src/routes/`                            | Put in `apps/web/src/features/` |
+| -------------------------------------------------------- | -------------------------------------------------------- | ------------------------------- |
+| Is it the route’s layout wrapper or page entry?          | Yes – `_layout/index.tsx`, `index.tsx`, `[id]/index.tsx` | No                              |
+| Does it contain business logic or non-trivial UI?        | No                                                       | Yes – under the right domain    |
+| Is it a reusable layout piece (sidebar, header, body)?   | No                                                       | Yes                             |
+| Is it a hook, store usage, or domain logic?              | No                                                       | Yes                             |
+| Is it only re-exporting or composing feature components? | Yes                                                      | No                              |
 
 **Examples**
 
 - **Route (thin):**\
-  `src/routes/(main)/page/_layout/index.tsx` → `export { default } from '@/features/Pages/PageLayout'`
+  `apps/web/src/routes/(main)/page/_layout/index.tsx` → `export { default } from '@/features/Pages/PageLayout'`
 - **Feature (real implementation):**\
-  `src/features/Pages/PageLayout/` → Sidebar, DataSync, Body, Header, styles, etc.
+  `apps/web/src/features/Pages/PageLayout/` → Sidebar, DataSync, Body, Header, styles, etc.
 - **Route (thin):**\
-  `src/routes/(main)/page/index.tsx` → Import `PageTitle`, `PageExplorerPlaceholder` from `@/features/Pages` and `@/features/PageExplorer`; render with `<PageTitle />` and placeholder.
+  `apps/web/src/routes/(main)/page/index.tsx` → Import `PageTitle`, `PageExplorerPlaceholder` from `@/features/Pages` and `@/features/PageExplorer`; render with `<PageTitle />` and placeholder.
 - **Feature:**\
-  Page list, actions, drawers, and hooks live under `src/features/Pages/`.
+  Page list, actions, drawers, and hooks live under `apps/web/src/features/Pages/`.
 
 ---
 
 ## 5. Progressive Migration (existing code)
 
-Existing routes follow this structure unevenly: some are already thin segment files (e.g. `src/routes/(main)/page/`, `src/routes/(main)/settings/`), while others still hold logic or a `features/` folder under `src/routes/`. Check the route's current state instead of assuming.
+Existing routes follow this structure unevenly: some are already thin segment files (e.g. `apps/web/src/routes/(main)/page/`, `apps/web/src/routes/(main)/settings/`), while others still hold logic or a `features/` folder under `apps/web/src/routes/`. Check the route's current state instead of assuming.
 
-When touching an old route that still has logic or `features/` inside `src/routes/`:
+When touching an old route that still has logic or `features/` inside `apps/web/src/routes/`:
 
-1. Prefer adding **new** code in `src/features/<Domain>/` and importing from routes.
+1. Prefer adding **new** code in `apps/web/src/features/<Domain>/` and importing from routes.
 2. For larger refactors, move existing route-only logic into the right feature and then thin out the route files (re-export or compose from features).
 3. Use `git mv` when moving files so history is preserved.
 
@@ -162,7 +162,7 @@ When touching an old route that still has logic or `features/` inside `src/route
 **Route (thin):**
 
 ```
-src/routes/(main)/page/
+apps/web/src/routes/(main)/page/
 ├── _layout/index.tsx   → re-export or compose from @/features/Pages/PageLayout
 ├── index.tsx          → import from @/features/Pages, @/features/PageExplorer
 └── [id]/index.tsx     → import from @/features/Pages, @/features/PageExplorer
@@ -171,7 +171,7 @@ src/routes/(main)/page/
 **Feature (implementation):**
 
 ```
-src/features/Pages/
+apps/web/src/features/Pages/
 ├── index.ts            → export PageLayout, PageTitle
 ├── PageTitle.tsx
 └── PageLayout/

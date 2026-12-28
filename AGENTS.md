@@ -20,22 +20,22 @@ Guidelines for using AI coding agents in this repository.
 
 ## Code Ownership
 
-For the full repository map or help locating a code layer, read the `project-overview` skill.
+For how the programs fit together, read [docs/architecture.md](./docs/architecture.md). For the full repository map or help locating a code layer, read the `project-overview` skill.
 
 - `apps/server/src`: backend runtime, routers, and services, imported through `@/server/*`. `apps/server/src/router-hono` is the Hono app; `apps/server/src/routeHandlers` holds the file-routed handlers it mounts.
 - Server business code reaches Redis through domain methods in `apps/server/src/services/redis` (`redisService.deviceSystemInfo`, `skillTools`, `workspaceRescan`). The service aggregates domains and owns connections, keys, TTL and consistency policy. `apps/server/src/modules/Redis` is only the client/provider layer, not the business service. Add missing business methods to the service and missing transport primitives to the client. Generic cache/claim helpers stay internal to the service boundary. Oxlint prevents new direct client access; its explicit legacy migration list only shrinks.
 - `apps/agent-server`: the Python server that runs the customer agents, approvals and audit log. The app calls it over HTTP from `apps/server/src/northcx`. It has its own database, tests and [README](./apps/agent-server/README.md). `packages/types/src/agentServer.ts` is written from it: never edit that file. To take a tab's types from the server, describe the answers in one of the `northcx/api/*responses.py` files, call the routes in `tests/test_agent_api_responses.py` or `test_staff_api_responses.py`, and add them to `ROUTES` in `scripts/gen_app_types.py`.
-- `src/northcx/<tab>` and `apps/server/src/northcx/<tab>`: one folder for each NorthCX tab, with the same name in both.
+- `apps/web/src/northcx/<tab>` and `apps/server/src/northcx/<tab>`: one folder for each NorthCX tab, with the same name in both.
   - Web: `index.tsx` is the page, `api.ts` its calls to the app server, `data.ts` its SWR hooks, `utils.ts` its wording and rules. Server: `routes.ts` is its tRPC routes, `api.ts` its calls to the agent server. Tests sit beside the code.
   - A tab imports only its own folder and `shared`; Oxlint refuses the rest. Move what a second tab needs to `shared`, and reach the rest of the app through it (`shared/app.ts` and `shared/client.ts` on the web).
   - For a new tab, add both folders, then its routes to `apps/server/src/northcx/index.ts` and its page to the router and the menu.
-- `src/libs/spaHtml`: the SPA HTML shells the server renders. Web shell helpers belong under `src/libs`, not `src/server`.
-- `src/spa`: SPA entry points and React Router configuration. `src/routes` holds thin page segments that compose `src/features`; business UI and logic belong in features by domain.
-- `src/services` and `src/store`: client API services and Zustand state. Keep fetch/cache guidance in `data-fetching-architecture` and store conventions in `zustand`.
+- `apps/web/src/libs/spaHtml`: the SPA HTML shells the server renders. Web shell helpers belong under `apps/web/src/libs`, not `src/server`.
+- `apps/web/src/spa`: SPA entry points and React Router configuration. `apps/web/src/routes` holds thin page segments that compose `apps/web/src/features`; business UI and logic belong in features by domain.
+- `apps/web/src/services` and `apps/web/src/store`: client API services and Zustand state. Keep fetch/cache guidance in `data-fetching-architecture` and store conventions in `zustand`.
 - `packages` holds shared code, including `database`, `agent-runtime`, `env`, and `locales`.
 - `e2e`: end-to-end tests using Cucumber and Playwright.
 
-Before changing SPA routes, read the `spa-routes` skill. Register common Web/Electron paths, metadata, lazy loaders and `preloadId` values once in `src/spa/router/desktopRouter.shared.tsx`; keep `desktopRouter.config*.tsx` limited to platform differences and `desktopRouter.sync.test.tsx` passing. Do not create `features` directories inside `src/routes`.
+Before changing SPA routes, read the `spa-routes` skill. Register common Web/Electron paths, metadata, lazy loaders and `preloadId` values once in `apps/web/src/spa/router/desktopRouter.shared.tsx`; keep `desktopRouter.config*.tsx` limited to platform differences and `desktopRouter.sync.test.tsx` passing. Do not create `features` directories inside `apps/web/src/routes`.
 
 ## Development
 

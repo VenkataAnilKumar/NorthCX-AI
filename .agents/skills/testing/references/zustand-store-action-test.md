@@ -168,7 +168,6 @@ it('folds the categories into the replica view the selectors read', async () => 
 
 - Assert on the store through selectors, not on a hook-returned `data`
 - Assert the sync options that matter (e.g. `config.revalidateOnFocus`) on the recorded call
-- See `src/store/discover/slices/*/action.test.ts` for full examples
 
 ### Plain SWR hooks
 

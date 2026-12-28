@@ -18,7 +18,7 @@ Injection, authorization, and leakage. **This dimension is exempt from the codeb
 - Hardcoded secrets — must come from environment variables
 - New env vars holding secrets must not be exposed client-side (`NEXT_PUBLIC_*` review)
 - SSRF: user-controlled URLs fetched server-side without allowlisting
-- **Business-slot confidentiality**: `src/business/` and `packages/business/` must not expose commercial logic, pricing, or private infrastructure details in code or comments — slots export only minimal generic contracts and safe defaults
+- **Business-slot confidentiality**: `apps/web/src/business/` and `packages/business/` must not expose commercial logic, pricing, or private infrastructure details in code or comments — slots export only minimal generic contracts and safe defaults
 
 ## Rule sources (deep mode: read before reviewing)
 

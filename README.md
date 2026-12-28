@@ -96,7 +96,7 @@ The [setup guide](./docs/setup.md) explains each setting, making yourself the ad
 
 ## Where it stands
 
-Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is in it.
+Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is in it, and [what is left](./docs/next-steps.md) says what has to happen before a real customer uses it.
 
 | Checked in the finished app                                                              | Not tried yet                                                              |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -109,12 +109,12 @@ Version 0.1.0, not released yet. The [changelog](./CHANGELOG.md) lists what is i
 
 ```bash
 pnpm run type-check
-bunx vitest run --silent=passed-only src/northcx apps/server/src/northcx
-pnpm exec oxlint src/northcx apps/server/src/northcx
+bunx vitest run --silent=passed-only apps/web/src/northcx apps/server/src/northcx
+pnpm exec oxlint apps/web/src/northcx apps/server/src/northcx
 pnpm agents:test
 ```
 
-GitHub runs all four, and the chat widget's tests, on every pull request and on `main`. The agent server is in `apps/agent-server`. Each NorthCX tab has a folder of the same name in `src/northcx` (its screens) and in `apps/server/src/northcx` (its routes and calls to the agent server). The colours are in `src/styles/northcx.css`, and the font is Hanken Grotesk (SIL Open Font License, `src/styles/fonts/hanken-grotesk/OFL.txt`).
+GitHub runs all four, and the chat widget's tests, on every pull request and on `main`. Every program is under `apps/`: [how it is built](./docs/architecture.md) shows how they fit together. Each NorthCX tab has a folder of the same name in `apps/web/src/northcx` (its screens) and in `apps/server/src/northcx` (its routes and calls to the agent server). The colours are in `apps/web/src/styles/northcx.css`, and the font is Hanken Grotesk (SIL Open Font License, `apps/web/src/styles/fonts/hanken-grotesk/OFL.txt`).
 
 ## Licence
 

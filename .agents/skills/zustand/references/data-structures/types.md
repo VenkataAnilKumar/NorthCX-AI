@@ -17,7 +17,6 @@ Types should be organized by entity in separate files (not mixed):
 ## Example: Benchmark Types
 
 ```typescript
-// packages/types/src/eval/benchmark.ts
 import type { EvalBenchmarkRubric } from './rubric';
 
 /**
@@ -58,8 +57,6 @@ export interface AgentEvalBenchmarkListItem {
 ## Example: Document Types (with heavy content)
 
 ```typescript
-// packages/types/src/document.ts
-
 /**
  * Full document entity — includes heavy content fields.
  */
