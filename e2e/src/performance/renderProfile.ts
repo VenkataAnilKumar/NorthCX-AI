@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 /**
- * Mirrors `RenderProfileReport` in `src/libs/renderProfile/recorder.ts`. The E2E
+ * Mirrors `RenderProfileReport` in `apps/web/src/libs/renderProfile/recorder.ts`. The E2E
  * package cannot import app source, so the shape is repeated here.
  */
 export const RENDER_REGIONS = ['sidebar', 'conversation', 'messages'] as const;

@@ -17,7 +17,7 @@ const stale = files.filter((file) => {
 
 if (check) {
   if (stale.length === 0) {
-    console.log('✅ density tokens are in sync with src/styles/densityScale.ts');
+    console.log('✅ density tokens are in sync with apps/web/src/styles/densityScale.ts');
     process.exit(0);
   }
 

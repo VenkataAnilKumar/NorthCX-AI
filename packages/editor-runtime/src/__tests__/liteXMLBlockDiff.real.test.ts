@@ -12,7 +12,7 @@ import { DiffAction, LITEXML_DIFFNODE_ALL_COMMAND } from '@lobehub/editor/litexm
 import { $getRoot, type ElementNode, type TextNode } from 'lexical';
 import { describe, expect, it } from 'vitest';
 
-import { normalizeEditorDataDiffNodes } from '../../../../src/libs/editor/normalizeDiffNodes';
+import { normalizeEditorDataDiffNodes } from '../../../../apps/web/src/libs/editor/normalizeDiffNodes';
 import { alignLiteXMLBlocks } from '../alignLiteXMLBlocks';
 import { EditorRuntime } from '../EditorRuntime';
 import { diffLiteXMLBlocks } from '../liteXMLBlockDiff';

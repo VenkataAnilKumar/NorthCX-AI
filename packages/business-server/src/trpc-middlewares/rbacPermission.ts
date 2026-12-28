@@ -3,7 +3,7 @@ import { trpc } from '@/libs/trpc/lambda/init';
 /**
  * No-op stub for OSS builds. Cloud overrides this entire module via tsconfig
  * path priority and provides the real workspace-RBAC-aware implementations
- * (see `src/business/server/trpc-middlewares/rbacPermission.ts` in the cloud
+ * (see `apps/web/src/business/server/trpc-middlewares/rbacPermission.ts` in the cloud
  * repo). In OSS there is no workspace concept worth gating, so every gate
  * passes through.
  *

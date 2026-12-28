@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [stylexPluginForVitest()],
   resolve: {
     alias: {
-      '@': resolve(repoRoot, 'src'),
+      '@': resolve(repoRoot, 'apps/web/src'),
     },
   },
   test: {

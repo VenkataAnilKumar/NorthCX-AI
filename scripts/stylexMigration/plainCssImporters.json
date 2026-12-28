@@ -1,10 +1,10 @@
 [
   "apps/share/app/root.tsx",
   "apps/share/src/entry.tsx",
+  "apps/web/src/initialize.ts",
+  "apps/web/src/layout/GlobalProvider/AppTheme.tsx",
+  "apps/web/src/layout/StreamWindowProvider/index.tsx",
+  "apps/web/src/spa/entry.stream.tsx",
   "apps/workbench/src/entry.tsx",
-  "packages/canvas-runtime/src/index.tsx",
-  "src/initialize.ts",
-  "src/layout/GlobalProvider/AppTheme.tsx",
-  "src/layout/StreamWindowProvider/index.tsx",
-  "src/spa/entry.stream.tsx"
+  "packages/canvas-runtime/src/index.tsx"
 ]

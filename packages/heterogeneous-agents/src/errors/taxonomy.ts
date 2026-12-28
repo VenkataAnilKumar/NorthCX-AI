@@ -57,7 +57,7 @@ export type HeteroErrorAttribution = 'user' | 'provider' | 'harness' | 'system';
  * verbatim — acceptable only when the message is self-explanatory.
  *
  * Must stay in sync with `HETEROGENEOUS_AGENT_STATUS_GUIDE_ERROR_CODES`
- * (`src/features/Conversation/Error/heterogeneous.ts`) and
+ * (`apps/web/src/features/Conversation/Error/heterogeneous.ts`) and
  * `STATUS_GUIDE_ERROR_CODES` (`../spawn/classifyProcessFailure.ts`).
  */
 export type HeteroGuideCode =

@@ -81,7 +81,7 @@ describe('@lobehub/ui StyleX tokens', () => {
 
     const css = processStylexRules(
       [
-        ...transform(path.join(root, 'src/stylex-token-consumer.js'), consumerSource),
+        ...transform(path.join(root, 'apps/web/src/stylex-token-consumer.js'), consumerSource),
         ...transform(cssVarFile),
         ...transform(mediaFile),
       ],
@@ -157,7 +157,7 @@ export const overlay = stylex.defineConsts({ ring: '3px solid rgb(1, 2, 3)' });
   it('resolves @/ token files from an overlay repo src first', () => {
     withOverlayRepo((srcDir) => {
       const aliases = stylexAliases([srcDir]);
-      expect(aliases['@/*']).toEqual([path.join(srcDir, '*'), path.join(root, 'src/*')]);
+      expect(aliases['@/*']).toEqual([path.join(srcDir, '*'), path.join(root, 'apps/web/src/*')]);
       expect(compile(srcDir, aliases)).toMatch(/outline:3px solid (rgb\(1, ?2, ?3\)|#010203)/);
     });
   });
@@ -169,7 +169,9 @@ export const overlay = stylex.defineConsts({ ring: '3px solid rgb(1, 2, 3)' });
   });
 
   it('does not list this repo src twice', () => {
-    expect(stylexAliases([path.join(root, 'src')])['@/*']).toEqual([path.join(root, 'src/*')]);
+    expect(stylexAliases([path.join(root, 'apps/web/src')])['@/*']).toEqual([
+      path.join(root, 'apps/web/src/*'),
+    ]);
   });
 });
 
@@ -193,7 +195,10 @@ describe('StyleX dev CSS collection', () => {
       throw new Error('StyleX compiler hooks are missing');
 
     await compiler.buildStart();
-    await compiler.transform(consumerSource, path.join(root, 'src/stylex-token-consumer.js'));
+    await compiler.transform(
+      consumerSource,
+      path.join(root, 'apps/web/src/stylex-token-consumer.js'),
+    );
 
     const css = compiler.__stylexCollectCss();
     expect(css).toContain('color: var(--lobe-color-text)');

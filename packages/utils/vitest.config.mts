@@ -8,7 +8,7 @@ export default defineConfig({
       '@/const': resolve(__dirname, '../const/src'),
       '@/utils': resolve(__dirname, './src'),
       '@/server': resolve(__dirname, '../../apps/server/src'),
-      '@': resolve(__dirname, '../../src'),
+      '@': resolve(__dirname, '../../apps/web/src'),
     },
     coverage: {
       reporter: ['text', 'json', 'lcov', 'text-summary'],

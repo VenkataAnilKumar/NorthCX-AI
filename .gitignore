@@ -98,10 +98,10 @@ public/sw*
 public/swe-worker*
 
 # Generated files
-src/libs/spaHtml/templates/mainHtmlTemplates.ts
-src/libs/spaHtml/templates/authHtmlTemplate.ts
-src/libs/spaHtml/templates/shareHtmlTemplate.ts
-src/libs/spaHtml/templates/workbenchHtmlTemplate.ts
+apps/web/src/libs/spaHtml/templates/mainHtmlTemplates.ts
+apps/web/src/libs/spaHtml/templates/authHtmlTemplate.ts
+apps/web/src/libs/spaHtml/templates/shareHtmlTemplate.ts
+apps/web/src/libs/spaHtml/templates/workbenchHtmlTemplate.ts
 public/*.js
 robots.txt
 

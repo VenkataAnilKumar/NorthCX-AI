@@ -22,8 +22,6 @@ describe('viteWatchOptions', () => {
     '/repo/northcx/scripts/build.mts',
     '/repo/northcx/apps/cli/src/index.ts',
     '/repo/northcx/apps/desktop/src/main.ts',
-    '/repo/src/app/layout.tsx',
-    '/repo/northcx/src/server/service.ts',
     '/repo/packages/database/src/index.ts',
     String.raw`C:\repo\northcx\packages\database\src\index.ts`,
     '/repo/.env.local',

@@ -155,7 +155,7 @@ export const groupSupervisorToolIds = [GroupManagementManifest.identifier];
  *
  * If you change this list, keep it in sync with the `rules` map in
  * `src/server/modules/Mecha/AgentToolsEngine/index.ts` and the matching frontend
- * `src/helpers/toolEngineering/index.ts`.
+ * `apps/web/src/helpers/toolEngineering/index.ts`.
  */
 export const runtimeManagedToolIds = [
   McpEventsManifest.identifier,

@@ -45,7 +45,7 @@ const spaTemplatesPlugin: Plugin = {
   name: 'northcx-hono-missing-spa-templates',
   resolveId(source, importer) {
     if (!importer || !source.startsWith('./templates/')) return;
-    if (!importer.replaceAll('\\', '/').endsWith('src/libs/spaHtml/shells.ts')) return;
+    if (!importer.replaceAll('\\', '/').endsWith('apps/web/src/libs/spaHtml/shells.ts')) return;
     const file = path.resolve(path.dirname(importer), `${source}.ts`);
     if (existsSync(file)) return;
     return `${MISSING_TEMPLATE_PREFIX}${source.slice('./templates/'.length)}`;

@@ -117,8 +117,8 @@ describe('northcxPipelines drift', () => {
 });
 
 describe('stylelintApplies', () => {
-  it('scopes stylelint to src/tests like the lint:style scripts', () => {
-    expect(stylelintApplies('src/auth.css')).toBe(true);
+  it('scopes stylelint to the web app and tests like the lint:style scripts', () => {
+    expect(stylelintApplies('apps/web/src/auth.css')).toBe(true);
     expect(stylelintApplies('tests/foo.less')).toBe(true);
     expect(stylelintApplies('.agents/scripts/check/style.css')).toBe(false);
     expect(stylelintApplies('packages/utils/src/a.css')).toBe(false);

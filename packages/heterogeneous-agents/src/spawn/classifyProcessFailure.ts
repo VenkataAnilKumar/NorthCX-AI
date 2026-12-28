@@ -39,7 +39,7 @@ export const HETERO_WORKING_DIRECTORY_NOT_FOUND = 'HETERO_WORKING_DIRECTORY_NOT_
 /**
  * Codes/agent types the client renders the dedicated status-guide card for.
  * Must stay in sync with `HETEROGENEOUS_AGENT_STATUS_GUIDE_ERROR_CODES` in
- * `src/features/Conversation/Error/heterogeneous.ts` — that predicate gates the
+ * `apps/web/src/features/Conversation/Error/heterogeneous.ts` — that predicate gates the
  * guide UI on the same `agentType` + `code` pair.
  */
 const STATUS_GUIDE_ERROR_CODES = new Set([

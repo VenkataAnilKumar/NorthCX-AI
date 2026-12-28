@@ -67,7 +67,7 @@
        * container), so the boot-shell script below marks them and the loading
        * screen draws that chrome from the first frame. Without it they show the
        * logo, then BootShell's skeleton once the bundle runs, then the page.
-       * Colors and geometry mirror `src/spa/BootShell/AppShellSkeleton.tsx`
+       * Colors and geometry mirror `apps/web/src/spa/BootShell/AppShellSkeleton.tsx`
        * with the default theme tokens.
        */
       #loading-nav {
@@ -184,7 +184,7 @@
        * Marks the home and chat pages so the loading screen draws the main-app
        * chrome from the first frame (styles above). Accept only paths the main
        * layout renders: a page outside it would flash a nav panel it never
-       * shows. `src/spa/BootShell/bootShellScope.test.ts` checks this against
+       * shows. `apps/web/src/spa/BootShell/bootShellScope.test.ts` checks this against
        * the router.
        */
       (function () {
@@ -241,6 +241,6 @@
     <div id="root" style="height: 100%"></div>
 
     <!--ANALYTICS_SCRIPTS-->
-    <script type="module" src="/src/spa/entry.web.tsx"></script>
+    <script type="module" src="/apps/web/src/spa/entry.web.tsx"></script>
   </body>
 </html>

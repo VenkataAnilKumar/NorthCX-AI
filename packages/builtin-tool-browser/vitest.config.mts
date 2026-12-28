@@ -7,7 +7,7 @@ import { stylexPluginForVitest } from '../../plugins/vite/stylex';
 export default defineConfig({
   plugins: [stylexPluginForVitest()],
   resolve: {
-    alias: { '@': resolve(__dirname, '../../src') },
+    alias: { '@': resolve(__dirname, '../../apps/web/src') },
   },
   test: {
     environment: 'node',

@@ -36,8 +36,6 @@ const IGNORED_ROOT_DIRECTORY_PATHS = [
   ['doc'],
   ['docs'],
   ['packages', 'database'],
-  ['src', 'app'],
-  ['src', 'server'],
 ];
 
 const TEST_FILE_PATTERN = /\.(?:spec|test)\.[cm]?[jt]sx?$/;

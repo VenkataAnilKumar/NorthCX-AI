@@ -10,7 +10,7 @@ type BundleItem = {
 };
 type Bundle = Record<string, BundleItem>;
 
-/** Declared in src/styles/stylex.css, which the SPA bootstrap imports. */
+/** Declared in apps/web/src/styles/stylex.css, which the SPA bootstrap imports. */
 export const stylexAnchorMarker = '--ncx-stylex';
 
 const readSource = (item: BundleItem) =>
@@ -44,7 +44,7 @@ const collectInitialCss = (bundle: Bundle) => {
  * name (`index-*.css`, then `style-*.css`, then the first CSS asset). Neither name
  * is guaranteed to load at boot: the desktop renderer has no `index-*.css` and the
  * rules landed in the lazy PDF TextLayer CSS. This pins the target to the CSS that
- * carries the src/styles/stylex.css marker, and fails the build when the rules end
+ * carries the apps/web/src/styles/stylex.css marker, and fails the build when the rules end
  * up anywhere else or that CSS does not load with an entry.
  */
 // Only the browser loads this CSS. An SSR environment (React Router apps) emits
@@ -92,7 +92,7 @@ export function createStylexEntryCss(classNamePrefix: string) {
 
         if (problems.length > 0)
           this.error(
-            `StyleX CSS must be in the boot CSS that imports src/styles/stylex.css: ${problems.join('; ')}`,
+            `StyleX CSS must be in the boot CSS that imports apps/web/src/styles/stylex.css: ${problems.join('; ')}`,
           );
       },
       order: 'post',

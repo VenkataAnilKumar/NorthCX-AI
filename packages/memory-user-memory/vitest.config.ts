@@ -13,7 +13,7 @@ export default defineConfig({
   ],
   test: {
     alias: {
-      '@': resolve(__dirname, '../../src'),
+      '@': resolve(__dirname, '../../apps/web/src'),
     },
     coverage: {
       reporter: ['text', 'json', 'lcov', 'text-summary'],

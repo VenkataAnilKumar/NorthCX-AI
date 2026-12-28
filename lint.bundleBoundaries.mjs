@@ -1,8 +1,8 @@
-// Bundle-size import boundaries for src/**, shared by oxlint.config.ts. These
+// Bundle-size import boundaries for apps/web/src/**, shared by oxlint.config.ts. These
 // keep real import() seams in place instead of relying on component-level
 // conditional rendering.
 
-// Shared by every src/** no-restricted-imports block: flat config replaces a
+// Shared by every apps/web/src/** no-restricted-imports block: flat config replaces a
 // rule per file instead of merging it, so a scoped override would otherwise
 // drop these.
 export const performanceRestrictedImportPaths = [

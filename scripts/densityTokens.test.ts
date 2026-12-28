@@ -8,7 +8,7 @@ import { DENSITY_VARS, generateDensityTokenFiles, toVarName } from './densityTok
 // Vitest serves modules over http, so import.meta.url is not a file URL here. Both the npm
 // script and CI run vitest from the repo root; the sync test asserts the spec is reachable.
 const root = process.cwd();
-const sourceRoot = path.join(root, 'src');
+const sourceRoot = path.join(root, 'apps/web/src');
 const SPEC_FILE = path.join(sourceRoot, 'styles/densityScale.ts');
 
 const SCANNED_EXTENSIONS = ['.css', '.less', '.ts', '.tsx'];

@@ -71,7 +71,7 @@ export const createShareRrConfig = ({
   // These two modules carry the model runtime and every tool's executor stack, and
   // with them a rebuild for most PRs. Matched by resolved file, because their
   // importers mix alias and relative specifiers.
-  const sourceRoot = path.resolve(appRoot, '../../src');
+  const sourceRoot = path.resolve(appRoot, '../web/src');
   const clientRuntimeStubs: Record<string, string> = {
     [path.join(sourceRoot, 'services/chat/mecha/clientModelRuntime.ts')]:
       stub('clientModelRuntime.ts'),
@@ -218,7 +218,7 @@ export const createShareRrConfig = ({
       vitePlatformResolve('web'),
       cloudflare({ viteEnvironment: { name: 'ssr' } }),
       // Both environments render StyleX components; the client build emits the CSS.
-      stylexPlugin({ overlaySrcDirs: [path.join(repoRoot, 'src')] }),
+      stylexPlugin({ overlaySrcDirs: [path.join(repoRoot, 'apps/web/src')] }),
       reactRouter(),
       ...northcxIconImports(),
       ...(resolvePlugins ?? []),

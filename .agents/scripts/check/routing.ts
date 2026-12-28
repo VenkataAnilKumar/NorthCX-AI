@@ -3,10 +3,10 @@ import path from 'node:path';
 import type { PipelineEntry, RepoMount } from './types';
 
 /**
- * The repos scope stylelint to `{src,tests}/**` in their `lint:style` scripts,
+ * The repos scope stylelint to `apps/web/src/**` and `tests/**` in their `lint:style` scripts,
  * so apply the same boundary here instead of lint-staged's blanket CSS glob.
  */
-export const stylelintApplies = (subPath: string) => /^(?:src|tests)\//.test(subPath);
+export const stylelintApplies = (subPath: string) => /^(?:apps\/web\/src|tests)\//.test(subPath);
 
 /**
  * Resolve a root-relative path to its owning mount and the path relative to

@@ -2,7 +2,7 @@
  * OIDC business slot.
  *
  * The open-source distribution registers its own first-party clients in
- * `src/libs/oidc-provider/config.ts`. A distribution adds further statically
+ * `apps/web/src/libs/oidc-provider/config.ts`. A distribution adds further statically
  * registered clients here; the default registers none.
  */
 

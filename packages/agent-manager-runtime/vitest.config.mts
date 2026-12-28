@@ -6,7 +6,7 @@ export default defineConfig({
     // The runtime imports app stores via `@/*`; tests mock them but the
     // specifiers still need to resolve against the app src directory.
     alias: {
-      '@': resolve(__dirname, '../../src'),
+      '@': resolve(__dirname, '../../apps/web/src'),
     },
     coverage: {
       provider: 'v8',

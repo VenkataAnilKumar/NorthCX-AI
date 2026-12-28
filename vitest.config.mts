@@ -27,15 +27,15 @@ const alias = {
   '@northcx/business-model-bank': resolve(__dirname, './packages/business/model-bank/src/index.ts'),
   '@emoji-mart/data': resolve(__dirname, './tests/mocks/emojiMartData.mjs'),
   '@emoji-mart/react': resolve(__dirname, './tests/mocks/emojiMartReact.mjs'),
-  '@/const/locale': resolve(__dirname, './src/const/locale'),
+  '@/const/locale': resolve(__dirname, './apps/web/src/const/locale'),
   // TODO: after refactor the errorResponse, we can remove it
-  '@/utils/errorResponse': resolve(__dirname, './src/utils/errorResponse'),
-  '@/utils/unzipFile': resolve(__dirname, './src/utils/unzipFile'),
-  '@/utils/server': resolve(__dirname, './src/utils/server'),
-  '@/utils/identifier': resolve(__dirname, './src/utils/identifier'),
-  '@/utils/electron': resolve(__dirname, './src/utils/electron'),
-  '@/utils/markdownToTxt': resolve(__dirname, './src/utils/markdownToTxt'),
-  '@/utils/sanitizeFileName': resolve(__dirname, './src/utils/sanitizeFileName'),
+  '@/utils/errorResponse': resolve(__dirname, './apps/web/src/utils/errorResponse'),
+  '@/utils/unzipFile': resolve(__dirname, './apps/web/src/utils/unzipFile'),
+  '@/utils/server': resolve(__dirname, './apps/web/src/utils/server'),
+  '@/utils/identifier': resolve(__dirname, './apps/web/src/utils/identifier'),
+  '@/utils/electron': resolve(__dirname, './apps/web/src/utils/electron'),
+  '@/utils/markdownToTxt': resolve(__dirname, './apps/web/src/utils/markdownToTxt'),
+  '@/utils/sanitizeFileName': resolve(__dirname, './apps/web/src/utils/sanitizeFileName'),
   // Workspace store lives in the cloud repo; submodule-only tests get a stub
   // that reports no active workspace so workspace-aware nav helpers behave
   // like plain react-router.
@@ -155,7 +155,7 @@ export default defineConfig({
         // just ignore the migration code
         // we will use pglite in the future
         // so the coverage of this file is not important
-        'src/utils/fetch/fetchEventSource/*.ts',
+        'apps/web/src/utils/fetch/fetchEventSource/*.ts',
       ],
       provider: 'v8',
       reporter: ['text', 'json', 'lcov', 'text-summary'],
